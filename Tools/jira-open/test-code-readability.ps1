@@ -112,6 +112,29 @@ class Servicio
     EscribirFuentePrueba ($valido + "`n#if DESACTIVADO`nclass Omitida { void Get() {} }`n#endif")
     ComprobarResultadoRevision 'PARSE_OR_CONDITIONAL' | Out-Null
 
+    # Los contratos de enumeracion asincrona no llevan modificador async en la interfaz.
+    $enumeracionAsincrona = @'
+interface IExplorador
+{
+    /// <summary>Enumera los manifiestos pendientes sin cargar todo el directorio en memoria.</summary>
+    /// <param name="cancelacion">Cancela la enumeracion mientras el consumidor solicita elementos.</param>
+    /// <returns>Secuencia asincrona de manifiestos pendientes.</returns>
+    System.Collections.Generic.IAsyncEnumerable<string> ExplorarManifiestosPendientesAsync(System.Threading.CancellationToken cancelacion);
+    /// <summary>Abre el enumerador asincrono de manifiestos para el consumidor.</summary>
+    /// <returns>Enumerador asincrono que debe liberar el consumidor.</returns>
+    System.Collections.Generic.IAsyncEnumerator<string> AbrirEnumeradorManifiestosAsync();
+}
+'@
+    EscribirFuentePrueba $enumeracionAsincrona
+    $streams = ComprobarResultadoRevision
+    if (@($streams.members).Count -ne 2) { throw 'Omitio contratos de enumeracion asincrona.' }
+    EscribirFuentePrueba ($enumeracionAsincrona.Replace('ExplorarManifiestosPendientesAsync', 'ExplorarManifiestosPendientes'))
+    ComprobarResultadoRevision 'ASYNC_SUFFIX' | Out-Null
+    EscribirFuentePrueba ($enumeracionAsincrona.Replace('AbrirEnumeradorManifiestosAsync', 'AbrirEnumeradorManifiestos'))
+    ComprobarResultadoRevision 'ASYNC_SUFFIX' | Out-Null
+    EscribirFuentePrueba ($valido.Replace('ConsultarCantidadDocumentos', 'ConsultarCantidadDocumentosAsync'))
+    ComprobarResultadoRevision 'ASYNC_SUFFIX' | Out-Null
+
     # Interfaces, sobrecargas, privados, constructor primario y constructor explicito.
     $declaraciones = @'
 /// <summary>Consulta documentos usando el repositorio de la bandeja.</summary>

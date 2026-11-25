@@ -248,6 +248,14 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           jq . "$final_plan"
 
+      - name: Upload normalized validation plan
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-plan-${{ github.run_id }}
+          path: ${{ runner.temp }}/validation-plan.json
+          if-no-files-found: error
+          retention-days: 30
+
   multirepo-build:
     name: Validate immutable unit
     needs: detect-plan
@@ -320,11 +328,16 @@ jobs:
         with:
           fetch-depth: 1
 
+      - name: Download normalized validation plan
+        uses: actions/download-artifact@v4
+        with:
+          name: validation-plan-${{ github.run_id }}
+          path: ${{ runner.temp }}/validation-gate-input
+
       - name: Materialize validation-gate inputs
         id: input
         shell: bash
         env:
-          PLAN_BASE64: ${{ needs.detect-plan.outputs.plan_base64 }}
           REQUIRES_HEAVY_VALIDATION: ${{ needs.detect-plan.outputs.requires_heavy_validation }}
           HEAVY_RESULT: ${{ needs.multirepo-build.result }}
           REUSED_ATTESTATION_BASE64: ${{ needs.detect-plan.outputs.attestation_base64 }}
@@ -334,7 +347,7 @@ jobs:
           set -euo pipefail
           input_dir="$RUNNER_TEMP/validation-gate-input"
           mkdir -p "$input_dir"
-          printf '%s' "$PLAN_BASE64" | base64 --decode > "$input_dir/validation-plan.json"
+          test -s "$input_dir/validation-plan.json"
           echo "plan_path=$input_dir/validation-plan.json" >> "$GITHUB_OUTPUT"
           echo "attestation_path=$input_dir/validation-attestation.json" >> "$GITHUB_OUTPUT"
           if [[ "$REQUIRES_HEAVY_VALIDATION" == "true" && "$HEAVY_RESULT" == "success" ]]; then

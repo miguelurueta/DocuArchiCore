@@ -1,0 +1,58 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-23T14:04:35.844Z",
+  "phase": "real_login_and_read_only_preflight",
+  "status": "ready",
+  "environment": "Production",
+  "identity": {
+    "usuarioGestionId": 141,
+    "idUsuarioRadicador": 27,
+    "documentalAlias": "DA",
+    "hasRadicacionChangePermission": true,
+    "targetsVerifiedDocumentalDatabase": true
+  },
+  "before": {
+    "document": {
+      "ID": 16281,
+      "ENLASE": "2600496700166",
+      "ID_INVENTARIO_DOCUMENTAL": 23411,
+      "ID_AREA": 49,
+      "ID_SERIE": 5,
+      "ID_SUB_SERIE": 9,
+      "ID_TIPODOCUMENTO": 46,
+      "TIPODOCUMENTO": "Certificacion Bancaria",
+      "ID_EXPEDIENTE": null,
+      "ESTADO_FIRMA_DIGITAL": 0
+    },
+    "inventory": {
+      "ID_REGISTRO_PRODUCION_DOCUMENTAL": 23411,
+      "ID_DOCUMENTO_DOCUARCHI_ALMACEN": 16281,
+      "NOMBRE_GABINETE": "CONTABIL",
+      "ID_AREA_DEPARTAMENTO": 49,
+      "NOMBRE_AREA_DEPARTAMENTO": "ADMINISTRACION",
+      "ID_SERIE_DOCUMENTO": 5,
+      "ID_SUBSERIE_DOCUMENTO": 9,
+      "ID_TIPO_DOCUMENTO": 46,
+      "DESCRIPCION_TIPO_DOCUMENTO": "Certificacion Bancaria",
+      "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE": null,
+      "ESTADO_FIRMA_DIGITAL": 0,
+      "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL": 0,
+      "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO": 0
+    },
+    "indices": 0,
+    "inventoryAudits": 1,
+    "documentAudits": 2
+  },
+  "request": {
+    "method": "PATCH",
+    "path": "/api/gestor-documental/tipologias-documentales/actualizacion/workflow-radicacion/16281",
+    "body": {
+      "Contexto": "RADICACION",
+      "NombreGabinete": "CONTABIL",
+      "Radicado": "2600496700166",
+      "Tipo": "entrante",
+      "IdTipologiaDocumental": 44
+    }
+  },
+  "patchSent": false
+}

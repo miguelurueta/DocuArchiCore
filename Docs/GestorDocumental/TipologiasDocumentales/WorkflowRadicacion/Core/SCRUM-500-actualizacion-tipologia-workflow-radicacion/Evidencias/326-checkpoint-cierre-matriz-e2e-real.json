@@ -1,0 +1,284 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T23:19:26.139Z",
+  "phase": "agreed_real_supervised_e2e_matrix_completed",
+  "verdict": "PASS_FOR_DECLARED_MATRIX",
+  "tasksCompleted": [
+    "6.14",
+    "6.15"
+  ],
+  "openSpecProgress": {
+    "complete": 49,
+    "total": 52
+  },
+  "lastCase": {
+    "caseId": "REAL-WF-01-CROSS-SERIES",
+    "http": 200,
+    "durationMs": 487,
+    "requestId": "0HNQAFRMN8PDG:00000001",
+    "operationId": "7b11a8c6-31d3-4598-919c-606b223ab53e",
+    "inventoryAuditId": 12712,
+    "documentAuditId": 57385,
+    "classificationBefore": [
+      49,
+      13,
+      18,
+      200
+    ],
+    "classificationAfter": [
+      49,
+      5,
+      9,
+      44
+    ],
+    "xmlDocuments": 8,
+    "otherSqlDocumentRowsPreserved": 7,
+    "otherXmlDocumentsPreserved": 7,
+    "otherInventoryRowsPreserved": 7,
+    "otherIndexRowsPreserved": 7,
+    "hostStopped": true
+  },
+  "acceptedCases": [
+    {
+      "id": "REAL-WF-01",
+      "variant": "Selección de otra serie/subserie",
+      "http": 200,
+      "document": "37-Caso-Real-Workflow-Cambio-Serie-15398.md",
+      "result": {
+        "path": "323-e2e-real-workflow-cruce-15398-resultado.json",
+        "sha256": "9152180c5b00a98e6bd74e8d524dd23c5a83e331814d4afa19aca9df8746c114"
+      },
+      "independentVerification": {
+        "path": "324-e2e-real-workflow-cruce-15398-verificacion.json",
+        "sha256": "ebc19137271ba46d642f6c68017480db29f9341b5381663d2fbe7027df73dd4e"
+      },
+      "legacySchemaWithoutRealPatchSentField": false,
+      "verdict": "PASS"
+    },
+    {
+      "id": "REAL-WF-02",
+      "variant": "Misma selección, sin auditoría adicional",
+      "http": 200,
+      "document": "19-Caso-Real-Workflow-Misma-Tipologia-19263.md",
+      "result": {
+        "path": "196-e2e-real-workflow-misma-factura-resultado.json",
+        "sha256": "abb36d85398ac42ea8363da26344f99521eee12e8cdb9c92e81d19933e7a134f"
+      },
+      "independentVerification": {
+        "path": "197-e2e-real-workflow-misma-factura-verificacion.json",
+        "sha256": "16afa102e2dc92f82bed2e0c55a7ea5eba1224e7c2482c7d2b95e11057c4f36f"
+      },
+      "legacySchemaWithoutRealPatchSentField": false,
+      "verdict": "PASS"
+    },
+    {
+      "id": "REAL-WF-03",
+      "variant": "Variante sin permiso WF",
+      "http": 403,
+      "document": "21-Caso-Real-Workflow-Sin-Permiso-19263.md",
+      "result": {
+        "path": "211-e2e-real-workflow-sin-permiso-resultado.json",
+        "sha256": "a8842b6272c34f93917353c2a318a66b6214677d5844fd7db035730c419e40e2"
+      },
+      "independentVerification": {
+        "path": "212-e2e-real-workflow-sin-permiso-verificacion.json",
+        "sha256": "ebbfefb4a43be0789ea351f0b3e7f3c3f15598474a63b9ffaad869d602c17fe8"
+      },
+      "legacySchemaWithoutRealPatchSentField": false,
+      "verdict": "PASS"
+    },
+    {
+      "id": "REAL-RA-01",
+      "variant": "Documento sin expediente",
+      "http": 200,
+      "document": "15-Caso-Real-RA-16281.md",
+      "result": {
+        "path": "157-e2e-real-ra-16281-resultado.json",
+        "sha256": "c3576997325e1fe04f6820233e0e545f8c278b11c312872d3cb47dc4e841fb2b"
+      },
+      "independentVerification": {
+        "path": "158-e2e-real-ra-16281-verificacion-independiente.json",
+        "sha256": "acab92117f0b76360e3c8209aa136c899f4fd6f62a8675dcd60b9b4d2bc065c5"
+      },
+      "legacySchemaWithoutRealPatchSentField": true,
+      "verdict": "PASS"
+    },
+    {
+      "id": "REAL-RA-EXP-01",
+      "variant": "Adicional RA con expediente",
+      "http": 200,
+      "document": "16-Caso-Real-RA-19263-Con-Expediente.md",
+      "result": {
+        "path": "167-e2e-real-ra-19263-expediente-resultado.json",
+        "sha256": "9cfb1b04160c3fe2f394d20a3f05ecd7f8caa2ed1d2c26697780805c84bbf3e9"
+      },
+      "independentVerification": {
+        "path": "168-e2e-real-ra-19263-expediente-verificacion.json",
+        "sha256": "641bc6a8055e74db66d1f0d004d3ae448d13e00b42cfc8f3f01bfbe134e83532"
+      },
+      "legacySchemaWithoutRealPatchSentField": false,
+      "verdict": "PASS"
+    },
+    {
+      "id": "REAL-RA-02",
+      "variant": "Variante null rechazado por política obligatoria",
+      "http": 409,
+      "document": "23-Caso-Real-Retirada-Prohibida-16281.md",
+      "result": {
+        "path": "226-e2e-real-retirada-prohibida-resultado.json",
+        "sha256": "46a6924b3dbf3f0f67984b83bb4e2d0bd506ad53f6f3de6e7a9d624b3e709dff"
+      },
+      "independentVerification": {
+        "path": "227-e2e-real-retirada-prohibida-verificacion.json",
+        "sha256": "ad20a3afda7e477b58d9a1989e2fba16c6f343d7c3b053377149254adb55239c"
+      },
+      "legacySchemaWithoutRealPatchSentField": false,
+      "verdict": "PASS"
+    },
+    {
+      "id": "REAL-RA-03-NOOP",
+      "variant": "Misma selección RA",
+      "http": 200,
+      "document": "20-Caso-Real-Radicacion-Misma-Tipologia-16281.md",
+      "result": {
+        "path": "202-e2e-real-radicacion-misma-factura-resultado.json",
+        "sha256": "2de23d22379f54263357fedabf605af2cfca934bea1c2ee1b79216ac8b85e70d"
+      },
+      "independentVerification": {
+        "path": "203-e2e-real-radicacion-misma-factura-verificacion.json",
+        "sha256": "503ed0a33fe61333eba644c22a251654de4213a2edcdd7cbb0c5aa5e8ccbfd36"
+      },
+      "legacySchemaWithoutRealPatchSentField": false,
+      "verdict": "PASS"
+    },
+    {
+      "id": "REAL-RA-03-PERMISO",
+      "variant": "WF presente no concede RA",
+      "http": 403,
+      "document": "36-Preparacion-E2E-Radicacion-Sin-Permiso-Carolina.md",
+      "result": {
+        "path": "311-e2e-real-radicacion-sin-permiso-carolina-resultado.json",
+        "sha256": "be746366ac1786587fa8cc54e89473d3be25650609b2a34fdf7f6e3347a32837"
+      },
+      "independentVerification": {
+        "path": "312-e2e-real-radicacion-sin-permiso-carolina-verificacion.json",
+        "sha256": "b609e72d555f0f8c0ca6fa80fd291246aa45e0dbae1ed689927ca8882e50cf44"
+      },
+      "legacySchemaWithoutRealPatchSentField": false,
+      "verdict": "PASS"
+    },
+    {
+      "id": "REAL-COM-01",
+      "variant": "Variante documento inexistente",
+      "http": 404,
+      "document": "22-Caso-Real-Documento-Inexistente-Contabil.md",
+      "result": {
+        "path": "218-e2e-real-documento-inexistente-resultado.json",
+        "sha256": "1ba51259cebbe68b3bb59acd4523a85741c5049ae81c5289ed8db08674e31211"
+      },
+      "independentVerification": {
+        "path": "219-e2e-real-documento-inexistente-verificacion.json",
+        "sha256": "be5e35a998bd39af7d89ca97cf7051b0ef451306e43708b9f8eb74e1945041da"
+      },
+      "legacySchemaWithoutRealPatchSentField": false,
+      "verdict": "PASS"
+    },
+    {
+      "id": "REAL-COM-02-CIERRE",
+      "variant": "Estado temporal autorizado y restaurado",
+      "http": 409,
+      "document": "24-E2E-Estados-Temporales-Cierre-Y-Firma-19263.md",
+      "result": {
+        "path": "235-e2e-real-expediente-cerrado-resultado.json",
+        "sha256": "52deb5942183e8794464be145bd2a031a93aa188c5e181eefc44786f7bf9bb2b"
+      },
+      "independentVerification": {
+        "path": "236-e2e-real-expediente-cerrado-verificacion.json",
+        "sha256": "a05f3120adf5aa0142b380fef60896e6287012b175394d66c8179df4a6284b78"
+      },
+      "legacySchemaWithoutRealPatchSentField": false,
+      "verdict": "PASS"
+    },
+    {
+      "id": "REAL-COM-02-FLAG",
+      "variant": "Flag de firma temporal autorizado y restaurado",
+      "http": 409,
+      "document": "24-E2E-Estados-Temporales-Cierre-Y-Firma-19263.md",
+      "result": {
+        "path": "242-e2e-real-documento-firmado-resultado.json",
+        "sha256": "6bff6051d75395d716bc3585bd482625ee5ab954b75d3bcf0b9efa4653474074"
+      },
+      "independentVerification": {
+        "path": "243-e2e-real-documento-firmado-verificacion.json",
+        "sha256": "5436509d5faea7455ed6f24489182f14bfe6a19ff7e883417ac494023672ea73"
+      },
+      "legacySchemaWithoutRealPatchSentField": false,
+      "verdict": "PASS"
+    }
+  ],
+  "unexecutedRealVariants": [
+    "No retirada exitosa con política permisiva: la variante acordada admite rechazo si obliga tipología.",
+    "No E2E de documento existente sin inventario: REAL-COM-01 se acredita en su variante de documento inexistente.",
+    "No certificado criptográfico vigente con flags cero: se acreditaron bloqueo por flags y expediente cerrado autorizado.",
+    "No aislamiento real de propietario ajeno con permiso WF concedido: REAL-WF-03 se acredita sin permiso WF.",
+    "No fallos destructivos ni recuperación por caída sobre datos reales; la evidencia de recuperación/concurrencia continúa siendo automatizada y desechable."
+  ],
+  "sourceCompatibility": {
+    "historicalSourceCount": 60,
+    "currentSourceCount": 61,
+    "unchangedSourceCount": 58,
+    "changed": [
+      {
+        "repo": "DocuArchi.Api",
+        "path": "Controllers/GestorDocumental/TipologiasDocumentales/Actualizacion/WorkflowRadicacion/ActualizarTipologiaWorkflowRadicacionController.cs"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "path": "Infrastructure/TipologiasDocumentales/Actualizacion/FronteraHttpActualizacionTipologia.cs"
+      }
+    ],
+    "added": [
+      {
+        "repo": "DocuArchi.Api",
+        "path": "Infrastructure/TipologiasDocumentales/Actualizacion/EnlazadorSolicitudActualizacionTipologia.cs"
+      }
+    ],
+    "historicalPinSha256": "cceda43bd110b06b5f128e0b2c15553076a1baf10315252b339d2ed23ec26363",
+    "currentPinSha256": "6d8c710f52e3a31a70a4c01b1ade14e8ef0fafde2096a0f14b57087943c3e538"
+  },
+  "evidence": [
+    {
+      "path": "320-preflight-real-workflow-cruce-15398.json",
+      "sha256": "84a09c3e766def5bfd6b998f1a71bb8a4d44eba6fd8774c9013f38c76fd56225"
+    },
+    {
+      "path": "321-host-real-workflow-cruce-arranque.json",
+      "sha256": "a39c59d8f159ac191f730a6aa1a47b611d8585edd4a7c67a9663fdedde7b948d"
+    },
+    {
+      "path": "322-login-real-workflow-cruce-15398.json",
+      "sha256": "ca57da80d5ec91aa1cafd3216c9c82479f58a46ffb0ff23b2837cfce21a6361a"
+    },
+    {
+      "path": "323-e2e-real-workflow-cruce-15398-resultado.json",
+      "sha256": "9152180c5b00a98e6bd74e8d524dd23c5a83e331814d4afa19aca9df8746c114"
+    },
+    {
+      "path": "324-e2e-real-workflow-cruce-15398-verificacion.json",
+      "sha256": "ebc19137271ba46d642f6c68017480db29f9341b5381663d2fbe7027df73dd4e"
+    },
+    {
+      "path": "325-host-real-workflow-cruce-detenido.json",
+      "sha256": "cc1981a5e97c871e0d5a720673cb4e9d4faa992469fc75388b8b8355cc75a83d"
+    }
+  ],
+  "priorTasksSha256": "ba5f78742dfc344b87f90d3d6603a718b4a0e4985f08cd916a8e9a19c69807f8",
+  "priorCurrentTaskParagraph": "Estado vigente: 47/52 tareas completas. Persistencia/relectura y asignación JWT de 4.28 cerradas con evidencia 285. Suite automatizada 277: 345/345; compatibilidad 276: 97/97, sin nueva ejecución. LEG 279 y ERR 287 vigentes para sus fuentes; DOC se renueva tras el resultado real. REAL-RA-03-PERMISO ejecutado y verificado: login real de Carolina, WF presente/RA ausente, un PATCH de Radicación sobre CONTABIL/16281 con Factura 44; HTTP 403 TIPDOC-UPD-ACCESS-DENIED en 96 ms y RequestId 0HNQAFA7C8BA1:00000001. Lecturas posterior e independiente conservan los campos comparados, perfiles y auditorías 12709/57366 sin nuevas altas. Host detenido; evidencias 311/312/315..317 y documento 36. El primer host falló por EventLog antes del JWT y no envió PATCH. Sin nuevos cambios de permisos, C# productivo o almacenamiento; no se cierra la matriz por este caso. Pendientes: 6.14, 6.15, 7.13, 8.10 y 8.11. Candidato positivo WF localizado en 297: tarea 931, documento 15398 de Melbaa, clasificación 13/18 → 5/9; aún no ejecutado. Gestión Respuesta conserva su propuesta para otro ticket.",
+  "storageSourcesUnchanged": 20,
+  "extraPatchSent": false,
+  "newPermissionChanges": false,
+  "productionChanges": false,
+  "storageChanges": false,
+  "globalArchitectureApproved": false,
+  "published": false
+}

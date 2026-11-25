@@ -1,0 +1,35 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-23T19:56:28.864Z",
+  "caseId": "REAL-RA-03-NOOP",
+  "phase": "independent_verification_first_read_failure",
+  "observedFailure": {
+    "phase": "verify",
+    "code": "REAL_SQL_READ_FAILED",
+    "diagnosticDetailsAvailable": false
+  },
+  "httpAlreadyObserved": {
+    "statusCode": 200,
+    "durationMs": 211,
+    "cambioAplicado": false
+  },
+  "initialPostRequestChecksPassed": true,
+  "independentVerificationPending": true,
+  "readOnlyRetry": true,
+  "secondPatchSent": false,
+  "productionCodeModified": false,
+  "toolingDiagnosticEnhancement": {
+    "path": "Tools/e2e-agent/src/scrum500RealSupport.cjs",
+    "sha256": "6471e665ba096caf6ac955b6b3b53600cd1784f535cda6aeb7f290e65f186097",
+    "fields": [
+      "exitCode",
+      "timedOut",
+      "queryIndex_when_available",
+      "exceptionType_when_available",
+      "phase_when_available",
+      "innerExceptionType_when_available"
+    ],
+    "rawProviderOutputPublished": false
+  },
+  "sourceCheckpointSha256": "cceda43bd110b06b5f128e0b2c15553076a1baf10315252b339d2ed23ec26363"
+}

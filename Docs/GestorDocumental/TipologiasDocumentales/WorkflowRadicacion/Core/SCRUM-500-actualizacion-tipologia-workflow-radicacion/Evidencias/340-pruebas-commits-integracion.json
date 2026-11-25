@@ -1,0 +1,49 @@
+﻿{
+    "issue":  "SCRUM-500",
+    "recordedAtUtc":  "2026-11-25T00:54:41.5787148Z",
+    "phase":  "fresh_tests_of_materialized_functional_commits",
+    "kind":  "compatible_regression",
+    "status":  "PASS",
+    "exitCode":  0,
+    "total":  97,
+    "passed":  97,
+    "failed":  0,
+    "notExecuted":  0,
+    "trx":  "maum__WORKFLOW_2026-11-24_19_54_40_net10.0.trx",
+    "trxSha256":  "f68fe38616a6ffdcd44b1aab28f3d99274d24c9232501a15898c9a810ac7d836",
+    "logSha256":  "196551ef2f605de7989a596cc8aadc5fd05deb6304861a08294484e4b7534fd2",
+    "commits":  [
+                    {
+                        "repo":  "DocuArchiCore",
+                        "sha":  "dc950f726b7dd02100e3501e21648153937ecf14"
+                    },
+                    {
+                        "repo":  "DocuArchi.Api",
+                        "sha":  "dac6749e7ad6bb3551be0dd68d0fdfc0663c6484"
+                    },
+                    {
+                        "repo":  "DocuArchiCore.Abstractions",
+                        "sha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+                    },
+                    {
+                        "repo":  "MiApp.DTOs",
+                        "sha":  "9b24f259366c997f0264b80e5d87abf739bc29e5"
+                    },
+                    {
+                        "repo":  "MiApp.Models",
+                        "sha":  "bdcaffebe88549756182dcd8cbf9bb7c964cd3e0"
+                    },
+                    {
+                        "repo":  "MiApp.Repository",
+                        "sha":  "dc77938a2adeb4380d9248edf1cc80a3b54b4bb8"
+                    },
+                    {
+                        "repo":  "MiApp.Services",
+                        "sha":  "68f1b7c536ab182d718335691e819ef36e3e3c32"
+                    }
+                ],
+    "apiProjectOverride":  false,
+    "customReferenceTargets":  false,
+    "realBusinessE2e":  false,
+    "realDatabaseWrites":  false
+}

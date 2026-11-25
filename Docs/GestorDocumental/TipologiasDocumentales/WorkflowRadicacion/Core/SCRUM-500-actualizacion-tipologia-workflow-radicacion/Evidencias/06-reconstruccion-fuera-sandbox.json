@@ -1,0 +1,16 @@
+﻿{
+    "schemaVersion":  1,
+    "issue":  "SCRUM-500",
+    "kind":  "workspace_reconstruction_outside_sandbox",
+    "command":  "npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- -NonInteractive",
+    "runId":  "7ac28e5a72b04b39bddfad864917ed38",
+    "status":  "FAIL",
+    "build":  "PASS",
+    "bootstrap":  "WARN",
+    "apiValidation":  "FAIL",
+    "apiErrorCodes":  [
+                          "local_delivery_pending"
+                      ],
+    "durationMs":  677343,
+    "note":  "Build base correcto. La API no valida Swagger mientras local delivery esta pendiente; no es una prueba de SCRUM-500."
+}

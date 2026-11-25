@@ -1,0 +1,171 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-23T22:17:05.632Z",
+  "caseId": "REAL-COM-01-DOC",
+  "phase": "real_missing_document_preflight",
+  "status": "ready",
+  "before": {
+    "document": {
+      "ID": 16281,
+      "ENLASE": "2600496700166",
+      "ID_INVENTARIO_DOCUMENTAL": 23411,
+      "ID_AREA": 49,
+      "ID_SERIE": 5,
+      "NOMBRESERIE": "COMPROBANTES",
+      "ID_SUB_SERIE": 9,
+      "NOMBRESUBSERIE": "Comprobantes De Egresos",
+      "ID_TIPODOCUMENTO": 44,
+      "TIPODOCUMENTO": "Factura",
+      "ID_USUARIO_GESTION": 141,
+      "ID_EXPEDIENTE": null,
+      "ESTADO_FIRMA_DIGITAL": 0,
+      "ID_CLASE_DOCUMENTO": null
+    },
+    "inventory": {
+      "ID_REGISTRO_PRODUCION_DOCUMENTAL": 23411,
+      "ID_DOCUMENTO_DOCUARCHI_ALMACEN": 16281,
+      "NOMBRE_GABINETE": "CONTABIL",
+      "ID_AREA_DEPARTAMENTO": 49,
+      "NOMBRE_AREA_DEPARTAMENTO": "ADMINISTRACION",
+      "ID_SERIE_DOCUMENTO": 5,
+      "SERIE_DOCUMENTO": "COMPROBANTES",
+      "ID_SUBSERIE_DOCUMENTO": 9,
+      "SUBSERIE_DOCUMENTO": "Comprobantes De Egresos",
+      "ID_TIPO_DOCUMENTO": 44,
+      "DESCRIPCION_TIPO_DOCUMENTO": "Factura",
+      "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE": null,
+      "ESTADO_FIRMA_DIGITAL": 0,
+      "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL": 0,
+      "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO": 0
+    },
+    "documentOtherFields": {
+      "fieldCount": 41,
+      "sha256": "11d3d240e20dd130c6cf6a5acac65ce1510fc12b344d530ade5acb7335abcfac"
+    },
+    "inventoryOtherFields": {
+      "fieldCount": 45,
+      "sha256": "666f33a27861116050ae12b408a79a3753b2487aab7ea90a901347f2e8ae5da9"
+    },
+    "contexts": [
+      {
+        "Radicado": "2600496700166",
+        "IdUsuario": 27,
+        "IdTramite": 296,
+        "Direccion": 1,
+        "NombreGabinete": "CONTABIL"
+      }
+    ],
+    "targetRules": [
+      {
+        "IdRegla": 111,
+        "IdSerie": 5,
+        "IdTipologia": 44,
+        "IdSubSerie": 9,
+        "IdReferenciaSubSerie": 44,
+        "UNICO": 0,
+        "OBLIGATORIO": 0,
+        "DescripcionTipologia": "Factura",
+        "IdArea": 49,
+        "NombreSerie": "COMPROBANTES",
+        "NombreSubSerie": "Comprobantes De Egresos",
+        "NombreArea": "ADMINISTRACION"
+      }
+    ],
+    "indices": [],
+    "expedientes": [],
+    "signatureRecords": 0,
+    "versionRecords": 0,
+    "gestionRelations": [
+      {
+        "IdGestion": 141,
+        "IdRadicador": 27
+      }
+    ],
+    "permissionRows": [
+      {
+        "IdRadicador": 27,
+        "UTIL_RA_UPDATE_TIPOLOGIA": 1
+      },
+      {
+        "IdRadicador": 27,
+        "UTIL_RA_UPDATE_TIPOLOGIA": 0
+      }
+    ],
+    "typologyChangeAudits": [
+      {
+        "table": "ra_log_inventario",
+        "rows": [
+          {
+            "id": 12709,
+            "sha256": "c559a7e92ea360d2034e64d4290b75fb0bf66b4ebb230b581d3736d50675eb87"
+          }
+        ]
+      },
+      {
+        "table": "logdocuarchi",
+        "rows": [
+          {
+            "id": 57366,
+            "sha256": "c0efbf33b9f81f34ef776aec66ed5c7276099128a1c15c42bec060a5701cb15a"
+          }
+        ]
+      }
+    ],
+    "tableEngines": [
+      {
+        "TABLE_NAME": "contabil",
+        "ENGINE": "InnoDB"
+      },
+      {
+        "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+        "ENGINE": "InnoDB"
+      },
+      {
+        "TABLE_NAME": "registro_producion_documental",
+        "ENGINE": "InnoDB"
+      },
+      {
+        "TABLE_NAME": "remit_dest_interno",
+        "ENGINE": "InnoDB"
+      },
+      {
+        "TABLE_NAME": "tipo_doc_entrante",
+        "ENGINE": "InnoDB"
+      }
+    ],
+    "missingTarget": {
+      "documentId": 1000000000,
+      "cabinet": "CONTABIL",
+      "counts": {
+        "documents": 0,
+        "inventories": 0,
+        "indices": 0,
+        "relatedExpedientes": 0,
+        "inventoryTypologyChangeAudits": 0,
+        "documentTypologyChangeAudits": 0
+      }
+    }
+  },
+  "request": {
+    "method": "PATCH",
+    "path": "/api/gestor-documental/tipologias-documentales/actualizacion/workflow-radicacion/1000000000",
+    "body": {
+      "Contexto": "RADICACION",
+      "NombreGabinete": "CONTABIL",
+      "Radicado": "2600496700166",
+      "Tipo": "entrante",
+      "IdTipologiaDocumental": 44
+    }
+  },
+  "expected": {
+    "httpStatus": 404,
+    "code": "TIPDOC-UPD-DOCUMENT-NOT-FOUND",
+    "success": false,
+    "allRepresentationsUnchanged": true,
+    "newTypologyChangeAudits": 0
+  },
+  "sourceCheckpointSha256": "cceda43bd110b06b5f128e0b2c15553076a1baf10315252b339d2ed23ec26363",
+  "storageSourcesUnchanged": 20,
+  "realLoginExecuted": false,
+  "realPatchSent": false
+}

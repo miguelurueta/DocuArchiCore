@@ -1,0 +1,28 @@
+﻿{
+    "schemaVersion":  1,
+    "issue":  "SCRUM-500",
+    "kind":  "initial_workspace_reconstruction",
+    "command":  "npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- -NonInteractive",
+    "runId":  "cc4e301636c645ea917d7f19f9144f5d",
+    "status":  "FAIL",
+    "durationMs":  927657,
+    "stages":  {
+                   "hygiene":  "WARN",
+                   "bootstrap":  "FAIL",
+                   "guard":  "WARN",
+                   "doctor":  "WARN",
+                   "build":  "FAIL",
+                   "apiValidation":  "FAIL"
+               },
+    "buildAccessDenied":  true,
+    "errorCodes":  [
+                       "bootstrap_failed",
+                       "build_failed",
+                       "api_validation_failed"
+                   ],
+    "apiErrorCodes":  [
+                          "local_delivery_pending"
+                      ],
+    "sourceReport":  "Tools/jira-open/.opsxj/reports/workspace-reconstruction-report.json",
+    "note":  "Resumen de la primera corrida; restore repetido fuera del sandbox con exit 0. La reejecucion completa tiene otra evidencia."
+}

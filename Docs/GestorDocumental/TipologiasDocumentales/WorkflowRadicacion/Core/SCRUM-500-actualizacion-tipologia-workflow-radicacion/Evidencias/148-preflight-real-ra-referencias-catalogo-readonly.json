@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "issue": "SCRUM-500",
+  "executedAtUtc": "2026-11-23T13:34:39.155Z",
+  "status": "completed",
+  "mode": "read_only_supervised_case_preflight",
+  "configurationSource": "appsettings.Development.json (coordinator)",
+  "planSha256": "b08042ed0e9179683ebf8ca6bb5b5070dbfa98b435e44b757af2c7c2f7ec566a",
+  "mutationsExecuted": false,
+  "results": [
+    {
+      "alias": "DA",
+      "label": "filas_catalogo_subtipologia_historico",
+      "sql": "SELECT COUNT(*) AS total FROM tipos_doc_subseries",
+      "rowCount": 1,
+      "rows": [
+        {
+          "total": 8
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "reglas_subserie_y_tabla_historica",
+      "sql": "SELECT COUNT(*) AS reglas_con_subserie,COUNT(CASE WHEN EXISTS(SELECT 1 FROM tipos_doc_subseries ts WHERE ts.Id_Tipos_Doc_SubSeries=q.tipos_doc_subseries_Id_Tipos_Doc_SubSerie AND ts.SubSeries_Documentales_Id_SubSeries=q.subseries_documentales_Id_SubSeries) THEN 1 END) AS con_fila_historica,COUNT(CASE WHEN q.tipos_doc_subseries_Id_Tipos_Doc_SubSerie=q.tipo_doc_series_Id_Tipo_Doc_Series THEN 1 END) AS referencia_igual_id_publico FROM ra_dig_tipos_docum_lista_chequeo q WHERE q.subseries_documentales_Id_SubSeries>0",
+      "rowCount": 1,
+      "rows": [
+        {
+          "reglas_con_subserie": 195,
+          "con_fila_historica": 0,
+          "referencia_igual_id_publico": 195
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "referencias_declaradas_reglas",
+      "sql": "SELECT COLUMN_NAME,REFERENCED_TABLE_NAME,REFERENCED_COLUMN_NAME FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME)='ra_dig_tipos_docum_lista_chequeo' AND REFERENCED_TABLE_NAME IS NOT NULL",
+      "rowCount": 2,
+      "rows": [
+        {
+          "COLUMN_NAME": "tipo_doc_entrante_id_Tipo_Doc_Entrante",
+          "REFERENCED_TABLE_NAME": "tipo_doc_entrante",
+          "REFERENCED_COLUMN_NAME": "id_Tipo_Doc_Entrante"
+        },
+        {
+          "COLUMN_NAME": "tipo_doc_saliente_id_Tip_Doc_Saliente",
+          "REFERENCED_TABLE_NAME": "tipo_doc_saliente",
+          "REFERENCED_COLUMN_NAME": "id_Tip_Doc_Saliente"
+        }
+      ]
+    }
+  ]
+}

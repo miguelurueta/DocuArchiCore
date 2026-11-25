@@ -1,0 +1,140 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T16:20:20.587Z",
+  "phase": "code_readability_acceptance",
+  "verdict": "PASS",
+  "taskCompleted": "7.10",
+  "openSpecProgress": {
+    "complete": 45,
+    "total": 52
+  },
+  "members": 228,
+  "filesReviewed": 40,
+  "nameExceptions": 16,
+  "repositories": [
+    {
+      "name": "MiApp.DTOs",
+      "baseSha": "7db250c3b093b08c340d863a7a2db25ac60ec5f1",
+      "head": "7db250c3b093b08c340d863a7a2db25ac60ec5f1"
+    },
+    {
+      "name": "MiApp.Models",
+      "baseSha": "ede0679275325b07ac94b05639323bfd1fb7166f",
+      "head": "ede0679275325b07ac94b05639323bfd1fb7166f"
+    },
+    {
+      "name": "MiApp.Services",
+      "baseSha": "a34517ad3b5513878ddd06713b5a597e8de62465",
+      "head": "a34517ad3b5513878ddd06713b5a597e8de62465"
+    },
+    {
+      "name": "MiApp.Repository",
+      "baseSha": "c67b7f15dbaaea4d948a38465c511a97ad83aa4f",
+      "head": "c67b7f15dbaaea4d948a38465c511a97ad83aa4f"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "baseSha": "c51c35f1150f73f97d57d55f43302f8b52701392",
+      "head": "c51c35f1150f73f97d57d55f43302f8b52701392"
+    },
+    {
+      "name": "DocuArchiCore",
+      "baseSha": "542ac80dba13691103186bcc7449e69fa57580cb",
+      "head": "ea656406b7df8267e7a66ad74eabb252f8bf6a72"
+    }
+  ],
+  "exclusions": [
+    "DocuArchiCore:Tools/jira-open/code-readability/Program.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionAccesoMySqlTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionAutorizacionTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionContratoTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionCoordinacionMySqlTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionCoordinacionTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionDocumentoTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionDurableTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionErroresTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionEscrituraMySqlTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionEvidenciaTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionExpedienteTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionFirmaTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionHttpTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionInicioSesionMySqlTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionLecturaIndeterminadaTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionMySqlTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionPermisosTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionPlanTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionPoliticaTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionRecuperacionMySqlTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionRecuperacionTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionReemplazoTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionReglaTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionUnicidadTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionXmlTests.cs: prueba/tooling/generado"
+  ],
+  "evidence": [
+    {
+      "path": "262-inventario-leg-previo-revision.json",
+      "sha256": "19188b34d1cb80524a3f75ab596d0c20217b444a47004b5e62359144f4698e90"
+    },
+    {
+      "path": "263-regresion-analizador-leg.txt",
+      "sha256": "59b8fe7f84cc0c51749c40c07717a690c16390abcfec1f090638c5a5a9b632ed"
+    },
+    {
+      "path": "264-revision-semantica-leg-por-miembro.json",
+      "sha256": "7503f80692f2b9842ac730416ac2f2de0a207138f4b1c2d96ce736da96c8a5f9"
+    },
+    {
+      "path": "265-verificacion-leg.json",
+      "sha256": "c3678db8ef4c0f1afa55db566993d615de8d208febd65f152ab59428ad5d25a8"
+    },
+    {
+      "path": "266-validacion-documental-tras-revision-leg.json",
+      "sha256": "693ba766d0aed1e143c9b61c4ccf100f2f3ae1f6d87da605d65d9c4c2916dcb1"
+    }
+  ],
+  "files": [
+    {
+      "path": "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/architecture-review.json",
+      "sha256": "03e30dc358409a701f3233958c1e37ec5af467d3fb557d27da3bca839b2d2c68"
+    },
+    {
+      "path": "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/tasks.md",
+      "sha256": "aef05ea777451e8aea34076116eff10361b319eb6a09333905fe869c1169d446"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/31-Revision-Semantica-LEG.md",
+      "sha256": "598afe3dd509e2c35347f3d89419eaed865ae76da739ad4f854725d887c7d16f"
+    },
+    {
+      "path": "Docs/Architecture/Core/Opsxj/SCRUM-500-enumeracion-asincrona-en-revision-leg/01-Correccion-Analizador.md",
+      "sha256": "5cf47b18b43e8900f20e51553e5a97ea53850dd646bf1b57c1d75316884ebc31"
+    },
+    {
+      "path": "Tools/jira-open/code-readability/Program.cs",
+      "sha256": "4d21b6e7ad070af6c174477403ace58341f27a1eb40cd1e772341247bcc2f178"
+    },
+    {
+      "path": "Tools/jira-open/test-code-readability.ps1",
+      "sha256": "8182b7743ba076bc6b77fb07210294ecb623ff141ca2cbf2416502a08a6c64dc"
+    }
+  ],
+  "productionSourcesUnchanged": 60,
+  "storageFilesUnchanged": 20,
+  "globalArchitectureApproval": false,
+  "published": false,
+  "pendingTasks": [
+    "4.28",
+    "6.14",
+    "6.15",
+    "7.11",
+    "7.13",
+    "8.10",
+    "8.11"
+  ],
+  "limits": [
+    "Incremental LEG review only; no automatic acceptance of ERR or real E2E",
+    "Source hashes cover uncommitted implementation; final commits require renewed verification",
+    "Tooling false-positive fix changes no API production source"
+  ]
+}

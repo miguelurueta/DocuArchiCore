@@ -1,0 +1,36 @@
+﻿{
+    "schemaVersion":  1,
+    "issue":  "SCRUM-500",
+    "scope":  "refinement_source_inspection",
+    "capturedAtUtc":  "2026-11-20T14:55:47.7397725Z",
+    "sources":  [
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.cs",
+                        "sha256":  "84ee22739b30046465acef5b14bb93c6809fe36de0fdd5751adea4df4548c9ee"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/GestorDocumental/ContextoDocumental/IContextoDocumentalRepository.cs",
+                        "sha256":  "d69e715a30e29dfea1393c571715462d7836b91692482b456eedaa774a0dcf48"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs",
+                        "sha256":  "27339ee17e1e3b5f29c4eb0675ab2e1caa5e7aaab9f8acfd8858aecb53dbae68"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/IRbacPermissionRepository.cs",
+                        "sha256":  "52140c0bc01d5f41224f50f2113ee74b15ee5cc916728a1c2fefa62adfb8f926"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/ExpedienteXml/ExpedienteIndiceXmlWriter.cs",
+                        "sha256":  "e896fafb2fcbf5e0bc47e5fb4b51ee6a864d354f64cef5aa0908d29bf418b68e"
+                    }
+                ],
+    "databaseMetadataQueried":  false,
+    "productionCodeChanged":  false,
+    "findings":  [
+                     "IDapperCrudEngine.GetAllBeginTransAsync admite FOR UPDATE sobre conexion/transaccion recibidas.",
+                     "IDapperCrudTransactionalEngine.UpdateExactBeginTransV2Async expone TotalRecords mediante SetSuccess.",
+                     "Los resolutores de contexto contienen controles de lectura; la equivalencia con escritura requiere revision.",
+                     "Las conexiones MySqlConnection_DA/WFR/WF revisadas en appsettings estan vacias; no se han usado credenciales ni consultado base de datos."
+                 ]
+}

@@ -1,0 +1,73 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T15:33:06.251Z",
+  "phase": "frontend_integration_documentation_completed",
+  "verdict": "PASS",
+  "tasksComplemented": [
+    "5.10",
+    "7.12"
+  ],
+  "openSpecProgress": {
+    "complete": 44,
+    "total": 52
+  },
+  "validation": {
+    "evidence": "260-validacion-documental-con-integracion-frontend.json",
+    "sha256": "7352abd1858d1d58074ff05a603de41c3cbf14d1a92deba886f03f7da6071ee2",
+    "status": "passed",
+    "fingerprint": "c8760481dcaac9146da7b1e5dffc2003b5b92490d8add2af484c368af72a8351",
+    "sourceDigest": "c9870ffba612a9c30bad00b5b95b8db520beb9e4d39e32a1a3daefbbcd5bb994",
+    "symbols": 1257,
+    "diagrams": 5,
+    "useCases": 6,
+    "limits": [
+      "Correspondencia estructural del alcance explícito; no prueba fidelidad completa del comportamiento ni totalidad de casos de uso."
+    ]
+  },
+  "frontendReview": {
+    "evidence": "259-exploracion-integracion-frontend.json",
+    "sha256": "13ab6c900a6f1fa2875d9fc28d7583d7dd610d63439548b624e5d481c28e134f",
+    "files": 19,
+    "unchanged": true
+  },
+  "documents": [
+    {
+      "path": "01-Resumen.md",
+      "sha256": "b7aad442fab2862a8f88f6eb496a394366831653010afc65c6272b901a974d42"
+    },
+    {
+      "path": "09-Traspaso-Repositorios.md",
+      "sha256": "8b9e88e0d17f64360b302297d4341ddb8b9fa5ae3e999af673976af633ee3f79"
+    },
+    {
+      "path": "29-Validacion-Documental-Local.md",
+      "sha256": "72581e9ee945a8b5a4d850ab89f2f8aa9526b6ee4619db79ca3be3f424de094b"
+    },
+    {
+      "path": "30-Integracion-Frontend-Workflow-Radicacion.md",
+      "sha256": "fc3ecc340238de686d0daffaa91327fb0f2fbfd9754e17904263e15b1d8080f4"
+    },
+    {
+      "path": "documentation-local.json",
+      "sha256": "b9ec9fcb9e71d8ad5bb474bde729bccc88b93f50263eeb7a9ca3928981a279a7"
+    },
+    {
+      "path": "diagram-contract.json",
+      "sha256": "49e2f2bcc4cea57613f9ca3a2b5267298db3da482af48bd150e9ebd776b0b903"
+    }
+  ],
+  "tasksSha256": "911021c7dee06838d8e81e6f6e4138e87124eb6eacec6a0e04f3527ff53b3011",
+  "sourceCheckpointSha256": "cceda43bd110b06b5f128e0b2c15553076a1baf10315252b339d2ed23ec26363",
+  "productionSourcesUnchanged": 60,
+  "storageFilesUnchanged": 20,
+  "productionChanges": false,
+  "frontendChanges": false,
+  "realDatabaseMutations": false,
+  "frontendTestsExecuted": false,
+  "published": false,
+  "limits": [
+    "Guide and source review only; React PATCH integration remains to be implemented and tested",
+    "Gestion Respuesta remains a proposed dependent ticket",
+    "Existing LEG/ERR, real E2E and publication gates remain pending"
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "issue": "SCRUM-500",
+  "executedAtUtc": "2026-11-23T13:22:15.079Z",
+  "status": "completed",
+  "mode": "read_only_supervised_case_preflight",
+  "configurationSource": "appsettings.Development.json (coordinator)",
+  "planSha256": "7f4cfd8dc54f441a1a6f4e1ecd32ce184dc3dd3f41bba59cf6e067a1a11a5901",
+  "mutationsExecuted": false,
+  "results": [
+    {
+      "alias": "DA",
+      "label": "gabinete_registrado",
+      "sql": "SELECT id_gabinete,NOMBRE,APLICA_TRD,INVENTARIO_DOCUMENTAL FROM system1 WHERE LOWER(NOMBRE)='contabil' LIMIT 2",
+      "rowCount": 1,
+      "rows": [
+        {
+          "id_gabinete": 10,
+          "NOMBRE": "CONTABIL",
+          "APLICA_TRD": 1,
+          "INVENTARIO_DOCUMENTAL": 1
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "documento_16281",
+      "sql": "SELECT ID,ENLASE,ID_AREA,ID_SERIE,NOMBRESERIE,ID_SUB_SERIE,NOMBRESUBSERIE,ID_TIPODOCUMENTO,TIPODOCUMENTO,ID_INVENTARIO_DOCUMENTAL,ID_EXPEDIENTE,ESTADO_FIRMA_DIGITAL,ID_REGISTRO_VERSION,ID_VERSION_DOC FROM Contabil WHERE ID=16281 LIMIT 2",
+      "rowCount": 1,
+      "rows": [
+        {
+          "ID": 16281,
+          "ENLASE": "2600496700166",
+          "ID_AREA": 49,
+          "ID_SERIE": 5,
+          "NOMBRESERIE": "COMPROBANTES",
+          "ID_SUB_SERIE": 9,
+          "NOMBRESUBSERIE": "Comprobantes De Egresos",
+          "ID_TIPODOCUMENTO": 46,
+          "TIPODOCUMENTO": "Certificacion Bancaria",
+          "ID_INVENTARIO_DOCUMENTAL": 23411,
+          "ID_EXPEDIENTE": null,
+          "ESTADO_FIRMA_DIGITAL": 0,
+          "ID_REGISTRO_VERSION": 0,
+          "ID_VERSION_DOC": 0
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "inventario_23411_y_vinculos_documento",
+      "sql": "SELECT ID_REGISTRO_PRODUCION_DOCUMENTAL,ID_DOCUMENTO_DOCUARCHI_ALMACEN,NOMBRE_GABINETE,ID_AREA_DEPARTAMENTO,NOMBRE_AREA_DEPARTAMENTO,ID_SERIE_DOCUMENTO,SERIE_DOCUMENTO,ID_SUBSERIE_DOCUMENTO,SUBSERIE_DOCUMENTO,ID_TIPO_DOCUMENTO,DESCRIPCION_TIPO_DOCUMENTO,EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE,ESTADO_FIRMA_DIGITAL,ESTADO_ELIMINA_PRODUCION_DOCUMENTAL,ESTADO_ELIMINA_ERROR_ALMACENAMIENTO FROM registro_producion_documental WHERE ID_REGISTRO_PRODUCION_DOCUMENTAL=23411 OR (ID_DOCUMENTO_DOCUARCHI_ALMACEN=16281 AND LOWER(NOMBRE_GABINETE)='contabil') LIMIT 5",
+      "rowCount": 1,
+      "rows": [
+        {
+          "ID_REGISTRO_PRODUCION_DOCUMENTAL": 23411,
+          "ID_DOCUMENTO_DOCUARCHI_ALMACEN": 16281,
+          "NOMBRE_GABINETE": "CONTABIL",
+          "ID_AREA_DEPARTAMENTO": 49,
+          "NOMBRE_AREA_DEPARTAMENTO": "ADMINISTRACION",
+          "ID_SERIE_DOCUMENTO": 5,
+          "SERIE_DOCUMENTO": "COMPROBANTES",
+          "ID_SUBSERIE_DOCUMENTO": 9,
+          "SUBSERIE_DOCUMENTO": "Comprobantes De Egresos",
+          "ID_TIPO_DOCUMENTO": 46,
+          "DESCRIPCION_TIPO_DOCUMENTO": "Certificacion Bancaria",
+          "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE": null,
+          "ESTADO_FIRMA_DIGITAL": 0,
+          "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL": 0,
+          "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO": 0
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "contexto_radicacion_real",
+      "sql": "SELECT r.consecutivo_radicado,r.id_usuario_radicado,r.tipo_doc_entrante_id_Tipo_Doc_Entrante,t.Descripcion_Doc,t.tipo_tramite_entrante_saliente,t.nombre_gabinete_workflow FROM ra_rad_estados_modulo_radicacion r LEFT JOIN tipo_doc_entrante t ON t.id_Tipo_Doc_Entrante=r.tipo_doc_entrante_id_Tipo_Doc_Entrante WHERE r.consecutivo_radicado='2600496700166' LIMIT 5",
+      "rowCount": 1,
+      "rows": [
+        {
+          "consecutivo_radicado": "2600496700166",
+          "id_usuario_radicado": 27,
+          "tipo_doc_entrante_id_Tipo_Doc_Entrante": 296,
+          "Descripcion_Doc": "FACTURA SERVICIOS PUBLICOS",
+          "tipo_tramite_entrante_saliente": 1,
+          "nombre_gabinete_workflow": "CONTABIL"
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "catalogo_factura",
+      "sql": "SELECT Id_Tipo_Doc_Series,Series_Documentales_Id_Series,Descripcion_Documento FROM tipo_doc_series WHERE TRIM(Descripcion_Documento)='Factura' LIMIT 15",
+      "rowCount": 3,
+      "rows": [
+        {
+          "Id_Tipo_Doc_Series": 44,
+          "Series_Documentales_Id_Series": 5,
+          "Descripcion_Documento": "Factura"
+        },
+        {
+          "Id_Tipo_Doc_Series": 51,
+          "Series_Documentales_Id_Series": 2,
+          "Descripcion_Documento": "Factura"
+        },
+        {
+          "Id_Tipo_Doc_Series": 115,
+          "Series_Documentales_Id_Series": 13,
+          "Descripcion_Documento": "Factura"
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "reglas_factura_del_radicado",
+      "sql": "SELECT q.ID_TIPO_DOCUMENTAL_CHEQUEO,q.series_documentales_Id_Series,q.tipo_doc_series_Id_Tipo_Doc_Series,q.subseries_documentales_Id_SubSeries,q.tipos_doc_subseries_Id_Tipos_Doc_SubSerie,q.UNICO,q.OBLIGATORIO,c.Descripcion_Documento,s.Areas_Depart_Radicacion_Codigo_Area,s.Nombre_Serie,ss.Nombre_Subserie,a.Nombre_Area FROM ra_rad_estados_modulo_radicacion r INNER JOIN tipo_doc_entrante t ON t.id_Tipo_Doc_Entrante=r.tipo_doc_entrante_id_Tipo_Doc_Entrante INNER JOIN ra_dig_tipos_docum_lista_chequeo q ON ((t.tipo_tramite_entrante_saliente=1 AND q.tipo_doc_entrante_id_Tipo_Doc_Entrante=t.id_Tipo_Doc_Entrante) OR (t.tipo_tramite_entrante_saliente=2 AND q.tipo_doc_saliente_id_Tip_Doc_Saliente=t.id_Tipo_Doc_Entrante)) INNER JOIN tipo_doc_series c ON c.Id_Tipo_Doc_Series=q.tipo_doc_series_Id_Tipo_Doc_Series AND c.Series_Documentales_Id_Series=q.series_documentales_Id_Series LEFT JOIN series_documentales s ON s.Id_Series=q.series_documentales_Id_Series LEFT JOIN subseries_documentales ss ON ss.Id_SubSeries=q.subseries_documentales_Id_SubSeries AND ss.Series_Documentales_Id_Series=q.series_documentales_Id_Series LEFT JOIN areas_depart_radicacion a ON a.Codigo_Area=s.Areas_Depart_Radicacion_Codigo_Area WHERE r.consecutivo_radicado='2600496700166' AND TRIM(c.Descripcion_Documento)='Factura' LIMIT 10",
+      "rowCount": 1,
+      "rows": [
+        {
+          "ID_TIPO_DOCUMENTAL_CHEQUEO": 111,
+          "series_documentales_Id_Series": 5,
+          "tipo_doc_series_Id_Tipo_Doc_Series": 44,
+          "subseries_documentales_Id_SubSeries": 9,
+          "tipos_doc_subseries_Id_Tipos_Doc_SubSerie": 44,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Descripcion_Documento": "Factura",
+          "Areas_Depart_Radicacion_Codigo_Area": 49,
+          "Nombre_Serie": "COMPROBANTES",
+          "Nombre_Subserie": "Comprobantes De Egresos",
+          "Nombre_Area": "ADMINISTRACION"
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "indices_expediente_existentes",
+      "sql": "SELECT id_cert_indice_expediente,registro_producion_documental_ID_REGISTRO_PRODUCION_DOCUMENTAL,expediente_archivo_ID_EXPEDIENTE,Tipologia_documental FROM ra_cert_indice_expediente WHERE registro_producion_documental_ID_REGISTRO_PRODUCION_DOCUMENTAL=23411 LIMIT 20",
+      "rowCount": 0,
+      "rows": []
+    },
+    {
+      "alias": "DA",
+      "label": "firmas_relacionadas",
+      "sql": "SELECT id_registro_certificado_archivo,ra_cert_certificado_id_certificado,registro_producion_documental_ID_REGISTRO,id_archivo,nombre_gabinete,id_registro_version FROM ra_cert_registro_certificado_archivo WHERE registro_producion_documental_ID_REGISTRO=23411 OR (id_archivo=16281 AND LOWER(nombre_gabinete)='contabil') LIMIT 20",
+      "rowCount": 0,
+      "rows": []
+    },
+    {
+      "alias": "DA",
+      "label": "versiones_firma",
+      "sql": "SELECT id_registro_version,ID,nombre_gabinete,ESTADO_ACTIVO_GABINETE,ESTADO_ELIMINA_VERSION,ESTADO_FIRMA_DIGITAL FROM ra_ver_version_documento WHERE ID=16281 AND LOWER(nombre_gabinete)='contabil' LIMIT 20",
+      "rowCount": 0,
+      "rows": []
+    },
+    {
+      "alias": "DA",
+      "label": "motores_tablas_caso_real",
+      "sql": "SELECT TABLE_NAME,ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME) IN ('contabil','registro_producion_documental','remit_dest_interno','ra_rad_estados_modulo_radicacion','tipo_doc_entrante','ra_dig_tipos_docum_lista_chequeo','ra_log_inventario','logdocuarchi','ra_cert_indice_expediente','ra_cert_registro_certificado_archivo','ra_ver_version_documento') ORDER BY TABLE_NAME",
+      "rowCount": 11,
+      "rows": [
+        {
+          "TABLE_NAME": "contabil",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_cert_indice_expediente",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_cert_registro_certificado_archivo",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_dig_tipos_docum_lista_chequeo",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "tipo_doc_entrante",
+          "ENGINE": "InnoDB"
+        }
+      ]
+    }
+  ]
+}

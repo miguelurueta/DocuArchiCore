@@ -1,0 +1,932 @@
+{
+  "schemaVersion": 1,
+  "issue": "SCRUM-500",
+  "executedAtUtc": "2026-11-23T13:20:53.632Z",
+  "status": "completed",
+  "mode": "read_only_supervised_case_preflight",
+  "configurationSource": "appsettings.Development.json (coordinator)",
+  "planSha256": "d93b867646be1fff367c72f0166baa93af4f6ccf151445e7654b04a142778893",
+  "mutationsExecuted": false,
+  "results": [
+    {
+      "alias": "DA",
+      "label": "columnas_caso_contabil",
+      "sql": "SELECT TABLE_NAME,COLUMN_NAME,COLUMN_TYPE,IS_NULLABLE,COLUMN_KEY FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME) IN ('contabil','registro_producion_documental','ra_log_inventario','logdocuarchi') ORDER BY TABLE_NAME,ORDINAL_POSITION",
+      "rowCount": 127,
+      "rows": [
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "DISC",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "PAG",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "DBT",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "IDEX",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "USER",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "DATE1",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "TIME1",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "NOMBRE",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "NIT",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "TIPO",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "FECHA",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ENLASE",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "NUMEROFACTUR",
+          "COLUMN_TYPE": "varchar(60)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "BENEFICIARIO",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "NUMERORADICA",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "CAUSACION",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "FECHACAUSACION",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "CONSECUTIVO",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "DESCRIPCION",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "CARPETAARCHIVO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "CAJAARCHIVO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "STANARCHIVO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "EXPEDIENTE",
+          "COLUMN_TYPE": "varchar(80)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "NOMBRESERIE",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "NOMBRESUBSERIE",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "TIPODOCUMENTO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_AREA",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_SUB_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_TIPODOCUMENTO",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_USUARIO_GESTION",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_EXPEDIENTE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_TIPO_EXPEDIENTE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_UNIDAD_CONSERVACION",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_TIPO_UNIDAD_CONSERVACION",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_TIPO_UNIDAD_DOCUMENTAL",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_CLASE_DOCUMENTO",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "UNIDADCONSERVA",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "CLASEDOCUMENTO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_INVENTARIO_DOCUMENTAL",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "FECHAELABORACION",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ESTADO_FIRMA_DIGITAL",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "DA_MIG",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "CTRL_ACES",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_PROP",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_REGISTRO_VERSION",
+          "COLUMN_TYPE": "bigint(20)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_VERSION_DOC",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "id_tran",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "desc_op",
+          "COLUMN_TYPE": "varchar(100)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "USER_OPER",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "DATE_TRANS",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "RUT_DOCU",
+          "COLUMN_TYPE": "varchar(250)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "GABINETE",
+          "COLUMN_TYPE": "varchar(250)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "CAMPOS",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "IP_TRANS",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "HORA_REGISTRO",
+          "COLUMN_TYPE": "varchar(50)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "MODULO_REGISTRO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "Id_log_docuarchi",
+          "COLUMN_TYPE": "bigint(20) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "RADICADO",
+          "COLUMN_TYPE": "varchar(60)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "ID_TAREA_WF",
+          "COLUMN_TYPE": "bigint(20)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "ID_RUTA_WF",
+          "COLUMN_TYPE": "bigint(20)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "USER_PROPIETARIO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "TIPOLOGIA_DOCUMENTAL",
+          "COLUMN_TYPE": "varchar(200)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "id_tran",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "desc_op",
+          "COLUMN_TYPE": "varchar(240)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "USER_OPER",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "ID_USER",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "DATE_TRANS",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "ID_REGISTRO_PRODUCCION",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "CAMPOS",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "IP_TRANS",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "HORA_REGISTRO",
+          "COLUMN_TYPE": "varchar(50)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "MODULO_REGISTRO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_REGISTRO_PRODUCION_DOCUMENTAL",
+          "COLUMN_TYPE": "bigint(20) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "remit_dest_interno_idremit_dest_interno",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_USUARIO_GESTION",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "FECHA_DOCUMENTO",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_AREA_DEPARTAMENTO",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "NOMBRE_AREA_DEPARTAMENTO",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_SERIE_DOCUMENTO",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "SERIE_DOCUMENTO",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_SUBSERIE_DOCUMENTO",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "SUBSERIE_DOCUMENTO",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_TIPO_DOCUMENTO",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "CONSECUTIVO_TIPO_DOCUMENTO",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "DESCRIPCION_TIPO_DOCUMENTO",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "SEGUNDO_NOMBRE_DOCUMENTO",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ASUNTO_DOCUMENTO",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "TEMA_DOCUMENTO",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "FULTEXT_DOCUMENTO",
+          "COLUMN_TYPE": "longtext",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "UBICACION_ARCHIVO",
+          "COLUMN_TYPE": "varchar(45)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "UBICACION_CARPETA",
+          "COLUMN_TYPE": "varchar(45)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "UBICACION_CAJA",
+          "COLUMN_TYPE": "varchar(45)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "UBICACION_STAN",
+          "COLUMN_TYPE": "varchar(45)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_DOCUMENTO_DOCUARCHI_ALMACEN",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_DOCUMENTO_DOCUARCHI_TEMPORAL",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ESTADO_DOCUMENTO_ARCHIVO",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "NOMBRE_GABINETE",
+          "COLUMN_TYPE": "varchar(45)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "RADICADO_DOCUMENTO",
+          "COLUMN_TYPE": "varchar(45)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_PLANTILLA_RADICADO",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "NUMERO_FOLIOS",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "CONSECUTIVO_DOCUMENTO",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "EXPEDIENTE",
+          "COLUMN_TYPE": "varchar(80)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_TIPO_EXPEDIENTE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_TIPO_UNIDAD_CONSERVACION",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_UNIDAD_CONSERVACION",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "UNIDADCONSERVA",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_CLASE_DOCUMENTO",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "CLASEDOCUMENTO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "FECHA_ELABORACION",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_TIPO_UNIDAD_DOCUMENTAL",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_EMPRESA_DOCUMENTO",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "DOCUMENTO_PRODUCION_DOCUMENTAL",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "FORMATO",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "TAMANO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ORIGEN",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ESTADO_META_DATO",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "TEXT_META_DATO",
+          "COLUMN_TYPE": "longtext",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "id_sistema_meta_datos",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ESTADO_FIRMA_DIGITAL",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "CERTIFICADO_FIRMA_DIGITAL",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "FECHA_FIRMA_DIGITAL",
+          "COLUMN_TYPE": "datetime",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_REGISTRO_FIRMA_DIGITAL",
+          "COLUMN_TYPE": "bigint(20)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "catalogo_factura",
+      "sql": "SELECT Id_Tipo_Doc_Series,Series_Documentales_Id_Series,Descripcion_Documento FROM tipo_doc_series WHERE TRIM(Descripcion_Documento)='Factura' LIMIT 15",
+      "rowCount": 3,
+      "rows": [
+        {
+          "Id_Tipo_Doc_Series": 44,
+          "Series_Documentales_Id_Series": 5,
+          "Descripcion_Documento": "Factura"
+        },
+        {
+          "Id_Tipo_Doc_Series": 51,
+          "Series_Documentales_Id_Series": 2,
+          "Descripcion_Documento": "Factura"
+        },
+        {
+          "Id_Tipo_Doc_Series": 115,
+          "Series_Documentales_Id_Series": 13,
+          "Descripcion_Documento": "Factura"
+        }
+      ]
+    }
+  ]
+}

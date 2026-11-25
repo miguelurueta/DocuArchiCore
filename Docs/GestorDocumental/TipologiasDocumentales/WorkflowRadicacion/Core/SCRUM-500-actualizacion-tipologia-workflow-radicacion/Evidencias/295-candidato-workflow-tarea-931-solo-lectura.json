@@ -1,0 +1,848 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T20:49:09.141Z",
+  "phase": "read_only_cross_classification_candidate",
+  "sourceCheckpointSha256": "6d8c710f52e3a31a70a4c01b1ade14e8ef0fafde2096a0f14b57087943c3e538",
+  "radicado": "2500466700033",
+  "taskId": 931,
+  "routeId": 9,
+  "actorWorkflowId": 63,
+  "tramiteId": 298,
+  "candidates": [
+    {
+      "document": {
+        "ID": 15396,
+        "ENLASE": "2500466700033",
+        "ID_INVENTARIO_DOCUMENTAL": 21180,
+        "ID_AREA": 49,
+        "ID_SERIE": 5,
+        "ID_SUB_SERIE": 9,
+        "NOMBRESERIE": "COMPROBANTES",
+        "NOMBRESUBSERIE": "Comprobantes De Egresos",
+        "ID_TIPODOCUMENTO": 77,
+        "TIPODOCUMENTO": "Rotulo Radicado",
+        "ID_EXPEDIENTE": 526,
+        "ESTADO_FIRMA_DIGITAL": 1,
+        "ID_REGISTRO_VERSION": 0,
+        "ID_VERSION_DOC": 0
+      },
+      "inventory": {
+        "ID_REGISTRO_PRODUCION_DOCUMENTAL": 21180,
+        "ID_DOCUMENTO_DOCUARCHI_ALMACEN": 15396,
+        "NOMBRE_GABINETE": "CONTABIL",
+        "ID_AREA_DEPARTAMENTO": 49,
+        "ID_SERIE_DOCUMENTO": 5,
+        "ID_SUBSERIE_DOCUMENTO": 9,
+        "ID_TIPO_DOCUMENTO": 77,
+        "DESCRIPCION_TIPO_DOCUMENTO": "Rotulo Radicado",
+        "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE": 526,
+        "ESTADO_FIRMA_DIGITAL": 1,
+        "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL": 0,
+        "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO": 0
+      },
+      "matchingInventoryCount": 1,
+      "crossClassificationRules": [
+        {
+          "IdRegla": 272,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 111,
+          "IdSerie": 13,
+          "IdSubSerie": 18,
+          "IdReferenciaSubSerie": 111,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Póliza",
+          "IdArea": 49,
+          "Serie": "CONTRATOS",
+          "Subserie": "Contratos De Prestacion De Servicio"
+        },
+        {
+          "IdRegla": 273,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 117,
+          "IdSerie": 13,
+          "IdSubSerie": 18,
+          "IdReferenciaSubSerie": 117,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Informes De Supervisión",
+          "IdArea": 49,
+          "Serie": "CONTRATOS",
+          "Subserie": "Contratos De Prestacion De Servicio"
+        },
+        {
+          "IdRegla": 287,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 93,
+          "IdSerie": 13,
+          "IdSubSerie": 18,
+          "IdReferenciaSubSerie": 93,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Contrato",
+          "IdArea": 49,
+          "Serie": "CONTRATOS",
+          "Subserie": "Contratos De Prestacion De Servicio"
+        },
+        {
+          "IdRegla": 288,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 122,
+          "IdSerie": 13,
+          "IdSubSerie": 18,
+          "IdReferenciaSubSerie": 122,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Causación",
+          "IdArea": 49,
+          "Serie": "CONTRATOS",
+          "Subserie": "Contratos De Prestacion De Servicio"
+        },
+        {
+          "IdRegla": 289,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 200,
+          "IdSerie": 13,
+          "IdSubSerie": 18,
+          "IdReferenciaSubSerie": 200,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Informe Del Contratista",
+          "IdArea": 49,
+          "Serie": "CONTRATOS",
+          "Subserie": "Contratos De Prestacion De Servicio"
+        },
+        {
+          "IdRegla": 290,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 199,
+          "IdSerie": 13,
+          "IdSubSerie": 18,
+          "IdReferenciaSubSerie": 199,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Planilla De Seguridad Social",
+          "IdArea": 49,
+          "Serie": "CONTRATOS",
+          "Subserie": "Contratos De Prestacion De Servicio"
+        },
+        {
+          "IdRegla": 291,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 188,
+          "IdSerie": 13,
+          "IdSubSerie": 18,
+          "IdReferenciaSubSerie": 188,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Autorización De Protección De Datos",
+          "IdArea": 49,
+          "Serie": "CONTRATOS",
+          "Subserie": "Contratos De Prestacion De Servicio"
+        },
+        {
+          "IdRegla": 292,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 187,
+          "IdSerie": 13,
+          "IdSubSerie": 18,
+          "IdReferenciaSubSerie": 187,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Autrizacion De Contratista",
+          "IdArea": 49,
+          "Serie": "CONTRATOS",
+          "Subserie": "Contratos De Prestacion De Servicio"
+        }
+      ],
+      "initialBlockers": [
+        "SIGNATURE_FLAG_REQUIRES_REVIEW"
+      ]
+    },
+    {
+      "document": {
+        "ID": 15397,
+        "ENLASE": "2500466700033",
+        "ID_INVENTARIO_DOCUMENTAL": 21181,
+        "ID_AREA": 49,
+        "ID_SERIE": 5,
+        "ID_SUB_SERIE": 9,
+        "NOMBRESERIE": "COMPROBANTES",
+        "NOMBRESUBSERIE": "Comprobantes De Egresos",
+        "ID_TIPODOCUMENTO": 44,
+        "TIPODOCUMENTO": "Factura",
+        "ID_EXPEDIENTE": 526,
+        "ESTADO_FIRMA_DIGITAL": 1,
+        "ID_REGISTRO_VERSION": 0,
+        "ID_VERSION_DOC": 0
+      },
+      "inventory": {
+        "ID_REGISTRO_PRODUCION_DOCUMENTAL": 21181,
+        "ID_DOCUMENTO_DOCUARCHI_ALMACEN": 15397,
+        "NOMBRE_GABINETE": "CONTABIL",
+        "ID_AREA_DEPARTAMENTO": 49,
+        "ID_SERIE_DOCUMENTO": 5,
+        "ID_SUBSERIE_DOCUMENTO": 9,
+        "ID_TIPO_DOCUMENTO": 44,
+        "DESCRIPCION_TIPO_DOCUMENTO": "Factura",
+        "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE": 526,
+        "ESTADO_FIRMA_DIGITAL": 1,
+        "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL": 0,
+        "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO": 0
+      },
+      "matchingInventoryCount": 1,
+      "crossClassificationRules": [
+        {
+          "IdRegla": 272,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 111,
+          "IdSerie": 13,
+          "IdSubSerie": 18,
+          "IdReferenciaSubSerie": 111,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Póliza",
+          "IdArea": 49,
+          "Serie": "CONTRATOS",
+          "Subserie": "Contratos De Prestacion De Servicio"
+        },
+        {
+          "IdRegla": 273,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 117,
+          "IdSerie": 13,
+          "IdSubSerie": 18,
+          "IdReferenciaSubSerie": 117,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Informes De Supervisión",
+          "IdArea": 49,
+          "Serie": "CONTRATOS",
+          "Subserie": "Contratos De Prestacion De Servicio"
+        },
+        {
+          "IdRegla": 287,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 93,
+          "IdSerie": 13,
+          "IdSubSerie": 18,
+          "IdReferenciaSubSerie": 93,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Contrato",
+          "IdArea": 49,
+          "Serie": "CONTRATOS",
+          "Subserie": "Contratos De Prestacion De Servicio"
+        },
+        {
+          "IdRegla": 288,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 122,
+          "IdSerie": 13,
+          "IdSubSerie": 18,
+          "IdReferenciaSubSerie": 122,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Causación",
+          "IdArea": 49,
+          "Serie": "CONTRATOS",
+          "Subserie": "Contratos De Prestacion De Servicio"
+        },
+        {
+          "IdRegla": 289,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 200,
+          "IdSerie": 13,
+          "IdSubSerie": 18,
+          "IdReferenciaSubSerie": 200,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Informe Del Contratista",
+          "IdArea": 49,
+          "Serie": "CONTRATOS",
+          "Subserie": "Contratos De Prestacion De Servicio"
+        },
+        {
+          "IdRegla": 290,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 199,
+          "IdSerie": 13,
+          "IdSubSerie": 18,
+          "IdReferenciaSubSerie": 199,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Planilla De Seguridad Social",
+          "IdArea": 49,
+          "Serie": "CONTRATOS",
+          "Subserie": "Contratos De Prestacion De Servicio"
+        },
+        {
+          "IdRegla": 291,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 188,
+          "IdSerie": 13,
+          "IdSubSerie": 18,
+          "IdReferenciaSubSerie": 188,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Autorización De Protección De Datos",
+          "IdArea": 49,
+          "Serie": "CONTRATOS",
+          "Subserie": "Contratos De Prestacion De Servicio"
+        },
+        {
+          "IdRegla": 292,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 187,
+          "IdSerie": 13,
+          "IdSubSerie": 18,
+          "IdReferenciaSubSerie": 187,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Autrizacion De Contratista",
+          "IdArea": 49,
+          "Serie": "CONTRATOS",
+          "Subserie": "Contratos De Prestacion De Servicio"
+        }
+      ],
+      "initialBlockers": [
+        "SIGNATURE_FLAG_REQUIRES_REVIEW"
+      ]
+    },
+    {
+      "document": {
+        "ID": 15398,
+        "ENLASE": "2500466700033",
+        "ID_INVENTARIO_DOCUMENTAL": 21182,
+        "ID_AREA": 49,
+        "ID_SERIE": 13,
+        "ID_SUB_SERIE": 18,
+        "NOMBRESERIE": "COMPROBANTES",
+        "NOMBRESUBSERIE": "Comprobantes De Egresos",
+        "ID_TIPODOCUMENTO": 200,
+        "TIPODOCUMENTO": "Informe Del Contratista",
+        "ID_EXPEDIENTE": 526,
+        "ESTADO_FIRMA_DIGITAL": 0,
+        "ID_REGISTRO_VERSION": 0,
+        "ID_VERSION_DOC": 0
+      },
+      "inventory": {
+        "ID_REGISTRO_PRODUCION_DOCUMENTAL": 21182,
+        "ID_DOCUMENTO_DOCUARCHI_ALMACEN": 15398,
+        "NOMBRE_GABINETE": "CONTABIL",
+        "ID_AREA_DEPARTAMENTO": 49,
+        "ID_SERIE_DOCUMENTO": 13,
+        "ID_SUBSERIE_DOCUMENTO": 18,
+        "ID_TIPO_DOCUMENTO": 200,
+        "DESCRIPCION_TIPO_DOCUMENTO": "Informe Del Contratista",
+        "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE": 526,
+        "ESTADO_FIRMA_DIGITAL": 0,
+        "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL": 0,
+        "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO": 0
+      },
+      "matchingInventoryCount": 1,
+      "crossClassificationRules": [
+        {
+          "IdRegla": 266,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 44,
+          "IdSerie": 5,
+          "IdSubSerie": 9,
+          "IdReferenciaSubSerie": 44,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Factura",
+          "IdArea": 49,
+          "Serie": "COMPROBANTES",
+          "Subserie": "Comprobantes De Egresos"
+        },
+        {
+          "IdRegla": 267,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 45,
+          "IdSerie": 5,
+          "IdSubSerie": 9,
+          "IdReferenciaSubSerie": 45,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Cuenta De Cobro",
+          "IdArea": 49,
+          "Serie": "COMPROBANTES",
+          "Subserie": "Comprobantes De Egresos"
+        },
+        {
+          "IdRegla": 268,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 46,
+          "IdSerie": 5,
+          "IdSubSerie": 9,
+          "IdReferenciaSubSerie": 46,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Certificación Bancaria",
+          "IdArea": 49,
+          "Serie": "COMPROBANTES",
+          "Subserie": "Comprobantes De Egresos"
+        },
+        {
+          "IdRegla": 269,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 47,
+          "IdSerie": 5,
+          "IdSubSerie": 9,
+          "IdReferenciaSubSerie": 47,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Registro Único Tributario",
+          "IdArea": 49,
+          "Serie": "COMPROBANTES",
+          "Subserie": "Comprobantes De Egresos"
+        },
+        {
+          "IdRegla": 270,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 48,
+          "IdSerie": 5,
+          "IdSubSerie": 9,
+          "IdReferenciaSubSerie": 48,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Causación",
+          "IdArea": 49,
+          "Serie": "COMPROBANTES",
+          "Subserie": "Comprobantes De Egresos"
+        },
+        {
+          "IdRegla": 271,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 77,
+          "IdSerie": 5,
+          "IdSubSerie": 9,
+          "IdReferenciaSubSerie": 77,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Rotulo Radicado",
+          "IdArea": 49,
+          "Serie": "COMPROBANTES",
+          "Subserie": "Comprobantes De Egresos"
+        },
+        {
+          "IdRegla": 274,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 43,
+          "IdSerie": 5,
+          "IdSubSerie": 9,
+          "IdReferenciaSubSerie": 43,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Comprobante De Egreso",
+          "IdArea": 49,
+          "Serie": "COMPROBANTES",
+          "Subserie": "Comprobantes De Egresos"
+        }
+      ],
+      "initialBlockers": []
+    },
+    {
+      "document": {
+        "ID": 15399,
+        "ENLASE": "2500466700033",
+        "ID_INVENTARIO_DOCUMENTAL": 21183,
+        "ID_AREA": 49,
+        "ID_SERIE": 13,
+        "ID_SUB_SERIE": 18,
+        "NOMBRESERIE": "COMPROBANTES",
+        "NOMBRESUBSERIE": "Comprobantes De Egresos",
+        "ID_TIPODOCUMENTO": 199,
+        "TIPODOCUMENTO": "Planilla De Seguridad Social",
+        "ID_EXPEDIENTE": 526,
+        "ESTADO_FIRMA_DIGITAL": 0,
+        "ID_REGISTRO_VERSION": 0,
+        "ID_VERSION_DOC": 0
+      },
+      "inventory": {
+        "ID_REGISTRO_PRODUCION_DOCUMENTAL": 21183,
+        "ID_DOCUMENTO_DOCUARCHI_ALMACEN": 15399,
+        "NOMBRE_GABINETE": "CONTABIL",
+        "ID_AREA_DEPARTAMENTO": 49,
+        "ID_SERIE_DOCUMENTO": 13,
+        "ID_SUBSERIE_DOCUMENTO": 18,
+        "ID_TIPO_DOCUMENTO": 199,
+        "DESCRIPCION_TIPO_DOCUMENTO": "Planilla De Seguridad Social",
+        "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE": 526,
+        "ESTADO_FIRMA_DIGITAL": 0,
+        "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL": 0,
+        "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO": 0
+      },
+      "matchingInventoryCount": 1,
+      "crossClassificationRules": [
+        {
+          "IdRegla": 266,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 44,
+          "IdSerie": 5,
+          "IdSubSerie": 9,
+          "IdReferenciaSubSerie": 44,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Factura",
+          "IdArea": 49,
+          "Serie": "COMPROBANTES",
+          "Subserie": "Comprobantes De Egresos"
+        },
+        {
+          "IdRegla": 267,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 45,
+          "IdSerie": 5,
+          "IdSubSerie": 9,
+          "IdReferenciaSubSerie": 45,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Cuenta De Cobro",
+          "IdArea": 49,
+          "Serie": "COMPROBANTES",
+          "Subserie": "Comprobantes De Egresos"
+        },
+        {
+          "IdRegla": 268,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 46,
+          "IdSerie": 5,
+          "IdSubSerie": 9,
+          "IdReferenciaSubSerie": 46,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Certificación Bancaria",
+          "IdArea": 49,
+          "Serie": "COMPROBANTES",
+          "Subserie": "Comprobantes De Egresos"
+        },
+        {
+          "IdRegla": 269,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 47,
+          "IdSerie": 5,
+          "IdSubSerie": 9,
+          "IdReferenciaSubSerie": 47,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Registro Único Tributario",
+          "IdArea": 49,
+          "Serie": "COMPROBANTES",
+          "Subserie": "Comprobantes De Egresos"
+        },
+        {
+          "IdRegla": 270,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 48,
+          "IdSerie": 5,
+          "IdSubSerie": 9,
+          "IdReferenciaSubSerie": 48,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Causación",
+          "IdArea": 49,
+          "Serie": "COMPROBANTES",
+          "Subserie": "Comprobantes De Egresos"
+        },
+        {
+          "IdRegla": 271,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 77,
+          "IdSerie": 5,
+          "IdSubSerie": 9,
+          "IdReferenciaSubSerie": 77,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Rotulo Radicado",
+          "IdArea": 49,
+          "Serie": "COMPROBANTES",
+          "Subserie": "Comprobantes De Egresos"
+        },
+        {
+          "IdRegla": 274,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 43,
+          "IdSerie": 5,
+          "IdSubSerie": 9,
+          "IdReferenciaSubSerie": 43,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Comprobante De Egreso",
+          "IdArea": 49,
+          "Serie": "COMPROBANTES",
+          "Subserie": "Comprobantes De Egresos"
+        }
+      ],
+      "initialBlockers": []
+    },
+    {
+      "document": {
+        "ID": 15400,
+        "ENLASE": "2500466700033",
+        "ID_INVENTARIO_DOCUMENTAL": 21184,
+        "ID_AREA": 49,
+        "ID_SERIE": 13,
+        "ID_SUB_SERIE": 18,
+        "NOMBRESERIE": "COMPROBANTES",
+        "NOMBRESUBSERIE": "Comprobantes De Egresos",
+        "ID_TIPODOCUMENTO": 122,
+        "TIPODOCUMENTO": "Causación",
+        "ID_EXPEDIENTE": 526,
+        "ESTADO_FIRMA_DIGITAL": 1,
+        "ID_REGISTRO_VERSION": 0,
+        "ID_VERSION_DOC": 0
+      },
+      "inventory": {
+        "ID_REGISTRO_PRODUCION_DOCUMENTAL": 21184,
+        "ID_DOCUMENTO_DOCUARCHI_ALMACEN": 15400,
+        "NOMBRE_GABINETE": "CONTABIL",
+        "ID_AREA_DEPARTAMENTO": 49,
+        "ID_SERIE_DOCUMENTO": 13,
+        "ID_SUBSERIE_DOCUMENTO": 18,
+        "ID_TIPO_DOCUMENTO": 122,
+        "DESCRIPCION_TIPO_DOCUMENTO": "Causación",
+        "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE": 526,
+        "ESTADO_FIRMA_DIGITAL": 1,
+        "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL": 0,
+        "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO": 0
+      },
+      "matchingInventoryCount": 1,
+      "crossClassificationRules": [
+        {
+          "IdRegla": 266,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 44,
+          "IdSerie": 5,
+          "IdSubSerie": 9,
+          "IdReferenciaSubSerie": 44,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Factura",
+          "IdArea": 49,
+          "Serie": "COMPROBANTES",
+          "Subserie": "Comprobantes De Egresos"
+        },
+        {
+          "IdRegla": 267,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 45,
+          "IdSerie": 5,
+          "IdSubSerie": 9,
+          "IdReferenciaSubSerie": 45,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Cuenta De Cobro",
+          "IdArea": 49,
+          "Serie": "COMPROBANTES",
+          "Subserie": "Comprobantes De Egresos"
+        },
+        {
+          "IdRegla": 268,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 46,
+          "IdSerie": 5,
+          "IdSubSerie": 9,
+          "IdReferenciaSubSerie": 46,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Certificación Bancaria",
+          "IdArea": 49,
+          "Serie": "COMPROBANTES",
+          "Subserie": "Comprobantes De Egresos"
+        },
+        {
+          "IdRegla": 269,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 47,
+          "IdSerie": 5,
+          "IdSubSerie": 9,
+          "IdReferenciaSubSerie": 47,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Registro Único Tributario",
+          "IdArea": 49,
+          "Serie": "COMPROBANTES",
+          "Subserie": "Comprobantes De Egresos"
+        },
+        {
+          "IdRegla": 270,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 48,
+          "IdSerie": 5,
+          "IdSubSerie": 9,
+          "IdReferenciaSubSerie": 48,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Causación",
+          "IdArea": 49,
+          "Serie": "COMPROBANTES",
+          "Subserie": "Comprobantes De Egresos"
+        },
+        {
+          "IdRegla": 271,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 77,
+          "IdSerie": 5,
+          "IdSubSerie": 9,
+          "IdReferenciaSubSerie": 77,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Rotulo Radicado",
+          "IdArea": 49,
+          "Serie": "COMPROBANTES",
+          "Subserie": "Comprobantes De Egresos"
+        },
+        {
+          "IdRegla": 274,
+          "IdTramiteEntrante": 298,
+          "IdTramiteSaliente": null,
+          "IdTipologia": 43,
+          "IdSerie": 5,
+          "IdSubSerie": 9,
+          "IdReferenciaSubSerie": 43,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "Tipologia": "Comprobante De Egreso",
+          "IdArea": 49,
+          "Serie": "COMPROBANTES",
+          "Subserie": "Comprobantes De Egresos"
+        }
+      ],
+      "initialBlockers": [
+        "SIGNATURE_FLAG_REQUIRES_REVIEW"
+      ]
+    }
+  ],
+  "systemCabinet": [
+    {
+      "id_gabinete": 10,
+      "NOMBRE": "CONTABIL"
+    }
+  ],
+  "tableEngines": [
+    {
+      "TABLE_NAME": "contabil",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "ra_cert_indice_expediente",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "ra_dig_tipos_docum_lista_chequeo",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "registro_producion_documental",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "series_documentales",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "subseries_documentales",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "tipo_doc_series",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "tipos_doc_subseries",
+      "ENGINE": "InnoDB"
+    }
+  ],
+  "subseriesReferenceColumns": [
+    {
+      "COLUMN_NAME": "Id_Tipos_Doc_SubSeries"
+    },
+    {
+      "COLUMN_NAME": "SubSeries_Documentales_Id_SubSeries"
+    },
+    {
+      "COLUMN_NAME": "Consecutivo_Tip_Doc"
+    },
+    {
+      "COLUMN_NAME": "Descripcion_Documento"
+    },
+    {
+      "COLUMN_NAME": "Fecha_Creacion"
+    },
+    {
+      "COLUMN_NAME": "Estado_Tipo"
+    },
+    {
+      "COLUMN_NAME": "PLANTILLA"
+    },
+    {
+      "COLUMN_NAME": "EXTENSION_ARCHIVO"
+    },
+    {
+      "COLUMN_NAME": "tipo_doc_trasversal"
+    }
+  ],
+  "activeStateCounts": [
+    {
+      "IdTarea": 931,
+      "ActiveStateCount": 1
+    }
+  ],
+  "additionalDataCounts": [
+    {
+      "AdditionalDataRows": 1
+    }
+  ],
+  "workflowProfileCounts": [
+    {
+      "IdWorkflow": 63,
+      "ProfileCount": 1,
+      "FlagMin": 1,
+      "FlagMax": 1
+    }
+  ],
+  "realPatchSent": false,
+  "realSqlWritesExecutedByAgent": false
+}

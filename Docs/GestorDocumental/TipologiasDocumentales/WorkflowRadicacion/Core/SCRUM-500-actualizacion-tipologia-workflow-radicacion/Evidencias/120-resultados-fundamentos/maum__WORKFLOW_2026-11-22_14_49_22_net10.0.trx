@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="902c3eeb-cac6-43f5-a5a8-84d953cb043f" name="maum_@WORKFLOW 2026-11-22 14:49:22" runUser="WORKFLOW\maum_" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-22T14:49:22.6110193-05:00" queuing="2026-11-22T14:49:22.6110196-05:00" start="2026-11-22T14:49:20.7385918-05:00" finish="2026-11-22T14:50:37.6143209-05:00" />
+  <TestSettings name="default" id="54c47dac-eb58-4e1b-9650-1644645af1aa">
+    <Deployment runDeploymentRoot="maum__WORKFLOW_2026-11-22_14_49_22" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="695f3743-7422-4ae4-9b5f-ac223e9d29e7" testId="fa5d8c73-fb2d-8101-1d3e-22e556b482b0" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionRecuperacionTests.Documento_sin_expediente_y_sin_journals_no_bloquea_ni_invoca_archivos_o_sql_de_recuperacion" computerName="WORKFLOW" duration="00:00:00.0010569" startTime="2026-11-22T14:49:21.9325818-05:00" endTime="2026-11-22T14:49:21.9325819-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="695f3743-7422-4ae4-9b5f-ac223e9d29e7" />
+    <UnitTestResult executionId="a47a114d-6211-4c10-ba1d-daf9c93fb790" testId="18a82ef8-5aee-dfbe-a9fb-ca49e0e6d40a" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionRecuperacionTests.Servicio_propio_invoca_recuperacion_al_arrancar_y_se_detiene_sin_worker_de_almacenamiento" computerName="WORKFLOW" duration="00:00:00.0298642" startTime="2026-11-22T14:49:21.9634227-05:00" endTime="2026-11-22T14:49:21.9634231-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a47a114d-6211-4c10-ba1d-daf9c93fb790" />
+    <UnitTestResult executionId="16958daf-ed32-4400-80ce-632ac6a4bdb0" testId="4a9942ff-88fd-1e53-a04d-b584f9e38252" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionRecuperacionMySqlTests.Procesos_nuevos_restauran_o_completan_y_conservan_pendientes_con_evidencia_indeterminada" computerName="WORKFLOW" duration="00:01:15.5995015" startTime="2026-11-22T14:50:37.5282193-05:00" endTime="2026-11-22T14:50:37.5282198-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="16958daf-ed32-4400-80ce-632ac6a4bdb0" />
+    <UnitTestResult executionId="73279e9e-22fc-4399-b6cb-49a99b798eda" testId="34c6734e-1b2e-0065-a9e1-bb62fefa9177" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionRecuperacionTests.Ruta_de_journal_no_acreditada_en_los_recursos_sql_no_se_abre" computerName="WORKFLOW" duration="00:00:00.0633858" startTime="2026-11-22T14:49:21.9322378-05:00" endTime="2026-11-22T14:49:21.9322378-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="73279e9e-22fc-4399-b6cb-49a99b798eda" />
+    <UnitTestResult executionId="97a9823f-3393-4f00-9c4a-e5c139b1c13c" testId="1b0450a2-566e-80bb-b3d0-1402fdc748d3" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionRecuperacionMySqlTests.Sonda_proceso_aislado_de_recuperacion" computerName="WORKFLOW" duration="00:00:00.0593771" startTime="2026-11-22T14:49:21.9289330-05:00" endTime="2026-11-22T14:49:21.9290139-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="97a9823f-3393-4f00-9c4a-e5c139b1c13c" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionRecuperacionMySqlTests.Procesos_nuevos_restauran_o_completan_y_conservan_pendientes_con_evidencia_indeterminada" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="4a9942ff-88fd-1e53-a04d-b584f9e38252">
+      <Execution id="16958daf-ed32-4400-80ce-632ac6a4bdb0" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionRecuperacionMySqlTests" name="Procesos_nuevos_restauran_o_completan_y_conservan_pendientes_con_evidencia_indeterminada" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionRecuperacionMySqlTests.Sonda_proceso_aislado_de_recuperacion" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="1b0450a2-566e-80bb-b3d0-1402fdc748d3">
+      <Execution id="97a9823f-3393-4f00-9c4a-e5c139b1c13c" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionRecuperacionMySqlTests" name="Sonda_proceso_aislado_de_recuperacion" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionRecuperacionTests.Ruta_de_journal_no_acreditada_en_los_recursos_sql_no_se_abre" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="34c6734e-1b2e-0065-a9e1-bb62fefa9177">
+      <Execution id="73279e9e-22fc-4399-b6cb-49a99b798eda" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionRecuperacionTests" name="Ruta_de_journal_no_acreditada_en_los_recursos_sql_no_se_abre" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionRecuperacionTests.Servicio_propio_invoca_recuperacion_al_arrancar_y_se_detiene_sin_worker_de_almacenamiento" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="18a82ef8-5aee-dfbe-a9fb-ca49e0e6d40a">
+      <Execution id="a47a114d-6211-4c10-ba1d-daf9c93fb790" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionRecuperacionTests" name="Servicio_propio_invoca_recuperacion_al_arrancar_y_se_detiene_sin_worker_de_almacenamiento" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionRecuperacionTests.Documento_sin_expediente_y_sin_journals_no_bloquea_ni_invoca_archivos_o_sql_de_recuperacion" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="fa5d8c73-fb2d-8101-1d3e-22e556b482b0">
+      <Execution id="695f3743-7422-4ae4-9b5f-ac223e9d29e7" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionRecuperacionTests" name="Documento_sin_expediente_y_sin_journals_no_bloquea_ni_invoca_archivos_o_sql_de_recuperacion" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="fa5d8c73-fb2d-8101-1d3e-22e556b482b0" executionId="695f3743-7422-4ae4-9b5f-ac223e9d29e7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="18a82ef8-5aee-dfbe-a9fb-ca49e0e6d40a" executionId="a47a114d-6211-4c10-ba1d-daf9c93fb790" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4a9942ff-88fd-1e53-a04d-b584f9e38252" executionId="16958daf-ed32-4400-80ce-632ac6a4bdb0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="34c6734e-1b2e-0065-a9e1-bb62fefa9177" executionId="73279e9e-22fc-4399-b6cb-49a99b798eda" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1b0450a2-566e-80bb-b3d0-1402fdc748d3" executionId="97a9823f-3393-4f00-9c4a-e5c139b1c13c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados sin formato de lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos los resultados cargados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="5" executed="5" passed="5" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:00.18]   Discovering: TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:00.70]   Discovered:  TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:00.71]   Starting:    TramiteDiasVencimiento.Tests&#xD;
+[testcontainers.org 00:00:00.06] Connected to Docker:&#xD;
+  Host: npipe://./pipe/docker_engine&#xD;
+  Server Version: 28.5.1&#xD;
+  Kernel Version: 6.6.87.2-microsoft-standard-WSL2&#xD;
+  API Version: 1.51&#xD;
+  Operating System: Docker Desktop&#xD;
+  Total Memory: 7.58 GB&#xD;
+  Labels: &#xD;
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli&#xD;
+[testcontainers.org 00:00:00.26] Docker container 9723d3c45b8e created&#xD;
+[testcontainers.org 00:00:00.31] Start Docker container 9723d3c45b8e&#xD;
+[testcontainers.org 00:00:00.62] Wait for Docker container 9723d3c45b8e to complete readiness checks&#xD;
+[testcontainers.org 00:00:00.63] Docker container 9723d3c45b8e ready&#xD;
+[testcontainers.org 00:00:00.80] Docker container 319c0cfe4e94 created&#xD;
+[testcontainers.org 00:00:00.81] Start Docker container 319c0cfe4e94&#xD;
+[testcontainers.org 00:00:01.09] Execute "mkdir /var/lib/mysql-files" at Docker container 319c0cfe4e94&#xD;
+[testcontainers.org 00:00:01.09] Add file to tar archive: Content length: 48 byte(s), Target file: "/etc/mysql/my.cnf"&#xD;
+[testcontainers.org 00:00:01.10] Copy tar archive to container: Content length: 48 byte(s), Docker container: 319c0cfe4e94&#xD;
+[testcontainers.org 00:00:01.17] Wait for Docker container 319c0cfe4e94 to complete readiness checks&#xD;
+[testcontainers.org 00:00:01.18] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 319c0cfe4e94&#xD;
+[testcontainers.org 00:00:02.28] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 319c0cfe4e94&#xD;
+[testcontainers.org 00:00:03.36] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 319c0cfe4e94&#xD;
+[testcontainers.org 00:00:04.45] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 319c0cfe4e94&#xD;
+[testcontainers.org 00:00:05.56] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 319c0cfe4e94&#xD;
+[testcontainers.org 00:00:06.63] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 319c0cfe4e94&#xD;
+[testcontainers.org 00:00:07.72] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 319c0cfe4e94&#xD;
+[testcontainers.org 00:00:08.80] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 319c0cfe4e94&#xD;
+[testcontainers.org 00:00:09.88] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 319c0cfe4e94&#xD;
+[testcontainers.org 00:00:10.97] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 319c0cfe4e94&#xD;
+[testcontainers.org 00:00:12.05] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 319c0cfe4e94&#xD;
+[testcontainers.org 00:00:13.13] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 319c0cfe4e94&#xD;
+[testcontainers.org 00:00:14.22] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 319c0cfe4e94&#xD;
+[testcontainers.org 00:00:15.32] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 319c0cfe4e94&#xD;
+[testcontainers.org 00:00:16.41] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 319c0cfe4e94&#xD;
+[testcontainers.org 00:00:17.52] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 319c0cfe4e94&#xD;
+[testcontainers.org 00:00:18.62] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 319c0cfe4e94&#xD;
+[testcontainers.org 00:00:19.69] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 319c0cfe4e94&#xD;
+[testcontainers.org 00:00:20.77] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 319c0cfe4e94&#xD;
+[testcontainers.org 00:00:21.86] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 319c0cfe4e94&#xD;
+[testcontainers.org 00:00:21.95] Docker container 319c0cfe4e94 ready&#xD;
+[testcontainers.org 00:01:15.10] Delete Docker container 319c0cfe4e94&#xD;
+[xUnit.net 00:01:16.42]   Finished:    TramiteDiasVencimiento.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

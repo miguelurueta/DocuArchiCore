@@ -1,0 +1,52 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T21:34:53.360Z",
+  "phase": "authorized_sql_applied_and_verified",
+  "verdict": "PASS",
+  "userAuthorization": "aplica por mi el sql",
+  "after": {
+    "profileId": 110,
+    "workflowUser": 139,
+    "flagWorkflow": 1,
+    "radicacionUser": 30,
+    "flagRadicacion": 0
+  },
+  "verification": {
+    "workflowProfileUnique": true,
+    "workflowFlagOne": true,
+    "otherWorkflowFieldsUnchanged": true,
+    "workflowProfileCountUnchanged": true,
+    "radicacionProfileUnchanged": true,
+    "radicacionFlagZero": true,
+    "identityRelationUnchanged": true
+  },
+  "evidence": [
+    {
+      "path": "304-preflight-aplicacion-autorizada-permiso-carolina.json",
+      "sha256": "e511326a1353f34396121086637de8b5594468cda17735f8db735ad6db38fd73"
+    },
+    {
+      "path": "305-aplicacion-permiso-wf-carolina-cruz.json",
+      "sha256": "95d23cb1f70c17de9554f798c982ac6d9e59fbcc78188e41be38314f861e81dd"
+    },
+    {
+      "path": "306-verificacion-independiente-permiso-carolina-cruz.json",
+      "sha256": "4a34fb378e7c14498118b3658a86878c15d3f26bb3635b101e8a8bfcfdc5c698"
+    },
+    {
+      "path": "307-validacion-documental-permiso-carolina-aplicado.json",
+      "sha256": "120c613cd788dbbfaa4a405fa94e6aa12f33aba69cf53e50519d146835593af5"
+    }
+  ],
+  "sourceCheckpointSha256": "6d8c710f52e3a31a70a4c01b1ade14e8ef0fafde2096a0f14b57087943c3e538",
+  "openSpecProgress": {
+    "complete": 47,
+    "total": 52
+  },
+  "newLogin": false,
+  "realPatchSent": false,
+  "realE2eExecuted": false,
+  "productionChanges": false,
+  "storageChanges": false,
+  "published": false
+}

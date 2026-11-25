@@ -1,0 +1,25 @@
+{
+    "issue":  "SCRUM-500",
+    "recordedAtUtc":  "2026-11-24T17:02:05.9007198Z",
+    "phase":  "binding_json_cause_regression_and_fix",
+    "reproduction":  {
+                         "passed":  1,
+                         "failed":  2,
+                         "total":  3,
+                         "sha256":  "0840c07f0535f1009f0ce116b6ac5fcccf64e9f41aa258a3d9e11f85e625446b",
+                         "reason":  "Expected JSON_INVALID but response TechnicalCode was null; absent body stayed unknown",
+                         "trx":  "maum__WORKFLOW_2026-11-24_11_59_43_net10.0.trx"
+                     },
+    "code":  {
+                 "beforeSha256":  "8f0a915583a0edd2be64ca63df1bf48046414323abb28186ac3915593293897c",
+                 "path":  "Infrastructure/TipologiasDocumentales/Actualizacion/FronteraHttpActualizacionTipologia.cs",
+                 "afterSha256":  "43d1302ea3e40de7564afe22e685a1714d4981c7f3115bcc8c60f66bc78afd25",
+                 "repo":  "DocuArchi.Api"
+             },
+    "change":  "Preserve first available ModelState exception and pass it to existing error factory; never synthesize cause from messages",
+    "verificationPending":  true,
+    "storageChanges":  false,
+    "globalChanges":  false,
+    "realDatabaseMutations":  false,
+    "published":  false
+}

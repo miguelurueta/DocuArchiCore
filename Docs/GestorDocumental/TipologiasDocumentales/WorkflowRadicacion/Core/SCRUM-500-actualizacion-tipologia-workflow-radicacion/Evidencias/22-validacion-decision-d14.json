@@ -1,0 +1,55 @@
+﻿{
+    "schemaVersion":  1,
+    "issue":  "SCRUM-500",
+    "validatedAtUtc":  "2026-11-20T19:11:30.0612506Z",
+    "scope":  "D-14_refinement_artifacts_only",
+    "decision":  "Require existing document record and a unique valid related inventory; reject if either is absent, for assignment, null and same assignment. No implicit creation or partial update.",
+    "source":  "Explicit user instruction in current conversation",
+    "documents":  [
+                      {
+                          "path":  "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/design.md",
+                          "sha256":  "be21b04ab8b1be560cefdc6fd280b638e65d674e760a61584c96cc969836c5eb"
+                      },
+                      {
+                          "path":  "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/refinement.md",
+                          "sha256":  "cc97b55126c80a84ad273fd05a013ed277492120bd1ce512a1e375f0e7de7f82"
+                      },
+                      {
+                          "path":  "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/specs/jira-scrum-500/spec.md",
+                          "sha256":  "e47262a60b65a1671894e5d9c505745e347f1ba46e98862c0217889604888170"
+                      },
+                      {
+                          "path":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/00-Cierre-Tecnico-Previo.md",
+                          "sha256":  "7a1077ade72b99a6f20132437bf46e61e4661bb746506b04d0036930a1f4280c"
+                      },
+                      {
+                          "path":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/02-Acceso-Restricciones-Y-Relaciones.md",
+                          "sha256":  "97b3f1c0bddae1921c906729b8570b0a447d335edd7b46e4fe0254c4f596591a"
+                      },
+                      {
+                          "path":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/05-Pruebas.md",
+                          "sha256":  "eb73ab1f38ba17080b9f2c254fd0bfe7dfbce3a3b9fdc4ab33600712d80b920d"
+                      }
+                  ],
+    "checks":  [
+                   {
+                       "exitCode":  0,
+                       "command":  "openspec.cmd validate scrum-500-prompt-04-api-workflow-radicaci-n-y-comp --strict",
+                       "result":  "valid"
+                   },
+                   {
+                       "command":  "git -c core.safecrlf=false diff --check",
+                       "exitCode":  0
+                   },
+                   {
+                       "command":  "rg -n D-14 and specified scenarios in design/refinement/spec",
+                       "exitCode":  0
+                   }
+               ],
+    "supersedesDocumentHashes":  "21-validacion-refinamiento.json",
+    "expedienteAbsentDecision":  "P-05 remains pending when both required records exist",
+    "runtimeImplemented":  false,
+    "apiTestsExecuted":  false,
+    "databaseMutationsExecuted":  false,
+    "runtimeAcceptance":  "not_evaluated"
+}

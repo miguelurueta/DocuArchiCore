@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="a58b42c8-69a1-4592-99a6-bfe99e57acf6" name="maum_@WORKFLOW 2026-11-24 11:59:43" runUser="WORKFLOW\maum_" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-24T11:59:43.3507225-05:00" queuing="2026-11-24T11:59:43.3507228-05:00" start="2026-11-24T11:59:41.1078466-05:00" finish="2026-11-24T11:59:43.3591829-05:00" />
+  <TestSettings name="default" id="eabf3f6a-c2e1-41fb-882d-809dd2604d01">
+    <Deployment runDeploymentRoot="maum__WORKFLOW_2026-11-24_11_59_43" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="57b7a5b0-f052-442c-85a0-dada36a4e526" testId="e08f7a43-ab85-c917-621f-252b5cfe9090" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionHttpTests.Binding_JSON_conserva_codigo_tecnico_disponible_sin_inventarlo_para_body_ausente(cuerpo: &quot;&quot;, tieneCausaJson: False)" computerName="WORKFLOW" duration="00:00:00.0452236" startTime="2026-11-24T11:59:43.2346359-05:00" endTime="2026-11-24T11:59:43.2346362-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="57b7a5b0-f052-442c-85a0-dada36a4e526" />
+    <UnitTestResult executionId="80ca49da-d898-4946-9ae0-24b7a756faa4" testId="aacde5c5-b74c-5961-fff9-c8c072d5b629" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionHttpTests.Binding_JSON_conserva_codigo_tecnico_disponible_sin_inventarlo_para_body_ausente(cuerpo: &quot;{\&quot;Contexto\&quot;:\&quot;WORKFLOW\&quot;,\&quot;NombreGabinete\&quot;:\&quot;ga&quot;···, tieneCausaJson: True)" computerName="WORKFLOW" duration="00:00:00.0223303" startTime="2026-11-24T11:59:43.2575625-05:00" endTime="2026-11-24T11:59:43.2575628-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="80ca49da-d898-4946-9ae0-24b7a756faa4">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ&#xD;
+Expected: "JSON_INVALID"&#xD;
+Actual:   null</Message>
+          <StackTrace>   at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionHttpTests.Binding_JSON_conserva_codigo_tecnico_disponible_sin_inventarlo_para_body_ausente(String cuerpo, Boolean tieneCausaJson) in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionHttpTests.cs:line 126&#xD;
+   at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionHttpTests.Binding_JSON_conserva_codigo_tecnico_disponible_sin_inventarlo_para_body_ausente(String cuerpo, Boolean tieneCausaJson) in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionHttpTests.cs:line 128&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b1b79bc9-4b27-42bf-897f-6090263bbc7f" testId="f45060b1-a39c-1b7b-ab75-85eccc0219d8" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionHttpTests.Binding_JSON_conserva_codigo_tecnico_disponible_sin_inventarlo_para_body_ausente(cuerpo: &quot;{&quot;, tieneCausaJson: True)" computerName="WORKFLOW" duration="00:00:00.6540087" startTime="2026-11-24T11:59:43.1924064-05:00" endTime="2026-11-24T11:59:43.1924334-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b1b79bc9-4b27-42bf-897f-6090263bbc7f">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ&#xD;
+Expected: "JSON_INVALID"&#xD;
+Actual:   null</Message>
+          <StackTrace>   at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionHttpTests.Binding_JSON_conserva_codigo_tecnico_disponible_sin_inventarlo_para_body_ausente(String cuerpo, Boolean tieneCausaJson) in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionHttpTests.cs:line 126&#xD;
+   at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionHttpTests.Binding_JSON_conserva_codigo_tecnico_disponible_sin_inventarlo_para_body_ausente(String cuerpo, Boolean tieneCausaJson) in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionHttpTests.cs:line 128&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionHttpTests.Binding_JSON_conserva_codigo_tecnico_disponible_sin_inventarlo_para_body_ausente(cuerpo: &quot;{\&quot;Contexto\&quot;:\&quot;WORKFLOW\&quot;,\&quot;NombreGabinete\&quot;:\&quot;ga&quot;···, tieneCausaJson: True)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="aacde5c5-b74c-5961-fff9-c8c072d5b629">
+      <Execution id="80ca49da-d898-4946-9ae0-24b7a756faa4" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionHttpTests" name="Binding_JSON_conserva_codigo_tecnico_disponible_sin_inventarlo_para_body_ausente" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionHttpTests.Binding_JSON_conserva_codigo_tecnico_disponible_sin_inventarlo_para_body_ausente(cuerpo: &quot;{&quot;, tieneCausaJson: True)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="f45060b1-a39c-1b7b-ab75-85eccc0219d8">
+      <Execution id="b1b79bc9-4b27-42bf-897f-6090263bbc7f" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionHttpTests" name="Binding_JSON_conserva_codigo_tecnico_disponible_sin_inventarlo_para_body_ausente" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionHttpTests.Binding_JSON_conserva_codigo_tecnico_disponible_sin_inventarlo_para_body_ausente(cuerpo: &quot;&quot;, tieneCausaJson: False)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="e08f7a43-ab85-c917-621f-252b5cfe9090">
+      <Execution id="57b7a5b0-f052-442c-85a0-dada36a4e526" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionHttpTests" name="Binding_JSON_conserva_codigo_tecnico_disponible_sin_inventarlo_para_body_ausente" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="e08f7a43-ab85-c917-621f-252b5cfe9090" executionId="57b7a5b0-f052-442c-85a0-dada36a4e526" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aacde5c5-b74c-5961-fff9-c8c072d5b629" executionId="80ca49da-d898-4946-9ae0-24b7a756faa4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f45060b1-a39c-1b7b-ab75-85eccc0219d8" executionId="b1b79bc9-4b27-42bf-897f-6090263bbc7f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados sin formato de lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos los resultados cargados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="3" executed="3" passed="1" failed="2" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:00.21]   Discovering: TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:00.85]   Discovered:  TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:00.86]   Starting:    TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:01.57]       Assert.Equal() Failure: Strings differ&#xD;
+[xUnit.net 00:00:01.57]       Expected: "JSON_INVALID"&#xD;
+[xUnit.net 00:00:01.57]       Actual:   null&#xD;
+[xUnit.net 00:00:01.57]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.57]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionHttpTests.cs(126,0): at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionHttpTests.Binding_JSON_conserva_codigo_tecnico_disponible_sin_inventarlo_para_body_ausente(String cuerpo, Boolean tieneCausaJson)&#xD;
+[xUnit.net 00:00:01.57]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionHttpTests.cs(128,0): at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionHttpTests.Binding_JSON_conserva_codigo_tecnico_disponible_sin_inventarlo_para_body_ausente(String cuerpo, Boolean tieneCausaJson)&#xD;
+[xUnit.net 00:00:01.57]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.63]       Assert.Equal() Failure: Strings differ&#xD;
+[xUnit.net 00:00:01.63]       Expected: "JSON_INVALID"&#xD;
+[xUnit.net 00:00:01.63]       Actual:   null&#xD;
+[xUnit.net 00:00:01.63]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.63]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionHttpTests.cs(126,0): at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionHttpTests.Binding_JSON_conserva_codigo_tecnico_disponible_sin_inventarlo_para_body_ausente(String cuerpo, Boolean tieneCausaJson)&#xD;
+[xUnit.net 00:00:01.64]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionHttpTests.cs(128,0): at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionHttpTests.Binding_JSON_conserva_codigo_tecnico_disponible_sin_inventarlo_para_body_ausente(String cuerpo, Boolean tieneCausaJson)&#xD;
+[xUnit.net 00:00:01.64]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.64]   Finished:    TramiteDiasVencimiento.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="WORKFLOW" outcome="Error" timestamp="2026-11-24T11:59:43.1904515-05:00">
+        <Text>[xUnit.net 00:00:01.57]     TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionHttpTests.Binding_JSON_conserva_codigo_tecnico_disponible_sin_inventarlo_para_body_ausente(cuerpo: "{", tieneCausaJson: True) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="WORKFLOW" outcome="Error" timestamp="2026-11-24T11:59:43.2577414-05:00">
+        <Text>[xUnit.net 00:00:01.63]     TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionHttpTests.Binding_JSON_conserva_codigo_tecnico_disponible_sin_inventarlo_para_body_ausente(cuerpo: "{\"Contexto\":\"WORKFLOW\",\"NombreGabinete\":\"ga"···, tieneCausaJson: True) [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

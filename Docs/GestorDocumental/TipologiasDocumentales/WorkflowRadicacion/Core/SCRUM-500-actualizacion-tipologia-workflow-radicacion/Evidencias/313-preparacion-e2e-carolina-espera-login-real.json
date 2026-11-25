@@ -1,0 +1,72 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T21:39:43.004Z",
+  "phase": "real_permission_denial_e2e_prepared_waiting_for_real_login",
+  "caseId": "REAL-RA-03-PERMISO",
+  "status": "AWAITING_USER_LOCAL_CREDENTIAL",
+  "preflight": {
+    "path": "309-preflight-real-radicacion-sin-permiso-carolina.json",
+    "sha256": "d383e65c43a4d6127dee9aa44f261c6651886dbfd5ca79403516c6d65957edc1"
+  },
+  "binaries": [
+    {
+      "name": "DocuArchi.Api.dll",
+      "sha256": "0a6c550794070f10314be1f96d1467967a9ec8959ae9cbb68211bc00593a9779",
+      "equalToTestOutput": true
+    },
+    {
+      "name": "MiApp.Services.dll",
+      "sha256": "c39d3cc16036e2d54952913e25abec95605a175c8042c5d7e4c8b75effeceaaf",
+      "equalToTestOutput": true
+    },
+    {
+      "name": "MiApp.Repository.dll",
+      "sha256": "4a31f0ce5f5f80fc2d01f61a4e69450ea0af8aea8313666d687564129b3999cb",
+      "equalToTestOutput": true
+    },
+    {
+      "name": "MiApp.Models.dll",
+      "sha256": "8b2928514f4917837cdf2855e1144b0c7afb8ce1c8af26b6553eb96ab56f0f7f",
+      "equalToTestOutput": true
+    },
+    {
+      "name": "MiApp.DTOs.dll",
+      "sha256": "f4d6d99655e905e60e7ffa190e098af593710db038e05a5bb439c3e8ba075d95",
+      "equalToTestOutput": true
+    },
+    {
+      "name": "DocuArchiCore.Abstractions.dll",
+      "sha256": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3",
+      "equalToTestOutput": true
+    }
+  ],
+  "credentialAvailable": false,
+  "requiredUser": "carolina.cruz",
+  "credentialRequest": "Configure User and Password locally in authProfiles.carolina.body; do not send secret in chat.",
+  "sourceCheckpointSha256": "6d8c710f52e3a31a70a4c01b1ade14e8ef0fafde2096a0f14b57087943c3e538",
+  "storageFilesVerified": 20,
+  "realLoginExecuted": false,
+  "realPatchSent": false,
+  "hostStarted": false,
+  "scripts": [
+    {
+      "path": "Tools/e2e-agent/src/scrum500RealRadicacionDeniedCase.cjs",
+      "sha256": "72bdee5ce44850b84c691fcdb5477ab067be42ec2b408dbbfa9a61ff0b89c813"
+    },
+    {
+      "path": "Tools/e2e-agent/run-scrum500-real-radicacion-denied-carolina.cjs",
+      "sha256": "86508ebc50c554fef0fe25196f1ca12df9dd51348b23c75c1eb5688a887f91f6"
+    },
+    {
+      "path": ".tmp/scrum500-iniciar-host-real-radicacion-denied-carolina.cjs",
+      "sha256": "69257fd29cbe6083adfd3421d77f0a6f5f9155b31bc5290747b61febf3d9e979"
+    }
+  ],
+  "productionChanges": false,
+  "realDatabaseWrites": false,
+  "permissionChanges": false,
+  "openSpecProgress": {
+    "complete": 47,
+    "total": 52
+  }
+}

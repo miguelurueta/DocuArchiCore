@@ -1,0 +1,36 @@
+﻿{
+    "schemaVersion":  1,
+    "issue":  "SCRUM-500",
+    "checkedAtUtc":  "2026-11-20T15:18:14.8851800Z",
+    "script":  "Docs\\GestorDocumental\\TipologiasDocumentales\\WorkflowRadicacion\\Core\\SCRUM-500-actualizacion-tipologia-workflow-radicacion\\Sql\\01-agregar-permisos-tipologia-mysql51.sql",
+    "scriptSha256":  "5dd19fb6aeab4ea544cd84b46e53c48e1ce2fa5a9bb93f22d05d3424432124d5",
+    "scope":  "static_review_only",
+    "databaseExecuted":  false,
+    "checks":  [
+                   "Exactamente tres ALTER TABLE ADD COLUMN",
+                   "Tablas y columnas contrastadas con el alcance de permisos",
+                   "Tres campos INT NOT NULL DEFAULT 0",
+                   "Sin DML, procedimientos, variables ni sentencias preparadas"
+               ],
+    "execution":  "Cada ALTER una sola vez; omitir si la columna ya existe",
+    "supersededReview":  {
+                             "schemaVersion":  1,
+                             "issue":  "SCRUM-500",
+                             "checkedAtUtc":  "2026-11-20T15:09:59.903Z",
+                             "script":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Sql/01-agregar-permisos-tipologia-mysql51.sql",
+                             "scope":  "static_review_only",
+                             "databaseExecuted":  false,
+                             "syntaxExecutedInMySql":  false,
+                             "checks":  [
+                                            "Comillas y parentesis balanceados",
+                                            "Tres altas INT NOT NULL DEFAULT 0",
+                                            "Tres PREPARE/EXECUTE/DEALLOCATE y guardas globales",
+                                            "Sin INSERT, UPDATE, DELETE, DROP, TRUNCATE, MODIFY ni SIGNAL",
+                                            "Permiso de Migracion solo inspeccionado; sin DML de asignacion"
+                                        ],
+                             "limitations":  [
+                                                 "No se ha validado el esquema desplegado",
+                                                 "No se ha ejecutado la migracion ni probado su reejecucion en MySQL"
+                                             ]
+                         }
+}

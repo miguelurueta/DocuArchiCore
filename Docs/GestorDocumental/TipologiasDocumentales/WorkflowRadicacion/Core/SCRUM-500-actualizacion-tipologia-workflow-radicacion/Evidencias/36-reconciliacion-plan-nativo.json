@@ -1,0 +1,113 @@
+﻿{
+    "schemaVersion":  1,
+    "issue":  "SCRUM-500",
+    "recordedAtUtc":  "2026-11-20T20:54:03.7240385Z",
+    "reason":  "Correct initial traceability classification for the same five repositories already required by approved PROMPT-04, before implementation/publication.",
+    "method":  "Original OPSXJ state writer, sync projection, dependency resolver and publish-impact validator; isolated preview first.",
+    "nativeFunctions":  [
+                            "Resolve-DependencyResolution",
+                            "Update-OrchestrationState",
+                            "Update-SyncFromOrchestrationState",
+                            "Get-PublishAuthorizedImpactEntries"
+                        ],
+    "source":  {
+                   "sha256":  "3d36fe8c3461717cc82bb2b852a05aeb8cc7a4df9b0a959531b3b3c07154ec6c",
+                   "path":  "Tools/jira-open/opsxj.ps1"
+               },
+    "backups":  [
+                    "orchestration-state-previo-reconciliacion.json",
+                    "sync-previo-reconciliacion.md"
+                ],
+    "identityPreserved":  {
+                              "flowRunId":  true,
+                              "issueKey":  true,
+                              "createdAtUtc":  true,
+                              "phase":  true,
+                              "changeName":  true
+                          },
+    "newlyResolvedBaselines":  5,
+    "previousPinnedEntriesChanged":  0,
+    "nativeImpactValidation":  "passed",
+    "previewValidation":  "passed",
+    "repositories":  [
+                         {
+                             "name":  "DocuArchi.Api",
+                             "impact":  "yes",
+                             "impactType":  "implementation_required",
+                             "dependsOn":  [
+                                               "MiApp.DTOs",
+                                               "MiApp.Models",
+                                               "MiApp.Repository",
+                                               "MiApp.Services"
+                                           ]
+                         },
+                         {
+                             "name":  "DocuArchiCore",
+                             "impact":  "yes",
+                             "impactType":  "implementation_required",
+                             "dependsOn":  [
+                                               "MiApp.DTOs",
+                                               "MiApp.Models",
+                                               "MiApp.Repository",
+                                               "MiApp.Services",
+                                               "DocuArchi.Api"
+                                           ]
+                         },
+                         {
+                             "name":  "DocuArchiCore.Abstractions",
+                             "impact":  "no",
+                             "impactType":  "no_code_change",
+                             "dependsOn":  [
+
+                                           ]
+                         },
+                         {
+                             "name":  "DocuArchiCore.Web",
+                             "impact":  "no",
+                             "impactType":  "no_code_change",
+                             "dependsOn":  [
+
+                                           ]
+                         },
+                         {
+                             "name":  "MiApp.DTOs",
+                             "impact":  "yes",
+                             "impactType":  "implementation_required",
+                             "dependsOn":  [
+
+                                           ]
+                         },
+                         {
+                             "name":  "MiApp.Services",
+                             "impact":  "yes",
+                             "impactType":  "implementation_required",
+                             "dependsOn":  [
+                                               "MiApp.DTOs",
+                                               "MiApp.Models",
+                                               "MiApp.Repository"
+                                           ]
+                         },
+                         {
+                             "name":  "MiApp.Repository",
+                             "impact":  "yes",
+                             "impactType":  "implementation_required",
+                             "dependsOn":  [
+                                               "MiApp.DTOs",
+                                               "MiApp.Models"
+                                           ]
+                         },
+                         {
+                             "name":  "MiApp.Models",
+                             "impact":  "yes",
+                             "impactType":  "implementation_required",
+                             "dependsOn":  [
+                                               "MiApp.DTOs"
+                                           ]
+                         }
+                     ],
+    "toolingModified":  false,
+    "storageModified":  false,
+    "publicationExecuted":  false,
+    "reviewsAutoApproved":  false,
+    "gatesBypassed":  false
+}

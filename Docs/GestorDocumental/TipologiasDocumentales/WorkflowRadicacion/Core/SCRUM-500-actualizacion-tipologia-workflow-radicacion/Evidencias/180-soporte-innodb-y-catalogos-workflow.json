@@ -1,0 +1,250 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-23T16:14:27.245Z",
+  "phase": "workflow_catalog_schema_inspection",
+  "server": [
+    {
+      "VersionServidor": "5.1.37-community"
+    }
+  ],
+  "tables": [
+    {
+      "TABLE_NAME": "actividades_generales_workflow",
+      "ENGINE": "MyISAM",
+      "FilasEstimadas": 6,
+      "TABLE_COLLATION": "utf8_general_ci",
+      "AUTO_INCREMENT": 7,
+      "CREATE_OPTIONS": ""
+    },
+    {
+      "TABLE_NAME": "configuracion_gabinete",
+      "ENGINE": "MyISAM",
+      "FilasEstimadas": 7,
+      "TABLE_COLLATION": "utf8_general_ci",
+      "AUTO_INCREMENT": 20,
+      "CREATE_OPTIONS": ""
+    }
+  ],
+  "columns": [
+    {
+      "TABLE_NAME": "actividades_generales_workflow",
+      "COLUMN_NAME": "Id_Actividad_General",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment"
+    },
+    {
+      "TABLE_NAME": "actividades_generales_workflow",
+      "COLUMN_NAME": "Tipo_Actividad",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "varchar(45)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "actividades_generales_workflow",
+      "COLUMN_NAME": "Descripcion_Actividad",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "varchar(45)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "actividades_generales_workflow",
+      "COLUMN_NAME": "Agrupacion_actividad",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "int(10)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "actividades_generales_workflow",
+      "COLUMN_NAME": "Nombre_tipo_actividad",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "",
+      "COLUMN_KEY": "UNI",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "configuracion_gabinete",
+      "COLUMN_NAME": "id_Gabinete",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment"
+    },
+    {
+      "TABLE_NAME": "configuracion_gabinete",
+      "COLUMN_NAME": "Nombre_Gabinete",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "varchar(20)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "",
+      "COLUMN_KEY": "UNI",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "configuracion_gabinete",
+      "COLUMN_NAME": "Ruta_Fisica_Gabinete",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "configuracion_gabinete",
+      "COLUMN_NAME": "Ruta_Almacena_Imagen",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "configuracion_gabinete",
+      "COLUMN_NAME": "Ruta_Busqueda_Imagen",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "configuracion_gabinete",
+      "COLUMN_NAME": "Base_Datos",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "varchar(45)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "configuracion_gabinete",
+      "COLUMN_NAME": "Motor_Base",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "varchar(45)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "configuracion_gabinete",
+      "COLUMN_NAME": "Odbc_base",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "varchar(45)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "configuracion_gabinete",
+      "COLUMN_NAME": "Usuario_Base",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "varchar(45)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "configuracion_gabinete",
+      "COLUMN_NAME": "Pasword_Base",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_TYPE": "varchar(45)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    }
+  ],
+  "indexes": [
+    {
+      "TABLE_NAME": "actividades_generales_workflow",
+      "INDEX_NAME": "actividades_generales_workflow_unique",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "Nombre_tipo_actividad",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "actividades_generales_workflow",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "Id_Actividad_General",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "configuracion_gabinete",
+      "INDEX_NAME": "Nombre_Gabinete",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "Nombre_Gabinete",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "configuracion_gabinete",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_Gabinete",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    }
+  ],
+  "constraints": [
+    {
+      "TABLE_NAME": "actividades_generales_workflow",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "CONSTRAINT_TYPE": "PRIMARY KEY"
+    },
+    {
+      "TABLE_NAME": "actividades_generales_workflow",
+      "CONSTRAINT_NAME": "actividades_generales_workflow_unique",
+      "CONSTRAINT_TYPE": "UNIQUE"
+    },
+    {
+      "TABLE_NAME": "configuracion_gabinete",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "CONSTRAINT_TYPE": "PRIMARY KEY"
+    },
+    {
+      "TABLE_NAME": "configuracion_gabinete",
+      "CONSTRAINT_NAME": "Nombre_Gabinete",
+      "CONSTRAINT_TYPE": "UNIQUE"
+    }
+  ],
+  "engineSupport": [
+    {
+      "ENGINE": "InnoDB",
+      "SUPPORT": "DEFAULT",
+      "TRANSACTIONS": "YES"
+    }
+  ],
+  "realSqlWritesExecutedByAgent": false,
+  "realSchemaChangesExecutedByAgent": false,
+  "realPatchSent": false
+}

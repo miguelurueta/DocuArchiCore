@@ -1,0 +1,119 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-23T16:23:51.738Z",
+  "phase": "workflow_runner_preparation",
+  "verdict": "PREPARED_PREREQUISITES_PENDING",
+  "sourceCheckpointSha256": "cceda43bd110b06b5f128e0b2c15553076a1baf10315252b339d2ed23ec26363",
+  "productionSourcesUnchanged": true,
+  "productionSourceCount": 60,
+  "storageSourcesUnchanged": 20,
+  "actor": {
+    "workflow": 63,
+    "gestion": 32,
+    "task": 1149,
+    "route": 9,
+    "permissionEnabled": true
+  },
+  "blockers": [
+    "WORKFLOW_CONTEXT_TABLE_NOT_TRANSACTIONAL",
+    "WORKFLOW_63_LOCAL_CREDENTIAL_REQUIRED"
+  ],
+  "realLoginExecuted": false,
+  "realPatchSent": false,
+  "realSqlWritesExecutedByAgent": false,
+  "realSchemaChangesExecutedByAgent": false,
+  "syntaxChecks": [
+    {
+      "command": "node --check Tools/e2e-agent/src/scrum500RealSupport.cjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node --check Tools/e2e-agent/src/scrum500RealWorkflowCase.cjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node --check Tools/e2e-agent/inspect-scrum500-real-workflow-state.cjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node --check Tools/e2e-agent/inspect-scrum500-workflow-catalogs.cjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node --check Tools/e2e-agent/preflight-scrum500-real-workflow-63.cjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node --check Tools/e2e-agent/run-scrum500-real-workflow-expediente.cjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node --check Tools/e2e-agent/verify-scrum500-real-workflow-expediente.cjs",
+      "exitCode": 0
+    }
+  ],
+  "runnerGuard": {
+    "command": "node Tools/e2e-agent/run-scrum500-real-workflow-expediente.cjs check",
+    "exitCode": 1,
+    "result": {
+      "status": "blocked",
+      "code": "WORKFLOW_PREFLIGHT_NOT_READY",
+      "patchOutcomeRequiresVerification": false,
+      "realPatchSent": false,
+      "automaticRetryAllowed": false
+    }
+  },
+  "artifacts": [
+    {
+      "path": "Tools/e2e-agent/src/scrum500RealSupport.cjs",
+      "sha256": "3ef4fd049705bafa9428d53f6519f3945761c631bf44d5d14f83e95fcc537a45"
+    },
+    {
+      "path": "Tools/e2e-agent/src/scrum500RealWorkflowCase.cjs",
+      "sha256": "27865274eeb3c40eac5134389b64182d3e8bc8a6e1fe8de1c24850eebf463f26"
+    },
+    {
+      "path": "Tools/e2e-agent/inspect-scrum500-real-workflow-state.cjs",
+      "sha256": "938ab9f615de71b8a2ef287544062561593103cdf0e463cfc88d0efc4f78d230"
+    },
+    {
+      "path": "Tools/e2e-agent/inspect-scrum500-workflow-catalogs.cjs",
+      "sha256": "c5cc98b82c6d85bcb4b9fc0017c0dd9c54a5d3ff29bc40fa63f7de55f16bf928"
+    },
+    {
+      "path": "Tools/e2e-agent/preflight-scrum500-real-workflow-63.cjs",
+      "sha256": "7201e5301b9e2fe061a39462d8f7422a768267c37b40b085ac7295d1ef7d091f"
+    },
+    {
+      "path": "Tools/e2e-agent/run-scrum500-real-workflow-expediente.cjs",
+      "sha256": "9551c29e4ff98057103d5c94985032555681e8d0558f01648b39be3b6852d729"
+    },
+    {
+      "path": "Tools/e2e-agent/verify-scrum500-real-workflow-expediente.cjs",
+      "sha256": "4e8514106f8ea2b28ca72343d0704a220b2efe256ab4a509eec444dd747c83e7"
+    },
+    {
+      "path": "Docs\\GestorDocumental\\TipologiasDocumentales\\WorkflowRadicacion\\Core\\SCRUM-500-actualizacion-tipologia-workflow-radicacion\\17-Preparacion-E2E-Real-Workflow-19263.md",
+      "sha256": "272bb18ac2073f10fc893e7c35a1ff7fb0ee0ce6c55182a2f310eb8ff8cebf22"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "179-revalidacion-permiso-workflow-63-tras-aplicacion.json",
+      "sha256": "a7cf27ab4aee639d04ba11e11ecdc207b6957820c9c0b4eb12001d45fa62e3fe"
+    },
+    {
+      "path": "180-soporte-innodb-y-catalogos-workflow.json",
+      "sha256": "b84634230d94dbe6fede10e47c70fa5346795869161ed0017790dbf6a0509b41"
+    },
+    {
+      "path": "181-preflight-real-workflow-63-cuenta-a-factura.json",
+      "sha256": "435e42d4ad5bb24d744fea3e2ee280478ab030b96f8488cc5f1f48d0a60f8f25"
+    }
+  ],
+  "fullWorkflowE2EAccepted": false,
+  "openSpecProgress": {
+    "complete": 41,
+    "total": 52
+  }
+}

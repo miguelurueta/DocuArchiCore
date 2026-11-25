@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "issue": "SCRUM-500",
+  "executedAtUtc": "2026-11-23T13:32:41.704Z",
+  "status": "completed",
+  "mode": "read_only_supervised_case_preflight",
+  "configurationSource": "appsettings.Development.json (coordinator)",
+  "planSha256": "49685c93034d15db11964ccd01788ecd88abf4457f562c23c65c7d7ce716a070",
+  "mutationsExecuted": false,
+  "results": [
+    {
+      "alias": "DA",
+      "label": "columnas_subtipologia_y_perfil",
+      "sql": "SELECT TABLE_NAME,COLUMN_NAME,COLUMN_TYPE,COLUMN_KEY FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME) IN ('tipos_doc_subseries','perfilar_usuario_radicador') ORDER BY TABLE_NAME,ORDINAL_POSITION",
+      "rowCount": 43,
+      "rows": [
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Usuario_Radicador_id_usuario",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Radicado",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Adicionar_Dest_Interno",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Consulta",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Eidta_Radicado",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Elimina_Radicado",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Generar_Guia",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Imprimir_Guia",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Eliminar_Guia",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Editar_Guia",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Gestion_Respuesta",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Gestion_Correspondencia",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Gestion_Reportes",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_remision_correspondencia_interna",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Gestion_Correspondencia_Simple",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoHistorialCorrespodencia",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoCorrespodenciaArchiva",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoCorrespodenciaReversa",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoCorrespodenciaReasignar",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoControlCorrespodenciaReversa",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoControlCorrespodenciaReasigna",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoControlCorrespodencia",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoControlCorrespodenciaArchiva",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoRadicacionInterna",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoRadicacionInternaAnombreTercero",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoRadicacionInternaAddTercero",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoRadicacionInternaEDTercero",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoRadicacionInternaDelTercero",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoRadicacionInternaEditaRadicado",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoRadicacionInternaEditaRsdicadoTipoTramite",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoRadicacionInternaEditaDocumetoRadicado",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoRadicacionInternaConsulta",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "RaPermisoIprimeRadicado",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "UTIL_RA_UPDATE_TIPOLOGIA",
+          "COLUMN_TYPE": "int(11)",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "tipos_doc_subseries",
+          "COLUMN_NAME": "Id_Tipos_Doc_SubSeries",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "tipos_doc_subseries",
+          "COLUMN_NAME": "SubSeries_Documentales_Id_SubSeries",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "tipos_doc_subseries",
+          "COLUMN_NAME": "Consecutivo_Tip_Doc",
+          "COLUMN_TYPE": "varchar(45)",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "tipos_doc_subseries",
+          "COLUMN_NAME": "Descripcion_Documento",
+          "COLUMN_TYPE": "varchar(100)",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "tipos_doc_subseries",
+          "COLUMN_NAME": "Fecha_Creacion",
+          "COLUMN_TYPE": "datetime",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "tipos_doc_subseries",
+          "COLUMN_NAME": "Estado_Tipo",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "tipos_doc_subseries",
+          "COLUMN_NAME": "PLANTILLA",
+          "COLUMN_TYPE": "text",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "tipos_doc_subseries",
+          "COLUMN_NAME": "EXTENSION_ARCHIVO",
+          "COLUMN_TYPE": "varchar(20)",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "tipos_doc_subseries",
+          "COLUMN_NAME": "tipo_doc_trasversal",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "COLUMN_KEY": ""
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "catalogo_subserie_9_y_ref_44",
+      "sql": "SELECT * FROM tipos_doc_subseries WHERE SubSeries_Documentales_Id_SubSeries=9 OR Id_Tipos_Doc_SubSeries=44 LIMIT 40",
+      "rowCount": 0,
+      "rows": []
+    }
+  ]
+}

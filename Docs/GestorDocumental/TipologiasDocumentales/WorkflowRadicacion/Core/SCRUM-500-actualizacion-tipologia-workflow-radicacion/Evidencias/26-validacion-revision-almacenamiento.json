@@ -1,0 +1,56 @@
+﻿{
+    "schemaVersion":  1,
+    "issue":  "SCRUM-500",
+    "validatedAtUtc":  "2026-11-20T19:31:21.1662325Z",
+    "scope":  "existing_storage_review_and_refinement_artifacts",
+    "documents":  [
+                      {
+                          "path":  "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/design.md",
+                          "sha256":  "ec8e7e0310808f5a460925a515907a08f33824f06acff3d0b748433e6899364e"
+                      },
+                      {
+                          "path":  "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/refinement.md",
+                          "sha256":  "4ac96885a31109ef97446f3253a505d38b7878c54d8eb17b2a6846accdb321d4"
+                      },
+                      {
+                          "path":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/00-Cierre-Tecnico-Previo.md",
+                          "sha256":  "ffb3b21f04465b2ea6d6ff20425e8491649ca9b4a0aa1a58591ee48651d1d8d8"
+                      },
+                      {
+                          "path":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/03-Revision-Almacenamiento-Expediente.md",
+                          "sha256":  "a9e1af7fb31e1595220c00b28eddec6f46e148db79daed256277abf612f6d45e"
+                      },
+                      {
+                          "path":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/05-Pruebas.md",
+                          "sha256":  "248fe397492c97f94f04ced2cafd4ef1f2b38f6fef06e1cc630a1fc2a9ec2f58"
+                      }
+                  ],
+    "checks":  [
+                   {
+                       "exitCode":  0,
+                       "command":  "openspec.cmd validate scrum-500-prompt-04-api-workflow-radicaci-n-y-comp --strict",
+                       "result":  "Change \u0027scrum-500-prompt-04-api-workflow-radicaci-n-y-comp\u0027 is valid"
+                   },
+                   {
+                       "command":  "git -c core.safecrlf=false diff --check",
+                       "exitCode":  0
+                   },
+                   {
+                       "result":  "passed",
+                       "count":  41,
+                       "check":  "Local links"
+                   },
+                   {
+                       "result":  "passed",
+                       "count":  28,
+                       "check":  "Source hashes"
+                   }
+               ],
+    "unitTestEvidence":  "25-pruebas-revision-almacenamiento.json",
+    "supersedesDocumentHashes":  "23-validacion-decision-d15.json",
+    "newApiImplemented":  false,
+    "databaseMutationsExecuted":  false,
+    "P06":  "pending",
+    "apiErrorAcceptance":  "not_evaluated",
+    "fullDocumentationPolicyAcceptance":  "not_evaluated"
+}

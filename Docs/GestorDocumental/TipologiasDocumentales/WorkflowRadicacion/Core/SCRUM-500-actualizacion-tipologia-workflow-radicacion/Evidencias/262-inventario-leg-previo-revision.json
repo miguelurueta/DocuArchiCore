@@ -1,0 +1,1448 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T16:11:40.986299+00:00",
+  "phase": "code_readability_inventory_before_review",
+  "status": "failed",
+  "repositories": [
+    {
+      "name": "MiApp.DTOs",
+      "baseSha": "7db250c3b093b08c340d863a7a2db25ac60ec5f1",
+      "head": "7db250c3b093b08c340d863a7a2db25ac60ec5f1"
+    },
+    {
+      "name": "MiApp.Models",
+      "baseSha": "ede0679275325b07ac94b05639323bfd1fb7166f",
+      "head": "ede0679275325b07ac94b05639323bfd1fb7166f"
+    },
+    {
+      "name": "MiApp.Services",
+      "baseSha": "a34517ad3b5513878ddd06713b5a597e8de62465",
+      "head": "a34517ad3b5513878ddd06713b5a597e8de62465"
+    },
+    {
+      "name": "MiApp.Repository",
+      "baseSha": "c67b7f15dbaaea4d948a38465c511a97ad83aa4f",
+      "head": "c67b7f15dbaaea4d948a38465c511a97ad83aa4f"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "baseSha": "c51c35f1150f73f97d57d55f43302f8b52701392",
+      "head": "c51c35f1150f73f97d57d55f43302f8b52701392"
+    },
+    {
+      "name": "DocuArchiCore",
+      "baseSha": "542ac80dba13691103186bcc7449e69fa57580cb",
+      "head": "ea656406b7df8267e7a66ad74eabb252f8bf6a72"
+    }
+  ],
+  "members": [
+    {
+      "id": "MiApp.DTOs:DTOs/GestorDocumental/TipologiasDocumentales/Actualizacion/ActualizarTipologiaWorkflowRadicacionRequestDto.cs:MiApp.DTOs.DTOs.GestorDocumental.TipologiasDocumentales.Actualizacion.ConvertidorActualizacionTipologiaWorkflowRadicacion.Read`0(ref:Utf8JsonReader,:Type,:JsonSerializerOptions)",
+      "sourceHash": "7ef09babcd772d67e14865b2e18d650fde49648f2a19db7f87675e4af70032b4",
+      "nombre": "Read",
+      "line": 47
+    },
+    {
+      "id": "MiApp.DTOs:DTOs/GestorDocumental/TipologiasDocumentales/Actualizacion/ActualizarTipologiaWorkflowRadicacionRequestDto.cs:MiApp.DTOs.DTOs.GestorDocumental.TipologiasDocumentales.Actualizacion.ConvertidorActualizacionTipologiaWorkflowRadicacion.Write`0(:Utf8JsonWriter,:ActualizarTipologiaWorkflowRadicacionRequestDto,:JsonSerializerOptions)",
+      "sourceHash": "3482e38633e721986d924c06aba9dbed58bea6c72c7c49e28976e1bd03e1417e",
+      "nombre": "Write",
+      "line": 77
+    },
+    {
+      "id": "MiApp.DTOs:DTOs/GestorDocumental/TipologiasDocumentales/Actualizacion/ActualizarTipologiaWorkflowRadicacionRequestDto.cs:MiApp.DTOs.DTOs.GestorDocumental.TipologiasDocumentales.Actualizacion.ConvertidorActualizacionTipologiaWorkflowRadicacion.LeerCamposUnicos`0(:JsonElement)",
+      "sourceHash": "87f1d7c8a308d57e65dc9876b8cd64c0b2d6428a4abb04c7d6c02ef610dc96cd",
+      "nombre": "LeerCamposUnicos",
+      "line": 96
+    },
+    {
+      "id": "MiApp.DTOs:DTOs/GestorDocumental/TipologiasDocumentales/Actualizacion/ActualizarTipologiaWorkflowRadicacionRequestDto.cs:MiApp.DTOs.DTOs.GestorDocumental.TipologiasDocumentales.Actualizacion.ConvertidorActualizacionTipologiaWorkflowRadicacion.LeerTexto`0(:Dictionary<string, JsonElement>,:string,:bool,:int)",
+      "sourceHash": "3a0f7575a9f809a3dc813b5b13d3eb5e50ff66a20426fa0ce3fda5a0fbe4ef55",
+      "nombre": "LeerTexto",
+      "line": 113
+    },
+    {
+      "id": "MiApp.DTOs:DTOs/GestorDocumental/TipologiasDocumentales/Actualizacion/ActualizarTipologiaWorkflowRadicacionRequestDto.cs:MiApp.DTOs.DTOs.GestorDocumental.TipologiasDocumentales.Actualizacion.ConvertidorActualizacionTipologiaWorkflowRadicacion.LeerIdentificador`0(:Dictionary<string, JsonElement>,:string)",
+      "sourceHash": "dcbaec01f6f6abf72002168b3eccb0837eb1671c780043c4dbcbdb6794e542db",
+      "nombre": "LeerIdentificador",
+      "line": 132
+    },
+    {
+      "id": "MiApp.DTOs:DTOs/GestorDocumental/TipologiasDocumentales/Actualizacion/ActualizarTipologiaWorkflowRadicacionRequestDto.cs:MiApp.DTOs.DTOs.GestorDocumental.TipologiasDocumentales.Actualizacion.ConvertidorActualizacionTipologiaWorkflowRadicacion.ComprobarReferencias`0(:string,:long?,:long?,:string?)",
+      "sourceHash": "a25db20b2d3e67b896b9250225eaa6d1a08e3352f81b0266d146251a611eaa9a",
+      "nombre": "ComprobarReferencias",
+      "line": 146
+    },
+    {
+      "id": "MiApp.DTOs:DTOs/GestorDocumental/TipologiasDocumentales/Actualizacion/ActualizarTipologiaWorkflowRadicacionRequestDto.cs:MiApp.DTOs.DTOs.GestorDocumental.TipologiasDocumentales.Actualizacion.ConvertidorActualizacionTipologiaWorkflowRadicacion.EscribirIdentificador`0(:Utf8JsonWriter,:string,:long?)",
+      "sourceHash": "96bf85753dc8a513886116ec49f8a9cf3504fa04850b7a20431e5b3a79f4b0ac",
+      "nombre": "EscribirIdentificador",
+      "line": 159
+    },
+    {
+      "id": "MiApp.Models:Models/GestorDocumental/TipologiasDocumentales/Actualizacion/FalloActualizacionTipologiaException.cs:MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException.FalloActualizacionTipologiaException.ctor(:string,:string,:string,:Exception?,:string?,:string?,:IReadOnlyList<Exception>?)",
+      "sourceHash": "2954357d9e2c00869e269c7cdf35e3290edddf5b2c228c0329d3d54fca7f0157",
+      "nombre": "FalloActualizacionTipologiaException",
+      "line": 22
+    },
+    {
+      "id": "MiApp.Models:Models/GestorDocumental/TipologiasDocumentales/Actualizacion/RecuperacionPendienteTipologia.cs:MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.UbicacionRecuperacionTipologia.primary(:string,:string)",
+      "sourceHash": "f2336484efcaf3609d994bdc418c252bb5ee02f96bae310d91735081cf89a5e2",
+      "nombre": "UbicacionRecuperacionTipologia",
+      "line": 6
+    },
+    {
+      "id": "MiApp.Models:Models/GestorDocumental/TipologiasDocumentales/Actualizacion/RecuperacionPendienteTipologia.cs:MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.CandidatoRecuperacionTipologia.primary(:string,:ManifiestoRecuperacionTipologia)",
+      "sourceHash": "125ee5e937ab0b5fd6e3f8d5c6afd432c72e3dda35e38d69b6ea1c70e01b3512",
+      "nombre": "CandidatoRecuperacionTipologia",
+      "line": 11
+    },
+    {
+      "id": "MiApp.Models:Models/GestorDocumental/TipologiasDocumentales/Actualizacion/ResultadoPreparacionXmlTipologia.cs:MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.ResultadoPreparacionXmlTipologia.primary(:byte[],:bool)",
+      "sourceHash": "030889b4a2d80f45ee455cf59f32dcedc094effdd0df4505fd3c0a59849b67f7",
+      "nombre": "ResultadoPreparacionXmlTipologia",
+      "line": 6
+    },
+    {
+      "id": "MiApp.Models:Models/GestorDocumental/TipologiasDocumentales/Actualizacion/ResultadoPreparacionXmlTipologia.cs:MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.RepresentacionTipologiaInvalidaException.RepresentacionTipologiaInvalidaException.ctor(:Exception?)",
+      "sourceHash": "67a453e923ff539e7c82a1abee2a56305dfa8588adc50e8a70c4f0ea70b92df1",
+      "nombre": "RepresentacionTipologiaInvalidaException",
+      "line": 13
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ActualizacionTipologiaWorkflowRadicacionService.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ResultadoHttpActualizacionTipologia.primary(:int,:AppResponses<ActualizarTipologiaDocumentalResponseDto>)",
+      "sourceHash": "94f620a5e2ca3ae5be9dcb9e985e1f20768e919f1c6e278a083742462ccab40f",
+      "nombre": "ResultadoHttpActualizacionTipologia",
+      "line": 14
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ActualizacionTipologiaWorkflowRadicacionService.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.IActualizacionTipologiaWorkflowRadicacionService.ActualizarTipologiaWorkflowRadicacionAsync`0(:ActualizarTipologiaWorkflowRadicacionRequestDto,:long,:string,:CancellationToken)",
+      "sourceHash": "69ead9513c2c27a8154ae051c58ce27c7527af350aa39022d7838c45ab6784cc",
+      "nombre": "ActualizarTipologiaWorkflowRadicacionAsync",
+      "line": 25
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ActualizacionTipologiaWorkflowRadicacionService.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ActualizacionTipologiaWorkflowRadicacionService.ActualizacionTipologiaWorkflowRadicacionService.ctor(:ICoordinadorActualizacionTipologia,:IMapper,:IErrorActualizacionTipologiaFactory,:ICurrentUserService,:ILogger<ActualizacionTipologiaWorkflowRadicacionService>)",
+      "sourceHash": "19870bf9a9b903343b6089b78d061e6e9b4b06235651fe910b372520dce065ef",
+      "nombre": "ActualizacionTipologiaWorkflowRadicacionService",
+      "line": 44
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ActualizacionTipologiaWorkflowRadicacionService.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ActualizacionTipologiaWorkflowRadicacionService.ActualizarTipologiaWorkflowRadicacionAsync`0(:ActualizarTipologiaWorkflowRadicacionRequestDto,:long,:string,:CancellationToken)",
+      "sourceHash": "bb5b17d6d94f76bdff7e3951192c9ba003e4c4886b10212bbd1731a77a375325",
+      "nombre": "ActualizarTipologiaWorkflowRadicacionAsync",
+      "line": 54
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/AutorizacionActualizacionTipologiaService.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.IAutorizacionActualizacionTipologiaService.ResolverActorAutorizado`0(:string)",
+      "sourceHash": "4cf3ba864d85ed7d44293a870419fa7945f1add2fd36846ad34f91c4e771bc50",
+      "nombre": "ResolverActorAutorizado",
+      "line": 17
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/AutorizacionActualizacionTipologiaService.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.IAutorizacionActualizacionTipologiaService.AutorizarDocumentoAsync`0(:ActualizarTipologiaWorkflowRadicacionRequestDto,:long,:IDbConnection,:IDbTransaction,:IDbConnection?,:IDbTransaction?,:CancellationToken)",
+      "sourceHash": "67b96e3a88a44829f721f766a0891148a20985b07e6b5e43f1879a98b3945332",
+      "nombre": "AutorizarDocumentoAsync",
+      "line": 29
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/AutorizacionActualizacionTipologiaService.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.AutorizacionActualizacionTipologiaService.AutorizacionActualizacionTipologiaService.ctor(:ICurrentUserService,:IContextoActualizacionTipologiaRepository,:IDocumentoInventarioTipologiaRepository)",
+      "sourceHash": "c142293d6beba97b7cef7368d7d8e0611b63c9a30cf06612c1216e1b03238e77",
+      "nombre": "AutorizacionActualizacionTipologiaService",
+      "line": 45
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/AutorizacionActualizacionTipologiaService.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.AutorizacionActualizacionTipologiaService.ResolverActorAutorizado`0(:string)",
+      "sourceHash": "700bc10175d7d3c0d792378086708852eee6098f24a84e97941372fe1008a1db",
+      "nombre": "ResolverActorAutorizado",
+      "line": 53
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/AutorizacionActualizacionTipologiaService.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.AutorizacionActualizacionTipologiaService.AutorizarDocumentoAsync`0(:ActualizarTipologiaWorkflowRadicacionRequestDto,:long,:IDbConnection,:IDbTransaction,:IDbConnection?,:IDbTransaction?,:CancellationToken)",
+      "sourceHash": "00d3563b51121e072c5534db415c001b0930569952e5a1203b9c699a0614c972",
+      "nombre": "AutorizarDocumentoAsync",
+      "line": 82
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/AutorizacionActualizacionTipologiaService.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.AutorizacionActualizacionTipologiaService.CrearRechazo`0(:string)",
+      "sourceHash": "b1e2fc824aab0fd7c24048182d572178e23801fc54dde1f5a9716e8f3ee63a9e",
+      "nombre": "CrearRechazo",
+      "line": 131
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/CoordinadorActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ICoordinadorActualizacionTipologia.CoordinarActualizacionTipologiaAsync`0(:ActualizarTipologiaWorkflowRadicacionRequestDto,:long,:CancellationToken)",
+      "sourceHash": "4c00b2e63efdd25e722df6e204d07621b14bd4d07e12873085917ea9253ee197",
+      "nombre": "CoordinarActualizacionTipologiaAsync",
+      "line": 14
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/CoordinadorActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.CoordinadorActualizacionTipologia.CoordinadorActualizacionTipologia.ctor(:IUnidadSqlActualizacionTipologia,:IRegistroDurableXmlTipologia,:IRecuperadorActualizacionTipologia?)",
+      "sourceHash": "b1df0bc57e0169c4616ecc340debc97ae8bee28f7049b635bef3fee342eb88d5",
+      "nombre": "CoordinadorActualizacionTipologia",
+      "line": 29
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/CoordinadorActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.CoordinadorActualizacionTipologia.CoordinarActualizacionTipologiaAsync`0(:ActualizarTipologiaWorkflowRadicacionRequestDto,:long,:CancellationToken)",
+      "sourceHash": "f8746d1a186ae6b1825402e0da42b778d3f6f2da9d549238b64ddbed48a871a9",
+      "nombre": "CoordinarActualizacionTipologiaAsync",
+      "line": 38
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/CoordinadorActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.CoordinadorActualizacionTipologia.EjecutarProtocoloBajoBloqueosAsync`0(:ActualizarTipologiaWorkflowRadicacionRequestDto,:long,:Guid,:PreparacionTransaccionalTipologia,:ISesionRegistroDurableTipologia?,:List<Exception>,:CancellationToken)",
+      "sourceHash": "c77cc4743beb238eae9400861f6d4b30ea9d484f2676d2889c82dacb2b9c9085",
+      "nombre": "EjecutarProtocoloBajoBloqueosAsync",
+      "line": 85
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/CoordinadorActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.CoordinadorActualizacionTipologia.ComprobarYCerrarArchivosAsync`0(:PreparacionTransaccionalTipologia,:ReferenciaAuditoriaTipologia?,:ISesionRegistroDurableTipologia?,:EstadoConfirmacionSqlTipologia,:List<Exception>)",
+      "sourceHash": "1710148f8caba42f05b3759821e8b33208386f71e868d7d25c1eac2391211e16",
+      "nombre": "ComprobarYCerrarArchivosAsync",
+      "line": 198
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/CoordinadorActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.CoordinadorActualizacionTipologia.CrearResultadoComprobado`0(:PreparacionTransaccionalTipologia,:bool)",
+      "sourceHash": "5d70ae2fd399c0634d1ca1c9cab65dfed41ea127d35c477ab7f391c603916988",
+      "nombre": "CrearResultadoComprobado",
+      "line": 217
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/CoordinadorActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.CoordinadorActualizacionTipologia.CrearFalloCoordinacion`0(:Exception?,:bool,:IReadOnlyList<Exception>)",
+      "sourceHash": "1a057b4dec97f70db234e76efd2fe3556c35f9a0482aaf5759db9a535dfa3783",
+      "nombre": "CrearFalloCoordinacion",
+      "line": 231
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ErrorActualizacionTipologiaFactory.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ErrorHttpActualizacionTipologia.primary(:int,:AppResponses<ActualizarTipologiaDocumentalResponseDto>)",
+      "sourceHash": "638524a1eb56f90da4152d779127d1e8650b48ed4ec50967f514c4bafc2aba4f",
+      "nombre": "ErrorHttpActualizacionTipologia",
+      "line": 16
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ErrorActualizacionTipologiaFactory.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.IErrorActualizacionTipologiaFactory.CrearRespuestaError`0(:string,:string?,:string,:string,:long,:int?,:Exception?,:string?)",
+      "sourceHash": "2929a8f57062fd5b77b2d399d6dd21d5780eaed695d89024e80c3045457c1a7e",
+      "nombre": "CrearRespuestaError",
+      "line": 32
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ErrorActualizacionTipologiaFactory.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ErrorActualizacionTipologiaFactory.ErrorActualizacionTipologiaFactory.ctor(:ILogger<ErrorActualizacionTipologiaFactory>)",
+      "sourceHash": "1d204e50cad286a80843ec63c3aab4da0c70049fc6922b72438d1c789d8af133",
+      "nombre": "ErrorActualizacionTipologiaFactory",
+      "line": 83
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ErrorActualizacionTipologiaFactory.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ErrorActualizacionTipologiaFactory.CrearRespuestaError`0(:string,:string?,:string,:string,:long,:int?,:Exception?,:string?)",
+      "sourceHash": "f4a7aca447abc403bfbdeb2f7989aa4af0675fb749f92ed436cb6391e7725975",
+      "nombre": "CrearRespuestaError",
+      "line": 98
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ErrorActualizacionTipologiaFactory.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ErrorActualizacionTipologiaFactory.BuscarCausaTipologia`0(:Exception?)",
+      "sourceHash": "2e219ef0eb551a5394f6284ea9cca5722c45526297f04d27244072afd68950a7",
+      "nombre": "BuscarCausaTipologia",
+      "line": 149
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ErrorActualizacionTipologiaFactory.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ErrorActualizacionTipologiaFactory.ResolverCodigoTecnicoSeguro`0(:Exception?,:FalloActualizacionTipologiaException?)",
+      "sourceHash": "f2e90799dc3f05af9d2e798eadb6d256cc60d402111ae69c7ec47934f69ba333",
+      "nombre": "ResolverCodigoTecnicoSeguro",
+      "line": 160
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ErrorActualizacionTipologiaFactory.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ErrorActualizacionTipologiaFactory.CrearDescriptor`0(:string,:int,:string,:string)",
+      "sourceHash": "3aabedc5ec1dbdfb9580c5abfb0fe299f1dc1333c4728267a51a41aab3d82f3c",
+      "nombre": "CrearDescriptor",
+      "line": 180
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ExploradorManifiestosTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.IExploradorManifiestosTipologia.ExplorarManifiestosPendientesAsync`0(:UbicacionRecuperacionTipologia,:CancellationToken)",
+      "sourceHash": "ec69df30c979a4a1438bd36911c420688056e6facd363d19969509eb9035558b",
+      "nombre": "ExplorarManifiestosPendientesAsync",
+      "line": 13
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ExploradorManifiestosTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ExploradorManifiestosTipologia.ExplorarManifiestosPendientesAsync`0(:UbicacionRecuperacionTipologia,:CancellationToken)",
+      "sourceHash": "d5b1017278dd2a2186f03467bf475811bea0efbe3a04f84b05ccc858bd4da6c7",
+      "nombre": "ExplorarManifiestosPendientesAsync",
+      "line": 23
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/PlanificadorMutacionTipologiaDocumental.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.IPlanificadorMutacionTipologiaDocumental.PrepararAsignacionWorkflowRadicacion`0(:EstadoDocumentoActualizacionTipologia,:ReglaTipologiaAcreditada)",
+      "sourceHash": "3d2815edc1239904671806d7cdfb0592136da40caa4f0b210e76b8dfab3e2c2d",
+      "nombre": "PrepararAsignacionWorkflowRadicacion",
+      "line": 12
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/PlanificadorMutacionTipologiaDocumental.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.IPlanificadorMutacionTipologiaDocumental.PrepararRetiradaTipologia`0(:EstadoDocumentoActualizacionTipologia,:bool)",
+      "sourceHash": "a3fcb284bb971c5649c456f989f0f9166cb4dbd0e07cd489a5ebfa0ae6d9923d",
+      "nombre": "PrepararRetiradaTipologia",
+      "line": 20
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/PlanificadorMutacionTipologiaDocumental.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.IPlanificadorMutacionTipologiaDocumental.PrepararCambioSoloTipologia`0(:EstadoDocumentoActualizacionTipologia,:long,:string)",
+      "sourceHash": "14a3b70650fabff9a792c27ffa94a9e4abf43d190f15fffe67e0f87d824f5490",
+      "nombre": "PrepararCambioSoloTipologia",
+      "line": 28
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/PlanificadorMutacionTipologiaDocumental.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.PlanificadorMutacionTipologiaDocumental.PrepararAsignacionWorkflowRadicacion`0(:EstadoDocumentoActualizacionTipologia,:ReglaTipologiaAcreditada)",
+      "sourceHash": "99a5e253eda055853dcaeb77f0048b85335151bce3b8e7d716ce47c8d1e028f2",
+      "nombre": "PrepararAsignacionWorkflowRadicacion",
+      "line": 40
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/PlanificadorMutacionTipologiaDocumental.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.PlanificadorMutacionTipologiaDocumental.PrepararRetiradaTipologia`0(:EstadoDocumentoActualizacionTipologia,:bool)",
+      "sourceHash": "36064312624f543c8f9a53069b21b11d37a2a1d33d282854faecc26e3c44a5b7",
+      "nombre": "PrepararRetiradaTipologia",
+      "line": 61
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/PlanificadorMutacionTipologiaDocumental.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.PlanificadorMutacionTipologiaDocumental.PrepararCambioSoloTipologia`0(:EstadoDocumentoActualizacionTipologia,:long,:string)",
+      "sourceHash": "28d4964da15b6d979665eb9ba5ed04007aa27f02bcbdc03ac6e1848770e40590",
+      "nombre": "PrepararCambioSoloTipologia",
+      "line": 79
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/PlanificadorMutacionTipologiaDocumental.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.PlanificadorMutacionTipologiaDocumental.CrearPlanMutacion`0(:EstadoDocumentoActualizacionTipologia,:ClasificacionActualizacionTipologia,:ClasificacionActualizacionTipologia,:ModoMutacionTipologiaDocumental,:long?)",
+      "sourceHash": "63ea4d5458810ed3406a4741a16764e3fd01dbda631498453181def7d147e16f",
+      "nombre": "CrearPlanMutacion",
+      "line": 98
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/PlanificadorMutacionTipologiaDocumental.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.PlanificadorMutacionTipologiaDocumental.ValidarEstadoDocumento`0(:EstadoDocumentoActualizacionTipologia)",
+      "sourceHash": "dd53c98d735aeb892ca7c533934eb8bbc3ab70892edb370d12e02377d3be45b8",
+      "nombre": "ValidarEstadoDocumento",
+      "line": 113
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/PreparadorTransaccionalTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.IPreparadorTransaccionalTipologia.AcreditarPlanTransaccionalAsync`0(:ActualizarTipologiaWorkflowRadicacionRequestDto,:long,:Guid,:IDbConnection,:IDbTransaction,:IDbConnection?,:IDbTransaction?,:CancellationToken)",
+      "sourceHash": "6d3052906506a60371cce296e0e9c604883f5ea6f5d4f4971cc9d236912d81ef",
+      "nombre": "AcreditarPlanTransaccionalAsync",
+      "line": 22
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/PreparadorTransaccionalTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.PreparadorTransaccionalTipologia.PreparadorTransaccionalTipologia.ctor(:IAutorizacionActualizacionTipologiaService,:IRestriccionesFirmaTipologiaRepository,:IExpedienteActualizacionTipologiaRepository,:IReglaActualizacionTipologiaRepository,:IPoliticaRetiradaTipologiaRepository,:IUnicidadActualizacionTipologiaRepository,:IPlanificadorMutacionTipologiaDocumental,:ICurrentUserService)",
+      "sourceHash": "a079ea650569f8af5b227432baf2b2e18412431ea21098f0e25eb6d4be227cbc",
+      "nombre": "PreparadorTransaccionalTipologia",
+      "line": 48
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/PreparadorTransaccionalTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.PreparadorTransaccionalTipologia.AcreditarPlanTransaccionalAsync`0(:ActualizarTipologiaWorkflowRadicacionRequestDto,:long,:Guid,:IDbConnection,:IDbTransaction,:IDbConnection?,:IDbTransaction?,:CancellationToken)",
+      "sourceHash": "32f6261f8b341e7be7c7e90b7e4878d9a468d08e23a4e2341a6f34ba40b13329",
+      "nombre": "AcreditarPlanTransaccionalAsync",
+      "line": 66
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/PreparadorTransaccionalTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.PreparadorTransaccionalTipologia.ProyectarClasificacionPersistida`0(:ClasificacionPersistidaTipologiaRow)",
+      "sourceHash": "db946fdc49d59b7cdcc8903d7fd291eaa9fa8101458a4e6b4f0896a337481026",
+      "nombre": "ProyectarClasificacionPersistida",
+      "line": 117
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/PreparadorXmlTipologiaDocumental.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.IPreparadorXmlTipologiaDocumental.PrepararCambioTipologiaXml`0(:ReadOnlyMemory<byte>,:long,:string?)",
+      "sourceHash": "744bc8362dad4ad19bf35bd8a340175bd00ec960e0fb9eb56f7185c804a186f3",
+      "nombre": "PrepararCambioTipologiaXml",
+      "line": 18
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/PreparadorXmlTipologiaDocumental.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.PreparadorXmlTipologiaDocumental.PrepararCambioTipologiaXml`0(:ReadOnlyMemory<byte>,:long,:string?)",
+      "sourceHash": "d1aea831859f06fde489422f5cd742a7502078d3419755d6c79d2c46da6f7edb",
+      "nombre": "PrepararCambioTipologiaXml",
+      "line": 31
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ProteccionArchivosTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.ValidarArchivoFisico`0(:string)",
+      "sourceHash": "0d18d804977dfa1ded19620b31013306d682c7637a75273da7147360fbcc208d",
+      "nombre": "ValidarArchivoFisico",
+      "line": 12
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ProteccionArchivosTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.ValidarAscendenciaFisica`0(:string)",
+      "sourceHash": "1763c80972236d9136c7a769ec3a03333afc27e975531cef73985cdc61aa63b1",
+      "nombre": "ValidarAscendenciaFisica",
+      "line": 20
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ProteccionArchivosTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido`0(:string,:string)",
+      "sourceHash": "217c566f1fb1b0cbac5adfb699c8eb4cc1847163048bc14e461e7c1c073ede23",
+      "nombre": "AcreditarDirectorioProtegido",
+      "line": 30
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ProteccionArchivosTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.ProtegerArchivoOperativo`0(:string,:string)",
+      "sourceHash": "601e23c8557420428c6fa9daf223ec38e53091942ec4d8bfb83c683580bd64e5",
+      "nombre": "ProtegerArchivoOperativo",
+      "line": 57
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ProteccionArchivosTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.CalcularHash`0(:ReadOnlySpan<byte>)",
+      "sourceHash": "4c357d1e61a179e48ba8ca6465ee5962452f1684872afb1bc8e0d31706e0f1d5",
+      "nombre": "CalcularHash",
+      "line": 75
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ProteccionArchivosTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.NormalizarPermisosAcceso`0(:FileSystemSecurity)",
+      "sourceHash": "7980cb6aeb417e2fc8b4e7ba74cd06a94a9a294d903389fb4007adcbf21b97bf",
+      "nombre": "NormalizarPermisosAcceso",
+      "line": 80
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RecuperadorActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.IRecuperadorActualizacionTipologia.RecuperarAntesDeOperacionAsync`0(:PreparacionTransaccionalTipologia,:CancellationToken)",
+      "sourceHash": "052d4313a0dc7b6b773810fa62750caf44b39cf7dcbab26c528b46f11a3ccc3d",
+      "nombre": "RecuperarAntesDeOperacionAsync",
+      "line": 14
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RecuperadorActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.IRecuperadorActualizacionTipologia.RecuperarUbicacionesConfiguradasAsync`0(:CancellationToken)",
+      "sourceHash": "52a133488903e4c50011ba0bfa226de2e5803af9bfd864a13ed08471b0d89007",
+      "nombre": "RecuperarUbicacionesConfiguradasAsync",
+      "line": 19
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RecuperadorActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RecuperadorActualizacionTipologia.RecuperadorActualizacionTipologia.ctor(:IUbicacionesRecuperacionTipologiaRepository,:IExploradorManifiestosTipologia,:IRegistroDurableXmlTipologia,:IUnidadSqlActualizacionTipologia)",
+      "sourceHash": "1e10139a33ea96cd10d8a3cfd6e9b8c70dc695a9822f9ac1963579e5e2844a11",
+      "nombre": "RecuperadorActualizacionTipologia",
+      "line": 36
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RecuperadorActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RecuperadorActualizacionTipologia.RecuperarAntesDeOperacionAsync`0(:PreparacionTransaccionalTipologia,:CancellationToken)",
+      "sourceHash": "c8e82824cf7b324e2d092fc29d51850d82fccd1e79b038b942a2eb56a4bb43c7",
+      "nombre": "RecuperarAntesDeOperacionAsync",
+      "line": 44
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RecuperadorActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RecuperadorActualizacionTipologia.RecuperarUbicacionesConfiguradasAsync`0(:CancellationToken)",
+      "sourceHash": "68984e76eec017b2a2e17b42b891c409d505cb50f2e2b95919dfa6da1401c052",
+      "nombre": "RecuperarUbicacionesConfiguradasAsync",
+      "line": 53
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RecuperadorActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RecuperadorActualizacionTipologia.BarrerAliasConfiguradoAsync`0(:string,:PreparacionTransaccionalTipologia?,:CancellationToken)",
+      "sourceHash": "0899b21b32ba5ba6f0f2212d9b12fd5d7254f8826bb02bf90bee3cf8f9058e84",
+      "nombre": "BarrerAliasConfiguradoAsync",
+      "line": 72
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RecuperadorActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RecuperadorActualizacionTipologia.RecuperarCandidatoAcreditadoAsync`0(:string,:CandidatoRecuperacionTipologia,:CancellationToken)",
+      "sourceHash": "caa14ec2e81f84338d17e4f5352e61a26af6d2992d721ca6db4761de67f40e1d",
+      "nombre": "RecuperarCandidatoAcreditadoAsync",
+      "line": 109
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RecuperadorActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RecuperadorActualizacionTipologia.AfectaRecursosSolicitados`0(:ManifiestoRecuperacionTipologia,:PreparacionTransaccionalTipologia)",
+      "sourceHash": "4363519218c439da5f7f18c9bb46dfb55a7695e2e2346f92391d269d4f840ffb",
+      "nombre": "AfectaRecursosSolicitados",
+      "line": 152
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RecuperadorActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RecuperadorActualizacionTipologia.CrearFalloRecuperacion`0(:Exception?,:IReadOnlyList<Exception>?)",
+      "sourceHash": "fad0178bf37aa672ae1605b8cc995ec4c10c54f9125f0a84c0f713766b2abbcb",
+      "nombre": "CrearFalloRecuperacion",
+      "line": 161
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.IRegistroDurableXmlTipologia.AbrirRecursosXmlAsync`0(:IReadOnlyList<ExpedienteActualizacionTipologia>,:CancellationToken)",
+      "sourceHash": "c6f46b08bd52114be2e13ac78aa939cf926f3f0655cdefb0c5d2d721c1c240b4",
+      "nombre": "AbrirRecursosXmlAsync",
+      "line": 15
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ISesionRegistroDurableTipologia.ConsultarOperacionesPendientes`0()",
+      "sourceHash": "174ef652d407c9b0d5e768b369cc26b630ade9f278c98a3e5af36c6bcec74f35",
+      "nombre": "ConsultarOperacionesPendientes",
+      "line": 24
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ISesionRegistroDurableTipologia.PrepararMaterialOperacion`0(:IdentidadRecuperacionTipologia,:string?,:EstadoSqlRecuperacionTipologia?)",
+      "sourceHash": "b0d4c53944318fa8da354b8a435e0e9f62f87c66414cedb1e9ee0a0c20ab2600",
+      "nombre": "PrepararMaterialOperacion",
+      "line": 31
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ISesionRegistroDurableTipologia.GuardarReferenciaAuditoria`0(:Guid,:ReferenciaAuditoriaTipologia)",
+      "sourceHash": "b91f3a9b1ec25b7bbf2ebc3000d6b082f4a98eb0ed08e737b97fa652b15e67bc",
+      "nombre": "GuardarReferenciaAuditoria",
+      "line": 38
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ISesionRegistroDurableTipologia.AcreditarPreparacionParaReemplazo`0(:Guid)",
+      "sourceHash": "bbbe8df2564584328f80bff8ff7e461b334714ff870b9cc3f8fbdefe835aa6fc",
+      "nombre": "AcreditarPreparacionParaReemplazo",
+      "line": 43
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ISesionRegistroDurableTipologia.AplicarReemplazosPreparados`0(:Guid)",
+      "sourceHash": "953ad6ad20ab3b910e49b47b717f156c817f23f7f6a73bd689b44c991abeb782",
+      "nombre": "AplicarReemplazosPreparados",
+      "line": 47
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ISesionRegistroDurableTipologia.ReconciliarRepresentacionesXml`0(:Guid,:EstadoConfirmacionSqlTipologia)",
+      "sourceHash": "0cfbd1c5eb32f6c1b35ddee0a5fd4b31eca50d4ec37488ca690cca3af93f6b48",
+      "nombre": "ReconciliarRepresentacionesXml",
+      "line": 52
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ISesionRegistroDurableTipologia.FinalizarOperacionXml`0(:Guid,:EstadoConfirmacionSqlTipologia)",
+      "sourceHash": "e079f71e37c4c93ce5fa4494f49f452a8e742d3f7215b404a3d6360ba01e5cfe",
+      "nombre": "FinalizarOperacionXml",
+      "line": 58
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.RegistroDurableXmlTipologia.ctor(:IPreparadorXmlTipologiaDocumental,:TimeSpan?)",
+      "sourceHash": "cbb47028eb70153cea6ff7df19ae9c9efe496b0eb0f477bf9f0595f7dffbed21",
+      "nombre": "RegistroDurableXmlTipologia",
+      "line": 70
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync`0(:IReadOnlyList<ExpedienteActualizacionTipologia>,:CancellationToken)",
+      "sourceHash": "2dde404e7050cb594a10a994e961f52bf7201295285256d24d6e82763920f110",
+      "nombre": "AbrirRecursosXmlAsync",
+      "line": 83
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.SesionRegistroDurableTipologia.ctor(:IReadOnlyList<ExpedienteActualizacionTipologia>,:IReadOnlyList<FileStream>,:IPreparadorXmlTipologiaDocumental)",
+      "sourceHash": "32b3c697fcbe6456ae495dc6b4042bc07b905aa5c82d8fc9bfe7103030d81909",
+      "nombre": "SesionRegistroDurableTipologia",
+      "line": 152
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.ConsultarOperacionesPendientes`0()",
+      "sourceHash": "b32edddaaf12ded71068bb1d3e68a3da637a7d2dfbc4ce7993cc34aefd3ce90c",
+      "nombre": "ConsultarOperacionesPendientes",
+      "line": 163
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.PrepararMaterialOperacion`0(:IdentidadRecuperacionTipologia,:string?,:EstadoSqlRecuperacionTipologia?)",
+      "sourceHash": "f1b65ec8f8af2f4dcda95661a6a9342a9aa25c26da8dc0e4223203f0fc8810ef",
+      "nombre": "PrepararMaterialOperacion",
+      "line": 200
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.GuardarReferenciaAuditoria`0(:Guid,:ReferenciaAuditoriaTipologia)",
+      "sourceHash": "48e11fcc532178bef2dbfef2270bc48b01c73419c8ff248b9d5b738c349188d1",
+      "nombre": "GuardarReferenciaAuditoria",
+      "line": 249
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.AcreditarPreparacionParaReemplazo`0(:Guid)",
+      "sourceHash": "fa9eb065e25af18cad2b90594cc00a1a317bcb4afe783cbf92b91f50d886236e",
+      "nombre": "AcreditarPreparacionParaReemplazo",
+      "line": 273
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.AplicarReemplazosPreparados`0(:Guid)",
+      "sourceHash": "4180423368c29326a31fdd26f7ff60676bfa424909ae266db9d691f140138e00",
+      "nombre": "AplicarReemplazosPreparados",
+      "line": 297
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.ReconciliarRepresentacionesXml`0(:Guid,:EstadoConfirmacionSqlTipologia)",
+      "sourceHash": "b778d07851ab5455e45f34cc1ec399f61934e013f19b46c87b76fbcce4885f9a",
+      "nombre": "ReconciliarRepresentacionesXml",
+      "line": 313
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.FinalizarOperacionXml`0(:Guid,:EstadoConfirmacionSqlTipologia)",
+      "sourceHash": "e574b644974779ae88a45237ad00f1e74e418fa9728dab5a152df398f5748af2",
+      "nombre": "FinalizarOperacionXml",
+      "line": 344
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.ObtenerOperacionPendiente`0(:Guid)",
+      "sourceHash": "b5a493d937671c6a4d67c31ab181f4acf8939faa7b5012c4fbd469aac24049ed",
+      "nombre": "ObtenerOperacionPendiente",
+      "line": 384
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.ValidarAnclajeEnMemoria`0(:ManifiestoRecuperacionTipologia)",
+      "sourceHash": "708b04ab59454c224f820b325a731c2d5a02b209c47d32602fe4932e38887dd7",
+      "nombre": "ValidarAnclajeEnMemoria",
+      "line": 393
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.SerializarPreparacionSinFase`0(:ManifiestoRecuperacionTipologia)",
+      "sourceHash": "71850b3a1c5fa91d513d25f360c3caea9e91aafdd24a83ccc41aaa6503ee6d6e",
+      "nombre": "SerializarPreparacionSinFase",
+      "line": 404
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.ValidarMaterialReconciliable`0(:ManifiestoRecuperacionTipologia)",
+      "sourceHash": "b7df180ad2924540137c87705b6f2571236d64d4a853139d58fab1629282c8e3",
+      "nombre": "ValidarMaterialReconciliable",
+      "line": 409
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.SustituirXmlConHashEsperado`0(:ArchivoRecuperacionTipologia,:string,:string,:string)",
+      "sourceHash": "87035ccf926852086e85c9f2f309d2e859077470d45fd3ac2091f24f7bc64334",
+      "nombre": "SustituirXmlConHashEsperado",
+      "line": 430
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.ComprobarHashesFinales`0(:ManifiestoRecuperacionTipologia,:EstadoConfirmacionSqlTipologia)",
+      "sourceHash": "923fc07c90466b3be622abda2415a1fe47a71b1625988c8ef4739499a17dee40",
+      "nombre": "ComprobarHashesFinales",
+      "line": 450
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.Dispose`0()",
+      "sourceHash": "3e443c875523b2ee5edc65e7c6ddd175b93766ebf4648e86f1ddc92efaba8181",
+      "nombre": "Dispose",
+      "line": 460
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.ObtenerDirectorioRecurso`0(:string)",
+      "sourceHash": "96697c1b725d26a73d1c46b7a9d8cf071e43df389e6390a77b1706762adea1db",
+      "nombre": "ObtenerDirectorioRecurso",
+      "line": 470
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.CrearFalloRegistro`0(:Exception)",
+      "sourceHash": "32de27f058f0d303318e258bb890f71d0f7464a4f566689bfd8ec033ca4d3ec0",
+      "nombre": "CrearFalloRegistro",
+      "line": 479
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.ValidarIdentidadOperacion`0(:IdentidadRecuperacionTipologia)",
+      "sourceHash": "acb3b69cb8bb219dcff9281600bab3bc193687ee361f842602ab4692c01ae3e5",
+      "nombre": "ValidarIdentidadOperacion",
+      "line": 484
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.ValidarManifiestoAcreditado`0(:ManifiestoRecuperacionTipologia)",
+      "sourceHash": "5933d724ee5e94e6b1bab7962d981181509c0a00748e45eed8be291b6e086e7b",
+      "nombre": "ValidarManifiestoAcreditado",
+      "line": 496
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.SonManifiestosConcordantes`0(:ManifiestoRecuperacionTipologia,:ManifiestoRecuperacionTipologia)",
+      "sourceHash": "fce025b145dbc3e2be9d96646acd500dd3a073ef2469acc4b715cfbff2cef298",
+      "nombre": "SonManifiestosConcordantes",
+      "line": 530
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.VerificarMaterialPreparado`0(:ManifiestoRecuperacionTipologia)",
+      "sourceHash": "08b1d7e9079efbfda3b6196d3f96a8a01aa4a251d9e4f9545ba3788c25bc3aab",
+      "nombre": "VerificarMaterialPreparado",
+      "line": 536
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.PersistirManifiestoReplicado`0(:ManifiestoRecuperacionTipologia,:bool)",
+      "sourceHash": "1a84088b38d9aa49c8a53ed3ecea5a66f15f83dfa31e9f649d81fd09da2efeb3",
+      "nombre": "PersistirManifiestoReplicado",
+      "line": 552
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.LeerManifiestoProtegido`0(:string)",
+      "sourceHash": "1ef371dfb940c1ae8807279274ab8b12f2bbb56f55b9eafacace39f7adca45ad",
+      "nombre": "LeerManifiestoProtegido",
+      "line": 588
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.ValidarPropiedadesUnicas`0(:JsonElement)",
+      "sourceHash": "758f63a424d2d2cc5ab530fa80ee09be248253065a8fff42a23b4f942b66afe0",
+      "nombre": "ValidarPropiedadesUnicas",
+      "line": 598
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.LeerArchivoAcotado`0(:string,:int)",
+      "sourceHash": "bebfa10a83a9816d5b73911450c303c18e731c41d3b48dce7600602c8e895e7e",
+      "nombre": "LeerArchivoAcotado",
+      "line": 617
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.SesionRegistroDurableTipologia.EscribirArchivoDurable`0(:string,:byte[],:string)",
+      "sourceHash": "fae167d890090688520672de9a93f1d4de7b26ffa51a7c7c4493b0d430916ab5",
+      "nombre": "EscribirArchivoDurable",
+      "line": 632
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ServicioInicioRecuperacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ServicioInicioRecuperacionTipologia.ServicioInicioRecuperacionTipologia.ctor(:IServiceScopeFactory,:ILogger<ServicioInicioRecuperacionTipologia>)",
+      "sourceHash": "2f212aa82f5724609c9b43495a5e30b2b581da9040200f6d2c051f0095d40d87",
+      "nombre": "ServicioInicioRecuperacionTipologia",
+      "line": 17
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ServicioInicioRecuperacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ServicioInicioRecuperacionTipologia.ExecuteAsync`0(:CancellationToken)",
+      "sourceHash": "cd155e0e385805af95954a7c1af4adcdc74f3616801d9e421c2b848a9f4ea6dd",
+      "nombre": "ExecuteAsync",
+      "line": 24
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ITrabajoSqlActualizacionTipologia.AplicarCambiosSqlAsync`0(:bool,:CancellationToken)",
+      "sourceHash": "4a89085394393fff51ba41e0da9e2d448104841d44e5b8249975c510f607553c",
+      "nombre": "AplicarCambiosSqlAsync",
+      "line": 19
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ITrabajoSqlActualizacionTipologia.ConfirmarCambiosSql`0()",
+      "sourceHash": "4b4466bc2d71c57bc78b4f79b3be70e29a78745e15f6fe0d478bac277aadda8a",
+      "nombre": "ConfirmarCambiosSql",
+      "line": 21
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ITrabajoSqlActualizacionTipologia.RevertirCambiosSql`0()",
+      "sourceHash": "75f8e3a90d0d37f6d22b83d9a600951c6a8f8124194ac7b9f68916a8cd953e44",
+      "nombre": "RevertirCambiosSql",
+      "line": 23
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ITrabajoSqlActualizacionTipologia.CerrarConexionesSql`0()",
+      "sourceHash": "0e4f761ed680c41f58e3777d895222383d123932f038ed700378fe1d7c309092",
+      "nombre": "CerrarConexionesSql",
+      "line": 26
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.IResultadoSqlActualizacionTipologia.CerrarConexionesSql`0()",
+      "sourceHash": "50cbe07fdaf548edf7fac761348fb3570652c0e902dcbd192996538fb2cfa20c",
+      "nombre": "CerrarConexionesSql",
+      "line": 35
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.IUnidadSqlActualizacionTipologia.AbrirTrabajoSqlAsync`0(:ActualizarTipologiaWorkflowRadicacionRequestDto,:long,:Guid,:CancellationToken)",
+      "sourceHash": "1f41624201b6d50df76ef650ae07d426a95e565c14195f8254791f0d554d3b95",
+      "nombre": "AbrirTrabajoSqlAsync",
+      "line": 47
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.IUnidadSqlActualizacionTipologia.AcreditarResultadoSqlAsync`0(:PreparacionTransaccionalTipologia,:ReferenciaAuditoriaTipologia?,:CancellationToken)",
+      "sourceHash": "5c857e24641f4d3a39ef52e39fbacdeec6c6a6a27ce4fb2b729632e14fcac130",
+      "nombre": "AcreditarResultadoSqlAsync",
+      "line": 55
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.IUnidadSqlActualizacionTipologia.ResolverRecursosRecuperacionAsync`0(:string,:ManifiestoRecuperacionTipologia,:CancellationToken)",
+      "sourceHash": "75b9e99f185e759a3da79dbe14f6f47a0a5c0abf2ed4c457b904057c8d0b7206",
+      "nombre": "ResolverRecursosRecuperacionAsync",
+      "line": 63
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.IUnidadSqlActualizacionTipologia.AcreditarRecuperacionSqlAsync`0(:string,:ManifiestoRecuperacionTipologia,:CancellationToken)",
+      "sourceHash": "9cd58dc72852079cb267891255b41eac448ebefc13bb589108460646baf49741",
+      "nombre": "AcreditarRecuperacionSqlAsync",
+      "line": 71
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.UnidadSqlActualizacionTipologia.UnidadSqlActualizacionTipologia.ctor(:IDbConnectionFactory,:IAutorizacionActualizacionTipologiaService,:IPreparadorTransaccionalTipologia,:IEscrituraActualizacionTipologiaRepository,:IDocumentoInventarioTipologiaRepository,:IExpedienteActualizacionTipologiaRepository,:IEvidenciaAuditoriaTipologiaRepository)",
+      "sourceHash": "4284b6183aafbb966f1b22f357db5e401ccf9dcb8e4b758610ac2f7acaf89279",
+      "nombre": "UnidadSqlActualizacionTipologia",
+      "line": 94
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.UnidadSqlActualizacionTipologia.AbrirTrabajoSqlAsync`0(:ActualizarTipologiaWorkflowRadicacionRequestDto,:long,:Guid,:CancellationToken)",
+      "sourceHash": "ec0c924619a45b3fbddfb2df7b2dd3e7aefbf2e37c0647bf40385d74dc23f4c6",
+      "nombre": "AbrirTrabajoSqlAsync",
+      "line": 107
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.UnidadSqlActualizacionTipologia.AcreditarResultadoSqlAsync`0(:PreparacionTransaccionalTipologia,:ReferenciaAuditoriaTipologia?,:CancellationToken)",
+      "sourceHash": "411834fc3c2a332d7931615eee5eefd62713da423435b8e21627badca68730d3",
+      "nombre": "AcreditarResultadoSqlAsync",
+      "line": 142
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.UnidadSqlActualizacionTipologia.ResolverRecursosRecuperacionAsync`0(:string,:ManifiestoRecuperacionTipologia,:CancellationToken)",
+      "sourceHash": "f68a00eeffd28410ea0d523453940498561bd570d1daf15473d4b04b49e5e3c9",
+      "nombre": "ResolverRecursosRecuperacionAsync",
+      "line": 190
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.UnidadSqlActualizacionTipologia.AcreditarRecuperacionSqlAsync`0(:string,:ManifiestoRecuperacionTipologia,:CancellationToken)",
+      "sourceHash": "637b89752ceb18bb133f4b1d76c064809545d1382dc8d022237252886cd73b97",
+      "nombre": "AcreditarRecuperacionSqlAsync",
+      "line": 213
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.UnidadSqlActualizacionTipologia.ReconstruirContextoRecuperacion`0(:string,:ManifiestoRecuperacionTipologia)",
+      "sourceHash": "75cb82a84b9a39700fecce08da008450c7c48b07001fda79eb26d575632140e5",
+      "nombre": "ReconstruirContextoRecuperacion",
+      "line": 238
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.UnidadSqlActualizacionTipologia.ContrastarDetalleAuditoria`0(:ManifiestoRecuperacionTipologia,:string?)",
+      "sourceHash": "e6611c94d3cc57e02c15fccdef8ad93a02eb687120e8d4dbc9b6f4b174dbfba4",
+      "nombre": "ContrastarDetalleAuditoria",
+      "line": 262
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.UnidadSqlActualizacionTipologia.CompararRepresentacionAuditoria`0(:JsonElement,:ClasificacionActualizacionTipologia)",
+      "sourceHash": "499e01a8ba6fd9600e6ac1056eaafef98de0dc60c910a053bace09633adc4017",
+      "nombre": "CompararRepresentacionAuditoria",
+      "line": 295
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.UnidadSqlActualizacionTipologia.ValidarPropiedadesAuditoriaUnicas`0(:JsonElement)",
+      "sourceHash": "e0b586222c7ae23f17d42590128d86e9e7822e05a192006b3d4d6210a25df425",
+      "nombre": "ValidarPropiedadesAuditoriaUnicas",
+      "line": 300
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.UnidadSqlActualizacionTipologia.CrearFalloRecuperacion`0()",
+      "sourceHash": "7fa063015d59abd7ca93bfcdb811806d33000486065cea52bf531dbfc5e5f24f",
+      "nombre": "CrearFalloRecuperacion",
+      "line": 317
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.UnidadSqlActualizacionTipologia.CompararAsociacionesSql`0(:IReadOnlyList<ExpedienteActualizacionTipologia>,:IReadOnlyList<ExpedienteActualizacionTipologia>,:bool,:string)",
+      "sourceHash": "f14a488771a3912cd41f5bb06e6a325aea5cccda7e82a3696c041b1845baa2f0",
+      "nombre": "CompararAsociacionesSql",
+      "line": 326
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.UnidadSqlActualizacionTipologia.AbrirAliasAcreditadoAsync`0(:string)",
+      "sourceHash": "8c84de77618cbb0252f50f4e4237b112bc3a06532adf9f145ff082cd6c5ef251",
+      "nombre": "AbrirAliasAcreditadoAsync",
+      "line": 346
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.UnidadSqlActualizacionTipologia.CrearFalloSql`0()",
+      "sourceHash": "e4c9b7d51cb6406a533b09a58b6ed6e4ec0d93d242f9b33c82fdbc44ab3dbd52",
+      "nombre": "CrearFalloSql",
+      "line": 354
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.UnidadSqlActualizacionTipologia.SesionSqlTipologia.SesionSqlTipologia.ctor(:IEscrituraActualizacionTipologiaRepository)",
+      "sourceHash": "d3dce23521ba3d5940549a1f7d7c6b08efecf68aa347d76ea9b1011070de3201",
+      "nombre": "SesionSqlTipologia",
+      "line": 374
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.UnidadSqlActualizacionTipologia.SesionSqlTipologia.AplicarCambiosSqlAsync`0(:bool,:CancellationToken)",
+      "sourceHash": "a2cc487ce388a2709f79b8e43294b27b4a897964162f288a403fe46ac1b69338",
+      "nombre": "AplicarCambiosSqlAsync",
+      "line": 380
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.UnidadSqlActualizacionTipologia.SesionSqlTipologia.ConfirmarCambiosSql`0()",
+      "sourceHash": "a53f1dd5df2900ff17a18c0c6efea125633a7f49886fa9f7a57805b639ae5a7d",
+      "nombre": "ConfirmarCambiosSql",
+      "line": 385
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.UnidadSqlActualizacionTipologia.SesionSqlTipologia.RevertirCambiosSql`0()",
+      "sourceHash": "507fc10addec78ecb42324beaf5c0bf20137ba9a2c637fa075d03c97c25a604c",
+      "nombre": "RevertirCambiosSql",
+      "line": 388
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.UnidadSqlActualizacionTipologia.SesionSqlTipologia.CerrarConexionesSql`0()",
+      "sourceHash": "63d8ddd97f21362a4dfed7529cc63e612f2e04a4c89302c7f1c6bf14a8c2cee8",
+      "nombre": "CerrarConexionesSql",
+      "line": 392
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.UnidadSqlActualizacionTipologia.SesionSqlTipologia.Dispose`0()",
+      "sourceHash": "28f6d2bc92700d22e42a9ad8fc2e3a5dbdab94745e113eb75684c289e8e400dc",
+      "nombre": "Dispose",
+      "line": 407
+    },
+    {
+      "id": "MiApp.Services:Service/Mapping/AutoMapperProfile.cs:MiApp.Services.Service.Mapping.AutoMapperProfile.AutoMapperProfile.ctor()",
+      "sourceHash": "2461a618116389410e37c6d5a24ef2dd811a4dc213524c91e7e44a53b6e5a001",
+      "nombre": "AutoMapperProfile",
+      "line": 17
+    },
+    {
+      "id": "MiApp.Services:Service/Mapping/GestorDocumental/TipologiasDocumentales/ActualizacionTipologiaMapping.cs:MiApp.Services.Service.Mapping.GestorDocumental.TipologiasDocumentales.ActualizacionTipologiaMapping.RegistrarMapeoActualizacionTipologia`0(:Profile)",
+      "sourceHash": "63a7cc4c8dce22500d99953fa1813584cd8f3c9a6ed5ff217b04330a0f5e2e1e",
+      "nombre": "RegistrarMapeoActualizacionTipologia",
+      "line": 12
+    },
+    {
+      "id": "MiApp.Services:Service/Seguridad/Autorizacion/Constructoras/GestionDocumentalClaimsBuilder.cs:MiApp.Services.Service.Seguridad.Autorizacion.Constructoras.GestionDocumentalClaimsBuilder.Build`0(:RemitDestInternoPerfilProduccion)",
+      "sourceHash": "67b0f6748358f55ee5661bb12add6cb628091baa04a123bde221935ecbaa932f",
+      "nombre": "Build",
+      "line": 15
+    },
+    {
+      "id": "MiApp.Services:Service/Seguridad/Autorizacion/Constructoras/RadicacionClaimsBuilder.cs:MiApp.Services.Service.Seguridad.Autorizacion.Constructoras.RadicacionClaimsBuilder.Build`0(:PerfilarUsuarioRadicador)",
+      "sourceHash": "6a24bdc4dc45fc9095cefdc32ce7736f84146390eff21046dbf90348e6dbfa02",
+      "nombre": "Build",
+      "line": 13
+    },
+    {
+      "id": "MiApp.Services:Service/Seguridad/Autorizacion/Constructoras/WorkflowClaimsBuilder.cs:MiApp.Services.Service.Seguridad.Autorizacion.Constructoras.WorkflowClaimsBuilder.Build`0(:PermisosUsuarioWorkflow)",
+      "sourceHash": "6f92cabcdd02e600b24b242b37b886ed64487ae268aaa329179db189051f1e78",
+      "nombre": "Build",
+      "line": 13
+    },
+    {
+      "id": "MiApp.Services:Service/Seguridad/Autorizacion/Metadata/GD/GestionDocumentalPermissionMetadata.cs:MiApp.Services.Service.Seguridad.Autorizacion.Metadata.GD.GestionDocumentalPermissionMetadata.All`0()",
+      "sourceHash": "0b5944b3747a6a37525ea129778e4ce5473677426a638cf047e87a59c69cf11a",
+      "nombre": "All",
+      "line": 12
+    },
+    {
+      "id": "MiApp.Services:Service/Seguridad/Autorizacion/Metadata/RA/RadicacionPermissionMetadata.cs:MiApp.Services.Service.Seguridad.Autorizacion.Metadata.RA.RadicacionPermissionMetadata.All`0()",
+      "sourceHash": "69c7c7eef67165986ee435a64edfa724f1710af359321eafb77ca1e55d729c36",
+      "nombre": "All",
+      "line": 12
+    },
+    {
+      "id": "MiApp.Services:Service/Seguridad/Autorizacion/Metadata/WF/WorkflowPermissionMetadata.cs:MiApp.Services.Service.Seguridad.Autorizacion.Metadata.WF.WorkflowPermissionMetadata.All`0()",
+      "sourceHash": "7b9af19d5775a56b58088086b71e7d4f9903c4dc0d18da27065ef39266471b66",
+      "nombre": "All",
+      "line": 16
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ContextoActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.IContextoActualizacionTipologiaRepository.ResolverContextoRadicacionAsync`0(:ActorActualizacionTipologia,:string,:string?,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "e54912c737416068e0cd7acff10ff6d3b90c9f4b886fb317eeca62eb8c82dbb4",
+      "nombre": "ResolverContextoRadicacionAsync",
+      "line": 22
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ContextoActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.IContextoActualizacionTipologiaRepository.ResolverContextoWorkflowAsync`0(:ActorActualizacionTipologia,:long,:IDbConnection,:IDbTransaction,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "cd8d3f47f4b53d7602c033b2c2c366910eefd9fd3e784bd7d0b8e835750929cb",
+      "nombre": "ResolverContextoWorkflowAsync",
+      "line": 35
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ContextoActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.ContextoActualizacionTipologiaRepository.ContextoActualizacionTipologiaRepository.ctor(:IDapperCrudEngine)",
+      "sourceHash": "a4ff461a0c38ffba92811756112d84be9741a9b0bf7476b86e92b30a2814e924",
+      "nombre": "ContextoActualizacionTipologiaRepository",
+      "line": 49
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ContextoActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.ContextoActualizacionTipologiaRepository.ResolverContextoRadicacionAsync`0(:ActorActualizacionTipologia,:string,:string?,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "edaf4e107b617fffeb4a22bd7d6dca0bfa49f1fe3ffe462f6765f5353a3bf4bf",
+      "nombre": "ResolverContextoRadicacionAsync",
+      "line": 61
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ContextoActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.ContextoActualizacionTipologiaRepository.ResolverContextoWorkflowAsync`0(:ActorActualizacionTipologia,:long,:IDbConnection,:IDbTransaction,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "b9544bdcc36e32421cc7e970fa85c7c3d80099595651305f05fea65ca6dda879",
+      "nombre": "ResolverContextoWorkflowAsync",
+      "line": 121
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ContextoActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.ContextoActualizacionTipologiaRepository.ComprobarPropietarioTarea`0(:TareaWorkflowTipologiaRow,:IdentidadWorkflowTipologiaRow,:long)",
+      "sourceHash": "4ee696c2e639c6210d98cc999b6babd1072462e461c8f3206d6ca06c621b926d",
+      "nombre": "ComprobarPropietarioTarea",
+      "line": 220
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ContextoActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.ContextoActualizacionTipologiaRepository.ComprobarRelacionGestionAsync`0(:ActorActualizacionTipologia,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "417fd8b1dff91a0822818f3ca70f4517212ab4fd9ac9f6e66ed6a180dde62ac2",
+      "nombre": "ComprobarRelacionGestionAsync",
+      "line": 239
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ContextoActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.ContextoActualizacionTipologiaRepository.ResolverTramiteWorkflowAsync`0(:string,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "f19097a38bb0c7499a1acb5046873fb9a52651f45c85e18bc50056c54aaeccb4",
+      "nombre": "ResolverTramiteWorkflowAsync",
+      "line": 258
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ContextoActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.ContextoActualizacionTipologiaRepository.ComprobarTablasTransaccionalesAsync`0(:IReadOnlyList<string>,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "d7d946d13b6248e710da264af86f62259b6671a1c5cb1bbde9cf01a24a9c91dc",
+      "nombre": "ComprobarTablasTransaccionalesAsync",
+      "line": 285
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ContextoActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.ContextoActualizacionTipologiaRepository.ValidarActorTransaccion`0(:ActorActualizacionTipologia,:string,:IDbConnection,:IDbTransaction)",
+      "sourceHash": "37a2c1388ef27fe03a9d881bf7bf1a334b7a47255d6635efd342a7d4e34f14b7",
+      "nombre": "ValidarActorTransaccion",
+      "line": 307
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ContextoActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.ContextoActualizacionTipologiaRepository.EsIdentificador`0(:string?)",
+      "sourceHash": "ba723822510401fbd03d21348f2bbdff4c1ca35d124c658381abb6f70f37f76a",
+      "nombre": "EsIdentificador",
+      "line": 317
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ContextoActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.ContextoActualizacionTipologiaRepository.ConsultarContextoAsync`1(:QueryOptions,:IDbConnection,:IDbTransaction,:CancellationToken,:bool)",
+      "sourceHash": "4a0b73b73e7261c7105012339cbbaa7c22fb73ed149284884d4f473e680c3dfc",
+      "nombre": "ConsultarContextoAsync",
+      "line": 328
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ContextoActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.ContextoActualizacionTipologiaRepository.CrearFalloConsulta`0(:Exception)",
+      "sourceHash": "e9db16c1d697ffa0090d05502c8ab1a351dcd576cac52f8efac880adeaf128af",
+      "nombre": "CrearFalloConsulta",
+      "line": 344
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ContextoActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.ContextoActualizacionTipologiaRepository.CrearRechazo`0(:string)",
+      "sourceHash": "93332ddbe5c275c717bddc31f277c9549903ea9c9741e44b13f485f29347db1d",
+      "nombre": "CrearRechazo",
+      "line": 351
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/DocumentoInventarioTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.IDocumentoInventarioTipologiaRepository.ResolverDocumentoInventarioAsync`0(:string,:long,:string,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "ceee419419d3c99f7bd853c0c2079301b77404564fa9b2bfb39d0ae379ab5a76",
+      "nombre": "ResolverDocumentoInventarioAsync",
+      "line": 23
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/DocumentoInventarioTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.DocumentoInventarioTipologiaRepository.DocumentoInventarioTipologiaRepository.ctor(:IDapperCrudEngine)",
+      "sourceHash": "8798856d8ebb7dfd7aa228eb48a3bfc89f42a40151765c18e6bedf1aa7fcff1a",
+      "nombre": "DocumentoInventarioTipologiaRepository",
+      "line": 40
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/DocumentoInventarioTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.DocumentoInventarioTipologiaRepository.ResolverDocumentoInventarioAsync`0(:string,:long,:string,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "7afe1ee6c31dca9da888a09304e0a139190dccccdf1d897e67908195f8eb2b5a",
+      "nombre": "ResolverDocumentoInventarioAsync",
+      "line": 55
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/DocumentoInventarioTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.DocumentoInventarioTipologiaRepository.ValidarColumnasGabinete`0(:IReadOnlyList<ColumnaGabineteTipologiaRow>)",
+      "sourceHash": "e008662666ac869d0d1115c955c4d10854cf5fc91c3434ae63c4c8c25d5b515e",
+      "nombre": "ValidarColumnasGabinete",
+      "line": 133
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/DocumentoInventarioTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.DocumentoInventarioTipologiaRepository.ConsultarFilasDocumentoAsync`1(:QueryOptions,:IDbConnection,:IDbTransaction,:bool,:CancellationToken)",
+      "sourceHash": "19e6ab730f127ce9e9d0c0507b7ec14bc24f331daf5f4ccabc1d51a24f666ba9",
+      "nombre": "ConsultarFilasDocumentoAsync",
+      "line": 162
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/DocumentoInventarioTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.DocumentoInventarioTipologiaRepository.CrearRechazoDocumento`0(:string)",
+      "sourceHash": "60c42f589ec5374cfdfbce7f2f60ff9962825c9aa3bf6d3c97e9a0315a496182",
+      "nombre": "CrearRechazoDocumento",
+      "line": 179
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/EscrituraActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.IEscrituraActualizacionTipologiaRepository.AplicarCambiosTipologiaAsync`0(:PlanMutacionTipologiaDocumental,:IReadOnlyList<ExpedienteActualizacionTipologia>,:ContextoAuditoriaTipologia,:bool,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "583a5a217b6b5360ab2f4bbd6dbf1bafbae0eca9adbc1fc57cee85e7489b35e3",
+      "nombre": "AplicarCambiosTipologiaAsync",
+      "line": 26
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/EscrituraActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.EscrituraActualizacionTipologiaRepository.EscrituraActualizacionTipologiaRepository.ctor(:IDapperCrudEngine,:IDapperCrudTransactionalEngine,:IDocumentoInventarioTipologiaRepository)",
+      "sourceHash": "848dd9ab7a32a0b4e6d835be9affcc6a044af69e86a889e29e55eadaed9532ed",
+      "nombre": "EscrituraActualizacionTipologiaRepository",
+      "line": 43
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/EscrituraActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.EscrituraActualizacionTipologiaRepository.AplicarCambiosTipologiaAsync`0(:PlanMutacionTipologiaDocumental,:IReadOnlyList<ExpedienteActualizacionTipologia>,:ContextoAuditoriaTipologia,:bool,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "e3cb18cc18e75e5ac21244d6ba5e15037ee50f807a979d9842082a22912f9105",
+      "nombre": "AplicarCambiosTipologiaAsync",
+      "line": 62
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/EscrituraActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.EscrituraActualizacionTipologiaRepository.ComprobarAuditoriasPersistidasAsync`0(:long,:long,:PlanMutacionTipologiaDocumental,:ContextoAuditoriaTipologia,:string,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "6d55a04cca9cf8758c5f9d2c86da59ddfdefd7ac70a4414af8a3b18ac2dfaf5b",
+      "nombre": "ComprobarAuditoriasPersistidasAsync",
+      "line": 187
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/EscrituraActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.EscrituraActualizacionTipologiaRepository.ValidarPlanAuditable`0(:PlanMutacionTipologiaDocumental,:IReadOnlyList<ExpedienteActualizacionTipologia>,:ContextoAuditoriaTipologia,:bool,:IDbConnection,:IDbTransaction)",
+      "sourceHash": "d83567a301392ecfeb8d47ec5edeb904c0625aae58ca380b2894c97840c9a442",
+      "nombre": "ValidarPlanAuditable",
+      "line": 221
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/EscrituraActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.EscrituraActualizacionTipologiaRepository.ComprobarEstadoDocumentoAsync`0(:EstadoDocumentoActualizacionTipologia,:ClasificacionActualizacionTipologia,:ClasificacionActualizacionTipologia,:string,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "5da6922fa38248f8352de43bf3b296bf366951f3dc8e594099d561298bbc6105",
+      "nombre": "ComprobarEstadoDocumentoAsync",
+      "line": 270
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/EscrituraActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.EscrituraActualizacionTipologiaRepository.ProyectarClasificacion`0(:ClasificacionPersistidaTipologiaRow)",
+      "sourceHash": "3310bcac237df5a1cc1939532d5bba3ab3b9f8de7b45dbf857dbecde87026fea",
+      "nombre": "ProyectarClasificacion",
+      "line": 285
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/EscrituraActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.EscrituraActualizacionTipologiaRepository.ComprobarIndicesAsync`0(:IReadOnlyList<IndiceExpedienteTipologiaRow>,:long,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "94d5cb454eb1d9264dc9b72774944ef28f5a670133a23649475ab41b325fbf7d",
+      "nombre": "ComprobarIndicesAsync",
+      "line": 300
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/EscrituraActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.EscrituraActualizacionTipologiaRepository.CrearValoresClasificacion`0(:ClasificacionActualizacionTipologia,:bool,:ModoMutacionTipologiaDocumental,:bool)",
+      "sourceHash": "57c6ad297b9b0624857d462554c5763245bee9ff431f5473a43442c8098e37ae",
+      "nombre": "CrearValoresClasificacion",
+      "line": 321
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/EscrituraActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.EscrituraActualizacionTipologiaRepository.ValidarEscrituraFisicaAsync`0(:string,:Dictionary<string, object>,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "63901e6659a4d045631e6f3843a6aa598d2a1da90ad13bcea8402c7eef8403b4",
+      "nombre": "ValidarEscrituraFisicaAsync",
+      "line": 346
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/EscrituraActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.EscrituraActualizacionTipologiaRepository.ValidarValorColumna`0(:ColumnaEscrituraTipologiaRow,:object?)",
+      "sourceHash": "59930da215bae1df37d2a12aade32b703c402230d1cc55c0cfa420e30e3be25f",
+      "nombre": "ValidarValorColumna",
+      "line": 373
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/EscrituraActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.EscrituraActualizacionTipologiaRepository.ActualizarFilaExactaAsync`0(:string,:Dictionary<string, object>,:Dictionary<string, object>,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "bff7f530f7cc174adde384adc7c9bd41d156a91effa36b79a94f9c87481cbeab",
+      "nombre": "ActualizarFilaExactaAsync",
+      "line": 414
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/EscrituraActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.EscrituraActualizacionTipologiaRepository.CrearInsercion`0(:string,:Dictionary<string, object>)",
+      "sourceHash": "9a80b810da4a2a067bf0bed0e9114e9251add62df5c71874e968332ae5c44aee",
+      "nombre": "CrearInsercion",
+      "line": 428
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/EscrituraActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.EscrituraActualizacionTipologiaRepository.ComprobarResultadoMutacion`1(:QueryResult<T>)",
+      "sourceHash": "fc27b01bfe8d9d06a0402a0c2e264df9a26a23fbd724e139709f2e42dbbb51c3",
+      "nombre": "ComprobarResultadoMutacion",
+      "line": 438
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/EscrituraActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.EscrituraActualizacionTipologiaRepository.ConsultarFilasAsync`1(:QueryOptions,:IDbConnection,:IDbTransaction,:bool,:CancellationToken)",
+      "sourceHash": "e8370fbcc5ae96a5b9766b9fb13a1e3dc433d2e624f111adf99f87cc9395e432",
+      "nombre": "ConsultarFilasAsync",
+      "line": 454
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/EscrituraActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.EscrituraActualizacionTipologiaRepository.CrearFallo`0(:string)",
+      "sourceHash": "48fc1d179d7d544d91b70c57de57a480a4fa9726f2a35480666340446596eb6b",
+      "nombre": "CrearFallo",
+      "line": 468
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/EvidenciaAuditoriaTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.IEvidenciaAuditoriaTipologiaRepository.ConsultarEvidenciaAuditoriaTipologiaAsync`0(:ReferenciaAuditoriaTipologia,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "82511ebad15dd85412610de2bd22b92fee4390ae4346d34dd62ab92a0f5527a7",
+      "nombre": "ConsultarEvidenciaAuditoriaTipologiaAsync",
+      "line": 22
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/EvidenciaAuditoriaTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.EvidenciaAuditoriaTipologiaRepository.EvidenciaAuditoriaTipologiaRepository.ctor(:IDapperCrudEngine)",
+      "sourceHash": "bb2535a0531d3aac60eaa0c7759cf1514975a430b598f9e3bd983a2f3531d3da",
+      "nombre": "EvidenciaAuditoriaTipologiaRepository",
+      "line": 34
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/EvidenciaAuditoriaTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.EvidenciaAuditoriaTipologiaRepository.ConsultarEvidenciaAuditoriaTipologiaAsync`0(:ReferenciaAuditoriaTipologia,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "e60c2d12f6aa2ae12db40eef819c8acb49f25a8125f4ffb146fc527d5cdc13d3",
+      "nombre": "ConsultarEvidenciaAuditoriaTipologiaAsync",
+      "line": 47
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/EvidenciaAuditoriaTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.EvidenciaAuditoriaTipologiaRepository.CompararContenidoAuditoria`0(:string,:ReferenciaAuditoriaTipologia)",
+      "sourceHash": "d4333e41976fc3bc86406842818fb3ed1d3e9541579584418adcb108483519eb",
+      "nombre": "CompararContenidoAuditoria",
+      "line": 92
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/EvidenciaAuditoriaTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.EvidenciaAuditoriaTipologiaRepository.LeerEnteroAuditoria`0(:JsonElement,:string)",
+      "sourceHash": "8e4fd68b459b8bcfa9e1bae5d6ba3ac591107dc8262d392f6034df87ec943dc8",
+      "nombre": "LeerEnteroAuditoria",
+      "line": 126
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/EvidenciaAuditoriaTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.EvidenciaAuditoriaTipologiaRepository.LeerTextoAuditoria`0(:JsonElement,:string)",
+      "sourceHash": "c28795208581a4116ddf4adef289f2392e96b399b4bc3d8563e67eda8421c5ec",
+      "nombre": "LeerTextoAuditoria",
+      "line": 133
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ExpedienteActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.IExpedienteActualizacionTipologiaRepository.ResolverExpedientesDisponiblesAsync`0(:DocumentoInventarioTipologia,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "66b0d6581414b34ff837071e96435f3a512c140484e19b7bc4e7550b48842f62",
+      "nombre": "ResolverExpedientesDisponiblesAsync",
+      "line": 20
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ExpedienteActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.ExpedienteActualizacionTipologiaRepository.ExpedienteActualizacionTipologiaRepository.ctor(:IDapperCrudEngine)",
+      "sourceHash": "dcb0357df982e2588764bcff78e6df904ad374ad49d14bcfe5ab3bb90addfe97",
+      "nombre": "ExpedienteActualizacionTipologiaRepository",
+      "line": 32
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ExpedienteActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.ExpedienteActualizacionTipologiaRepository.ResolverExpedientesDisponiblesAsync`0(:DocumentoInventarioTipologia,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "597c03830d2797f730f5f123a0c6d081e1b1e46c9b7129618e4590a457571711",
+      "nombre": "ResolverExpedientesDisponiblesAsync",
+      "line": 45
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ExpedienteActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.ExpedienteActualizacionTipologiaRepository.ResolverRutaXmlExpedienteAsync`0(:DisponibilidadExpedienteTipologiaRow,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "32668e047f592e26ca24ec24aa35d965e559ee71f3954021f70058c8a0298cf1",
+      "nombre": "ResolverRutaXmlExpedienteAsync",
+      "line": 112
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ExpedienteActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.ExpedienteActualizacionTipologiaRepository.ConsultarAsociacionesExpedienteAsync`1(:QueryOptions,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "7e0933ced5b51ef5ce482bc2fcf7be6d834466e4234a27cac1914a828dbdbada",
+      "nombre": "ConsultarAsociacionesExpedienteAsync",
+      "line": 137
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ExpedienteActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.ExpedienteActualizacionTipologiaRepository.CrearRechazoExpediente`0(:string)",
+      "sourceHash": "56e43b577556e67b73eed38b97f08bb2b221728e827af640ec530d62b9e61bcc",
+      "nombre": "CrearRechazoExpediente",
+      "line": 154
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/PoliticaRetiradaTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.IPoliticaRetiradaTipologiaRepository.ConsultarExigenciaTipologiaAsync`0(:long,:bool,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "0b099e8f0ed25122700b3661fc547130530cc0bfbb01e7e702b4393aa32fcd71",
+      "nombre": "ConsultarExigenciaTipologiaAsync",
+      "line": 21
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/PoliticaRetiradaTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.PoliticaRetiradaTipologiaRepository.PoliticaRetiradaTipologiaRepository.ctor(:IDapperCrudEngine)",
+      "sourceHash": "e762509c74d1e73514f88f642780b0dd511288de58253a53aa1fe6562d27888d",
+      "nombre": "PoliticaRetiradaTipologiaRepository",
+      "line": 32
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/PoliticaRetiradaTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.PoliticaRetiradaTipologiaRepository.ConsultarExigenciaTipologiaAsync`0(:long,:bool,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "b40c8cad816f90ccc5fdd12f2f1c2a40d78dd13dd1bef779422a0855d3888b42",
+      "nombre": "ConsultarExigenciaTipologiaAsync",
+      "line": 46
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ReglaActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.IReglaActualizacionTipologiaRepository.ResolverReglaTipologiaAsync`0(:long,:bool,:long,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "35813fb040d3c0ec59289ba0dee249a57697617a8288db0f1b7967d03300fc29",
+      "nombre": "ResolverReglaTipologiaAsync",
+      "line": 22
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ReglaActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.ReglaActualizacionTipologiaRepository.ReglaActualizacionTipologiaRepository.ctor(:IDapperCrudEngine)",
+      "sourceHash": "9dcaceeace16e0ea05bffc53b0b533b7309ae0e199dbaebc9254a026a9ad032e",
+      "nombre": "ReglaActualizacionTipologiaRepository",
+      "line": 34
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ReglaActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.ReglaActualizacionTipologiaRepository.ResolverReglaTipologiaAsync`0(:long,:bool,:long,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "029a9f2fe8ece8c985742dc4523e4434364ee9b3c43ae3ef2752b9a7176efa63",
+      "nombre": "ResolverReglaTipologiaAsync",
+      "line": 49
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ReglaActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.ReglaActualizacionTipologiaRepository.ConsultarCatalogoUnicoAsync`0(:string,:string,:Dictionary<string, object>,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "3c82f40abf10fa6801d0599d22a6ec80c1d387ba07f9b15df4189062b15eb1bf",
+      "nombre": "ConsultarCatalogoUnicoAsync",
+      "line": 129
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ReglaActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.ReglaActualizacionTipologiaRepository.ConsultarFilasBloqueadasAsync`1(:QueryOptions,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "0ea5859aff2548d2e3c084663c66e686da575c1b173327fddd96698688a26c86",
+      "nombre": "ConsultarFilasBloqueadasAsync",
+      "line": 147
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ReglaActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.ReglaActualizacionTipologiaRepository.CrearRechazoRegla`0(:string)",
+      "sourceHash": "7d31cfde00d09048ed0311b2931140393506401e983e7402d33910e50f0ebb13",
+      "nombre": "CrearRechazoRegla",
+      "line": 165
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/RestriccionesFirmaTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.IRestriccionesFirmaTipologiaRepository.ComprobarDocumentoSinFirmasAsync`0(:DocumentoInventarioTipologia,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "aaf7d2bb88ffdf1999326c3da0bf5f97adb782e6b465c5d3b3bad3602fdf155d",
+      "nombre": "ComprobarDocumentoSinFirmasAsync",
+      "line": 20
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/RestriccionesFirmaTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.RestriccionesFirmaTipologiaRepository.RestriccionesFirmaTipologiaRepository.ctor(:IDapperCrudEngine)",
+      "sourceHash": "33bd351dcf968add433a4097439d795041311e6e93d337a27f01b24841027d23",
+      "nombre": "RestriccionesFirmaTipologiaRepository",
+      "line": 32
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/RestriccionesFirmaTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.RestriccionesFirmaTipologiaRepository.ComprobarDocumentoSinFirmasAsync`0(:DocumentoInventarioTipologia,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "06af0c7591f3923eaa4436ed671ef1f03cb2c4ef6429714f073ccad33f435668",
+      "nombre": "ComprobarDocumentoSinFirmasAsync",
+      "line": 45
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/RestriccionesFirmaTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.RestriccionesFirmaTipologiaRepository.ResolverVersionActual`0(:DocumentoInventarioTipologia,:IReadOnlyList<VersionFirmaTipologiaRow>)",
+      "sourceHash": "0d882880c22c27d5b47f085ee6cd22f84b33f930392af14b790700b9d680f636",
+      "nombre": "ResolverVersionActual",
+      "line": 111
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/RestriccionesFirmaTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.RestriccionesFirmaTipologiaRepository.ValidarIdentidadFirma`0(:DocumentoInventarioTipologia,:RegistroFirmaTipologiaRow)",
+      "sourceHash": "38acec7b647f37b3370feb23dc152b539341b47c4dfd47a32d124cb7278b011a",
+      "nombre": "ValidarIdentidadFirma",
+      "line": 129
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/RestriccionesFirmaTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.RestriccionesFirmaTipologiaRepository.ConsultarFuentesFirmaAsync`1(:QueryOptions,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "e614ef9f823b2d793bdb0407b4549941158759110d7297ea7054b0b2f9dbd332",
+      "nombre": "ConsultarFuentesFirmaAsync",
+      "line": 150
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/RestriccionesFirmaTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.RestriccionesFirmaTipologiaRepository.CrearRechazoFirma`0(:string)",
+      "sourceHash": "4cb68f807d47082a1f879c50e5cbda27b4ec4720bd7e2de27e5efdbf020e1c19",
+      "nombre": "CrearRechazoFirma",
+      "line": 167
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/UbicacionesRecuperacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.IUbicacionesRecuperacionTipologiaRepository.ConsultarAliasesConfigurados`0()",
+      "sourceHash": "ebbdd6901fb950f7d16f96624210fd61b515671405e680ee4fb923244fb60f82",
+      "nombre": "ConsultarAliasesConfigurados",
+      "line": 14
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/UbicacionesRecuperacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.IUbicacionesRecuperacionTipologiaRepository.ConsultarUbicacionesConfiguradasAsync`0(:string,:CancellationToken)",
+      "sourceHash": "48d0b195f860648e3805f89a057d94bf4ddcacd07fafe3d779c3c134a0ad60c8",
+      "nombre": "ConsultarUbicacionesConfiguradasAsync",
+      "line": 19
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/UbicacionesRecuperacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.UbicacionesRecuperacionTipologiaRepository.UbicacionesRecuperacionTipologiaRepository.ctor(:IDbConnectionFactory,:IDapperCrudEngine)",
+      "sourceHash": "bcffef0df2acb7e53a61af6295c9d07942cd6370f0e421fd8b768e3433966a73",
+      "nombre": "UbicacionesRecuperacionTipologiaRepository",
+      "line": 31
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/UbicacionesRecuperacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.UbicacionesRecuperacionTipologiaRepository.ConsultarAliasesConfigurados`0()",
+      "sourceHash": "a2058037d7c6e2c9d5cf34f71de4bfa9eae23a11df2777252ee02522d13aca0e",
+      "nombre": "ConsultarAliasesConfigurados",
+      "line": 36
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/UbicacionesRecuperacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.UbicacionesRecuperacionTipologiaRepository.ConsultarUbicacionesConfiguradasAsync`0(:string,:CancellationToken)",
+      "sourceHash": "81f01cbbeac03f5503f03365a8a679404a59e3577235398a5751b0e52e732b8f",
+      "nombre": "ConsultarUbicacionesConfiguradasAsync",
+      "line": 43
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/UnicidadActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.IUnicidadActualizacionTipologiaRepository.ComprobarUnicidadTipologiaAsync`0(:DocumentoInventarioTipologia,:ReglaTipologiaAcreditada,:string,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "69820354dddfd52aa45f838ebeaec831446eef99416baada6767d9ec26647c53",
+      "nombre": "ComprobarUnicidadTipologiaAsync",
+      "line": 23
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/UnicidadActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.UnicidadActualizacionTipologiaRepository.UnicidadActualizacionTipologiaRepository.ctor(:IDapperCrudEngine)",
+      "sourceHash": "8835f7a0ea4563d3e307fa0a0081909089d81b1e97f4b90b8177671a94cfe078",
+      "nombre": "UnicidadActualizacionTipologiaRepository",
+      "line": 35
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/UnicidadActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.UnicidadActualizacionTipologiaRepository.ComprobarUnicidadTipologiaAsync`0(:DocumentoInventarioTipologia,:ReglaTipologiaAcreditada,:string,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "09746694332a92545ed44d67cc10e96123095657bb0bcefc14103d2c534c14ff",
+      "nombre": "ComprobarUnicidadTipologiaAsync",
+      "line": 50
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/UnicidadActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.UnicidadActualizacionTipologiaRepository.ConsultarUnicidadBloqueadaAsync`1(:QueryOptions,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "0c872ab0c168ca0aa97bb1de55681cf7d960870a1c3174aa4448a87cefd8fd8d",
+      "nombre": "ConsultarUnicidadBloqueadaAsync",
+      "line": 108
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/UnicidadActualizacionTipologiaRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales.Actualizacion.UnicidadActualizacionTipologiaRepository.CrearRechazoUnicidad`0(:string)",
+      "sourceHash": "674c4d1837fe585977495de0660d115a0301d4318d731a98aab3a8055ec9c511",
+      "nombre": "CrearRechazoUnicidad",
+      "line": 125
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/GestorDocumental/TipologiasDocumentales/Actualizacion/WorkflowRadicacion/ActualizarTipologiaWorkflowRadicacionController.cs:DocuArchi.Api.Controllers.GestorDocumental.TipologiasDocumentales.Actualizacion.WorkflowRadicacion.ActualizarTipologiaWorkflowRadicacionController.ActualizarTipologiaWorkflowRadicacionController.ctor(:IActualizacionTipologiaWorkflowRadicacionService,:IErrorActualizacionTipologiaFactory)",
+      "sourceHash": "6ba0120619320d7ced3a589a528c52d36633f0d8febb8b1454975a9b09420580",
+      "nombre": "ActualizarTipologiaWorkflowRadicacionController",
+      "line": 24
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/GestorDocumental/TipologiasDocumentales/Actualizacion/WorkflowRadicacion/ActualizarTipologiaWorkflowRadicacionController.cs:DocuArchi.Api.Controllers.GestorDocumental.TipologiasDocumentales.Actualizacion.WorkflowRadicacion.ActualizarTipologiaWorkflowRadicacionController.ActualizarTipologiaWorkflowRadicacionAsync`0(:string,:ActualizarTipologiaWorkflowRadicacionRequestDto?,:CancellationToken)",
+      "sourceHash": "822ab1857a9b8e82761010d597c07c9000544a3480aa9f5335db30f9e4e97376",
+      "nombre": "ActualizarTipologiaWorkflowRadicacionAsync",
+      "line": 32
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/DependencyInjection/ActualizacionTipologiaServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.ActualizacionTipologiaServiceCollectionExtensions.AgregarActualizacionTipologiaDocumental`0(this:IServiceCollection)",
+      "sourceHash": "96e475f8be3c46a78cc06389b39577d642d6bccc1a147b5a46295dfce92bac3a",
+      "nombre": "AgregarActualizacionTipologiaDocumental",
+      "line": 16
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/DependencyInjection/GestorDocumentalServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.GestorDocumentalServiceCollectionExtensions.AddGestorDocumental`0(this:IServiceCollection,:IConfiguration)",
+      "sourceHash": "30f685b405749aa669b7652fcda80a008dbcb8f952090cfe4444dd81ae83a5de",
+      "nombre": "AddGestorDocumental",
+      "line": 22
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/TipologiasDocumentales/Actualizacion/FronteraHttpActualizacionTipologia.cs:DocuArchi.Api.Infrastructure.TipologiasDocumentales.Actualizacion.FronteraHttpActualizacionTipologia.FronteraHttpActualizacionTipologia.ctor(:IErrorActualizacionTipologiaFactory)",
+      "sourceHash": "4a65863de27d300899715b17b500df02ac29696691b60b1754786115f29b6135",
+      "nombre": "FronteraHttpActualizacionTipologia",
+      "line": 22
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/TipologiasDocumentales/Actualizacion/FronteraHttpActualizacionTipologia.cs:DocuArchi.Api.Infrastructure.TipologiasDocumentales.Actualizacion.FronteraHttpActualizacionTipologia.OnResourceExecutionAsync`0(:ResourceExecutingContext,:ResourceExecutionDelegate)",
+      "sourceHash": "b321e09aebb4222fa58b57ccfdb7d11461e3eab78e7086816339a9da8daf1d92",
+      "nombre": "OnResourceExecutionAsync",
+      "line": 29
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/TipologiasDocumentales/Actualizacion/FronteraHttpActualizacionTipologia.cs:DocuArchi.Api.Infrastructure.TipologiasDocumentales.Actualizacion.FronteraHttpActualizacionTipologia.OnActionExecutionAsync`0(:ActionExecutingContext,:ActionExecutionDelegate)",
+      "sourceHash": "41d7fa4048389561db378ef5dbd8957a551e8146544dfaad64692808be8d3583",
+      "nombre": "OnActionExecutionAsync",
+      "line": 47
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/TipologiasDocumentales/Actualizacion/FronteraHttpActualizacionTipologia.cs:DocuArchi.Api.Infrastructure.TipologiasDocumentales.Actualizacion.FronteraHttpActualizacionTipologia.OnExceptionAsync`0(:ExceptionContext)",
+      "sourceHash": "60350440e948422c49c49030e22c8808fcc66e3e0dd5a396cb94147f82da6014",
+      "nombre": "OnExceptionAsync",
+      "line": 62
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/TipologiasDocumentales/Actualizacion/FronteraHttpActualizacionTipologia.cs:DocuArchi.Api.Infrastructure.TipologiasDocumentales.Actualizacion.FronteraHttpActualizacionTipologia.ObtenerCorrelacionSegura`0(:HttpContext)",
+      "sourceHash": "69baa5ad151613412419975a58d6cc0f4f86bb245251f66515d6ec987814a410",
+      "nombre": "ObtenerCorrelacionSegura",
+      "line": 75
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/TipologiasDocumentales/Actualizacion/FronteraHttpActualizacionTipologia.cs:DocuArchi.Api.Infrastructure.TipologiasDocumentales.Actualizacion.FronteraHttpActualizacionTipologia.CrearResultadoJson`0(:int,:AppResponses<ActualizarTipologiaDocumentalResponseDto>)",
+      "sourceHash": "c05599c21754986b68e4b1cd1f19584a420b3e54f5028b53cae49c524e06a6d4",
+      "nombre": "CrearResultadoJson",
+      "line": 86
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/TipologiasDocumentales/Actualizacion/FronteraHttpActualizacionTipologia.cs:DocuArchi.Api.Infrastructure.TipologiasDocumentales.Actualizacion.FronteraHttpActualizacionTipologia.CrearError`0(:HttpContext,:string,:Exception?)",
+      "sourceHash": "dccd921d20881ab42b3344c929b8ba20a34a6754866e9937541b949d181b8281",
+      "nombre": "CrearError",
+      "line": 94
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/TipologiasDocumentales/Actualizacion/FronteraHttpActualizacionTipologia.cs:DocuArchi.Api.Infrastructure.TipologiasDocumentales.Actualizacion.FronteraHttpActualizacionTipologia.AdmiteRespuestaJson`0(:HttpContext)",
+      "sourceHash": "d5cad135ae902d546d12d3494623277c12c5b50d80300afa38a80f99e74032b9",
+      "nombre": "AdmiteRespuestaJson",
+      "line": 103
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/TipologiasDocumentales/Actualizacion/ResultadoAutorizacionActualizacionTipologia.cs:DocuArchi.Api.Infrastructure.TipologiasDocumentales.Actualizacion.ResultadoAutorizacionActualizacionTipologia.HandleAsync`0(:RequestDelegate,:HttpContext,:AuthorizationPolicy,:PolicyAuthorizationResult)",
+      "sourceHash": "482bc81a009a9b1e8b5c302c370d163a13d1cc4b475b8f0641245ff7e785234e",
+      "nombre": "HandleAsync",
+      "line": 22
+    }
+  ],
+  "exclusions": [
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionAccesoMySqlTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionAutorizacionTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionContratoTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionCoordinacionMySqlTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionCoordinacionTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionDocumentoTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionDurableTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionErroresTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionEscrituraMySqlTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionEvidenciaTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionExpedienteTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionFirmaTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionHttpTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionInicioSesionMySqlTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionLecturaIndeterminadaTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionMySqlTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionPermisosTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionPlanTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionPoliticaTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionRecuperacionMySqlTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionRecuperacionTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionReemplazoTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionReglaTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionUnicidadTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionXmlTests.cs: prueba/tooling/generado"
+  ],
+  "findings": [
+    "ASYNC_SUFFIX: MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ExploradorManifiestosTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.IExploradorManifiestosTipologia.ExplorarManifiestosPendientesAsync`0(:UbicacionRecuperacionTipologia,:CancellationToken): alinear Async con la firma asíncrona.",
+    "NAME_ACTION_OBJECT: MiApp.Services:Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ServicioInicioRecuperacionTipologia.cs:MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ServicioInicioRecuperacionTipologia.ExecuteAsync`0(:CancellationToken): usar verbo en español y objeto/finalidad o justificar nombre impuesto.",
+    "NAME_ACTION_OBJECT: MiApp.Services:Service/Seguridad/Autorizacion/Constructoras/GestionDocumentalClaimsBuilder.cs:MiApp.Services.Service.Seguridad.Autorizacion.Constructoras.GestionDocumentalClaimsBuilder.Build`0(:RemitDestInternoPerfilProduccion): usar verbo en español y objeto/finalidad o justificar nombre impuesto.",
+    "NAME_ACTION_OBJECT: MiApp.Services:Service/Seguridad/Autorizacion/Constructoras/RadicacionClaimsBuilder.cs:MiApp.Services.Service.Seguridad.Autorizacion.Constructoras.RadicacionClaimsBuilder.Build`0(:PerfilarUsuarioRadicador): usar verbo en español y objeto/finalidad o justificar nombre impuesto.",
+    "NAME_ACTION_OBJECT: MiApp.Services:Service/Seguridad/Autorizacion/Constructoras/WorkflowClaimsBuilder.cs:MiApp.Services.Service.Seguridad.Autorizacion.Constructoras.WorkflowClaimsBuilder.Build`0(:PermisosUsuarioWorkflow): usar verbo en español y objeto/finalidad o justificar nombre impuesto.",
+    "NAME_ACTION_OBJECT: DocuArchi.Api:Infrastructure/TipologiasDocumentales/Actualizacion/ResultadoAutorizacionActualizacionTipologia.cs:DocuArchi.Api.Infrastructure.TipologiasDocumentales.Actualizacion.ResultadoAutorizacionActualizacionTipologia.HandleAsync`0(:RequestDelegate,:HttpContext,:AuthorizationPolicy,:PolicyAuthorizationResult): usar verbo en español y objeto/finalidad o justificar nombre impuesto."
+  ],
+  "notes": [
+    "Cinco hallazgos de nombres requieren excepciones verificables; no son un PASS.",
+    "ASYNC_SUFFIX en interfaz IAsyncEnumerable es un falso positivo mecánico corregido en tooling con regresiones.",
+    "Los intentos preparatorios con ruta relativa no produjeron inventario; el request efectivo usa ruta absoluta por el cwd de npm."
+  ]
+}

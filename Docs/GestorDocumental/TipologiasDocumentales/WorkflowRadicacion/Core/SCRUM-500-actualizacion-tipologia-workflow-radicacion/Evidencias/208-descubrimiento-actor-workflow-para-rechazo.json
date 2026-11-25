@@ -1,0 +1,82 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-23T21:55:09.373Z",
+  "phase": "read_only_workflow_state_after_user_transition",
+  "workflowAlias": "WF",
+  "requestedWorkflowUser": 137,
+  "tableEngines": [
+    {
+      "TABLE_NAME": "actividades_generales_workflow",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "configuracion_gabinete",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "dat_adic_tarcontabilidadccv",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "estados_tarea_workflow",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "inicio_tareas_workflow",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "ENGINE": "MyISAM"
+    }
+  ],
+  "activeStates": [
+    {
+      "IdEstado": 2853,
+      "IdTarea": 1149,
+      "IdRuta": 9,
+      "IdActividad": 92,
+      "NombreActividad": "AUXILIARCONTABLE",
+      "IdUsuarioDirecto": 63,
+      "IdUsuarioFlujo": 0,
+      "Estado": 0,
+      "EstadoActividadRadicacion": 0,
+      "FechaFin": null,
+      "FechaSeleccion": "2026-11-23 10:52:51.000000",
+      "TipoActividad": "USUARIO"
+    }
+  ],
+  "actors": [
+    {
+      "IdUsuario": 137,
+      "IdGestion": 141,
+      "IdRuta": 9,
+      "IdActividad": 91,
+      "EstadoGrupo": 1,
+      "EstadoRuta": 1
+    }
+  ],
+  "gestionRelations": [
+    {
+      "IdGestion": 141,
+      "IdWorkflow": 137
+    }
+  ],
+  "permissionRows": [
+    {
+      "IdUsuario": 137,
+      "UTIL_WF_UPDATE_TIPOLOGIA": 0
+    }
+  ],
+  "taskRows": [
+    {
+      "IdTarea": 1149,
+      "RADICADO": "2600496700167",
+      "ID_GABINETE": 13,
+      "estado_modulo_radicado": 0
+    }
+  ],
+  "realPatchSent": false,
+  "realSqlWritesExecutedByAgent": false,
+  "realSchemaChangesExecutedByAgent": false
+}

@@ -1,0 +1,37 @@
+# Asignación administrativa de permisos — SCRUM-500
+
+**Investigación histórica fuera del foco aclarado por el usuario.** La revisión vigente es [12-Asignacion-Permisos-Inicio-Sesion.md](12-Asignacion-Permisos-Inicio-Sesion.md): asignación al iniciar sesión dentro de este repositorio y sus hermanos. Las propuestas de modificar Docuadministracion descritas abajo no constituyen una dependencia ni un cambio autorizado de alcance de SCRUM-500.
+
+El mecanismo existente se encontró en la aplicación de escritorio **Docuadministracion**, proyecto WinForms VB.NET `administracion.vbproj`, dirigido a .NET Framework 4.0. La copia inspeccionada está en `D:/imagenesda/desarrollo/copiaservercamara/Proyectos-General/Docuadministracion/administracion/administracion`. Sus fuentes de perfiles contienen actualizaciones de 2025/2026; las otras copias homónimas localizadas son anteriores. Esto identifica código disponible, sin demostrar qué ejecutable está desplegado.
+
+La [evidencia 76](Evidencias/76-exploracion-asignacion-administrativa.json) registra 25 fuentes con SHA-256, símbolos/líneas y siete archivos candidatos. Se buscaron los tres flags nuevos en 475 archivos VB de esa aplicación, excluyendo `bin` y `obj`: ninguno aparece. Se inspeccionaron también el legado web, repositorios modernos de perfiles y la cadena de emisión de claims. No se ejecutó administración, no se abrió una base de negocio y no se modificó código productivo.
+
+## Circuito comprobado
+
+Las rutas siguientes son relativas a la raíz de Docuadministracion indicada arriba. Son archivos/símbolos reales, no endpoints HTTP.
+
+| Módulo | Apertura y lectura | Guardado existente | Tabla y alcance |
+|---|---|---|---|
+| Workflow | `Workflow/Formworkflowlistarusuario.vb:56`, menú Perfilar usuario; también `Gestor/FormLista_Usuario_Gestion.vb:805`, menú Permisos workflow. `Classworkflowusuario.ListaPermisosUsuarioWorflow` (línea 228) ejecuta SELECT explícito; `ListaDetallePermisosUsuarioWorkflow` (293) crea las casillas con `Tag` igual a la columna | `Formworkflowperfilusuario.Button1_Click` (43) llama `Classworkflowusuario.ActualizaPerfilUsuarioWorkflow` (1211). Recorre las casillas desde índice 1 y construye UPDATE con valores 0/1 | `permisos_usuario_workflow`, WHERE `Usuario_Workflow_idU_suario`. Conserva el usuario Workflow relacionado y el índice de conexión recibido; no sustituirlos por el ID de Gestión |
+| Radicación | `Radicacion/FormListaUsuarioRadicado.vb:40`, menú Perfilar usuario; también `Gestor/FormLista_Usuario_Gestion.vb:1099`, menú Permisos radicación. `ClassUsuarioRadicador.ListaPerfilUsuarioRadicado` (8) selecciona columnas explícitas y crea casillas | `FormPerfilaUsuario.ButtonAplicar_Click` (6) llama `ClassRadicado.ActualizaPerfilRadicador` (1416). El primer elemento representa `Permiso_Radicado`; el resto usa `Tag` y valores 0/1 | `perfilar_usuario_radicador`, WHERE `Usuario_Radicador_id_usuario`. Desde Gestión resuelve previamente al usuario de Radicación relacionado |
+| Producción/Gestión | `Gestor/FormLista_Usuario_Gestion.vb:1132`, menú Permisos gestión. `ClassRemitDestInternoPerfilProduccion.ListarPerfilUsuarioGestion` (2) hace SELECT explícito y crea casillas | `FormPerfilArchivo.Button1_Click` (23) comprueba si existe perfil y llama `ClassGestorUsuario.ActualizarPerfilUsuarioGestion` (1714) para UPDATE por `Tag`; si falta, invoca el INSERT administrativo existente | `remit_dest_interno_perfil_produccion`, WHERE `remit_dest_interno_idremit_dest_interno`, conexión lógica índice 0 |
+
+En Producción existe el precedente exacto: `ClassRemitDestInternoPerfilProduccion.vb:37` selecciona `UTIL_MIGRA_UPDATE_TIPOLOGIA`; en la línea 460 crea la casilla «Activa actualización de tipología en el módulo de migración» y asigna ese nombre al `Tag`. El UPDATE común de Gestión la persiste junto con las demás opciones. Ese flag y su significado deben conservarse separados del nuevo permiso de Producción.
+
+El acceso de esta aplicación pasa por `Sic/FormLogin.Buttonaceptar_Click`, `Classiniciosesion.Validando_Login_Usuario` y `Inicio_session_admistracion`. Son un flujo de conexión y sesión de escritorio; no constituyen una autorización JWT ni una política de Controller. No se verificó su ejecución autenticada ni se trasladan sus supuestos al contrato HTTP nuevo.
+
+## Cambio mínimo identificado para 4.28
+
+Para cada módulo, agregar su columna al SELECT administrativo existente y una casilla explícita con el `Tag` correspondiente: `UTIL_WF_UPDATE_TIPOLOGIA`, `UTIL_RA_UPDATE_TIPOLOGIA` y `UTIL_PR_UPDATE_TIPOLOGIA`. Los UPDATE existentes ya consumen esos `Tag`; no hace falta inventar una API administrativa para explicar la persistencia encontrada. Deben preservarse el primer elemento especial de WF («Todas»), el primer permiso de RA y la selección de usuario/conexión de cada módulo.
+
+Los INSERT también requieren revisión de compatibilidad. Los generadores `SolicitaSqlInsertPermisosUsuarioWorkflow`, `SolicitaSqlInsertPermisosUsuarioRadicacion` y `SolicitaSqlInsertPermisosUsuarioGestion` toman nombres y valores de los elementos. En cambio, `ClassRadicado.Inserta_Perfil_Radicador` (1467), invocado por el controlador de evento Guardar, tiene columnas fijas y valores posicionales: agregar una casilla sin revisar esa ruta puede desalinearlos. Su botón Guardar está oculto en el diseñador inspeccionado; no se afirma que sea una ruta usada en el despliegue. Asimismo, el INSERT alternativo `Crea_Perfil_Gestion_Archivo_Fisico` consume los elementos sin el filtro de `Tag` vacío que sí usa el UPDATE: no se declara compatible sin una prueba específica de alta de perfil.
+
+La comprobación pendiente debe persistir 0 y 1, volver a abrir cada perfil, verificar independencia entre módulos y conservar los permisos previos. Para 4.29, la cadena moderna real vuelve a leer perfiles en `InicioModuloGestorL.IniciaModuloGestorToken`, construye los claims y emite un JWT nuevo mediante `AutenticacionApplicationService`/`TokenService`. Los constructores ya incluyen los tres flags. Guardar una casilla no cambia el contenido de un JWT emitido anteriormente. La renovación/reemisión completa aún debe probarse; el servicio RefreshToken encontrado tiene su implementación comentada.
+
+## Estado y trazabilidad
+
+La tarea **4.28 continúa pendiente**: se localizó el mecanismo, pero todavía no se conectaron ni probaron las casillas nuevas. Se mantienen **26/52 tareas** y el checkpoint funcional [75](Evidencias/75-checkpoint-implementacion.json); esta búsqueda no es otra ejecución de sus 186 pruebas ni una aceptación DOC/LEG/ERR completa.
+
+Docuadministracion está fuera de los cinco repositorios satélite registrados actualmente por OPSXJ. El hallazgo debe incorporarse al refinamiento/plan de impacto nativo antes de implementar allí, con un traspaso concreto; no se agrega un satélite ni se modifica un respaldo por inferencia. Deben incluirse las normas [LEG-01 a LEG-08](../../../../../Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md), [ERR-01 a ERR-08](../../../../../Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md) y [DOC-01 a DOC-08](../../../../../Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md), declarando la aplicabilidad real de cada una al destino.
+
+Este mecanismo administra permisos de usuario. No modifica almacenamiento, expedientes ni XML de documentos. La posible alta administrativa de un perfil no autoriza crear documento o registro de inventario ausente en la API de tipología; se mantiene D-14.

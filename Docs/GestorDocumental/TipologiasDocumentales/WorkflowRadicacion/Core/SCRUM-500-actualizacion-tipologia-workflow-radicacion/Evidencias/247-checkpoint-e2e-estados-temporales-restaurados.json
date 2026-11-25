@@ -1,0 +1,587 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T12:07:41.455Z",
+  "phase": "controlled_restriction_cases_complete",
+  "verdict": "PASS",
+  "cases": [
+    {
+      "caseId": "REAL-COM-02-CIERRE-CONTROLADO",
+      "httpStatus": 409,
+      "durationMs": 197,
+      "errorCode": "TIPDOC-UPD-EXPEDIENTE-UNAVAILABLE",
+      "requestId": "0HNQ9N7DQ8245:00000001",
+      "patchAttempts": 1
+    },
+    {
+      "caseId": "REAL-COM-02-FLAG-FIRMA-CONTROLADO",
+      "httpStatus": 409,
+      "durationMs": 136,
+      "errorCode": "TIPDOC-UPD-DOCUMENT-SIGNED",
+      "requestId": "0HNQ9NI6NBQ3L:00000001",
+      "patchAttempts": 1
+    }
+  ],
+  "originalStatesRestored": true,
+  "restorationChecks": {
+    "documentCompletelyUnchanged": true,
+    "inventoryCompletelyUnchanged": true,
+    "indicesCompletelyUnchanged": true,
+    "expedienteAndXmlBytesUnchanged": true,
+    "signatureAndVersionCountsUnchanged": true,
+    "noTypologyChangeAuditsAddedOrModified": true,
+    "workflowContextUnchanged": true,
+    "sharedInventoriesIndicesAndXmlUnchanged": true,
+    "originalStatesRestored": true
+  },
+  "sharedScope": {
+    "inventoryRecords": 713,
+    "indexRecords": 641,
+    "xmlDocuments": 700,
+    "inventoryRowsSha256": "d85794067d6362fc088192f9c5979cd92420b03964e70fa1f8ec6625e24c083e",
+    "indexRowsSha256": "4dfdc6b480fc5550ad9e992129253ba092076644ff265b945e8f2303b127493d"
+  },
+  "productionSourcesUnchanged": true,
+  "productionSourceCount": 60,
+  "sourceCheckpointSha256": "cceda43bd110b06b5f128e0b2c15553076a1baf10315252b339d2ed23ec26363",
+  "storageSourcesUnchanged": 20,
+  "sources": [
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/GestorDocumental/TipologiasDocumentales/Actualizacion/ActualizarTipologiaDocumentalResponseDto.cs",
+      "sha256": "c653f7b4da1adb4c5144d771c2147853929a1cc918cff8693df2e72e0e63576a"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/GestorDocumental/TipologiasDocumentales/Actualizacion/ActualizarTipologiaWorkflowRadicacionRequestDto.cs",
+      "sha256": "731686d70302b4e70cc3c56969c445233be4a6412f751f8b41396e3a2a544ac0"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Workflow/Usuario/PermisosUsuarioWorkflow.cs",
+      "sha256": "5bbf952d16fbc5fb28477f9313a4ea2d08463e828b4716355677cb97415e3555"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Radicacion/Usuario/PerfilarUsuarioRadicador.cs",
+      "sha256": "78ad75f5c783c305fc37c2ae1ab5d50467bd8988b962321a1d64322fdcdd81d8"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/GestorDocumental/usuario/RemitDestInternoPerfilProduccion.cs",
+      "sha256": "7310b70f0d715f4ce49d948db9c46753288445068d9355a472181bb5b0ff1893"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Seguridad/Autorizacion/Permisos/DocuArchiPermissionsWF.cs",
+      "sha256": "0708207b0212e1707de40bef3a0785fce39e25daa8af0f34b95754de10d74d89"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Seguridad/Autorizacion/Claims/DocuArchiWFClaims.cs",
+      "sha256": "60a8b9156855a17561d40e902d688d8295cdd4557ac1b972d7cca856545d836e"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Seguridad/Autorizacion/Constructoras/WorkflowClaimsBuilder.cs",
+      "sha256": "6ef55f6ad9e12d3cf8b500508cc8859cc26c770c053fd0f0377532afccc5cd80"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Seguridad/Autorizacion/Metadata/WF/WorkflowPermissionMetadata.cs",
+      "sha256": "cc9e7fedd595fb2cdfc4d80ab84351cc0ede73f4949986640f754b251cf6312a"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Seguridad/Autorizacion/Permisos/DocuArchiPermissionsRA.cs",
+      "sha256": "a7e9edf2aa61aef844d5bea4f989f9d4964e46942c1aec9d463a3914519c9876"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Seguridad/Autorizacion/Claims/DocuArchiRAClaims.cs",
+      "sha256": "f0ff13377c06931526b416489416b84c85bfb77d0b9e79f4bce5d4dc6475524b"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Seguridad/Autorizacion/Constructoras/RadicacionClaimsBuilder.cs",
+      "sha256": "ff0fc417c6f42ba260939b19a5c0f606064f39578196c6ca12c1f2cbcab1e2e0"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Seguridad/Autorizacion/Metadata/RA/RadicacionPermissionMetadata.cs",
+      "sha256": "ce1b673294135461ab7400d0dbb60421071a24bd9f4d3f0f2383631492d91f94"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Seguridad/Autorizacion/Permisos/DocuArchiPermissionsGD.cs",
+      "sha256": "59ccb59f15371c2d410e4b25dec18b07b6ea84fb3220a9d8b677395200229079"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Seguridad/Autorizacion/Claims/DocuArchiGDClaims.cs",
+      "sha256": "7df9a405869b1e72a55433471cb401ee34da34b78b5157bde8934817b90a2c53"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Seguridad/Autorizacion/Constructoras/GestionDocumentalClaimsBuilder.cs",
+      "sha256": "d615d9b45307a34ef1b334461e3a59cf1359d26abf2220b68fcb91cb810f1b30"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Seguridad/Autorizacion/Metadata/GD/GestionDocumentalPermissionMetadata.cs",
+      "sha256": "cfe2f61044b5004df22f75b1fe18ab336bfda175b8320bf99f8e8a41f2c724d9"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/GestorDocumental/TipologiasDocumentales/Actualizacion/ResultadoPreparacionXmlTipologia.cs",
+      "sha256": "76746656ad0546e1e696822618c27eabb43706613ba3d25c751e19f05f035fe7"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/GestorDocumental/TipologiasDocumentales/Actualizacion/PreparadorXmlTipologiaDocumental.cs",
+      "sha256": "2b14f66e4d4a2250926a253f26c7f17c2847979ac56170679aa581fcb9987dcb"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/GestorDocumental/TipologiasDocumentales/Actualizacion/FalloActualizacionTipologiaException.cs",
+      "sha256": "72f92a5356afe82488cf2bdfdf99c8155adac37ddb7764bf296eb62a6c2ab038"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/GestorDocumental/TipologiasDocumentales/Actualizacion/ReglaTipologiaAcreditada.cs",
+      "sha256": "464afadb3d05b076df960298fa59eaeeba6b57723f35307337f21e7284ddb818"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/PoliticaRetiradaTipologiaRepository.cs",
+      "sha256": "793b0d210a059c943dc820c129939234d7723f7d6310d1b79b567b9b982741e5"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ReglaActualizacionTipologiaRepository.cs",
+      "sha256": "eb1ed06132651a89ed27226af9b9a9c62265deaa446522cc9265fa9fbda18f61"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/GestorDocumental/TipologiasDocumentales/Actualizacion/PlanMutacionTipologiaDocumental.cs",
+      "sha256": "fe5977e43e821722504b585d3cf86111d531a5834af9afd202301273a7ad9aa6"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/GestorDocumental/TipologiasDocumentales/Actualizacion/PlanificadorMutacionTipologiaDocumental.cs",
+      "sha256": "615177bad234cc3285968c084ff8d40499fb972b29ce3f5601b082779316685d"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/GestorDocumental/TipologiasDocumentales/Actualizacion/DocumentoInventarioTipologia.cs",
+      "sha256": "852c97676371a29b67fd97189056d76552cb13c8be194249e2f5f44668f75605"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/DocumentoInventarioTipologiaRepository.cs",
+      "sha256": "c8f4ee452b58ec3e34269845d143e1ac510f23e5251a965c73d51ba5e56c3efe"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/GestorDocumental/TipologiasDocumentales/Actualizacion/RestriccionesFirmaTipologia.cs",
+      "sha256": "043fd6cddde53b9b8d241f9c5ff410cc29caef631f2c6bda4aefefef80c2daae"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/RestriccionesFirmaTipologiaRepository.cs",
+      "sha256": "1372d997a8af99f34a2cbe27fa74b01c6a16544217435905d733cf851ed367b5"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/GestorDocumental/TipologiasDocumentales/Actualizacion/ExpedienteActualizacionTipologia.cs",
+      "sha256": "015631e8f8a35934389d9754af0c7a84c6ed20bff53925f3595206bfa1c7a4a3"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ExpedienteActualizacionTipologiaRepository.cs",
+      "sha256": "20b1c30b767e24398f19d8d370e08e6437355b5004795af361e136c71f14190a"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/UnicidadActualizacionTipologiaRepository.cs",
+      "sha256": "48e593e47cd0b83079203fa7034ac31e6aa7e18e6a6b1786c469cae23322e802"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ErrorActualizacionTipologiaFactory.cs",
+      "sha256": "63125ebf13d07c65c1df43bf7883f1650f94b68f31d22a55d5afdb6d7c3c2cec"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/GestorDocumental/TipologiasDocumentales/Actualizacion/EvidenciaAuditoriaTipologia.cs",
+      "sha256": "0ff59053688453f143173a421ab711dc804ec8a334bd7e1a0ce4ac19eea5e991"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/EvidenciaAuditoriaTipologiaRepository.cs",
+      "sha256": "86eb4ccf23c2546fd2179fda18a7322c58bc8191383ac942ffdc93cf42b27ac1"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/GestorDocumental/TipologiasDocumentales/Actualizacion/ResultadoEscrituraTipologia.cs",
+      "sha256": "49fec50d6f5abebe275ac33a29a5fd152ec3e43f592f8c4dd8c669fd14ed05a7"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/EscrituraActualizacionTipologiaRepository.cs",
+      "sha256": "94ed602785118422aee14b8ab61ec9f8f4c3d28116d35c9e5361482634ff5048"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/GestorDocumental/TipologiasDocumentales/Actualizacion/ContextoAutorizadoTipologia.cs",
+      "sha256": "fe1451d9ee9b007c7a3231611482b262c4e6e2858a9e80d7a7fb78a173584962"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ContextoActualizacionTipologiaRepository.cs",
+      "sha256": "4a23ce5a036f09f178107830f2bec702167b6dac38e8a5ab024cccc2c31720d5"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/GestorDocumental/TipologiasDocumentales/Actualizacion/AutorizacionActualizacionTipologiaService.cs",
+      "sha256": "f11937ee2fc007f1b91a97f602da046f77d3ebb547bc891ba6d53d716e04730f"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/GestorDocumental/TipologiasDocumentales/Actualizacion/ManifiestoRecuperacionTipologia.cs",
+      "sha256": "9c1cbe0cb1bdd3b34aab6a963301614175593318794f43f525cbcec8a319d9ae"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ProteccionArchivosTipologia.cs",
+      "sha256": "a4e9e56ef2883e450efc186cd286bd50ed3fe609f6fbb358550595d1897de5e9"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs",
+      "sha256": "0437be3473f99fcebe6ca3a87e0a7be489dd06fd003e831c41cc8043930552cb"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/GestorDocumental/TipologiasDocumentales/Actualizacion/CoordinacionTransaccionalTipologia.cs",
+      "sha256": "4d98f22ffeaf18dfde9e7dd936b629da21f6a5ac8f8d1600086f65df6cd024c6"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/GestorDocumental/TipologiasDocumentales/Actualizacion/PreparadorTransaccionalTipologia.cs",
+      "sha256": "bde8886608e39408e8a4af805f56b4e1704f0df30455ab3fb270b414d42e18c5"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs",
+      "sha256": "d1802f3fbe8571729484b7acbc3a2cb4e92af5d7f7d19b7e2dc487331f539aa7"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/GestorDocumental/TipologiasDocumentales/Actualizacion/CoordinadorActualizacionTipologia.cs",
+      "sha256": "91eb0c887670385515e9d0c5e93c249b424be6eec846bfe8d8205f23939acc20"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/GestorDocumental/TipologiasDocumentales/Actualizacion/RecuperacionPendienteTipologia.cs",
+      "sha256": "51e118e55fb8cb178c880392ac82a65fb2d06448af9486202bd8ee45898b6ded"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/UbicacionesRecuperacionTipologiaRepository.cs",
+      "sha256": "58102cb8369e48aa2729bf9b7a99142b5e190e750750bf072e657cb19fceb6b5"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ExploradorManifiestosTipologia.cs",
+      "sha256": "2255ba24f3d1969f73355d4d61636ce3d7d79657d5dea24283080078eb3f7745"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RecuperadorActualizacionTipologia.cs",
+      "sha256": "435a0b9e01ead6fe3fa5c3a57ef3c21affde2bc8d77c3c3f6454cf22d887ad87"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ServicioInicioRecuperacionTipologia.cs",
+      "sha256": "f4f48af12df704f7bbf935f02639891c18edf68ea1bebd8d9f76f5c819d67de3"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ActualizacionTipologiaWorkflowRadicacionService.cs",
+      "sha256": "6d9294469a1d3c203960c255b28ae9d149b692389d2cb06cfcae5d0ee3e7431b"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Mapping/AutoMapperProfile.cs",
+      "sha256": "df5426c95786adba831b3168ea99ced295b58322249acf2f3e8bd36d3c835b1f"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Mapping/GestorDocumental/TipologiasDocumentales/ActualizacionTipologiaMapping.cs",
+      "sha256": "15ed5dfe483636c714acf9b5eab52ea79bf6f5977209560a81c0d09748b41010"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Controllers/GestorDocumental/TipologiasDocumentales/Actualizacion/WorkflowRadicacion/ActualizarTipologiaWorkflowRadicacionController.cs",
+      "checkoutRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-50-docuarch-scrum-500-pr",
+      "sha256": "dc7a0e809a3dcf94ff924f335ac7b189bf01465ad087033125ba526b04c12ce2"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Infrastructure/DependencyInjection/ActualizacionTipologiaServiceCollectionExtensions.cs",
+      "checkoutRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-50-docuarch-scrum-500-pr",
+      "sha256": "a3c82cb6e7d72d984de96a37597bdadb7109adc2473202578ad8123dc07a7659"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Infrastructure/DependencyInjection/GestorDocumentalServiceCollectionExtensions.cs",
+      "checkoutRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-50-docuarch-scrum-500-pr",
+      "sha256": "2098acc4a4c8b7faf19083898fac09ec77478e7bc55409a7012377f0f56f2bdb"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Infrastructure/TipologiasDocumentales/Actualizacion/FronteraHttpActualizacionTipologia.cs",
+      "checkoutRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-50-docuarch-scrum-500-pr",
+      "sha256": "8f0a915583a0edd2be64ca63df1bf48046414323abb28186ac3915593293897c"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Infrastructure/TipologiasDocumentales/Actualizacion/ResultadoAutorizacionActualizacionTipologia.cs",
+      "checkoutRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-50-docuarch-scrum-500-pr",
+      "sha256": "9c3b627306491d6c596335d3db34f184b654c836455c004a9ef84c690e0d8115"
+    }
+  ],
+  "storageUnchanged": [
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoUseCase.cs",
+      "sha256": "faf864de5cd4e642c058f7be4c085e57ae136abf60769c2505f9d87bbf074d7e"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/DocumentStorageOrchestrator.cs",
+      "sha256": "266cf6512512deaa4f624d0cd35fbc7040511f66e5ba1950fd61db41f95c0690"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs",
+      "sha256": "4b3d8d5ff3e8e6c58e9d2d5384d54c875cd74ecc106fa1ef911123397d6b51e1"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Expediente/ExpedienteUnidadLegacyService.cs",
+      "sha256": "9660255e64fab07562a4e747e9aec42ce3e29d4d303c8382ac98ab478b2789b1"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Expediente/IndiceElectronicoCalculator.cs",
+      "sha256": "b5ffea60a402e2dcfea4357d4098ca8596d21799bf02991478ce3e60e23fa5e8"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Expediente/IndiceElectronicoBuilder.cs",
+      "sha256": "9461521b7853b88c50036c64a489916ea213181b20d18ad15f3a0580c969d7a4"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/ExpedienteXml/ExpedienteIndiceXmlService.cs",
+      "sha256": "872f7f54df6245ffd786c00ad07c0d8373623e09d8eef86100e32800fc1a9779"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/ExpedienteXml/ExpedienteIndiceXmlBuilder.cs",
+      "sha256": "510256508de7e2b486f5dd88d7bcf3f5d1a1c45268ae7b9977a7e50cc32c5a2e"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/ExpedienteXml/ExpedienteIndiceXmlWriter.cs",
+      "sha256": "e896fafb2fcbf5e0bc47e5fb4b51ee6a864d354f64cef5aa0908d29bf418b68e"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Physical/StoragePhysicalPhaseExecutor.cs",
+      "sha256": "9a4158d18a8f85661ab680d5fba752088d2082a1a633b373457637374d883ca2"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Physical/StorageCompensationManager.cs",
+      "sha256": "e1b48f01c24ba553efa64653255232cb5d0c80c666a95cd2fc596dfde490e003"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Compensation/IStorageDbCompensationService.cs",
+      "sha256": "6ed2368c9f86e4893166a7a3d9846387253dcbbb25533caf985f40f1fd08be2a"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/AlmacenamientoDocumental/Expediente/IExpedienteRepository.cs",
+      "sha256": "50a3467f3ef07a42dacf63bf9dc55b2ec1130cf0b81553251d883b8c19bedf5d"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/AlmacenamientoDocumental/Expediente/IExpedienteLegacyRepository.cs",
+      "sha256": "2a3ed1ba4f1d01bb97a53563ec610adbc8949e038c3e49f9de21e089e24d1dac"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/AlmacenamientoDocumental/IndiceElectronico/IIndiceElectronicoRepository.cs",
+      "sha256": "e059ee6a7fb11ddb3726c155cc36aa7c37ef34e04309e4263d02324d511875a1"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/AlmacenamientoDocumental/ExpedienteXml/IExpedienteIndiceXmlRepository.cs",
+      "sha256": "d8de26e1f826274f74b9293c57995142146c408eb97f77754a00378dfe556c73"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/AlmacenamientoDocumental/Compensation/IStorageDbCompensationRepository.cs",
+      "sha256": "0c3f27002ef600339c75d87934509d4f9b7105fee254842bf635c8f3397b86bf"
+    },
+    {
+      "path": "../MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/Core/AlmacenarDocumentoResult.cs",
+      "sha256": "e1d79ddde45cd850014d7c11c830c27331f54d9c7294adde2bd044781403fb2f"
+    },
+    {
+      "path": "../MiApp.DTOs/DTOs/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoResponse.cs",
+      "sha256": "38048c56270b566b3d642a923a3c56af298d819519cfdd0c8dad04b1ee423754"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/GestorDocumental/AlmacenamientoDocumental/AlmacenamientoDocumentalController.cs",
+      "sha256": "ff68f5959d5a6633f5600f113979dd19d6a95108367a580664aa72e8fa70eca8"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "Tools/e2e-agent/preflight-scrum500-real-controlled-restrictions.cjs",
+      "sha256": "6466e2356496a150a78e37897d5977756c3a5cdefb7b3f20db921b70682b2998"
+    },
+    {
+      "path": "Tools/e2e-agent/set-scrum500-real-temporary-restriction.cjs",
+      "sha256": "9eb29eb186d786a751fa63f700810182bcde0b3ad5587267cbf83fb7c1e69eec"
+    },
+    {
+      "path": "Tools/e2e-agent/src/scrum500TemporaryRestrictionState.ps1",
+      "sha256": "a612497cd2cffc184421f4c560ab2f9917a2264c1e6959f56f28879efaba9b4e"
+    },
+    {
+      "path": "Tools/e2e-agent/src/scrum500RealControlledRestrictionCase.cjs",
+      "sha256": "92e639b93ae23f8482fd9e55699928c5d63009f0b026b1701f9c283bc9b3801e"
+    },
+    {
+      "path": "Tools/e2e-agent/run-scrum500-real-expediente-cerrado.cjs",
+      "sha256": "e926650e4266e1c7fad98ffcdebcff47fd1dbc76d391f97e970727f0158b5671"
+    },
+    {
+      "path": "Tools/e2e-agent/run-scrum500-real-documento-firmado.cjs",
+      "sha256": "baa794503c1df132d68e7b3303c3a3c662e3236d44a256c5cb68ef443d0c42ed"
+    },
+    {
+      "path": "Tools/e2e-agent/verify-scrum500-real-restored-restrictions.cjs",
+      "sha256": "b5a77bc7dbfb8b694c7520e56dc7dcb333228c8713cbe88879f4097a7555da79"
+    },
+    {
+      "path": "Docs\\GestorDocumental\\TipologiasDocumentales\\WorkflowRadicacion\\Core\\SCRUM-500-actualizacion-tipologia-workflow-radicacion\\24-E2E-Estados-Temporales-Cierre-Y-Firma-19263.md",
+      "sha256": "eff9cc4be4e61fe7016c7b28954ca96d87799a3444a20d02ad69c564210171f4"
+    },
+    {
+      "path": "Docs\\GestorDocumental\\TipologiasDocumentales\\WorkflowRadicacion\\Core\\SCRUM-500-actualizacion-tipologia-workflow-radicacion\\Sql\\09-cerrar-temporalmente-expediente-575.sql",
+      "sha256": "03bb936c284f70f5fea4eb2f9d18d2a113aa3371db7f25ec77352780522e4663"
+    },
+    {
+      "path": "Docs\\GestorDocumental\\TipologiasDocumentales\\WorkflowRadicacion\\Core\\SCRUM-500-actualizacion-tipologia-workflow-radicacion\\Sql\\10-restaurar-expediente-575.sql",
+      "sha256": "142a92fcd8552638e42ba43ae03f879e3ecd556156bb94ed645adde12a6114a0"
+    },
+    {
+      "path": "Docs\\GestorDocumental\\TipologiasDocumentales\\WorkflowRadicacion\\Core\\SCRUM-500-actualizacion-tipologia-workflow-radicacion\\Sql\\11-activar-flags-firma-prueba-19263.sql",
+      "sha256": "32c0045f73723a0b098a8dd6fa3522cb5b0b0ca14c2f6c38969b94434b777da7"
+    },
+    {
+      "path": "Docs\\GestorDocumental\\TipologiasDocumentales\\WorkflowRadicacion\\Core\\SCRUM-500-actualizacion-tipologia-workflow-radicacion\\Sql\\12-restaurar-flags-firma-prueba-19263.sql",
+      "sha256": "8013aaef3eb43c1671c58c7d1eea59c8145a6168f11116db10ca96462fdd6b05"
+    },
+    {
+      "path": "Tools/e2e-agent/src/scrum500RealClosedExpedienteCase.cjs",
+      "sha256": "fe785c07d0824bf3987bc452baa5351f06898fd22ac246531e01f906ae9dadb4"
+    },
+    {
+      "path": "Tools/e2e-agent/src/scrum500RealSignedDocumentCase.cjs",
+      "sha256": "ef4ae6c454c9450ccc3d07e7666bfd6b0745d16aaa1252689b7aacc0654fd80a"
+    },
+    {
+      "path": ".tmp/scrum500-iniciar-host-real-expediente-cerrado.cjs",
+      "sha256": "ea37cae37d4ec298c773a51ed7ed8eb371613d95b706fadc91ac54fa72e9a99e"
+    },
+    {
+      "path": ".tmp/scrum500-iniciar-host-real-documento-firmado.cjs",
+      "sha256": "e8491d69eae2bdeb5c318798db501342aaa587dae0fa2d25de0ae830cd5c29e6"
+    },
+    {
+      "path": ".tmp/scrum500-expediente-cerrado.ps1",
+      "sha256": "296ab2274fd3117d5cd118ae5ee5bcb00c7d992f0065ff87a8df71eadd4457f3"
+    },
+    {
+      "path": ".tmp/scrum500-documento-firmado.ps1",
+      "sha256": "0ce76334e3822e2efcf847aca0a92273dbfdc5d9d9668e2fa8db42068b5b99c5"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "231-preparacion-estados-temporales-restricciones-autorizadas.json",
+      "sha256": "b760b287ea4aae6bd941188ec3f6873589dec9bb14a2cf26f4b386b6d170c81e"
+    },
+    {
+      "path": "232-cierre-temporal-autorizado-expediente-575.json",
+      "sha256": "2f3bab464037f232ef458ba06696baa68277f9de8e65f7b688527b33ca9b6430"
+    },
+    {
+      "path": "233-preflight-real-expediente-cerrado.json",
+      "sha256": "c81e337a65de3d6335c1591f034695c8ed5b17f4f04c41e41ded512a100ad2a3"
+    },
+    {
+      "path": "234-host-real-expediente-cerrado-arranque.json",
+      "sha256": "e1b49079e1dd0338dbe692b70ab254cd6d0713c82cb31ef17d8eecb413ed8932"
+    },
+    {
+      "path": "235-e2e-real-expediente-cerrado-resultado.json",
+      "sha256": "52deb5942183e8794464be145bd2a031a93aa188c5e181eefc44786f7bf9bb2b"
+    },
+    {
+      "path": "236-e2e-real-expediente-cerrado-verificacion.json",
+      "sha256": "a05f3120adf5aa0142b380fef60896e6287012b175394d66c8179df4a6284b78"
+    },
+    {
+      "path": "237-host-real-expediente-cerrado-detenido.json",
+      "sha256": "b77c8f7aa477418f2d09ebcf518149c89e95d74630b76be4ddb51e21154a601e"
+    },
+    {
+      "path": "238-restauracion-estado-expediente-575.json",
+      "sha256": "419f1b7fd0962fbdb06547ab6ee263665169df5e123421262ac853a54ef77255"
+    },
+    {
+      "path": "239-activacion-temporal-flags-firma-19263.json",
+      "sha256": "14d5d89e8e78803254d1e6247461b4858ef6a375c3b7cedbc174977cf9b77c56"
+    },
+    {
+      "path": "240-preflight-real-documento-firmado.json",
+      "sha256": "c0cc335b83d769c3d24403641d4fc9a3338c8aaede50cd314a9b6fc872514c78"
+    },
+    {
+      "path": "241-host-real-documento-firmado-arranque.json",
+      "sha256": "acc77c4364c92b73c3ad2c06a8428b11c616101fd6508a38b7aa47051f1ddca4"
+    },
+    {
+      "path": "242-e2e-real-documento-firmado-resultado.json",
+      "sha256": "6bff6051d75395d716bc3585bd482625ee5ab954b75d3bcf0b9efa4653474074"
+    },
+    {
+      "path": "243-e2e-real-documento-firmado-verificacion.json",
+      "sha256": "5436509d5faea7455ed6f24489182f14bfe6a19ff7e883417ac494023672ea73"
+    },
+    {
+      "path": "244-host-real-documento-firmado-detenido.json",
+      "sha256": "f6376023d41b277634166ee78a75c543f066f385122953e3a2e136ab85586430"
+    },
+    {
+      "path": "245-restauracion-flags-firma-19263.json",
+      "sha256": "d528c884d6c78ce3ef5bdbdfa33f78c86cd499779146c6d77ce896046c45b4a8"
+    },
+    {
+      "path": "246-verificacion-restauracion-restricciones-temporales.json",
+      "sha256": "ec7f4d4843ee803dac0af9d881447a4d9a7fe441d9ce00885c6b9e163d710649"
+    }
+  ],
+  "ownedHostsStopped": true,
+  "realSqlStateWritesExplicitlyAuthorized": true,
+  "realSchemaOrPermissionWrites": false,
+  "cryptographicSignatureCreated": false,
+  "automaticRetryPerformed": false,
+  "fullRealE2EAccepted": false,
+  "published": false,
+  "openSpecProgress": {
+    "complete": 41,
+    "total": 52
+  }
+}

@@ -10,6 +10,7 @@
   </PropertyGroup>
   <PropertyGroup>
     <SatelliteRoot Condition="'$(SatelliteRoot)' == ''">..\..\..</SatelliteRoot>
+    <DocuArchiApiProject Condition="'$(DocuArchiApiProject)' == ''">$(SatelliteRoot)\DocuArchi.Api\DocuArchi.Api.csproj</DocuArchiApiProject>
   </PropertyGroup>
 
   <ItemGroup>
@@ -32,7 +33,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\DocuArchiCore.csproj" />
-    <ProjectReference Include="$(SatelliteRoot)\DocuArchi.Api\DocuArchi.Api.csproj" Aliases="global,DocuArchiApi" />
+    <ProjectReference Include="$(DocuArchiApiProject)" Aliases="global,DocuArchiApi" />
     <ProjectReference Include="$(SatelliteRoot)\MiApp.Repository\MiApp.Repository.csproj" />
     <ProjectReference Include="$(SatelliteRoot)\MiApp.Services\MiApp.Services.csproj" />
     <ProjectReference Include="$(SatelliteRoot)\MiApp.DTOs\MiApp.DTOs.csproj" />
@@ -128,6 +129,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Update="Database\ExpedienteDetail\*.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Database\ActualizacionTipologia500\*.sql" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
 

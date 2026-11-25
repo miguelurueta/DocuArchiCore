@@ -1,0 +1,29 @@
+{
+    "schemaVersion":  1,
+    "createdAtUtc":  "2026-10-15T13:03:20Z",
+    "generatedAtUtc":  "2026-11-25T10:38:36Z",
+    "updatedAtUtc":  "2026-11-25T10:38:36Z",
+    "issueKey":  "SCRUM-500",
+    "changeName":  "scrum-500-prompt-04-api-workflow-radicaci-n-y-comp",
+    "commitSha":  "9c7bfe59d8b8706fe7737008db78c753ef1e6ee5",
+    "source":  "SCRUM-500-9c7bfe59-native-api-run-actual-swagger-host-stopped",
+    "result":  "PASS",
+    "checks":  [
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "full_reconstruct",
+                       "status":  "PASS",
+                       "source":  "SCRUM-500-9c7bfe59-native-development-delivery-full-solution-seven-repositories",
+                       "generatedAtUtc":  "2026-11-25T10:38:00Z",
+                       "commitSha":  "9c7bfe59d8b8706fe7737008db78c753ef1e6ee5"
+                   },
+                   {
+                       "type":  "api_run",
+                       "scope":  "swagger_validate",
+                       "status":  "PASS",
+                       "source":  "SCRUM-500-9c7bfe59-native-api-run-actual-swagger-host-stopped",
+                       "generatedAtUtc":  "2026-11-25T10:38:36Z",
+                       "commitSha":  "9c7bfe59d8b8706fe7737008db78c753ef1e6ee5"
+                   }
+               ]
+}

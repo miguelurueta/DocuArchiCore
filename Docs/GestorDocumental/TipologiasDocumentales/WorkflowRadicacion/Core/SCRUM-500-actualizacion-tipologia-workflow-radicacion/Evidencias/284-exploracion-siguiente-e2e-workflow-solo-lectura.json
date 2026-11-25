@@ -1,0 +1,166 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T20:33:55.396Z",
+  "phase": "read_only_candidate_for_next_supervised_workflow_case",
+  "sourceCheckpointSha256": "6d8c710f52e3a31a70a4c01b1ade14e8ef0fafde2096a0f14b57087943c3e538",
+  "actor": [
+    {
+      "IdUsuario": 63,
+      "IdGestion": 32,
+      "IdRuta": 9,
+      "IdActividad": 92,
+      "EstadoGrupo": 1,
+      "EstadoRuta": 1,
+      "NombreRuta": "CONTABILIDADCCV"
+    }
+  ],
+  "activeStates": [
+    {
+      "IdEstado": 2853,
+      "IdTarea": 1149,
+      "IdRuta": 9,
+      "IdActividad": 92,
+      "IdUsuarioDirecto": 63,
+      "IdUsuarioFlujo": 0,
+      "Estado": 0,
+      "EstadoActividadRadicacion": 0,
+      "FechaFin": null,
+      "FechaSeleccion": "2026-11-23 10:52:51.000000",
+      "TipoActividad": "USUARIO"
+    }
+  ],
+  "permissions": [
+    {
+      "Usuario_Workflow_idU_suario": 63,
+      "UTIL_WF_UPDATE_TIPOLOGIA": 1
+    }
+  ],
+  "task": {
+    "IdTarea": 1149,
+    "RADICADO": "2600496700167",
+    "ID_GABINETE": 13,
+    "estado_modulo_radicado": 0,
+    "NombreTramite": "FACTURA FLUJO"
+  },
+  "tramite": {
+    "IdTramite": 307,
+    "Direccion": 1,
+    "Descripcion_Doc": "FACTURA FLUJO",
+    "nombre_tramite": null,
+    "tipo_tramite": 1
+  },
+  "document": {
+    "ID": 19263,
+    "ENLASE": "2600496700167",
+    "ID_INVENTARIO_DOCUMENTAL": 26393,
+    "ID_AREA": 49,
+    "ID_SERIE": 5,
+    "ID_SUB_SERIE": null,
+    "ID_TIPODOCUMENTO": 44,
+    "TIPODOCUMENTO": "Factura",
+    "ID_EXPEDIENTE": 575,
+    "ESTADO_FIRMA_DIGITAL": 0
+  },
+  "inventory": {
+    "ID_REGISTRO_PRODUCION_DOCUMENTAL": 26393,
+    "ID_DOCUMENTO_DOCUARCHI_ALMACEN": 19263,
+    "NOMBRE_GABINETE": "CONTABIL",
+    "ID_AREA_DEPARTAMENTO": 49,
+    "ID_SERIE_DOCUMENTO": 5,
+    "ID_SUBSERIE_DOCUMENTO": null,
+    "ID_TIPO_DOCUMENTO": 44,
+    "DESCRIPCION_TIPO_DOCUMENTO": "Factura",
+    "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE": 575,
+    "ESTADO_FIRMA_DIGITAL": 0
+  },
+  "expediente": {
+    "ID_EXPEDIENTE": 575,
+    "ESTADO_EXPEDIENTE": 1,
+    "estado_expediente_electronico": 2
+  },
+  "rules": [
+    {
+      "IdRegla": 369,
+      "IdTipologia": 44,
+      "IdSerie": 5,
+      "IdSubSerie": null,
+      "IdReferenciaSubSerie": null,
+      "UNICO": 0,
+      "OBLIGATORIO": 0,
+      "Tipologia": "Factura",
+      "IdArea": 49,
+      "Serie": "COMPROBANTES",
+      "Subserie": null
+    },
+    {
+      "IdRegla": 370,
+      "IdTipologia": 77,
+      "IdSerie": 5,
+      "IdSubSerie": null,
+      "IdReferenciaSubSerie": null,
+      "UNICO": 1,
+      "OBLIGATORIO": 1,
+      "Tipologia": "Rotulo Radicado",
+      "IdArea": 49,
+      "Serie": "COMPROBANTES",
+      "Subserie": null
+    },
+    {
+      "IdRegla": 371,
+      "IdTipologia": 45,
+      "IdSerie": 5,
+      "IdSubSerie": null,
+      "IdReferenciaSubSerie": null,
+      "UNICO": 0,
+      "OBLIGATORIO": 0,
+      "Tipologia": "Cuenta De Cobro",
+      "IdArea": 49,
+      "Serie": "COMPROBANTES",
+      "Subserie": null
+    },
+    {
+      "IdRegla": 372,
+      "IdTipologia": 48,
+      "IdSerie": 5,
+      "IdSubSerie": null,
+      "IdReferenciaSubSerie": null,
+      "UNICO": 0,
+      "OBLIGATORIO": 0,
+      "Tipologia": "Causación",
+      "IdArea": 49,
+      "Serie": "COMPROBANTES",
+      "Subserie": null
+    },
+    {
+      "IdRegla": 373,
+      "IdTipologia": 43,
+      "IdSerie": 5,
+      "IdSubSerie": null,
+      "IdReferenciaSubSerie": null,
+      "UNICO": 0,
+      "OBLIGATORIO": 0,
+      "Tipologia": "Comprobante De Egreso",
+      "IdArea": 49,
+      "Serie": "COMPROBANTES",
+      "Subserie": null
+    },
+    {
+      "IdRegla": 374,
+      "IdTipologia": 47,
+      "IdSerie": 5,
+      "IdSubSerie": null,
+      "IdReferenciaSubSerie": null,
+      "UNICO": 0,
+      "OBLIGATORIO": 0,
+      "Tipologia": "Registro Único Tributario",
+      "IdArea": 49,
+      "Serie": "COMPROBANTES",
+      "Subserie": null
+    }
+  ],
+  "differentClassificationCandidates": [],
+  "blockers": [],
+  "realPatchSent": false,
+  "realSqlWritesExecutedByAgent": false,
+  "hostStarted": false
+}

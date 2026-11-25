@@ -1,0 +1,67 @@
+﻿{
+    "issue":  "SCRUM-500",
+    "recordedAtUtc":  "2026-11-24T12:54:14.5396630Z",
+    "command":  "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/opsxj.ps1 orchestrate:status SCRUM-500 -NonInteractive -Output json",
+    "changeName":  "scrum-500-prompt-04-api-workflow-radicaci-n-y-comp",
+    "status":  "BLOCKED",
+    "nextAction":  "Completar tasks.md.",
+    "checks":  [
+                   {
+                       "id":  "openspec_artifacts",
+                       "status":  "PASS",
+                       "message":  "Required OpenSpec artifacts exist.",
+                       "blocking":  false
+                   },
+                   {
+                       "id":  "tasks",
+                       "status":  "FAIL",
+                       "message":  "tasks.md has 10 pending task(s).",
+                       "blocking":  true
+                   },
+                   {
+                       "id":  "openspec_review",
+                       "status":  "FAIL",
+                       "message":  "OpenSpec review confirmation is missing.",
+                       "blocking":  true
+                   },
+                   {
+                       "id":  "pr_composition_strategy",
+                       "status":  "PASS",
+                       "message":  "Strategy: multi_repo_compatible_sequence",
+                       "blocking":  false
+                   },
+                   {
+                       "id":  "validation_evidence",
+                       "status":  "WARN",
+                       "message":  "Validation evidence is incomplete: dotnet_build repo_build PASS commitSha d8c59930de19cf81b480f891bbc4e97154908880 does not match HEAD ea656406b7df8267e7a66ad74eabb252f8bf6a72, api_run swagger_validate PASS commitSha d8c59930de19cf81b480f891bbc4e97154908880 does not match HEAD ea656406b7df8267e7a66ad74eabb252f8bf6a72, dotnet_build full_reconstruct PASS commitSha d8c59930de19cf81b480f891bbc4e97154908880 does not match HEAD ea656406b7df8267e7a66ad74eabb252f8bf6a72, issueKey expected SCRUM-500, found SCRUM-495, changeName expected scrum-500-prompt-04-api-workflow-radicaci-n-y-comp, found scrum-495-prompt-be-05-api-nueva-de-autocomplete-c",
+                       "blocking":  false
+                   },
+                   {
+                       "id":  "sync",
+                       "status":  "PASS",
+                       "message":  "sync.md has 8 repo row(s).",
+                       "blocking":  false
+                   },
+                   {
+                       "id":  "pr_dependency_graph",
+                       "status":  "PENDING",
+                       "message":  "MiApp.Models waits for MiApp.DTOs: PR is pending; MiApp.Repository waits for MiApp.DTOs: PR is pending; MiApp.Repository waits for MiApp.Models: PR is pending; MiApp.Services waits for MiApp.DTOs: PR is pending; MiApp.Services waits for MiApp.Models: PR is pending; MiApp.Services waits for MiApp.Repository: PR is pending; DocuArchi.Api waits for MiApp.DTOs: PR is pending; DocuArchi.Api waits for MiApp.Models: PR is pending; DocuArchi.Api waits for MiApp.Repository: PR is pending; DocuArchi.Api waits for MiApp.Services: PR is pending; DocuArchiCore waits for MiApp.DTOs: PR is pending; DocuArchiCore waits for MiApp.Models: PR is pending; DocuArchiCore waits for MiApp.Repository: PR is pending; DocuArchiCore waits for MiApp.Services: PR is pending; DocuArchiCore waits for DocuArchi.Api: PR is pending Next action: Mergear las dependencias pendientes y reintentar orchestrate:publish.",
+                       "blocking":  true
+                   },
+                   {
+                       "id":  "required_prs",
+                       "status":  "PENDING",
+                       "message":  "6 required PR(s) are not merged or could not be confirmed.",
+                       "blocking":  false
+                   },
+                   {
+                       "id":  "local_delivery",
+                       "status":  "PENDING",
+                       "message":  "local_delivery_pending: required before final Jira closure.",
+                       "blocking":  true
+                   }
+               ],
+    "orchestrationStateUnchanged":  true,
+    "orchestrationStateSha256":  "7c840590f15da86d0e7d42b8310b371d3cda0ef51b6e25d6983ab0b4991bd274",
+    "published":  false
+}

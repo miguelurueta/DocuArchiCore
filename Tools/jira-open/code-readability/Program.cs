@@ -139,7 +139,8 @@ internal static class AnalizadorLegibilidad
             if (Regex.IsMatch(nombre, "^(Get|Set|Resolve|Build|Execute|Handle|Run|Process|Find|Fetch|Create|Update|Delete|Validate|Prepare|Send)(?=[A-Z]|$)")
                 || Regex.IsMatch(nombre, "^(Consultar|Obtener|Resolver|Construir|Ejecutar|Procesar|Validar|Preparar|Registrar|Actualizar|Enviar|Terminar|Crear|Eliminar)$"))
                 hallazgos.Add($"NAME_ACTION_OBJECT: {id}: usar verbo en español y objeto/finalidad o justificar nombre impuesto.");
-            var asincrono = metodo.Modifiers.Any(SyntaxKind.AsyncKeyword) || Regex.IsMatch(metodo.ReturnType.ToString(), @"\b(ValueTask|Task)\b");
+            var asincrono = metodo.Modifiers.Any(SyntaxKind.AsyncKeyword)
+                || Regex.IsMatch(metodo.ReturnType.ToString(), @"\b(ValueTask|Task|IAsyncEnumerable|IAsyncEnumerator)\b");
             if (asincrono != miembro.Nombre.EndsWith("Async", StringComparison.Ordinal))
                 hallazgos.Add($"ASYNC_SUFFIX: {id}: alinear Async con la firma asíncrona.");
         }

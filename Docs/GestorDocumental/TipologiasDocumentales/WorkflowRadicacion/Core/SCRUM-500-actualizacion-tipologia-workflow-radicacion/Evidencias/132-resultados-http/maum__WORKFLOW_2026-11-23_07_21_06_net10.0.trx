@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="7e7b76d7-83da-4d13-bf96-fd870ae5aae7" name="maum_@WORKFLOW 2026-11-23 07:21:06" runUser="WORKFLOW\maum_" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-23T07:21:06.2313416-05:00" queuing="2026-11-23T07:21:06.2313422-05:00" start="2026-11-23T07:20:26.4843515-05:00" finish="2026-11-23T07:21:06.2414061-05:00" />
+  <TestSettings name="default" id="2a4003c8-88a4-4ccf-9d95-7a3a75720bd9">
+    <Deployment runDeploymentRoot="maum__WORKFLOW_2026-11-23_07_21_06" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="f7280b7c-78d6-4da4-998c-918e61f0f617" testId="09eb8be6-782a-7062-f9a3-1fec92ade49a" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionHttpTests.E2E_Radicacion_HTTP_real_DI_SQL_retirada_sin_expediente_y_repeticion" computerName="WORKFLOW" duration="00:00:34.1412116" startTime="2026-11-23T07:21:05.9997150-05:00" endTime="2026-11-23T07:21:05.9998878-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f7280b7c-78d6-4da4-998c-918e61f0f617" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionHttpTests.E2E_Radicacion_HTTP_real_DI_SQL_retirada_sin_expediente_y_repeticion" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="09eb8be6-782a-7062-f9a3-1fec92ade49a">
+      <Execution id="f7280b7c-78d6-4da4-998c-918e61f0f617" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionHttpTests" name="E2E_Radicacion_HTTP_real_DI_SQL_retirada_sin_expediente_y_repeticion" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="09eb8be6-782a-7062-f9a3-1fec92ade49a" executionId="f7280b7c-78d6-4da4-998c-918e61f0f617" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados sin formato de lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos los resultados cargados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:01.67]   Discovering: TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:02.98]   Discovered:  TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:03.00]   Starting:    TramiteDiasVencimiento.Tests&#xD;
+[testcontainers.org 00:00:00.11] Connected to Docker:&#xD;
+  Host: npipe://./pipe/docker_engine&#xD;
+  Server Version: 28.5.1&#xD;
+  Kernel Version: 6.6.87.2-microsoft-standard-WSL2&#xD;
+  API Version: 1.51&#xD;
+  Operating System: Docker Desktop&#xD;
+  Total Memory: 7.58 GB&#xD;
+  Labels: &#xD;
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli&#xD;
+[testcontainers.org 00:00:00.39] Docker container 60f34d9b67ae created&#xD;
+[testcontainers.org 00:00:00.48] Start Docker container 60f34d9b67ae&#xD;
+[testcontainers.org 00:00:01.00] Wait for Docker container 60f34d9b67ae to complete readiness checks&#xD;
+[testcontainers.org 00:00:01.01] Docker container 60f34d9b67ae ready&#xD;
+[testcontainers.org 00:00:01.22] Docker container 19b01bcb59da created&#xD;
+[testcontainers.org 00:00:01.26] Start Docker container 19b01bcb59da&#xD;
+[testcontainers.org 00:00:01.65] Execute "mkdir /var/lib/mysql-files" at Docker container 19b01bcb59da&#xD;
+[testcontainers.org 00:00:01.85] Add file to tar archive: Content length: 48 byte(s), Target file: "/etc/mysql/my.cnf"&#xD;
+[testcontainers.org 00:00:01.86] Copy tar archive to container: Content length: 48 byte(s), Docker container: 19b01bcb59da&#xD;
+[testcontainers.org 00:00:01.89] Wait for Docker container 19b01bcb59da to complete readiness checks&#xD;
+[testcontainers.org 00:00:01.91] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 19b01bcb59da&#xD;
+[testcontainers.org 00:00:03.07] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 19b01bcb59da&#xD;
+[testcontainers.org 00:00:04.23] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 19b01bcb59da&#xD;
+[testcontainers.org 00:00:05.39] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 19b01bcb59da&#xD;
+[testcontainers.org 00:00:06.53] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 19b01bcb59da&#xD;
+[testcontainers.org 00:00:07.74] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 19b01bcb59da&#xD;
+[testcontainers.org 00:00:09.05] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 19b01bcb59da&#xD;
+[testcontainers.org 00:00:10.19] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 19b01bcb59da&#xD;
+[testcontainers.org 00:00:11.35] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 19b01bcb59da&#xD;
+[testcontainers.org 00:00:12.50] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 19b01bcb59da&#xD;
+[testcontainers.org 00:00:13.66] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 19b01bcb59da&#xD;
+[testcontainers.org 00:00:15.71] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 19b01bcb59da&#xD;
+[testcontainers.org 00:00:17.09] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 19b01bcb59da&#xD;
+[testcontainers.org 00:00:18.45] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 19b01bcb59da&#xD;
+[testcontainers.org 00:00:19.64] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 19b01bcb59da&#xD;
+[testcontainers.org 00:00:20.82] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 19b01bcb59da&#xD;
+[testcontainers.org 00:00:21.95] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 19b01bcb59da&#xD;
+[testcontainers.org 00:00:23.09] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 19b01bcb59da&#xD;
+[testcontainers.org 00:00:24.22] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 19b01bcb59da&#xD;
+[testcontainers.org 00:00:25.39] Execute "mysql test --wait --silent --execute=SELECT 1;" at Docker container 19b01bcb59da&#xD;
+[testcontainers.org 00:00:25.55] Docker container 19b01bcb59da ready&#xD;
+[testcontainers.org 00:00:32.86] Delete Docker container 19b01bcb59da&#xD;
+[xUnit.net 00:00:37.24]   Finished:    TramiteDiasVencimiento.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

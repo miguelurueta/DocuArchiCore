@@ -1,0 +1,128 @@
+﻿{
+    "schemaVersion":  1,
+    "issue":  "SCRUM-500",
+    "capturedAtUtc":  "2026-11-20T14:13:53.3268182Z",
+    "scope":  "discovery_source_only",
+    "implementationExecuted":  false,
+    "apiTestsExecuted":  false,
+    "repositories":  [
+                         {
+                             "repo":  "DocuArchiCore",
+                             "branch":  "scrum-500-prompt-04-api-workflow-radicaci-n-y-comp",
+                             "head":  "ea656406b7df8267e7a66ad74eabb252f8bf6a72",
+                             "base":  "542ac80dba13691103186bcc7449e69fa57580cb",
+                             "changes":  [
+
+                                         ]
+                         },
+                         {
+                             "repo":  "DocuArchi.Api",
+                             "branch":  "main",
+                             "head":  "c51c35f1150f73f97d57d55f43302f8b52701392",
+                             "base":  "c51c35f1150f73f97d57d55f43302f8b52701392",
+                             "changes":  [
+                                             " M DocuArchi.Api.csproj.user",
+                                             " M appsettings.Development.json"
+                                         ]
+                         },
+                         {
+                             "repo":  "DocuArchiCore.Abstractions",
+                             "branch":  "main",
+                             "head":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+                             "base":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+                             "changes":  [
+                                             "?? packages.lock.json"
+                                         ]
+                         },
+                         {
+                             "repo":  "MiApp.DTOs",
+                             "branch":  "main",
+                             "head":  "7db250c3b093b08c340d863a7a2db25ac60ec5f1",
+                             "base":  "7db250c3b093b08c340d863a7a2db25ac60ec5f1",
+                             "changes":  [
+
+                                         ]
+                         },
+                         {
+                             "repo":  "MiApp.Models",
+                             "branch":  "main",
+                             "head":  "ede0679275325b07ac94b05639323bfd1fb7166f",
+                             "base":  "ede0679275325b07ac94b05639323bfd1fb7166f",
+                             "changes":  [
+
+                                         ]
+                         },
+                         {
+                             "repo":  "MiApp.Repository",
+                             "branch":  "main",
+                             "head":  "c67b7f15dbaaea4d948a38465c511a97ad83aa4f",
+                             "base":  "c67b7f15dbaaea4d948a38465c511a97ad83aa4f",
+                             "changes":  [
+
+                                         ]
+                         },
+                         {
+                             "repo":  "MiApp.Services",
+                             "branch":  "main",
+                             "head":  "a34517ad3b5513878ddd06713b5a597e8de62465",
+                             "base":  "a34517ad3b5513878ddd06713b5a597e8de62465",
+                             "changes":  [
+
+                                         ]
+                         }
+                     ],
+    "sources":  [
+                    {
+                        "path":  "Docs/Architecture/GestorDocumental/TipologiasDocumentales/Core/SCRUM-PENDIENTE-actualizacion-tipologia-documental/PROMPT-04-API-Workflow-Radicacion-Y-Componentes-Comunes.md",
+                        "sha256":  "d3b97439b09be75e5f55e7cf376d0aaf4ce69fe5eca69272701ee90e0e9811ea"
+                    },
+                    {
+                        "path":  "Docs/Architecture/GestorDocumental/TipologiasDocumentales/Core/SCRUM-PENDIENTE-actualizacion-tipologia-documental/EXPLORACION-Actualizacion-Tipologia-Documental.md",
+                        "sha256":  "cb0bc666bfd753f81fc7450c569b212bef351d7bf62044457b03f05683f52dd4"
+                    },
+                    {
+                        "path":  "../DocuArchi.Api/Controllers/GestorDocumental/TipologiasDocumentales/SolicitaListaTipologiasDocumentalesController.cs",
+                        "sha256":  "c891db5029337c862948ae3df2247b271515fa58db683bdc3fdcef8fad4863fa"
+                    },
+                    {
+                        "path":  "../DocuArchi.Api/Infrastructure/DependencyInjection/GestorDocumentalServiceCollectionExtensions.cs",
+                        "sha256":  "1b714fad658199f690a535a138403b36afd043432da45021ccf7e3c27297ed71"
+                    },
+                    {
+                        "path":  "../MiApp.DTOs/DTOs/GestorDocumental/TipologiasDocumentales/SolicitaListaTipologiasDocumentalesRequest.cs",
+                        "sha256":  "6b4184746c9fc759a7dd384af0e6ceff924ba24f9395943fbe98c808b399479c"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/GestorDocumental/TipologiasDocumentales/SolicitaListaTipologiasDocumentalesRepository.cs",
+                        "sha256":  "352aa190e6cd00d96be5bd107769bd2b17a4b6da7a1d75aa269ba2d9066acc2b"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/TipologiasDocumentales/ServiceSolicitaListaTipologiasDocumentales.cs",
+                        "sha256":  "fc0dde4d30153aa18be03801a27433834ec1ba84c91b05234478b378d8264a41"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/TipologiasDocumentales/TipologiasDocumentalesErrorCatalog.cs",
+                        "sha256":  "7aba96ab8f4b4fee67707e862c9379a61fcb05fc602157ecddcc96dc350c1c0f"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/Seguridad/Autorizacion/Metadata/RA/RadicacionPermissionMetadata.cs",
+                        "sha256":  "1b3399ac8a5ff44c483b6c42857690e2ef5d53660bff456178d88ad8fa82fb43"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/Seguridad/Autorizacion/Metadata/GD/GestionDocumentalPermissionMetadata.cs",
+                        "sha256":  "8e06a1bf990a7536830e886775f68bf7b3db02b36e3ab72a4d4a73a15e55723d"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/GestionDocumentalClaimsBuilder.cs",
+                        "sha256":  "5ac85284ea18f0ca464f3fcdc0aacd6e65529a2ea8c50960b8f8e97088a6c1c1"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/GestorDocumental/Documentos/FirmaElectronica/IFirmaElectronicaDocumentoRepository.cs",
+                        "sha256":  "0f057136172402b6b056b2ee8b4879a18b56553f662a2801436c08ed5fed43f9"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/ExpedienteXml/ExpedienteIndiceXmlWriter.cs",
+                        "sha256":  "e896fafb2fcbf5e0bc47e5fb4b51ee6a864d354f64cef5aa0908d29bf418b68e"
+                    }
+                ]
+}

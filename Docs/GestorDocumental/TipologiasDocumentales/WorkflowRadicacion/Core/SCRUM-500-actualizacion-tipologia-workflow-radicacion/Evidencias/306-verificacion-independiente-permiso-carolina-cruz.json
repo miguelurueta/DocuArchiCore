@@ -1,0 +1,38 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T21:33:22.532Z",
+  "phase": "independent_read_after_authorized_permission_change",
+  "verdict": "PASS",
+  "verified": {
+    "workflowProfileUnique": true,
+    "workflowFlagOne": true,
+    "otherWorkflowFieldsUnchanged": true,
+    "workflowProfileCountUnchanged": true,
+    "radicacionProfileUnchanged": true,
+    "radicacionFlagZero": true,
+    "identityRelationUnchanged": true
+  },
+  "before": {
+    "profileId": 110,
+    "workflowUser": 139,
+    "flagWorkflow": 0,
+    "radicacionUser": 30,
+    "flagRadicacion": 0
+  },
+  "after": {
+    "profileId": 110,
+    "workflowUser": 139,
+    "flagWorkflow": 1,
+    "radicacionUser": 30,
+    "flagRadicacion": 0
+  },
+  "sourceCheckpointSha256": "6d8c710f52e3a31a70a4c01b1ade14e8ef0fafde2096a0f14b57087943c3e538",
+  "storageFilesVerified": 20,
+  "workflowProfileRows": 116,
+  "otherWorkflowFieldsSha256": "cf3d94cbe053fa39504955bc7c6d3f1f6ba95ec45bf57afbfd789e2dd8852e7a",
+  "radicacionProfileSha256": "f69484b2ad1ddf9a2d4556506611e6481f1fc7f36c2a7d5b78e313951c479c1d",
+  "realPatchSent": false,
+  "newLogin": false,
+  "realE2eExecuted": false,
+  "automaticRetryAllowed": false
+}

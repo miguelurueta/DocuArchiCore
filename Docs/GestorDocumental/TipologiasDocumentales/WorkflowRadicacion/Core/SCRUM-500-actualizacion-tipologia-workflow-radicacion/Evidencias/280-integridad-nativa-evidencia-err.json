@@ -1,0 +1,12 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T20:17:25.4974661Z",
+  "status": "passed",
+  "scope": "Native Test-ApiErrorImplementationReview integrity checks only; no global architecture approval",
+  "requirements": 8,
+  "findings": [],
+  "opsxjSha256": "3d36fe8c3461717cc82bb2b852a05aeb8cc7a4df9b0a959531b3b3c07154ec6c",
+  "reviewSha256": "13d9dec5c39d48d8885abd596cad4c6af73077fd9a2c6c5b68c7025628a50b10",
+  "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum500-comprobar-evidencia-err.ps1 -OutputPath .tmp/scrum500-native-err-integrity-final.json",
+  "globalArchitectureApproval": false
+}

@@ -1,0 +1,79 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-23T17:25:31.300Z",
+  "phase": "read_only_audit_payload_shape_diagnosis",
+  "summaries": [
+    {
+      "table": "ra_log_inventario",
+      "rows": [
+        {
+          "auditId": 12711,
+          "payloadType": "object",
+          "matchesWorkflowCase": true
+        },
+        {
+          "auditId": 12710,
+          "payloadType": "object",
+          "matchesWorkflowCase": false
+        }
+      ]
+    },
+    {
+      "table": "logdocuarchi",
+      "rows": [
+        {
+          "auditId": 57384,
+          "payloadType": "null",
+          "matchesWorkflowCase": false
+        },
+        {
+          "auditId": 57383,
+          "payloadType": "object",
+          "matchesWorkflowCase": true
+        },
+        {
+          "auditId": 57382,
+          "payloadType": "null",
+          "matchesWorkflowCase": false
+        },
+        {
+          "auditId": 57380,
+          "payloadType": "null",
+          "matchesWorkflowCase": false
+        },
+        {
+          "auditId": 57378,
+          "payloadType": "null",
+          "matchesWorkflowCase": false
+        },
+        {
+          "auditId": 57377,
+          "payloadType": "null",
+          "matchesWorkflowCase": false
+        },
+        {
+          "auditId": 57375,
+          "payloadType": "null",
+          "matchesWorkflowCase": false
+        },
+        {
+          "auditId": 57373,
+          "payloadType": "null",
+          "matchesWorkflowCase": false
+        },
+        {
+          "auditId": 57371,
+          "payloadType": "null",
+          "matchesWorkflowCase": false
+        },
+        {
+          "auditId": 57369,
+          "payloadType": "object",
+          "matchesWorkflowCase": false
+        }
+      ]
+    }
+  ],
+  "rawPayloadsPersisted": false,
+  "secondPatchSent": false
+}

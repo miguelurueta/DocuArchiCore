@@ -1,0 +1,122 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T15:32:33.934Z",
+  "phase": "frontend_integration_documentation",
+  "reviewedBy": "Codex",
+  "frontendRepository": "DocuArchiCore.react",
+  "sourceCheckpointSha256": "cceda43bd110b06b5f128e0b2c15553076a1baf10315252b339d2ed23ec26363",
+  "productionSourcesUnchanged": 60,
+  "storageFilesUnchanged": 20,
+  "files": [
+    {
+      "repo": "DocuArchiCore.react",
+      "path": "src/api/Clienteaxios.ts",
+      "sha256": "e8085462d939ce960dcad867bdbd14dd4ea09d4f252e00b12c87d2e08603cfc7"
+    },
+    {
+      "repo": "DocuArchiCore.react",
+      "path": "src/modules/documentalWorkbench/types/documentalWorkbench.types.ts",
+      "sha256": "7578d2aa302336a2eefbbcc6e9d2ebfe5296f83c7c387dc38d0133a7d79e61d8"
+    },
+    {
+      "repo": "DocuArchiCore.react",
+      "path": "src/modules/documentalWorkbench/adapters/listaDocumentosTable.mapper.ts",
+      "sha256": "8664462f37a400539e74c28751da3216e40a20c93b1b4ffa9fee769980928796"
+    },
+    {
+      "repo": "DocuArchiCore.react",
+      "path": "src/modules/documentalWorkbench/adapters/documentosAction.mapper.ts",
+      "sha256": "1b0427db6d06a760c75389da3576e45fdb84e16ac4841951e4768fa7fb744cd7"
+    },
+    {
+      "repo": "DocuArchiCore.react",
+      "path": "src/modules/documentalWorkbench/adapters/listaDocumentosQueryPlan.mapper.ts",
+      "sha256": "44ffa59258da9d31a383a304fd7535b3ce2509448418bc02b920fc9efe95f5e5"
+    },
+    {
+      "repo": "DocuArchiCore.react",
+      "path": "src/modules/documentalWorkbench/ports/documentalDataSource.port.ts",
+      "sha256": "a301137e54eac94e30631f18f0cb0ba4a517e5c704a1b6cc274d681a7234910b"
+    },
+    {
+      "repo": "DocuArchiCore.react",
+      "path": "src/modules/documentalWorkbench/hooks/useDocumentalTableController.ts",
+      "sha256": "d9027c1992b81051412e365348a53e6b4da63b5db0a6e5d40c213589256923f3"
+    },
+    {
+      "repo": "DocuArchiCore.react",
+      "path": "src/modules/documentalWorkbench/components/DocumentalWorkbench.tsx",
+      "sha256": "06727462efe215849d0e6d14fef39628c7e864282c4f238b0e973f20498a325a"
+    },
+    {
+      "repo": "DocuArchiCore.react",
+      "path": "src/modules/radicacion/components/documentos/RadicacionDocumentosPanel.tsx",
+      "sha256": "68ae1c5ab4f760a71dade6e8e76718cf8e4b0d174142907244e73ca7159d9c9b"
+    },
+    {
+      "repo": "DocuArchiCore.react",
+      "path": "src/modules/radicacion/context/RadicacionDocumentosContext.tsx",
+      "sha256": "1be2ff74a1781b69b9fe4e06a7720678bd9a95bf5b262e2ddc09106670dac7e1"
+    },
+    {
+      "repo": "DocuArchiCore.react",
+      "path": "src/modules/radicacion/adapters/documentalOperationalTipo.mapper.ts",
+      "sha256": "954cd0869e4a1ec6827d0ac9fdeb5b71ec090a9e8b93a52cce789bd8f2ffc55f"
+    },
+    {
+      "repo": "DocuArchiCore.react",
+      "path": "src/modules/gestionCorrespondencia/services/tipologiasDocumentalesWorkflow.service.ts",
+      "sha256": "ae4ab67da22b6fb29bf8edd3cfa868fddec877c2325ad046c080e355049fc72e"
+    },
+    {
+      "repo": "DocuArchiCore.react",
+      "path": "src/modules/almacenamientoDocumental/services/tipologiasDocumentalesV2.service.ts",
+      "sha256": "1fcce0e5908b4ae515186109134b79808d4f7981d67062c5169b680d9fbeb31f"
+    },
+    {
+      "repo": "DocuArchiCore.react",
+      "path": "src/modules/almacenamientoDocumental/types/tipologiasDocumentalesV2.types.ts",
+      "sha256": "a7a12db89c098d3d797d6d3055cf84f024c1e4543a35bcf60658a02ec5387a5c"
+    },
+    {
+      "repo": "DocuArchiCore.react",
+      "path": "src/app/auth/Infraestructura/authClaimsAdapter.ts",
+      "sha256": "e1be6a8602639c6ef461bad94904e31d7a12f1da651e17508344ccb903540082"
+    },
+    {
+      "repo": "DocuArchiCore.react",
+      "path": "src/shared/api/appResponseError.ts",
+      "sha256": "031b75e0b314ba6059dfa3b4dfc5e7720f3e442e68394ff54bcf66679de534ba"
+    },
+    {
+      "repo": "DocuArchiCore.react",
+      "path": "src/shared/api/appResponseDiagnostic.ts",
+      "sha256": "0c19c527e99cf2d528dc2d5d63585ee38f06f7bbe3fdc07ca38f697ade582b62"
+    },
+    {
+      "repo": "DocuArchiCore.react",
+      "path": "src/modules/gestionCorrespondencia/context/GestionRespuestaDocumentosContext.tsx",
+      "sha256": "35fe291b7bb7ca6ccc0cd78ddd16680be53dee1a3ee11c2c6cd7b308675cfa6b"
+    },
+    {
+      "repo": "DocuArchiCore.react",
+      "path": "src/modules/gestionCorrespondencia/components/documentosWorkbench/GestionRespuestaDocumentosWorkbenchSharedAdapter.tsx",
+      "sha256": "59fb1163201afb5458362eaccc24922b4369b9a6d97c69752191c7ec5d72e8d5"
+    }
+  ],
+  "findings": {
+    "patchConsumer": "No SCRUM-500 PATCH consumer found in inspected frontend; proposed integration only",
+    "context": "DocumentalBusinessContext sourceModule plus explicit queryIntent; WORKFLOW carries access mode",
+    "identity": "RowId may be synthetic; canonical cabinet document ID required",
+    "catalog": "GET V2 query and normalized options differ from PATCH command",
+    "refresh": "loadInitial or consumer refreshKey; never repeat PATCH to recover UI",
+    "errors": "existing shared client retains HTTP rejection; reuse safe AppResponse helpers",
+    "gestionRespuesta": "mode explicitly identified; proposed dependent ticket, no existing API extension"
+  },
+  "frontendChanges": false,
+  "productionChanges": false,
+  "realDatabaseMutations": false,
+  "frontendTestsExecuted": false,
+  "documentation": "30-Integracion-Frontend-Workflow-Radicacion.md",
+  "published": false
+}

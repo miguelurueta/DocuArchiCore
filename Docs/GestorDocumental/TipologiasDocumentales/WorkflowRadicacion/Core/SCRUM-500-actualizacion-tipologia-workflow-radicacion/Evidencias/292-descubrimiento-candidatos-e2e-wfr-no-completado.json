@@ -1,0 +1,15 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T20:47:41.567Z",
+  "phase": "read_only_discovery_not_completed",
+  "alias": "WFR",
+  "status": "not_completed",
+  "diagnostic": {
+    "queryIndex": 0,
+    "exceptionType": "MethodInvocationException",
+    "innerExceptionType": "MySqlException"
+  },
+  "reason": "La consulta de actores no pudo completarse; se inspecciona el esquema antes de interpretar el alias.",
+  "realPatchSent": false,
+  "realSqlWritesExecutedByAgent": false
+}

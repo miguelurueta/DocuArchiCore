@@ -1,0 +1,141 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T20:52:52.034Z",
+  "phase": "read_only_candidate_search_completed",
+  "sourceCheckpointSha256": "6d8c710f52e3a31a70a4c01b1ade14e8ef0fafde2096a0f14b57087943c3e538",
+  "storageFilesVerified": 20,
+  "counts": {
+    "gestionAccountsRelatedToWorkflow": 70,
+    "radicacionProfiles": 91,
+    "workflowActorsWithFlagOne": 1,
+    "activeStatesReviewed": 6,
+    "documentsInCandidateRadicado": 5,
+    "preliminaryCandidatesPassingReadChecks": 2
+  },
+  "proposedSupervisedCase": {
+    "radicado": "2500466700033",
+    "workflowUser": 63,
+    "gestionUser": 32,
+    "login": "melbaa",
+    "taskId": 931,
+    "routeId": 9,
+    "activityId": 92,
+    "tramiteId": 298,
+    "cabinet": "CONTABIL",
+    "documentId": 15398,
+    "inventoryId": 21182,
+    "expedienteId": 526,
+    "sqlIndexId": 3456,
+    "from": {
+      "typologyId": 200,
+      "typology": "Informe Del Contratista",
+      "areaId": 49,
+      "seriesId": 13,
+      "subseriesId": 18
+    },
+    "to": {
+      "typologyId": 44,
+      "typology": "Factura",
+      "ruleId": 266,
+      "areaId": 49,
+      "seriesId": 5,
+      "subseriesId": 9
+    },
+    "existingXmlDocuments": 8,
+    "expectedOtherXmlDocumentsPreserved": 7,
+    "request": {
+      "method": "PATCH",
+      "path": "/api/gestor-documental/tipologias-documentales/actualizacion/workflow-radicacion/15398",
+      "body": {
+        "Contexto": "WORKFLOW",
+        "NombreGabinete": "CONTABIL",
+        "IdTareaWf": 931,
+        "IdRutaWf": 9,
+        "Radicado": "2500466700033",
+        "IdTipologiaDocumental": 44
+      }
+    },
+    "status": "CANDIDATE_FOUND_NOT_EXECUTED",
+    "requires": "Revalidar estado, login/claims y ejecutar un caso bajo supervisión del usuario."
+  },
+  "alternateCandidate": {
+    "documentId": 15399,
+    "inventoryId": 21183,
+    "typologyId": 199,
+    "typology": "Planilla De Seguridad Social",
+    "seriesId": 13,
+    "subseriesId": 18
+  },
+  "negativeRadicacionCapabilitySearch": {
+    "status": "NO_QUALIFYING_ACCOUNT_FOUND_IN_INSPECTED_ALIASES",
+    "accounts": [
+      {
+        "IdWorkflow": 63,
+        "FlagWorkflow": 1,
+        "mappings": [
+          {
+            "IdGestion": 32,
+            "IdWorkflow": 63,
+            "IdRadicador": 27,
+            "Login": "melbaa"
+          }
+        ],
+        "radicacionProfiles": [
+          {
+            "IdRadicador": 27,
+            "FlagRadicacion": 1
+          },
+          {
+            "IdRadicador": 27,
+            "FlagRadicacion": 0
+          }
+        ],
+        "qualifiesForWfEnabledRaDisabled": false,
+        "exclusion": "RADICACION_PROFILE_NOT_UNIQUE"
+      }
+    ],
+    "wfrHasNewFlag": false,
+    "wfrObservation": "El esquema inspeccionado carece del flag nuevo; el primer intento de consulta de actores falló y no se interpreta como prueba de permisos de usuario.",
+    "caveat": "Valores persistidos; no se realizó otro login ni se acredita un JWT nuevo. No se afirma inexistencia de una cuenta fuera de los aliases y datos examinados."
+  },
+  "evidence": [
+    {
+      "path": "290-descubrimiento-candidatos-e2e-da.json",
+      "sha256": "0052dbc7bb6c4dc5042e1157599ead16a0dc73ab7289e4787d2affa6148a3fb1"
+    },
+    {
+      "path": "291-descubrimiento-candidatos-e2e-wf.json",
+      "sha256": "f45443d8c13be2dd32a660d636057d21ad62aa44380930c8e957bacf94e83efc"
+    },
+    {
+      "path": "292-descubrimiento-candidatos-e2e-wfr-no-completado.json",
+      "sha256": "5e4e61bb52dd6abef3bb2f5156c255ea05bcef9c3c9ad18c5ac3839bf8a429f6"
+    },
+    {
+      "path": "293-tareas-activas-y-cardinalidad-perfiles.json",
+      "sha256": "ba2d8f3e0d6036d6df49de83f7c5e41171a02c45859caa626e37ce24df225316"
+    },
+    {
+      "path": "294-esquema-alias-wfr-solo-lectura.json",
+      "sha256": "89782214e4ce12b244a449b165e43b6ba6eb2119ba3ed085c091b48d01758ece"
+    },
+    {
+      "path": "295-candidato-workflow-tarea-931-solo-lectura.json",
+      "sha256": "3c27bf7427031451bc47658a338ea50cd6983670b6d70ad5714b5f8ef850d17b"
+    },
+    {
+      "path": "296-verificacion-sql-xml-candidatos-workflow-931.json",
+      "sha256": "bca202574f7e7f5cc957c825215c0166a0ff5b086fb5198ebf1a82ec34e5e75e"
+    }
+  ],
+  "productionChanges": false,
+  "realPatchSent": false,
+  "realSqlWritesExecutedByAgent": false,
+  "permissionChanges": false,
+  "hostStarted": false,
+  "realE2eExecuted": false,
+  "openSpecProgress": {
+    "complete": 47,
+    "total": 52
+  }
+}

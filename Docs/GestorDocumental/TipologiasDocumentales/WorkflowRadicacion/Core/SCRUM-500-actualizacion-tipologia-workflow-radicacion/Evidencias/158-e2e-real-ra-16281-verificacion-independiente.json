@@ -1,0 +1,96 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-23T14:09:28.092Z",
+  "phase": "independent_post_request_verification",
+  "verdict": "PASS",
+  "realDatabase": true,
+  "readOnly": true,
+  "operationId": "a470aa85-4245-4d47-927d-70a479d8312a",
+  "audits": {
+    "inventoryAuditId": 12709,
+    "documentAuditId": 57366,
+    "exactPayloadMatches": true,
+    "ruleId": 111,
+    "userId": 141,
+    "context": "RADICACION",
+    "beforeTypologyId": 46,
+    "afterTypologyId": 44,
+    "changesXml": false
+  },
+  "document": {
+    "ID": 16281,
+    "ENLASE": "2600496700166",
+    "ID_AREA": 49,
+    "ID_SERIE": 5,
+    "NOMBRESERIE": "COMPROBANTES",
+    "ID_SUB_SERIE": 9,
+    "NOMBRESUBSERIE": "Comprobantes De Egresos",
+    "ID_TIPODOCUMENTO": 44,
+    "TIPODOCUMENTO": "Factura",
+    "ID_INVENTARIO_DOCUMENTAL": 23411,
+    "ID_EXPEDIENTE": null,
+    "ESTADO_FIRMA_DIGITAL": 0,
+    "ID_REGISTRO_VERSION": 0,
+    "ID_VERSION_DOC": 0
+  },
+  "unchangedFields": [
+    "ID",
+    "ENLASE",
+    "ID_AREA",
+    "ID_SERIE",
+    "NOMBRESERIE",
+    "ID_SUB_SERIE",
+    "NOMBRESUBSERIE",
+    "ID_INVENTARIO_DOCUMENTAL",
+    "ID_EXPEDIENTE",
+    "ESTADO_FIRMA_DIGITAL",
+    "ID_REGISTRO_VERSION",
+    "ID_VERSION_DOC"
+  ],
+  "noColumnAdded": true,
+  "permissionFlagsUnchanged": true,
+  "logCorrelation": {
+    "requestId": "0HNQ9DAIFG82B:00000001",
+    "stage": "persistence",
+    "operation": "ActualizarTipologiaWorkflowRadicacion",
+    "metaStatus": "ok",
+    "durationMs": 201,
+    "usuarioId": 141,
+    "cambioAplicado": true
+  },
+  "storageSourceHashesUnchanged": 20,
+  "sourceCheckpointSha256": "cceda43bd110b06b5f128e0b2c15553076a1baf10315252b339d2ed23ec26363",
+  "artifacts": [
+    {
+      "path": "155-host-real-scrum500-arranque.json",
+      "sha256": "663e878d6a6c7d7524df454a998f7f8756aed28a02c425c4cb53bf57974feef2"
+    },
+    {
+      "path": "156-login-real-ra-resultado.json",
+      "sha256": "2a3ff6607fe2b682757d2c7db6d57bd25c63dcb5de08c5bf42f0370a5ecb44c0"
+    },
+    {
+      "path": "157-e2e-real-ra-16281-resultado.json",
+      "sha256": "c3576997325e1fe04f6820233e0e545f8c278b11c312872d3cb47dc4e841fb2b"
+    }
+  ],
+  "runnerSources": [
+    {
+      "path": "Tools/e2e-agent/src/scrum500RealSupport.cjs",
+      "sha256": "b3a229b9a7c637bd93cbbe0897f83ec0a59a4e3df6c5c6b8a6629b3c940646e3"
+    },
+    {
+      "path": "Tools/e2e-agent/run-scrum500-real-ra.cjs",
+      "sha256": "fd2e0effae27643db11f20fd752844d5e6b3d9b26a58063349791a3924477a81"
+    },
+    {
+      "path": "Tools/e2e-agent/verify-scrum500-real-ra.cjs",
+      "sha256": "c4c3d02f7b6f52a912016421b72c53b6bd247bc533b5b9d853595d10470a57c0"
+    }
+  ],
+  "remainingRealCases": [
+    "RADICACION no-op/rejections/withdrawal where selected and supervised",
+    "WORKFLOW real cases"
+  ],
+  "fullScrumE2EAccepted": false
+}

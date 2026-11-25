@@ -1,0 +1,89 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T20:41:44.537Z",
+  "phase": "permission_persistence_and_login_scope_reconciled",
+  "verdict": "PASS",
+  "tasksCompleted": [
+    "4.28"
+  ],
+  "openSpecProgress": {
+    "complete": 47,
+    "total": 52
+  },
+  "pendingTasks": [
+    "6.14",
+    "6.15",
+    "7.13",
+    "8.10",
+    "8.11"
+  ],
+  "sourceCheckpoint": {
+    "path": "278-checkpoint-fuentes-tras-causa-binding.json",
+    "sha256": "6d8c710f52e3a31a70a4c01b1ade14e8ef0fafde2096a0f14b57087943c3e538",
+    "verifiedFiles": 61
+  },
+  "storageFilesVerified": 20,
+  "evidence": [
+    {
+      "path": "284-exploracion-siguiente-e2e-workflow-solo-lectura.json",
+      "sha256": "14be503ff8aaafed96c99f29a836407db58dbb2fc3000a1f6ec83d3ad3618be9"
+    },
+    {
+      "path": "285-reconciliacion-perfiles-inicio-sesion.json",
+      "sha256": "dd7e5651a3b62e9f651a8475cbec6a22789c1f0eb3d41366fc9ff8e5a8d195f3"
+    },
+    {
+      "path": "286-validacion-documental-tras-cierre-perfiles.json",
+      "sha256": "177e82ab0ee6865da58d49f4a7e5997bd64e90e6dace01c0f129639b3fc1ed82"
+    },
+    {
+      "path": "287-integridad-err-tras-cierre-perfiles.json",
+      "sha256": "ee39d156f5bb8feb84ded4c6429668490fa7fcf59725e6f2f2021c31d2f553ad"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/tasks.md",
+      "sha256": "52e87f15cc8e86c9840ff8ab81de1909625d5ad00b1e1e51e022a7bdb27b7b42"
+    },
+    {
+      "path": "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/design.md",
+      "sha256": "22be2defcf280602e3ecf7185bc3bb93800bd6afc673c7556a134abf25adc8c9"
+    },
+    {
+      "path": "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/specs/jira-scrum-500/spec.md",
+      "sha256": "895534c89abb5734327165d9fa19bc89dbb5939a21e4d41ec9778212a721fb16"
+    },
+    {
+      "path": "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/refinement.md",
+      "sha256": "059bd5c5aefa6b840cc5f7d8329c4cd36f5a97a8b03fb473cceda87a1982ea5c"
+    },
+    {
+      "path": "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/architecture-review.json",
+      "sha256": "3b928881d6feab14c65a23379fb49080fb8700242fba679322d4017334753d2a"
+    }
+  ],
+  "documentation": {
+    "status": "passed",
+    "sourceDigest": "dc7e4aa844a6df794552d4500aefe7ff00533caf8988661bc1f3fd8f02629520",
+    "findings": [],
+    "pending": []
+  },
+  "permissionScope": "Persistencia manual de flags, lectura por identidad/alias y asignación JWT al iniciar sesión; criterio reconciliado con la aclaración del usuario y evidencia de ejecución MySQL existente. No otro CRUD ni consumidor ISesion* supuesto.",
+  "integrationStatus": "7.13 permanece pendiente; hashes de fuentes locales y baselines no son commits finales de entrega.",
+  "realE2e": {
+    "newPatchSent": false,
+    "readOnlyCandidateExploration": "284",
+    "missingInputs": [
+      "Documento/tarea WF con regla permitida de otra serie/subserie",
+      "Cuenta real con permiso WF y sin permiso RA"
+    ],
+    "remainingMatrix": "14-E2E-Real-Supervisado.md"
+  },
+  "productionChanges": false,
+  "newTestExecution": false,
+  "realDatabaseWrites": false,
+  "storageChanges": false,
+  "globalArchitectureApproval": false,
+  "published": false
+}

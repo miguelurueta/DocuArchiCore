@@ -1,0 +1,1771 @@
+{
+  "schemaVersion": 1,
+  "issue": "SCRUM-500",
+  "executedAtUtc": "2026-11-20T16:31:11.680Z",
+  "status": "completed",
+  "mode": "read_only_metadata_and_aggregate_counts",
+  "configurationSource": "appsettings.Development.json (coordinator)",
+  "planSha256": "18fba5f54c4acdc9751a1849d9b1a4e18e47a23331846479804e5538695bfae5",
+  "mutationsExecuted": false,
+  "results": [
+    {
+      "alias": "DA",
+      "label": "politica_obligatoriedad",
+      "sql": "SELECT OBLIGA_LISTA_CHEQUEO,COUNT(*) AS configuraciones FROM ra_dig_config_digitalizacion GROUP BY OBLIGA_LISTA_CHEQUEO",
+      "rowCount": 2,
+      "rows": [
+        {
+          "OBLIGA_LISTA_CHEQUEO": 0,
+          "configuraciones": 18
+        },
+        {
+          "OBLIGA_LISTA_CHEQUEO": 1,
+          "configuraciones": 31
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "politica_multiplicidad",
+      "sql": "SELECT 'ENTRANTE' AS direccion,COUNT(*) AS tramites_con_varias_configuraciones,COALESCE(MAX(cantidad),0) AS max_configuraciones FROM (SELECT COUNT(*) AS cantidad FROM ra_dig_config_digitalizacion WHERE tipo_doc_entrante_id_Tipo_Doc_Entrante>0 GROUP BY tipo_doc_entrante_id_Tipo_Doc_Entrante HAVING COUNT(*)>1) x UNION ALL SELECT 'SALIENTE',COUNT(*),COALESCE(MAX(cantidad),0) FROM (SELECT COUNT(*) AS cantidad FROM ra_dig_config_digitalizacion WHERE tipo_doc_saliente_id_Tip_Doc_Saliente>0 GROUP BY tipo_doc_saliente_id_Tip_Doc_Saliente HAVING COUNT(*)>1) y",
+      "rowCount": 2,
+      "rows": [
+        {
+          "direccion": "ENTRANTE",
+          "tramites_con_varias_configuraciones": 0,
+          "max_configuraciones": 0
+        },
+        {
+          "direccion": "SALIENTE",
+          "tramites_con_varias_configuraciones": 0,
+          "max_configuraciones": 0
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "estados_expediente",
+      "sql": "SELECT ESTADO_EXPEDIENTE,COUNT(*) AS expedientes FROM expediente_archivo GROUP BY ESTADO_EXPEDIENTE",
+      "rowCount": 1,
+      "rows": [
+        {
+          "ESTADO_EXPEDIENTE": 1,
+          "expedientes": 516
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "estados_firma_produccion",
+      "sql": "SELECT ESTADO_FIRMA_DIGITAL,COUNT(*) AS registros FROM registro_producion_documental GROUP BY ESTADO_FIRMA_DIGITAL",
+      "rowCount": 2,
+      "rows": [
+        {
+          "ESTADO_FIRMA_DIGITAL": 0,
+          "registros": 15646
+        },
+        {
+          "ESTADO_FIRMA_DIGITAL": 1,
+          "registros": 253
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "registros_certificado",
+      "sql": "SELECT COUNT(*) AS registros,COUNT(CASE WHEN COALESCE(ra_cert_certificado_id_certificado,0)<=0 THEN 1 END) AS sin_id_certificado,COUNT(CASE WHEN COALESCE(id_registro_version,0)>0 THEN 1 END) AS con_referencia_version,COUNT(CASE WHEN NOT EXISTS(SELECT 1 FROM ra_cert_certificado c WHERE c.id_certificado=r.ra_cert_certificado_id_certificado) THEN 1 END) AS sin_catalogo_certificado FROM ra_cert_registro_certificado_archivo r",
+      "rowCount": 1,
+      "rows": [
+        {
+          "registros": 303,
+          "sin_id_certificado": 0,
+          "con_referencia_version": 54,
+          "sin_catalogo_certificado": 0
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "inventario_multiplicidad_documento",
+      "sql": "SELECT COUNT(*) AS claves_documento_con_varios_inventarios,COALESCE(MAX(cantidad),0) AS max_inventarios FROM (SELECT COUNT(*) AS cantidad FROM registro_producion_documental WHERE ID_DOCUMENTO_DOCUARCHI_ALMACEN>0 AND NOMBRE_GABINETE IS NOT NULL AND NOMBRE_GABINETE<>'' GROUP BY NOMBRE_GABINETE,ID_DOCUMENTO_DOCUARCHI_ALMACEN HAVING COUNT(*)>1) x",
+      "rowCount": 1,
+      "rows": [
+        {
+          "claves_documento_con_varios_inventarios": 0,
+          "max_inventarios": 0
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "indice_multiplicidad_expediente",
+      "sql": "SELECT COUNT(*) AS registros_con_varios_expedientes,COALESCE(MAX(cantidad),0) AS max_expedientes FROM (SELECT COUNT(DISTINCT expediente_archivo_ID_EXPEDIENTE) AS cantidad FROM ra_cert_indice_expediente WHERE expediente_archivo_ID_EXPEDIENTE>0 GROUP BY registro_producion_documental_ID_REGISTRO_PRODUCION_DOCUMENTAL HAVING COUNT(DISTINCT expediente_archivo_ID_EXPEDIENTE)>1) x",
+      "rowCount": 1,
+      "rows": [
+        {
+          "registros_con_varios_expedientes": 0,
+          "max_expedientes": 0
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "indice_pares_repetidos",
+      "sql": "SELECT COUNT(*) AS pares_inventario_expediente_repetidos,COALESCE(MAX(cantidad),0) AS max_indices FROM (SELECT COUNT(*) AS cantidad FROM ra_cert_indice_expediente GROUP BY registro_producion_documental_ID_REGISTRO_PRODUCION_DOCUMENTAL,expediente_archivo_ID_EXPEDIENTE HAVING COUNT(*)>1) x",
+      "rowCount": 1,
+      "rows": [
+        {
+          "pares_inventario_expediente_repetidos": 0,
+          "max_indices": 0
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "inventario_expediente_directo",
+      "sql": "SELECT COUNT(*) AS registros,COUNT(CASE WHEN COALESCE(EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE,0)<=0 THEN 1 END) AS sin_expediente_directo,COUNT(CASE WHEN EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE>0 AND NOT EXISTS(SELECT 1 FROM expediente_archivo e WHERE e.ID_EXPEDIENTE=r.EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE) THEN 1 END) AS con_expediente_directo_inexistente FROM registro_producion_documental r",
+      "rowCount": 1,
+      "rows": [
+        {
+          "registros": 15899,
+          "sin_expediente_directo": 3209,
+          "con_expediente_directo_inexistente": 0
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "tablas_auditoria",
+      "sql": "SELECT TABLE_NAME,ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME) IN ('ra_log_inventario','logdocuarchi') ORDER BY TABLE_NAME",
+      "rowCount": 2,
+      "rows": [
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "ENGINE": "InnoDB"
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "columnas_auditoria",
+      "sql": "SELECT TABLE_NAME,COLUMN_NAME,COLUMN_TYPE,IS_NULLABLE,COLUMN_DEFAULT,COLUMN_KEY,EXTRA FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME) IN ('ra_log_inventario','logdocuarchi') ORDER BY TABLE_NAME,ORDINAL_POSITION",
+      "rowCount": 26,
+      "rows": [
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "id_tran",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "desc_op",
+          "COLUMN_TYPE": "varchar(100)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "USER_OPER",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "DATE_TRANS",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0000-00-00",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "RUT_DOCU",
+          "COLUMN_TYPE": "varchar(250)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "GABINETE",
+          "COLUMN_TYPE": "varchar(250)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "CAMPOS",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "IP_TRANS",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "HORA_REGISTRO",
+          "COLUMN_TYPE": "varchar(50)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "00:00:00",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "MODULO_REGISTRO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "DOCUARCHI",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "Id_log_docuarchi",
+          "COLUMN_TYPE": "bigint(20) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": "auto_increment"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "RADICADO",
+          "COLUMN_TYPE": "varchar(60)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "ID_TAREA_WF",
+          "COLUMN_TYPE": "bigint(20)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "ID_RUTA_WF",
+          "COLUMN_TYPE": "bigint(20)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "USER_PROPIETARIO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "TIPOLOGIA_DOCUMENTAL",
+          "COLUMN_TYPE": "varchar(200)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "id_tran",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI",
+          "EXTRA": "auto_increment"
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "desc_op",
+          "COLUMN_TYPE": "varchar(240)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "USER_OPER",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "ID_USER",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "DATE_TRANS",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "ID_REGISTRO_PRODUCCION",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "CAMPOS",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "IP_TRANS",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "HORA_REGISTRO",
+          "COLUMN_TYPE": "varchar(50)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "MODULO_REGISTRO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "gabinetes_registrados_estructura",
+      "sql": "SELECT t.TABLE_NAME,t.ENGINE FROM information_schema.TABLES t INNER JOIN system1 s ON s.NOMBRE=t.TABLE_NAME WHERE t.TABLE_SCHEMA=DATABASE() ORDER BY t.TABLE_NAME",
+      "rowCount": 40,
+      "rows": [
+        {
+          "TABLE_NAME": "acreditacion",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "actas",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "actasconci",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "actasdegrado",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ascenso",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "avales",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "calificacion",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "capacitacion",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "cedulas",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "comparendos",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "contratos",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "credito",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "cultura",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "deporte",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "devemerc",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "esal",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "gestionp",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "hojas_vida",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "hvidarechumano",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "imp03gestiontmp",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "interventoria",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "mercantil",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "miguel",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ordencompra",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "pagos",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "planeacion",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "planos",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "poliza",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "procesos",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "produciondoc",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "registroycontro",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "rna",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "rup",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ruta_contratos",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "sentencias",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "tesoreria",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "trabajosocial",
+          "ENGINE": "InnoDB"
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "gabinetes_columnas_tipologia",
+      "sql": "SELECT c.TABLE_NAME,c.COLUMN_NAME,c.COLUMN_TYPE,c.IS_NULLABLE,c.COLUMN_DEFAULT,c.COLUMN_KEY FROM information_schema.COLUMNS c INNER JOIN system1 s ON s.NOMBRE=c.TABLE_NAME WHERE c.TABLE_SCHEMA=DATABASE() AND UPPER(c.COLUMN_NAME) IN ('ID','TIPODOCUMENTO','ID_TIPODOCUMENTO','ID_AREA','ID_SERIE','ID_SUB_SERIE','NOMBREAREA','NOMBRESERIE','NOMBRESUBSERIE','ENLASE','ESTADO_FIRMA_DIGITAL') ORDER BY c.TABLE_NAME,c.ORDINAL_POSITION",
+      "rowCount": 150,
+      "rows": [
+        {
+          "TABLE_NAME": "acreditacion",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "actas",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "actasconci",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "actasdegrado",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "ascenso",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "avales",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "calificacion",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "capacitacion",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "cedulas",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "comparendos",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "comparendos",
+          "COLUMN_NAME": "TIPODOCUMENTO",
+          "COLUMN_TYPE": "varchar(60)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ENLASE",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "NOMBRESERIE",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "NOMBRESUBSERIE",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "TIPODOCUMENTO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_AREA",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_SUB_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_TIPODOCUMENTO",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ESTADO_FIRMA_DIGITAL",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contratos",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "contratos",
+          "COLUMN_NAME": "ID_AREA",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contratos",
+          "COLUMN_NAME": "ID_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contratos",
+          "COLUMN_NAME": "ID_SUB_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contratos",
+          "COLUMN_NAME": "ID_TIPODOCUMENTO",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contratos",
+          "COLUMN_NAME": "NOMBRESERIE",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contratos",
+          "COLUMN_NAME": "NOMBRESUBSERIE",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contratos",
+          "COLUMN_NAME": "TIPODOCUMENTO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "contratos",
+          "COLUMN_NAME": "ENLASE",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "TIPODOCUMENTO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ENLASE",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_AREA",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_SUB_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_TIPODOCUMENTO",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "NOMBRESERIE",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "NOMBRESUBSERIE",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ESTADO_FIRMA_DIGITAL",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "credito",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "credito",
+          "COLUMN_NAME": "ENLASE",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "credito",
+          "COLUMN_NAME": "ID_AREA",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "credito",
+          "COLUMN_NAME": "ID_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "credito",
+          "COLUMN_NAME": "ID_SUB_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "credito",
+          "COLUMN_NAME": "ID_TIPODOCUMENTO",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "credito",
+          "COLUMN_NAME": "NOMBRESERIE",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "credito",
+          "COLUMN_NAME": "NOMBRESUBSERIE",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "credito",
+          "COLUMN_NAME": "TIPODOCUMENTO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "credito",
+          "COLUMN_NAME": "ESTADO_FIRMA_DIGITAL",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "cultura",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "deporte",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "devemerc",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "devemerc",
+          "COLUMN_NAME": "ENLASE",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "devemerc",
+          "COLUMN_NAME": "ID_AREA",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "devemerc",
+          "COLUMN_NAME": "ID_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "devemerc",
+          "COLUMN_NAME": "ID_SUB_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "devemerc",
+          "COLUMN_NAME": "ID_TIPODOCUMENTO",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "devemerc",
+          "COLUMN_NAME": "NOMBRESERIE",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "devemerc",
+          "COLUMN_NAME": "NOMBRESUBSERIE",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "devemerc",
+          "COLUMN_NAME": "TIPODOCUMENTO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "esal",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "esal",
+          "COLUMN_NAME": "ENLASE",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "esal",
+          "COLUMN_NAME": "ID_AREA",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "esal",
+          "COLUMN_NAME": "ID_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "esal",
+          "COLUMN_NAME": "ID_SUB_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "esal",
+          "COLUMN_NAME": "ID_TIPODOCUMENTO",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "esal",
+          "COLUMN_NAME": "NOMBRESERIE",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "esal",
+          "COLUMN_NAME": "NOMBRESUBSERIE",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "esal",
+          "COLUMN_NAME": "TIPODOCUMENTO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "esal",
+          "COLUMN_NAME": "ESTADO_FIRMA_DIGITAL",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "gestionp",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "hojas_vida",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "hojas_vida",
+          "COLUMN_NAME": "ID_AREA",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "hojas_vida",
+          "COLUMN_NAME": "ID_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "hojas_vida",
+          "COLUMN_NAME": "ID_SUB_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "hojas_vida",
+          "COLUMN_NAME": "ID_TIPODOCUMENTO",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "hojas_vida",
+          "COLUMN_NAME": "NOMBRESERIE",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "hojas_vida",
+          "COLUMN_NAME": "NOMBRESUBSERIE",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "hojas_vida",
+          "COLUMN_NAME": "TIPODOCUMENTO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "hvidarechumano",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "imp03gestiontmp",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "imp03gestiontmp",
+          "COLUMN_NAME": "ENLASE",
+          "COLUMN_TYPE": "varchar(60)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "imp03gestiontmp",
+          "COLUMN_NAME": "ID_AREA",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "imp03gestiontmp",
+          "COLUMN_NAME": "ID_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "imp03gestiontmp",
+          "COLUMN_NAME": "ID_SUB_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "imp03gestiontmp",
+          "COLUMN_NAME": "ID_TIPODOCUMENTO",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "imp03gestiontmp",
+          "COLUMN_NAME": "NOMBRESERIE",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "imp03gestiontmp",
+          "COLUMN_NAME": "NOMBRESUBSERIE",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "imp03gestiontmp",
+          "COLUMN_NAME": "TIPODOCUMENTO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "interventoria",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "mercantil",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "mercantil",
+          "COLUMN_NAME": "ENLASE",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "mercantil",
+          "COLUMN_NAME": "ID_AREA",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "mercantil",
+          "COLUMN_NAME": "ID_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "mercantil",
+          "COLUMN_NAME": "ID_SUB_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "mercantil",
+          "COLUMN_NAME": "ID_TIPODOCUMENTO",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "mercantil",
+          "COLUMN_NAME": "NOMBRESERIE",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "mercantil",
+          "COLUMN_NAME": "NOMBRESUBSERIE",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "mercantil",
+          "COLUMN_NAME": "TIPODOCUMENTO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "mercantil",
+          "COLUMN_NAME": "ESTADO_FIRMA_DIGITAL",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "miguel",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "ordencompra",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "ordencompra",
+          "COLUMN_NAME": "ENLASE",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ordencompra",
+          "COLUMN_NAME": "ID_AREA",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ordencompra",
+          "COLUMN_NAME": "ID_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ordencompra",
+          "COLUMN_NAME": "ID_SUB_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ordencompra",
+          "COLUMN_NAME": "ID_TIPODOCUMENTO",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ordencompra",
+          "COLUMN_NAME": "NOMBRESERIE",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ordencompra",
+          "COLUMN_NAME": "NOMBRESUBSERIE",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ordencompra",
+          "COLUMN_NAME": "TIPODOCUMENTO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "pagos",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "planeacion",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "planos",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "poliza",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "procesos",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "produciondoc",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "produciondoc",
+          "COLUMN_NAME": "ID_AREA",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "produciondoc",
+          "COLUMN_NAME": "ID_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "produciondoc",
+          "COLUMN_NAME": "ID_SUB_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "produciondoc",
+          "COLUMN_NAME": "ID_TIPODOCUMENTO",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "produciondoc",
+          "COLUMN_NAME": "NOMBRESERIE",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "produciondoc",
+          "COLUMN_NAME": "NOMBRESUBSERIE",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "produciondoc",
+          "COLUMN_NAME": "TIPODOCUMENTO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "produciondoc",
+          "COLUMN_NAME": "ENLASE",
+          "COLUMN_TYPE": "varchar(60)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "produciondoc",
+          "COLUMN_NAME": "ESTADO_FIRMA_DIGITAL",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "ID_AREA",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "ID_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "ID_SUB_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "ID_TIPODOCUMENTO",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "NOMBRESERIE",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "NOMBRESUBSERIE",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "TIPODOCUMENTO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "registroycontro",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "rna",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "rup",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "rup",
+          "COLUMN_NAME": "ENLASE",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "rup",
+          "COLUMN_NAME": "ID_AREA",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "rup",
+          "COLUMN_NAME": "ID_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "rup",
+          "COLUMN_NAME": "ID_SUB_SERIE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "rup",
+          "COLUMN_NAME": "ID_TIPODOCUMENTO",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "rup",
+          "COLUMN_NAME": "NOMBRESERIE",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "rup",
+          "COLUMN_NAME": "NOMBRESUBSERIE",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "rup",
+          "COLUMN_NAME": "TIPODOCUMENTO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "rup",
+          "COLUMN_NAME": "ESTADO_FIRMA_DIGITAL",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ruta_contratos",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "sentencias",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "tesoreria",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "trabajosocial",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        }
+      ]
+    }
+  ]
+}

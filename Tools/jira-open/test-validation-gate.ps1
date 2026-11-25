@@ -120,6 +120,24 @@ try {
     $pending = Invoke-ValidationGate -PlanPath $planPath -AttestationPath $attestationPath -RemoteRunStatus "in_progress" -RemoteRunConclusion ""
     Assert-Equal ([string]$pending.failureCode) "OPSXJ_GATE_ATTESTATION_REMOTE_PENDING" "Pending remote run must block."
 
+    # A plan carried as a file must retain every path beyond Linux's 128 KiB
+    # per-environment-string limit. This is a fixture, not remote attestation.
+    $largePlan = $plan | ConvertTo-Json -Depth 20 | ConvertFrom-Json
+    $largePlan.changedPaths = @(1..1500 | ForEach-Object { "Docs/Architecture/Core/Opsxj/SCRUM-500-transporte-plan-validacion/Evidencias/registro-extenso-de-validacion-$_-con-ruta-completa.json" })
+    $largeJson = $largePlan | ConvertTo-Json -Depth 20
+    if ([Text.Encoding]::UTF8.GetByteCount($largeJson) -le 131072) { throw 'Large-plan fixture must exceed 128 KiB.' }
+    [IO.File]::WriteAllText($planPath,$largeJson,[Text.UTF8Encoding]::new($false))
+    $largeAttestation = New-Attestation $largePlan
+    $largeAttestation | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $attestationPath -Encoding utf8
+    $largePassed = Invoke-ValidationGate -PlanPath $planPath -AttestationPath $attestationPath
+    Assert-Equal ([string]$largePassed.status) 'passed' 'A complete large plan transported by file must pass with compatible evidence.'
+    Assert-Equal @((Get-Content -LiteralPath $planPath -Raw | ConvertFrom-Json).changedPaths).Count 1500 'File transport must retain all changed paths.'
+    $largeAttestation.manifestDigest = 'sha256:' + ('e' * 64)
+    $largeAttestation | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $attestationPath -Encoding utf8
+    $largeBlocked = Invoke-ValidationGate -PlanPath $planPath -AttestationPath $attestationPath
+    Assert-Equal ([string]$largeBlocked.failureCode) 'OPSXJ_GATE_ATTESTATION_IDENTITY_MISMATCH' 'Large-file transport must still reject incompatible evidence.'
+    $plan | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $planPath -Encoding utf8
+
     $legacy = $attestation | ConvertTo-Json -Depth 20 | ConvertFrom-Json
     $legacy.schemaVersion = 1
     $legacy | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $attestationPath -Encoding utf8

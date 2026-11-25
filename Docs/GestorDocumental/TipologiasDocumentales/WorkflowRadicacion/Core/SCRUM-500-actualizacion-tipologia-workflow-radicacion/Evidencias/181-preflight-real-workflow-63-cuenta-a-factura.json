@@ -1,0 +1,149 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-23T16:22:05.802Z",
+  "caseId": "REAL-WF-EXP-01",
+  "phase": "real_workflow_63_readiness",
+  "status": "prerequisites_pending",
+  "workflow": {
+    "actors": [
+      {
+        "IdUsuario": 63,
+        "IdGestion": 32,
+        "IdRuta": 9,
+        "IdActividad": 92,
+        "EstadoGrupo": 1,
+        "EstadoRuta": 1,
+        "NombreRuta": "CONTABILIDADCCV"
+      }
+    ],
+    "activeStates": [
+      {
+        "IdEstado": 2853,
+        "IdTarea": 1149,
+        "IdRuta": 9,
+        "IdActividad": 92,
+        "IdUsuarioDirecto": 63,
+        "IdUsuarioFlujo": 0,
+        "Estado": 0,
+        "EstadoActividadRadicacion": 0,
+        "FechaFin": null,
+        "FechaSeleccion": "2026-11-23 10:52:51.000000",
+        "TipoActividad": "USUARIO"
+      }
+    ],
+    "permissions": [
+      {
+        "Usuario_Workflow_idU_suario": 63,
+        "UTIL_WF_UPDATE_TIPOLOGIA": 1
+      }
+    ],
+    "gestionRelations": [
+      {
+        "IdGestion": 32,
+        "IdWorkflow": 63
+      }
+    ],
+    "task": {
+      "IdTarea": 1149,
+      "RADICADO": "2600496700167",
+      "ID_GABINETE": 13,
+      "estado_modulo_radicado": 0,
+      "NombreTramite": "FACTURA FLUJO"
+    },
+    "tramite": {
+      "IdTramite": 307,
+      "Direccion": 1,
+      "Descripcion_Doc": "FACTURA FLUJO",
+      "nombre_tramite": null,
+      "tipo_tramite": 1
+    },
+    "targetRules": [
+      {
+        "IdRegla": 369,
+        "IdSerie": 5,
+        "IdTipologia": 44,
+        "IdSubSerie": null,
+        "IdReferenciaSubSerie": null,
+        "UNICO": 0,
+        "OBLIGATORIO": 0,
+        "DescripcionTipologia": "Factura",
+        "IdArea": 49,
+        "NombreSerie": "COMPROBANTES",
+        "NombreSubSerie": null,
+        "NombreArea": "ADMINISTRACION"
+      }
+    ],
+    "tableEngines": [
+      {
+        "TABLE_NAME": "actividades_generales_workflow",
+        "ENGINE": "MyISAM"
+      },
+      {
+        "TABLE_NAME": "configuracion_gabinete",
+        "ENGINE": "MyISAM"
+      },
+      {
+        "TABLE_NAME": "configuracion_listado_ruta",
+        "ENGINE": "InnoDB"
+      },
+      {
+        "TABLE_NAME": "dat_adic_tarcontabilidadccv",
+        "ENGINE": "InnoDB"
+      },
+      {
+        "TABLE_NAME": "estados_tarea_workflow",
+        "ENGINE": "InnoDB"
+      },
+      {
+        "TABLE_NAME": "grupos_workflow",
+        "ENGINE": "InnoDB"
+      },
+      {
+        "TABLE_NAME": "inicio_tareas_workflow",
+        "ENGINE": "InnoDB"
+      },
+      {
+        "TABLE_NAME": "listado_actividades_workflow",
+        "ENGINE": "InnoDB"
+      },
+      {
+        "TABLE_NAME": "rutas_workflow",
+        "ENGINE": "InnoDB"
+      },
+      {
+        "TABLE_NAME": "usuario_workflow",
+        "ENGINE": "InnoDB"
+      }
+    ],
+    "unsupportedTables": [
+      "configuracion_gabinete",
+      "actividades_generales_workflow"
+    ],
+    "blockers": [
+      "WORKFLOW_CONTEXT_TABLE_NOT_TRANSACTIONAL"
+    ]
+  },
+  "localCredentialConfigured": false,
+  "blockers": [
+    "WORKFLOW_CONTEXT_TABLE_NOT_TRANSACTIONAL",
+    "WORKFLOW_63_LOCAL_CREDENTIAL_REQUIRED"
+  ],
+  "before": null,
+  "request": {
+    "method": "PATCH",
+    "path": "/api/gestor-documental/tipologias-documentales/actualizacion/workflow-radicacion/19263",
+    "body": {
+      "Contexto": "WORKFLOW",
+      "NombreGabinete": "CONTABIL",
+      "IdTareaWf": 1149,
+      "IdRutaWf": 9,
+      "Radicado": "2600496700167",
+      "IdTipologiaDocumental": 44
+    }
+  },
+  "sourceCheckpointSha256": "cceda43bd110b06b5f128e0b2c15553076a1baf10315252b339d2ed23ec26363",
+  "realLoginExecuted": false,
+  "realPatchSent": false,
+  "automaticRetryAllowed": false,
+  "fullWorkflowE2EAccepted": false
+}

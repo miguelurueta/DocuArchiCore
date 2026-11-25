@@ -1,0 +1,41 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T21:27:50.993Z",
+  "phase": "manual_sql_permission_change_preparation",
+  "sourceCheckpointSha256": "6d8c710f52e3a31a70a4c01b1ade14e8ef0fafde2096a0f14b57087943c3e538",
+  "requestedChange": "Interpretación de «continua actualiza»: preparar activación del flag WF de Carolina; ejecución manual por el usuario conforme al acuerdo previo.",
+  "profile": {
+    "IdPerfil": 110,
+    "IdWorkflow": 139,
+    "FlagWorkflow": 0,
+    "IdGestion": 136
+  },
+  "tableEngines": [
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "ENGINE": "MyISAM"
+    }
+  ],
+  "gestionRelation": {
+    "IdGestion": 136,
+    "IdWorkflow": 139,
+    "IdRadicador": 30
+  },
+  "radicacionProfile": {
+    "IdRadicador": 30,
+    "FlagRadicacion": 0
+  },
+  "change": {
+    "table": "permisos_usuario_workflow",
+    "primaryKey": 110,
+    "workflowUser": 139,
+    "column": "UTIL_WF_UPDATE_TIPOLOGIA",
+    "expectedBefore": 0,
+    "requestedAfter": 1
+  },
+  "realSqlWritesExecutedByAgent": false,
+  "realPatchSent": false,
+  "newLogin": false,
+  "executed": false,
+  "requiresManualExecution": true
+}

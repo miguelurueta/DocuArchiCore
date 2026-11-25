@@ -1,0 +1,425 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T23:08:12.303Z",
+  "caseId": "REAL-WF-01-CROSS-SERIES",
+  "phase": "independent_sql_xml_audit_verification",
+  "verdict": "PASS",
+  "realDatabase": true,
+  "readOnly": true,
+  "operationId": "7b11a8c6-31d3-4598-919c-606b223ab53e",
+  "audits": {
+    "inventoryAuditId": 12712,
+    "documentAuditId": 57385,
+    "payloadsExactlyMatch": true,
+    "beforeTypologyId": 200,
+    "afterTypologyId": 44,
+    "ruleId": 266,
+    "changesXml": true,
+    "oldIndexVerified": true,
+    "actualPreviousAndPersistedNewClassificationsVerified": true,
+    "crossSeriesTransition": {
+      "before": [
+        13,
+        18
+      ],
+      "after": [
+        5,
+        9
+      ]
+    },
+    "taskId": 931,
+    "routeId": 9,
+    "exactOperationInventoryRows": 1,
+    "exactOperationDocumentRows": 1,
+    "documentAuditRowsSinceInitialPostRead": 0
+  },
+  "current": {
+    "document": {
+      "ID": 15398,
+      "ENLASE": "2500466700033",
+      "ID_INVENTARIO_DOCUMENTAL": 21182,
+      "ID_AREA": 49,
+      "ID_SERIE": 5,
+      "NOMBRESERIE": "COMPROBANTES",
+      "ID_SUB_SERIE": 9,
+      "NOMBRESUBSERIE": "Comprobantes De Egresos",
+      "ID_TIPODOCUMENTO": 44,
+      "TIPODOCUMENTO": "Factura",
+      "ID_USUARIO_GESTION": 136,
+      "ID_EXPEDIENTE": 526,
+      "ESTADO_FIRMA_DIGITAL": 0,
+      "ID_CLASE_DOCUMENTO": 10
+    },
+    "inventory": {
+      "ID_REGISTRO_PRODUCION_DOCUMENTAL": 21182,
+      "ID_DOCUMENTO_DOCUARCHI_ALMACEN": 15398,
+      "NOMBRE_GABINETE": "CONTABIL",
+      "ID_AREA_DEPARTAMENTO": 49,
+      "NOMBRE_AREA_DEPARTAMENTO": "ADMINISTRACION",
+      "ID_SERIE_DOCUMENTO": 5,
+      "SERIE_DOCUMENTO": "COMPROBANTES",
+      "ID_SUBSERIE_DOCUMENTO": 9,
+      "SUBSERIE_DOCUMENTO": "Comprobantes De Egresos",
+      "ID_TIPO_DOCUMENTO": 44,
+      "DESCRIPCION_TIPO_DOCUMENTO": "Factura",
+      "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE": 526,
+      "ESTADO_FIRMA_DIGITAL": 0,
+      "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL": 0,
+      "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO": 0
+    },
+    "cabinetIncludesNombreArea": false,
+    "documentOtherFields": {
+      "fieldCount": 41,
+      "sha256": "8ebc1b8bd7f1d7dedb80259bda933bd5381924010ae06a093091ec0a870ce4c5"
+    },
+    "inventoryOtherFields": {
+      "fieldCount": 45,
+      "sha256": "ee223bbec02fc53dcd44700681c2423ded038fcdb3a13f70fb1b51910788d321"
+    },
+    "workflow": {
+      "actors": [
+        {
+          "IdUsuario": 63,
+          "IdGestion": 32,
+          "IdRuta": 9,
+          "IdActividad": 92,
+          "EstadoGrupo": 1,
+          "EstadoRuta": 1,
+          "NombreRuta": "CONTABILIDADCCV"
+        }
+      ],
+      "activeStates": [
+        {
+          "IdEstado": 2574,
+          "IdTarea": 931,
+          "IdRuta": 9,
+          "IdActividad": 92,
+          "IdUsuarioDirecto": 63,
+          "IdUsuarioFlujo": 63,
+          "Estado": 0,
+          "EstadoActividadRadicacion": 0,
+          "FechaFin": null,
+          "FechaSeleccion": null,
+          "TipoActividad": "USUARIO"
+        }
+      ],
+      "permissions": [
+        {
+          "Usuario_Workflow_idU_suario": 63,
+          "UTIL_WF_UPDATE_TIPOLOGIA": 1
+        }
+      ],
+      "gestionRelations": [
+        {
+          "IdGestion": 32,
+          "IdWorkflow": 63
+        }
+      ],
+      "task": {
+        "IdTarea": 931,
+        "RADICADO": "2500466700033",
+        "ID_GABINETE": 13,
+        "estado_modulo_radicado": 0,
+        "NombreTramite": "FACTURA CONTRATACION SERVICIO"
+      },
+      "tramite": {
+        "IdTramite": 298,
+        "Direccion": 1,
+        "Descripcion_Doc": "FACTURA CONTRATACION SERVICIO",
+        "nombre_tramite": null,
+        "tipo_tramite": 1
+      },
+      "targetRules": [
+        {
+          "IdRegla": 266,
+          "IdSerie": 5,
+          "IdTipologia": 44,
+          "IdSubSerie": 9,
+          "IdReferenciaSubSerie": 44,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "DescripcionTipologia": "Factura",
+          "IdArea": 49,
+          "NombreSerie": "COMPROBANTES",
+          "NombreSubSerie": "Comprobantes De Egresos",
+          "NombreArea": "ADMINISTRACION"
+        }
+      ],
+      "tableEngines": [
+        {
+          "TABLE_NAME": "actividades_generales_workflow",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "configuracion_gabinete",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "configuracion_listado_ruta",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "dat_adic_tarcontabilidadccv",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "estados_tarea_workflow",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "grupos_workflow",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "inicio_tareas_workflow",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "listado_actividades_workflow",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "rutas_workflow",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "ENGINE": "InnoDB"
+        }
+      ],
+      "unsupportedTables": [],
+      "blockers": []
+    },
+    "targetRules": [
+      {
+        "IdRegla": 266,
+        "IdSerie": 5,
+        "IdTipologia": 44,
+        "IdSubSerie": 9,
+        "IdReferenciaSubSerie": 44,
+        "UNICO": 0,
+        "OBLIGATORIO": 0,
+        "DescripcionTipologia": "Factura",
+        "IdArea": 49,
+        "NombreSerie": "COMPROBANTES",
+        "NombreSubSerie": "Comprobantes De Egresos",
+        "NombreArea": "ADMINISTRACION"
+      }
+    ],
+    "indices": [
+      {
+        "id": 3456,
+        "inventoryId": 21182,
+        "expedienteId": 526,
+        "typology": "Factura",
+        "otherFields": {
+          "fieldCount": 17,
+          "sha256": "2ae2d0875664969f9dc4d491ea797bd2d617a867e3ee2752c548ceb8d8162e35"
+        }
+      }
+    ],
+    "expedientes": [
+      {
+        "id": 526,
+        "state": 1,
+        "electronicState": 2,
+        "disk": 1,
+        "appliesXml": true,
+        "pathHash": "4ba13b1560963ff3d6bbf632230e726b3cc333c278395bfc525c76e2b1aa16d6",
+        "xml": {
+          "exists": true,
+          "byteLength": 5372,
+          "rawSha256": "83971679aab5ed9d088eead9c4e24770d147237099bf0b4625dbefbacad386ba",
+          "documentNodeCount": 8,
+          "targetInventoryId": 21182,
+          "targetMatches": 1,
+          "targetTypologyValid": true,
+          "targetTypologyText": "Factura",
+          "allOtherXmlNodesDigest": "8953984c02d18b07b31af91dbebbe49877e40e986c78f27e132454751c308fe3"
+        },
+        "allFields": {
+          "fieldCount": 68,
+          "sha256": "d08c84741b181f4cb88b7e02652c58dc2587c897f17285da1a82d37a4d9a8d9f"
+        }
+      }
+    ],
+    "signatureRecords": 0,
+    "versionRecords": 0,
+    "inventoryAudits": 1,
+    "documentAudits": 9,
+    "protectedSql": {
+      "completeCabinetCoverage": true,
+      "foreignSelections": [
+        {
+          "cabinet": "CREDITO",
+          "ids": [
+            5331,
+            5332,
+            5333
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "cabinet": "CONTABIL",
+          "id": 15396,
+          "sha256": "a4b0cce99d5fbad72a7af40fee599b74ca175591ab44837001cf89d7c09bd8c3"
+        },
+        {
+          "cabinet": "CONTABIL",
+          "id": 15397,
+          "sha256": "70ab6ca42932dde2ec24bc723e8c5939a4bc2388f56d9f7a685c1cfdadf4159d"
+        },
+        {
+          "cabinet": "CONTABIL",
+          "id": 15399,
+          "sha256": "e2b2b10c19d502795c12ef13505019414c5bef06c830b263c1400a6d602ffa08"
+        },
+        {
+          "cabinet": "CONTABIL",
+          "id": 15400,
+          "sha256": "e3a7b8fbbc66a187c23e9814a29603afbf00614fd4c19143a508a442e2d749fc"
+        },
+        {
+          "cabinet": "CREDITO",
+          "id": 5331,
+          "sha256": "ba8da5e342eeba0021de76ba3ab6f53ddf6fa6b2df1988e449e282818c0f3a1e"
+        },
+        {
+          "cabinet": "CREDITO",
+          "id": 5332,
+          "sha256": "9ed7e1735b9d9d5ee10886bc5dfccae1d7990149fd2556977119509452a786ae"
+        },
+        {
+          "cabinet": "CREDITO",
+          "id": 5333,
+          "sha256": "76a73dbc773f68606115d87782a7b8d56ae0fc2b532cb38cbacdc6388b3135e6"
+        }
+      ],
+      "inventories": [
+        {
+          "id": 21176,
+          "sha256": "2a4c14c7d3e9984577edb9cc97c9c4d4def8b1e8d8a5766114b387fda5341c35"
+        },
+        {
+          "id": 21177,
+          "sha256": "5beb2bb98b4590e643f8dc0c77f1df5cfca53ff40b17ec906a2e76fc3ad194cb"
+        },
+        {
+          "id": 21178,
+          "sha256": "8965f944f7b21c53068db3ff485bee03baf52d741df646317955f0d9aaeda19e"
+        },
+        {
+          "id": 21180,
+          "sha256": "dce2a4f6148d06337624ff199139009a245bacf69f503640fddd59e91b30f4cd"
+        },
+        {
+          "id": 21181,
+          "sha256": "9f29ca3d2bdb52473f9338bee3e6aeb1e641d29f2a70a1c8e296d3910c320f73"
+        },
+        {
+          "id": 21183,
+          "sha256": "fe0ddc13d4b8db0ba23a583605228b2151fe91ebe1dd42ae7f004dce5423bd0a"
+        },
+        {
+          "id": 21184,
+          "sha256": "acef4e1ff28e90b0dac18e0dfd1a6ae0ffbe946ad3ce9397f52126b9de427ac4"
+        }
+      ],
+      "indices": [
+        {
+          "id": 3451,
+          "sha256": "985d66f7b1133a1b685848c42e5c32cbdf03edad5fe87f7caaea85d14cd32b04"
+        },
+        {
+          "id": 3452,
+          "sha256": "8b873101361ed57a713a6d5af5f832090f70f6e29af76b2f03f88fe4ea6d7444"
+        },
+        {
+          "id": 3453,
+          "sha256": "82cec265552a90ecca8c22767a67ec7435d3eeace8108919ebe75d39dccbab62"
+        },
+        {
+          "id": 3454,
+          "sha256": "2a2ec7bb03d5a48785f9e7a5aafbc33ee462dd0968116b206d21c1ecb972ce71"
+        },
+        {
+          "id": 3455,
+          "sha256": "bff8355ce8f0566047b2bb50b50694487430f6c1d51b42089ec15c41f1450dba"
+        },
+        {
+          "id": 3457,
+          "sha256": "feb3ef7a5bab9c916ca5214e6ad957310cecbee8dd9414b0fa339f9b214b1464"
+        },
+        {
+          "id": 3458,
+          "sha256": "e8446f7f43603dcac3fefdc87d7c68dcf8c175123d8757f716d0be1ca82a373b"
+        }
+      ]
+    }
+  },
+  "xmlOtherDocumentsPreserved": 7,
+  "wholeXmlTreeComparedExceptTargetTypology": true,
+  "rawXmlContentPersisted": false,
+  "absoluteXmlPathsPublished": false,
+  "logCorrelation": {
+    "requestId": "0HNQAFRMN8PDG:00000001",
+    "stage": "persistence",
+    "operation": "ActualizarTipologiaWorkflowRadicacion",
+    "metaStatus": "ok",
+    "durationMs": 414,
+    "userId": 32
+  },
+  "storageSourcesUnchanged": 20,
+  "sourceCheckpointSha256": "6d8c710f52e3a31a70a4c01b1ade14e8ef0fafde2096a0f14b57087943c3e538",
+  "artifacts": [
+    {
+      "path": "320-preflight-real-workflow-cruce-15398.json",
+      "sha256": "84a09c3e766def5bfd6b998f1a71bb8a4d44eba6fd8774c9013f38c76fd56225"
+    },
+    {
+      "path": "321-host-real-workflow-cruce-arranque.json",
+      "sha256": "a39c59d8f159ac191f730a6aa1a47b611d8585edd4a7c67a9663fdedde7b948d"
+    },
+    {
+      "path": "322-login-real-workflow-cruce-15398.json",
+      "sha256": "ca57da80d5ec91aa1cafd3216c9c82479f58a46ffb0ff23b2837cfce21a6361a"
+    },
+    {
+      "path": "323-e2e-real-workflow-cruce-15398-resultado.json",
+      "sha256": "9152180c5b00a98e6bd74e8d524dd23c5a83e331814d4afa19aca9df8746c114"
+    }
+  ],
+  "runnerSources": [
+    {
+      "path": "Tools/e2e-agent/src/scrum500RealSupport.cjs",
+      "sha256": "8df71e24a196a8cd454266b75191357048d16359c73109e31c3d8e8d48601046"
+    },
+    {
+      "path": "Tools/e2e-agent/src/scrum500RealExpedienteCase.cjs",
+      "sha256": "2db4cfef440344f9e0d75e9eb445cceabbec57f58d832436ff1593d372429162"
+    },
+    {
+      "path": "Tools/e2e-agent/src/scrum500RealWorkflowCrossSeriesCase.cjs",
+      "sha256": "f8abd1940d5c4f74a6989f971e3b637340f8b6dea60d46f976309e497168cff4"
+    },
+    {
+      "path": "Tools/e2e-agent/src/scrum500XmlEvidence.py",
+      "sha256": "47110269ba5fa8cfd463a9a0869fafffca67100e66aa35d801063ecb95f21948"
+    },
+    {
+      "path": "Tools/e2e-agent/preflight-scrum500-real-workflow-cross-series.cjs",
+      "sha256": "9fa89279eeacac25753e99dedb7c951bf5092968e48904a96a7a4a01607d7536"
+    },
+    {
+      "path": "Tools/e2e-agent/run-scrum500-real-workflow-cross-series.cjs",
+      "sha256": "e8317e96df35f386522d5e08aaa66a553307ab5eb969e4c10d51081a20e1dd4d"
+    },
+    {
+      "path": "Tools/e2e-agent/verify-scrum500-real-workflow-cross-series.cjs",
+      "sha256": "47bf614583e28b309cdc5a95320bf25385d1dfe68816a127c73e3f16a6a8d20d"
+    }
+  ],
+  "secondPatchSent": false,
+  "fullWorkflowE2EAccepted": false
+}

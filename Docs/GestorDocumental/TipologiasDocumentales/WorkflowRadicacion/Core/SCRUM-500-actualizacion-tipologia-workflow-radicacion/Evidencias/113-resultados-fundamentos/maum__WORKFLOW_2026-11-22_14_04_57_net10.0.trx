@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="e3972af1-b9b8-4ca7-b763-3346b7aa251f" name="maum_@WORKFLOW 2026-11-22 14:04:57" runUser="WORKFLOW\maum_" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-22T14:04:57.7454554-05:00" queuing="2026-11-22T14:04:57.7454558-05:00" start="2026-11-22T14:04:55.8366853-05:00" finish="2026-11-22T14:04:57.9601705-05:00" />
+  <TestSettings name="default" id="ea7268de-4544-4e8e-a813-7dcdc7ba09f0">
+    <Deployment runDeploymentRoot="maum__WORKFLOW_2026-11-22_14_04_57" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="6627b001-cbf5-4be7-8cc6-447aab34f85b" testId="64569916-d9d5-0699-70e8-21fbdc87910a" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionReemplazoTests.Plan_sql_indeterminado_no_autoriza_reconciliar_ni_cerrar" computerName="WORKFLOW" duration="00:00:00.0685117" startTime="2026-11-22T14:04:57.8984964-05:00" endTime="2026-11-22T14:04:57.8984968-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6627b001-cbf5-4be7-8cc6-447aab34f85b" />
+    <UnitTestResult executionId="da18e722-ac6f-4b00-b59e-ca235e88d663" testId="d4ec47d0-f707-ac3e-6e1a-d68953a21360" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionReemplazoTests.Fallo_en_segundo_reemplazo_conserva_respaldos_y_restaura_primero_solo_tras_evidencia_sql" computerName="WORKFLOW" duration="00:00:00.1300353" startTime="2026-11-22T14:04:57.8298872-05:00" endTime="2026-11-22T14:04:57.8298876-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="da18e722-ac6f-4b00-b59e-ca235e88d663" />
+    <UnitTestResult executionId="db7c51a4-ff03-4404-9119-dd1abc92e9db" testId="691d6001-2214-709d-0232-c82cccda709f" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionReemplazoTests.Tercer_hash_se_conserva_y_no_inicia_restauracion_de_otros_archivos" computerName="WORKFLOW" duration="00:00:00.1947575" startTime="2026-11-22T14:04:57.4575771-05:00" endTime="2026-11-22T14:04:57.4576038-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="db7c51a4-ff03-4404-9119-dd1abc92e9db" />
+    <UnitTestResult executionId="ca5b19a0-adc7-4fbd-9360-482373d711d4" testId="f86b3a85-0f80-9ca8-5274-130a0177ee1f" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionReemplazoTests.Reemplazo_real_conserva_otros_documentos_y_cierre_no_bloquea_una_operacion_posterior" computerName="WORKFLOW" duration="00:00:00.1677995" startTime="2026-11-22T14:04:57.6249452-05:00" endTime="2026-11-22T14:04:57.6249457-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ca5b19a0-adc7-4fbd-9360-482373d711d4" />
+    <UnitTestResult executionId="ce970208-09e8-4820-9962-c90e3af548f9" testId="53711ba1-86dc-4888-d899-d83391441741" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionReemplazoTests.Temporal_manipulado_con_hash_recalculado_no_permite_cambiar_otros_nodos" computerName="WORKFLOW" duration="00:00:00.0747363" startTime="2026-11-22T14:04:57.6997559-05:00" endTime="2026-11-22T14:04:57.6997563-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ce970208-09e8-4820-9962-c90e3af548f9" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionReemplazoTests.Fallo_en_segundo_reemplazo_conserva_respaldos_y_restaura_primero_solo_tras_evidencia_sql" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="d4ec47d0-f707-ac3e-6e1a-d68953a21360">
+      <Execution id="da18e722-ac6f-4b00-b59e-ca235e88d663" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionReemplazoTests" name="Fallo_en_segundo_reemplazo_conserva_respaldos_y_restaura_primero_solo_tras_evidencia_sql" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionReemplazoTests.Reemplazo_real_conserva_otros_documentos_y_cierre_no_bloquea_una_operacion_posterior" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="f86b3a85-0f80-9ca8-5274-130a0177ee1f">
+      <Execution id="ca5b19a0-adc7-4fbd-9360-482373d711d4" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionReemplazoTests" name="Reemplazo_real_conserva_otros_documentos_y_cierre_no_bloquea_una_operacion_posterior" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionReemplazoTests.Tercer_hash_se_conserva_y_no_inicia_restauracion_de_otros_archivos" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="691d6001-2214-709d-0232-c82cccda709f">
+      <Execution id="db7c51a4-ff03-4404-9119-dd1abc92e9db" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionReemplazoTests" name="Tercer_hash_se_conserva_y_no_inicia_restauracion_de_otros_archivos" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionReemplazoTests.Temporal_manipulado_con_hash_recalculado_no_permite_cambiar_otros_nodos" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="53711ba1-86dc-4888-d899-d83391441741">
+      <Execution id="ce970208-09e8-4820-9962-c90e3af548f9" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionReemplazoTests" name="Temporal_manipulado_con_hash_recalculado_no_permite_cambiar_otros_nodos" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionReemplazoTests.Plan_sql_indeterminado_no_autoriza_reconciliar_ni_cerrar" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="64569916-d9d5-0699-70e8-21fbdc87910a">
+      <Execution id="6627b001-cbf5-4be7-8cc6-447aab34f85b" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionReemplazoTests" name="Plan_sql_indeterminado_no_autoriza_reconciliar_ni_cerrar" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="64569916-d9d5-0699-70e8-21fbdc87910a" executionId="6627b001-cbf5-4be7-8cc6-447aab34f85b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d4ec47d0-f707-ac3e-6e1a-d68953a21360" executionId="da18e722-ac6f-4b00-b59e-ca235e88d663" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="691d6001-2214-709d-0232-c82cccda709f" executionId="db7c51a4-ff03-4404-9119-dd1abc92e9db" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f86b3a85-0f80-9ca8-5274-130a0177ee1f" executionId="ca5b19a0-adc7-4fbd-9360-482373d711d4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="53711ba1-86dc-4888-d899-d83391441741" executionId="ce970208-09e8-4820-9962-c90e3af548f9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados sin formato de lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos los resultados cargados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="5" executed="5" passed="5" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:00.39]   Discovering: TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:00.95]   Discovered:  TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:00.96]   Starting:    TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:01.64]   Finished:    TramiteDiasVencimiento.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

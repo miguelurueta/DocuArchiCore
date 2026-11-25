@@ -1,0 +1,390 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T12:54:06.658360+00:00",
+  "phase": "protocol_failure_restart_concurrency_acceptance",
+  "verdict": "PASS",
+  "taskCompleted": "6.13",
+  "counters": {
+    "total": 69,
+    "executed": 69,
+    "passed": 69,
+    "failed": 0,
+    "error": 0,
+    "timeout": 0,
+    "aborted": 0,
+    "inconclusive": 0,
+    "passedButRunAborted": 0,
+    "notRunnable": 0,
+    "notExecuted": 0,
+    "disconnected": 0,
+    "warning": 0,
+    "completed": 0,
+    "inProgress": 0,
+    "pending": 0
+  },
+  "tests": [
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionEscrituraMySqlTests.Retirada_radica_sin_expediente_y_conserva_separadamente_clasificacion_y_nombres",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(cambio: \"relativa\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Exclusividad_real_libera_handles_y_respeta_cancelacion",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionReemplazoTests.Temporal_manipulado_con_hash_recalculado_no_permite_cambiar_otros_nodos",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionCoordinacionTests.No_op_comprueba_todo_sin_commit_ni_auditoria_ficticia(xml: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Error_del_registro_conserva_causa_privada_y_operacion_controlada_en_el_diagnostico",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionCoordinacionTests.No_op_comprueba_todo_sin_commit_ni_auditoria_ficticia(xml: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionCoordinacionTests.Cancelacion_tras_reemplazo_resuelve_sql_y_xml_con_token_independiente",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionCoordinacionMySqlTests.Radicacion_retirada_sin_expediente_y_repeticion_no_op_con_motor_autorizacion_y_comprobacion_reales",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionCoordinacionTests.Commit_fallido_con_auditoria_ausente_y_estado_anterior_restaurado_no_devuelve_exito",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Prepara_dos_respaldos_exactos_y_auditoria_sin_reemplazar_xml_ni_exponer_contenido_en_manifiesto",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionRecuperacionTests.Servicio_propio_invoca_recuperacion_al_arrancar_y_se_detiene_sin_worker_de_almacenamiento",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(cambio: \"version\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Sonda_aislada_de_persistencia",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionCoordinacionTests.Fallo_secundario_de_rollback_se_conserva_aunque_lectura_nueva_acredite_reversion",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionEscrituraMySqlTests.Mismo_estado_no_genera_auditoria_pero_un_indice_desactualizado_se_corrige_y_audita",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionEscrituraMySqlTests.Respuesta_de_actualizacion_sin_fila_unica_o_Data_no_se_convierte_en_exito",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionReemplazoTests.Tercer_hash_se_conserva_y_no_inicia_restauracion_de_otros_archivos",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(cambio: \"duplicado\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Otro_proceso_no_adquiere_exclusion_mientras_el_padre_la_conserva",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Auditoria_de_otro_documento_o_pk_distinta_no_reescribe_la_referencia",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionCoordinacionTests.Commit_con_respuesta_perdida_y_auditoria_confirmada_completa_sin_restaurar",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionRecuperacionTests.Documento_sin_expediente_y_sin_journals_no_bloquea_ni_invoca_archivos_o_sql_de_recuperacion",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(cambio: \"null\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Pendiente_impide_otra_preparacion_y_un_nuevo_objeto_lee_lo_persistido",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionCoordinacionTests.Estado_sql_ajeno_o_base_inaccesible_no_autorizan_restauracion",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionEscrituraMySqlTests.Auditoria_convertida_por_charset_incompatible_no_se_acepta_como_exacta",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionUnicidadTests.Sin_otro_documento_no_rechaza_la_asignacion_propia",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionUnicidadTests.Flag_cero_acreditado_no_restringe_otras_asignaciones",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(cambio: \"ruta\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionEscrituraMySqlTests.Actualizacion_cambia_clasificacion_indices_y_auditorias_juntas_y_commit_lo_decide_el_llamador",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionRecuperacionTests.Ruta_de_journal_no_acreditada_en_los_recursos_sql_no_se_abre",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionCoordinacionTests.Restriccion_revalidada_bajo_archivos_conserva_codigo_y_no_escribe(codigo: \"TIPDOC-UPD-ACCESS-DENIED\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Material_operativo_conserva_denegacion_explicita_del_xml_original",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionCoordinacionTests.Reemplazo_parcial_fallido_espera_rollback_y_comprobacion_antes_de_restaurar",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionUnicidadTests.Otro_documento_del_contexto_impide_asignar_UNICO",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionReemplazoTests.Fallo_en_segundo_reemplazo_conserva_respaldos_y_restaura_primero_solo_tras_evidencia_sql",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionReemplazoTests.Plan_sql_indeterminado_no_autoriza_reconciliar_ni_cerrar",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionCoordinacionTests.Commit_incierto_conserva_pendiente_y_no_toca_xml",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionUnicidadTests.Cambio_de_regla_o_flag_despues_del_plan_se_rechaza",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionLecturaIndeterminadaTests.Success_sin_coleccion_no_acredita_ausencia_de_restricciones(fuente: \"versiones\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionEscrituraMySqlTests.Retirada_incompatible_con_nullabilidad_fisica_rechaza_sin_modificar",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Perder_una_copia_no_impide_descubrir_pendiente_y_si_impide_autorizar_reemplazo",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionCoordinacionTests.Ausencia_legitima_de_expediente_no_abre_registro_xml_y_confirma_sql",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionCoordinacionTests.Cambio_de_asociaciones_rechaza_antes_de_preparar_o_escribir",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionEscrituraMySqlTests.Fallo_en_segunda_auditoria_conserva_causa_y_rollback_revierte_todos_los_efectos",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionCoordinacionTests.Restriccion_revalidada_bajo_archivos_conserva_codigo_y_no_escribe(codigo: \"TIPDOC-UPD-TYPOLOGY-REQUIRED\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Hash_ajeno_o_material_corrupto_conserva_pendiente_sin_sobrescribir(recurso: \"original\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionReemplazoTests.Reemplazo_real_conserva_otros_documentos_y_cierre_no_bloquea_una_operacion_posterior",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionCoordinacionMySqlTests.Escritor_externo_tras_preparacion_conserva_su_xml_y_rechaza_sin_commit_ni_restauracion_ciega",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionLecturaIndeterminadaTests.Success_sin_coleccion_no_acredita_ausencia_de_restricciones(fuente: \"expedientes\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Fallo_en_el_segundo_bloqueo_libera_el_primero_ya_adquirido",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionLecturaIndeterminadaTests.Success_sin_coleccion_no_acredita_ausencia_de_restricciones(fuente: \"unicidad\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Hash_ajeno_o_material_corrupto_conserva_pendiente_sin_sobrescribir(recurso: \"respaldo\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionCoordinacionMySqlTests.Dos_documentos_comparten_xml_y_la_segunda_operacion_conserva_la_primera_y_los_nodos_ajenos",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionRecuperacionMySqlTests.Procesos_nuevos_restauran_o_completan_y_conservan_pendientes_con_evidencia_indeterminada",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionCoordinacionTests.Tercer_hash_conserva_causa_principal_y_fallo_de_restauracion_separados",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionCoordinacionTests.Orden_preserva_auditoria_antes_de_xml_y_xml_antes_de_commit_y_bloqueos_hasta_comprobacion",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Hash_ajeno_o_material_corrupto_conserva_pendiente_sin_sobrescribir(recurso: \"temporal\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Publicacion_parcial_de_auditoria_se_descubre_pero_no_autoriza_reemplazo",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Proceso_nuevo_lee_preparacion_tras_caida_y_adquiere_bloqueos_liberados_por_el_sistema",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionEscrituraMySqlTests.Estado_o_conjunto_de_indices_distinto_rechaza_sin_sobrescribir_ni_crear_auditoria",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionCoordinacionTests.Pendiente_previo_impide_abrir_trabajo_definitivo",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionCoordinacionTests.Restriccion_revalidada_bajo_archivos_conserva_codigo_y_no_escribe(codigo: \"TIPDOC-UPD-DOCUMENT-SIGNED\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Nodo_inexistente_en_el_segundo_xml_impide_publicar_o_reemplazar_el_primero",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionRecuperacionMySqlTests.Sonda_proceso_aislado_de_recuperacion",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionEscrituraMySqlTests.Sql_permisivo_no_trunca_tipologia_ni_auditoria_y_rechaza_antes_de_modificar",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionCoordinacionMySqlTests.Workflow_rollback_tras_reemplazo_parcial_restauracion_bajo_bloqueos_y_actualizacion_de_otra_serie",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionLecturaIndeterminadaTests.Success_sin_coleccion_no_acredita_ausencia_de_restricciones(fuente: \"firmas\")",
+      "outcome": "Passed"
+    }
+  ],
+  "restartScenarios": [
+    "preparada",
+    "copia",
+    "sql_sin_xml",
+    "parcial",
+    "xml_sin_commit",
+    "publicacion",
+    "confirmada",
+    "completar",
+    "cierre",
+    "tercero",
+    "auditoria",
+    "respaldo",
+    "bloqueada"
+  ],
+  "restartScenariosAreInOneFact": true,
+  "newMySqlFacts": 2,
+  "environment": {
+    "os": "Windows local",
+    "mysql": "8.0.36 Testcontainers",
+    "realBusinessDatabaseUsed": false,
+    "realE2EAcceptedByThisRun": false,
+    "globalWriterExclusionCertified": false,
+    "physicalNetworkDisconnectInjected": false
+  },
+  "sourceCheckpointSha256": "cceda43bd110b06b5f128e0b2c15553076a1baf10315252b339d2ed23ec26363",
+  "productionSourceCount": 60,
+  "productionSourcesUnchanged": true,
+  "storageSourceCount": 20,
+  "storageSourcesUnchanged": true,
+  "artifacts": [
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionCoordinacionMySqlTests.cs",
+      "sha256": "c6d72bfc6a72589b307361fcc7e9ed3cb59a4657a26ee8b08e0356f227388db7"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionRecuperacionMySqlTests.cs",
+      "sha256": "6872b03670186a54d0867ee91ad8decd7977205120c626d7a9d40393f38914dc"
+    },
+    {
+      "path": ".tmp/scrum500-verificar-protocolo.ps1",
+      "sha256": "29bcd0c72df1182fad2fcea7b6d1783bccc3a83f7e9ff7d59cd4cd57981583cc"
+    },
+    {
+      "path": ".tmp/scrum500-api-references.targets",
+      "sha256": "1756d071a3b8d18387b976c97b1540741f71e3d6b3ef762bc11474f3c773c603"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/25-Ventanas-Fallo-Reinicio-Y-Concurrencia.md",
+      "sha256": "8313612a6f61359c1933af2abb2c7b0f5fcb5bf5f3612e3c52546ce76b7dac48"
+    },
+    {
+      "path": "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/tasks.md",
+      "sha256": "566230579b4e408c133b44efe46c4eca74b106880f7719650abc2904ae6d63c6"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/07-Recuperacion-Propia-Tipologia.md",
+      "sha256": "515a282d0e0069335f67e9adb081106bb7e2f5912044d269aa2b958f6f52ca4f"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/08-Matriz-Requisitos-Verificacion.md",
+      "sha256": "2ef3d2d4785557f9aac3cd8b5ff390e8118a2679fffecb9fba4dd8de01f42d83"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "251-resultados-protocolo/maum__WORKFLOW_2026-11-24_07_49_23_net10.0.trx",
+      "sha256": "fe01d0964e624bdb664124828dd392ea6fd7730945892ed32195b55cd7bbd067"
+    },
+    {
+      "path": "251-protocolo-compilacion-pruebas.txt",
+      "sha256": "59356c4500a2908ffcb1476cb45416a54a11add9f14be7f3c8de25faf30beca4"
+    },
+    {
+      "path": "250-resultados-http/maum__WORKFLOW_2026-11-24_07_30_52_net10.0.trx",
+      "sha256": "038529964bae92ef062344f44e8dea99706fc37880f67a46d6c554417c04d301"
+    },
+    {
+      "path": "249-incidencias-preparacion-suite-protocolo.json",
+      "sha256": "e8a1f65511c5c4b53b8dfea66841b04e27aa643fb2414710a8d6fce7f7df6cdc"
+    }
+  ],
+  "openSpecProgress": {
+    "complete": 42,
+    "total": 52
+  },
+  "published": false
+}

@@ -1,0 +1,42 @@
+﻿{
+    "schemaVersion":  1,
+    "issue":  "SCRUM-500",
+    "reviewedAtUtc":  "2026-11-20T19:37:01.6017177Z",
+    "scope":  "transactional_audit_and_recovery_support_refinement",
+    "sources":  [
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/GestorDocumental/Common/Audit/ILogDocuarchiRepository.cs",
+                        "sha256":  "3c30850f564c32cb9c7c45b63a3acc97a9403bc1025c895541caa69eba121e04"
+                    },
+                    {
+                        "path":  "../MiApp.Models/Models/GestorDocumental/Common/Audit/LogDocuarchiEntryModel.cs",
+                        "sha256":  "6610b7902afbc80f0fb9d6d63e68f4ad35ee63f933c3da4733e493c85fe6ad7a"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/Documentos/ReemplazoPdf/IReemplazoPdfService.cs",
+                        "sha256":  "37f0b3ba19b97d0dde89a355a4a438b346e400db37da334d968a0b90d7693b2e"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/GestorDocumental/AlmacenamientoDocumental/Compensation/IStorageDbCompensationRepository.cs",
+                        "sha256":  "0c3f27002ef600339c75d87934509d4f9b7105fee254842bf635c8f3397b86bf"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/GestorDocumental/EliminarDocumento/IStorageDeleteCompensationRepository.cs",
+                        "sha256":  "7fe51c4d3cc20f48c46b23aa946a2eb384681d01b3252b31aea067ab7a7c9403"
+                    },
+                    {
+                        "path":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/27-soporte-recuperacion-readonly.json",
+                        "sha256":  "306106dc3b4ac9d2c586b9de7ce31f24c5a60e981feeba144de7cc86c2ffe56c"
+                    }
+                ],
+    "findings":  [
+                     "Existing transactional audit accepts connection/transaction and checks one affected row",
+                     "Existing replacement logs structured data; this does not prove recovery journal semantics",
+                     "Compensation schema columns differ from the inspected writers and required columns are omitted",
+                     "HTTP matrix and recovery sequence are proposals; final DTO, writer coordination, durable operation record and commit proof remain pending"
+                 ],
+    "databaseMutationsExecuted":  false,
+    "newSchemaCreated":  false,
+    "apiTestsExecuted":  false,
+    "runtimeCodeModified":  false
+}

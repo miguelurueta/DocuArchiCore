@@ -1,0 +1,242 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-23T16:55:07.128Z",
+  "phase": "real_login_and_sql_xml_preflight",
+  "status": "ready",
+  "identity": {
+    "usuarioGestionId": 32,
+    "idUsuarioWorkflow": 63,
+    "documentalAlias": "DA",
+    "workflowAlias": "WF",
+    "hasPermission": true,
+    "targetsVerifiedDatabase": true,
+    "targetsVerifiedWorkflowDatabase": true
+  },
+  "before": {
+    "document": {
+      "ID": 19263,
+      "ENLASE": "2600496700167",
+      "ID_INVENTARIO_DOCUMENTAL": 26393,
+      "ID_AREA": 49,
+      "ID_SERIE": 5,
+      "NOMBRESERIE": "COMPROBANTES",
+      "ID_SUB_SERIE": null,
+      "NOMBRESUBSERIE": null,
+      "ID_TIPODOCUMENTO": 45,
+      "TIPODOCUMENTO": "Cuenta De Cobro",
+      "ID_USUARIO_GESTION": 141,
+      "ID_EXPEDIENTE": 575,
+      "ESTADO_FIRMA_DIGITAL": 0,
+      "ID_CLASE_DOCUMENTO": 44
+    },
+    "inventory": {
+      "ID_REGISTRO_PRODUCION_DOCUMENTAL": 26393,
+      "ID_DOCUMENTO_DOCUARCHI_ALMACEN": 19263,
+      "NOMBRE_GABINETE": "CONTABIL",
+      "ID_AREA_DEPARTAMENTO": 49,
+      "NOMBRE_AREA_DEPARTAMENTO": "ADMINISTRACION",
+      "ID_SERIE_DOCUMENTO": 5,
+      "SERIE_DOCUMENTO": "COMPROBANTES",
+      "ID_SUBSERIE_DOCUMENTO": null,
+      "SUBSERIE_DOCUMENTO": null,
+      "ID_TIPO_DOCUMENTO": 45,
+      "DESCRIPCION_TIPO_DOCUMENTO": "Cuenta De Cobro",
+      "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE": 575,
+      "ESTADO_FIRMA_DIGITAL": 0,
+      "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL": 0,
+      "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO": 0
+    },
+    "documentOtherFields": {
+      "fieldCount": 41,
+      "sha256": "ead8cffd0f18b2a904c5e2ce53e1381c71fd073cb9122810ffcce7e1e3d47909"
+    },
+    "inventoryOtherFields": {
+      "fieldCount": 45,
+      "sha256": "f706c78815fafd08725ceda5a72b3b472e037866e68595b20a9a93c5477a5143"
+    },
+    "indices": [
+      {
+        "id": 7986,
+        "inventoryId": 26393,
+        "expedienteId": 575,
+        "typology": "Cuenta De Cobro",
+        "otherFields": {
+          "fieldCount": 17,
+          "sha256": "a8b99983deea976dff9896f1bca05b3e9eedebc10b4744840e72821d35903d7b"
+        }
+      }
+    ],
+    "expedientes": [
+      {
+        "id": 575,
+        "state": 1,
+        "electronicState": 2,
+        "disk": 1,
+        "appliesXml": true,
+        "pathHash": "7fefc74515f3193efebc5978b84c639f592fab29d2409569546b142ef1a0a7ee",
+        "xml": {
+          "exists": true,
+          "byteLength": 448855,
+          "rawSha256": "4fb1279b5c2eddaa81839af315323346d2594e4e0402a54f9414d7825c501175",
+          "documentNodeCount": 700,
+          "targetInventoryId": 26393,
+          "targetMatches": 1,
+          "targetTypologyValid": true,
+          "targetTypologyText": "Cuenta De Cobro",
+          "allOtherXmlNodesDigest": "b9bacf86fd4eb672c8ffe9d825955c9168c6021bb159cfea251d36211276d894"
+        },
+        "allFields": {
+          "fieldCount": 68,
+          "sha256": "7e9f94667158f6e164efba536b8a843935405653829485a2d741358111228cdf"
+        }
+      }
+    ],
+    "signatureRecords": 0,
+    "versionRecords": 0,
+    "inventoryAudits": 1,
+    "documentAudits": 5,
+    "workflow": {
+      "actors": [
+        {
+          "IdUsuario": 63,
+          "IdGestion": 32,
+          "IdRuta": 9,
+          "IdActividad": 92,
+          "EstadoGrupo": 1,
+          "EstadoRuta": 1,
+          "NombreRuta": "CONTABILIDADCCV"
+        }
+      ],
+      "activeStates": [
+        {
+          "IdEstado": 2853,
+          "IdTarea": 1149,
+          "IdRuta": 9,
+          "IdActividad": 92,
+          "IdUsuarioDirecto": 63,
+          "IdUsuarioFlujo": 0,
+          "Estado": 0,
+          "EstadoActividadRadicacion": 0,
+          "FechaFin": null,
+          "FechaSeleccion": "2026-11-23 10:52:51.000000",
+          "TipoActividad": "USUARIO"
+        }
+      ],
+      "permissions": [
+        {
+          "Usuario_Workflow_idU_suario": 63,
+          "UTIL_WF_UPDATE_TIPOLOGIA": 1
+        }
+      ],
+      "gestionRelations": [
+        {
+          "IdGestion": 32,
+          "IdWorkflow": 63
+        }
+      ],
+      "task": {
+        "IdTarea": 1149,
+        "RADICADO": "2600496700167",
+        "ID_GABINETE": 13,
+        "estado_modulo_radicado": 0,
+        "NombreTramite": "FACTURA FLUJO"
+      },
+      "tramite": {
+        "IdTramite": 307,
+        "Direccion": 1,
+        "Descripcion_Doc": "FACTURA FLUJO",
+        "nombre_tramite": null,
+        "tipo_tramite": 1
+      },
+      "targetRules": [
+        {
+          "IdRegla": 369,
+          "IdSerie": 5,
+          "IdTipologia": 44,
+          "IdSubSerie": null,
+          "IdReferenciaSubSerie": null,
+          "UNICO": 0,
+          "OBLIGATORIO": 0,
+          "DescripcionTipologia": "Factura",
+          "IdArea": 49,
+          "NombreSerie": "COMPROBANTES",
+          "NombreSubSerie": null,
+          "NombreArea": "ADMINISTRACION"
+        }
+      ],
+      "tableEngines": [
+        {
+          "TABLE_NAME": "actividades_generales_workflow",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "configuracion_gabinete",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "configuracion_listado_ruta",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "dat_adic_tarcontabilidadccv",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "estados_tarea_workflow",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "grupos_workflow",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "inicio_tareas_workflow",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "listado_actividades_workflow",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "rutas_workflow",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "ENGINE": "InnoDB"
+        }
+      ],
+      "unsupportedTables": [],
+      "blockers": []
+    },
+    "targetRules": [
+      {
+        "IdRegla": 369,
+        "IdSerie": 5,
+        "IdTipologia": 44,
+        "IdSubSerie": null,
+        "IdReferenciaSubSerie": null,
+        "UNICO": 0,
+        "OBLIGATORIO": 0,
+        "DescripcionTipologia": "Factura",
+        "IdArea": 49,
+        "NombreSerie": "COMPROBANTES",
+        "NombreSubSerie": null,
+        "NombreArea": "ADMINISTRACION"
+      }
+    ]
+  },
+  "request": {
+    "method": "PATCH",
+    "path": "/api/gestor-documental/tipologias-documentales/actualizacion/workflow-radicacion/19263",
+    "body": {
+      "Contexto": "WORKFLOW",
+      "NombreGabinete": "CONTABIL",
+      "IdTareaWf": 1149,
+      "IdRutaWf": 9,
+      "Radicado": "2600496700167",
+      "IdTipologiaDocumental": 44
+    }
+  },
+  "realPatchSent": false
+}

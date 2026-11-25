@@ -1,0 +1,56 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T21:02:55.741Z",
+  "phase": "read_only_user_named_account_revalidation",
+  "sourceCheckpointSha256": "6d8c710f52e3a31a70a4c01b1ade14e8ef0fafde2096a0f14b57087943c3e538",
+  "account": {
+    "IdGestion": 136,
+    "IdWorkflow": 139,
+    "IdRadicador": 30,
+    "Login": "carolina.cruz"
+  },
+  "workflowProfiles": [
+    {
+      "IdWorkflow": 139,
+      "FlagWorkflow": 0
+    }
+  ],
+  "workflowActors": [
+    {
+      "IdWorkflow": 139,
+      "IdGestion": 136,
+      "IdRuta": 9,
+      "IdGrupo": 63,
+      "IdActividad": 116,
+      "EstadoGrupo": 1,
+      "EstadoRuta": 1,
+      "NombreRuta": "CONTABILIDADCCV"
+    }
+  ],
+  "radicacionProfiles": [
+    {
+      "IdRadicador": 30,
+      "FlagRadicacion": 0
+    }
+  ],
+  "previousDiscovery": {
+    "daRecordedAtUtc": "2026-11-24T20:45:45.258Z",
+    "wfRecordedAtUtc": "2026-11-24T20:45:44.585Z",
+    "workflowFlagOneWasPresent": false
+  },
+  "candidateStatus": "NOT_QUALIFIED_BY_CURRENT_PERSISTED_PROFILES",
+  "blockers": [
+    "WORKFLOW_TYPOLOGY_FLAG_NOT_ENABLED"
+  ],
+  "requiredClaims": {
+    "workflow": "wf.documentos.cambiar-tipologia",
+    "radicacion": "ra.documentos.cambiar-tipologia"
+  },
+  "caveat": "Solo consulta de perfiles persistidos y relaciones; no prueba los claims de un JWT nuevo ni ejecuta la E2E negativa.",
+  "storageFilesVerified": 20,
+  "realPatchSent": false,
+  "realSqlWritesExecutedByAgent": false,
+  "permissionChanges": false,
+  "newLogin": false,
+  "hostStarted": false
+}

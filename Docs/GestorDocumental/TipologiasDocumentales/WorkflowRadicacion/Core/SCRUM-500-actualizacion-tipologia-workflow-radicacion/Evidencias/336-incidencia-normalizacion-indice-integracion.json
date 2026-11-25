@@ -1,0 +1,16 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-25T00:19:33.792Z",
+  "phase": "first_integration_materialization_stopped_before_build",
+  "status": "INITIAL_ATTEMPT_NOT_CONFIRMED",
+  "code": "MATERIALIZED_TRACKED_TREE_DIRTY",
+  "repository": "DocuArchi.Api",
+  "expectedCommit": "dac6749e7ad6bb3551be0dd68d0fdfc0663c6484",
+  "diagnosis": "Five reviewed LF source files copied over the CRLF checkout appeared modified in the worktree stat cache. Git diff stat/numstat were empty and normalized Git blob hashes had already matched the immutable commit.",
+  "nextAction": "Refresh only the pinned source paths in the new integration worktree index; require write-tree exactly equals HEAD tree and a clean tracked status before proceeding.",
+  "developmentSourcesChanged": false,
+  "buildExecuted": false,
+  "realDatabaseWrites": false,
+  "privateConfigurationCopied": false,
+  "published": false
+}

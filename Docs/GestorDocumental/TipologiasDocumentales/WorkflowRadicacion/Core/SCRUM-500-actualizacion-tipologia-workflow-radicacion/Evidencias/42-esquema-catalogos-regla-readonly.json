@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "issue": "SCRUM-500",
+  "executedAtUtc": "2026-11-20T21:39:59.840Z",
+  "status": "completed",
+  "mode": "read_only_metadata_and_aggregate_counts",
+  "configurationSource": "appsettings.Development.json (coordinator)",
+  "planSha256": "a9c891ed04520565a46d9cd5075dbafa5b7219d8485b72533f3264158220699a",
+  "mutationsExecuted": false,
+  "results": [
+    {
+      "alias": "DA",
+      "label": "catalogos_area_subtipologia",
+      "sql": "SELECT TABLE_NAME,COLUMN_NAME,COLUMN_TYPE,IS_NULLABLE,COLUMN_KEY,EXTRA FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME) IN ('areas_depart_radicacion','tipos_doc_subseries') ORDER BY TABLE_NAME,ORDINAL_POSITION",
+      "rowCount": 20,
+      "rows": [
+        {
+          "TABLE_NAME": "areas_depart_radicacion",
+          "COLUMN_NAME": "Codigo_Area",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "PRI",
+          "EXTRA": "auto_increment"
+        },
+        {
+          "TABLE_NAME": "areas_depart_radicacion",
+          "COLUMN_NAME": "Registro_Organigrama_Id_Organigrama",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "areas_depart_radicacion",
+          "COLUMN_NAME": "Nombre_Area",
+          "COLUMN_TYPE": "varchar(100)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "areas_depart_radicacion",
+          "COLUMN_NAME": "Descripcion",
+          "COLUMN_TYPE": "varchar(100)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "areas_depart_radicacion",
+          "COLUMN_NAME": "Estado_Area",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "areas_depart_radicacion",
+          "COLUMN_NAME": "Codigo_Arbitrario",
+          "COLUMN_TYPE": "varchar(45)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "areas_depart_radicacion",
+          "COLUMN_NAME": "Consecutivo_Serie",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "areas_depart_radicacion",
+          "COLUMN_NAME": "CONSECUTIVO_AREA",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "areas_depart_radicacion",
+          "COLUMN_NAME": "Estado_Area_Pqr",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "areas_depart_radicacion",
+          "COLUMN_NAME": "Estado_Publico_Area",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "areas_depart_radicacion",
+          "COLUMN_NAME": "Area_padre",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "tipos_doc_subseries",
+          "COLUMN_NAME": "Id_Tipos_Doc_SubSeries",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "PRI",
+          "EXTRA": "auto_increment"
+        },
+        {
+          "TABLE_NAME": "tipos_doc_subseries",
+          "COLUMN_NAME": "SubSeries_Documentales_Id_SubSeries",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "PRI",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "tipos_doc_subseries",
+          "COLUMN_NAME": "Consecutivo_Tip_Doc",
+          "COLUMN_TYPE": "varchar(45)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "tipos_doc_subseries",
+          "COLUMN_NAME": "Descripcion_Documento",
+          "COLUMN_TYPE": "varchar(100)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "tipos_doc_subseries",
+          "COLUMN_NAME": "Fecha_Creacion",
+          "COLUMN_TYPE": "datetime",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "tipos_doc_subseries",
+          "COLUMN_NAME": "Estado_Tipo",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "tipos_doc_subseries",
+          "COLUMN_NAME": "PLANTILLA",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "tipos_doc_subseries",
+          "COLUMN_NAME": "EXTENSION_ARCHIVO",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "tipos_doc_subseries",
+          "COLUMN_NAME": "tipo_doc_trasversal",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        }
+      ]
+    }
+  ]
+}

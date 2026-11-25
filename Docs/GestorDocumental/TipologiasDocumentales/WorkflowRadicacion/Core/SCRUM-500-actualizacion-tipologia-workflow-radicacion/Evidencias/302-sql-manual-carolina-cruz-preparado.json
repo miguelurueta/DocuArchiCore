@@ -1,0 +1,43 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T21:29:04.727Z",
+  "phase": "manual_permission_sql_ready",
+  "sourceCheckpointSha256": "6d8c710f52e3a31a70a4c01b1ade14e8ef0fafde2096a0f14b57087943c3e538",
+  "script": {
+    "path": "SQL/01-Habilitar-Tipologia-Workflow-Carolina-Cruz.sql",
+    "sha256": "064281471f4c0ababc1f6e521b37eace4c3bd154236c91f8213cc66a6470cd8f",
+    "intendedConnectionAlias": "WF",
+    "table": "permisos_usuario_workflow",
+    "profileId": 110,
+    "workflowId": 139,
+    "column": "UTIL_WF_UPDATE_TIPOLOGIA",
+    "before": 0,
+    "after": 1
+  },
+  "radicacion": {
+    "userId": 30,
+    "expectedFlag": 0,
+    "writeRequested": false
+  },
+  "inspectionEvidence": [
+    {
+      "path": "300-verificacion-permisos-carolina-cruz.json",
+      "sha256": "f95c7c351d5ec6d41aba270bd26a193c81bb01181de7f86387e318b00b7d5d1e"
+    },
+    {
+      "path": "301-preparacion-sql-permiso-wf-carolina-cruz.json",
+      "sha256": "f275d7aad732236bfc820b809ce2f45d205ae5eb5f0ecb5174f154be8aa06b45"
+    }
+  ],
+  "applicationStatus": "PENDING_USER_EXECUTION",
+  "newJwtStatus": "PENDING",
+  "realE2eStatus": "NOT_EXECUTED",
+  "realSqlWritesExecutedByAgent": false,
+  "realPatchSent": false,
+  "permissionChangesExecutedByAgent": false,
+  "productionChanges": false,
+  "openSpecProgress": {
+    "complete": 47,
+    "total": 52
+  }
+}

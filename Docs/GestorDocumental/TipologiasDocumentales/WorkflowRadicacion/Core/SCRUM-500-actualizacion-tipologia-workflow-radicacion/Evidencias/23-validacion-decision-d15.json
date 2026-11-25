@@ -1,0 +1,64 @@
+﻿{
+    "schemaVersion":  1,
+    "issue":  "SCRUM-500",
+    "validatedAtUtc":  "2026-11-20T19:20:11.6933028Z",
+    "scope":  "D-15_refinement_artifacts_only",
+    "decision":  "Absence of a related expediente must not block the change. Existing valid document and inventory remain mandatory. No expediente/index creation or expediente XML write when no association exists. Other guards and revalidation remain mandatory.",
+    "source":  "Explicit user instruction in current conversation",
+    "proposalStatus":  {
+                           "P06":  "pending",
+                           "P05":  "resolved_by_D14_and_D15",
+                           "P04":  "pending"
+                       },
+    "documents":  [
+                      {
+                          "path":  "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/design.md",
+                          "sha256":  "bb432db08ea47d755c9f08867658e3aafbea0c47d81d5187e8ff67aac875f3f5"
+                      },
+                      {
+                          "path":  "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/refinement.md",
+                          "sha256":  "a7ef6e3b21133d07b16404b9d011c481cdebcb568b7e1d0212cbfeeb70e5c20e"
+                      },
+                      {
+                          "path":  "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/specs/jira-scrum-500/spec.md",
+                          "sha256":  "a837e0a60a50da93559034e740c783ebbcbf28a7786fedb152124483e60f8b7e"
+                      },
+                      {
+                          "path":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/00-Cierre-Tecnico-Previo.md",
+                          "sha256":  "3a5119aa5f66473269ac02cf04579f7701eac740300c3266c414d5e5ac18fd4b"
+                      },
+                      {
+                          "path":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/02-Acceso-Restricciones-Y-Relaciones.md",
+                          "sha256":  "6df65324141238dbb74a11c75efeeef00f36c361c88479ce144797109e9e33f8"
+                      },
+                      {
+                          "path":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/05-Pruebas.md",
+                          "sha256":  "17cdd21665374864219dafa2168ba1307031bb51fd163390e07db975cc9b8db6"
+                      }
+                  ],
+    "checks":  [
+                   {
+                       "exitCode":  0,
+                       "command":  "openspec.cmd validate scrum-500-prompt-04-api-workflow-radicaci-n-y-comp --strict",
+                       "result":  "Change \u0027scrum-500-prompt-04-api-workflow-radicaci-n-y-comp\u0027 is valid"
+                   },
+                   {
+                       "command":  "git -c core.safecrlf=false diff --check",
+                       "exitCode":  0
+                   },
+                   {
+                       "result":  "passed",
+                       "check":  "Required scenarios present"
+                   },
+                   {
+                       "result":  "passed",
+                       "count":  33,
+                       "check":  "Local document links"
+                   }
+               ],
+    "supersedesDocumentHashes":  "22-validacion-decision-d14.json",
+    "runtimeImplemented":  false,
+    "apiTestsExecuted":  false,
+    "databaseMutationsExecuted":  false,
+    "runtimeAcceptance":  "not_evaluated"
+}
