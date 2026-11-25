@@ -1,0 +1,158 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T20:45:44.585Z",
+  "phase": "read_only_real_e2e_candidate_discovery",
+  "alias": "WF",
+  "sourceCheckpointSha256": "6d8c710f52e3a31a70a4c01b1ade14e8ef0fafde2096a0f14b57087943c3e538",
+  "storageFilesVerified": 20,
+  "actors": [
+    {
+      "IdWorkflow": 63,
+      "IdGestion": 32,
+      "IdRuta": 9,
+      "IdGrupo": 45,
+      "IdActividad": 92,
+      "EstadoGrupo": 1,
+      "EstadoRuta": 1,
+      "NombreRuta": "CONTABILIDADCCV",
+      "FlagWorkflow": 1
+    }
+  ],
+  "tramiteFields": [
+    {
+      "IdRuta": 9,
+      "Nombre_Campo": "TRAMITE"
+    }
+  ],
+  "cabinets": [
+    {
+      "IdGabinete": 13,
+      "NombreGabinete": "CONTABIL"
+    },
+    {
+      "IdGabinete": 14,
+      "NombreGabinete": "CREDITO"
+    },
+    {
+      "IdGabinete": 15,
+      "NombreGabinete": "CORRESPO"
+    },
+    {
+      "IdGabinete": 16,
+      "NombreGabinete": "CONTRATOS"
+    },
+    {
+      "IdGabinete": 17,
+      "NombreGabinete": "MERCANTIL"
+    },
+    {
+      "IdGabinete": 18,
+      "NombreGabinete": "ESAL"
+    },
+    {
+      "IdGabinete": 19,
+      "NombreGabinete": "RUP"
+    }
+  ],
+  "tableEngines": [
+    {
+      "TABLE_NAME": "actividades_generales_workflow",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "configuracion_gabinete",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "configuracion_listado_ruta",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "dat_adic_tarcontabilidadccv",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "estados_tarea_workflow",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "grupos_workflow",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "inicio_tareas_workflow",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "listado_actividades_workflow",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "rutas_workflow",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "ENGINE": "InnoDB"
+    }
+  ],
+  "stateColumns": [
+    {
+      "COLUMN_NAME": "id_Estado"
+    },
+    {
+      "COLUMN_NAME": "Inicio_Tareas_Workflow_Rutas_Workflow_id_Ruta"
+    },
+    {
+      "COLUMN_NAME": "Inicio_Tareas_Workflow_id_Tarea"
+    },
+    {
+      "COLUMN_NAME": "Id_Actividad"
+    },
+    {
+      "COLUMN_NAME": "Id_Usuario"
+    },
+    {
+      "COLUMN_NAME": "Fecha_Inicio"
+    },
+    {
+      "COLUMN_NAME": "Fecha_Seleccion"
+    },
+    {
+      "COLUMN_NAME": "Fecha_Fin"
+    },
+    {
+      "COLUMN_NAME": "Duracion_Inicio_Seleccion"
+    },
+    {
+      "COLUMN_NAME": "Duracion_Seleccion_Fin"
+    },
+    {
+      "COLUMN_NAME": "Estado_Prioridad"
+    },
+    {
+      "COLUMN_NAME": "Estado_Tarea"
+    },
+    {
+      "COLUMN_NAME": "ID_FLUJO_TRABAJO"
+    },
+    {
+      "COLUMN_NAME": "ID_ACTIVIDAD_FLUJO_TRABAJO"
+    },
+    {
+      "COLUMN_NAME": "ID_USUARIO_WORKFLOW_FLUJO_TRABAJO"
+    },
+    {
+      "COLUMN_NAME": "ESTADO_RECUPERACION_FLUJO_TRABAJO"
+    },
+    {
+      "COLUMN_NAME": "ESTADO_ACTIVIDA_MODULO_RAD"
+    },
+    {
+      "COLUMN_NAME": "TOTAL_DURACION_ACTIVIDAD"
+    }
+  ],
+  "realPatchSent": false,
+  "realSqlWritesExecutedByAgent": false,
+  "hostStarted": false
+}

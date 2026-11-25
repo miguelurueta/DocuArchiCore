@@ -1,0 +1,313 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T20:47:32.496Z",
+  "phase": "read_only_active_workflow_task_discovery",
+  "sourceCheckpointSha256": "6d8c710f52e3a31a70a4c01b1ade14e8ef0fafde2096a0f14b57087943c3e538",
+  "actor": {
+    "IdWorkflow": 63,
+    "IdGestion": 32,
+    "IdRuta": 9,
+    "IdGrupo": 45,
+    "IdActividad": 92,
+    "EstadoGrupo": 1,
+    "EstadoRuta": 1,
+    "NombreRuta": "CONTABILIDADCCV",
+    "FlagWorkflow": 1
+  },
+  "totalActiveStates": 6,
+  "scannedActiveStates": [
+    {
+      "IdEstado": 2853,
+      "IdTarea": 1149,
+      "IdRuta": 9,
+      "IdActividad": 92,
+      "IdUsuarioDirecto": 63,
+      "IdUsuarioFlujo": 0,
+      "Estado": 0,
+      "EstadoActividadRadicacion": 0,
+      "FechaFin": null,
+      "FechaSeleccion": "2026-11-23 10:52:51.000000",
+      "TipoActividad": "USUARIO",
+      "Radicado": "2600496700167",
+      "IdGabinete": 13,
+      "EstadoModuloRadicado": 0,
+      "NombreTramite": "FACTURA FLUJO",
+      "IdRutaInicio": 9
+    },
+    {
+      "IdEstado": 2574,
+      "IdTarea": 931,
+      "IdRuta": 9,
+      "IdActividad": 92,
+      "IdUsuarioDirecto": 63,
+      "IdUsuarioFlujo": 63,
+      "Estado": 0,
+      "EstadoActividadRadicacion": 0,
+      "FechaFin": null,
+      "FechaSeleccion": null,
+      "TipoActividad": "USUARIO",
+      "Radicado": "2500466700033",
+      "IdGabinete": 13,
+      "EstadoModuloRadicado": 0,
+      "NombreTramite": "FACTURA CONTRATACION SERVICIO",
+      "IdRutaInicio": 9
+    },
+    {
+      "IdEstado": 2293,
+      "IdTarea": 871,
+      "IdRuta": 9,
+      "IdActividad": 92,
+      "IdUsuarioDirecto": 63,
+      "IdUsuarioFlujo": 0,
+      "Estado": 0,
+      "EstadoActividadRadicacion": 1,
+      "FechaFin": null,
+      "FechaSeleccion": null,
+      "TipoActividad": "USUARIO",
+      "Radicado": "2300466700053",
+      "IdGabinete": 15,
+      "EstadoModuloRadicado": 1,
+      "NombreTramite": "DERECHOS DE PETECION",
+      "IdRutaInicio": 9
+    },
+    {
+      "IdEstado": 2158,
+      "IdTarea": 838,
+      "IdRuta": 9,
+      "IdActividad": 92,
+      "IdUsuarioDirecto": 63,
+      "IdUsuarioFlujo": 0,
+      "Estado": 0,
+      "EstadoActividadRadicacion": 0,
+      "FechaFin": null,
+      "FechaSeleccion": null,
+      "TipoActividad": "USUARIO",
+      "Radicado": "2300496700012",
+      "IdGabinete": 15,
+      "EstadoModuloRadicado": 1,
+      "NombreTramite": "RADICACION INTERNA",
+      "IdRutaInicio": 9
+    },
+    {
+      "IdEstado": 2147,
+      "IdTarea": 814,
+      "IdRuta": 9,
+      "IdActividad": 92,
+      "IdUsuarioDirecto": 63,
+      "IdUsuarioFlujo": 0,
+      "Estado": 0,
+      "EstadoActividadRadicacion": 0,
+      "FechaFin": null,
+      "FechaSeleccion": null,
+      "TipoActividad": "USUARIO",
+      "Radicado": "2200466700101",
+      "IdGabinete": 15,
+      "EstadoModuloRadicado": 1,
+      "NombreTramite": "FEELICITACIONES",
+      "IdRutaInicio": 9
+    },
+    {
+      "IdEstado": 1752,
+      "IdTarea": 692,
+      "IdRuta": 9,
+      "IdActividad": 92,
+      "IdUsuarioDirecto": 63,
+      "IdUsuarioFlujo": 0,
+      "Estado": 0,
+      "EstadoActividadRadicacion": 0,
+      "FechaFin": null,
+      "FechaSeleccion": null,
+      "TipoActividad": "USUARIO",
+      "Radicado": "2000496703298",
+      "IdGabinete": 15,
+      "EstadoModuloRadicado": 1,
+      "NombreTramite": "RADICACION INTERNA",
+      "IdRutaInicio": 9
+    }
+  ],
+  "limit": 500,
+  "radicacionProfileColumns": [
+    {
+      "COLUMN_NAME": "Usuario_Radicador_id_usuario",
+      "COLUMN_KEY": "MUL"
+    },
+    {
+      "COLUMN_NAME": "Permiso_Radicado",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "Permiso_Adicionar_Dest_Interno",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "Permiso_Consulta",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "Permiso_Eidta_Radicado",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "Permiso_Elimina_Radicado",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "Permiso_Generar_Guia",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "Permiso_Imprimir_Guia",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "Permiso_Eliminar_Guia",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "Permiso_Editar_Guia",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "Permiso_Gestion_Respuesta",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "Permiso_Gestion_Correspondencia",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "Permiso_Gestion_Reportes",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "Permiso_remision_correspondencia_interna",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "Permiso_Gestion_Correspondencia_Simple",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "PermisoHistorialCorrespodencia",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "PermisoCorrespodenciaArchiva",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "PermisoCorrespodenciaReversa",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "PermisoCorrespodenciaReasignar",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "PermisoControlCorrespodenciaReversa",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "PermisoControlCorrespodenciaReasigna",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "PermisoControlCorrespodencia",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "PermisoControlCorrespodenciaArchiva",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "PermisoRadicacionInterna",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "PermisoRadicacionInternaAnombreTercero",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "PermisoRadicacionInternaAddTercero",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "PermisoRadicacionInternaEDTercero",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "PermisoRadicacionInternaDelTercero",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "PermisoRadicacionInternaEditaRadicado",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "PermisoRadicacionInternaEditaRsdicadoTipoTramite",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "PermisoRadicacionInternaEditaDocumetoRadicado",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "PermisoRadicacionInternaConsulta",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "RaPermisoIprimeRadicado",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "UTIL_RA_UPDATE_TIPOLOGIA",
+      "COLUMN_KEY": ""
+    }
+  ],
+  "duplicateRadicacionProfiles": [
+    {
+      "IdRadicador": 24,
+      "Cantidad": 2,
+      "FlagMinimo": 0,
+      "FlagMaximo": 0
+    },
+    {
+      "IdRadicador": 25,
+      "Cantidad": 2,
+      "FlagMinimo": 0,
+      "FlagMaximo": 0
+    },
+    {
+      "IdRadicador": 26,
+      "Cantidad": 2,
+      "FlagMinimo": 0,
+      "FlagMaximo": 0
+    },
+    {
+      "IdRadicador": 27,
+      "Cantidad": 2,
+      "FlagMinimo": 0,
+      "FlagMaximo": 1
+    },
+    {
+      "IdRadicador": 28,
+      "Cantidad": 2,
+      "FlagMinimo": 0,
+      "FlagMaximo": 0
+    },
+    {
+      "IdRadicador": 29,
+      "Cantidad": 2,
+      "FlagMinimo": 0,
+      "FlagMaximo": 0
+    },
+    {
+      "IdRadicador": 31,
+      "Cantidad": 2,
+      "FlagMinimo": 0,
+      "FlagMaximo": 0
+    }
+  ],
+  "realPatchSent": false,
+  "realSqlWritesExecutedByAgent": false
+}

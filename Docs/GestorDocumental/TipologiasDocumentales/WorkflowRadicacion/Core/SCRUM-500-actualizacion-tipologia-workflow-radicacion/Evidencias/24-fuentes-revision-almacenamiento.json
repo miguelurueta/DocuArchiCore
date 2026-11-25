@@ -1,0 +1,158 @@
+﻿{
+    "schemaVersion":  1,
+    "issue":  "SCRUM-500",
+    "reviewedAtUtc":  "2026-11-20T19:30:42.6914432Z",
+    "scope":  "existing_storage_expediente_path_review",
+    "document":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/03-Revision-Almacenamiento-Expediente.md",
+    "sources":  [
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoUseCase.cs",
+                        "sha256":  "faf864de5cd4e642c058f7be4c085e57ae136abf60769c2505f9d87bbf074d7e"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/DocumentStorageOrchestrator.cs",
+                        "sha256":  "266cf6512512deaa4f624d0cd35fbc7040511f66e5ba1950fd61db41f95c0690"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs",
+                        "sha256":  "4b3d8d5ff3e8e6c58e9d2d5384d54c875cd74ecc106fa1ef911123397d6b51e1"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Expediente/ExpedienteUnidadLegacyService.cs",
+                        "sha256":  "9660255e64fab07562a4e747e9aec42ce3e29d4d303c8382ac98ab478b2789b1"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Expediente/IndiceElectronicoCalculator.cs",
+                        "sha256":  "b5ffea60a402e2dcfea4357d4098ca8596d21799bf02991478ce3e60e23fa5e8"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Expediente/IndiceElectronicoBuilder.cs",
+                        "sha256":  "9461521b7853b88c50036c64a489916ea213181b20d18ad15f3a0580c969d7a4"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/ExpedienteXml/ExpedienteIndiceXmlService.cs",
+                        "sha256":  "872f7f54df6245ffd786c00ad07c0d8373623e09d8eef86100e32800fc1a9779"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/ExpedienteXml/ExpedienteIndiceXmlBuilder.cs",
+                        "sha256":  "510256508de7e2b486f5dd88d7bcf3f5d1a1c45268ae7b9977a7e50cc32c5a2e"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/ExpedienteXml/ExpedienteIndiceXmlWriter.cs",
+                        "sha256":  "e896fafb2fcbf5e0bc47e5fb4b51ee6a864d354f64cef5aa0908d29bf418b68e"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Physical/StoragePhysicalPhaseExecutor.cs",
+                        "sha256":  "9a4158d18a8f85661ab680d5fba752088d2082a1a633b373457637374d883ca2"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Physical/StorageCompensationManager.cs",
+                        "sha256":  "e1b48f01c24ba553efa64653255232cb5d0c80c666a95cd2fc596dfde490e003"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Compensation/IStorageDbCompensationService.cs",
+                        "sha256":  "6ed2368c9f86e4893166a7a3d9846387253dcbbb25533caf985f40f1fd08be2a"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/GestorDocumental/AlmacenamientoDocumental/Expediente/IExpedienteRepository.cs",
+                        "sha256":  "50a3467f3ef07a42dacf63bf9dc55b2ec1130cf0b81553251d883b8c19bedf5d"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/GestorDocumental/AlmacenamientoDocumental/Expediente/IExpedienteLegacyRepository.cs",
+                        "sha256":  "2a3ed1ba4f1d01bb97a53563ec610adbc8949e038c3e49f9de21e089e24d1dac"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/GestorDocumental/AlmacenamientoDocumental/IndiceElectronico/IIndiceElectronicoRepository.cs",
+                        "sha256":  "e059ee6a7fb11ddb3726c155cc36aa7c37ef34e04309e4263d02324d511875a1"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/GestorDocumental/AlmacenamientoDocumental/ExpedienteXml/IExpedienteIndiceXmlRepository.cs",
+                        "sha256":  "d8de26e1f826274f74b9293c57995142146c408eb97f77754a00378dfe556c73"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/GestorDocumental/AlmacenamientoDocumental/Compensation/IStorageDbCompensationRepository.cs",
+                        "sha256":  "0c3f27002ef600339c75d87934509d4f9b7105fee254842bf635c8f3397b86bf"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdmissionService.cs",
+                        "sha256":  "1377d1c3c40cdcf3c34373490d946ec9d64e6417d631e48ed7eae1b6cef96b87"
+                    },
+                    {
+                        "path":  "../MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/Core/AlmacenarDocumentoResult.cs",
+                        "sha256":  "e1d79ddde45cd850014d7c11c830c27331f54d9c7294adde2bd044781403fb2f"
+                    },
+                    {
+                        "path":  "../MiApp.DTOs/DTOs/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoResponse.cs",
+                        "sha256":  "38048c56270b566b3d642a923a3c56af298d819519cfdd0c8dad04b1ee423754"
+                    },
+                    {
+                        "path":  "../DocuArchi.Api/Controllers/GestorDocumental/AlmacenamientoDocumental/AlmacenamientoDocumentalController.cs",
+                        "sha256":  "ff68f5959d5a6633f5600f113979dd19d6a95108367a580664aa72e8fa70eca8"
+                    },
+                    {
+                        "path":  "../DocuArchi.Api/Infrastructure/DependencyInjection/StorageServiceCollectionExtensions.cs",
+                        "sha256":  "dc781a2ffd5afa37b54bc937e3f18ce0de06a9eaa3c8b72c1038844cc7ad417d"
+                    },
+                    {
+                        "path":  "tests/TramiteDiasVencimiento.Tests/StoragePhysicalPhaseExecutorTests.cs",
+                        "sha256":  "fc3cbe11493cd22651f4c3a9d80a03c72aed91e148129bdd331ac4862ee74b57"
+                    },
+                    {
+                        "path":  "tests/TramiteDiasVencimiento.Tests/ExpedienteIndiceXmlWriterTests.cs",
+                        "sha256":  "007dcbc1d3f9a88111a4ea78f4f53b867b434d51e5152da5dc3bff620395d4d0"
+                    },
+                    {
+                        "path":  "tests/TramiteDiasVencimiento.Tests/ExpedienteIndiceXmlServiceTests.cs",
+                        "sha256":  "75d800f47b2b3558360b2739779f7039700a2726fbb62fab01b8a1613b6e0aec"
+                    },
+                    {
+                        "path":  "tests/TramiteDiasVencimiento.Tests/ExpedienteIndiceXmlBuilderTests.cs",
+                        "sha256":  "ab424d981e621daf3033c92fb66f862d300f626bd8726a64d2fcba59a508bcdf"
+                    },
+                    {
+                        "path":  "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-185-Implementacion-Detallada-XmlIndiceExpediente.md",
+                        "sha256":  "0e028c8cc2b2021feb54cf3bfc8df53740bd51f5d497c34d5b5767433c0547de"
+                    },
+                    {
+                        "path":  "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-193-Arquitectura-Compensacion-DB-Fallo-Fisico.md",
+                        "sha256":  "798561eb72a866d817f7a294ce389f2eefbb1702ed50af8a8317d6b98965565b"
+                    }
+                ],
+    "repositories":  [
+                         {
+                             "path":  ".",
+                             "head":  "ea656406b7df8267e7a66ad74eabb252f8bf6a72"
+                         },
+                         {
+                             "path":  "../MiApp.Services",
+                             "head":  "a34517ad3b5513878ddd06713b5a597e8de62465"
+                         },
+                         {
+                             "path":  "../MiApp.Repository",
+                             "head":  "c67b7f15dbaaea4d948a38465c511a97ad83aa4f"
+                         },
+                         {
+                             "path":  "../MiApp.Models",
+                             "head":  "ede0679275325b07ac94b05639323bfd1fb7166f"
+                         },
+                         {
+                             "path":  "../MiApp.DTOs",
+                             "head":  "7db250c3b093b08c340d863a7a2db25ac60ec5f1"
+                         },
+                         {
+                             "path":  "../DocuArchi.Api",
+                             "head":  "c51c35f1150f73f97d57d55f43302f8b52701392"
+                         }
+                     ],
+    "findings":  [
+                     "H-01 XML failure captured, Completed retained, warning not propagated publicly",
+                     "H-02 Post-commit compensation runs separate transactions and does not restore all index counters",
+                     "H-03 Physical compensation deletes the shared expediente XML if its path is enlisted",
+                     "H-04 Process-local locks and deleted backup do not prove durable recovery; processing admission excludes expediente index",
+                     "H-05 SQL and XML use independent order/page/hash calculations",
+                     "H-06 XML route lookup uses unfiltered Limit=1 fallback"
+                 ],
+    "runtimeCodeModified":  false,
+    "databaseMutationsExecuted":  false,
+    "P06":  "pending"
+}

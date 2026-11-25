@@ -1,0 +1,57 @@
+﻿{
+    "schemaVersion":  1,
+    "issue":  "SCRUM-500",
+    "reviewedAtUtc":  "2026-11-20T16:37:40.6268664Z",
+    "scope":  "refinement_access_and_restriction_sources",
+    "document":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/02-Acceso-Restricciones-Y-Relaciones.md",
+    "sources":  [
+                    {
+                        "path":  "../DocuArchi.Api/Controllers/GestorDocumental/ContextoDocumental/ContextoDocumentalRadicadoController.cs",
+                        "sha256":  "57f12a39b10ef00e5bd5cc297bd6ae8f29fd44346a5878d8ec1904cfc8e0a8fb"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/GestorDocumental/ContextoDocumental/IContextoDocumentalRepository.cs",
+                        "sha256":  "d69e715a30e29dfea1393c571715462d7836b91692482b456eedaa774a0dcf48"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs",
+                        "sha256":  "27339ee17e1e3b5f29c4eb0675ab2e1caa5e7aaab9f8acfd8858aecb53dbae68"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/Workflow/Terminar/WorkflowPreviewAuthorizationService.cs",
+                        "sha256":  "46d2e38867643017473c8ab8a0dcc363d41b7a8e9ef9bafea30c185aa9486873"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/Workflow/Terminar/ConsultarTransicionesDisponiblesService.cs",
+                        "sha256":  "1cedfc6c1ff7ef5a50e6e12724e2d5665f7f619af620cada94e013c3404f5365"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowSelectedTaskQuery.cs",
+                        "sha256":  "9f311683e0188d95ab8254405aeb55ad836104a387021f01878eac87f2fc98fa"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowTerminationPreparationTaskRepository.cs",
+                        "sha256":  "07895c35ea3bed756ff3b40c031e07714571555a071b6154bda9b44db94b66c0"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/GestorDocumental/Documentos/FirmaElectronica/IFirmaElectronicaDocumentoRepository.cs",
+                        "sha256":  "0f057136172402b6b056b2ee8b4879a18b56553f662a2801436c08ed5fed43f9"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/Documentos/FirmaElectronica/IFirmaElectronicaDocumentoService.cs",
+                        "sha256":  "a273be5b1d9638b138f9bfd8185ba6492e1ba2ac6ca408446863977803affe62"
+                    },
+                    {
+                        "path":  "D:/imagenesda/DocuachiNet/DocuArchiNet/Gestion/ClassGaExpediente.vb",
+                        "sha256":  "c8f34ef2c36015b963f27db98ddfa268b62ba80994143cdb257f221cc00c6005"
+                    },
+                    {
+                        "path":  "D:/imagenesda/DocuachiNet/DocuArchiNet/Gestion/Class_ra_cert_registro_certificado_archivo.vb",
+                        "sha256":  "25b59a72e2279dd7518d97d6a7a1ca7c2cdd1ee7ed1ba8206de7e4185d80b6be"
+                    }
+                ],
+    "runtimeImplemented":  false,
+    "apiTestsExecuted":  false,
+    "databaseMutationsExecuted":  false,
+    "remainingFunctionalDecision":  "P-05: inventario valido sin expediente directo ni por indice"
+}

@@ -1,0 +1,392 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T20:47:52.586Z",
+  "phase": "read_only_alias_schema_inspection",
+  "alias": "WFR",
+  "tables": [
+    {
+      "TABLE_NAME": "grupos_workflow",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "ENGINE": "MyISAM"
+    },
+    {
+      "TABLE_NAME": "rutas_workflow",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "ENGINE": "InnoDB"
+    }
+  ],
+  "columns": [
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "idPermisos_Usuario_Workflow"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Usuario_Workflow_idU_suario"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Seleccion_Manual"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Seleccion_Automatico"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Actualizar_Imagen"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Datos_Externos"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Interactuar_Aplicaciones"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Interactuar_Mensajeria"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Interactuar_Alertas"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Editar_Indice_Imagen"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Cambio_Ruta"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Interactuar_Anotaciones"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Interactuar_Pendiente"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Agregar_Firma"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Agregar_Stamp"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Adjuntar_Imagenes_usuario"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Imprimir_Imagenes"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Ejecutar_Codigo_Default"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Adjuntar_Imagenes_predeterminada"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Adjuntar_Sello"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "SELECIONA_ACTIVIDAD_AREA_WORKFLOW"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "SELECIONA_ACTIVIDAD_USUARIO_WORKFLOW"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Cambio_Usuario"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Recuperar_Tarea"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Unir_Tarea"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Duplicar_documento"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Agregar_documento_libre"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Agregar_documento_trd"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "Editar_Indice_Workflow"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "REASIGNA_TAREA"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "RESPUESTA_LIBRE"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "COMPARTE_USUARIO_INTERNO"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "COMPARTE_CORREO_ELECTRONICO"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "ESTADO_PENDIENTE_APROBACION"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "LISTA_ESTADO_PENDIENTE_APROBACION"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "RESPUESTA_TRAMITE"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "REASIGNA_RESPUESTA_TRAMITE"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "CAMBIA_FLUJO_TRABAJO"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "GESTION_FLUJOS_TRABAJO"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "REVERSA_RESPUESTA"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "UTIL_PAGINACION"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "RELACIONA_EXPEDIENTE"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "COPIA_ESTRUCTURA_PRODUCION"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "UTIL_ITER_PENDIENTE"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "FIRMA_DIGITAL_DOCUMENTO_WF"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "DEVOLVER_TAREA_WORKFLOW"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "EXPORTA_GABINETE_WORKFLOW"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "MASTER_ELIMINA_GABINETE_WORKFLOW"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "REASIGNA_TAREA_WORKFLOW"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "REASIGNA_TAREA_WORKFLOW_SII"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "COPIA_DOCUMENTO_EXPEDIENTE"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "WF_ACTUALIZA_INDICE_BATCH_WF"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "UTIL_VISOR_EXPRESS"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "UTIL_SAVE_DOCUMENT"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "UTIL_GESTION_REASING_USER"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "UTIL_ASIGNA_TAREA"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "UTIL_VER_WF_RESTAURA_VERSION_DOCUMENTO_GABINETE"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "UTIL_VER_WF_ELIMINA_VERSION_DOCUMENTO"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "UTIL_VER_WF_REMPLAZA_VERSION_DOCUMENTO"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "UTIL_SII_REGISTRO_TAREA_RUTA"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "UTIL_SII_REGISTRO_TAREA_FLUJO"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "UTIL_SII_GESTION_TAREA_RUE"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "UTIL_SII_GESTION_TAREA_VIRTUAL"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "UTIL_SII_GETION_TAREA"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "UTIL_VER_WF_MASTER_REMPLAZA_VERSION_DOCUMENTO"
+    },
+    {
+      "TABLE_NAME": "permisos_usuario_workflow",
+      "COLUMN_NAME": "UTIL_SII_MODULO_MIGRACION"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "COLUMN_NAME": "idU_suario"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "COLUMN_NAME": "Grupos_Workflow_Rutas_Workflow_id_Ruta"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "COLUMN_NAME": "Grupos_Workflow_Id_Grupo"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "COLUMN_NAME": "login_Usuario"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "COLUMN_NAME": "Pasword_Usuario"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "COLUMN_NAME": "Nombre_Usuario"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "COLUMN_NAME": "Cargo_Usuario"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "COLUMN_NAME": "Telefono_Usuario"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "COLUMN_NAME": "Area_Usuario"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "COLUMN_NAME": "Correo_Usuario"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "COLUMN_NAME": "Firma_Usuario"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "COLUMN_NAME": "Fecha_Creacion"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "COLUMN_NAME": "Cambio_Clave"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "COLUMN_NAME": "Intervalo_Usuario"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "COLUMN_NAME": "pasw_encript"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "COLUMN_NAME": "numerodias_pasw"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "COLUMN_NAME": "Relacion_Gestion"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "COLUMN_NAME": "Relacion_Gestion_Login"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "COLUMN_NAME": "ESTADO_USUARIO"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "COLUMN_NAME": "estado_balanceo_grupo"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "COLUMN_NAME": "Permiso_precausar"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "COLUMN_NAME": "Permiso_registrar_pago"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "COLUMN_NAME": "estado_envio_correo"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "COLUMN_NAME": "UTIL_ASIGNA_TAREA"
+    },
+    {
+      "TABLE_NAME": "usuario_workflow",
+      "COLUMN_NAME": "fecha_limite_acceso"
+    }
+  ],
+  "realPatchSent": false,
+  "realSqlWritesExecutedByAgent": false
+}

@@ -1,0 +1,33 @@
+﻿{
+    "schemaVersion":  1,
+    "issue":  "SCRUM-500",
+    "recordedAtUtc":  "2026-11-20T15:48:16.6748278Z",
+    "scope":  "rule_identity_source_trace",
+    "sources":  [
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/GestorDocumental/TipologiasDocumentales/SolicitaListaTipologiasDocumentalesRepository.cs",
+                        "sha256":  "352aa190e6cd00d96be5bd107769bd2b17a4b6da7a1d75aa269ba2d9066acc2b"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/TipologiasDocumentales/ServiceSolicitaListaTipologiasDocumentales.cs",
+                        "sha256":  "fc0dde4d30153aa18be03801a27433834ec1ba84c91b05234478b378d8264a41"
+                    },
+                    {
+                        "path":  "D:/imagenesda/DocuachiNet/DocuArchiNet/radicador/ra_dig_tipos_docum_lista_chequeo.vb",
+                        "sha256":  "e30cca7cfebb7c13b6188c0e19752b5aa852f6f22a34a6d1ad051d8c7d1c1064"
+                    },
+                    {
+                        "path":  "D:/imagenesda/DocuachiNet/DocuArchiNet/workflow/ClassWorkflowDigitalizacion.vb",
+                        "sha256":  "e57f4dbb1242096e478dfce916c43807b0f5b329f0370610333790b429df506e"
+                    }
+                ],
+    "findings":  [
+                     "El GET por tramite publica tipo_doc_series.Id_Tipo_Doc_Series, no ID_TIPO_DOCUMENTAL_CHEQUEO.",
+                     "El servicio agrupa por ID publico y no conserva la identidad de cada regla.",
+                     "La rutina antigua recibe ID_TIPO_DOCUMENTAL_CHEQUEO y obtiene clasificacion de esa regla.",
+                     "La referencia tipos_doc_subseries_Id_Tipos_Doc_SubSerie del legado debe contrastarse con el catalogo moderno antes de equiparar IDs."
+                 ],
+    "databaseQueried":  false,
+    "dataCardinalityVerified":  false,
+    "proposal":  "Mantener ID publico; exigir una regla inequivoca y rechazar ambiguedad sin mutacion; pendiente confirmacion del usuario"
+}

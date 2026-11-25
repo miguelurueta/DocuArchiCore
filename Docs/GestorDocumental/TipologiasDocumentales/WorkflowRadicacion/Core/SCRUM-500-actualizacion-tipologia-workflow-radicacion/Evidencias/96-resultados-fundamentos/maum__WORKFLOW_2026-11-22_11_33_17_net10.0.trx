@@ -1,0 +1,578 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="4d1ef49c-3564-49a7-acbc-cb642b45e075" name="maum_@WORKFLOW 2026-11-22 11:33:17" runUser="WORKFLOW\maum_" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-22T11:33:17.1310266-05:00" queuing="2026-11-22T11:33:17.1310272-05:00" start="2026-11-22T11:33:14.9318936-05:00" finish="2026-11-22T11:33:19.1151026-05:00" />
+  <TestSettings name="default" id="2a1ce8f9-e491-4b94-ba8d-e4e46b6da3e9">
+    <Deployment runDeploymentRoot="maum__WORKFLOW_2026-11-22_11_33_17" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="7ddbf4c6-1181-4a94-b74d-6e83aec33d7f" testId="6b3e8f92-86f9-8ac7-83a4-064070d3ea64" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Prepara_dos_respaldos_exactos_y_auditoria_sin_reemplazar_xml_ni_exponer_contenido_en_manifiesto" computerName="WORKFLOW" duration="00:00:00.0068834" startTime="2026-11-22T11:33:19.0188858-05:00" endTime="2026-11-22T11:33:19.0188862-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7ddbf4c6-1181-4a94-b74d-6e83aec33d7f">
+      <Output>
+        <ErrorInfo>
+          <Message>MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH</Message>
+          <StackTrace>   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 75&#xD;
+   at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Prepara_dos_respaldos_exactos_y_auditoria_sin_reemplazar_xml_ni_exponer_contenido_en_manifiesto() in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs:line 21&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs:line 41&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 51</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="5684bcc4-338e-478c-bd78-1add411c9289" testId="0dabc242-bd14-925e-80c2-937264af5972" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Nodo_inexistente_en_el_segundo_xml_impide_publicar_o_reemplazar_el_primero" computerName="WORKFLOW" duration="00:00:00.0055947" startTime="2026-11-22T11:33:18.9590595-05:00" endTime="2026-11-22T11:33:18.9590600-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5684bcc4-338e-478c-bd78-1add411c9289">
+      <Output>
+        <ErrorInfo>
+          <Message>MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH</Message>
+          <StackTrace>   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 75&#xD;
+   at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Nodo_inexistente_en_el_segundo_xml_impide_publicar_o_reemplazar_el_primero() in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs:line 92&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs:line 41&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 51</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="1d338967-de48-4461-84f2-0237aaac42ee" testId="fbae89ca-9773-9c0f-b0bc-539af5d6e374" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Hash_ajeno_o_material_corrupto_conserva_pendiente_sin_sobrescribir(recurso: &quot;temporal&quot;)" computerName="WORKFLOW" duration="00:00:00.0077165" startTime="2026-11-22T11:33:17.0920718-05:00" endTime="2026-11-22T11:33:17.0920721-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1d338967-de48-4461-84f2-0237aaac42ee">
+      <Output>
+        <ErrorInfo>
+          <Message>MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH</Message>
+          <StackTrace>   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 75&#xD;
+   at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Hash_ajeno_o_material_corrupto_conserva_pendiente_sin_sobrescribir(String recurso) in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs:line 107&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs:line 41&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 51</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="08ed44b1-c419-410d-9269-8e9a486036e3" testId="a25f919a-ecc8-43ef-527b-e16c32d4fd88" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Perder_una_copia_no_impide_descubrir_pendiente_y_si_impide_autorizar_reemplazo" computerName="WORKFLOW" duration="00:00:00.0069667" startTime="2026-11-22T11:33:18.9664525-05:00" endTime="2026-11-22T11:33:18.9664528-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="08ed44b1-c419-410d-9269-8e9a486036e3">
+      <Output>
+        <ErrorInfo>
+          <Message>MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH</Message>
+          <StackTrace>   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 75&#xD;
+   at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Perder_una_copia_no_impide_descubrir_pendiente_y_si_impide_autorizar_reemplazo() in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs:line 180&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs:line 41&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 51</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e63c5c0d-d92e-4b91-be9e-354bebc9cfdc" testId="71f8838b-df9d-ca5f-a75c-1ea35682771e" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Exclusividad_real_libera_handles_parciales_y_cancelacion" computerName="WORKFLOW" duration="00:00:00.0060230" startTime="2026-11-22T11:33:17.0775556-05:00" endTime="2026-11-22T11:33:17.0775560-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e63c5c0d-d92e-4b91-be9e-354bebc9cfdc">
+      <Output>
+        <ErrorInfo>
+          <Message>MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH</Message>
+          <StackTrace>   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 75&#xD;
+   at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Exclusividad_real_libera_handles_parciales_y_cancelacion() in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs:line 74&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs:line 41&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 51</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7113f508-bc85-46d6-9604-b064e1b9e2af" testId="1bec86a9-6e3a-0cee-d864-9a01a7d87506" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Proceso_nuevo_lee_preparacion_tras_caida_y_adquiere_bloqueos_liberados_por_el_sistema" computerName="WORKFLOW" duration="00:00:01.8405939" startTime="2026-11-22T11:33:18.9441020-05:00" endTime="2026-11-22T11:33:18.9441022-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7113f508-bc85-46d6-9604-b064e1b9e2af">
+      <Output>
+        <ErrorInfo>
+          <Message>El hijo debe haber persistido la preparación antes de morir.</Message>
+          <StackTrace>   at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Proceso_nuevo_lee_preparacion_tras_caida_y_adquiere_bloqueos_liberados_por_el_sistema() in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs:line 197&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7486ca4d-3337-4c9d-a25b-efffb1de49bc" testId="c536eedd-3086-00d2-5e2d-cb67498fcb69" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Otro_proceso_no_adquiere_exclusion_mientras_el_padre_la_conserva" computerName="WORKFLOW" duration="00:00:00.0057599" startTime="2026-11-22T11:33:18.9527593-05:00" endTime="2026-11-22T11:33:18.9527596-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7486ca4d-3337-4c9d-a25b-efffb1de49bc">
+      <Output>
+        <ErrorInfo>
+          <Message>MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH</Message>
+          <StackTrace>   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 75&#xD;
+   at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Otro_proceso_no_adquiere_exclusion_mientras_el_padre_la_conserva() in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs:line 211&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs:line 41&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 51</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c40775e2-2c2e-4d9e-a947-01a79d9934d1" testId="b0bf52ed-480b-8557-9e75-b3ff61926044" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(cambio: &quot;duplicado&quot;)" computerName="WORKFLOW" duration="00:00:00.0042303" startTime="2026-11-22T11:33:17.0709271-05:00" endTime="2026-11-22T11:33:17.0709274-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c40775e2-2c2e-4d9e-a947-01a79d9934d1">
+      <Output>
+        <ErrorInfo>
+          <Message>MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH</Message>
+          <StackTrace>   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 75&#xD;
+   at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(String cambio) in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs:line 129&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs:line 41&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 51</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c53bffd7-95ff-4092-977a-ac92a5175a79" testId="30c1b406-885b-d5f7-d996-b9a630e25245" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Sonda_aislada_de_persistencia" computerName="WORKFLOW" duration="00:00:00.0064982" startTime="2026-11-22T11:33:19.0049200-05:00" endTime="2026-11-22T11:33:19.0049205-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c53bffd7-95ff-4092-977a-ac92a5175a79">
+      <Output>
+        <ErrorInfo>
+          <Message>MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH</Message>
+          <StackTrace>   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 75&#xD;
+   at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Sonda_aislada_de_persistencia() in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs:line 232&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs:line 41&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 51</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="57415a06-8caf-4ec5-b15f-0ec67a83f529" testId="b5f781d7-4f0b-0574-c484-e9dc0e7edcfc" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(cambio: &quot;ruta&quot;)" computerName="WORKFLOW" duration="00:00:00.0053013" startTime="2026-11-22T11:33:17.0616715-05:00" endTime="2026-11-22T11:33:17.0616717-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="57415a06-8caf-4ec5-b15f-0ec67a83f529">
+      <Output>
+        <ErrorInfo>
+          <Message>MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH</Message>
+          <StackTrace>   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 75&#xD;
+   at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(String cambio) in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs:line 129&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs:line 41&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 51</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ee947232-4285-4726-ad67-18d847f1661b" testId="dfa5675b-895b-c33f-567d-078896bf2cb4" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(cambio: &quot;null&quot;)" computerName="WORKFLOW" duration="00:00:00.0060617" startTime="2026-11-22T11:33:17.0628875-05:00" endTime="2026-11-22T11:33:17.0628877-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ee947232-4285-4726-ad67-18d847f1661b">
+      <Output>
+        <ErrorInfo>
+          <Message>MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH</Message>
+          <StackTrace>   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 75&#xD;
+   at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(String cambio) in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs:line 129&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs:line 41&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 51</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="af94885d-6270-4e5c-9b96-7d9046f4c646" testId="18d98976-85f8-cb5d-ef61-45998de4fba6" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(cambio: &quot;relativa&quot;)" computerName="WORKFLOW" duration="00:00:00.0266400" startTime="2026-11-22T11:33:17.0550625-05:00" endTime="2026-11-22T11:33:17.0551017-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="af94885d-6270-4e5c-9b96-7d9046f4c646">
+      <Output>
+        <ErrorInfo>
+          <Message>MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH</Message>
+          <StackTrace>   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 75&#xD;
+   at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(String cambio) in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs:line 129&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs:line 41&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 51</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="fb41da70-f996-42a9-9d14-726859ca4a7f" testId="f5ca5657-7271-8f1a-af9d-2fb84cdf6ffa" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Pendiente_impide_otra_preparacion_y_un_nuevo_objeto_lee_lo_persistido" computerName="WORKFLOW" duration="00:00:00.0067607" startTime="2026-11-22T11:33:18.9978797-05:00" endTime="2026-11-22T11:33:18.9978800-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fb41da70-f996-42a9-9d14-726859ca4a7f">
+      <Output>
+        <ErrorInfo>
+          <Message>MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH</Message>
+          <StackTrace>   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 75&#xD;
+   at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Pendiente_impide_otra_preparacion_y_un_nuevo_objeto_lee_lo_persistido() in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs:line 61&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs:line 41&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 51</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="0a0729fb-00d6-4879-963c-1e72d79d696b" testId="d0a5ea6a-5faa-6d80-685a-ad4c42c431dc" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Hash_ajeno_o_material_corrupto_conserva_pendiente_sin_sobrescribir(recurso: &quot;respaldo&quot;)" computerName="WORKFLOW" duration="00:00:00.0055668" startTime="2026-11-22T11:33:17.0846367-05:00" endTime="2026-11-22T11:33:17.0846372-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0a0729fb-00d6-4879-963c-1e72d79d696b">
+      <Output>
+        <ErrorInfo>
+          <Message>MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH</Message>
+          <StackTrace>   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 75&#xD;
+   at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Hash_ajeno_o_material_corrupto_conserva_pendiente_sin_sobrescribir(String recurso) in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs:line 107&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs:line 41&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 51</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="396a5399-5c35-4bcf-9ccc-330c558f4349" testId="6c4532c5-365a-ad89-a8f4-b5ee8f03729e" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Publicacion_parcial_de_auditoria_se_descubre_pero_no_autoriza_reemplazo" computerName="WORKFLOW" duration="00:00:00.0054242" startTime="2026-11-22T11:33:19.0254466-05:00" endTime="2026-11-22T11:33:19.0254469-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="396a5399-5c35-4bcf-9ccc-330c558f4349">
+      <Output>
+        <ErrorInfo>
+          <Message>MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH</Message>
+          <StackTrace>   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 75&#xD;
+   at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Publicacion_parcial_de_auditoria_se_descubre_pero_no_autoriza_reemplazo() in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs:line 151&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs:line 41&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 51</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="5c64a149-240a-4238-b002-bcc047943a1a" testId="3925f71c-a881-173e-de8e-0bae25f041c0" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Auditoria_de_otro_documento_o_pk_distinta_no_reescribe_la_referencia" computerName="WORKFLOW" duration="00:00:00.0057861" startTime="2026-11-22T11:33:19.0116987-05:00" endTime="2026-11-22T11:33:19.0116991-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5c64a149-240a-4238-b002-bcc047943a1a">
+      <Output>
+        <ErrorInfo>
+          <Message>MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH</Message>
+          <StackTrace>   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 75&#xD;
+   at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Auditoria_de_otro_documento_o_pk_distinta_no_reescribe_la_referencia() in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs:line 168&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs:line 41&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 51</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="4fbcf00a-ca1b-43da-8d79-c627524982c0" testId="fec95a9a-32e8-f06d-9c7b-fc38e9e7891a" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Hash_ajeno_o_material_corrupto_conserva_pendiente_sin_sobrescribir(recurso: &quot;original&quot;)" computerName="WORKFLOW" duration="00:00:00.0049761" startTime="2026-11-22T11:33:17.0978542-05:00" endTime="2026-11-22T11:33:17.0978547-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4fbcf00a-ca1b-43da-8d79-c627524982c0">
+      <Output>
+        <ErrorInfo>
+          <Message>MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH</Message>
+          <StackTrace>   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 75&#xD;
+   at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Hash_ajeno_o_material_corrupto_conserva_pendiente_sin_sobrescribir(String recurso) in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs:line 107&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs:line 41&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 51</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="208adda4-77ad-42a8-91a1-4d7fe7e24e2a" testId="69a826d8-e3e4-f626-62c7-bbebd7c95891" testName="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(cambio: &quot;version&quot;)" computerName="WORKFLOW" duration="00:00:00.0049658" startTime="2026-11-22T11:33:17.0665876-05:00" endTime="2026-11-22T11:33:17.0665880-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="208adda4-77ad-42a8-91a1-4d7fe7e24e2a">
+      <Output>
+        <ErrorInfo>
+          <Message>MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH</Message>
+          <StackTrace>   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 75&#xD;
+   at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(String cambio) in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs:line 129&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs:line 41&#xD;
+   at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion) in D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs:line 51</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Hash_ajeno_o_material_corrupto_conserva_pendiente_sin_sobrescribir(recurso: &quot;original&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="fec95a9a-32e8-f06d-9c7b-fc38e9e7891a">
+      <Execution id="4fbcf00a-ca1b-43da-8d79-c627524982c0" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests" name="Hash_ajeno_o_material_corrupto_conserva_pendiente_sin_sobrescribir" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Auditoria_de_otro_documento_o_pk_distinta_no_reescribe_la_referencia" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="3925f71c-a881-173e-de8e-0bae25f041c0">
+      <Execution id="5c64a149-240a-4238-b002-bcc047943a1a" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests" name="Auditoria_de_otro_documento_o_pk_distinta_no_reescribe_la_referencia" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(cambio: &quot;relativa&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="18d98976-85f8-cb5d-ef61-45998de4fba6">
+      <Execution id="af94885d-6270-4e5c-9b96-7d9046f4c646" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests" name="Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Proceso_nuevo_lee_preparacion_tras_caida_y_adquiere_bloqueos_liberados_por_el_sistema" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="1bec86a9-6e3a-0cee-d864-9a01a7d87506">
+      <Execution id="7113f508-bc85-46d6-9604-b064e1b9e2af" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests" name="Proceso_nuevo_lee_preparacion_tras_caida_y_adquiere_bloqueos_liberados_por_el_sistema" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Prepara_dos_respaldos_exactos_y_auditoria_sin_reemplazar_xml_ni_exponer_contenido_en_manifiesto" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="6b3e8f92-86f9-8ac7-83a4-064070d3ea64">
+      <Execution id="7ddbf4c6-1181-4a94-b74d-6e83aec33d7f" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests" name="Prepara_dos_respaldos_exactos_y_auditoria_sin_reemplazar_xml_ni_exponer_contenido_en_manifiesto" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Nodo_inexistente_en_el_segundo_xml_impide_publicar_o_reemplazar_el_primero" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="0dabc242-bd14-925e-80c2-937264af5972">
+      <Execution id="5684bcc4-338e-478c-bd78-1add411c9289" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests" name="Nodo_inexistente_en_el_segundo_xml_impide_publicar_o_reemplazar_el_primero" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(cambio: &quot;duplicado&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="b0bf52ed-480b-8557-9e75-b3ff61926044">
+      <Execution id="c40775e2-2c2e-4d9e-a947-01a79d9934d1" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests" name="Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Otro_proceso_no_adquiere_exclusion_mientras_el_padre_la_conserva" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="c536eedd-3086-00d2-5e2d-cb67498fcb69">
+      <Execution id="7486ca4d-3337-4c9d-a25b-efffb1de49bc" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests" name="Otro_proceso_no_adquiere_exclusion_mientras_el_padre_la_conserva" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Perder_una_copia_no_impide_descubrir_pendiente_y_si_impide_autorizar_reemplazo" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="a25f919a-ecc8-43ef-527b-e16c32d4fd88">
+      <Execution id="08ed44b1-c419-410d-9269-8e9a486036e3" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests" name="Perder_una_copia_no_impide_descubrir_pendiente_y_si_impide_autorizar_reemplazo" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(cambio: &quot;ruta&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="b5f781d7-4f0b-0574-c484-e9dc0e7edcfc">
+      <Execution id="57415a06-8caf-4ec5-b15f-0ec67a83f529" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests" name="Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Hash_ajeno_o_material_corrupto_conserva_pendiente_sin_sobrescribir(recurso: &quot;temporal&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="fbae89ca-9773-9c0f-b0bc-539af5d6e374">
+      <Execution id="1d338967-de48-4461-84f2-0237aaac42ee" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests" name="Hash_ajeno_o_material_corrupto_conserva_pendiente_sin_sobrescribir" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(cambio: &quot;null&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="dfa5675b-895b-c33f-567d-078896bf2cb4">
+      <Execution id="ee947232-4285-4726-ad67-18d847f1661b" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests" name="Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Sonda_aislada_de_persistencia" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="30c1b406-885b-d5f7-d996-b9a630e25245">
+      <Execution id="c53bffd7-95ff-4092-977a-ac92a5175a79" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests" name="Sonda_aislada_de_persistencia" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Hash_ajeno_o_material_corrupto_conserva_pendiente_sin_sobrescribir(recurso: &quot;respaldo&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="d0a5ea6a-5faa-6d80-685a-ad4c42c431dc">
+      <Execution id="0a0729fb-00d6-4879-963c-1e72d79d696b" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests" name="Hash_ajeno_o_material_corrupto_conserva_pendiente_sin_sobrescribir" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Exclusividad_real_libera_handles_parciales_y_cancelacion" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="71f8838b-df9d-ca5f-a75c-1ea35682771e">
+      <Execution id="e63c5c0d-d92e-4b91-be9e-354bebc9cfdc" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests" name="Exclusividad_real_libera_handles_parciales_y_cancelacion" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Pendiente_impide_otra_preparacion_y_un_nuevo_objeto_lee_lo_persistido" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="f5ca5657-7271-8f1a-af9d-2fb84cdf6ffa">
+      <Execution id="fb41da70-f996-42a9-9d14-726859ca4a7f" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests" name="Pendiente_impide_otra_preparacion_y_un_nuevo_objeto_lee_lo_persistido" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(cambio: &quot;version&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="69a826d8-e3e4-f626-62c7-bbebd7c95891">
+      <Execution id="208adda4-77ad-42a8-91a1-4d7fe7e24e2a" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests" name="Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Publicacion_parcial_de_auditoria_se_descubre_pero_no_autoriza_reemplazo" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="6c4532c5-365a-ad89-a8f4-b5ee8f03729e">
+      <Execution id="396a5399-5c35-4bcf-9ccc-330c558f4349" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests" name="Publicacion_parcial_de_auditoria_se_descubre_pero_no_autoriza_reemplazo" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="6b3e8f92-86f9-8ac7-83a4-064070d3ea64" executionId="7ddbf4c6-1181-4a94-b74d-6e83aec33d7f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0dabc242-bd14-925e-80c2-937264af5972" executionId="5684bcc4-338e-478c-bd78-1add411c9289" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fbae89ca-9773-9c0f-b0bc-539af5d6e374" executionId="1d338967-de48-4461-84f2-0237aaac42ee" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a25f919a-ecc8-43ef-527b-e16c32d4fd88" executionId="08ed44b1-c419-410d-9269-8e9a486036e3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="71f8838b-df9d-ca5f-a75c-1ea35682771e" executionId="e63c5c0d-d92e-4b91-be9e-354bebc9cfdc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1bec86a9-6e3a-0cee-d864-9a01a7d87506" executionId="7113f508-bc85-46d6-9604-b064e1b9e2af" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c536eedd-3086-00d2-5e2d-cb67498fcb69" executionId="7486ca4d-3337-4c9d-a25b-efffb1de49bc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b0bf52ed-480b-8557-9e75-b3ff61926044" executionId="c40775e2-2c2e-4d9e-a947-01a79d9934d1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="30c1b406-885b-d5f7-d996-b9a630e25245" executionId="c53bffd7-95ff-4092-977a-ac92a5175a79" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b5f781d7-4f0b-0574-c484-e9dc0e7edcfc" executionId="57415a06-8caf-4ec5-b15f-0ec67a83f529" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dfa5675b-895b-c33f-567d-078896bf2cb4" executionId="ee947232-4285-4726-ad67-18d847f1661b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="18d98976-85f8-cb5d-ef61-45998de4fba6" executionId="af94885d-6270-4e5c-9b96-7d9046f4c646" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f5ca5657-7271-8f1a-af9d-2fb84cdf6ffa" executionId="fb41da70-f996-42a9-9d14-726859ca4a7f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d0a5ea6a-5faa-6d80-685a-ad4c42c431dc" executionId="0a0729fb-00d6-4879-963c-1e72d79d696b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6c4532c5-365a-ad89-a8f4-b5ee8f03729e" executionId="396a5399-5c35-4bcf-9ccc-330c558f4349" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3925f71c-a881-173e-de8e-0bae25f041c0" executionId="5c64a149-240a-4238-b002-bcc047943a1a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fec95a9a-32e8-f06d-9c7b-fc38e9e7891a" executionId="4fbcf00a-ca1b-43da-8d79-c627524982c0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="69a826d8-e3e4-f626-62c7-bbebd7c95891" executionId="208adda4-77ad-42a8-91a1-4d7fe7e24e2a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados sin formato de lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos los resultados cargados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="18" executed="18" passed="0" failed="18" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:00.62]   Discovering: TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:01.46]   Discovered:  TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:01.47]   Starting:    TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:01.56]       MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+[xUnit.net 00:00:01.56]       ---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH&#xD;
+[xUnit.net 00:00:01.56]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.57]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(75,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:01.57]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs(129,0): at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(String cambio)&#xD;
+[xUnit.net 00:00:01.57]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.57]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:00:01.57]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs(41,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml)&#xD;
+[xUnit.net 00:00:01.57]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(51,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:01.57]       MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+[xUnit.net 00:00:01.57]       ---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH&#xD;
+[xUnit.net 00:00:01.57]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.57]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(75,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:01.57]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs(129,0): at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(String cambio)&#xD;
+[xUnit.net 00:00:01.57]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.57]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:00:01.57]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs(41,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml)&#xD;
+[xUnit.net 00:00:01.58]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(51,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:01.58]       MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+[xUnit.net 00:00:01.58]       ---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH&#xD;
+[xUnit.net 00:00:01.58]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.58]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(75,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:01.58]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs(129,0): at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(String cambio)&#xD;
+[xUnit.net 00:00:01.58]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.58]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:00:01.58]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs(41,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml)&#xD;
+[xUnit.net 00:00:01.58]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(51,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:01.58]       MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+[xUnit.net 00:00:01.58]       ---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH&#xD;
+[xUnit.net 00:00:01.58]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.58]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(75,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:01.58]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs(129,0): at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(String cambio)&#xD;
+[xUnit.net 00:00:01.58]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.58]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:00:01.58]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs(41,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml)&#xD;
+[xUnit.net 00:00:01.58]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(51,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:01.58]       MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+[xUnit.net 00:00:01.58]       ---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH&#xD;
+[xUnit.net 00:00:01.58]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.58]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(75,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:01.58]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs(129,0): at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(String cambio)&#xD;
+[xUnit.net 00:00:01.58]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.58]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:00:01.58]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs(41,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml)&#xD;
+[xUnit.net 00:00:01.58]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(51,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:01.59]       MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+[xUnit.net 00:00:01.59]       ---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH&#xD;
+[xUnit.net 00:00:01.59]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.59]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(75,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:01.59]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs(74,0): at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Exclusividad_real_libera_handles_parciales_y_cancelacion()&#xD;
+[xUnit.net 00:00:01.59]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.59]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:00:01.59]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs(41,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml)&#xD;
+[xUnit.net 00:00:01.59]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(51,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:01.60]       MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+[xUnit.net 00:00:01.60]       ---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH&#xD;
+[xUnit.net 00:00:01.60]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.60]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(75,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:01.60]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs(107,0): at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Hash_ajeno_o_material_corrupto_conserva_pendiente_sin_sobrescribir(String recurso)&#xD;
+[xUnit.net 00:00:01.60]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.60]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:00:01.60]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs(41,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml)&#xD;
+[xUnit.net 00:00:01.60]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(51,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:01.60]       MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+[xUnit.net 00:00:01.60]       ---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH&#xD;
+[xUnit.net 00:00:01.60]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.61]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(75,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:01.61]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs(107,0): at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Hash_ajeno_o_material_corrupto_conserva_pendiente_sin_sobrescribir(String recurso)&#xD;
+[xUnit.net 00:00:01.61]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.61]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:00:01.61]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs(41,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml)&#xD;
+[xUnit.net 00:00:01.61]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(51,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:01.61]       MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+[xUnit.net 00:00:01.61]       ---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH&#xD;
+[xUnit.net 00:00:01.61]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.61]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(75,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:01.61]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs(107,0): at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Hash_ajeno_o_material_corrupto_conserva_pendiente_sin_sobrescribir(String recurso)&#xD;
+[xUnit.net 00:00:01.61]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.61]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:00:01.61]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs(41,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml)&#xD;
+[xUnit.net 00:00:01.61]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(51,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:03.46]       El hijo debe haber persistido la preparación antes de morir.&#xD;
+[xUnit.net 00:00:03.46]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.46]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs(197,0): at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Proceso_nuevo_lee_preparacion_tras_caida_y_adquiere_bloqueos_liberados_por_el_sistema()&#xD;
+[xUnit.net 00:00:03.46]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:03.47]       MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+[xUnit.net 00:00:03.47]       ---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH&#xD;
+[xUnit.net 00:00:03.47]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.47]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(75,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:03.47]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs(211,0): at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Otro_proceso_no_adquiere_exclusion_mientras_el_padre_la_conserva()&#xD;
+[xUnit.net 00:00:03.47]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:03.47]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:00:03.47]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs(41,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml)&#xD;
+[xUnit.net 00:00:03.47]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(51,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:03.47]       MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+[xUnit.net 00:00:03.47]       ---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH&#xD;
+[xUnit.net 00:00:03.47]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.47]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(75,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:03.47]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs(92,0): at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Nodo_inexistente_en_el_segundo_xml_impide_publicar_o_reemplazar_el_primero()&#xD;
+[xUnit.net 00:00:03.47]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:03.47]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:00:03.47]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs(41,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml)&#xD;
+[xUnit.net 00:00:03.47]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(51,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:03.48]       MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+[xUnit.net 00:00:03.48]       ---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH&#xD;
+[xUnit.net 00:00:03.48]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.48]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(75,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:03.48]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs(180,0): at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Perder_una_copia_no_impide_descubrir_pendiente_y_si_impide_autorizar_reemplazo()&#xD;
+[xUnit.net 00:00:03.48]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:03.48]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:00:03.48]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs(41,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml)&#xD;
+[xUnit.net 00:00:03.48]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(51,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:03.51]       MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+[xUnit.net 00:00:03.51]       ---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH&#xD;
+[xUnit.net 00:00:03.51]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.51]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(75,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:03.51]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs(61,0): at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Pendiente_impide_otra_preparacion_y_un_nuevo_objeto_lee_lo_persistido()&#xD;
+[xUnit.net 00:00:03.51]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:03.51]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:00:03.51]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs(41,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml)&#xD;
+[xUnit.net 00:00:03.51]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(51,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:03.52]       MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+[xUnit.net 00:00:03.52]       ---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH&#xD;
+[xUnit.net 00:00:03.52]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.52]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(75,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:03.52]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs(232,0): at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Sonda_aislada_de_persistencia()&#xD;
+[xUnit.net 00:00:03.52]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:03.52]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:00:03.52]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs(41,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml)&#xD;
+[xUnit.net 00:00:03.52]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(51,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:03.52]       MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+[xUnit.net 00:00:03.52]       ---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH&#xD;
+[xUnit.net 00:00:03.52]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.52]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(75,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:03.52]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs(168,0): at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Auditoria_de_otro_documento_o_pk_distinta_no_reescribe_la_referencia()&#xD;
+[xUnit.net 00:00:03.52]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:03.52]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:00:03.53]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs(41,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml)&#xD;
+[xUnit.net 00:00:03.53]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(51,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:03.53]       MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+[xUnit.net 00:00:03.53]       ---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH&#xD;
+[xUnit.net 00:00:03.53]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.53]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(75,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:03.53]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs(21,0): at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Prepara_dos_respaldos_exactos_y_auditoria_sin_reemplazar_xml_ni_exponer_contenido_en_manifiesto()&#xD;
+[xUnit.net 00:00:03.53]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:03.53]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:00:03.53]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs(41,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml)&#xD;
+[xUnit.net 00:00:03.53]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(51,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:03.54]       MiApp.Models.Models.GestorDocumental.TipologiasDocumentales.Actualizacion.FalloActualizacionTipologiaException : TIPDOC-UPD-RECOVERY-PENDING&#xD;
+[xUnit.net 00:00:03.54]       ---- System.UnauthorizedAccessException : TIPDOC_RECOVERY_ACL_MISMATCH&#xD;
+[xUnit.net 00:00:03.54]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.54]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(75,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:03.54]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TipologiasDocumentalesActualizacionDurableTests.cs(151,0): at TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Publicacion_parcial_de_auditoria_se_descubre_pero_no_autoriza_reemplazo()&#xD;
+[xUnit.net 00:00:03.54]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:03.54]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:00:03.54]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\ProteccionArchivosTipologia.cs(41,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ProteccionArchivosTipologia.AcreditarDirectorioProtegido(String ruta, String xml)&#xD;
+[xUnit.net 00:00:03.54]         D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\TipologiasDocumentales\Actualizacion\RegistroDurableXmlTipologia.cs(51,0): at MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.RegistroDurableXmlTipologia.AbrirRecursosXmlAsync(IReadOnlyList`1 expedientes, CancellationToken cancelacion)&#xD;
+[xUnit.net 00:00:03.55]   Finished:    TramiteDiasVencimiento.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="WORKFLOW" outcome="Error" timestamp="2026-11-22T11:33:17.0493502-05:00">
+        <Text>[xUnit.net 00:00:01.56]     TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(cambio: "relativa") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="WORKFLOW" outcome="Error" timestamp="2026-11-22T11:33:17.0612199-05:00">
+        <Text>[xUnit.net 00:00:01.57]     TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(cambio: "ruta") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="WORKFLOW" outcome="Error" timestamp="2026-11-22T11:33:17.0626259-05:00">
+        <Text>[xUnit.net 00:00:01.58]     TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(cambio: "null") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="WORKFLOW" outcome="Error" timestamp="2026-11-22T11:33:17.0654233-05:00">
+        <Text>[xUnit.net 00:00:01.58]     TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(cambio: "version") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="WORKFLOW" outcome="Error" timestamp="2026-11-22T11:33:17.0702436-05:00">
+        <Text>[xUnit.net 00:00:01.58]     TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Manifiesto_manipulado_no_se_interpreta_como_ausente_ni_abre_rutas_ajenas(cambio: "duplicado") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="WORKFLOW" outcome="Error" timestamp="2026-11-22T11:33:17.0770552-05:00">
+        <Text>[xUnit.net 00:00:01.59]     TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Exclusividad_real_libera_handles_parciales_y_cancelacion [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="WORKFLOW" outcome="Error" timestamp="2026-11-22T11:33:17.0837079-05:00">
+        <Text>[xUnit.net 00:00:01.60]     TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Hash_ajeno_o_material_corrupto_conserva_pendiente_sin_sobrescribir(recurso: "respaldo") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="WORKFLOW" outcome="Error" timestamp="2026-11-22T11:33:17.0916680-05:00">
+        <Text>[xUnit.net 00:00:01.60]     TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Hash_ajeno_o_material_corrupto_conserva_pendiente_sin_sobrescribir(recurso: "temporal") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="WORKFLOW" outcome="Error" timestamp="2026-11-22T11:33:17.0972914-05:00">
+        <Text>[xUnit.net 00:00:01.61]     TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Hash_ajeno_o_material_corrupto_conserva_pendiente_sin_sobrescribir(recurso: "original") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="WORKFLOW" outcome="Error" timestamp="2026-11-22T11:33:18.9440771-05:00">
+        <Text>[xUnit.net 00:00:03.46]     TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Proceso_nuevo_lee_preparacion_tras_caida_y_adquiere_bloqueos_liberados_por_el_sistema [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="WORKFLOW" outcome="Error" timestamp="2026-11-22T11:33:18.9524276-05:00">
+        <Text>[xUnit.net 00:00:03.47]     TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Otro_proceso_no_adquiere_exclusion_mientras_el_padre_la_conserva [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="WORKFLOW" outcome="Error" timestamp="2026-11-22T11:33:18.9585028-05:00">
+        <Text>[xUnit.net 00:00:03.47]     TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Nodo_inexistente_en_el_segundo_xml_impide_publicar_o_reemplazar_el_primero [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="WORKFLOW" outcome="Error" timestamp="2026-11-22T11:33:18.9661401-05:00">
+        <Text>[xUnit.net 00:00:03.48]     TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Perder_una_copia_no_impide_descubrir_pendiente_y_si_impide_autorizar_reemplazo [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="WORKFLOW" outcome="Error" timestamp="2026-11-22T11:33:18.9974722-05:00">
+        <Text>[xUnit.net 00:00:03.51]     TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Pendiente_impide_otra_preparacion_y_un_nuevo_objeto_lee_lo_persistido [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="WORKFLOW" outcome="Error" timestamp="2026-11-22T11:33:19.0046959-05:00">
+        <Text>[xUnit.net 00:00:03.52]     TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Sonda_aislada_de_persistencia [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="WORKFLOW" outcome="Error" timestamp="2026-11-22T11:33:19.0113523-05:00">
+        <Text>[xUnit.net 00:00:03.52]     TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Auditoria_de_otro_documento_o_pk_distinta_no_reescribe_la_referencia [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="WORKFLOW" outcome="Error" timestamp="2026-11-22T11:33:19.0186731-05:00">
+        <Text>[xUnit.net 00:00:03.53]     TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Prepara_dos_respaldos_exactos_y_auditoria_sin_reemplazar_xml_ni_exponer_contenido_en_manifiesto [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="WORKFLOW" outcome="Error" timestamp="2026-11-22T11:33:19.0249001-05:00">
+        <Text>[xUnit.net 00:00:03.54]     TramiteDiasVencimiento.Tests.TipologiasDocumentalesActualizacionDurableTests.Publicacion_parcial_de_auditoria_se_descubre_pero_no_autoriza_reemplazo [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

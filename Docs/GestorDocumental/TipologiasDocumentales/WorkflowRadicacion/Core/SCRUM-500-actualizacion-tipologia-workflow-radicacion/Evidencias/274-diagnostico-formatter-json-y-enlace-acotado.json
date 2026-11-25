@@ -1,0 +1,37 @@
+{
+    "issue":  "SCRUM-500",
+    "recordedAtUtc":  "2026-11-24T17:26:21.3661703Z",
+    "phase":  "mvc_input_formatter_cause_retention",
+    "previousAttempt":  {
+                            "passed":  340,
+                            "failed":  2,
+                            "total":  342,
+                            "sha256":  "f2c395a68be3ac5ed5160d5054e984086e7679596ea03306d9b4a344621539a0",
+                            "reason":  "Default formatter wraps JsonException as InputFormatterException, whose message enters ModelState without retaining Exception; merely forwarding existing ModelState exceptions was insufficient",
+                            "trx":  "maum__WORKFLOW_2026-11-24_12_03_34_net10.0.trx"
+                        },
+    "sources":  [
+                    {
+                        "beforeSha256":  "dc7a0e809a3dcf94ff924f335ac7b189bf01465ad087033125ba526b04c12ce2",
+                        "path":  "Controllers/GestorDocumental/TipologiasDocumentales/Actualizacion/WorkflowRadicacion/ActualizarTipologiaWorkflowRadicacionController.cs",
+                        "afterSha256":  "07d52124ab719b8e2352739bfb7bfdccd6d6603f32dd63ab44aee82de2406e14",
+                        "repo":  "DocuArchi.Api"
+                    },
+                    {
+                        "beforeSha256":  null,
+                        "path":  "Infrastructure/TipologiasDocumentales/Actualizacion/EnlazadorSolicitudActualizacionTipologia.cs",
+                        "afterSha256":  "41a1857b15fc8f0b627d4aac140af148b1c3819366c8f59298a58b88e591ade6",
+                        "repo":  "DocuArchi.Api"
+                    }
+                ],
+    "approach":  "Parameter-specific FromBody attribute and IModelBinder reuse MVC BodyModelBinder/SystemTextJsonInputFormatter with AllowInputFormatterExceptionMessages=false; DTO converter and UTF encodings remain framework-based. NullLogger prevents raw formatter messages; existing safe error factory logs remain active.",
+    "references":  [
+                       "https://github.com/dotnet/aspnetcore/blob/v10.0.0/src/Mvc/Mvc.Core/src/Formatters/SystemTextJsonInputFormatter.cs",
+                       "https://github.com/dotnet/aspnetcore/blob/v10.0.0/src/Mvc/Mvc.Core/src/JsonOptions.cs"
+                   ],
+    "verificationPending":  true,
+    "globalOptionsChanged":  false,
+    "storageChanges":  false,
+    "realDatabaseMutations":  false,
+    "published":  false
+}

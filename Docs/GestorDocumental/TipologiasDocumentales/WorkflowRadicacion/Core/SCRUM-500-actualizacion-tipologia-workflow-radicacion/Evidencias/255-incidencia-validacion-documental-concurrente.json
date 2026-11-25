@@ -1,0 +1,11 @@
+{
+  "status": "failed",
+  "reviewedAtUtc": "2026-11-24T15:05:54.659Z",
+  "fingerprint": "b63b043738cb5492ce319cb2551a276d17fda1b34bb118704ceff06005e1f56f",
+  "cached": false,
+  "findings": [
+    "DOC_CONCURRENT_CHANGE: cambiaron entradas durante la validación"
+  ],
+  "reportPath": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum500-local-documentation-report.json",
+  "explanation": "El contrato HTTP documental se corrigió durante el análisis; el validador detectó entradas cambiantes y rechazó el resultado. No hubo cambio de código productivo. Se repite con todos los documentos ya estabilizados; este reporte no es PASS."
+}

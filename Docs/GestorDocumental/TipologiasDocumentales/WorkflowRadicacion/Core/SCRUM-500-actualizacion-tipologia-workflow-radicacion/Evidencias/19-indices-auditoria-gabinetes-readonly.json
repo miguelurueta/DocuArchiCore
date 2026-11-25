@@ -1,0 +1,1180 @@
+{
+  "schemaVersion": 1,
+  "issue": "SCRUM-500",
+  "executedAtUtc": "2026-11-20T16:38:51.703Z",
+  "status": "completed",
+  "mode": "read_only_metadata_and_aggregate_counts",
+  "configurationSource": "appsettings.Development.json (coordinator)",
+  "planSha256": "b0e1b2283896ce19b2c5bee45aed5d24f259dfd12689a16019388a55ea1459c2",
+  "mutationsExecuted": false,
+  "results": [
+    {
+      "alias": "DA",
+      "label": "indices_auditoria_versiones",
+      "sql": "SELECT TABLE_NAME,INDEX_NAME,NON_UNIQUE,SEQ_IN_INDEX,COLUMN_NAME,SUB_PART FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME) IN ('ra_log_inventario','logdocuarchi','ra_ver_version_documento') ORDER BY TABLE_NAME,INDEX_NAME,SEQ_IN_INDEX",
+      "rowCount": 10,
+      "rows": [
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "INDEX_NAME": "Id_log_docuarchi",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "Id_log_docuarchi",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "INDEX_NAME": "IX_logdocuarchi_delete_workflow_lookup",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id_tran",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "INDEX_NAME": "IX_logdocuarchi_delete_workflow_lookup",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 2,
+          "COLUMN_NAME": "GABINETE",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "INDEX_NAME": "IX_logdocuarchi_delete_workflow_lookup",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 3,
+          "COLUMN_NAME": "ID_TAREA_WF",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "INDEX_NAME": "IX_logdocuarchi_delete_workflow_lookup",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 4,
+          "COLUMN_NAME": "DATE_TRANS",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "INDEX_NAME": "IX_logdocuarchi_delete_workflow_lookup",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 5,
+          "COLUMN_NAME": "HORA_REGISTRO",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id_tran",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id_registro_version",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "INDEX_NAME": "ra_ver_version_documento_FKIndex2",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "system1_id_gabinete",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "INDEX_NAME": "ra_ver_version_documento_index2769",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "indices_gabinetes_registrados",
+      "sql": "SELECT i.TABLE_NAME,i.INDEX_NAME,i.NON_UNIQUE,i.SEQ_IN_INDEX,i.COLUMN_NAME,i.SUB_PART FROM information_schema.STATISTICS i INNER JOIN system1 s ON s.NOMBRE=i.TABLE_NAME WHERE i.TABLE_SCHEMA=DATABASE() AND (i.INDEX_NAME='PRIMARY' OR UPPER(i.COLUMN_NAME) IN ('ID','ID_TIPODOCUMENTO','ENLASE')) ORDER BY i.TABLE_NAME,i.INDEX_NAME,i.SEQ_IN_INDEX",
+      "rowCount": 119,
+      "rows": [
+        {
+          "TABLE_NAME": "acreditacion",
+          "INDEX_NAME": "ACREDITACION_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "acreditacion",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "acreditacion",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "actas",
+          "INDEX_NAME": "ACTAS_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "actas",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "actas",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "actasconci",
+          "INDEX_NAME": "ACTASCONCI_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "actasconci",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "actasconci",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "actasdegrado",
+          "INDEX_NAME": "ACTASDEGRADO_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "actasdegrado",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "actasdegrado",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "ascenso",
+          "INDEX_NAME": "ASCENSO_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "ascenso",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "ascenso",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "avales",
+          "INDEX_NAME": "AVALES_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "avales",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "avales",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "calificacion",
+          "INDEX_NAME": "CALIFICACION_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "calificacion",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "calificacion",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "capacitacion",
+          "INDEX_NAME": "CAPACITACION_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "capacitacion",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "capacitacion",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "cedulas",
+          "INDEX_NAME": "CEDULAS_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "cedulas",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "cedulas",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "comparendos",
+          "INDEX_NAME": "COMPARENDOS_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "comparendos",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "comparendos",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "INDEX_NAME": "IDl_01",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "contratos",
+          "INDEX_NAME": "CONTRATOS_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "contratos",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "contratos",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "INDEX_NAME": "CORRESPO_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "credito",
+          "INDEX_NAME": "CREDITO_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "credito",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "credito",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "cultura",
+          "INDEX_NAME": "CULTURA_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "cultura",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "cultura",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "deporte",
+          "INDEX_NAME": "DEPORTE_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "deporte",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "deporte",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "devemerc",
+          "INDEX_NAME": "DEVEMERC_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "devemerc",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "devemerc",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "esal",
+          "INDEX_NAME": "ESAL_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "esal",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "esal",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "gestionp",
+          "INDEX_NAME": "GESTIONP_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "gestionp",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "gestionp",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "hojas_vida",
+          "INDEX_NAME": "HOJAS_VIDA_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "hojas_vida",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "hojas_vida",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "hvidarechumano",
+          "INDEX_NAME": "HVIDARECHUMANO_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "hvidarechumano",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "hvidarechumano",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "imp03gestiontmp",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "imp03gestiontmp",
+          "INDEX_NAME": "IMP03GESTIONTMP_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "imp03gestiontmp",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "interventoria",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "interventoria",
+          "INDEX_NAME": "INTERVENTORIA_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "interventoria",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "mercantil",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "mercantil",
+          "INDEX_NAME": "MERCANTIL_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "mercantil",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "miguel",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "miguel",
+          "INDEX_NAME": "MIGUEL_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "miguel",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "ordencompra",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "ordencompra",
+          "INDEX_NAME": "ORDENCOMPRA_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "ordencompra",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "pagos",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "pagos",
+          "INDEX_NAME": "PAGOS_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "pagos",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "planeacion",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "planeacion",
+          "INDEX_NAME": "PLANEACION_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "planeacion",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "planos",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "planos",
+          "INDEX_NAME": "PLANOS_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "planos",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "poliza",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "poliza",
+          "INDEX_NAME": "POLIZA_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "poliza",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "procesos",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "procesos",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "procesos",
+          "INDEX_NAME": "PROCESOS_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "produciondoc",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "produciondoc",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "produciondoc",
+          "INDEX_NAME": "PRODUCIONDOC_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "INDEX_NAME": "PROTOCOLO_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "registroycontro",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "registroycontro",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "registroycontro",
+          "INDEX_NAME": "REGISTROYCONTRO_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "rna",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "rna",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "rna",
+          "INDEX_NAME": "RNA_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "rup",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "rup",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "rup",
+          "INDEX_NAME": "RUP_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "ruta_contratos",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "ruta_contratos",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "ruta_contratos",
+          "INDEX_NAME": "RUTA_CONTRATOS_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "sentencias",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "sentencias",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "sentencias",
+          "INDEX_NAME": "SENTENCIAS_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "tesoreria",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "tesoreria",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "tesoreria",
+          "INDEX_NAME": "TESORERIA_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "trabajosocial",
+          "INDEX_NAME": "ID",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "trabajosocial",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        },
+        {
+          "TABLE_NAME": "trabajosocial",
+          "INDEX_NAME": "TRABAJOSOCIAL_01_index1680",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID",
+          "SUB_PART": null
+        }
+      ]
+    },
+    {
+      "alias": "WF",
+      "label": "relaciones_apoyo_workflow",
+      "sql": "SELECT TABLE_NAME,CONSTRAINT_NAME,COLUMN_NAME,REFERENCED_TABLE_NAME,REFERENCED_COLUMN_NAME FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME) IN ('permisos_usuario_workflow','inicio_tareas_workflow','estados_tarea_workflow','configuracion_gabinete','listado_actividades_workflow','actividades_generales_workflow') ORDER BY TABLE_NAME,CONSTRAINT_NAME,ORDINAL_POSITION",
+      "rowCount": 16,
+      "rows": [
+        {
+          "TABLE_NAME": "actividades_generales_workflow",
+          "CONSTRAINT_NAME": "actividades_generales_workflow_unique",
+          "COLUMN_NAME": "Nombre_tipo_actividad",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "actividades_generales_workflow",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "Id_Actividad_General",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "configuracion_gabinete",
+          "CONSTRAINT_NAME": "Nombre_Gabinete",
+          "COLUMN_NAME": "Nombre_Gabinete",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "configuracion_gabinete",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "id_Gabinete",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "estados_tarea_workflow",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "id_Estado",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "estados_tarea_workflow",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "Inicio_Tareas_Workflow_Rutas_Workflow_id_Ruta",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "estados_tarea_workflow",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "Inicio_Tareas_Workflow_id_Tarea",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "inicio_tareas_workflow",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "id_Tarea",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "inicio_tareas_workflow",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "Rutas_Workflow_id_Ruta",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "listado_actividades_workflow",
+          "CONSTRAINT_NAME": "Nombre_Actividad_id_ruta",
+          "COLUMN_NAME": "Nombre_Actividad",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "listado_actividades_workflow",
+          "CONSTRAINT_NAME": "Nombre_Actividad_id_ruta",
+          "COLUMN_NAME": "Rutas_Workflow_id_Ruta",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "listado_actividades_workflow",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "Id_Actividad",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "listado_actividades_workflow",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "Rutas_Workflow_id_Ruta",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "listado_actividades_workflow",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "Actividades_Generales_Workflow_Id_Actividad_General",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "idPermisos_Usuario_Workflow",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "Usuario_Workflow_idU_suario",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        }
+      ]
+    }
+  ]
+}

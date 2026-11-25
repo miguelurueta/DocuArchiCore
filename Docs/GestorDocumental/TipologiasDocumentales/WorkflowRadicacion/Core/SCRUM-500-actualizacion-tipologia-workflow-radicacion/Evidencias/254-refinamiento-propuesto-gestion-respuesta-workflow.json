@@ -1,0 +1,78 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T13:23:40.920Z",
+  "phase": "proposed_workflow_response_access_mode_refinement",
+  "status": "scope_clarification_pending",
+  "approvedImplementation": false,
+  "contractIsProposed": true,
+  "frontendRoot": "D:/imagenesda/React/DocuArchiCore.react",
+  "sources": [
+    {
+      "path": "../MiApp.DTOs/DTOs/GestorDocumental/TipologiasDocumentales/Actualizacion/ActualizarTipologiaWorkflowRadicacionRequestDto.cs",
+      "sha256": "731686d70302b4e70cc3c56969c445233be4a6412f751f8b41396e3a2a544ac0"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/TipologiasDocumentales/Actualizacion/AutorizacionActualizacionTipologiaService.cs",
+      "sha256": "f11937ee2fc007f1b91a97f602da046f77d3ebb547bc891ba6d53d716e04730f"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/TipologiasDocumentales/Actualizacion/UnidadSqlActualizacionTipologia.cs",
+      "sha256": "d1802f3fbe8571729484b7acbc3a2cb4e92af5d7f7d19b7e2dc487331f539aa7"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/TipologiasDocumentales/Actualizacion/RegistroDurableXmlTipologia.cs",
+      "sha256": "0437be3473f99fcebe6ca3a87e0a7be489dd06fd003e831c41cc8043930552cb"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ContextoActualizacionTipologiaRepository.cs",
+      "sha256": "4a23ce5a036f09f178107830f2bec702167b6dac38e8a5ab024cccc2c31720d5"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/EscrituraActualizacionTipologiaRepository.cs",
+      "sha256": "94ed602785118422aee14b8ab61ec9f8f4c3d28116d35c9e5361482634ff5048"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs",
+      "sha256": "27339ee17e1e3b5f29c4eb0675ab2e1caa5e7aaab9f8acfd8858aecb53dbae68"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/Core/SolicitaDocumentosAdjuntosRespuestaRadicadoRepository.cs",
+      "sha256": "d6cd8f797ee0891c29f853205b4e83b85fe6bdd25030946c4bd6672285e91c46"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/gestionCorrespondencia/context/GestionRespuestaDocumentosContext.tsx",
+      "sha256": "35fe291b7bb7ca6ccc0cd78ddd16680be53dee1a3ee11c2c6cd7b308675cfa6b"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/gestionCorrespondencia/components/documentosWorkbench/GestionRespuestaDocumentosWorkbenchSharedAdapter.tsx",
+      "sha256": "59fb1163201afb5458362eaccc24922b4369b9a6d97c69752191c7ec5d72e8d5"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/gestionCorrespondencia/services/tipologiasDocumentalesGestionRespuesta.service.ts",
+      "sha256": "f2654b8e40c31a5ff114d3bb9edcc888881f38dac840cff9b7722b3f269ad3c6"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/documentalWorkbench/adapters/listaDocumentosQueryPlan.mapper.ts",
+      "sha256": "44ffa59258da9d31a383a304fd7535b3ce2509448418bc02b920fc9efe95f5e5"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/gestionCorrespondencia/types/resolveEditorDocument.types.ts",
+      "sha256": "87e75d6f0c535f1b5bb2875ca932bafc001c53bca3e026d35ddc6127ad277238"
+    }
+  ],
+  "proposal": {
+    "path": "Docs\\GestorDocumental\\TipologiasDocumentales\\WorkflowRadicacion\\Core\\SCRUM-500-actualizacion-tipologia-workflow-radicacion\\26-Refinamiento-Propuesto-Gestion-Respuesta-Workflow.md",
+    "sha256": "06b02d3a366d6cb92c54329462f09943c940dc507e6c8b0a2637c2dabb394921"
+  },
+  "sourceCheckpointSha256": "cceda43bd110b06b5f128e0b2c15553076a1baf10315252b339d2ed23ec26363",
+  "storageSourcesUnchanged": 20,
+  "productionCodeChanged": false,
+  "testsRunInThisContinuation": false,
+  "businessDatabaseAccessed": false,
+  "activeTasksModified": false,
+  "openSpecProgress": {
+    "complete": 42,
+    "total": 52
+  },
+  "published": false
+}

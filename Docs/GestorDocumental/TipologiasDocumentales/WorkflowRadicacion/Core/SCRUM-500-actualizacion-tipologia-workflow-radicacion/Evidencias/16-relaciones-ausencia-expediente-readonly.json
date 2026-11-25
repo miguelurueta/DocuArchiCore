@@ -1,0 +1,466 @@
+{
+  "schemaVersion": 1,
+  "issue": "SCRUM-500",
+  "executedAtUtc": "2026-11-20T16:32:58.001Z",
+  "status": "completed",
+  "mode": "read_only_metadata_and_aggregate_counts",
+  "configurationSource": "appsettings.Development.json (coordinator)",
+  "planSha256": "afe0a2499f68b215a8c45eee7fd57649b406ae391c309342fed232c1967521c9",
+  "mutationsExecuted": false,
+  "results": [
+    {
+      "alias": "DA",
+      "label": "inventarios_sin_expediente_resuelto",
+      "sql": "SELECT COUNT(*) AS sin_expediente_directo,COUNT(CASE WHEN NOT EXISTS(SELECT 1 FROM ra_cert_indice_expediente i WHERE i.registro_producion_documental_ID_REGISTRO_PRODUCION_DOCUMENTAL=r.ID_REGISTRO_PRODUCION_DOCUMENTAL AND i.expediente_archivo_ID_EXPEDIENTE>0) THEN 1 END) AS sin_expediente_directo_ni_indice FROM registro_producion_documental r WHERE COALESCE(r.EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE,0)<=0",
+      "rowCount": 1,
+      "rows": [
+        {
+          "sin_expediente_directo": 3209,
+          "sin_expediente_directo_ni_indice": 3209
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "vinculos_expediente_inconsistentes",
+      "sql": "SELECT COUNT(*) AS indices,COUNT(CASE WHEN NOT EXISTS(SELECT 1 FROM registro_producion_documental r WHERE r.ID_REGISTRO_PRODUCION_DOCUMENTAL=i.registro_producion_documental_ID_REGISTRO_PRODUCION_DOCUMENTAL) THEN 1 END) AS sin_inventario,COUNT(CASE WHEN NOT EXISTS(SELECT 1 FROM expediente_archivo e WHERE e.ID_EXPEDIENTE=i.expediente_archivo_ID_EXPEDIENTE) THEN 1 END) AS sin_expediente FROM ra_cert_indice_expediente i",
+      "rowCount": 1,
+      "rows": [
+        {
+          "indices": 6030,
+          "sin_inventario": 0,
+          "sin_expediente": 0
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "columnas_version_documento",
+      "sql": "SELECT TABLE_NAME,COLUMN_NAME,COLUMN_TYPE,IS_NULLABLE,COLUMN_DEFAULT,COLUMN_KEY FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME)='ra_ver_version_documento' ORDER BY ORDINAL_POSITION",
+      "rowCount": 22,
+      "rows": [
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "COLUMN_NAME": "id_registro_version",
+          "COLUMN_TYPE": "bigint(20) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "COLUMN_NAME": "system1_id_gabinete",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "COLUMN_NAME": "ra_mig_reg_mig_id_registro_migracion",
+          "COLUMN_TYPE": "bigint(20) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "COLUMN_NAME": "fecha_registro_version",
+          "COLUMN_TYPE": "datetime",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "COLUMN_NAME": "nombre_gabinete",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "COLUMN_NAME": "id_version_doc",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "COLUMN_NAME": "id_usuario_da",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "COLUMN_NAME": "id_usuario_gestion",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "COLUMN_NAME": "descripcion_version",
+          "COLUMN_TYPE": "varchar(100)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "COLUMN_NAME": "ID",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "COLUMN_NAME": "DISC",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "COLUMN_NAME": "PAG",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "COLUMN_NAME": "DBT",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "COLUMN_NAME": "IDEX",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "COLUMN_NAME": "USER_DA",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "COLUMN_NAME": "CTRL_ACES",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "COLUMN_NAME": "PESO_DOCUMENTO",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "COLUMN_NAME": "TIPO_ARCHIVO",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "COLUMN_NAME": "PAGINAS_DOCUMENT",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "COLUMN_NAME": "ESTADO_FIRMA_DIGITAL",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "COLUMN_NAME": "ESTADO_ACTIVO_GABINETE",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento",
+          "COLUMN_NAME": "ESTADO_ELIMINA_VERSION",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": ""
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "gabinetes_opciones_requeridas",
+      "sql": "SELECT COUNT(*) AS gabinetes,COUNT(CASE WHEN s.APLICA_TRD=1 AND s.INVENTARIO_DOCUMENTAL=1 THEN 1 END) AS con_trd_e_inventario,COUNT(CASE WHEN s.APLICA_TRD=1 AND s.INVENTARIO_DOCUMENTAL=1 AND NOT EXISTS(SELECT 1 FROM information_schema.COLUMNS c WHERE c.TABLE_SCHEMA=DATABASE() AND c.TABLE_NAME=s.NOMBRE AND UPPER(c.COLUMN_NAME)='ESTADO_FIRMA_DIGITAL') THEN 1 END) AS habilitados_sin_columna_firma FROM system1 s",
+      "rowCount": 1,
+      "rows": [
+        {
+          "gabinetes": 40,
+          "con_trd_e_inventario": 13,
+          "habilitados_sin_columna_firma": 6
+        }
+      ]
+    },
+    {
+      "alias": "WF",
+      "label": "columnas_apoyo_acceso_workflow",
+      "sql": "SELECT TABLE_NAME,COLUMN_NAME,COLUMN_TYPE,IS_NULLABLE,COLUMN_DEFAULT,COLUMN_KEY FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME) IN ('configuracion_gabinete','listado_actividades_workflow','actividades_generales_workflow') ORDER BY TABLE_NAME,ORDINAL_POSITION",
+      "rowCount": 28,
+      "rows": [
+        {
+          "TABLE_NAME": "actividades_generales_workflow",
+          "COLUMN_NAME": "Id_Actividad_General",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "actividades_generales_workflow",
+          "COLUMN_NAME": "Tipo_Actividad",
+          "COLUMN_TYPE": "varchar(45)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "actividades_generales_workflow",
+          "COLUMN_NAME": "Descripcion_Actividad",
+          "COLUMN_TYPE": "varchar(45)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "actividades_generales_workflow",
+          "COLUMN_NAME": "Agrupacion_actividad",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "actividades_generales_workflow",
+          "COLUMN_NAME": "Nombre_tipo_actividad",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "",
+          "COLUMN_KEY": "UNI"
+        },
+        {
+          "TABLE_NAME": "configuracion_gabinete",
+          "COLUMN_NAME": "id_Gabinete",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "configuracion_gabinete",
+          "COLUMN_NAME": "Nombre_Gabinete",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "",
+          "COLUMN_KEY": "UNI"
+        },
+        {
+          "TABLE_NAME": "configuracion_gabinete",
+          "COLUMN_NAME": "Ruta_Fisica_Gabinete",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "configuracion_gabinete",
+          "COLUMN_NAME": "Ruta_Almacena_Imagen",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "configuracion_gabinete",
+          "COLUMN_NAME": "Ruta_Busqueda_Imagen",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "configuracion_gabinete",
+          "COLUMN_NAME": "Base_Datos",
+          "COLUMN_TYPE": "varchar(45)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "configuracion_gabinete",
+          "COLUMN_NAME": "Motor_Base",
+          "COLUMN_TYPE": "varchar(45)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "configuracion_gabinete",
+          "COLUMN_NAME": "Odbc_base",
+          "COLUMN_TYPE": "varchar(45)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "configuracion_gabinete",
+          "COLUMN_NAME": "Usuario_Base",
+          "COLUMN_TYPE": "varchar(45)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "configuracion_gabinete",
+          "COLUMN_NAME": "Pasword_Base",
+          "COLUMN_TYPE": "varchar(45)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "listado_actividades_workflow",
+          "COLUMN_NAME": "Id_Actividad",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "listado_actividades_workflow",
+          "COLUMN_NAME": "Rutas_Workflow_id_Ruta",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "listado_actividades_workflow",
+          "COLUMN_NAME": "Actividades_Generales_Workflow_Id_Actividad_General",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "listado_actividades_workflow",
+          "COLUMN_NAME": "Nombre_Actividad",
+          "COLUMN_TYPE": "varchar(45)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "",
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "TABLE_NAME": "listado_actividades_workflow",
+          "COLUMN_NAME": "Descripcion_Actividad",
+          "COLUMN_TYPE": "varchar(45)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "listado_actividades_workflow",
+          "COLUMN_NAME": "Tiempo_Caducidad",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "listado_actividades_workflow",
+          "COLUMN_NAME": "Evalua_Cantidad",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "listado_actividades_workflow",
+          "COLUMN_NAME": "Evalua_Usuario",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "listado_actividades_workflow",
+          "COLUMN_NAME": "Evalua_Politica",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "listado_actividades_workflow",
+          "COLUMN_NAME": "Ienti_Grafica_Actividad",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "listado_actividades_workflow",
+          "COLUMN_NAME": "Ienti_Grafica_Actividad_mindfuncion",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "listado_actividades_workflow",
+          "COLUMN_NAME": "actividad_final",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "listado_actividades_workflow",
+          "COLUMN_NAME": "estado_envio_correo",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": ""
+        }
+      ]
+    }
+  ]
+}

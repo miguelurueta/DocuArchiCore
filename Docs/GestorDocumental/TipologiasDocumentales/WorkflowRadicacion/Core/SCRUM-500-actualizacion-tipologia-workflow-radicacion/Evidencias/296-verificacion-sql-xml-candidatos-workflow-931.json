@@ -1,0 +1,204 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T20:50:53.328Z",
+  "phase": "read_only_candidate_sql_xml_checks",
+  "sourceCheckpointSha256": "6d8c710f52e3a31a70a4c01b1ade14e8ef0fafde2096a0f14b57087943c3e538",
+  "cases": [
+    {
+      "document": {
+        "ID": 15398,
+        "ENLASE": "2500466700033",
+        "ID_INVENTARIO_DOCUMENTAL": 21182,
+        "ID_AREA": 49,
+        "ID_SERIE": 13,
+        "ID_SUB_SERIE": 18,
+        "NOMBRESERIE": "COMPROBANTES",
+        "NOMBRESUBSERIE": "Comprobantes De Egresos",
+        "ID_TIPODOCUMENTO": 200,
+        "TIPODOCUMENTO": "Informe Del Contratista",
+        "ID_EXPEDIENTE": 526,
+        "ESTADO_FIRMA_DIGITAL": 0,
+        "ID_REGISTRO_VERSION": 0,
+        "ID_VERSION_DOC": 0
+      },
+      "inventory": {
+        "ID_REGISTRO_PRODUCION_DOCUMENTAL": 21182,
+        "ID_DOCUMENTO_DOCUARCHI_ALMACEN": 15398,
+        "NOMBRE_GABINETE": "CONTABIL",
+        "ID_AREA_DEPARTAMENTO": 49,
+        "ID_SERIE_DOCUMENTO": 13,
+        "ID_SUBSERIE_DOCUMENTO": 18,
+        "ID_TIPO_DOCUMENTO": 200,
+        "DESCRIPCION_TIPO_DOCUMENTO": "Informe Del Contratista",
+        "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE": 526,
+        "ESTADO_FIRMA_DIGITAL": 0,
+        "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL": 0,
+        "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO": 0
+      },
+      "targetRule": {
+        "IdRegla": 266,
+        "IdTipologia": 44,
+        "IdSerie": 5,
+        "IdSubSerie": 9,
+        "IdReferenciaSubSerie": 44,
+        "UNICO": 0,
+        "OBLIGATORIO": 0,
+        "Tipologia": "Factura",
+        "IdArea": 49,
+        "Serie": "COMPROBANTES",
+        "Subserie": "Comprobantes De Egresos",
+        "Area": "ADMINISTRACION"
+      },
+      "indices": [
+        {
+          "IdIndice": 3456,
+          "IdInventario": 21182,
+          "IdExpediente": 526,
+          "Tipologia": "Informe Del Contratista"
+        }
+      ],
+      "expedientes": [
+        {
+          "ID_EXPEDIENTE": 526,
+          "ESTADO_EXPEDIENTE": 1,
+          "estado_expediente_electronico": 2,
+          "ID_DISCO": 1,
+          "pathSha256": "4ba13b1560963ff3d6bbf632230e726b3cc333c278395bfc525c76e2b1aa16d6",
+          "xml": {
+            "exists": true,
+            "byteLength": 5506,
+            "rawSha256": "f264ff9bce625e75a927f17003adfde3217846cd70c4f26490b051d1d23bad5c",
+            "documentNodeCount": 8,
+            "targetInventoryId": 21182,
+            "targetMatches": 1,
+            "targetTypologyValid": true,
+            "targetTypologyText": "Informe Del Contratista",
+            "allOtherXmlNodesDigest": "8953984c02d18b07b31af91dbebbe49877e40e986c78f27e132454751c308fe3"
+          }
+        }
+      ],
+      "signatureRecords": 0,
+      "versionRecords": 0,
+      "inventoryAudits": 0,
+      "documentAudits": 8,
+      "blockers": []
+    },
+    {
+      "document": {
+        "ID": 15399,
+        "ENLASE": "2500466700033",
+        "ID_INVENTARIO_DOCUMENTAL": 21183,
+        "ID_AREA": 49,
+        "ID_SERIE": 13,
+        "ID_SUB_SERIE": 18,
+        "NOMBRESERIE": "COMPROBANTES",
+        "NOMBRESUBSERIE": "Comprobantes De Egresos",
+        "ID_TIPODOCUMENTO": 199,
+        "TIPODOCUMENTO": "Planilla De Seguridad Social",
+        "ID_EXPEDIENTE": 526,
+        "ESTADO_FIRMA_DIGITAL": 0,
+        "ID_REGISTRO_VERSION": 0,
+        "ID_VERSION_DOC": 0
+      },
+      "inventory": {
+        "ID_REGISTRO_PRODUCION_DOCUMENTAL": 21183,
+        "ID_DOCUMENTO_DOCUARCHI_ALMACEN": 15399,
+        "NOMBRE_GABINETE": "CONTABIL",
+        "ID_AREA_DEPARTAMENTO": 49,
+        "ID_SERIE_DOCUMENTO": 13,
+        "ID_SUBSERIE_DOCUMENTO": 18,
+        "ID_TIPO_DOCUMENTO": 199,
+        "DESCRIPCION_TIPO_DOCUMENTO": "Planilla De Seguridad Social",
+        "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE": 526,
+        "ESTADO_FIRMA_DIGITAL": 0,
+        "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL": 0,
+        "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO": 0
+      },
+      "targetRule": {
+        "IdRegla": 266,
+        "IdTipologia": 44,
+        "IdSerie": 5,
+        "IdSubSerie": 9,
+        "IdReferenciaSubSerie": 44,
+        "UNICO": 0,
+        "OBLIGATORIO": 0,
+        "Tipologia": "Factura",
+        "IdArea": 49,
+        "Serie": "COMPROBANTES",
+        "Subserie": "Comprobantes De Egresos",
+        "Area": "ADMINISTRACION"
+      },
+      "indices": [
+        {
+          "IdIndice": 3457,
+          "IdInventario": 21183,
+          "IdExpediente": 526,
+          "Tipologia": "Planilla De Seguridad Social"
+        }
+      ],
+      "expedientes": [
+        {
+          "ID_EXPEDIENTE": 526,
+          "ESTADO_EXPEDIENTE": 1,
+          "estado_expediente_electronico": 2,
+          "ID_DISCO": 1,
+          "pathSha256": "4ba13b1560963ff3d6bbf632230e726b3cc333c278395bfc525c76e2b1aa16d6",
+          "xml": {
+            "exists": true,
+            "byteLength": 5506,
+            "rawSha256": "f264ff9bce625e75a927f17003adfde3217846cd70c4f26490b051d1d23bad5c",
+            "documentNodeCount": 8,
+            "targetInventoryId": 21183,
+            "targetMatches": 1,
+            "targetTypologyValid": true,
+            "targetTypologyText": "Planilla De Seguridad Social",
+            "allOtherXmlNodesDigest": "cce7e334da3c32dab4c3c959c8371886dd30bffe7d6eb444283b128b4ee904e6"
+          }
+        }
+      ],
+      "signatureRecords": 0,
+      "versionRecords": 0,
+      "inventoryAudits": 0,
+      "documentAudits": 10,
+      "blockers": []
+    }
+  ],
+  "policy": [
+    {
+      "IdConfiguracion": 45,
+      "ExigeTipologia": 1
+    }
+  ],
+  "otherDocumentSignatureRecordCounts": [
+    {
+      "IdDocumento": 15396,
+      "signatureRecords": 1,
+      "versionRecords": 0
+    },
+    {
+      "IdDocumento": 15397,
+      "signatureRecords": 1,
+      "versionRecords": 0
+    },
+    {
+      "IdDocumento": 15398,
+      "signatureRecords": 0,
+      "versionRecords": 0
+    },
+    {
+      "IdDocumento": 15399,
+      "signatureRecords": 0,
+      "versionRecords": 0
+    },
+    {
+      "IdDocumento": 15400,
+      "signatureRecords": 1,
+      "versionRecords": 0
+    }
+  ],
+  "storageFilesVerified": 20,
+  "realPatchSent": false,
+  "realSqlWritesExecutedByAgent": false,
+  "hostStarted": false,
+  "qualification": "Candidatos de lectura; no login nuevo ni ejecución de PATCH y deben revalidarse antes de la E2E supervisada."
+}

@@ -1,0 +1,530 @@
+{
+  "schemaVersion": 1,
+  "scrum": "SCRUM-500",
+  "recordedAtUtc": "2026-11-21T21:31:46.124532+00:00",
+  "kind": "read-only-source-investigation",
+  "status": "mechanism-found-implementation-pending",
+  "administrationRoot": "D:\\imagenesda\\desarrollo\\copiaservercamara\\Proyectos-General\\Docuadministracion\\administracion\\administracion",
+  "sources": [
+    {
+      "path": "D:\\imagenesda\\desarrollo\\copiaservercamara\\Proyectos-General\\Docuadministracion\\administracion\\administracion\\Workflow\\Formworkflowlistarusuario.vb",
+      "sha256": "1e3b3b003a9a66c5b2c02311ef27ad11e6d52392b0f6704b4bfb7602abe8930d",
+      "symbols": [
+        {
+          "text": "Private Sub PerfilarUsuarioToolStripMenuItem_Click",
+          "lines": [
+            56
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\desarrollo\\copiaservercamara\\Proyectos-General\\Docuadministracion\\administracion\\administracion\\Workflow\\Formworkflowperfilusuario.vb",
+      "sha256": "b50c9aa57ee8116905cd90b89909ee942cfb5536472aa545d96415a631442b27",
+      "symbols": [
+        {
+          "text": "Private Sub Button1_Click",
+          "lines": [
+            43
+          ]
+        },
+        {
+          "text": "Result = Refclas.ActualizaPerfilUsuarioWorkflow",
+          "lines": [
+            49
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\desarrollo\\copiaservercamara\\Proyectos-General\\Docuadministracion\\administracion\\administracion\\Workflow\\Classworkflowusuario.vb",
+      "sha256": "2c13ef2137f6c96a7f7ac72ae9516901a81a630ebdb12a3884fe9fb22c706be0",
+      "symbols": [
+        {
+          "text": "Public Function ListaPermisosUsuarioWorflow",
+          "lines": [
+            228
+          ]
+        },
+        {
+          "text": "Function ListaDetallePermisosUsuarioWorkflow",
+          "lines": [
+            293
+          ]
+        },
+        {
+          "text": "Function ActualizaPerfilUsuarioWorkflow",
+          "lines": [
+            1211
+          ]
+        },
+        {
+          "text": "Function SolicitaSqlInsertPermisosUsuarioWorkflow",
+          "lines": [
+            70
+          ]
+        },
+        {
+          "text": "For i As Integer = 1 To ListView.Items.Count - 1",
+          "lines": [
+            95,
+            1235
+          ]
+        },
+        {
+          "text": "where Usuario_Workflow_idU_suario=",
+          "lines": [
+            1250,
+            1375,
+            2229,
+            2525,
+            2577
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\desarrollo\\copiaservercamara\\Proyectos-General\\Docuadministracion\\administracion\\administracion\\Radicacion\\FormListaUsuarioRadicado.vb",
+      "sha256": "8c7050e160d3826c717d852d22ef39fc564ad59152d2be80c632c30f629c9c7e",
+      "symbols": [
+        {
+          "text": "Private Sub PerfilarUsuarioToolStripMenuItem_Click",
+          "lines": [
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\desarrollo\\copiaservercamara\\Proyectos-General\\Docuadministracion\\administracion\\administracion\\Radicacion\\FormPerfilaUsuario.vb",
+      "sha256": "6adc5a9f1a8fd2a78ef1c62f98587c775acf2ff0a7634ab486c8b6c32944553d",
+      "symbols": [
+        {
+          "text": "Private Sub ButtonAplicar_Click",
+          "lines": [
+            6
+          ]
+        },
+        {
+          "text": "Private Sub ButtonGuardar_Click",
+          "lines": [
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\desarrollo\\copiaservercamara\\Proyectos-General\\Docuadministracion\\administracion\\administracion\\Radicacion\\ClassUsuarioRadicador.vb",
+      "sha256": "be893c9115319ec30ae42b3b356fd233c3b0a92488cf8d9a61f958ca00e0c511",
+      "symbols": [
+        {
+          "text": "Function ListaPerfilUsuarioRadicado",
+          "lines": [
+            8
+          ]
+        },
+        {
+          "text": "Function SolicitaSqlInsertPermisosUsuarioRadicacion",
+          "lines": [
+            411
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\desarrollo\\copiaservercamara\\Proyectos-General\\Docuadministracion\\administracion\\administracion\\Radicacion\\ClassRadicado.vb",
+      "sha256": "d953d744d0d1e473c87315285c6f3b25a2e0f9b9b122f9d9f21bb486b8aa518b",
+      "symbols": [
+        {
+          "text": "Function ActualizaPerfilRadicador",
+          "lines": [
+            1416
+          ]
+        },
+        {
+          "text": "Public Function Inserta_Perfil_Radicador",
+          "lines": [
+            1467
+          ]
+        },
+        {
+          "text": "where Usuario_Radicador_id_usuario=",
+          "lines": [
+            1450
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\desarrollo\\copiaservercamara\\Proyectos-General\\Docuadministracion\\administracion\\administracion\\Gestor\\FormLista_Usuario_Gestion.vb",
+      "sha256": "cf49aa712549c1d026352c10b604b04cf088e02eed1506ca12ad3bfafd3faaee",
+      "symbols": [
+        {
+          "text": "Private Sub PermisosUsuarioToolStripMenuItem_Click_1",
+          "lines": [
+            805
+          ]
+        },
+        {
+          "text": "Handles PermisosGestiónToolStripMenuItem.Click",
+          "lines": [
+            1132
+          ]
+        },
+        {
+          "text": "Handles PermisosRadicaciónToolStripMenuItem.Click",
+          "lines": [
+            1099
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\desarrollo\\copiaservercamara\\Proyectos-General\\Docuadministracion\\administracion\\administracion\\Gestor\\FormPerfilArchivo.vb",
+      "sha256": "76d4a03c5d7a21f00b56f88da4693cbf5b99a16062a18c03c3bb076dece92674",
+      "symbols": [
+        {
+          "text": "Private Sub Button1_Click",
+          "lines": [
+            23
+          ]
+        },
+        {
+          "text": "Result = Refclas.ActualizarPerfilUsuarioGestion",
+          "lines": [
+            33
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\desarrollo\\copiaservercamara\\Proyectos-General\\Docuadministracion\\administracion\\administracion\\Gestor\\ClassRemitDestInternoPerfilProduccion.vb",
+      "sha256": "7fc00c1fd8cdae6da1fe9e3c298b3367094502471b8c352f60f2af9efb6306b8",
+      "symbols": [
+        {
+          "text": "Function ListarPerfilUsuarioGestion",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "text": "If NameField = \"UTIL_MIGRA_UPDATE_TIPOLOGIA\" Then",
+          "lines": [
+            460
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\desarrollo\\copiaservercamara\\Proyectos-General\\Docuadministracion\\administracion\\administracion\\Gestor\\ClassGestorUsuario.vb",
+      "sha256": "634935ab006bc3464af2186f41cc95833912c92a552d6d409d2b4a80779fd012",
+      "symbols": [
+        {
+          "text": "Function ActualizarPerfilUsuarioGestion",
+          "lines": [
+            1714
+          ]
+        },
+        {
+          "text": "Function Crea_Perfil_Gestion_Archivo_Fisico",
+          "lines": [
+            1772
+          ]
+        },
+        {
+          "text": "where remit_dest_interno_idremit_dest_interno=",
+          "lines": [
+            1264,
+            1699,
+            1756,
+            1824
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\desarrollo\\copiaservercamara\\Proyectos-General\\Docuadministracion\\administracion\\administracion\\Gestor\\Class_remit_dest_interno.vb",
+      "sha256": "775652af2c17b5637e05ac0f0cec3951cc6476dd26e26b847b2cd664fd6474d8",
+      "symbols": [
+        {
+          "text": "Function SolicitaSqlInsertPermisosUsuarioGestion",
+          "lines": [
+            82
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\desarrollo\\copiaservercamara\\Proyectos-General\\Docuadministracion\\administracion\\administracion\\Sic\\Classiniciosesion.vb",
+      "sha256": "f6e2fb4215b63c0f467ff861f2fb76b9962badec1cb0cbe0851a4df3471b6edf",
+      "symbols": [
+        {
+          "text": "Public Function Validando_Login_Usuario",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "text": "Public Function Inicio_session_admistracion",
+          "lines": [
+            44
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\desarrollo\\copiaservercamara\\Proyectos-General\\Docuadministracion\\administracion\\administracion\\Sic\\FormLogin.vb",
+      "sha256": "d6655aaabeb24915b0e703db1a1e26a42c1a3e0f51abece2f6f9eac966ce94ae",
+      "symbols": [
+        {
+          "text": "Private Sub Buttonaceptar_Click",
+          "lines": [
+            53
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\desarrollo\\copiaservercamara\\Proyectos-General\\Docuadministracion\\administracion\\administracion\\administracion.vbproj",
+      "sha256": "8f8c1dab8918a9fde2dd8fd6596422eed27807ae6b2844f15224e80a7e6d4761",
+      "symbols": [
+        {
+          "text": "<TargetFrameworkVersion>v4.0</TargetFrameworkVersion>",
+          "lines": [
+            16
+          ]
+        },
+        {
+          "text": "<RootNamespace>administracion</RootNamespace>",
+          "lines": [
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\Workflow\\usuario\\PermisosUsuarioWorkflowR.cs",
+      "sha256": "5f370b4d38cac0619c51d217f87a53e01e64c21d283fc9f5437ebe6534fd1b83",
+      "symbols": [
+        {
+          "text": "SolicitaPermisosPerfilUsuarioWorkflow",
+          "lines": [
+            19,
+            31,
+            57
+          ]
+        },
+        {
+          "text": "GetAllAsync<PermisosUsuarioWorkflow>",
+          "lines": [
+            49,
+            92
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\Radicador\\Usuario\\PerfilarUsuarioRadicadorR.cs",
+      "sha256": "61c3984e27fc0ad5d4627f0881df074e73638d806a2f2635fec5ebd9e2c8ce09",
+      "symbols": [
+        {
+          "text": "AsignaPermisosPerfilUsuarioRadicador",
+          "lines": [
+            15,
+            29
+          ]
+        },
+        {
+          "text": "GetAllAsync<PerfilarUsuarioRadicador>",
+          "lines": [
+            54,
+            116
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestorDocumental\\usuario\\RemitDestInternoPerfilProduccionR.cs",
+      "sha256": "e306e21796ea8c695e569d5abcc5a117b6f6111bb192c3c5ef23da88aaebdf96",
+      "symbols": [
+        {
+          "text": "GetAllAsync<RemitDestInternoPerfilProduccion>",
+          "lines": [
+            58,
+            121
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\Inicio\\InicioModuloGestorL.cs",
+      "sha256": "ca4eb77edb10d894fc014f4d1d9e7b1580bfca4e8b5976480dd02db359110c86",
+      "symbols": [
+        {
+          "text": "IniciaModuloGestorToken",
+          "lines": [
+            21,
+            52
+          ]
+        },
+        {
+          "text": "_permOrchestrator.BuildAsync",
+          "lines": [
+            166
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Seguridad\\Autorizacion\\Constructoras\\WorkflowClaimsBuilder.cs",
+      "sha256": "6ef55f6ad9e12d3cf8b500508cc8859cc26c770c053fd0f0377532afccc5cd80",
+      "symbols": [
+        {
+          "text": "Add(p.UTIL_WF_UPDATE_TIPOLOGIA",
+          "lines": [
+            102
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Seguridad\\Autorizacion\\Constructoras\\RadicacionClaimsBuilder.cs",
+      "sha256": "ff0fc417c6f42ba260939b19a5c0f606064f39578196c6ca12c1f2cbcab1e2e0",
+      "symbols": [
+        {
+          "text": "Add(p.UTIL_RA_UPDATE_TIPOLOGIA",
+          "lines": [
+            58
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Seguridad\\Autorizacion\\Constructoras\\GestionDocumentalClaimsBuilder.cs",
+      "sha256": "d615d9b45307a34ef1b334461e3a59cf1359d26abf2220b68fcb91cb810f1b30",
+      "symbols": [
+        {
+          "text": "Add(p.UTIL_PR_UPDATE_TIPOLOGIA",
+          "lines": [
+            131
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Account\\AutenticacionApplicationService.cs",
+      "sha256": "8aeff7dc2cac21cd44f1713f9b0d1de59d89be2b1b741588b335c12a493a3cd4",
+      "symbols": [
+        {
+          "text": "_tokenService.CrearToken",
+          "lines": [
+            270
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Autenticacion\\TokenService.cs",
+      "sha256": "a85e331b1d8b63329de47b4738af2a3c5e5dcd576ecff24396e7f20721955d2a",
+      "symbols": [
+        {
+          "text": "foreach (var p in usuario.permisos.Distinct())",
+          "lines": [
+            63
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\desarrollo\\copiaservercamara\\Proyectos-General\\Docuadministracion\\administracion\\administracion\\Radicacion\\FormPerfilaUsuario.designer.vb",
+      "sha256": "4e09bf6187ab1969b5ff9b67ebc38b14f4eee10a35cfc9bf643b7c7614965aa2",
+      "symbols": [
+        {
+          "text": "Me.ButtonGuardar.Visible = False",
+          "lines": [
+            81
+          ]
+        }
+      ]
+    }
+  ],
+  "candidateFiles": [
+    {
+      "path": "D:\\imagenesda\\desarrollo\\copiaservercamara\\Proyectos-General\\DocuadministracionAntes de digrama\\administracion\\administracion\\Classworkflowusuario.vb",
+      "sha256": "f85d4db055e5787bcf878b9a0ed74d4ed15c06af4fabe4fddee03792b44ced5e",
+      "lastWriteTimeUtc": "2013-04-10T20:28:07.494087+00:00"
+    },
+    {
+      "path": "D:\\imagenesda\\desarrollo\\copiaservercamara\\Proyectos-General\\Docuadministracion2015-12-08\\administracion\\administracion\\Classworkflowusuario.vb",
+      "sha256": "3768c28ecbb18edb511afecab80f409ef9e3dc12177ad3fcd545ed975d50010b",
+      "lastWriteTimeUtc": "2015-10-21T20:55:18+00:00"
+    },
+    {
+      "path": "D:\\imagenesda\\desarrollo\\copiaservercamara\\Proyectos-General\\Docuadministracion-old\\administracion\\administracion\\Classworkflowusuario.vb",
+      "sha256": "86ddae94c482582707ee33e20d896596e07accae43b81b430e4e853f026cce4e",
+      "lastWriteTimeUtc": "2015-03-25T03:20:59.925189+00:00"
+    },
+    {
+      "path": "D:\\imagenesda\\desarrollo\\copiaservercamara\\Proyectos-General\\Docuadministracion\\administracion\\administracion\\Workflow\\Classworkflowusuario.vb",
+      "sha256": "2c13ef2137f6c96a7f7ac72ae9516901a81a630ebdb12a3884fe9fb22c706be0",
+      "lastWriteTimeUtc": "2026-02-14T14:36:49.768454+00:00"
+    },
+    {
+      "path": "D:\\imagenesda\\desarrollo\\copiaservercamara\\Proyectos-General\\Docuadministracion\\administracion\\administracion\\Radicacion\\ClassUsuarioRadicador.vb",
+      "sha256": "be893c9115319ec30ae42b3b356fd233c3b0a92488cf8d9a61f958ca00e0c511",
+      "lastWriteTimeUtc": "2025-10-24T20:23:24.262914+00:00"
+    },
+    {
+      "path": "D:\\imagenesda\\desarrollo\\copiaservercamara\\Proyectos-General\\Docuadministracion\\administracion\\administracion\\Gestor\\ClassRemitDestInternoPerfilProduccion.vb",
+      "sha256": "7fc00c1fd8cdae6da1fe9e3c298b3367094502471b8c352f60f2af9efb6306b8",
+      "lastWriteTimeUtc": "2025-05-19T20:39:31.623961+00:00"
+    },
+    {
+      "path": "D:\\imagenesda\\copiaservercamaramalo\\Proyectos-General\\Docuadministracion\\administracion\\administracion\\Classworkflowusuario.vb",
+      "sha256": "838e91840073765f246de2d68adca8eb7cacb0c4f609d9a999a4250477c5631f",
+      "lastWriteTimeUtc": "2012-07-09T00:49:21.375000+00:00"
+    }
+  ],
+  "adminScan": {
+    "vbFilesInspectedForNewFlags": 475,
+    "flags": [
+      "UTIL_WF_UPDATE_TIPOLOGIA",
+      "UTIL_RA_UPDATE_TIPOLOGIA",
+      "UTIL_PR_UPDATE_TIPOLOGIA"
+    ],
+    "matches": []
+  },
+  "findings": [
+    "WinForms VB.NET administracion (.NET Framework 4.0) contains existing profile read, UI selection and INSERT/UPDATE paths for all three tables.",
+    "Readers use explicit SELECT column lists and explicit field-to-checkbox mapping. Existing generic Tag-based writers cannot persist new flags until those fields become UI items.",
+    "UTIL_MIGRA_UPDATE_TIPOLOGIA is already selected and rendered by ClassRemitDestInternoPerfilProduccion and written by ActualizarPerfilUsuarioGestion.",
+    "WF update and insert loops begin at index 1; preserve the existing leading Todas item. RA update handles index 0 as Permiso_Radicado; append the new field without changing that first item.",
+    "RA old Inserta_Perfil_Radicador uses a fixed column list and positional values from every item; extending its shared UI without adjusting this path would mismatch columns and values.",
+    "Modern profile repositories load records; claims builders already map the new fields. New JWT issuance reads profiles. Existing issued JWT contents do not change when a desktop checkbox is saved."
+  ],
+  "limitations": [
+    "Folder location and timestamps do not prove which administration binary is deployed.",
+    "No authenticated UI execution, production database connection, persistence experiment or JWT renewal acceptance was performed.",
+    "Task 4.28 remains unchecked; 26/52 remains unchanged. No legacy source, production C# or storage source was changed.",
+    "Legacy administration is outside the currently registered five satellite repositories. Any implementation there requires concrete handoff and reconciliation with the native workflow.",
+    "This source investigation is not a complete DOC/LEG/ERR acceptance review."
+  ],
+  "verification": {
+    "sourceHashesRechecked": true,
+    "businessDatabaseWrites": false,
+    "productionSourceChanges": false,
+    "newTestRun": false,
+    "latestFunctionalCheckpoint": "75-checkpoint-implementacion.json",
+    "documentLinksResolve": true,
+    "taskCounts": {
+      "completed": 26,
+      "total": 52,
+      "task428": "pending"
+    },
+    "documentationSha256": {
+      "Docs\\GestorDocumental\\TipologiasDocumentales\\WorkflowRadicacion\\Core\\SCRUM-500-actualizacion-tipologia-workflow-radicacion\\11-Exploracion-Asignacion-Administrativa.md": "cd7732d85f7e79ad5fd9d4328c3d5222ff4c27f7884f0de7a66bc23a8f66058b",
+      "Docs\\GestorDocumental\\TipologiasDocumentales\\WorkflowRadicacion\\Core\\SCRUM-500-actualizacion-tipologia-workflow-radicacion\\10-Avance-Implementacion.md": "c184f9c4e26cdd8625d944862764fe507b7f77be040626af29a9f8170326217f",
+      "openspec\\changes\\scrum-500-prompt-04-api-workflow-radicaci-n-y-comp\\tasks.md": "8c1717b01c89972c33a77f411437b992aab392f6fc50fe1359c3d93db0449016"
+    }
+  }
+}

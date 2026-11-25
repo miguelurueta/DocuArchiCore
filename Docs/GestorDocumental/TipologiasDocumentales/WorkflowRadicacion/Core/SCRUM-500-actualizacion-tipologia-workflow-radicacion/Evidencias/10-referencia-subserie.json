@@ -1,0 +1,19 @@
+﻿{
+    "schemaVersion":  1,
+    "issue":  "SCRUM-500",
+    "recordedAtUtc":  "2026-11-20T16:05:41.0077050Z",
+    "scope":  "subseries_reference_source_inspection",
+    "source":  {
+                   "path":  "D:/imagenesda/DocuachiNet/DocuArchiNet/Gestion/Class_ra_tipo_doc_series.vb",
+                   "sha256":  "14366646c0e693e8cf9418edac32c0851d35edab2409c0f14c00a6dc8eeca07c",
+                   "symbol":  "Class_ra_tipo_doc_series.Retorna_nombre_tipo_documental",
+                   "line":  875
+               },
+    "finding":  "El helper consulta tipo_doc_series por Id_Tipo_Doc_Series, sin filtrar por serie/subserie. No demuestra igualdad entre las dos referencias de la regla.",
+    "readOnlySql":  {
+                        "path":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Sql/02-verificar-reglas-tipologia.sql",
+                        "sha256":  "8b399c16f5ab464d163a65139219fd10c5829fb5ba56d8a50f8789bb233f3625"
+                    },
+    "databaseQueried":  false,
+    "remaining":  "Resultado de SHOW CREATE TABLE y cardinalidad/referencias para cerrar V-03"
+}

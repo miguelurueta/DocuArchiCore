@@ -1,0 +1,145 @@
+﻿{
+    "issue":  "SCRUM-500",
+    "installedAtUtc":  "2026-11-20T22:04:47.9530960Z",
+    "files":  [
+                  {
+                      "repo":  "MiApp.DTOs",
+                      "path":  "DTOs/GestorDocumental/TipologiasDocumentales/Actualizacion/ActualizarTipologiaDocumentalResponseDto.cs",
+                      "sha256":  "c653f7b4da1adb4c5144d771c2147853929a1cc918cff8693df2e72e0e63576a"
+                  },
+                  {
+                      "repo":  "MiApp.DTOs",
+                      "path":  "DTOs/GestorDocumental/TipologiasDocumentales/Actualizacion/ActualizarTipologiaWorkflowRadicacionRequestDto.cs",
+                      "sha256":  "731686d70302b4e70cc3c56969c445233be4a6412f751f8b41396e3a2a544ac0"
+                  },
+                  {
+                      "repo":  "MiApp.Models",
+                      "path":  "Models/Workflow/Usuario/PermisosUsuarioWorkflow.cs",
+                      "sha256":  "5bbf952d16fbc5fb28477f9313a4ea2d08463e828b4716355677cb97415e3555"
+                  },
+                  {
+                      "repo":  "MiApp.Models",
+                      "path":  "Models/Radicacion/Usuario/PerfilarUsuarioRadicador.cs",
+                      "sha256":  "78ad75f5c783c305fc37c2ae1ab5d50467bd8988b962321a1d64322fdcdd81d8"
+                  },
+                  {
+                      "repo":  "MiApp.Models",
+                      "path":  "Models/GestorDocumental/usuario/RemitDestInternoPerfilProduccion.cs",
+                      "sha256":  "7310b70f0d715f4ce49d948db9c46753288445068d9355a472181bb5b0ff1893"
+                  },
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/Seguridad/Autorizacion/Permisos/DocuArchiPermissionsWF.cs",
+                      "sha256":  "0708207b0212e1707de40bef3a0785fce39e25daa8af0f34b95754de10d74d89"
+                  },
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/Seguridad/Autorizacion/Claims/DocuArchiWFClaims.cs",
+                      "sha256":  "60a8b9156855a17561d40e902d688d8295cdd4557ac1b972d7cca856545d836e"
+                  },
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/Seguridad/Autorizacion/Constructoras/WorkflowClaimsBuilder.cs",
+                      "sha256":  "6ef55f6ad9e12d3cf8b500508cc8859cc26c770c053fd0f0377532afccc5cd80"
+                  },
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/Seguridad/Autorizacion/Metadata/WF/WorkflowPermissionMetadata.cs",
+                      "sha256":  "cc9e7fedd595fb2cdfc4d80ab84351cc0ede73f4949986640f754b251cf6312a"
+                  },
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/Seguridad/Autorizacion/Permisos/DocuArchiPermissionsRA.cs",
+                      "sha256":  "a7e9edf2aa61aef844d5bea4f989f9d4964e46942c1aec9d463a3914519c9876"
+                  },
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/Seguridad/Autorizacion/Claims/DocuArchiRAClaims.cs",
+                      "sha256":  "f0ff13377c06931526b416489416b84c85bfb77d0b9e79f4bce5d4dc6475524b"
+                  },
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/Seguridad/Autorizacion/Constructoras/RadicacionClaimsBuilder.cs",
+                      "sha256":  "ff0fc417c6f42ba260939b19a5c0f606064f39578196c6ca12c1f2cbcab1e2e0"
+                  },
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/Seguridad/Autorizacion/Metadata/RA/RadicacionPermissionMetadata.cs",
+                      "sha256":  "ce1b673294135461ab7400d0dbb60421071a24bd9f4d3f0f2383631492d91f94"
+                  },
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/Seguridad/Autorizacion/Permisos/DocuArchiPermissionsGD.cs",
+                      "sha256":  "59ccb59f15371c2d410e4b25dec18b07b6ea84fb3220a9d8b677395200229079"
+                  },
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/Seguridad/Autorizacion/Claims/DocuArchiGDClaims.cs",
+                      "sha256":  "7df9a405869b1e72a55433471cb401ee34da34b78b5157bde8934817b90a2c53"
+                  },
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/Seguridad/Autorizacion/Constructoras/GestionDocumentalClaimsBuilder.cs",
+                      "sha256":  "d615d9b45307a34ef1b334461e3a59cf1359d26abf2220b68fcb91cb810f1b30"
+                  },
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/Seguridad/Autorizacion/Metadata/GD/GestionDocumentalPermissionMetadata.cs",
+                      "sha256":  "cfe2f61044b5004df22f75b1fe18ab336bfda175b8320bf99f8e8a41f2c724d9"
+                  },
+                  {
+                      "repo":  "MiApp.Models",
+                      "path":  "Models/GestorDocumental/TipologiasDocumentales/Actualizacion/ResultadoPreparacionXmlTipologia.cs",
+                      "sha256":  "76746656ad0546e1e696822618c27eabb43706613ba3d25c751e19f05f035fe7"
+                  },
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/GestorDocumental/TipologiasDocumentales/Actualizacion/PreparadorXmlTipologiaDocumental.cs",
+                      "sha256":  "2b14f66e4d4a2250926a253f26c7f17c2847979ac56170679aa581fcb9987dcb"
+                  },
+                  {
+                      "repo":  "MiApp.Models",
+                      "path":  "Models/GestorDocumental/TipologiasDocumentales/Actualizacion/FalloActualizacionTipologiaException.cs",
+                      "sha256":  "7896d11ffa6e751276f639b8e783a8fc06fba94b0a7fbd9089270ae70dea167b"
+                  },
+                  {
+                      "repo":  "MiApp.Models",
+                      "path":  "Models/GestorDocumental/TipologiasDocumentales/Actualizacion/ReglaTipologiaAcreditada.cs",
+                      "sha256":  "464afadb3d05b076df960298fa59eaeeba6b57723f35307337f21e7284ddb818"
+                  },
+                  {
+                      "repo":  "MiApp.Repository",
+                      "path":  "Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/PoliticaRetiradaTipologiaRepository.cs",
+                      "sha256":  "e96c67e27e53c35ed0d0dbee6a76c70e91f29d51af740ed3513310bf57b54dd1"
+                  },
+                  {
+                      "repo":  "MiApp.Repository",
+                      "path":  "Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ReglaActualizacionTipologiaRepository.cs",
+                      "sha256":  "974f41324eaccecace9c914259338fd41c91e8025f4e89f92ef5a19a4459e648"
+                  },
+                  {
+                      "repo":  "MiApp.Models",
+                      "path":  "Models/GestorDocumental/TipologiasDocumentales/Actualizacion/PlanMutacionTipologiaDocumental.cs",
+                      "sha256":  "66da451e467fc781db005a4f8caa557c18a649d5383fd0b189ecf7a1b3da2522"
+                  },
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/GestorDocumental/TipologiasDocumentales/Actualizacion/PlanificadorMutacionTipologiaDocumental.cs",
+                      "sha256":  "c0b395b4030d924d2bf3264b9818d5b5578c8e625d64192304f1535ebaa91abd"
+                  },
+                  {
+                      "repo":  "MiApp.Models",
+                      "path":  "Models/GestorDocumental/TipologiasDocumentales/Actualizacion/DocumentoInventarioTipologia.cs",
+                      "sha256":  "852c97676371a29b67fd97189056d76552cb13c8be194249e2f5f44668f75605"
+                  },
+                  {
+                      "repo":  "MiApp.Repository",
+                      "path":  "Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/DocumentoInventarioTipologiaRepository.cs",
+                      "sha256":  "c1bc950a76d466435b8003ff4866602cd975ff373ba9d842e7919151e1c6976a"
+                  }
+              ],
+    "nativeBranchPreparation":  true,
+    "storageModified":  false,
+    "databaseModified":  false,
+    "published":  false
+}

@@ -1,0 +1,163 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T20:39:06.017Z",
+  "kind": "scope_reconciliation_with_executed_persistence_and_login_evidence",
+  "verdict": "PASS",
+  "task": "4.28",
+  "userClarification": "Los permisos se asignan al inicio de la sesión dentro de este repositorio y sus hermanos; no exigir administración externa ni inventar otro CRUD.",
+  "originalTask": "Conectar lectura y asignación administrativa de los nuevos flags; persistencia y relectura por módulo con compatibilidad de los contratos previos.",
+  "clarifiedAcceptance": "Los flags se configuran persistentemente mediante SQL manual autorizado; los lectores existentes los recuperan por identidad/alias del módulo y el inicio de sesión asigna las capacidades JWT. No se exige una nueva API/UI de edición de perfiles.",
+  "productionSourcePin": {
+    "path": "278-checkpoint-fuentes-tras-causa-binding.json",
+    "sha256": "6d8c710f52e3a31a70a4c01b1ade14e8ef0fafde2096a0f14b57087943c3e538",
+    "verifiedFiles": 61
+  },
+  "loginChainSources": [
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Account\\InicioSesionL.cs",
+      "sha256": "0b23b8c5f8a0f725f789296207bb1b086b79f482c9b2f7284abe544e54ae1dd7",
+      "unchangedSinceEvidence77": true
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\Inicio\\InicioModuloGestorL.cs",
+      "sha256": "ca4eb77edb10d894fc014f4d1d9e7b1580bfca4e8b5976480dd02db359110c86",
+      "unchangedSinceEvidence77": true
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Workflow\\Inicio\\IncioModuloWorkflowL.cs",
+      "sha256": "d5f816cad7dc0e382c04cdbf41ebe38c36eb2b771a8e1218bd3cd0d02d84e56b",
+      "unchangedSinceEvidence77": true
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Radicacion\\Inicio\\InicioModuloRadicacionL.cs",
+      "sha256": "91bdd07ff374fafb6b0c99bf32ff26db3ed636d368f1c195ce2ca1b9c468f453",
+      "unchangedSinceEvidence77": true
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\Workflow\\usuario\\PermisosUsuarioWorkflowR.cs",
+      "sha256": "5f370b4d38cac0619c51d217f87a53e01e64c21d283fc9f5437ebe6534fd1b83",
+      "unchangedSinceEvidence77": true
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\Radicador\\Usuario\\PerfilarUsuarioRadicadorR.cs",
+      "sha256": "61c3984e27fc0ad5d4627f0881df074e73638d806a2f2635fec5ebd9e2c8ce09",
+      "unchangedSinceEvidence77": true
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestorDocumental\\usuario\\RemitDestInternoPerfilProduccionR.cs",
+      "sha256": "e306e21796ea8c695e569d5abcc5a117b6f6111bb192c3c5ef23da88aaebdf96",
+      "unchangedSinceEvidence77": true
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models\\Models\\Workflow\\Usuario\\PermisosUsuarioWorkflow.cs",
+      "sha256": "5bbf952d16fbc5fb28477f9313a4ea2d08463e828b4716355677cb97415e3555",
+      "unchangedSinceEvidence77": true
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models\\Models\\Radicacion\\Usuario\\PerfilarUsuarioRadicador.cs",
+      "sha256": "78ad75f5c783c305fc37c2ae1ab5d50467bd8988b962321a1d64322fdcdd81d8",
+      "unchangedSinceEvidence77": true
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models\\Models\\GestorDocumental\\usuario\\RemitDestInternoPerfilProduccion.cs",
+      "sha256": "7310b70f0d715f4ce49d948db9c46753288445068d9355a472181bb5b0ff1893",
+      "unchangedSinceEvidence77": true
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Seguridad\\Autorizacion\\Constructoras\\WorkflowClaimsBuilder.cs",
+      "sha256": "6ef55f6ad9e12d3cf8b500508cc8859cc26c770c053fd0f0377532afccc5cd80",
+      "unchangedSinceEvidence77": true
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Seguridad\\Autorizacion\\Constructoras\\RadicacionClaimsBuilder.cs",
+      "sha256": "ff0fc417c6f42ba260939b19a5c0f606064f39578196c6ca12c1f2cbcab1e2e0",
+      "unchangedSinceEvidence77": true
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Seguridad\\Autorizacion\\Constructoras\\GestionDocumentalClaimsBuilder.cs",
+      "sha256": "d615d9b45307a34ef1b334461e3a59cf1359d26abf2220b68fcb91cb810f1b30",
+      "unchangedSinceEvidence77": true
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Seguridad\\Autorizacion\\Constructoras\\PermissionClaimsOrchestrator.cs",
+      "sha256": "951565ad9059b8f2e1f20dabd8d9212db2cb358f53a028246fec1f2f40cd6660",
+      "unchangedSinceEvidence77": true
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Account\\AutenticacionApplicationService.cs",
+      "sha256": "8aeff7dc2cac21cd44f1713f9b0d1de59d89be2b1b741588b335c12a493a3cd4",
+      "unchangedSinceEvidence77": true
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Autenticacion\\TokenService.cs",
+      "sha256": "a85e331b1d8b63329de47b4738af2a3c5e5dcd576ecff24396e7f20721955d2a",
+      "unchangedSinceEvidence77": true
+    }
+  ],
+  "executedProof": {
+    "testName": "Perfiles_persistidos_se_releen_al_iniciar_modulo_y_JWT_reemitido_refleja_solo_los_flags_actuales",
+    "source": {
+      "path": "tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionInicioSesionMySqlTests.cs",
+      "sha256": "ea56e2023a53c942fe6e15696f04ec5f8d250aede65cd6da406d9fda452d7dd6"
+    },
+    "result": {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/277-resultados-http/maum__WORKFLOW_2026-11-24_15_03_13_net10.0.trx",
+      "sha256": "2048bc673618df9845d9d218779b514ff8797a9440351d0bf70414f635b6bf64",
+      "outcome": "Passed"
+    },
+    "reusedExistingRun": true,
+    "runRepeated": false,
+    "database": "MySQL 8.0.36 desechable, no base de negocio",
+    "committedFlagCombinations": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "checks": [
+      "UPDATE de los tres flags y COMMIT antes de releer",
+      "Lectores productivos reales mediante DapperCrudEngine",
+      "Identidades y alias WF/RA/GD distintos; perfiles ajenos activos no conceden acceso",
+      "Construcción, firma y validación JWT reales; consumo con CurrentUserService",
+      "Revocación se refleja al reemitir; el JWT anterior conserva sus claims hasta su expiración",
+      "Permiso de Migración independiente permanece concedido"
+    ],
+    "limits": [
+      "No acredita una pantalla o endpoint administrativo de edición",
+      "No ejecuta la validación de credenciales del login HTTP; sí el inicio de módulo, lectores y emisión/validación JWT",
+      "No incorpora los flags a ISesion* sin consumidor",
+      "No completa las matrices E2E reales 6.14/6.15"
+    ]
+  },
+  "storageFilesVerified": 20,
+  "productionChanges": false,
+  "realDatabaseWrites": false,
+  "realPatchSent": false,
+  "published": false
+}

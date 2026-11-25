@@ -1,0 +1,19 @@
+﻿{
+    "schemaVersion":  1,
+    "issue":  "SCRUM-500",
+    "recordedAtUtc":  "2026-11-20T15:48:16.4521496Z",
+    "source":  "user_confirmation_in_conversation",
+    "reportedOutcome":  "Usuario informa que aplico los cambios de permisos en la base de datos",
+    "script":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Sql/01-agregar-permisos-tipologia-mysql51.sql",
+    "scriptSha256":  "5dd19fb6aeab4ea544cd84b46e53c48e1ce2fa5a9bb93f22d05d3424432124d5",
+    "columns":  [
+                    "permisos_usuario_workflow.UTIL_WF_UPDATE_TIPOLOGIA",
+                    "perfilar_usuario_radicador.UTIL_RA_UPDATE_TIPOLOGIA",
+                    "remit_dest_interno_perfil_produccion.UTIL_PR_UPDATE_TIPOLOGIA"
+                ],
+    "executedBy":  "user",
+    "executedByAgent":  false,
+    "independentlyVerified":  false,
+    "scope":  "permission_columns_only",
+    "remaining":  "Contrastar relaciones, claves, cardinalidad y estados para el contrato de escritura"
+}

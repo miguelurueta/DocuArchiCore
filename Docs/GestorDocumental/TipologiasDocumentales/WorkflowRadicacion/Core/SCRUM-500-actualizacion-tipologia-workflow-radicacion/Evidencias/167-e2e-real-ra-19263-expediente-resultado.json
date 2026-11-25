@@ -1,0 +1,297 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-23T14:51:47.727Z",
+  "caseId": "REAL-RA-EXP-01",
+  "phase": "real_supervised_patch_with_existing_expediente",
+  "environment": "Production",
+  "identity": {
+    "usuarioGestionId": 141,
+    "idUsuarioRadicador": 27,
+    "documentalAlias": "DA",
+    "hasPermission": true,
+    "targetsVerifiedDatabase": true
+  },
+  "sourceCheckpointSha256": "cceda43bd110b06b5f128e0b2c15553076a1baf10315252b339d2ed23ec26363",
+  "supervisionContext": "User supplied radicado 2600496700167, document 19263 and requested Cuenta de Cobro with existing expediente; target rule and XML scope were displayed before the only PATCH.",
+  "request": {
+    "method": "PATCH",
+    "path": "/api/gestor-documental/tipologias-documentales/actualizacion/workflow-radicacion/19263",
+    "body": {
+      "Contexto": "RADICACION",
+      "NombreGabinete": "CONTABIL",
+      "Radicado": "2600496700167",
+      "Tipo": "entrante",
+      "IdTipologiaDocumental": 45
+    },
+    "attemptCount": 1
+  },
+  "http": {
+    "statusCode": 200,
+    "durationMs": 489,
+    "body": {
+      "success": true,
+      "message": "OK",
+      "data": {
+        "IdDocumento": 19263,
+        "NombreGabinete": "CONTABIL",
+        "IdRegistroProduccionDocumental": 26393,
+        "Contexto": "RADICACION",
+        "CambioAplicado": true,
+        "Clasificacion": {
+          "IdArea": 49,
+          "NombreArea": "ADMINISTRACION",
+          "IdSerie": 5,
+          "NombreSerie": "COMPROBANTES",
+          "IdSubSerie": null,
+          "NombreSubSerie": null,
+          "IdTipologiaDocumental": 45,
+          "DescripcionTipologia": "Cuenta De Cobro"
+        }
+      },
+      "meta": {
+        "Total": 1,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "ok",
+        "RequestId": "0HNQ9E3GGV4D3:00000001",
+        "ResponseVersion": "1.0",
+        "RetryAfterMs": null,
+        "Metadata": null
+      },
+      "errors": []
+    }
+  },
+  "before": {
+    "document": {
+      "ID": 19263,
+      "ENLASE": "2600496700167",
+      "ID_INVENTARIO_DOCUMENTAL": 26393,
+      "ID_AREA": 46,
+      "ID_SERIE": 2,
+      "NOMBRESERIE": "COMPRABANTES",
+      "ID_SUB_SERIE": 2,
+      "NOMBRESUBSERIE": "Comprobantes De Egreso",
+      "ID_TIPODOCUMENTO": 44,
+      "TIPODOCUMENTO": "Factura",
+      "ID_USUARIO_GESTION": 141,
+      "ID_EXPEDIENTE": 575,
+      "ESTADO_FIRMA_DIGITAL": 0,
+      "ID_CLASE_DOCUMENTO": 44
+    },
+    "inventory": {
+      "ID_REGISTRO_PRODUCION_DOCUMENTAL": 26393,
+      "ID_DOCUMENTO_DOCUARCHI_ALMACEN": 19263,
+      "NOMBRE_GABINETE": "CONTABIL",
+      "ID_AREA_DEPARTAMENTO": null,
+      "NOMBRE_AREA_DEPARTAMENTO": null,
+      "ID_SERIE_DOCUMENTO": null,
+      "SERIE_DOCUMENTO": null,
+      "ID_SUBSERIE_DOCUMENTO": null,
+      "SUBSERIE_DOCUMENTO": null,
+      "ID_TIPO_DOCUMENTO": 44,
+      "DESCRIPCION_TIPO_DOCUMENTO": "Factura",
+      "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE": 575,
+      "ESTADO_FIRMA_DIGITAL": 0,
+      "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL": 0,
+      "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO": 0
+    },
+    "documentOtherFields": {
+      "fieldCount": 41,
+      "sha256": "ead8cffd0f18b2a904c5e2ce53e1381c71fd073cb9122810ffcce7e1e3d47909"
+    },
+    "inventoryOtherFields": {
+      "fieldCount": 45,
+      "sha256": "f706c78815fafd08725ceda5a72b3b472e037866e68595b20a9a93c5477a5143"
+    },
+    "contexts": [
+      {
+        "consecutivo_radicado": "2600496700167",
+        "id_usuario_radicado": 27,
+        "tipo_doc_entrante_id_Tipo_Doc_Entrante": 307,
+        "Descripcion_Doc": "FACTURA FLUJO",
+        "tipo_tramite_entrante_saliente": 1,
+        "nombre_gabinete_workflow": "CONTABIL"
+      }
+    ],
+    "targetRules": [
+      {
+        "IdRegla": 371,
+        "IdSerie": 5,
+        "IdTipologia": 45,
+        "IdSubSerie": null,
+        "IdReferenciaSubSerie": null,
+        "UNICO": 0,
+        "OBLIGATORIO": 0,
+        "DescripcionTipologia": "Cuenta De Cobro",
+        "IdArea": 49,
+        "NombreSerie": "COMPROBANTES",
+        "NombreSubSerie": null,
+        "NombreArea": "ADMINISTRACION"
+      }
+    ],
+    "indices": [
+      {
+        "id": 7986,
+        "inventoryId": 26393,
+        "expedienteId": 575,
+        "typology": "Factura",
+        "otherFields": {
+          "fieldCount": 17,
+          "sha256": "a8b99983deea976dff9896f1bca05b3e9eedebc10b4744840e72821d35903d7b"
+        }
+      }
+    ],
+    "expedientes": [
+      {
+        "id": 575,
+        "state": 1,
+        "electronicState": 2,
+        "disk": 1,
+        "appliesXml": true,
+        "pathHash": "7fefc74515f3193efebc5978b84c639f592fab29d2409569546b142ef1a0a7ee",
+        "xml": {
+          "exists": true,
+          "byteLength": 457958,
+          "rawSha256": "6008abe8a8ac101100030585de9fcfebbe2b6385c5757362c632108d670d28b2",
+          "documentNodeCount": 700,
+          "targetInventoryId": 26393,
+          "targetMatches": 1,
+          "targetTypologyValid": true,
+          "targetTypologyText": "Factura",
+          "allOtherXmlNodesDigest": "b9bacf86fd4eb672c8ffe9d825955c9168c6021bb159cfea251d36211276d894"
+        },
+        "allFields": {
+          "fieldCount": 68,
+          "sha256": "7e9f94667158f6e164efba536b8a843935405653829485a2d741358111228cdf"
+        }
+      }
+    ],
+    "signatureRecords": 0,
+    "versionRecords": 0,
+    "inventoryAudits": 0,
+    "documentAudits": 1
+  },
+  "after": {
+    "document": {
+      "ID": 19263,
+      "ENLASE": "2600496700167",
+      "ID_INVENTARIO_DOCUMENTAL": 26393,
+      "ID_AREA": 49,
+      "ID_SERIE": 5,
+      "NOMBRESERIE": "COMPROBANTES",
+      "ID_SUB_SERIE": null,
+      "NOMBRESUBSERIE": null,
+      "ID_TIPODOCUMENTO": 45,
+      "TIPODOCUMENTO": "Cuenta De Cobro",
+      "ID_USUARIO_GESTION": 141,
+      "ID_EXPEDIENTE": 575,
+      "ESTADO_FIRMA_DIGITAL": 0,
+      "ID_CLASE_DOCUMENTO": 44
+    },
+    "inventory": {
+      "ID_REGISTRO_PRODUCION_DOCUMENTAL": 26393,
+      "ID_DOCUMENTO_DOCUARCHI_ALMACEN": 19263,
+      "NOMBRE_GABINETE": "CONTABIL",
+      "ID_AREA_DEPARTAMENTO": 49,
+      "NOMBRE_AREA_DEPARTAMENTO": "ADMINISTRACION",
+      "ID_SERIE_DOCUMENTO": 5,
+      "SERIE_DOCUMENTO": "COMPROBANTES",
+      "ID_SUBSERIE_DOCUMENTO": null,
+      "SUBSERIE_DOCUMENTO": null,
+      "ID_TIPO_DOCUMENTO": 45,
+      "DESCRIPCION_TIPO_DOCUMENTO": "Cuenta De Cobro",
+      "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE": 575,
+      "ESTADO_FIRMA_DIGITAL": 0,
+      "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL": 0,
+      "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO": 0
+    },
+    "documentOtherFields": {
+      "fieldCount": 41,
+      "sha256": "ead8cffd0f18b2a904c5e2ce53e1381c71fd073cb9122810ffcce7e1e3d47909"
+    },
+    "inventoryOtherFields": {
+      "fieldCount": 45,
+      "sha256": "f706c78815fafd08725ceda5a72b3b472e037866e68595b20a9a93c5477a5143"
+    },
+    "contexts": [
+      {
+        "consecutivo_radicado": "2600496700167",
+        "id_usuario_radicado": 27,
+        "tipo_doc_entrante_id_Tipo_Doc_Entrante": 307,
+        "Descripcion_Doc": "FACTURA FLUJO",
+        "tipo_tramite_entrante_saliente": 1,
+        "nombre_gabinete_workflow": "CONTABIL"
+      }
+    ],
+    "targetRules": [
+      {
+        "IdRegla": 371,
+        "IdSerie": 5,
+        "IdTipologia": 45,
+        "IdSubSerie": null,
+        "IdReferenciaSubSerie": null,
+        "UNICO": 0,
+        "OBLIGATORIO": 0,
+        "DescripcionTipologia": "Cuenta De Cobro",
+        "IdArea": 49,
+        "NombreSerie": "COMPROBANTES",
+        "NombreSubSerie": null,
+        "NombreArea": "ADMINISTRACION"
+      }
+    ],
+    "indices": [
+      {
+        "id": 7986,
+        "inventoryId": 26393,
+        "expedienteId": 575,
+        "typology": "Cuenta De Cobro",
+        "otherFields": {
+          "fieldCount": 17,
+          "sha256": "a8b99983deea976dff9896f1bca05b3e9eedebc10b4744840e72821d35903d7b"
+        }
+      }
+    ],
+    "expedientes": [
+      {
+        "id": 575,
+        "state": 1,
+        "electronicState": 2,
+        "disk": 1,
+        "appliesXml": true,
+        "pathHash": "7fefc74515f3193efebc5978b84c639f592fab29d2409569546b142ef1a0a7ee",
+        "xml": {
+          "exists": true,
+          "byteLength": 448855,
+          "rawSha256": "4fb1279b5c2eddaa81839af315323346d2594e4e0402a54f9414d7825c501175",
+          "documentNodeCount": 700,
+          "targetInventoryId": 26393,
+          "targetMatches": 1,
+          "targetTypologyValid": true,
+          "targetTypologyText": "Cuenta De Cobro",
+          "allOtherXmlNodesDigest": "b9bacf86fd4eb672c8ffe9d825955c9168c6021bb159cfea251d36211276d894"
+        },
+        "allFields": {
+          "fieldCount": 68,
+          "sha256": "7e9f94667158f6e164efba536b8a843935405653829485a2d741358111228cdf"
+        }
+      }
+    ],
+    "signatureRecords": 0,
+    "versionRecords": 0,
+    "inventoryAudits": 1,
+    "documentAudits": 2
+  },
+  "readFailure": null,
+  "checks": {
+    "persisted": true,
+    "classificationFromRule": true,
+    "otherDocumentInventoryFieldsPreserved": true,
+    "indicesUpdatedOnlyInTypology": true,
+    "expedientesUnchanged": true,
+    "xmlOnlyTargetTypologyChanged": true,
+    "auditCounts": true
+  },
+  "realPatchSent": true,
+  "verdict": "PASS",
+  "automaticRetryAllowed": false
+}

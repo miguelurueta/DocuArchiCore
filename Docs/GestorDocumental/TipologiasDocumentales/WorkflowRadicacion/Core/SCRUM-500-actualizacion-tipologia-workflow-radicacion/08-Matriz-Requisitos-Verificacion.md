@@ -1,0 +1,29 @@
+# Matriz de requisitos y verificación — SCRUM-500
+
+Actualización de aceptación 6.13: **69 pruebas correctas, cero fallos/omitidas**, incluyendo dos integraciones nuevas y trece escenarios de reinicio. [Matriz por ventana, fuentes, TRX y límites](25-Ventanas-Fallo-Reinicio-Y-Concurrencia.md). Se completa 6.13 con alcance aislado; las referencias inferiores a once escenarios y aceptación pendiente corresponden a checkpoints históricos anteriores. No acredita E2E real adicional, pérdida eléctrica ni exclusión global de escritores externos.
+
+
+Estado: cierre del diseño y planificación de aceptación; no informa pruebas de la API nueva ejecutadas. La lista operativa está en tasks.md. Contrato en 06-Contrato-HTTP.md; algoritmo propio en 07-Recuperacion-Propia-Tipologia.md. La actualización XML solo modifica Tipologia_Documental del documento existente. Almacenamiento está fuera de modificación.
+
+| Requisito | Decisiones | Escenarios de aceptación | Oráculo principal y tareas |
+|---|---|---|---|
+| RQ-01 Petición/contexto explícitos | D-04, D-10 | Positivo/null/omisión; tipos/duplicados/campos ajenos; mezcla de contextos; hints contradictorios | JSON/HTTP serializado y ausencia de escrituras en rechazo: 4.10, 4.60, 6.10 |
+| RQ-02 Regla y clasificación | D-03, D-13 | Regla única de trámite/dirección; otras series/subseries; IDs distintos con igual nombre; referencias inválidas; UNICO excluye propio documento | Lectura independiente de clasificación y competencia controlada: 4.21, 4.25, 4.42, 6.12/6.13 |
+| RQ-03 Retirada condicionada | D-04, D-05, D-06 | Null permitido/obligatorio; política ausente/ambigua/fallida; conservación de clasificación/nombres | Estado anterior/posterior y política efectivamente consultada: 4.22, 4.42, 6.12 |
+| RQ-04 Acceso/permisos | D-10, D-11 | Claims por módulo y renovación; actor ajeno; propietario efectivo; tarea seleccionada/no seleccionada; referencia documental manipulada | 403 sin mutaciones y sesión con capacidades independientes: 4.12, 4.28..4.30, 4.40/4.41, 6.11 |
+| RQ-05 Restricciones | D-07, D-08, D-09, D-15 | Firma actual digital/electrónica; solo histórica; consulta indeterminada; expediente cerrado/desconocido; ausencia legítima y referencia rota | Rechazo sin efectos o cambio permitido sin crear expediente/XML: 4.23/4.24, 6.12 |
+| RQ-06 Persistencia/recuperación | D-03, D-06, D-11, D-14, D-15, D-16 | Documento/inventario ausentes; mismo ID con clasificación diferente; filas cero; nodo XML ausente/duplicado; un solo campo modificado; commit incierto; fallos/reinicio/conflictos | SQL/auditoría/valor del nodo coherentes o pendiente controlado con respaldos, sin agregar documentos ni borrar XML/registro: 4.20, 4.26/4.27, 4.50..4.53, 6.12/6.13 |
+| RQ-07 HTTP/diagnóstico/compatibilidad | D-10, D-12, D-16 | Respuesta positiva/misma asignación; 400/401/403/404/406/409/415/500; causa conocida/desconocida; fallo sin excepción; sanitización antes de truncar; causa secundaria; Production | AppResponses/Code/UserMessage/RequestId y logs correlacionados; GET V1/V2 conservado: 4.11, 4.43, 4.60, 6.10/6.16, 7.11 |
+| RQ-08 Evidencia por API | D-01, D-02, D-10, D-11, D-12, D-16 | DI y capas propias; variantes internas sin endpoints 501/502; E2E WF y RA separados; regresión almacenamiento; revisión/documentación/PR/entrega | Evidencia real por commit/fuente/prueba, composición y cierre propios: 4.13, 4.61, 5.10, 6.14..6.16, 7.10..7.13, 8.10/8.11 |
+
+Las referencias de tareas son internas del plan; los rangos expresan grupos ya desglosados. Los fixtures deben ser propios y aislados; no usar las credenciales de lectura de metadatos para mutar documentos reales o autorizar E2E autenticado. Si falta un medio de ejecución, registrar la limitación y no declarar aceptación.
+
+## Límite de la actualización XML
+
+El componente nuevo serializa un árbol que conserva los documentos/campos leídos y cambia solo el texto de Tipologia_Documental del nodo acreditado. Su exclusión serializa las operaciones participantes del recorrido nuevo; no modifica ni declara sincronizados los escritores legacy/almacenamiento. Detectar cambios de archivo o identidad antes de confirmar y rechazar/reconciliar ante conflicto, sin restauración ciega. No se promete exclusión global frente a un escritor ajeno que no participa; no agregar esa coordinación al alcance de almacenamiento. Las pruebas de conflicto del recorrido deben observar las ventanas de la operación y la conservación de otros datos; no se declara su PASS desde el diseño.
+
+## Resultado del cierre de diseño
+
+Comprobación posterior: checkpoint [136](Evidencias/136-checkpoint-http-e2e.json), rectificado por [140](Evidencias/140-rectificacion-e2e-supervisados.json): 41/52 tareas. [133](Evidencias/133-resultados-http/) pasa 337/337 y permite completar 6.10/6.11/6.12; incluye los negativos por módulo/recurso y los lectores/escritores SQL aislados de los componentes anteriores. [134](Evidencias/134-resultados-http/) acredita integración separada WF y RA con Kestrel/DI/SQL/XML y datos desechables y [135](Evidencias/135-resultados-http/) pasa 97/97 de compatibilidad. Se completa 6.16; 6.14/6.15 se reabren para E2E reales bajo supervisión del usuario y resultados registrados según [14](14-E2E-Real-Supervisado.md). La aceptación de las ventanas restantes de 6.13 y las revisiones finales tienen sus tareas pendientes; no se extiende este PASS a negocio, MySQL 5.1 ni escritores externos.
+
+El contrato, la clasificación desde reglas, las restricciones y el protocolo propio están especificados con salidas y oráculos. Las comprobaciones runtime permanecen en las tareas de implementación/aceptación. La reconciliación de impacto se hizo con las funciones originales OPSXJ en phase=planning, preservando identidad y registrando baselines de solo lectura; evidencia 35/36. Las tareas de definición 3.10..3.12 pueden cerrarse con estas fuentes sin marcar completadas las tareas productivas o de pruebas.

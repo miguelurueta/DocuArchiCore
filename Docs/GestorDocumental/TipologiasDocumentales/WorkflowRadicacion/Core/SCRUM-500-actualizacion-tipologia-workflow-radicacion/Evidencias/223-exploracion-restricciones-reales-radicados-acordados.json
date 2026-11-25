@@ -1,0 +1,160 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-23T22:45:53.363Z",
+  "phase": "read_only_restriction_candidate_discovery",
+  "scope": {
+    "cabinet": "CONTABIL",
+    "radicados": [
+      "2600496700166",
+      "2600496700167"
+    ]
+  },
+  "state": {
+    "documents": [
+      {
+        "ID": 16281,
+        "Radicado": "2600496700166",
+        "InventoryId": 23411,
+        "TypologyId": 44,
+        "DirectExpedienteId": null,
+        "DigitalSignatureState": 0
+      },
+      {
+        "ID": 19261,
+        "Radicado": "2600496700166",
+        "InventoryId": 26391,
+        "TypologyId": 46,
+        "DirectExpedienteId": null,
+        "DigitalSignatureState": 0
+      },
+      {
+        "ID": 19262,
+        "Radicado": "2600496700167",
+        "InventoryId": 26392,
+        "TypologyId": 77,
+        "DirectExpedienteId": 575,
+        "DigitalSignatureState": 0
+      },
+      {
+        "ID": 19263,
+        "Radicado": "2600496700167",
+        "InventoryId": 26393,
+        "TypologyId": 44,
+        "DirectExpedienteId": 575,
+        "DigitalSignatureState": 0
+      }
+    ],
+    "inventories": [
+      {
+        "InventoryId": 23411,
+        "DocumentId": 16281,
+        "TypologyId": 44,
+        "DirectExpedienteId": null,
+        "DigitalSignatureState": 0,
+        "DeletedState": 0,
+        "StorageErrorDeletedState": 0
+      },
+      {
+        "InventoryId": 26391,
+        "DocumentId": 19261,
+        "TypologyId": 46,
+        "DirectExpedienteId": null,
+        "DigitalSignatureState": 0,
+        "DeletedState": 0,
+        "StorageErrorDeletedState": 0
+      },
+      {
+        "InventoryId": 26392,
+        "DocumentId": 19262,
+        "TypologyId": 77,
+        "DirectExpedienteId": 575,
+        "DigitalSignatureState": 0,
+        "DeletedState": 0,
+        "StorageErrorDeletedState": 0
+      },
+      {
+        "InventoryId": 26393,
+        "DocumentId": 19263,
+        "TypologyId": 44,
+        "DirectExpedienteId": 575,
+        "DigitalSignatureState": 0,
+        "DeletedState": 0,
+        "StorageErrorDeletedState": 0
+      }
+    ],
+    "electronicSignatures": [],
+    "versions": [],
+    "indices": [
+      {
+        "IndexId": 7985,
+        "InventoryId": 26392,
+        "ExpedienteId": 575
+      },
+      {
+        "IndexId": 7986,
+        "InventoryId": 26393,
+        "ExpedienteId": 575
+      }
+    ],
+    "expedientes": [
+      {
+        "ExpedienteId": 575,
+        "State": 1,
+        "ElectronicState": 2
+      }
+    ],
+    "withdrawalPolicies": [
+      {
+        "ConfigurationId": 30,
+        "IncomingTramiteId": 296,
+        "RequiresTypology": 1
+      },
+      {
+        "ConfigurationId": 57,
+        "IncomingTramiteId": 307,
+        "RequiresTypology": 1
+      }
+    ],
+    "radicacionContexts": [
+      {
+        "Radicado": "2600496700166",
+        "RadicadorId": 27,
+        "TramiteId": 296
+      },
+      {
+        "Radicado": "2600496700167",
+        "RadicadorId": 27,
+        "TramiteId": 307
+      }
+    ]
+  },
+  "conclusions": {
+    "documentCount": 4,
+    "signedCandidateDocumentIds": [],
+    "unavailableExpedienteIds": [],
+    "missingInventoryCandidateDocumentIds": [],
+    "candidateRequiresFreshAuthorizationAndPreflight": true,
+    "noRestrictionCaseExecuted": true
+  },
+  "sourceCheckpointSha256": "cceda43bd110b06b5f128e0b2c15553076a1baf10315252b339d2ed23ec26363",
+  "storageSourcesUnchanged": 20,
+  "reviewedSources": [
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/RestriccionesFirmaTipologiaRepository.cs",
+      "sha256": "1372d997a8af99f34a2cbe27fa74b01c6a16544217435905d733cf851ed367b5"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ExpedienteActualizacionTipologiaRepository.cs",
+      "sha256": "20b1c30b767e24398f19d8d370e08e6437355b5004795af361e136c71f14190a"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/PoliticaRetiradaTipologiaRepository.cs",
+      "sha256": "793b0d210a059c943dc820c129939234d7723f7d6310d1b79b567b9b982741e5"
+    }
+  ],
+  "readOnly": true,
+  "realLoginExecuted": false,
+  "realPatchSent": false,
+  "businessStateManufactured": false,
+  "fullRealE2EAccepted": false
+}

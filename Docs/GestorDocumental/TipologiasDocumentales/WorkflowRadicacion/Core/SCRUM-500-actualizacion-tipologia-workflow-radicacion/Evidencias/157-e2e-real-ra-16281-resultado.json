@@ -1,0 +1,137 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-23T14:06:33.974Z",
+  "phase": "real_supervised_patch",
+  "environment": "Production",
+  "supervisionContext": "User selected this document and Factura, then explicitly confirmed permission activation in the conversation.",
+  "identity": {
+    "usuarioGestionId": 141,
+    "idUsuarioRadicador": 27,
+    "documentalAlias": "DA",
+    "hasRadicacionChangePermission": true,
+    "targetsVerifiedDocumentalDatabase": true
+  },
+  "sourceCheckpointSha256": "cceda43bd110b06b5f128e0b2c15553076a1baf10315252b339d2ed23ec26363",
+  "request": {
+    "method": "PATCH",
+    "path": "/api/gestor-documental/tipologias-documentales/actualizacion/workflow-radicacion/16281",
+    "body": {
+      "Contexto": "RADICACION",
+      "NombreGabinete": "CONTABIL",
+      "Radicado": "2600496700166",
+      "Tipo": "entrante",
+      "IdTipologiaDocumental": 44
+    },
+    "attemptCount": 1
+  },
+  "http": {
+    "statusCode": 200,
+    "durationMs": 267,
+    "body": {
+      "success": true,
+      "message": "OK",
+      "data": {
+        "IdDocumento": 16281,
+        "NombreGabinete": "CONTABIL",
+        "IdRegistroProduccionDocumental": 23411,
+        "Contexto": "RADICACION",
+        "CambioAplicado": true,
+        "Clasificacion": {
+          "IdArea": 49,
+          "NombreArea": "ADMINISTRACION",
+          "IdSerie": 5,
+          "NombreSerie": "COMPROBANTES",
+          "IdSubSerie": 9,
+          "NombreSubSerie": "Comprobantes De Egresos",
+          "IdTipologiaDocumental": 44,
+          "DescripcionTipologia": "Factura"
+        }
+      },
+      "meta": {
+        "Total": 1,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "ok",
+        "RequestId": "0HNQ9DAIFG82B:00000001",
+        "ResponseVersion": "1.0",
+        "RetryAfterMs": null,
+        "Metadata": null
+      },
+      "errors": []
+    }
+  },
+  "before": {
+    "document": {
+      "ID": 16281,
+      "ENLASE": "2600496700166",
+      "ID_INVENTARIO_DOCUMENTAL": 23411,
+      "ID_AREA": 49,
+      "ID_SERIE": 5,
+      "ID_SUB_SERIE": 9,
+      "ID_TIPODOCUMENTO": 46,
+      "TIPODOCUMENTO": "Certificacion Bancaria",
+      "ID_EXPEDIENTE": null,
+      "ESTADO_FIRMA_DIGITAL": 0
+    },
+    "inventory": {
+      "ID_REGISTRO_PRODUCION_DOCUMENTAL": 23411,
+      "ID_DOCUMENTO_DOCUARCHI_ALMACEN": 16281,
+      "NOMBRE_GABINETE": "CONTABIL",
+      "ID_AREA_DEPARTAMENTO": 49,
+      "NOMBRE_AREA_DEPARTAMENTO": "ADMINISTRACION",
+      "ID_SERIE_DOCUMENTO": 5,
+      "ID_SUBSERIE_DOCUMENTO": 9,
+      "ID_TIPO_DOCUMENTO": 46,
+      "DESCRIPCION_TIPO_DOCUMENTO": "Certificacion Bancaria",
+      "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE": null,
+      "ESTADO_FIRMA_DIGITAL": 0,
+      "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL": 0,
+      "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO": 0
+    },
+    "indices": 0,
+    "inventoryAudits": 1,
+    "documentAudits": 2
+  },
+  "after": {
+    "document": {
+      "ID": 16281,
+      "ENLASE": "2600496700166",
+      "ID_INVENTARIO_DOCUMENTAL": 23411,
+      "ID_AREA": 49,
+      "ID_SERIE": 5,
+      "ID_SUB_SERIE": 9,
+      "ID_TIPODOCUMENTO": 44,
+      "TIPODOCUMENTO": "Factura",
+      "ID_EXPEDIENTE": null,
+      "ESTADO_FIRMA_DIGITAL": 0
+    },
+    "inventory": {
+      "ID_REGISTRO_PRODUCION_DOCUMENTAL": 23411,
+      "ID_DOCUMENTO_DOCUARCHI_ALMACEN": 16281,
+      "NOMBRE_GABINETE": "CONTABIL",
+      "ID_AREA_DEPARTAMENTO": 49,
+      "NOMBRE_AREA_DEPARTAMENTO": "ADMINISTRACION",
+      "ID_SERIE_DOCUMENTO": 5,
+      "ID_SUBSERIE_DOCUMENTO": 9,
+      "ID_TIPO_DOCUMENTO": 44,
+      "DESCRIPCION_TIPO_DOCUMENTO": "Factura",
+      "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE": null,
+      "ESTADO_FIRMA_DIGITAL": 0,
+      "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL": 0,
+      "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO": 0
+    },
+    "indices": 0,
+    "inventoryAudits": 2,
+    "documentAudits": 3
+  },
+  "readFailure": null,
+  "checks": {
+    "persisted": true,
+    "classificationPreserved": true,
+    "noExpedienteCreated": true,
+    "auditCounts": true
+  },
+  "patchSent": true,
+  "verdict": "PASS",
+  "automaticRetryAllowed": false
+}

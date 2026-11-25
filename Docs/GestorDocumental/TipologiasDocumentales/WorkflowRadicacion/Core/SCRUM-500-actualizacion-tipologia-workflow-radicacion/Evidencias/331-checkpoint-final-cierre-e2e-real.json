@@ -1,0 +1,90 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T23:21:39.714Z",
+  "phase": "real_e2e_matrix_documentation_and_native_state_checkpoint",
+  "verdict": "PASS_FOR_DECLARED_E2E_MATRIX",
+  "openSpecProgress": {
+    "complete": 49,
+    "total": 52
+  },
+  "remainingTasks": [
+    "7.13",
+    "8.10",
+    "8.11"
+  ],
+  "caseId": "REAL-WF-01-CROSS-SERIES",
+  "documentId": 15398,
+  "inventoryId": 21182,
+  "radicado": "2500466700033",
+  "persistedTypologyId": 44,
+  "classification": [
+    49,
+    5,
+    9
+  ],
+  "httpStatus": 200,
+  "durationMs": 487,
+  "inventoryAuditId": 12712,
+  "documentAuditId": 57385,
+  "otherXmlDocumentsPreserved": 7,
+  "otherSqlDocumentsPreserved": 7,
+  "hostStopped": true,
+  "documentation": {
+    "status": "passed",
+    "sourceDigest": "dc7e4aa844a6df794552d4500aefe7ff00533caf8988661bc1f3fd8f02629520",
+    "findings": 0,
+    "pending": 0
+  },
+  "sourcePinSha256": "6d8c710f52e3a31a70a4c01b1ade14e8ef0fafde2096a0f14b57087943c3e538",
+  "storageSourcesUnchanged": 20,
+  "artifacts": [
+    {
+      "path": "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/tasks.md",
+      "sha256": "deb98a064d4b4d320caffcf504553dba21cdc2292b3474bf16f8f4d97b4ff600"
+    },
+    {
+      "path": "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/refinement.md",
+      "sha256": "3e99c5e4a58dc6de39d4fb9f55c3cd0e19ecca0ead4d49c6e231d96c5f612c42"
+    },
+    {
+      "path": "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/architecture-review.json",
+      "sha256": "138fe68b72e7e4eb43d047096a80f23ccb3c9a8a063a3ec9c95193c933992fa1"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "323-e2e-real-workflow-cruce-15398-resultado.json",
+      "sha256": "9152180c5b00a98e6bd74e8d524dd23c5a83e331814d4afa19aca9df8746c114"
+    },
+    {
+      "path": "324-e2e-real-workflow-cruce-15398-verificacion.json",
+      "sha256": "ebc19137271ba46d642f6c68017480db29f9341b5381663d2fbe7027df73dd4e"
+    },
+    {
+      "path": "325-host-real-workflow-cruce-detenido.json",
+      "sha256": "cc1981a5e97c871e0d5a720673cb4e9d4faa992469fc75388b8b8355cc75a83d"
+    },
+    {
+      "path": "326-checkpoint-cierre-matriz-e2e-real.json",
+      "sha256": "6d7a50d89d735dff7e0b9209ccdf0d22ef608b4aa71ea65876b752179f1f5bb7"
+    },
+    {
+      "path": "327-validacion-documental-cierre-matriz-real.json",
+      "sha256": "0882c4debb83182243e5595636bc1e1a15536799facf5b0df9a422fdfeec0bb2"
+    },
+    {
+      "path": "328-estado-nativo-tras-matriz-e2e-real.json",
+      "sha256": "10537be0da6e35154a8a86bdffd5b46e76318882cd3816655a776271e0b70a46"
+    },
+    {
+      "path": "330-integridad-err-tras-cierre-matriz-real.json",
+      "sha256": "ee16d274847d32bb87b388ed7b043e3446fa0808d15e4784744eae4455c2f0dc"
+    }
+  ],
+  "moreRealPatchAttempts": false,
+  "newPermissionChanges": false,
+  "productionChanges": false,
+  "storageChanges": false,
+  "globalArchitectureApproval": false,
+  "published": false
+}

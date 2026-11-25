@@ -1,0 +1,96 @@
+﻿{
+    "schemaVersion":  1,
+    "issue":  "SCRUM-500",
+    "validatedAtUtc":  "2026-11-20T19:41:08.0629047Z",
+    "scope":  "D16_storage_modification_exclusion",
+    "decision":  "Do not modify existing storage code, contracts, behavior, DI/configuration or supporting schema. Findings are contextual evidence, not repair tasks. New typology update/recovery must stay in its own components.",
+    "source":  "Explicit user instruction in current conversation",
+    "documents":  [
+                      {
+                          "path":  "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/proposal.md",
+                          "sha256":  "ca41cd7b667154e3e759cb717b6e6fecefea65947cf3de01bbd85f172e40e6b0"
+                      },
+                      {
+                          "path":  "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/design.md",
+                          "sha256":  "480d7f63d24ae1f9a45d820394d68c81bad10dc14e747a7ca3242753e0d686fd"
+                      },
+                      {
+                          "path":  "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/refinement.md",
+                          "sha256":  "7cfdd7e70d6e618435d12684b0dd895e4c6191ecd6dbdf08dbdd8c439883154b"
+                      },
+                      {
+                          "path":  "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/specs/jira-scrum-500/spec.md",
+                          "sha256":  "35570fd7e4e4ba367d5dbc2833890ca9f6fa6ac45edb96c491910d35db02c03d"
+                      },
+                      {
+                          "path":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/03-Revision-Almacenamiento-Expediente.md",
+                          "sha256":  "054883fa490548d500f15abbc6cafe32c1774e7b01f5c27dc95609b9956f248e"
+                      },
+                      {
+                          "path":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/04-Contrato-Http-Y-Recuperacion-Propuesta.md",
+                          "sha256":  "34eb023e39da0db8616c43eda0158233b030f19898f8da97797ff6ec2467e62f"
+                      }
+                  ],
+    "checks":  [
+                   {
+                       "exitCode":  0,
+                       "command":  "openspec.cmd validate scrum-500-prompt-04-api-workflow-radicaci-n-y-comp --strict",
+                       "result":  "Change \u0027scrum-500-prompt-04-api-workflow-radicaci-n-y-comp\u0027 is valid"
+                   },
+                   {
+                       "command":  "git -c core.safecrlf=false diff --check",
+                       "exitCode":  0
+                   },
+                   {
+                       "result":  "passed",
+                       "count":  28,
+                       "check":  "Reviewed storage/source hashes unchanged"
+                   }
+               ],
+    "repositoryStatuses":  [
+                               {
+                                   "repo":  "../MiApp.Services",
+                                   "status":  [
+
+                                              ]
+                               },
+                               {
+                                   "repo":  "../MiApp.Repository",
+                                   "status":  [
+
+                                              ]
+                               },
+                               {
+                                   "repo":  "../MiApp.Models",
+                                   "status":  [
+
+                                              ]
+                               },
+                               {
+                                   "repo":  "../MiApp.DTOs",
+                                   "status":  [
+
+                                              ]
+                               },
+                               {
+                                   "repo":  "../DocuArchi.Api",
+                                   "status":  [
+                                                  " M DocuArchi.Api.csproj.user",
+                                                  " M appsettings.Development.json"
+                                              ]
+                               }
+                           ],
+    "preexistingApiChanges":  [
+                                  "DocuArchi.Api.csproj.user",
+                                  "appsettings.Development.json"
+                              ],
+    "supersedesDocumentHashes":  "29-validacion-propuesta-http-recuperacion.json",
+    "runtimeCodeModified":  false,
+    "databaseMutationsExecuted":  false,
+    "apiTestsExecuted":  false,
+    "pending":  [
+                    "P-04 final HTTP/DTO contract",
+                    "P-06 recovery compatible with unchanged storage",
+                    "PR composition and atomic implementation tasks"
+                ]
+}

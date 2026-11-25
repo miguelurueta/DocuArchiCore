@@ -1,0 +1,77 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T22:38:45.403Z",
+  "phase": "real_supervised_permission_denial_completed",
+  "caseId": "REAL-RA-03-PERMISO",
+  "verdict": "PASS",
+  "identity": {
+    "gestionId": 136,
+    "radicadorId": 30,
+    "workflowId": 139,
+    "documentalAlias": "DA",
+    "workflowAlias": "WF",
+    "hasRadicacionPermission": false,
+    "hasWorkflowPermission": true,
+    "documentalDatabaseVerified": true,
+    "workflowDatabaseVerified": true
+  },
+  "http": {
+    "status": 403,
+    "durationMs": 96,
+    "requestId": "0HNQAFA7C8BA1:00000001",
+    "code": "TIPDOC-UPD-ACCESS-DENIED"
+  },
+  "realPatchAttempts": 1,
+  "newTypologyChangeAudits": 0,
+  "independentChecks": {
+    "documentCompletelyUnchanged": true,
+    "inventoryCompletelyUnchanged": true,
+    "noExpedienteOrIndicesCreated": true,
+    "signatureAndVersionCountsUnchanged": true,
+    "noTypologyChangeAuditsAddedOrModified": true,
+    "protectedRadicacionContextUnchanged": true,
+    "selectedRuleUnchanged": true,
+    "actorPermissionsAndRelationsUnchanged": true
+  },
+  "hostStopped": true,
+  "storageFilesVerified": 20,
+  "sourceCheckpointSha256": "6d8c710f52e3a31a70a4c01b1ade14e8ef0fafde2096a0f14b57087943c3e538",
+  "snapshotLimitation": "Cabinet NOMBREAREA is excluded from the auxiliary digest and absent from the captured document projection; no baseline assertion for this column. XML not applicable.",
+  "previousTasksSha256": "ccd83a37917f8c81c5e84dd1ebd516d63e60d0b4ee761115e190bb6416a13053",
+  "previousCurrentTaskParagraph": "Estado vigente: 47/52 tareas completas. Se cierra 4.28 conforme a la aclaración del usuario sobre asignación al iniciar sesión: persistencia SQL manual, lectores existentes y capacidades JWT por módulo, sin otro CRUD administrativo. 285 verifica fuentes y el resultado ejecutado en 277 de la prueba MySQL de persistencia/relectura; documento 33 conserva alcance y límites. 277 pasa 345 pruebas del módulo y 276 pasa 97 de compatibilidad, sin fallos/omitidas; 275 pasa 25 casos focales incluidos en el módulo. LEG vigente para 230 miembros en 279 y ERR en 280; se renueva DOC tras el documento 33. Pendientes: 6.14, 6.15, 7.13, 8.10 y 8.11. La lectura real 284 no encontró regla Workflow de otra clasificación para el caso actual; no se envió otro PATCH. Almacenamiento intacto; Gestión Respuesta conserva su propuesta para otro ticket. Búsqueda posterior solicitada por el usuario: 297 localiza los documentos 15398/15399 del radicado 2500466700033, tarea WF 931 de Melbaa, con cambio posible de clasificación 49/13/18 a 49/5/9. Comprobaciones SQL/XML de lectura en 296; documento 34 prepara una sola operación sin ejecutarla. No se encontró cuenta inequívoca WF habilitado/RA deshabilitado: único WF habilitado 63, radicador 27 con dos perfiles 0/1. Progreso invariable; no login nuevo, PATCH ni modificación de permisos. Actualización vigente de Carolina: tras «aplica por mi el sql», el agente activó únicamente WF 139 / perfil 110 de 0 a 1; RA 30 permanece en cero. Una fila afectada y siete comprobaciones independientes PASS en 304..306; documento 35 actualizado. Nuevo JWT y E2E todavía pendientes; tarea 931 sigue asignada a Melbaa. Progreso 47/52. E2E solicitada después del permiso: 309 pasa preflight SQL de REAL-RA-03-PERMISO con Carolina y destino CONTABIL/16281, pero falta credencial local de carolina.cruz para login real. Documento 36 y runner preparados; no host, login ni PATCH. Credencial solicitada al usuario; no resultado HTTP ni cierre de tareas por el preflight.",
+  "evidence": [
+    {
+      "path": "309-preflight-real-radicacion-sin-permiso-carolina.json",
+      "sha256": "d383e65c43a4d6127dee9aa44f261c6651886dbfd5ca79403516c6d65957edc1"
+    },
+    {
+      "path": "311-e2e-real-radicacion-sin-permiso-carolina-resultado.json",
+      "sha256": "be746366ac1786587fa8cc54e89473d3be25650609b2a34fdf7f6e3347a32837"
+    },
+    {
+      "path": "312-e2e-real-radicacion-sin-permiso-carolina-verificacion.json",
+      "sha256": "b609e72d555f0f8c0ca6fa80fd291246aa45e0dbae1ed689927ca8882e50cf44"
+    },
+    {
+      "path": "315-primer-login-carolina-interrumpido-eventlog.json",
+      "sha256": "0e670566b5383d362f130e093f2a1ca3ba284439f0647fa53a2114ba9492804f"
+    },
+    {
+      "path": "316-host-carolina-arranque-fuera-sandbox.json",
+      "sha256": "9afec191c4c9663898e468465d854f76ac4081ffd27288329ded9b66c280288d"
+    },
+    {
+      "path": "317-host-real-carolina-detenido-tras-verificacion.json",
+      "sha256": "7517b7779bb456a3cae84527d6a7fad80220e780a927f829d8d4faf962979fd1"
+    }
+  ],
+  "openSpecProgress": {
+    "complete": 47,
+    "total": 52
+  },
+  "fullMatrixAccepted": false,
+  "newPermissionChanges": false,
+  "productionChanges": false,
+  "storageChanges": false,
+  "published": false
+}

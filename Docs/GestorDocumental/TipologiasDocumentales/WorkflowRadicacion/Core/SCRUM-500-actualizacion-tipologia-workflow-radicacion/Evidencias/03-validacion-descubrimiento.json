@@ -1,0 +1,37 @@
+﻿{
+    "schemaVersion":  1,
+    "issue":  "SCRUM-500",
+    "checkedAtUtc":  "2026-11-20T14:33:19.4804458Z",
+    "scope":  "planning_and_discovery",
+    "checks":  [
+                   {
+                       "command":  "openspec.cmd validate scrum-500-prompt-04-api-workflow-radicaci-n-y-comp --strict",
+                       "result":  "passed",
+                       "exitCode":  0
+                   },
+                   {
+                       "command":  "git diff --check",
+                       "result":  "passed",
+                       "exitCode":  0
+                   },
+                   {
+                       "command":  "Inspeccion de enlaces Markdown locales de esta carpeta",
+                       "result":  "passed"
+                   },
+                   {
+                       "command":  "Inspeccion de sentencias Sql/00-inspeccion-esquema.sql",
+                       "result":  "passed",
+                       "detail":  "Solo SELECT; no ejecutado contra una base de datos"
+                   },
+                   {
+                       "command":  "dotnet restore DocuArchiCore.sln",
+                       "result":  "passed",
+                       "exitCode":  0,
+                       "detail":  "Reejecucion fuera del sandbox; no demuestra comportamiento de la API"
+                   }
+               ],
+    "implementationExecuted":  false,
+    "apiTestsExecuted":  false,
+    "remainingTasks":  32,
+    "completedTasks":  6
+}

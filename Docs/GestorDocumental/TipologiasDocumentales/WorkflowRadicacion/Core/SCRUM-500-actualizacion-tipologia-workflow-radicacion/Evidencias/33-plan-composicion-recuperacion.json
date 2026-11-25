@@ -1,0 +1,128 @@
+﻿{
+    "schemaVersion":  1,
+    "issue":  "SCRUM-500",
+    "recordedAtUtc":  "2026-11-20T20:23:07.2269527Z",
+    "scope":  "PR_composition_and_recovery_design_candidate",
+    "sources":  [
+                    {
+                        "path":  "../MiApp.DTOs/MiApp.DTOs.csproj",
+                        "sha256":  "ae0240271de39a70f5efdcddd80c7099bed7211e954fab122cbb5eee13065202"
+                    },
+                    {
+                        "path":  "../MiApp.Models/MiApp.Models.csproj",
+                        "sha256":  "5dc3493f1d3c3c8e25fa7e5682e29edb29654b7a549430d3b05feaa9543aba9f"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/MiApp.Repository.csproj",
+                        "sha256":  "46c639bbc832e085245517cd0480633927ff170ea5313d8ddd80b4ac81ac49ff"
+                    },
+                    {
+                        "path":  "../MiApp.Services/MiApp.Services.csproj",
+                        "sha256":  "f52f7ca3b93560088042c31d3910244fe46edda6c54c1012589dc56a55bc669c"
+                    },
+                    {
+                        "path":  "../DocuArchi.Api/DocuArchi.Api.csproj",
+                        "sha256":  "c7edd2abd0ea21c7de5716cf56ab95b6e37ceef83d1aa774c41f29d4f95a05fa"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.cs",
+                        "sha256":  "84ee22739b30046465acef5b14bb93c6809fe36de0fdd5751adea4df4548c9ee"
+                    },
+                    {
+                        "path":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/15-politicas-estados-relaciones-readonly.json",
+                        "sha256":  "69fae82464a8af7b5bda3150896e5aceddb7f7aec7cd33fee0c093962a122d7f"
+                    },
+                    {
+                        "path":  "Tools/jira-open/opsxj.ps1",
+                        "sha256":  "3d36fe8c3461717cc82bb2b852a05aeb8cc7a4df9b0a959531b3b3c07154ec6c"
+                    },
+                    {
+                        "path":  "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/orchestration-state.json",
+                        "sha256":  "382ac0de59efba83813a2400055bc0955c84007b7f72c95bb787a04541e9a6ff"
+                    }
+                ],
+    "documents":  [
+                      {
+                          "path":  "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/design.md",
+                          "sha256":  "58c7330365e1bdf97fa19f8853b6dca56009c406a3fdda4b8f03f93bbd3d687a"
+                      },
+                      {
+                          "path":  "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/refinement.md",
+                          "sha256":  "bea22664aad78c4765603fbea17054e4e275af0e1bc576982b1a5f04e8701706"
+                      },
+                      {
+                          "path":  "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/tasks-proposed.md",
+                          "sha256":  "9af842989152b50587de5b7a58d54bf7470a6fdd537a9ad1942c69a1f308a2cb"
+                      },
+                      {
+                          "path":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/00-Cierre-Tecnico-Previo.md",
+                          "sha256":  "447560af6dfbd1b86d38bba02d1b41ba4496383beefb0b83b844c7ffe34815c1"
+                      },
+                      {
+                          "path":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/04-Contrato-Http-Y-Recuperacion-Propuesta.md",
+                          "sha256":  "9c19e2329cae31972554a6b9682960e4c62bb081a14714e8d4f9b5b6a5b07725"
+                      },
+                      {
+                          "path":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/05-Pruebas.md",
+                          "sha256":  "ee918f909de8fda0d1226d3fb8956480e214dc3ab5e0471603f72cb605ff1421"
+                      },
+                      {
+                          "path":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/07-Recuperacion-Propia-Tipologia.md",
+                          "sha256":  "baf78c746945fb303edf5e7c6446bc6aad6491fcce803452bf10133c94642fd5"
+                      }
+                  ],
+    "opsxjStatus":  {
+                        "nextAction":  "Completar tasks.md.",
+                        "global":  "BLOCKED",
+                        "officialTasksPending":  29,
+                        "prComposition":  "PASS",
+                        "strategy":  "multi_repo_compatible_sequence"
+                    },
+    "taskMap":  {
+                    "applied":  false,
+                    "validation":  "Each proposed task has unique ID, complexity, area, D/RQ and primary verification; design remains conditional",
+                    "S":  7,
+                    "path":  "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/tasks-proposed.md",
+                    "proposed":  42,
+                    "L":  0,
+                    "M":  35
+                },
+    "checks":  [
+                   {
+                       "exitCode":  0,
+                       "command":  "openspec.cmd validate scrum-500-prompt-04-api-workflow-radicaci-n-y-comp --strict",
+                       "result":  "valid"
+                   },
+                   {
+                       "command":  "git -c core.safecrlf=false diff --check",
+                       "exitCode":  0
+                   },
+                   {
+                       "command":  "git diff --exit-code -- openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/orchestration-state.json",
+                       "exitCode":  0
+                   },
+                   {
+                       "result":  "passed",
+                       "count":  43,
+                       "check":  "Local links"
+                   },
+                   {
+                       "result":  "passed",
+                       "count":  28,
+                       "check":  "Reviewed storage/source hashes unchanged"
+                   }
+               ],
+    "remaining":  [
+                      "Confirm whether foreign writers can modify the same expediente XML concurrently",
+                      "Close P-06 interaction without storage changes",
+                      "Reconcile persisted traceability impact/dependency plan using a supported procedure",
+                      "Review/apply atomic task map after design closure"
+                  ],
+    "newTableRequiredByCandidate":  false,
+    "newApiImplemented":  false,
+    "recoveryTestsExecuted":  false,
+    "databaseMutationsExecuted":  false,
+    "storageModified":  false,
+    "orchestrationStateModified":  false,
+    "supersedesDocumentHashes":  "32-validacion-contrato-http.json"
+}

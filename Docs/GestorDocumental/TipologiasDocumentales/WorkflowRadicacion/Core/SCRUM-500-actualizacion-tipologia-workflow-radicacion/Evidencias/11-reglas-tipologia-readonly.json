@@ -1,0 +1,56 @@
+﻿{
+    "schemaVersion":  1,
+    "issue":  "SCRUM-500",
+    "executedAtUtc":  "2026-11-20T16:12:38.7673314Z",
+    "status":  "completed",
+    "mode":  "read_only_schema_and_aggregate_counts",
+    "configurationSource":  "appsettings.Development.json (coordinator)",
+    "alias":  "DA",
+    "sqlPath":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Sql/02-verificar-reglas-tipologia.sql",
+    "sqlSha256":  "8b399c16f5ab464d163a65139219fd10c5829fb5ba56d8a50f8789bb233f3625",
+    "queryCount":  4,
+    "results":  [
+                    {
+                        "queryNumber":  1,
+                        "sql":  "SHOW CREATE TABLE ra_dig_tipos_docum_lista_chequeo",
+                        "rowCount":  1,
+                        "rows":  [
+                                     {
+                                         "Table":  "ra_dig_tipos_docum_lista_chequeo",
+                                         "Create Table":  "CREATE TABLE `ra_dig_tipos_docum_lista_chequeo` (\n  `ID_TIPO_DOCUMENTAL_CHEQUEO` int(10) unsigned NOT NULL AUTO_INCREMENT,\n  `tipo_doc_entrante_id_Tipo_Doc_Entrante` int(10) unsigned DEFAULT NULL,\n  `tipo_doc_saliente_id_Tip_Doc_Saliente` int(10) unsigned DEFAULT NULL,\n  `series_documentales_Id_Series` int(10) unsigned DEFAULT NULL,\n  `tipo_doc_series_Id_Tipo_Doc_Series` int(10) unsigned DEFAULT NULL,\n  `subseries_documentales_Id_SubSeries` int(10) unsigned DEFAULT NULL,\n  `tipos_doc_subseries_Id_Tipos_Doc_SubSerie` int(10) unsigned DEFAULT NULL,\n  `TIPO_TRAMITE` int(10) unsigned NOT NULL,\n  `OBLIGATORIO` int(10) NOT NULL DEFAULT \u00271\u0027,\n  `UNICO` int(10) unsigned NOT NULL DEFAULT \u00270\u0027,\n  `ORDEN_LISTA` int(10) NOT NULL DEFAULT \u00270\u0027,\n  `DEFAULT_DOC_RESPUESTA` int(10) NOT NULL DEFAULT \u00270\u0027,\n  `DEFAULT_DOC_RADICADO` int(10) NOT NULL DEFAULT \u00270\u0027,\n  `DEFAULT_DOC_RADIC_VIRTUAL` int(10) NOT NULL DEFAULT \u00270\u0027,\n  `TIPO_CAMPO_RADICADO` int(10) NOT NULL DEFAULT \u00270\u0027,\n  `UtilExpedienteRelacionado` int(10) NOT NULL DEFAULT \u00270\u0027,\n  PRIMARY KEY (`ID_TIPO_DOCUMENTAL_CHEQUEO`),\n  KEY `RA_DIG_TIPOS_DOCUM_LISTA_CHEQUEO_FKIndex1` (`tipo_doc_entrante_id_Tipo_Doc_Entrante`),\n  KEY `RA_DIG_TIPOS_DOCUM_LISTA_CHEQUEO_FKIndex2` (`tipo_doc_saliente_id_Tip_Doc_Saliente`),\n  KEY `RA_DIG_TIPOS_DOCUM_LISTA_CHEQUEO_FKIndex3` (`series_documentales_Id_Series`),\n  KEY `RA_DIG_TIPOS_DOCUM_LISTA_CHEQUEO_FKIndex4` (`tipo_doc_series_Id_Tipo_Doc_Series`),\n  KEY `RA_DIG_TIPOS_DOCUM_LISTA_CHEQUEO_FKIndex5` (`subseries_documentales_Id_SubSeries`),\n  KEY `RA_DIG_TIPOS_DOCUM_LISTA_CHEQUEO_FKIndex6` (`tipos_doc_subseries_Id_Tipos_Doc_SubSerie`),\n  KEY `RA_DIG_TIPOS_DOCUM_LISTA_CHEQUEO_FKIndex7` (`series_documentales_Id_Series`),\n  KEY `RA_DIG_TIPOS_DOCUM_LISTA_CHEQUEO_FKIndex8` (`subseries_documentales_Id_SubSeries`),\n  KEY `RA_DIG_TIPOS_DOCUM_LISTA_CHEQUEO_FKIndex9` (`tipos_doc_subseries_Id_Tipos_Doc_SubSerie`),\n  CONSTRAINT `ra_dig_tipos_docum_lista_chequeo_ibfk_1` FOREIGN KEY (`tipo_doc_entrante_id_Tipo_Doc_Entrante`) REFERENCES `tipo_doc_entrante` (`id_Tipo_Doc_Entrante`) ON DELETE CASCADE ON UPDATE CASCADE,\n  CONSTRAINT `ra_dig_tipos_docum_lista_chequeo_ibfk_2` FOREIGN KEY (`tipo_doc_saliente_id_Tip_Doc_Saliente`) REFERENCES `tipo_doc_saliente` (`id_Tip_Doc_Saliente`) ON DELETE CASCADE ON UPDATE CASCADE\n) ENGINE=InnoDB AUTO_INCREMENT=375 DEFAULT CHARSET=latin1"
+                                     }
+                                 ]
+                    },
+                    {
+                        "queryNumber":  2,
+                        "sql":  "SHOW CREATE TABLE tipo_doc_series",
+                        "rowCount":  1,
+                        "rows":  [
+                                     {
+                                         "Table":  "tipo_doc_series",
+                                         "Create Table":  "CREATE TABLE `tipo_doc_series` (\n  `Id_Tipo_Doc_Series` int(10) unsigned NOT NULL AUTO_INCREMENT,\n  `Series_Documentales_Id_Series` int(10) unsigned NOT NULL,\n  `Consecutivo_Tip_Doc` varchar(45) NOT NULL,\n  `Descripcion_Documento` varchar(100) NOT NULL,\n  `Fecha_Creacion` datetime NOT NULL,\n  `Estado_Tipo` int(10) unsigned NOT NULL,\n  `PLANTILLA` longtext,\n  `EXTENSION_ARCHIVO` varchar(20) NOT NULL DEFAULT \u0027.DOCX\u0027,\n  `sub_serie_id_serie` int(10) unsigned DEFAULT NULL,\n  `codigo_documento` varchar(80) DEFAULT NULL,\n  `id_instrumento` int(10) unsigned DEFAULT NULL,\n  `tipo_doc_trasversal` int(10) unsigned NOT NULL DEFAULT \u00270\u0027,\n  PRIMARY KEY (`Id_Tipo_Doc_Series`,`Series_Documentales_Id_Series`),\n  KEY `Tipo_Doc_Series_FKIndex1` (`Series_Documentales_Id_Series`)\n) ENGINE=InnoDB AUTO_INCREMENT=225 DEFAULT CHARSET=latin1"
+                                     }
+                                 ]
+                    },
+                    {
+                        "queryNumber":  3,
+                        "sql":  "SELECT COUNT(*) AS reglas_con_subserie,\n       COUNT(CASE WHEN COALESCE(tipo_doc_series_Id_Tipo_Doc_Series, 0)\n                    \u003c\u003e COALESCE(tipos_doc_subseries_Id_Tipos_Doc_SubSerie, 0)\n                  THEN 1 END) AS reglas_con_referencias_distintas\nFROM ra_dig_tipos_docum_lista_chequeo\nWHERE subseries_documentales_Id_SubSeries \u003e 0",
+                        "rowCount":  1,
+                        "rows":  [
+                                     {
+                                         "reglas_con_subserie":  195,
+                                         "reglas_con_referencias_distintas":  0
+                                     }
+                                 ]
+                    },
+                    {
+                        "queryNumber":  4,
+                        "sql":  "SELECT \u0027ENTRANTE\u0027 AS direccion, tipo_doc_entrante_id_Tipo_Doc_Entrante AS id_tramite,\n       tipo_doc_series_Id_Tipo_Doc_Series AS id_tipologia_publica, COUNT(*) AS reglas\nFROM ra_dig_tipos_docum_lista_chequeo\nWHERE tipo_doc_entrante_id_Tipo_Doc_Entrante \u003e 0\nGROUP BY tipo_doc_entrante_id_Tipo_Doc_Entrante, tipo_doc_series_Id_Tipo_Doc_Series\nHAVING COUNT(*) \u003e 1\nUNION ALL\nSELECT \u0027SALIENTE\u0027, tipo_doc_saliente_id_Tip_Doc_Saliente,\n       tipo_doc_series_Id_Tipo_Doc_Series, COUNT(*)\nFROM ra_dig_tipos_docum_lista_chequeo\nWHERE tipo_doc_saliente_id_Tip_Doc_Saliente \u003e 0\nGROUP BY tipo_doc_saliente_id_Tip_Doc_Saliente, tipo_doc_series_Id_Tipo_Doc_Series\nHAVING COUNT(*) \u003e 1",
+                        "rowCount":  0,
+                        "rows":  [
+
+                                 ]
+                    }
+                ],
+    "mutationsExecuted":  false
+}

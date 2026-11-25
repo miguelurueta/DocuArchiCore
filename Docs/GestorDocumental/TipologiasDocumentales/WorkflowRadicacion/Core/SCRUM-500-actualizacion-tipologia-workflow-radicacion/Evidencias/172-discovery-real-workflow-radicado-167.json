@@ -1,0 +1,132 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-23T15:14:00.041Z",
+  "status": "blocked",
+  "phase": "WFR_actor_and_permission",
+  "code": "REAL_SQL_READ_FAILED",
+  "gestionRelation": [
+    {
+      "Id_Remit_Dest_Int": 141,
+      "Relacion_Workflow": 137,
+      "Relacion_Id_Usuario_Radicacion": 27
+    }
+  ],
+  "discovery": [
+    {
+      "alias": "WF",
+      "tables": [
+        {
+          "TABLE_NAME": "configuracion_gabinete",
+          "ENGINE": "MyISAM"
+        },
+        {
+          "TABLE_NAME": "configuracion_listado_ruta",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "estados_tarea_workflow",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "grupos_workflow",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "inicio_tareas_workflow",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "ENGINE": "MyISAM"
+        },
+        {
+          "TABLE_NAME": "rutas_workflow",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "ENGINE": "InnoDB"
+        }
+      ],
+      "actors": [
+        {
+          "IdUsuario": 137,
+          "IdGestion": 141,
+          "IdGrupo": 44,
+          "IdRuta": 9,
+          "IdActividad": 91,
+          "EstadoGrupo": 1,
+          "EstadoRuta": 1,
+          "NombreRuta": "CONTABILIDADCCV"
+        }
+      ],
+      "routes": [],
+      "permissions": [
+        {
+          "Usuario_Workflow_idU_suario": 137,
+          "UTIL_WF_UPDATE_TIPOLOGIA": 0
+        }
+      ],
+      "configuredTramiteFields": [
+        {
+          "Nombre_Campo": "TRAMITE",
+          "campo_tramite": 1,
+          "routeId": 9
+        }
+      ],
+      "tasks": [
+        {
+          "IdTarea": 1149,
+          "RADICADO": "2600496700167",
+          "ID_GABINETE": 13,
+          "estado_modulo_radicado": 0,
+          "NombreTramite": "FACTURA FLUJO",
+          "routeId": 9
+        }
+      ]
+    },
+    {
+      "alias": "WFR",
+      "tables": [
+        {
+          "TABLE_NAME": "configuracion_gabinete",
+          "ENGINE": "MyISAM"
+        },
+        {
+          "TABLE_NAME": "configuracion_listado_ruta",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "estados_tarea_workflow",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "grupos_workflow",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "inicio_tareas_workflow",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "ENGINE": "MyISAM"
+        },
+        {
+          "TABLE_NAME": "rutas_workflow",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "ENGINE": "InnoDB"
+        }
+      ],
+      "actors": [],
+      "routes": [],
+      "permissions": [],
+      "configuredTramiteFields": [],
+      "tasks": []
+    }
+  ],
+  "realPatchSent": false
+}

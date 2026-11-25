@@ -1,0 +1,55 @@
+﻿{
+    "schemaVersion":  1,
+    "issue":  "SCRUM-500",
+    "validatedAtUtc":  "2026-11-20T19:37:21.6899140Z",
+    "scope":  "HTTP_and_recovery_proposal_artifacts_only",
+    "documents":  [
+                      {
+                          "path":  "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/design.md",
+                          "sha256":  "56c54a4e5d16875001a66371478a72e0e0e51047888476c267d54071c1c127fa"
+                      },
+                      {
+                          "path":  "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/refinement.md",
+                          "sha256":  "7aeaf0c5107e40b33b72d74565f7adccbc63c6f7563c33e5adc186d725858f8d"
+                      },
+                      {
+                          "path":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/04-Contrato-Http-Y-Recuperacion-Propuesta.md",
+                          "sha256":  "57a30124e51c71fb81410e07f6d3996e285b8667bb6b09aac46ca55cdad999e4"
+                      },
+                      {
+                          "path":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/05-Pruebas.md",
+                          "sha256":  "5844bba7f1e0e353badd3df67634a1780705ea48fd78d9ed2eda0a977c5a11f7"
+                      }
+                  ],
+    "checks":  [
+                   {
+                       "exitCode":  0,
+                       "command":  "openspec.cmd validate scrum-500-prompt-04-api-workflow-radicaci-n-y-comp --strict",
+                       "result":  "Change \u0027scrum-500-prompt-04-api-workflow-radicaci-n-y-comp\u0027 is valid"
+                   },
+                   {
+                       "command":  "git -c core.safecrlf=false diff --check",
+                       "exitCode":  0
+                   },
+                   {
+                       "result":  "passed",
+                       "count":  34,
+                       "check":  "Local links"
+                   },
+                   {
+                       "result":  "passed",
+                       "count":  6,
+                       "check":  "Source hashes"
+                   }
+               ],
+    "supersedesDocumentHashes":  "26-validacion-revision-almacenamiento.json",
+    "pending":  [
+                    "P-04 final DTO and HTTP matrix approval",
+                    "P-06 writer coordination, durable record, commit proof and recovery",
+                    "PR composition and atomic implementation task map"
+                ],
+    "newApiImplemented":  false,
+    "apiTestsExecuted":  false,
+    "databaseMutationsExecuted":  false,
+    "runtimeAcceptance":  "not_evaluated"
+}

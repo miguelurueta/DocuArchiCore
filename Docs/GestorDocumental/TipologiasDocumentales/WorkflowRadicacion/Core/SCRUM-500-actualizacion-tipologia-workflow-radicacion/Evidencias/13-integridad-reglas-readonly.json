@@ -1,0 +1,31 @@
+﻿{
+    "schemaVersion":  1,
+    "issue":  "SCRUM-500",
+    "executedAtUtc":  "2026-11-20T16:15:15.4316352Z",
+    "status":  "completed",
+    "mode":  "read_only_schema_and_aggregate_counts",
+    "configurationSource":  "appsettings.Development.json (coordinator)",
+    "alias":  "DA",
+    "sqlPath":  null,
+    "sqlSha256":  "b3af544adbf3fdb6296d4ea961e5ddc39be1342a74b4eeafdd9013a086ea6e81",
+    "queryCount":  1,
+    "results":  [
+                    {
+                        "queryNumber":  1,
+                        "sql":  "SELECT COUNT(*) AS reglas_totales,\n       COUNT(CASE WHEN COALESCE(r.tipo_doc_series_Id_Tipo_Doc_Series, 0) \u003c= 0 THEN 1 END) AS sin_id_publico,\n       COUNT(CASE WHEN t.Id_Tipo_Doc_Series IS NULL THEN 1 END) AS sin_catalogo,\n       COUNT(CASE WHEN r.subseries_documentales_Id_SubSeries \u003e 0 AND COALESCE(r.tipos_doc_subseries_Id_Tipos_Doc_SubSerie, 0) \u003c= 0 THEN 1 END) AS subserie_sin_referencia,\n       COUNT(CASE WHEN COALESCE(r.series_documentales_Id_Series, 0) \u003c= 0 THEN 1 END) AS sin_serie,\n       COUNT(CASE WHEN t.Id_Tipo_Doc_Series IS NOT NULL AND COALESCE(r.series_documentales_Id_Series, 0) \u003c\u003e t.Series_Documentales_Id_Series THEN 1 END) AS serie_difiere_catalogo,\n       COUNT(CASE WHEN t.Id_Tipo_Doc_Series IS NOT NULL AND COALESCE(r.subseries_documentales_Id_SubSeries, 0) \u003c\u003e COALESCE(t.sub_serie_id_serie, 0) THEN 1 END) AS subserie_difiere_catalogo\nFROM ra_dig_tipos_docum_lista_chequeo r\nLEFT JOIN tipo_doc_series t ON t.Id_Tipo_Doc_Series = r.tipo_doc_series_Id_Tipo_Doc_Series",
+                        "rowCount":  1,
+                        "rows":  [
+                                     {
+                                         "reglas_totales":  277,
+                                         "sin_id_publico":  0,
+                                         "sin_catalogo":  0,
+                                         "subserie_sin_referencia":  0,
+                                         "sin_serie":  0,
+                                         "serie_difiere_catalogo":  0,
+                                         "subserie_difiere_catalogo":  63
+                                     }
+                                 ]
+                    }
+                ],
+    "mutationsExecuted":  false
+}

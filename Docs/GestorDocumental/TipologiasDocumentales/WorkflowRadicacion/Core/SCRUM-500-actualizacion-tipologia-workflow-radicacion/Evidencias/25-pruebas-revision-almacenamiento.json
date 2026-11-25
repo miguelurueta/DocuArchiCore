@@ -1,0 +1,92 @@
+﻿{
+    "schemaVersion":  1,
+    "issue":  "SCRUM-500",
+    "recordedAtUtc":  "2026-11-20T19:30:42.7771039Z",
+    "scope":  "existing_storage_unit_tests_with_mocks_and_own_temporary_files",
+    "command":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:BuildProjectReferences=false --filter \u0027FullyQualifiedName~StoragePhysicalPhaseExecutorTests|FullyQualifiedName~ExpedienteIndiceXmlWriterTests|FullyQualifiedName~ExpedienteIndiceXmlServiceTests|FullyQualifiedName~ExpedienteIndiceXmlBuilderTests\u0027 --logger \u0027trx;LogFileName=scrum500-almacenamiento-expediente.trx\u0027 --results-directory .tmp/scrum500-almacenamiento-expediente-tests --verbosity quiet",
+    "exitCode":  0,
+    "total":  10,
+    "passed":  10,
+    "failed":  0,
+    "notExecuted":  0,
+    "tests":  [
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StoragePhysicalPhaseExecutorTests.ExecuteAsync_ShouldCompensate_WhenWriterFails",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.ExpedienteIndiceXmlWriterTests.UpdateAsync_ShouldAppendDocumentoIndizado_WhenXmlIsValid",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.ExpedienteIndiceXmlBuilderTests.Build_ShouldCreateDocumentModel_WhenInputIsValid",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.ExpedienteIndiceXmlWriterTests.UpdateAsync_ShouldThrow_WhenXmlDoesNotExist",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.ExpedienteIndiceXmlBuilderTests.Build_ShouldThrow_WhenPhysicalMetadataMissing",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.ExpedienteIndiceXmlServiceTests.ExecuteAsync_ShouldReturnNoExpediente_WhenExpedienteResultMissing",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.ExpedienteIndiceXmlServiceTests.ExecuteAsync_ShouldCallWriter_WhenLegacyConditionsAreMet",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StoragePhysicalPhaseExecutorTests.ExecuteAsync_ShouldReturnCompleted_WhenPhysicalFlowSucceeds",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.ExpedienteIndiceXmlBuilderTests.Build_ShouldFallbackToIdTipoDocumento_WhenTipologiaTextIsMissing",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StoragePhysicalPhaseExecutorTests.ExecuteAsync_ShouldKeepCompleted_WhenExpedienteIndiceXmlFailsPostCommit",
+                      "outcome":  "Passed"
+                  }
+              ],
+    "executedBinaries":  [
+                             {
+                                 "path":  "tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0/TramiteDiasVencimiento.Tests.dll",
+                                 "sha256":  "191af7bfe49ce4f10481d963e77f7dc6b3a0c38975fd60cca83be0416d5277be"
+                             },
+                             {
+                                 "path":  "tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0/MiApp.Services.dll",
+                                 "sha256":  "ad390aab6b348aa80c90a0a6724ec58648d67d34347a929858c1fd87a42f51ff"
+                             },
+                             {
+                                 "path":  "tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0/MiApp.Repository.dll",
+                                 "sha256":  "8470175deea61c9bc761952b0b7bfdf30f9dbe288af857a76fbc2a9322bed662"
+                             },
+                             {
+                                 "path":  "tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0/MiApp.Models.dll",
+                                 "sha256":  "cf4dc705cb83da6602c27716591c4a61a5166503eefe1b82ab15eba79cd2826a"
+                             },
+                             {
+                                 "path":  "tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0/MiApp.DTOs.dll",
+                                 "sha256":  "d744f4259431789f0717b2fd970a3613c150c3cd61bd4bb5695933b492c556e9"
+                             }
+                         ],
+    "trx":  {
+                "sha256":  "842ec52c93f6b3a183b9550772d5dde524c489a1776b3c822970b39b2c0bd749",
+                "path":  ".tmp/scrum500-almacenamiento-expediente-tests/scrum500-almacenamiento-expediente.trx"
+            },
+    "warnings":  [
+                     "Existing compilation/package warnings",
+                     "NU1900 vulnerability metadata unavailable; execution completed"
+                 ],
+    "limitations":  [
+                        "Referenced projects not rebuilt; local compiled dependencies used",
+                        "No real database, authenticated HTTP, crash or multiprocess recovery test",
+                        "H-03/H-05/H-06 based on source inspection, not reproduced by these tests"
+                    ],
+    "newApiImplemented":  false,
+    "newApiAcceptance":  "not_evaluated",
+    "databaseMutationsExecuted":  false
+}

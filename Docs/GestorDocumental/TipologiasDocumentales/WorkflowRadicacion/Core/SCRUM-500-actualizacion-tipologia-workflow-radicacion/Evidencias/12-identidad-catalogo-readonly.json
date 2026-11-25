@@ -1,0 +1,23 @@
+﻿{
+    "schemaVersion":  1,
+    "issue":  "SCRUM-500",
+    "executedAtUtc":  "2026-11-20T16:14:00.3658178Z",
+    "status":  "completed",
+    "mode":  "read_only_schema_and_aggregate_counts",
+    "configurationSource":  "appsettings.Development.json (coordinator)",
+    "alias":  "DA",
+    "sqlPath":  null,
+    "sqlSha256":  "7a56cde3c9477b8d8c7eb1453290b61cc5476ef6fc79434d7b917cc435439016",
+    "queryCount":  1,
+    "results":  [
+                    {
+                        "queryNumber":  1,
+                        "sql":  "SELECT Id_Tipo_Doc_Series AS id_tipologia_publica, COUNT(*) AS registros_catalogo FROM tipo_doc_series GROUP BY Id_Tipo_Doc_Series HAVING COUNT(*) \u003e 1",
+                        "rowCount":  0,
+                        "rows":  [
+
+                                 ]
+                    }
+                ],
+    "mutationsExecuted":  false
+}

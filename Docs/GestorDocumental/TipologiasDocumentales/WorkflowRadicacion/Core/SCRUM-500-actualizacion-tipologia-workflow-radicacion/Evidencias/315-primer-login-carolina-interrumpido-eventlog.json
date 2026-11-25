@@ -1,0 +1,30 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T22:24:52.865Z",
+  "phase": "first_login_attempt_interrupted_by_host_eventlog_permissions",
+  "caseId": "REAL-RA-03-PERMISO",
+  "status": "HOST_STOPPED_LOGIN_NOT_COMPLETED",
+  "hostPid": 29224,
+  "stoppedOwnedHost": true,
+  "diagnosis": {
+    "exceptionTypes": [
+      "System.AggregateException",
+      "System.InvalidOperationException",
+      "System.ComponentModel.Win32Exception"
+    ],
+    "eventLogWriteDenied": true,
+    "relevantStackMethods": [
+      "System.Diagnostics.EventLogInternal.OpenForWrite",
+      "Microsoft.Extensions.Logging.EventLog.EventLogLogger.WriteMessage",
+      "Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware.TryGetHttpsPort"
+    ]
+  },
+  "reason": "El primer POST de login no completó la emisión JWT; el host falló escribiendo EventLog de Windows desde el sandbox. Requiere ejecutar el host fuera del sandbox, sin modificar configuración de aplicación ni almacenamiento.",
+  "sourceCheckpointSha256": "6d8c710f52e3a31a70a4c01b1ade14e8ef0fafde2096a0f14b57087943c3e538",
+  "storageFilesVerified": 20,
+  "realPatchSent": false,
+  "newJwtObtained": false,
+  "permissionChanges": false,
+  "realDatabaseWrites": false,
+  "hostManifestSha256": "1211e91cbc24c7655be1a70c39f5004d2a886f42be94b2cb68e89e2590395ad5"
+}

@@ -1,322 +1,207 @@
-## Context
+# Diseño — SCRUM-500: actualización de tipología en Workflow/Radicación
 
-- Jira issue key: SCRUM-500
-- Jira summary: Prompt 04 — API Workflow/Radicación y componentes comunes
-- Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-500
+Estado: implementación en curso por instrucción de continuar el flujo. El diseño, la matriz 08 y la composición nativa cierran las definiciones 3.10..3.12; las verificaciones runtime siguen pendientes en las tareas de aceptación. D-01..D-16 conservan el alcance y las aclaraciones del usuario. Las evidencias 35/36 acreditan el plan, y 37/39/40/41 registran los primeros componentes instalados y probados; no constituyen aprobación de publicación.
 
 ## Context Reference
 
 <!-- code-readability-policy: v1 -->
 <!-- documentation-local-policy: v1 -->
-- Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08)
-- Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md (DOC-01..08): validacion local al cierre, sin tareas nuevas en CI.
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
-- Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
 
-## Problem Statement
+- Jira: https://contasoftcompany.atlassian.net/browse/SCRUM-500.
+- PR coordinador: https://github.com/miguelurueta/DocuArchiCore/pull/792.
+- Contexto regenerado: openspec/context/multi-repo-context.md.
+- Restricciones: openspec/context/OPSXJ_BACKEND_RULES.md; prevalece el registro DI modular exigido por el prompt específico.
+- Fuente funcional: Docs/Architecture/GestorDocumental/TipologiasDocumentales/Core/SCRUM-PENDIENTE-actualizacion-tipologia-documental/EXPLORACION-Actualizacion-Tipologia-Documental.md y PROMPT-04-API-Workflow-Radicacion-Y-Componentes-Comunes.md en la misma carpeta.
+- Antecedentes: SCRUM-303, SCRUM-304, SCRUM-309, SCRUM-393 y SCRUM-408 de Docs/GestorDocumental/TipologiasDocumentales/Core/.
+- Evidencia propia: Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/.
+- Normas del coordinador: AGENTS.md, Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08), REGLA-DIAGNOSTICO-ERRORES-API.md (ERR-01..08) y REGLA-VALIDACION-DOCUMENTAL-LOCAL.md (DOC-01..08), estas últimas en la misma carpeta Core.
 
-OPSXJ-MANAGED-BEGIN:opsxj-prompt-a12f4e15c4db9c9e0623b8792d3ebc3b Fuente: Docs/Architecture/GestorDocumental/TipologiasDocumentales/Core/SCRUM-PENDIENTE-actualizacion-tipologia-documental/PROMPT-04-API-Workflow-Radicacion-Y-Componentes-Comunes.md # Prompt 04 — API Workflow/Radicación y componentes comunes
+## Alcance aprobado y límites
 
-Estado: prompt redactado para revisión; no acredita implementación ni ejecución.
-Dependencia: primero de los tres prompts. Integra los antiguos 00, 01, 02 y 03.
-Decisiones fuente: D-01 a D-12 de la exploración.
+SCRUM-500 implementará la API exclusiva de Workflow/Radicación, tres permisos independientes nuevos (Workflow, Radicación y Producción), la conexión del permiso existente de Migración y los componentes comunes requeridos por SCRUM-501/SCRUM-502. Los endpoints de Producción/Migración y su aceptación funcional pertenecen a esos tickets.
 
-## OBJETIVO
+Una selección positiva en WF/RA aplica la clasificación de una regla del trámite/dirección acreditados. Quitar mediante null explícito conserva área, serie, subserie y nombres. Todas las variantes conservan nombre e índices ajenos; bloquean firma electrónica/digital y expediente cerrado, y rechazan incertidumbre relevante. No se modifican los contratos ni los IDs del GET existente. No se incluyen edición de nombre, firma, eliminación, reemplazo binario, terminación de tareas ni una UI nueva.
 
-Crear la API nueva de actualización de tipología documental para Workflow y Radicación, con permiso independiente por módulo, y los componentes comunes que reutilizarán Producción (05) y Migración (06). Implementar funciones C# de producción nuevas y modificar únicamente las funciones necesarias del recorrido afectado.
+## Decisiones heredadas y trazabilidad
 
-Entregar en este mismo prompt implementación, pruebas, E2E de Workflow y Radicación, validación arquitectónica y documentación técnica propia. No exponer las APIs de Producción/Migración ni considerarlas implementadas por construir componentes comunes.
+| Decisión | Aplicación en SCRUM-500 | Requisito |
+|---|---|---|
+| D-01 y D-02 | Conservar separadas las futuras APIs de Producción/Migración y preparar sus dependencias; no implementarlas aquí | RQ-08 |
+| D-03 | Una selección positiva WF/RA aplica clasificación de la regla; comprobar UNICO excluyendo el propio documento | RQ-02, RQ-06 |
+| D-04 | Campo IdTipologiaDocumental presente con positivo o null; omisión distinta de null | RQ-01, RQ-03 |
+| D-05 y D-06 | Retirada condicionada por política acreditada; conservar clasificación y nombres | RQ-03, RQ-06 |
+| D-07 y D-08 | Consultar ambas firmas; incertidumbre o consulta fallida impiden la escritura | RQ-05 |
+| D-09 | Comprobar todos los expedientes asociados relevantes | RQ-05, RQ-06 |
+| D-10 | Contexto solicitado explícito; permisos y controles de recurso independientes | RQ-01, RQ-04 |
+| D-11 | Integrar permisos, resolución y persistencia comunes; separar efectos de cada variante | RQ-04, RQ-06, RQ-08 |
+| D-12 | Pruebas, E2E y documentación propias con resultados por API | RQ-07, RQ-08 y normas LEG/DOC |
+| D-13 | Admitir tipologías de otras series/subseries configuradas para el trámite en WF/RA; la clasificación actual no excluye por sí sola una selección | RQ-02; aclara D-03 sin cambiar el origen de selección |
+| D-14 | Exigir inventario y registro del documento existentes y vinculados al gabinete/documento acreditados; ausencia de cualquiera bloquea toda variante de cambio | RQ-06; aclaración expresa del usuario durante el refinamiento |
+| D-15 | No bloquear por ausencia acreditada de expediente; con documento/inventario válidos, continuar sin crear expediente/índice ni escribir XML de expediente | RQ-05, RQ-06; confirmación expresa del usuario, cierra P-05 |
+| D-16 | No modificar almacenamiento existente; la actualización y recuperación de tipología usan componentes propios y capacidades reutilizadas sin cambiar sus contratos/comportamiento | RQ-06, RQ-08; límite explícito del usuario tras la revisión de almacenamiento |
 
-## ALCANCE PARTICULAR Y RUTAS PROPUESTAS
+## Arquitectura propuesta
 
-| Elemento | Ubicación propuesta |
+El Controller autenticado valida binding y contexto de claims, delega al servicio/caso de uso y traduce el resultado a AppResponses y HTTP. El servicio coordina interfaces de resolución/autorización, restricciones, planificación, persistencia y auditoría. AutoMapper sigue la organización existente. SQL y conexión/transacción pertenecen a Repository; no se trasladan a Controller.
+
+El plan de mutación distingue aplicar clasificación de regla WF/RA, cambiar solo tipología y quitarla conservando clasificación. La variante se determina por la operación del servidor, nunca por una capacidad libre del cliente. En este ticket solo se publica la primera API; la preparación interna de las otras variantes no acredita sus endpoints.
+
+P-01: rutas HTTP y físicas confirmadas por el usuario el 2026-11-20:
+
+| Repositorio | Ruta confirmada |
 |---|---|
-| Controller de esta API | DocuArchi.Api/Controllers/GestorDocumental/TipologiasDocumentales/Actualizacion/WorkflowRadicacion/ |
-| DTOs base y de esta API | MiApp.DTOs/DTOs/GestorDocumental/TipologiasDocumentales/Actualizacion/ |
-| Modelos internos, solo si hacen falta | MiApp.Models/Models/GestorDocumental/TipologiasDocumentales/Actualizacion/ |
-| Servicio y componentes comunes | MiApp.Services/Service/GestorDocumental/TipologiasDocumentales/Actualizacion/ con subcarpetas de responsabilidad |
-| Repositorios y consultas | MiApp.Repository/Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ |
-| Documentación de la implementación | Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-[ID]-actualizacion-tipologia-workflow-radicacion/ |
-| E2E y escenarios | Tools/e2e-agent/; reutilizar el inventario y runners existentes |
+| DocuArchi.Api | Controllers/GestorDocumental/TipologiasDocumentales/Actualizacion/WorkflowRadicacion/ |
+| MiApp.DTOs | DTOs/GestorDocumental/TipologiasDocumentales/Actualizacion/ |
+| MiApp.Models | Models/GestorDocumental/TipologiasDocumentales/Actualizacion/, solo para modelos necesarios; perfiles en sus rutas actuales |
+| MiApp.Services | Service/GestorDocumental/TipologiasDocumentales/Actualizacion/, separando responsabilidades cuando corresponda |
+| MiApp.Repository | Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/ |
+| DocuArchiCore | tests/TramiteDiasVencimiento.Tests/, Tools/e2e-agent/ y la carpeta documental propia |
 
-Ruta HTTP candidata para revisión: PATCH /api/gestor-documental/tipologias-documentales/actualizacion/workflow-radicacion/{idDocumento}. Confirmarla junto con las rutas físicas antes de crear componentes, conforme a las reglas locales. No es un endpoint encontrado en el código ni una ruta aprobada por la conversación.
+DI se amplía en DocuArchi.Api/Infrastructure/DependencyInjection/GestorDocumentalServiceCollectionExtensions.cs, junto al registro actual AddTipologiasDocumentales. Mantener Program.cs con llamadas de alto nivel. No se fijan nombres definitivos de clases o firmas antes de cerrar fuentes y contrato.
 
-## ETAPA 0 — VERIFICACIÓN Y CIERRE TÉCNICO ANTES DE ESCRIBIR CÓDIGO
+## Contrato y resolución de identidad
 
-Resolver V-01 a V-10 de la exploración con evidencia local. Continuar con decisiones ya autorizadas; no volver a pedirlas. Si falta una decisión funcional real, presentar una recomendación concreta, una por vez, y continuar solo con el trabajo independiente.
+P-01 confirmada: PATCH /api/gestor-documental/tipologias-documentales/actualizacion/workflow-radicacion/{idDocumento}.
 
-1. Identificar el SCRUM real, rutas, proyectos, DI, serialización, autenticación y consumidores. Preparar una matriz concreta de los tres endpoints, del DTO base y de sus campos específicos; 05/06 no pueden depender de un contrato imaginado.
-2. Contrastar el esquema y las restricciones de perfiles, gabinete, inventario, índice, relaciones de expediente y configuración del trámite. Utilizar DDL verificado o metadatos de un ambiente autorizado, sin divulgar secretos. No asumir que un modelo histórico prueba el esquema desplegado.
-3. Trazar el ID público de tipo_doc_series hasta la regla de ra_dig_tipos_docum_lista_chequeo del trámite/dirección. Comprobar referencia de subserie y cardinalidad. Determinar si la selección pública actual permite recuperar una única regla. Si no, diseñar y confirmar una desambiguación explícita antes de fijar el contrato; no seleccionar First() arbitrariamente ni sustituir el ID del catálogo existente.
-4. Identificar fuentes y valores exactos de firma electrónica, ESTADO_FIRMA_DIGITAL y ESTADO_EXPEDIENTE. Determinar cómo se tratan firma retirada, metadatos faltantes, múltiples relaciones e inconsistencias, sin defaults permisivos.
-5. Identificar políticas para quitar tipología por módulo. WF/RA debe acreditar OBLIGA_LISTA_CHEQUEO desde RA_DIG_CONFIG_DIGITALIZACION del trámite/dirección. Preparar reutilización para Producción y Migración sin inventarles políticas ni implementar sus APIs.
-6. Diseñar la autorización del recurso para los dos contextos: una tarea relacionada no acredita por sí sola acceso a ella, y conocer un radicado/gabinete no acredita permiso de escritura. Identificar los mecanismos reales de acceso y relaciones; registrar exactamente cuáles se reutilizan.
-7. Concretar contrato HTTP, binding de campo presente-null, categorías de error/status, misma asignación y concurrencia. Documentar los puntos donde wrappers actuales pierden causa.
-8. Concretar y comprobar la coordinación SQL/XML con pruebas de fallos, antes de portar la secuencia vieja. El escritor actual de almacenamiento agrega nodos y no debe utilizarse como si cambiara el existente.
+IdDocumento identifica el documento almacenado, no el inventario ni el registro de producción. El gabinete y contexto deben resolver una identidad inequívoca. El contrato completo está definido técnicamente en 06-Contrato-HTTP.md de la carpeta propia, conforme al encargo del usuario y las normas de tasks.md: Contexto/NombreGabinete/IdTipologiaDocumental presente; WF requiere IdTareaWf y admite hint IdRutaWf y Radicado; RA requiere Radicado y admite Tipo entrante/saliente para desambiguar. Sus tipos, presencia/null, mezcla de contextos y validaciones están fijados allí. Usuario/alias/clasificación se obtienen en servidor.
 
-Registrar el resultado en la documentación propia: fuente, símbolo/esquema, decisión, prueba prevista y evidencia. Un dato técnico no comprobado no se rellena con un supuesto.
+El discriminador de contexto admite solo WORKFLOW o RADICACION y selecciona su permiso antes de resolver tipologías. La existencia de IDs Workflow no transforma una operación de Radicación. Alias y usuario proceden del servidor. No aceptar nombres/descripciones del cliente como fuente de persistencia o auditoría.
 
-## PERMISOS DE LOS CUATRO MÓDULOS — CONTENIDO INTEGRADO DE 01
+Usar binding que distinga presencia de IdTipologiaDocumental y null, con pruebas de JSON serializado. Rechazar cero, negativos, omisión y tipos incorrectos antes de escribir.
 
-Implementar tres capacidades nuevas y reutilizar Migración, manteniendo independencia:
+P-02: conservar el ID público tipo_doc_series.Id_Tipo_Doc_Series y resolver la regla por trámite/dirección/ID. La lectura real no encontró multiplicidades en esa combinación ni IDs repetidos en el catálogo; no se requiere agregar un ID de regla al DTO ni cambiar el GET para los datos observados. Revalidar cardinalidad en cada escritura y conservar la PK de la regla internamente. P-04 define 409/TIPDOC-UPD-CONTEXT-AMBIGUOUS para multiplicidad acreditada, sin seleccionar First() ni rechazar una clasificación distinta por sí sola.
 
-| Módulo | Tabla comprobada por repositorio | Campo propuesto/existente | Claim propuesto/existente |
-|---|---|---|---|
-| Workflow | permisos_usuario_workflow | Nuevo propuesto UTIL_WF_UPDATE_TIPOLOGIA | Propuesto wf.documentos.cambiar-tipologia |
-| Radicación | perfilar_usuario_radicador | Nuevo propuesto UTIL_RA_UPDATE_TIPOLOGIA | Propuesto ra.documentos.cambiar-tipologia |
-| Producción | remit_dest_interno_perfil_produccion | Nuevo propuesto UTIL_PR_UPDATE_TIPOLOGIA | Propuesto gd.produccion.documentos.cambiar-tipologia |
-| Migración | remit_dest_interno_perfil_produccion | Existente UTIL_MIGRA_UPDATE_TIPOLOGIA | Existente gd.mig.update.tipologia |
+D-13 aclara que es válido seleccionar tipologías de otras series/subseries respecto de la clasificación actual del archivo. No filtrar ni rechazar por esa diferencia. Dos opciones con igual descripción pero distintos IDs de catálogo no constituyen la ambigüedad de P-02. El 409 de P-04 corresponde a un conflicto o destino realmente indeterminado, nunca a la diversidad de clasificaciones ofrecidas.
 
-Confirmar nombres/tipos nuevos durante el cierre técnico, sin presentar propuestas como columnas ya existentes. Preparar migración idempotente con default 0 para campos nuevos y preservar el valor de Migración. No otorgar permisos por pertenecer a otro módulo ni por no encontrar perfil.
+El universo de búsqueda ya está definido por D-03 y las secciones 4.1 y 8 de la exploración: reglas de lista de chequeo del trámite/dirección acreditados. PROMPT-04 exige expresamente esa asociación y rechaza reglas ajenas al trámite/dirección. La regla elegida puede pertenecer a otra serie/subserie respecto del archivo actual; se aplica su clasificación conforme a D-03. No se necesita una decisión nueva sobre habilitar el catálogo completo ni se traslada a WF/RA la conservación de clasificación propia de otras APIs.
 
-Conectar modelos de perfiles, lectura/escritura de configuración mediante mecanismos administrativos existentes, constructores de claims, catálogo y metadatos. Verificar renovación/reemisión de claims según el mecanismo actual. No basta agregar la propiedad o un literal de permiso.
+La resolución propuesta sigue estos pasos:
 
-Corregir en el alcance tocado:
-- RadicacionPermissionMetadata declara permisos_usuario_radicacion; el repositorio real lee perfilar_usuario_radicador.
-- El metadato gd.mig.update.tipologia referencia UTIL_MIGRA_FORMATO_ARCHIVO; debe concordar con UTIL_MIGRA_UPDATE_TIPOLOGIA usado por el constructor.
+1. Obtener trámite y dirección desde el contexto autorizado de escritura.
+2. Buscar reglas aplicables al ID público dentro de ese trámite/dirección, conservando ID_TIPO_DOCUMENTAL_CHEQUEO y clasificación. Exigir exactamente una; una lectura acotada debe permitir detectar al menos dos, sin ocultarlas con Limit=1.
+3. Resolver el catálogo por ID público y Series_Documentales_Id_Series de la regla, pues su PK es compuesta. Si la regla tiene subserie, acreditar la relación subserie/serie y que tipos_doc_subseries_Id_Tipos_Doc_SubSerie corresponda al ID público seleccionado y validado en tipo_doc_series. El preflight real 142/147/148 y el catálogo productivo existente demuestran que esa referencia no se resuelve leyendo tipos_doc_subseries: 195 reglas con subserie usan el ID público y ninguna tiene la fila histórica que el lector nuevo exigía. No exigir esa fila ajena al catálogo operativo ni crearla para permitir la operación. Conservar rechazo de regla ausente/ambigua, referencias contradictorias y catálogo/serie/subserie/área incoherentes. Detalle del caso real y corrección en 15-Caso-Real-RA-16281.md de la carpeta propia.
+4. Tomar área/serie/subserie y nombres desde las fuentes de la regla según D-03. No exigir que sub_serie_id_serie del catálogo coincida con la subserie de la regla: se observaron 63 diferencias y la exploración fija la regla como fuente de la clasificación de destino.
+5. Sin regla o referencias válidas: rechazar sin escribir y clasificar la causa en P-04. Con una sola regla válida, continuar las demás restricciones y usar sus flags sin agruparlos con los de otras reglas. Una multiplicidad inesperada no autoriza una selección arbitraria ni una combinación de clasificaciones.
 
-Revisar la aplicabilidad de ambas correcciones y probarlas; no migrar el sistema completo de permisos. AdministracionClaimsProvider filtra ADM_: no registrar solo los nuevos códigos en adm_permiso esperando que ese proveedor los emita.
+La prueba futura debe distinguir tipologías con IDs distintos y reglas distintas con el mismo ID público; no basta probar un catálogo sin duplicados.
 
-No crear nuevas APIs de administración ajenas a las tres acordadas. Si los mecanismos actuales no pueden asignar las capacidades, concretar una forma operativa autorizada y verificable en el diseño.
+Hallazgo adicional de fuente: Gestion/Class_ra_tipo_doc_series.vb, Retorna_nombre_tipo_documental, consulta tipo_doc_series.Id_Tipo_Doc_Series incluso para la llamada con subserie. Sus parámetros id_serie e id_Sub_serie no filtran esa consulta. Esto demuestra el catálogo consultado por ese helper, pero no que las dos referencias guardadas en cada regla coincidan ni que exista una clave única por trámite/dirección/ID público.
 
-## CONTRATO Y CONTEXTO DE WORKFLOW/RADICACIÓN
+Se ejecutó Sql/02-verificar-reglas-tipologia.sql y dos comprobaciones complementarias de solo lectura con la configuración del coordinador. Evidencias 11/12/13: 277 reglas, ninguna sin ID público/catálogo/serie; 195 con subserie, ninguna sin referencia ni con las dos referencias de tipo distintas; ninguna combinación trámite/dirección/ID repetida y ningún ID de catálogo repetido. Hay 63 diferencias entre subserie de regla y catálogo, sin diferencias de serie. Se conservan como dato observado, sin corregirlas ni declararlas errores automáticamente.
 
-El contrato base identifica gabinete/documento y contiene la selección presente-null. Definir el discriminador de operación con solo WORKFLOW o RADICACION y acreditarlo en servidor. Prohibir que el resultado de resolución del catálogo cambie qué permiso autoriza la escritura.
+El DDL observado muestra InnoDB en ambas tablas, PK de regla ID_TIPO_DOCUMENTAL_CHEQUEO y PK de catálogo (Id_Tipo_Doc_Series, Series_Documentales_Id_Series). Los índices de la regla por trámite/tipología no son únicos. No se necesita una nueva migración por una ambigüedad no observada; el código debe validar cardinalidad y referencias al resolver y revalidar antes de persistir.
 
-Para Workflow, resolver tarea/ruta, trámite y dirección mediante providers reales y validar relación del documento con el contexto autorizado. Para Radicación, resolver identidad canónica del radicado y trámite/dirección a partir de fuentes verificadas. Fijar qué identificadores envía cada consumidor después de inspeccionarlo; los del cliente no sustituyen la resolución.
+## Reutilización comprobada y límites
 
-Si coexisten datos Workflow en una petición de Radicación, no cambiar automáticamente de contexto. Un usuario con permiso Workflow no puede invocar la operación de Radicación sin su permiso, ni al revés. Probar ambas negativas.
+| Componente real | Capacidad inspeccionada | Límite que debe conservar el diseño |
+|---|---|---|
+| IDapperCrudEngine.GetAllBeginTransAsync | Conexión/transacción recibidas; FOR UPDATE en MySQL/MariaDB/PostgreSQL y hint en SQL Server | Verificar proveedor, motores, índices, orden de bloqueo y cancelación; no demuestra aislamiento distribuido |
+| IDapperCrudTransactionalEngine.UpdateExactBeginTransV2Async | UpdateValues y filtros parametrizados; retorna TotalRecords mediante SetSuccess | Success=true con cero filas no demuestra una actualización; revisar semántica del proveedor y misma asignación |
+| ContextoDocumentalRepository | Radicado/usuario y relación de gabinete; consultas de tarea/ruta | Contexto de lectura no equivale por sí solo a autorización de escritura |
+| WorkflowContextResolver | Identidad Workflow, ruta, actividad, estado operativo y asignación directa | Comprobar aplicabilidad a actualización; no habilitar tareas de grupo ni relajar acceso por suposición |
+| RadicacionContextResolver | Fuente canónica de radicado y validación del campo de relación | Acreditar documento y capacidad de escritura, además de resolución del contexto |
+| SolicitaListaTipologiasDocumentalesRepository | Catálogo, reglas y OBLIGA_LISTA_CHEQUEO | El GET agrupa reglas; Limit=1/ausencia=false no autorizan una retirada |
+| FirmaElectronicaDocumentoRepository | Último certificado por documento/gabinete | El resultado actual no conserva identidad de versión; extender lectura interna para distinguir actual/histórica sin cambiar el GET. No se identificó marca de retirada; no inferirla de revocación del certificado |
+| ExpedienteIndiceXmlWriter.UpdateAsync | Semáforo por archivo en proceso, temporal, respaldo e inserción de nodo | Hace AppendChild; no sirve como actualizador de tipología existente ni prueba bloqueo entre procesos |
 
-El ID público de selección debe representar una tipología del catálogo y resolverse a su regla del trámite. Si el diseño necesita un identificador adicional de regla, declararlo expresamente, verificar consistencia y compatibilidad y obtener la confirmación que corresponda; no dar distinto significado al mismo campo entre APIs.
+## Política, permisos y relaciones
 
-## REGLAS Y ESCRITURAS DE ESTA API
+P-03: el agente preparó Sql/01-agregar-permisos-tipologia-mysql51.sql con tres ALTER directos y el usuario informó su ejecución. Las lecturas autorizadas posteriores verificaron independientemente las tres columnas int(11), NOT NULL, DEFAULT 0. No se repite la migración ni se conceden capacidades a usuarios. Evidencias 14..17/19 incluyen columnas, motores, claves, índices, relaciones y recuentos para el alcance declarado en Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/02-Acceso-Restricciones-Y-Relaciones.md. Las tablas documentales y los 40 gabinetes observados usan InnoDB; esta observación no certifica otros ambientes ni aislamiento distribuido.
 
-Para una selección positiva:
-1. Exigir una regla asociada al trámite y dirección acreditados.
-2. Aplicar tipología y área/serie/subserie de esa regla según D-03; resolver sus nombres en servidor.
-3. Aplicar UNICO cuando corresponde, excluyendo el documento actual y controlando cambios concurrentes.
-4. Conservar el nombre del documento y otros índices ajenos a la clasificación autorizada.
-5. Actualizar las representaciones relacionadas y auditoría con valor anterior real.
+La confirmación histórica se conserva en Evidencias/08-aplicacion-permisos-reportada.json y su verificación independiente en 14-esquema-politica-firmas-expediente.json. El agente solo ejecutó lecturas. P-05 queda resuelta mediante D-14/D-15; la parte restante del refinamiento se concentra en contrato HTTP, protocolo de persistencia y composición.
 
-Para null:
-1. Comprobar que la política vigente del trámite/dirección no exige tipología.
-2. Quitar únicamente ID/descripción de tipología en las representaciones aplicables.
-3. Conservar exactamente área, serie, subserie y sus nombres.
-4. No convertir el -1 del legado en limpieza de clasificación completa.
+Campos verificados y capacidades a conectar: UTIL_WF_UPDATE_TIPOLOGIA / wf.documentos.cambiar-tipologia, UTIL_RA_UPDATE_TIPOLOGIA / ra.documentos.cambiar-tipologia y UTIL_PR_UPDATE_TIPOLOGIA / gd.produccion.documentos.cambiar-tipologia. Preservar UTIL_MIGRA_UPDATE_TIPOLOGIA / gd.mig.update.tipologia. El SQL de tres sentencias se ejecuta una sola vez por columna; no es un script idempotente y no requiere otra migración.
 
-No confundir OBLIGATORIO de un ítem con OBLIGA_LISTA_CHEQUEO de la configuración ni introducir una validación de terminación de Workflow dentro de esta escritura. No reproducir el fallo de unicidad que cuenta al propio documento.
+Conectar modelos de perfiles, lectura existente y asignación de capacidades al iniciar sesión, constructor de claims, catálogo, metadatos y renovación. Conforme a la aclaración del usuario, la configuración persistente de los flags se realiza mediante SQL manual autorizado; los lectores recuperan el perfil por identidad y alias del módulo. No se exige otro CRUD ni administración externa. El documento 33 y la evidencia 285 conservan el criterio anterior de 4.28 y acreditan persistencia/relectura con los componentes reales en MySQL desechable. Corregir la tabla declarada en RadicacionPermissionMetadata y el campo del metadato gd.mig.update.tipologia con pruebas. AdministracionClaimsProvider filtra ADM_; registrar solo en adm_permiso no basta para emitir estas capacidades. Revocar un flag se refleja en un JWT reemitido; no modifica los claims de un token ya emitido.
 
-Si falta inventario o expediente, resolver la alternativa con el esquema y las relaciones reales antes de habilitarla. La antigua búsqueda que devuelve ID cero no prueba que todas las escrituras posteriores sean válidas. No insertar un inventario nuevo como efecto implícito de cambiar tipología.
+Las reglas de acceso al recurso, firmas, estado y obligatoriedad se ejecutan también ante null y misma asignación. La matriz detallada y sus fuentes están en 02-Acceso-Restricciones-Y-Relaciones.md de la carpeta propia; evidencia 18 conserva sus hashes. Controles concretos:
 
-## COMPONENTES COMUNES — CONTENIDOS INTEGRADOS DE 02 Y 03
+- Workflow: identidad canónica, ruta/actividad y estado activo, propietario efectivo sin contradicciones y relación acreditada del documento. Distinguir tareas seleccionadas/no seleccionadas: el lector de bandeja exige FECHA_SELECCION IS NULL y no puede usarse como autorización universal. Radicación: actor IdUsuarioRadicador y relación del radicado/documento, sin sustituirlo por usuario de gestión. Revalidar antes de escribir y no conceder acceso por pertenencia a grupo.
+- Política: OBLIGA_LISTA_CHEQUEO por trámite/dirección (18 configuraciones con 0, 31 con 1). Solo una configuración válida con 0 permite null tras las demás restricciones; ausencia, multiplicidad, valor desconocido o consulta fallida no equivalen a false.
+- Firmas: comprobar fuentes digitales y certificado de documento/versión actual. De 54 certificados ligados a versión, 42 son históricos y 12 activos; no bloquear por una firma exclusivamente histórica sin acreditar la actual. Digital 0 no anula firma electrónica. Información ausente, inconsistente o fallida impide escribir conforme a D-08. No interpretar certificado revocado como firma retirada.
+- Expediente: combinar vínculos directos de inventario y de índice; comprobar todos los asociados. Solo estado 1 acredita disponibilidad. Otro valor, null, consulta fallida o ID positivo sin fila impiden escribir. No se observaron multiplicidades en los datos, pero las claves no garantizan su ausencia futura.
 
-Separar resolución de contexto/regla/política, autorización del recurso, consulta de firmas/estado, planificación de mutaciones y persistencia/auditoría/XML. Reutilizar interfaces y utilidades actuales cuando su semántica corresponda.
+D-14 confirmada por el usuario: deben existir tanto el registro del documento en su gabinete como un inventario único y válido en registro_producion_documental, vinculados a la identidad documental acreditada. Si falta cualquiera, bloquear sin modificar ninguna representación, crear registros faltantes ni auditar un cambio exitoso. Aplicar también ante null y misma asignación. Revalidar existencia y vínculo dentro del protocolo de persistencia; una desaparición concurrente no se convierte en éxito por cero filas.
 
-La planificación debe distinguir al menos tres efectos: aplicar clasificación de regla WF/RA, cambiar solo tipología conservando clasificación y quitar tipología conservando clasificación. La variante no puede ser elegida libremente por un campo del cliente.
+P-05 resuelta por D-15: no bloquear el cambio por ausencia acreditada de expediente directo y por índice. Con ambos registros requeridos presentes y válidos, continuar todas las demás validaciones y actualizar gabinete/inventario con la auditoría del cambio, sin crear expediente/índice ni escribir XML de expediente. Esta regla también aplica a null y misma asignación; su auditoría concreta conserva el cierre pendiente de P-04. Si aparece una asociación antes de persistir, revalidar sus restricciones y representaciones conforme al protocolo de concurrencia; no continuar usando una ausencia ya desactualizada. Una consulta fallida o una referencia rota no equivalen a ausencia legítima. Los 3.209 inventarios observados no acreditan por sí solos cada registro del gabinete.
 
-Preparar estos componentes para 05/06 con contratos internos comprobados y pruebas unitarias/integración. Esa preparación no implementa ni acredita el comportamiento público de Producción/Migración. Entregar sus dependencias documentadas para que los prompts posteriores no dupliquen SQL ni omitan validaciones.
+## Persistencia, concurrencia y recuperación
 
-## CASOS PARTICULARES DE PRUEBA Y E2E
+Precisión del usuario: esta API no agrega ningún documento al XML. Localiza el DocumentoIndizado ya existente por su Id de inventario y actualiza exclusivamente Tipologia_Documental; conserva los demás nodos/campos. Si el documento no está en un XML aplicable, rechazar sin agregarlo. La pregunta previa sobre incorporación simultánea se retira como decisión solicitada al usuario: fallos/conflictos son una obligación técnica del recorrido puntual, no una ampliación a almacenamiento o incorporación de documentos.
 
-- E2E separado para WORKFLOW y RADICACION: asignación positiva comprobada por HTTP y lectura independiente de gabinete/inventario/índice/XML.
-- En ambos: null permitido conserva clasificación; null obligatorio no produce escrituras; omisión no quita tipología.
-- Reglas ajenas al trámite/dirección y desambiguación de subseries se rechazan; IDs de catálogo/regla no son intercambiados.
-- Unicidad contra otro documento y contra el propio, cambio concurrente y dos documentos de un mismo expediente.
-- Permisos separados y contexto manipulado, relaciones no autorizadas, claims ausentes/invalidables y sesión con permiso de otro módulo.
-- Firma electrónica, firma digital, ambas, error de consulta y expediente cerrado, con rechazos sin efectos en ambos contextos.
-- Auditoría con valor anterior leído; XML con un único documento y sin nodo duplicado; compensación/fallos y Production.
-- Pruebas de construcción/lectura de los cuatro permisos y correcciones de metadatos. No declarar E2E de 05/06 ejecutados en este prompt.
-- Regresión focal del GET V1/V2, resolución explícita de contextos y serialización existente.
+D-16 limita el alcance: no modificar DocumentStorageOrchestrator, StorageTransactionCoordinator, StoragePhysicalPhaseExecutor, ExpedienteIndiceXmlWriter ni los compensadores de almacenamiento, sus contratos/DI/configuración o esquema. Tampoco cambiar indirectamente su comportamiento mediante utilidades compartidas, decoradores o sustituciones de servicios. Los hallazgos de la revisión se conservan como referencia; no son correcciones de SCRUM-500 ni una condición para terminarlo. La nueva actualización tendrá su propio recorrido de modificación/recuperación; las capacidades existentes podrán invocarse sin alterarlas cuando su semántica corresponda.
 
-## CRITERIOS DE ACEPTACIÓN PARTICULARES
+P-06 debe acreditar compatibilidad con escritores existentes sin exigir que almacenamiento adopte un nuevo bloqueo/protocolo. La exclusión entre solicitudes de la API nueva no demuestra exclusión con escritores que no participan. Resolver y probar esa interacción dentro del alcance autorizado; no prometer coordinación global ni restaurar respaldos completos sobre cambios posteriores por suposición. Si el diseño candidato requiere cambiar almacenamiento, descartarlo o replantearlo y conservar explícita la limitación técnica.
 
-La entrega 04 incluye su API, permisos/componentes comunes, E2E efectivos de ambos módulos y documentación propia. Las APIs de Producción/Migración no aparecen en OpenAPI por este prompt. La matriz de contrato queda lista para 05/06, con decisiones técnicas sustentadas y pendientes visibles si alguna no pudo cerrarse.
+La definición concreta vigente de recuperación está en 07-Recuperacion-Propia-Tipologia.md y su aceptación en la matriz 08. Reutiliza ra_log_inventario (PK verificada) como auditoría transaccional del cambio y manifiestos/respaldos propios para XML; no requiere otra tabla. El control propio no acredita exclusión de escritores ajenos al protocolo. La definición está cerrada; las operaciones, ventanas de fallo y pruebas de apagado deben acreditarse en 4.51..4.53 y 6.13, sin pedir una nueva decisión funcional ni modificar almacenamiento.
 
-## ROL ESPERADO
+P-06 conserva esta secuencia general, detallada en ese documento:
 
-Actúa como arquitecto e implementador backend .NET. Inspecciona primero el código real, ejecuta la implementación autorizada por este prompt y entrega evidencia verificable. No inventes tablas, columnas, firmas, estados o contratos existentes. Si una fuente difiere de la exploración, registra la diferencia antes de decidir.
+1. Resolver identidad y fuentes autorizadas. Determinar todas las filas/archivos afectados y su orden de bloqueo.
+2. Adquirir bloqueo por expediente/documento con el alcance requerido por la topología; un SemaphoreSlim local no cubre varios procesos.
+3. Abrir conexión/transacción y releer bajo bloqueo clasificación, reglas, política, firmas y relaciones; comprobar UNICO sin contar el propio documento.
+4. Construir una mutación explícita con valores anteriores reales. Si hay XML, localizar exactamente el DocumentoIndizado existente y preparar contenido y respaldo sin insertar un nodo duplicado.
+5. Aplicar escrituras SQL parametrizadas y auditoría en la transacción; comprobar filas esperadas y no convertir cero en éxito por defecto.
+6. Preparar un manifiesto durable propio antes del primer reemplazo, incluyendo identidad/PK de auditoría y hashes; reemplazar XML conservando respaldo y confirmar SQL después de los reemplazos. Resolver commit incierto por auditoría exacta tras acreditar que terminó la transacción anterior. La durabilidad del filesystem debe probarse, sin prometer atomicidad distribuida.
+7. Confirmar resultados persistidos antes de devolver éxito. Conservar respaldo/evidencia mientras haya incertidumbre; distinguir causa principal, rollback fallido y compensación fallida.
 
-## CONTEXTO Y LECTURA OBLIGATORIA
+El diseño fija reemplazos XML antes del commit y recuperación por auditoría/hashes desde un proceso nuevo; probar las ventanas de fallo es obligatorio. La aceptación distingue participantes propios y conflictos externos observables, con los límites explícitos de la matriz 08. No se promete exclusión global ni basta guardar XML antes del commit.
 
-Lee [la exploración consolidada](EXPLORACION-Actualizacion-Tipologia-Documental.md), sus decisiones D-01 a D-12, verificaciones V-01 a V-10, matriz de pruebas y fuentes F-01 a F-27. Revalida los HEAD y las fuentes tocadas: sus hashes son un snapshot de exploración, no prueba del estado actual.
+Inspección adicional de persistencia: ExpedienteIndiceXmlWriter usa nombres fijos .tmp/.bak, elimina el respaldo antes de retornar y su bloqueo es SemaphoreSlim del proceso. No permite conservar un respaldo identificado por operación hasta confirmar el SQL, ni prueba exclusión frente al legado u otros procesos. StorageDbCompensationRepository y StorageDeleteCompensationRepository escriben ra_log_sotorage_compensacion; registran compensaciones de alta/eliminación, no un protocolo de actualización recuperable de tipología. DocumentStorageOrchestrator ejecuta compensación tras el fallo físico post-commit mediante planes propios de almacenamiento. No aplicar esos planes a un documento existente: no equivalen a restaurar su clasificación anterior. Las fuentes están registradas en Evidencias/20-fuentes-persistencia-refinamiento.json de la carpeta propia.
 
-Lee los antecedentes SCRUM-303, SCRUM-304, SCRUM-309, SCRUM-393 y SCRUM-408 enlazados en la exploración. El GET existente de tipologías no implementa esta escritura.
+| Ventana de fallo a resolver en R.7 | Resultado exigido y límite actual |
+|---|---|
+| Antes de modificar SQL/XML | Abortar sin efectos; limpiar únicamente temporales de la operación |
+| SQL modificado sin commit, XML aún original | Rollback verificable y XML original conservado; una caída no debe perder evidencia de preparación |
+| Uno o varios XML reemplazados antes de confirmar SQL | Restaurar exactamente los anteriores si se acredita que no hubo commit, o completar el destino si se acredita el commit; conservar respaldos y evidencia durable ante resultado incierto |
+| SQL confirmado con XML pendiente o reemplazo parcial | No devolver éxito; completar o recuperar según el protocolo aprobado, impidiendo nuevas operaciones incompatibles mientras se resuelve |
+| Commit de resultado incierto o recuperación fallida | Releer estado durable bajo exclusión; no reintentar ni compensar a ciegas, no borrar respaldos y separar causa principal/secundaria en diagnóstico |
 
-Estas instrucciones pertenecen al coordinador. En cada traspaso a DocuArchi.Api, MiApp.DTOs, MiApp.Models, MiApp.Repository, MiApp.Services o Abstractions, incluye expresamente las normas, decisiones, rutas de documentación/evidencia, fuentes y commits revisados. Los AGENTS del coordinador no se heredan allí.
+Esta matriz concreta los oráculos pendientes; no declara implementados manifiesto, recuperador ni bloqueo. 07-Recuperacion-Propia-Tipologia.md define el uso de capacidades existentes y los componentes propios candidatos; R.7 sigue abierta por la condición de escritores del ambiente y la verificación requerida. La recuperación en memoria mediante catch no cubre una caída del proceso.
 
-## RESTRICCIONES CRÍTICAS
+Revisión solicitada del recorrido completo de almacenamiento: 03-Revision-Almacenamiento-Expediente.md de la carpeta propia documenta H-01..H-06 y evidencia 24/25. Se confirma que el índice XML solo se intenta con estado_expediente_electronico=2; esto es distinto de ESTADO_EXPEDIENTE=1 para disponibilidad. Antes de escribir XML en la nueva API, acreditar su aplicabilidad real y conservar el control de estado del expediente aunque no aplique archivo. El nodo existente se identifica por ID de inventario; no recalcular folios, orden, fechas o huellas al cambiar tipología. El fallo XML del almacenamiento se captura como POST_COMMIT_INCONSISTENCY, deja Completed y no llega al resultado público; ese comportamiento tolerante, documentado por SCRUM-185, no satisface la exigencia de coherencia de PROMPT-04. Su compensador físico puede eliminar el XML compartido y sus planes DB anulan/eliminan registros; no utilizarlos como restauración de una tipología existente. Las 10 pruebas focales existentes pasaron, incluida la que exige Completed ante ese fallo; no prueban recuperación durable. P-06 permanece abierta, sin decidir otra tabla ni modificar almacenamiento en este refinamiento.
 
-- Mantener las tres APIs separadas: Workflow/Radicación, Producción y Migración. No convertirlas en un endpoint genérico que decida el permiso exclusivamente por un campo enviado por cliente.
-- Conservar el nombre del documento. No incorporar edición de nombre, mover de expediente, reclasificación libre, firma, eliminación, reemplazo binario ni terminación de tareas.
-- Aplicar la selección positiva y null según la matriz D-01 a D-09. Quitar tipología conserva área, serie, subserie y todos sus nombres.
-- Bloquear firma electrónica o digital y rechazar si su consulta falla o no permite acreditar el estado. No interpretar un error como ausencia de firma ni heredar permisos de excepción de eliminación.
-- Bloquear expedientes asociados cerrados. Verificar los valores reales y todas las asociaciones relevantes; no convertir un estado desconocido o relación inconsistente en autorización.
-- Identidad, alias, usuario y permisos se resuelven en servidor. Comprobar acceso al recurso y contexto. No confiar en descripciones, nombres de clasificación, módulo, expediente o trámite declarados sin acreditarlos contra los datos.
-- No cambiar significado, IDs o respuesta del GET existente ni validar la autorización de escritura usando únicamente sus resultados.
-- Preservar cambios locales y antecedentes históricos; no modificar el repositorio viejo. No ejecutar DDL ni E2E mutantes en un ambiente o con cuentas no autorizados para esa ejecución.
-- No agregar tareas de CI. No confundir build, prompt-review, Swagger, simulaciones o preparación de fixtures con E2E real o aprobación arquitectónica.
+P-04 definida técnicamente según las normas de las tareas: comprobar todas las restricciones y responder 200 con valores persistidos y CambioAplicado=false si coinciden todos los efectos/representaciones, sin generar una mutación/auditoría de cambio ficticia. Igualdad del ID de tipología no basta: en selección positiva WF/RA la clasificación completa resultante de la regla debe coincidir y las representaciones afectadas deben ser coherentes. Si la tipología ya coincide pero la clasificación difiere, se planifica la actualización autorizada por D-03. Cero filas afectadas tampoco acredita por sí solo igualdad; releer según el protocolo y distinguir recurso ausente o conflicto.
 
-## ARQUITECTURA, RUTAS Y CONTRATO COMÚN
+HTTP definido en 06-Contrato-HTTP.md: 200 con/sin cambio, 400 binding, 401 autenticación, 403 autorización, 404 inexistencia después de controles de exposición, 406/415 negociación/contenido, 409 restricciones/conflicto acreditados y 500 fallo técnico o recuperación pendiente. Catálogo TIPDOC-UPD-* propio de la operación nueva, AppResponses y diagnóstico ERR-01..08 también en Production. Conservar GET V1/V2 y configuración global; no atribuir un 500 a ausencia ni permitir reintentos automáticos por RequestId.
 
-Usar ApiController + Service + AutoMapper + Repository, con interfaces. El Controller debe declarar [ApiController] y [Authorize], devolver AppResponses<T>, delegar a service/use case: no SQL ni acceso directo a repositorios en el Controller. Documentar Swagger/OpenAPI con petición, respuesta, autorización y códigos HTTP reales.
+El contrato HTTP vigente está en 06-Contrato-HTTP.md; 04-Contrato-Http-Y-Recuperacion-Propuesta.md conserva la secuencia candidata de recuperación. La lectura 27 confirma auditoría InnoDB y una discrepancia entre el esquema de ra_log_sotorage_compensacion y los escritores actuales, fuera del alcance de modificación D-16. LogDocuarchiRepository aporta inserción bajo conexión/transacción recibidas, pero no demuestra journal ni identidad única de operación. P-04 queda definida como diseño técnico; P-06 sigue abierta para exclusión compatible con escritores intactos, registro durable, prueba de commit y recuperación verificable. No se decide otra tabla por esta inspección.
 
-Aplicar DapperCrudEngine + QueryOptions con parámetros y transacción explícita para las escrituras. Validar los identificadores dinámicos de gabinete con metadatos/allowlist; no concatenar valores de cliente en SQL. No introducir Entity Framework. Verificar cómo el motor expresa filtros, joins, bloqueos y filas afectadas antes de implementarlos.
+## Diagnóstico, pruebas y documentación
 
-Plantillas canónicas de organización: DocuArchi.Api/Controllers/<Dominio>/<Componente>/, MiApp.DTOs/DTOs/<Dominio>/<Componente>/, MiApp.Models/Models/<Dominio>/<Componente>/, MiApp.Services/Service/<Dominio>/<Componente>/ y MiApp.Repository/Repositorio/<Dominio>/<Componente>/. Las rutas concretas propuestas para este cambio se detallan en el bloque particular. No son símbolos ya existentes.
+Reutilizar catálogo/descriptor/factoría actuales con una extensión compatible y diagnóstico controlado. Preservar causa entre QueryResult fallido, repositorio, servicio y HTTP; no reenviar ErrorMessage/ex.Message sin garantía de limpieza. Separar Code/UserMessage de diagnóstico, mantener message del GET y RequestId; sanitizar antes de truncar. Correlacionar logs con requestId y campos seguros. El diagnóstico público debe funcionar en Production.
 
-Registrar DI en la extensión modular existente que corresponda a DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs. Mantener Program.cs con una llamada de alto nivel del patrón builder.Services.Add<Modulo>(builder.Configuration), no con registros individuales nuevos. Reutilizar el registro modular actual y revisar orden/lifetimes. Registrar mappings con el patrón real del proyecto.
+Registrar arquitectura con apiErrorReview.scope=new_api y evidencia ejecutada de ERR-01..08; revisión semántica LEG por miembro/hash; validación local DOC contra fuentes reales. No se emite passed ni se inventan símbolos antes de implementar.
 
-Contrato de selección para las APIs nuevas:
-
-- Identificar de forma inequívoca gabinete y documento almacenado. Verificar su relación con inventario, expediente, tarea y radicado, según la operación.
-- IdTipologiaDocumental debe estar presente. Un entero positivo solicita asignación; null explícito solicita quitarla. Un campo omitido debe rechazarse y no tratarse como null. Rechazar cero, negativos y tipos JSON incorrectos mediante una respuesta funcional controlada.
-- Obtener descripciones y clasificación desde el servidor; no aceptar el texto de pantalla como fuente de auditoría o clasificación.
-- Comprobar obligatoriedad actual antes de permitir null. Política ausente o consulta fallida no demuestra que quitar esté permitido: resolver la fuente verificable y, si falta una decisión de negocio, presentar una recomendación al usuario antes de construir esa alternativa.
-- Especificar diferencias de contexto de cada API y qué elementos del DTO base se comparten. No afirmar que los DTOs completos son idénticos sin comprobar sus consumidores.
-- Cerrar comportamiento de misma asignación, filas afectadas cero, duplicados, referencias inexistentes y conflictos de concurrencia. Documentarlo antes de escribirlo, incluyendo el HTTP status y la auditoría correspondientes.
-- Responder con valores efectivamente persistidos y requestId. No actualizar la pantalla a partir del texto enviado sin contrastar la respuesta.
-
-Antes de crear Controllers, DTOs, modelos o funciones de servicio/repositorio, concretar y confirmar las rutas/estructura requeridas por las reglas locales, aprovechando toda autorización ya dada en la sesión. Las rutas HTTP y físicas siguientes son propuestas de diseño; no se presentan como aprobadas ni implementadas. La creación de este archivo no ejecuta esa confirmación ni crea código.
-
-## CONSISTENCIA DE PERSISTENCIA Y AUDITORÍA
-
-Leer y conservar valores anteriores reales y sus relaciones. Definir el conjunto de filas/campos autorizado para la variante antes de escribir; no reutilizar una actualización de clasificación completa para un cambio exclusivo de tipología.
-
-Gabinete, registro_producion_documental, ra_cert_indice_expediente y auditoría deben quedar coherentes según las relaciones que existan y se hayan validado. Cuando aplique XML, modificar Tipologia_Documental del DocumentoIndizado existente identificado por registro de producción; no agregar otro nodo.
-
-La transacción SQL no hace transaccional al archivo. Antes de implementar, documentar un algoritmo concreto de coordinación, bloqueo, recuperación y reconciliación frente a interrupciones; distinguir fallo anterior a commit, commit de resultado incierto, fallo de archivo y fallo secundario de compensación. Reutilizar mecanismos existentes después de revisar sus efectos reales. Si hacen falta estructuras nuevas, justificar su esquema antes de crearlas. No prometer atomicidad distribuida por guardar XML antes de Commit.
-
-Probar archivo/nodo ausente, un único nodo, varios nodos, escritura/reemplazo fallidos, rollback fallido, concurrencia sobre un documento y dos documentos del mismo expediente. No perder otras actualizaciones del XML ni borrar evidencia necesaria de recuperación. Conservar respaldo hasta poder confirmar el resultado. No declarar éxito completo si la consistencia queda sin acreditar.
-
-La auditoría utiliza valor anterior leído, valor nuevo persistido, usuario y contexto acreditados. Reutilizar ra_log_inventario/logdocuarchi y los mecanismos comprobados que correspondan, sin inventar una nueva semántica para sus campos. Un rechazo no debe dejar mutaciones ni auditoría de éxito.
-
-## APLICABILIDAD / CONTRATO DE ERRORES
-
-Tipo: API nueva.
-Alcance: crear la API indicada por este prompt y las funciones C# de producción nuevas o modificadas necesarias para su comportamiento. Preservar contratos de las APIs existentes que se reutilicen.
-
-Aplicar [ERR-01 a ERR-08](../../../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md), fuente canónica Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md. Reutilizar o extender ErrorCatalog, ErrorDescriptor y ErrorResponseFactory existentes, sin duplicar patrones por simple cambio de nombre.
-
-ERR-01/02: Se debe publicar en la respuesta HTTP diagnóstico sanitizado con etapa (Stage), operación (Operation), código técnico (TechnicalCode) y detalle (TechnicalDetail) disponibles. Separar errors[].Code estable y errors[].UserMessage funcional, conservar el significado de message y meta.RequestId. No inventar información desconocida ni utilizar un código genérico como supuesta causa técnica.
-
-ERR-03: Preservar la causa y cadena interna entre repositorio, servicio y frontera HTTP, incluso un resultado fallido (Success=false). Conservar la causa principal y distinguir fallos secundarios de compensación o rollback. Inspeccionar dónde los wrappers actuales pierden la causa y adaptar solo el recorrido necesario.
-
-ERR-04: Exigir sanitización antes de truncar. No exponer ex.Message crudo, ex.ToString(), SQL, secretos, rutas absolutas, stack traces ni datos personales/documentales. Preferir descripciones controladas cuando no se pueda garantizar la limpieza del proveedor.
-
-ERR-05: Correlacionar respuesta y logs por RequestId; registrar stage, operation, errorCode, metaStatus, durationMs y usuarioId cuando resuelto y pertinente. No registrar tokens, passwords, connection strings, contenido documental ni SQL sensible.
-
-ERR-06: Mantener diagnóstico seguro disponible en Production, visible en Network sin depender de stdout ni Development. Console requiere comportamiento frontend y no se promete automáticamente.
-
-ERR-07: Inspeccionar consumidores, serializadores y resolución de HTTP status; conservar significado de message, códigos y estados existentes. Exigir evidencia y pruebas de compatibilidad para el GET y helpers/contratos afectados. Si existe diagnóstico equivalente, documentar contrato alternativo y evidencia de equivalencia sin migrarlo de forma general.
-
-ERR-08: Ejecutar pruebas de contrato, sanitización, propagación de causa, compatibilidad y correlación observable. Observar respuesta HTTP serializada para causa conocida/desconocida, Success=false sin excepción, fallo secundario de compensación, datos sensibles y Production. Una aprobación textual no demuestra cumplimiento runtime.
-
-Registrar architecture-review.json.apiErrorReview con scope new_api, reason y exactamente ocho entradas ERR-01..ERR-08. Aportar explicación, rutas, hashes SHA256 de código/prueba/resultado, comando realmente ejecutado y testOutcome según la norma. No rellenar passed sin resultado observado. Solo ERR-07 admite not_applicable en API nueva con justificación; si se modifican contratos existentes aportar su compatibilidad. Incluir estas obligaciones y los commits revisados en cada traspaso a un repo hermano.
-
-## LEGIBILIDAD DE FUNCIONES
-
-LEG-NORMA: Aplicar LEG-01 a LEG-08 de [Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md](../../../../Core/REGLA-LEGIBILIDAD-METODOS.md).
-
-LEG-NOMBRES: Exigir nombres descriptivos en español, con verbo y objeto/finalidad del dominio, coherentes con el comportamiento real.
-
-LEG-ALCANCE: Aplicar a funciones nuevas y modificadas; mantener Async cuando corresponde, sin renombrado general del histórico intacto.
-
-LEG-XML: Documentar con XML útil encima de métodos públicos y privados, interfaces y constructores incluidos primarios. Exigir summary del propósito y comportamiento, param reales no vacíos y returns significativo cuando aplica; describir errores y efectos reales cuando pertinente.
-
-LEG-EXCEPCIONES: Justificar por miembro excepciones de nombre impuestas por framework, dependencia o contrato compatible. Mantener XML obligatorio.
-
-LEG-EVIDENCIA: Exigir inspección del código y registrar revisión semántica por miembro y hash SHA256 vigente en architecture-review.json.codeReadabilityReview. Un PASS textual no acredita el significado del código.
-
-Los identificadores funcionales que aparezcan como ejemplos de este prompt no prueban que exista un símbolo de ese nombre; fijar interfaces/firma reales durante el diseño.
-
-## PRUEBAS OBLIGATORIAS, E2E Y VALIDACIÓN
-
-Cada API debe cerrar con sus propias pruebas; no existen prompts 07/08 independientes que las completen después.
-
-1. Descubrir solución/proyectos y pruebas reales. Ejecutar dotnet build y dotnet test sobre el alcance apropiado; incluir unit tests con interfaces, pruebas focales, contrato/DI y repository con MySQL real mediante Testcontainers/Docker, schema.sql y seed.sql mínimos derivados del esquema comprobado.
-2. Ejecutar inventario local antes de crear runners: npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope tipologias-documentales --format json. Conservar resultado y decisión de reutilizar/extender un runner; leer Tools/e2e-agent/README.md. No crear herramientas paralelas sin necesidad demostrada.
-3. Implementar y ejecutar E2E de la API sobre un host real y fixtures aislados en el ambiente/cuentas autorizados. Si no hay un ambiente autorizado o falta Docker, reportar la limitación y preparar las pruebas posibles, pero no declarar E2E/integración pasados ni entrega completamente validada.
-4. Los E2E deben comprobar HTTP y lectura posterior independiente de gabinete/inventario/índice/XML cuando aplique; verificar efectos y rechazos sin mutaciones. Un mock o una respuesta success=true no constituye ese oráculo.
-5. Aislar permisos y usuarios de prueba por módulo, escenarios de null, obligatoriedad, firmas, estado de expediente, unicidad/compatibilidad, auditoría y relaciones. Preparar fixtures con mecanismos del proyecto, conservar estado previo y restaurar solo datos propios; no relajar restricciones para obtener PASS.
-6. Ejecutar pruebas de inyección de fallos SQL/XML y concurrencia en el entorno controlado adecuado; distinguir estas pruebas de los E2E de éxito y registrar qué se observó.
-7. Cubrir pruebas HTTP serializadas con Production y ERR-01..08, compatibilidad y correlación con logs sanitizados.
-8. Si se modifica infraestructura común, ejecutar la regresión focal de las APIs ya implementadas que dependen de ella. No ampliar pruebas sin relación con el cambio.
-
-Guardar comando, ambiente sin secretos, capacidades de la cuenta sin credenciales, resultado, escenario, commit y hashes vigentes. Un skip o un pendiente no es un PASS. No ejecutar carga ni operaciones sobre documentos reales ajenos a los fixtures.
-
-## DOCUMENTACIÓN TÉCNICA Y EVIDENCIA POR API
-
-Aplicar [DOC-01 a DOC-08](../../../../Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md), fuente Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md. Adoptar documentation-local-policy: v1 y code-readability-policy: v1 en los artefactos nuevos del flujo que correspondan; no alterar indiscriminadamente los históricos.
-
-Plantilla canónica: Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/. Usar la carpeta concreta propia de esta API indicada abajo con el SCRUM real; SCRUM-PENDIENTE no es un ticket. Si todavía no se conoce, preparar el diseño revisable y dejar pendiente su identificación sin asignarle un número inventado.
-
-Ubicar documentación existente, enlazar los antecedentes y actualizar documentación existente afectada conservando su historia; no acumular cambios de distintos SCRUM en la carpeta original ni colocar archivos en la raíz de Docs.
-
-Crear o actualizar en la carpeta propia:
-- 01-Resumen.md.
-- 02-Cambios-Tecnicos.md.
-- 03-Modelo-De-Requerimientos.md.
-- 04-Funciones.md: Repo, Tipo, Ruta relativa, Clase/interfaz, nombre exacto, funciones, parámetros/tipos reales, retorno, errores, descripción y dependencias.
-- 05-Pruebas.md, con resultados de unit/focal, contrato, integración y E2E.
-- 05-Contratos-Api.md, con verbo/ruta, permisos, DTOs, null/omisión, respuestas serializadas, errores y ejemplos verificados.
-- 06-Documento-Tecnico-Frontend.md, con consumo por módulo, selección, estados de UI y manejo de errores; no atribuir implementación frontend a esta guía.
-- Diagramas/01-Casos-De-Uso.md, Diagramas/02-Secuencia.md, Diagramas/03-Estados.md y Diagramas/04-Clases.md.
-- Riesgos, compatibilidad y observabilidad; evidencias sanitizadas por API; architecture-review.json y los contratos de validación documental local.
-
-Contrastar inventario, firmas, secuencias, propiedades/campos y casos contra el código implementado. Separar elementos code, external y concept con las etiquetas/referencias de la norma y documentar exclusiones. No inventar clases o llamadas para completar diagramas.
-
-Preparar documentation-local.json y diagram-contract.json con fuentes/referencias reales y revisión ligada al digest. Ejecutar npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath <ruta-real/documentation-local.json>; sustituir el marcador por un archivo real antes de ejecutar. Conservar reportes vigentes. La validación local estructural no prueba fidelidad funcional completa.
-
-## CRITERIOS DE ACEPTACIÓN COMUNES
-
-- La API corresponde exclusivamente al comportamiento aprobado; autorización, selección positiva y null se prueban desde HTTP hasta persistencia/XML.
-- Firmas, estados, políticas y fuentes de datos se acreditan en código y fixtures; no quedan defaults permisivos ante incertidumbre.
-- Componentes comunes e interfaces no mezclan identidades, permisos o clasificación entre módulos.
-- Errores sanitizados y correlacionados siguen ERR-01..08; no se certifican por compilación.
-- Cada API tiene E2E, documentación técnica, revisión de legibilidad, validación documental y evidencia propia actual.
-- Las dependencias o pruebas no ejecutables se declaran con su causa y no se ocultan en un resultado global de éxito.
-
-## ENTREGABLE FINAL
-
-Entregar archivos/commits por repo, rutas y contratos implementados, decisiones de preimplementación, DDL preparado y aplicado solo donde autorizado, pruebas con comandos/resultados, E2E, documentación técnica, revisiones ERR/LEG/DOC y limitaciones pendientes. Incluir evidencia vigente por API y una guía breve de consumo.
-
-No publicar, enviar mensajes externos, ejecutar el código legado ni aplicar cambios en bases de datos de un ambiente no autorizado como consecuencia automática de este prompt. Este prompt exige una implementación verificable, no un reporte de cumplimiento basado en instrucciones. OPSXJ-MANAGED-END:opsxj-prompt-a12f4e15c4db9c9e0623b8792d3ebc3b
-
-## Approach
-
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.
-- Nombrar metodos C# nuevos/modificados con verbo en espanol y objeto/finalidad; XML util encima de metodos, interfaces y constructores incluidos primarios: summary, param reales no vacios y returns cuando aplica. Conservar Async y justificar nombres impuestos por framework/dependencia/contrato compatible. Sin renombrado general historico.
-- Validar codigo afectado y registrar revision semantica por miembro/hash en architecture-review.json.codeReadabilityReview; incluir norma LEG-01..08 y AGENTS.md explicitamente en traspasos a repos hermanos.
-- Al construir APIs, implementar y probar ERR-01..08 de Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md; incluir estas obligaciones en traspasos a repos hermanos.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-500-prompt-04-api-workflow-radicaci-n-y-comp.
+Pruebas: JSON positivo/null/omisión/tipo incorrecto; permisos cruzados y acceso por recurso; reglas ausentes/ambiguas y subseries; obligatoriedad; firmas conocidas/desconocidas; expediente cerrado/inconsistente; unicidad y concurrencia; filas cero y misma asignación; auditoría; XML sin nodo/con nodo/duplicado; fallos de SQL, reemplazo, commit y rollback; causa conocida/desconocida y Production; regresión V1/V2 del GET. Integración y E2E requieren esquema y ambiente/cuentas autorizados. El inventario local ya identifica runners para reutilización; no equivale a ejecutarlos.
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Topology template: none
 
-Allowed topology templates:
-- none
-- dto-service-api-core
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/792
 
-Allowed values:
-- docs_only
-- single_repo
-- multi_repo_independent
-- multi_repo_compatible_sequence
-- multi_repo_breaking_sequence
-
-Final integration PR: pending
-
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | repo_build | none | Contrato nuevo aditivo y regresión de DTO/JSON vigente |
+| 2 | MiApp.Models | implementation | repo_build | MiApp.DTOs | DTOs mergeados; perfiles/modelos nuevos compatibles y sin cambios de almacenamiento |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.DTOs, MiApp.Models | Dependencias mergeadas; SQL parametrizado y pruebas focales/integración aislada |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository | Dependencias mergeadas; reglas, causa/diagnóstico y recuperación propia verificadas |
+| 5 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository, MiApp.Services | Dependencias mergeadas; HTTP/DI/Production y regresión GET; almacenamiento intacto |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api | PRs satélite mergeados; reconstrucción/API y pruebas propias; revisión ERR/LEG/DOC vigente |
+
+Plan de composición definido desde los ProjectReference reales: Models referencia DTOs; Repository referencia DTOs/Models; Services referencia DTOs/Models/Repository; API referencia las cuatro capas. La secuencia usa cambios aditivos y conserva firmas/contratos existentes, sin cambios de almacenamiento. No requiere PR en Abstractions/Web ni frontend. La reconstrucción completa se concentra en la integración final; cada satélite conserva su build/pruebas pertinentes y revisión LEG/ERR del alcance. Usar los workflows existentes; no agregar tareas a CI.
+
+El merge de una dependencia se comprueba antes del consumidor; actualizar/validar el checkout de compilación del consumidor con esos commits. La tabla es el plan requerido de SCRUM-500, no afirma PRs satélite creados, merges o validaciones ejecutadas. Los SHA y estados publicados deberán corresponder a las revisiones reales.
+
+Pendiente operativo explícito: sync/estado inicial declararon traceability_only para los cinco satélites porque no se configuró OPSXJ_IMPLEMENTATION_REPOS. El alcance funcional aprobado ya requiere esas capas, pero el código actual omite satélites declarados de trazabilidad y no los promueve por diff. La tabla no altera por sí sola esa declaración. Reconciliar impacto y dependencias por una vía soportada antes de implementación/publicación satélite; no editar solo sync, forzar un publish/resume, cambiar identidades/SHA ni crear PR vacíos. No se modificó orchestration-state.json durante esta definición.
+
+## Criterio de salida del refinamiento
+
+Cerrar P-01..P-06 y V-01..V-10 aplicables, confirmar contrato y fuentes, completar la composición de PR y producir tareas atómicas trazadas a D/RQ con verificación. Solo entonces pasar a implementación. openspec validate comprueba estructura; no aprueba decisiones, esquema ni comportamiento.

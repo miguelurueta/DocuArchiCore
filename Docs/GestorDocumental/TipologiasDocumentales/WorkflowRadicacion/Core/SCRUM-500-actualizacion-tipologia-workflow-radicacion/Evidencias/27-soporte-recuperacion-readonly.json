@@ -1,0 +1,495 @@
+{
+  "schemaVersion": 1,
+  "issue": "SCRUM-500",
+  "executedAtUtc": "2026-11-20T19:34:34.045Z",
+  "status": "completed",
+  "mode": "read_only_metadata_and_aggregate_counts",
+  "configurationSource": "appsettings.Development.json (coordinator)",
+  "planSha256": "a986257e512030cd3750832823b71b68c0fc07f08c33e21ec5efebdfefe29a6f",
+  "mutationsExecuted": false,
+  "results": [
+    {
+      "alias": "DA",
+      "label": "tablas_soporte_recuperacion",
+      "sql": "SELECT TABLE_NAME,ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND (LOWER(TABLE_NAME) IN ('ra_log_inventario','logdocuarchi','ra_log_sotorage_compensacion') OR LOWER(TABLE_NAME) LIKE '%recuper%' OR LOWER(TABLE_NAME) LIKE '%journal%' OR LOWER(TABLE_NAME) LIKE '%outbox%' OR LOWER(TABLE_NAME) LIKE '%intent%') ORDER BY TABLE_NAME",
+      "rowCount": 6,
+      "rows": [
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_integracion_intento",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_log_sotorage_compensacion",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_ser_intento_serviciointegracion",
+          "ENGINE": "InnoDB"
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "columnas_compensacion_auditoria",
+      "sql": "SELECT TABLE_NAME,COLUMN_NAME,COLUMN_TYPE,IS_NULLABLE,COLUMN_DEFAULT,COLUMN_KEY,EXTRA FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME) IN ('ra_log_inventario','logdocuarchi','ra_log_sotorage_compensacion') ORDER BY TABLE_NAME,ORDINAL_POSITION",
+      "rowCount": 39,
+      "rows": [
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "id_tran",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "desc_op",
+          "COLUMN_TYPE": "varchar(100)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "USER_OPER",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "DATE_TRANS",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0000-00-00",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "RUT_DOCU",
+          "COLUMN_TYPE": "varchar(250)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "GABINETE",
+          "COLUMN_TYPE": "varchar(250)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "CAMPOS",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "IP_TRANS",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "HORA_REGISTRO",
+          "COLUMN_TYPE": "varchar(50)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "00:00:00",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "MODULO_REGISTRO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "DOCUARCHI",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "Id_log_docuarchi",
+          "COLUMN_TYPE": "bigint(20) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": "auto_increment"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "RADICADO",
+          "COLUMN_TYPE": "varchar(60)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "ID_TAREA_WF",
+          "COLUMN_TYPE": "bigint(20)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "ID_RUTA_WF",
+          "COLUMN_TYPE": "bigint(20)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "USER_PROPIETARIO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "TIPOLOGIA_DOCUMENTAL",
+          "COLUMN_TYPE": "varchar(200)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "id_tran",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI",
+          "EXTRA": "auto_increment"
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "desc_op",
+          "COLUMN_TYPE": "varchar(240)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "USER_OPER",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "ID_USER",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "DATE_TRANS",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "ID_REGISTRO_PRODUCCION",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "CAMPOS",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "IP_TRANS",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "HORA_REGISTRO",
+          "COLUMN_TYPE": "varchar(50)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "MODULO_REGISTRO",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_sotorage_compensacion",
+          "COLUMN_NAME": "id_log_compensacion",
+          "COLUMN_TYPE": "bigint(20) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI",
+          "EXTRA": "auto_increment"
+        },
+        {
+          "TABLE_NAME": "ra_log_sotorage_compensacion",
+          "COLUMN_NAME": "request_id",
+          "COLUMN_TYPE": "varchar(100)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_sotorage_compensacion",
+          "COLUMN_NAME": "id_almacen",
+          "COLUMN_TYPE": "bigint(20) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_sotorage_compensacion",
+          "COLUMN_NAME": "id_registro_produccion",
+          "COLUMN_TYPE": "bigint(20) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_sotorage_compensacion",
+          "COLUMN_NAME": "nombre_gabinete",
+          "COLUMN_TYPE": "varchar(100)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_sotorage_compensacion",
+          "COLUMN_NAME": "usuario",
+          "COLUMN_TYPE": "varchar(100)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_sotorage_compensacion",
+          "COLUMN_NAME": "fecha_evento",
+          "COLUMN_TYPE": "datetime",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_sotorage_compensacion",
+          "COLUMN_NAME": "fase_error",
+          "COLUMN_TYPE": "varchar(50)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_sotorage_compensacion",
+          "COLUMN_NAME": "error_original",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_sotorage_compensacion",
+          "COLUMN_NAME": "acciones_ejecutadas",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_sotorage_compensacion",
+          "COLUMN_NAME": "resultado_compensacion",
+          "COLUMN_TYPE": "enum('OK','PARTIAL','FAILED')",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_sotorage_compensacion",
+          "COLUMN_NAME": "detalle_error_compensacion",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_log_sotorage_compensacion",
+          "COLUMN_NAME": "duracion_ms",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "indices_compensacion_auditoria",
+      "sql": "SELECT TABLE_NAME,INDEX_NAME,NON_UNIQUE,SEQ_IN_INDEX,COLUMN_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME) IN ('ra_log_inventario','logdocuarchi','ra_log_sotorage_compensacion') ORDER BY TABLE_NAME,INDEX_NAME,SEQ_IN_INDEX",
+      "rowCount": 12,
+      "rows": [
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "INDEX_NAME": "Id_log_docuarchi",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "Id_log_docuarchi"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "INDEX_NAME": "IX_logdocuarchi_delete_workflow_lookup",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id_tran"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "INDEX_NAME": "IX_logdocuarchi_delete_workflow_lookup",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 2,
+          "COLUMN_NAME": "GABINETE"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "INDEX_NAME": "IX_logdocuarchi_delete_workflow_lookup",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 3,
+          "COLUMN_NAME": "ID_TAREA_WF"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "INDEX_NAME": "IX_logdocuarchi_delete_workflow_lookup",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 4,
+          "COLUMN_NAME": "DATE_TRANS"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "INDEX_NAME": "IX_logdocuarchi_delete_workflow_lookup",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 5,
+          "COLUMN_NAME": "HORA_REGISTRO"
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id_tran"
+        },
+        {
+          "TABLE_NAME": "ra_log_sotorage_compensacion",
+          "INDEX_NAME": "idx_fecha_evento",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "fecha_evento"
+        },
+        {
+          "TABLE_NAME": "ra_log_sotorage_compensacion",
+          "INDEX_NAME": "idx_id_almacen",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id_almacen"
+        },
+        {
+          "TABLE_NAME": "ra_log_sotorage_compensacion",
+          "INDEX_NAME": "idx_request_id",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "request_id"
+        },
+        {
+          "TABLE_NAME": "ra_log_sotorage_compensacion",
+          "INDEX_NAME": "idx_resultado",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "resultado_compensacion"
+        },
+        {
+          "TABLE_NAME": "ra_log_sotorage_compensacion",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id_log_compensacion"
+        }
+      ]
+    }
+  ]
+}

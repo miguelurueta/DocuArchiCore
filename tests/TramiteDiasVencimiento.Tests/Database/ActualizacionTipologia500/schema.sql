@@ -1,0 +1,146 @@
+-- Fixture aislado para SCRUM-500; no ejecutar contra bases de negocio.
+CREATE TABLE ra_dig_config_digitalizacion (
+  ID_RA_CONFIG INT PRIMARY KEY,
+  tipo_doc_entrante_id_Tipo_Doc_Entrante INT NULL,
+  tipo_doc_saliente_id_Tip_Doc_Saliente INT NULL,
+  OBLIGA_LISTA_CHEQUEO INT NULL
+) ENGINE=InnoDB;
+CREATE TABLE ra_dig_tipos_docum_lista_chequeo (
+  ID_TIPO_DOCUMENTAL_CHEQUEO INT PRIMARY KEY,
+  tipo_doc_entrante_id_Tipo_Doc_Entrante INT NULL,
+  tipo_doc_saliente_id_Tip_Doc_Saliente INT NULL,
+  series_documentales_Id_Series INT NULL,
+  tipo_doc_series_Id_Tipo_Doc_Series INT NULL,
+  subseries_documentales_Id_SubSeries INT NULL,
+  tipos_doc_subseries_Id_Tipos_Doc_SubSerie INT NULL,
+  UNICO INT NULL,
+  OBLIGATORIO INT NULL
+) ENGINE=InnoDB;
+CREATE TABLE tipo_doc_series (
+  Id_Tipo_Doc_Series INT NOT NULL,
+  Series_Documentales_Id_Series INT NOT NULL,
+  Descripcion_Documento VARCHAR(120) NULL,
+  sub_serie_id_serie INT NULL,
+  PRIMARY KEY (Id_Tipo_Doc_Series,Series_Documentales_Id_Series)
+) ENGINE=InnoDB;
+CREATE TABLE series_documentales (
+  Id_Series INT PRIMARY KEY,
+  Areas_Depart_Radicacion_Codigo_Area INT NULL,
+  Nombre_Serie VARCHAR(120) NULL
+) ENGINE=InnoDB;
+CREATE TABLE areas_depart_radicacion (
+  Codigo_Area INT PRIMARY KEY,
+  Nombre_Area VARCHAR(120) NULL
+) ENGINE=InnoDB;
+CREATE TABLE subseries_documentales (
+  Id_SubSeries INT PRIMARY KEY,
+  Series_Documentales_Id_Series INT NULL,
+  Nombre_Subserie VARCHAR(120) NULL
+) ENGINE=InnoDB;
+CREATE TABLE tipos_doc_subseries (
+  Id_Tipos_Doc_SubSeries INT NOT NULL,
+  SubSeries_Documentales_Id_SubSeries INT NOT NULL,
+  Descripcion_Documento VARCHAR(120) NULL,
+  PRIMARY KEY (Id_Tipos_Doc_SubSeries,SubSeries_Documentales_Id_SubSeries)
+) ENGINE=InnoDB;
+CREATE TABLE system1 (
+  id_gabinete INT PRIMARY KEY,
+  NOMBRE VARCHAR(64) NOT NULL UNIQUE
+) ENGINE=InnoDB;
+CREATE TABLE gab_sintetico (
+  ID INT PRIMARY KEY,
+  ENLASE VARCHAR(120) NULL,
+  ID_AREA INT NULL,
+  NOMBREAREA VARCHAR(120) NULL,
+  ID_SERIE INT NULL,
+  NOMBRESERIE VARCHAR(120) NULL,
+  ID_SUB_SERIE INT NULL,
+  NOMBRESUBSERIE VARCHAR(120) NULL,
+  ID_TIPODOCUMENTO INT NULL,
+  TIPODOCUMENTO VARCHAR(120) NULL,
+  ESTADO_FIRMA_DIGITAL INT NULL
+) ENGINE=InnoDB;
+CREATE TABLE registro_producion_documental (
+  ID_REGISTRO_PRODUCION_DOCUMENTAL INT PRIMARY KEY,
+  ID_DOCUMENTO_DOCUARCHI_ALMACEN INT NOT NULL,
+  NOMBRE_GABINETE VARCHAR(64) NOT NULL,
+  ID_AREA_DEPARTAMENTO INT NULL,
+  NOMBRE_AREA_DEPARTAMENTO VARCHAR(120) NULL,
+  ID_SERIE_DOCUMENTO INT NULL,
+  SERIE_DOCUMENTO VARCHAR(120) NULL,
+  ID_SUBSERIE_DOCUMENTO INT NULL,
+  SUBSERIE_DOCUMENTO VARCHAR(120) NULL,
+  ID_TIPO_DOCUMENTO INT NULL,
+  DESCRIPCION_TIPO_DOCUMENTO VARCHAR(120) NULL,
+  EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE INT NULL,
+  ESTADO_FIRMA_DIGITAL INT NULL,
+  ESTADO_ELIMINA_PRODUCION_DOCUMENTAL INT NOT NULL DEFAULT 0,
+  ESTADO_ELIMINA_ERROR_ALMACENAMIENTO INT NOT NULL DEFAULT 0
+) ENGINE=InnoDB;
+CREATE TABLE ra_cert_certificado (
+  id_certificado INT PRIMARY KEY,
+  estado_revocado INT NULL
+) ENGINE=InnoDB;
+CREATE TABLE ra_cert_registro_certificado_archivo (
+  id_registro_certificado_archivo INT PRIMARY KEY,
+  ra_cert_certificado_id_certificado INT NULL,
+  registro_producion_documental_ID_REGISTRO INT NULL,
+  id_archivo INT NULL,
+  nombre_gabinete VARCHAR(64) NULL,
+  id_registro_version INT NULL
+) ENGINE=InnoDB;
+CREATE TABLE ra_ver_version_documento (
+  id_registro_version INT PRIMARY KEY,
+  ID INT NOT NULL,
+  nombre_gabinete VARCHAR(64) NOT NULL,
+  ESTADO_ACTIVO_GABINETE INT NULL,
+  ESTADO_ELIMINA_VERSION INT NULL,
+  ESTADO_FIRMA_DIGITAL INT NULL
+) ENGINE=InnoDB;
+CREATE TABLE ra_cert_indice_expediente (
+  id_cert_indice_expediente INT PRIMARY KEY,
+  registro_producion_documental_ID_REGISTRO_PRODUCION_DOCUMENTAL INT NOT NULL,
+  expediente_archivo_ID_EXPEDIENTE INT NULL,
+  Tipologia_documental VARCHAR(120) NULL
+) ENGINE=InnoDB;
+CREATE TABLE expediente_archivo (
+  ID_EXPEDIENTE INT PRIMARY KEY,
+  ESTADO_EXPEDIENTE INT NULL,
+  estado_expediente_electronico INT NULL,
+  ID_DISCO INT NULL
+) ENGINE=InnoDB;
+CREATE TABLE ra_ruta_expediente (
+  DISCO VARCHAR(9) NOT NULL,
+  RUTA VARCHAR(1000) NULL
+) ENGINE=InnoDB;
+CREATE TABLE ra_log_inventario (
+  id_tran INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  desc_op VARCHAR(240) NOT NULL DEFAULT '',
+  USER_OPER VARCHAR(120) NULL,
+  ID_USER INT NOT NULL,
+  DATE_TRANS DATE NOT NULL,
+  ID_REGISTRO_PRODUCCION INT NULL,
+  CAMPOS TEXT NULL,
+  IP_TRANS TEXT NULL,
+  HORA_REGISTRO VARCHAR(50) NOT NULL,
+  MODULO_REGISTRO VARCHAR(120) NOT NULL
+) ENGINE=InnoDB;
+CREATE TABLE logdocuarchi (
+  Id_log_docuarchi BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  id_tran INT NOT NULL,
+  desc_op VARCHAR(100) NOT NULL,
+  USER_OPER VARCHAR(120) NULL,
+  DATE_TRANS DATE NOT NULL,
+  RUT_DOCU VARCHAR(250) NULL,
+  GABINETE VARCHAR(250) NULL,
+  CAMPOS TEXT NULL,
+  IP_TRANS TEXT NULL,
+  HORA_REGISTRO VARCHAR(50) NOT NULL,
+  MODULO_REGISTRO VARCHAR(120) NOT NULL,
+  RADICADO VARCHAR(60) NULL,
+  ID_TAREA_WF BIGINT NOT NULL,
+  ID_RUTA_WF BIGINT NOT NULL,
+  USER_PROPIETARIO VARCHAR(120) NULL,
+  TIPOLOGIA_DOCUMENTAL VARCHAR(200) NULL,
+  KEY (Id_log_docuarchi)
+) ENGINE=InnoDB;

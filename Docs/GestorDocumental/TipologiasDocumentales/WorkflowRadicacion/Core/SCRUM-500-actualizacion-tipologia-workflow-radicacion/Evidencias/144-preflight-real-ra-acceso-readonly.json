@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "issue": "SCRUM-500",
+  "executedAtUtc": "2026-11-23T13:24:13.144Z",
+  "status": "completed",
+  "mode": "read_only_supervised_case_preflight",
+  "configurationSource": "appsettings.Development.json (coordinator)",
+  "planSha256": "0bd41d6506f35a17b3975837a25f9211da6f29a126519e8b8f21fbb8edcba8f5",
+  "mutationsExecuted": false,
+  "results": [
+    {
+      "alias": "DA",
+      "label": "actor_relacionado_rad27",
+      "sql": "SELECT Id_Remit_Dest_Int,Relacion_Id_Usuario_Radicacion,Relacion_Workflow FROM remit_dest_interno WHERE Relacion_Id_Usuario_Radicacion=27 LIMIT 3",
+      "rowCount": 2,
+      "rows": [
+        {
+          "Id_Remit_Dest_Int": 32,
+          "Relacion_Id_Usuario_Radicacion": 27,
+          "Relacion_Workflow": 63
+        },
+        {
+          "Id_Remit_Dest_Int": 141,
+          "Relacion_Id_Usuario_Radicacion": 27,
+          "Relacion_Workflow": 137
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "capacidad_actual_rad27",
+      "sql": "SELECT Usuario_Radicador_id_usuario,UTIL_RA_UPDATE_TIPOLOGIA FROM perfilar_usuario_radicador WHERE Usuario_Radicador_id_usuario=27 LIMIT 3",
+      "rowCount": 2,
+      "rows": [
+        {
+          "Usuario_Radicador_id_usuario": 27,
+          "UTIL_RA_UPDATE_TIPOLOGIA": 0
+        },
+        {
+          "Usuario_Radicador_id_usuario": 27,
+          "UTIL_RA_UPDATE_TIPOLOGIA": 0
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "subtipologia_factura_regla",
+      "sql": "SELECT Id_Tipos_Doc_SubSeries,SubSeries_Documentales_Id_SubSeries,Descripcion_Documento FROM tipos_doc_subseries WHERE Id_Tipos_Doc_SubSeries=44 AND SubSeries_Documentales_Id_SubSeries=9 LIMIT 3",
+      "rowCount": 0,
+      "rows": []
+    },
+    {
+      "alias": "DA",
+      "label": "auditoria_previa_inventario",
+      "sql": "SELECT COUNT(*) AS total FROM ra_log_inventario WHERE ID_REGISTRO_PRODUCCION=23411",
+      "rowCount": 1,
+      "rows": [
+        {
+          "total": 1
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "auditoria_previa_documento",
+      "sql": "SELECT COUNT(*) AS total FROM logdocuarchi WHERE id_tran=16281 AND LOWER(GABINETE)='contabil'",
+      "rowCount": 1,
+      "rows": [
+        {
+          "total": 2
+        }
+      ]
+    }
+  ]
+}

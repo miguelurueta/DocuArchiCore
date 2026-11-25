@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "issue": "SCRUM-500",
+  "executedAtUtc": "2026-11-20T16:34:35.653Z",
+  "status": "completed",
+  "mode": "read_only_metadata_and_aggregate_counts",
+  "configurationSource": "appsettings.Development.json (coordinator)",
+  "planSha256": "04553410c12e4d76b158225439ecf03a780b940ac45dd28365644835a74f54e1",
+  "mutationsExecuted": false,
+  "results": [
+    {
+      "alias": "DA",
+      "label": "estados_versiones",
+      "sql": "SELECT ESTADO_ACTIVO_GABINETE,ESTADO_FIRMA_DIGITAL,ESTADO_ELIMINA_VERSION,COUNT(*) AS versiones FROM ra_ver_version_documento GROUP BY ESTADO_ACTIVO_GABINETE,ESTADO_FIRMA_DIGITAL,ESTADO_ELIMINA_VERSION",
+      "rowCount": 5,
+      "rows": [
+        {
+          "ESTADO_ACTIVO_GABINETE": 0,
+          "ESTADO_FIRMA_DIGITAL": 0,
+          "ESTADO_ELIMINA_VERSION": 0,
+          "versiones": 424
+        },
+        {
+          "ESTADO_ACTIVO_GABINETE": 0,
+          "ESTADO_FIRMA_DIGITAL": 0,
+          "ESTADO_ELIMINA_VERSION": 1,
+          "versiones": 30
+        },
+        {
+          "ESTADO_ACTIVO_GABINETE": 0,
+          "ESTADO_FIRMA_DIGITAL": 1,
+          "ESTADO_ELIMINA_VERSION": 0,
+          "versiones": 62
+        },
+        {
+          "ESTADO_ACTIVO_GABINETE": 1,
+          "ESTADO_FIRMA_DIGITAL": 0,
+          "ESTADO_ELIMINA_VERSION": 0,
+          "versiones": 321
+        },
+        {
+          "ESTADO_ACTIVO_GABINETE": 1,
+          "ESTADO_FIRMA_DIGITAL": 1,
+          "ESTADO_ELIMINA_VERSION": 0,
+          "versiones": 13
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "integridad_certificados_version",
+      "sql": "SELECT COUNT(*) AS registros_con_version,COUNT(CASE WHEN v.id_registro_version IS NULL THEN 1 END) AS sin_version,COUNT(CASE WHEN v.ESTADO_ACTIVO_GABINETE=1 THEN 1 END) AS version_activa,COUNT(CASE WHEN v.ESTADO_ACTIVO_GABINETE=0 THEN 1 END) AS version_historica,COUNT(CASE WHEN v.id_registro_version IS NOT NULL AND (v.ID<>r.id_archivo OR v.nombre_gabinete<>r.nombre_gabinete) THEN 1 END) AS identidad_diferente FROM ra_cert_registro_certificado_archivo r LEFT JOIN ra_ver_version_documento v ON v.id_registro_version=r.id_registro_version WHERE r.id_registro_version>0",
+      "rowCount": 1,
+      "rows": [
+        {
+          "registros_con_version": 54,
+          "sin_version": 0,
+          "version_activa": 12,
+          "version_historica": 42,
+          "identidad_diferente": 0
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "multiplicidad_versiones_activas",
+      "sql": "SELECT COUNT(*) AS documentos_con_varias_versiones_activas FROM (SELECT COUNT(*) AS cantidad FROM ra_ver_version_documento WHERE ESTADO_ACTIVO_GABINETE=1 AND ESTADO_ELIMINA_VERSION=0 GROUP BY nombre_gabinete,ID HAVING COUNT(*)>1) x",
+      "rowCount": 1,
+      "rows": [
+        {
+          "documentos_con_varias_versiones_activas": 0
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "gabinetes_sin_firma_referidos_tramites",
+      "sql": "SELECT COUNT(*) AS gabinetes_con_trd_inventario_sin_firma,COUNT(CASE WHEN EXISTS(SELECT 1 FROM tipo_doc_entrante t WHERE t.nombre_gabinete_workflow=s.NOMBRE) THEN 1 END) AS referidos_por_tramites FROM system1 s WHERE s.APLICA_TRD=1 AND s.INVENTARIO_DOCUMENTAL=1 AND NOT EXISTS(SELECT 1 FROM information_schema.COLUMNS c WHERE c.TABLE_SCHEMA=DATABASE() AND c.TABLE_NAME=s.NOMBRE AND UPPER(c.COLUMN_NAME)='ESTADO_FIRMA_DIGITAL')",
+      "rowCount": 1,
+      "rows": [
+        {
+          "gabinetes_con_trd_inventario_sin_firma": 6,
+          "referidos_por_tramites": 0
+        }
+      ]
+    }
+  ]
+}

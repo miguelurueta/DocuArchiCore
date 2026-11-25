@@ -1,0 +1,29 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T12:05:18.133Z",
+  "phase": "explicitly_authorized_temporary_business_state",
+  "action": "unsign",
+  "result": {
+    "status": "applied",
+    "action": "unsign",
+    "before": {
+      "documentSignature": 1,
+      "inventorySignature": 1,
+      "expedienteState": 1
+    },
+    "after": {
+      "documentSignature": 0,
+      "inventorySignature": 0,
+      "expedienteState": 1
+    },
+    "updatedRows": 2,
+    "commitConfirmed": true,
+    "cryptographicSignatureCreated": false
+  },
+  "sourceCheckpointSha256": "cceda43bd110b06b5f128e0b2c15553076a1baf10315252b339d2ed23ec26363",
+  "authorizedByUserCurrentInstruction": true,
+  "onlyStatesChanged": true,
+  "storageCodeOrConfigurationChanged": false,
+  "cryptographicSignatureCreated": false,
+  "automaticRetryAllowed": false
+}

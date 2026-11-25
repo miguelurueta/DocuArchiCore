@@ -6,24 +6,27 @@
     "flowRunId":  "6bbab9425b6247a48fda051c4b87f5cb",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-11-20T13:59:45.7384243Z",
-    "updatedAtUtc":  "2026-11-20T13:59:45.7384243Z",
+    "updatedAtUtc":  "2026-11-20T20:54:03.5823696Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "endpoint PATCH WF/RA y composicion modular propia",
                       "dependsOn":  [
-
+                                        "MiApp.DTOs",
+                                        "MiApp.Models",
+                                        "MiApp.Repository",
+                                        "MiApp.Services"
                                     ],
                       "branch":  "scrum-500-prompt-04-api-workflow-radicaci-n-y-comp",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -37,7 +40,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -45,16 +48,20 @@
                       "impactType":  "implementation_required",
                       "reason":  "orquestador openspec central",
                       "dependsOn":  [
-
+                                        "MiApp.DTOs",
+                                        "MiApp.Models",
+                                        "MiApp.Repository",
+                                        "MiApp.Services",
+                                        "DocuArchi.Api"
                                     ],
                       "branch":  "scrum-500-prompt-04-api-workflow-radicaci-n-y-comp",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/792",
+                                 "number":  792,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "full_reconstruct",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -135,8 +142,8 @@
                   {
                       "name":  "MiApp.DTOs",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "contrato nuevo de actualizacion de tipologia WF/RA",
                       "dependsOn":  [
 
                                     ],
@@ -144,10 +151,10 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -161,24 +168,26 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "MiApp.Services",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "permisos, autorizacion y caso de uso de actualizacion",
                       "dependsOn":  [
-
+                                        "MiApp.DTOs",
+                                        "MiApp.Models",
+                                        "MiApp.Repository"
                                     ],
                       "branch":  "scrum-500-prompt-04-api-workflow-radicaci-n-y-comp",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -192,24 +201,25 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "MiApp.Repository",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "lecturas y persistencia propias de actualizacion",
                       "dependsOn":  [
-
+                                        "MiApp.DTOs",
+                                        "MiApp.Models"
                                     ],
                       "branch":  "scrum-500-prompt-04-api-workflow-radicaci-n-y-comp",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -223,24 +233,24 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "MiApp.Models",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "campos de perfiles y modelos propios de actualizacion",
                       "dependsOn":  [
-
+                                        "MiApp.DTOs"
                                     ],
                       "branch":  "scrum-500-prompt-04-api-workflow-radicaci-n-y-comp",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -254,15 +264,84 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   }
               ],
     "dependencyResolution":  {
                                  "schemaVersion":  "1.0",
-                                 "resolvedAtUtc":  "2026-11-20T13:59:45.6656897Z",
+                                 "resolvedAtUtc":  "2026-11-20T20:52:13.2527244Z",
                                  "source":  "opsxj:orchestrate:new",
                                  "entries":  [
-
+                                                 {
+                                                     "repo":  "DocuArchi.Api",
+                                                     "purpose":  "development_dependency",
+                                                     "selection":  "merged_base",
+                                                     "remote":  "https://github.com/miguelurueta/DocuArchi.Api.git",
+                                                     "sha":  "c51c35f1150f73f97d57d55f43302f8b52701392",
+                                                     "pr":  {
+                                                                "number":  null,
+                                                                "url":  "",
+                                                                "headSha":  "",
+                                                                "state":  "merged"
+                                                            },
+                                                     "reasonCode":  "MERGED_BASELINE"
+                                                 },
+                                                 {
+                                                     "repo":  "MiApp.DTOs",
+                                                     "purpose":  "development_dependency",
+                                                     "selection":  "merged_base",
+                                                     "remote":  "https://github.com/miguelurueta/MiApp.DTOs.git",
+                                                     "sha":  "7db250c3b093b08c340d863a7a2db25ac60ec5f1",
+                                                     "pr":  {
+                                                                "number":  null,
+                                                                "url":  "",
+                                                                "headSha":  "",
+                                                                "state":  "merged"
+                                                            },
+                                                     "reasonCode":  "MERGED_BASELINE"
+                                                 },
+                                                 {
+                                                     "repo":  "MiApp.Models",
+                                                     "purpose":  "development_dependency",
+                                                     "selection":  "merged_base",
+                                                     "remote":  "https://github.com/miguelurueta/MiApp.Models.git",
+                                                     "sha":  "ede0679275325b07ac94b05639323bfd1fb7166f",
+                                                     "pr":  {
+                                                                "number":  null,
+                                                                "url":  "",
+                                                                "headSha":  "",
+                                                                "state":  "merged"
+                                                            },
+                                                     "reasonCode":  "MERGED_BASELINE"
+                                                 },
+                                                 {
+                                                     "repo":  "MiApp.Repository",
+                                                     "purpose":  "development_dependency",
+                                                     "selection":  "merged_base",
+                                                     "remote":  "https://github.com/miguelurueta/MiApp.Repository.git",
+                                                     "sha":  "c67b7f15dbaaea4d948a38465c511a97ad83aa4f",
+                                                     "pr":  {
+                                                                "number":  null,
+                                                                "url":  "",
+                                                                "headSha":  "",
+                                                                "state":  "merged"
+                                                            },
+                                                     "reasonCode":  "MERGED_BASELINE"
+                                                 },
+                                                 {
+                                                     "repo":  "MiApp.Services",
+                                                     "purpose":  "development_dependency",
+                                                     "selection":  "merged_base",
+                                                     "remote":  "https://github.com/miguelurueta/MiApp.Services.git",
+                                                     "sha":  "a34517ad3b5513878ddd06713b5a597e8de62465",
+                                                     "pr":  {
+                                                                "number":  null,
+                                                                "url":  "",
+                                                                "headSha":  "",
+                                                                "state":  "merged"
+                                                            },
+                                                     "reasonCode":  "MERGED_BASELINE"
+                                                 }
                                              ]
                              },
     "localDelivery":  {

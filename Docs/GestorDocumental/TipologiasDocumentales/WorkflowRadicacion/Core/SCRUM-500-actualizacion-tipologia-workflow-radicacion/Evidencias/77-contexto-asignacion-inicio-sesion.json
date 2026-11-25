@@ -1,0 +1,459 @@
+{
+  "schemaVersion": 1,
+  "scrum": "SCRUM-500",
+  "recordedAtUtc": "2026-11-21T21:39:35.387897+00:00",
+  "kind": "read-only-source-review-corrected-by-user",
+  "scopeCorrection": "Revisar asignacion de permisos al iniciar sesion en DocuArchiCore y sus hermanos. No condicionar este recorrido a modificar una administracion externa.",
+  "supersedes": {
+    "evidence": "76-exploracion-asignacion-administrativa.json",
+    "aspect": "La conclusion de que modificar Docuadministracion era una dependencia del trabajo actual; se conservan los hallazgos historicos sin usarlos como bloqueo."
+  },
+  "sources": [
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Account\\InicioSesionL.cs",
+      "sha256": "0b23b8c5f8a0f725f789296207bb1b086b79f482c9b2f7284abe544e54ae1dd7",
+      "symbols": [
+        {
+          "text": "IniciaModuloGestorToken(",
+          "lines": [
+            776
+          ]
+        },
+        {
+          "text": "c.Type == DocuArchiClaimTypes.permisos",
+          "lines": [
+            887
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\Inicio\\InicioModuloGestorL.cs",
+      "sha256": "ca4eb77edb10d894fc014f4d1d9e7b1580bfca4e8b5976480dd02db359110c86",
+      "symbols": [
+        {
+          "text": "IniciaModuloGestorToken(",
+          "lines": [
+            21,
+            52
+          ]
+        },
+        {
+          "text": "SolicitaRemitDestInternoPerfilProduccion(",
+          "lines": [
+            57
+          ]
+        },
+        {
+          "text": "SolicitaPermisosPerfilUsuarioWorkflow(",
+          "lines": [
+            116
+          ]
+        },
+        {
+          "text": "AsignaPermisosPerfilUsuarioRadicador(",
+          "lines": [
+            142
+          ]
+        },
+        {
+          "text": "_permOrchestrator.BuildAsync(",
+          "lines": [
+            166
+          ]
+        },
+        {
+          "text": "AsignaPermisosPerfilUsuarioGestion(",
+          "lines": [
+            199
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Workflow\\Inicio\\IncioModuloWorkflowL.cs",
+      "sha256": "d5f816cad7dc0e382c04cdbf41ebe38c36eb2b771a8e1218bd3cd0d02d84e56b",
+      "symbols": [
+        {
+          "text": "IniciaModuloWorkflowToken(",
+          "lines": [
+            30,
+            79
+          ]
+        },
+        {
+          "text": "_permOrchestrator.Build(null,",
+          "lines": [
+            115
+          ]
+        },
+        {
+          "text": ".AsignaPermisosPerfilUsuarioWorkflow(",
+          "lines": [
+            169
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Radicacion\\Inicio\\InicioModuloRadicacionL.cs",
+      "sha256": "91bdd07ff374fafb6b0c99bf32ff26db3ed636d368f1c195ce2ca1b9c468f453",
+      "symbols": [
+        {
+          "text": "IniciaAplicacionRadicacion(",
+          "lines": [
+            9,
+            23
+          ]
+        },
+        {
+          "text": "_PerfilarUsuarioRadicadorR.SolicitaPerfilUsuarioRadicador(",
+          "lines": [
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\Workflow\\usuario\\PermisosUsuarioWorkflowR.cs",
+      "sha256": "5f370b4d38cac0619c51d217f87a53e01e64c21d283fc9f5437ebe6534fd1b83",
+      "symbols": [
+        {
+          "text": "SolicitaPermisosPerfilUsuarioWorkflow(",
+          "lines": [
+            19,
+            31
+          ]
+        },
+        {
+          "text": "AsignaPermisosPerfilUsuarioWorkflow(",
+          "lines": [
+            16,
+            71
+          ]
+        },
+        {
+          "text": "_sesion.Seleccion_Manual = perfil.Seleccion_Manual;",
+          "lines": [
+            118
+          ]
+        }
+      ],
+      "newFlagsPresentInServerSessionMapping": []
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\Radicador\\Usuario\\PerfilarUsuarioRadicadorR.cs",
+      "sha256": "61c3984e27fc0ad5d4627f0881df074e73638d806a2f2635fec5ebd9e2c8ce09",
+      "symbols": [
+        {
+          "text": "AsignaPermisosPerfilUsuarioRadicador(",
+          "lines": [
+            15,
+            29
+          ]
+        },
+        {
+          "text": "SolicitaPerfilUsuarioRadicador(",
+          "lines": [
+            12,
+            89
+          ]
+        },
+        {
+          "text": "_sesion.RA_PERMISO_RADICADO = perfil.Permiso_Radicado;",
+          "lines": [
+            132
+          ]
+        }
+      ],
+      "newFlagsPresentInServerSessionMapping": []
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestorDocumental\\usuario\\RemitDestInternoPerfilProduccionR.cs",
+      "sha256": "e306e21796ea8c695e569d5abcc5a117b6f6111bb192c3c5ef23da88aaebdf96",
+      "symbols": [
+        {
+          "text": "SolicitaRemitDestInternoPerfilProduccion(",
+          "lines": [
+            22,
+            37
+          ]
+        },
+        {
+          "text": "AsignaPermisosPerfilUsuarioGestion(",
+          "lines": [
+            21,
+            99
+          ]
+        },
+        {
+          "text": "_sesion.PRODUCCION_MANAGER = perfil.PRODUCCION_MANAGER;",
+          "lines": [
+            199
+          ]
+        }
+      ],
+      "newFlagsPresentInServerSessionMapping": []
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models\\Models\\Workflow\\Usuario\\PermisosUsuarioWorkflow.cs",
+      "sha256": "5bbf952d16fbc5fb28477f9313a4ea2d08463e828b4716355677cb97415e3555",
+      "symbols": [
+        {
+          "text": "public int UTIL_WF_UPDATE_TIPOLOGIA",
+          "lines": [
+            211
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models\\Models\\Radicacion\\Usuario\\PerfilarUsuarioRadicador.cs",
+      "sha256": "78ad75f5c783c305fc37c2ae1ab5d50467bd8988b962321a1d64322fdcdd81d8",
+      "symbols": [
+        {
+          "text": "public int UTIL_RA_UPDATE_TIPOLOGIA",
+          "lines": [
+            109
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models\\Models\\GestorDocumental\\usuario\\RemitDestInternoPerfilProduccion.cs",
+      "sha256": "7310b70f0d715f4ce49d948db9c46753288445068d9355a472181bb5b0ff1893",
+      "symbols": [
+        {
+          "text": "public int UTIL_PR_UPDATE_TIPOLOGIA",
+          "lines": [
+            282
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Seguridad\\Autorizacion\\Constructoras\\WorkflowClaimsBuilder.cs",
+      "sha256": "6ef55f6ad9e12d3cf8b500508cc8859cc26c770c053fd0f0377532afccc5cd80",
+      "symbols": [
+        {
+          "text": "if (flag == 1)",
+          "lines": [
+            16
+          ]
+        },
+        {
+          "text": "Add(p.UTIL_WF_UPDATE_TIPOLOGIA,",
+          "lines": [
+            102
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Seguridad\\Autorizacion\\Constructoras\\RadicacionClaimsBuilder.cs",
+      "sha256": "ff0fc417c6f42ba260939b19a5c0f606064f39578196c6ca12c1f2cbcab1e2e0",
+      "symbols": [
+        {
+          "text": "if (flag == 1)",
+          "lines": [
+            16
+          ]
+        },
+        {
+          "text": "Add(p.UTIL_RA_UPDATE_TIPOLOGIA,",
+          "lines": [
+            58
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Seguridad\\Autorizacion\\Constructoras\\GestionDocumentalClaimsBuilder.cs",
+      "sha256": "d615d9b45307a34ef1b334461e3a59cf1359d26abf2220b68fcb91cb810f1b30",
+      "symbols": [
+        {
+          "text": "if (flag == 1)",
+          "lines": [
+            18
+          ]
+        },
+        {
+          "text": "Add(p.UTIL_PR_UPDATE_TIPOLOGIA,",
+          "lines": [
+            131
+          ]
+        },
+        {
+          "text": "Add(p.UTIL_MIGRA_UPDATE_TIPOLOGIA,",
+          "lines": [
+            94
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Seguridad\\Autorizacion\\Constructoras\\PermissionClaimsOrchestrator.cs",
+      "sha256": "951565ad9059b8f2e1f20dabd8d9212db2cb358f53a028246fec1f2f40cd6660",
+      "symbols": [
+        {
+          "text": "claims.AddRange(_gd.Build(gd))",
+          "lines": [
+            34
+          ]
+        },
+        {
+          "text": "claims.AddRange(_wf.Build(wf))",
+          "lines": [
+            35
+          ]
+        },
+        {
+          "text": "claims.AddRange(_ra.Build(ra))",
+          "lines": [
+            37
+          ]
+        },
+        {
+          "text": "BuildAsync(",
+          "lines": [
+            50,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Account\\AutenticacionApplicationService.cs",
+      "sha256": "8aeff7dc2cac21cd44f1713f9b0d1de59d89be2b1b741588b335c12a493a3cd4",
+      "symbols": [
+        {
+          "text": "usuario.permisos = (List<string>)RestInicioSesion.data;",
+          "lines": [
+            266
+          ]
+        },
+        {
+          "text": "_tokenService.CrearToken(",
+          "lines": [
+            270
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Autenticacion\\TokenService.cs",
+      "sha256": "a85e331b1d8b63329de47b4738af2a3c5e5dcd576ecff24396e7f20721955d2a",
+      "symbols": [
+        {
+          "text": "foreach (var p in usuario.permisos.Distinct())",
+          "lines": [
+            63
+          ]
+        },
+        {
+          "text": "claims.Add(new Claim(\"perm\", p));",
+          "lines": [
+            64
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore.Abstractions\\Security\\ISesionWorkflow.cs",
+      "sha256": "ebe8e65d39d578982e6c345f7ff114cedab033bb48eef02180890019e455ff87",
+      "symbols": [],
+      "newFlagsPresentInServerSessionMapping": []
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore.Abstractions\\Security\\ISesionRadicacion.cs",
+      "sha256": "230a7a491270af753074a334d123a6256532bd94e8098f5e2e7b5de35817ec30",
+      "symbols": [],
+      "newFlagsPresentInServerSessionMapping": []
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore.Abstractions\\Security\\ISesionGestionDocumental.cs",
+      "sha256": "d88b0671a9de44e4feacdb4f131ac3330d6ce50c44c691fcadf5ae9475f18573",
+      "symbols": [],
+      "newFlagsPresentInServerSessionMapping": []
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Infrastructure\\Security\\SesionActual.cs",
+      "sha256": "57b2efee05a9c898564f13d2c15f93c43c40aff8237497c6301b579904aeb0fe",
+      "symbols": [],
+      "newFlagsPresentInServerSessionMapping": []
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Infrastructure\\Security\\SesionActual.Workflow.cs",
+      "sha256": "8a919b20462d2b869e93507a2ee191bb3efff251abd4c1a665bc204c12ad22ae",
+      "symbols": [],
+      "newFlagsPresentInServerSessionMapping": []
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Infrastructure\\Security\\SesionActual.Radicacion.cs",
+      "sha256": "65f01e234163c58422d35e048f3a1c89e7a6d98ed72796712f021f6be7a76938",
+      "symbols": [],
+      "newFlagsPresentInServerSessionMapping": []
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Infrastructure\\Security\\SesionActual.Gestion.cs",
+      "sha256": "8c605f332f0d1159203c2dbceffc9235aac7bf35160ec061a90736a4bd0f519b",
+      "symbols": [],
+      "newFlagsPresentInServerSessionMapping": []
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\Infrastructure\\Security\\SesionActual.cs",
+      "sha256": "17d89d60e2b48fff4ee918d351a856b41404ad365e4895fd0972277e490c4fa0",
+      "symbols": [],
+      "newFlagsPresentInServerSessionMapping": []
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\Infrastructure\\Security\\SesionActual.Workflow.cs",
+      "sha256": "8b616d5cd1a30a7009c6f02b56f07f1ca07ac7ff70e04c05435a3d6f69194145",
+      "symbols": [],
+      "newFlagsPresentInServerSessionMapping": []
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\Infrastructure\\Security\\SesionActual.Radicacion.cs",
+      "sha256": "38a0ec6bcd011ecb3f89480743ac3b473d53876c6a78a6648ff425c473f95d73",
+      "symbols": [],
+      "newFlagsPresentInServerSessionMapping": []
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\Infrastructure\\Security\\SesionActual.Gestion.cs",
+      "sha256": "c873101f61390d00f84350bca9b8459ed751aa17b073f3ed88e85a02a5880777",
+      "symbols": [],
+      "newFlagsPresentInServerSessionMapping": []
+    }
+  ],
+  "findings": {
+    "jwtPath": "InicioSesionL -> InicioModuloGestorL.IniciaModuloGestorToken -> GD/WF/RA profile repositories -> PermissionClaimsOrchestrator.BuildAsync -> module Build -> AutenticacionApplicationService -> TokenService.CrearToken",
+    "newFlagsAlreadyInModelsAndJwtBuilders": true,
+    "serverSessionPathExists": true,
+    "newFlagsDeclaredInServerSessionInterfacesOrImplementations": false,
+    "newFlagsMappedInExplicitServerSessionAssignments": false,
+    "externalAdministrationIsDependency": false,
+    "task428": "pending-full-verification",
+    "task429": "pending-full-verification"
+  },
+  "verification": {
+    "mode": "source inspection and SHA-256 recheck",
+    "newRuntimeTests": false,
+    "fullLoginExecuted": false,
+    "productionSourceChanged": false,
+    "businessDatabaseAccess": false,
+    "storageChanged": false,
+    "taskCounts": "26/52"
+  },
+  "limitations": [
+    "La revision estatica no prueba login autenticado ni reemision real.",
+    "Las pruebas de constructores del checkpoint 75 no acreditan el recorrido ISesion* ni la API final.",
+    "No se declara aceptacion integral DOC/LEG/ERR."
+  ],
+  "documentationSha256": {
+    "Docs\\GestorDocumental\\TipologiasDocumentales\\WorkflowRadicacion\\Core\\SCRUM-500-actualizacion-tipologia-workflow-radicacion\\10-Avance-Implementacion.md": "ab7719542c3429c9de9c8f08290eba81975a343a3fc2238037f893f2379e5f6f",
+    "Docs\\GestorDocumental\\TipologiasDocumentales\\WorkflowRadicacion\\Core\\SCRUM-500-actualizacion-tipologia-workflow-radicacion\\11-Exploracion-Asignacion-Administrativa.md": "efdbcfd892cb0cf40785bf674ba5d8f8fec20c3dcb4169ac0ecf4225d45bbd52",
+    "Docs\\GestorDocumental\\TipologiasDocumentales\\WorkflowRadicacion\\Core\\SCRUM-500-actualizacion-tipologia-workflow-radicacion\\12-Asignacion-Permisos-Inicio-Sesion.md": "5c887cddc37f1cbd01a188a3df6cf7089f8c0d2b2c6e1e5573c4667f45fb7334",
+    "openspec\\changes\\scrum-500-prompt-04-api-workflow-radicaci-n-y-comp\\tasks.md": "21115e71599f59c8d29f7a76461fe3350d6ae86f8c9a780b8197cf12f2389281",
+    "openspec\\changes\\scrum-500-prompt-04-api-workflow-radicaci-n-y-comp\\refinement.md": "15f2a88bab7ec1c2e92ec2a004cb6ba04117c5172b6e0fa56d95f29394d3ddfc"
+  }
+}

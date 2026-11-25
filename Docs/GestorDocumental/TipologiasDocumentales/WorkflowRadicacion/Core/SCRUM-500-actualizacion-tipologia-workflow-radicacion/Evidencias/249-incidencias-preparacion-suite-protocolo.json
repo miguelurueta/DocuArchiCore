@@ -1,0 +1,36 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T12:54:05.428824+00:00",
+  "phase": "test_harness_incidents",
+  "initialComposition": {
+    "result": "build_failed_before_tests",
+    "reason": "La primera invocación omitió CustomAfterMicrosoftCommonTargets del checkout API aislado. La ejecución 250 reutilizó el mapa existente.",
+    "productionSourcesModifiedToFix": false
+  },
+  "initialFocalRun": {
+    "trx": "250-resultados-http/maum__WORKFLOW_2026-11-24_07_30_52_net10.0.trx",
+    "sha256": "038529964bae92ef062344f44e8dea99706fc37880f67a46d6c554417c04d301",
+    "counters": {
+      "total": 4,
+      "executed": 4,
+      "passed": 3,
+      "failed": 1,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "reason": "El nuevo caso simultáneo reutilizaba HttpContextAccessor ambiental; al crear el segundo contexto se invalidaba la identidad del primero. El fixture ahora provee un contexto independiente por petición con CurrentUserService real.",
+    "productionAuthorizationModifiedToFix": false
+  },
+  "finalSuiteEvidence": "251-resultados-protocolo/maum__WORKFLOW_2026-11-24_07_49_23_net10.0.trx",
+  "realBusinessDatabaseUsed": false
+}

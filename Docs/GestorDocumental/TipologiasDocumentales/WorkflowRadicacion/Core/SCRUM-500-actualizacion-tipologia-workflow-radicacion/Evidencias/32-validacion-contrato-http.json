@@ -1,0 +1,89 @@
+﻿{
+    "schemaVersion":  1,
+    "issue":  "SCRUM-500",
+    "validatedAtUtc":  "2026-11-20T19:53:39.0252542Z",
+    "scope":  "HTTP_contract_design_artifacts_only",
+    "documents":  [
+                      {
+                          "path":  "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/design.md",
+                          "sha256":  "de4544121cc7ca47262673db6effda54f8653fe8500c3e0dcfb59513166c1d47"
+                      },
+                      {
+                          "path":  "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/refinement.md",
+                          "sha256":  "37abc9f1ab975ffa0b24097abbfae9b323cc52ea55149354938da501d124994c"
+                      },
+                      {
+                          "path":  "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/specs/jira-scrum-500/spec.md",
+                          "sha256":  "a7eaa310794074ffdd1b3c06bc8c224cbf23ff05d9b3c2b3c5afcc254db7fefb"
+                      },
+                      {
+                          "path":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/00-Cierre-Tecnico-Previo.md",
+                          "sha256":  "dd3a0b49ee6d87e857f2b226198e51fed3c1a20cccc510ba8263febc3f5a8d44"
+                      },
+                      {
+                          "path":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/01-Resumen.md",
+                          "sha256":  "dc00883f539536ace990d13a8362f2daddd33155738623b9f340f5d4a4cee04a"
+                      },
+                      {
+                          "path":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/04-Contrato-Http-Y-Recuperacion-Propuesta.md",
+                          "sha256":  "66cfcd758dd616156a9d0951bcb06ced08b80323e6d31fcbf7512e431b561b48"
+                      },
+                      {
+                          "path":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/05-Pruebas.md",
+                          "sha256":  "06d09f41e7fb8cfe4ecb3a9e40bc1849168996ce0b4d0898a211b9bfd9dd2a6f"
+                      },
+                      {
+                          "path":  "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/06-Contrato-HTTP.md",
+                          "sha256":  "8e6b1ee3ae8d8a5bb6a8520de12fc002a31b05e023cda0182c557df1e1547afe"
+                      }
+                  ],
+    "checks":  [
+                   {
+                       "exitCode":  0,
+                       "command":  "openspec.cmd validate scrum-500-prompt-04-api-workflow-radicaci-n-y-comp --strict",
+                       "result":  "valid"
+                   },
+                   {
+                       "command":  "git -c core.safecrlf=false diff --check",
+                       "exitCode":  0
+                   },
+                   {
+                       "result":  "passed",
+                       "limitation":  "Syntax only, not HTTP/binding execution",
+                       "count":  4,
+                       "check":  "JSON examples parsed with ConvertFrom-Json"
+                   },
+                   {
+                       "result":  "passed",
+                       "count":  62,
+                       "check":  "Local document links"
+                   },
+                   {
+                       "result":  "passed",
+                       "count":  28,
+                       "check":  "Reviewed storage/source hashes unchanged"
+                   },
+                   {
+                       "result":  "passed",
+                       "count":  19,
+                       "check":  "Contract source hashes verified"
+                   }
+               ],
+    "refinementTasks":  {
+                            "completed":  6,
+                            "pending":  3
+                        },
+    "P04":  "technical_design_defined_by_agent_per_task_norms",
+    "remaining":  [
+                      "P-06 recovery without storage changes",
+                      "PR composition",
+                      "Atomic implementation task map"
+                  ],
+    "supersedesDocumentHashes":  "30-validacion-limite-almacenamiento.json",
+    "productionCodeModified":  false,
+    "storageModified":  false,
+    "databaseMutationsExecuted":  false,
+    "httpTestsExecuted":  false,
+    "runtimeApiErrorAcceptance":  "not_evaluated",
+    "fullLocalDocumentationAcceptance":  "not_evaluated"
+}

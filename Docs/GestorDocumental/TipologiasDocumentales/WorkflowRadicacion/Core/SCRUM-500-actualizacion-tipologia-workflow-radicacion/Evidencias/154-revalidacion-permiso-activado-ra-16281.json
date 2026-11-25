@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "issue": "SCRUM-500",
+  "executedAtUtc": "2026-11-23T13:54:46.210Z",
+  "status": "completed",
+  "mode": "read_only_supervised_case_preflight",
+  "configurationSource": "appsettings.Development.json (coordinator)",
+  "planSha256": "a53eb6f53a8cc7def3b041d05cd5a4731d4df2e22518ccf72a0f56e2ab0d4108",
+  "mutationsExecuted": false,
+  "results": [
+    {
+      "alias": "DA",
+      "label": "permiso_rad27",
+      "sql": "SELECT Usuario_Radicador_id_usuario,UTIL_RA_UPDATE_TIPOLOGIA FROM perfilar_usuario_radicador WHERE Usuario_Radicador_id_usuario=27 LIMIT 3",
+      "rowCount": 2,
+      "rows": [
+        {
+          "Usuario_Radicador_id_usuario": 27,
+          "UTIL_RA_UPDATE_TIPOLOGIA": 1
+        },
+        {
+          "Usuario_Radicador_id_usuario": 27,
+          "UTIL_RA_UPDATE_TIPOLOGIA": 0
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "documento_16281_antes_http",
+      "sql": "SELECT ID,ENLASE,ID_INVENTARIO_DOCUMENTAL,ID_AREA,ID_SERIE,ID_SUB_SERIE,ID_TIPODOCUMENTO,TIPODOCUMENTO,ID_EXPEDIENTE,ESTADO_FIRMA_DIGITAL FROM Contabil WHERE ID=16281 LIMIT 2",
+      "rowCount": 1,
+      "rows": [
+        {
+          "ID": 16281,
+          "ENLASE": "2600496700166",
+          "ID_INVENTARIO_DOCUMENTAL": 23411,
+          "ID_AREA": 49,
+          "ID_SERIE": 5,
+          "ID_SUB_SERIE": 9,
+          "ID_TIPODOCUMENTO": 46,
+          "TIPODOCUMENTO": "Certificacion Bancaria",
+          "ID_EXPEDIENTE": null,
+          "ESTADO_FIRMA_DIGITAL": 0
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "inventario_23411_antes_http",
+      "sql": "SELECT ID_REGISTRO_PRODUCION_DOCUMENTAL,ID_DOCUMENTO_DOCUARCHI_ALMACEN,NOMBRE_GABINETE,ID_AREA_DEPARTAMENTO,ID_SERIE_DOCUMENTO,ID_SUBSERIE_DOCUMENTO,ID_TIPO_DOCUMENTO,DESCRIPCION_TIPO_DOCUMENTO,EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE,ESTADO_FIRMA_DIGITAL FROM registro_producion_documental WHERE ID_REGISTRO_PRODUCION_DOCUMENTAL=23411 LIMIT 2",
+      "rowCount": 1,
+      "rows": [
+        {
+          "ID_REGISTRO_PRODUCION_DOCUMENTAL": 23411,
+          "ID_DOCUMENTO_DOCUARCHI_ALMACEN": 16281,
+          "NOMBRE_GABINETE": "CONTABIL",
+          "ID_AREA_DEPARTAMENTO": 49,
+          "ID_SERIE_DOCUMENTO": 5,
+          "ID_SUBSERIE_DOCUMENTO": 9,
+          "ID_TIPO_DOCUMENTO": 46,
+          "DESCRIPCION_TIPO_DOCUMENTO": "Certificacion Bancaria",
+          "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE": null,
+          "ESTADO_FIRMA_DIGITAL": 0
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "auditoria_inventario_antes_http",
+      "sql": "SELECT COUNT(*) AS total FROM ra_log_inventario WHERE ID_REGISTRO_PRODUCCION=23411",
+      "rowCount": 1,
+      "rows": [
+        {
+          "total": 1
+        }
+      ]
+    },
+    {
+      "alias": "DA",
+      "label": "auditoria_documento_antes_http",
+      "sql": "SELECT COUNT(*) AS total FROM logdocuarchi WHERE id_tran=16281 AND LOWER(GABINETE)='contabil'",
+      "rowCount": 1,
+      "rows": [
+        {
+          "total": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-24T15:08:48.523Z",
+  "phase": "local_documentation_acceptance",
+  "verdict": "PASS",
+  "tasksCompleted": [
+    "5.10",
+    "7.12"
+  ],
+  "sourceCheckpointSha256": "cceda43bd110b06b5f128e0b2c15553076a1baf10315252b339d2ed23ec26363",
+  "productionSourcesUnchanged": 60,
+  "storageFilesUnchanged": 20,
+  "documentaryValidation": {
+    "evidence": "256-validacion-documental-local.json",
+    "sha256": "63008788ad656065fc2e2dbf2c93a13212d94bf7ce05c477908e3e880f793fc9",
+    "status": "passed",
+    "fingerprint": "fb3f31b4b8a851b456cffd86a3d41a35c3229c98342889fd75dc836c8c1c38d3",
+    "sourceDigest": "c9870ffba612a9c30bad00b5b95b8db520beb9e4d39e32a1a3daefbbcd5bb994",
+    "symbols": 1257,
+    "diagrams": 5,
+    "useCases": 6,
+    "relations": 17,
+    "scope": "60 complete production source files in five repositories; no internal exclusions",
+    "globalReview": {
+      "file": "DocuArchi.Api/Program.cs",
+      "sha256": "87587c6460d034c949426bfd0beb538a82edfe862fa3cc819d741f1a7d8ab1b5",
+      "mode": "manual outside inventory; JWT, middleware order, JSON configuration"
+    },
+    "limitations": [
+      "Correspondencia estructural del alcance explícito; no prueba fidelidad completa del comportamiento ni totalidad de casos de uso."
+    ]
+  },
+  "norms": {
+    "DOC01": "explicit production/context scope and justified outer boundary",
+    "DOC02": "four canonical diagrams plus SQL/XML recovery",
+    "DOC03": "classified nodes linked to real compiler types",
+    "DOC04": "all symbols and relationship signatures matched independently by Roslyn",
+    "DOC05": "nine-column inventory; Required distinct from actual binding",
+    "DOC06": "six cases and explicit endpoint/global/DTO review",
+    "DOC07": "independent local validator passed with fixed input hashes; initial rejection retained",
+    "DOC08": "command, report, scope and limitations retained; no CI tasks"
+  },
+  "evidence": [
+    {
+      "path": "255-incidencia-validacion-documental-concurrente.json",
+      "sha256": "268c5e19598aa901980459b98ad9a389a5729820de3efb390395b2e6c70c3490"
+    },
+    {
+      "path": "256-validacion-documental-local.json",
+      "sha256": "63008788ad656065fc2e2dbf2c93a13212d94bf7ce05c477908e3e880f793fc9"
+    }
+  ],
+  "files": [
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/00-Cierre-Tecnico-Previo.md",
+      "sha256": "447560af6dfbd1b86d38bba02d1b41ba4496383beefb0b83b844c7ffe34815c1"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/01-Resumen.md",
+      "sha256": "ab0fcf81eabab9fceaf502a2b84d96a8f5bff6733436b208e3848176dba0b641"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/02-Acceso-Restricciones-Y-Relaciones.md",
+      "sha256": "f89cfdcc11743449d0a4bd8292d7374f396521290a76a9c9693075f3c79a383d"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/03-Revision-Almacenamiento-Expediente.md",
+      "sha256": "054883fa490548d500f15abbc6cafe32c1774e7b01f5c27dc95609b9956f248e"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/04-Contrato-Http-Y-Recuperacion-Propuesta.md",
+      "sha256": "9c19e2329cae31972554a6b9682960e4c62bb081a14714e8d4f9b5b6a5b07725"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/05-Pruebas.md",
+      "sha256": "31913b03b681aea7f0d42c33125af8dea482d439440236d3cfeb096c598136c1"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/06-Contrato-HTTP.md",
+      "sha256": "64df63b049ff74102c2b73b9fbd6be9e7aad782716c060541b7cdfd07a5b27f3"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/07-Recuperacion-Propia-Tipologia.md",
+      "sha256": "515a282d0e0069335f67e9adb081106bb7e2f5912044d269aa2b958f6f52ca4f"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/08-Matriz-Requisitos-Verificacion.md",
+      "sha256": "2ef3d2d4785557f9aac3cd8b5ff390e8118a2679fffecb9fba4dd8de01f42d83"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/09-Traspaso-Repositorios.md",
+      "sha256": "5fa951e298fe1c82b500599866481dc0d626a17e9674269d0cd4e90ee8eae08d"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/10-Avance-Implementacion.md",
+      "sha256": "c7c7136bfcc51249eac1e261c6dad6815b890471ac73b96cd79efb5db1cb44ab"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/11-Exploracion-Asignacion-Administrativa.md",
+      "sha256": "efdbcfd892cb0cf40785bf674ba5d8f8fec20c3dcb4169ac0ecf4225d45bbd52"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/12-Asignacion-Permisos-Inicio-Sesion.md",
+      "sha256": "1b44488185d6fda1ffb391f1fafa0773b80d3646043aa0515e3ff2cb674eac1b"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/13-Integracion-HTTP-Y-E2E.md",
+      "sha256": "3c3fc7e100744e6d86ffe89cf23628329adbc54739319871f3d067662650f8a7"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/14-E2E-Real-Supervisado.md",
+      "sha256": "5603a03c76432728c6c2f7aeedf58a5832697be37e6c546cfbd17f96d3978a77"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/15-Caso-Real-RA-16281.md",
+      "sha256": "39cc51a5411ed02e0fa42d6c700fe2993f711f2b8663b49639ae1d7f6f8f6d6f"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/16-Caso-Real-RA-19263-Con-Expediente.md",
+      "sha256": "2e1ce2af680b7f1c7af303315a4975c8665052f5936e79c9303579f4f9533b39"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/17-Preparacion-E2E-Real-Workflow-19263.md",
+      "sha256": "397000c8ea11532d4ae4a217bc3f929255bef49cbe28c1d5f36e47fa7eb0e957"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/18-Caso-Real-Workflow-19263-Con-Expediente.md",
+      "sha256": "3b35c94706dc6c14c5f4880f87255d0e7bda0cf62c9858faba07a4f6227deafa"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/19-Caso-Real-Workflow-Misma-Tipologia-19263.md",
+      "sha256": "e072632773888313bbfd7ee5672ca20b14b8cdf3d123850ffbb4c3009d722b68"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/20-Caso-Real-Radicacion-Misma-Tipologia-16281.md",
+      "sha256": "a6b1e995c92e79dacca740ced88571c0680a2cbe35679d2fd6385bc0ab8e05fa"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/21-Caso-Real-Workflow-Sin-Permiso-19263.md",
+      "sha256": "c1945169f28ecea383a249afd1200321320319f08ea346df72189d5007d7d4e0"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/22-Caso-Real-Documento-Inexistente-Contabil.md",
+      "sha256": "c8fbc03e1b6583754b3e777604a9894593bb35a9dd811e087c62a092a4dfb968"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/23-Caso-Real-Retirada-Prohibida-16281.md",
+      "sha256": "103bdd5fc2ad7da50adb9337c582ff5dabe3dc1bcba46bdfb5b4a1fb93b892a9"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/24-E2E-Estados-Temporales-Cierre-Y-Firma-19263.md",
+      "sha256": "eff9cc4be4e61fe7016c7b28954ca96d87799a3444a20d02ad69c564210171f4"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/25-Ventanas-Fallo-Reinicio-Y-Concurrencia.md",
+      "sha256": "8313612a6f61359c1933af2abb2c7b0f5fcb5bf5f3612e3c52546ce76b7dac48"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/26-Refinamiento-Propuesto-Gestion-Respuesta-Workflow.md",
+      "sha256": "568a59fe932fedd5476e85ac4f5085d02b18cfa641eb1e75cbf1ce54759ee909"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/27-Inventario-Tecnico.md",
+      "sha256": "6cd64a360b614be5a668c95d854e3727863bc72ac83b53ef008c0ed3001da755"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/28-Casos-De-Uso-Y-Revision-HTTP.md",
+      "sha256": "88dd37081e0c1fccc812a92467c2e33568c9d7642d00bed420048d402deb447c"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/29-Validacion-Documental-Local.md",
+      "sha256": "df7f872d67aea3a5e1eea4e8ae3ae5aa4987c90b5a5c3769225dde6bb9773483"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/diagram-contract.json",
+      "sha256": "50add7f7e611d0f9770382c351516737ae846cc116c0e947dc029f8d0e4ac638"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/documentation-local.json",
+      "sha256": "76ddaa33066cccfecc4b1db54d022b00d6330df6e9ecc271900d6861697a02b0"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Diagramas/01-Casos-De-Uso.md",
+      "sha256": "fde68827ed57fc030b9de760f2b3b60d6c1aa7f55ca3f63c9c07c4cffd90f631"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Diagramas/02-Secuencia.md",
+      "sha256": "5fe9b2d53d8d2e9cb75c775cf5a1153383456123b457ef736a49490bb79265e5"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Diagramas/03-Estados.md",
+      "sha256": "389c02de7b83014a060d2412485f06ea23c0bd8f66384ff3a972d3de0dc3e2d0"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Diagramas/04-Clases.md",
+      "sha256": "08ed68ff104a80153109ca51ec09869f6c0ac84838e3fc802cd171a5513af327"
+    },
+    {
+      "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Diagramas/05-Recuperacion-SQL-XML.md",
+      "sha256": "53854e8e707af72130f3ee2a899c6f20cef15ec5f18384e96eb52d52a6a3df7c"
+    },
+    {
+      "path": "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/local-documentation.json",
+      "sha256": "8d4e8a65791248cbc470ae107ef376a5f621175f2d8cfdc8c8787531ed2cad5c"
+    },
+    {
+      "path": "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/tasks.md",
+      "sha256": "f0c5dba7388ed335d753d71edc5f9d790e39ac597840a9e4cb74c8ed9549a496"
+    }
+  ],
+  "openSpecProgress": {
+    "complete": 44,
+    "total": 52
+  },
+  "pendingTasks": [
+    "4.28",
+    "6.14",
+    "6.15",
+    "7.10",
+    "7.11",
+    "7.13",
+    "8.10",
+    "8.11"
+  ],
+  "productionChanges": false,
+  "storageChanges": false,
+  "realDatabaseMutations": false,
+  "newCiTasks": false,
+  "published": false
+}

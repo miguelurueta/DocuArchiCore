@@ -1,0 +1,190 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-23T14:55:04.243Z",
+  "caseId": "REAL-RA-EXP-01",
+  "phase": "independent_sql_xml_audit_verification",
+  "verdict": "PASS",
+  "realDatabase": true,
+  "readOnly": true,
+  "operationId": "cf538f63-da8b-45aa-9923-49c80ce6f22c",
+  "audits": {
+    "inventoryAuditId": 12710,
+    "documentAuditId": 57369,
+    "payloadsExactlyMatch": true,
+    "beforeTypologyId": 44,
+    "afterTypologyId": 45,
+    "ruleId": 371,
+    "changesXml": true,
+    "oldIndexVerified": true
+  },
+  "current": {
+    "document": {
+      "ID": 19263,
+      "ENLASE": "2600496700167",
+      "ID_INVENTARIO_DOCUMENTAL": 26393,
+      "ID_AREA": 49,
+      "ID_SERIE": 5,
+      "NOMBRESERIE": "COMPROBANTES",
+      "ID_SUB_SERIE": null,
+      "NOMBRESUBSERIE": null,
+      "ID_TIPODOCUMENTO": 45,
+      "TIPODOCUMENTO": "Cuenta De Cobro",
+      "ID_USUARIO_GESTION": 141,
+      "ID_EXPEDIENTE": 575,
+      "ESTADO_FIRMA_DIGITAL": 0,
+      "ID_CLASE_DOCUMENTO": 44
+    },
+    "inventory": {
+      "ID_REGISTRO_PRODUCION_DOCUMENTAL": 26393,
+      "ID_DOCUMENTO_DOCUARCHI_ALMACEN": 19263,
+      "NOMBRE_GABINETE": "CONTABIL",
+      "ID_AREA_DEPARTAMENTO": 49,
+      "NOMBRE_AREA_DEPARTAMENTO": "ADMINISTRACION",
+      "ID_SERIE_DOCUMENTO": 5,
+      "SERIE_DOCUMENTO": "COMPROBANTES",
+      "ID_SUBSERIE_DOCUMENTO": null,
+      "SUBSERIE_DOCUMENTO": null,
+      "ID_TIPO_DOCUMENTO": 45,
+      "DESCRIPCION_TIPO_DOCUMENTO": "Cuenta De Cobro",
+      "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE": 575,
+      "ESTADO_FIRMA_DIGITAL": 0,
+      "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL": 0,
+      "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO": 0
+    },
+    "documentOtherFields": {
+      "fieldCount": 41,
+      "sha256": "ead8cffd0f18b2a904c5e2ce53e1381c71fd073cb9122810ffcce7e1e3d47909"
+    },
+    "inventoryOtherFields": {
+      "fieldCount": 45,
+      "sha256": "f706c78815fafd08725ceda5a72b3b472e037866e68595b20a9a93c5477a5143"
+    },
+    "contexts": [
+      {
+        "consecutivo_radicado": "2600496700167",
+        "id_usuario_radicado": 27,
+        "tipo_doc_entrante_id_Tipo_Doc_Entrante": 307,
+        "Descripcion_Doc": "FACTURA FLUJO",
+        "tipo_tramite_entrante_saliente": 1,
+        "nombre_gabinete_workflow": "CONTABIL"
+      }
+    ],
+    "targetRules": [
+      {
+        "IdRegla": 371,
+        "IdSerie": 5,
+        "IdTipologia": 45,
+        "IdSubSerie": null,
+        "IdReferenciaSubSerie": null,
+        "UNICO": 0,
+        "OBLIGATORIO": 0,
+        "DescripcionTipologia": "Cuenta De Cobro",
+        "IdArea": 49,
+        "NombreSerie": "COMPROBANTES",
+        "NombreSubSerie": null,
+        "NombreArea": "ADMINISTRACION"
+      }
+    ],
+    "indices": [
+      {
+        "id": 7986,
+        "inventoryId": 26393,
+        "expedienteId": 575,
+        "typology": "Cuenta De Cobro",
+        "otherFields": {
+          "fieldCount": 17,
+          "sha256": "a8b99983deea976dff9896f1bca05b3e9eedebc10b4744840e72821d35903d7b"
+        }
+      }
+    ],
+    "expedientes": [
+      {
+        "id": 575,
+        "state": 1,
+        "electronicState": 2,
+        "disk": 1,
+        "appliesXml": true,
+        "pathHash": "7fefc74515f3193efebc5978b84c639f592fab29d2409569546b142ef1a0a7ee",
+        "xml": {
+          "exists": true,
+          "byteLength": 448855,
+          "rawSha256": "4fb1279b5c2eddaa81839af315323346d2594e4e0402a54f9414d7825c501175",
+          "documentNodeCount": 700,
+          "targetInventoryId": 26393,
+          "targetMatches": 1,
+          "targetTypologyValid": true,
+          "targetTypologyText": "Cuenta De Cobro",
+          "allOtherXmlNodesDigest": "b9bacf86fd4eb672c8ffe9d825955c9168c6021bb159cfea251d36211276d894"
+        },
+        "allFields": {
+          "fieldCount": 68,
+          "sha256": "7e9f94667158f6e164efba536b8a843935405653829485a2d741358111228cdf"
+        }
+      }
+    ],
+    "signatureRecords": 0,
+    "versionRecords": 0,
+    "inventoryAudits": 1,
+    "documentAudits": 2
+  },
+  "xmlOtherDocumentsPreserved": 699,
+  "wholeXmlTreeComparedExceptTargetTypology": true,
+  "rawXmlContentPersisted": false,
+  "absoluteXmlPathsPublished": false,
+  "logCorrelation": {
+    "requestId": "0HNQ9E3GGV4D3:00000001",
+    "stage": "persistence",
+    "operation": "ActualizarTipologiaWorkflowRadicacion",
+    "metaStatus": "ok",
+    "durationMs": 421,
+    "userId": 141
+  },
+  "storageSourcesUnchanged": 20,
+  "sourceCheckpointSha256": "cceda43bd110b06b5f128e0b2c15553076a1baf10315252b339d2ed23ec26363",
+  "artifacts": [
+    {
+      "path": "162-preflight-real-ra-19263-expediente.json",
+      "sha256": "d91daae925a523070bc2f4dd8e56e2bced65a44eafbb3ecbb4fa27dc9049fbe2"
+    },
+    {
+      "path": "165-host-real-scrum500-expediente-arranque.json",
+      "sha256": "2aea4fa2a3006b4c496a4583fa905be19bb85bdd54e7db8f87c3a7129239d693"
+    },
+    {
+      "path": "166-login-real-ra-19263-expediente.json",
+      "sha256": "e19795ba4eb6ebdc9f9b36cde45dbddeafa0563dba8c9e86af5a5d4c5c471a19"
+    },
+    {
+      "path": "167-e2e-real-ra-19263-expediente-resultado.json",
+      "sha256": "9cfb1b04160c3fe2f394d20a3f05ecd7f8caa2ed1d2c26697780805c84bbf3e9"
+    }
+  ],
+  "runnerSources": [
+    {
+      "path": "Tools/e2e-agent/src/scrum500RealSupport.cjs",
+      "sha256": "b3a229b9a7c637bd93cbbe0897f83ec0a59a4e3df6c5c6b8a6629b3c940646e3"
+    },
+    {
+      "path": "Tools/e2e-agent/src/scrum500RealExpedienteCase.cjs",
+      "sha256": "2db4cfef440344f9e0d75e9eb445cceabbec57f58d832436ff1593d372429162"
+    },
+    {
+      "path": "Tools/e2e-agent/src/scrum500XmlEvidence.py",
+      "sha256": "47110269ba5fa8cfd463a9a0869fafffca67100e66aa35d801063ecb95f21948"
+    },
+    {
+      "path": "Tools/e2e-agent/preflight-scrum500-real-ra-expediente.cjs",
+      "sha256": "3eb591133ef6230b68c6faa43d123df828245728b073e95a7436a941769c5646"
+    },
+    {
+      "path": "Tools/e2e-agent/run-scrum500-real-ra-expediente.cjs",
+      "sha256": "30ac2caacf8f88a94dc7d72a2249000e6782d7a83d5c72297646a74cce000750"
+    },
+    {
+      "path": "Tools/e2e-agent/verify-scrum500-real-ra-expediente.cjs",
+      "sha256": "9f87984014535e8d2d79f3f0bea169e697cdc68d6869ed7c6955b1e25fed7f60"
+    }
+  ],
+  "secondPatchSent": false,
+  "fullRadicacionE2EAccepted": false
+}

@@ -1,0 +1,48 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-23T15:30:38.145Z",
+  "phase": "workflow_real_case_preparation",
+  "verdict": "PREREQUISITES_PENDING",
+  "productionCheckpoint151Sha256": "cceda43bd110b06b5f128e0b2c15553076a1baf10315252b339d2ed23ec26363",
+  "productionSourcesUnchanged": true,
+  "realWorkflowPatchSent": false,
+  "realSqlWritesExecutedByAgent": false,
+  "realSchemaChangesExecutedByAgent": false,
+  "persistedTypology": 45,
+  "task": 1149,
+  "workflowRule": 369,
+  "targetTypology": 44,
+  "blockers": [
+    "WORKFLOW_PERMISSION_DISABLED_OR_AMBIGUOUS",
+    "WORKFLOW_RESOURCE_ACCESS_NOT_ACREDITED",
+    "WORKFLOW_CONTEXT_TABLE_NOT_TRANSACTIONAL"
+  ],
+  "preflight174Sha256": "7cb058c6f324beb6ef4a51d5310a1efe8038a44b6b629d27062b186facbce6d0",
+  "artifacts": [
+    {
+      "path": "Tools/e2e-agent/discover-scrum500-real-workflow.cjs",
+      "sha256": "419a92c23cd89f0b5ee16c655f6827c9befb4a62f53c4a9b32cbd157bfc83f0a"
+    },
+    {
+      "path": "Tools/e2e-agent/preflight-scrum500-real-workflow.cjs",
+      "sha256": "83bdd447bf2cec7acef29f72f7157a4beda1571d8b171d0df929e557eee6a90e"
+    },
+    {
+      "path": "Docs\\GestorDocumental\\TipologiasDocumentales\\WorkflowRadicacion\\Core\\SCRUM-500-actualizacion-tipologia-workflow-radicacion\\17-Preparacion-E2E-Real-Workflow-19263.md",
+      "sha256": "855bdb8d4207b484849ad30d2413ea333f3fa717993b1cd37410e7a482d659cd"
+    },
+    {
+      "path": "Docs\\GestorDocumental\\TipologiasDocumentales\\WorkflowRadicacion\\Core\\SCRUM-500-actualizacion-tipologia-workflow-radicacion\\Sql\\06-permiso-wf-137-prueba-supervisada.sql",
+      "sha256": "7130fa222a29d213159e0cf268ef5a91720668adf530c0f31f13e5d320ee6d59"
+    }
+  ],
+  "syntaxCheck": {
+    "command": "node --check Tools/e2e-agent/preflight-scrum500-real-workflow.cjs",
+    "exitCode": 0
+  },
+  "openSpecProgress": {
+    "complete": 41,
+    "total": 52,
+    "workflowE2EAccepted": false
+  }
+}
