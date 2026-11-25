@@ -1,0 +1,81 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-25T00:30:46.336Z",
+  "phase": "before_native_development_local_delivery",
+  "sourcePinSha256": "6d8c710f52e3a31a70a4c01b1ade14e8ef0fafde2096a0f14b57087943c3e538",
+  "userFiles": [
+    {
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+      "path": "Docs/Architecture/ListaDcoumentosRadicado/Exploracion/2026-11-24-exploracion-listado-documentos-permisos-por-modulo.md",
+      "sha256": "b18294187c85983e6aad6704320ea77f8826a4eec5a3dfa95b6cee10b6778fe1"
+    },
+    {
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+      "path": "Docs/Architecture/ListaDcoumentosRadicado/Exploracion/Evidencias/2026-11-24-contraste-esquema-matriz-permisos.json",
+      "sha256": "692ee5b874fbb3695729aa6966435418818175fa7c9444fc0854d90751b6794a"
+    },
+    {
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+      "path": "Docs/Architecture/ListaDcoumentosRadicado/Exploracion/Evidencias/2026-11-24-eliminacion-documental-radicacion-propiedad.json",
+      "sha256": "78c6e0605b2b4201221f50a6b3efaee154dee174fd1c4e3c400af004dcbb4871"
+    },
+    {
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+      "path": "Docs/Architecture/ListaDcoumentosRadicado/Exploracion/Evidencias/2026-11-24-eliminacion-documental-workflow-legado.json",
+      "sha256": "9342ca166d68aab52b2039c37a3b0a1be5dc73080cd206271dfbf0486b77e89b"
+    },
+    {
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+      "path": "Docs/Architecture/ListaDcoumentosRadicado/Exploracion/Evidencias/2026-11-24-esquema-real-firma-gabinete.json",
+      "sha256": "5436f33df0505ef67ea937d57ed715d31d15dbc2dd36248bf4128b95b106b920"
+    },
+    {
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+      "path": "Docs/Architecture/ListaDcoumentosRadicado/Exploracion/Evidencias/2026-11-24-esquema-real-permisos-grupo.json",
+      "sha256": "69858acd3460829a7a60ef327c9f170033af04663faeaec842b232c3cab9e09b"
+    },
+    {
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+      "path": "Docs/Architecture/ListaDcoumentosRadicado/Exploracion/Evidencias/2026-11-24-esquema-real-permisos.json",
+      "sha256": "942afe1ae31548a464fcf68194884ced2f8d9885cd0120d874ffc60201caa87c"
+    }
+  ],
+  "primaryApiUserFiles": [
+    {
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+      "path": "DocuArchi.Api.csproj.user",
+      "sha256": "7e8e8b9ed737465091f51058e256c51e1ae9b40a366eea4d6b60e186a6ca7788"
+    },
+    {
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+      "path": "appsettings.Development.json",
+      "sha256": "6c5369519d95ef8650c3b997d764f56c73bdb195cf1b2b543a95e003c968780b"
+    }
+  ],
+  "plannedFunctionalCommits": [
+    {
+      "repo": "MiApp.DTOs",
+      "sha": "9b24f259366c997f0264b80e5d87abf739bc29e5"
+    },
+    {
+      "repo": "MiApp.Models",
+      "sha": "bdcaffebe88549756182dcd8cbf9bb7c964cd3e0"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "dc77938a2adeb4380d9248edf1cc80a3b54b4bb8"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "68f1b7c536ab182d718335691e819ef36e3e3c32"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "dac6749e7ad6bb3551be0dd68d0fdfc0663c6484"
+    }
+  ],
+  "coordinatorCommit": "dc950f726b7dd02100e3501e21648153937ecf14",
+  "action": "Supported opsxj:orchestrate:local-delivery Stage development; preserve backups and user files. Final delivery after merges remains pending.",
+  "realDatabaseWrites": false,
+  "published": false
+}

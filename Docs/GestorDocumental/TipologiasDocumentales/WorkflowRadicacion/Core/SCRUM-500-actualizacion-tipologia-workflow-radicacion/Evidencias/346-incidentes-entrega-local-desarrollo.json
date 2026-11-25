@@ -1,0 +1,45 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-25T01:29:17.380Z",
+  "phase": "native_development_delivery_incidents_closed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "command": "opsxj.ps1 orchestrate:local-delivery SCRUM-500 -Stage development -NonInteractive -Output json",
+      "result": "OPSXJ_LOCAL_DELIVERY_OPERATION_FAILED",
+      "journalCreated": false,
+      "diagnosis": "Preparation included 888 untracked generated reference DLLs across four sibling repositories. Underlying exception was hidden by the native wrapper; no definitive root cause is claimed.",
+      "stderrSha256": "68a79181c907038807c43c45197ea69e479673eb086eda8ba14428144399e1c5"
+    },
+    {
+      "attempt": 2,
+      "command": "same native orchestrate:local-delivery command after local cache exclusion",
+      "result": "OPSXJ_LOCAL_DELIVERY_OPERATION_FAILED",
+      "journalCreated": true,
+      "lastObservedPhases": {
+        "DocuArchiCore": "restored",
+        "DocuArchiApi": "restoring; both user files restored",
+        "remainingRepositories": "planned"
+      },
+      "diagnosis": "Native journal and backups preserved. No journal or receipt was edited manually. Underlying exception was hidden by the wrapper.",
+      "stderrSha256": "68a79181c907038807c43c45197ea69e479673eb086eda8ba14428144399e1c5"
+    },
+    {
+      "attempt": 3,
+      "command": "unmodified local-delivery.cjs main([deliver, coordinatorRoot, SCRUM-500, development])",
+      "result": "verified",
+      "journalResumed": true,
+      "customBuildRunner": false,
+      "controlsModified": false,
+      "resultEvidence": "342-entrega-local-desarrollo.json",
+      "preservationEvidence": "344-preservacion-entrega-local.json"
+    }
+  ],
+  "cacheRemediation": "341-higiene-local-cache-referencias.json",
+  "functionalCommitsChanged": false,
+  "filesDeleted": 0,
+  "realBusinessE2eRepeated": false,
+  "realDatabaseWrites": false,
+  "storageModified": false,
+  "reconstructionStillPendingAtRecord": true
+}

@@ -1,0 +1,65 @@
+{
+  "issue": "SCRUM-500",
+  "recordedAtUtc": "2026-11-25T00:56:13.125Z",
+  "phase": "native_delivery_preparation_remediation",
+  "previousResult": "OPSXJ_LOCAL_DELIVERY_OPERATION_FAILED",
+  "previousJournalExists": false,
+  "scope": "local git info/exclude only; preserve cache bytes and versioned sources",
+  "rows": [
+    {
+      "repo": "MiApp.DTOs",
+      "cacheFiles": 222,
+      "cacheBytes": 80325584,
+      "onlyDeclaredDllReferences": true,
+      "rule": "/.tmp/scrum500-doc-references/",
+      "excludeBeforeSha256": "4db5e17f5ace553d1acba337b3b3e10bee08a792a2acda951fca1ad7d9f67587",
+      "excludeAfterSha256": "e295e6c3bf75ad6f45209854c0deceb640748301f79c668a1474fc3df74cebac",
+      "headBefore": "9b24f259366c997f0264b80e5d87abf739bc29e5",
+      "headAfter": "9b24f259366c997f0264b80e5d87abf739bc29e5",
+      "filesDeleted": 0,
+      "sourceChanges": 0
+    },
+    {
+      "repo": "MiApp.Models",
+      "cacheFiles": 222,
+      "cacheBytes": 80325584,
+      "onlyDeclaredDllReferences": true,
+      "rule": "/.tmp/scrum500-doc-references/",
+      "excludeBeforeSha256": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+      "excludeAfterSha256": "58a7a8e3f76d7e05e3e901697fb0da91ac387a4fe987abc36f78a3f594f23876",
+      "headBefore": "bdcaffebe88549756182dcd8cbf9bb7c964cd3e0",
+      "headAfter": "bdcaffebe88549756182dcd8cbf9bb7c964cd3e0",
+      "filesDeleted": 0,
+      "sourceChanges": 0
+    },
+    {
+      "repo": "MiApp.Repository",
+      "cacheFiles": 222,
+      "cacheBytes": 80325584,
+      "onlyDeclaredDllReferences": true,
+      "rule": "/.tmp/scrum500-doc-references/",
+      "excludeBeforeSha256": "43bd2a345b1b8f9e2e903833123173282d5109ba1b3280f93b27c9b626049a57",
+      "excludeAfterSha256": "b1fc689d2901b696cb6ff3453ffa6b97384e4cf9a128cb0dced3ded07e675388",
+      "headBefore": "dc77938a2adeb4380d9248edf1cc80a3b54b4bb8",
+      "headAfter": "dc77938a2adeb4380d9248edf1cc80a3b54b4bb8",
+      "filesDeleted": 0,
+      "sourceChanges": 0
+    },
+    {
+      "repo": "MiApp.Services",
+      "cacheFiles": 222,
+      "cacheBytes": 80325584,
+      "onlyDeclaredDllReferences": true,
+      "rule": "/.tmp/scrum500-doc-references/",
+      "excludeBeforeSha256": "43bd2a345b1b8f9e2e903833123173282d5109ba1b3280f93b27c9b626049a57",
+      "excludeAfterSha256": "b1fc689d2901b696cb6ff3453ffa6b97384e4cf9a128cb0dced3ded07e675388",
+      "headBefore": "68f1b7c536ab182d718335691e819ef36e3e3c32",
+      "headAfter": "68f1b7c536ab182d718335691e819ef36e3e3c32",
+      "filesDeleted": 0,
+      "sourceChanges": 0
+    }
+  ],
+  "userFilesPreserved": true,
+  "realDatabaseWrites": false,
+  "productionSources": "6d8c710f52e3a31a70a4c01b1ade14e8ef0fafde2096a0f14b57087943c3e538"
+}

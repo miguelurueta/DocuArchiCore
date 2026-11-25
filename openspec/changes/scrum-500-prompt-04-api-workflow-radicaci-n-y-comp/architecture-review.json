@@ -1,8 +1,8 @@
 {
   "issueKey": "SCRUM-500",
-  "status": "pending",
+  "status": "passed",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-24T20:12:28.755548+00:00",
+  "reviewedAtUtc": "2026-11-25T02:53:28.338Z",
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
     "reviewedAtUtc": "2026-11-24T20:12:28.755548+00:00",
@@ -1966,10 +1966,8 @@
       "Los commits HEAD son baselines: los miembros se revisan incluyendo las fuentes locales nuevas/modificadas; publicar requerirá verificar de nuevo los commits finales."
     ]
   },
-  "pending": [
-    "Final composition/integration and commit-bound architecture review"
-  ],
-  "note": "Solo la sección LEG registra revisión por miembro; no constituye aprobación arquitectónica global ni publicación.",
+  "pending": [],
+  "note": "Revisión incremental de las 61 fuentes productivas y su composición por commits. Se contrastaron frontera HTTP, DTO/binding, identidad y permisos, coordinación SQL/XML, recuperación, DI, errores y límites con código, pruebas y evidencias. No certifica fidelidad total ni variantes reales no ejecutadas. No modifica almacenamiento ni autoriza los endpoints futuros o frontend.",
   "apiErrorReview": {
     "scope": "new_api",
     "reason": "SCRUM-500 PATCH de actualización de tipología WF/RA y su diagnóstico propio. Incluye corrección de conservación de causa JSON con enlace exclusivo, sin migrar GET/almacenamiento ni configuración global. Evidencia ejecutada sobre 61 fuentes fijadas en 278; pruebas automatizadas aisladas, sin atribuir E2E real supervisada.",
@@ -2143,6 +2141,96 @@
         "sha256": "95e88aa57acd477100032838f912156cf5fc1a06e605facd30e35892afed44ba"
       }
     ],
-    "globalApproval": false
+    "globalApproval": true
+  },
+  "skill": "backend-architecture-review",
+  "commitSha": "dc950f726b7dd02100e3501e21648153937ecf14",
+  "requiredE2E": true,
+  "e2eEvidence": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/38-Cobertura-E2E-Real-Acordada.md",
+  "findings": [],
+  "reviewedCommits": [
+    {
+      "repo": "DocuArchiCore",
+      "sha": "dc950f726b7dd02100e3501e21648153937ecf14"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "dac6749e7ad6bb3551be0dd68d0fdfc0663c6484"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sha": "9b24f259366c997f0264b80e5d87abf739bc29e5"
+    },
+    {
+      "repo": "MiApp.Models",
+      "sha": "bdcaffebe88549756182dcd8cbf9bb7c964cd3e0"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "dc77938a2adeb4380d9248edf1cc80a3b54b4bb8"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "68f1b7c536ab182d718335691e819ef36e3e3c32"
+    }
+  ],
+  "integrationReview": {
+    "runId": "a113dcd16f7645c59bc187ee50114c68",
+    "status": "WARN",
+    "bootstrapRestore": "PASS",
+    "build": "PASS",
+    "api": "PASS",
+    "swaggerValidated": true,
+    "hostStopped": true,
+    "warningCodes": [
+      "hygiene_warning",
+      "guard_advisory",
+      "doctor_warning"
+    ],
+    "evidence": [
+      {
+        "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/339-pruebas-commits-integracion.json",
+        "sha256": "830feba777c4db1685a6139546e56b447080848d863647f52ca78746a1fbc661"
+      },
+      {
+        "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/340-pruebas-commits-integracion.json",
+        "sha256": "7aa892156573e44f32f550df3e18bf336b74dee03f65b32f01b95bcb28b6baa8"
+      },
+      {
+        "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/342-entrega-local-desarrollo.json",
+        "sha256": "0dc659fac60e1979233a95ad9dd61cbc27935240aa97fed2d821034538b91970"
+      },
+      {
+        "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/343-reconstruccion-nativa-primarios.json",
+        "sha256": "74b58a8850bac0fe5ca304dcb07d3bf2a0e21edbd01766ae2f9b0dc68aa09840"
+      },
+      {
+        "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/344-preservacion-entrega-local.json",
+        "sha256": "645fbdd5b3e03e201b7600f14a565378a092c6e640d6806245af8664dba41be8"
+      },
+      {
+        "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/345-leg-commits-integrados.json",
+        "sha256": "1108dd591b7e198ed316dbabdbc919d120f7f3442cf400f5f4c93ec77f5059d6"
+      }
+    ],
+    "remoteManifestGenerated": false,
+    "satelliteMergesVerified": false
+  },
+  "limitations": [
+    "La matriz real mínima y sus límites corresponden a 38/326; no se atribuye ejecución real a variantes no realizadas.",
+    "La reconstrucción global conserva WARN de higiene/guard/doctor, sin errores; no se reparan dependencias o componentes históricos fuera del alcance.",
+    "El manifiesto remoto final, merges y entrega final pertenecen a 8.10/8.11."
+  ],
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "documentationReview": {
+    "path": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/347-validacion-documental-integracion.json",
+    "sha256": "9fbd5191d9ca192ae8f4cfb504bad98bdc0a70062663217c0f5a69478b207a78",
+    "sourceDigest": "dc7e4aa844a6df794552d4500aefe7ff00533caf8988661bc1f3fd8f02629520",
+    "status": "passed",
+    "scope": "Declared local documentation only; no certification of complete behavior"
   }
 }
