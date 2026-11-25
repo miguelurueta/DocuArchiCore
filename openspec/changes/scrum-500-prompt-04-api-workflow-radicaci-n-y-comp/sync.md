@@ -16,10 +16,10 @@ Use this template at the start of each Jira ticket (`SCRUM-500`) to decide exact
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | https://github.com/miguelurueta/DocuArchiCore/pull/792 | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | contrato nuevo de actualizacion de tipologia WF/RA | done | https://github.com/miguelurueta/MiApp.DTOs/pull/207 | pending | in_review |
+| MiApp.DTOs | yes | implementation_required | contrato nuevo de actualizacion de tipologia WF/RA | done | https://github.com/miguelurueta/MiApp.DTOs/pull/207 | pending | merged |
 | MiApp.Services | yes | implementation_required | permisos, autorizacion y caso de uso de actualizacion | pending | n/a | pending | waiting_dependencies |
 | MiApp.Repository | yes | implementation_required | lecturas y persistencia propias de actualizacion | pending | n/a | pending | waiting_dependencies |
-| MiApp.Models | yes | implementation_required | campos de perfiles y modelos propios de actualizacion | pending | n/a | pending | waiting_dependencies |
+| MiApp.Models | yes | implementation_required | campos de perfiles y modelos propios de actualizacion | done | https://github.com/miguelurueta/MiApp.Models/pull/148 | pending | in_review |
 
 ## Operating Rule
 
