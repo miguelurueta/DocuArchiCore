@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-500`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | endpoint PATCH WF/RA y composicion modular propia | pending | n/a | pending | todo |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | https://github.com/miguelurueta/DocuArchiCore/pull/792 | pending | todo |
+| DocuArchi.Api | yes | implementation_required | endpoint PATCH WF/RA y composicion modular propia | pending | n/a | pending | waiting_dependencies |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | https://github.com/miguelurueta/DocuArchiCore/pull/792 | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/207 | pending | in_review |
-| MiApp.Services | yes | implementation_required | permisos, autorizacion y caso de uso de actualizacion | pending | n/a | pending | todo |
-| MiApp.Repository | yes | implementation_required | lecturas y persistencia propias de actualizacion | pending | n/a | pending | todo |
-| MiApp.Models | yes | implementation_required | campos de perfiles y modelos propios de actualizacion | pending | n/a | pending | todo |
+| MiApp.DTOs | yes | implementation_required | contrato nuevo de actualizacion de tipologia WF/RA | done | https://github.com/miguelurueta/MiApp.DTOs/pull/207 | pending | in_review |
+| MiApp.Services | yes | implementation_required | permisos, autorizacion y caso de uso de actualizacion | pending | n/a | pending | waiting_dependencies |
+| MiApp.Repository | yes | implementation_required | lecturas y persistencia propias de actualizacion | pending | n/a | pending | waiting_dependencies |
+| MiApp.Models | yes | implementation_required | campos de perfiles y modelos propios de actualizacion | pending | n/a | pending | waiting_dependencies |
 
 ## Operating Rule
 
@@ -52,7 +52,7 @@ Source: opsxj:orchestrate:new
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | DocuArchi.Api | development_dependency | merged_base | https://github.com/miguelurueta/DocuArchi.Api.git | c51c35f1150f73f97d57d55f43302f8b52701392 | n/a | merged | MERGED_BASELINE |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/207 | pending | in_review |
+| MiApp.DTOs | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.DTOs.git | 7db250c3b093b08c340d863a7a2db25ac60ec5f1 | n/a | merged | MERGED_BASELINE |
 | MiApp.Models | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Models.git | ede0679275325b07ac94b05639323bfd1fb7166f | n/a | merged | MERGED_BASELINE |
 | MiApp.Repository | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Repository.git | c67b7f15dbaaea4d948a38465c511a97ad83aa4f | n/a | merged | MERGED_BASELINE |
 | MiApp.Services | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Services.git | a34517ad3b5513878ddd06713b5a597e8de62465 | n/a | merged | MERGED_BASELINE |
