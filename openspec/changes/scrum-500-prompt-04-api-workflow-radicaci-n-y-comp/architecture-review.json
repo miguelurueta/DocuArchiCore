@@ -2,7 +2,7 @@
   "issueKey": "SCRUM-500",
   "status": "passed",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-25T02:53:28.338Z",
+  "reviewedAtUtc": "2026-11-25T03:09:31.508Z",
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
     "reviewedAtUtc": "2026-11-24T20:12:28.755548+00:00",
@@ -2144,14 +2144,14 @@
     "globalApproval": true
   },
   "skill": "backend-architecture-review",
-  "commitSha": "dc950f726b7dd02100e3501e21648153937ecf14",
+  "commitSha": "ad9ef8a733a3df3c9c149edbf3b18f877fa4db8c",
   "requiredE2E": true,
   "e2eEvidence": "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/38-Cobertura-E2E-Real-Acordada.md",
   "findings": [],
   "reviewedCommits": [
     {
       "repo": "DocuArchiCore",
-      "sha": "dc950f726b7dd02100e3501e21648153937ecf14"
+      "sha": "ad9ef8a733a3df3c9c149edbf3b18f877fa4db8c"
     },
     {
       "repo": "DocuArchi.Api",
@@ -2232,5 +2232,92 @@
     "sourceDigest": "dc7e4aa844a6df794552d4500aefe7ff00533caf8988661bc1f3fd8f02629520",
     "status": "passed",
     "scope": "Declared local documentation only; no certification of complete behavior"
+  },
+  "publicationValidation": {
+    "coordinatorCommit": "ad9ef8a733a3df3c9c149edbf3b18f877fa4db8c",
+    "functionalCoordinatorCommit": "dc950f726b7dd02100e3501e21648153937ecf14",
+    "functionalSourcesAndTestsUnchanged": true,
+    "metadataDelta": [
+      "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/39-Preparacion-Integracion-De-Commits.md",
+      "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/335-commit-funcional-coordinador.json",
+      "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/336-incidencia-normalizacion-indice-integracion.json",
+      "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/336-workspace-integracion-commits-materializados.json",
+      "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/337-reconstruccion-workspace-local.json",
+      "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/338-preflight-entrega-local-desarrollo.json",
+      "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/339-pruebas-commits-integracion.json",
+      "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/339-pruebas-commits-integracion.txt",
+      "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/339-resultados-integracion/maum__WORKFLOW_2026-11-24_19_45_15_net10.0.trx",
+      "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/340-pruebas-commits-integracion.json",
+      "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/340-pruebas-commits-integracion.txt",
+      "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/340-resultados-integracion/maum__WORKFLOW_2026-11-24_19_54_40_net10.0.trx",
+      "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/341-higiene-local-cache-referencias.json",
+      "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/342-entrega-local-desarrollo.json",
+      "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/343-reconstruccion-nativa-primarios.json",
+      "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/344-preservacion-entrega-local.json",
+      "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/345-leg-commits-integrados.json",
+      "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/346-incidentes-entrega-local-desarrollo.json",
+      "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/347-validacion-documental-integracion.json",
+      "Docs/GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/Evidencias/348-integridad-err-integracion.json",
+      "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/architecture-review.json",
+      "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/tasks.md"
+    ],
+    "fullSolutionBuild": {
+      "status": "PASS",
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+      "repositories": [
+        {
+          "name": "DocuArchiCore",
+          "sha": "ad9ef8a733a3df3c9c149edbf3b18f877fa4db8c",
+          "digest": "87c6201a733ac766380e20d4b4a2d80d4e2ef471758164a9bb33126d16a321a8"
+        },
+        {
+          "name": "DocuArchi.Api",
+          "sha": "dac6749e7ad6bb3551be0dd68d0fdfc0663c6484",
+          "digest": "bf8396c0cb0eebf4d96e5757f9a162ab257abef6d9f13c9ab2666f99cb49357d"
+        },
+        {
+          "name": "DocuArchiCore.Abstractions",
+          "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+          "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+        },
+        {
+          "name": "MiApp.DTOs",
+          "sha": "9b24f259366c997f0264b80e5d87abf739bc29e5",
+          "digest": "ed348766bba67b3b49b3a6bb0c80822d0a0318ad893a427c5c30e490f479e9b9"
+        },
+        {
+          "name": "MiApp.Models",
+          "sha": "bdcaffebe88549756182dcd8cbf9bb7c964cd3e0",
+          "digest": "405f0cbc91dda374be4495270bb6f95918873f0382dca608f432e7631ccb75d8"
+        },
+        {
+          "name": "MiApp.Repository",
+          "sha": "dc77938a2adeb4380d9248edf1cc80a3b54b4bb8",
+          "digest": "e063ce2ae3b1f7c80fe8b0ce146136c051089d6e2c665491d227fdeeea5dbedf"
+        },
+        {
+          "name": "MiApp.Services",
+          "sha": "68f1b7c536ab182d718335691e819ef36e3e3c32",
+          "digest": "dc8a081aeede0b8183391cfb38c51a224f0b8f40d037d89adedfada17d987bcf"
+        }
+      ]
+    },
+    "api": {
+      "status": "PASS",
+      "swaggerValidated": true,
+      "hostStopped": true,
+      "command": "api-run.ps1 -RepoRoot <primary coordinator> -IssueKey SCRUM-500 -ValidateOnly -NoBrowser -SkipDoctor -Output json",
+      "reportSha256": "122e09a0671e08237d5628c75086633e73bf8d997742f45af691f95d93351c5a",
+      "doctor": {
+        "mode": "supported SkipDoctor for repeated Swagger validation",
+        "fullReconstructionRunId": "a113dcd16f7645c59bc187ee50114c68",
+        "reason": "The complete native reconstruction already ran bootstrap restore, guard, doctor, build and API. C2 changes only documentation/evidence; catalog, tools, product sources, tests, paths and controlled private configuration remain unchanged."
+      }
+    },
+    "nativeEvidence": {
+      "path": "openspec/changes/scrum-500-prompt-04-api-workflow-radicaci-n-y-comp/validation-evidence.json",
+      "sha256": "1a67da7540a4f8d0ab952447aaf749a4779706a90684c6c75f8009d82fa2a2fe"
+    },
+    "note": "The complete workspace-reconstruct run belongs to the functional snapshot in integrationReview. The publication commit was materialized through native development delivery, compiled as a complete seven-repository solution and validated through an actual Swagger request. No new full workspace-reconstruct invocation is attributed to C2."
   }
 }
