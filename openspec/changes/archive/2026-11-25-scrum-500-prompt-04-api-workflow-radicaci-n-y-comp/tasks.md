@@ -102,7 +102,7 @@ Avance real de 6.15: el caso positivo REAL-RA-01 de Contabil/16281 pasa técnica
 
 ## 8. Publicación y entrega
 
-- [ ] 8.10 [M] Publicar los PR reales en el orden de composición. Área/archivos: flujo opsxj:orchestrate:publish, sync y evidencia por repositorio. Origen: D-11, D-12, RQ-08. Verificación: impacto reconciliado, tareas/revisiones válidas y PRs funcionales cumplen dependencias; sin bypass ni PR vacío. <!-- opsxj:post-publish -->
+- [x] 8.10 [M] Publicar los PR reales en el orden de composición. Área/archivos: flujo opsxj:orchestrate:publish, sync y evidencia por repositorio. Origen: D-11, D-12, RQ-08. Verificación: impacto reconciliado, tareas/revisiones válidas y PRs funcionales cumplen dependencias; sin bypass ni PR vacío. <!-- opsxj:post-publish -->
 - [ ] 8.11 [M] Verificar la entrega local y el cierre tras merges. Área/archivos: opsxj:orchestrate:local-delivery/orchestrate:archive y documentación de cierre. Origen: D-12, RQ-08. Verificación: entrega final/PRs MERGED/archive remoto acreditados antes de cerrar Jira, conservando cambios ajenos y evidencia. <!-- opsxj:post-publish -->
 
 ## Trazabilidad del desglose
