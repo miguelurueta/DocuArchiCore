@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Text.Json;
 using Azure.Messaging.ServiceBus;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using MiApp.DTOs.DTOs.Email.Queue;
@@ -47,8 +48,10 @@ internal static class ProductionConsumerProbe
             var provider = new ProbeEmailProvider();
             var options = Options.Create(new EmailQueueOptions { UseAzureServiceBus = true, ConnectionString = connection,
                 QueueName = queue, MaxRetries = 2, RetryDelaySeconds = 0, PrefetchCount = 1 });
-            var handler = new ProcesadorMensajeCorreo(repository, provider, options);
-            await using var consumer = new AzureServiceBusEmailConsumer(options, handler,
+            await using var scopedHandlers = new ServiceCollection()
+                .AddScoped<IProcesadorMensajeCorreo>(_ => new ProcesadorMensajeCorreo(repository, provider, options))
+                .BuildServiceProvider();
+            await using var consumer = new AzureServiceBusEmailConsumer(options, scopedHandlers.GetRequiredService<IServiceScopeFactory>(),
                 NullLogger<AzureServiceBusEmailConsumer>.Instance, Options.Create(new EmailDispatchOptions { DefaultDbAlias = "DA" }));
             await using var publisher = new AzureServiceBusMessageBus(options, NullLogger<AzureServiceBusMessageBus>.Instance);
             using var consumerCancellation = CancellationTokenSource.CreateLinkedTokenSource(ct);

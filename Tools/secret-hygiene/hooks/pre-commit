@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+set -eu
+hook_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+scanner=$(git config --get docuarchi.secretScanner || true)
+if [ -z "$scanner" ]; then scanner=gitleaks; fi
+if ! command -v "$scanner" >/dev/null 2>&1; then
+  echo 'Gitleaks no esta disponible. Configure docuarchi.secretScanner o instalelo en PATH.' >&2
+  exit 1
+fi
+exec "$scanner" git --pre-commit --staged --redact=100 --config "$hook_dir/../gitleaks.toml" --no-banner --log-level=warn

@@ -1,0 +1,32 @@
+title = "DocuArchi secret guard"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "docuarchi-connection-password"
+description = "Connection password requires private configuration"
+regex = '''(?i)(?:password|pwd)\s*=\s*([^;\s"<>]{2,})'''
+secretGroup = 1
+keywords = ["password", "pwd"]
+
+[[rules]]
+id = "docuarchi-jwt-config-key"
+description = "JWT signing key must not be versioned"
+regex = '''(?is)"Jwt"\s*:\s*\{[^}]*?"Key"\s*:\s*"([^"\r\n]+)"'''
+secretGroup = 1
+keywords = ["Jwt"]
+
+[[rules]]
+id = "docuarchi-permission-test-secret"
+description = "Permission test credential must not be versioned"
+regex = '''(?is)"PermissionTest"\s*:\s*\{[^}]*?"Secret"\s*:\s*"([^"\r\n]+)"'''
+secretGroup = 1
+keywords = ["PermissionTest"]
+
+[[rules]]
+id = "docuarchi-iis-jwt-key"
+description = "IIS JWT signing key must not be versioned"
+regex = '''(?i)<environmentVariable[^>]*name="Jwt__Key"[^>]*value="([^"]+)"'''
+secretGroup = 1
+keywords = ["Jwt__Key"]
