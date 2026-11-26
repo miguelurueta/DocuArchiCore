@@ -4,8 +4,8 @@
   "status": "passed",
   "phase": 7,
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-26T12:44:57.613Z",
-  "reason": "Revisión del alcance backend: responsabilidades/DI/lecturas con DapperCrudEngine, compatibilidad, aislamiento, menú y referencias contrastados con código revisado; fuentes productivas sin cambios respecto a 025, LEG-57/ERR-8 vigentes, 158 tests aislados y 55 comprobaciones reales correctas. Publicación/reconstrucción y frontend se registran separadamente; no se certifican por este PASS.",
+  "reviewedAtUtc": "2026-11-26T14:45:55.845Z",
+  "reason": "Revisión del alcance backend: responsabilidades/DI/lecturas con DapperCrudEngine, compatibilidad, aislamiento, menú y referencias contrastados con código revisado; fuentes productivas sin cambios respecto a 025, LEG-57/ERR-8 vigentes, 158 tests aislados y 55 comprobaciones reales correctas. Publicación/reconstrucción y frontend se registran separadamente; no se certifican por este PASS. Paquete documental, continuidad SCRUM-405 y prompt FE revisados en 87bc83123f4acf1b8663197d17abb41e97a3426c; no hay cambios productivos posteriores a las pruebas. La publicación sin CI está autorizada por el usuario y no se convierte en PASS de CI.",
   "requiredE2E": true,
   "e2eEvidence": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/029-e2e-real-consolidada.json",
   "apiErrorReview": {
@@ -685,7 +685,7 @@
   "repositories": [
     {
       "name": "DocuArchiCore",
-      "sha": "885a90509a247ccc092912f3f1fee983c82cd09c"
+      "sha": "87bc83123f4acf1b8663197d17abb41e97a3426c"
     },
     {
       "name": "DocuArchi.Api",
@@ -713,9 +713,9 @@
     }
   ],
   "codeReadabilityEvidence": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/026-leg-verificado.json",
-  "reviewedImplementationCommitSha": "885a90509a247ccc092912f3f1fee983c82cd09c",
+  "reviewedImplementationCommitSha": "87bc83123f4acf1b8663197d17abb41e97a3426c",
   "commitBindingEvidence": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/029-e2e-real-consolidada.json",
-  "commitSha": "885a90509a247ccc092912f3f1fee983c82cd09c",
+  "commitSha": "87bc83123f4acf1b8663197d17abb41e97a3426c",
   "findings": [],
   "runtimeReview": {
     "evidence": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/029-e2e-real-consolidada.json",
@@ -723,5 +723,10 @@
     "checks": 55,
     "sourceChecks": 16,
     "scope": "Listados y descriptores únicamente, sin ejecutar opciones."
-  }
+  },
+  "documentationEvidence": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/033-validacion-documental-local.json",
+  "documentationContinuationEvidence": [
+    "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/032-reconciliacion-documental-405.json",
+    "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/033-actualizacion-prompt-frontend.json"
+  ]
 }
