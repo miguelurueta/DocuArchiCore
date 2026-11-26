@@ -1,0 +1,53 @@
+{
+    "issue":  "SCRUM-503",
+    "published":  false,
+    "committedAtUtc":  "2026-11-26T00:33:13.9570620Z",
+    "commits":  [
+                    {
+                        "commit":  "e4482ac5023762d8c33dab78a05dd01f2769cc69",
+                        "paths":  [
+                                      "DTOs/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosDtos.cs",
+                                      "DTOs/GestorDocumental/ContextoDocumental/ContextoDocumentalRadicadoDtos.cs"
+                                  ],
+                        "repo":  "MiApp.DTOs"
+                    },
+                    {
+                        "commit":  "65cebf5541dfacf6b46278c41ea13b749d6c264e",
+                        "paths":  [
+                                      "Models/GestorDocumental/ContextoDocumental/ContextoDocumentalModels.cs"
+                                  ],
+                        "repo":  "MiApp.Models"
+                    },
+                    {
+                        "commit":  "56335b387885b049eecdca168e3679d4219d98ff",
+                        "paths":  [
+                                      "Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/ResultadoLecturaListadoDocumental.cs",
+                                      "Repositorio/GestorDocumental/ContextoDocumental/ReferenciasContextoListadoRepository.cs",
+                                      "Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/IListaDocumentosRadicadosRepository.cs"
+                                  ],
+                        "repo":  "MiApp.Repository"
+                    },
+                    {
+                        "commit":  "de17021284a7da076155d9e90e3dd5904d70e787",
+                        "paths":  [
+                                      "Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs",
+                                      "Service/GestorDocumental/ContextoDocumental/ResolutoresListadoModulos.cs",
+                                      "Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ReferenciasListadoDocumental.cs",
+                                      "Service/GestorDocumental/Documentos/ListaDocumentosRadicados/DiagnosticoListadoDocumental.cs",
+                                      "Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs",
+                                      "Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ContratoMenuDocumental.cs",
+                                      "Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosOperacionalService.cs"
+                                  ],
+                        "repo":  "MiApp.Services"
+                    },
+                    {
+                        "commit":  "13d20a3dadf6f0f770c8625f90db66cf99032be4",
+                        "paths":  [
+                                      "Controllers/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacionalController.cs",
+                                      "Infrastructure/DependencyInjection/GestorDocumentalServiceCollectionExtensions.cs",
+                                      "Controllers/GestorDocumental/Documentos/ListaDocumentosRadicadoController.cs"
+                                  ],
+                        "repo":  "DocuArchi.Api"
+                    }
+                ]
+}

@@ -283,7 +283,7 @@ public sealed class ContextoDocumentalRadicadoTests
         var services = new ServiceCollection();
         services.AddGestorDocumental(new ConfigurationBuilder().Build());
         Assert.Contains(services, x => x.ServiceType == typeof(IContextoDocumentalRadicadoService));
-        Assert.Equal(2, services.Count(x => x.ServiceType == typeof(IContextoDocumentalResolver)));
+        Assert.Equal(5, services.Count(x => x.ServiceType == typeof(IContextoDocumentalResolver)));
         Assert.Contains(services, x => x.ServiceType == typeof(IContextoDocumentalRepository));
     }
 

@@ -1,0 +1,99 @@
+{
+  "issue": "SCRUM-503",
+  "scope": "documentary_reconciliation_after_explicit_user_clarification",
+  "authority": "explicit user instruction in this session",
+  "instruction": "produccion siempre requiere de un expediente; cada modulo hace sus validaciones; esta api solo envia los datos para mostrar este menu",
+  "decisions": [
+    "Producción utiliza el contexto con expediente de su módulo de origen.",
+    "Se retira la pregunta incorrecta del agente sobre acceso de Producción sin expediente y el bloqueo asociado.",
+    "El listado entrega datos, referencias y descriptores de las cinco opciones del video ya inspeccionado en 020.",
+    "Cada módulo conserva sus validaciones de contexto, negocio y permisos; el listado no las duplica.",
+    "Se conservan autenticación, aislamiento, controles existentes, compatibilidad CanDelete/DELETE y límites de CONSULTA.",
+    "Los resolutores PR/DA/MIG aprobados identifican contexto; no implementan módulos completos o nuevos evaluadores de sus políticas.",
+    "No se agrega un campo obligatorio de expediente o un validador de negocio nuevo al contrato HTTP por esta corrección."
+  ],
+  "operationalMenu": [
+    "Eliminar documento",
+    "Cambiar tipología",
+    "Firma digital",
+    "Versiones del documento",
+    "Reemplazar documento"
+  ],
+  "productionCodeChanged": false,
+  "databaseAccessExecuted": false,
+  "sqlOrGrantsChanged": false,
+  "storageChanged": false,
+  "newTestsExecuted": false,
+  "e2eExecuted": false,
+  "published": false,
+  "architectureApproved": false,
+  "tasksMarkedComplete": [],
+  "progress": {
+    "completed": 19,
+    "total": 48,
+    "remaining": 29
+  },
+  "historicalEvidencePreserved": [
+    "020",
+    "021",
+    "022",
+    "023"
+  ],
+  "priorDocuments": "../Refinamiento-Historico/2026-11-25-antes-aclaracion-produccion-expediente/manifest.json",
+  "decisionDocument": "../17-Aclaracion-Produccion-Expediente-Y-Limites-Del-Listado.md",
+  "recordedAtUtc": "2026-11-25T23:30:42.279305+00:00",
+  "documents": [
+    {
+      "path": "openspec/changes/scrum-503-p-be-actualizar-listado-documental-permi/refinement.md",
+      "sha256": "54264faeebf3506afc2e781b86dfd7cdf09474f14ed43b11e8bc0476ac56379f"
+    },
+    {
+      "path": "openspec/changes/scrum-503-p-be-actualizar-listado-documental-permi/design.md",
+      "sha256": "0dab19e3753211fea2c5c01be5d966a8ca9de36024e04668f7fe6f43f6b47b58"
+    },
+    {
+      "path": "openspec/changes/scrum-503-p-be-actualizar-listado-documental-permi/tasks.md",
+      "sha256": "ed71c4d23241b903265c8e6032d293fdf86cc078f427f1b71cf7561279d4d4d0"
+    },
+    {
+      "path": "openspec/changes/scrum-503-p-be-actualizar-listado-documental-permi/specs/jira-scrum-503/spec.md",
+      "sha256": "ea98b1254e6fc122c45d8d39021aee6094c3ee2d47e7915b4b002dfc89f55a71"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/11-Exploracion-Resolutores-Produccion-DocuArchi-Migracion.md",
+      "sha256": "9625ecc1e4f32ba69ccfc59f62344684d21b7c469d713cb44001bfc556876fa7"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/14-Ajuste-Menu-Cinco-Opciones.md",
+      "sha256": "2133dc7c33ec2773474a9d5302285e0a6fb970010dd93caa0579e4c78dd0b4e6"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/05-Contratos-Api.md",
+      "sha256": "091a0720dfa2e5dbac6eb1561594f37e9ad25d40d759c6d149ec3f12104b48e5"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/06-Documento-Tecnico-Frontend.md",
+      "sha256": "18146d17cb2eff4b0ae65777f1ee2504986985aaecd73266de671b837e1c8db5"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/07-Pruebas.md",
+      "sha256": "a7484bea5a7b21ac4c047c93600d64fa925375a6b5fc326818245b194b3dc838"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/13-Plan-Tareas-Y-Aceptacion.md",
+      "sha256": "88d7f3ef93620527e5871f0aba914200a1d0860f2d6563f3e187c3cf34581ed2"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/17-Aclaracion-Produccion-Expediente-Y-Limites-Del-Listado.md",
+      "sha256": "23ef66a5b4157f46d924814e2f2083f6aacbbd2af1b6a450ecb6275367bc1619"
+    }
+  ],
+  "verification": {
+    "historicalCopiesVerified": 10,
+    "changedDocumentLinksVerified": true,
+    "brokenLinks": [],
+    "priorImplementationAndTestHashesUnchanged": 9,
+    "taskProgressUnchanged": true,
+    "isFormalDocReview": false
+  }
+}

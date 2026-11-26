@@ -1,0 +1,959 @@
+{
+  "issue": "SCRUM-503",
+  "recordedAtUtc": "2026-11-25T14:03:05.799Z",
+  "scope": "live_metadata_read_only",
+  "runs": [
+    {
+      "alias": "DA",
+      "queries": [
+        "SELECT VERSION() AS ServerVersion",
+        "SELECT TABLE_NAME,ENGINE,TABLE_COLLATION FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('ra_ver_version_documento','ra_ver_control_version_documento','ra_ver_log_version_documento','system1','perfilar_usuario_radicador','remit_dest_interno_perfil_produccion') ORDER BY TABLE_NAME",
+        "SELECT TABLE_NAME,COLUMN_NAME,ORDINAL_POSITION,COLUMN_TYPE,IS_NULLABLE,COLUMN_DEFAULT,COLUMN_KEY,EXTRA FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('ra_ver_version_documento','ra_ver_control_version_documento','ra_ver_log_version_documento','system1') ORDER BY TABLE_NAME,ORDINAL_POSITION",
+        "SELECT TABLE_NAME,INDEX_NAME,NON_UNIQUE,SEQ_IN_INDEX,COLUMN_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('ra_ver_version_documento','ra_ver_control_version_documento','ra_ver_log_version_documento') ORDER BY TABLE_NAME,INDEX_NAME,SEQ_IN_INDEX",
+        "SELECT TABLE_NAME,CONSTRAINT_NAME,COLUMN_NAME,REFERENCED_TABLE_NAME,REFERENCED_COLUMN_NAME FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('ra_ver_version_documento','ra_ver_control_version_documento','ra_ver_log_version_documento') ORDER BY TABLE_NAME,CONSTRAINT_NAME,ORDINAL_POSITION",
+        "SELECT TABLE_NAME,COLUMN_NAME,COLUMN_TYPE,IS_NULLABLE,COLUMN_DEFAULT FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('perfilar_usuario_radicador','remit_dest_interno_perfil_produccion','permisos_usuarios_gabinetes') AND (COLUMN_NAME LIKE 'UTIL_VER_%' OR COLUMN_NAME LIKE '%HIST%' OR COLUMN_NAME LIKE '%CONSULT%VERS%' OR COLUMN_NAME LIKE '%VERS%CONSULT%' OR COLUMN_NAME LIKE 'FIRMA_DIGITAL_DOCUMENTO%') ORDER BY TABLE_NAME,COLUMN_NAME"
+      ],
+      "results": [
+        {
+          "rows": [
+            {
+              "ServerVersion": "5.1.37-community"
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "TABLE_NAME": "perfilar_usuario_radicador",
+              "ENGINE": "InnoDB",
+              "TABLE_COLLATION": "latin1_swedish_ci"
+            },
+            {
+              "TABLE_NAME": "ra_ver_control_version_documento",
+              "ENGINE": "InnoDB",
+              "TABLE_COLLATION": "utf8_general_ci"
+            },
+            {
+              "TABLE_NAME": "ra_ver_log_version_documento",
+              "ENGINE": "InnoDB",
+              "TABLE_COLLATION": "utf8_general_ci"
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "ENGINE": "InnoDB",
+              "TABLE_COLLATION": "utf8_general_ci"
+            },
+            {
+              "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+              "ENGINE": "InnoDB",
+              "TABLE_COLLATION": "latin1_swedish_ci"
+            },
+            {
+              "TABLE_NAME": "system1",
+              "ENGINE": "InnoDB",
+              "TABLE_COLLATION": "utf8_general_ci"
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "TABLE_NAME": "ra_ver_control_version_documento",
+              "COLUMN_NAME": "id_control_version_documento",
+              "ORDINAL_POSITION": 1,
+              "COLUMN_TYPE": "bigint(20) unsigned",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "PRI",
+              "EXTRA": "auto_increment"
+            },
+            {
+              "TABLE_NAME": "ra_ver_control_version_documento",
+              "COLUMN_NAME": "system1_id_gabinete",
+              "ORDINAL_POSITION": 2,
+              "COLUMN_TYPE": "int(10) unsigned",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "MUL",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_control_version_documento",
+              "COLUMN_NAME": "id_imagen",
+              "ORDINAL_POSITION": 3,
+              "COLUMN_TYPE": "int(11)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "MUL",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_control_version_documento",
+              "COLUMN_NAME": "control_version",
+              "ORDINAL_POSITION": 4,
+              "COLUMN_TYPE": "int(11)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0",
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_control_version_documento",
+              "COLUMN_NAME": "fecha_registro_actualizacion",
+              "ORDINAL_POSITION": 5,
+              "COLUMN_TYPE": "datetime",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_log_version_documento",
+              "COLUMN_NAME": "id_log_registro_version",
+              "ORDINAL_POSITION": 1,
+              "COLUMN_TYPE": "bigint(20) unsigned",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "PRI",
+              "EXTRA": "auto_increment"
+            },
+            {
+              "TABLE_NAME": "ra_ver_log_version_documento",
+              "COLUMN_NAME": "ra_ver_ver_docu_id_registro_version",
+              "ORDINAL_POSITION": 2,
+              "COLUMN_TYPE": "bigint(20) unsigned",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "MUL",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_log_version_documento",
+              "COLUMN_NAME": "id_usuario_gestion",
+              "ORDINAL_POSITION": 3,
+              "COLUMN_TYPE": "int(10) unsigned",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_log_version_documento",
+              "COLUMN_NAME": "loguin_usuario_gestion",
+              "ORDINAL_POSITION": 4,
+              "COLUMN_TYPE": "varchar(50)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_log_version_documento",
+              "COLUMN_NAME": "id_imagen",
+              "ORDINAL_POSITION": 5,
+              "COLUMN_TYPE": "int(10) unsigned",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_log_version_documento",
+              "COLUMN_NAME": "id_gabinete",
+              "ORDINAL_POSITION": 6,
+              "COLUMN_TYPE": "int(10) unsigned",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_log_version_documento",
+              "COLUMN_NAME": "fecha_registro",
+              "ORDINAL_POSITION": 7,
+              "COLUMN_TYPE": "datetime",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_log_version_documento",
+              "COLUMN_NAME": "transaccion",
+              "ORDINAL_POSITION": 8,
+              "COLUMN_TYPE": "varchar(50)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_log_version_documento",
+              "COLUMN_NAME": "modulo",
+              "ORDINAL_POSITION": 9,
+              "COLUMN_TYPE": "varchar(50)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "COLUMN_NAME": "id_registro_version",
+              "ORDINAL_POSITION": 1,
+              "COLUMN_TYPE": "bigint(20) unsigned",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "PRI",
+              "EXTRA": "auto_increment"
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "COLUMN_NAME": "system1_id_gabinete",
+              "ORDINAL_POSITION": 2,
+              "COLUMN_TYPE": "int(10) unsigned",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "MUL",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "COLUMN_NAME": "ra_mig_reg_mig_id_registro_migracion",
+              "ORDINAL_POSITION": 3,
+              "COLUMN_TYPE": "bigint(20) unsigned",
+              "IS_NULLABLE": "YES",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "COLUMN_NAME": "fecha_registro_version",
+              "ORDINAL_POSITION": 4,
+              "COLUMN_TYPE": "datetime",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "COLUMN_NAME": "nombre_gabinete",
+              "ORDINAL_POSITION": 5,
+              "COLUMN_TYPE": "varchar(20)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "COLUMN_NAME": "id_version_doc",
+              "ORDINAL_POSITION": 6,
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "COLUMN_NAME": "id_usuario_da",
+              "ORDINAL_POSITION": 7,
+              "COLUMN_TYPE": "int(10) unsigned",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "COLUMN_NAME": "id_usuario_gestion",
+              "ORDINAL_POSITION": 8,
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "COLUMN_NAME": "descripcion_version",
+              "ORDINAL_POSITION": 9,
+              "COLUMN_TYPE": "varchar(100)",
+              "IS_NULLABLE": "YES",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "COLUMN_NAME": "ID",
+              "ORDINAL_POSITION": 10,
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "MUL",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "COLUMN_NAME": "DISC",
+              "ORDINAL_POSITION": 11,
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "COLUMN_NAME": "PAG",
+              "ORDINAL_POSITION": 12,
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "COLUMN_NAME": "DBT",
+              "ORDINAL_POSITION": 13,
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "COLUMN_NAME": "IDEX",
+              "ORDINAL_POSITION": 14,
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "COLUMN_NAME": "USER_DA",
+              "ORDINAL_POSITION": 15,
+              "COLUMN_TYPE": "varchar(120)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "COLUMN_NAME": "CTRL_ACES",
+              "ORDINAL_POSITION": 16,
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "COLUMN_NAME": "PESO_DOCUMENTO",
+              "ORDINAL_POSITION": 17,
+              "COLUMN_TYPE": "varchar(40)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "COLUMN_NAME": "TIPO_ARCHIVO",
+              "ORDINAL_POSITION": 18,
+              "COLUMN_TYPE": "varchar(40)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "COLUMN_NAME": "PAGINAS_DOCUMENT",
+              "ORDINAL_POSITION": 19,
+              "COLUMN_TYPE": "int(11)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0",
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "COLUMN_NAME": "ESTADO_FIRMA_DIGITAL",
+              "ORDINAL_POSITION": 20,
+              "COLUMN_TYPE": "int(11)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0",
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "COLUMN_NAME": "ESTADO_ACTIVO_GABINETE",
+              "ORDINAL_POSITION": 21,
+              "COLUMN_TYPE": "int(11)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0",
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "COLUMN_NAME": "ESTADO_ELIMINA_VERSION",
+              "ORDINAL_POSITION": 22,
+              "COLUMN_TYPE": "int(11)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0",
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "system1",
+              "COLUMN_NAME": "IDENTI",
+              "ORDINAL_POSITION": 1,
+              "COLUMN_TYPE": "varchar(100)",
+              "IS_NULLABLE": "YES",
+              "COLUMN_DEFAULT": "0",
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "system1",
+              "COLUMN_NAME": "DISCO",
+              "ORDINAL_POSITION": 2,
+              "COLUMN_TYPE": "int(11)",
+              "IS_NULLABLE": "YES",
+              "COLUMN_DEFAULT": "0",
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "system1",
+              "COLUMN_NAME": "PROXID",
+              "ORDINAL_POSITION": 3,
+              "COLUMN_TYPE": "int(11)",
+              "IS_NULLABLE": "YES",
+              "COLUMN_DEFAULT": "0",
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "system1",
+              "COLUMN_NAME": "NOMBRE",
+              "ORDINAL_POSITION": 4,
+              "COLUMN_TYPE": "varchar(128)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "",
+              "COLUMN_KEY": "UNI",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "system1",
+              "COLUMN_NAME": "FECHA",
+              "ORDINAL_POSITION": 5,
+              "COLUMN_TYPE": "varchar(100)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0000-00-00",
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "system1",
+              "COLUMN_NAME": "PAG",
+              "ORDINAL_POSITION": 6,
+              "COLUMN_TYPE": "int(11)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0",
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "system1",
+              "COLUMN_NAME": "TAMDISC",
+              "ORDINAL_POSITION": 7,
+              "COLUMN_TYPE": "varchar(100)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "",
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "system1",
+              "COLUMN_NAME": "RUTBUSCA",
+              "ORDINAL_POSITION": 8,
+              "COLUMN_TYPE": "varchar(100)",
+              "IS_NULLABLE": "YES",
+              "COLUMN_DEFAULT": "",
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "system1",
+              "COLUMN_NAME": "RUTALMA",
+              "ORDINAL_POSITION": 9,
+              "COLUMN_TYPE": "varchar(100)",
+              "IS_NULLABLE": "YES",
+              "COLUMN_DEFAULT": "",
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "system1",
+              "COLUMN_NAME": "NUMCARP",
+              "ORDINAL_POSITION": 10,
+              "COLUMN_TYPE": "int(11)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0",
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "system1",
+              "COLUMN_NAME": "TIPOGABINETE",
+              "ORDINAL_POSITION": 11,
+              "COLUMN_TYPE": "varchar(100)",
+              "IS_NULLABLE": "YES",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "system1",
+              "COLUMN_NAME": "NUMPAG_CARP",
+              "ORDINAL_POSITION": 12,
+              "COLUMN_TYPE": "int(11)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "1",
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "system1",
+              "COLUMN_NAME": "INVENTARIO_DOCUMENTAL",
+              "ORDINAL_POSITION": 13,
+              "COLUMN_TYPE": "int(11)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0",
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "system1",
+              "COLUMN_NAME": "APLICA_TRD",
+              "ORDINAL_POSITION": 14,
+              "COLUMN_TYPE": "int(11)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0",
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "system1",
+              "COLUMN_NAME": "ASIGNA_UNIDAD",
+              "ORDINAL_POSITION": 15,
+              "COLUMN_TYPE": "int(11)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0",
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            },
+            {
+              "TABLE_NAME": "system1",
+              "COLUMN_NAME": "id_gabinete",
+              "ORDINAL_POSITION": 16,
+              "COLUMN_TYPE": "int(10) unsigned",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": null,
+              "COLUMN_KEY": "PRI",
+              "EXTRA": "auto_increment"
+            },
+            {
+              "TABLE_NAME": "system1",
+              "COLUMN_NAME": "UTIL_MIGRA_DOCUMENTO",
+              "ORDINAL_POSITION": 17,
+              "COLUMN_TYPE": "int(11)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0",
+              "COLUMN_KEY": "",
+              "EXTRA": ""
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "TABLE_NAME": "ra_ver_control_version_documento",
+              "INDEX_NAME": "PRIMARY",
+              "NON_UNIQUE": 0,
+              "SEQ_IN_INDEX": 1,
+              "COLUMN_NAME": "id_control_version_documento"
+            },
+            {
+              "TABLE_NAME": "ra_ver_control_version_documento",
+              "INDEX_NAME": "ra_ver_control_version_documento_FKIndex1",
+              "NON_UNIQUE": 1,
+              "SEQ_IN_INDEX": 1,
+              "COLUMN_NAME": "system1_id_gabinete"
+            },
+            {
+              "TABLE_NAME": "ra_ver_control_version_documento",
+              "INDEX_NAME": "ra_ver_control_version_documento_index2761",
+              "NON_UNIQUE": 0,
+              "SEQ_IN_INDEX": 1,
+              "COLUMN_NAME": "system1_id_gabinete"
+            },
+            {
+              "TABLE_NAME": "ra_ver_control_version_documento",
+              "INDEX_NAME": "ra_ver_control_version_documento_index2761",
+              "NON_UNIQUE": 0,
+              "SEQ_IN_INDEX": 2,
+              "COLUMN_NAME": "id_imagen"
+            },
+            {
+              "TABLE_NAME": "ra_ver_control_version_documento",
+              "INDEX_NAME": "ra_ver_control_version_documento_index2766",
+              "NON_UNIQUE": 1,
+              "SEQ_IN_INDEX": 1,
+              "COLUMN_NAME": "id_imagen"
+            },
+            {
+              "TABLE_NAME": "ra_ver_log_version_documento",
+              "INDEX_NAME": "PRIMARY",
+              "NON_UNIQUE": 0,
+              "SEQ_IN_INDEX": 1,
+              "COLUMN_NAME": "id_log_registro_version"
+            },
+            {
+              "TABLE_NAME": "ra_ver_log_version_documento",
+              "INDEX_NAME": "ra_ver_log_version_documento_FKIndex1",
+              "NON_UNIQUE": 1,
+              "SEQ_IN_INDEX": 1,
+              "COLUMN_NAME": "ra_ver_ver_docu_id_registro_version"
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "INDEX_NAME": "PRIMARY",
+              "NON_UNIQUE": 0,
+              "SEQ_IN_INDEX": 1,
+              "COLUMN_NAME": "id_registro_version"
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "INDEX_NAME": "ra_ver_version_documento_FKIndex2",
+              "NON_UNIQUE": 1,
+              "SEQ_IN_INDEX": 1,
+              "COLUMN_NAME": "system1_id_gabinete"
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "INDEX_NAME": "ra_ver_version_documento_index2769",
+              "NON_UNIQUE": 1,
+              "SEQ_IN_INDEX": 1,
+              "COLUMN_NAME": "ID"
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "TABLE_NAME": "ra_ver_control_version_documento",
+              "CONSTRAINT_NAME": "PRIMARY",
+              "COLUMN_NAME": "id_control_version_documento",
+              "REFERENCED_TABLE_NAME": null,
+              "REFERENCED_COLUMN_NAME": null
+            },
+            {
+              "TABLE_NAME": "ra_ver_control_version_documento",
+              "CONSTRAINT_NAME": "ra_ver_control_version_documento_ibfk_1",
+              "COLUMN_NAME": "system1_id_gabinete",
+              "REFERENCED_TABLE_NAME": "system1",
+              "REFERENCED_COLUMN_NAME": "id_gabinete"
+            },
+            {
+              "TABLE_NAME": "ra_ver_control_version_documento",
+              "CONSTRAINT_NAME": "ra_ver_control_version_documento_index2761",
+              "COLUMN_NAME": "system1_id_gabinete",
+              "REFERENCED_TABLE_NAME": null,
+              "REFERENCED_COLUMN_NAME": null
+            },
+            {
+              "TABLE_NAME": "ra_ver_control_version_documento",
+              "CONSTRAINT_NAME": "ra_ver_control_version_documento_index2761",
+              "COLUMN_NAME": "id_imagen",
+              "REFERENCED_TABLE_NAME": null,
+              "REFERENCED_COLUMN_NAME": null
+            },
+            {
+              "TABLE_NAME": "ra_ver_log_version_documento",
+              "CONSTRAINT_NAME": "PRIMARY",
+              "COLUMN_NAME": "id_log_registro_version",
+              "REFERENCED_TABLE_NAME": null,
+              "REFERENCED_COLUMN_NAME": null
+            },
+            {
+              "TABLE_NAME": "ra_ver_log_version_documento",
+              "CONSTRAINT_NAME": "ra_ver_log_version_documento_ibfk_1",
+              "COLUMN_NAME": "ra_ver_ver_docu_id_registro_version",
+              "REFERENCED_TABLE_NAME": "ra_ver_version_documento",
+              "REFERENCED_COLUMN_NAME": "id_registro_version"
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "CONSTRAINT_NAME": "PRIMARY",
+              "COLUMN_NAME": "id_registro_version",
+              "REFERENCED_TABLE_NAME": null,
+              "REFERENCED_COLUMN_NAME": null
+            },
+            {
+              "TABLE_NAME": "ra_ver_version_documento",
+              "CONSTRAINT_NAME": "ra_ver_version_documento_ibfk_2",
+              "COLUMN_NAME": "system1_id_gabinete",
+              "REFERENCED_TABLE_NAME": "system1",
+              "REFERENCED_COLUMN_NAME": "id_gabinete"
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "TABLE_NAME": "perfilar_usuario_radicador",
+              "COLUMN_NAME": "PermisoHistorialCorrespodencia",
+              "COLUMN_TYPE": "int(10) unsigned",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "permisos_usuarios_gabinetes",
+              "COLUMN_NAME": "FIRMA_DIGITAL_DOCUMENTO_DA",
+              "COLUMN_TYPE": "int(11)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+              "COLUMN_NAME": "FIRMA_DIGITAL_DOCUMENTO_GD",
+              "COLUMN_TYPE": "int(11)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+              "COLUMN_NAME": "UTIL_GCOR_CTX_HIST_INDEX_ESTADO",
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+              "COLUMN_NAME": "UTIL_GCOR_CTX_HIST_INDEX_OPERAR",
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+              "COLUMN_NAME": "UTIL_GCOR_CTX_HIST_INDEX_REINDEXAR",
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+              "COLUMN_NAME": "UTIL_VER_CON_MIGRA_ELIMINA_VERSION_DOCUMENTO",
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+              "COLUMN_NAME": "UTIL_VER_COR_ELIMINA_VERSION_DOCUMENTO",
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+              "COLUMN_NAME": "UTIL_VER_COR_REMPLAZA_VERSION_DOCUMENTO",
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+              "COLUMN_NAME": "UTIL_VER_COR_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+              "COLUMN_NAME": "UTIL_VER_DA_ELIMINA_VERSION_DOCUMENTO",
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+              "COLUMN_NAME": "UTIL_VER_DA_REMPLAZA_VERSION_DOCUMENTO",
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+              "COLUMN_NAME": "UTIL_VER_DA_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+              "COLUMN_NAME": "UTIL_VER_MASTER_ELIMINA_VERSION_DOCUMENTO",
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+              "COLUMN_NAME": "UTIL_VER_MASTER_REMPLAZA_VERSION_DOCUMENTO",
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+              "COLUMN_NAME": "UTIL_VER_MASTER_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+              "COLUMN_NAME": "UTIL_VER_MIG_ELIMINA_VERSION_DOCUMENTO",
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+              "COLUMN_NAME": "UTIL_VER_MIG_REMPLAZA_VERSION_DOCUMENTO",
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+              "COLUMN_NAME": "UTIL_VER_MIG_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+              "COLUMN_NAME": "UTIL_VER_PR_ELIMINA_VERSION_DOCUMENTO",
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+              "COLUMN_NAME": "UTIL_VER_PR_REMPLAZA_VERSION_DOCUMENTO",
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+              "COLUMN_NAME": "UTIL_VER_PR_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+              "COLUMN_NAME": "UTIL_VER_RA_ELIMINA_VERSION_DOCUMENTO",
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+              "COLUMN_NAME": "UTIL_VER_RA_REMPLAZA_VERSION_DOCUMENTO",
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+              "COLUMN_NAME": "UTIL_VER_RA_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "alias": "WF",
+      "queries": [
+        "SELECT TABLE_NAME,COLUMN_NAME,COLUMN_TYPE,IS_NULLABLE,COLUMN_DEFAULT FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='permisos_usuario_workflow' AND (COLUMN_NAME LIKE 'UTIL_VER_%' OR COLUMN_NAME LIKE '%HIST%' OR COLUMN_NAME LIKE '%CONSULT%VERS%' OR COLUMN_NAME LIKE '%VERS%CONSULT%' OR COLUMN_NAME LIKE 'FIRMA_DIGITAL_DOCUMENTO%') ORDER BY COLUMN_NAME"
+      ],
+      "results": [
+        {
+          "rows": [
+            {
+              "TABLE_NAME": "permisos_usuario_workflow",
+              "COLUMN_NAME": "FIRMA_DIGITAL_DOCUMENTO_WF",
+              "COLUMN_TYPE": "int(11)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "permisos_usuario_workflow",
+              "COLUMN_NAME": "UTIL_VER_WF_ELIMINA_VERSION_DOCUMENTO",
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "permisos_usuario_workflow",
+              "COLUMN_NAME": "UTIL_VER_WF_MASTER_REMPLAZA_VERSION_DOCUMENTO",
+              "COLUMN_TYPE": "int(11)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "permisos_usuario_workflow",
+              "COLUMN_NAME": "UTIL_VER_WF_REMPLAZA_VERSION_DOCUMENTO",
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            },
+            {
+              "TABLE_NAME": "permisos_usuario_workflow",
+              "COLUMN_NAME": "UTIL_VER_WF_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+              "COLUMN_TYPE": "int(10)",
+              "IS_NULLABLE": "NO",
+              "COLUMN_DEFAULT": "0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "businessRowsRead": false,
+  "databaseMutations": false,
+  "loginExecuted": false,
+  "credentialsPersisted": false
+}

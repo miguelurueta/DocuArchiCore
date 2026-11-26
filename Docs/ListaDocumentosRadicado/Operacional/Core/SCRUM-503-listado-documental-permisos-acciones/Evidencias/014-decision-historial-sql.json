@@ -1,0 +1,56 @@
+{
+    "staticReview":  {
+                         "verifierFields":  9,
+                         "runtimeSqlValidation":  false,
+                         "statementForm":  "ALTER TABLE ADD COLUMN; metadata SELECT only",
+                         "approvedHistoryFields":  6,
+                         "mysqlCompatibility":  "Uses existing MySQL 5.1 DDL style; reviewed statically, not executed"
+                     },
+    "applicationCodeChanged":  false,
+    "databaseMutationsByAgent":  false,
+    "userPermissionGrantsApplied":  false,
+    "recordedAtUtc":  "2026-11-25T14:37:09.4238091Z",
+    "fields":  {
+                   "DA":  {
+                              "table":  "remit_dest_interno_perfil_produccion",
+                              "columns":  [
+                                              "UTIL_VER_RA_CONSULTA_VERSION_DOCUMENTO",
+                                              "UTIL_VER_COR_CONSULTA_VERSION_DOCUMENTO",
+                                              "UTIL_VER_PR_CONSULTA_VERSION_DOCUMENTO",
+                                              "UTIL_VER_DA_CONSULTA_VERSION_DOCUMENTO",
+                                              "UTIL_VER_MIG_CONSULTA_VERSION_DOCUMENTO"
+                                          ]
+                          },
+                   "WF":  {
+                              "table":  "permisos_usuario_workflow",
+                              "columns":  [
+                                              "UTIL_VER_WF_CONSULTA_VERSION_DOCUMENTO"
+                                          ]
+                          }
+               },
+    "authority":  "explicit user instruction in this session",
+    "scripts":  [
+                    {
+                        "sha256":  "817ddc72aaa84e5ef2c23f37292eb44755b9d7006c3081efe4a2232fea1409e8",
+                        "path":  "Sql/01-agregar-permisos-firma-mysql51.sql"
+                    },
+                    {
+                        "sha256":  "d965ba73a47a759fd308c3d922f08dddecf6b1f43de49e5c2786b5f6881d169d",
+                        "path":  "Sql/02-verificar-permisos-firma.sql"
+                    },
+                    {
+                        "sha256":  "85bce13aa60e0ddbe9872c13fcc8cd7cf0b8f607f9d124f40adea66bddce0b42",
+                        "path":  "Sql/03-agregar-permisos-historial-documental-mysql51.sql"
+                    },
+                    {
+                        "sha256":  "d853b136e2a409dff84b05bcb39ffc72416ae3bc5c0c4934d5322d9b605c3f8a",
+                        "path":  "Sql/04-agregar-permiso-historial-workflow-mysql51.sql"
+                    }
+                ],
+    "columnDefinition":  "INT NOT NULL DEFAULT 0",
+    "executedBy":  "user_pending",
+    "status":  "approved_sql_prepared_not_executed",
+    "decision":  "Q-05",
+    "instruction":  "campos de historial aprobados actualiza los archivos sql para aplicarlos",
+    "issue":  "SCRUM-503"
+}

@@ -1,0 +1,86 @@
+{
+    "acceptanceCertified":  false,
+    "pending":  [
+                    "User decision on six proposed history-read permissions/columns",
+                    "Verified versioning availability source and definitive date representation",
+                    "Modern provider and serialized port/HTTP contract implementation",
+                    "Runtime contract, SQL integration and supervised E2E evidence"
+                ],
+    "loginExecuted":  false,
+    "metadataQueryCount":  7,
+    "recordedAtUtc":  "2026-11-25T14:08:11.3862542Z",
+    "businessRowsRead":  false,
+    "databaseMutations":  false,
+    "codeHead":  "d4d4df1fb158d5e9aed94415dcc98957c8ed468b",
+    "findings":  [
+                     "Version tables and cabinet catalog are InnoDB",
+                     "Version PK is BIGINT UNSIGNED; version number is not identity",
+                     "Version ownership and current cabinet file ownership differ",
+                     "Existing operation masters have separate persisted flags",
+                     "No dedicated version-history read flag found in queried profiles; existing correspondence-history flags are distinct"
+                 ],
+    "liveTestsExecuted":  false,
+    "scope":  "source_characterization_and_live_schema",
+    "report":  "../09-Historial-Versiones-Permisos.md",
+    "sources":  [
+                    {
+                        "sha256":  "75db93dea2aa5360a6759d23cabede8f12114b2d98937373cfe236b1bbf5c576",
+                        "path":  "../../Gestion/Class_ra_ver_version_documento.vb"
+                    },
+                    {
+                        "sha256":  "f551f791e2f101392d6a131ede9233fe8d0143c88c01fe546690930049089fa8",
+                        "path":  "../../webservice/WebServiceVersionDocumento.asmx.vb"
+                    },
+                    {
+                        "sha256":  "88d04e40d6b8d8dc0ed74acb9a71c8a3aa3f64be415719a2fee95e8feda62948",
+                        "path":  "../../js/versiondocumento/gestion_version_documento.js"
+                    },
+                    {
+                        "sha256":  "0b2ad8ceac07bd53e274dd71687e07c56d1b6a5a2536a00a1c4a6b92e46cd96f",
+                        "path":  "../../Docuarchi/Class_ra_ver_control_version_documento.vb"
+                    },
+                    {
+                        "sha256":  "f954516d507d50e7f7c5b31b2db7a5de7b35d2cf6845455e381b91edf5721656",
+                        "path":  "../MiApp.Repository/Repositorio/GestorDocumental/TipologiasDocumentales/Actualizacion/RestriccionesFirmaTipologiaRepository.cs"
+                    },
+                    {
+                        "sha256":  "7310b70f0d715f4ce49d948db9c46753288445068d9355a472181bb5b0ff1893",
+                        "path":  "../MiApp.Models/Models/GestorDocumental/usuario/RemitDestInternoPerfilProduccion.cs"
+                    },
+                    {
+                        "sha256":  "5bbf952d16fbc5fb28477f9313a4ea2d08463e828b4716355677cb97415e3555",
+                        "path":  "../MiApp.Models/Models/Workflow/Usuario/PermisosUsuarioWorkflow.cs"
+                    },
+                    {
+                        "sha256":  "78ad75f5c783c305fc37c2ae1ab5d50467bd8988b962321a1d64322fdcdd81d8",
+                        "path":  "../MiApp.Models/Models/Radicacion/Usuario/PerfilarUsuarioRadicador.cs"
+                    },
+                    {
+                        "sha256":  "d615d9b45307a34ef1b334461e3a59cf1359d26abf2220b68fcb91cb810f1b30",
+                        "path":  "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/GestionDocumentalClaimsBuilder.cs"
+                    },
+                    {
+                        "sha256":  "6ef55f6ad9e12d3cf8b500508cc8859cc26c770c053fd0f0377532afccc5cd80",
+                        "path":  "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/WorkflowClaimsBuilder.cs"
+                    },
+                    {
+                        "sha256":  "ff0fc417c6f42ba260939b19a5c0f606064f39578196c6ca12c1f2cbcab1e2e0",
+                        "path":  "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/RadicacionClaimsBuilder.cs"
+                    },
+                    {
+                        "sha256":  "8c083edc86adff00d3a43e87dacae3fc952837336bbff4838c52972515d0955c",
+                        "path":  "Tools/e2e-agent/src/scrum426ReadCatalog.ps1"
+                    },
+                    {
+                        "sha256":  "dafd097b001b2c96c6821e455a5b02f9cd95439edcea5d923afd366fed3f3f34",
+                        "path":  "Tools/e2e-agent/src/mysqlQuery.ps1"
+                    },
+                    {
+                        "sha256":  "84a6948c0498bfb3e31926345c2374dcab383c9cd9931d53dce39ba8c8bb6000",
+                        "path":  "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/009-esquema-historial-versiones.json"
+                    }
+                ],
+    "productionCodeChanged":  false,
+    "metadataEvidence":  "009-esquema-historial-versiones.json",
+    "issue":  "SCRUM-503"
+}

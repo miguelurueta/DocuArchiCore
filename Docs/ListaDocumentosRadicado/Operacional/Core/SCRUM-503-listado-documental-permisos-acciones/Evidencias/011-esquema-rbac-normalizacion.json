@@ -1,0 +1,781 @@
+{
+  "issue": "SCRUM-503",
+  "recordedAtUtc": "2026-11-25T14:16:45.078Z",
+  "scope": "live_rbac_metadata_read_only",
+  "alias": "DA",
+  "queries": [
+    "SELECT TABLE_NAME,ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('adm_permiso','adm_perfil','adm_perfil_permiso','adm_usuario_perfil','adm_menu_permiso') ORDER BY TABLE_NAME",
+    "SELECT TABLE_NAME,COLUMN_NAME,ORDINAL_POSITION,COLUMN_TYPE,IS_NULLABLE,COLUMN_DEFAULT,COLUMN_KEY,EXTRA FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('adm_permiso','adm_perfil','adm_perfil_permiso','adm_usuario_perfil','adm_menu_permiso') ORDER BY TABLE_NAME,ORDINAL_POSITION",
+    "SELECT TABLE_NAME,INDEX_NAME,NON_UNIQUE,SEQ_IN_INDEX,COLUMN_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('adm_permiso','adm_perfil','adm_perfil_permiso','adm_usuario_perfil','adm_menu_permiso') ORDER BY TABLE_NAME,INDEX_NAME,SEQ_IN_INDEX",
+    "SELECT TABLE_NAME,CONSTRAINT_NAME,COLUMN_NAME,REFERENCED_TABLE_NAME,REFERENCED_COLUMN_NAME FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('adm_permiso','adm_perfil','adm_perfil_permiso','adm_usuario_perfil','adm_menu_permiso') ORDER BY TABLE_NAME,CONSTRAINT_NAME,ORDINAL_POSITION"
+  ],
+  "results": [
+    {
+      "rows": [
+        {
+          "TABLE_NAME": "adm_menu_permiso",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "ENGINE": "InnoDB"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "TABLE_NAME": "adm_menu_permiso",
+          "COLUMN_NAME": "id_menu_principal",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_TYPE": "int(11) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_menu_permiso",
+          "COLUMN_NAME": "id_permiso",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_menu_permiso",
+          "COLUMN_NAME": "activo",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_TYPE": "tinyint(1)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_menu_permiso",
+          "COLUMN_NAME": "creado_en",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_TYPE": "datetime",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_menu_permiso",
+          "COLUMN_NAME": "creado_por",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "id_perfil",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI",
+          "EXTRA": "auto_increment"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "codigo",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_TYPE": "varchar(80)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "UNI",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "nombre",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "descripcion",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_TYPE": "varchar(250)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "activo",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_TYPE": "tinyint(1)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "creado_en",
+          "ORDINAL_POSITION": 6,
+          "COLUMN_TYPE": "datetime",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "creado_por",
+          "ORDINAL_POSITION": 7,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "actualizado_en",
+          "ORDINAL_POSITION": 8,
+          "COLUMN_TYPE": "datetime",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "actualizado_por",
+          "ORDINAL_POSITION": 9,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "COLUMN_NAME": "id_perfil",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "COLUMN_NAME": "id_permiso",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "COLUMN_NAME": "activo",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_TYPE": "tinyint(1)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "COLUMN_NAME": "asignado_en",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_TYPE": "datetime",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "COLUMN_NAME": "asignado_por",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "id_permiso",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI",
+          "EXTRA": "auto_increment"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "codigo",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "UNI",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "nombre",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_TYPE": "varchar(160)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "descripcion",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_TYPE": "varchar(250)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "modulo",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_TYPE": "varchar(80)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "activo",
+          "ORDINAL_POSITION": 6,
+          "COLUMN_TYPE": "tinyint(1)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "creado_en",
+          "ORDINAL_POSITION": 7,
+          "COLUMN_TYPE": "datetime",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "creado_por",
+          "ORDINAL_POSITION": 8,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "actualizado_en",
+          "ORDINAL_POSITION": 9,
+          "COLUMN_TYPE": "datetime",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "actualizado_por",
+          "ORDINAL_POSITION": 10,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "id_Remit_Dest_Int",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "id_perfil",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "activo",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_TYPE": "tinyint(1)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "asignado_en",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_TYPE": "datetime",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "asignado_por",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "revocado_en",
+          "ORDINAL_POSITION": 6,
+          "COLUMN_TYPE": "datetime",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "revocado_por",
+          "ORDINAL_POSITION": 7,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "motivo",
+          "ORDINAL_POSITION": 8,
+          "COLUMN_TYPE": "varchar(250)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "TABLE_NAME": "adm_menu_permiso",
+          "INDEX_NAME": "ix_adm_menu_permiso_activo",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "activo"
+        },
+        {
+          "TABLE_NAME": "adm_menu_permiso",
+          "INDEX_NAME": "ix_adm_menu_permiso_creado_por",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "creado_por"
+        },
+        {
+          "TABLE_NAME": "adm_menu_permiso",
+          "INDEX_NAME": "ix_adm_menu_permiso_permiso",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id_permiso"
+        },
+        {
+          "TABLE_NAME": "adm_menu_permiso",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id_menu_principal"
+        },
+        {
+          "TABLE_NAME": "adm_menu_permiso",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 2,
+          "COLUMN_NAME": "id_permiso"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "INDEX_NAME": "ix_adm_perfil_activo",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "activo"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "INDEX_NAME": "ix_adm_perfil_actualizado_por",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "actualizado_por"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "INDEX_NAME": "ix_adm_perfil_creado_por",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "creado_por"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id_perfil"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "INDEX_NAME": "ux_adm_perfil_codigo",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "codigo"
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "INDEX_NAME": "ix_adm_perfil_permiso_activo",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "activo"
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "INDEX_NAME": "ix_adm_perfil_permiso_asignado_por",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "asignado_por"
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "INDEX_NAME": "ix_adm_perfil_permiso_permiso",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id_permiso"
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id_perfil"
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 2,
+          "COLUMN_NAME": "id_permiso"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "INDEX_NAME": "ix_adm_permiso_activo",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "activo"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "INDEX_NAME": "ix_adm_permiso_actualizado_por",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "actualizado_por"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "INDEX_NAME": "ix_adm_permiso_creado_por",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "creado_por"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "INDEX_NAME": "ix_adm_permiso_modulo",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "modulo"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id_permiso"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "INDEX_NAME": "ux_adm_permiso_codigo",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "codigo"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "INDEX_NAME": "ix_adm_usuario_perfil_activo",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "activo"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "INDEX_NAME": "ix_adm_usuario_perfil_asignado_por",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "asignado_por"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "INDEX_NAME": "ix_adm_usuario_perfil_perfil",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id_perfil"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "INDEX_NAME": "ix_adm_usuario_perfil_revocado_por",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "revocado_por"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id_Remit_Dest_Int"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 2,
+          "COLUMN_NAME": "id_perfil"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "TABLE_NAME": "adm_menu_permiso",
+          "CONSTRAINT_NAME": "fk_adm_menu_permiso_creado_por",
+          "COLUMN_NAME": "creado_por",
+          "REFERENCED_TABLE_NAME": "remit_dest_interno",
+          "REFERENCED_COLUMN_NAME": "id_Remit_Dest_Int"
+        },
+        {
+          "TABLE_NAME": "adm_menu_permiso",
+          "CONSTRAINT_NAME": "fk_adm_menu_permiso_menu",
+          "COLUMN_NAME": "id_menu_principal",
+          "REFERENCED_TABLE_NAME": "ra_menu_principal",
+          "REFERENCED_COLUMN_NAME": "IdMenuPrincipal"
+        },
+        {
+          "TABLE_NAME": "adm_menu_permiso",
+          "CONSTRAINT_NAME": "fk_adm_menu_permiso_permiso",
+          "COLUMN_NAME": "id_permiso",
+          "REFERENCED_TABLE_NAME": "adm_permiso",
+          "REFERENCED_COLUMN_NAME": "id_permiso"
+        },
+        {
+          "TABLE_NAME": "adm_menu_permiso",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "id_menu_principal",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "adm_menu_permiso",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "id_permiso",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "CONSTRAINT_NAME": "fk_adm_perfil_actualizado_por",
+          "COLUMN_NAME": "actualizado_por",
+          "REFERENCED_TABLE_NAME": "remit_dest_interno",
+          "REFERENCED_COLUMN_NAME": "id_Remit_Dest_Int"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "CONSTRAINT_NAME": "fk_adm_perfil_creado_por",
+          "COLUMN_NAME": "creado_por",
+          "REFERENCED_TABLE_NAME": "remit_dest_interno",
+          "REFERENCED_COLUMN_NAME": "id_Remit_Dest_Int"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "id_perfil",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "CONSTRAINT_NAME": "ux_adm_perfil_codigo",
+          "COLUMN_NAME": "codigo",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "CONSTRAINT_NAME": "fk_adm_perfil_permiso_asignado_por",
+          "COLUMN_NAME": "asignado_por",
+          "REFERENCED_TABLE_NAME": "remit_dest_interno",
+          "REFERENCED_COLUMN_NAME": "id_Remit_Dest_Int"
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "CONSTRAINT_NAME": "fk_adm_perfil_permiso_perfil",
+          "COLUMN_NAME": "id_perfil",
+          "REFERENCED_TABLE_NAME": "adm_perfil",
+          "REFERENCED_COLUMN_NAME": "id_perfil"
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "CONSTRAINT_NAME": "fk_adm_perfil_permiso_permiso",
+          "COLUMN_NAME": "id_permiso",
+          "REFERENCED_TABLE_NAME": "adm_permiso",
+          "REFERENCED_COLUMN_NAME": "id_permiso"
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "id_perfil",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "id_permiso",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "CONSTRAINT_NAME": "fk_adm_permiso_actualizado_por",
+          "COLUMN_NAME": "actualizado_por",
+          "REFERENCED_TABLE_NAME": "remit_dest_interno",
+          "REFERENCED_COLUMN_NAME": "id_Remit_Dest_Int"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "CONSTRAINT_NAME": "fk_adm_permiso_creado_por",
+          "COLUMN_NAME": "creado_por",
+          "REFERENCED_TABLE_NAME": "remit_dest_interno",
+          "REFERENCED_COLUMN_NAME": "id_Remit_Dest_Int"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "id_permiso",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "CONSTRAINT_NAME": "ux_adm_permiso_codigo",
+          "COLUMN_NAME": "codigo",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "CONSTRAINT_NAME": "fk_adm_usuario_perfil_asignado_por",
+          "COLUMN_NAME": "asignado_por",
+          "REFERENCED_TABLE_NAME": "remit_dest_interno",
+          "REFERENCED_COLUMN_NAME": "id_Remit_Dest_Int"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "CONSTRAINT_NAME": "fk_adm_usuario_perfil_perfil",
+          "COLUMN_NAME": "id_perfil",
+          "REFERENCED_TABLE_NAME": "adm_perfil",
+          "REFERENCED_COLUMN_NAME": "id_perfil"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "CONSTRAINT_NAME": "fk_adm_usuario_perfil_revocado_por",
+          "COLUMN_NAME": "revocado_por",
+          "REFERENCED_TABLE_NAME": "remit_dest_interno",
+          "REFERENCED_COLUMN_NAME": "id_Remit_Dest_Int"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "CONSTRAINT_NAME": "fk_adm_usuario_perfil_usuario",
+          "COLUMN_NAME": "id_Remit_Dest_Int",
+          "REFERENCED_TABLE_NAME": "remit_dest_interno",
+          "REFERENCED_COLUMN_NAME": "id_Remit_Dest_Int"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "id_Remit_Dest_Int",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "id_perfil",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        }
+      ]
+    }
+  ],
+  "businessRowsRead": false,
+  "databaseMutations": false,
+  "loginExecuted": false,
+  "credentialsPersisted": false
+}

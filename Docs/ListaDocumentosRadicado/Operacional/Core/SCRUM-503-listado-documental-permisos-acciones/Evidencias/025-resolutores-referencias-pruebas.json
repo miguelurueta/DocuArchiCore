@@ -1,0 +1,299 @@
+{
+  "issue": "SCRUM-503",
+  "recordedAtUtc": "2026-11-26T00:09:10.029451+00:00",
+  "scope": "new_source_references_and_list_menu_only",
+  "productionApplied": true,
+  "frontendChanged": false,
+  "realApiCalled": false,
+  "productionDatabaseAccessExecuted": false,
+  "isolatedSyntheticMySqlExecuted": true,
+  "e2eExecuted": false,
+  "published": false,
+  "commitsCreated": false,
+  "architectureApproved": false,
+  "scrumComplete": false,
+  "progress": {
+    "complete": 27,
+    "total": 48,
+    "remaining": 21
+  },
+  "tasksCompletedThisBlock": [
+    "1.2",
+    "2.3",
+    "4.9",
+    "4.10",
+    "4.11",
+    "4.12",
+    "6.4",
+    "6.17"
+  ],
+  "repositories": {
+    "DocuArchi.Api": {
+      "head": "c3bd0cdabfa581dc1a5876041df898ad3dd77d04",
+      "branch": "scrum-503-p-be-actualizar-listado-documental-permi"
+    },
+    "MiApp.DTOs": {
+      "head": "f5e0602a53d9e445f367068b01eaecd9bf5f07fc",
+      "branch": "scrum-503-p-be-actualizar-listado-documental-permi"
+    },
+    "MiApp.Models": {
+      "head": "273d7d179faeb53cb204b5039c226a0689387184",
+      "branch": "scrum-503-p-be-actualizar-listado-documental-permi"
+    },
+    "MiApp.Repository": {
+      "head": "b2bb143fb5db3e00280b699f4c78c3e276c40f6e",
+      "branch": "scrum-503-p-be-actualizar-listado-documental-permi"
+    },
+    "MiApp.Services": {
+      "head": "c16ce11c9b71baa517036290a580ed881501cc15",
+      "branch": "scrum-503-p-be-actualizar-listado-documental-permi"
+    }
+  },
+  "sourceSnapshots": [
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models\\Models\\GestorDocumental\\ContextoDocumental\\ContextoDocumentalModels.cs",
+      "sha256": "4e25e32c20db51f2446ad893eaab46387074092ebde392d15e891975fa0fb807",
+      "repo": "MiApp.Models"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\DTOs\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\ListaDocumentosRadicadosDtos.cs",
+      "sha256": "9610e0d4344f40bfed5187b2f82185d47c529b6609b33ba9eaf265243c863e90",
+      "repo": "MiApp.DTOs"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\DTOs\\GestorDocumental\\ContextoDocumental\\ContextoDocumentalRadicadoDtos.cs",
+      "sha256": "cacae335ad2588d88182f7a8db1ea0bd4a56bddf2cdec00a15ecd79a78883310",
+      "repo": "MiApp.DTOs"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\ContextoDocumental\\ContextoDocumentalService.cs",
+      "sha256": "2168c9374e6ae28b79a3a87bdfa1857f8a0c3a637b081e289771abe407424371",
+      "repo": "MiApp.Services"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\ListaDocumentosRadicadoService.cs",
+      "sha256": "4cb9150ac9fa55d689fd5cb8a90e433298ad79c26233bcac1006690d5b2b39ee",
+      "repo": "MiApp.Services"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\ListaDocumentosRadicadosOperacionalService.cs",
+      "sha256": "3e663ae3af476890fa3498a16addccbb70ad300624763b1dd86f15bb50e151c3",
+      "repo": "MiApp.Services"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\ContratoMenuDocumental.cs",
+      "sha256": "8f8d728fc347595b27ea51b75448d1e1649cbc2d7749dc63d663dc8643a478f8",
+      "repo": "MiApp.Services"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\IListaDocumentosRadicadosRepository.cs",
+      "sha256": "9d05293f158d12257a6f550e90f65a4eadb308884c4bb45a849cc57c3945c40c",
+      "repo": "MiApp.Repository"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\DiagnosticoListadoDocumental.cs",
+      "sha256": "f2301438ad90709fbab3e6af6bcd67c1a44f68793b90f8c7ff6a76d318686fcd",
+      "repo": "MiApp.Services"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\Infrastructure\\DependencyInjection\\GestorDocumentalServiceCollectionExtensions.cs",
+      "sha256": "80571e5d0d8d1e19b3c187c07815c75414931e290d9716bb93db2a16c6a0afe8",
+      "repo": "DocuArchi.Api"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\ReferenciasListadoDocumental.cs",
+      "sha256": "b227ae4e770a483a6a9a99b93352f5fa556c00518447d548b4f8671d0af407ea",
+      "repo": "MiApp.Services"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestorDocumental\\ContextoDocumental\\ReferenciasContextoListadoRepository.cs",
+      "sha256": "5ea44cee87613ae87c264b1531fe954b48fec10db4b762253605491fdb7e5f01",
+      "repo": "MiApp.Repository"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\ContextoDocumental\\ResolutoresListadoModulos.cs",
+      "sha256": "c8f3b27bf80d8783918b58ff5b731ff7c2148e7792ae3bc403cf362e39fa99e8",
+      "repo": "MiApp.Services"
+    }
+  ],
+  "testSnapshots": [
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\tests\\TramiteDiasVencimiento.Tests\\Scrum503ListadoHttpProductionTests.cs",
+      "sha256": "fb844b5019a729f70506722137769cb48ab44d4ffc9967b0af3baa772a5750da"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\tests\\TramiteDiasVencimiento.Tests\\Scrum503ReferenciasListadoHttpTests.cs",
+      "sha256": "951e4e35f34122ec2a2972bfdf8b7a6e9885b19c166db0e68b2c1ccff370ce1f"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\tests\\TramiteDiasVencimiento.Tests\\ContextoDocumentalRadicadoTests.cs",
+      "sha256": "3ba861a1e1fcc0e496f46f83856341adf396dd115f50dc77684bdc8c7209eeec"
+    }
+  ],
+  "runs": [
+    {
+      "sourceRun": "scrum503-block3.trx",
+      "counters": {
+        "total": "158",
+        "executed": "156",
+        "passed": "124",
+        "failed": "32",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "result": {
+        "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\ListaDocumentosRadicado\\Operacional\\Core\\SCRUM-503-listado-documental-permisos-acciones\\Evidencias\\025-primer-intento.trx",
+        "sha256": "ede57901b215ace25d15f48cc5a75af3aca438b45ad66f2a63b6cf39400e3b1a"
+      }
+    },
+    {
+      "sourceRun": "scrum503-block3-final.trx",
+      "counters": {
+        "total": "156",
+        "executed": "156",
+        "passed": "156",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "result": {
+        "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\ListaDocumentosRadicado\\Operacional\\Core\\SCRUM-503-listado-documental-permisos-acciones\\Evidencias\\025-bateria-intermedia.trx",
+        "sha256": "a94769f434b099b8eba954ebd493c8198a0531617da34bdaff681460edd43848"
+      }
+    },
+    {
+      "sourceRun": "scrum503-block3-mysql-causa.trx",
+      "counters": {
+        "total": "1",
+        "executed": "1",
+        "passed": "1",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "result": {
+        "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\ListaDocumentosRadicado\\Operacional\\Core\\SCRUM-503-listado-documental-permisos-acciones\\Evidencias\\025-mysql-causa-intermedia.trx",
+        "sha256": "dea6a6eb28a8205146f2a3bd716bb24cca289dad1cccfaf2043e093bcb2588bc"
+      }
+    },
+    {
+      "sourceRun": "scrum503-block3-reviewed.trx",
+      "counters": {
+        "total": "158",
+        "executed": "158",
+        "passed": "158",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "result": {
+        "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\ListaDocumentosRadicado\\Operacional\\Core\\SCRUM-503-listado-documental-permisos-acciones\\Evidencias\\025-bateria-revisada.trx",
+        "sha256": "f5f033f4822df80b5c1617f2fbe730c8345ea37812ac38a6620847a94afb0f6f"
+      }
+    }
+  ],
+  "httpObserved": [
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\ListaDocumentosRadicado\\Operacional\\Core\\SCRUM-503-listado-documental-permisos-acciones\\Contratos\\HTTP-Observado\\025-consulta-docuarchi.json",
+      "sha256": "946aa6f44fcd79fd064863936652e83090817317e704d156e547129ec1d28e4b"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\ListaDocumentosRadicado\\Operacional\\Core\\SCRUM-503-listado-documental-permisos-acciones\\Contratos\\HTTP-Observado\\025-consulta-migracion.json",
+      "sha256": "1ad2c9e2983a43d7b9013331458f25d2572e6e2c2b53691e1b1d7b6519877ff4"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\ListaDocumentosRadicado\\Operacional\\Core\\SCRUM-503-listado-documental-permisos-acciones\\Contratos\\HTTP-Observado\\025-consulta-mysql1146.json",
+      "sha256": "cea7fd6265fe2e2b007ad3ec211aaf3b3ea4af3e4cd599101ce758ef087a0bd3"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\ListaDocumentosRadicado\\Operacional\\Core\\SCRUM-503-listado-documental-permisos-acciones\\Contratos\\HTTP-Observado\\025-consulta-produccion.json",
+      "sha256": "33c6b520e981ce6de841c1fc4a2f3331de1c52143d7589cc6b88dbd6a60a99db"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\ListaDocumentosRadicado\\Operacional\\Core\\SCRUM-503-listado-documental-permisos-acciones\\Contratos\\HTTP-Observado\\025-operacional-docuarchi.json",
+      "sha256": "c725d2a037d606014d7f2266f5d2ae938562de9fc7bc8f970c662cbd64f69a9f"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\ListaDocumentosRadicado\\Operacional\\Core\\SCRUM-503-listado-documental-permisos-acciones\\Contratos\\HTTP-Observado\\025-operacional-migracion.json",
+      "sha256": "7a89b719f3e9451689e7eca22f7e60431f913e5cac99ddeffdda0c4c7b9eb92b"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\ListaDocumentosRadicado\\Operacional\\Core\\SCRUM-503-listado-documental-permisos-acciones\\Contratos\\HTTP-Observado\\025-operacional-mysql1146.json",
+      "sha256": "e5f02cee8f7f6a14cd608f8a22ec3a409d984a05c73499024a532874db8cf6bf"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\ListaDocumentosRadicado\\Operacional\\Core\\SCRUM-503-listado-documental-permisos-acciones\\Contratos\\HTTP-Observado\\025-operacional-produccion.json",
+      "sha256": "caf466650174351d86d729a3dfe63a4e30927a0dadce8dd88178bcfb9ba95473"
+    }
+  ],
+  "finalCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:UseArtifactsOutput=true -p:ArtifactsPath=<workspace>/.tmp/scrum503-test-artifacts --filter '(FullyQualifiedName~ListaDocumentos|FullyQualifiedName~Scrum503|FullyQualifiedName~ContextoDocumental)&FullyQualifiedName!~ContextoDocumentalWorkbenchMySqlTests' --logger 'trx;LogFileName=scrum503-block3-reviewed.trx' --results-directory .tmp/scrum503-test-results --verbosity quiet",
+  "observations": [
+    "User clarification 17/024: Producción uses its module expediente context; no new module permission/expediente business evaluator in list.",
+    "PR/DA/MIG references are persisted and discriminated; unsigned origin IDs preserve ulong.MaxValue; PR composite key remains ambiguous unless redundant references disambiguate.",
+    "New readers use only IDapperCrudEngine.GetAllAsync and QueryOptions; no action executor, storage, SQL/XML writer or permission-grant changes.",
+    "List relation ENLASE remains trusted for WF/RA; selected-document ID and verified column metadata are JsonIgnore server-only values; ID/casing filters cannot override it.",
+    "New references are checked with system1, cabinet schema and real cabinet document; missing ENLASE/common optional columns use compatible projections without fake radicado.",
+    "Existing CanDelete evaluation is preserved; unsupported DELETE origins remain false without expanding its catalog. Destination modules own action checks.",
+    "Production TestServer has real controllers/services/DI/context resolvers/repositories; synthetic signed JWT. Existing delete guard is an explicit double; unused WF identity port is a strict double. Typed engine doubles exercise non-database cases; dedicated HTTP+MySQL case uses the real Dapper engine.",
+    "MySQL container case exercises both routes for all three new sources, PR composite ambiguity, MIG cabinet contradiction, cabinet/document isolation, minimal cabinet columns and a real controlled MySQL1146 error through both HTTP responses.",
+    "158 final tests passed; zero failures, zero omitted. Earlier 32 failures were test-host missing WF identity dependency and outdated two-resolver count; corrected without relaxing behavior assertions.",
+    "Two pre-existing local-radicacion fixture cases were omitted in first broad run due absent private environment variable. They are unrelated to this modified context implementation and explicitly excluded from final filter; no local private connection was used.",
+    "Final context cause is internal/JsonIgnore; list facades preserve existing context HTTP/code/message while adding safe cause metadata and logs. Legacy Consulta/WF mode remains unchanged.",
+    "NU1900 vulnerability-feed access and pre-existing compiler/analyzer warnings remain; no package version changes.",
+    "No deployed API, Swagger validation, full reconstruct, browser E2E, final ERR/LEG/DOC approval or publishing claimed."
+  ],
+  "receipts": [
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum503-block3\\applied.json",
+      "sha256": "908ba38871fc985d497e99ee4b2c74e30b69bc0acbdbadd032f4d2f4f4e3857e"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum503-block3-correction\\applied.json",
+      "sha256": "f093ca7b4aa97bd36fb884be5ce8dc327503ecb71b8960cb2a9d7c0c2dcc96f1"
+    }
+  ],
+  "contextGeneration": {
+    "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\openspec\\context\\multi-repo-context.md",
+    "sha256": "52dab817f6b89eae91656192f28e3b732b0f2af39ceb9fb78e891de81b9fd647"
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "issue": "SCRUM-503",
+  "recordedAtUtc": "2026-11-25T14:54:23.315Z",
+  "scope": "live_metadata_read_only",
+  "userReport": "aplicados",
+  "status": "verified",
+  "verificationSql": {
+    "path": "Sql/02-verificar-permisos-firma.sql",
+    "sha256": "d965ba73a47a759fd308c3d922f08dddecf6b1f43de49e5c2786b5f6881d169d"
+  },
+  "runs": [
+    {
+      "alias": "DA",
+      "query": "SELECT TABLE_SCHEMA, TABLE_NAME, COLUMN_NAME, COLUMN_TYPE,\n       IS_NULLABLE, COLUMN_DEFAULT\nFROM information_schema.COLUMNS\nWHERE TABLE_SCHEMA = DATABASE()\n  AND ((TABLE_NAME = 'perfilar_usuario_radicador'\n        AND COLUMN_NAME = 'FIRMA_DIGITAL_DOCUMENTO_RA')\n       OR (TABLE_NAME = 'remit_dest_interno_perfil_produccion'\n           AND COLUMN_NAME IN ('FIRMA_DIGITAL_DOCUMENTO_MIG',\n                               'FIRMA_DIGITAL_DOCUMENTO_COR',\n                               'UTIL_VER_RA_CONSULTA_VERSION_DOCUMENTO',\n                               'UTIL_VER_COR_CONSULTA_VERSION_DOCUMENTO',\n                               'UTIL_VER_PR_CONSULTA_VERSION_DOCUMENTO',\n                               'UTIL_VER_DA_CONSULTA_VERSION_DOCUMENTO',\n                               'UTIL_VER_MIG_CONSULTA_VERSION_DOCUMENTO'))\n       OR (TABLE_NAME = 'permisos_usuario_workflow'\n           AND COLUMN_NAME = 'UTIL_VER_WF_CONSULTA_VERSION_DOCUMENTO'))\nORDER BY TABLE_NAME, COLUMN_NAME",
+      "rows": [
+        {
+          "TABLE_SCHEMA": "docuarchi",
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "FIRMA_DIGITAL_DOCUMENTO_RA",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_SCHEMA": "docuarchi",
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "FIRMA_DIGITAL_DOCUMENTO_COR",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_SCHEMA": "docuarchi",
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "FIRMA_DIGITAL_DOCUMENTO_MIG",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_SCHEMA": "docuarchi",
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_COR_CONSULTA_VERSION_DOCUMENTO",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_SCHEMA": "docuarchi",
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_DA_CONSULTA_VERSION_DOCUMENTO",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_SCHEMA": "docuarchi",
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_MIG_CONSULTA_VERSION_DOCUMENTO",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_SCHEMA": "docuarchi",
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_PR_CONSULTA_VERSION_DOCUMENTO",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_SCHEMA": "docuarchi",
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_RA_CONSULTA_VERSION_DOCUMENTO",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        }
+      ],
+      "checks": [
+        {
+          "table": "perfilar_usuario_radicador",
+          "column": "FIRMA_DIGITAL_DOCUMENTO_RA",
+          "present": true,
+          "typeValid": true,
+          "notNullable": true,
+          "defaultZero": true
+        },
+        {
+          "table": "remit_dest_interno_perfil_produccion",
+          "column": "FIRMA_DIGITAL_DOCUMENTO_MIG",
+          "present": true,
+          "typeValid": true,
+          "notNullable": true,
+          "defaultZero": true
+        },
+        {
+          "table": "remit_dest_interno_perfil_produccion",
+          "column": "FIRMA_DIGITAL_DOCUMENTO_COR",
+          "present": true,
+          "typeValid": true,
+          "notNullable": true,
+          "defaultZero": true
+        },
+        {
+          "table": "remit_dest_interno_perfil_produccion",
+          "column": "UTIL_VER_RA_CONSULTA_VERSION_DOCUMENTO",
+          "present": true,
+          "typeValid": true,
+          "notNullable": true,
+          "defaultZero": true
+        },
+        {
+          "table": "remit_dest_interno_perfil_produccion",
+          "column": "UTIL_VER_COR_CONSULTA_VERSION_DOCUMENTO",
+          "present": true,
+          "typeValid": true,
+          "notNullable": true,
+          "defaultZero": true
+        },
+        {
+          "table": "remit_dest_interno_perfil_produccion",
+          "column": "UTIL_VER_PR_CONSULTA_VERSION_DOCUMENTO",
+          "present": true,
+          "typeValid": true,
+          "notNullable": true,
+          "defaultZero": true
+        },
+        {
+          "table": "remit_dest_interno_perfil_produccion",
+          "column": "UTIL_VER_DA_CONSULTA_VERSION_DOCUMENTO",
+          "present": true,
+          "typeValid": true,
+          "notNullable": true,
+          "defaultZero": true
+        },
+        {
+          "table": "remit_dest_interno_perfil_produccion",
+          "column": "UTIL_VER_MIG_CONSULTA_VERSION_DOCUMENTO",
+          "present": true,
+          "typeValid": true,
+          "notNullable": true,
+          "defaultZero": true
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "alias": "WF",
+      "query": "SELECT TABLE_SCHEMA, TABLE_NAME, COLUMN_NAME, COLUMN_TYPE,\n       IS_NULLABLE, COLUMN_DEFAULT\nFROM information_schema.COLUMNS\nWHERE TABLE_SCHEMA = DATABASE()\n  AND ((TABLE_NAME = 'perfilar_usuario_radicador'\n        AND COLUMN_NAME = 'FIRMA_DIGITAL_DOCUMENTO_RA')\n       OR (TABLE_NAME = 'remit_dest_interno_perfil_produccion'\n           AND COLUMN_NAME IN ('FIRMA_DIGITAL_DOCUMENTO_MIG',\n                               'FIRMA_DIGITAL_DOCUMENTO_COR',\n                               'UTIL_VER_RA_CONSULTA_VERSION_DOCUMENTO',\n                               'UTIL_VER_COR_CONSULTA_VERSION_DOCUMENTO',\n                               'UTIL_VER_PR_CONSULTA_VERSION_DOCUMENTO',\n                               'UTIL_VER_DA_CONSULTA_VERSION_DOCUMENTO',\n                               'UTIL_VER_MIG_CONSULTA_VERSION_DOCUMENTO'))\n       OR (TABLE_NAME = 'permisos_usuario_workflow'\n           AND COLUMN_NAME = 'UTIL_VER_WF_CONSULTA_VERSION_DOCUMENTO'))\nORDER BY TABLE_NAME, COLUMN_NAME",
+      "rows": [
+        {
+          "TABLE_SCHEMA": "workflowtconta",
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "UTIL_VER_WF_CONSULTA_VERSION_DOCUMENTO",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        }
+      ],
+      "checks": [
+        {
+          "table": "permisos_usuario_workflow",
+          "column": "UTIL_VER_WF_CONSULTA_VERSION_DOCUMENTO",
+          "present": true,
+          "typeValid": true,
+          "notNullable": true,
+          "defaultZero": true
+        }
+      ],
+      "status": "verified"
+    }
+  ],
+  "expectedFields": 9,
+  "businessRowsRead": false,
+  "databaseMutations": false,
+  "loginExecuted": false,
+  "applicationImplementationCertified": false
+}

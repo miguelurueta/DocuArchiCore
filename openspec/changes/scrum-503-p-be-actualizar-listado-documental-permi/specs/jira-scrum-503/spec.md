@@ -28,86 +28,129 @@ El cierre MUST aplicar DOC-01..08 de Docs/Architecture/Core/REGLA-VALIDACION-DOC
 - **WHEN** falta un diagrama, simbolo, firma, inventario o evidencia local vigente
 - **THEN** corregir la documentacion y ejecutar el control local antes de publicar; no declarar fidelidad completa solo por correspondencia estructural
 
-### Requirement: RQ-01 Aislamiento del radicado autorizado
-El listado MUST conservar el predicado canónico de relación acreditado por servidor sin permitir que StructuredFilters lo reemplace, incluidos casing y aliases realmente admitidos. Filas y total MUST utilizar el mismo contexto en Consulta y Operacional, conservando DapperCrudEngine/QueryOptions y documentsOnly.
+### Requirement: RQ-01 Aislamiento del contexto autorizado
+El listado MUST conservar su predicado canónico de servidor en filas y total. StructuredFilters/casing/aliases MUST NOT sustituirlo. Mantener DapperCrudEngine/QueryOptions y documentsOnly.
 
-#### Scenario: Filtro intenta consultar otro radicado del mismo gabinete
-- **WHEN** un cliente proporciona un filtro de relación distinto del radicado autorizado
-- **THEN** ninguna fila ni el total pueden corresponder al otro radicado y la prueba de integración debe observarlo mediante SQL aislado real
+#### Scenario: Filtro cambia ENLASE
+- **WHEN** el cliente intenta consultar otro radicado del mismo gabinete
+- **THEN** filas y total permanecen en el contexto acreditado, probado con MySQL aislado
 
-### Requirement: RQ-02 Contexto independiente de capacidades
-Cada fila autorizada MUST conservar identidad de almacenamiento, gabinete, radicado y referencias aplicables de tarea/ruta/origen, independientemente de CanDelete. RowId visual, inventario, versión y documento de editor MUST NOT sustituir el ID canónico de almacenamiento.
+### Requirement: RQ-02 Identidad independiente de borrado
+Cada fila MUST conservar ID de almacenamiento, gabinete, origen y referencias de contexto aplicables aunque CanDelete=false. RowId visual/inventario/editor MUST NOT sustituir documento. DocumentContext es referencia, no autorización transferida.
 
-#### Scenario: Borrado denegado con tipología autorizada
-- **WHEN** una fila Workflow tiene CanDelete=false y autorización independiente de tipología
-- **THEN** Values.SOURCE_MODULE y Meta.SourceModule mantienen origen coherente y la evaluación de tipología no depende del borrado
+#### Scenario: Documento no eliminable
+- **WHEN** CanDelete=false en una fila autorizada
+- **THEN** SOURCE_MODULE/Meta.SourceModule y contexto aplicable siguen disponibles para las otras acciones
 
-### Requirement: RQ-03 Estructura completa por acción autorizada
-El backend MUST reutilizar Dynamic UI y devolver la estructura de cada opción autorizada con su identificación, presentación, contexto, confirmación, preparación e integración. Autorización, elegibilidad y disponibilidad MUST ser decisiones separadas. Un fallo técnico MUST NOT representarse como permiso concedido ni denegación funcional acreditada.
+### Requirement: RQ-03 Menú de cinco opciones
+El menú operativo MUST contener únicamente cinco entradas directas, en orden: Eliminar documento, Cambiar tipología, Firma digital, Versiones del documento, Reemplazar documento, con ActionIds eliminar_item/cambiar_tipologia/firmar_documento/ver_versiones/reemplazar_documento.
 
-#### Scenario: Reemplazo autorizado sin API ejecutora conectada
-- **WHEN** el actor acredita la vía de reemplazo aplicable pero su ejecutor todavía no está integrado
-- **THEN** la respuesta conserva el descriptor y los datos para preparar el flujo, comunica integración pendiente y no simula éxito ni ejecución
+#### Scenario: Configuración del menú
+- **WHEN** se serializa el menú ampliado
+- **THEN** MenuActions contiene cinco entradas planas y documento_menu.menuItems las referencia en el mismo orden, sin grupo avanzado ni Ver documento
 
-### Requirement: RQ-04 Compatibilidad de configuración y solo filas
-El contrato MUST conservar los modos IncludeConfig=true/false, Id/RowId, Values/Cells y el shape público de AppResponses/Dynamic UI. Los cambios de contexto/permisos MUST invalidar la configuración obsoleta mediante el contrato definitivo, sin convertir el menú o su versión en autoridad.
+### Requirement: RQ-04 Compatibilidad Dynamic UI
+El contrato MUST conservar AppResponses, tabla directa operacional, Id/RowId, Values/Cells, IncludeConfig y paginación. MUST NOT agregar una matriz DocumentActions ni estados de permiso/elegibilidad/conexión. UserClaims MUST NOT ampliarse para reconstruir políticas de módulos.
 
-#### Scenario: Una respuesta tardía pertenece a otra tarea
-- **WHEN** una operación responde después de cambiar el contexto activo del consumidor
-- **THEN** sus referencias permiten reconocer el contexto originador y el contrato de integración impide reconciliar la nueva tarea como si fuera la anterior
+#### Scenario: Respuesta con y sin configuración
+- **WHEN** se consulta con IncludeConfig=true o false
+- **THEN** se mantiene tabla directa o TableId/Rows/Pagination respectivamente y el mismo contexto, sin capacidades adicionales
 
-### Requirement: RQ-05 Concesiones granulares y JWT verificable
-Los códigos específicos de versiones MUST emitirse o resolverse desde su flag y perfil acreditados por servidor; un agregado gd.ver.version.* MUST NOT conceder los ámbitos individuales ni un maestro. La compatibilidad histórica MUST conservarse y la emisión MUST probarse hasta JWT firmado/validado desde los inicios reales utilizados.
+### Requirement: RQ-05 Autorización a cargo de cada módulo
+Cada módulo de destino MUST validar sus permisos/contexto/restricciones según su contrato. El listado MUST validar su acceso/aislamiento propio y MUST NOT sustituir a firma/versiones/reemplazo con evaluadores nuevos de acción. React MUST NOT deducir autoridad de la presencia del menú.
 
-#### Scenario: Un único flag normal RA está habilitado
-- **WHEN** los demás flags y maestros están deshabilitados
-- **THEN** solo se acredita la operación RA correspondiente sin conceder WF/COR/PR/DA/MIG ni maestro general, y el token validado conserva los permisos históricos compatibles
+#### Scenario: Acción visible sin autorización de ejecución
+- **WHEN** el usuario invoca una entrada del menú
+- **THEN** el módulo correspondiente revalida y puede denegar sin aceptar flags/permisos transferidos por el listado
 
-### Requirement: RQ-06 Propiedad y maestros por servidor
-El maestro general de reemplazo MUST derivar de UTIL_VER_MASTER_REMPLAZA_VERSION_DOCUMENTO, admitir archivos ajenos sin normal del módulo y conservar acceso/contexto/restricciones. La excepción WF MUST permanecer separada. Actor, dueño de archivo, dueño de versión y asignatario de tarea MUST acreditarse según su relación real sin confiar en flags o propietarios del cliente.
+### Requirement: RQ-06 Propiedad y maestros internos al módulo
+Actor, propiedad y maestros MUST acreditarse en el servidor de cada módulo. El listado MUST NOT exponer propietarios/maestros como flags de autorización ni transformarlos en decisiones ejecutables.
 
-#### Scenario: Maestro general sin permiso normal de reemplazo
-- **WHEN** el maestro está acreditado en un contexto operacional admitido y las restantes restricciones se satisfacen
-- **THEN** se autoriza la preparación del reemplazo ajeno sin conceder tipología, firma, restauración o eliminación y sin alterar su propietario
+#### Scenario: Referencia manipulada
+- **WHEN** el cliente altera IDs o información de propiedad antes de invocar el módulo
+- **THEN** el módulo vuelve a acreditar pertenencia/autorización y el menú no sirve como prueba de permiso
 
-### Requirement: RQ-07 Elegibilidad de lectura compatible con tipología
-La evaluación del listado MUST reutilizar el núcleo de política pertinente a SCRUM-500 mediante lectura sin selección ficticia ni preparadores transaccionales. El PATCH MUST mantener su autorización, persistencia, recuperación y auditoría. GR u otros módulos MUST NOT incorporarse por inferencia al contrato WF/RA.
+### Requirement: RQ-07 Listado como lectura
+Listar/armar menú MUST ser lectura. MUST NOT invocar PATCH, preparadores transaccionales, SQL/XML/archivo/auditoría de mutación para evaluar opciones. Tipología conserva sus validaciones propias.
 
-#### Scenario: El listado Gestión Respuesta permite lectura pero el PATCH no acredita su modo
-- **WHEN** se calcula la acción de tipología para un contexto sin compatibilidad de escritura acreditada
-- **THEN** no se ejecuta PATCH ni se modifica el contexto para superar el rechazo y la decisión distingue acceso al listado de elegibilidad de escritura
+#### Scenario: Construcción del menú
+- **WHEN** se consulta una lista de documentos
+- **THEN** no se invoca el escritor/preparador de tipología ni módulos ejecutores
 
-### Requirement: RQ-08 Adaptación exacta al PATCH vigente
-La integración MUST transformar las referencias canónicas al contrato exacto de SCRUM-500, conservar IdTipologiaDocumental presente positivo/null y no enviar propiedades ajenas. Respuesta persistida, CambioAplicado=false, errores y nulls de retirada MUST conservarse, sin reintento automático de una escritura incierta.
+### Requirement: RQ-08 Integración exacta de tipología
+El handler MUST adaptar documento/contexto al PATCH exacto SCRUM-500 con IdTipologiaDocumental presente positivo/null y referencias WF/RA permitidas. MUST NOT enviar props del listado/claims ni ampliar GR/otros módulos por inferencia.
 
-#### Scenario: El selector entrega un ID de regla histórica
-- **WHEN** se prepara la selección que alimentará el PATCH
-- **THEN** el contrato exige el ID público canónico del catálogo y no utiliza ID de regla, RowId visual o inventario como sustituto
+#### Scenario: Confirmación de selección
+- **WHEN** el usuario selecciona tipología y confirma
+- **THEN** el módulo recibe ID canónico y body permitido, conserva no-op/null/error y refresca el contexto originador
 
-### Requirement: RQ-09 Fuentes y alcance pendientes requieren definición
-La implementación MUST resolver o excluir explícitamente las combinaciones afectadas por Q-01/Q-02/Q-03 y acreditar las fuentes de consulta de versiones. Disponer de flags históricos MUST NOT habilitar resolutores adicionales. Una ausencia de fuente MUST NOT tratarse como simple conexión HTTP pendiente ni justificar permisos por defecto.
+### Requirement: RQ-09 Acuerdos y estructuras conservados
+Q-01..Q-05 MUST conservarse: resolutores propios, regla RA actual, firma propia, RBAC diferido e historial propio. Las nueve columnas aprobadas y aplicadas MUST NOT eliminarse ni repetir ALTER por esta corrección. Su validación/consumo corresponde a los módulos, no a una matriz de respuesta del listado.
 
-#### Scenario: Firma de un ámbito no tiene concesión acreditada
-- **WHEN** se prepara su combinación módulo/acción antes de recibir la decisión funcional correspondiente
-- **THEN** no se inventa o concede un flag/claim y la cobertura sigue declarada pendiente en el refinamiento
+#### Scenario: Corrección de alcance
+- **WHEN** se retiran capacidades adicionales del contrato
+- **THEN** no se borran acuerdos/columnas, no se conceden permisos ni se crea una administración nueva
 
-### Requirement: RQ-10 Puertos completos sin éxitos falsos
-Firma, historial, reemplazo y operaciones de versión MUST definir contratos internos de preparación/resultado/error y selección pertinente antes de declararse listos para integración. APIs externas inexistentes MUST NOT recibir URLs inventadas. Agregar MUST NOT seguir anunciado como alta cuando solo devuelve added sin persistencia.
+### Requirement: RQ-10 Despacho sin éxitos falsos
+Las entradas nuevas MUST despacharse a sus handlers/módulos y MUST NOT caer por defecto en /action. Un módulo pendiente MUST NOT recibir URL inventada ni simular persistencia. Agregar MUST NOT anunciar added sin alta.
 
-#### Scenario: Se confirma una acción con integración pendiente
-- **WHEN** el usuario confirma su preparación
-- **THEN** el servidor/contrato no presenta una mutación ejecutada ni altera la fila como si hubiera persistido y conserva el estado pendiente verificable
+#### Scenario: Destino no integrado
+- **WHEN** un ActionId nuevo carece de handler/transporte real
+- **THEN** no se ejecuta fallback de escritura ni se presenta éxito; el pendiente pertenece a su integración de módulo
 
-### Requirement: RQ-11 Compatibilidad de errores observada en HTTP
-Las fronteras afectadas MUST cumplir ERR-01..08 con causa disponible, sanitización antes de truncar, correlación y diagnóstico seguro en Production. Los consumidores, status, Code y significado de message existentes MUST inspeccionarse y probarse; ningún PASS textual o build sustituye esa evidencia.
+### Requirement: RQ-11 Errores HTTP compatibles
+Las fronteras afectadas MUST cumplir ERR-01..08: causa disponible, sanitización antes de truncar, requestId/correlación y Production. HTTP/Code/message existentes MUST conservar compatibilidad verificada en respuestas serializadas.
 
-#### Scenario: El motor de datos falla sin lanzar excepción
-- **WHEN** el Repository recibe un resultado fallido que contiene una causa técnica
-- **THEN** el servicio conserva una causa sanitizable y la frontera publica diagnóstico seguro correlacionado, sin SQL, rutas, credenciales, propietarios ni contenido documental
+#### Scenario: Fallo técnico de consulta
+- **WHEN** Repository falla con o sin excepción
+- **THEN** la causa disponible se preserva de forma sanitizable y se publica diagnóstico seguro compatible sin SQL/secretos/rutas/datos privados
 
-### Requirement: RQ-12 Evidencia propia y límites de ejecución
-El cambio MUST distinguir inventario, pruebas con dobles, MySQL aislado y E2E real supervisada. Los resultados históricos de SCRUM-405/500 MUST NOT atribuirse a esta implementación. React, escritores específicos y almacenamiento MUST conservar los límites del prompt backend; H03 requiere su corrección y evidencia propias antes de conectar reemplazo real.
+### Requirement: RQ-12 Evidencia y límites
+La entrega MUST separar inspección/ejemplos/dobles/pruebas reales y conservar evidencia propia. React sigue separado. E2E reales MUST ejecutarse con supervisión y datos/entorno acordados. Almacenamiento/DELETE MUST conservar sus políticas.
 
-#### Scenario: Existe un test de integración omitido y vacío
-- **WHEN** se revisa la cobertura SQL del nuevo listado
-- **THEN** ese archivo no acredita aceptación y se exige ejecutar la integración pertinente con fixtures reales aislados y resultados registrados
+#### Scenario: Revisión de aceptación
+- **WHEN** solo existe video del menú o JSON ficticio
+- **THEN** no se declara acción ejecutada ni E2E PASS, y quedan pruebas/runtime pendientes
+
+### Requirement: RQ-13 Resolutores propios aprobados
+El listado compartido MUST incorporar PR/DA/MIG con referencias persistidas verificadas sin módulos completos nuevos. Producción utiliza el contexto con expediente de su módulo de origen; las validaciones de negocio y de permisos de cada módulo MUST permanecer allí. El listado conserva autenticación, aislamiento y controles existentes, sin añadir evaluadores de esas políticas. Conservar WF/RA/CONSULTA y alias PRODUCCION bajo RADICACION. No fabricar radicado de MIG ni usar creador como ACL.
+
+#### Scenario: Origen sin radicado
+- **WHEN** un origen acreditado no posee relación de radicado
+- **THEN** usa referencia persistida propia sin relajar ENLASE de WF/RA ni conceder acceso por identificar el registro
+
+#### Scenario: Producción con contexto de expediente
+- **WHEN** el módulo de Producción solicita el listado para su contexto con expediente
+- **THEN** el resolutor identifica las referencias persistidas correspondientes y devuelve datos y descriptores del menú, manteniendo aislamiento y controles existentes sin duplicar reglas del módulo
+
+#### Scenario: Escenario sin expediente atribuido por error a Producción
+- **WHEN** se revisa la cobertura de Producción
+- **THEN** no se exige admitir su consulta sin expediente ni definir un permiso nuevo para ese supuesto; las reglas de expediente y de ejecución de acciones corresponden al módulo de origen
+
+### Requirement: RQ-14 Versiones dentro de su módulo
+El menú raíz MUST mostrar Versiones del documento como única entrada de versiones. Consulta, selección, restauración y eliminación de versiones MUST resolverse dentro de ese módulo con sus contratos/permisos.
+
+#### Scenario: Apertura de versiones
+- **WHEN** se selecciona ver_versiones
+- **THEN** se encamina al módulo y no aparecen restaurar_version/eliminar_version como entradas adicionales del listado
+
+### Requirement: RQ-15 Restricciones y maestros por operación
+Firma/versiones/reemplazo MUST validar dentro de su módulo estados, propiedad y maestros independientes. La simplificación del listado MUST NOT relajar esas políticas ni considerar una opción visible como concesión. H03 sigue requerido antes de conectar reemplazo real.
+
+#### Scenario: Reemplazo solicitado
+- **WHEN** el módulo recibe documento/contexto desde el listado
+- **THEN** revalida su autoridad y condiciones; el listado no transfiere Authorized/CanExecute ni uso maestro como prueba
+
+### Requirement: RQ-16 Negociación técnica del menú
+DocumentActionsVersion opcional MUST conservar ausente/1 como recorrido anterior y 2 como menú ampliado preparado para handlers. ResponseVersion/Metadata identifican versión, sin ActionsConfigKey ni significado de permisos. Versiones no soportadas MUST usar validación compatible de su fachada.
+
+#### Scenario: Versión no soportada
+- **WHEN** el request operacional solicita DocumentActionsVersion=3
+- **THEN** retorna HTTP 400 con GD_OPERATIONAL_DOCUMENT_LIST_INVALID_REQUEST y campo DocumentActionsVersion antes de consultar
+
+### Requirement: RQ-17 Consumidor y payloads planos
+El traspaso FE MUST definir menú/dispatch/contexto sin matriz nueva de permisos. Eliminar conserva Request ID_ALMACEN/IdAlmacen/gabinete/SourceModule; otros usan ID/IdDocumento/gabinete y contexto conservado. El frontend MUST mantener handlers/confirmaciones/errores de módulos e impedir reconciliar otra tarea.
+
+#### Scenario: Click en una opción
+- **WHEN** el usuario selecciona una entrada del menú corregido
+- **THEN** el handler recibe referencias canónicas, llama a su módulo y preserva respuesta/error/contexto originador sin inferir permisos

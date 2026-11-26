@@ -1,0 +1,111 @@
+{
+    "permissionAssignmentsApplied":  false,
+    "recordedAtUtc":  "2026-11-25T14:22:05.7201764Z",
+    "metadataEvidence":  "011-esquema-rbac-normalizacion.json",
+    "scope":  "exploration_only",
+    "loginExecuted":  false,
+    "head":  "d4d4df1fb158d5e9aed94415dcc98957c8ed468b",
+    "databaseMutations":  false,
+    "newSqlGenerated":  false,
+    "limitations":  [
+                        "Metadata and selected source paths characterize an alternative, not runtime acceptance",
+                        "Existing ADM-only provider and direct Workflow composition are not yet documentary RBAC integration",
+                        "Previously approved flag SQL is retained as historical proposal; no automatic application or rollback"
+                    ],
+    "userConstraint":  "sin codigo solo continua con exploracion",
+    "report":  "../10-Propuesta-Permisos-Documentales-Rbac.md",
+    "issue":  "SCRUM-503",
+    "productionCodeChanged":  false,
+    "sourceMigrationApproved":  false,
+    "metadataQueryCount":  4,
+    "pending":  [
+                    "Final authority and transition mapping per document permission",
+                    "Operational login and token evidence for a future documentary RBAC provider",
+                    "Scoped cabinet/document ownership policies remain required",
+                    "Catalog provisioning and explicit assignment plan after architecture decision"
+                ],
+    "businessRowsRead":  false,
+    "runtimeTestsExecuted":  false,
+    "sources":  [
+                    {
+                        "sha256":  "52140c0bc01d5f41224f50f2113ee74b15ee5cc916728a1c2fefa62adfb8f926",
+                        "path":  "../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/IRbacPermissionRepository.cs"
+                    },
+                    {
+                        "sha256":  "70f045786a709d5b9f777237800c367059bb801136551276894dedf716b03e0d",
+                        "path":  "../MiApp.Services/Service/Administracion/Seguridad/Rbac/IRbacPermissionService.cs"
+                    },
+                    {
+                        "sha256":  "982b42cf31592e0301d80b7e202caf6934b9c11d873eade8a493f6b52df5367a",
+                        "path":  "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/AdministracionClaimsProvider.cs"
+                    },
+                    {
+                        "sha256":  "951565ad9059b8f2e1f20dabd8d9212db2cb358f53a028246fec1f2f40cd6660",
+                        "path":  "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/PermissionClaimsOrchestrator.cs"
+                    },
+                    {
+                        "sha256":  "996b411a8a0d8445e924a31643322dbcedd4b1fe5305e69c5cb7969c4c1d3c3f",
+                        "path":  "../MiApp.Services/Service/Seguridad/Autorizacion/Permisos/PermissionCatalogRegistry.cs"
+                    },
+                    {
+                        "sha256":  "d43a8136c93f0305bf1b1599db103e293651e61f84a6e5e86a1e83c853fbd60d",
+                        "path":  "../MiApp.Services/Service/Seguridad/Autorizacion/Metadata/PermissionMetadataRegistry.cs"
+                    },
+                    {
+                        "sha256":  "0bd6ad8cc8485629f21652b4b0b371e2558f296830831e0d896e1993b076466e",
+                        "path":  "../MiApp.Models/Models/Administracion/Seguridad/Rbac/RbacModels.cs"
+                    },
+                    {
+                        "sha256":  "90169f2c0bfd5974dd910645adff2c9c1a2b3c936eee2e23c61aad7dd4190ae5",
+                        "path":  "../MiApp.DTOs/DTOs/Administracion/Seguridad/Rbac/RbacPermissionDtos.cs"
+                    },
+                    {
+                        "sha256":  "ca4eb77edb10d894fc014f4d1d9e7b1580bfca4e8b5976480dd02db359110c86",
+                        "path":  "../MiApp.Services/Service/GestorDocumental/Inicio/InicioModuloGestorL.cs"
+                    },
+                    {
+                        "sha256":  "d5f816cad7dc0e382c04cdbf41ebe38c36eb2b771a8e1218bd3cd0d02d84e56b",
+                        "path":  "../MiApp.Services/Service/Workflow/Inicio/IncioModuloWorkflowL.cs"
+                    },
+                    {
+                        "sha256":  "91bdd07ff374fafb6b0c99bf32ff26db3ed636d368f1c195ce2ca1b9c468f453",
+                        "path":  "../MiApp.Services/Service/Radicacion/Inicio/InicioModuloRadicacionL.cs"
+                    },
+                    {
+                        "sha256":  "a85e331b1d8b63329de47b4738af2a3c5e5dcd576ecff24396e7f20721955d2a",
+                        "path":  "../MiApp.Services/Service/Autenticacion/TokenService.cs"
+                    },
+                    {
+                        "sha256":  "641cd0903d2c06b5478c0eda48deef47359f8ff1d57dd88884805857a3836c7f",
+                        "path":  "../MiApp.Services/Service/Autenticacion/RefreshTokenService.cs"
+                    },
+                    {
+                        "sha256":  "d4fdeae248596d0292860d85ddf5ad5646421bc94e564d285e6f7eac963c2e8e",
+                        "path":  "tests/TramiteDiasVencimiento.Tests/AdministracionClaimsProviderTests.cs"
+                    },
+                    {
+                        "sha256":  "2cacf00c2fcc20b5c35d6a8240b0688421383a4c8ce4d0803b16dbf29cb23874",
+                        "path":  "tests/TramiteDiasVencimiento.Tests/RbacPermissionServiceTests.cs"
+                    },
+                    {
+                        "sha256":  "7be6be95a9a981401d54e56c80426effb07f7cc38f31658b88e3021a6fbb7960",
+                        "path":  "Docs/Architecture/Administracion/Sql/01-admin-rbac-menu-base.sql"
+                    },
+                    {
+                        "sha256":  "8c39cab5132557231b004987076d2013bbb02beb34fd5f1f93ccae3aa06e6337",
+                        "path":  "Docs/Administracion/Seguridad/Core/SCRUM-361-rbac-administrador/01-Resumen.md"
+                    },
+                    {
+                        "sha256":  "30040ec0a4fd6d60a2a6ce1b01d59a35331b33214e475d3b86b5fb04f543c3df",
+                        "path":  "Docs/Administracion/Seguridad/Core/SCRUM-362-permisos-claim-base-administracion/01-Resumen.md"
+                    },
+                    {
+                        "sha256":  "952a17b429e0f5745889bf4a1d5644eab2ec5e0234db78d7a290deb768a5891a",
+                        "path":  "Docs/Administracion/Seguridad/Core/SCRUM-364-rbac-administrador/01-Resumen.md"
+                    },
+                    {
+                        "sha256":  "d3463de12039d89d9acede8c5813a21742063dc24367ce159870451317b661cd",
+                        "path":  "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/011-esquema-rbac-normalizacion.json"
+                    }
+                ]
+}

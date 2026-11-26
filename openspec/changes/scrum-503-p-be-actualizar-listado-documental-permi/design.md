@@ -1,3 +1,5 @@
+> Corrección vigente del usuario: menú exacto de cinco opciones, validación por módulo y sin matriz nueva de capacidades. Los apartados incompatibles del prompt importado anterior son antecedentes; prevalece la decisión 14 y el refinamiento vigente al final de este archivo.
+
 ## Context
 
 - Jira issue key: SCRUM-503
@@ -254,7 +256,7 @@ API implementada y probada con contrato aditivo, permisos/capacidades verificabl
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Topology template: none
 
@@ -269,48 +271,56 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | repo_build | none | Revision y validacion local vigentes; sin publicar ahora |
+| 2 | MiApp.Models | implementation | repo_build | MiApp.DTOs | Revision y validacion local vigentes; sin publicar ahora |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.DTOs, MiApp.Models | Revision y validacion local vigentes; sin publicar ahora |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository | Revision y validacion local vigentes; sin publicar ahora |
+| 5 | DocuArchi.Api | implementation | repo_build | MiApp.Services, MiApp.DTOs | Revision y validacion local vigentes; sin publicar ahora |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | DocuArchi.Api, MiApp.Services, MiApp.Repository, MiApp.Models, MiApp.DTOs | Revision y validacion local vigentes; sin publicar ahora |
 
-## Refinamiento estático de SCRUM-503
+## Refinamiento vigente: menú observado y validación por módulo
 
-La sección anterior permanece pendiente deliberadamente: el estado inicial de hermanos es traceability_only y no equivale a un plan funcional aprobado. Cerrar Q-01/Q-02/Q-03, fuentes de historial y contrato antes de reconciliar la composición nativa y descomponer tareas de implementación.
+La corrección expresa del usuario prevalece sobre los apartados incompatibles del prompt importado anterior: menú de cinco opciones y permisos validados por cada módulo. Base: [decisión 14](../../../Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/14-Ajuste-Menu-Cinco-Opciones.md), [contrato 05](../../../Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/05-Contratos-Api.md), [frontend 06](../../../Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/06-Documento-Tecnico-Frontend.md) y [plan 13](../../../Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/13-Plan-Tareas-Y-Aceptacion.md).
 
-Fuentes actuales, decisiones y límites: [refinement.md](refinement.md). Documentación propia: [resumen](../../../Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/01-Resumen.md), [contrato candidato](../../../Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/05-Contratos-Api.md), [inventario/pruebas](../../../Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/07-Pruebas.md). Referencia explícita de composición: `openspec/context/multi-repo-context.md`.
+La propuesta anterior, matrices de capacidades y tareas retiradas están preservadas con hashes en la carpeta Refinamiento-Historico/2026-11-25-antes-ajuste-menu/ del SCRUM. Evidencias 018/019 son checkpoints anteriores. No se reescriben como aceptación del ajuste.
 
-### Diseño base acreditado y propuesta técnica
-
-1. Mantener Controller → Service/caso de uso → Repository y los endpoints actuales. Usar la composición modular; el prompt específico prevalece sobre los ejemplos históricos de registros dispersos en Program.cs.
-2. En Repository, el predicado canónico ENLASE debe componerse fuera del recorrido de StructuredFilters y no poder sobrescribirse. Reutilizar QueryOptions/parametrización, la misma relación en filas/conteo y documentsOnly. Caracterizar variantes de casing que hoy pueden fallar al convertir el diccionario a OrdinalIgnoreCase.
-3. Mapear el contexto acreditado a Values/Meta sin depender de CanDelete. Conservar ID/IdAlmacen y distinguirlo de RowId, inventario y versión.
-4. Componer evaluaciones de lectura por acción. Reutilizar reglas sin invocar los preparadores transaccionales de tipología ni escritores/recuperación. La lectura no sustituye la revalidación al ejecutar.
-5. Reutilizar MenuActions/RowActions/CellActions/Children y Request de Dynamic UI. El contrato candidato define estados separados y flujos client_event; las URLs de ejecutores pendientes no se inventan. Los campos nuevos se verificarán con JSON serializado y el consumidor antes de aceptar el contrato.
-6. Conservar agregados JWT históricos y añadir solo los códigos específicos derivados de flags acreditados. Resolver la vía del maestro general en el inicio directo WF por relación confiable de servidor, sin importar todo el perfil GD por defecto. La concesión DA por gabinete no se transforma en autorización global.
-7. Reutilizar catálogo/factory operacional y mecanismos existentes para causa, sanitización y correlación; preservar diferencias HTTP compatibles entre Consulta/operacional. Un error de evaluación no es una denegación funcional ni una concesión.
-8. Preparar puertos de firma/historial/versiones/reemplazo con contratos reales de entrada/resultado/error. La identidad de versión y las fuentes todavía abiertas impiden declarar esos puertos listos. H03 del ejecutor PDF se conserva como dependencia separada; no modificar almacenamiento para resolver este listado.
-
-### Impacto previsto para cerrar el PR Plan
-
-| Repo | Impacto técnico previsto | Dependencia del diseño |
+| Decisión | Diseño vigente | Requisitos |
 |---|---|---|
-| MiApp.DTOs | Contrato aditivo localizado del listado/estados; evaluar cambios opcionales en DTO compartido antes de afectar otros consumidores | Base compatible; publicar antes de sus consumidores. |
-| MiApp.Repository | Filtro protegido, lecturas de permisos/propiedad/contexto cuando sean necesarias | DTOs/modelos aplicables; no reglas de negocio ni escritor nuevo. |
-| MiApp.Services | Claims, metadata, evaluación/contratos y composición de acciones, elegibilidad compartida de tipología | DTOs, Repository y modelos aplicables. |
-| DocuArchi.Api | Fronteras existentes, composición modular y Swagger | Services/DTOs y validación de contratos/errores. |
-| MiApp.Models | Condicional a fuentes y contratos internos realmente necesarios | No crear modelo de tabla sin estructura y decisión aprobada. |
-| DocuArchiCore | Pruebas, documentación y OpenSpec propios de SCRUM-503 | Integración final después de dependencias, con full_reconstruct/API según el plan definitivo. |
+| D-01 | Mantener endpoints/AppResponses/shape; versión opcional 2 solo negocia menú nuevo. Sin matriz nueva de permisos ni ActionsConfigKey. | RQ-04/16 |
+| D-02 | Predicado confiable en filas/total y resolutores propios PR/DA/MIG con referencias acreditadas. PR utiliza el contexto con expediente de su módulo; no se duplican políticas de negocio de módulos. Alias PRODUCCION→RA compatible. | RQ-01/13 |
+| D-03 | Conservar IDs/gabinete/origen/contexto y aliases aun con CanDelete=false. Contexto no equivale a autorización. | RQ-02/04 |
+| D-04 | Menú entrega presentación/despacho; cada módulo valida su permiso, estado y restricciones. No agregar evaluadores de firma/versiones/reemplazo al listado. | RQ-05/06/09/15 |
+| D-05 | Cinco MenuActions planas en orden: eliminar_item, cambiar_tipologia, firmar_documento, ver_versiones, reemplazar_documento. documento_menu las referencia. | RQ-03/17 |
+| D-06 | Q-03/Q-05 y nueve columnas se conservan; su consumo corresponde a módulos, no a transferir flags por el listado. Q-04 sigue difiriendo RBAC. | RQ-05/09 |
+| D-07 | Propietarios/maestros se acreditan en cada módulo; el listado no los publica como autoridad. Preservar autenticación/acceso del listado y política DELETE existente. | RQ-06/15 |
+| D-08 | Tipología sigue catálogo/PATCH exactos SCRUM-500 y validación propia. No PATCH/preparador al listar ni ampliación GR/otros módulos por inferencia. | RQ-07/08 |
+| D-09 | Cada handler encamina al módulo; sin /action genérico para acciones nuevas ni éxito/URL inventados. Versiones gestiona restaurar/eliminar internamente. | RQ-10/14 |
+| D-10 | Errores de fronteras afectadas conservan HTTP/Code/message, causa segura, requestId y Production conforme a ERR-01..08. | RQ-11 |
+| D-11 | DTO/modelos de referencias, lecturas/resolutores, Services, API/DI modular e integración Core. PR Plan nativo pendiente de reconciliar según impacto reducido. | RQ-09/12/13 |
+| D-12 | Evidencia propia, LEG/DOC/ERR y frontend separado. E2E reales supervisadas, sin atribuir ejecución a menú visible ni ejemplo ficticio. | RQ-12/17 |
 
-No hay justificación actual para código en Abstractions o React. No se modifica el estado nativo a implementation_required por mera mención de un repo en el prompt: la reconciliación debe acompañar el plan final y su evidencia.
+## Contrato mínimo y compatibilidad
 
-### Decisiones que bloquean su parte dependiente
+Se conserva tabla directa con IncludeConfig=true y TableId/Rows/Pagination con false. Cada fila mantiene Id/RowId, Values/Cells, Meta histórica y DocumentContext aplicable. La ampliación no incluye DocumentActions, Authorized, Eligibility, IntegrationStatus, CanPrepare, CanExecute, ReasonCode ni flags de propietario/maestro. UserClaims no se amplía para reconstruir esas políticas.
 
-Q-01: módulos operacionales adicionales. Q-02: política RA de propiedad/eliminación. Q-03: inclusión/fuente de firma RA/COR/MIG. Continúan pendientes hasta respuesta; las decisiones ya aprobadas de apertura, contexto, propiedad y maestro de reemplazo no se reabren.
+El CanDelete actual conserva compatibilidad y no gobierna las otras cuatro acciones. Eliminar mantiene ID_ALMACEN/IdAlmacen y SourceModule del Request vigente; las restantes usan ID/IdDocumento y gabinete. PayloadFields sigue siendo plano. Cada módulo vuelve a acreditar cualquier referencia recibida.
 
-El permiso propio de historial, la identidad de versión, maestros de restaurar/eliminar y reconciliación WF se investigan como cierres técnicos explícitos. No emitir permisos ni presentar una combinación pendiente como entrega completa. No aplicar DDL, concesiones o E2E real de escritura durante el refinamiento.
+No hay acciones_avanzadas ni ver_documento en este menú. Abrir sigue por su interacción existente. Restaurar/eliminar versión solo se ofrecen dentro del módulo de versiones según su propia validación. No rediseñar almacenamiento, DELETE ni administración de permisos.
+
+DocumentActionsVersion ausente/1 mantiene consumidores previos; 2 habilita el menú cuando el frontend tenga handlers. Metadata solo identifica versión; sin ActionsConfigKey. React mantiene IncludeConfig=true inicialmente. Retirar Agregar simulado y corregir aislamiento/origen independientemente del opt-in.
+
+## Impacto y dependencias
+
+DTOs/Models solo cambian por negociación/referencias reales necesarias, no por nuevos campos de permisos. Repository protege consulta/total y lee contexto/acceso. Services resuelve contexto y compone menú sin absorber reglas de módulos. API conserva Controllers/errores/DI modular. Core prueba/documenta. React es entrega separada.
+
+Se mantienen Q-01..Q-05, esquema aplicado por usuario verificado en 015 y fuentes de resolutores del documento 11. Antes de implementar referencias nuevas cerrar 1.2; antes de conectar handlers acreditar destinos propios mediante 2.2. Reconciliar sync/estado/PR Plan en 1.3 sin crear PRs vacíos. No se ejecuta producción ni E2E durante este refinamiento.
+
+La aclaración posterior del usuario en decisión 17/evidencia 024 resuelve la pregunta del agente sobre Producción sin expediente: ese módulo siempre requiere expediente y realiza sus validaciones. El listado entrega datos/referencias y los descriptores del menú; conserva autenticación, aislamiento y controles existentes, sin implementar reglas de expediente/niveles/acciones ajenas. Se retira el supuesto de consulta válida PR sin expediente y no queda una decisión de permisos pendiente por ese caso. Los resolutores identifican contexto, no trasladan las políticas de los módulos al listado.

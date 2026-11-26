@@ -1,6 +1,10 @@
 # SCRUM-503 — Descubrimiento del listado documental, permisos y acciones
 
-Estado: refinamiento inicial; sin implementación productiva. Jira: [SCRUM-503](https://contasoftcompany.atlassian.net/browse/SCRUM-503), PR coordinador [796](https://github.com/miguelurueta/DocuArchiCore/pull/796).
+Decisión Q-05: seis campos de historial aprobados ([014](Evidencias/014-decision-historial-sql.json)). El usuario informa SQL aplicado; [015](Evidencias/015-verificacion-metadatos-permisos-aplicados.json) confirma nueve campos nuevos de firma/historial, ocho en DA y uno en WF, INT NOT NULL DEFAULT 0. Scripts: [03 DA](Sql/03-agregar-permisos-historial-documental-mysql51.sql), [04 WF](Sql/04-agregar-permiso-historial-workflow-mysql51.sql), [02 verificación](Sql/02-verificar-permisos-firma.sql). El agente solo verificó metadatos; integración backend, concesiones efectivas y pruebas pendientes.
+
+Estado: listado ampliado con menú de cinco opciones y resolutores WF/RA/PR/DA/MIG aplicados y probados en 021/023/025. Cada módulo conserva sus validaciones. Batería final: 158 correctas, cero fallos y cero omitidas, con HTTP TestServer Production y MySQL desechable sintético; no API desplegada ni E2E supervisadas. Progreso: 32/48 tareas. Cinco commits productivos locales revisados en 026; sin publicación. LEG y ERR tienen evidencia local; revisión arquitectónica global y E2E siguen pendientes. Jira: [SCRUM-503](https://contasoftcompany.atlassian.net/browse/SCRUM-503), PR coordinador [796](https://github.com/miguelurueta/DocuArchiCore/pull/796).
+
+Base vigente: [ajuste funcional 14](14-Ajuste-Menu-Cinco-Opciones.md), [contrato 05](05-Contratos-Api.md), [ejemplo 02](Contratos/02-propuesta-listado-menu-cinco-opciones.json), [integración FE 06](06-Documento-Tecnico-Frontend.md) y [plan 13](13-Plan-Tareas-Y-Aceptacion.md). El menú muestra Eliminar documento, Cambiar tipología, Firma digital, Versiones del documento y Reemplazar documento. Se retiran DocumentActions y los permisos/estados adicionales; cada módulo valida la operación. El contrato 12 y [019](Evidencias/019-planificacion-contrato-tareas.json) quedan como antecedentes superados, preservados con hashes en Refinamiento-Historico/2026-11-25-antes-ajuste-menu/manifest.json. [020](Evidencias/020-ajuste-menu-cinco-opciones.json) registra la inspección y validación estática actual, sin certificar HTTP/E2E o implementación.
 
 ## Alcance y antecedentes
 
@@ -44,7 +48,7 @@ Fuentes previas: [SCRUM-405](../SCRUM-405-lista-documentos-radicado-operacional/
 | Contratos | `MiApp.DTOs/DTOs/GestorDocumental/Documentos/ListaDocumentosRadicados/` y Dynamic UI en `DTOs/UI/MuiTable/`; extensión aditiva limitada. |
 | Servicios | `MiApp.Services/Service/GestorDocumental/Documentos/ListaDocumentosRadicados/`, ContextoDocumental, políticas compartidas de TipologiasDocumentales/Actualizacion y seguridad. |
 | Persistencia | `MiApp.Repository/Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/`, contexto/propiedad/perfiles; DapperCrudEngine + QueryOptions. |
-| Modelos | Reutilizar perfiles existentes; nuevo modelo/campo requiere estructura real y decisión correspondiente. |
+| Modelos | Ampliar el modelo/catálogo de contexto existente para los resolutores aprobados. Reutilizar perfiles; nuevo modelo de tabla/campo requiere estructura real y decisión correspondiente. |
 | DI | Ampliar composición modular existente; no dispersar registros en Program.cs. |
 | Pruebas | `tests/TramiteDiasVencimiento.Tests/` y `Tools/e2e-agent/`, con fixtures aislados y E2E real supervisada cuando proceda. |
 
@@ -52,7 +56,9 @@ El cambio es una actualización de APIs existentes y de su contrato/errores afec
 
 ## Decisiones pendientes y siguiente puerta
 
-Q-01 resolutores PR/DA/MIG; Q-02 propiedad/maestro al eliminar en RA; Q-03 firma RA/COR/MIG fueron consultadas conjuntamente. Historial, identidad de versión y maestros de otras operaciones requieren propuesta técnica acreditada; no se conceden por disponer de permisos de mutación.
+Q-01 aprobada: incorporar resolutores propios de Producción, DocuArchi y Migración. Se conserva la API compartida y CONSULTA de solo lectura; acceso/referencias de cada módulo se caracterizan antes de implementar. Q-02 conserva la regla actual de eliminación RA. Q-03 aprueba permisos propios de firma RA/MIG/COR, denegados por defecto y sin herencia WF/GD; códigos candidatos `ra.firma.digital`, `mig.firma.digital` y `gcor.firma.digital`. Fuentes físicas/SQL, historial, identidad de versión y maestros de otras operaciones requieren propuesta técnica acreditada.
+
+La [decisión 005](Evidencias/005-decision-q01-resolutores.json) registra la instrucción del usuario. Las evidencias 001..004 conservan el estado previo a esa respuesta. El alcance aprobado no declara implementados los nuevos recorridos, no crea concesiones y no amplía el PATCH WF/RA.
 
 El estado inicial `traceability_only` de hermanos es una proyección de arranque que debe reconciliarse con el diseño antes de implementar/publicar. No se crean PRs funcionales vacíos.
 

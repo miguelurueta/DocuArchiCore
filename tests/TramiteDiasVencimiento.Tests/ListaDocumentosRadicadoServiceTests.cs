@@ -65,11 +65,10 @@ public sealed class ListaDocumentosRadicadoServiceTests
         Assert.Equal(43, payload.Pagination!.Total);
         Assert.Single(payload.Rows);
         Assert.False(Assert.IsType<bool>(payload.Rows[0].Meta!["CanDelete"]));
-        Assert.Null(payload.Rows[0].Meta["SourceModule"]);
+        Assert.Equal("CONSULTA", payload.Rows[0].Meta["SourceModule"]);
 
         var menuActions = payload.MenuActions.ToDictionary(action => action.ActionId, StringComparer.OrdinalIgnoreCase);
-        var accionesAvanzadas = menuActions["acciones_avanzadas"];
-        Assert.DoesNotContain(accionesAvanzadas.Children!, action => action.ActionId == "eliminar_item");
+        Assert.DoesNotContain(payload.MenuActions, action => action.ActionId == "agregar_item");
     }
 
     [Fact]
@@ -193,13 +192,13 @@ public sealed class ListaDocumentosRadicadoServiceTests
         Assert.Equal("DOC 9921", payload.Rows[0].Values["TIPODOCUMENTO"]);
         Assert.Equal("CORRESPO", payload.Rows[0].Values["NOMBRE_GABINETE"]);
         Assert.Equal(9921L, payload.Rows[0].Values["ID_ALMACEN"]);
-        Assert.Null(payload.Rows[0].Values["SOURCE_MODULE"]);
+        Assert.Equal("CONSULTA", payload.Rows[0].Values["SOURCE_MODULE"]);
         Assert.Equal("DOC 9921", payload.Rows[0].Cells["TIPODOCUMENTO"]);
         Assert.Equal("CORRESPO", payload.Rows[0].Cells["NOMBRE_GABINETE"]);
         Assert.Equal(9921L, payload.Rows[0].Meta!["DocumentId"]);
         Assert.Equal(9921L, payload.Rows[0].Meta["IdAlmacen"]);
         Assert.Equal("CORRESPO", payload.Rows[0].Meta["NombreGabinete"]);
-        Assert.Null(payload.Rows[0].Meta["SourceModule"]);
+        Assert.Equal("CONSULTA", payload.Rows[0].Meta["SourceModule"]);
         Assert.False(Assert.IsType<bool>(payload.Rows[0].Meta["CanDelete"]));
 
         Assert.Equal(2, payload.Columns.Count);
@@ -217,7 +216,7 @@ public sealed class ListaDocumentosRadicadoServiceTests
 
         var menuActions = payload.MenuActions.ToDictionary(action => action.ActionId, StringComparer.OrdinalIgnoreCase);
         Assert.Contains("ver_documento", menuActions.Keys);
-        Assert.Contains("acciones_avanzadas", menuActions.Keys);
+        Assert.DoesNotContain("acciones_avanzadas", menuActions.Keys);
 
         var verDocumento = menuActions["ver_documento"];
         Assert.Equal("client_event", verDocumento.Behavior);
@@ -227,11 +226,8 @@ public sealed class ListaDocumentosRadicadoServiceTests
         Assert.Equal("NOMBRE_GABINETE", verDocumento.Request.PayloadFields["NombreGabinete"]);
         Assert.Equal("/api/gestor-documental/documentos/visualizacion/resolve", verDocumento.BehaviorConfig!["endpoint"]);
 
-        var accionesAvanzadas = menuActions["acciones_avanzadas"];
-        Assert.Equal("menu_group", accionesAvanzadas.Behavior);
-        Assert.NotNull(accionesAvanzadas.Children);
-        Assert.Contains(accionesAvanzadas.Children!, action => action.ActionId == "agregar_item");
-        Assert.DoesNotContain(accionesAvanzadas.Children!, action => action.ActionId == "eliminar_item");
+        Assert.Single(payload.MenuActions);
+        Assert.DoesNotContain(payload.MenuActions, action => action.ActionId == "agregar_item");
     }
 
     [Fact]
@@ -275,7 +271,7 @@ public sealed class ListaDocumentosRadicadoServiceTests
         Assert.Equal("Radicado", payload.Rows[0].Values["TIPODOCUMENTO"]);
         Assert.Equal("Radicado", payload.Rows[0].Cells["TIPODOCUMENTO"]);
         Assert.False(Assert.IsType<bool>(payload.Rows[0].Meta!["CanDelete"]));
-        Assert.Null(payload.Rows[0].Meta["SourceModule"]);
+        Assert.Equal("CONSULTA", payload.Rows[0].Meta["SourceModule"]);
     }
 
     [Fact]
@@ -424,7 +420,7 @@ public sealed class ListaDocumentosRadicadoServiceTests
         Assert.Contains(payload.Columns, column => column.Key == "ESTADO_FIRMA_DIGITAL");
         Assert.Contains(payload.Columns, column => column.Key == "PAG");
         Assert.Contains(payload.RowActions, action => action.ActionId == "ver_documento");
-        Assert.Contains(payload.RowActions, action => action.ActionId == "agregar_item");
+        Assert.DoesNotContain(payload.RowActions, action => action.ActionId == "agregar_item");
         Assert.DoesNotContain(payload.RowActions, action => action.ActionId == "eliminar_item");
     }
 

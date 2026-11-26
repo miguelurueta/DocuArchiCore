@@ -1,0 +1,379 @@
+{
+  "Aviso": "Current proposal after explicit user correction. Fictitious data. Exact five-item operational menu; no new permission/capability matrix. Existing CanDelete shown for compatibility only; each module validates its own action.",
+  "SolicitudConConfiguracion": {
+    "ViewMode": "flatDocuments",
+    "Page": 1,
+    "PageSize": 25,
+    "SortDir": "ASC",
+    "SortField": "ID",
+    "Search": "",
+    "StructuredFilters": [],
+    "IncludeConfig": true,
+    "EnablePagination": true,
+    "EnableColumnFilters": false,
+    "DocumentRelationScope": "documentsOnly",
+    "TableId": "InboxListaDocumentosRadicado",
+    "Radicado": "RAD-EJEMPLO-0001",
+    "ResolutionSource": "WORKFLOW",
+    "SourceModule": "WORKFLOW",
+    "WorkflowAccessMode": "WORKFLOW_INBOX",
+    "IdRutaWorkflow": 7,
+    "IdTareaWorkflow": 501,
+    "DocumentActionsVersion": 2
+  },
+  "RespuestaConConfiguracion": {
+    "success": true,
+    "message": "OK",
+    "data": {
+      "TableId": "InboxListaDocumentosRadicado",
+      "Title": "Documentos relacionados",
+      "Columns": [
+        {
+          "Key": "TIPODOCUMENTO",
+          "ColumnName": "TIPODOCUMENTO",
+          "DataIndex": "TIPODOCUMENTO",
+          "Field": "TIPODOCUMENTO",
+          "HeaderName": "Documento",
+          "Title": "Documento",
+          "DataType": "text",
+          "RenderType": "grid_text",
+          "Visible": true,
+          "Sortable": true,
+          "Filterable": false,
+          "Order": 1,
+          "Width": 320
+        },
+        {
+          "Key": "acciones",
+          "ColumnName": "acciones",
+          "DataIndex": "acciones",
+          "Field": "acciones",
+          "HeaderName": "",
+          "Title": "",
+          "DataType": "action",
+          "RenderType": "grid_actions",
+          "Visible": true,
+          "Sortable": false,
+          "Filterable": false,
+          "IsActionColumn": true,
+          "Order": 2,
+          "Width": 84
+        }
+      ],
+      "Rows": [
+        {
+          "Id": "doc-100",
+          "RowId": "doc-100",
+          "Values": {
+            "ID": 100,
+            "DBT": 0,
+            "PAG": 1,
+            "TIPODOCUMENTO": "Factura",
+            "ESTADO_FIRMA_DIGITAL": 0,
+            "ENLASE": "RAD-EJEMPLO-0001",
+            "NOMBRE_GABINETE": "GABINETE_EJEMPLO",
+            "ID_ALMACEN": 100,
+            "SOURCE_MODULE": "WORKFLOW"
+          },
+          "Cells": {
+            "ID": 100,
+            "DBT": 0,
+            "PAG": 1,
+            "TIPODOCUMENTO": "Factura",
+            "ESTADO_FIRMA_DIGITAL": 0,
+            "ENLASE": "RAD-EJEMPLO-0001",
+            "NOMBRE_GABINETE": "GABINETE_EJEMPLO",
+            "ID_ALMACEN": 100,
+            "SOURCE_MODULE": "WORKFLOW"
+          },
+          "Meta": {
+            "NodeType": "documento",
+            "ParentId": null,
+            "HasChildren": false,
+            "CanAddChild": false,
+            "CanDelete": true,
+            "DocumentId": 100,
+            "IdAlmacen": 100,
+            "NombreGabinete": "GABINETE_EJEMPLO",
+            "SourceModule": "WORKFLOW",
+            "DocumentContext": {
+              "ResolutionSource": "WORKFLOW",
+              "SourceModule": "WORKFLOW",
+              "WorkflowAccessMode": "WORKFLOW_INBOX",
+              "Radicado": "RAD-EJEMPLO-0001",
+              "NombreGabinete": "GABINETE_EJEMPLO",
+              "IdRutaWorkflow": 7,
+              "IdTareaWorkflow": 501
+            }
+          }
+        }
+      ],
+      "ToolbarActions": [],
+      "BulkActions": [],
+      "RowActions": [],
+      "MenuActions": [
+        {
+          "ActionId": "eliminar_item",
+          "Label": "Eliminar documento",
+          "Placement": "row",
+          "Presentation": "menu_item",
+          "Behavior": "client_event",
+          "Request": {
+            "RowIdField": "ID_ALMACEN",
+            "PayloadFields": {
+              "IdAlmacen": "ID_ALMACEN",
+              "NombreGabinete": "NOMBRE_GABINETE",
+              "SourceModule": "SOURCE_MODULE"
+            }
+          },
+          "BehaviorConfig": {
+            "eventName": "gestor_documental.eliminar_documento",
+            "endpoint": "/api/gestor-documental/eliminar-documento/{IdAlmacen}",
+            "method": "DELETE",
+            "pathParameter": "IdAlmacen",
+            "queryParameters": {
+              "nombreGabinete": "NombreGabinete",
+              "sourceModule": "SourceModule"
+            }
+          },
+          "RequiresConfirm": true,
+          "ConfirmTitle": "Eliminar",
+          "ConfirmMessage": "¿Desea eliminar el documento?"
+        },
+        {
+          "ActionId": "cambiar_tipologia",
+          "Label": "Cambiar tipología",
+          "Placement": "row",
+          "Presentation": "menu_item",
+          "Behavior": "client_event",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          },
+          "BehaviorConfig": {
+            "eventName": "gestor_documental.cambiar_tipologia"
+          }
+        },
+        {
+          "ActionId": "firmar_documento",
+          "Label": "Firma digital",
+          "Placement": "row",
+          "Presentation": "menu_item",
+          "Behavior": "client_event",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          },
+          "BehaviorConfig": {
+            "eventName": "gestor_documental.firmar_documento"
+          }
+        },
+        {
+          "ActionId": "ver_versiones",
+          "Label": "Versiones del documento",
+          "Placement": "row",
+          "Presentation": "menu_item",
+          "Behavior": "client_event",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          },
+          "BehaviorConfig": {
+            "eventName": "gestor_documental.ver_versiones"
+          }
+        },
+        {
+          "ActionId": "reemplazar_documento",
+          "Label": "Reemplazar documento",
+          "Placement": "row",
+          "Presentation": "menu_item",
+          "Behavior": "client_event",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          },
+          "BehaviorConfig": {
+            "eventName": "gestor_documental.reemplazar_documento"
+          }
+        }
+      ],
+      "CellActions": [
+        {
+          "ColumnKey": "acciones",
+          "Action": {
+            "ActionId": "documento_menu",
+            "Label": "Acciones",
+            "Placement": "row",
+            "Presentation": "icon_button",
+            "Behavior": "client_event",
+            "Tone": "primary",
+            "BehaviorConfig": {
+              "menuItems": [
+                "eliminar_item",
+                "cambiar_tipologia",
+                "firmar_documento",
+                "ver_versiones",
+                "reemplazar_documento"
+              ]
+            }
+          }
+        }
+      ],
+      "UserClaims": [],
+      "Pagination": {
+        "Page": 1,
+        "PageSize": 25,
+        "Total": 1
+      },
+      "Sorting": {
+        "SortField": "ID",
+        "SortDir": "ASC"
+      }
+    },
+    "meta": {
+      "Total": 1,
+      "Page": 1,
+      "PageSize": 25,
+      "Status": "success",
+      "RequestId": "ejemplo-request-001",
+      "ResponseVersion": "2.0",
+      "RetryAfterMs": null,
+      "Metadata": {
+        "DocumentActionsVersion": 2
+      }
+    },
+    "errors": []
+  },
+  "SolicitudSoloFilas": {
+    "ViewMode": "flatDocuments",
+    "Page": 1,
+    "PageSize": 25,
+    "SortDir": "ASC",
+    "SortField": "ID",
+    "Search": "",
+    "StructuredFilters": [],
+    "IncludeConfig": false,
+    "EnablePagination": true,
+    "EnableColumnFilters": false,
+    "DocumentRelationScope": "documentsOnly",
+    "TableId": "InboxListaDocumentosRadicado",
+    "Radicado": "RAD-EJEMPLO-0001",
+    "ResolutionSource": "WORKFLOW",
+    "SourceModule": "WORKFLOW",
+    "WorkflowAccessMode": "WORKFLOW_INBOX",
+    "IdRutaWorkflow": 7,
+    "IdTareaWorkflow": 501,
+    "DocumentActionsVersion": 2
+  },
+  "RespuestaSoloFilas": {
+    "success": true,
+    "message": "OK",
+    "data": {
+      "TableId": "InboxListaDocumentosRadicado",
+      "Rows": [
+        {
+          "Id": "doc-100",
+          "RowId": "doc-100",
+          "Values": {
+            "ID": 100,
+            "DBT": 0,
+            "PAG": 1,
+            "TIPODOCUMENTO": "Factura",
+            "ESTADO_FIRMA_DIGITAL": 0,
+            "ENLASE": "RAD-EJEMPLO-0001",
+            "NOMBRE_GABINETE": "GABINETE_EJEMPLO",
+            "ID_ALMACEN": 100,
+            "SOURCE_MODULE": "WORKFLOW"
+          },
+          "Cells": {
+            "ID": 100,
+            "DBT": 0,
+            "PAG": 1,
+            "TIPODOCUMENTO": "Factura",
+            "ESTADO_FIRMA_DIGITAL": 0,
+            "ENLASE": "RAD-EJEMPLO-0001",
+            "NOMBRE_GABINETE": "GABINETE_EJEMPLO",
+            "ID_ALMACEN": 100,
+            "SOURCE_MODULE": "WORKFLOW"
+          },
+          "Meta": {
+            "NodeType": "documento",
+            "ParentId": null,
+            "HasChildren": false,
+            "CanAddChild": false,
+            "CanDelete": true,
+            "DocumentId": 100,
+            "IdAlmacen": 100,
+            "NombreGabinete": "GABINETE_EJEMPLO",
+            "SourceModule": "WORKFLOW",
+            "DocumentContext": {
+              "ResolutionSource": "WORKFLOW",
+              "SourceModule": "WORKFLOW",
+              "WorkflowAccessMode": "WORKFLOW_INBOX",
+              "Radicado": "RAD-EJEMPLO-0001",
+              "NombreGabinete": "GABINETE_EJEMPLO",
+              "IdRutaWorkflow": 7,
+              "IdTareaWorkflow": 501
+            }
+          }
+        }
+      ],
+      "Pagination": {
+        "Page": 1,
+        "PageSize": 25,
+        "Total": 1
+      }
+    },
+    "meta": {
+      "Total": 1,
+      "Page": 1,
+      "PageSize": 25,
+      "Status": "success",
+      "RequestId": "ejemplo-request-001",
+      "ResponseVersion": "2.0",
+      "RetryAfterMs": null,
+      "Metadata": {
+        "DocumentActionsVersion": 2
+      }
+    },
+    "errors": []
+  },
+  "RespuestaVaciaSoloFilas": {
+    "success": true,
+    "message": "Sin resultados",
+    "data": {
+      "TableId": "InboxListaDocumentosRadicado",
+      "Rows": [],
+      "Pagination": {
+        "Page": 1,
+        "PageSize": 25,
+        "Total": 0
+      }
+    },
+    "meta": {
+      "Total": 0,
+      "Page": 1,
+      "PageSize": 25,
+      "Status": "success",
+      "RequestId": "ejemplo-request-001",
+      "ResponseVersion": "2.0",
+      "RetryAfterMs": null,
+      "Metadata": {
+        "DocumentActionsVersion": 2
+      }
+    },
+    "errors": []
+  }
+}

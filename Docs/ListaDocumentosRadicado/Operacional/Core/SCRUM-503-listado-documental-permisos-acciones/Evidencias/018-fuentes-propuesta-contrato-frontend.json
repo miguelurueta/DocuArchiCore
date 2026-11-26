@@ -1,0 +1,128 @@
+{
+  "issue": "SCRUM-503",
+  "recordedAtUtc": "2026-11-25T16:32:09.047Z",
+  "scope": "contract_proposal_only",
+  "proposalApproved": false,
+  "implementationCertified": false,
+  "productionCodeChanged": false,
+  "frontendCodeChanged": false,
+  "httpRequestsExecuted": false,
+  "testsExecuted": false,
+  "e2eExecuted": false,
+  "databaseAccessExecuted": false,
+  "frontendHeadVerified": false,
+  "frontendHeadNote": "Git rev-parse was blocked by checkout ownership; file hashes identify reviewed sources. No Git safety configuration was changed.",
+  "inspectionLimits": [
+    "Static consumer/source review and fictitious JSON only; not serialized runtime responses or E2E evidence.",
+    "Frontend currently has no DocumentActions handlers; mapper preservation alone is not functional support.",
+    "New version flag and field names are proposed, not approved or implemented."
+  ],
+  "sources": [
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/documentalWorkbench/types/listaDocumentos.types.ts",
+      "sha256": "337ac891f9e3940fb2b5c1ed059586602473823f12ad8311a54f1f7aa34f635f"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/documentalWorkbench/types/documentalWorkbench.types.ts",
+      "sha256": "7578d2aa302336a2eefbbcc6e9d2ebfe5296f83c7c387dc38d0133a7d79e61d8"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/documentalWorkbench/adapters/listaDocumentosTable.mapper.ts",
+      "sha256": "8664462f37a400539e74c28751da3216e40a20c93b1b4ffa9fee769980928796"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/documentalWorkbench/adapters/listaDocumentosQueryPlan.mapper.ts",
+      "sha256": "44ffa59258da9d31a383a304fd7535b3ce2509448418bc02b920fc9efe95f5e5"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/documentalWorkbench/services/listaDocumentosRadicados.service.ts",
+      "sha256": "2b6945bd9c71adfdc303127664fb38c958a594ac9767187394a57fd99f10b409"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/documentalWorkbench/dataSources/listaDocumentosRadicados.dataSource.ts",
+      "sha256": "fe2838cb76416f4f5c6034a2c76b42c22b12b843132d0e28ac45a2c2e496c925"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/app/Components/UI/AppTable/utils/dynamicUiActionMapper.ts",
+      "sha256": "6edbd008c259d798fcf18f7fd2c43b714cc3654cb13c647a6f34147ecc4449b1"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/app/Components/UI/AppTable/utils/dynamicUiActionGuard.ts",
+      "sha256": "daaeffd461b044c82e6bef58369513b90bc001d597e761d8811bd2fce386006c"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/app/Components/UI/AppTable/utils/dynamicUiActionPayloadBuilder.ts",
+      "sha256": "2f5f8f9ccb578c322f768fb15c4c78b37b3f81291c1cb9ce2a57c6f55e8c7703"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/app/Components/UI/AppTable/utils/dynamicUiActionBehaviorResolver.ts",
+      "sha256": "9d162c118467e797070a19e18a82869313ccb0a736017d0a39b578e234a90be4"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/app/Components/UI/AppTable/types/dynamicUiTableAction.types.ts",
+      "sha256": "bc21e8b66aca53b5dd59d1b51ed262beb90f9888e75dce792378d626d441896d"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/app/Components/UI/AppTable/types/dynamicUiTable.types.ts",
+      "sha256": "0052f882e0ea022a029ad2a392e2fbda6b9b6b477acd804fc14f517839261a81"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/app/Components/UI/AppTable/adapters/dynamicUiToAgGridColumns.ts",
+      "sha256": "fe6a69a9ca3c4189797c045780fe65625482946acb854ffc6eaee70ef523203b"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/documentalWorkbench/adapters/listaDocumentosTable.mapper.test.ts",
+      "sha256": "3e042e89f4b33743606f31935fbedfff13d98dc3f0cec4bca8dd843f8f381432"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/documentalWorkbench/adapters/listaDocumentosQueryPlan.mapper.test.ts",
+      "sha256": "b477639951b310139ce215dbf9351456aebff14ea25960be215d4bec41002abd"
+    },
+    {
+      "path": "../MiApp.DTOs/DTOs/UI/MuiTable/DynamicUiTableDtos.cs",
+      "sha256": "51ed13f1672c3d837c62c5956a1417654da9a2aa4df4e4b8c14d9f24833f87d5"
+    },
+    {
+      "path": "../MiApp.DTOs/DTOs/Utilidades/AppResponses.cs",
+      "sha256": "e3f4632945fb4fb4ef891727680e2bfe8bca5f5f9b7641dd7604265b0cad85d1"
+    },
+    {
+      "path": "../DocuArchi.Api/Program.cs",
+      "sha256": "87587c6460d034c949426bfd0beb538a82edfe862fa3cc819d741f1a7d8ab1b5"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs",
+      "sha256": "f48a549923732e5a4ebfad063a091857f9bd40c5993e2318b154e6f757a39d0e"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosOperacionalService.cs",
+      "sha256": "08b55d9a8d8bf729088251dc61c429ceacf166dbd3c5ede73cfd3c97c91f7c00"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md",
+      "sha256": "e15be5f533c4a439a1f001138fbd9dbc1fe1d548dfb095c1439d9607d6030514"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/12-Propuesta-Contrato-Listado-Segun-Frontend.md",
+      "sha256": "22a84c846dd657eaf61d31476ee4aa7187236734ebef95f30aef8fcf61b6a98d"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Contratos/01-propuesta-listado-documentos-v2.json",
+      "sha256": "c4c9847cb11616413e5527106a282ccefd1bc998cfa4d3cb145ec6c9b8cc5d4c"
+    }
+  ],
+  "staticChecks": {
+    "jsonParsed": true,
+    "currentColumnRendererPreserved": true,
+    "valuesCellsAliasesPreserved": true,
+    "contextIndependentOfCanDelete": true,
+    "sixCapabilities": true,
+    "authorizedDescriptors": 5,
+    "rowsOnlyShape": true,
+    "emptyRowsWithoutFakeDocument": true,
+    "flatActionPayload": true,
+    "noInventedExecutorUrls": true
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "issue": "SCRUM-503",
+  "mode": "listado_sin_mutaciones_documentales",
+  "configPath": "Tools/e2e-agent/config.local.json",
+  "authProfile": "carolina",
+  "supervision": { "confirmed": false, "confirmedAtUtc": null },
+  "fixtures": [],
+  "pending": [
+    "Confirmación del usuario para iniciar la corrida bajo su supervisión.",
+    "Verificar checkpoint local development y API ejecutando los commits revisados.",
+    "Seleccionar bajo supervisión referencias reales WF/RA/PR/DA/MIG, mediante lecturas acotadas; no reutilizar aprobaciones de datos de SCRUM-500 automáticamente.",
+    "Completar cada fixture con id, approved=true, request por origen y expected.NombreGabinete/Ids; PR además expected.IdExpediente."
+  ],
+  "allowedOperations": ["Login existente", "GET OpenAPI", "POST de las dos queries del listado", "SELECT independiente de referencias e IDs"],
+  "excludedOperations": ["PATCH tipología", "DELETE", "Firma", "Reemplazo", "Versionado", "Cambios de expediente", "DDL o concesiones", "Ejecución de frontend"],
+  "results": null
+}

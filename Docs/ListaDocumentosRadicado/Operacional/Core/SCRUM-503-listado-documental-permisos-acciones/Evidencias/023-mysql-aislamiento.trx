@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="003b45de-f7b2-4ca9-a026-e9126292c7e9" name="maum_@WORKFLOW 2026-11-25 17:43:16" runUser="WORKFLOW\maum_" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-25T17:43:16.6787483-05:00" queuing="2026-11-25T17:43:16.6787485-05:00" start="2026-11-25T17:42:50.0278367-05:00" finish="2026-11-25T17:43:16.6853549-05:00" />
+  <TestSettings name="default" id="f85c1afe-6c78-4769-88eb-532f8f550a37">
+    <Deployment runDeploymentRoot="maum__WORKFLOW_2026-11-25_17_43_16" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="9cd47738-029c-4f64-b3bc-e4a9e3963ce7" testId="cec0810c-8ba1-d068-138b-02b47a59718a" testName="TramiteDiasVencimiento.Tests.ListaDocumentosRadicadosRepositoryIntegrationTests.ConsultaReal_AislaRadicadosEnFilasYTotal_AnteFiltrosDeRelacionYPaginacion" computerName="WORKFLOW" duration="00:00:25.1150871" startTime="2026-11-25T17:43:16.5612958-05:00" endTime="2026-11-25T17:43:16.5614743-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9cd47738-029c-4f64-b3bc-e4a9e3963ce7" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TramiteDiasVencimiento.Tests.ListaDocumentosRadicadosRepositoryIntegrationTests.ConsultaReal_AislaRadicadosEnFilasYTotal_AnteFiltrosDeRelacionYPaginacion" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\.tmp\scrum503-test-artifacts\bin\tramitediasvencimiento.tests\debug\tramitediasvencimiento.tests.dll" id="cec0810c-8ba1-d068-138b-02b47a59718a">
+      <Execution id="9cd47738-029c-4f64-b3bc-e4a9e3963ce7" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\scrum503-test-artifacts\bin\TramiteDiasVencimiento.Tests\debug\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.ListaDocumentosRadicadosRepositoryIntegrationTests" name="ConsultaReal_AislaRadicadosEnFilasYTotal_AnteFiltrosDeRelacionYPaginacion" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="cec0810c-8ba1-d068-138b-02b47a59718a" executionId="9cd47738-029c-4f64-b3bc-e4a9e3963ce7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados sin formato de lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos los resultados cargados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:00.20]   Discovering: TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:00.77]   Discovered:  TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:00.78]   Starting:    TramiteDiasVencimiento.Tests&#xD;
+[testcontainers.org 00:00:00.06] Connected to Docker:&#xD;
+  Host: npipe://./pipe/docker_engine&#xD;
+  Server Version: 28.5.1&#xD;
+  Kernel Version: 6.6.87.2-microsoft-standard-WSL2&#xD;
+  API Version: 1.51&#xD;
+  Operating System: Docker Desktop&#xD;
+  Total Memory: 7.58 GB&#xD;
+  Labels: &#xD;
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli&#xD;
+[testcontainers.org 00:00:00.43] Docker container 8ea140513bb3 created&#xD;
+[testcontainers.org 00:00:00.49] Start Docker container 8ea140513bb3&#xD;
+[testcontainers.org 00:00:01.33] Wait for Docker container 8ea140513bb3 to complete readiness checks&#xD;
+[testcontainers.org 00:00:01.34] Docker container 8ea140513bb3 ready&#xD;
+[testcontainers.org 00:00:01.57] Docker container 7200f866274d created&#xD;
+[testcontainers.org 00:00:01.60] Start Docker container 7200f866274d&#xD;
+[testcontainers.org 00:00:02.01] Execute "mkdir /var/lib/mysql-files" at Docker container 7200f866274d&#xD;
+[testcontainers.org 00:00:02.13] Add file to tar archive: Content length: 60 byte(s), Target file: "/etc/mysql/my.cnf"&#xD;
+[testcontainers.org 00:00:02.13] Copy tar archive to container: Content length: 60 byte(s), Docker container: 7200f866274d&#xD;
+[testcontainers.org 00:00:02.16] Wait for Docker container 7200f866274d to complete readiness checks&#xD;
+[testcontainers.org 00:00:02.18] Execute "mysql scrum503_aislamiento --wait --silent --execute=SELECT 1;" at Docker container 7200f866274d&#xD;
+[testcontainers.org 00:00:03.32] Execute "mysql scrum503_aislamiento --wait --silent --execute=SELECT 1;" at Docker container 7200f866274d&#xD;
+[testcontainers.org 00:00:04.44] Execute "mysql scrum503_aislamiento --wait --silent --execute=SELECT 1;" at Docker container 7200f866274d&#xD;
+[testcontainers.org 00:00:05.56] Execute "mysql scrum503_aislamiento --wait --silent --execute=SELECT 1;" at Docker container 7200f866274d&#xD;
+[testcontainers.org 00:00:06.65] Execute "mysql scrum503_aislamiento --wait --silent --execute=SELECT 1;" at Docker container 7200f866274d&#xD;
+[testcontainers.org 00:00:07.75] Execute "mysql scrum503_aislamiento --wait --silent --execute=SELECT 1;" at Docker container 7200f866274d&#xD;
+[testcontainers.org 00:00:08.87] Execute "mysql scrum503_aislamiento --wait --silent --execute=SELECT 1;" at Docker container 7200f866274d&#xD;
+[testcontainers.org 00:00:09.97] Execute "mysql scrum503_aislamiento --wait --silent --execute=SELECT 1;" at Docker container 7200f866274d&#xD;
+[testcontainers.org 00:00:11.11] Execute "mysql scrum503_aislamiento --wait --silent --execute=SELECT 1;" at Docker container 7200f866274d&#xD;
+[testcontainers.org 00:00:12.22] Execute "mysql scrum503_aislamiento --wait --silent --execute=SELECT 1;" at Docker container 7200f866274d&#xD;
+[testcontainers.org 00:00:13.33] Execute "mysql scrum503_aislamiento --wait --silent --execute=SELECT 1;" at Docker container 7200f866274d&#xD;
+[testcontainers.org 00:00:14.41] Execute "mysql scrum503_aislamiento --wait --silent --execute=SELECT 1;" at Docker container 7200f866274d&#xD;
+[testcontainers.org 00:00:15.51] Execute "mysql scrum503_aislamiento --wait --silent --execute=SELECT 1;" at Docker container 7200f866274d&#xD;
+[testcontainers.org 00:00:16.62] Execute "mysql scrum503_aislamiento --wait --silent --execute=SELECT 1;" at Docker container 7200f866274d&#xD;
+[testcontainers.org 00:00:17.71] Execute "mysql scrum503_aislamiento --wait --silent --execute=SELECT 1;" at Docker container 7200f866274d&#xD;
+[testcontainers.org 00:00:18.82] Execute "mysql scrum503_aislamiento --wait --silent --execute=SELECT 1;" at Docker container 7200f866274d&#xD;
+[testcontainers.org 00:00:19.93] Execute "mysql scrum503_aislamiento --wait --silent --execute=SELECT 1;" at Docker container 7200f866274d&#xD;
+[testcontainers.org 00:00:21.01] Execute "mysql scrum503_aislamiento --wait --silent --execute=SELECT 1;" at Docker container 7200f866274d&#xD;
+[testcontainers.org 00:00:22.11] Execute "mysql scrum503_aislamiento --wait --silent --execute=SELECT 1;" at Docker container 7200f866274d&#xD;
+[testcontainers.org 00:00:23.22] Execute "mysql scrum503_aislamiento --wait --silent --execute=SELECT 1;" at Docker container 7200f866274d&#xD;
+[testcontainers.org 00:00:23.32] Docker container 7200f866274d ready&#xD;
+[testcontainers.org 00:00:24.15] Delete Docker container 7200f866274d&#xD;
+[xUnit.net 00:00:25.97]   Finished:    TramiteDiasVencimiento.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

@@ -1,0 +1,2355 @@
+{
+  "issue": "SCRUM-503",
+  "recordedAtUtc": "2026-11-25T16:07:25.604Z",
+  "scope": "live_source_schema_read_only",
+  "alias": "DA",
+  "queries": [
+    "SELECT TABLE_NAME,ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('registro_producion_documental','ra_mig_registro_migracion','system1','ra_pro_niveles','ra_pro_permisos_niveles','ra_pro_niveles_has_expediente_archivo','permisos_usuarios_gabinetes','permisos_grupos_gabinetes') ORDER BY TABLE_NAME",
+    "SELECT TABLE_NAME,COLUMN_NAME,ORDINAL_POSITION,COLUMN_TYPE,IS_NULLABLE,COLUMN_DEFAULT,COLUMN_KEY,EXTRA FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('registro_producion_documental','ra_mig_registro_migracion','system1','ra_pro_niveles','ra_pro_permisos_niveles','ra_pro_niveles_has_expediente_archivo','permisos_usuarios_gabinetes','permisos_grupos_gabinetes') ORDER BY TABLE_NAME,ORDINAL_POSITION",
+    "SELECT TABLE_NAME,INDEX_NAME,NON_UNIQUE,SEQ_IN_INDEX,COLUMN_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('registro_producion_documental','ra_mig_registro_migracion','system1','ra_pro_niveles','ra_pro_permisos_niveles','ra_pro_niveles_has_expediente_archivo','permisos_usuarios_gabinetes','permisos_grupos_gabinetes') ORDER BY TABLE_NAME,INDEX_NAME,SEQ_IN_INDEX",
+    "SELECT TABLE_NAME,CONSTRAINT_NAME,COLUMN_NAME,REFERENCED_TABLE_NAME,REFERENCED_COLUMN_NAME FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('registro_producion_documental','ra_mig_registro_migracion','system1','ra_pro_niveles','ra_pro_permisos_niveles','ra_pro_niveles_has_expediente_archivo','permisos_usuarios_gabinetes','permisos_grupos_gabinetes') ORDER BY TABLE_NAME,CONSTRAINT_NAME,ORDINAL_POSITION"
+  ],
+  "results": [
+    {
+      "rows": [
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles_has_expediente_archivo",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_pro_permisos_niveles",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "system1",
+          "ENGINE": "InnoDB"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "GRUPOS_DA_Clave_Grupo",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "NOMBRE_GABINETE",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_TYPE": "varchar(128)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "CONSULTA_IMAGEN",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "ALMACENA_IMAGEN",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "PREINDEX_IMAGEN",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "EXPORT_IMAGE_GABINETE",
+          "ORDINAL_POSITION": 6,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "EXPORT_IMAGE_FYLESYSTEM",
+          "ORDINAL_POSITION": 7,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "EXDPORT_IMAGE_CARPETA",
+          "ORDINAL_POSITION": 8,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "EXPOR_IMAGE_CORREO",
+          "ORDINAL_POSITION": 9,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "ELIMINAR_REGISTRO",
+          "ORDINAL_POSITION": 10,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "ADD_IMAGEN_REGISTRO",
+          "ORDINAL_POSITION": 11,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "EDITAR_REGISTRO",
+          "ORDINAL_POSITION": 12,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "EXPORTAR_LISTA_REGISTRO",
+          "ORDINAL_POSITION": 13,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "ACTUALIZA_BATCH_REGISTRO",
+          "ORDINAL_POSITION": 14,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "EDICION_IMAGEN",
+          "ORDINAL_POSITION": 15,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "IMPRI_IMAGEN",
+          "ORDINAL_POSITION": 16,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "GUARDAR_IMAGEN",
+          "ORDINAL_POSITION": 17,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "CROP_IMAGEN",
+          "ORDINAL_POSITION": 18,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "ADD_SELLO_IMAGEN",
+          "ORDINAL_POSITION": 19,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "ADD_FIRMA_DIGTIAL_IMAGEN",
+          "ORDINAL_POSITION": 20,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "ADD_ESTAMP_CRONOLOGICO_IMAGEN",
+          "ORDINAL_POSITION": 21,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "ADD_COPIA_ANOTACION_IMAGEN",
+          "ORDINAL_POSITION": 22,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "ADD_CAPO_WF_IMAGEN",
+          "ORDINAL_POSITION": 23,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "ADD_STAMP_RADICADO_IMAGEN",
+          "ORDINAL_POSITION": 24,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "ADD_BIPMAN_IMAGE",
+          "ORDINAL_POSITION": 25,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "ADD_OCR_IMAGE",
+          "ORDINAL_POSITION": 26,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "ADD_TRANSFORM_IMAGE",
+          "ORDINAL_POSITION": 27,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "ADD_DESKIEW_IMAGE",
+          "ORDINAL_POSITION": 28,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "COLUMN_NAME": "MASTER_ELIMINAR_REGISTRO",
+          "ORDINAL_POSITION": 29,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "USUARIOS_DA_Clave_Usuario",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "NOMBRE_GABINETE",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_TYPE": "varchar(128)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "CONSULTA_IMAGEN",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "ALMACENA_IMAGEN",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "PREINDEX_IMAGEN",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "EXPORT_IMAGE_GABINETE",
+          "ORDINAL_POSITION": 6,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "EXPORT_IMAGE_FYLESYSTEM",
+          "ORDINAL_POSITION": 7,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "EXDPORT_IMAGE_CARPETA",
+          "ORDINAL_POSITION": 8,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "EXPOR_IMAGE_CORREO",
+          "ORDINAL_POSITION": 9,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "ELIMINAR_REGISTRO",
+          "ORDINAL_POSITION": 10,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "ADD_IMAGEN_REGISTRO",
+          "ORDINAL_POSITION": 11,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "EDITAR_REGISTRO",
+          "ORDINAL_POSITION": 12,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "EXPORTAR_LISTA_REGISTRO",
+          "ORDINAL_POSITION": 13,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "ACTUALIZA_BATCH_REGISTRO",
+          "ORDINAL_POSITION": 14,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "EDICION_IMAGEN",
+          "ORDINAL_POSITION": 15,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "IMPRI_IMAGEN",
+          "ORDINAL_POSITION": 16,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "GUARDAR_IMAGEN",
+          "ORDINAL_POSITION": 17,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "CROP_IMAGEN",
+          "ORDINAL_POSITION": 18,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "ADD_SELLO_IMAGEN",
+          "ORDINAL_POSITION": 19,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "ADD_FIRMA_DIGTIAL_IMAGEN",
+          "ORDINAL_POSITION": 20,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "ADD_ESTAMP_CRONOLOGICO_IMAGEN",
+          "ORDINAL_POSITION": 21,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "ADD_COPIA_ANOTACION_IMAGEN",
+          "ORDINAL_POSITION": 22,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "ADD_CAPO_WF_IMAGEN",
+          "ORDINAL_POSITION": 23,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "ADD_STAMP_RADICADO_IMAGEN",
+          "ORDINAL_POSITION": 24,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "ADD_BIPMAN_IMAGE",
+          "ORDINAL_POSITION": 25,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "ADD_OCR_IMAGE",
+          "ORDINAL_POSITION": 26,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "ADD_TRANSFORM_IMAGE",
+          "ORDINAL_POSITION": 27,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "ADD_DESKIEW_IMAGE",
+          "ORDINAL_POSITION": 28,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "FIRMA_DIGITAL_DOCUMENTO_DA",
+          "ORDINAL_POSITION": 29,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "MASTER_ELIMINAR_REGISTRO",
+          "ORDINAL_POSITION": 30,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "id_registro_migracion",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_TYPE": "bigint(20) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI",
+          "EXTRA": "auto_increment"
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "system1_id_gabinete",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "fecha_registro",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_TYPE": "datetime",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "id_usuario_gestion_registro",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "user_loguin",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "nombre_gabinete",
+          "ORDINAL_POSITION": 6,
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "id_imagen",
+          "ORDINAL_POSITION": 7,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "aplica_ocr",
+          "ORDINAL_POSITION": 8,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "aplica_compresion",
+          "ORDINAL_POSITION": 9,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "version_pdf",
+          "ORDINAL_POSITION": 10,
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "ruta_documento",
+          "ORDINAL_POSITION": 11,
+          "COLUMN_TYPE": "varchar(300)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "url_ruta_documento",
+          "ORDINAL_POSITION": 12,
+          "COLUMN_TYPE": "varchar(300)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "id_registro_version_nuevo",
+          "ORDINAL_POSITION": 13,
+          "COLUMN_TYPE": "bigint(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "id_registro_version_anterior",
+          "ORDINAL_POSITION": 14,
+          "COLUMN_TYPE": "bigint(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "tipo_migracion",
+          "ORDINAL_POSITION": 15,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "valor_campo_gabinete",
+          "ORDINAL_POSITION": 16,
+          "COLUMN_TYPE": "varchar(300)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "nombre_archivo",
+          "ORDINAL_POSITION": 17,
+          "COLUMN_TYPE": "varchar(100)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "estado_eliminado",
+          "ORDINAL_POSITION": 18,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "fecha_registro_eliminado",
+          "ORDINAL_POSITION": 19,
+          "COLUMN_TYPE": "datetime",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "id_usuario_gestion_elimina",
+          "ORDINAL_POSITION": 20,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "full_index",
+          "ORDINAL_POSITION": 21,
+          "COLUMN_TYPE": "longtext",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "Extension_doc_migrado",
+          "ORDINAL_POSITION": 22,
+          "COLUMN_TYPE": "varchar(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "num_page_anterior",
+          "ORDINAL_POSITION": 23,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "num_page_nuevo",
+          "ORDINAL_POSITION": 24,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "leng_file",
+          "ORDINAL_POSITION": 25,
+          "COLUMN_TYPE": "varchar(100)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "ESTADO_FIRMA_DIGITAL",
+          "ORDINAL_POSITION": 26,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "fecha_registro_elimina_doc_fuente",
+          "ORDINAL_POSITION": 27,
+          "COLUMN_TYPE": "datetime",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "id_usuario_gestion_elimina_doc_fuente",
+          "ORDINAL_POSITION": 28,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "user_loguinelimina_doc_fuente",
+          "ORDINAL_POSITION": 29,
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "COLUMN_NAME": "user_loguin_elimina_doc_fuente",
+          "ORDINAL_POSITION": 30,
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles",
+          "COLUMN_NAME": "id_nivel",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI",
+          "EXTRA": "auto_increment"
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles",
+          "COLUMN_NAME": "remit_dest_interno_id_Remit_Dest_Int",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles",
+          "COLUMN_NAME": "nivel",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles",
+          "COLUMN_NAME": "nombre_nivel",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles",
+          "COLUMN_NAME": "id_nivel_padre",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles",
+          "COLUMN_NAME": "estado_padre",
+          "ORDINAL_POSITION": 6,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles",
+          "COLUMN_NAME": "conta_expediente",
+          "ORDINAL_POSITION": 7,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles",
+          "COLUMN_NAME": "estado_nivel",
+          "ORDINAL_POSITION": 8,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles",
+          "COLUMN_NAME": "contador_nivel",
+          "ORDINAL_POSITION": 9,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles",
+          "COLUMN_NAME": "estado_nivel_compartido",
+          "ORDINAL_POSITION": 10,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles",
+          "COLUMN_NAME": "estado_nivel_oculto_padre",
+          "ORDINAL_POSITION": 11,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles_has_expediente_archivo",
+          "COLUMN_NAME": "ra_pro_niveles_id_nivel",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles_has_expediente_archivo",
+          "COLUMN_NAME": "expediente_archivo_ID_EXPEDIENTE",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles_has_expediente_archivo",
+          "COLUMN_NAME": "id_registro",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI",
+          "EXTRA": "auto_increment"
+        },
+        {
+          "TABLE_NAME": "ra_pro_permisos_niveles",
+          "COLUMN_NAME": "id_permisos_niveles",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI",
+          "EXTRA": "auto_increment"
+        },
+        {
+          "TABLE_NAME": "ra_pro_permisos_niveles",
+          "COLUMN_NAME": "remit_dest_interno_id_Remit_Dest_Int",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_permisos_niveles",
+          "COLUMN_NAME": "ra_pro_niveles_id_nivel",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_permisos_niveles",
+          "COLUMN_NAME": "carga_archivo",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_permisos_niveles",
+          "COLUMN_NAME": "descarga_archivo",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_permisos_niveles",
+          "COLUMN_NAME": "compartir_archivo",
+          "ORDINAL_POSITION": 6,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_permisos_niveles",
+          "COLUMN_NAME": "elimiminar_archivo",
+          "ORDINAL_POSITION": 7,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_permisos_niveles",
+          "COLUMN_NAME": "radicar_archivo",
+          "ORDINAL_POSITION": 8,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_permisos_niveles",
+          "COLUMN_NAME": "visualizar_archivo",
+          "ORDINAL_POSITION": 9,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_permisos_niveles",
+          "COLUMN_NAME": "editar_expediente",
+          "ORDINAL_POSITION": 10,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_permisos_niveles",
+          "COLUMN_NAME": "eliminar_expediente",
+          "ORDINAL_POSITION": 11,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_permisos_niveles",
+          "COLUMN_NAME": "agregar_expediente",
+          "ORDINAL_POSITION": 12,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_permisos_niveles",
+          "COLUMN_NAME": "cambiar_nombre_archivo",
+          "ORDINAL_POSITION": 13,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_permisos_niveles",
+          "COLUMN_NAME": "mover_expediente",
+          "ORDINAL_POSITION": 14,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_permisos_niveles",
+          "COLUMN_NAME": "copiar_archivo",
+          "ORDINAL_POSITION": 15,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "ra_pro_permisos_niveles",
+          "COLUMN_NAME": "estado_permiso",
+          "ORDINAL_POSITION": 16,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_REGISTRO_PRODUCION_DOCUMENTAL",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_TYPE": "bigint(20) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI",
+          "EXTRA": "auto_increment"
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "remit_dest_interno_idremit_dest_interno",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_USUARIO_GESTION",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "FECHA_DOCUMENTO",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_AREA_DEPARTAMENTO",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "NOMBRE_AREA_DEPARTAMENTO",
+          "ORDINAL_POSITION": 6,
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_SERIE_DOCUMENTO",
+          "ORDINAL_POSITION": 7,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "SERIE_DOCUMENTO",
+          "ORDINAL_POSITION": 8,
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_SUBSERIE_DOCUMENTO",
+          "ORDINAL_POSITION": 9,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "SUBSERIE_DOCUMENTO",
+          "ORDINAL_POSITION": 10,
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_TIPO_DOCUMENTO",
+          "ORDINAL_POSITION": 11,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "CONSECUTIVO_TIPO_DOCUMENTO",
+          "ORDINAL_POSITION": 12,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "DESCRIPCION_TIPO_DOCUMENTO",
+          "ORDINAL_POSITION": 13,
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "SEGUNDO_NOMBRE_DOCUMENTO",
+          "ORDINAL_POSITION": 14,
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ASUNTO_DOCUMENTO",
+          "ORDINAL_POSITION": 15,
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "TEMA_DOCUMENTO",
+          "ORDINAL_POSITION": 16,
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "FULTEXT_DOCUMENTO",
+          "ORDINAL_POSITION": 17,
+          "COLUMN_TYPE": "longtext",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "UBICACION_ARCHIVO",
+          "ORDINAL_POSITION": 18,
+          "COLUMN_TYPE": "varchar(45)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "UBICACION_CARPETA",
+          "ORDINAL_POSITION": 19,
+          "COLUMN_TYPE": "varchar(45)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "UBICACION_CAJA",
+          "ORDINAL_POSITION": 20,
+          "COLUMN_TYPE": "varchar(45)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "UBICACION_STAN",
+          "ORDINAL_POSITION": 21,
+          "COLUMN_TYPE": "varchar(45)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_DOCUMENTO_DOCUARCHI_ALMACEN",
+          "ORDINAL_POSITION": 22,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_DOCUMENTO_DOCUARCHI_TEMPORAL",
+          "ORDINAL_POSITION": 23,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ESTADO_DOCUMENTO_ARCHIVO",
+          "ORDINAL_POSITION": 24,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "NOMBRE_GABINETE",
+          "ORDINAL_POSITION": 25,
+          "COLUMN_TYPE": "varchar(45)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "RADICADO_DOCUMENTO",
+          "ORDINAL_POSITION": 26,
+          "COLUMN_TYPE": "varchar(45)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_PLANTILLA_RADICADO",
+          "ORDINAL_POSITION": 27,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "NUMERO_FOLIOS",
+          "ORDINAL_POSITION": 28,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE",
+          "ORDINAL_POSITION": 29,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "CONSECUTIVO_DOCUMENTO",
+          "ORDINAL_POSITION": 30,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "EXPEDIENTE",
+          "ORDINAL_POSITION": 31,
+          "COLUMN_TYPE": "varchar(80)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_TIPO_EXPEDIENTE",
+          "ORDINAL_POSITION": 32,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_TIPO_UNIDAD_CONSERVACION",
+          "ORDINAL_POSITION": 33,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_UNIDAD_CONSERVACION",
+          "ORDINAL_POSITION": 34,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "UNIDADCONSERVA",
+          "ORDINAL_POSITION": 35,
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_CLASE_DOCUMENTO",
+          "ORDINAL_POSITION": 36,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "CLASEDOCUMENTO",
+          "ORDINAL_POSITION": 37,
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "FECHA_ELABORACION",
+          "ORDINAL_POSITION": 38,
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_TIPO_UNIDAD_DOCUMENTAL",
+          "ORDINAL_POSITION": 39,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_EMPRESA_DOCUMENTO",
+          "ORDINAL_POSITION": 40,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "DOCUMENTO_PRODUCION_DOCUMENTAL",
+          "ORDINAL_POSITION": 41,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "FORMATO",
+          "ORDINAL_POSITION": 42,
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "TAMANO",
+          "ORDINAL_POSITION": 43,
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ORIGEN",
+          "ORDINAL_POSITION": 44,
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL",
+          "ORDINAL_POSITION": 45,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ESTADO_META_DATO",
+          "ORDINAL_POSITION": 46,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "TEXT_META_DATO",
+          "ORDINAL_POSITION": 47,
+          "COLUMN_TYPE": "longtext",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "id_sistema_meta_datos",
+          "ORDINAL_POSITION": 48,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ESTADO_FIRMA_DIGITAL",
+          "ORDINAL_POSITION": 49,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "CERTIFICADO_FIRMA_DIGITAL",
+          "ORDINAL_POSITION": 50,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "FECHA_FIRMA_DIGITAL",
+          "ORDINAL_POSITION": 51,
+          "COLUMN_TYPE": "datetime",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ID_REGISTRO_FIRMA_DIGITAL",
+          "ORDINAL_POSITION": 52,
+          "COLUMN_TYPE": "bigint(20)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "COLUMN_NAME": "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO",
+          "ORDINAL_POSITION": 53,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "system1",
+          "COLUMN_NAME": "IDENTI",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_TYPE": "varchar(100)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "system1",
+          "COLUMN_NAME": "DISCO",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "system1",
+          "COLUMN_NAME": "PROXID",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "system1",
+          "COLUMN_NAME": "NOMBRE",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_TYPE": "varchar(128)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "",
+          "COLUMN_KEY": "UNI",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "system1",
+          "COLUMN_NAME": "FECHA",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_TYPE": "varchar(100)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0000-00-00",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "system1",
+          "COLUMN_NAME": "PAG",
+          "ORDINAL_POSITION": 6,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "system1",
+          "COLUMN_NAME": "TAMDISC",
+          "ORDINAL_POSITION": 7,
+          "COLUMN_TYPE": "varchar(100)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "system1",
+          "COLUMN_NAME": "RUTBUSCA",
+          "ORDINAL_POSITION": 8,
+          "COLUMN_TYPE": "varchar(100)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": "",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "system1",
+          "COLUMN_NAME": "RUTALMA",
+          "ORDINAL_POSITION": 9,
+          "COLUMN_TYPE": "varchar(100)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": "",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "system1",
+          "COLUMN_NAME": "NUMCARP",
+          "ORDINAL_POSITION": 10,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "system1",
+          "COLUMN_NAME": "TIPOGABINETE",
+          "ORDINAL_POSITION": 11,
+          "COLUMN_TYPE": "varchar(100)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "system1",
+          "COLUMN_NAME": "NUMPAG_CARP",
+          "ORDINAL_POSITION": 12,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "system1",
+          "COLUMN_NAME": "INVENTARIO_DOCUMENTAL",
+          "ORDINAL_POSITION": 13,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "system1",
+          "COLUMN_NAME": "APLICA_TRD",
+          "ORDINAL_POSITION": 14,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "system1",
+          "COLUMN_NAME": "ASIGNA_UNIDAD",
+          "ORDINAL_POSITION": 15,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "system1",
+          "COLUMN_NAME": "id_gabinete",
+          "ORDINAL_POSITION": 16,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI",
+          "EXTRA": "auto_increment"
+        },
+        {
+          "TABLE_NAME": "system1",
+          "COLUMN_NAME": "UTIL_MIGRA_DOCUMENTO",
+          "ORDINAL_POSITION": 17,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "INDEX_NAME": "PERMISOS_GRUPOS_GABINETES_FKIndex1",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "GRUPOS_DA_Clave_Grupo"
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "GRUPOS_DA_Clave_Grupo"
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 2,
+          "COLUMN_NAME": "NOMBRE_GABINETE"
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "INDEX_NAME": "PERMISOS_USUARIOS_GABINETES_FKIndex1",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "USUARIOS_DA_Clave_Usuario"
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "USUARIOS_DA_Clave_Usuario"
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 2,
+          "COLUMN_NAME": "NOMBRE_GABINETE"
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id_registro_migracion"
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "INDEX_NAME": "ra_mig_registro_migracion_FKIndex1",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "system1_id_gabinete"
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "INDEX_NAME": "ra_mig_registro_migracion_index2744",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id_imagen"
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "INDEX_NAME": "ra_mig_registro_migracion_index2745",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "nombre_gabinete"
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id_nivel"
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles",
+          "INDEX_NAME": "ra_pro_niveles_organizacion_FKIndex1",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "remit_dest_interno_id_Remit_Dest_Int"
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles_has_expediente_archivo",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id_registro"
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles_has_expediente_archivo",
+          "INDEX_NAME": "ra_pro_niveles_has_expediente_archivo_FKIndex1",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ra_pro_niveles_id_nivel"
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles_has_expediente_archivo",
+          "INDEX_NAME": "ra_pro_niveles_has_expediente_archivo_FKIndex2",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "expediente_archivo_ID_EXPEDIENTE"
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles_has_expediente_archivo",
+          "INDEX_NAME": "ra_pro_niveles_has_expediente_archivo_index1608",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ra_pro_niveles_id_nivel"
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles_has_expediente_archivo",
+          "INDEX_NAME": "ra_pro_niveles_has_expediente_archivo_index1608",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 2,
+          "COLUMN_NAME": "expediente_archivo_ID_EXPEDIENTE"
+        },
+        {
+          "TABLE_NAME": "ra_pro_permisos_niveles",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id_permisos_niveles"
+        },
+        {
+          "TABLE_NAME": "ra_pro_permisos_niveles",
+          "INDEX_NAME": "ra_pro_permisos_niveles_FKIndex1",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ra_pro_niveles_id_nivel"
+        },
+        {
+          "TABLE_NAME": "ra_pro_permisos_niveles",
+          "INDEX_NAME": "ra_pro_permisos_niveles_FKIndex2",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "remit_dest_interno_id_Remit_Dest_Int"
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "INDEX_NAME": "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE"
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "INDEX_NAME": "index_rpd_gabinte",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "NOMBRE_GABINETE"
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "INDEX_NAME": "index_rpd_id_imagen",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID_DOCUMENTO_DOCUARCHI_ALMACEN"
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "INDEX_NAME": "index_rpd_id_registro",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID_REGISTRO_PRODUCION_DOCUMENTAL"
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID_REGISTRO_PRODUCION_DOCUMENTAL"
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 2,
+          "COLUMN_NAME": "remit_dest_interno_idremit_dest_interno"
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "INDEX_NAME": "REGISTRO_PRODUCION_DOCUMENTAL_FKIndex1",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "remit_dest_interno_idremit_dest_interno"
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "INDEX_NAME": "registro_producion_documental_FKIndex7",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "ID_UNIDAD_CONSERVACION"
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "INDEX_NAME": "registro_producion_documental_FKIndex7",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 2,
+          "COLUMN_NAME": "UNIDADCONSERVA"
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "INDEX_NAME": "UNIDADCONSERVA",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "UNIDADCONSERVA"
+        },
+        {
+          "TABLE_NAME": "system1",
+          "INDEX_NAME": "NOMBRE",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "NOMBRE"
+        },
+        {
+          "TABLE_NAME": "system1",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id_gabinete"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "CONSTRAINT_NAME": "permisos_grupos_gabinetes_ibfk_1",
+          "COLUMN_NAME": "GRUPOS_DA_Clave_Grupo",
+          "REFERENCED_TABLE_NAME": "grupos_da",
+          "REFERENCED_COLUMN_NAME": "Clave_Grupo"
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "GRUPOS_DA_Clave_Grupo",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "NOMBRE_GABINETE",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "CONSTRAINT_NAME": "permisos_usuarios_gabinetes_ibfk_1",
+          "COLUMN_NAME": "USUARIOS_DA_Clave_Usuario",
+          "REFERENCED_TABLE_NAME": "usuarios_da",
+          "REFERENCED_COLUMN_NAME": "Clave_Usuario"
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "USUARIOS_DA_Clave_Usuario",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "NOMBRE_GABINETE",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "id_registro_migracion",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "ra_mig_registro_migracion",
+          "CONSTRAINT_NAME": "ra_mig_registro_migracion_ibfk_1",
+          "COLUMN_NAME": "system1_id_gabinete",
+          "REFERENCED_TABLE_NAME": "system1",
+          "REFERENCED_COLUMN_NAME": "id_gabinete"
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "id_nivel",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles",
+          "CONSTRAINT_NAME": "ra_pro_niveles_ibfk_1",
+          "COLUMN_NAME": "remit_dest_interno_id_Remit_Dest_Int",
+          "REFERENCED_TABLE_NAME": "remit_dest_interno",
+          "REFERENCED_COLUMN_NAME": "id_Remit_Dest_Int"
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles_has_expediente_archivo",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "id_registro",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles_has_expediente_archivo",
+          "CONSTRAINT_NAME": "ra_pro_niveles_has_expediente_archivo_ibfk_1",
+          "COLUMN_NAME": "ra_pro_niveles_id_nivel",
+          "REFERENCED_TABLE_NAME": "ra_pro_niveles",
+          "REFERENCED_COLUMN_NAME": "id_nivel"
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles_has_expediente_archivo",
+          "CONSTRAINT_NAME": "ra_pro_niveles_has_expediente_archivo_ibfk_2",
+          "COLUMN_NAME": "expediente_archivo_ID_EXPEDIENTE",
+          "REFERENCED_TABLE_NAME": "expediente_archivo",
+          "REFERENCED_COLUMN_NAME": "ID_EXPEDIENTE"
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles_has_expediente_archivo",
+          "CONSTRAINT_NAME": "ra_pro_niveles_has_expediente_archivo_index1608",
+          "COLUMN_NAME": "ra_pro_niveles_id_nivel",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles_has_expediente_archivo",
+          "CONSTRAINT_NAME": "ra_pro_niveles_has_expediente_archivo_index1608",
+          "COLUMN_NAME": "expediente_archivo_ID_EXPEDIENTE",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "ra_pro_permisos_niveles",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "id_permisos_niveles",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "ra_pro_permisos_niveles",
+          "CONSTRAINT_NAME": "ra_pro_permisos_niveles_ibfk_1",
+          "COLUMN_NAME": "ra_pro_niveles_id_nivel",
+          "REFERENCED_TABLE_NAME": "ra_pro_niveles",
+          "REFERENCED_COLUMN_NAME": "id_nivel"
+        },
+        {
+          "TABLE_NAME": "ra_pro_permisos_niveles",
+          "CONSTRAINT_NAME": "ra_pro_permisos_niveles_ibfk_2",
+          "COLUMN_NAME": "remit_dest_interno_id_Remit_Dest_Int",
+          "REFERENCED_TABLE_NAME": "remit_dest_interno",
+          "REFERENCED_COLUMN_NAME": "id_Remit_Dest_Int"
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "ID_REGISTRO_PRODUCION_DOCUMENTAL",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "remit_dest_interno_idremit_dest_interno",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "CONSTRAINT_NAME": "registro_producion_documental_ibfk_1",
+          "COLUMN_NAME": "remit_dest_interno_idremit_dest_interno",
+          "REFERENCED_TABLE_NAME": "remit_dest_interno",
+          "REFERENCED_COLUMN_NAME": "id_Remit_Dest_Int"
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "CONSTRAINT_NAME": "registro_producion_documental_ibfk_3",
+          "COLUMN_NAME": "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE",
+          "REFERENCED_TABLE_NAME": "expediente_archivo",
+          "REFERENCED_COLUMN_NAME": "ID_EXPEDIENTE"
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental",
+          "CONSTRAINT_NAME": "registro_producion_documental_ibfk_4",
+          "COLUMN_NAME": "UNIDADCONSERVA",
+          "REFERENCED_TABLE_NAME": "unidad_conservacion",
+          "REFERENCED_COLUMN_NAME": "CODIGO_UNICO"
+        },
+        {
+          "TABLE_NAME": "system1",
+          "CONSTRAINT_NAME": "NOMBRE",
+          "COLUMN_NAME": "NOMBRE",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "system1",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "id_gabinete",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        }
+      ]
+    }
+  ],
+  "businessRowsRead": false,
+  "databaseMutations": false,
+  "loginExecuted": false,
+  "credentialsPersisted": false
+}

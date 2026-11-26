@@ -1,46 +1,39 @@
-# SCRUM-503 — Inventario y plan inicial de verificación
+# SCRUM-503 — Verificación del listado y menú de cinco opciones
 
-Estado: diseño de pruebas. Ninguna prueba funcional, HTTP, SQL o de mutación ha sido ejecutada para esta implementación.
+Estado: plan corregido por [instrucción del usuario y video](14-Ajuste-Menu-Cinco-Opciones.md). Evidencia 021 conserva el primer bloque. [023](Evidencias/023-implementacion-http-production-mysql.json) registra la batería ampliada: 89 correctas, cero fallos y una omitida preexistente; incluye HTTP serializado en TestServer Production con dobles explícitos. Después se sustituyó esa prueba omitida por integración real MySQL aislada: una correcta, cero fallos y cero omitidas. No se volvió a ejecutar toda la batería tras ese cambio exclusivo del test. API desplegada y E2E supervisadas permanecen pendientes. Las consultas históricas 009/015/016 fueron metadatos; las columnas aprobadas existen, sin acreditar autorización runtime. 018/019 son checkpoints anteriores al ajuste y 020 documenta esta corrección estática.
 
-## Comandos realmente ejecutados
+## Reutilización conservada
 
-| Comando | Resultado observado | Evidencia |
+[08-Inventario-E2E-Reutilizable.md](08-Inventario-E2E-Reutilizable.md) conserva inventarios 002/003/007 y fuentes 008. Reutilizar runners SCRUM-392/405/407 y casos de integración tipología SCRUM-500 donde corresponda, con datos/casos expresamente acordados. No ejecutar automáticamente pruebas históricas ni reutilizar sus PASS.
+
+El Fact vacío/Skip de ListaDocumentosRadicadosRepositoryIntegrationTests.cs fue sustituido por una prueba con MySQL 8.0.36 desechable y DapperCrudEngine real. Verifica filas/total con dos radicados del mismo gabinete, casing/alias de relación, paginación, ámbitos de anexos y un filtro permitido de presentación. No accede a la base del sistema ni acredita aún PR/DA/MIG.
+
+Corrección de cobertura según [17](17-Aclaracion-Produccion-Expediente-Y-Limites-Del-Listado.md): la prueba del resolutor de Producción utilizará el contexto con expediente del módulo de origen. Se retira el caso supuesto de consulta válida de PR sin expediente. El listado se verifica por datos/referencias, aislamiento, compatibilidad y menú; no se incorporan pruebas nuevas de políticas de expediente/niveles/acciones que corresponden a los módulos. Esta corrección documental no ejecuta nuevos tests ni altera los resultados 021/023.
+
+## Bloque de referencias ejecutado
+
+[025](Evidencias/025-resolutores-referencias-pruebas.json) conserva 158 pruebas correctas, cero fallos y cero omitidas, con archivos/hashes y TRX. Los tres resolutores nuevos y el servicio de contexto son reales en el host HTTP Production; identidad WF no invocada y guard de eliminación son dobles explícitos. Los casos de fallos/forma usan motor estricto; el caso HTTP+MySQL usa DapperCrudEngine real y contenedor MySQL 8.0.36 desechable. Se comprueban seis recorridos HTTP PR/DA/MIG×operacional/Consulta, clave compuesta PR ambigua, contradicción MIG/gabinete, ID unsigned máximo, predicado interno no enlazable desde JSON, filtros ID no sustituibles y gabinete sin ENLASE/otras columnas opcionales. Producción usa expediente 575 sintético.
+
+El mismo contenedor provoca un error MySQL 1146 controlado; ambas fachadas conservan HTTP/código/mensaje propios y publican diagnóstico seguro/correlacionado sin SQL o nombres de tabla. El resultado interno conserva causa/cadena con JsonIgnore. Se verifica la compatibilidad del modo WF de Consulta y los cinco resolutores únicos en scopes reales.
+
+El primer intento falló por la dependencia WF ausente del host y una expectativa antigua de dos resolutores; las correcciones del test están identificadas. Dos tests ajenos de contexto Workbench con conexión privada no configurada se omitieron en ese primer filtro amplio y se excluyeron expresamente del filtro final. No se utilizaron conexiones locales privadas, datos de negocio ni API desplegada. E2E supervisadas, OpenAPI y revisión final permanecen pendientes.
+
+## Matriz vigente pendiente
+
+| Caso | Resultado exigido | Tarea |
 |---|---|---|
-| `npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope SCRUM-503 --format json` | exit 0; modo local_read_only; 0 hallazgos y sin cobertura específica | [002](Evidencias/002-inventario-e2e-scrum503.json) |
-| `npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope lista-documentos --format json` | exit 0; 85 referencias: 82 documentales y 3 runners live | [003](Evidencias/003-inventario-e2e-listado.json) |
-| `openspec.cmd validate scrum-503-p-be-actualizar-listado-documental-permi --strict` | exit 0; estructura OpenSpec válida, sin aceptación runtime | [004](Evidencias/004-validacion-refinamiento-estatico.json) |
+| Aislamiento | Filtros/casing/aliases no cambian relación confiable; filas y total concuerdan en dos radicados del gabinete. | 4.8, 6.6/6.9 |
+| Contexto | ID/gabinete/origen y referencias aplicables conservados aunque CanDelete=false. PR/DA/MIG acreditan fuentes propias y alias histórico sigue compatible. | 4.9–4.13, 6.3/6.9 |
+| Menú | Cinco textos exactos y orden del video, MenuActions planas/documento_menu; sin Ver documento, grupo avanzado ni restaurar/eliminar versión. | 4.21, 6.3/6.10 |
+| Contrato mínimo | No DocumentActions ni estados/permisos/propietarios/maestros adicionales; UserClaims no se amplía. CanDelete/guard existente compatible. | 6.3/6.10 |
+| Versiones/configuración | Ausente/1 y 2 compatibles; no soportada produce error de validación compatible; tabla/solo filas/vacío mantienen forma y contexto. | 4.7, 6.3 |
+| Despacho FE | Cada entrada llega a su módulo, sin fallback genérico para las nuevas; módulo deniega/autoriza por su política, no por datos del listado. | FE-03/06/07, tarea 5.3 |
+| Tipología | Catálogo/PATCH exactos, respuesta persistida/no-op/null/error y contexto originador. La prueba no amplía GR/otros módulos. | 6.11, FE-04 |
+| Eliminar | Integración DELETE y política vigentes intactas; CanDelete no condiciona otras opciones. DELETE real adicional solo sobre datos acordados. | 6.12 |
+| Lectura pura | Listar no invoca módulos ejecutores ni preparadores/SQL-XML/archivo/auditoría de escritura. | 6.17 |
+| Errores | HTTP/Code/message compatibles, causa disponible sanitizada, requestId/correlación y Production según ERR-01..08. | 6.13, 7.3 |
+| E2E | Supervisión, entorno/commits, datos permitidos, esperado/obtenido, efectos y PASS/FAIL/pendiente propios. | 6.7/6.14 |
 
-Los archivos JSON se conservaron mediante la misma CLI con `--silent` para capturar JSON completo. El inventario enumera recursos; no ejecuta runners, login, APIs o SQL.
+Las validaciones internas de firma/versiones/reemplazo pertenecen a sus módulos. Este listado debe probar que no las sustituye ni concede autoridad por el menú. No se exige ejecutar/restaurar/eliminar versiones desde el listado para certificar sus cinco entradas. Si se conecta una operación real, su módulo conserva autorización/validación y evidencia propia.
 
-La revisión de enlaces detectó destinos relativos al prompt original dentro del design generado desde Jira. Se rebasaron 19 apariciones en el design local, sin editar el prompt ni la exploración histórica. El control estático final contrasta enlaces, JSON ilustrativo y hashes de las 28 fuentes y de los dos archivos privados. No es el validador DOC de Roslyn ni sustituye pruebas de comportamiento.
-
-## Reutilización elegida
-
-- `Tools/e2e-agent/test/scrum392ContextoDocumental.live.e2e.test.js`: contexto.
-- `Tools/e2e-agent/test/scrum405ListaDocumentosRadicadoOperacional.live.e2e.test.js`: listado operacional; inspeccionado su uso de autenticación/consulta real.
-- `Tools/e2e-agent/test/scrum407ListaDocumentosWorkflow.live.e2e.test.js`: contexto Workflow.
-- Reutilizar esas bases y los recorridos propios SCRUM-500; extender solo los casos que la semántica de SCRUM-503 requiera. No crear un arnés paralelo por ausencia de coincidencia literal con el ticket.
-- Toda E2E real se ejecutará con supervisión del usuario, entorno/casos acordados y resultados esperado/observado. No reutilizar automáticamente documentos reales previos ni modificar concesiones para hacer pasar un caso.
-- Los fixtures/dobles contractuales no acreditan un ejecutor real de firma, historial o versiones. Identificar cada resultado por su tipo de ejecución.
-
-## Vacío existente confirmado
-
-`tests/TramiteDiasVencimiento.Tests/ListaDocumentosRadicadosRepositoryIntegrationTests.cs` contiene un Fact vacío con Skip por MySQL/Testcontainers. No acredita integración SQL. Las pruebas unitarias que capturan QueryOptions no reemplazan la lectura independiente de filas y total en dos radicados del mismo gabinete.
-
-## Matriz mínima pendiente
-
-| Grupo | Verificación que deberá ejecutarse |
-|---|---|
-| Aislamiento H01 | ENLASE y aliases/casing admitidos no cambian contexto; mismas garantías en filas y conteo; consulta/operacional, paginación y scope. |
-| Identidad | CanDelete=false conserva SourceModule coherente, gabinete y ID canónicos; no confundir radicado, inventario, editor, fila visual o versión. |
-| Contrato Dynamic UI | Todas las opciones autorizadas con descriptor completo, razones y estado de integración; IncludeConfig true/false; sin autorización no hay opción nueva operable. |
-| Permisos/JWT | 0/1/perfil ausente, permiso exclusivo por módulo, maestro general sin normal, WF directo y Gestor, JWT firmado/validado y uno/varios perm; renovación real y tokens antiguos sin inferencias. |
-| Propiedad | Actor, dueño de archivo, dueño de versión y tarea distintos; maestros por fuente; cambio de propietario entre lectura/ejecución; sin identidad privada en el motivo. |
-| Lectura pura | Evaluación no inicia PATCH, SQL/XML de escritura, gestión física o auditoría funcional; fallo técnico distinguido de rechazo conocido. |
-| Tipología | WF/RA reales, catálogo→PATCH exacto, null/omisión/positivo, no-op, retirada permitida/prohibida, firmas/expedientes/unicidad y errores; conservar tarea y selección. |
-| Ejecución pendiente | Firma/historial/reemplazo/versiones contra puertos de pruebas, cancelación, error y resultado tardío; nunca éxito simulado en producción. H03 antes de conectar PDF real. |
-| Eliminación | Política RA confirmada; maestro WF frente a UG e identidades; documento principal/sustituto, firmas y expediente; coherencia con DELETE existente. |
-| ERR | Causa conocida/desconocida, fallo sin excepción, sanitización antes de truncar, correlación y Production; estabilidad de status/message/Code de cada fachada. |
-| LEG/DOC | Inventario incremental de métodos y revisión semántica; diagramas/firmas/casos contra fuentes actuales y reporte local vigente. |
-
-Build, unit/contract/DI, MySQL aislado y E2E quedan pendientes: todavía no hay implementación que validar. Q-01/Q-02/Q-03 y las fuentes/contratos pendientes de historial/versiones condicionan sus casos. No se ha atribuido PASS a la implementación desde el inventario o documentación.
+Las tareas y [criterios activos](13-Plan-Tareas-Y-Aceptacion.md) reemplazan la matriz anterior preservada con hashes en Refinamiento-Historico/2026-11-25-antes-ajuste-menu/manifest.json. Ninguna validación estática se declara build/contract test/E2E ni PASS ERR/LEG/DOC de implementación.

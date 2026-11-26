@@ -1,61 +1,71 @@
-## 1. Discovery
+# Tareas SCRUM-503 — menú corregido
 
+Base vigente: decisión 14, D-01..D-12 de design.md y RQ-01..RQ-17 de specs. Implementación autorizada por el usuario; ver traspaso 15. El historial anterior de 66 tareas está preservado con hashes; 4.1–4.6, 4.14–4.20.4, 6.15/6.16 anteriores se retiran del plan del listado y no se marcan ejecutados. Validación propia de firma/versiones/reemplazo corresponde a cada módulo. S/M es complejidad relativa.
+
+Aclaración vigente 17/024: Producción requiere expediente, validado por su módulo de origen. El listado entrega referencias y menú; conserva controles existentes sin duplicar políticas de los módulos. Se retira el supuesto de consulta válida de Producción sin expediente y la pregunta asociada como bloqueo; no se marca implementado ningún resolutor por esta aclaración.
+
+## 1. Discovery
 - [x] 1.1 Revisar Jira SCRUM-503, prompt, exploración completa y antecedentes; fijar decisiones ya confirmadas y registrar el alcance pendiente en refinement.md y evidencia 001.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+- [x] 1.2 [M] Fijar referencias canónicas de PR/DA/MIG dentro del listado compartido. Área/archivos: documento 11 y contratos/modelos de contexto. Origen: D-02, RQ-13. Verificación: clave compuesta PR y contexto con expediente de su módulo, referencias gabinete/documento DA y MIG sin radicado ficticio; mantener controles existentes, sin referencias inventadas ni políticas nuevas de módulo.
+- [x] 1.3 [S] Reconciliar el plan multirrepo con el impacto corregido. Área/archivos: sync.md, orchestration-state.json y PR Plan. Origen: D-11, RQ-12. Verificación: solo responsabilidades reales generan implementación/PR; sin matrices/políticas de acción retiradas ni PRs vacíos.
 
 ## 2. Validacion Arquitectonica Inicial
-
 - [x] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
+- [x] 2.2 [M] Identificar los contratos/handlers reales de destino de las cinco acciones. Área/archivos: documento 06 y módulos existentes de tipología/firma/versiones/reemplazo/DELETE. Origen: D-04/D-06/D-07/D-09, RQ-05/06/09/10/15. Verificación: cada destino conserva autorización propia y referencias requeridas; falta de integración declarada sin URLs o permisos inventados.
+- [x] 2.3 [S] Preparar traspasos acotados con normas explícitas. Área/archivos: documento 13 y traspasos a repos impactados. Origen: D-11/D-12, RQ-11/12. Verificación: rutas existentes, AGENTS/LEG/ERR/DOC, alcance y evidencias/commits requeridos sin herencia supuesta.
 - [x] 2.4 Identificar actualización de APIs existentes y contrato/errores afectados, con preparación end to end backend y frontend separado; registrar aplicabilidad ERR-01..08, LEG y DOC.
 - [x] 2.5 Fijar carpeta propia Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/ enlazada a SCRUM-405 y SCRUM-500.
 
 ## 3. Especificacion
-
-- [ ] 3.1 Completar specs/jira-scrum-503/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+- [x] 3.1 Corregir contrato/diseño/specs al menú de cinco opciones con validación por módulo; DocumentActions retirado. Evidencia 020, propuesta anterior preservada.
+- [x] 3.2 Mantener referencia explícita a openspec/context/OPSXJ_BACKEND_RULES.md y normas LEG/ERR/DOC.
+- [x] 3.3 Vincular escenarios, tareas y ocho criterios de aceptación del plan vigente 13, sin aceptación runtime.
 
 ## 4. Implementacion Por Repo
+Iniciar código del alcance confirmado; E2E reales conservan supervisión obligatoria. Cerrar 1.2 antes de referencias nuevas y 2.2 antes de conectar handlers. Aplicar LEG-01..08 al futuro C# afectado y conservar DI modular; sin DDL, concesiones reales o almacenamiento.
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
-- [ ] 4.8 Aplicar LEG-01..08 de Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md: nombres descriptivos en espanol (verbo y objeto/finalidad), Async y XML util en metodos publicos/privados, interfaces y constructores incluidos primarios. summary explica comportamiento, param coincide con cada parametro real y returns describe resultados. Excepciones de nombre justificadas por compatibilidad; sin renombrado general historico.
+- [x] 4.7 [M] Incorporar negociación localizada del menú ampliado. Área/archivos: DTOs y Services/Controllers actuales del listado. Origen: D-01, RQ-04/16. Verificación: ausente/1 compatible, 2 menú nuevo, no soportada validación previa; sin campos de matriz de permisos.
+- [x] 4.8 [M] Proteger el predicado documental de StructuredFilters. Área/archivos: IListaDocumentosRadicadosRepository.cs. Origen: D-02, RQ-01. Verificación: filas/total comparten ámbito confiable ante ENLASE/casing/aliases mediante DapperCrudEngine/QueryOptions.
+- [x] 4.9 [M] Ampliar catálogo/referencias del contexto según 1.2. Área/archivos: ContextoDocumentalModels.cs y DTO/request de contexto/listado. Origen: D-02/D-11, RQ-02/13. Verificación: referencias propias e IDs precisos sin modificar contratos WF/RA o agregar campos de permisos.
+- [x] 4.10 [M] Incorporar resolutor propio de Producción. Área/archivos: Services/Repository de ContextoDocumental. Origen: D-02, RQ-13. Verificación: clave compuesta y referencias persistidas de su contexto con expediente, gabinete y documento coherentes; controles existentes y alias histórico PRODUCCION→RA preservados, sin duplicar validaciones de negocio del módulo.
+- [x] 4.11 [M] Incorporar resolutor propio de DocuArchi. Área/archivos: Services/Repository de ContextoDocumental y lectores existentes por gabinete. Origen: D-02, RQ-13 y aclaración 17. Verificación: system1/gabinete/documento coherentes, autenticación y controles existentes conservados; permisos de grupo/usuario del módulo no se duplican en el listado ni se conceden por nombre de origen.
+- [x] 4.12 [M] Incorporar resolutor propio de Migración. Área/archivos: Services/Repository de ContextoDocumental y fuentes del documento 11. Origen: D-02, RQ-13 y aclaración 17. Verificación: registro→system1/gabinete/documento coherentes con controles existentes, sin radicado ficticio, creador como ACL o validaciones de acciones del módulo dentro del listado.
+- [x] 4.13 [M] Proyectar identidad/origen/contexto independiente de CanDelete. Área/archivos: ListaDocumentosRadicadoService.MapRows y adaptación operacional. Origen: D-03, RQ-02/04. Verificación: conserva aliases y referencias canónicas sin DocumentActions/estados/propietarios/maestros adicionales.
+- [x] 4.21 [M] Componer las cinco MenuActions planas del video. Área/archivos: BuildTable/BuildMenuActions y CellActions de Services del listado. Origen: D-04/D-05, RQ-03/14/17. Verificación: textos/orden exactos, documento_menu referencia cinco IDs, Request compatibles, sin grupo/abrir/operaciones adicionales de versión.
+- [x] 4.22 [S] Retirar exposición de Agregar simulado y su éxito falso. Área/archivos: ListaDocumentosRadicadoService, agregar_item. Origen: D-09, RQ-10. Verificación: no aparece en menú ni retorna added sin alta; no construir carga nueva.
+- [x] 4.23 [M] Preservar causa y diagnóstico seguro de fronteras afectadas. Área/archivos: Repository/Services/Controllers y catálogo/factory existentes. Origen: D-10, RQ-11. Verificación: fallos con/sin excepción, sanitización y HTTP/Code/message/requestId compatibles en Production.
+- [ ] 4.24 [S] Registrar dependencias en extensión modular existente. Área/archivos: GestorDocumentalServiceCollectionExtensions.cs y extensión pertinente. Origen: D-11, RQ-13. Verificación: resolutores/servicios necesarios se resuelven correctamente sin nuevas políticas de acción retiradas ni registros dispersos en Program.cs.
 
 ## 5. Documentacion Tecnica
-
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
-- [ ] 5.5 Aplicar DOC-01..08 de Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md al cierre: contrastar documentacion existente con codigo, declarar alcance y diagramas requeridos en documentation-local.json de cada carpeta, inventario/casos de uso en diagram-contract.json y politica local-documentation.json del cambio. No reconstruir documentacion por duplicado ni modificar CI.
+- [x] 5.1 [M] Documentar funciones y cambios realmente implementados. Área/archivos: documentación propia SCRUM-503 y fuentes incrementales. Origen: D-12, RQ-12. Verificación: firmas/retornos/errores/efectos y antecedentes concuerdan con código revisado.
+- [ ] 5.2 [S] Contrastar ejemplo 02 con HTTP observado. Área/archivos: contrato 05, Contratos/ y OpenAPI. Origen: D-01/D-10, RQ-04/11/16. Verificación: menú/JSON/errores del commit probado coinciden; ejemplos históricos no se atribuyen a ejecución nueva.
+- [x] 5.3 [S] Completar paquete FE con destinos/contratos observados. Área/archivos: documento 06 y prompt FE separado. Origen: D-05/D-08/D-09/D-12, RQ-05/08/10/17. Verificación: cinco handlers reciben referencias, delegan validación y preservan errores/refresco, sin permisos reconstruidos.
+- [x] 5.4 [M] Completar diagramas/inventario/casos DOC sobre código existente. Área/archivos: contratos DOC y carpeta SCRUM-503. Origen: D-12, RQ-12. Verificación: cuatro diagramas canónicos y adicionales exigibles, firmas/alcance/exclusiones correctos, sin CI nuevo.
 
 ## 6. Pruebas
-
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [x] 6.5 Ejecutar inventarios locales SCRUM-503 y lista-documentos; registrar 002/003 y decisión de reutilizar los runners de contexto/listado 392/405/407 en 07-Pruebas.md. No se ejecutaron login, API ni SQL. E2E real supervisada y aceptación runtime permanecen pendientes.
-- [ ] 6.6 Ejecutar npm.cmd --prefix Tools/jira-open run opsxj:code-readability -- -RequestPath <request.json> sobre repositorios/base del cambio; inspeccionar inventario y exclusiones, corregir nombres genericos y XML ausente/vacio/inconsistente. No confundir estructura valida con significado correcto.
+- [ ] 6.1 [S] Compilar la cadena de proyectos afectados. Área/archivos: proyectos DTOs/Models/Repository/Services/API y Core aplicables. Origen: D-11, RQ-12. Verificación: build sobre commits reales con resultado conservado, sin aceptación funcional implícita.
+- [x] 6.2 [M] Verificar composición de menú y contexto con pruebas focales. Área/archivos: tests/TramiteDiasVencimiento.Tests/. Origen: D-03/D-05, RQ-02/03/04/14. Verificación: cinco IDs/textos/orden, contexto con CanDelete=false y ausencia de nuevas matrices.
+- [x] 6.3 [M] Verificar contrato HTTP serializado. Área/archivos: hosts de prueba de ambas fachadas. Origen: D-01/D-05/D-10, RQ-03/04/11/16/17. Verificación: versiones/IncludeConfig/vacío/aliases y Request correctos, sin capacidades adicionales; ejemplo ficticio no acredita HTTP.
+- [x] 6.4 [S] Verificar DI con contenedor real. Área/archivos: tests de composición y extensiones modulares. Origen: D-11, RQ-13. Verificación: scopes/resolutores correctos, sin escritores activados por listar.
+- [x] 6.5 Ejecutar inventarios locales SCRUM-503 y lista-documentos (002/003), ampliar por solicitud del usuario a tipolog/contexto (007) e inspeccionar candidatos y hashes (008). Registrar en 08-Inventario-E2E-Reutilizable.md las bases 392/405/407, catálogos, doce runners concretos SCRUM-500, complementos y vacíos; enlazar desde 07-Pruebas.md. No se ejecutaron login, API ni SQL. E2E real supervisada y aceptación runtime permanecen pendientes.
+- [x] 6.6 [M] Verificar aislamiento SQL con MySQL aislado real. Área/archivos: RepositoryIntegrationTests y fixtures schema/seed. Origen: D-02, RQ-01/12/13. Verificación: filtros/casing/aliases, dos radicados del gabinete y filas/total aislados; Skip vacío no acredita cobertura.
+- [ ] 6.7 [S] E2E-01 — Preparar manifiesto de ejecución real supervisada. Área/archivos: Tools/e2e-agent/ y evidencias propias. Origen: D-12, RQ-12. Verificación: entorno/actores/datos/cambios permitidos/commits/supervisión acordados, sin secretos.
+- [ ] 6.8 [M] E2E-02 — Verificar autenticación/acceso existentes del listado en recorridos acordados. Área/archivos: runner acotado SCRUM-503 y bases Gestor/WF/RA. Origen: D-04/D-06/D-07, RQ-05/06/09/15 y aclaración 17/plan 23. Verificación: listado autenticado/401 y controles propios existentes, sin matriz JWT nueva, cambios de concesiones o ejecución de validaciones de acciones de otros módulos.
+- [ ] 6.9 [M] E2E-03 — Verificar contexto/aislamiento por resolutor. Área/archivos: bases SCRUM-392/405/407 y casos propios. Origen: D-02/D-03, RQ-01/02/13. Verificación: WF/RA/PR/DA/MIG/Consulta y alias histórico acreditan filas/total mediante SQL independiente; PR utiliza contexto con expediente de su módulo, sin escenario válido de PR sin expediente ni pruebas nuevas de políticas de acción dentro del listado.
+- [ ] 6.10 [M] E2E-04 — Capturar contrato y cinco descriptores reales. Área/archivos: runner HTTP de listado y evidencias sanitizadas. Origen: D-01/D-05, RQ-03/04/14/16/17. Verificación: texto/orden/shape/versiones correctos y sin nuevos permisos; HTTP no acredita navegador.
+- [ ] 6.11 [M] E2E-05 — Verificar referencias reales del descriptor de tipología. Área/archivos: runner SCRUM-503, contrato SCRUM-500 y traspaso FE separado. Origen: D-08, RQ-07/08 y aclaración 17/plan 23. Verificación: ID/gabinete/contexto WF/RA de la respuesta coinciden con el documento/tarea acordados y permiten adaptar el contrato existente; no se ejecuta PATCH ni se atribuye integración de navegador. Validaciones y mutaciones de tipología corresponden a su módulo/entrega FE.
+- [ ] 6.12 [M] E2E-06 — Verificar descriptor y CanDelete existentes sin ejecutar eliminación. Área/archivos: listado y contrato DELETE actuales. Origen: D-05/D-07, RQ-06/09/10 y aclaración 17/plan 23. Verificación: Request IdAlmacen/gabinete/origen conserva compatibilidad, CanDelete=false no oculta las otras entradas y no se amplía su catálogo/política. No se ejecuta DELETE en esta corrida del listado; su operación se verifica en su módulo.
+- [ ] 6.13 [M] E2E-07 — Verificar errores/correlación Production controlado. Área/archivos: hosts/runners/logs seguros acordados. Origen: D-10, RQ-11. Verificación: HTTP/Code/message/causa/requestId según ERR sin inducir fallos en servicios compartidos.
+- [ ] 6.14 [S] E2E-08 — Consolidar esperado/obtenido por escenario. Área/archivos: documento 07 y evidencias propias. Origen: D-12, RQ-12. Verificación: entorno/commits/supervisión/HTTP/efectos y PASS/FAIL/pendiente distinguen dobles, pendientes y operación real.
+- [x] 6.17 [M] Verificar ausencia de ejecución al listar. Área/archivos: hosts/observadores de Repository y puertos existentes. Origen: D-04/D-08/D-09, RQ-07/10/12/15. Verificación: no PATCH/preparadores/SQL-XML/archivo/auditoría de mutación ni precargas para decidir menú.
 
 ## 7. Revision Arquitectonica Antes De Publish
-
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Declarar apiErrorReview.scope y reason; para APIs nuevas o cambios de errores aportar evidencia de codigo, pruebas ejecutadas y resultados por ERR-01..08 con SHA256. Un PASS textual no acredita implementacion.
-- [ ] 7.4 Corregir hallazgos bloqueantes antes de orchestrate:publish.
-- [ ] 7.5 Revisar significado en espanol, comportamiento, errores y efectos por miembro afectado; registrar reviewedBy, reviewedAtUtc, id, sourceHash, status y explanation en architecture-review.json.codeReadabilityReview; justificar nombres impuestos por framework/dependencia/contrato. Ejecutar validador con -Verify antes de publish. Traspasar explicitamente LEG-01..08 y AGENTS.md a repos hermanos.
-- [ ] 7.6 Ejecutar validacion documental final solo local: npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath <documentation-local.json>. Corregir diagramas/simbolos/firmas/inventario/casos y pendientes; conservar reporte vigente por hashes. La prueba estructural no demuestra fidelidad completa del comportamiento. Sin tareas nuevas en CI.
+- [ ] 7.1 [M] Revisar implementación contra estándar backend vigente. Área/archivos: componentes afectados y norma arquitectónica. Origen: D-11/D-12, RQ-12. Verificación: hallazgos bloqueantes resueltos sobre commits revisados.
+- [ ] 7.2 [S] Vincular revisión a HEAD/commits satélite probados. Área/archivos: architecture-review.json. Origen: D-12, RQ-12. Verificación: hashes/evidencias vigentes sin PASS de producto por documentación.
+- [x] 7.3 [M] Completar apiErrorReview ERR-01..08. Área/archivos: architecture-review.json y evidencia HTTP/Production. Origen: D-10, RQ-11. Verificación: scope/reason y requisitos con código/prueba/resultado, SHA256 y comando realmente ejecutado.
+- [x] 7.4 [M] Revisar semántica de métodos C# afectados. Área/archivos: codeReadabilityReview y fuentes incrementales. Origen: D-12, RQ-12. Verificación: LEG-01..08 por miembro/hash, nombres/XML/retornos reales y compatibilidad justificada, validador -Verify vigente.
+- [ ] 7.5 [M] Ejecutar validación documental local final. Área/archivos: contratos DOC de la carpeta propia. Origen: D-12, RQ-12. Verificación: comando opsxj:docs-validate-local con ConfigPath real y reporte vigente de diagramas/firmas/inventario/casos, sin CI.
 
 ## 8. Publicacion
-
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [ ] 8.1 [S] Publicar mediante flujo autorizado con gates vigentes. Área/archivos: opsxj:orchestrate:publish y PR Plan. Origen: D-11/D-12, RQ-12. Verificación: commits probados y revisión vigente, destinos pendientes declarados. <!-- opsxj:post-publish -->
+- [ ] 8.2 [S] Entregar cambios y paquete FE definitivo. Área/archivos: resumen y documento 06. Origen: D-12, RQ-12/17. Verificación: contrato/commits/pruebas/pendientes concuerdan con evidencias. <!-- opsxj:post-publish -->

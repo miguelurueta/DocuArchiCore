@@ -1,44 +1,43 @@
 # Refinamiento SCRUM-503
 
-Estado: en curso. La revisión estática y los inventarios locales no aprueban implementación ni certifican comportamiento HTTP. No se ha confirmado una respuesta a las consultas funcionales abiertas.
+Estado: menú y responsabilidades corregidos por instrucción expresa del usuario. El usuario autoriza iniciar implementación. Primer bloque aplicado en tres hermanos y probado según evidencia 021; no se ha ejecutado E2E real.
 
-## Fuentes y resultado de descubrimiento
+## Corrección vigente
 
-- Fuente funcional: `Docs/Architecture/ListaDcoumentosRadicado/Prompt/PROMPT-BE-ACTUALIZAR-LISTADO-DOCUMENTAL-PERMISOS-Y-ACCIONES.md` y las 827 líneas de su exploración consolidada, incluidas las aclaraciones posteriores a las matrices.
-- Antecedente: SCRUM-405, listado operacional existente; SCRUM-500, tipología WF/RA ya incorporada a los checkouts principales. El documento 26 de SCRUM-500 conserva GR como propuesta dependiente.
-- Evidencia de fuentes/HEAD: `Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/001-descubrimiento-fuentes.json`.
-- Desarrollo frontend separado: `D:/imagenesda/React/DocuArchiCore.react`, main `4ae555098f169dceaef1b5899045f59ca12c327c`; se registra un cambio local ajeno y se conserva sin editar.
-- La API principal conserva dos archivos locales modificados de configuración/IDE; se registran solo sus hashes para preservación.
+El usuario aporta la grabación del menú e indica que cada módulo valida por sí solo. Se observaron las cinco entradas: Eliminar documento, Cambiar tipología, Firma digital, Versiones del documento y Reemplazar documento.
 
-## Decisiones ya establecidas
+[Decisión 14](../../../Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/14-Ajuste-Menu-Cinco-Opciones.md) y [contrato 05](../../../Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/05-Contratos-Api.md) son la base activa. Se retira del listado DocumentActions y sus estados de permisos/elegibilidad/conexión, los evaluadores nuevos de políticas de acción y la preparación detallada de escritores de módulo. No se agrega UserClaims para reconstruir permisos en React.
 
-1. Actualizar las fronteras actuales de consulta/operacional y el contrato Dynamic UI; no crear otro listado.
-2. Apertura sin permiso funcional adicional, propietario, firma o estado como barrera. Conservar autenticación y resolución técnica.
-3. Contexto/origen independientes de CanDelete; cada acción obtiene su propia decisión de servidor.
-4. Maestro general de reemplazo desde su flag GD: transversal, permite propiedad ajena sin exigir normal del módulo y conserva restricciones. No concede otras acciones.
-5. Propiedad, actor, permiso y selección de versión se acreditan en backend. Los propietarios de archivo, versión, radicado y tarea no son intercambiables.
-6. Tipología conserva permisos y contrato WF/RA de SCRUM-500. No añadir WorkflowAccessMode al PATCH ni forzar Radicación para GR.
-7. Evaluación de acciones exclusivamente de lectura. No invocar PATCH, preparadores SQL/XML ni escritores para pintar el menú.
-8. Sin React, almacenamiento físico, concesiones reales o DDL aplicado en este refinamiento. H03 del ejecutor PDF sigue como dependencia para conectarlo.
+MenuActions son planas y documento_menu las referencia en el orden del video. Apertura fuera de este menú; restaurar/eliminar versión dentro de su módulo. Contexto canónico se conserva como referencia, nunca autorización transferida. CanDelete/DELETE existentes se mantienen sin gobernar otras acciones.
 
-## Decisiones funcionales consultadas
+### Aclaración posterior: Producción requiere expediente
 
-| ID | Decisión | Estado y efecto |
-|---|---|---|
-| Q-01 | Resolutores propios de Producción, DocuArchi y Migración ahora o mantener los actuales | Pendiente. No se amplía el catálogo operacional ni se promete soporte de los tres por disponer de claims. |
-| Q-02 | Eliminación de archivos ajenos en RA: política API actual, propiedad/maestro WF legado o política RA propia | Pendiente. No cambiar ni certificar equivalencia de la regla afectada. |
-| Q-03 | Firma RA/COR/MIG: inclusión y fuentes o exclusión explícita | Pendiente. No emitir concesiones por analogía. |
+El usuario confirma que Producción siempre requiere expediente y que cada módulo realiza sus validaciones. Se retira la pregunta del agente sobre acceso a Producción sin expediente y su bloqueo de 1.2. El listado entrega datos/referencias y los descriptores del menú; no duplica validaciones de negocio o de permisos de los módulos. Conserva autenticación, aislamiento y compatibilidad existentes. El resolutor de Producción trabaja sobre el contexto con expediente del módulo de origen. Ver [decisión 17](../../../Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/17-Aclaracion-Produccion-Expediente-Y-Limites-Del-Listado.md) y evidencia 024; no se añaden reglas de negocio al listado ni se cambia código por esta reconciliación documental.
 
-## Cierres técnicos necesarios durante el diseño
+## Decisiones conservadas
 
-- P-04: no se acreditó permiso de lectura de versiones. Diseñar propuesta concreta de fuente/códigos y comprobar esquema antes de proponer SQL; `PermisoHistorialCorrespodencia`, permisos de mutación y configuración no son equivalencias.
-- P-05: identidad canónica, propietario y elegibilidad de versión deben contrastarse con el proveedor real antes de fijar ese puerto. No usar versiones del editor ni fabricar un historial.
-- P-06: caracterizar maestros generales de restaurar/eliminar y la excepción WF por operación. El maestro de reemplazo no concede las acciones.
-- P-07: resolver la divergencia WF entre maestro de perfil y maestro por usuario/gabinete e identidad DA/login; preservar las políticas propias DocuArchi.
-- P-08: completar el contrato candidato de `05-Contratos-Api.md` y validar respuesta serializada/consumidores antes de aprobar nombres públicos nuevos.
+| Acuerdo | Vigencia |
+|---|---|
+| Q-01 | Resolutores propios Producción/DocuArchi/Migración aprobados para referencias del listado; Producción parte del contexto con expediente de su módulo. Sin módulos completos ni duplicación de sus validaciones. |
+| Q-02 | Preservar política actual de eliminación RA, pipeline/DELETE existentes. |
+| Q-03 | Firma propia RA/MIG/COR aprobada. Columnas existentes según 015; validación/consumo corresponde al módulo de firma, no a una matriz de listado. |
+| Q-04 | RBAC documental normalizado diferido a segunda versión; perfiles actuales conservados. |
+| Q-05 | Seis columnas de historial aprobadas y aplicadas; 015 verificó las nueve firma/historial. No borrarlas ni repetir ALTER. Consumo corresponde al módulo de versiones. |
 
-## Puerta para implementación/publicación
+Apertura conserva autenticación/resolución técnica sin nuevo permiso funcional. Maestro general y excepciones WF se validan en su módulo, sin transferir flags o propietarios por el listado. PATCH SCRUM-500 no se amplía a GR/otros módulos por inferencia. Listar no ejecuta PATCH/preparadores/SQL-XML/archivo/auditoría de escritura.
 
-El estado nativo inicial marca los cinco repositorios hermanos `traceability_only`; eso no refleja aún el impacto funcional del prompt. El diseño prevé modificaciones en API, DTOs, Services y Repository; Models queda condicionado por el contrato/modelos y fuentes aprobadas. Reconciliar PR Plan, sync y estado nativo después de cerrar el alcance, sin fabricar PRs vacíos ni adelantar acceptance.
+## Fuentes y trazabilidad
 
-No se registra arquitectura aprobada, ERR/LEG/DOC PASS ni tareas runtime completadas. La siguiente fase conserva Q-01..03 como decisiones requeridas, no como valores elegidos por omisión.
+Los documentos 08/09/10/11 y evidencias 001..019 conservan sus inspecciones/acuerdos históricos. Las exigencias de capacidades y tareas anteriores quedan superadas en los puntos incompatibles por esta corrección. Copia exacta de once documentos/artefactos anteriores con rutas/hashes en Refinamiento-Historico/2026-11-25-antes-ajuste-menu/manifest.json dentro de la carpeta del SCRUM.
+
+Evidencia 020 conserva la inspección del video y comprobaciones estáticas del ajuste. No acredita HTTP, build, E2E ni ERR/LEG/DOC de implementación. Los hashes de fuentes React en 018 permiten comprobar su procedencia sin cambiar la seguridad de Git por propiedad del checkout.
+
+## Trabajo técnico pendiente
+
+- 1.2: fijar referencias canónicas de los nuevos orígenes desde fuentes verificadas del documento 11.
+- 2.2: identificar contratos/handlers reales de destino para cinco acciones, manteniendo validación en cada módulo. Falta de integración se declara, sin inventar endpoints.
+- 1.3: reconciliar PR Plan/sync/estado nativo con impacto reducido antes de abrir archivos/PRs funcionales.
+- Implementar y probar contrato/menú/contexto en fase autorizada de código; mantener configuraciones privadas y cambios ajenos.
+- E2E reales con entorno/datos/mutaciones acordados y supervisión del usuario; no reutilizar casos reales previos automáticamente.
+
+La documentación/tareas adelantadas no implican una nueva aprobación de capacidades retiradas. No se exige otra confirmación para corregir los artefactos autorizados. LEG/ERR/DOC se incluyen explícitamente en cada traspaso a repos hermanos y se validan con evidencia vigente antes de publicar.
