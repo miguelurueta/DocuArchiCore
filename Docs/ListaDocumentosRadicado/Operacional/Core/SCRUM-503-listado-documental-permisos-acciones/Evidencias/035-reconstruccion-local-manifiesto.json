@@ -1,0 +1,67 @@
+{
+  "issue": "SCRUM-503",
+  "projection": "Resultados y commits del reporte nativo; salida completa conservada localmente con SHA256, sin publicar stdout de compilación.",
+  "status": "PASS",
+  "reconstructionRunId": "576ead372a01467db6fedb38aa31f9f2",
+  "workspaceMode": "MANIFEST_INTEGRATION",
+  "manifestDigest": "sha256:1f04f6992b0e18780d95c98ac8fbbca037bdc43079271804265a8e373f9234f2",
+  "materializedHeads": [
+    {
+      "repo": "DocuArchiCore",
+      "sha": "315323d96c8bc9deeb8d668650ee28ba11ea857e"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "72d236d0cc9c8030e89806b408b53041d9bca4f3"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sha": "9fd1371b94bffd0d3a1332b81d70abadf76993b6"
+    },
+    {
+      "repo": "MiApp.Models",
+      "sha": "c96faebb5c81f8c4538ca1327ccdd958ab398a5b"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "d8280ca36b63d7a5ea872d4a093a9132811a4359"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "d614447d971bf921006f93e60ecb9bb0ad9e84e9"
+    }
+  ],
+  "integrationProfile": {
+    "profileId": "backend-integration-release-v1",
+    "schemaVersion": 1,
+    "sdkVersion": "10.0.401",
+    "restore": "dotnet restore DocuArchiCore.sln --locked-mode --configfile NuGet.config",
+    "build": "dotnet build DocuArchiCore.sln --configuration Release --no-restore",
+    "testPlan": "deferred-to-prompt-13"
+  },
+  "restore": {
+    "status": "PASS",
+    "exitCode": 0,
+    "durationMs": 10050,
+    "executedCommand": "dotnet restore DocuArchiCore.sln"
+  },
+  "build": {
+    "status": "PASS",
+    "exitCode": 0,
+    "durationMs": 41664,
+    "executedCommand": "dotnet build DocuArchiCore.sln --configuration Release --no-restore"
+  },
+  "warnings": [],
+  "errors": [],
+  "durationMs": 87583,
+  "rawLocalReportSha256": "8430fddc4ce11975024f72be90d2886a809a23596bfd0278276a1e7bb4548745",
+  "manifestSha256": "97004189d41ac41d9e7ebf31de55afcd59bf12687a77ea9d45136d87479fed62",
+  "apiValidation": {
+    "status": "SKIPPED",
+    "scope": "El plan nativo difiere API; HTTP real/OpenAPI tienen evidencia propia 029."
+  }
+}

@@ -67,5 +67,5 @@ Iniciar código del alcance confirmado; E2E reales conservan supervisión obliga
 - [x] 7.5 [M] Ejecutar validación documental local final. Área/archivos: contratos DOC de la carpeta propia. Origen: D-12, RQ-12. Verificación: comando opsxj:docs-validate-local con ConfigPath real y reporte vigente de diagramas/firmas/inventario/casos, sin CI.
 
 ## 8. Publicacion
-- [ ] 8.1 [S] Publicar mediante flujo autorizado con gates vigentes. Área/archivos: opsxj:orchestrate:publish y PR Plan. Origen: D-11/D-12, RQ-12. Verificación: commits probados y revisión vigente, destinos pendientes declarados. <!-- opsxj:post-publish -->
-- [ ] 8.2 [S] Entregar cambios y paquete FE definitivo. Área/archivos: resumen y documento 06. Origen: D-12, RQ-12/17. Verificación: contrato/commits/pruebas/pendientes concuerdan con evidencias. <!-- opsxj:post-publish -->
+- [x] 8.1 [S] Publicar mediante flujo autorizado con gates vigentes. Área/archivos: opsxj:orchestrate:publish y PR Plan. Origen: D-11/D-12, RQ-12. Verificación: commits probados y revisión vigente, destinos pendientes declarados. <!-- opsxj:post-publish -->
+- [x] 8.2 [S] Entregar cambios y paquete FE definitivo. Área/archivos: resumen y documento 06. Origen: D-12, RQ-12/17. Verificación: contrato/commits/pruebas/pendientes concuerdan con evidencias. <!-- opsxj:post-publish -->

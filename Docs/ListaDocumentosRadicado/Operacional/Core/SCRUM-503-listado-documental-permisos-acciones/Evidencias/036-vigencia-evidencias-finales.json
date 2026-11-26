@@ -1,0 +1,73 @@
+{
+  "issue": "SCRUM-503",
+  "reviewedAtUtc": "2026-11-26T15:48:00.246Z",
+  "status": "PASS",
+  "kind": "Revalidación de procedencia y ausencia de cambios productivos; no es una ejecución nueva de API ni de pruebas.",
+  "originalRealHttpCoreCommit": "885a90509a247ccc092912f3f1fee983c82cd09c",
+  "currentCoordinatorCommit": "315323d96c8bc9deeb8d668650ee28ba11ea857e",
+  "coreChangesSinceHttp": "Solo Docs/ y openspec/; verificado por git diff, también para cambios de trabajo presentes.",
+  "satelliteTrees": [
+    {
+      "repo": "DocuArchi.Api",
+      "reviewedCommit": "13d20a3dadf6f0f770c8625f90db66cf99032be4",
+      "mergeSha": "72d236d0cc9c8030e89806b408b53041d9bca4f3",
+      "reviewedTree": "d4e289c25d497938bf8ad2b62fb07ca5cce27e55",
+      "mergedTree": "d4e289c25d497938bf8ad2b62fb07ca5cce27e55",
+      "equal": true
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "reviewedCommit": "e4482ac5023762d8c33dab78a05dd01f2769cc69",
+      "mergeSha": "9fd1371b94bffd0d3a1332b81d70abadf76993b6",
+      "reviewedTree": "7cc56c1b5ebc4030a7fd0b73eaa6e71c7e628df4",
+      "mergedTree": "7cc56c1b5ebc4030a7fd0b73eaa6e71c7e628df4",
+      "equal": true
+    },
+    {
+      "repo": "MiApp.Models",
+      "reviewedCommit": "65cebf5541dfacf6b46278c41ea13b749d6c264e",
+      "mergeSha": "c96faebb5c81f8c4538ca1327ccdd958ab398a5b",
+      "reviewedTree": "efa5814320fc72efe0f3b1baa5f59fa75c4712f7",
+      "mergedTree": "efa5814320fc72efe0f3b1baa5f59fa75c4712f7",
+      "equal": true
+    },
+    {
+      "repo": "MiApp.Repository",
+      "reviewedCommit": "56335b387885b049eecdca168e3679d4219d98ff",
+      "mergeSha": "d8280ca36b63d7a5ea872d4a093a9132811a4359",
+      "reviewedTree": "45e554b5a544fdf55696c065b67455c5dd39ae73",
+      "mergedTree": "45e554b5a544fdf55696c065b67455c5dd39ae73",
+      "equal": true
+    },
+    {
+      "repo": "MiApp.Services",
+      "reviewedCommit": "de17021284a7da076155d9e90e3dd5904d70e787",
+      "mergeSha": "d614447d971bf921006f93e60ecb9bb0ad9e84e9",
+      "reviewedTree": "fec6860e7f2d3272f916bd9d99fbd35810bb8f97",
+      "mergedTree": "fec6860e7f2d3272f916bd9d99fbd35810bb8f97",
+      "equal": true
+    }
+  ],
+  "originalReports": [
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/025-bateria-revisada.trx",
+      "sha256": "f5f033f4822df80b5c1617f2fbe730c8345ea37812ac38a6620847a94afb0f6f"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/029-e2e-real-consolidada.json",
+      "sha256": "7cfe2d4d20b34438d8e25aae9be57cdcee8a35c710ecdc5a694d93690b487dec"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/035-reconstruccion-local-manifiesto.json",
+      "sha256": "f4f7bb86174afcaea09b2a312e248d71be781d6bef6d41f5ce467c184a6c32f1"
+    }
+  ],
+  "reconstruction": {
+    "functionalCoordinatorCommit": "315323d96c8bc9deeb8d668650ee28ba11ea857e",
+    "sevenPinnedRepositories": true,
+    "restore": "PASS",
+    "releaseBuild": "PASS",
+    "apiRun": "Diferida por el plan de reconstrucción; evidencia HTTP original 029 conservada."
+  },
+  "registrationInstruction": "Al registrar evidencia sobre el paquete documental posterior, identificar explícitamente los commits de ejecución anteriores y esta verificación de equivalencia. No atribuir al paquete una nueva ejecución de API, reconstrucción o E2E."
+}
