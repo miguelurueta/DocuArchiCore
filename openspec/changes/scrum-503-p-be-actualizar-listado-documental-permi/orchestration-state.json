@@ -2,11 +2,11 @@
   "schemaVersion": "1.1",
   "issueKey": "SCRUM-503",
   "changeName": "scrum-503-p-be-actualizar-listado-documental-permi",
-  "phase": "planning",
+  "phase": "publishing",
   "flowRunId": "a0f371f3a6d54a4cb21d2ee9532569d4",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-11-25T11:49:57.5404327Z",
-  "updatedAtUtc": "2026-11-25T20:40:14.678Z",
+  "updatedAtUtc": "2026-11-26T15:02:54.024Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -141,9 +141,9 @@
       "dependsOn": [],
       "branch": "scrum-503-p-be-actualizar-listado-documental-permi",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/208",
+        "number": 208,
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
@@ -152,15 +152,17 @@
         "dependencySha": "",
         "lastCheckedAtUtc": "",
         "errorCode": "",
-        "nextAction": ""
+        "nextAction": "",
+        "ciExecuted": false,
+        "source": "Local build, 158 isolated tests, 55 live checks and LEG/ERR/DOC; CI omitted by user authorization."
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "9fd1371b94bffd0d3a1332b81d70abadf76993b6",
+        "mergedAtUtc": "2026-11-26T14:53:45Z"
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "merged"
     },
     {
       "name": "MiApp.Services",
@@ -237,9 +239,9 @@
       ],
       "branch": "scrum-503-p-be-actualizar-listado-documental-permi",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/149",
+        "number": 149,
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
@@ -248,15 +250,17 @@
         "dependencySha": "",
         "lastCheckedAtUtc": "",
         "errorCode": "",
-        "nextAction": ""
+        "nextAction": "",
+        "ciExecuted": false,
+        "source": "Local build, 158 isolated tests, 55 live checks and LEG/ERR/DOC; CI omitted by user authorization."
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "c96faebb5c81f8c4538ca1327ccdd958ab398a5b",
+        "mergedAtUtc": "2026-11-26T15:02:34Z"
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "merged"
     }
   ],
   "dependencyResolution": {
