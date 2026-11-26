@@ -1,0 +1,118 @@
+{
+    "apiCalled":  false,
+    "issue":  "SCRUM-503",
+    "loginExecuted":  false,
+    "pending":  [
+                    "Minimum selected-document scope versus grouped listing",
+                    "Production composite-key representation and own/shared/no-expediente access",
+                    "Complete DA query-policy consumption with existing precedence",
+                    "MIG record/document access policy without treating creator as ACL",
+                    "Discriminated shared contract and compatible trusted predicates; runtime verification"
+                ],
+    "report":  "../11-Exploracion-Resolutores-Produccion-DocuArchi-Migracion.md",
+    "recordedAtUtc":  "2026-11-25T16:11:55.5808950Z",
+    "metadataEvidence":  "016-esquema-fuentes-resolutores.json",
+    "scope":  "exploration_only",
+    "productionCodeChanged":  false,
+    "inspectionLimitations":  [
+                                  "Selected identity, SQL, ACL and validation paths inspected; hashes are source snapshots, not full semantic audits",
+                                  "Legacy module code is a source for exploration, not an implemented modern module or approved replacement policy",
+                                  "Metadata does not certify business-row cardinality, actor grants or runtime access"
+                              ],
+    "businessRowsRead":  false,
+    "codeHead":  "d4d4df1fb158d5e9aed94415dcc98957c8ed468b",
+    "implementationCertified":  false,
+    "metadataQueryCount":  4,
+    "databaseMutations":  false,
+    "sources":  [
+                    {
+                        "sha256":  "385fa785e38f1ec0983c20bef2b1f7770e0a73a34b350eb3a31f030ee8816863",
+                        "path":  "../MiApp.Models/Models/GestorDocumental/ContextoDocumental/ContextoDocumentalModels.cs"
+                    },
+                    {
+                        "sha256":  "d69e715a30e29dfea1393c571715462d7836b91692482b456eedaa774a0dcf48",
+                        "path":  "../MiApp.Repository/Repositorio/GestorDocumental/ContextoDocumental/IContextoDocumentalRepository.cs"
+                    },
+                    {
+                        "sha256":  "27339ee17e1e3b5f29c4eb0675ab2e1caa5e7aaab9f8acfd8858aecb53dbae68",
+                        "path":  "../MiApp.Services/Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs"
+                    },
+                    {
+                        "sha256":  "08b55d9a8d8bf729088251dc61c429ceacf166dbd3c5ede73cfd3c97c91f7c00",
+                        "path":  "../MiApp.Services/Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosOperacionalService.cs"
+                    },
+                    {
+                        "sha256":  "f48a549923732e5a4ebfad063a091857f9bd40c5993e2318b154e6f757a39d0e",
+                        "path":  "../MiApp.Services/Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs"
+                    },
+                    {
+                        "sha256":  "712be60daa553c999c31016addd9cd3e643b5d9a5fe8b4490398254ad3517e36",
+                        "path":  "../MiApp.Repository/Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/IListaDocumentosRadicadosRepository.cs"
+                    },
+                    {
+                        "sha256":  "21e94ed60fcf4a7cadfa937e34bf5caa319262609b8779de0288efd5d6460c3b",
+                        "path":  "../MiApp.DTOs/DTOs/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosDtos.cs"
+                    },
+                    {
+                        "sha256":  "d2379c98412ff4662266a62c564c64ea1e06f0cdb318408ac3a047d46ef2751f",
+                        "path":  "../../Gestion/ClassGaProducionDocumental.vb"
+                    },
+                    {
+                        "sha256":  "3f9d959e30d17d9e7389585638f80f27d08e6b6e2c51ac92ffbc25a7d365f034",
+                        "path":  "../../Gestion/Class_ra_pro_niveles.vb"
+                    },
+                    {
+                        "sha256":  "57bbc7498ed57f613adc576707d24905ff6de09cf43176fdc617bcaef32a7564",
+                        "path":  "../../Gestion/Class_ra_pro_permisos_niveles.vb"
+                    },
+                    {
+                        "sha256":  "7308900f5f47821df395b2da52a672305c662aa484f59b589a70baa6380dccc8",
+                        "path":  "../../Gestion/Class_ra_pro_niveles_has_expediente_archivo.vb"
+                    },
+                    {
+                        "sha256":  "c26954afbcc72fd0913ba441eea8f75306b827cec4f56f1d1ff63d9bc4ba7411",
+                        "path":  "../../Gestion_migracion/Class_ra_mig_registro_migracion.vb"
+                    },
+                    {
+                        "sha256":  "f9e5ea60eb355e1a9dac3469df412f4b8fd2505577ab7af0085f5b9fbb365cec",
+                        "path":  "../../Docuarchi/ClassDaGabinete.vb"
+                    },
+                    {
+                        "sha256":  "e527b39547e8ecdaf0df008f9d3ac55e64df00c9c5bf5a3171e375c3c0d0edb6",
+                        "path":  "../../Docuarchi/Class_permisos_grupos_gabinetes.vb"
+                    },
+                    {
+                        "sha256":  "df36ea110c248eeb16647bd57c7a94919afafffbde6e3fbce84d7865a71a01d7",
+                        "path":  "../../Docuarchi/Class_permisos_usuarios_gabinetes.vb"
+                    },
+                    {
+                        "sha256":  "257af01c515b4f073009ce7457f5b643b0524d03bdbd8016f9fe851be5d60d2e",
+                        "path":  "../MiApp.Repository/Repositorio/Docuarchi/Usuario/UsuariosDAR.cs"
+                    },
+                    {
+                        "sha256":  "79c42cb3a21d8cfe1271e08cce2a0d3d8a5ea89e259eef04a9cda081baaaddb0",
+                        "path":  "../MiApp.Services/Service/Docuarchi/Inicio/InicioModuloDocuarchiL.cs"
+                    },
+                    {
+                        "sha256":  "5843b156eed85f4932bdb3ac2665913cdb84b3b9db728a378e7f1711cca92b08",
+                        "path":  "../MiApp.Models/Models/Docuarchi/Usuario/UsuariosDA.cs"
+                    },
+                    {
+                        "sha256":  "4f486c0c62dc5e30f445fff90caed492c98304776b5f4e02cbc6990742f04e1e",
+                        "path":  "../MiApp.Models/Models/GestorDocumental/usuario/RemitDestInterno.cs"
+                    },
+                    {
+                        "sha256":  "23379febfbb5096fefb4a7a229fd038580fb9261aadf9d8ac8918ed264b71e53",
+                        "path":  "../MiApp.Repository/Repositorio/GestorDocumental/usuario/RemitDestInternoR.cs"
+                    },
+                    {
+                        "sha256":  "ca4eb77edb10d894fc014f4d1d9e7b1580bfca4e8b5976480dd02db359110c86",
+                        "path":  "../MiApp.Services/Service/GestorDocumental/Inicio/InicioModuloGestorL.cs"
+                    },
+                    {
+                        "sha256":  "a9f73398b4dfcb7925b9958eb5fa6e8f1eb9bc895cd58d500221a7acd3e5c565",
+                        "path":  "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/016-esquema-fuentes-resolutores.json"
+                    }
+                ],
+    "newSqlGenerated":  false
+}

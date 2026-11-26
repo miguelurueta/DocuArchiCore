@@ -1,0 +1,181 @@
+{
+  "issue": "SCRUM-503",
+  "recordedAtUtc": "2026-11-25T22:44:31.494482+00:00",
+  "scope": "implementation_block_2_http_errors_and_isolated_sql",
+  "productionApplied": true,
+  "frontendChanged": false,
+  "realApiCalled": false,
+  "productionDatabaseAccessExecuted": false,
+  "isolatedSyntheticMySqlExecuted": true,
+  "e2eExecuted": false,
+  "published": false,
+  "commitsCreated": false,
+  "architectureApproved": false,
+  "scrumComplete": false,
+  "tasksCompletedThisBlock": [
+    "2.2",
+    "4.23",
+    "6.3",
+    "6.6"
+  ],
+  "repositories": {
+    "DocuArchiCore": {
+      "head": "d4d4df1fb158d5e9aed94415dcc98957c8ed468b",
+      "branch": "scrum-503-p-be-actualizar-listado-documental-permi"
+    },
+    "MiApp.DTOs": {
+      "head": "f5e0602a53d9e445f367068b01eaecd9bf5f07fc",
+      "branch": "scrum-503-p-be-actualizar-listado-documental-permi"
+    },
+    "MiApp.Models": {
+      "head": "273d7d179faeb53cb204b5039c226a0689387184",
+      "branch": "main"
+    },
+    "MiApp.Repository": {
+      "head": "b2bb143fb5db3e00280b699f4c78c3e276c40f6e",
+      "branch": "scrum-503-p-be-actualizar-listado-documental-permi"
+    },
+    "MiApp.Services": {
+      "head": "c16ce11c9b71baa517036290a580ed881501cc15",
+      "branch": "scrum-503-p-be-actualizar-listado-documental-permi"
+    },
+    "DocuArchi.Api": {
+      "head": "c3bd0cdabfa581dc1a5876041df898ad3dd77d04",
+      "branch": "scrum-503-p-be-actualizar-listado-documental-permi"
+    }
+  },
+  "sourceSnapshots": [
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\IListaDocumentosRadicadosRepository.cs",
+      "sha256": "7639a463f465dff958b3a1f4e10a794501eff1f2fdc3b72caa9e9d69d3869ec9"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\ListaDocumentosRadicadoService.cs",
+      "sha256": "35f37ab76a73db030fc2e13b7734150ba515a92d50e54b3b168e38106c4cd72b"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\ListaDocumentosRadicadosOperacionalService.cs",
+      "sha256": "8945c766120144728bdba41dce9c2489be4637881805537e5b71845b2f3c482a"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\Controllers\\GestorDocumental\\Documentos\\ListaDocumentosRadicadoController.cs",
+      "sha256": "a82a0a7a953a477801d76d8e82cd19c90937fc917fdeac17f6a1ce10bdc1d6e9"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\Controllers\\GestorDocumental\\Documentos\\ListaDocumentosRadicadosOperacionalController.cs",
+      "sha256": "492ef2443a228f8dbd7a79bf928b9c72fdf4ba2d12939bd703d0e534d9a02b0f"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\ResultadoLecturaListadoDocumental.cs",
+      "sha256": "0eddc0da28b8a2c5c05f6da13683bba6aed2fc1854c1f1aca1917c031a0101ee"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\DiagnosticoListadoDocumental.cs",
+      "sha256": "758c38c3b6b0cb1f25c9afb7071524a56a9dedf4bf9b8face4c910652ee74ae9"
+    }
+  ],
+  "tests": [
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\tests\\TramiteDiasVencimiento.Tests\\Scrum503ListadoHttpProductionTests.cs",
+      "sha256": "8c9dbe5b68476b77bf0210ed90a282fac51e842f5de4c4c952d192718da7b5c9"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\tests\\TramiteDiasVencimiento.Tests\\ListaDocumentosRadicadosRepositoryIntegrationTests.cs",
+      "sha256": "8c33b51c3139f51d7f7c387201baf6f75b99e3832e622a766ec31e1c84b09a25"
+    }
+  ],
+  "testRuns": [
+    {
+      "scope": "Production TestServer: real controllers/services/repository; explicit engine/context/delete guard doubles",
+      "counters": {
+        "total": "90",
+        "executed": "89",
+        "passed": "89",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "result": {
+        "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\ListaDocumentosRadicado\\Operacional\\Core\\SCRUM-503-listado-documental-permisos-acciones\\Evidencias\\023-http-production.trx",
+        "sha256": "29564a1659d810dacffd70d18b5879377e3350931349fa756d8ea24620fd58a7"
+      }
+    },
+    {
+      "scope": "Disposable real MySQL 8.0.36; real DapperCrudEngine/repository; synthetic cabinet and radicados",
+      "counters": {
+        "total": "1",
+        "executed": "1",
+        "passed": "1",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "result": {
+        "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\ListaDocumentosRadicado\\Operacional\\Core\\SCRUM-503-listado-documental-permisos-acciones\\Evidencias\\023-mysql-aislamiento.trx",
+        "sha256": "da44261c063ad776f7b4edd057d3e04db3742bfe325907eeec2af377e79e89dc"
+      }
+    }
+  ],
+  "commands": [
+    "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:UseArtifactsOutput=true -p:ArtifactsPath=<workspace>/.tmp/scrum503-test-artifacts --filter 'FullyQualifiedName~ListaDocumentos|FullyQualifiedName~Scrum503' --logger 'trx;LogFileName=scrum503-block2-final.trx' --results-directory .tmp/scrum503-test-results --verbosity quiet",
+    "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:UseArtifactsOutput=true -p:ArtifactsPath=<workspace>/.tmp/scrum503-test-artifacts --filter 'FullyQualifiedName~ListaDocumentosRadicadosRepositoryIntegrationTests' --logger 'trx;LogFileName=scrum503-mysql.trx' --results-directory .tmp/scrum503-test-results --verbosity quiet"
+  ],
+  "observations": [
+    "HTTP run: 89 passed; one pre-existing empty MySQL placeholder skipped at that source snapshot.",
+    "The placeholder was subsequently replaced by a real MySQL test; only this new test was rerun after that test-only change.",
+    "Initial MySQL test compilation failed CS0246 (missing DataAccess import); corrected before successful run.",
+    "NU1900 vulnerability-feed access warnings and pre-existing compiler/analyzer warnings; no dependency versions changed.",
+    "MySQL test covers 15 pagination/filter combinations, three relation scopes and one supported presentation filter.",
+    "HTTP Production host uses synthetic JWT and explicit doubles: it is not deployed API or supervised business E2E.",
+    "DA/MIG/PR resolvers, full DI validation for those sources, full reconstruct, managed API/swagger, ERR/LEG/DOC final review and supervised E2E remain pending.",
+    "No storage/writer, DELETE policy, permissions, SQL schema or real user grants changed."
+  ],
+  "applicationReceipt": {
+    "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum503-block2\\applied.json",
+    "sha256": "255e3e4fc84a83effedcf5ffbe68d4e8a43d73286af103f474edcc880a352397"
+  },
+  "nativeFlow": {
+    "status": "BLOCKED",
+    "pendingTasks": 29,
+    "completedTasks": 19,
+    "buildEvidenceRegistered": "dotnet_build repo_build PASS only; working tree source hashes supplied",
+    "pending": [
+      "OpenSpec review",
+      "api_run swagger_validate",
+      "dotnet_build full_reconstruct",
+      "satellite PRs",
+      "local_delivery",
+      "supervised E2E"
+    ],
+    "snapshots": [
+      {
+        "path": ".tmp/scrum503-flow-audit/status-block2.txt",
+        "sha256": "c5caee8e76b525c42fd75d084247a2be589bb6d41721871ee48c09f2f65096dc"
+      },
+      {
+        "path": "openspec/changes/scrum-503-p-be-actualizar-listado-documental-permi/validation-evidence.json",
+        "sha256": "d499dcea4c083a45c4e21a011fcccbd0f3c2124b863007c1b2b8d1145fa4b128"
+      }
+    ]
+  }
+}

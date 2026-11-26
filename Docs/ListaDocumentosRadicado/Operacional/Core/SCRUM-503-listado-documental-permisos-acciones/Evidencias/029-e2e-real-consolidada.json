@@ -1,0 +1,141 @@
+{
+  "issue": "SCRUM-503",
+  "recordedAtUtc": "2026-11-26T12:38:36.922Z",
+  "status": "PASS",
+  "scope": "Backend HTTP real sobre Kestrel y bases existentes; listado y descriptores sin ejecución de opciones.",
+  "supervision": {
+    "confirmed": true,
+    "confirmedAtUtc": "2026-11-26T12:30:31.123Z",
+    "authorization": "Usuario: continua, en respuesta a la solicitud de iniciar E2E reales supervisadas; consultas de listado y SELECT, sin ejecutar opciones."
+  },
+  "host": {
+    "pid": 19068,
+    "baseUrl": "http://127.0.0.1:5001",
+    "server": "Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl",
+    "actualProgram": "DocuArchi.Api",
+    "actualAssembly": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum503-real\\host-artifacts\\bin\\LiveHost\\debug\\DocuArchi.Api.dll",
+    "assemblySha256": "766ed0cdc321928707d803f38553ee7f1cb1faeabef98ba3106bc3cce7742d10",
+    "removedHostedServices": [
+      "MiApp.Services.Service.GestorDocumental.TipologiasDocumentales.Actualizacion.ServicioInicioRecuperacionTipologia",
+      "DocuArchi.Api.Infrastructure.HostedServices.StorageUploadCleanupHostedService",
+      "DocuArchi.Api.Infrastructure.HostedServices.OcrWorkerHostedService",
+      "DocuArchi.Api.Infrastructure.HostedServices.OfficeWorkerHostedService"
+    ],
+    "mockedServices": [],
+    "environment": "Development",
+    "startedAtUtc": "2026-11-26T12:32:13.8756426Z",
+    "stoppedByAgent": true,
+    "configuration": "Configuración privada existente del coordinador, overrides de rutas temporales y JWT efímero exclusivo del proceso. Login real; no tokens fabricados."
+  },
+  "checkpoint": {
+    "state": "verified",
+    "stage": "development",
+    "verifiedAtUtc": "2026-11-26T12:31:44.498Z",
+    "build": {
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+      "exitCode": 0
+    },
+    "repositories": [
+      {
+        "name": "DocuArchiCore",
+        "sha": "885a90509a247ccc092912f3f1fee983c82cd09c"
+      },
+      {
+        "name": "DocuArchi.Api",
+        "sha": "13d20a3dadf6f0f770c8625f90db66cf99032be4"
+      },
+      {
+        "name": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+      },
+      {
+        "name": "MiApp.DTOs",
+        "sha": "e4482ac5023762d8c33dab78a05dd01f2769cc69"
+      },
+      {
+        "name": "MiApp.Models",
+        "sha": "65cebf5541dfacf6b46278c41ea13b749d6c264e"
+      },
+      {
+        "name": "MiApp.Repository",
+        "sha": "56335b387885b049eecdca168e3679d4219d98ff"
+      },
+      {
+        "name": "MiApp.Services",
+        "sha": "de17021284a7da076155d9e90e3dd5904d70e787"
+      }
+    ]
+  },
+  "results": {
+    "listado": {
+      "status": "PASS",
+      "cases": 43,
+      "missingSources": []
+    },
+    "descriptores": {
+      "status": "PASS",
+      "cases": 12
+    },
+    "totalChecks": 55
+  },
+  "artifacts": [
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/029-listado-real-pass.json",
+      "sha256": "962944123f6121b74f54f1a4b4fc3331a4eb3bb9cdf68fd119d18be1d3bbb22d"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/029-descriptores-reales-pass.json",
+      "sha256": "3fa5e025438f5ecc20de27353964e3d5d3f92314305262b38aa90935ed950dbd"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/029-intento-workflow-gr-en-consulta.json",
+      "sha256": "01a33a022dbe17d436271c6eeb61daaa14b7dba9984a08046ac6eb9122c5d37d"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/029-intento-descriptores-workflow-gr.json",
+      "sha256": "c4149fe3bf4ab216f3503224b95e5485f49501647a2ca66edfcd1f6f0ef5ad57"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Contratos/HTTP-Observado/029-operacional-produccion-real-proyeccion.json",
+      "sha256": "0e83f9e88db35b1afa34db1aa4ce13ad9df605b5065004ceb19b1ce849030b61"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Scripts/Verificar-Descriptores-Reales.cjs",
+      "sha256": "4f96a416c3c649fd7dab433443d5b0206b9331a3cbd22b20c8df8d668ca4c845"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Scripts/029-LiveHost.cs.txt",
+      "sha256": "88e0d8960c79b3d1ca1dcd8cd676af1480a5f37027227ae0f88b0fe321009728"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Scripts/029-LiveHost.csproj.txt",
+      "sha256": "d382a723281f2970e5765481c6c2ffc0f53b9e462a22ea5e61a42198d05187e3"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Scripts/029-Iniciar-Host-Real.ps1.txt",
+      "sha256": "ebcdc7a15443b7672c9a5e8864afc02b59d23365001fa9f241ced335a7edb5c3"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/E2E/manifest-listado-solo-lectura.json",
+      "sha256": "a1c2f206fc2c551e7a44e6782568629ed2745b5b231592e6d4d8801ff3798ba2"
+    }
+  ],
+  "attempts": {
+    "startup": "JWT vacío y conexiones vacías en configuración satélite: se usó configuración privada del coordinador y clave efímera local; no cambios productivos.",
+    "workflow": "Primer caso Gestión de Respuesta válido operacionalmente fue rechazado por Consulta, cuyo modo previo se conserva como bandeja. Se mantuvo evidencia de rechazo; corrida final con tarea 1116 de bandeja, asignada a la misma identidad, sin alterar estados o permisos."
+  },
+  "controls": {
+    "readOnlySql": true,
+    "documentMutations": false,
+    "frontendExecuted": false,
+    "actionExecution": false,
+    "backgroundServicesRemoved": 4,
+    "serviceMocks": 0
+  },
+  "limits": [
+    "No prueba de navegador ni ejecución de tipología/DELETE/firma/versiones/reemplazo.",
+    "El login utiliza el mecanismo normal de sesión existente.",
+    "Errores de proveedor y Production se verificaron en TestServer y MySQL desechable según evidencia 025, sin inducir fallos en la base compartida.",
+    "Reconstrucción integral, publicación y merge no se certifican con esta corrida."
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "issue": "SCRUM-503",
+  "recordedAtUtc": "2026-11-25T20:33:55.374151+00:00",
+  "scope": "implementation_block_1_focal_tests",
+  "productionApplied": true,
+  "frontendChanged": false,
+  "databaseAccessExecuted": false,
+  "realApiCalled": false,
+  "e2eExecuted": false,
+  "published": false,
+  "commitsCreated": false,
+  "architectureApproved": false,
+  "scrumComplete": false,
+  "branches": {
+    "MiApp.DTOs": "scrum-503-p-be-actualizar-listado-documental-permi",
+    "MiApp.Repository": "scrum-503-p-be-actualizar-listado-documental-permi",
+    "MiApp.Services": "scrum-503-p-be-actualizar-listado-documental-permi"
+  },
+  "tasksCompletedThisBlock": [
+    "1.3",
+    "4.7",
+    "4.8",
+    "4.13",
+    "4.21",
+    "4.22",
+    "6.2"
+  ],
+  "progress": {
+    "completed": 15,
+    "total": 48
+  },
+  "changes": [
+    "Optional DocumentActionsVersion negotiation without permission matrix",
+    "Five operational menu items matching video; Consulta stays read-only",
+    "Source/canonical references preserved when CanDelete is false",
+    "Structured relation filters cannot override trusted ENLASE including casing/aliases",
+    "Fake agregar_item success removed; existing delete authorization/writer untouched"
+  ],
+  "testRuns": [
+    {
+      "result": "first run failed one obsolete menu expectation; all 12 new cases passed",
+      "passed": 63,
+      "failed": 1,
+      "skipped": 1
+    },
+    {
+      "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:UseArtifactsOutput=true -p:ArtifactsPath=<workspace>/.tmp/scrum503-test-artifacts --filter FullyQualifiedName~ListaDocumentos|FullyQualifiedName~Scrum503MenuDocumental --logger trx;LogFileName=scrum503-block1-final.trx --results-directory .tmp/scrum503-test-results --verbosity quiet",
+      "passed": 64,
+      "failed": 0,
+      "skipped": 1,
+      "newScrum503Cases": 12,
+      "result": {
+        "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/021-pruebas-focales.trx",
+        "sha256": "cb3f4b4fa1b1ecc3ffc3c1edf10783192e6a64803b19b06ecdee5902b6fbdd1f"
+      }
+    }
+  ],
+  "skipReason": "Pre-existing empty MySQL/Testcontainers placeholder remains skipped and provides no SQL integration coverage.",
+  "sourceSnapshots": [
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\DTOs\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\ListaDocumentosRadicadosDtos.cs",
+      "sha256": "3872b64430487ed4bbde206e88371eac438190b3048a4cd2634e882738281bb7",
+      "repo": "MiApp.DTOs"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\IListaDocumentosRadicadosRepository.cs",
+      "sha256": "8729a81fdcb7ea1272ae29cbedba80225d71491e014737481514d5f0f4803069",
+      "repo": "MiApp.Repository"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\ListaDocumentosRadicadoService.cs",
+      "sha256": "c32c5aec3f77bab24430a222694f6e3fb4360c391b1b7939e49a4294c4782004",
+      "repo": "MiApp.Services"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\ListaDocumentosRadicadosOperacionalService.cs",
+      "sha256": "731f00a4efc767b98243dad6f0ec33a3b8b6ac3bc253b4ce591f1512eba120f6",
+      "repo": "MiApp.Services"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\ContratoMenuDocumental.cs",
+      "sha256": "a1a40cf93d2226b4d855fc6e26a9288d7adde39090186cb42fc87090cbf7698f",
+      "repo": "MiApp.Services"
+    }
+  ],
+  "tests": [
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Scrum503MenuDocumentalTests.cs",
+      "sha256": "1adb1e5d992d4a61e26313a1b3c5871ca7dbd574ef23b36cdae4957f32a8e19d"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/ListaDocumentosRadicadoServiceTests.cs",
+      "sha256": "f8f616ac56420967e1c2f5a14d490bd768a2e28d618e7b84d6369d24e39450d7"
+    }
+  ],
+  "localChecks": {
+    "openspecStrict": "passed",
+    "gitDiffCheckCore": "passed",
+    "gitDiffCheckSiblings": "passed"
+  },
+  "readabilityNotes": [
+    "New/renamed helper methods use Spanish names and useful XML; no general historical rename.",
+    "Public QueryAsync name retained for existing interface/controller consumer compatibility.",
+    "Formal ERR/LEG/DOC implementation review remains pending; no passed architecture-review fabricated."
+  ],
+  "remaining": [
+    "Canonical references/access and implementation of independent PR/DA/MIG resolvers",
+    "Complete real handler/contract destinations and remaining sibling handoffs",
+    "HTTP response/error/Production tests, cause propagation/sanitization and correlation",
+    "Real isolated MySQL integration and DI/documentation review",
+    "Real E2E with user supervision and agreed data/environment; final authorized publish flow"
+  ],
+  "warnings": [
+    "NuGet vulnerability metadata was unreachable during initial restore (NU1900); packages restored and build completed. Existing compiler/analyzer warnings remain."
+  ]
+}

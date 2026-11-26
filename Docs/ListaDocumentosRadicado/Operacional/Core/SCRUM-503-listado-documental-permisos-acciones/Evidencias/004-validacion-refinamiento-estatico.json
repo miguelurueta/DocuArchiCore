@@ -1,0 +1,56 @@
+{
+    "issue":  "SCRUM-503",
+    "recordedAtUtc":  "2026-11-25T12:14:41.4839039Z",
+    "scope":  "refinement static validation only",
+    "status":  "PASS",
+    "openSpec":  {
+                     "meaning":  "structure only, not design approval",
+                     "exitCode":  0,
+                     "command":  "openspec.cmd validate scrum-503-p-be-actualizar-listado-documental-permi --strict",
+                     "observedOutput":  "Change is valid"
+                 },
+    "localLinks":  37,
+    "illustrativeJsonExamples":  1,
+    "sourceHashesVerified":  28,
+    "privateFileHashesPreserved":  2,
+    "backendHeadsVerified":  7,
+    "inputs":  [
+                   {
+                       "path":  "openspec/changes/scrum-503-p-be-actualizar-listado-documental-permi/proposal.md",
+                       "sha256":  "4ccade01eec3cfcac9005614f99be3bca99bac6d6464ea8386280c9a97e5caa0"
+                   },
+                   {
+                       "path":  "openspec/changes/scrum-503-p-be-actualizar-listado-documental-permi/design.md",
+                       "sha256":  "a5a23caeb9e8435219ee3917bf4abcc1cafee5cb34842d84392b65201e8574ef"
+                   },
+                   {
+                       "path":  "openspec/changes/scrum-503-p-be-actualizar-listado-documental-permi/refinement.md",
+                       "sha256":  "73cdbaf4e08e46bec5d64638620b627d75f601b6d46b307b1a13024c8154c445"
+                   },
+                   {
+                       "path":  "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/01-Resumen.md",
+                       "sha256":  "3a4542d3df14a5b3ad3b7e491dd300faa6fe3f348cac782fa415759999694253"
+                   },
+                   {
+                       "path":  "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/05-Contratos-Api.md",
+                       "sha256":  "2af78d2861e46033ae126dbf322786a428f003cb29f18dd3bd34e7bfc58d330e"
+                   },
+                   {
+                       "path":  "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/07-Pruebas.md",
+                       "sha256":  "937a994696e26615d2258c056868503549b7226bf777156ed7f9d42df7abcdf7"
+                   }
+               ],
+    "tasks":  {
+                  "complete":  5,
+                  "total":  38
+              },
+    "pendingFunctionalDecisions":  [
+                                       "Q-01",
+                                       "Q-02",
+                                       "Q-03"
+                                   ],
+    "apiTestsExecuted":  false,
+    "sqlExecuted":  false,
+    "productImplementationAccepted":  false,
+    "docRoslynAcceptance":  false
+}

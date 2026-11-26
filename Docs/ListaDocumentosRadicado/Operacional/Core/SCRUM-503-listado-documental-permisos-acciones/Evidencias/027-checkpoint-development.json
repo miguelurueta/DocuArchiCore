@@ -1,0 +1,77 @@
+{
+  "issue": "SCRUM-503",
+  "recordedAtUtc": "2026-11-26T00:57:46.244892+00:00",
+  "scope": "native_local_delivery_development_and_review_binding",
+  "nativeCommand": "npm.cmd --silent --prefix Tools/jira-open run opsxj:orchestrate:local-delivery -- SCRUM-503 -Stage development -NonInteractive",
+  "nativeReceipt": {
+    "path": ".git/opsxj/local-delivery/SCRUM-503/development.receipt.json",
+    "sha256": "bba83ae484950907380606924aebb3bf6a56cd8fd996734d45aaf6473da34065"
+  },
+  "nativeBuild": {
+    "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+    "exitCode": 0
+  },
+  "nativeVerifiedAtUtc": "2026-11-26T00:53:32.967Z",
+  "repositories": [
+    {
+      "name": "DocuArchiCore",
+      "sha": "21b1db34bb081cb6e406b627f414f0640ddc813d",
+      "branch": "local-delivery/scrum-503"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "sha": "13d20a3dadf6f0f770c8625f90db66cf99032be4",
+      "branch": "local-delivery/scrum-503"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "branch": "main"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "sha": "e4482ac5023762d8c33dab78a05dd01f2769cc69",
+      "branch": "local-delivery/scrum-503"
+    },
+    {
+      "name": "MiApp.Models",
+      "sha": "65cebf5541dfacf6b46278c41ea13b749d6c264e",
+      "branch": "local-delivery/scrum-503"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha": "56335b387885b049eecdca168e3679d4219d98ff",
+      "branch": "local-delivery/scrum-503"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha": "de17021284a7da076155d9e90e3dd5904d70e787",
+      "branch": "local-delivery/scrum-503"
+    }
+  ],
+  "coordinatorImplementationCommit": "21b1db34bb081cb6e406b627f414f0640ddc813d",
+  "productionSourceHashesUnchanged": 16,
+  "privateApiFilesPreserved": true,
+  "e2eExecuted": false,
+  "realApiCalled": false,
+  "supervisionConfirmed": false,
+  "published": false,
+  "fullReconstructClaimed": false,
+  "architectureApproved": false,
+  "tasksCompletedThisCheckpoint": [
+    "6.1",
+    "7.2"
+  ],
+  "progress": {
+    "complete": 34,
+    "total": 48,
+    "remaining": 14
+  },
+  "limits": [
+    "Seven habitual local checkouts and solution build verified by native command, not fresh reconstruction.",
+    "Expected local-delivery/scrum-503 branches created for coordinator and five source repositories; Abstractions stays main.",
+    "No application startup, login, real API request, business SQL, document mutation or module execution.",
+    "Source/test bytes were already verified by 158 passing tests in 025; native checkpoint confirms exact source bytes and build at local commits.",
+    "Architecture remains in_progress; live contexts and user supervision are still required. Metadata updates are not staged during this checkpoint to preserve its native fingerprint."
+  ]
+}

@@ -1,411 +1,134 @@
-# Guía técnica de integración frontend
+# Guía técnica de integración frontend — estado vigente
 
-## 1. Propósito y alcance
+## Actualización de integración: SCRUM-503 — 2026-11-26
 
-Este documento guía las pantallas que listan documentos relacionados con un radicado desde Radicación, Gestión de Respuesta o Bandeja Workflow. Describe el endpoint implementado, todas sus variables, ejemplos por contexto y el tratamiento de respuestas.
+Esta guía reconcilia SCRUM-405 con la ampliación SCRUM-503; conserva rutas y compatibilidad del consumidor anterior. El diseño, cambios y evidencias de la ampliación permanecen en [su guía propia](../SCRUM-503-listado-documental-permisos-acciones/06-Documento-Tecnico-Frontend.md) y [traspaso React](../SCRUM-503-listado-documental-permisos-acciones/22-Prompt-Integracion-Frontend.md). La [versión anterior íntegra](../SCRUM-503-listado-documental-permisos-acciones/Refinamiento-Historico/2026-11-26-antes-actualizar-documentacion-405/manifest.json) conserva los ejemplos/resultados históricos.
 
-Código contrastado: controller operacional en `DocuArchi.Api`; servicios operacional y de contexto en `MiApp.Services`; repositories de contexto y listado en `MiApp.Repository`; contratos en `MiApp.DTOs`. Este cambio no implementa ni certifica React: define cómo integrarlo sin duplicar seguridad en el navegador.
+## 1. Elegir fachada y origen
 
-## 2. Endpoint operacional
+| Fachada | Ruta POST | Uso |
+|---|---|---|
+| Operacional | `/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query` | Datos, contexto y menú operacional. |
+| Consulta | `/api/GestorDocumental/Documentos/ListaDocumentosRadicados/query` | Lectura, `CanDelete=false`; menú v2 solo versiones. |
 
-| Propiedad | Valor |
+Utilizar JWT existente. Actor, login y aliases se resuelven en servidor; no enviar usuario, propietario o permisos como prueba de autoridad. `ResolutionSource` selecciona el resolutor, `SourceModule` identifica el origen público.
+
+| Pantalla/origen | `ResolutionSource` / `SourceModule` operacional | Referencias |
+|---|---|---|
+| Radicación | RADICACION / RADICACION | `Radicado`, `Tipo` opcional. |
+| Gestión de Respuesta Workflow | WORKFLOW / WORKFLOW | Radicado, ruta, tarea, `WorkflowAccessMode=GESTION_RESPUESTA`. |
+| Bandeja Workflow | WORKFLOW / WORKFLOW | Radicado, ruta, tarea, `WorkflowAccessMode=WORKFLOW_INBOX`. |
+| Producción | PRODUCCION / PRODUCCION | `IdRegistroProduccionDocumental` string; redundancias permitidas en contrato 18. |
+| DocuArchi | DOCUARCHI / DOCUARCHI | `NombreGabinete`, `IdDocumento`. |
+| Migración | MIGRACION / MIGRACION | `IdRegistroMigracion` string; redundancias permitidas en contrato 18. |
+
+Consulta normaliza el origen público a CONSULTA y conserva la resolución Workflow anterior de bandeja. No asumir que reenviar `GESTION_RESPUESTA` hace equivalentes las dos fachadas.
+
+Los IDs de registro PR/MIG son cadenas decimales unsigned: no convertirlos a Number. Producción parte de su contexto con expediente, validado por su módulo; el listado no duplica esa regla. Los orígenes nuevos no envían radicado ficticio, tipo o campos Workflow. [Combinaciones exactas](../SCRUM-503-listado-documental-permisos-acciones/18-Contrato-Referencias-Y-Traspaso-Resolutores.md).
+
+El alias histórico `SourceModule=PRODUCCION` con `ResolutionSource=RADICACION` sigue siendo Radicación; código RA nuevo usa RADICACION. `GESTION_RESPUESTA` no equivale a un origen independiente `GESTION_CORRESPONDENCIA`; no se acreditó una E2E específica de ese módulo.
+
+## 2. Entrada y negociación
+
+Se conserva el DTO existente. [Contrato HTTP](05-Contratos-Api.md) y [referencias completas](../SCRUM-503-listado-documental-permisos-acciones/18-Contrato-Referencias-Y-Traspaso-Resolutores.md):
+
+| Campo | Consumo |
 |---|---|
-| Método | `POST` |
-| Ruta | `/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query` |
-| Autenticación | Bearer JWT obligatoria (`[Authorize]`) |
-| Entrada | `ListaDocumentosRadicadosTreeQueryRequestDto` |
-| Salida | `AppResponses<object>` |
-| HTTP declarados | 200, 400, 401, 403, 404, 409, 422 y 500 |
+| `DocumentActionsVersion` | Ausente/1: menú anterior. 2: ampliado; solicitarlo cuando los handlers estén preparados. Versión no soportada produce validación. |
+| `DocumentRelationScope` | `documentsOnly`; no pedir scopes no implementados. |
+| `IncludeConfig` | True: tabla directamente en `data`. False: filas/paginación; reutilizar configuración solo del mismo contexto. |
+| `ViewMode` | `flatDocuments` o `hierarchical`; conservar navegación/contexto. |
+| `Page`, `PageSize` | Defaults 1/25; tamaño efectivo máximo 5000. |
+| `EnablePagination` | Ausente/null equivale a true; false produce `Pagination=null`. |
+| `StructuredFilters` | Arreglo de filtros permitidos de presentación; no sustituye ENLASE/ID canónico. |
+| `SortField`, `SortDir`, `TableId` | Orden e identidad visual; no conceden acceso. |
 
-El frontend no envía identidad, aliases ni permisos. El controller obtiene estos claims:
+No enviar `IdDocumentoResuelto` ni `CamposGabineteResueltos`: son internos/JsonIgnore. No mezclar referencias de otros orígenes con WF/RA.
 
-| Claim | Uso | Contexto |
+Request RA usado en la corrida real; sus datos son mutables y requieren acceso de la identidad autenticada:
+
+```json
+{
+  "ResolutionSource": "RADICACION",
+  "SourceModule": "RADICACION",
+  "Radicado": "2600576700127",
+  "Tipo": "entrante",
+  "DocumentActionsVersion": 2,
+  "IncludeConfig": true,
+  "ViewMode": "flatDocuments",
+  "Page": 1,
+  "PageSize": 25,
+  "StructuredFilters": []
+}
+```
+
+## 3. Salida y contexto de fila
+
+Conservar `success/message/data/meta/errors`, con PascalCase dentro de Dynamic UI. Configuración: `data.Columns/Rows/MenuActions/CellActions/Pagination`; no existe `data.Config`. Con `IncludeConfig=false`, no esperar configuración/menú nuevos.
+
+| Dato | Tratamiento |
+|---|---|
+| `Id/RowId` | Aliases de clave visual; no usar `doc-{ID}` como ID persistido. |
+| `Values/Cells` | Aliases del contenido; elegir uno sin fusionarlos. |
+| `ID`, `ID_ALMACEN` | Documento y referencia histórica de eliminación. |
+| `NOMBRE_GABINETE`, `SOURCE_MODULE` | Referencias canónicas, conservadas aunque `CanDelete=false`. |
+| `Meta.DocumentContext` | Contexto v2 recibido del backend; conservar con la selección originadora. |
+| `Meta.CanDelete` | Semántica existente de eliminación; no deriva autoridad de otras opciones. |
+| `meta.ResponseVersion` | `2.0` para v2, con `meta.Metadata.DocumentActionsVersion=2`; sin significado de permisos. |
+| `UserClaims` | Colección existente; no se amplía para reconstruir capacidades. |
+
+Fragmento de contexto verificado en los documentos RA 16217/16218, gabinete CONTABIL, total 2:
+
+```json
+{
+  "ResolutionSource": "RADICACION",
+  "SourceModule": "RADICACION",
+  "NombreGabinete": "CONTABIL",
+  "Radicado": "2600576700127",
+  "Tipo": "entrante"
+}
+```
+
+[Descriptores/contextos reales](../SCRUM-503-listado-documental-permisos-acciones/Evidencias/029-descriptores-reales-pass.json). La [proyección HTTP de Producción](../SCRUM-503-listado-documental-permisos-acciones/Contratos/HTTP-Observado/029-operacional-produccion-real-proyeccion.json) muestra menú/envoltorio observados, con contenido documental y UserClaims omitidos; no es el cuerpo literal de Radicación.
+
+## 4. Menú v2 y despacho
+
+`MenuActions` y `documento_menu.BehaviorConfig.menuItems` usan este orden directo. La apertura permanece fuera del menú; restaurar/eliminar versiones pertenece al módulo de versiones.
+
+| `ActionId` | Texto | Referencias y destino |
 |---|---|---|
-| `usuarioid` | Identidad principal | Todos |
-| `login` | Login autenticado | Todos |
-| `defaulalias` | Alias documental | Todos |
-| `IdUsuarioRadicador` | Propietario efectivo | RADICACION |
-| `defaulaliaswf` | Alias Workflow | WORKFLOW |
+| `eliminar_item` | Eliminar documento | `IdAlmacen` desde `ID_ALMACEN`, gabinete y `SourceModule`; conservar confirmación/guard existentes. |
+| `cambiar_tipologia` | Cambiar tipología | `IdDocumento` desde `ID`, gabinete y contexto; abrir módulo de tipología. |
+| `firmar_documento` | Firma digital | Documento/gabinete/contexto al módulo de firma. |
+| `ver_versiones` | Versiones del documento | Documento/gabinete/contexto al módulo de versiones. |
+| `reemplazar_documento` | Reemplazar documento | Documento/gabinete/contexto al módulo de reemplazo. |
 
-Claims inválidos o faltantes producen 403. Un JWT ausente o inválido produce 401 desde el middleware.
+Consulta v2 ofrece solo `ver_versiones`. Cada módulo revalida autorización/contexto/restricciones. No crear `DocumentActions`, propietarios, maestros o permisos inferidos. `CanDelete=false` no oculta las otras cuatro opciones.
 
-## 3. Selección del contexto
+`Request.PayloadFields` mapea nombres planos a campos de Values/Cells. Eliminar conserva `RowIdField=ID_ALMACEN`; otras entradas usan `RowIdField=ID`. No usar rutas anidadas como campos planos; conservar `DocumentContext` por separado para adaptar el contrato del ejecutor.
 
-| Pantalla | `ResolutionSource` | `SourceModule` | `WorkflowAccessMode` | Datos específicos |
-|---|---|---|---|---|
-| Radicación operacional | `RADICACION` | `RADICACION` | Omitir | `Radicado`; `Tipo` opcional |
-| Gestión de Respuesta | `WORKFLOW` | `WORKFLOW` | `GESTION_RESPUESTA` | Radicado, ruta y tarea |
-| Bandeja Workflow | `WORKFLOW` | `WORKFLOW` | `WORKFLOW_INBOX` | Radicado, ruta y tarea |
-| Consulta Previa | No usa este endpoint | No aplica | No aplica | Conserva su endpoint de consulta |
+Los handlers interceptan explícitamente cada entrada. Una integración ausente no llama al `/action` genérico ni simula éxito. Destinos comprobados y pendientes: [traspaso React](../SCRUM-503-listado-documental-permisos-acciones/22-Prompt-Integracion-Frontend.md).
 
-`ResolutionSource` selecciona el resolver de autoridad. `SourceModule` declara el módulo público. `WorkflowAccessMode` selecciona la política dentro de Workflow.
+## 5. Ejecutores y tipología
 
-- RADICACION resuelve por radicado y propietario autenticado.
-- WORKFLOW resuelve la tarea canónica y valida asignación, actividad y estados.
-- `SourceModule=PRODUCCION` solo se admite como compatibilidad transitoria para RADICACION y se normaliza a `RADICACION`. Código nuevo no debe enviarlo.
+WF/RA conservan el PATCH estricto SCRUM-500: `Contexto`, `NombreGabinete`, `IdTipologiaDocumental` presente con valor positivo o null explícito; WF adapta `IdRutaWorkflow/IdTareaWorkflow` a `IdRutaWf/IdTareaWf`; RA utiliza Radicado/Tipo cuando corresponde. No reenviar todo `DocumentContext`, versión del menú, origen del listado, modo Workflow, usuario o claims.
 
-## 4. Contrato completo de entrada
+Respetar `CambioAplicado=false`, null intencional y campos ausentes; confirmar después de seleccionar. Los resolutores PR/DA/MIG no amplían el escritor WF/RA ni habilitan escritura GR por inferencia. No modificar almacenamiento para conectar el menú.
 
-| Campo JSON | Tipo | Obligatorio | Default | Validación y significado |
-|---|---|---:|---|---|
-| `radicado` | `string` | Sí | `""` | Se recorta; vacío produce 400. En WORKFLOW debe coincidir con la tarea o produce 409. |
-| `resolutionSource` | `string` | Sí | `""` | `RADICACION` o `WORKFLOW`; otro valor produce 400. |
-| `tipo` | `string \| null` | Condicional | `null` | Solo RADICACION. Si se informa: `entrante` o `saliente`, sin distinguir mayúsculas. En WORKFLOW se omite. |
-| `idRutaWorkflow` | `number \| null` | WORKFLOW | `null` | Entero positivo. Se omite en RADICACION. |
-| `idTareaWorkflow` | `number \| null` | WORKFLOW | `null` | Entero positivo. Se omite en RADICACION. |
-| `workflowAccessMode` | `string \| null` | WORKFLOW recomendado | `null` | `GESTION_RESPUESTA` o `WORKFLOW_INBOX`. Omitido en WORKFLOW usa `GESTION_RESPUESTA`; informado en RADICACION produce 400. |
-| `sourceModule` | `string` | Sí | `""` | `RADICACION` o `WORKFLOW` según la pantalla. No concede autorización. |
-| `documentRelationScope` | `string` | No | `documentsOnly` | La fachada operacional solo admite `documentsOnly`; otro valor produce 422. |
-| `nombreGabinete` | `string \| null` | No | `null` | Legacy no confiable. Si contradice el contexto canónico produce 409. Recomendado: omitir. |
-| `campoRadicado` | `string \| null` | No | `null` | Legacy no confiable. Solo corresponde a `ENLASE`. Recomendado: omitir. |
-| `page` | `number` | No | `1` | Entero mayor que cero. |
-| `pageSize` | `number` | No | `25` | Mayor que cero; repository limita el valor efectivo a 5000. |
-| `enablePagination` | `boolean \| null` | No | `null` | `null` equivale a `true`; `false` devuelve `Pagination=null`. |
-| `sortField` | `string` | No | `ID` | `ID`, `DBT`, `PAG`, `TIPODOCUMENTO`, `ESTADO_FIRMA_DIGITAL` o `ENLASE`; otro vuelve a `ID`. |
-| `sortDir` | `string` | No | `ASC` | Solo `DESC` selecciona descendente; cualquier otro queda `ASC`. |
-| `structuredFilters` | `WorkflowStructuredFilterDto[]` | Sí estructuralmente | `[]` | Nunca `null`. Filtros no permitidos se ignoran. |
-| `includeConfig` | `boolean` | No | `true` | `true`: tabla completa. `false`: filas y paginación solamente. |
-| `enableColumnFilters` | `boolean \| null` | No | `null` | `null` equivale a `true`; configura columnas. |
-| `viewMode` | `string` | No | `flatDocuments` | `flatDocuments` o `hierarchical`; otro produce 400. |
-| `parentRowId` | `string \| null` | No | `null` | Navegación jerárquica; no concede acceso. |
-| `parentNodeType` | `string \| null` | No | `null` | Navegación jerárquica. |
-| `level` | `number` | No | `1` | Nivel de vista jerárquica. |
-| `tableId` | `string` | No | `InboxListaDocumentosRadicado` | Identificador visual estable. |
-| `columnMode` | `number` | No | `2` | Compatibilidad de tabla dinámica; no autoriza. |
-| `estadoTramite` | `string` | No | `""` | Compatibilidad legacy; no participa en esta política. |
-| `searchType` | `number` | No | `1` | Compatibilidad legacy. |
-| `search` | `string` | No | `""` | No sustituye filtros estructurados. |
-| `aplicaTrd` | `number` | No | `0` | Compatibilidad legacy; no concede capacidades. |
+Firma/versiones/reemplazo conservan contrato y validación propios. El GET de estado de firma no ejecuta firma y los endpoints PDF no equivalen a reemplazo genérico. La dependencia H03 del ejecutor de reemplazo permanece antes de conectar esa ejecución.
 
-### 4.1 Filtros estructurados
+## 6. Errores y reconciliación
 
-```ts
-type WorkflowStructuredFilterDto = {
-  field: string;
-  operator: string;
-  value: unknown;
-  valueFrom?: unknown;
-  valueTo?: unknown;
-};
-```
+Conservar el catálogo HTTP operacional de [05](05-Contratos-Api.md); Consulta mantiene el suyo. Mostrar `errors[].UserMessage` o mensaje funcional seguro; conservar `errors[].Code` y `meta.RequestId`. Consumir `meta.Metadata.Stage/Operation/TechnicalCode/TechnicalDetail` cuando estén disponibles; pueden ser null. No perder causa segura disponible ni exponer SQL, tokens, rutas o trazas.
 
-Solo se aplican campos `ID`, `DBT`, `PAG`, `TIPODOCUMENTO`, `ESTADO_FIRMA_DIGITAL`, `ENLASE` y `RADICADO`, con operadores `=`, `eq` o `equals`. `valueFrom` y `valueTo` no se usan aquí. Un filtro no permitido se ignora. El backend siempre agrega el filtro canónico `ENLASE = radicado`.
+Su presencia en Network no implementa automáticamente presentación en pantalla o console. Aplicar [ERR-01..08](../../../../Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md). HTTP 401 activa autenticación; 400/422 corrigen solicitud; 403 no se eleva por tener menú; 404/409 invalidan selección/contexto según el caso; errores inesperados conservan correlación. HTTP 200 con Rows vacío es éxito vacío.
 
-```json
-"structuredFilters": [
-  { "field": "TIPODOCUMENTO", "operator": "equals", "value": "Radicado" }
-]
-```
+Al cambiar gabinete, origen, radicado, tarea o modo, cancelar solicitudes anteriores o descartar respuestas obsoletas. Invalidar configuración de otro contexto. Después de ejecutar una opción, refrescar solo su contexto originador; no aplicar respuestas tardías a otra fila ni repetir escrituras inciertas.
 
-## 5. Ejemplos por contexto
+## 7. Verificación y tareas del consumidor
 
-Los valores Workflow provienen de E2E live del 19 de septiembre de 2026. Son evidencia, no fixtures permanentes.
+[Resultados reales SCRUM-503](../SCRUM-503-listado-documental-permisos-acciones/24-Resultados-E2E-Reales.md): 43 comprobaciones del listado y 12 de descriptores PASS, con API Kestrel y bases existentes. Se verificaron cinco orígenes, ambas fachadas, configuración/solo filas, filtros manipulados, IDs/total por SELECT independiente, menú/payloads/alias histórico y HTTP 400/401. Producción utilizó expediente 575. Las 158 pruebas aisladas incluyen HTTP Production y MySQL desechable para errores/sanitización.
 
-### 5.1 RADICACION
+No atribuir estos PASS a navegador, ejecución de opciones o GESTION_CORRESPONDENCIA independiente. Resultados originales SCRUM-405/SCRUM-407: [07-Pruebas.md](07-Pruebas.md) y copia histórica; el caso omitido de historial Workflow no se transforma en PASS.
 
-La propiedad se determina desde `IdUsuarioRadicador` del JWT; el body no puede sustituirla.
-
-```json
-{
-  "radicado": "2600466700064",
-  "resolutionSource": "RADICACION",
-  "tipo": "entrante",
-  "sourceModule": "RADICACION",
-  "documentRelationScope": "documentsOnly",
-  "page": 1,
-  "pageSize": 25,
-  "structuredFilters": [],
-  "includeConfig": true,
-  "viewMode": "flatDocuments"
-}
-```
-
-No enviar ruta, tarea ni modo Workflow. Omitir gabinete y campo. Se observó HTTP 200 con documento real 10024, fuente pública `RADICACION` y capacidad calculada de forma fail-closed; corridas posteriores pueden quedar vacías porque la base de pruebas cambia.
-
-### 5.2 GESTION_RESPUESTA
-
-Exige estados comunes válidos, `EstadoModuloRadicado == 1`, misma actividad efectiva y asignación directa al usuario autenticado.
-
-```json
-{
-  "radicado": "2500466700035",
-  "resolutionSource": "WORKFLOW",
-  "idRutaWorkflow": 9,
-  "idTareaWorkflow": 933,
-  "workflowAccessMode": "GESTION_RESPUESTA",
-  "sourceModule": "WORKFLOW",
-  "documentRelationScope": "documentsOnly",
-  "page": 1,
-  "pageSize": 25,
-  "structuredFilters": [],
-  "includeConfig": true,
-  "viewMode": "flatDocuments"
-}
-```
-
-Evidencia real: usuario Workflow 139, actividad 116, tarea 933, HTTP 200 y 10 documentos. El historial no concede ni revoca autoridad; se usa la asignación vigente. Una tarea ajena produjo 403.
-
-### 5.3 WORKFLOW_INBOX
-
-Exige estados comunes válidos, misma actividad efectiva, asignación directa y `TipoActividad == "ENLASE"` o `EstadoModuloRadicado == 0`.
-
-```json
-{
-  "radicado": "2500466700009",
-  "resolutionSource": "WORKFLOW",
-  "idRutaWorkflow": 9,
-  "idTareaWorkflow": 910,
-  "workflowAccessMode": "WORKFLOW_INBOX",
-  "sourceModule": "WORKFLOW",
-  "documentRelationScope": "documentsOnly",
-  "page": 1,
-  "pageSize": 25,
-  "structuredFilters": [],
-  "includeConfig": true,
-  "viewMode": "flatDocuments"
-}
-```
-
-Evidencia real: tarea 910 produjo HTTP 200 y documento 15356. Se verificaron 403 para tarea grupal sin asignación, tarea ajena y actividad diferente. El endpoint no asigna tareas.
-
-### 5.4 Consulta Previa
-
-No se simula cambiando `sourceModule`. Debe continuar usando `/ListaDocumentosRadicados/query`. El endpoint operacional no implementa `ResolutionSource=CONSULTA`.
-
-## 6. Contrato de salida
-
-```ts
-type AppResponses<T> = {
-  success: boolean;
-  message: string;
-  data: T | null;
-  meta: {
-    Total: number;
-    Page: number;
-    PageSize: number;
-    Status: string | null;
-    RequestId: string | null;
-    ResponseVersion: string | null;
-    RetryAfterMs: number | null;
-    Metadata: Record<string, unknown> | null;
-  } | null;
-  errors: AppError[];
-};
-```
-
-Aunque C# declara `object[]`, los errores emitidos tienen forma `AppError`: `Type`, `Code`, `Message`, `UserMessage` y `Field`.
-
-### 6.1 `includeConfig=true`: `DynamicUiTableDto`
-
-| Variable | Tipo | Uso frontend |
-|---|---|---|
-| `TableId` | `string` | Identidad estable. |
-| `Title` | `string` | Título visible. |
-| `Columns` | `UiColumnDto[]` | Definición dinámica. |
-| `Rows` | `UiRowDto[]` | Filas renderizables. |
-| `ToolbarActions` | `UiActionDto[]` | Acciones globales. |
-| `BulkActions` | `UiActionDto[]` | Acciones masivas. |
-| `RowActions` | `UiActionDto[]` | Acciones directas. |
-| `MenuActions` | `UiActionDto[]` | Catálogo, incluido `ver_documento`. |
-| `CellActions` | `UiCellActionDto[]` | Acción de la columna `acciones`. |
-| `UserClaims` | `string[]` | Información visual; no autoridad. |
-| `Pagination` | objeto o `null` | Página, tamaño y total. |
-| `Sorting` | objeto o `null` | Orden efectivo. |
-
-Ejemplo reducido de respuesta real de Gestión de Respuesta:
-
-```json
-{
-  "success": true,
-  "message": "OK",
-  "data": {
-    "TableId": "InboxListaDocumentosRadicado",
-    "Title": "Documentos relacionados",
-    "Columns": [
-      { "Key": "TIPODOCUMENTO", "Field": "TIPODOCUMENTO", "HeaderName": "Documento", "DataType": "text", "Visible": true },
-      { "Key": "acciones", "Field": "acciones", "DataType": "action", "IsActionColumn": true }
-    ],
-    "Rows": [
-      {
-        "Id": "doc-9921",
-        "RowId": "doc-9921",
-        "Values": {
-          "ID": 9921,
-          "DBT": -2,
-          "PAG": 1,
-          "TIPODOCUMENTO": "Radicado",
-          "ESTADO_FIRMA_DIGITAL": "0",
-          "ENLASE": "2500466700035",
-          "NOMBRE_GABINETE": "CORRESPO",
-          "ID_ALMACEN": 9921,
-          "SOURCE_MODULE": null
-        },
-        "Meta": {
-          "NodeType": "documento",
-          "ParentId": null,
-          "HasChildren": false,
-          "CanAddChild": false,
-          "CanDelete": false,
-          "DocumentId": 9921,
-          "IdAlmacen": 9921,
-          "NombreGabinete": "CORRESPO",
-          "SourceModule": null
-        }
-      }
-    ],
-    "Pagination": null,
-    "Sorting": { "SortField": "ID", "SortDir": "ASC" }
-  },
-  "meta": {
-    "Total": 10,
-    "Page": 1,
-    "PageSize": 25,
-    "Status": "success",
-    "RequestId": "0HNOMGSLOLQNQ:00000002",
-    "ResponseVersion": "1.0",
-    "RetryAfterMs": null,
-    "Metadata": null
-  },
-  "errors": []
-}
-```
-
-La respuesta real incluye todas las propiedades de columna y acciones `ver_documento`/`documento_menu`.
-
-### 6.2 Variables de fila
-
-| Campo | Tipo | Semántica |
-|---|---|---|
-| `Id` / `RowId` | `string` | Aliases, formato `doc-{ID}`. Usar como key visual. |
-| `Values` / `Cells` | objeto | Aliases del mismo contenido; elegir uno, no fusionarlos. |
-| `ID` | `number` | Identificador documental. |
-| `DBT` | `number` | Código heredado; no inferir permisos. |
-| `PAG` | `number` | Páginas informadas. |
-| `TIPODOCUMENTO` | `string` | Etiqueta; si falta, backend usa `DOC {ID}`. |
-| `ESTADO_FIRMA_DIGITAL` | `string` | Estado heredado; no convertir implícitamente a boolean. |
-| `ENLASE` | `string \| null` | Relación con el radicado; conserva grafía legacy. |
-| `NOMBRE_GABINETE` | `string` | Gabinete canónico. |
-| `ID_ALMACEN` | `number` | Identificador para operaciones documentales. |
-| `SOURCE_MODULE` | `string \| null` | Fuente pública cuando corresponde; no autoriza por sí sola. |
-| `Meta.CanDelete` | `boolean` | Mostrar eliminar solo si es exactamente `true`. |
-| `Meta.SourceModule` | `string \| null` | Fuente pública para DELETE especializado. |
-| `Meta.NombreGabinete` | `string` | Contexto canónico. |
-| `Meta.DocumentId` / `IdAlmacen` | `number` | Identificador canónico. |
-
-En Radicación, si `CanDelete=true`, enviar `sourceModule=RADICACION` al DELETE especializado. El backend traduce internamente a la política `PRODUCCION` y revalida. El frontend nunca envía la política efectiva.
-
-### 6.3 `includeConfig=false`: `DynamicUiRowsOnlyDto`
-
-```json
-{
-  "TableId": "InboxListaDocumentosRadicado",
-  "Rows": [],
-  "Pagination": { "Page": 1, "PageSize": 25, "Total": 0 }
-}
-```
-
-No buscar `data.Config`: esa envoltura no existe.
-
-### 6.4 Resultado vacío
-
-HTTP 200 con `message="Sin resultados"`, `Rows=[]` y `errors=[]` es éxito. Debe renderizarse como estado vacío, no error.
-
-## 7. Errores y reacción UI
-
-| HTTP | Código | Significado | Acción frontend |
-|---:|---|---|---|
-| 400 | `GD_OPERATIONAL_DOCUMENT_LIST_INVALID_REQUEST` | Request o combinación inválida. | Corregir; no reintentar automáticamente. |
-| 401 | Middleware | Sesión inválida. | Ejecutar flujo de autenticación. |
-| 403 | `GD_OPERATIONAL_DOCUMENT_LIST_FORBIDDEN` | Sin autoridad. | Mensaje genérico; no revelar existencia. |
-| 404 | `GD_OPERATIONAL_DOCUMENT_CONTEXT_NOT_FOUND` | Contexto inexistente. | Mostrar no encontrado. |
-| 409 | `GD_OPERATIONAL_DOCUMENT_CONTEXT_CONFLICT` | Contexto aportado contradice el canónico. | Invalidar caché y recargar. |
-| 422 | `GD_OPERATIONAL_DOCUMENT_SCOPE_UNSUPPORTED` | Alcance no soportado. | Corregir configuración. |
-| 500 | `GD_OPERATIONAL_DOCUMENT_LIST_UNEXPECTED` | Error inesperado. | Mensaje genérico y conservar `RequestId`. |
-
-Ejemplo real 403:
-
-```json
-{
-  "success": false,
-  "message": "No tiene acceso al contexto documental solicitado.",
-  "data": null,
-  "meta": { "Status": "rejected", "RequestId": "0HNOMH69EBAGM:00000006", "ResponseVersion": "1.0" },
-  "errors": [{
-    "Type": "Security",
-    "Code": "GD_OPERATIONAL_DOCUMENT_LIST_FORBIDDEN",
-    "UserMessage": "No tiene acceso al contexto documental solicitado.",
-    "Field": "context"
-  }]
-}
-```
-
-Ejemplo real 409:
-
-```json
-{
-  "success": false,
-  "message": "El contexto documental es ambiguo o inconsistente.",
-  "data": null,
-  "meta": { "Status": "rejected", "RequestId": "0HNOMH69EBAGM:00000007", "ResponseVersion": "1.0" },
-  "errors": [{
-    "Type": "Conflict",
-    "Code": "GD_OPERATIONAL_DOCUMENT_CONTEXT_CONFLICT",
-    "UserMessage": "El contexto documental es ambiguo o inconsistente.",
-    "Field": "context"
-  }]
-}
-```
-
-## 8. Flujo recomendado del cliente
-
-1. Obtener el contexto visible de la pantalla.
-2. Construir exactamente uno de los tres requests operacionales.
-3. Cancelar la solicitud previa al cambiar radicado, ruta, tarea o modo, o descartar respuestas obsoletas.
-4. Tratar 200 vacío como `empty`.
-5. Renderizar columnas y acciones desde `data` con `includeConfig=true`.
-6. Mostrar eliminar únicamente con `row.Meta?.CanDelete === true`.
-7. Conservar `meta.RequestId` para soporte sin registrar JWT, aliases ni contenido documental.
-
-```ts
-const response = await api.post<AppResponses<DynamicUiTableDto>>(
-  "/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query",
-  request,
-  { signal }
-);
-
-if (!response.data.success) {
-  throw new OperationalListError(
-    response.data.errors?.[0]?.Code,
-    response.data.meta?.RequestId,
-    response.data.errors?.[0]?.UserMessage ?? response.data.message
-  );
-}
-
-const rows = (response.data.data.Rows ?? []).map(row => ({
-  ...row,
-  canDelete: row.Meta?.CanDelete === true
-}));
-```
-
-## 9. Checklist frontend
-
-- Endpoint completo y JWT configurados.
-- RADICACION y WORKFLOW producen bodies mutuamente exclusivos.
-- Los modos Workflow se eligen por pantalla, no por heurística.
-- No se envían usuario, alias, actividad ni permisos.
-- `PRODUCCION` no se usa en código nuevo.
-- Gabinete y campo se omiten salvo compatibilidad controlada.
-- `structuredFilters` siempre es un arreglo.
-- 200 con `Rows=[]` es vacío válido.
-- `Values`/`Cells` e `Id`/`RowId` se tratan como aliases.
-- DELETE queda fail-closed con `Meta.CanDelete === true`.
-- 409 invalida el contexto cacheado.
-- Se preserva `RequestId` sin exponer datos sensibles.
-- Hay pruebas de 200 con datos, 200 vacío, 400, 401, 403, 404, 409, 422, 500 y respuesta tardía descartada.
-
-## 10. Límites conocidos
-
-- Refleja backend compilado y evidencia E2E disponible; no certifica una implementación React.
-- Los datos E2E son mutables y no deben codificarse como constantes.
-- El escenario historial propio sobre tarea actualmente ajena fue omitido por decisión explícita del solicitante el 2026-09-20 al no existir contexto/fixture live. Permanece `blocked/not-run`, no se declara PASS y no altera el contrato frontend.
-- La prueba documental valida estructura, no todos los comportamientos en ejecución.
+Implementar FE-01..FE-07 de [SCRUM-503](../SCRUM-503-listado-documental-permisos-acciones/06-Documento-Tecnico-Frontend.md): tipado/negociación, menú, handlers, PATCH estricto, contexto originador, pruebas del consumidor y E2E reales de navegador supervisadas. Esta actualización documental no implementa React ni declara publicación/merge.

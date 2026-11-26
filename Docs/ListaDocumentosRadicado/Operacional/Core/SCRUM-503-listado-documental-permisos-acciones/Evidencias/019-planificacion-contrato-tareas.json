@@ -1,0 +1,244 @@
+{
+  "issue": "SCRUM-503",
+  "recordedAtUtc": "2026-11-25T16:52:56.302Z",
+  "scope": "planning_and_documentation_only",
+  "userInstruction": "creo que estas tareas las puedes adelantar tu",
+  "authorizationInterpretation": "Advance contract/design/specifications/task preparation. Preserve previous Q decisions and no-production-code exploration boundary. Do not record a new functional approval or runtime acceptance.",
+  "codeHead": "d4d4df1fb158d5e9aed94415dcc98957c8ed468b",
+  "productionCodeChanged": false,
+  "frontendCodeChanged": false,
+  "httpRequestsExecuted": false,
+  "e2eExecuted": false,
+  "buildExecuted": false,
+  "databaseAccessExecuted": false,
+  "published": false,
+  "architectureApproval": false,
+  "fullDocValidationExecuted": false,
+  "requirementsCovered": 17,
+  "decisionsCovered": 12,
+  "acceptanceCriteria": 14,
+  "taskPlan": {
+    "total": 66,
+    "completedDocumentationOrInventory": [
+      "1.1",
+      "2.1",
+      "2.4",
+      "2.5",
+      "3.1",
+      "3.2",
+      "3.3",
+      "6.5"
+    ],
+    "pending": 58,
+    "pendingComplexity": {
+      "S": 14,
+      "M": 44,
+      "L": 0
+    },
+    "frontendSeparatePendingTasks": 8
+  },
+  "checks": [
+    {
+      "command": "openspec.cmd status --change scrum-503-p-be-actualizar-listado-documental-permi --json",
+      "exitCode": 0,
+      "result": "design and specs done as planning artifacts; not implementation status"
+    },
+    {
+      "command": "openspec.cmd validate scrum-503-p-be-actualizar-listado-documental-permi --strict",
+      "exitCode": 0,
+      "result": "Change is valid"
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check",
+      "exitCode": 0,
+      "result": "No whitespace errors"
+    },
+    {
+      "command": "node (inline static planning checks)",
+      "result": "Unique task IDs, area/origin/complexity/verification, D/RQ coverage, 8 closed documentation/inventory tasks only, 8 separate FE tasks, 14 acceptance criteria, local links valid, 21 source hashes from 018 unchanged"
+    }
+  ],
+  "remainingTechnicalWork": [
+    "1.2: finalize canonical PR/DA/MIG input from inspected sources within existing list",
+    "2.2: complete exact permission/reader/login/consumer matrix",
+    "1.3/2.3: reconcile native composition and prepare scoped sibling handoffs",
+    "Implement and verify contracts/ports before claiming runtime compatibility",
+    "Real E2E cases and mutations require agreed data/environment and user supervision"
+  ],
+  "limitations": [
+    "No build/unit/contract/HTTP/MySQL integration/browser tests executed in this phase",
+    "No ERR/LEG/DOC implementation PASS or architecture-review fabricated",
+    "No native orchestration sync/new/publish run that could overwrite the current design/spec or launch external operations",
+    "Existing uncommitted documentation and earlier evidence remain preserved"
+  ],
+  "artifacts": [
+    {
+      "path": "openspec/changes/scrum-503-p-be-actualizar-listado-documental-permi/proposal.md",
+      "sha256": "a86fcc8110cbee5811259715d4b8531e12013aeab8210890ab1e3a47651a90bb"
+    },
+    {
+      "path": "openspec/changes/scrum-503-p-be-actualizar-listado-documental-permi/design.md",
+      "sha256": "bd23650cc4f7576d4c6559a13b344a7f8fde3f7ea97786160381cd13e55dadc0"
+    },
+    {
+      "path": "openspec/changes/scrum-503-p-be-actualizar-listado-documental-permi/refinement.md",
+      "sha256": "52c6d4620690713bf3344da248478e9f1523278215957296a2e55428d664f851"
+    },
+    {
+      "path": "openspec/changes/scrum-503-p-be-actualizar-listado-documental-permi/specs/jira-scrum-503/spec.md",
+      "sha256": "cda0c43665d335ce5adce8b331151a068d9b458ad74602f6695bfc360557cbd5"
+    },
+    {
+      "path": "openspec/changes/scrum-503-p-be-actualizar-listado-documental-permi/tasks.md",
+      "sha256": "aade27426b5f89c0ff5eb4e96ab29d30ead821bf4e2c094a67f8f5d9e6b0bfd1"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/01-Resumen.md",
+      "sha256": "41b3306d9ba6ed9b6a6bd0796affb46dfad04e703242330b1782167149cc2590"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/05-Contratos-Api.md",
+      "sha256": "26dd1f9b52db700d6396883239ebfbbff0487478b6fd80506e893df196ff3bf1"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/06-Documento-Tecnico-Frontend.md",
+      "sha256": "0b93584eb6cad1a976d500cc2b3d511246139c1398331a8b6aab1c935e7a3b62"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/07-Pruebas.md",
+      "sha256": "f7a5ae730c911aff702e9a887855117b177f8375ca62d6a2065bc25ab3390980"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/13-Plan-Tareas-Y-Aceptacion.md",
+      "sha256": "45ee091f4891c8480c485fa25e71f2f5571a9a0f9da07219140323d1baf3ef31"
+    }
+  ],
+  "previousReviewedSourcesVerifiedUnchanged": [
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/documentalWorkbench/types/listaDocumentos.types.ts",
+      "sha256": "337ac891f9e3940fb2b5c1ed059586602473823f12ad8311a54f1f7aa34f635f"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/documentalWorkbench/types/documentalWorkbench.types.ts",
+      "sha256": "7578d2aa302336a2eefbbcc6e9d2ebfe5296f83c7c387dc38d0133a7d79e61d8"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/documentalWorkbench/adapters/listaDocumentosTable.mapper.ts",
+      "sha256": "8664462f37a400539e74c28751da3216e40a20c93b1b4ffa9fee769980928796"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/documentalWorkbench/adapters/listaDocumentosQueryPlan.mapper.ts",
+      "sha256": "44ffa59258da9d31a383a304fd7535b3ce2509448418bc02b920fc9efe95f5e5"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/documentalWorkbench/services/listaDocumentosRadicados.service.ts",
+      "sha256": "2b6945bd9c71adfdc303127664fb38c958a594ac9767187394a57fd99f10b409"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/documentalWorkbench/dataSources/listaDocumentosRadicados.dataSource.ts",
+      "sha256": "fe2838cb76416f4f5c6034a2c76b42c22b12b843132d0e28ac45a2c2e496c925"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/app/Components/UI/AppTable/utils/dynamicUiActionMapper.ts",
+      "sha256": "6edbd008c259d798fcf18f7fd2c43b714cc3654cb13c647a6f34147ecc4449b1"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/app/Components/UI/AppTable/utils/dynamicUiActionGuard.ts",
+      "sha256": "daaeffd461b044c82e6bef58369513b90bc001d597e761d8811bd2fce386006c"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/app/Components/UI/AppTable/utils/dynamicUiActionPayloadBuilder.ts",
+      "sha256": "2f5f8f9ccb578c322f768fb15c4c78b37b3f81291c1cb9ce2a57c6f55e8c7703"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/app/Components/UI/AppTable/utils/dynamicUiActionBehaviorResolver.ts",
+      "sha256": "9d162c118467e797070a19e18a82869313ccb0a736017d0a39b578e234a90be4"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/app/Components/UI/AppTable/types/dynamicUiTableAction.types.ts",
+      "sha256": "bc21e8b66aca53b5dd59d1b51ed262beb90f9888e75dce792378d626d441896d"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/app/Components/UI/AppTable/types/dynamicUiTable.types.ts",
+      "sha256": "0052f882e0ea022a029ad2a392e2fbda6b9b6b477acd804fc14f517839261a81"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/app/Components/UI/AppTable/adapters/dynamicUiToAgGridColumns.ts",
+      "sha256": "fe6a69a9ca3c4189797c045780fe65625482946acb854ffc6eaee70ef523203b"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/documentalWorkbench/adapters/listaDocumentosTable.mapper.test.ts",
+      "sha256": "3e042e89f4b33743606f31935fbedfff13d98dc3f0cec4bca8dd843f8f381432"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/documentalWorkbench/adapters/listaDocumentosQueryPlan.mapper.test.ts",
+      "sha256": "b477639951b310139ce215dbf9351456aebff14ea25960be215d4bec41002abd"
+    },
+    {
+      "path": "../MiApp.DTOs/DTOs/UI/MuiTable/DynamicUiTableDtos.cs",
+      "sha256": "51ed13f1672c3d837c62c5956a1417654da9a2aa4df4e4b8c14d9f24833f87d5"
+    },
+    {
+      "path": "../MiApp.DTOs/DTOs/Utilidades/AppResponses.cs",
+      "sha256": "e3f4632945fb4fb4ef891727680e2bfe8bca5f5f9b7641dd7604265b0cad85d1"
+    },
+    {
+      "path": "../DocuArchi.Api/Program.cs",
+      "sha256": "87587c6460d034c949426bfd0beb538a82edfe862fa3cc819d741f1a7d8ab1b5"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs",
+      "sha256": "f48a549923732e5a4ebfad063a091857f9bd40c5993e2318b154e6f757a39d0e"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosOperacionalService.cs",
+      "sha256": "08b55d9a8d8bf729088251dc61c429ceacf166dbd3c5ede73cfd3c97c91f7c00"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md",
+      "sha256": "e15be5f533c4a439a1f001138fbd9dbc1fe1d548dfb095c1439d9607d6030514"
+    }
+  ],
+  "additionalSourcesInspected": [
+    {
+      "path": "../MiApp.DTOs/DTOs/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosDtos.cs",
+      "sha256": "21e94ed60fcf4a7cadfa937e34bf5caa319262609b8779de0288efd5d6460c3b"
+    },
+    {
+      "path": "../MiApp.Models/Models/GestorDocumental/ContextoDocumental/ContextoDocumentalModels.cs",
+      "sha256": "385fa785e38f1ec0983c20bef2b1f7770e0a73a34b350eb3a31f030ee8816863"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/IListaDocumentosRadicadosRepository.cs",
+      "sha256": "712be60daa553c999c31016addd9cd3e643b5d9a5fe8b4490398254ad3517e36"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/ContextoDocumental/IContextoDocumentalRepository.cs",
+      "sha256": "d69e715a30e29dfea1393c571715462d7836b91692482b456eedaa774a0dcf48"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs",
+      "sha256": "27339ee17e1e3b5f29c4eb0675ab2e1caa5e7aaab9f8acfd8858aecb53dbae68"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/GestionDocumentalClaimsBuilder.cs",
+      "sha256": "d615d9b45307a34ef1b334461e3a59cf1359d26abf2220b68fcb91cb810f1b30"
+    },
+    {
+      "path": "../DocuArchi.Api/Infrastructure/DependencyInjection/GestorDocumentalServiceCollectionExtensions.cs",
+      "sha256": "2098acc4a4c8b7faf19083898fac09ec77478e7bc55409a7012377f0f56f2bdb"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md",
+      "sha256": "61eb3e82e4f0469120a2e3c390021d6e931ff049f951f34c071af5210033d2ed"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md",
+      "sha256": "005d89e519444a8b87fd48c9326c970aeecdd1747f9816ff905f68b0634f7a3f"
+    },
+    {
+      "path": "Docs/Architecture/ListaDcoumentosRadicado/Prompt/PROMPT-FE-INTEGRAR-LISTADO-DOCUMENTAL-TIPOLOGIA-Y-OPCIONES.md",
+      "sha256": "8a2524184a51c00c29909a43be645bb27b7b06d14b277c44161fcd75f216ddc6"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+    "issue":  "SCRUM-503",
+    "recordedAtUtc":  "2026-11-26T14:25:01.473Z",
+    "scope":  "Actualización textual frontend, sin cambios de APIs o implementación React",
+    "status":  "passed",
+    "prompt":  {
+                   "path":  "Docs/Architecture/ListaDcoumentosRadicado/Prompt/PROMPT-FE-INTEGRAR-LISTADO-DOCUMENTAL-TIPOLOGIA-Y-OPCIONES.md",
+                   "sha256":  "4618ad4baa78f74134c419f0f2b898fef77c7259bf02b2b8512689553668ad1d"
+               },
+    "previous":  {
+                     "manifest":  "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Refinamiento-Historico/2026-11-26-antes-actualizar-prompt-frontend/manifest.json",
+                     "sha256":  "8a2524184a51c00c29909a43be645bb27b7b06d14b277c44161fcd75f216ddc6"
+                 },
+    "textualReview":  {
+                          "status":  "pass",
+                          "summary":  {
+                                          "blockers":  0,
+                                          "major":  0,
+                                          "minor":  0,
+                                          "info":  1
+                                      },
+                          "path":  "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/033-prompt-review.json",
+                          "sha256":  "991fb2962008ca048880b53c34e52d9e5ae542f96622f75e3dba1653281fe26b",
+                          "command":  "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/opsxj.ps1 prompt-review Docs/Architecture/ListaDcoumentosRadicado/Prompt/PROMPT-FE-INTEGRAR-LISTADO-DOCUMENTAL-TIPOLOGIA-Y-OPCIONES.md"
+                      },
+    "manualReview":  {
+                         "reviewedBy":  "Codex",
+                         "status":  "passed",
+                         "explanation":  "Contrato y menú 05/14/18/22; evidencias funcionales 025/029; guía SCRUM-405 actualizada; PATCH SCRUM-500; queryPlan/datasource React inspeccionados. Sin matrices de capacidades, escritores nuevos o atribución de E2E backend a navegador."
+                     },
+    "linksChecked":  [
+                         {
+                             "target":  "../../../ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/05-Contratos-Api.md",
+                             "exists":  true
+                         },
+                         {
+                             "target":  "../../../ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/18-Contrato-Referencias-Y-Traspaso-Resolutores.md",
+                             "exists":  true
+                         },
+                         {
+                             "target":  "../../../ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/14-Ajuste-Menu-Cinco-Opciones.md",
+                             "exists":  true
+                         },
+                         {
+                             "target":  "../../../ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/06-Documento-Tecnico-Frontend.md",
+                             "exists":  true
+                         },
+                         {
+                             "target":  "../../../ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/22-Prompt-Integracion-Frontend.md",
+                             "exists":  true
+                         },
+                         {
+                             "target":  "../../../ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/06-Documento-Tecnico-Frontend.md",
+                             "exists":  true
+                         },
+                         {
+                             "target":  "../../../ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/05-Contratos-Api.md",
+                             "exists":  true
+                         },
+                         {
+                             "target":  "../../../ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/24-Resultados-E2E-Reales.md",
+                             "exists":  true
+                         },
+                         {
+                             "target":  "../../../ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/029-e2e-real-consolidada.json",
+                             "exists":  true
+                         },
+                         {
+                             "target":  "../../../ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/029-descriptores-reales-pass.json",
+                             "exists":  true
+                         },
+                         {
+                             "target":  "../../../ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Contratos/HTTP-Observado/029-operacional-produccion-real-proyeccion.json",
+                             "exists":  true
+                         },
+                         {
+                             "target":  "../../../GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/06-Contrato-HTTP.md",
+                             "exists":  true
+                         },
+                         {
+                             "target":  "../../../GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/13-Integracion-HTTP-Y-E2E.md",
+                             "exists":  true
+                         },
+                         {
+                             "target":  "../../../GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/26-Refinamiento-Propuesto-Gestion-Respuesta-Workflow.md",
+                             "exists":  true
+                         },
+                         {
+                             "target":  "PROMPT-BE-ACTUALIZAR-LISTADO-DOCUMENTAL-PERMISOS-Y-ACCIONES.md",
+                             "exists":  true
+                         },
+                         {
+                             "target":  "../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md",
+                             "exists":  true
+                         },
+                         {
+                             "target":  "../../Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md",
+                             "exists":  true
+                         },
+                         {
+                             "target":  "../../Core/REGLA-LEGIBILIDAD-METODOS.md",
+                             "exists":  true
+                         },
+                         {
+                             "target":  "../../../../AGENTS.md",
+                             "exists":  true
+                         }
+                     ],
+    "backendCodeChanged":  false,
+    "frontendCodeChanged":  false,
+    "realE2EExecuted":  false,
+    "documentationValidation":  {
+                                    "report":  "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/033-validacion-documental-local.json",
+                                    "scope":  "Fuentes/inventario/diagramas/casos backend explícitos de SCRUM-503; no valida TypeScript ni ejecución del prompt.",
+                                    "status":  "passed",
+                                    "sha256":  "fd900b399f5b8119b622820c6808e0ddfc3b8ac397a77b7643f52d8d070d8f98"
+                                }
+}

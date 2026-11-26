@@ -1,5 +1,22 @@
 # Flujo técnico detallado final
 
+## Recorrido vigente tras SCRUM-503
+
+1. El controller existente obtiene actor/aliases del JWT y conserva el HTTP de su fachada.
+2. El servicio valida la versión del menú y referencias del origen; descarta predicados internos no acreditados.
+3. El servicio de contexto selecciona uno de cinco resolutores. WF/RA conservan tarea/radicado/ENLASE; PR/DA/MIG acreditan referencias persistidas del documento sin radicado ficticio.
+4. El repository compartido consulta filas y total con el mismo ámbito canónico, no sustituible por filtros del cliente.
+5. La evaluación histórica de eliminación conserva su catálogo y CanDelete fail-closed; no decide las demás opciones.
+6. El mapper conserva ID/gabinete/origen aunque CanDelete=false. El menú v2 agrega DocumentContext y cinco descriptores operacionales; Consulta v2 ofrece solo versiones.
+7. Los fallos conservan causa interna y publican diagnóstico seguro/correlación. Listar no invoca ejecutores ni escritores SQL/XML o almacenamiento.
+
+Firmas, diagramas y casos completos vigentes: [inventario 19](../SCRUM-503-listado-documental-permisos-acciones/19-Inventario-Tecnico.md), [secuencia](../SCRUM-503-listado-documental-permisos-acciones/Diagramas/02-Secuencia.md) y [casos 20](../SCRUM-503-listado-documental-permisos-acciones/20-Casos-De-Uso.md). La implementación/documentación propia de la ampliación no se acumula en esta carpeta original.
+
+## Detalle base conservado SCRUM-405/SCRUM-407
+
+El recorrido exhaustivo siguiente conserva la explicación original WF/RA, sus firmas/condiciones y respuesta anterior del menú. No cubre por sí solo los tres resolutores nuevos o la respuesta v2; se consulta junto al recorrido vigente anterior. La [copia previa completa](../SCRUM-503-listado-documental-permisos-acciones/Refinamiento-Historico/2026-11-26-antes-actualizar-documentacion-405/manifest.json) conserva trazabilidad.
+
+
 ## Convención
 
 - `[Código]`: clase, interfaz o método compilado, escrito con su nombre exacto.

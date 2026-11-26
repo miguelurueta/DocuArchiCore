@@ -1,12 +1,16 @@
 # SCRUM-405 — Lista de documentos por radicado operacional
 
-## Alcance verificado
+Actualización posterior: [SCRUM-503](../SCRUM-503-listado-documental-permisos-acciones/01-Resumen.md) amplía esta API con menú negociado y resolutores propios PR/DA/MIG. Para integrar el frontend, comenzar por la [actualización de la guía técnica](06-Documento-Tecnico-Frontend.md#actualización-de-integración-scrum-503--2026-11-26), que enlaza contratos, traspaso React y pruebas vigentes. El contenido siguiente conserva el alcance y la evidencia originales de SCRUM-405.
 
-Se implementa una frontera autenticada separada para listar documentos operacionales sin convertir la API CONSULTA en una API de mutación. El cambio revisa `DocuArchi.Api`, `MiApp.Services`, `MiApp.Repository` y las pruebas/documentación de `DocuArchiCore`.
+## Estado vigente tras SCRUM-503
 
-`MiApp.DTOs` y `MiApp.Models` se reutilizan sin cambios. `DocuArchiCore.react` está expresamente fuera del alcance y no fue modificado.
+La frontera autenticada original se conserva y SCRUM-503 amplía el componente con cinco resolutores, menú negociado y diagnóstico de errores seguro. Consulta permanece de lectura. El listado devuelve datos/referencias/descriptores y cada módulo valida y ejecuta su operación.
 
-## Ficha obligatoria del cambio
+SCRUM-503 modifica API, Services, Repository, DTOs y Models; Core coordina pruebas/documentación. React permanece como entrega separada. [Contrato vigente](05-Contratos-Api.md), [guía frontend](06-Documento-Tecnico-Frontend.md) e [inventario completo actual](../SCRUM-503-listado-documental-permisos-acciones/19-Inventario-Tecnico.md).
+
+Validación posterior: 158 pruebas aisladas PASS y 55 comprobaciones reales backend PASS, con cinco orígenes y ambas fachadas; sin ejecución de opciones ni navegador. [Resultados propios de SCRUM-503](../SCRUM-503-listado-documental-permisos-acciones/24-Resultados-E2E-Reales.md). Los datos/resultados de la ficha siguiente pertenecen a SCRUM-405 y no se reutilizan como PASS de la ampliación.
+
+## Ficha histórica de SCRUM-405
 
 | Campo | Detalle |
 |---|---|

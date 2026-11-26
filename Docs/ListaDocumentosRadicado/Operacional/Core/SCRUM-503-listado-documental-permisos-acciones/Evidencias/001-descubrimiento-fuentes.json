@@ -1,0 +1,224 @@
+{
+    "issue":  "SCRUM-503",
+    "recordedAtUtc":  "2026-11-25T12:03:39.9603255Z",
+    "phase":  "static_discovery",
+    "repositories":  [
+                         {
+                             "repo":  "DocuArchiCore",
+                             "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+                             "head":  "fa08b821ad53df81e935aae28f2c8ae567140e08",
+                             "branch":  "scrum-503-p-be-actualizar-listado-documental-permi",
+                             "trackedChanges":  [
+
+                                                ]
+                         },
+                         {
+                             "repo":  "DocuArchi.Api",
+                             "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+                             "head":  "c3bd0cdabfa581dc1a5876041df898ad3dd77d04",
+                             "branch":  "main",
+                             "trackedChanges":  [
+                                                    " M DocuArchi.Api.csproj.user",
+                                                    " M appsettings.Development.json"
+                                                ]
+                         },
+                         {
+                             "repo":  "MiApp.DTOs",
+                             "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs",
+                             "head":  "f5e0602a53d9e445f367068b01eaecd9bf5f07fc",
+                             "branch":  "main",
+                             "trackedChanges":  [
+
+                                                ]
+                         },
+                         {
+                             "repo":  "MiApp.Models",
+                             "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+                             "head":  "273d7d179faeb53cb204b5039c226a0689387184",
+                             "branch":  "main",
+                             "trackedChanges":  [
+
+                                                ]
+                         },
+                         {
+                             "repo":  "MiApp.Repository",
+                             "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+                             "head":  "b2bb143fb5db3e00280b699f4c78c3e276c40f6e",
+                             "branch":  "main",
+                             "trackedChanges":  [
+
+                                                ]
+                         },
+                         {
+                             "repo":  "MiApp.Services",
+                             "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+                             "head":  "c16ce11c9b71baa517036290a580ed881501cc15",
+                             "branch":  "main",
+                             "trackedChanges":  [
+
+                                                ]
+                         },
+                         {
+                             "repo":  "DocuArchiCore.Abstractions",
+                             "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore.Abstractions",
+                             "head":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+                             "branch":  "main",
+                             "trackedChanges":  [
+
+                                                ]
+                         },
+                         {
+                             "repo":  "DocuArchiCore.react",
+                             "root":  "D:/imagenesda/React/DocuArchiCore.react",
+                             "head":  "4ae555098f169dceaef1b5899045f59ca12c327c",
+                             "branch":  "main",
+                             "trackedChanges":  [
+                                                    " M package-lock.json"
+                                                ],
+                             "readOnlyContext":  true
+                         }
+                     ],
+    "sources":  [
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/IListaDocumentosRadicadosRepository.cs",
+                        "sha256":  "712be60daa553c999c31016addd9cd3e643b5d9a5fe8b4490398254ad3517e36"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs",
+                        "sha256":  "f48a549923732e5a4ebfad063a091857f9bd40c5993e2318b154e6f757a39d0e"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosOperacionalService.cs",
+                        "sha256":  "08b55d9a8d8bf729088251dc61c429ceacf166dbd3c5ede73cfd3c97c91f7c00"
+                    },
+                    {
+                        "path":  "../MiApp.DTOs/DTOs/UI/MuiTable/DynamicUiTableDtos.cs",
+                        "sha256":  "51ed13f1672c3d837c62c5956a1417654da9a2aa4df4e4b8c14d9f24833f87d5"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs",
+                        "sha256":  "27339ee17e1e3b5f29c4eb0675ab2e1caa5e7aaab9f8acfd8858aecb53dbae68"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/GestionDocumentalClaimsBuilder.cs",
+                        "sha256":  "d615d9b45307a34ef1b334461e3a59cf1359d26abf2220b68fcb91cb810f1b30"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/WorkflowClaimsBuilder.cs",
+                        "sha256":  "6ef55f6ad9e12d3cf8b500508cc8859cc26c770c053fd0f0377532afccc5cd80"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/PermissionClaimsOrchestrator.cs",
+                        "sha256":  "951565ad9059b8f2e1f20dabd8d9212db2cb358f53a028246fec1f2f40cd6660"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/Workflow/Inicio/IncioModuloWorkflowL.cs",
+                        "sha256":  "d5f816cad7dc0e382c04cdbf41ebe38c36eb2b771a8e1218bd3cd0d02d84e56b"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/Inicio/InicioModuloGestorL.cs",
+                        "sha256":  "ca4eb77edb10d894fc014f4d1d9e7b1580bfca4e8b5976480dd02db359110c86"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/Autenticacion/TokenService.cs",
+                        "sha256":  "a85e331b1d8b63329de47b4738af2a3c5e5dcd576ecff24396e7f20721955d2a"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/Workflow/usuario/PermisosUsuarioWorkflowR.cs",
+                        "sha256":  "5f370b4d38cac0619c51d217f87a53e01e64c21d283fc9f5437ebe6534fd1b83"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/GestorDocumental/usuario/RemitDestInternoPerfilProduccionR.cs",
+                        "sha256":  "e306e21796ea8c695e569d5abcc5a117b6f6111bb192c3c5ef23da88aaebdf96"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/Rules/DeleteOwnershipRule.cs",
+                        "sha256":  "7bfb582eeb7d3728e749b5c72189b865cc495a064277f0cdf047de7406b48b24"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/TipologiasDocumentales/Actualizacion/AutorizacionActualizacionTipologiaService.cs",
+                        "sha256":  "bb1511176f35ecc27b0068e1717696d7817f31bdc03ed44f3a08235b93876c11"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/TipologiasDocumentales/Actualizacion/PreparadorTransaccionalTipologia.cs",
+                        "sha256":  "559c92229b89eaf0ffeb70d791ea5985aa540ba6b7033dd2beba308921842728"
+                    },
+                    {
+                        "path":  "../DocuArchi.Api/Controllers/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacionalController.cs",
+                        "sha256":  "5295a95a173b325cdd065b7e0664469dc270836d463f66bab72aeda1ca4009c9"
+                    },
+                    {
+                        "path":  "../DocuArchi.Api/Controllers/GestorDocumental/Documentos/ListaDocumentosRadicadoController.cs",
+                        "sha256":  "0fb99df3af12aaa68f0da2df2db0dea75ff9c4f75edbb1f56443c3f4787f53f9"
+                    },
+                    {
+                        "path":  "../DocuArchi.Api/Controllers/GestorDocumental/TipologiasDocumentales/Actualizacion/WorkflowRadicacion/ActualizarTipologiaWorkflowRadicacionController.cs",
+                        "sha256":  "f59b2f01368233b1eaa2ba6c771207816289db31ada6538e01e67f565ff7dc0a"
+                    },
+                    {
+                        "path":  "../MiApp.DTOs/DTOs/GestorDocumental/TipologiasDocumentales/Actualizacion/ActualizarTipologiaWorkflowRadicacionRequestDto.cs",
+                        "sha256":  "854c5dc1671d63587baf413353497fb0a2f5f832151a4b08fe50267d4a96108c"
+                    },
+                    {
+                        "path":  "../DocuArchi.Api/Program.cs",
+                        "sha256":  "87587c6460d034c949426bfd0beb538a82edfe862fa3cc819d741f1a7d8ab1b5"
+                    },
+                    {
+                        "path":  "tests/TramiteDiasVencimiento.Tests/ListaDocumentosRadicadosRepositoryIntegrationTests.cs",
+                        "sha256":  "39ca2b4f7723295cf890221be64fa4126c61f1be5626bda738e2cab167788ee6"
+                    },
+                    {
+                        "path":  "Docs/Architecture/ListaDcoumentosRadicado/Prompt/PROMPT-BE-ACTUALIZAR-LISTADO-DOCUMENTAL-PERMISOS-Y-ACCIONES.md",
+                        "sha256":  "603bbbf793f966d0523edb294323409ce4d07b1fd5ab6662d854e7f67ac0b3d5"
+                    },
+                    {
+                        "path":  "Docs/Architecture/ListaDcoumentosRadicado/Exploracion/2026-11-24-exploracion-listado-documentos-permisos-por-modulo.md",
+                        "sha256":  "b18294187c85983e6aad6704320ea77f8826a4eec5a3dfa95b6cee10b6778fe1"
+                    },
+                    {
+                        "path":  "Docs/Architecture/ListaDcoumentosRadicado/Exploracion/2026-11-24-candidatos-prompts-backend-frontend-listado-documental.md",
+                        "sha256":  "af9a55e12110595789530328d4d7d5a22d6d5c4b47ef0eabe78f02a443aa66a7"
+                    },
+                    {
+                        "path":  "D:/imagenesda/React/DocuArchiCore.react/src/modules/documentalWorkbench/adapters/listaDocumentosTable.mapper.ts",
+                        "sha256":  "8664462f37a400539e74c28751da3216e40a20c93b1b4ffa9fee769980928796",
+                        "readOnlyContext":  true
+                    },
+                    {
+                        "path":  "D:/imagenesda/React/DocuArchiCore.react/src/modules/documentalWorkbench/adapters/listaDocumentosQueryPlan.mapper.ts",
+                        "sha256":  "44ffa59258da9d31a383a304fd7535b3ce2509448418bc02b920fc9efe95f5e5",
+                        "readOnlyContext":  true
+                    },
+                    {
+                        "path":  "D:/imagenesda/React/DocuArchiCore.react/src/modules/documentalWorkbench/types/listaDocumentos.types.ts",
+                        "sha256":  "337ac891f9e3940fb2b5c1ed059586602473823f12ad8311a54f1f7aa34f635f",
+                        "readOnlyContext":  true
+                    }
+                ],
+    "privateFiles":  [
+                         {
+                             "path":  "../DocuArchi.Api/DocuArchi.Api.csproj.user",
+                             "sha256":  "7e8e8b9ed737465091f51058e256c51e1ae9b40a366eea4d6b60e186a6ca7788",
+                             "purpose":  "preservation only; content not recorded"
+                         },
+                         {
+                             "path":  "../DocuArchi.Api/appsettings.Development.json",
+                             "sha256":  "6c5369519d95ef8650c3b997d764f56c73bdb195cf1b2b543a95e003c968780b",
+                             "purpose":  "preservation only; content not recorded"
+                         }
+                     ],
+    "businessSqlExecuted":  false,
+    "httpApiTestsExecuted":  false,
+    "productCodeChanged":  false,
+    "storageChanged":  false,
+    "functionalDecisions":  {
+                                "Q02":  "awaiting user response",
+                                "Q01":  "awaiting user response",
+                                "Q03":  "awaiting user response"
+                            },
+    "limitations":  [
+                        "Static source inspection is not runtime acceptance.",
+                        "Historical schema evidence is not a fresh database verification.",
+                        "The pre-existing integration test file contains a skipped empty placeholder; it is not integration coverage."
+                    ]
+}

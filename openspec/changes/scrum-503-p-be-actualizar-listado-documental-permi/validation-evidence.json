@@ -1,0 +1,37 @@
+{
+    "schemaVersion":  1,
+    "createdAtUtc":  "2026-10-15T13:03:20Z",
+    "generatedAtUtc":  "2026-11-26T15:59:19Z",
+    "updatedAtUtc":  "2026-11-26T15:59:19Z",
+    "issueKey":  "SCRUM-503",
+    "changeName":  "scrum-503-p-be-actualizar-listado-documental-permi",
+    "commitSha":  "941b09c30f14c5ec5690a3c9cfdb895d5fc79576",
+    "source":  "Revalidacion de procedencia 036: HTTP/OpenAPI real 029 PASS en Core 885a905, 55 comprobaciones y Swagger200. Desde ese commit solo Docs/OpenSpec en Core; cinco arboles productivos satelite identicos. Evidencias originales conservadas. No es una nueva ejecucion API/E2E ni API del workspace reconstruido.",
+    "result":  "PASS",
+    "checks":  [
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "repo_build",
+                       "status":  "PASS",
+                       "source":  "Native local-delivery development verified seven habitual checkouts at commits; dotnet build solution exit 0. Evidence 027; 158 tests in 025, exact 16 production and six test files unchanged. Not api_run/swagger or full_reconstruct.",
+                       "generatedAtUtc":  "2026-11-26T01:06:15Z",
+                       "commitSha":  "21b1db34bb081cb6e406b627f414f0640ddc813d"
+                   },
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "full_reconstruct",
+                       "status":  "PASS",
+                       "source":  "Revalidacion 036 de evidencias originales: reconstruccion real 035 run 576ead372a01467db6fedb38aa31f9f2, Core funcional 315323d y cinco fusiones mas Abstractions, restore/build Release exit0. Arboles satelite identicos; Core solo Docs/OpenSpec desde ejecucion. No es una reconstruccion nueva del paquete documental.",
+                       "generatedAtUtc":  "2026-11-26T15:59:18Z",
+                       "commitSha":  "941b09c30f14c5ec5690a3c9cfdb895d5fc79576"
+                   },
+                   {
+                       "type":  "api_run",
+                       "scope":  "swagger_validate",
+                       "status":  "PASS",
+                       "source":  "Revalidacion de procedencia 036: HTTP/OpenAPI real 029 PASS en Core 885a905, 55 comprobaciones y Swagger200. Desde ese commit solo Docs/OpenSpec en Core; cinco arboles productivos satelite identicos. Evidencias originales conservadas. No es una nueva ejecucion API/E2E ni API del workspace reconstruido.",
+                       "generatedAtUtc":  "2026-11-26T15:59:19Z",
+                       "commitSha":  "941b09c30f14c5ec5690a3c9cfdb895d5fc79576"
+                   }
+               ]
+}

@@ -1,0 +1,42 @@
+{
+    "issue":  "SCRUM-503",
+    "recordedAtUtc":  "2026-11-25T12:42:44.4744475Z",
+    "decision":  "Q-01",
+    "status":  "approved",
+    "authority":  "explicit user instruction in this session",
+    "instruction":  "aprobada la resolucion de los otros modulos",
+    "approvedModules":  [
+                            "Produccion",
+                            "DocuArchi",
+                            "Migracion"
+                        ],
+    "existingResolution":  [
+                               "RADICACION",
+                               "WORKFLOW"
+                           ],
+    "consulta":  "existing read-only mode; preserved",
+    "implementationStatus":  "not implemented; characterize sources, identities, inputs and authorization before coding",
+    "remainingFunctionalQuestions":  [
+                                         "Q-02",
+                                         "Q-03"
+                                     ],
+    "codeHead":  "d4d4df1fb158d5e9aed94415dcc98957c8ed468b",
+    "sources":  [
+                    {
+                        "path":  "../MiApp.Models/Models/GestorDocumental/ContextoDocumental/ContextoDocumentalModels.cs",
+                        "sha256":  "385fa785e38f1ec0983c20bef2b1f7770e0a73a34b350eb3a31f030ee8816863"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/GestorDocumental/ContextoDocumental/IContextoDocumentalRepository.cs",
+                        "sha256":  "d69e715a30e29dfea1393c571715462d7836b91692482b456eedaa774a0dcf48"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs",
+                        "sha256":  "27339ee17e1e3b5f29c4eb0675ab2e1caa5e7aaab9f8acfd8858aecb53dbae68"
+                    }
+                ],
+    "productCodeChanged":  false,
+    "ddlOrGrantsApproved":  false,
+    "patchWorkflowRadicacionExtended":  false,
+    "storageChanged":  false
+}

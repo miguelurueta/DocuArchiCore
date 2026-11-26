@@ -1,5 +1,8 @@
 # Casos de uso implementados
 
+Alcance base SCRUM-405/SCRUM-407, conservado como antecedente. Para los cinco resolutores y menú ampliado ver [diagrama vigente SCRUM-503](../../SCRUM-503-listado-documental-permisos-acciones/Diagramas/01-Casos-De-Uso.md), [inventario actual](../../SCRUM-503-listado-documental-permisos-acciones/19-Inventario-Tecnico.md) y [contrato](../05-Contratos-Api.md). Esta actualización no atribuye los resultados históricos a la ampliación.
+
+
 Convención: `EXT:` representa actores externos y `CONCEPT:` casos de uso; por ello no se resuelven contra ensamblados. Los símbolos compilados se escriben entre backticks en las tablas y se trazan a su archivo.
 
 ```mermaid

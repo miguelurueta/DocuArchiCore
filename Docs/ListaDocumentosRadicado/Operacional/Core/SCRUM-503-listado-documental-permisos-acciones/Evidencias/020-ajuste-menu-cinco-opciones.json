@@ -1,0 +1,163 @@
+{
+  "issue": "SCRUM-503",
+  "recordedAtUtc": "2026-11-25T17:44:18.495Z",
+  "scope": "explicit_user_menu_correction_design_only",
+  "instruction": "Exact menu from provided video; every module validates its own permissions.",
+  "video": {
+    "path": "C:\\Users\\maum_\\Downloads\\Grabación 2026-11-25 123052-menu.mp4",
+    "sha256": "2ab85249d6979a819b67b281ca9bb1d6553189e503f1c12142d5490d0341bd9b",
+    "durationSeconds": 2.67,
+    "fps": 30,
+    "size": [
+      274,
+      188
+    ],
+    "inspectedFrames": [
+      {
+        "frame": 0,
+        "seconds": 0
+      },
+      {
+        "frame": 37,
+        "seconds": 1.233
+      },
+      {
+        "frame": 75,
+        "seconds": 2.5
+      }
+    ],
+    "observedMenu": [
+      "Eliminar documento",
+      "Cambiar tipología",
+      "Firma digital",
+      "Versiones del documento",
+      "Reemplazar documento"
+    ],
+    "visualEvidence": {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/020-menu-observado.png",
+      "sha256": "58c42853bc06e04d51b34c97e9b53ef94b2c1596a30d62f59aee51c707fdacc3"
+    }
+  },
+  "currentContract": "Contratos/02-propuesta-listado-menu-cinco-opciones.json",
+  "removedFromCurrentListContract": [
+    "DocumentActions",
+    "Authorized",
+    "Eligibility",
+    "IntegrationStatus",
+    "CanPrepare",
+    "CanExecute",
+    "ReasonCode",
+    "ActionsConfigKey",
+    "new owner/master flags or additional UserClaims"
+  ],
+  "existingCompatibilityPreserved": [
+    "CanDelete and current delete request/guard",
+    "AppResponses, Id/RowId, Values/Cells, IncludeConfig",
+    "Canonical document/cabinet/source context",
+    "Q-01..Q-05 and nine existing approved database columns"
+  ],
+  "historicalManifest": {
+    "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Refinamiento-Historico/2026-11-25-antes-ajuste-menu/manifest.json",
+    "sha256": "671d704e17811b34e42b6f5bb7ebff1cf9eb05da09b8909c495c6770a075b44c"
+  },
+  "historicalSnapshotCount": 11,
+  "old019ArtifactsRecoverable": 10,
+  "taskPlan": {
+    "total": 48,
+    "completedDocumentationOrInventory": 8,
+    "pending": 40,
+    "complexityPending": {
+      "S": 13,
+      "M": 27,
+      "L": 0
+    },
+    "frontendSeparatePendingTasks": 7
+  },
+  "checks": [
+    {
+      "command": "openspec.cmd validate scrum-503-p-be-actualizar-listado-documental-permi --strict",
+      "exitCode": 0,
+      "result": "Change is valid"
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check",
+      "initialResult": "One extra blank line at spec EOF; corrected",
+      "finalExitCode": 0,
+      "result": "No whitespace errors"
+    },
+    {
+      "command": "node (inline contract/task/link/hash checks)",
+      "result": "Exact five flat menu labels/IDs/order; no new permission matrix; compatible delete payload; source hashes unchanged; previous artifacts preserved; links valid; no runtime tasks marked completed"
+    }
+  ],
+  "previousReviewedSourcesUnchanged": 21,
+  "productionCodeChanged": false,
+  "frontendCodeChanged": false,
+  "apiCalled": false,
+  "databaseAccessExecuted": false,
+  "e2eExecuted": false,
+  "buildExecuted": false,
+  "published": false,
+  "fullDocValidationExecuted": false,
+  "architectureApproval": false,
+  "artifacts": [
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/01-Resumen.md",
+      "sha256": "945b270837681001c726911ff5fcd373389dd41a4a14fda3389b23b7e4ca0c16"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/05-Contratos-Api.md",
+      "sha256": "1075971c33bcdba03ea1fdc39af56c553a5d20cdd5bc4c9f2391569fb7ae2383"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/06-Documento-Tecnico-Frontend.md",
+      "sha256": "8e1c7f3084995b608590ad87b9e3700bcf3a1a1ca4680968c825f0b171f8a462"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/07-Pruebas.md",
+      "sha256": "e1a88236f50140d3f5610fb25c2cb785450802a9975170e1fa64b5003743bfdf"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/12-Propuesta-Contrato-Listado-Segun-Frontend.md",
+      "sha256": "54fb6937c98000f36341bb1aa3e97eb5225b1f359bfbae21df97af92e687c6e1"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/13-Plan-Tareas-Y-Aceptacion.md",
+      "sha256": "5e09625e05a4977e86c74bd3e17758614679b4e48b4daa78142713feeeb4c22b"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/14-Ajuste-Menu-Cinco-Opciones.md",
+      "sha256": "4825a6ec2a4d3671fdbb2f090f536d5206e7e4a1ab3297edd401696afc4bee81"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Contratos/02-propuesta-listado-menu-cinco-opciones.json",
+      "sha256": "b9db7a7b88b6347889c5e9abe3d66c7cef67bac71c31bbe8994cd0d982746293"
+    },
+    {
+      "path": "openspec/changes/scrum-503-p-be-actualizar-listado-documental-permi/proposal.md",
+      "sha256": "9ff5a3a2a1f8a044ea467539127fc6dd60259a0ed9522acb076885508b47e439"
+    },
+    {
+      "path": "openspec/changes/scrum-503-p-be-actualizar-listado-documental-permi/design.md",
+      "sha256": "575a14c7107b01056e0a46d915d1557d8dc7f0cfd3ad7e680140f5339898f1c2"
+    },
+    {
+      "path": "openspec/changes/scrum-503-p-be-actualizar-listado-documental-permi/refinement.md",
+      "sha256": "fc5cee20b3056ab56002dfec617e6f07035b0ba74598d23bd500d6d8f8ba86ca"
+    },
+    {
+      "path": "openspec/changes/scrum-503-p-be-actualizar-listado-documental-permi/tasks.md",
+      "sha256": "39a669b06825c7ad54bd77314842214e0ee4977fa740c94a03dd94df49fef578"
+    },
+    {
+      "path": "openspec/changes/scrum-503-p-be-actualizar-listado-documental-permi/specs/jira-scrum-503/spec.md",
+      "sha256": "d3037d8d1ef5d5feebd301757a256d861080ee6b76cec61117a97f7131b4581d"
+    }
+  ],
+  "limits": [
+    "Video shows menu appearance, not successful module execution or authorization behavior.",
+    "Current JSON is fictitious proposal, not a captured HTTP response.",
+    "Module integrations remain independently validated and may be pending; no fake fallback URL or success is authorized.",
+    "Historical 018/019 checks do not apply to rewritten current artifacts; manifest preserves the previous bytes."
+  ]
+}

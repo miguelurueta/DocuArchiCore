@@ -1,0 +1,736 @@
+{
+    "issueKey":  "SCRUM-503",
+    "skill":  "backend-architecture-review",
+    "status":  "passed",
+    "phase":  7,
+    "reviewedBy":  "Codex",
+    "reviewedAtUtc":  "2026-11-26T15:59:19.724Z",
+    "reason":  "Revisión del alcance backend: responsabilidades/DI/lecturas con DapperCrudEngine, compatibilidad, aislamiento, menú y referencias contrastados con código revisado; fuentes productivas sin cambios respecto a 025, LEG-57/ERR-8 vigentes, 158 tests aislados y 55 comprobaciones reales correctas. Publicación/reconstrucción y frontend se registran separadamente; no se certifican por este PASS. Paquete documental, continuidad SCRUM-405 y prompt FE revisados en 87bc83123f4acf1b8663197d17abb41e97a3426c; no hay cambios productivos posteriores a las pruebas. La publicación sin CI está autorizada por el usuario y no se convierte en PASS de CI. Paquete documental, continuidad SCRUM-405 y prompt FE revisados en 941b09c30f14c5ec5690a3c9cfdb895d5fc79576; no hay cambios productivos posteriores a las pruebas. La publicación sin CI está autorizada por el usuario y no se convierte en PASS de CI.",
+    "requiredE2E":  true,
+    "e2eEvidence":  "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/029-e2e-real-consolidada.json",
+    "apiErrorReview":  {
+                           "scope":  "existing_api_errors",
+                           "reason":  "Dos queries y acción histórica del listado, lectores/resolución interna de contexto, factory y fronteras existentes. Sin migración global de errores, ejecutores de módulos, almacenamiento o concesiones. Se mantienen HTTP/códigos/mensajes compatibles y se añade diagnóstico seguro observado.",
+                           "requirements":  [
+                                                {
+                                                    "id":  "ERR-01",
+                                                    "status":  "passed",
+                                                    "explanation":  "Se observaron AppResponses y errores de ambas fachadas: HTTP400/código GD_LISTA_DOCUMENTOS_VALIDATION/message de contexto de Consulta y catálogo operacional HTTP400/404/409/500 permanecen propios. Code/UserMessage y requestId son públicos estables; la causa viaja en resultados internos JsonIgnore.",
+                                                    "code":  {
+                                                                 "path":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\DiagnosticoListadoDocumental.cs",
+                                                                 "sha256":  "f2301438ad90709fbab3e6af6bcd67c1a44f68793b90f8c7ff6a76d318686fcd"
+                                                             },
+                                                    "additionalCode":  [
+                                                                           {
+                                                                               "path":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\ContextoDocumental\\ContextoDocumentalService.cs",
+                                                                               "sha256":  "2168c9374e6ae28b79a3a87bdfa1857f8a0c3a637b081e289771abe407424371"
+                                                                           },
+                                                                           {
+                                                                               "path":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestorDocumental\\ContextoDocumental\\ReferenciasContextoListadoRepository.cs",
+                                                                               "sha256":  "5ea44cee87613ae87c264b1531fe954b48fec10db4b762253605491fdb7e5f01"
+                                                                           }
+                                                                       ],
+                                                    "test":  {
+                                                                 "path":  "tests\\TramiteDiasVencimiento.Tests\\Scrum503ListadoHttpProductionTests.cs",
+                                                                 "sha256":  "fb844b5019a729f70506722137769cb48ab44d4ffc9967b0af3baa772a5750da"
+                                                             },
+                                                    "additionalTest":  {
+                                                                           "path":  "tests\\TramiteDiasVencimiento.Tests\\Scrum503ReferenciasListadoHttpTests.cs",
+                                                                           "sha256":  "951e4e35f34122ec2a2972bfdf8b7a6e9885b19c166db0e68b2c1ccff370ce1f"
+                                                                       },
+                                                    "result":  {
+                                                                   "path":  "Docs\\ListaDocumentosRadicado\\Operacional\\Core\\SCRUM-503-listado-documental-permisos-acciones\\Evidencias\\025-bateria-revisada.trx",
+                                                                   "sha256":  "f5f033f4822df80b5c1617f2fbe730c8345ea37812ac38a6620847a94afb0f6f"
+                                                               },
+                                                    "testCommand":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:UseArtifactsOutput=true -p:ArtifactsPath=D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum503-test-artifacts --filter \u0027(FullyQualifiedName~ListaDocumentos|FullyQualifiedName~Scrum503|FullyQualifiedName~ContextoDocumental)\u0026FullyQualifiedName!~ContextoDocumentalWorkbenchMySqlTests\u0027 --logger \u0027trx;LogFileName=scrum503-block3-reviewed.trx\u0027 --results-directory .tmp/scrum503-test-results --verbosity quiet",
+                                                    "testOutcome":  "passed",
+                                                    "scopeLimit":  "HTTP Production de TestServer y MySQL sintético desechable; E2E real supervisada y frontend pendientes."
+                                                },
+                                                {
+                                                    "id":  "ERR-02",
+                                                    "status":  "passed",
+                                                    "explanation":  "Las respuestas HTTP Production serializan meta.Metadata.Stage/Operation/TechnicalCode/TechnicalDetail. Fallos de filas/total/frontera/contexto conservan etapa; MySQL1146 real se distingue de RESULTADO_1064 sin excepción. Causa desconocida mantiene null sin inventar código técnico.",
+                                                    "code":  {
+                                                                 "path":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\DiagnosticoListadoDocumental.cs",
+                                                                 "sha256":  "f2301438ad90709fbab3e6af6bcd67c1a44f68793b90f8c7ff6a76d318686fcd"
+                                                             },
+                                                    "additionalCode":  [
+                                                                           {
+                                                                               "path":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\ContextoDocumental\\ContextoDocumentalService.cs",
+                                                                               "sha256":  "2168c9374e6ae28b79a3a87bdfa1857f8a0c3a637b081e289771abe407424371"
+                                                                           },
+                                                                           {
+                                                                               "path":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestorDocumental\\ContextoDocumental\\ReferenciasContextoListadoRepository.cs",
+                                                                               "sha256":  "5ea44cee87613ae87c264b1531fe954b48fec10db4b762253605491fdb7e5f01"
+                                                                           }
+                                                                       ],
+                                                    "test":  {
+                                                                 "path":  "tests\\TramiteDiasVencimiento.Tests\\Scrum503ListadoHttpProductionTests.cs",
+                                                                 "sha256":  "fb844b5019a729f70506722137769cb48ab44d4ffc9967b0af3baa772a5750da"
+                                                             },
+                                                    "additionalTest":  {
+                                                                           "path":  "tests\\TramiteDiasVencimiento.Tests\\Scrum503ReferenciasListadoHttpTests.cs",
+                                                                           "sha256":  "951e4e35f34122ec2a2972bfdf8b7a6e9885b19c166db0e68b2c1ccff370ce1f"
+                                                                       },
+                                                    "result":  {
+                                                                   "path":  "Docs\\ListaDocumentosRadicado\\Operacional\\Core\\SCRUM-503-listado-documental-permisos-acciones\\Evidencias\\025-bateria-revisada.trx",
+                                                                   "sha256":  "f5f033f4822df80b5c1617f2fbe730c8345ea37812ac38a6620847a94afb0f6f"
+                                                               },
+                                                    "testCommand":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:UseArtifactsOutput=true -p:ArtifactsPath=D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum503-test-artifacts --filter \u0027(FullyQualifiedName~ListaDocumentos|FullyQualifiedName~Scrum503|FullyQualifiedName~ContextoDocumental)\u0026FullyQualifiedName!~ContextoDocumentalWorkbenchMySqlTests\u0027 --logger \u0027trx;LogFileName=scrum503-block3-reviewed.trx\u0027 --results-directory .tmp/scrum503-test-results --verbosity quiet",
+                                                    "testOutcome":  "passed",
+                                                    "scopeLimit":  "HTTP Production de TestServer y MySQL sintético desechable; E2E real supervisada y frontend pendientes."
+                                                },
+                                                {
+                                                    "id":  "ERR-03",
+                                                    "status":  "passed",
+                                                    "explanation":  "QueryResult.Cause/cadena y ErrorCode se preservan por los envoltorios internos existentes/localizados y ContextoDocumentalServiceResult.Causa. Se inspeccionaron referencias de la excepción original y serialización excluida. El contenedor verifica error1146 desde Dapper real hasta ambas fachadas. No hay transacción/rollback/compensación en este recorrido de lectura.",
+                                                    "code":  {
+                                                                 "path":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\DiagnosticoListadoDocumental.cs",
+                                                                 "sha256":  "f2301438ad90709fbab3e6af6bcd67c1a44f68793b90f8c7ff6a76d318686fcd"
+                                                             },
+                                                    "additionalCode":  [
+                                                                           {
+                                                                               "path":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\ContextoDocumental\\ContextoDocumentalService.cs",
+                                                                               "sha256":  "2168c9374e6ae28b79a3a87bdfa1857f8a0c3a637b081e289771abe407424371"
+                                                                           },
+                                                                           {
+                                                                               "path":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestorDocumental\\ContextoDocumental\\ReferenciasContextoListadoRepository.cs",
+                                                                               "sha256":  "5ea44cee87613ae87c264b1531fe954b48fec10db4b762253605491fdb7e5f01"
+                                                                           }
+                                                                       ],
+                                                    "test":  {
+                                                                 "path":  "tests\\TramiteDiasVencimiento.Tests\\Scrum503ListadoHttpProductionTests.cs",
+                                                                 "sha256":  "fb844b5019a729f70506722137769cb48ab44d4ffc9967b0af3baa772a5750da"
+                                                             },
+                                                    "additionalTest":  {
+                                                                           "path":  "tests\\TramiteDiasVencimiento.Tests\\Scrum503ReferenciasListadoHttpTests.cs",
+                                                                           "sha256":  "951e4e35f34122ec2a2972bfdf8b7a6e9885b19c166db0e68b2c1ccff370ce1f"
+                                                                       },
+                                                    "result":  {
+                                                                   "path":  "Docs\\ListaDocumentosRadicado\\Operacional\\Core\\SCRUM-503-listado-documental-permisos-acciones\\Evidencias\\025-bateria-revisada.trx",
+                                                                   "sha256":  "f5f033f4822df80b5c1617f2fbe730c8345ea37812ac38a6620847a94afb0f6f"
+                                                               },
+                                                    "testCommand":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:UseArtifactsOutput=true -p:ArtifactsPath=D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum503-test-artifacts --filter \u0027(FullyQualifiedName~ListaDocumentos|FullyQualifiedName~Scrum503|FullyQualifiedName~ContextoDocumental)\u0026FullyQualifiedName!~ContextoDocumentalWorkbenchMySqlTests\u0027 --logger \u0027trx;LogFileName=scrum503-block3-reviewed.trx\u0027 --results-directory .tmp/scrum503-test-results --verbosity quiet",
+                                                    "testOutcome":  "passed",
+                                                    "scopeLimit":  "HTTP Production de TestServer y MySQL sintético desechable; E2E real supervisada y frontend pendientes."
+                                                },
+                                                {
+                                                    "id":  "ERR-04",
+                                                    "status":  "passed",
+                                                    "explanation":  "La clasificación utiliza tipos/números y descripciones controladas, sin Message/ToString arbitrarios; la lista controlada evita depender de truncar un texto sin limpiar. Pruebas con sentinela, password, SQL, ruta y texto largo verifican ausencia en HTTP/logs; error MySQL real no publica tabla. La causa original permanece solo en memoria.",
+                                                    "code":  {
+                                                                 "path":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\DiagnosticoListadoDocumental.cs",
+                                                                 "sha256":  "f2301438ad90709fbab3e6af6bcd67c1a44f68793b90f8c7ff6a76d318686fcd"
+                                                             },
+                                                    "additionalCode":  [
+                                                                           {
+                                                                               "path":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\ContextoDocumental\\ContextoDocumentalService.cs",
+                                                                               "sha256":  "2168c9374e6ae28b79a3a87bdfa1857f8a0c3a637b081e289771abe407424371"
+                                                                           },
+                                                                           {
+                                                                               "path":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestorDocumental\\ContextoDocumental\\ReferenciasContextoListadoRepository.cs",
+                                                                               "sha256":  "5ea44cee87613ae87c264b1531fe954b48fec10db4b762253605491fdb7e5f01"
+                                                                           }
+                                                                       ],
+                                                    "test":  {
+                                                                 "path":  "tests\\TramiteDiasVencimiento.Tests\\Scrum503ListadoHttpProductionTests.cs",
+                                                                 "sha256":  "fb844b5019a729f70506722137769cb48ab44d4ffc9967b0af3baa772a5750da"
+                                                             },
+                                                    "additionalTest":  {
+                                                                           "path":  "tests\\TramiteDiasVencimiento.Tests\\Scrum503ReferenciasListadoHttpTests.cs",
+                                                                           "sha256":  "951e4e35f34122ec2a2972bfdf8b7a6e9885b19c166db0e68b2c1ccff370ce1f"
+                                                                       },
+                                                    "result":  {
+                                                                   "path":  "Docs\\ListaDocumentosRadicado\\Operacional\\Core\\SCRUM-503-listado-documental-permisos-acciones\\Evidencias\\025-bateria-revisada.trx",
+                                                                   "sha256":  "f5f033f4822df80b5c1617f2fbe730c8345ea37812ac38a6620847a94afb0f6f"
+                                                               },
+                                                    "testCommand":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:UseArtifactsOutput=true -p:ArtifactsPath=D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum503-test-artifacts --filter \u0027(FullyQualifiedName~ListaDocumentos|FullyQualifiedName~Scrum503|FullyQualifiedName~ContextoDocumental)\u0026FullyQualifiedName!~ContextoDocumentalWorkbenchMySqlTests\u0027 --logger \u0027trx;LogFileName=scrum503-block3-reviewed.trx\u0027 --results-directory .tmp/scrum503-test-results --verbosity quiet",
+                                                    "testOutcome":  "passed",
+                                                    "scopeLimit":  "HTTP Production de TestServer y MySQL sintético desechable; E2E real supervisada y frontend pendientes."
+                                                },
+                                                {
+                                                    "id":  "ERR-05",
+                                                    "status":  "passed",
+                                                    "explanation":  "Se comprobaron eventos estructurados con RequestId/Stage/Operation/ErrorCode/MetaStatus/DurationMs y actor acreditado. Logs del listado no llevan excepción ni radicado/gabinete/contenido; el contexto modificado conserva causa internamente y elimina registro crudo de excepción. El host usa requestId controlado e ignora el encabezado de correlación no confiable de la prueba.",
+                                                    "code":  {
+                                                                 "path":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\DiagnosticoListadoDocumental.cs",
+                                                                 "sha256":  "f2301438ad90709fbab3e6af6bcd67c1a44f68793b90f8c7ff6a76d318686fcd"
+                                                             },
+                                                    "additionalCode":  [
+                                                                           {
+                                                                               "path":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\ContextoDocumental\\ContextoDocumentalService.cs",
+                                                                               "sha256":  "2168c9374e6ae28b79a3a87bdfa1857f8a0c3a637b081e289771abe407424371"
+                                                                           },
+                                                                           {
+                                                                               "path":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestorDocumental\\ContextoDocumental\\ReferenciasContextoListadoRepository.cs",
+                                                                               "sha256":  "5ea44cee87613ae87c264b1531fe954b48fec10db4b762253605491fdb7e5f01"
+                                                                           }
+                                                                       ],
+                                                    "test":  {
+                                                                 "path":  "tests\\TramiteDiasVencimiento.Tests\\Scrum503ListadoHttpProductionTests.cs",
+                                                                 "sha256":  "fb844b5019a729f70506722137769cb48ab44d4ffc9967b0af3baa772a5750da"
+                                                             },
+                                                    "additionalTest":  {
+                                                                           "path":  "tests\\TramiteDiasVencimiento.Tests\\Scrum503ReferenciasListadoHttpTests.cs",
+                                                                           "sha256":  "951e4e35f34122ec2a2972bfdf8b7a6e9885b19c166db0e68b2c1ccff370ce1f"
+                                                                       },
+                                                    "result":  {
+                                                                   "path":  "Docs\\ListaDocumentosRadicado\\Operacional\\Core\\SCRUM-503-listado-documental-permisos-acciones\\Evidencias\\025-bateria-revisada.trx",
+                                                                   "sha256":  "f5f033f4822df80b5c1617f2fbe730c8345ea37812ac38a6620847a94afb0f6f"
+                                                               },
+                                                    "testCommand":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:UseArtifactsOutput=true -p:ArtifactsPath=D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum503-test-artifacts --filter \u0027(FullyQualifiedName~ListaDocumentos|FullyQualifiedName~Scrum503|FullyQualifiedName~ContextoDocumental)\u0026FullyQualifiedName!~ContextoDocumentalWorkbenchMySqlTests\u0027 --logger \u0027trx;LogFileName=scrum503-block3-reviewed.trx\u0027 --results-directory .tmp/scrum503-test-results --verbosity quiet",
+                                                    "testOutcome":  "passed",
+                                                    "scopeLimit":  "HTTP Production de TestServer y MySQL sintético desechable; E2E real supervisada y frontend pendientes."
+                                                },
+                                                {
+                                                    "id":  "ERR-06",
+                                                    "status":  "passed",
+                                                    "explanation":  "TestServer se ejecutó como Production con JWT sintético firmado; los diagnósticos están presentes en el cuerpo HTTP recibido, sin depender de páginas de excepción/Development/stdout. Esto acredita Network del contrato, no una funcionalidad console del frontend ni API desplegada.",
+                                                    "code":  {
+                                                                 "path":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\DiagnosticoListadoDocumental.cs",
+                                                                 "sha256":  "f2301438ad90709fbab3e6af6bcd67c1a44f68793b90f8c7ff6a76d318686fcd"
+                                                             },
+                                                    "additionalCode":  [
+                                                                           {
+                                                                               "path":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\ContextoDocumental\\ContextoDocumentalService.cs",
+                                                                               "sha256":  "2168c9374e6ae28b79a3a87bdfa1857f8a0c3a637b081e289771abe407424371"
+                                                                           },
+                                                                           {
+                                                                               "path":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestorDocumental\\ContextoDocumental\\ReferenciasContextoListadoRepository.cs",
+                                                                               "sha256":  "5ea44cee87613ae87c264b1531fe954b48fec10db4b762253605491fdb7e5f01"
+                                                                           }
+                                                                       ],
+                                                    "test":  {
+                                                                 "path":  "tests\\TramiteDiasVencimiento.Tests\\Scrum503ListadoHttpProductionTests.cs",
+                                                                 "sha256":  "fb844b5019a729f70506722137769cb48ab44d4ffc9967b0af3baa772a5750da"
+                                                             },
+                                                    "additionalTest":  {
+                                                                           "path":  "tests\\TramiteDiasVencimiento.Tests\\Scrum503ReferenciasListadoHttpTests.cs",
+                                                                           "sha256":  "951e4e35f34122ec2a2972bfdf8b7a6e9885b19c166db0e68b2c1ccff370ce1f"
+                                                                       },
+                                                    "result":  {
+                                                                   "path":  "Docs\\ListaDocumentosRadicado\\Operacional\\Core\\SCRUM-503-listado-documental-permisos-acciones\\Evidencias\\025-bateria-revisada.trx",
+                                                                   "sha256":  "f5f033f4822df80b5c1617f2fbe730c8345ea37812ac38a6620847a94afb0f6f"
+                                                               },
+                                                    "testCommand":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:UseArtifactsOutput=true -p:ArtifactsPath=D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum503-test-artifacts --filter \u0027(FullyQualifiedName~ListaDocumentos|FullyQualifiedName~Scrum503|FullyQualifiedName~ContextoDocumental)\u0026FullyQualifiedName!~ContextoDocumentalWorkbenchMySqlTests\u0027 --logger \u0027trx;LogFileName=scrum503-block3-reviewed.trx\u0027 --results-directory .tmp/scrum503-test-results --verbosity quiet",
+                                                    "testOutcome":  "passed",
+                                                    "scopeLimit":  "HTTP Production de TestServer y MySQL sintético desechable; E2E real supervisada y frontend pendientes."
+                                                },
+                                                {
+                                                    "id":  "ERR-07",
+                                                    "status":  "passed",
+                                                    "explanation":  "Se inspeccionaron Controllers, Program/serialización y consumidores React de queryPlan/table/dataSource. Negociación ausente/1, v2, IncludeConfig, vacío, aliases y errores de contexto se verifican. Se conservó explícitamente el modo Workflow de Consulta y los códigos/mensajes/HTTP previos de cada fachada. Binding automático/middleware y endpoint de contexto con radicado no se rediseñan; FE permanece separado.",
+                                                    "code":  {
+                                                                 "path":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\DiagnosticoListadoDocumental.cs",
+                                                                 "sha256":  "f2301438ad90709fbab3e6af6bcd67c1a44f68793b90f8c7ff6a76d318686fcd"
+                                                             },
+                                                    "additionalCode":  [
+                                                                           {
+                                                                               "path":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\ContextoDocumental\\ContextoDocumentalService.cs",
+                                                                               "sha256":  "2168c9374e6ae28b79a3a87bdfa1857f8a0c3a637b081e289771abe407424371"
+                                                                           },
+                                                                           {
+                                                                               "path":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestorDocumental\\ContextoDocumental\\ReferenciasContextoListadoRepository.cs",
+                                                                               "sha256":  "5ea44cee87613ae87c264b1531fe954b48fec10db4b762253605491fdb7e5f01"
+                                                                           }
+                                                                       ],
+                                                    "test":  {
+                                                                 "path":  "tests\\TramiteDiasVencimiento.Tests\\Scrum503ListadoHttpProductionTests.cs",
+                                                                 "sha256":  "fb844b5019a729f70506722137769cb48ab44d4ffc9967b0af3baa772a5750da"
+                                                             },
+                                                    "additionalTest":  {
+                                                                           "path":  "tests\\TramiteDiasVencimiento.Tests\\Scrum503ReferenciasListadoHttpTests.cs",
+                                                                           "sha256":  "951e4e35f34122ec2a2972bfdf8b7a6e9885b19c166db0e68b2c1ccff370ce1f"
+                                                                       },
+                                                    "result":  {
+                                                                   "path":  "Docs\\ListaDocumentosRadicado\\Operacional\\Core\\SCRUM-503-listado-documental-permisos-acciones\\Evidencias\\025-bateria-revisada.trx",
+                                                                   "sha256":  "f5f033f4822df80b5c1617f2fbe730c8345ea37812ac38a6620847a94afb0f6f"
+                                                               },
+                                                    "testCommand":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:UseArtifactsOutput=true -p:ArtifactsPath=D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum503-test-artifacts --filter \u0027(FullyQualifiedName~ListaDocumentos|FullyQualifiedName~Scrum503|FullyQualifiedName~ContextoDocumental)\u0026FullyQualifiedName!~ContextoDocumentalWorkbenchMySqlTests\u0027 --logger \u0027trx;LogFileName=scrum503-block3-reviewed.trx\u0027 --results-directory .tmp/scrum503-test-results --verbosity quiet",
+                                                    "testOutcome":  "passed",
+                                                    "scopeLimit":  "HTTP Production de TestServer y MySQL sintético desechable; E2E real supervisada y frontend pendientes."
+                                                },
+                                                {
+                                                    "id":  "ERR-08",
+                                                    "status":  "passed",
+                                                    "explanation":  "La batería final ejecutada pasó 158 casos, cero fallos/omitidos: HTTP serializado, JWT401, fuentes reales en DI, causas conocidas/desconocidas, resultado fallido sin excepción, sanitización, correlación y MySQL desechable real. Revisión ligada a archivos/hashes y TRX actual; no se declara E2E, Swagger o aceptación del producto por prompt-review/build.",
+                                                    "code":  {
+                                                                 "path":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\DiagnosticoListadoDocumental.cs",
+                                                                 "sha256":  "f2301438ad90709fbab3e6af6bcd67c1a44f68793b90f8c7ff6a76d318686fcd"
+                                                             },
+                                                    "additionalCode":  [
+                                                                           {
+                                                                               "path":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\ContextoDocumental\\ContextoDocumentalService.cs",
+                                                                               "sha256":  "2168c9374e6ae28b79a3a87bdfa1857f8a0c3a637b081e289771abe407424371"
+                                                                           },
+                                                                           {
+                                                                               "path":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestorDocumental\\ContextoDocumental\\ReferenciasContextoListadoRepository.cs",
+                                                                               "sha256":  "5ea44cee87613ae87c264b1531fe954b48fec10db4b762253605491fdb7e5f01"
+                                                                           }
+                                                                       ],
+                                                    "test":  {
+                                                                 "path":  "tests\\TramiteDiasVencimiento.Tests\\Scrum503ListadoHttpProductionTests.cs",
+                                                                 "sha256":  "fb844b5019a729f70506722137769cb48ab44d4ffc9967b0af3baa772a5750da"
+                                                             },
+                                                    "additionalTest":  {
+                                                                           "path":  "tests\\TramiteDiasVencimiento.Tests\\Scrum503ReferenciasListadoHttpTests.cs",
+                                                                           "sha256":  "951e4e35f34122ec2a2972bfdf8b7a6e9885b19c166db0e68b2c1ccff370ce1f"
+                                                                       },
+                                                    "result":  {
+                                                                   "path":  "Docs\\ListaDocumentosRadicado\\Operacional\\Core\\SCRUM-503-listado-documental-permisos-acciones\\Evidencias\\025-bateria-revisada.trx",
+                                                                   "sha256":  "f5f033f4822df80b5c1617f2fbe730c8345ea37812ac38a6620847a94afb0f6f"
+                                                               },
+                                                    "testCommand":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:UseArtifactsOutput=true -p:ArtifactsPath=D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum503-test-artifacts --filter \u0027(FullyQualifiedName~ListaDocumentos|FullyQualifiedName~Scrum503|FullyQualifiedName~ContextoDocumental)\u0026FullyQualifiedName!~ContextoDocumentalWorkbenchMySqlTests\u0027 --logger \u0027trx;LogFileName=scrum503-block3-reviewed.trx\u0027 --results-directory .tmp/scrum503-test-results --verbosity quiet",
+                                                    "testOutcome":  "passed",
+                                                    "scopeLimit":  "HTTP Production de TestServer y MySQL sintético desechable; E2E real supervisada y frontend pendientes."
+                                                }
+                                            ]
+                       },
+    "codeReadabilityReview":  {
+                                  "reviewedBy":  "Codex",
+                                  "reviewedAtUtc":  "2026-11-26T00:25:39.630455+00:00",
+                                  "members":  [
+                                                  {
+                                                      "id":  "MiApp.Models:Models/GestorDocumental/ContextoDocumental/ContextoDocumentalModels.cs:MiApp.Models.Models.GestorDocumental.ContextoDocumental.ReferenciaOrigenDocumental.primary(:string?,:long?,:string?,:string?,:int?)",
+                                                      "sourceHash":  "8118d3d9ddda3d7a5fd134597e258e33a136c5f334ca879d37b03a7c68bbdf41",
+                                                      "status":  "passed",
+                                                      "explanation":  "Record de referencias técnicas con gabinete/documento/registro/expediente opcionales; XML explica los cinco parámetros sin atribuir autoridad del cliente."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/GestorDocumental/ContextoDocumental/ReferenciasContextoListadoRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.IReferenciasContextoListadoRepository.ResolverReferenciaProduccionAsync`0(:ReferenciaOrigenDocumental,:string,:CancellationToken)",
+                                                      "sourceHash":  "63e7843fdadfcf9f4319d944fef3ddaf14888d047633d9de80dc8bcde0e40438",
+                                                      "status":  "passed",
+                                                      "explanation":  "Contraste SQL: filtra el registro unsigned y redundancias con parámetros, limita a dos para detectar la clave compuesta y recupera expediente/gabinete/documento. El nombre/XML describen lectura; no valida reglas de negocio o permisos del módulo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/GestorDocumental/ContextoDocumental/ReferenciasContextoListadoRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.IReferenciasContextoListadoRepository.ResolverReferenciaDocuarchiAsync`0(:ReferenciaOrigenDocumental,:string,:CancellationToken)",
+                                                      "sourceHash":  "f34bac00486563aa9434332e3010668771d5d2cc249f2e4933a1d17dfe17bc9d",
+                                                      "status":  "passed",
+                                                      "explanation":  "Delega al contraste persistido de gabinete/documento; no busca por ID aislado de gabinete ni ejecuta acciones. Firma/XML corresponden a referencia, alias y cancelación reales."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/GestorDocumental/ContextoDocumental/ReferenciasContextoListadoRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.IReferenciasContextoListadoRepository.ResolverReferenciaMigracionAsync`0(:ReferenciaOrigenDocumental,:string,:CancellationToken)",
+                                                      "sourceHash":  "cb2346107f5e6b69197155a7de66fe8a0be245303af7fcb2bd57ab88d12b8e59",
+                                                      "status":  "passed",
+                                                      "explanation":  "Consulta registro MIG y system1, compara nombre/documento redundantes y devuelve referencia actual sin fabricar radicado, usar creador como ACL o restaurar versión. Nombre/XML y retorno corresponden a lectura/rechazo técnico."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/GestorDocumental/ContextoDocumental/ReferenciasContextoListadoRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ReferenciasContextoListadoRepository.primary(:IDapperCrudEngine)",
+                                                      "sourceHash":  "041c347c2fb14f998c7eaeadbc073c4b2c67b5e4343a7676e1ced385eb255c75",
+                                                      "status":  "passed",
+                                                      "explanation":  "Constructor primario que recibe solo el lector IDapperCrudEngine; XML y dependencia corresponden a lecturas parametrizadas sin puertos de escritura."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/GestorDocumental/ContextoDocumental/ReferenciasContextoListadoRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ReferenciasContextoListadoRepository.ResolverReferenciaProduccionAsync`0(:ReferenciaOrigenDocumental,:string,:CancellationToken)",
+                                                      "sourceHash":  "f49dd5c6e06db2e456c7e43850535a94ab1cd7df1ae3cb8a5f28a64eaecfad04",
+                                                      "status":  "passed",
+                                                      "explanation":  "Contraste SQL: filtra el registro unsigned y redundancias con parámetros, limita a dos para detectar la clave compuesta y recupera expediente/gabinete/documento. El nombre/XML describen lectura; no valida reglas de negocio o permisos del módulo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/GestorDocumental/ContextoDocumental/ReferenciasContextoListadoRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ReferenciasContextoListadoRepository.ResolverReferenciaDocuarchiAsync`0(:ReferenciaOrigenDocumental,:string,:CancellationToken)",
+                                                      "sourceHash":  "c6aaef987f26ce27db383371b8be901cfb15c6202fe5be910a355cdbe6621b20",
+                                                      "status":  "passed",
+                                                      "explanation":  "Delega al contraste persistido de gabinete/documento; no busca por ID aislado de gabinete ni ejecuta acciones. Firma/XML corresponden a referencia, alias y cancelación reales."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/GestorDocumental/ContextoDocumental/ReferenciasContextoListadoRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ReferenciasContextoListadoRepository.ResolverReferenciaMigracionAsync`0(:ReferenciaOrigenDocumental,:string,:CancellationToken)",
+                                                      "sourceHash":  "b5f50ba3c109596f53b2b0a8a2a8fa5ff73cb96cc0258ef927672134f78f6024",
+                                                      "status":  "passed",
+                                                      "explanation":  "Consulta registro MIG y system1, compara nombre/documento redundantes y devuelve referencia actual sin fabricar radicado, usar creador como ACL o restaurar versión. Nombre/XML y retorno corresponden a lectura/rechazo técnico."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/GestorDocumental/ContextoDocumental/ReferenciasContextoListadoRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ReferenciasContextoListadoRepository.ContrastarDocumentoPersistidoAsync`0(:ReferenciaOrigenDocumental,:string,:CancellationToken)",
+                                                      "sourceHash":  "83ad496c711d386ac03bb4414a7560fb25975a823cf0afeba8a4768540362c69",
+                                                      "status":  "passed",
+                                                      "explanation":  "Verifica system1, nombre SQL seguro, columnas reales e ID del gabinete con consultas parametrizadas. Devuelve candidato solo cuando la identidad es única; metadatos internos no se publican como permisos. Params/retorno/XML coinciden con el cuerpo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/GestorDocumental/ContextoDocumental/ReferenciasContextoListadoRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ReferenciasContextoListadoRepository.ConsultarReferenciasAsync`1(:QueryOptions,:CancellationToken)",
+                                                      "sourceHash":  "4bd8175312f8b4de628ed9c45b5ebf078115b02112c302ad55900f7d43eee8e2",
+                                                      "status":  "passed",
+                                                      "explanation":  "Solo llama GetAllAsync con QueryOptions; comprueba cancelación antes/después y conserva Cause/código numérico en el envoltorio diagnóstico existente cuando el motor devuelve fallo. No registra mensaje del proveedor ni escribe. Async y XML reflejan las lecturas reales."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/IListaDocumentosRadicadosRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosRepository.SolicitaDocumentosRelacionadosAsync`0(:ListaDocumentosRadicadosTreeQueryRequestDto,:string)",
+                                                      "sourceHash":  "1ca9853cb50979431801aff44a0612384e1a26e0222affe91a8af5e7a35d863a",
+                                                      "status":  "passed",
+                                                      "explanation":  "Valida la solicitud y construye filtros permitidos antes de imponer ENLASE o ID resuelto. Filas/total comparten ámbito, con etapas distintas para diagnóstico; no hay escrituras. XML y parámetros describen el contexto técnico y errores compatibles."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/IListaDocumentosRadicadosRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosRepository.ConstruirConsultaListadoParametrizada`0(:string,:string,:Dictionary\u003cstring, object\u003e,:string,:string,:int,:int,:bool,:string,:bool)",
+                                                      "sourceHash":  "529be93aab5fd7fac148c6f8884a67d6b13adee496bcb6246034a615e7c92341",
+                                                      "status":  "passed",
+                                                      "explanation":  "Construye QueryOptions con alias, filtros, orden/paginación y alcance por radicado/documento; no concatena valores del cliente como SQL. Nombre en español/XML con once parámetros y retorno real; no ejecuta por sí misma la consulta."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/IListaDocumentosRadicadosRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosRepository.ConfigurarProyeccionDocumentoResuelto`0(:QueryOptions,:ListaDocumentosRadicadosTreeQueryRequestDto)",
+                                                      "sourceHash":  "f63e96827754d24487bc1cbcef4591dd891121b24f93c425f0efc3f6d10a71f3",
+                                                      "status":  "passed",
+                                                      "explanation":  "Utiliza solo el conjunto de columnas acreditado por servidor, impone proyección compatible de las ausentes y orden por columna real. No transforma metadata del cliente en SQL ni crea radicado. XML/efecto sobre consulta corresponden al código."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/IListaDocumentosRadicadosRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosRepository.CrearFalloLectura`0(:Exception?,:int,:string?,:string,:string)",
+                                                      "sourceHash":  "71b0554c837d39d903baf55ec499f5b88f42ec1894324531479743c87de9e9c8",
+                                                      "status":  "passed",
+                                                      "explanation":  "Mantiene causa/código en resultado interno JsonIgnore y proyecta mensajes controlados compatibles. Conserva etapa de filas/total; no publica mensajeOrigen ni excepción cruda. Nombre/XML distinguen fallo de escritura, que no ocurre."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs:MiApp.Services.Service.GestorDocumental.ContextoDocumental.ContextoDocumentalRequest.primary(:string,:string?,:string?,:string?,:int?,:int?,:int,:string,:string?,:string,:string?,:int?,:string?,:ReferenciaOrigenDocumental?)",
+                                                      "sourceHash":  "db7b4d971b3492cb474c3d047ebefe53fd306cae70d4f7b74f7d55157fb03c47",
+                                                      "status":  "passed",
+                                                      "explanation":  "Record interno con actor/aliases acreditados y referencias por origen; XML cubre catorce parámetros reales y compatibilidad opcional, sin claims del body."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs:MiApp.Services.Service.GestorDocumental.ContextoDocumental.ContextoDocumentalServiceResult.primary(:bool,:int,:string,:ContextoDocumentalRadicadoDto?,:Exception?)",
+                                                      "sourceHash":  "c7ac892b394fa010f29238a508b2581414765237a1df3b1a34a0d8a6215e3cdc",
+                                                      "status":  "passed",
+                                                      "explanation":  "Record de resultado interno que conserva HTTP/Code/Data y Causa opcional JsonIgnore. XML cubre los cinco parámetros; no expone Exception como contrato público."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs:MiApp.Services.Service.GestorDocumental.ContextoDocumental.ContextoDocumentalRadicadoService.primary(:IEnumerable\u003cIContextoDocumentalResolver\u003e,:ILogger\u003cContextoDocumentalRadicadoService\u003e)",
+                                                      "sourceHash":  "6913329de4e878aa47b9a31f0b1383e3222b0baeae3e011e22f2b25aac561076",
+                                                      "status":  "passed",
+                                                      "explanation":  "Constructor primario de resolutores y logger; exige resolver único por enum y no depende de ejecutores. XML describe las dos dependencias reales."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs:MiApp.Services.Service.GestorDocumental.ContextoDocumental.ContextoDocumentalRadicadoService.ResolveAsync`0(:ContextoDocumentalRequest,:CancellationToken)",
+                                                      "sourceHash":  "beaae8e35d668f6a1ee08e6aac9edbbc1ee7447ff01e8f56efc47d3495b0b5ef",
+                                                      "status":  "passed",
+                                                      "explanation":  "El método conserva el nombre de la interfaz existente. El cuerpo valida referencias y resuelve el contexto por origen, o delega al lector específico según el tipo propietario. No ejecuta acciones de módulos. XML identifica request/cancelación, retorno técnico y compatibilidad; la causa queda interna para las fachadas.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "Implementa IContextoDocumentalResolver/IContextoDocumentalRadicadoService.ResolveAsync ya consumidos por WF/RA y el contexto compartido; se conserva la interfaz compatible."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/ContextoDocumental/ResolutoresListadoModulos.cs:MiApp.Services.Service.GestorDocumental.ContextoDocumental.ProduccionListadoContextResolver.primary(:IReferenciasContextoListadoRepository)",
+                                                      "sourceHash":  "f675f14f01a6eaa12d3c1398e8211f05a487be91c5cbe0dc3498d4981090103b",
+                                                      "status":  "passed",
+                                                      "explanation":  "Constructor primario con el puerto de referencias, sin políticas de expediente/acciones; XML corresponde a la dependencia real."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/ContextoDocumental/ResolutoresListadoModulos.cs:MiApp.Services.Service.GestorDocumental.ContextoDocumental.ProduccionListadoContextResolver.ResolveAsync`0(:ContextoDocumentalRequest,:CancellationToken)",
+                                                      "sourceHash":  "59f12b4f5b4b6db51a3270b15f8ad9a514d5604974824895f57ea2e7cb0db9a0",
+                                                      "status":  "passed",
+                                                      "explanation":  "El método conserva el nombre de la interfaz existente. El cuerpo valida referencias y resuelve el contexto por origen, o delega al lector específico según el tipo propietario. No ejecuta acciones de módulos. XML identifica request/cancelación, retorno técnico y compatibilidad; la causa queda interna para las fachadas.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "Implementa IContextoDocumentalResolver/IContextoDocumentalRadicadoService.ResolveAsync ya consumidos por WF/RA y el contexto compartido; se conserva la interfaz compatible."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/ContextoDocumental/ResolutoresListadoModulos.cs:MiApp.Services.Service.GestorDocumental.ContextoDocumental.DocuarchiListadoContextResolver.primary(:IReferenciasContextoListadoRepository)",
+                                                      "sourceHash":  "a6f0772460cdd96fa416f862eac15c0911b135ad8e1e7a3e7e296616351a9194",
+                                                      "status":  "passed",
+                                                      "explanation":  "Constructor primario con el puerto de referencias, sin construir módulo DA o evaluadores de acciones; XML corresponde a la dependencia real."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/ContextoDocumental/ResolutoresListadoModulos.cs:MiApp.Services.Service.GestorDocumental.ContextoDocumental.DocuarchiListadoContextResolver.ResolveAsync`0(:ContextoDocumentalRequest,:CancellationToken)",
+                                                      "sourceHash":  "285b8232d6c86beb0b97012171ab8440d89afd5130d686fc3fb0364428a054d6",
+                                                      "status":  "passed",
+                                                      "explanation":  "El método conserva el nombre de la interfaz existente. El cuerpo valida referencias y resuelve el contexto por origen, o delega al lector específico según el tipo propietario. No ejecuta acciones de módulos. XML identifica request/cancelación, retorno técnico y compatibilidad; la causa queda interna para las fachadas.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "Implementa IContextoDocumentalResolver/IContextoDocumentalRadicadoService.ResolveAsync ya consumidos por WF/RA y el contexto compartido; se conserva la interfaz compatible."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/ContextoDocumental/ResolutoresListadoModulos.cs:MiApp.Services.Service.GestorDocumental.ContextoDocumental.MigracionListadoContextResolver.primary(:IReferenciasContextoListadoRepository)",
+                                                      "sourceHash":  "23091028ce93066211fa934f9dfc672deab29241664790b51e38cb20a45db5aa",
+                                                      "status":  "passed",
+                                                      "explanation":  "Constructor primario con el puerto de referencias, sin ejecutar migración/archivos; XML corresponde a la dependencia real."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/ContextoDocumental/ResolutoresListadoModulos.cs:MiApp.Services.Service.GestorDocumental.ContextoDocumental.MigracionListadoContextResolver.ResolveAsync`0(:ContextoDocumentalRequest,:CancellationToken)",
+                                                      "sourceHash":  "6f975ba34d57bb757d9a3747e604b3f52c52a63c9a769cf2eb92ec16959da8a1",
+                                                      "status":  "passed",
+                                                      "explanation":  "El método conserva el nombre de la interfaz existente. El cuerpo valida referencias y resuelve el contexto por origen, o delega al lector específico según el tipo propietario. No ejecuta acciones de módulos. XML identifica request/cancelación, retorno técnico y compatibilidad; la causa queda interna para las fachadas.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "Implementa IContextoDocumentalResolver/IContextoDocumentalRadicadoService.ResolveAsync ya consumidos por WF/RA y el contexto compartido; se conserva la interfaz compatible."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ContratoMenuDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ContratoMenuDocumental.AgregarContextoDocumental`0(:ListaDocumentosRadicadosTreeQueryRequestDto,:IEnumerable\u003cUiRowDto\u003e)",
+                                                      "sourceHash":  "3bd8cf972ca158888e2c71ff02886499822588c20ae46618202b36e66c580a42",
+                                                      "status":  "passed",
+                                                      "explanation":  "Solo en versión 2 añade referencias de encaminamiento a Meta.DocumentContext. Los orígenes por documento no reciben radicado ficticio; WF/RA conservan sus referencias. Sin permisos/propietarios nuevos ni IO. Nombre/XML y foreach sobre filas corresponden al efecto real."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ContratoMenuDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ContratoMenuDocumental.CompletarVersionRespuesta`0(:AppMeta,:ListaDocumentosRadicadosTreeQueryRequestDto,:string)",
+                                                      "sourceHash":  "83beb25ecffd9c1be3fa2b11956b251a6c68c9fa2bf4160c348819b443d454a2",
+                                                      "status":  "passed",
+                                                      "explanation":  "Completa RequestId y versión de respuesta/meta según negociación ya validada; no decide permisos. XML cubre metadata, solicitud y correlación reales; el método modifica la metadata recibida sin persistencia."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ContratoMenuDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ContratoMenuDocumental.AplicarMenuDocumental`0(:DynamicUiTableDto,:ListaDocumentosRadicadosTreeQueryRequestDto,:UiActionDto)",
+                                                      "sourceHash":  "2761f8aa20132cb8086ed6834258e686d325327903febb0a797bf6fa15caae4d",
+                                                      "status":  "passed",
+                                                      "explanation":  "En versión 2 compone exactamente cinco opciones planas operacionales, o solo versiones en Consulta, y referencia sus IDs desde documento_menu. Conserva descriptor DELETE existente; no invoca ejecutores ni condiciones nuevas de permiso. Nombre/XML reflejan composición y compatibilidad."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ContratoMenuDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ContratoMenuDocumental.CrearAccionModulo`0(:string,:string)",
+                                                      "sourceHash":  "cb2a50313c66647c7f0609aecd38a79714f35b4d880e3556e8253205413c45ea",
+                                                      "status":  "passed",
+                                                      "explanation":  "Crea descriptor client_event con eventName y PayloadFields planos ID/gabinete; no inventa URL o nuevas capacidades. Parámetros actionId/etiqueta y retorno UiActionDto corresponden al cuerpo y XML."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/DiagnosticoListadoDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.DiagnosticoListadoDocumental.PropagarFalloRepositorio`1(:AppResponses\u003cT\u003e,:AppResponses\u003cMiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosQueryResultDto\u003e,:string)",
+                                                      "sourceHash":  "590ef86ee439900c1c0244c1217f3ec5356acfc29b34877914150e2f2865eddf",
+                                                      "status":  "passed",
+                                                      "explanation":  "Extrae diagnóstico del subtipo interno de lectura y lo proyecta sin serializar la causa; resultados ajenos conservan causa desconocida. Params genéricos/retorno void y XML concuerdan con el efecto sobre la respuesta."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/DiagnosticoListadoDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.DiagnosticoListadoDocumental.CompletarFallo`1(:AppResponses\u003cT\u003e,:string,:string,:Exception?,:int)",
+                                                      "sourceHash":  "02552d409549128105c7d39cbe224794ba0a490ec49783b6c9d6ffd177773202",
+                                                      "status":  "passed",
+                                                      "explanation":  "Lista controlada de etapas/operaciones y clasificación por tipo/código observado; nunca usa ex.Message/ToString o contenido del proveedor. Unknown conserva null. XML explica que modifica metadata y conserva contrato; no hay IO o escrituras."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/DiagnosticoListadoDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.DiagnosticoListadoDocumental.RegistrarFallo`1(:ILogger,:AppResponses\u003cT\u003e,:int,:long,:string)",
+                                                      "sourceHash":  "72d3d8454ff8fb345c4410205afc2d95f86c530af9d455d46f28ec9c0dc0767a",
+                                                      "status":  "passed",
+                                                      "explanation":  "Registra únicamente requestId, actor cuando disponible, etapa/operación/códigos/estado/duración; no pasa excepción al logger ni radicado/gabinete/SQL/documento. Nombre, parámetros y XML corresponden a logging seguro."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/DiagnosticoListadoDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.DiagnosticoListadoDocumental.ClasificarCausaDisponible`0(:Exception?,:int)",
+                                                      "sourceHash":  "dc895dc0b728ae87d4d448411f3fb2cc4a33dab37d432fd090def991491e06de",
+                                                      "status":  "passed",
+                                                      "explanation":  "Recorre hasta 16 niveles de la cadena, distingue MySQL/Timeout/DbException y código de resultado observado; detalles controlados o null, sin texto arbitrario. Nombre/XML y tupla de retorno describen exactamente la proyección."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadoService.ListaDocumentosRadicadoService.ctor(:IListaDocumentosRadicadosRepository,:ILogger\u003cListaDocumentosRadicadoService\u003e,:IContextoDocumentalRadicadoService,:IHttpContextAccessor?)",
+                                                      "sourceHash":  "a37a655121407daeee417b472c5a1f09912123b94acd4b9be3db35ab3aac655a",
+                                                      "status":  "passed",
+                                                      "explanation":  "Constructor compatible de repositorio/contexto/logger y accessor HTTP opcional para correlación. XML cubre las dependencias reales; no incorpora ejecutores de módulos."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadoService.SolicitaListaDocumentosRadicadosTreeAsync`0(:ListaDocumentosRadicadosTreeQueryRequestDto,:int,:string,:string?,:string,:CancellationToken,:string?,:int?)",
+                                                      "sourceHash":  "2566c3f02700fe06e7195addd20dd1fd1dd2be3cac8215627d0f3f665fe8b06c",
+                                                      "status":  "passed",
+                                                      "explanation":  "Coordina validación, contexto, filas/total y proyección compatible de Consulta; preserva causa segura de errores y SourceModule aunque CanDelete=false. No ejecuta módulos/altas. Firma de la sobrecarga afectada y XML detallan actor/aliases/cancelación y retorno real."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadoService.EjecutaAccionListaDocumentosRadicadosTreeAsync`0(:ListaDocumentosRadicadosTreeActionRequestDto,:int,:string)",
+                                                      "sourceHash":  "bf6199499b4cd71bd818ea02cfa475d94de347fdd4cda7627e34196a5034e71a",
+                                                      "status":  "passed",
+                                                      "explanation":  "Mantiene apertura histórica, rechaza agregar_item, DELETE por action y acciones desconocidas sin éxito ficticio ni eco del ActionId. Obtiene correlación HTTP y controla errores. XML/Task y parámetros describen el efecto, sin mutación documental."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadoService.RevalidarContextoListadoAsync`0(:ListaDocumentosRadicadosTreeQueryRequestDto,:int,:string,:string?,:string,:CancellationToken,:string?,:int?)",
+                                                      "sourceHash":  "61058f50624cef6f4f7022914810ef09592908085264518ba945859a6e0b7b01",
+                                                      "status":  "passed",
+                                                      "explanation":  "Resuelve referencias mediante el contexto existente, fija ámbito técnico por servidor y conserva Validation/message de Consulta con causa interna segura. Mantiene el modo WF previo. Nombre/XML describen los nueve parámetros y null/error devuelto sin ejecutar acciones."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadoService.ValidarYNormalizarSolicitudConsulta`0(:ListaDocumentosRadicadosTreeQueryRequestDto?,:int,:string)",
+                                                      "sourceHash":  "7c8bd4951a93dae10268392c65dccd94f177eece580f647e1dc7624df30687a5",
+                                                      "status":  "passed",
+                                                      "explanation":  "Normaliza entrada/versión y descarta ámbito interno de una instancia reutilizada antes de validar referencias por discriminante. Mantiene lectura de Consulta y scope existente. No evalúa permisos de módulos; XML y retorno de validación corresponden al código."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadoService.ProyectarFilasDocumentales`0(:IEnumerable\u003cListaDocumentosRadicadosLegacyRowDto\u003e?,:string,:string?,:string?,:IReadOnlyDictionary\u003clong, bool\u003e?)",
+                                                      "sourceHash":  "afc43f9ec6d846f1050a685fb832f030fc6745fe1100253c0b3a52bf5b268623",
+                                                      "status":  "passed",
+                                                      "explanation":  "Proyecta aliases Id/RowId/Values/Cells y origen independiente de CanDelete, con referencias de ID/gabinete reales. No fabrica altas o permisos. XML cubre datos, modo, gabinete, origen y decisiones históricas de eliminación."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadoService.ConstruirTablaDocumental`0(:ListaDocumentosRadicadosTreeQueryRequestDto,:List\u003cUiRowDto\u003e,:int,:bool,:bool)",
+                                                      "sourceHash":  "6db3be04eaa8bfd83d79e60d996eb45e402c788000383b615b192af535fe5f13",
+                                                      "status":  "passed",
+                                                      "explanation":  "Reutiliza tabla/configuración existente y delega el menú versionado; conserva aliases, paginación y columnas. Agregar simulado queda desactivado. Nombre en español/XML describen la composición sin escrituras o llamadas a ejecutores."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosOperacionalService.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.OperationalDocumentListErrorResponseFactory.Create`0(:string,:string,:string?,:string?)",
+                                                      "sourceHash":  "470df07dd724cf11c400c18890417af133d50e1e6d3a5fb7223803d9110344f6",
+                                                      "status":  "passed",
+                                                      "explanation":  "Factory pública existente del catálogo operacional: mantiene HTTP/Code/message y añade metadata segura por defecto. No transforma texto del proveedor en userMessage. XML cubre cuatro argumentos y retorno; nombre conservado por compatibilidad con Controllers/consumidores existentes.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "Miembro público existente usado por Program.cs, Controllers y/o consumidores C# y tests directos; conserva identidad de acción/operación y compatibilidad de firma, incluida la convención histórica sin Async en Query/Action. No se renombra código público histórico por este cambio."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosOperacionalService.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosOperacionalService.QueryAsync`0(:ListaDocumentosRadicadosTreeQueryRequestDto,:int,:string,:string?,:string,:int?,:string,:string,:CancellationToken)",
+                                                      "sourceHash":  "603190f83f8044e87f6ecd8a32ccc6cb8e596cf9b2ac4aa9697b7eb587bb61a1",
+                                                      "status":  "passed",
+                                                      "explanation":  "Contrato público existente del servicio operacional: valida referencias, resuelve contexto y consulta filas/total; compone menú y usa únicamente evaluación DELETE histórica. Fallos de contexto preservan mensaje/código/HTTP previos y causa segura. XML cubre todos los argumentos; no hay ejecutores de acción.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "Miembro público existente usado por Program.cs, Controllers y/o consumidores C# y tests directos; conserva identidad de acción/operación y compatibilidad de firma, incluida la convención histórica sin Async en Query/Action. No se renombra código público histórico por este cambio."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosOperacionalService.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosOperacionalService.ValidarYNormalizarConsultaOperacional`0(:ListaDocumentosRadicadosTreeQueryRequestDto?,:int,:string,:string,:string)",
+                                                      "sourceHash":  "ea0155a69e7a5e4ee2ad6a983c6c9e236dc00c8146782460fcf81aeb83806ad6",
+                                                      "status":  "passed",
+                                                      "explanation":  "Comprueba actor/alias/login, negociación, forma del listado y discriminante/referencias antes de leer. Reinicia predicado interno y conserva reglas actuales WF/RA. No agrega permisos de negocio. Nombre/XML/retorno de error o null corresponden al cuerpo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ReferenciasListadoDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ReferenciasListadoDocumental.EsOrigenPorDocumento`0(:string?)",
+                                                      "sourceHash":  "73c00a4e14b895e85b3152d5aca695e1cc5ea9f28d3f5b31b8cc609b26da33df",
+                                                      "status":  "passed",
+                                                      "explanation":  "Reconoce solo los tres nombres de origen por documento; no decide acceso o permisos. Firma nullable, resultado bool y XML corresponden al discriminante técnico."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ReferenciasListadoDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ReferenciasListadoDocumental.EsNombreOrigenValido`0(:string?)",
+                                                      "sourceHash":  "1437e6267e15c1d426d58df04f2ecbd22ffd346dee0c504253b1797eea367e99",
+                                                      "status":  "passed",
+                                                      "explanation":  "Contrasta el nombre del enum y rechaza códigos numéricos/valores desconocidos. No usa Enum.TryParse como autorización. Nombre/XML y resultado bool describen la validación técnica."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ReferenciasListadoDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ReferenciasListadoDocumental.CrearReferenciaOrigen`0(:ListaDocumentosRadicadosTreeQueryRequestDto)",
+                                                      "sourceHash":  "24f2bba17fa5f6f949c5040d478bfb9a8d57724a9692943b751eca4c81bad28b",
+                                                      "status":  "passed",
+                                                      "explanation":  "Construye referencia sin usuario/propietario/capacidades y conserva null para WF/RA sin campos nuevos. No ejecuta lecturas o autorizaciones. Nombre/XML y retorno nullable corresponden a compatibilidad por origen."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ReferenciasListadoDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ReferenciasListadoDocumental.SonReferenciasValidas`0(:ContextoDocumentalResolutionSource,:ReferenciaOrigenDocumental?)",
+                                                      "sourceHash":  "515b058e07ae21d5bc1695bc2f0dd4c295fcd078dbe20478746e7e86c94593a9",
+                                                      "status":  "passed",
+                                                      "explanation":  "Valida rangos/forma y campos ajenos al origen; PR no recibe un validador nuevo de expediente o niveles. DA requiere gabinete/documento y MIG registro decimal propio. XML distingue comprobación técnica de negocio del módulo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ReferenciasListadoDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ReferenciasListadoDocumental.EsIdentificadorUnsignedValido`0(:string?)",
+                                                      "sourceHash":  "b7c15353351c6a6560fe7385592dc67944a8248b088cf12c2dd886239381ada4",
+                                                      "status":  "passed",
+                                                      "explanation":  "Acepta solo decimal ulong positivo sin signos o espacios; protege precisión del origen sin conversión a double/long. Nombre/XML y bool coinciden con TryParse/NumberStyles.None."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ReferenciasListadoDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ReferenciasListadoDocumental.EsSolicitudDeOrigenValida`0(:ListaDocumentosRadicadosTreeQueryRequestDto)",
+                                                      "sourceHash":  "8ec7a0553ea35f6bd9450cbc75f25a86f16df1dbfcc31de66379bc6743766898",
+                                                      "status":  "passed",
+                                                      "explanation":  "Combina discriminante y referencias del origen; rechaza referencias WF/RA ajenas a PR/DA/MIG y viceversa. No consulta ni evalúa permisos. XML y bool describen la combinación técnica real."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ReferenciasListadoDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ReferenciasListadoDocumental.LimpiarAmbitoResuelto`0(:ListaDocumentosRadicadosTreeQueryRequestDto)",
+                                                      "sourceHash":  "2fd6e52d3e5c6edc3f0053f7681772f9e0753d36fde774bc56b0780791ad79f9",
+                                                      "status":  "passed",
+                                                      "explanation":  "Descarta ID y columnas internos antes de la nueva resolución; evita reutilizar un predicado de otra ejecución. Nombre/XML/void y efecto sobre dos propiedades son precisos, sin IO."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ReferenciasListadoDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ReferenciasListadoDocumental.AplicarContextoResuelto`0(:ListaDocumentosRadicadosTreeQueryRequestDto,:ContextoDocumentalRadicadoDto)",
+                                                      "sourceHash":  "c54c20de3339a936dd4b6bd3e3bd6070c19e10b792285a65434b4d4881d88ca6",
+                                                      "status":  "passed",
+                                                      "explanation":  "Copia exclusivamente referencias del resultado persistido al request y fija ID/columnas internos para el repositorio. WF/RA mantienen su forma. Nombre/XML aclaran que no se toma autoridad del payload o se conceden acciones."
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Controllers/GestorDocumental/Documentos/ListaDocumentosRadicadoController.cs:DocuArchi.Api.Controllers.GestorDocumental.Documentos.ListaDocumentosRadicadoController.ListaDocumentosRadicadoController.ctor(:IClaimValidationService,:IListaDocumentosRadicadoService,:ILogger\u003cListaDocumentosRadicadoController\u003e?)",
+                                                      "sourceHash":  "61fb2e9bbcdd1cd518f67573ba9e16a5d2afc26525a3f7d58c8e4c7bd2725fde",
+                                                      "status":  "passed",
+                                                      "explanation":  "Constructor público compatible de servicio/claims/logger opcional; XML corresponde a fronteras/correlación y no a acceso SQL."
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Controllers/GestorDocumental/Documentos/ListaDocumentosRadicadoController.cs:DocuArchi.Api.Controllers.GestorDocumental.Documentos.ListaDocumentosRadicadoController.Query`0(:ListaDocumentosRadicadosTreeQueryRequestDto,:CancellationToken)",
+                                                      "sourceHash":  "754565766fc057fa7fc6ff62665b32345be457f79bd345cf85890a43a9de319e",
+                                                      "status":  "passed",
+                                                      "explanation":  "Frontera MVC existente: lee actor/alias desde claims, delega al servicio y conserva la resolución HTTP de su fachada; captura controlada y cancelación preservadas. XML documenta solicitud y cancelación. Nombre/ausencia de sufijo Async conservados por compatibilidad de acción pública y consumidores C#.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "Miembro público existente usado por Program.cs, Controllers y/o consumidores C# y tests directos; conserva identidad de acción/operación y compatibilidad de firma, incluida la convención histórica sin Async en Query/Action. No se renombra código público histórico por este cambio."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Controllers/GestorDocumental/Documentos/ListaDocumentosRadicadoController.cs:DocuArchi.Api.Controllers.GestorDocumental.Documentos.ListaDocumentosRadicadoController.Action`0(:ListaDocumentosRadicadosTreeActionRequestDto)",
+                                                      "sourceHash":  "50e0bc716dff4dd0a00c7309e94bd3e2a364b4db33d695b4f60203e5236ead92",
+                                                      "status":  "passed",
+                                                      "explanation":  "Acción MVC pública existente que delega apertura compatible y rechazos de operaciones de módulo, sin SQL o acceso directo al repositorio. XML y retorno Task coinciden; nombre/ausencia de Async conservados por compatibilidad de acción y consumidores C#.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "Miembro público existente usado por Program.cs, Controllers y/o consumidores C# y tests directos; conserva identidad de acción/operación y compatibilidad de firma, incluida la convención histórica sin Async en Query/Action. No se renombra código público histórico por este cambio."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Controllers/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacionalController.cs:DocuArchi.Api.Controllers.GestorDocumental.Documentos.ListaDocumentosRadicadosOperacionalController.primary(:IClaimValidationService,:IListaDocumentosRadicadosOperacionalService,:IIpHelper,:ILogger\u003cListaDocumentosRadicadosOperacionalController\u003e?)",
+                                                      "sourceHash":  "a64db7b0356e07119c32dcf2336d30e4792645aaba3a30686075c242bfe05e67",
+                                                      "status":  "passed",
+                                                      "explanation":  "Constructor primario con servicio/claims/IP/logger opcional; XML explica dependencias reales y conserva construcción de consumidores."
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Controllers/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacionalController.cs:DocuArchi.Api.Controllers.GestorDocumental.Documentos.ListaDocumentosRadicadosOperacionalController.Query`0(:ListaDocumentosRadicadosTreeQueryRequestDto,:CancellationToken)",
+                                                      "sourceHash":  "b5e2ee688baf89171f7db83606fa0fdeeb4a142fd1b213af8649c59a4dcf0133",
+                                                      "status":  "passed",
+                                                      "explanation":  "Frontera MVC existente: lee actor/alias desde claims, delega al servicio y conserva la resolución HTTP de su fachada; captura controlada y cancelación preservadas. XML documenta solicitud y cancelación. Nombre/ausencia de sufijo Async conservados por compatibilidad de acción pública y consumidores C#.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "Miembro público existente usado por Program.cs, Controllers y/o consumidores C# y tests directos; conserva identidad de acción/operación y compatibilidad de firma, incluida la convención histórica sin Async en Query/Action. No se renombra código público histórico por este cambio."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Infrastructure/DependencyInjection/GestorDocumentalServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.GestorDocumentalServiceCollectionExtensions.AddGestorDocumental`0(this:IServiceCollection,:IConfiguration)",
+                                                      "sourceHash":  "8f37852ed31dc4f6709a2daf388ee67a032f42f1dd106a75a107af9ce159773b",
+                                                      "status":  "passed",
+                                                      "explanation":  "Extensión pública existente utilizada por Program.cs; conserva registros modulares y llama el registro de contexto con cinco resolutores. XML describe services/configuration/retorno y no declara cambios de configuración. Nombre compatible, sin registros dispersos en Program.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "Miembro público existente usado por Program.cs, Controllers y/o consumidores C# y tests directos; conserva identidad de acción/operación y compatibilidad de firma, incluida la convención histórica sin Async en Query/Action. No se renombra código público histórico por este cambio."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Infrastructure/DependencyInjection/GestorDocumentalServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.GestorDocumentalServiceCollectionExtensions.RegistrarContextoDocumental`0(this:IServiceCollection)",
+                                                      "sourceHash":  "a7a46efb27ee26a4ff7d22644c443c62744ce785599cc07890344bb4261f31ee",
+                                                      "status":  "passed",
+                                                      "explanation":  "Registra cinco resolutores scoped únicos y lectores/servicios de contexto existentes en la extensión modular; no activa ejecutores al listar. Nombre español/XML y retorno de la colección coinciden con el cuerpo."
+                                                  }
+                                              ]
+                              },
+    "sourceEvidence":  {
+                           "path":  "Docs\\ListaDocumentosRadicado\\Operacional\\Core\\SCRUM-503-listado-documental-permisos-acciones\\Evidencias\\025-resolutores-referencias-pruebas.json",
+                           "sha256":  "ee50a395683f29f2b657f8c22f79ba4d519e509bc763c8ae14bdd6bbc419bb02"
+                       },
+    "remaining":  [
+                      "Reconstrucción integral y publicación/merge mediante flujo nativo; no acreditados por build development.",
+                      "Implementación y navegador frontend separados según documento 22."
+                  ],
+    "repositories":  [
+                         {
+                             "name":  "DocuArchiCore",
+                             "sha":  "941b09c30f14c5ec5690a3c9cfdb895d5fc79576"
+                         },
+                         {
+                             "name":  "DocuArchi.Api",
+                             "sha":  "13d20a3dadf6f0f770c8625f90db66cf99032be4"
+                         },
+                         {
+                             "name":  "DocuArchiCore.Abstractions",
+                             "sha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+                         },
+                         {
+                             "name":  "MiApp.DTOs",
+                             "sha":  "e4482ac5023762d8c33dab78a05dd01f2769cc69"
+                         },
+                         {
+                             "name":  "MiApp.Models",
+                             "sha":  "65cebf5541dfacf6b46278c41ea13b749d6c264e"
+                         },
+                         {
+                             "name":  "MiApp.Repository",
+                             "sha":  "56335b387885b049eecdca168e3679d4219d98ff"
+                         },
+                         {
+                             "name":  "MiApp.Services",
+                             "sha":  "de17021284a7da076155d9e90e3dd5904d70e787"
+                         }
+                     ],
+    "codeReadabilityEvidence":  "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/026-leg-verificado.json",
+    "reviewedImplementationCommitSha":  "941b09c30f14c5ec5690a3c9cfdb895d5fc79576",
+    "commitBindingEvidence":  "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/029-e2e-real-consolidada.json",
+    "commitSha":  "941b09c30f14c5ec5690a3c9cfdb895d5fc79576",
+    "findings":  [
+
+                 ],
+    "runtimeReview":  {
+                          "evidence":  "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/029-e2e-real-consolidada.json",
+                          "status":  "passed",
+                          "checks":  55,
+                          "sourceChecks":  16,
+                          "scope":  "Listados y descriptores únicamente, sin ejecutar opciones."
+                      },
+    "documentationEvidence":  "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/036-validacion-documental-local.json",
+    "documentationContinuationEvidence":  [
+                                              "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/032-reconciliacion-documental-405.json",
+                                              "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/033-actualizacion-prompt-frontend.json"
+                                          ],
+    "publicationEvidence":  "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/035-publicacion-satelites-sin-ci.json",
+    "evidenceProvenanceReview":  "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/036-vigencia-evidencias-finales.json"
+}

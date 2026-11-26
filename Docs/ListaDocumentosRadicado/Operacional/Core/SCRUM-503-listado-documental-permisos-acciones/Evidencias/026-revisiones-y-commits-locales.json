@@ -1,0 +1,114 @@
+{
+  "issue": "SCRUM-503",
+  "recordedAtUtc": "2026-11-26T00:48:19.211353+00:00",
+  "scope": "local_component_reviews_and_source_commit_binding",
+  "sourceCommitsCreated": true,
+  "coordinatorCommitCreated": false,
+  "published": false,
+  "e2eExecuted": false,
+  "realApiCalled": false,
+  "architectureApproved": false,
+  "componentResults": {
+    "LEG": "passed; 57 members, 10 compatibility name exceptions",
+    "ERR": "eight requirements recorded with code/test/result hashes; controlled HTTP Production and real disposable MySQL",
+    "DOC": "intermediate local pass; 446 symbols, four diagrams/use cases. Documentation later changed; final rerun still required."
+  },
+  "progress": {
+    "complete": 32,
+    "total": 48,
+    "remaining": 16
+  },
+  "commits": [
+    {
+      "commit": "e4482ac5023762d8c33dab78a05dd01f2769cc69",
+      "paths": [
+        "DTOs/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosDtos.cs",
+        "DTOs/GestorDocumental/ContextoDocumental/ContextoDocumentalRadicadoDtos.cs"
+      ],
+      "repo": "MiApp.DTOs"
+    },
+    {
+      "commit": "65cebf5541dfacf6b46278c41ea13b749d6c264e",
+      "paths": [
+        "Models/GestorDocumental/ContextoDocumental/ContextoDocumentalModels.cs"
+      ],
+      "repo": "MiApp.Models"
+    },
+    {
+      "commit": "56335b387885b049eecdca168e3679d4219d98ff",
+      "paths": [
+        "Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/ResultadoLecturaListadoDocumental.cs",
+        "Repositorio/GestorDocumental/ContextoDocumental/ReferenciasContextoListadoRepository.cs",
+        "Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/IListaDocumentosRadicadosRepository.cs"
+      ],
+      "repo": "MiApp.Repository"
+    },
+    {
+      "commit": "de17021284a7da076155d9e90e3dd5904d70e787",
+      "paths": [
+        "Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs",
+        "Service/GestorDocumental/ContextoDocumental/ResolutoresListadoModulos.cs",
+        "Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ReferenciasListadoDocumental.cs",
+        "Service/GestorDocumental/Documentos/ListaDocumentosRadicados/DiagnosticoListadoDocumental.cs",
+        "Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs",
+        "Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ContratoMenuDocumental.cs",
+        "Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosOperacionalService.cs"
+      ],
+      "repo": "MiApp.Services"
+    },
+    {
+      "commit": "13d20a3dadf6f0f770c8625f90db66cf99032be4",
+      "paths": [
+        "Controllers/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacionalController.cs",
+        "Infrastructure/DependencyInjection/GestorDocumentalServiceCollectionExtensions.cs",
+        "Controllers/GestorDocumental/Documentos/ListaDocumentosRadicadoController.cs"
+      ],
+      "repo": "DocuArchi.Api"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/026-leg-verificado.json",
+      "sha256": "37525522b44aeb27f7e6cdef307b63d66cb454a9bc32d8d65716ff47791d3360"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/026-doc-revision-intermedia.json",
+      "sha256": "fe4ead7ffe2ee50ae311e71de789cfb681ca77e7a16315382c04f8ec4cfa3e52"
+    },
+    {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/026-commits-productivos-locales.json",
+      "sha256": "5d47da3a87afb79116e6c5e52cca7f861143612db6aa51eb542840c2f27f2513"
+    }
+  ],
+  "readabilityCommand": "npm.cmd --silent --prefix Tools/jira-open run opsxj:code-readability -- -RequestPath <workspace>/.tmp/scrum503-block3/readability-request-reviewed.json -Verify",
+  "readabilityReview": {
+    "path": ".tmp/scrum503-block3/readability-semantic.json",
+    "sha256": "02ce5020ce1ee3d6f4a488ca75600206da643a84be599c39ed1a08c537b3c92e"
+  },
+  "frontendPackage": {
+    "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/22-Prompt-Integracion-Frontend.md",
+    "sha256": "b20ff7f85d092eebe92d8a6b11b523d04186c2b6ddca1a7d0ffcd30ced781711"
+  },
+  "livePreparation": {
+    "runner": {
+      "path": "Tools/e2e-agent/run-scrum503-listado-readonly.cjs",
+      "sha256": "e4defeff9140dd3069229d677d4ed1b0a8b1e0018905df4cbd6889938832e1c6"
+    },
+    "manifest": {
+      "path": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/E2E/manifest-listado-solo-lectura.json",
+      "sha256": "ce1eee3ca14c4f54aadd04e40674a6a4dbdfbe7257679e74a4ee3171454dc360"
+    },
+    "checks": [
+      "node --check passed",
+      "--plan reports no HTTP/login/SQL",
+      "--run --supervised with unconfirmed manifest stops before network with E2E_USER_SUPERVISION_REQUIRED"
+    ],
+    "userSupervisionConfirmed": false,
+    "fixturesApproved": false
+  },
+  "notes": [
+    "Initial source-commit attempt stopped before staging because Git root path used a different separator; normalized and retried with all hash checks. Five local commits created, no push.",
+    "Private API configuration/IDE files were excluded from commits; code/test bytes remain those verified in 025.",
+    "Architecture status remains in_progress until final commit binding, managed API/OpenAPI/full reconstruction, final DOC and supervised real E2E. No PASS product by component checks."
+  ]
+}

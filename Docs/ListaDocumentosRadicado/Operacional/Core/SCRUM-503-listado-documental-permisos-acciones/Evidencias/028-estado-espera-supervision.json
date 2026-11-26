@@ -1,0 +1,44 @@
+{
+  "issue": "SCRUM-503",
+  "recordedAtUtc": "2026-11-26T01:07:41.873135+00:00",
+  "progress": {
+    "complete": 35,
+    "total": 48,
+    "remaining": 13
+  },
+  "codeCompleteLocally": true,
+  "published": false,
+  "supervisionConfirmed": false,
+  "realApiCalled": false,
+  "e2eExecuted": false,
+  "nativeDevelopmentCheckpoint": "verified; solution build exit 0; seven habitual checkouts",
+  "localTests": "158 passed, 0 failed, 0 skipped",
+  "documentation": "passed current checkpoint: 446 symbols, 4 diagrams, 4 use cases; final post-E2E validation remains pending",
+  "readability": "57 affected members verified; 10 public compatibility name exceptions",
+  "architectureGlobalStatus": "in_progress",
+  "pending": [
+    "User supervision and selection/approval of real contexts",
+    "Managed API/OpenAPI and supervised list E2E",
+    "Final architecture/documentary closure",
+    "Publication and full reconstruction under native flow"
+  ],
+  "metadataOnlyChangesUnstaged": true,
+  "evidence": [
+    {
+      "path": "Docs\\ListaDocumentosRadicado\\Operacional\\Core\\SCRUM-503-listado-documental-permisos-acciones\\Evidencias\\028-doc-checkpoint.json",
+      "sha256": "70f4ba931a6ebbb0463e9019905db73b5e4d94eedc18f3838addddc94b910c52"
+    },
+    {
+      "path": "openspec\\changes\\scrum-503-p-be-actualizar-listado-documental-permi\\validation-evidence.json",
+      "sha256": "320fa4cd021d6971275e366457c63d9a656323ab1e3c044a4d536c30c6486d22"
+    },
+    {
+      "path": ".tmp\\scrum503-block3\\native-status-final.txt",
+      "sha256": "22f58551bcaaea38341e0a68974a6e3c5b37d6bdf03e1444f34e07fb68daf0f5"
+    },
+    {
+      "path": "Tools\\e2e-agent\\run-scrum503-listado-readonly.cjs",
+      "sha256": "e4defeff9140dd3069229d677d4ed1b0a8b1e0018905df4cbd6889938832e1c6"
+    }
+  ]
+}

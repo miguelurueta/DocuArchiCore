@@ -1,0 +1,221 @@
+{
+  "issue": "SCRUM-503",
+  "recordedAtUtc": "2026-11-26T15:46:59.695Z",
+  "status": "satellites_merged_core_pr_published",
+  "ciExecuted": false,
+  "coordinator": {
+    "pr": 796,
+    "url": "https://github.com/miguelurueta/DocuArchiCore/pull/796",
+    "functionalSnapshot": "315323d96c8bc9deeb8d668650ee28ba11ea857e",
+    "merge": "pending_at_recording"
+  },
+  "satellites": [
+    {
+      "repo": "DocuArchi.Api",
+      "pr": 269,
+      "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/269",
+      "reviewedCommit": "13d20a3dadf6f0f770c8625f90db66cf99032be4",
+      "headSha": "13d20a3dadf6f0f770c8625f90db66cf99032be4",
+      "mergeSha": "72d236d0cc9c8030e89806b408b53041d9bca4f3",
+      "mergedAt": "2026-11-26T15:25:14Z",
+      "reviewedProductionPaths": [
+        "Controllers/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacionalController.cs",
+        "Infrastructure/DependencyInjection/GestorDocumentalServiceCollectionExtensions.cs",
+        "Controllers/GestorDocumental/Documentos/ListaDocumentosRadicadoController.cs"
+      ],
+      "productionDiff": "none"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "pr": 208,
+      "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/208",
+      "reviewedCommit": "e4482ac5023762d8c33dab78a05dd01f2769cc69",
+      "headSha": "e4482ac5023762d8c33dab78a05dd01f2769cc69",
+      "mergeSha": "9fd1371b94bffd0d3a1332b81d70abadf76993b6",
+      "mergedAt": "2026-11-26T14:53:45Z",
+      "reviewedProductionPaths": [
+        "DTOs/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosDtos.cs",
+        "DTOs/GestorDocumental/ContextoDocumental/ContextoDocumentalRadicadoDtos.cs"
+      ],
+      "productionDiff": "none"
+    },
+    {
+      "repo": "MiApp.Models",
+      "pr": 149,
+      "url": "https://github.com/miguelurueta/MiApp.Models/pull/149",
+      "reviewedCommit": "65cebf5541dfacf6b46278c41ea13b749d6c264e",
+      "headSha": "65cebf5541dfacf6b46278c41ea13b749d6c264e",
+      "mergeSha": "c96faebb5c81f8c4538ca1327ccdd958ab398a5b",
+      "mergedAt": "2026-11-26T15:02:34Z",
+      "reviewedProductionPaths": [
+        "Models/GestorDocumental/ContextoDocumental/ContextoDocumentalModels.cs"
+      ],
+      "productionDiff": "none"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "pr": 233,
+      "url": "https://github.com/miguelurueta/MiApp.Repository/pull/233",
+      "reviewedCommit": "56335b387885b049eecdca168e3679d4219d98ff",
+      "headSha": "56335b387885b049eecdca168e3679d4219d98ff",
+      "mergeSha": "d8280ca36b63d7a5ea872d4a093a9132811a4359",
+      "mergedAt": "2026-11-26T15:08:20Z",
+      "reviewedProductionPaths": [
+        "Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/ResultadoLecturaListadoDocumental.cs",
+        "Repositorio/GestorDocumental/ContextoDocumental/ReferenciasContextoListadoRepository.cs",
+        "Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/IListaDocumentosRadicadosRepository.cs"
+      ],
+      "productionDiff": "none"
+    },
+    {
+      "repo": "MiApp.Services",
+      "pr": 343,
+      "url": "https://github.com/miguelurueta/MiApp.Services/pull/343",
+      "reviewedCommit": "de17021284a7da076155d9e90e3dd5904d70e787",
+      "headSha": "de17021284a7da076155d9e90e3dd5904d70e787",
+      "mergeSha": "d614447d971bf921006f93e60ecb9bb0ad9e84e9",
+      "mergedAt": "2026-11-26T15:10:35Z",
+      "reviewedProductionPaths": [
+        "Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs",
+        "Service/GestorDocumental/ContextoDocumental/ResolutoresListadoModulos.cs",
+        "Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ReferenciasListadoDocumental.cs",
+        "Service/GestorDocumental/Documentos/ListaDocumentosRadicados/DiagnosticoListadoDocumental.cs",
+        "Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs",
+        "Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ContratoMenuDocumental.cs",
+        "Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosOperacionalService.cs"
+      ],
+      "productionDiff": "none"
+    }
+  ],
+  "remoteConfiguration": [
+    {
+      "repo": "DocuArchiCore",
+      "private": true,
+      "actionsTemporarilyHeldDisabled": true,
+      "restoration": "Pendiente del cierre; configuración original guardada localmente.",
+      "reviewedHead": "315323d96c8bc9deeb8d668650ee28ba11ea857e",
+      "sourceHeadWorkflowRuns": 1,
+      "mergeCommitWorkflowRuns": 0,
+      "workflowRegistrations": [
+        {
+          "conclusion": "failure",
+          "databaseId": 45848152113,
+          "headSha": "315323d96c8bc9deeb8d668650ee28ba11ea857e",
+          "status": "completed",
+          "jobs": [
+            {
+              "id": 140007116146,
+              "name": "Detect immutable validation plan",
+              "conclusion": "failure",
+              "steps": 0
+            },
+            {
+              "id": 140007135609,
+              "name": "CI flow summary",
+              "conclusion": "failure",
+              "steps": 0
+            },
+            {
+              "id": 140007136366,
+              "name": "Validate submitted Email diagrams and semantic source references",
+              "conclusion": "skipped",
+              "steps": 0
+            },
+            {
+              "id": 140007136646,
+              "name": "Validate immutable unit",
+              "conclusion": "skipped",
+              "steps": 0
+            },
+            {
+              "id": 140007137331,
+              "name": "Immutable validation gate",
+              "conclusion": "skipped",
+              "steps": 0
+            }
+          ],
+          "annotations": [
+            "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+            "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "private": true,
+      "actionsTemporarilyHeldDisabled": true,
+      "restoration": "Pendiente del cierre; configuración original guardada localmente.",
+      "reviewedHead": "13d20a3dadf6f0f770c8625f90db66cf99032be4",
+      "sourceHeadWorkflowRuns": 0,
+      "mergeCommitWorkflowRuns": 0,
+      "workflowRegistrations": []
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "private": true,
+      "actionsTemporarilyHeldDisabled": true,
+      "restoration": "Pendiente del cierre; configuración original guardada localmente.",
+      "reviewedHead": "e4482ac5023762d8c33dab78a05dd01f2769cc69",
+      "sourceHeadWorkflowRuns": 0,
+      "mergeCommitWorkflowRuns": 0,
+      "workflowRegistrations": []
+    },
+    {
+      "repo": "MiApp.Models",
+      "private": true,
+      "actionsTemporarilyHeldDisabled": true,
+      "restoration": "Pendiente del cierre; configuración original guardada localmente.",
+      "reviewedHead": "65cebf5541dfacf6b46278c41ea13b749d6c264e",
+      "sourceHeadWorkflowRuns": 0,
+      "mergeCommitWorkflowRuns": 0,
+      "workflowRegistrations": []
+    },
+    {
+      "repo": "MiApp.Repository",
+      "private": true,
+      "actionsTemporarilyHeldDisabled": true,
+      "restoration": "Pendiente del cierre; configuración original guardada localmente.",
+      "reviewedHead": "56335b387885b049eecdca168e3679d4219d98ff",
+      "sourceHeadWorkflowRuns": 0,
+      "mergeCommitWorkflowRuns": 0,
+      "workflowRegistrations": []
+    },
+    {
+      "repo": "MiApp.Services",
+      "private": true,
+      "actionsTemporarilyHeldDisabled": true,
+      "restoration": "Pendiente del cierre; configuración original guardada localmente.",
+      "reviewedHead": "de17021284a7da076155d9e90e3dd5904d70e787",
+      "sourceHeadWorkflowRuns": 0,
+      "mergeCommitWorkflowRuns": 0,
+      "workflowRegistrations": []
+    }
+  ],
+  "privateApiConfiguration": {
+    "files": 2,
+    "originalBytesPreserved": true
+  },
+  "duplicatePr": {
+    "repo": "MiApp.DTOs",
+    "number": 209,
+    "state": "closed_without_merge",
+    "reason": "Repetición del publicador inicial tras squash de 208; reconciliado a PR 208 y continuado por estado persistido. Las fusiones posteriores preservan historia mediante merge."
+  },
+  "reconstruction": {
+    "status": "PASS",
+    "report": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/035-reconstruccion-local-manifiesto.json",
+    "manifest": "openspec/changes/scrum-503-p-be-actualizar-listado-documental-permi/build-manifest.json",
+    "sha256": "f4f7bb86174afcaea09b2a312e248d71be781d6bef6d41f5ce467c184a6c32f1"
+  },
+  "functionalValidation": {
+    "isolatedTests": 158,
+    "liveChecks": 55,
+    "documentationTests": 4
+  },
+  "limits": [
+    "No PASS de CI; omitido por instrucción del usuario.",
+    "No certifica React o ejecución de opciones.",
+    "Fusión del coordinador/archivo/Jira se verifican posteriormente por el flujo."
+  ]
+}

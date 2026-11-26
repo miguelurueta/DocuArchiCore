@@ -1,0 +1,275 @@
+{
+    "automaticInventory":  "007-inventarios-reutilizacion-e2e.json",
+    "recordedAtUtc":  "2026-11-25T13:40:02.8909878Z",
+    "priorityRunners":  [
+                            "SCRUM-392",
+                            "SCRUM-405",
+                            "SCRUM-407"
+                        ],
+    "productionCodeChanged":  false,
+    "manualScrum500RunnerCount":  12,
+    "inspectionLimitations":  [
+                                  "Selected call paths, cases, assertions, gates and outputs reviewed; hashes are snapshots, not a full semantic audit of every helper",
+                                  "Automatic scope results overlap and are textual matches, not proof of coverage",
+                                  "CLI test scanner omits root .cjs runners and .NET tests",
+                                  "No assertion of absent suites outside the inspected selection",
+                                  "Existing historical reports do not certify SCRUM-503"
+                              ],
+    "apiCalled":  false,
+    "head":  "d4d4df1fb158d5e9aed94415dcc98957c8ed468b",
+    "report":  "../08-Inventario-E2E-Reutilizable.md",
+    "issue":  "SCRUM-503",
+    "manualScrum500Runners":  [
+                                  "Tools/e2e-agent/run-scrum500-real-document-missing.cjs",
+                                  "Tools/e2e-agent/run-scrum500-real-documento-firmado.cjs",
+                                  "Tools/e2e-agent/run-scrum500-real-expediente-cerrado.cjs",
+                                  "Tools/e2e-agent/run-scrum500-real-ra.cjs",
+                                  "Tools/e2e-agent/run-scrum500-real-radicacion-denied-carolina.cjs",
+                                  "Tools/e2e-agent/run-scrum500-real-radicacion-noop.cjs",
+                                  "Tools/e2e-agent/run-scrum500-real-ra-expediente.cjs",
+                                  "Tools/e2e-agent/run-scrum500-real-withdrawal-required.cjs",
+                                  "Tools/e2e-agent/run-scrum500-real-workflow-cross-series.cjs",
+                                  "Tools/e2e-agent/run-scrum500-real-workflow-denied.cjs",
+                                  "Tools/e2e-agent/run-scrum500-real-workflow-expediente.cjs",
+                                  "Tools/e2e-agent/run-scrum500-real-workflow-noop.cjs"
+                              ],
+    "manualScrum500CaseHelperCount":  13,
+    "privateConfigurationRead":  false,
+    "databaseAccessed":  false,
+    "liveTestsExecuted":  false,
+    "sourceCount":  46,
+    "runnersImported":  false,
+    "sources":  [
+                    {
+                        "path":  "tests/TramiteDiasVencimiento.Tests/ListaDocumentosRadicadosRepositoryIntegrationTests.cs",
+                        "sha256":  "39ca2b4f7723295cf890221be64fa4126c61f1be5626bda738e2cab167788ee6",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "tests/TramiteDiasVencimiento.Tests/StorageDeleteDbIntegrationTests.cs",
+                        "sha256":  "e70055bf10cffb5731075d99ee117d6a103407e49b9d715688b4aeaf810bab7b",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionHttpTests.cs",
+                        "sha256":  "b939addd4b29ca48d785aefddac0a577c207f55fab391838e8df8729e9641421",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "tests/TramiteDiasVencimiento.Tests/TipologiasDocumentalesActualizacionInicioSesionMySqlTests.cs",
+                        "sha256":  "8c6c7cf8279eddfc597c29fb22b1b447c5f99a1e4a4fcfca477e829899b3cdbe",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/run-scrum500-real-document-missing.cjs",
+                        "sha256":  "9124aba7db388c7e4a7512afc09baccaa05d22731d5bc1d75a4f5121ebe50fa6",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/run-scrum500-real-documento-firmado.cjs",
+                        "sha256":  "ca47921e57d3ef3ea8624b9f31b45c04d45a2f0e7454123055c4c48812ce189d",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/run-scrum500-real-expediente-cerrado.cjs",
+                        "sha256":  "8b90a27dc06dea8074623822d58b1593f081f60911a9ada5954b34981c0c9457",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/run-scrum500-real-ra.cjs",
+                        "sha256":  "63c763bddd732da3ac227741fa0e7ee15a1076fdc5b1d3ebecc4717f5bf6aad7",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/run-scrum500-real-radicacion-denied-carolina.cjs",
+                        "sha256":  "b340ae7f413fcdfb7e3038df51e63f2cc1a3c9a13c1ada7a5091189e416e16fe",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/run-scrum500-real-radicacion-noop.cjs",
+                        "sha256":  "cbba09b36f87aec0a74da95b679549fa41963a0f04024ed14522edf7bfef0594",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/run-scrum500-real-ra-expediente.cjs",
+                        "sha256":  "5e09b634aafd8738d6588f321d5d43dcb84a79fe29185c0b36ba34921c3f3795",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/run-scrum500-real-withdrawal-required.cjs",
+                        "sha256":  "1fff21738060c6556cedd034c270a02a8b29da476d95f20c41f2dc8f7e9c5574",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/run-scrum500-real-workflow-cross-series.cjs",
+                        "sha256":  "619e61e8abc45eb016a670f8e1409cd703ae6ead9ce5e1d2d6d84bb2972ae969",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/run-scrum500-real-workflow-denied.cjs",
+                        "sha256":  "0ba3f7baf16e9a96dcdb9832567bb142231fa8af42a4773afe519b791e05162d",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/run-scrum500-real-workflow-expediente.cjs",
+                        "sha256":  "3758255d3af49d9e45bb15b8c759ea1883358dc1313952a28b9d3694ba94993e",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/run-scrum500-real-workflow-noop.cjs",
+                        "sha256":  "f0747001d26635f217a8fb2dbb60dedd08468a49b3d0a3be222f6061611d85c3",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/src/auth.js",
+                        "sha256":  "f685cbff5b0211cabf1263213e85d9d103bce16d7af96c3ecb557c2c691d7ccd",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/src/cli.js",
+                        "sha256":  "c89d66abecfb61c9099883d99d3d623a8349f0d7a40842ecca68c430f2f95fe0",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/src/config.js",
+                        "sha256":  "05b5c9915d7ab957184ad4f78231899415b5764c110fb3f19ac822893eb72332",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/src/e2eInventory.js",
+                        "sha256":  "2c843b98ada754148f0146ee506a84201406c9332fd6510951b06a31a139f498",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/src/httpClient.js",
+                        "sha256":  "2c072e4b758aba59be34e9d2b56b71777e512ed415d70fbbb9e7f5c164c5414e",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/src/mysqlQuery.ps1",
+                        "sha256":  "dafd097b001b2c96c6821e455a5b02f9cd95439edcea5d923afd366fed3f3f34",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/src/scrum500RealClosedExpedienteCase.cjs",
+                        "sha256":  "793f9cf8775879a647f21dd8d6c80fdde871f775a9e6673d4d2b11674ac604a8",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/src/scrum500RealControlledRestrictionCase.cjs",
+                        "sha256":  "608c7b7c87f246d4bca390cafb97acbc3b65d177deb202569f8658611e13ada2",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/src/scrum500RealExpedienteCase.cjs",
+                        "sha256":  "791ab5004f15a466400586c90418460bc78fe0d0c1564d69ec9ca1a21e7f0478",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/src/scrum500RealMissingDocumentCase.cjs",
+                        "sha256":  "1653d51be06846aefcc454c5d25a94797b1909d3ebeca3dfbcdada494e3872cb",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/src/scrum500RealRadicacionDeniedCase.cjs",
+                        "sha256":  "85e3bea7d94b60f68fe40cb36c207b5d46ca404e82b1a092dca6967fc4325720",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/src/scrum500RealRadicacionNoopCase.cjs",
+                        "sha256":  "70796416379628fc877985a9d803c28fdfdbb67b2a8fa8cdee80fb4c884b8307",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/src/scrum500RealSignedDocumentCase.cjs",
+                        "sha256":  "a074f1eabcc99d5a3d4cf47185cf429eb9f6c678c10353f0940e5413a5b5a411",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/src/scrum500RealSupport.cjs",
+                        "sha256":  "949eecd92258520afaa8d2ff446b7c0c07568229090613c904bb8089d5d0a4d1",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/src/scrum500RealWithdrawalRequiredCase.cjs",
+                        "sha256":  "8a03cf72654729014cf3582a078f88ea22b5ce9783b53ca03a6cbd0de6fa2922",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/src/scrum500RealWorkflowCase.cjs",
+                        "sha256":  "0b520aa822b2c64133205cf543a68ce9c44cb556dfc8923cebb2b6b62804de9f",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/src/scrum500RealWorkflowCrossSeriesCase.cjs",
+                        "sha256":  "043d8fdeda5e7ab2d683f76ad69c09caec99b09b4338b125808d1912487d3587",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/src/scrum500RealWorkflowDeniedCase.cjs",
+                        "sha256":  "6d2738aee82563a92aec86e16a180325ae7d68bbeb6491584319745eae690671",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/src/scrum500RealWorkflowNoopCase.cjs",
+                        "sha256":  "24c42f6e13fd952a8435fa90b8ea0da40ca9b8766394abb6dd14c31ede2c39bb",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/src/scrum500TemporaryRestrictionState.ps1",
+                        "sha256":  "2228e99f57afe1398a43ea328a9ca353dd7c4fcca6f8ee682ae844ef7f12206b",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/src/scrum500XmlEvidence.py",
+                        "sha256":  "f735f71f279b1d49850fd199a63b97aa06314bed9fb69cffc6673b320cb0a2c8",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/test/scrum303TipologiasDocumentales.live.e2e.test.js",
+                        "sha256":  "16ad1a66f57587815ad2ff1b6da8029d0d7271eeefb4e63791284085dd19dd03",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/test/scrum392ContextoDocumental.live.e2e.test.js",
+                        "sha256":  "302eeb38ec72d5048d9ee56be24c5790a4626f43b4d73e7a878c2e681099815f",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/test/scrum393TipologiasObligatorias.live.e2e.test.js",
+                        "sha256":  "e066766dbdb1715c8ea901f7ca3fc4515f5df0b9dc488553ccf02c4a6f7937c8",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/test/scrum405ListaDocumentosRadicadoOperacional.live.e2e.test.js",
+                        "sha256":  "74780c9e900fefb2f4878f0ba5a4eb4f3b3e36ed03666dadca411cc11cfc8020",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/test/scrum407ListaDocumentosWorkflow.live.e2e.test.js",
+                        "sha256":  "573452361a7e0065ad3732f632b3a23cb74ca1dbcfe1c6c33d6a59f5c35720e8",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/test/scrum428WorkflowTerminationErrors.live.e2e.test.js",
+                        "sha256":  "7d60b18c3ef53243308b8e414f5b9bddc69ac9360041cd66bfa97c4619e53d89",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/test/scrum472PreparacionRespuesta.live.e2e.test.js",
+                        "sha256":  "04d67267a77dd401669ee33a4f52e43d2cc95c6267c79f30e875b3ac17aac834",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/test/scrum490ContextoDocumental.live.e2e.test.js",
+                        "sha256":  "35c956cbe232ff940939adad959916a1b058741d32370aa83460a3e99518aa77",
+                        "tracked":  true
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/test/tipologiasContextoResolver.live.e2e.test.js",
+                        "sha256":  "17940a90775a7de59ffbe6e74509334c6016bc205922b8a7913399529d4bebc4",
+                        "tracked":  true
+                    }
+                ],
+    "mode":  "static_source_inspection"
+}

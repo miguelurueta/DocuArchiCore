@@ -1,0 +1,93 @@
+{
+  "issue": "SCRUM-503",
+  "recordedAtUtc": "2026-11-25T20:43:46.996Z",
+  "scope": "native_opsxj_flow_audit",
+  "commandsExecuted": [
+    "npm.cmd --silent --prefix Tools/jira-open run opsxj:orchestrate:status -- SCRUM-503 -Output json -NonInteractive",
+    "npm.cmd --silent --prefix Tools/jira-open run opsxj:validation:evidence -- SCRUM-503 -IssueKey SCRUM-503 -Type dotnet_build -Scope repo_build -Status PASS -Source <reference to observed working-tree tests in 021> -NonInteractive"
+  ],
+  "corrections": [
+    "Normalized existing coordinator PR reference to full URL in sync/state",
+    "Preserved prior global validation cache before recording a scoped SCRUM-503 build via native CLI",
+    "Did not copy SCRUM-500 API/full-reconstruct results to SCRUM-503"
+  ],
+  "lockObservation": "Default sandbox rejected write access to .git lock directory and CLI reported generic busy lock. Native evidence command succeeded after approved escalation. No lock was forcibly deleted.",
+  "workflowStatus": "BLOCKED",
+  "nextAction": "Completar tasks.md.",
+  "checks": [
+    {
+      "id": "openspec_artifacts",
+      "status": "PASS",
+      "message": "Required OpenSpec artifacts exist.",
+      "blocking": false
+    },
+    {
+      "id": "tasks",
+      "status": "FAIL",
+      "message": "tasks.md has 33 pending task(s).",
+      "blocking": true
+    },
+    {
+      "id": "openspec_review",
+      "status": "FAIL",
+      "message": "OpenSpec review confirmation is missing.",
+      "blocking": true
+    },
+    {
+      "id": "pr_composition_strategy",
+      "status": "PASS",
+      "message": "Strategy: multi_repo_compatible_sequence",
+      "blocking": false
+    },
+    {
+      "id": "validation_evidence",
+      "status": "WARN",
+      "message": "Validation evidence is incomplete: api_run swagger_validate PASS, dotnet_build full_reconstruct PASS",
+      "blocking": false
+    },
+    {
+      "id": "sync",
+      "status": "PASS",
+      "message": "sync.md has 8 repo row(s).",
+      "blocking": false
+    },
+    {
+      "id": "pr_dependency_graph",
+      "status": "PENDING",
+      "message": "MiApp.Models waits for MiApp.DTOs: PR is pending; MiApp.Repository waits for MiApp.DTOs: PR is pending; MiApp.Repository waits for MiApp.Models: PR is pending; MiApp.Services waits for MiApp.DTOs: PR is pending; MiApp.Services waits for MiApp.Models: PR is pending; MiApp.Services waits for MiApp.Repository: PR is pending; DocuArchi.Api waits for MiApp.Services: PR is pending; DocuArchi.Api waits for MiApp.DTOs: PR is pending; DocuArchiCore waits for DocuArchi.Api: PR is pending; DocuArchiCore waits for MiApp.Services: PR is pending; DocuArchiCore waits for MiApp.Repository: PR is pending; DocuArchiCore waits for MiApp.Models: PR is pending; DocuArchiCore waits for MiApp.DTOs: PR is pending Next action: Mergear las dependencias pendientes y reintentar orchestrate:publish.",
+      "blocking": true
+    },
+    {
+      "id": "required_prs",
+      "status": "PENDING",
+      "message": "6 required PR(s) are not merged or could not be confirmed.",
+      "blocking": false
+    },
+    {
+      "id": "local_delivery",
+      "status": "PENDING",
+      "message": "local_delivery_pending: required before final Jira closure.",
+      "blocking": true
+    }
+  ],
+  "validationEvidence": {
+    "path": "openspec/changes/scrum-503-p-be-actualizar-listado-documental-permi/validation-evidence.json",
+    "sha256": "952ecf0ea4a5ba787ff347f819504173700e9e54dbbf60d34f78405b792668fb"
+  },
+  "flowState": {
+    "path": "openspec/changes/scrum-503-p-be-actualizar-listado-documental-permi/orchestration-state.json",
+    "sha256": "4fb9376b33dc465c0c35891fcb425ee24aa2a9e89065a555c8c5628e1e745ffa"
+  },
+  "sync": {
+    "path": "openspec/changes/scrum-503-p-be-actualizar-listado-documental-permi/sync.md",
+    "sha256": "33e05a122d4c3656dd45aa1f3c042cae6df3f6884b334e672bdfb3a429f615a0"
+  },
+  "scopeLimits": [
+    "Native PASS records only the actual repo build from the working tree; source hashes and test results in 021 identify uncommitted implementation",
+    "OpenSpec review confirmation not fabricated",
+    "API/swagger/full-reconstruct/local-delivery/PRs/remaining tasks remain pending",
+    "Native new intentionally defers satellite opsNew/PR creation to later flow stages; pending fields alone do not prove a skipped new phase",
+    "No new invocation of orchestrate:new/publish/archive, no API/E2E and no new production change during this audit"
+  ],
+  "corePrRemoteState": "unknown"
+}

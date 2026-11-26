@@ -1,0 +1,388 @@
+{
+  "status": "passed",
+  "repositories": [
+    {
+      "name": "DocuArchiCore",
+      "baseSha": "334653970369fba32d18fdb3022546c5e6616a2b",
+      "head": "d4d4df1fb158d5e9aed94415dcc98957c8ed468b"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "baseSha": "f5e0602a53d9e445f367068b01eaecd9bf5f07fc",
+      "head": "f5e0602a53d9e445f367068b01eaecd9bf5f07fc"
+    },
+    {
+      "name": "MiApp.Models",
+      "baseSha": "273d7d179faeb53cb204b5039c226a0689387184",
+      "head": "273d7d179faeb53cb204b5039c226a0689387184"
+    },
+    {
+      "name": "MiApp.Repository",
+      "baseSha": "b2bb143fb5db3e00280b699f4c78c3e276c40f6e",
+      "head": "b2bb143fb5db3e00280b699f4c78c3e276c40f6e"
+    },
+    {
+      "name": "MiApp.Services",
+      "baseSha": "c16ce11c9b71baa517036290a580ed881501cc15",
+      "head": "c16ce11c9b71baa517036290a580ed881501cc15"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "baseSha": "c3bd0cdabfa581dc1a5876041df898ad3dd77d04",
+      "head": "c3bd0cdabfa581dc1a5876041df898ad3dd77d04"
+    }
+  ],
+  "members": [
+    {
+      "id": "MiApp.Models:Models/GestorDocumental/ContextoDocumental/ContextoDocumentalModels.cs:MiApp.Models.Models.GestorDocumental.ContextoDocumental.ReferenciaOrigenDocumental.primary(:string?,:long?,:string?,:string?,:int?)",
+      "sourceHash": "8118d3d9ddda3d7a5fd134597e258e33a136c5f334ca879d37b03a7c68bbdf41",
+      "nombre": "ReferenciaOrigenDocumental",
+      "line": 18
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/ContextoDocumental/ReferenciasContextoListadoRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.IReferenciasContextoListadoRepository.ResolverReferenciaProduccionAsync`0(:ReferenciaOrigenDocumental,:string,:CancellationToken)",
+      "sourceHash": "63e7843fdadfcf9f4319d944fef3ddaf14888d047633d9de80dc8bcde0e40438",
+      "nombre": "ResolverReferenciaProduccionAsync",
+      "line": 16
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/ContextoDocumental/ReferenciasContextoListadoRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.IReferenciasContextoListadoRepository.ResolverReferenciaDocuarchiAsync`0(:ReferenciaOrigenDocumental,:string,:CancellationToken)",
+      "sourceHash": "f34bac00486563aa9434332e3010668771d5d2cc249f2e4933a1d17dfe17bc9d",
+      "nombre": "ResolverReferenciaDocuarchiAsync",
+      "line": 22
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/ContextoDocumental/ReferenciasContextoListadoRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.IReferenciasContextoListadoRepository.ResolverReferenciaMigracionAsync`0(:ReferenciaOrigenDocumental,:string,:CancellationToken)",
+      "sourceHash": "cb2346107f5e6b69197155a7de66fe8a0be245303af7fcb2bd57ab88d12b8e59",
+      "nombre": "ResolverReferenciaMigracionAsync",
+      "line": 28
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/ContextoDocumental/ReferenciasContextoListadoRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ReferenciasContextoListadoRepository.primary(:IDapperCrudEngine)",
+      "sourceHash": "041c347c2fb14f998c7eaeadbc073c4b2c67b5e4343a7676e1ced385eb255c75",
+      "nombre": "ReferenciasContextoListadoRepository",
+      "line": 33
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/ContextoDocumental/ReferenciasContextoListadoRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ReferenciasContextoListadoRepository.ResolverReferenciaProduccionAsync`0(:ReferenciaOrigenDocumental,:string,:CancellationToken)",
+      "sourceHash": "f49dd5c6e06db2e456c7e43850535a94ab1cd7df1ae3cb8a5f28a64eaecfad04",
+      "nombre": "ResolverReferenciaProduccionAsync",
+      "line": 40
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/ContextoDocumental/ReferenciasContextoListadoRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ReferenciasContextoListadoRepository.ResolverReferenciaDocuarchiAsync`0(:ReferenciaOrigenDocumental,:string,:CancellationToken)",
+      "sourceHash": "c6aaef987f26ce27db383371b8be901cfb15c6202fe5be910a355cdbe6621b20",
+      "nombre": "ResolverReferenciaDocuarchiAsync",
+      "line": 64
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/ContextoDocumental/ReferenciasContextoListadoRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ReferenciasContextoListadoRepository.ResolverReferenciaMigracionAsync`0(:ReferenciaOrigenDocumental,:string,:CancellationToken)",
+      "sourceHash": "b5f50ba3c109596f53b2b0a8a2a8fa5ff73cb96cc0258ef927672134f78f6024",
+      "nombre": "ResolverReferenciaMigracionAsync",
+      "line": 72
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/ContextoDocumental/ReferenciasContextoListadoRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ReferenciasContextoListadoRepository.ContrastarDocumentoPersistidoAsync`0(:ReferenciaOrigenDocumental,:string,:CancellationToken)",
+      "sourceHash": "83ad496c711d386ac03bb4414a7560fb25975a823cf0afeba8a4768540362c69",
+      "nombre": "ContrastarDocumentoPersistidoAsync",
+      "line": 96
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/ContextoDocumental/ReferenciasContextoListadoRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ReferenciasContextoListadoRepository.ConsultarReferenciasAsync`1(:QueryOptions,:CancellationToken)",
+      "sourceHash": "4bd8175312f8b4de628ed9c45b5ebf078115b02112c302ad55900f7d43eee8e2",
+      "nombre": "ConsultarReferenciasAsync",
+      "line": 136
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/IListaDocumentosRadicadosRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosRepository.SolicitaDocumentosRelacionadosAsync`0(:ListaDocumentosRadicadosTreeQueryRequestDto,:string)",
+      "sourceHash": "1ca9853cb50979431801aff44a0612384e1a26e0222affe91a8af5e7a35d863a",
+      "nombre": "SolicitaDocumentosRelacionadosAsync",
+      "line": 49
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/IListaDocumentosRadicadosRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosRepository.ConstruirConsultaListadoParametrizada`0(:string,:string,:Dictionary<string, object>,:string,:string,:int,:int,:bool,:string,:bool)",
+      "sourceHash": "529be93aab5fd7fac148c6f8884a67d6b13adee496bcb6246034a615e7c92341",
+      "nombre": "ConstruirConsultaListadoParametrizada",
+      "line": 263
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/IListaDocumentosRadicadosRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosRepository.ConfigurarProyeccionDocumentoResuelto`0(:QueryOptions,:ListaDocumentosRadicadosTreeQueryRequestDto)",
+      "sourceHash": "f63e96827754d24487bc1cbcef4591dd891121b24f93c425f0efc3f6d10a71f3",
+      "nombre": "ConfigurarProyeccionDocumentoResuelto",
+      "line": 312
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/IListaDocumentosRadicadosRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosRepository.CrearFalloLectura`0(:Exception?,:int,:string?,:string,:string)",
+      "sourceHash": "71b0554c837d39d903baf55ec499f5b88f42ec1894324531479743c87de9e9c8",
+      "nombre": "CrearFalloLectura",
+      "line": 351
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs:MiApp.Services.Service.GestorDocumental.ContextoDocumental.ContextoDocumentalRequest.primary(:string,:string?,:string?,:string?,:int?,:int?,:int,:string,:string?,:string,:string?,:int?,:string?,:ReferenciaOrigenDocumental?)",
+      "sourceHash": "db7b4d971b3492cb474c3d047ebefe53fd306cae70d4f7b74f7d55157fb03c47",
+      "nombre": "ContextoDocumentalRequest",
+      "line": 28
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs:MiApp.Services.Service.GestorDocumental.ContextoDocumental.ContextoDocumentalServiceResult.primary(:bool,:int,:string,:ContextoDocumentalRadicadoDto?,:Exception?)",
+      "sourceHash": "c7ac892b394fa010f29238a508b2581414765237a1df3b1a34a0d8a6215e3cdc",
+      "nombre": "ContextoDocumentalServiceResult",
+      "line": 51
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs:MiApp.Services.Service.GestorDocumental.ContextoDocumental.ContextoDocumentalRadicadoService.primary(:IEnumerable<IContextoDocumentalResolver>,:ILogger<ContextoDocumentalRadicadoService>)",
+      "sourceHash": "6913329de4e878aa47b9a31f0b1383e3222b0baeae3e011e22f2b25aac561076",
+      "nombre": "ContextoDocumentalRadicadoService",
+      "line": 83
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs:MiApp.Services.Service.GestorDocumental.ContextoDocumental.ContextoDocumentalRadicadoService.ResolveAsync`0(:ContextoDocumentalRequest,:CancellationToken)",
+      "sourceHash": "beaae8e35d668f6a1ee08e6aac9edbbc1ee7447ff01e8f56efc47d3495b0b5ef",
+      "nombre": "ResolveAsync",
+      "line": 97
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/ContextoDocumental/ResolutoresListadoModulos.cs:MiApp.Services.Service.GestorDocumental.ContextoDocumental.ProduccionListadoContextResolver.primary(:IReferenciasContextoListadoRepository)",
+      "sourceHash": "f675f14f01a6eaa12d3c1398e8211f05a487be91c5cbe0dc3498d4981090103b",
+      "nombre": "ProduccionListadoContextResolver",
+      "line": 8
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/ContextoDocumental/ResolutoresListadoModulos.cs:MiApp.Services.Service.GestorDocumental.ContextoDocumental.ProduccionListadoContextResolver.ResolveAsync`0(:ContextoDocumentalRequest,:CancellationToken)",
+      "sourceHash": "59f12b4f5b4b6db51a3270b15f8ad9a514d5604974824895f57ea2e7cb0db9a0",
+      "nombre": "ResolveAsync",
+      "line": 15
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/ContextoDocumental/ResolutoresListadoModulos.cs:MiApp.Services.Service.GestorDocumental.ContextoDocumental.DocuarchiListadoContextResolver.primary(:IReferenciasContextoListadoRepository)",
+      "sourceHash": "a6f0772460cdd96fa416f862eac15c0911b135ad8e1e7a3e7e296616351a9194",
+      "nombre": "DocuarchiListadoContextResolver",
+      "line": 21
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/ContextoDocumental/ResolutoresListadoModulos.cs:MiApp.Services.Service.GestorDocumental.ContextoDocumental.DocuarchiListadoContextResolver.ResolveAsync`0(:ContextoDocumentalRequest,:CancellationToken)",
+      "sourceHash": "285b8232d6c86beb0b97012171ab8440d89afd5130d686fc3fb0364428a054d6",
+      "nombre": "ResolveAsync",
+      "line": 28
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/ContextoDocumental/ResolutoresListadoModulos.cs:MiApp.Services.Service.GestorDocumental.ContextoDocumental.MigracionListadoContextResolver.primary(:IReferenciasContextoListadoRepository)",
+      "sourceHash": "23091028ce93066211fa934f9dfc672deab29241664790b51e38cb20a45db5aa",
+      "nombre": "MigracionListadoContextResolver",
+      "line": 34
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/ContextoDocumental/ResolutoresListadoModulos.cs:MiApp.Services.Service.GestorDocumental.ContextoDocumental.MigracionListadoContextResolver.ResolveAsync`0(:ContextoDocumentalRequest,:CancellationToken)",
+      "sourceHash": "6f975ba34d57bb757d9a3747e604b3f52c52a63c9a769cf2eb92ec16959da8a1",
+      "nombre": "ResolveAsync",
+      "line": 41
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ContratoMenuDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ContratoMenuDocumental.AgregarContextoDocumental`0(:ListaDocumentosRadicadosTreeQueryRequestDto,:IEnumerable<UiRowDto>)",
+      "sourceHash": "3bd8cf972ca158888e2c71ff02886499822588c20ae46618202b36e66c580a42",
+      "nombre": "AgregarContextoDocumental",
+      "line": 13
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ContratoMenuDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ContratoMenuDocumental.CompletarVersionRespuesta`0(:AppMeta,:ListaDocumentosRadicadosTreeQueryRequestDto,:string)",
+      "sourceHash": "83beb25ecffd9c1be3fa2b11956b251a6c68c9fa2bf4160c348819b443d454a2",
+      "nombre": "CompletarVersionRespuesta",
+      "line": 56
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ContratoMenuDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ContratoMenuDocumental.AplicarMenuDocumental`0(:DynamicUiTableDto,:ListaDocumentosRadicadosTreeQueryRequestDto,:UiActionDto)",
+      "sourceHash": "2761f8aa20132cb8086ed6834258e686d325327903febb0a797bf6fa15caae4d",
+      "nombre": "AplicarMenuDocumental",
+      "line": 72
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ContratoMenuDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ContratoMenuDocumental.CrearAccionModulo`0(:string,:string)",
+      "sourceHash": "cb2a50313c66647c7f0609aecd38a79714f35b4d880e3556e8253205413c45ea",
+      "nombre": "CrearAccionModulo",
+      "line": 121
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/DiagnosticoListadoDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.DiagnosticoListadoDocumental.PropagarFalloRepositorio`1(:AppResponses<T>,:AppResponses<MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosQueryResultDto>,:string)",
+      "sourceHash": "590ef86ee439900c1c0244c1217f3ec5356acfc29b34877914150e2f2865eddf",
+      "nombre": "PropagarFalloRepositorio",
+      "line": 18
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/DiagnosticoListadoDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.DiagnosticoListadoDocumental.CompletarFallo`1(:AppResponses<T>,:string,:string,:Exception?,:int)",
+      "sourceHash": "02552d409549128105c7d39cbe224794ba0a490ec49783b6c9d6ffd177773202",
+      "nombre": "CompletarFallo",
+      "line": 34
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/DiagnosticoListadoDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.DiagnosticoListadoDocumental.RegistrarFallo`1(:ILogger,:AppResponses<T>,:int,:long,:string)",
+      "sourceHash": "72d3d8454ff8fb345c4410205afc2d95f86c530af9d455d46f28ec9c0dc0767a",
+      "nombre": "RegistrarFallo",
+      "line": 66
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/DiagnosticoListadoDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.DiagnosticoListadoDocumental.ClasificarCausaDisponible`0(:Exception?,:int)",
+      "sourceHash": "dc895dc0b728ae87d4d448411f3fb2cc4a33dab37d432fd090def991491e06de",
+      "nombre": "ClasificarCausaDisponible",
+      "line": 81
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadoService.ListaDocumentosRadicadoService.ctor(:IListaDocumentosRadicadosRepository,:ILogger<ListaDocumentosRadicadoService>,:IContextoDocumentalRadicadoService,:IHttpContextAccessor?)",
+      "sourceHash": "a37a655121407daeee417b472c5a1f09912123b94acd4b9be3db35ab3aac655a",
+      "nombre": "ListaDocumentosRadicadoService",
+      "line": 50
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadoService.SolicitaListaDocumentosRadicadosTreeAsync`0(:ListaDocumentosRadicadosTreeQueryRequestDto,:int,:string,:string?,:string,:CancellationToken,:string?,:int?)",
+      "sourceHash": "2566c3f02700fe06e7195addd20dd1fd1dd2be3cac8215627d0f3f665fe8b06c",
+      "nombre": "SolicitaListaDocumentosRadicadosTreeAsync",
+      "line": 84
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadoService.EjecutaAccionListaDocumentosRadicadosTreeAsync`0(:ListaDocumentosRadicadosTreeActionRequestDto,:int,:string)",
+      "sourceHash": "bf6199499b4cd71bd818ea02cfa475d94de347fdd4cda7627e34196a5034e71a",
+      "nombre": "EjecutaAccionListaDocumentosRadicadosTreeAsync",
+      "line": 211
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadoService.RevalidarContextoListadoAsync`0(:ListaDocumentosRadicadosTreeQueryRequestDto,:int,:string,:string?,:string,:CancellationToken,:string?,:int?)",
+      "sourceHash": "61058f50624cef6f4f7022914810ef09592908085264518ba945859a6e0b7b01",
+      "nombre": "RevalidarContextoListadoAsync",
+      "line": 290
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadoService.ValidarYNormalizarSolicitudConsulta`0(:ListaDocumentosRadicadosTreeQueryRequestDto?,:int,:string)",
+      "sourceHash": "7c8bd4951a93dae10268392c65dccd94f177eece580f647e1dc7624df30687a5",
+      "nombre": "ValidarYNormalizarSolicitudConsulta",
+      "line": 322
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadoService.ProyectarFilasDocumentales`0(:IEnumerable<ListaDocumentosRadicadosLegacyRowDto>?,:string,:string?,:string?,:IReadOnlyDictionary<long, bool>?)",
+      "sourceHash": "afc43f9ec6d846f1050a685fb832f030fc6745fe1100253c0b3a52bf5b268623",
+      "nombre": "ProyectarFilasDocumentales",
+      "line": 408
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadoService.ConstruirTablaDocumental`0(:ListaDocumentosRadicadosTreeQueryRequestDto,:List<UiRowDto>,:int,:bool,:bool)",
+      "sourceHash": "6db3be04eaa8bfd83d79e60d996eb45e402c788000383b615b192af535fe5f13",
+      "nombre": "ConstruirTablaDocumental",
+      "line": 462
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosOperacionalService.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.OperationalDocumentListErrorResponseFactory.Create`0(:string,:string,:string?,:string?)",
+      "sourceHash": "470df07dd724cf11c400c18890417af133d50e1e6d3a5fb7223803d9110344f6",
+      "nombre": "Create",
+      "line": 68
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosOperacionalService.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosOperacionalService.QueryAsync`0(:ListaDocumentosRadicadosTreeQueryRequestDto,:int,:string,:string?,:string,:int?,:string,:string,:CancellationToken)",
+      "sourceHash": "603190f83f8044e87f6ecd8a32ccc6cb8e596cf9b2ac4aa9697b7eb587bb61a1",
+      "nombre": "QueryAsync",
+      "line": 122
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosOperacionalService.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosOperacionalService.ValidarYNormalizarConsultaOperacional`0(:ListaDocumentosRadicadosTreeQueryRequestDto?,:int,:string,:string,:string)",
+      "sourceHash": "ea0155a69e7a5e4ee2ad6a983c6c9e236dc00c8146782460fcf81aeb83806ad6",
+      "nombre": "ValidarYNormalizarConsultaOperacional",
+      "line": 299
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ReferenciasListadoDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ReferenciasListadoDocumental.EsOrigenPorDocumento`0(:string?)",
+      "sourceHash": "73c00a4e14b895e85b3152d5aca695e1cc5ea9f28d3f5b31b8cc609b26da33df",
+      "nombre": "EsOrigenPorDocumento",
+      "line": 15
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ReferenciasListadoDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ReferenciasListadoDocumental.EsNombreOrigenValido`0(:string?)",
+      "sourceHash": "1437e6267e15c1d426d58df04f2ecbd22ffd346dee0c504253b1797eea367e99",
+      "nombre": "EsNombreOrigenValido",
+      "line": 21
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ReferenciasListadoDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ReferenciasListadoDocumental.CrearReferenciaOrigen`0(:ListaDocumentosRadicadosTreeQueryRequestDto)",
+      "sourceHash": "24f2bba17fa5f6f949c5040d478bfb9a8d57724a9692943b751eca4c81bad28b",
+      "nombre": "CrearReferenciaOrigen",
+      "line": 28
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ReferenciasListadoDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ReferenciasListadoDocumental.SonReferenciasValidas`0(:ContextoDocumentalResolutionSource,:ReferenciaOrigenDocumental?)",
+      "sourceHash": "515b058e07ae21d5bc1695bc2f0dd4c295fcd078dbe20478746e7e86c94593a9",
+      "nombre": "SonReferenciasValidas",
+      "line": 39
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ReferenciasListadoDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ReferenciasListadoDocumental.EsIdentificadorUnsignedValido`0(:string?)",
+      "sourceHash": "b7c15353351c6a6560fe7385592dc67944a8248b088cf12c2dd886239381ada4",
+      "nombre": "EsIdentificadorUnsignedValido",
+      "line": 61
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ReferenciasListadoDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ReferenciasListadoDocumental.EsSolicitudDeOrigenValida`0(:ListaDocumentosRadicadosTreeQueryRequestDto)",
+      "sourceHash": "8ec7a0553ea35f6bd9450cbc75f25a86f16df1dbfcc31de66379bc6743766898",
+      "nombre": "EsSolicitudDeOrigenValida",
+      "line": 67
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ReferenciasListadoDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ReferenciasListadoDocumental.LimpiarAmbitoResuelto`0(:ListaDocumentosRadicadosTreeQueryRequestDto)",
+      "sourceHash": "2fd6e52d3e5c6edc3f0053f7681772f9e0753d36fde774bc56b0780791ad79f9",
+      "nombre": "LimpiarAmbitoResuelto",
+      "line": 79
+    },
+    {
+      "id": "MiApp.Services:Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ReferenciasListadoDocumental.cs:MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.ReferenciasListadoDocumental.AplicarContextoResuelto`0(:ListaDocumentosRadicadosTreeQueryRequestDto,:ContextoDocumentalRadicadoDto)",
+      "sourceHash": "c54c20de3339a936dd4b6bd3e3bd6070c19e10b792285a65434b4d4881d88ca6",
+      "nombre": "AplicarContextoResuelto",
+      "line": 88
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/GestorDocumental/Documentos/ListaDocumentosRadicadoController.cs:DocuArchi.Api.Controllers.GestorDocumental.Documentos.ListaDocumentosRadicadoController.ListaDocumentosRadicadoController.ctor(:IClaimValidationService,:IListaDocumentosRadicadoService,:ILogger<ListaDocumentosRadicadoController>?)",
+      "sourceHash": "61fb2e9bbcdd1cd518f67573ba9e16a5d2afc26525a3f7d58c8e4c7bd2725fde",
+      "nombre": "ListaDocumentosRadicadoController",
+      "line": 24
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/GestorDocumental/Documentos/ListaDocumentosRadicadoController.cs:DocuArchi.Api.Controllers.GestorDocumental.Documentos.ListaDocumentosRadicadoController.Query`0(:ListaDocumentosRadicadosTreeQueryRequestDto,:CancellationToken)",
+      "sourceHash": "754565766fc057fa7fc6ff62665b32345be457f79bd345cf85890a43a9de319e",
+      "nombre": "Query",
+      "line": 38
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/GestorDocumental/Documentos/ListaDocumentosRadicadoController.cs:DocuArchi.Api.Controllers.GestorDocumental.Documentos.ListaDocumentosRadicadoController.Action`0(:ListaDocumentosRadicadosTreeActionRequestDto)",
+      "sourceHash": "50e0bc716dff4dd0a00c7309e94bd3e2a364b4db33d695b4f60203e5236ead92",
+      "nombre": "Action",
+      "line": 125
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacionalController.cs:DocuArchi.Api.Controllers.GestorDocumental.Documentos.ListaDocumentosRadicadosOperacionalController.primary(:IClaimValidationService,:IListaDocumentosRadicadosOperacionalService,:IIpHelper,:ILogger<ListaDocumentosRadicadosOperacionalController>?)",
+      "sourceHash": "a64db7b0356e07119c32dcf2336d30e4792645aaba3a30686075c242bfe05e67",
+      "nombre": "ListaDocumentosRadicadosOperacionalController",
+      "line": 17
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacionalController.cs:DocuArchi.Api.Controllers.GestorDocumental.Documentos.ListaDocumentosRadicadosOperacionalController.Query`0(:ListaDocumentosRadicadosTreeQueryRequestDto,:CancellationToken)",
+      "sourceHash": "b5e2ee688baf89171f7db83606fa0fdeeb4a142fd1b213af8649c59a4dcf0133",
+      "nombre": "Query",
+      "line": 30
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/DependencyInjection/GestorDocumentalServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.GestorDocumentalServiceCollectionExtensions.AddGestorDocumental`0(this:IServiceCollection,:IConfiguration)",
+      "sourceHash": "8f37852ed31dc4f6709a2daf388ee67a032f42f1dd106a75a107af9ce159773b",
+      "nombre": "AddGestorDocumental",
+      "line": 22
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/DependencyInjection/GestorDocumentalServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.GestorDocumentalServiceCollectionExtensions.RegistrarContextoDocumental`0(this:IServiceCollection)",
+      "sourceHash": "a7a46efb27ee26a4ff7d22644c443c62744ce785599cc07890344bb4261f31ee",
+      "nombre": "RegistrarContextoDocumental",
+      "line": 57
+    }
+  ],
+  "exclusions": [
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/ContextoDocumentalRadicadoTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/ListaDocumentosRadicadoServiceTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/ListaDocumentosRadicadosRepositoryIntegrationTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/Scrum503ListadoHttpProductionTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/Scrum503MenuDocumentalTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/Scrum503ReferenciasListadoHttpTests.cs: prueba/tooling/generado"
+  ],
+  "findings": []
+}
