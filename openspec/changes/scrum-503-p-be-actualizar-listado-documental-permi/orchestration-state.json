@@ -6,7 +6,7 @@
     "flowRunId":  "a0f371f3a6d54a4cb21d2ee9532569d4",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-11-25T11:49:57.5404327Z",
-    "updatedAtUtc":  "2026-11-26T15:04:42.1069946Z",
+    "updatedAtUtc":  "2026-11-26T15:10:11.1637560Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -30,7 +30,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Services: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Services: pr_created"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -65,7 +65,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: DocuArchi.Api: waiting_dependencies; MiApp.Services: waiting_dependencies; MiApp.Repository: pr_created"
+                                         "nextAction":  "Wait for: DocuArchi.Api: waiting_dependencies; MiApp.Services: pr_created"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -182,9 +182,9 @@
                                     ],
                       "branch":  "scrum-503-p-be-actualizar-listado-documental-permi",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "waiting_dependencies"
+                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/343",
+                                 "number":  343,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -199,9 +199,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "waiting_dependencies"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "MiApp.Repository",
@@ -216,24 +216,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/233",
                                  "number":  233,
-                                 "state":  "pr_created"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
                                          "runId":  "",
-                                         "conclusion":  "pending",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "d8280ca36b63d7a5ea872d4a093a9132811a4359",
+                                    "mergedAtUtc":  "2026-11-26T15:08:20Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "merged"
                   },
                   {
                       "name":  "MiApp.Models",

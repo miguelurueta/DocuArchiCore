@@ -17,8 +17,8 @@ Use this template at the start of each Jira ticket (`SCRUM-503`) to decide exact
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | implementation_required | Negociacion del menu y referencias canonicas localizadas del listado | done | https://github.com/miguelurueta/MiApp.DTOs/pull/208 | pending | merged |
-| MiApp.Services | yes | implementation_required | Resolutores, contexto y cinco descriptores sin matrices adicionales | pending | n/a | pending | waiting_dependencies |
-| MiApp.Repository | yes | implementation_required | Predicado confiable y lecturas autorizadas de contexto | done | https://github.com/miguelurueta/MiApp.Repository/pull/233 | pending | in_review |
+| MiApp.Services | yes | implementation_required | Resolutores, contexto y cinco descriptores sin matrices adicionales | done | https://github.com/miguelurueta/MiApp.Services/pull/343 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | Predicado confiable y lecturas autorizadas de contexto | done | https://github.com/miguelurueta/MiApp.Repository/pull/233 | pending | merged |
 | MiApp.Models | yes | implementation_required | Catalogo y referencias propios PR/DA/MIG aprobados | done | https://github.com/miguelurueta/MiApp.Models/pull/149 | pending | merged |
 
 ## Operating Rule
