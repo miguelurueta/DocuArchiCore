@@ -25,12 +25,12 @@ function positiveId(value) { check(Number.isSafeInteger(value) && value > 0, 'E2
 function unsigned(value) { check(typeof value === 'string' && /^[0-9]+$/.test(value) && BigInt(value) > 0n && BigInt(value) <= 18446744073709551615n, 'E2E_ORIGIN_ID_INVALID'); return value; }
 function connectionString(alias) {
   identifier(alias);
-  for (const file of ['appsettings.Development.json', 'appsettings.json']) {
-    const absolute = path.join(core, '../DocuArchi.Api', file);
+  for (const file of ['appsettings.Development.json', 'appsettings.json', '../DocuArchi.Api/appsettings.Development.json', '../DocuArchi.Api/appsettings.json']) {
+    const absolute = path.resolve(core, file);
     if (!fs.existsSync(absolute)) continue;
     const pattern = new RegExp('"MySqlConnection_' + alias + '"\\s*:\\s*("(?:\\\\.|[^"\\\\])*")', 'i');
     const found = fs.readFileSync(absolute, 'utf8').match(pattern);
-    if (found) return JSON.parse(found[1]);
+    if (found && JSON.parse(found[1]).trim()) return JSON.parse(found[1]);
   }
   throw new Error('E2E_CONNECTION_ALIAS_NOT_CONFIGURED');
 }
@@ -48,6 +48,7 @@ function selectRows(connection, sql) {
 function validateFixture(fixture) {
   check(/^[A-Z0-9_-]+$/.test(fixture.id || '') && fixture.approved === true, 'E2E_FIXTURE_APPROVAL_REQUIRED');
   check(['RADICACION', 'WORKFLOW', ...newSources].includes(fixture.request?.ResolutionSource), 'E2E_FIXTURE_SOURCE_INVALID');
+  check(fixture.authProfile === undefined || /^[A-Za-z0-9_-]+$/.test(fixture.authProfile), 'E2E_FIXTURE_AUTH_PROFILE_INVALID');
   identifier(fixture.expected?.NombreGabinete);
   check(Array.isArray(fixture.expected?.Ids) && fixture.expected.Ids.length > 0, 'E2E_NONEMPTY_EXPECTED_IDS_REQUIRED');
   fixture.expected.Ids.forEach(positiveId);
@@ -105,9 +106,10 @@ async function main() {
   fs.mkdirSync(path.dirname(reportFile), { recursive: true });
   try {
     httpAttempted = true;
-    const auth = await login(config, client);
+    let auth = await login(config, client);
     const claims = JSON.parse(Buffer.from(auth.token.split('.')[1], 'base64url').toString('utf8'));
-    const connection = connectionString(claims.defaulalias);
+    let connection = connectionString(claims.defaulalias);
+    let activeProfile = manifest.authProfile;
     const post = (route, data, authenticated = true) => client.request({ method: 'POST', url: joinUrl(config.baseUrl, route),
       headers: { Accept: 'application/json', 'Content-Type': 'application/json', ...(authenticated ? { Authorization: 'Bearer ' + auth.token } : {}) }, data });
     const schemaUrl = new URL(config.openApiUrl, config.baseUrl);
@@ -118,6 +120,14 @@ async function main() {
     check(requestSchema && !requestSchema.properties.IdDocumentoResuelto && !requestSchema.properties.CamposGabineteResueltos, 'E2E_OPENAPI_REQUEST_MISMATCH');
     report.steps.push({ case: 'OPENAPI', status: 'PASS', httpStatus: schema.statusCode, sha256: hash(JSON.stringify(schema.data)) });
     for (const fixture of manifest.fixtures) {
+      const profile = fixture.authProfile ?? manifest.authProfile;
+      if (profile !== activeProfile) {
+        const fixtureConfig = configForAuthProfile(raw, profile === 'default' ? undefined : profile);
+        auth = await login({ ...config, auth: resolveEnvPlaceholders(fixtureConfig.auth) }, client);
+        const fixtureClaims = JSON.parse(Buffer.from(auth.token.split('.')[1], 'base64url').toString('utf8'));
+        connection = connectionString(fixtureClaims.defaulalias);
+        activeProfile = profile;
+      }
       const expected = independentIds(connection, fixture).sort((a,b) => a-b);
       check(JSON.stringify(expected) === JSON.stringify([...fixture.expected.Ids].sort((a,b) => a-b)), 'E2E_INDEPENDENT_SQL_IDS_MISMATCH');
       for (const route of routes) for (const includeConfig of [true, false]) for (const tampered of [false, true]) {
