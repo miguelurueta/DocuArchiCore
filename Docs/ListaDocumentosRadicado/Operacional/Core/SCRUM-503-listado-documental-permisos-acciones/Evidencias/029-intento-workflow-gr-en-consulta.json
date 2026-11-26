@@ -1,0 +1,823 @@
+{
+  "issue": "SCRUM-503",
+  "startedAtUtc": "2026-11-26T12:32:43.444Z",
+  "supervision": {
+    "confirmed": true,
+    "confirmedAtUtc": "2026-11-26T12:30:31.123Z",
+    "authorization": "Usuario: continua, en respuesta a la solicitud de iniciar E2E reales supervisadas; consultas de listado y SELECT, sin ejecutar opciones."
+  },
+  "manifestSha256": "d1a1ec5300a98becd0d9851d21ef0cd14726e2e79f6c3efc74c5910132e9c58a",
+  "documentMutations": false,
+  "frontendExecuted": false,
+  "steps": [
+    {
+      "case": "OPENAPI",
+      "status": "PASS",
+      "httpStatus": 200,
+      "sha256": "855d1ab1126eac259a88d05c6a2a06da8f410900e14dd239139d0fb08be128d5"
+    },
+    {
+      "fixture": "PR-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query",
+      "includeConfig": true,
+      "tampered": false,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        19263
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "68bbad9d77ad32ec9dd11e648e0d0d1fd921db2283f256d263e353c0dd9d9bf5",
+      "actualIds": [
+        19263
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": [
+        {
+          "id": "eliminar_item",
+          "label": "Eliminar documento"
+        },
+        {
+          "id": "cambiar_tipologia",
+          "label": "Cambiar tipología"
+        },
+        {
+          "id": "firmar_documento",
+          "label": "Firma digital"
+        },
+        {
+          "id": "ver_versiones",
+          "label": "Versiones del documento"
+        },
+        {
+          "id": "reemplazar_documento",
+          "label": "Reemplazar documento"
+        }
+      ],
+      "requestId": "0HNQBN5F6FTU0:00000001"
+    },
+    {
+      "fixture": "PR-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query",
+      "includeConfig": true,
+      "tampered": true,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        19263
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "fd77400f22a849de4e0482a0382deb5b3c8b7bcf66dd6f25f00be1907800bd8c",
+      "actualIds": [
+        19263
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": [
+        {
+          "id": "eliminar_item",
+          "label": "Eliminar documento"
+        },
+        {
+          "id": "cambiar_tipologia",
+          "label": "Cambiar tipología"
+        },
+        {
+          "id": "firmar_documento",
+          "label": "Firma digital"
+        },
+        {
+          "id": "ver_versiones",
+          "label": "Versiones del documento"
+        },
+        {
+          "id": "reemplazar_documento",
+          "label": "Reemplazar documento"
+        }
+      ],
+      "requestId": "0HNQBN5F6FTU1:00000001"
+    },
+    {
+      "fixture": "PR-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query",
+      "includeConfig": false,
+      "tampered": false,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        19263
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "02010e9d2035c6c799fd98a69361a9be445b52b1597484fbbf96b746708ac1bc",
+      "actualIds": [
+        19263
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": null,
+      "requestId": "0HNQBN5F6FTU2:00000001"
+    },
+    {
+      "fixture": "PR-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query",
+      "includeConfig": false,
+      "tampered": true,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        19263
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "732824cff14376587cf6ec612517e2a4082644464bfd665fd67cbef098673de1",
+      "actualIds": [
+        19263
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": null,
+      "requestId": "0HNQBN5F6FTU3:00000001"
+    },
+    {
+      "fixture": "PR-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicados/query",
+      "includeConfig": true,
+      "tampered": false,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        19263
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "ae8043999731cf3746071cae02a9593cdfbbd65422909d31a71ce3748de2b313",
+      "actualIds": [
+        19263
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": [
+        {
+          "id": "ver_versiones",
+          "label": "Versiones del documento"
+        }
+      ],
+      "requestId": "0HNQBN5F6FTU4:00000001"
+    },
+    {
+      "fixture": "PR-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicados/query",
+      "includeConfig": true,
+      "tampered": true,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        19263
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "aced87dd0bd6f3caa7c6cb90725ee2e2dfc42e8b24eee5c6386623fa8e312395",
+      "actualIds": [
+        19263
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": [
+        {
+          "id": "ver_versiones",
+          "label": "Versiones del documento"
+        }
+      ],
+      "requestId": "0HNQBN5F6FTU5:00000001"
+    },
+    {
+      "fixture": "PR-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicados/query",
+      "includeConfig": false,
+      "tampered": false,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        19263
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "41213d270c535fc7c9bd42dcc3e2d39ce9543c5d87fe94566da60913573b6f72",
+      "actualIds": [
+        19263
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": null,
+      "requestId": "0HNQBN5F6FTU6:00000001"
+    },
+    {
+      "fixture": "PR-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicados/query",
+      "includeConfig": false,
+      "tampered": true,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        19263
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "4627f923a176ce689879b71496121321b1b28729cfbc74e83c52519462346f27",
+      "actualIds": [
+        19263
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": null,
+      "requestId": "0HNQBN5F6FTU7:00000001"
+    },
+    {
+      "fixture": "DA-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query",
+      "includeConfig": true,
+      "tampered": false,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        19263
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "3ae5dd1cb26ade4c02fd1bb13560e0a8d3a24d7db262f31212e45d9fc5328cb0",
+      "actualIds": [
+        19263
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": [
+        {
+          "id": "eliminar_item",
+          "label": "Eliminar documento"
+        },
+        {
+          "id": "cambiar_tipologia",
+          "label": "Cambiar tipología"
+        },
+        {
+          "id": "firmar_documento",
+          "label": "Firma digital"
+        },
+        {
+          "id": "ver_versiones",
+          "label": "Versiones del documento"
+        },
+        {
+          "id": "reemplazar_documento",
+          "label": "Reemplazar documento"
+        }
+      ],
+      "requestId": "0HNQBN5F6FTU8:00000001"
+    },
+    {
+      "fixture": "DA-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query",
+      "includeConfig": true,
+      "tampered": true,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        19263
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "8f0d841e03518976d04822d3dc5588a1bfc94f74599334089008cbd7681b6456",
+      "actualIds": [
+        19263
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": [
+        {
+          "id": "eliminar_item",
+          "label": "Eliminar documento"
+        },
+        {
+          "id": "cambiar_tipologia",
+          "label": "Cambiar tipología"
+        },
+        {
+          "id": "firmar_documento",
+          "label": "Firma digital"
+        },
+        {
+          "id": "ver_versiones",
+          "label": "Versiones del documento"
+        },
+        {
+          "id": "reemplazar_documento",
+          "label": "Reemplazar documento"
+        }
+      ],
+      "requestId": "0HNQBN5F6FTU9:00000001"
+    },
+    {
+      "fixture": "DA-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query",
+      "includeConfig": false,
+      "tampered": false,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        19263
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "2918e8cacf0a5c43897953e2499791e38727298806523ce14d4bd91854731274",
+      "actualIds": [
+        19263
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": null,
+      "requestId": "0HNQBN5F6FTUA:00000001"
+    },
+    {
+      "fixture": "DA-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query",
+      "includeConfig": false,
+      "tampered": true,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        19263
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "5732a6e440ec080b0e25d20f418800623d5344a8dfdbd485dd6121fbf2b65223",
+      "actualIds": [
+        19263
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": null,
+      "requestId": "0HNQBN5F6FTUB:00000001"
+    },
+    {
+      "fixture": "DA-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicados/query",
+      "includeConfig": true,
+      "tampered": false,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        19263
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "7959749df8cba532dbd6add48b9441dbded3f9d209ffe3d37381ec3c9ba59a01",
+      "actualIds": [
+        19263
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": [
+        {
+          "id": "ver_versiones",
+          "label": "Versiones del documento"
+        }
+      ],
+      "requestId": "0HNQBN5F6FTUC:00000001"
+    },
+    {
+      "fixture": "DA-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicados/query",
+      "includeConfig": true,
+      "tampered": true,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        19263
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "f3dc4a94736007c9d67ca65208a3e8ad4b710088db419b0260bd6486b5982dc7",
+      "actualIds": [
+        19263
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": [
+        {
+          "id": "ver_versiones",
+          "label": "Versiones del documento"
+        }
+      ],
+      "requestId": "0HNQBN5F6FTUD:00000001"
+    },
+    {
+      "fixture": "DA-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicados/query",
+      "includeConfig": false,
+      "tampered": false,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        19263
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "958830cc03e2ddc4cbbf948f4ebf7b345a27a7f3df53649bc9531f1e0055eb92",
+      "actualIds": [
+        19263
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": null,
+      "requestId": "0HNQBN5F6FTUE:00000001"
+    },
+    {
+      "fixture": "DA-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicados/query",
+      "includeConfig": false,
+      "tampered": true,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        19263
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "1daf1ca0c583fd3438a20987ed87f51a9703d0834856e235f7a4169097c3f568",
+      "actualIds": [
+        19263
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": null,
+      "requestId": "0HNQBN5F6FTUF:00000001"
+    },
+    {
+      "fixture": "MIG-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query",
+      "includeConfig": true,
+      "tampered": false,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        5350
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "684026fd930c73a9614f91282503f07adae6407e0fa518bfeebe157c531e3b15",
+      "actualIds": [
+        5350
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": [
+        {
+          "id": "eliminar_item",
+          "label": "Eliminar documento"
+        },
+        {
+          "id": "cambiar_tipologia",
+          "label": "Cambiar tipología"
+        },
+        {
+          "id": "firmar_documento",
+          "label": "Firma digital"
+        },
+        {
+          "id": "ver_versiones",
+          "label": "Versiones del documento"
+        },
+        {
+          "id": "reemplazar_documento",
+          "label": "Reemplazar documento"
+        }
+      ],
+      "requestId": "0HNQBN5F6FTUG:00000001"
+    },
+    {
+      "fixture": "MIG-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query",
+      "includeConfig": true,
+      "tampered": true,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        5350
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "79a00b54f4069e1950dd707725e5c914be54203d87afed300bed2225570a9c2a",
+      "actualIds": [
+        5350
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": [
+        {
+          "id": "eliminar_item",
+          "label": "Eliminar documento"
+        },
+        {
+          "id": "cambiar_tipologia",
+          "label": "Cambiar tipología"
+        },
+        {
+          "id": "firmar_documento",
+          "label": "Firma digital"
+        },
+        {
+          "id": "ver_versiones",
+          "label": "Versiones del documento"
+        },
+        {
+          "id": "reemplazar_documento",
+          "label": "Reemplazar documento"
+        }
+      ],
+      "requestId": "0HNQBN5F6FTUH:00000001"
+    },
+    {
+      "fixture": "MIG-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query",
+      "includeConfig": false,
+      "tampered": false,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        5350
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "c0f395b6f6b520abe24009d86983fb5bfad83e854151a2c47fc70670995bcc3d",
+      "actualIds": [
+        5350
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": null,
+      "requestId": "0HNQBN5F6FTUI:00000001"
+    },
+    {
+      "fixture": "MIG-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query",
+      "includeConfig": false,
+      "tampered": true,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        5350
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "094805a16c893ef87e43382da8f1d313e826dad86daaaec8fdd1141425fc8f4f",
+      "actualIds": [
+        5350
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": null,
+      "requestId": "0HNQBN5F6FTUJ:00000001"
+    },
+    {
+      "fixture": "MIG-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicados/query",
+      "includeConfig": true,
+      "tampered": false,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        5350
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "ba436020be56f5b3442191b55594311e94b41427a4d929ba52d2637d463ec976",
+      "actualIds": [
+        5350
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": [
+        {
+          "id": "ver_versiones",
+          "label": "Versiones del documento"
+        }
+      ],
+      "requestId": "0HNQBN5F6FTUK:00000001"
+    },
+    {
+      "fixture": "MIG-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicados/query",
+      "includeConfig": true,
+      "tampered": true,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        5350
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "13a0ce578faf9f400fac47536ad0da7b8a7c2befb5c0720c11e9158d69888278",
+      "actualIds": [
+        5350
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": [
+        {
+          "id": "ver_versiones",
+          "label": "Versiones del documento"
+        }
+      ],
+      "requestId": "0HNQBN5F6FTUL:00000001"
+    },
+    {
+      "fixture": "MIG-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicados/query",
+      "includeConfig": false,
+      "tampered": false,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        5350
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "79f1da5dc143b675a97c4144d3eb62631eb24185ab49cb371a25a341df5a8f0c",
+      "actualIds": [
+        5350
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": null,
+      "requestId": "0HNQBN5F6FTUM:00000001"
+    },
+    {
+      "fixture": "MIG-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicados/query",
+      "includeConfig": false,
+      "tampered": true,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        5350
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "77ce690ec0150193ab3558ab7f4d875e11727543ce95f23bcd7d64af2adf31dc",
+      "actualIds": [
+        5350
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": null,
+      "requestId": "0HNQBN5F6FTUN:00000001"
+    },
+    {
+      "fixture": "WF-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query",
+      "includeConfig": true,
+      "tampered": false,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        10077
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "b38ea8edb13d140fe875729af5fca765fd78be6bbab18b9cf7e226af7322c7f9",
+      "actualIds": [
+        10077
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": [
+        {
+          "id": "eliminar_item",
+          "label": "Eliminar documento"
+        },
+        {
+          "id": "cambiar_tipologia",
+          "label": "Cambiar tipología"
+        },
+        {
+          "id": "firmar_documento",
+          "label": "Firma digital"
+        },
+        {
+          "id": "ver_versiones",
+          "label": "Versiones del documento"
+        },
+        {
+          "id": "reemplazar_documento",
+          "label": "Reemplazar documento"
+        }
+      ],
+      "requestId": "0HNQBN5F6FTUO:00000001"
+    },
+    {
+      "fixture": "WF-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query",
+      "includeConfig": true,
+      "tampered": true,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        10077
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "260baae00e139d4f3ba08545de77d34b2905bf6a3c2e4c7be1b76f6ab7af16d6",
+      "actualIds": [
+        10077
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": [
+        {
+          "id": "eliminar_item",
+          "label": "Eliminar documento"
+        },
+        {
+          "id": "cambiar_tipologia",
+          "label": "Cambiar tipología"
+        },
+        {
+          "id": "firmar_documento",
+          "label": "Firma digital"
+        },
+        {
+          "id": "ver_versiones",
+          "label": "Versiones del documento"
+        },
+        {
+          "id": "reemplazar_documento",
+          "label": "Reemplazar documento"
+        }
+      ],
+      "requestId": "0HNQBN5F6FTUP:00000001"
+    },
+    {
+      "fixture": "WF-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query",
+      "includeConfig": false,
+      "tampered": false,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        10077
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "a174f14efbd077a745a469b20c56a4ee5bbc81f989b796b6c98a56cc3e2c14df",
+      "actualIds": [
+        10077
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": null,
+      "requestId": "0HNQBN5F6FTUQ:00000001"
+    },
+    {
+      "fixture": "WF-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query",
+      "includeConfig": false,
+      "tampered": true,
+      "httpStatus": 200,
+      "status": "PASS",
+      "expectedIds": [
+        10077
+      ],
+      "code": null,
+      "technicalCode": null,
+      "responseSha256": "ee3d6aab185c163ca8f1ad38058a8634ff79cccc59a20656f4e4a92df779a097",
+      "actualIds": [
+        10077
+      ],
+      "expectedTotal": 1,
+      "actualTotal": 1,
+      "menu": null,
+      "requestId": "0HNQBN5F6FTUR:00000001"
+    },
+    {
+      "fixture": "WF-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicados/query",
+      "includeConfig": true,
+      "tampered": false,
+      "httpStatus": 400,
+      "status": "FAIL",
+      "expectedIds": [
+        10077
+      ],
+      "code": "GD_LISTA_DOCUMENTOS_VALIDATION",
+      "technicalCode": null,
+      "responseSha256": "5805048991413ae018b0258bb11205eb843c89014eba7a8b296e82a50f946df6"
+    }
+  ],
+  "status": "FAIL",
+  "errorCode": "E2E_LIST_HTTP_FAILED",
+  "completedAtUtc": "2026-11-26T12:33:49.673Z"
+}

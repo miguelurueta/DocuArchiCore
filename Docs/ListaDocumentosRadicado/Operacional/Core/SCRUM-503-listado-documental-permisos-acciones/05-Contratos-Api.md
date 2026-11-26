@@ -1,6 +1,6 @@
 # SCRUM-503 — Contrato del listado y menú documental
 
-Estado: contrato ajustado a la instrucción del usuario y al menú observado en la grabación. Base vigente: [decisión 14](14-Ajuste-Menu-Cinco-Opciones.md) y aclaración 17. Bloques y resolutores aplicados/probados en 021/023/025, incluido HTTP serializado en TestServer Production y MySQL desechable. API desplegada, OpenAPI real e integración FE permanecen pendientes.
+Estado: contrato ajustado a la instrucción del usuario y al menú observado en la grabación. Base vigente: [decisión 14](14-Ajuste-Menu-Cinco-Opciones.md) y aclaración 17. Además de 021/023/025, [029 y resultados reales](24-Resultados-E2E-Reales.md) acreditan Kestrel real, OpenAPI y los cinco orígenes. Integración FE, publicación y merge permanecen pendientes.
 
 Actualización 025: resolutores PR/DA/MIG aplicados y probados junto con WF/RA; 158 pruebas correctas, cero fallos/omitidas. Las referencias de entrada definitivas están en [18](18-Contrato-Referencias-Y-Traspaso-Resolutores.md). [Respuesta operacional Producción observada](Contratos/HTTP-Observado/025-operacional-produccion.json), [Consulta observada](Contratos/HTTP-Observado/025-consulta-produccion.json) y [error MySQL real sanitizado](Contratos/HTTP-Observado/025-operacional-mysql1146.json) proceden de HTTP TestServer Production con MySQL desechable y datos sintéticos. No son respuestas de la API desplegada ni resultados E2E.
 

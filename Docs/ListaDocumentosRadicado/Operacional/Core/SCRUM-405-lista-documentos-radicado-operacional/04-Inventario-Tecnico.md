@@ -1,5 +1,7 @@
 # Inventario técnico canónico
 
+Inventario base de SCRUM-405/SCRUM-407. Tras SCRUM-503, el inventario completo vigente es [19-Inventario-Tecnico.md de la ampliación](../SCRUM-503-listado-documental-permisos-acciones/19-Inventario-Tecnico.md): incluye cinco resolutores, nuevas referencias de DTOs/Models, helpers de menú/diagnóstico y firmas actuales. Las tablas siguientes conservan el alcance base y no certifican por sí solas el conjunto ampliado. Diagramas y casos actuales permanecen en la carpeta propia SCRUM-503.
+
 ## Alcance verificado
 
 La revisión cubre exclusivamente la consulta operacional de documentos relacionados implementada para SCRUM-405/SCRUM-407. Los repositorios inspeccionados son `DocuArchi.Api`, `MiApp.Services`, `MiApp.Repository`, `MiApp.DTOs`, `MiApp.Models` y el coordinador `DocuArchiCore`. Las rutas son relativas a la raíz del repositorio indicado.

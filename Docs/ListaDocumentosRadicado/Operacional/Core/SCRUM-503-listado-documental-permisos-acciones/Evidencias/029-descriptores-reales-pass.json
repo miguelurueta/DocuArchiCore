@@ -1,0 +1,728 @@
+{
+  "issue": "SCRUM-503",
+  "startedAtUtc": "2026-11-26T12:36:19.285Z",
+  "documentMutations": false,
+  "frontendExecuted": false,
+  "steps": [
+    {
+      "fixture": "PR-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query",
+      "status": "PASS",
+      "httpStatus": 200,
+      "ids": [
+        19263
+      ],
+      "source": "PRODUCCION",
+      "contexts": [
+        {
+          "ResolutionSource": "PRODUCCION",
+          "SourceModule": "PRODUCCION",
+          "NombreGabinete": "CONTABIL",
+          "IdDocumento": 19263,
+          "IdRegistroProduccionDocumental": "26393",
+          "IdExpediente": 575
+        }
+      ],
+      "canDelete": [
+        false
+      ],
+      "descriptors": [
+        {
+          "ActionId": "eliminar_item",
+          "Request": {
+            "RowIdField": "ID_ALMACEN",
+            "PayloadFields": {
+              "IdAlmacen": "ID_ALMACEN",
+              "NombreGabinete": "NOMBRE_GABINETE",
+              "SourceModule": "SOURCE_MODULE"
+            }
+          }
+        },
+        {
+          "ActionId": "cambiar_tipologia",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        },
+        {
+          "ActionId": "firmar_documento",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        },
+        {
+          "ActionId": "ver_versiones",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        },
+        {
+          "ActionId": "reemplazar_documento",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        }
+      ],
+      "responseSha256": "e2c48555462e9cf2faa868e09f3e5043f90a82e787ec4cbad11289ab5e2157be",
+      "requestId": "0HNQBN5F6FTVH:00000001"
+    },
+    {
+      "fixture": "PR-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicados/query",
+      "status": "PASS",
+      "httpStatus": 200,
+      "ids": [
+        19263
+      ],
+      "source": "CONSULTA",
+      "contexts": [
+        {
+          "ResolutionSource": "PRODUCCION",
+          "SourceModule": "CONSULTA",
+          "NombreGabinete": "CONTABIL",
+          "IdDocumento": 19263,
+          "IdRegistroProduccionDocumental": "26393",
+          "IdExpediente": 575
+        }
+      ],
+      "canDelete": [
+        false
+      ],
+      "descriptors": [
+        {
+          "ActionId": "ver_versiones",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        }
+      ],
+      "responseSha256": "b8cc5b20d711a148d2ffcbfeeb75f5c4382202e7bcb49c8a2c6d5f499fd8982b",
+      "requestId": "0HNQBN5F6FTVI:00000001"
+    },
+    {
+      "fixture": "DA-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query",
+      "status": "PASS",
+      "httpStatus": 200,
+      "ids": [
+        19263
+      ],
+      "source": "DOCUARCHI",
+      "contexts": [
+        {
+          "ResolutionSource": "DOCUARCHI",
+          "SourceModule": "DOCUARCHI",
+          "NombreGabinete": "CONTABIL",
+          "IdDocumento": 19263
+        }
+      ],
+      "canDelete": [
+        false
+      ],
+      "descriptors": [
+        {
+          "ActionId": "eliminar_item",
+          "Request": {
+            "RowIdField": "ID_ALMACEN",
+            "PayloadFields": {
+              "IdAlmacen": "ID_ALMACEN",
+              "NombreGabinete": "NOMBRE_GABINETE",
+              "SourceModule": "SOURCE_MODULE"
+            }
+          }
+        },
+        {
+          "ActionId": "cambiar_tipologia",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        },
+        {
+          "ActionId": "firmar_documento",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        },
+        {
+          "ActionId": "ver_versiones",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        },
+        {
+          "ActionId": "reemplazar_documento",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        }
+      ],
+      "responseSha256": "16e756840214df196727f0bf83a1a9e6268842cf50195e73d64dcf0ceecaf711",
+      "requestId": "0HNQBN5F6FTVJ:00000001"
+    },
+    {
+      "fixture": "DA-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicados/query",
+      "status": "PASS",
+      "httpStatus": 200,
+      "ids": [
+        19263
+      ],
+      "source": "CONSULTA",
+      "contexts": [
+        {
+          "ResolutionSource": "DOCUARCHI",
+          "SourceModule": "CONSULTA",
+          "NombreGabinete": "CONTABIL",
+          "IdDocumento": 19263
+        }
+      ],
+      "canDelete": [
+        false
+      ],
+      "descriptors": [
+        {
+          "ActionId": "ver_versiones",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        }
+      ],
+      "responseSha256": "d68b95ef99af476e7aa5a5285ad21209a4037585bd06f143129a5daf7c711e3d",
+      "requestId": "0HNQBN5F6FTVK:00000001"
+    },
+    {
+      "fixture": "MIG-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query",
+      "status": "PASS",
+      "httpStatus": 200,
+      "ids": [
+        5350
+      ],
+      "source": "MIGRACION",
+      "contexts": [
+        {
+          "ResolutionSource": "MIGRACION",
+          "SourceModule": "MIGRACION",
+          "NombreGabinete": "MERCANTIL",
+          "IdDocumento": 5350,
+          "IdRegistroMigracion": "308"
+        }
+      ],
+      "canDelete": [
+        false
+      ],
+      "descriptors": [
+        {
+          "ActionId": "eliminar_item",
+          "Request": {
+            "RowIdField": "ID_ALMACEN",
+            "PayloadFields": {
+              "IdAlmacen": "ID_ALMACEN",
+              "NombreGabinete": "NOMBRE_GABINETE",
+              "SourceModule": "SOURCE_MODULE"
+            }
+          }
+        },
+        {
+          "ActionId": "cambiar_tipologia",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        },
+        {
+          "ActionId": "firmar_documento",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        },
+        {
+          "ActionId": "ver_versiones",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        },
+        {
+          "ActionId": "reemplazar_documento",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        }
+      ],
+      "responseSha256": "1e872d2c6362761732d29446b8289eaf021138605f144ddb038d4819451e6515",
+      "requestId": "0HNQBN5F6FTVL:00000001"
+    },
+    {
+      "fixture": "MIG-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicados/query",
+      "status": "PASS",
+      "httpStatus": 200,
+      "ids": [
+        5350
+      ],
+      "source": "CONSULTA",
+      "contexts": [
+        {
+          "ResolutionSource": "MIGRACION",
+          "SourceModule": "CONSULTA",
+          "NombreGabinete": "MERCANTIL",
+          "IdDocumento": 5350,
+          "IdRegistroMigracion": "308"
+        }
+      ],
+      "canDelete": [
+        false
+      ],
+      "descriptors": [
+        {
+          "ActionId": "ver_versiones",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        }
+      ],
+      "responseSha256": "9d2b8f618f47a8b7e3e41a04f58f1bf0703a9ad9ed529eb6853cf7722d4dce4f",
+      "requestId": "0HNQBN5F6FTVM:00000001"
+    },
+    {
+      "fixture": "WF-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query",
+      "status": "PASS",
+      "httpStatus": 200,
+      "ids": [
+        16242
+      ],
+      "source": "WORKFLOW",
+      "contexts": [
+        {
+          "ResolutionSource": "WORKFLOW",
+          "SourceModule": "WORKFLOW",
+          "NombreGabinete": "CONTABIL",
+          "Radicado": "2600466700130",
+          "IdRutaWorkflow": 9,
+          "IdTareaWorkflow": 1116,
+          "WorkflowAccessMode": "WORKFLOW_INBOX"
+        }
+      ],
+      "canDelete": [
+        false
+      ],
+      "descriptors": [
+        {
+          "ActionId": "eliminar_item",
+          "Request": {
+            "RowIdField": "ID_ALMACEN",
+            "PayloadFields": {
+              "IdAlmacen": "ID_ALMACEN",
+              "NombreGabinete": "NOMBRE_GABINETE",
+              "SourceModule": "SOURCE_MODULE"
+            }
+          }
+        },
+        {
+          "ActionId": "cambiar_tipologia",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        },
+        {
+          "ActionId": "firmar_documento",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        },
+        {
+          "ActionId": "ver_versiones",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        },
+        {
+          "ActionId": "reemplazar_documento",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        }
+      ],
+      "responseSha256": "f693d8e9b46be225707ccc23cff88af0130f0a1d77e6357894a331f55f67ee93",
+      "requestId": "0HNQBN5F6FTVN:00000001"
+    },
+    {
+      "fixture": "WF-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicados/query",
+      "status": "PASS",
+      "httpStatus": 200,
+      "ids": [
+        16242
+      ],
+      "source": "CONSULTA",
+      "contexts": [
+        {
+          "ResolutionSource": "WORKFLOW",
+          "SourceModule": "CONSULTA",
+          "NombreGabinete": "CONTABIL",
+          "Radicado": "2600466700130",
+          "IdRutaWorkflow": 9,
+          "IdTareaWorkflow": 1116,
+          "WorkflowAccessMode": "WORKFLOW_INBOX"
+        }
+      ],
+      "canDelete": [
+        false
+      ],
+      "descriptors": [
+        {
+          "ActionId": "ver_versiones",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        }
+      ],
+      "responseSha256": "854376a3cb74f6f30999b5018b9e4040f09b7524c7503dfa8e1dbb906ca5d71d",
+      "requestId": "0HNQBN5F6FTVO:00000001"
+    },
+    {
+      "fixture": "RA-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query",
+      "status": "PASS",
+      "httpStatus": 200,
+      "ids": [
+        16217,
+        16218
+      ],
+      "source": "RADICACION",
+      "contexts": [
+        {
+          "ResolutionSource": "RADICACION",
+          "SourceModule": "RADICACION",
+          "NombreGabinete": "CONTABIL",
+          "Radicado": "2600576700127",
+          "Tipo": "entrante"
+        },
+        {
+          "ResolutionSource": "RADICACION",
+          "SourceModule": "RADICACION",
+          "NombreGabinete": "CONTABIL",
+          "Radicado": "2600576700127",
+          "Tipo": "entrante"
+        }
+      ],
+      "canDelete": [
+        false,
+        false
+      ],
+      "descriptors": [
+        {
+          "ActionId": "eliminar_item",
+          "Request": {
+            "RowIdField": "ID_ALMACEN",
+            "PayloadFields": {
+              "IdAlmacen": "ID_ALMACEN",
+              "NombreGabinete": "NOMBRE_GABINETE",
+              "SourceModule": "SOURCE_MODULE"
+            }
+          }
+        },
+        {
+          "ActionId": "cambiar_tipologia",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        },
+        {
+          "ActionId": "firmar_documento",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        },
+        {
+          "ActionId": "ver_versiones",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        },
+        {
+          "ActionId": "reemplazar_documento",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        }
+      ],
+      "responseSha256": "566ea4dde15c9e7c21bff2bed4f755a06a700ceabefe2aca2c46c7e0e5f621a5",
+      "requestId": "0HNQBN5F6FTVQ:00000001"
+    },
+    {
+      "fixture": "RA-01",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicados/query",
+      "status": "PASS",
+      "httpStatus": 200,
+      "ids": [
+        16217,
+        16218
+      ],
+      "source": "CONSULTA",
+      "contexts": [
+        {
+          "ResolutionSource": "RADICACION",
+          "SourceModule": "CONSULTA",
+          "NombreGabinete": "CONTABIL",
+          "Radicado": "2600576700127",
+          "Tipo": "entrante"
+        },
+        {
+          "ResolutionSource": "RADICACION",
+          "SourceModule": "CONSULTA",
+          "NombreGabinete": "CONTABIL",
+          "Radicado": "2600576700127",
+          "Tipo": "entrante"
+        }
+      ],
+      "canDelete": [
+        false,
+        false
+      ],
+      "descriptors": [
+        {
+          "ActionId": "ver_versiones",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        }
+      ],
+      "responseSha256": "2c116c016de5ce93711ac9caf03d3a5c56e96375caadc13943ebf52b6cd4fb00",
+      "requestId": "0HNQBN5F6FTVR:00000001"
+    },
+    {
+      "fixture": "RA-LEGACY",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query",
+      "status": "PASS",
+      "httpStatus": 200,
+      "ids": [
+        16217,
+        16218
+      ],
+      "source": "RADICACION",
+      "contexts": [
+        {
+          "ResolutionSource": "RADICACION",
+          "SourceModule": "RADICACION",
+          "NombreGabinete": "CONTABIL",
+          "Radicado": "2600576700127",
+          "Tipo": "entrante"
+        },
+        {
+          "ResolutionSource": "RADICACION",
+          "SourceModule": "RADICACION",
+          "NombreGabinete": "CONTABIL",
+          "Radicado": "2600576700127",
+          "Tipo": "entrante"
+        }
+      ],
+      "canDelete": [
+        false,
+        false
+      ],
+      "descriptors": [
+        {
+          "ActionId": "eliminar_item",
+          "Request": {
+            "RowIdField": "ID_ALMACEN",
+            "PayloadFields": {
+              "IdAlmacen": "ID_ALMACEN",
+              "NombreGabinete": "NOMBRE_GABINETE",
+              "SourceModule": "SOURCE_MODULE"
+            }
+          }
+        },
+        {
+          "ActionId": "cambiar_tipologia",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        },
+        {
+          "ActionId": "firmar_documento",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        },
+        {
+          "ActionId": "ver_versiones",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        },
+        {
+          "ActionId": "reemplazar_documento",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        }
+      ],
+      "responseSha256": "e4b0d49eaf6e78658e55d4699e110d20a7e3cb058746b4bc4246d87e35ccc0d8",
+      "requestId": "0HNQBN5F6FTVS:00000001"
+    },
+    {
+      "fixture": "RA-LEGACY",
+      "route": "/api/GestorDocumental/Documentos/ListaDocumentosRadicados/query",
+      "status": "PASS",
+      "httpStatus": 200,
+      "ids": [
+        16217,
+        16218
+      ],
+      "source": "CONSULTA",
+      "contexts": [
+        {
+          "ResolutionSource": "RADICACION",
+          "SourceModule": "CONSULTA",
+          "NombreGabinete": "CONTABIL",
+          "Radicado": "2600576700127",
+          "Tipo": "entrante"
+        },
+        {
+          "ResolutionSource": "RADICACION",
+          "SourceModule": "CONSULTA",
+          "NombreGabinete": "CONTABIL",
+          "Radicado": "2600576700127",
+          "Tipo": "entrante"
+        }
+      ],
+      "canDelete": [
+        false,
+        false
+      ],
+      "descriptors": [
+        {
+          "ActionId": "ver_versiones",
+          "Request": {
+            "RowIdField": "ID",
+            "PayloadFields": {
+              "IdDocumento": "ID",
+              "NombreGabinete": "NOMBRE_GABINETE"
+            }
+          }
+        }
+      ],
+      "responseSha256": "1cadf96f761e9979a039b18b19a7869ee4faba18580fc8adb561ec4ba480668e",
+      "requestId": "0HNQBN5F6FTVT:00000001"
+    }
+  ],
+  "status": "PASS",
+  "completedAtUtc": "2026-11-26T12:36:27.026Z"
+}

@@ -279,12 +279,12 @@ PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.DTOs | implementation | repo_build | none | Revision y validacion local vigentes; sin publicar ahora |
-| 2 | MiApp.Models | implementation | repo_build | MiApp.DTOs | Revision y validacion local vigentes; sin publicar ahora |
-| 3 | MiApp.Repository | implementation | repo_build | MiApp.DTOs, MiApp.Models | Revision y validacion local vigentes; sin publicar ahora |
-| 4 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository | Revision y validacion local vigentes; sin publicar ahora |
-| 5 | DocuArchi.Api | implementation | repo_build | MiApp.Services, MiApp.DTOs | Revision y validacion local vigentes; sin publicar ahora |
-| 6 | DocuArchiCore | final_integration | full_reconstruct | DocuArchi.Api, MiApp.Services, MiApp.Repository, MiApp.Models, MiApp.DTOs | Revision y validacion local vigentes; sin publicar ahora |
+| 1 | MiApp.DTOs | implementation | repo_build | none | Revision local vigente; fusion por dependencias sin CI, por instruccion del usuario |
+| 2 | MiApp.Models | implementation | repo_build | MiApp.DTOs | Revision local vigente; fusion por dependencias sin CI, por instruccion del usuario |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.DTOs, MiApp.Models | Revision local vigente; fusion por dependencias sin CI, por instruccion del usuario |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository | Revision local vigente; fusion por dependencias sin CI, por instruccion del usuario |
+| 5 | DocuArchi.Api | implementation | repo_build | MiApp.Services, MiApp.DTOs | Revision local vigente; fusion por dependencias sin CI, por instruccion del usuario |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | DocuArchi.Api, MiApp.Services, MiApp.Repository, MiApp.Models, MiApp.DTOs | Revision local vigente; fusion por dependencias sin CI, por instruccion del usuario |
 
 ## Refinamiento vigente: menú observado y validación por módulo
 

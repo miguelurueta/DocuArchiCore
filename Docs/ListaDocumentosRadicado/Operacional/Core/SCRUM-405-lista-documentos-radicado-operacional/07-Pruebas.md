@@ -1,8 +1,23 @@
 # Pruebas y evidencia
 
-Este es el documento canónico de validación. `05-Pruebas.md` se conserva como referencia de la primera corrida.
+Esta página reúne el estado de validación del componente y preserva las corridas originales. `05-Pruebas.md` conserva la primera corrida de SCRUM-405. Las evidencias posteriores de SCRUM-503 se mantienen en su carpeta propia, sin reescribir los resultados anteriores.
 
-## Matriz
+## Estado posterior SCRUM-503 — 2026-11-26
+
+| Nivel | Resultado y alcance |
+|---|---|
+| Pruebas aisladas | 158 PASS, cero fallos/omitidas; HTTP TestServer Production y MySQL desechable incluidos. |
+| API real, listado | 43 comprobaciones PASS: OpenAPI, 40 consultas (cinco orígenes × ambas fachadas × configuración/solo filas × filtro normal/manipulado), versión inválida 400 y sin JWT 401. |
+| API real, descriptores | 12 comprobaciones PASS: referencias/payloads, CanDelete=false y alias histórico RA, en ambas fachadas. |
+| Identidad/datos | Carolina para PR/DA/MIG/WF; perfil base configurado para RA propio. IDs y total contrastados por SELECT independiente. |
+| Producción | Registro 26393, expediente 575, CONTABIL/19263. No se exige admitir PR sin expediente. |
+| Límite | Sin navegador, PATCH, DELETE, firma, reemplazo, versionado o cambios de expediente. El login conserva sus efectos normales de sesión. |
+
+[Resultados y datos por origen](../SCRUM-503-listado-documental-permisos-acciones/24-Resultados-E2E-Reales.md), [evidencia consolidada](../SCRUM-503-listado-documental-permisos-acciones/Evidencias/029-e2e-real-consolidada.json) y [Production/proveedor controlado](../SCRUM-503-listado-documental-permisos-acciones/Evidencias/025-resolutores-referencias-pruebas.json).
+
+El primer caso WF de Gestión de Respuesta pasó en operacional y Consulta lo rechazó según su resolución anterior de bandeja. La corrida completa utilizó la tarea 1116 de bandeja sin cambiar reglas/estados. Ese intento fallido se conserva en 029; las E2E de GESTION_CORRESPONDENCIA independiente y navegador no se acreditan. El caso histórico de SCRUM-407 omitido por el usuario mantiene ese resultado.
+
+## Matriz histórica SCRUM-405/SCRUM-407
 
 | Nivel | Cobertura | Resultado registrado |
 |---|---|---|
@@ -32,7 +47,7 @@ Esta validación automática detecta documentos o diagramas ausentes, sintaxis M
 
 ## Escenarios E2E observados
 
-La última corrida aprobó RADICACION (1 fila), WORKFLOW (11 filas), CONSULTA fail-closed, gabinete manipulado (409), mismatch Workflow, scope no soportado (422) y ausencia de JWT (401). La evidencia sanitizada se guarda en `Tools/e2e-agent/reports/scrum-405-lista-documentos-radicado-operacional-live/summary.json`.
+La corrida histórica de SCRUM-405 aprobó RADICACION (1 fila), WORKFLOW (11 filas), CONSULTA fail-closed, gabinete manipulado (409), mismatch Workflow, scope no soportado (422) y ausencia de JWT (401). Su evidencia sanitizada se guarda en `Tools/e2e-agent/reports/scrum-405-lista-documentos-radicado-operacional-live/summary.json`.
 
 ### Resultado real SCRUM-407 — actualizado 2026-09-20
 

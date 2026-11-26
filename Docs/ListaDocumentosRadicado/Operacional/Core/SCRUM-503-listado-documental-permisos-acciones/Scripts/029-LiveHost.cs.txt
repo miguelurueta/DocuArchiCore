@@ -1,0 +1,64 @@
+using System.Security.Cryptography;
+using System.Text.Json;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Configuration;
+
+internal static class Scrum503LiveHost
+{
+    public static async Task Main(string[] args)
+    {
+        var core = Path.GetFullPath(args[0]);
+        var api = Path.GetFullPath(Path.Combine(core, "..", "DocuArchi.Api"));
+        var scratch = Path.Combine(core, ".tmp", "scrum503-real");
+        Directory.CreateDirectory(scratch);
+        using var factory = new ApiRealSinTrabajosAutomaticos(api);
+        factory.UseKestrel(5001);
+        using var client = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+        var serverType = factory.Services.GetRequiredService<Microsoft.AspNetCore.Hosting.Server.IServer>().GetType().FullName;
+        if (serverType is null || !serverType.Contains("Kestrel", StringComparison.Ordinal)) throw new InvalidOperationException("LIVE_HOST_REQUIRES_REAL_KESTREL");
+        var assembly = typeof(global::Program).Assembly.Location;
+        File.WriteAllText(Path.Combine(scratch, "host-ready.json"), JsonSerializer.Serialize(new
+        {
+            pid = Environment.ProcessId, baseUrl = client.BaseAddress?.ToString(), server = serverType,
+            actualProgram = typeof(global::Program).Assembly.GetName().Name,
+            actualAssembly = assembly, assemblySha256 = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(assembly))).ToLowerInvariant(),
+            removedHostedServices = factory.RemovedHostedServices, mockedServices = Array.Empty<string>(),
+            environment = "Development", startedAtUtc = DateTime.UtcNow
+        }));
+        await Task.Delay(Timeout.InfiniteTimeSpan);
+    }
+}
+
+internal sealed class ApiRealSinTrabajosAutomaticos(string apiRoot) : WebApplicationFactory<global::Program>
+{
+    public List<string> RemovedHostedServices { get; } = [];
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
+    {
+        builder.UseContentRoot(apiRoot).UseEnvironment("Development");
+        builder.ConfigureAppConfiguration((_, configuration) => configuration
+            .AddJsonFile(Path.Combine(apiRoot, "appsettings.json"), optional: false)
+            .AddJsonFile(Path.Combine(apiRoot, "appsettings.Development.json"), optional: false)
+            .AddJsonFile(Path.Combine(apiRoot, "..", "DocuArchiCore", "appsettings.json"), optional: false)
+            .AddJsonFile(Path.Combine(apiRoot, "..", "DocuArchiCore", "appsettings.Development.json"), optional: false)
+            .AddEnvironmentVariables());
+        builder.ConfigureTestServices(services =>
+        {
+            var workers = new HashSet<string>
+            {
+                "StorageUploadCleanupHostedService", "OcrWorkerHostedService", "OfficeWorkerHostedService",
+                "ServicioInicioRecuperacionTipologia"
+            };
+            foreach (var descriptor in services.Where(d => d.ServiceType == typeof(IHostedService) &&
+                d.ImplementationType is not null && workers.Contains(d.ImplementationType.Name)).ToArray())
+            {
+                RemovedHostedServices.Add(descriptor.ImplementationType!.FullName!);
+                services.Remove(descriptor);
+            }
+            if (RemovedHostedServices.Count != 4) throw new InvalidOperationException("LIVE_HOST_BACKGROUND_CONFIGURATION_CHANGED");
+        });
+    }
+}

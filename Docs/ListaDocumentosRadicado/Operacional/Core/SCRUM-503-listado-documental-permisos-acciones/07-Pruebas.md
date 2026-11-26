@@ -1,5 +1,7 @@
 # SCRUM-503 — Verificación del listado y menú de cinco opciones
 
+Estado vigente 029: [55 comprobaciones reales correctas](24-Resultados-E2E-Reales.md), sobre Kestrel y bases existentes, sin ejecución de opciones. OpenAPI, autenticación, cinco orígenes, aislamiento, menú, descriptores y alias histórico verificados. Los apartados siguientes conservan la evolución y resultados aislados previos; la evidencia 029 reemplaza sus pendientes de API/OpenAPI/E2E backend. Navegador/handlers y publicación siguen separados.
+
 Estado: plan corregido por [instrucción del usuario y video](14-Ajuste-Menu-Cinco-Opciones.md). Evidencia 021 conserva el primer bloque. [023](Evidencias/023-implementacion-http-production-mysql.json) registra la batería ampliada: 89 correctas, cero fallos y una omitida preexistente; incluye HTTP serializado en TestServer Production con dobles explícitos. Después se sustituyó esa prueba omitida por integración real MySQL aislada: una correcta, cero fallos y cero omitidas. No se volvió a ejecutar toda la batería tras ese cambio exclusivo del test. API desplegada y E2E supervisadas permanecen pendientes. Las consultas históricas 009/015/016 fueron metadatos; las columnas aprobadas existen, sin acreditar autorización runtime. 018/019 son checkpoints anteriores al ajuste y 020 documenta esta corrección estática.
 
 ## Reutilización conservada

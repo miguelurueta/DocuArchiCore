@@ -1,5 +1,8 @@
 # Secuencia técnica implementada
 
+Alcance base SCRUM-405/SCRUM-407, conservado como antecedente. Para los cinco resolutores y menú ampliado ver [diagrama vigente SCRUM-503](../../SCRUM-503-listado-documental-permisos-acciones/Diagramas/02-Secuencia.md), [inventario actual](../../SCRUM-503-listado-documental-permisos-acciones/19-Inventario-Tecnico.md) y [contrato](../05-Contratos-Api.md). Esta actualización no atribuye los resultados históricos a la ampliación.
+
+
 Convención: `CODE:` identifica un símbolo compilado y exigido por `diagram-contract.json`; `EXT:` es un actor externo; `CONCEPT:` es una decisión o resultado conceptual y no se resuelve contra código. Los comentarios `CODE-REF` contienen la firma canónica que valida la prueba automática.
 
 ```mermaid

@@ -1,21 +1,29 @@
 {
     "schemaVersion":  1,
     "createdAtUtc":  "2026-10-15T13:03:20Z",
-    "generatedAtUtc":  "2026-11-26T00:10:16Z",
-    "updatedAtUtc":  "2026-11-26T00:10:16Z",
+    "generatedAtUtc":  "2026-11-26T12:43:08Z",
+    "updatedAtUtc":  "2026-11-26T12:43:08Z",
     "issueKey":  "SCRUM-503",
     "changeName":  "scrum-503-p-be-actualizar-listado-documental-permi",
-    "commitSha":  "d4d4df1fb158d5e9aed94415dcc98957c8ed468b",
-    "source":  "Working tree SCRUM-503: 158 passed, 0 failed, 0 skipped; HTTP Production plus real disposable MySQL; source hashes and TRX in Evidencias/025-resolutores-referencias-pruebas.json. Not deployed API, Swagger or full_reconstruct.",
+    "commitSha":  "885a90509a247ccc092912f3f1fee983c82cd09c",
+    "source":  "Evidencia 029: Program real en Kestrel, OpenAPI HTTP200 y esquema verificado; bases existentes, 55 comprobaciones reales PASS; host temporal sin cuatro workers, sin dobles ni ejecucion de opciones.",
     "result":  "PASS",
     "checks":  [
                    {
                        "type":  "dotnet_build",
                        "scope":  "repo_build",
                        "status":  "PASS",
-                       "source":  "Working tree SCRUM-503: 158 passed, 0 failed, 0 skipped; HTTP Production plus real disposable MySQL; source hashes and TRX in Evidencias/025-resolutores-referencias-pruebas.json. Not deployed API, Swagger or full_reconstruct.",
-                       "generatedAtUtc":  "2026-11-26T00:10:16Z",
-                       "commitSha":  "d4d4df1fb158d5e9aed94415dcc98957c8ed468b"
+                       "source":  "Native local-delivery development verified seven habitual checkouts at commits; dotnet build solution exit 0. Evidence 027; 158 tests in 025, exact 16 production and six test files unchanged. Not api_run/swagger or full_reconstruct.",
+                       "generatedAtUtc":  "2026-11-26T01:06:15Z",
+                       "commitSha":  "21b1db34bb081cb6e406b627f414f0640ddc813d"
+                   },
+                   {
+                       "type":  "api_run",
+                       "scope":  "swagger_validate",
+                       "status":  "PASS",
+                       "source":  "Evidencia 029: Program real en Kestrel, OpenAPI HTTP200 y esquema verificado; bases existentes, 55 comprobaciones reales PASS; host temporal sin cuatro workers, sin dobles ni ejecucion de opciones.",
+                       "generatedAtUtc":  "2026-11-26T12:43:08Z",
+                       "commitSha":  "885a90509a247ccc092912f3f1fee983c82cd09c"
                    }
                ]
 }

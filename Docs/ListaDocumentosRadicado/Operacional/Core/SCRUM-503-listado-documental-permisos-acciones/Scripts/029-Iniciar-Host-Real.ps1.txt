@@ -1,0 +1,22 @@
+$ErrorActionPreference='Stop'
+$core=(Get-Location).Path
+node Tools/jira-open/local-delivery.cjs api-check-project $core (Join-Path $core '../DocuArchi.Api/DocuArchi.Api.csproj') SCRUM-503 | Out-File -LiteralPath '.tmp/scrum503-real/native-api-check.json' -Encoding utf8
+if($LASTEXITCODE -ne 0){throw 'Managed API checkpoint is not verified'}
+$runtime=Join-Path $core '.tmp/scrum503-real/runtime'
+$env:RuntimePaths__Root=$runtime
+$env:StoragePaths__Logs=Join-Path $runtime 'logs'
+$env:StoragePaths__Temp=Join-Path $runtime 'unused-upload-temp'
+$env:DataProtection__KeysPath=Join-Path $runtime 'dataprotection-keys'
+$env:ASPNETCORE_ENVIRONMENT='Development'
+$env:DOTNET_ENVIRONMENT='Development'
+$jwtBytes=New-Object byte[] 64
+$jwtGenerator=[Security.Cryptography.RandomNumberGenerator]::Create()
+$jwtGenerator.GetBytes($jwtBytes)
+$jwtGenerator.Dispose()
+$env:Jwt__Key=[Convert]::ToBase64String($jwtBytes)
+$env:Jwt__Issuer='scrum503-local-supervised'
+$env:Jwt__Audience='scrum503-local-supervised'
+$dll=Join-Path $core '.tmp/scrum503-real/host-artifacts/bin/LiveHost/debug/LiveHost.dll'
+$process=Start-Process -FilePath (Get-Command dotnet.exe).Source -ArgumentList @($dll,$core) -WorkingDirectory (Join-Path $core '../DocuArchi.Api') -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $core '.tmp/scrum503-real/api-private.stdout.log') -RedirectStandardError (Join-Path $core '.tmp/scrum503-real/api-private.stderr.log')
+[IO.File]::WriteAllText((Join-Path $core '.tmp/scrum503-real/started-process.json'),(@{pid=$process.Id;startedAtUtc=[DateTime]::UtcNow.ToString('o');supervision='User confirmed continua after supervised-E2E question'} | ConvertTo-Json))
+Write-Output "Live API host process started: $($process.Id). Readiness checked separately."

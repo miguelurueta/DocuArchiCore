@@ -1,5 +1,7 @@
 # SCRUM-503 — Corrida real supervisada del listado
 
+Actualización 029: plan ejecutado con autorización del usuario; [55 comprobaciones reales PASS](24-Resultados-E2E-Reales.md). Manifiesto completado con cinco orígenes y perfiles existentes. Se retiraron únicamente los trabajos automáticos del host temporal; no se sustituyeron los servicios de la API. Las indicaciones de preparación que siguen se conservan como procedimiento y no representan el estado actual.
+
 Se prepara [manifiesto](E2E/manifest-listado-solo-lectura.json) y [runner acotado](../../../../../Tools/e2e-agent/run-scrum503-listado-readonly.cjs). No se han ejecutado login, API real o SQL de negocio en esta preparación. Los datos y la supervisión aún no están acordados; no se marca 6.7 o E2E PASS. El modo --plan solo lee el manifiesto y no utiliza credenciales ni red.
 
 Aplicar la aclaración 17: esta API entrega datos y menú, mientras cada módulo realiza sus validaciones. La corrida backend verifica contexto, menú, contrato y aislamiento. No ejecuta ninguna opción, no valida políticas de negocio de módulos ni necesita mutaciones documentales. La integración de navegador y los ejecutores pertenecen a la entrega frontend/módulos separados descrita en 22; no se atribuyen al PASS del listado.

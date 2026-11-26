@@ -1,13 +1,13 @@
 {
   "issueKey": "SCRUM-503",
   "skill": "backend-architecture-review",
-  "status": "in_progress",
+  "status": "passed",
   "phase": 7,
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-26T00:27:06.066430+00:00",
-  "reason": "Revisión incremental de código/contrato y errores comprobada sobre working trees identificados por hash. Falta vincular commits finales, validar API/OpenAPI/reconstrucción y ejecutar E2E reales supervisadas; no se aprueba publicación todavía.",
+  "reviewedAtUtc": "2026-11-26T12:44:57.613Z",
+  "reason": "Revisión del alcance backend: responsabilidades/DI/lecturas con DapperCrudEngine, compatibilidad, aislamiento, menú y referencias contrastados con código revisado; fuentes productivas sin cambios respecto a 025, LEG-57/ERR-8 vigentes, 158 tests aislados y 55 comprobaciones reales correctas. Publicación/reconstrucción y frontend se registran separadamente; no se certifican por este PASS.",
   "requiredE2E": true,
-  "e2eEvidence": null,
+  "e2eEvidence": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/029-e2e-real-consolidada.json",
   "apiErrorReview": {
     "scope": "existing_api_errors",
     "reason": "Dos queries y acción histórica del listado, lectores/resolución interna de contexto, factory y fronteras existentes. Sin migración global de errores, ejecutores de módulos, almacenamiento o concesiones. Se mantienen HTTP/códigos/mensajes compatibles y se añade diagnóstico seguro observado.",
@@ -679,13 +679,22 @@
     "sha256": "ee50a395683f29f2b657f8c22f79ba4d519e509bc763c8ae14bdd6bbc419bb02"
   },
   "remaining": [
-    "Commit binding",
-    "Managed API/OpenAPI and full reconstruction evidence",
-    "Supervised real E2E",
-    "Final documentation validation after complete package",
-    "Final architecture decision"
+    "Reconstrucción integral y publicación/merge mediante flujo nativo; no acreditados por build development.",
+    "Implementación y navegador frontend separados según documento 22."
   ],
   "repositories": [
+    {
+      "name": "DocuArchiCore",
+      "sha": "885a90509a247ccc092912f3f1fee983c82cd09c"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "sha": "13d20a3dadf6f0f770c8625f90db66cf99032be4"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
     {
       "name": "MiApp.DTOs",
       "sha": "e4482ac5023762d8c33dab78a05dd01f2769cc69"
@@ -701,11 +710,18 @@
     {
       "name": "MiApp.Services",
       "sha": "de17021284a7da076155d9e90e3dd5904d70e787"
-    },
-    {
-      "name": "DocuArchi.Api",
-      "sha": "13d20a3dadf6f0f770c8625f90db66cf99032be4"
     }
   ],
-  "codeReadabilityEvidence": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/026-leg-verificado.json"
+  "codeReadabilityEvidence": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/026-leg-verificado.json",
+  "reviewedImplementationCommitSha": "885a90509a247ccc092912f3f1fee983c82cd09c",
+  "commitBindingEvidence": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/029-e2e-real-consolidada.json",
+  "commitSha": "885a90509a247ccc092912f3f1fee983c82cd09c",
+  "findings": [],
+  "runtimeReview": {
+    "evidence": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/029-e2e-real-consolidada.json",
+    "status": "passed",
+    "checks": 55,
+    "sourceChecks": 16,
+    "scope": "Listados y descriptores únicamente, sin ejecutar opciones."
+  }
 }

@@ -1,8 +1,10 @@
 # SCRUM-503 — Integración frontend del menú documental
 
+Continuidad del componente: la [guía de integración original SCRUM-405](../SCRUM-405-lista-documentos-radicado-operacional/06-Documento-Tecnico-Frontend.md) incorpora una actualización que conduce a este contrato. SCRUM-405 conserva su entrega y evidencias originales; los cambios, contratos, pruebas y traspaso de esta ampliación pertenecen a la carpeta propia de SCRUM-503.
+
 Estado: diseño corregido por instrucción del usuario; React no modificado. [Decisión 14](14-Ajuste-Menu-Cinco-Opciones.md), [contrato 05](05-Contratos-Api.md), [ejemplo actual 02](Contratos/02-propuesta-listado-menu-cinco-opciones.json) y [prompt FE existente](../../../../Architecture/ListaDcoumentosRadicado/Prompt/PROMPT-FE-INTEGRAR-LISTADO-DOCUMENTAL-TIPOLOGIA-Y-OPCIONES.md). Sus apartados de reconstrucción de capacidades quedan sustituidos por este ajuste.
 
-Traspaso vigente: [22-Prompt-Integracion-Frontend.md](22-Prompt-Integracion-Frontend.md), acotado a los cinco handlers y contratos observados 025. Sustituye las partes incompatibles del prompt histórico; no acredita implementación React o integración de módulos pendientes.
+Traspaso vigente: [22-Prompt-Integracion-Frontend.md](22-Prompt-Integracion-Frontend.md), acotado a los cinco handlers y contratos observados 025/029. [Resultados reales](24-Resultados-E2E-Reales.md): 55 verificaciones backend correctas, con commits y entorno vinculados. Sustituye las partes incompatibles del prompt histórico; no acredita implementación React o integración de módulos pendientes.
 
 ## Consumidor revisado
 

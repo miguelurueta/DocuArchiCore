@@ -1,119 +1,121 @@
 {
-  "issue": "SCRUM-503",
-  "mode": "listado_sin_mutaciones_documentales",
-  "configPath": "Tools/e2e-agent/config.local.json",
-  "authProfile": "carolina",
-  "supervision": {
-    "confirmed": true,
-    "confirmedAtUtc": "2026-11-26T12:30:31.123Z",
-    "authorization": "Usuario: continua, en respuesta a la solicitud de iniciar E2E reales supervisadas; consultas de listado y SELECT, sin ejecutar opciones."
-  },
-  "fixtures": [
-    {
-      "id": "PR-01",
-      "approved": true,
-      "request": {
-        "ResolutionSource": "PRODUCCION",
-        "SourceModule": "PRODUCCION",
-        "IdRegistroProduccionDocumental": "26393",
-        "NombreGabinete": "CONTABIL",
-        "IdDocumento": 19263,
-        "IdExpediente": 575
-      },
-      "expected": {
-        "NombreGabinete": "CONTABIL",
-        "Ids": [
-          19263
-        ],
-        "IdExpediente": 575
-      }
-    },
-    {
-      "id": "DA-01",
-      "approved": true,
-      "request": {
-        "ResolutionSource": "DOCUARCHI",
-        "SourceModule": "DOCUARCHI",
-        "NombreGabinete": "CONTABIL",
-        "IdDocumento": 19263
-      },
-      "expected": {
-        "NombreGabinete": "CONTABIL",
-        "Ids": [
-          19263
-        ]
-      }
-    },
-    {
-      "id": "MIG-01",
-      "approved": true,
-      "request": {
-        "ResolutionSource": "MIGRACION",
-        "SourceModule": "MIGRACION",
-        "IdRegistroMigracion": "308",
-        "NombreGabinete": "MERCANTIL",
-        "IdDocumento": 5350
-      },
-      "expected": {
-        "NombreGabinete": "MERCANTIL",
-        "Ids": [
-          5350
-        ]
-      }
-    },
-    {
-      "id": "WF-01",
-      "approved": true,
-      "request": {
-        "ResolutionSource": "WORKFLOW",
-        "SourceModule": "WORKFLOW",
-        "Radicado": "2600466700160",
-        "IdRutaWorkflow": 9,
-        "IdTareaWorkflow": 1142,
-        "WorkflowAccessMode": "GESTION_RESPUESTA"
-      },
-      "expected": {
-        "NombreGabinete": "CORRESPO",
-        "Ids": [
-          10077
-        ]
-      }
-    },
-    {
-      "id": "RA-01",
-      "approved": true,
-      "request": {
-        "ResolutionSource": "RADICACION",
-        "SourceModule": "RADICACION",
-        "Radicado": "2600576700127",
-        "Tipo": "entrante"
-      },
-      "expected": {
-        "NombreGabinete": "CONTABIL",
-        "Ids": [
-          16217,
-          16218
-        ]
-      },
-      "authProfile": "default"
-    }
-  ],
-  "pending": [],
-  "allowedOperations": [
-    "Login existente",
-    "GET OpenAPI",
-    "POST de las dos queries del listado",
-    "SELECT independiente de referencias e IDs"
-  ],
-  "excludedOperations": [
-    "PATCH tipología",
-    "DELETE",
-    "Firma",
-    "Reemplazo",
-    "Versionado",
-    "Cambios de expediente",
-    "DDL o concesiones",
-    "Ejecución de frontend"
-  ],
-  "results": null
+    "issue":  "SCRUM-503",
+    "mode":  "listado_sin_mutaciones_documentales",
+    "configPath":  "Tools/e2e-agent/config.local.json",
+    "authProfile":  "carolina",
+    "supervision":  {
+                        "confirmed":  true,
+                        "confirmedAtUtc":  "2026-11-26T12:30:31.123Z",
+                        "authorization":  "Usuario: continua, en respuesta a la solicitud de iniciar E2E reales supervisadas; consultas de listado y SELECT, sin ejecutar opciones."
+                    },
+    "fixtures":  [
+                     {
+                         "id":  "PR-01",
+                         "approved":  true,
+                         "request":  {
+                                         "ResolutionSource":  "PRODUCCION",
+                                         "SourceModule":  "PRODUCCION",
+                                         "IdRegistroProduccionDocumental":  "26393",
+                                         "NombreGabinete":  "CONTABIL",
+                                         "IdDocumento":  19263,
+                                         "IdExpediente":  575
+                                     },
+                         "expected":  {
+                                          "NombreGabinete":  "CONTABIL",
+                                          "Ids":  [
+                                                      19263
+                                                  ],
+                                          "IdExpediente":  575
+                                      }
+                     },
+                     {
+                         "id":  "DA-01",
+                         "approved":  true,
+                         "request":  {
+                                         "ResolutionSource":  "DOCUARCHI",
+                                         "SourceModule":  "DOCUARCHI",
+                                         "NombreGabinete":  "CONTABIL",
+                                         "IdDocumento":  19263
+                                     },
+                         "expected":  {
+                                          "NombreGabinete":  "CONTABIL",
+                                          "Ids":  [
+                                                      19263
+                                                  ]
+                                      }
+                     },
+                     {
+                         "id":  "MIG-01",
+                         "approved":  true,
+                         "request":  {
+                                         "ResolutionSource":  "MIGRACION",
+                                         "SourceModule":  "MIGRACION",
+                                         "IdRegistroMigracion":  "308",
+                                         "NombreGabinete":  "MERCANTIL",
+                                         "IdDocumento":  5350
+                                     },
+                         "expected":  {
+                                          "NombreGabinete":  "MERCANTIL",
+                                          "Ids":  [
+                                                      5350
+                                                  ]
+                                      }
+                     },
+                     {
+                         "id":  "WF-01",
+                         "approved":  true,
+                         "request":  {
+                                         "ResolutionSource":  "WORKFLOW",
+                                         "SourceModule":  "WORKFLOW",
+                                         "Radicado":  "2600466700130",
+                                         "IdRutaWorkflow":  9,
+                                         "IdTareaWorkflow":  1116,
+                                         "WorkflowAccessMode":  "WORKFLOW_INBOX"
+                                     },
+                         "expected":  {
+                                          "NombreGabinete":  "CONTABIL",
+                                          "Ids":  [
+                                                      16242
+                                                  ]
+                                      }
+                     },
+                     {
+                         "id":  "RA-01",
+                         "approved":  true,
+                         "request":  {
+                                         "ResolutionSource":  "RADICACION",
+                                         "SourceModule":  "RADICACION",
+                                         "Radicado":  "2600576700127",
+                                         "Tipo":  "entrante"
+                                     },
+                         "expected":  {
+                                          "NombreGabinete":  "CONTABIL",
+                                          "Ids":  [
+                                                      16217,
+                                                      16218
+                                                  ]
+                                      },
+                         "authProfile":  "default"
+                     }
+                 ],
+    "pending":  [
+
+                ],
+    "allowedOperations":  [
+                              "Login existente",
+                              "GET OpenAPI",
+                              "POST de las dos queries del listado",
+                              "SELECT independiente de referencias e IDs"
+                          ],
+    "excludedOperations":  [
+                               "PATCH tipología",
+                               "DELETE",
+                               "Firma",
+                               "Reemplazo",
+                               "Versionado",
+                               "Cambios de expediente",
+                               "DDL o concesiones",
+                               "Ejecución de frontend"
+                           ],
+    "results":  null
 }

@@ -1,5 +1,7 @@
 # Pruebas y evidencia
 
+Esta página conserva la primera corrida histórica de SCRUM-405. Para el estado documental actual del componente ver [07-Pruebas.md](07-Pruebas.md); las 158 pruebas aisladas y 55 comprobaciones reales de la ampliación pertenecen a [SCRUM-503](../SCRUM-503-listado-documental-permisos-acciones/24-Resultados-E2E-Reales.md). No se suman a esta corrida ni se atribuyen a navegador/ejecución de opciones.
+
 ## Automatizadas
 
 Comando focal:

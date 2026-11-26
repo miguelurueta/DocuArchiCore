@@ -1,5 +1,13 @@
 # SQL y rollback
 
+## Continuidad SCRUM-503
+
+El listado ampliado añade lecturas de `registro_producion_documental` para Producción y `ra_mig_registro_migracion`/`system1` para Migración; DocuArchi parte de gabinete/documento existente. PR resuelve su clave compuesta sin asumir unicidad, y PR/MIG conservan precisión unsigned. La consulta compartida fija el ID documental para filas/total de PR/DA/MIG; WF/RA conservan ENLASE. [Referencias y alcance](../SCRUM-503-listado-documental-permisos-acciones/18-Contrato-Referencias-Y-Traspaso-Resolutores.md).
+
+Listar no ejecuta DML, altas documentales, almacenamiento, preparadores o escritores SQL/XML. Las columnas de firma/historial aprobadas y aplicadas previamente en SCRUM-503 tienen scripts/evidencia propios; no se vuelven a aplicar ni se eliminan como efecto de actualizar esta documentación. Tampoco se certifica su uso por ejecutores de módulos desde el menú.
+
+El retorno al menú compatible se realiza omitiendo `DocumentActionsVersion` o usando 1 en el consumidor; eso no revierte por sí solo los resolutores ni sustituye un rollback de código. El procedimiento siguiente describe retirar la implementación original SCRUM-405 y no debe ejecutarse para desactivar únicamente el menú v2. No se han ejecutado rollback o SQL en esta actualización documental.
+
 ## Impacto de datos
 
 SCRUM-405 no agrega tablas, columnas, índices, procedimientos ni migraciones; tampoco ejecuta DML de negocio durante el listado. Las consultas se realizan mediante `IDapperCrudEngine` y `QueryOptions` sobre estructuras existentes.

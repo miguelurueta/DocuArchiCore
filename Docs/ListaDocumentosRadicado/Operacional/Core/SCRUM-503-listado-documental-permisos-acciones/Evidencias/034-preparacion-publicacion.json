@@ -1,0 +1,30 @@
+{
+  "issue": "SCRUM-503",
+  "recordedAtUtc": "2026-11-26T14:36:03.571Z",
+  "status": "prepared_not_published",
+  "authorization": "Continuación del flujo solicitada por el usuario; instrucción previa de fusionar sin CI/workflows y devolver repositorios a privado tras visibilidad temporal autorizada.",
+  "reviewedSourceCommit": "885a90509a247ccc092912f3f1fee983c82cd09c",
+  "productSourcesUnchanged": true,
+  "configurationFilesPreserved": 2,
+  "validated": {
+    "isolatedTests": 158,
+    "liveChecks": 55,
+    "documentationTests": 4,
+    "promptReview": "PASS; 0 blocker/major/minor",
+    "latestDocumentationEvidence": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/Evidencias/033-validacion-documental-local.json"
+  },
+  "publication": {
+    "status": "pending",
+    "ciWillExecute": false,
+    "requiredActionsGuard": "Capture state, disable Actions for remote mutation, restore in finally.",
+    "mergeOrder": [
+      "MiApp.DTOs",
+      "MiApp.Models",
+      "MiApp.Repository",
+      "MiApp.Services",
+      "DocuArchi.Api",
+      "DocuArchiCore"
+    ]
+  },
+  "fullReconstruction": "pending; not certified by development build or E2E"
+}

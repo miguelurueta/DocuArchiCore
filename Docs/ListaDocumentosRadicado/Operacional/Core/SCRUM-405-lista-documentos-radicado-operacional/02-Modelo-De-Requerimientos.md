@@ -1,5 +1,13 @@
 # Modelo de requerimientos
 
+## Aplicación vigente tras SCRUM-503
+
+El listado conserva sus fronteras y acceso existente, incorpora referencias propias PRODUCCION/DOCUARCHI/MIGRACION además de WF/RA, y negocia cinco opciones operacionales con `DocumentActionsVersion=2`. No evalúa permisos de firma/versiones/reemplazo para mostrar el menú. Las reglas y aceptación de esa ampliación están en [el plan propio SCRUM-503](../SCRUM-503-listado-documental-permisos-acciones/13-Plan-Tareas-Y-Aceptacion.md) y [casos de uso vigentes](../SCRUM-503-listado-documental-permisos-acciones/20-Casos-De-Uso.md).
+
+WF/RA conservan radicado/ENLASE; PR/DA/MIG resuelven el documento persistido sin radicado ficticio ni exigencia de ENLASE. Producción utiliza el contexto con expediente de su módulo. El ámbito canónico se aplica tanto a filas como a total y no es sustituible por filtros del cliente. El contexto/origen permanece aunque `CanDelete=false`; cada ejecutor conserva autorización propia.
+
+Los RQ-01..09 y apartados siguientes documentan la entrega original SCRUM-405/SCRUM-407. Sus condiciones de radicado/ENLASE se aplican a WF/RA, no se convierten en requisitos de PR/DA/MIG. Evidencias y requerimientos nuevos se mantienen separados en SCRUM-503.
+
 ## Objetivo y actores
 
 Permitir que Radicación y Workflow consulten documentos asociados a un radicado desde una frontera operacional autenticada, sin debilitar CONSULTA ni duplicar el núcleo documental. Participan el cliente autenticado, middleware JWT, controller operacional, servicio operacional, servicio de contexto, repositories de contexto/listado y pipeline de restricciones de eliminación.

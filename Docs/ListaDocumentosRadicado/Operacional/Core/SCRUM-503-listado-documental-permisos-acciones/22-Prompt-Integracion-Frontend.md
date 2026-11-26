@@ -1,6 +1,8 @@
 # SCRUM-503 — Traspaso frontend del menú documental
 
-Implementar en el repositorio React separado a partir de sus AGENTS/instrucciones propias. Este documento prepara la entrega; no autoriza afirmar frontend implementado o E2E de navegador aprobada. Backend actual: [05](05-Contratos-Api.md), [18](18-Contrato-Referencias-Y-Traspaso-Resolutores.md), [HTTP observado](Contratos/HTTP-Observado/025-operacional-produccion.json) y [025](Evidencias/025-resolutores-referencias-pruebas.json). La evidencia identifica hashes/HEAD base de working trees; aportar los commits finales y entorno al conectar. No reutilizar PASS de otra entrega.
+Prompt frontend de ejecución reconciliado con esta entrega: [P-FE actualizado](../../../../Architecture/ListaDcoumentosRadicado/Prompt/PROMPT-FE-INTEGRAR-LISTADO-DOCUMENTAL-TIPOLOGIA-Y-OPCIONES.md). [Registro de revisión y alcance](26-Actualizacion-Prompt-Frontend.md). Sus referencias a backend describen código existente y no autorizan modificarlo desde React.
+
+Implementar en el repositorio React separado a partir de sus AGENTS/instrucciones propias. Este documento prepara la entrega; no autoriza afirmar frontend implementado o E2E de navegador aprobada. Backend actual: [05](05-Contratos-Api.md), [18](18-Contrato-Referencias-Y-Traspaso-Resolutores.md), [proyección HTTP real](Contratos/HTTP-Observado/029-operacional-produccion-real-proyeccion.json) y [55 verificaciones reales](24-Resultados-E2E-Reales.md). [029](Evidencias/029-e2e-real-consolidada.json) vincula los commits y entorno probados; 025 conserva las pruebas aisladas/Production. No reutilizar PASS de otra entrega.
 
 ## Objetivo y límites
 
