@@ -1,0 +1,41 @@
+# SCRUM-488 — Diagnóstico de errores de la política de terminación
+
+Estado: implementación local en revisión. Pasan 143 pruebas .NET, 182 pruebas React y las revisiones estructurales LEG/DOC. Los siete grupos live, aprobación final, publicación de la implementación y merges siguen pendientes.
+
+Ubicación actual: checkout principal del coordinador, rama `scrum-488-radicacion-actualizacion-politica-errore`. El worktree temporal se retiró a petición del usuario, preservando por hash los 16 archivos de planificación y el prompt local previo. El traslado conserva el mismo commit y PR; no añade un merge entre worktrees. Continuar en los checkouts principales, sin crear worktrees temporales para SCRUM-488.
+
+El incremento conserva causas y condiciones comprobadas del GET `/api/radicacion/estados/{idEstadoRadicado}/politica-terminacion` y las proyecta de forma sanitizada en HTTP/logs. Mantiene códigos públicos, status, message/UserMessage, permisos, selección y éxito manual/gestionado/CloseRadication. No repara datos históricos ni implementa envío inicial.
+
+El [cambio OpenSpec](../../../../../openspec/changes/scrum-488-radicacion-actualizacion-politica-errore/proposal.md), su [diseño](../../../../../openspec/changes/scrum-488-radicacion-actualizacion-politica-errore/design.md) y sus [tareas](../../../../../openspec/changes/scrum-488-radicacion-actualizacion-politica-errore/tasks.md) son el plan ejecutable. La [fuente efectiva](evidencias/prompt-origen.md) se conserva por bytes: el prompt del checkout principal y el versionado en el worktree eran distintos. El archivo local del usuario no se modificó.
+
+El PR coordinador [#798](https://github.com/miguelurueta/DocuArchiCore/pull/798) contiene el scaffold inicial. La consulta remota de la auditoría lo encontró abierto; su CI no inició por límite de facturación. La implementación actual todavía no está publicada. Los repositorios permanecen privados; la ventana pública autorizada empieza únicamente en el merge final y se revierte al confirmar merges y validaciones.
+
+## Alcance por repositorio
+
+| Repo | Responsabilidad planificada |
+|---|---|
+| MiApp.Models | Transporte interno tipado, aditivo |
+| MiApp.Repository | Captura compatible de causas de lectura |
+| MiApp.Services | Servicio, gateway, adaptador y proyección segura |
+| DocuArchi.Api | Frontera HTTP, correlación y logs |
+| DocuArchiCore | Planificación, pruebas, documentación y evidencia |
+| MiApp.DTOs | Compatibilidad; Metadata ya existe, sin implementación prevista |
+| Abstractions / Web / React | Consulta o compatibilidad, sin implementación prevista |
+
+Se corrigió explícitamente la clasificación genérica inicial de satélites durante planificación, conservando el [estado inicial](evidencias/orchestration-state-inicial.json), flowRunId y resolución original de dependencias. El [registro de refinamiento](evidencias/refinamiento-plan.json) identifica qué se verificó y sus límites. Esta corrección no permite promocionar repositorios por diffs ajenos durante publish.
+
+## Antecedentes conservados
+
+- [SCRUM-374: política](../SCRUM-374-politica-terminacion-radicado/01-Resumen.md).
+- [SCRUM-417: gateway](../SCRUM-417-gateway-politica-workflow/01-Resumen.md).
+- [SCRUM-418: gestionado](../../../../Workflow/Terminar/Core/SCRUM-418-terminar-tarea-completar-gestion/01-Resumen.md).
+- [SCRUM-421: selección Ruta/Flujo](../../../../Workflow/Terminar/Core/SCRUM-421-unificar-resolucion-ruta-flujo/01-Discovery-Y-Linea-Base.md).
+- [SCRUM-428: diagnóstico POST](../../../../Workflow/Terminar/Core/SCRUM-428-propagacion-diagnostico-errores/01-Resumen.md).
+
+Esta carpeta registra solo SCRUM-488 y conserva los antecedentes. El [inventario](04-Funciones.md), [caso de uso](02-Modelo-De-Requerimientos.md) y cuatro diagramas se contrastaron con las fuentes mediante Roslyn. Ese PASS documental no acredita fidelidad completa del comportamiento ni sustituye las pruebas live.
+
+## Validación y normas
+
+Ver [pruebas e inventario E2E](07-Pruebas.md), [resultados de implementación](evidencias/resultados-implementacion.json), [compatibilidad](09-Riesgos-Y-Compatibilidad.md) y [consumidor](06-Documento-Tecnico-Frontend.md). Las pruebas HTTP ejecutan la API con configuración Production y dobles explícitos en los lectores y autenticación. No se ejecutó login ni E2E real de SCRUM-488. Los 30 PASS citados en la fuente son antecedentes.
+
+Aplican [ERR-01..08](../../../../Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md), [LEG-01..08](../../../../Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md), [DOC-01..08](../../../../Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md) y [AGENTS](../../../../../AGENTS.md). Los traspasos deben incluir enlaces explícitos, archivos autorizados, commits y evidencia: las obligaciones no se heredan en repos hermanos.

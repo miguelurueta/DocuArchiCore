@@ -7,7 +7,7 @@ using Xunit;
 
 namespace TramiteDiasVencimiento.Tests.Radicacion.Terminar;
 
-public sealed class WorkflowManagedDestinationPolicyResolverTests
+public sealed partial class WorkflowManagedDestinationPolicyResolverTests
 {
     [Fact]
     public async Task ResolveAsync_Ready_EmitsCanonicalPolicyContext()

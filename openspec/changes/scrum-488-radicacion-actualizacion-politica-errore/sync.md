@@ -12,21 +12,18 @@ Use this template at the start of each Jira ticket (`SCRUM-488`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchi.Api | yes | implementation_required | diagnostico HTTP y correlacion de frontera del GET | pending | n/a | pending | in_progress |
+| DocuArchiCore | yes | implementation_required | OpenSpec pruebas documentacion y evidencia de integracion | done | https://github.com/miguelurueta/DocuArchiCore/pull/798 | pending | in_progress |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | traceability_only | compatibilidad de AppMeta.Metadata existente sin cambios de codigo | pending | n/a | pending | tracked |
+| MiApp.Services | yes | implementation_required | propagacion de motivos y proyeccion segura del GET | pending | n/a | pending | in_progress |
+| MiApp.Repository | yes | implementation_required | captura compatible de causa en lectura de politica | pending | n/a | pending | in_progress |
+| MiApp.Models | yes | implementation_required | transporte interno tipado del diagnostico de politica | pending | n/a | pending | in_progress |
 
 ## Operating Rule
 
-Run `opsxj:new SCRUM-488` only in rows with `Impacta? = yes`.
-Only repos marked `implementation_required` should open branch/commit/PR.
-Repos marked `traceability_only` stay in `sync.md` without opening empty PRs.
-Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
+OpenSpec permanece centralizado. El plan explícito SCRUM-488 requiere implementación en Models, Repository, Services y API; DTOs conserva solo trazabilidad. No abrir PRs vacíos ni incorporar cambios ajenos. El detalle de orden y verificación está en design.md.
 
 ## Typical API Change Pattern
 
@@ -52,3 +49,11 @@ Source: opsxj:orchestrate:new
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+
+## Refinamiento SCRUM-488
+
+El refinamiento en fase planning corrigió los valores genéricos iniciales conforme al alcance original; no promueve repos por diffs ajenos. Snapshot y motivo en la documentación SCRUM-488. FlowRunId, creación y dependencyResolution originales se conservan. La auditoría remota posterior encontró abierto el PR coordinador #798 y CI bloqueado antes de iniciar por facturación; la implementación actual no se publicó.
+
+## Implementación local
+
+Cuatro commits ejecutores en `Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/commits-satelites.json`. Se conservan configuraciones API y prompt previos. Pasan 143 pruebas .NET y 182 React, revisión LEG de 41 miembros y DOC de 333 símbolos/cuatro diagramas. Los siete grupos live y la aprobación ERR final siguen pendientes. No hay PRs satélite nuevos ni merges; repos privados hasta la ventana de merge final autorizada.

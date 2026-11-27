@@ -6,7 +6,7 @@ using Xunit;
 
 namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
 
-public sealed class WorkflowManagedDestinationResolverTests
+public sealed partial class WorkflowManagedDestinationResolverTests
 {
     [Fact]
     public async Task ResolveAsync_Ready_BuildsTrustedPlanAndSafeLabel()

@@ -1,0 +1,11 @@
+﻿{
+    "command":  "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowTerminationPolicyGateway|FullyQualifiedName~WorkflowManagedDestinationPolicyResolver|FullyQualifiedName~WorkflowPreviewServiceTests|FullyQualifiedName~WorkflowManagedDestinationResolverTests|FullyQualifiedName~WorkflowTerminationErrorHostingTests --logger trx;LogFileName=baseline.trx",
+    "outcome":  "passed",
+    "total":  60,
+    "passed":  60,
+    "failed":  0,
+    "notExecuted":  0,
+    "phase":  "baseline_before_production_edits",
+    "head":  "408bdb6491b50f4d5bad1bff4170a393b845d99a",
+    "recordedAtUtc":  "2026-11-27T13:05:44.5199032Z"
+}

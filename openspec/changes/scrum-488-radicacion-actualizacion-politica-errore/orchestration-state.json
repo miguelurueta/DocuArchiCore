@@ -1,29 +1,29 @@
-{
+﻿{
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-488",
     "changeName":  "scrum-488-radicacion-actualizacion-politica-errore",
-    "phase":  "planning",
+    "phase":  "implementation",
     "flowRunId":  "041a0dd092894dc4aee1dc5a28a11977",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-11-27T11:46:35.7744170Z",
-    "updatedAtUtc":  "2026-11-27T11:46:35.7744170Z",
+    "updatedAtUtc":  "2026-11-27T13:58:46.2874754Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "diagnostico HTTP y correlacion de frontera del GET",
                       "dependsOn":  [
-
+                                        "MiApp.Services"
                                     ],
                       "branch":  "scrum-488-radicacion-actualizacion-politica-errore",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -37,24 +37,27 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "in_progress"
                   },
                   {
                       "name":  "DocuArchiCore",
                       "impact":  "yes",
                       "impactType":  "implementation_required",
-                      "reason":  "orquestador openspec central",
+                      "reason":  "OpenSpec pruebas documentacion y evidencia de integracion",
                       "dependsOn":  [
-
+                                        "MiApp.Models",
+                                        "MiApp.Repository",
+                                        "MiApp.Services",
+                                        "DocuArchi.Api"
                                     ],
                       "branch":  "scrum-488-radicacion-actualizacion-politica-errore",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/798",
+                                 "number":  798,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "full_reconstruct",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -66,9 +69,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "in_progress"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -136,7 +139,7 @@
                       "name":  "MiApp.DTOs",
                       "impact":  "yes",
                       "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "reason":  "compatibilidad de AppMeta.Metadata existente sin cambios de codigo",
                       "dependsOn":  [
 
                                     ],
@@ -166,19 +169,20 @@
                   {
                       "name":  "MiApp.Services",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "propagacion de motivos y proyeccion segura del GET",
                       "dependsOn":  [
-
+                                        "MiApp.Models",
+                                        "MiApp.Repository"
                                     ],
                       "branch":  "scrum-488-radicacion-actualizacion-politica-errore",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -192,24 +196,24 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "in_progress"
                   },
                   {
                       "name":  "MiApp.Repository",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "captura compatible de causa en lectura de politica",
                       "dependsOn":  [
-
+                                        "MiApp.Models"
                                     ],
                       "branch":  "scrum-488-radicacion-actualizacion-politica-errore",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -223,13 +227,13 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "in_progress"
                   },
                   {
                       "name":  "MiApp.Models",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "transporte interno tipado del diagnostico de politica",
                       "dependsOn":  [
 
                                     ],
@@ -237,10 +241,10 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -254,7 +258,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "in_progress"
                   }
               ],
     "dependencyResolution":  {

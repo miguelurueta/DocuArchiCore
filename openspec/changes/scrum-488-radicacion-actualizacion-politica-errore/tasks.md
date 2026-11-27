@@ -1,61 +1,105 @@
-## 1. Discovery
+# Tareas SCRUM-488
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-488 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+Refinamiento aplicado por continuación del usuario. Origen: design.md D-01..D-09 y specs/jira-scrum-488/spec.md RQ-01..RQ-12. Complejidad relativa: S/M, sin promesa de tiempo. La plantilla original se conserva en evidencias/tasks-inicial.md de la documentación propia; no contenía tareas completadas.
 
-## 2. Validacion Arquitectonica Inicial
+Las rutas MiApp.*/DocuArchi.Api son relativas al workspace del mapa de repositorios. Este plan no acredita ejecución de tareas funcionales. Los siete grupos live requieren autorización de entorno/fixtures y supervisión antes de mutaciones.
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+## 1. Descubrimiento documentado
 
-## 3. Especificacion
+- [x] 1.1 [S] Conservar la fuente efectiva del ticket por bytes. Área/archivos: `Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/prompt-origen.md`. Origen: D-01, D-08, RQ-12. Verificación: SHA256 coincide con 57492c2b9da5f604808fbeca1bcb947abf9b7fca0250b5b4970a99b3b74ab9ba.
+- [x] 1.2 [S] Registrar baseline y pérdidas de causa inspeccionadas. Área/archivos: `Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/inspeccion-planificacion.json`. Origen: D-02, D-03, D-09, RQ-03, RQ-04, RQ-05, RQ-06. Verificación: Commit y hash identifican cada archivo leído, distinguiendo fuentes de pruebas ejecutadas.
+- [x] 1.3 [S] Inventariar E2E y decidir reutilización de runners. Área/archivos: `Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/07-Pruebas.md y evidencias/e2e-inventory.json`. Origen: D-07, RQ-11. Verificación: Inventario local_read_only identifica runners 417/418/428 y el documento delimita sus mutaciones.
+- [x] 1.4 [S] Concretar propuesta, decisiones, requisitos y composición por repo. Área/archivos: `openspec/changes/scrum-488-radicacion-actualizacion-politica-errore/`. Origen: D-01, D-09, RQ-01, RQ-12. Verificación: OpenSpec --strict y auditoría de trazabilidad sin requisitos/decisiones huérfanos.
 
-- [ ] 3.1 Completar specs/jira-scrum-488/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+## 2. Preparación de implementación
 
-## 4. Implementacion Por Repo
+- [x] 2.1 [M] Preparar las ramas SCRUM-488 en los checkouts principales de los ejecutores. Área/archivos: `DocuArchi.Api, MiApp.Models, MiApp.Repository, MiApp.Services y mapa del catálogo`. Origen: D-09, RQ-12. Verificación: Cada checkout usa la rama y rutas esperadas, conserva configuraciones y cambios ajenos y no se crean worktrees temporales.
+- [x] 2.2 [S] Preparar traspaso por repo ejecutor con normas y límites. Área/archivos: `Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/traspasos/`. Origen: D-08, D-09, RQ-12. Verificación: Cada traspaso enlaza AGENTS/ERR/LEG/DOC, fuente, archivos autorizados, commits y rutas de evidencia.
+- [x] 2.3 [M] Reconstruir el baseline integrado en los checkouts principales. Área/archivos: `Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj`. Origen: D-06, D-09, RQ-10. Verificación: Build y suites focales previas se ejecutan contra las rutas del mapa y guardan resultado real.
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
-- [ ] 4.8 Aplicar LEG-01..08 de Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md: nombres descriptivos en espanol (verbo y objeto/finalidad), Async y XML util en metodos publicos/privados, interfaces y constructores incluidos primarios. summary explica comportamiento, param coincide con cada parametro real y returns describe resultados. Excepciones de nombre justificadas por compatibilidad; sin renombrado general historico.
+## 3. Contratos internos de diagnóstico
 
-## 5. Documentacion Tecnica
+- [x] 3.1 [M] Agregar transporte inmutable del motivo de política y causa técnica. Área/archivos: `MiApp.Models/Models/Radicacion/Terminar/RadicationCompletionPolicyModels.cs`. Origen: D-02, RQ-02, RQ-03. Verificación: Los tipos no contienen texto crudo ni referencias Services/Repository y los consumidores previos compilan.
+- [x] 3.2 [S] Transportar diagnóstico opcional en la resolución del gateway. Área/archivos: `MiApp.Models/Models/Radicacion/Terminar/RadicationCompletionPolicyModels.cs`. Origen: D-02, D-03, RQ-03, RQ-06. Verificación: Instancias históricas conservan comportamiento y una resolución rechazada retiene el motivo tipado.
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
-- [ ] 5.5 Aplicar DOC-01..08 de Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md al cierre: contrastar documentacion existente con codigo, declarar alcance y diagramas requeridos en documentation-local.json de cada carpeta, inventario/casos de uso en diagram-contract.json y politica local-documentation.json del cambio. No reconstruir documentacion por duplicado ni modificar CI.
+## 4. Captura de persistencia
 
-## 6. Pruebas
+- [x] 4.1 [M] Agregar consulta diagnóstica compatible sobre la lectura de política. Área/archivos: `MiApp.Repository/Repositorio/Radicacion/Terminar/RadicationCompletionPolicyRepository.cs`. Origen: D-02, RQ-03, RQ-04. Verificación: La entrada histórica conserva resultados y QueryOptions; Failed distingue Cause nula de lectura vacía.
+- [x] 4.2 [M] Probar lectura fallida, vacía, ambigua y cancelada del repositorio. Área/archivos: `Tests/TramiteDiasVencimiento.Tests/RadicationCompletionPolicyRepositoryTests.cs`. Origen: D-02, RQ-03, RQ-04, RQ-07. Verificación: Las pruebas observan captura de Cause/Failed y conservación de filtros, límite y cancelación.
 
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
-- [ ] 6.6 Ejecutar npm.cmd --prefix Tools/jira-open run opsxj:code-readability -- -RequestPath <request.json> sobre repositorios/base del cambio; inspeccionar inventario y exclusiones, corregir nombres genericos y XML ausente/vacio/inconsistente. No confundir estructura valida con significado correcto.
+## 5. Servicio de política
 
-## 7. Revision Arquitectonica Antes De Publish
+- [x] 5.1 [M] Usar la captura existente al resolver usuario Gestión/radicador. Área/archivos: `MiApp.Services/Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs`. Origen: D-02, RQ-03, RQ-04. Verificación: Distingue usuario ausente, relación inválida y fallo de lectura sin proyectar mensaje legado ni afirmar unicidad.
+- [x] 5.2 [M] Conservar motivos de lectura, actividad y configuración del registro. Área/archivos: `MiApp.Services/Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs`. Origen: D-01, D-02, RQ-01, RQ-04. Verificación: Ausente/no activo/ambiguo/lectura fallida difieren en diagnóstico conservando códigos y HTTP públicos.
+- [x] 5.3 [S] Diagnosticar vínculo ausente sin consultar el gateway. Área/archivos: `MiApp.Services/Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs`. Origen: D-03, RQ-05. Verificación: IdTareaWorkflow<=0 genera RADICATION_TASK_LINK_MISSING y cero llamadas al gateway.
+- [x] 5.4 [M] Preservar diagnóstico al remapear errores del gateway. Área/archivos: `MiApp.Services/Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs`. Origen: D-01, D-03, RQ-01, RQ-03, RQ-05, RQ-06. Verificación: El código público conserva su remapeo por modo y el motivo original permanece.
+- [x] 5.5 [M] Describir el campo obligatorio ausente en resoluciones incompletas. Área/archivos: `MiApp.Services/Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs`. Origen: D-03, RQ-06. Verificación: Success=true incompleto falla por modo; URI nula gestionada no provoca rechazo.
+- [x] 5.6 [M] Probar los motivos del servicio y contratos exitosos vigentes. Área/archivos: `Tests/TramiteDiasVencimiento.Tests/RadicationCompletionPolicyTests.cs`. Origen: D-01, D-03, D-06, RQ-04, RQ-05, RQ-06, RQ-09. Verificación: La suite compara los tres éxitos y motivos de rechazo sin escrituras ni cambio de etiquetas.
 
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Declarar apiErrorReview.scope y reason; para APIs nuevas o cambios de errores aportar evidencia de codigo, pruebas ejecutadas y resultados por ERR-01..08 con SHA256. Un PASS textual no acredita implementacion.
-- [ ] 7.4 Corregir hallazgos bloqueantes antes de orchestrate:publish.
-- [ ] 7.5 Revisar significado en espanol, comportamiento, errores y efectos por miembro afectado; registrar reviewedBy, reviewedAtUtc, id, sourceHash, status y explanation en architecture-review.json.codeReadabilityReview; justificar nombres impuestos por framework/dependencia/contrato. Ejecutar validador con -Verify antes de publish. Traspasar explicitamente LEG-01..08 y AGENTS.md a repos hermanos.
-- [ ] 7.6 Ejecutar validacion documental final solo local: npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath <documentation-local.json>. Corregir diagramas/simbolos/firmas/inventario/casos y pendientes; conservar reporte vigente por hashes. La prueba estructural no demuestra fidelidad completa del comportamiento. Sin tareas nuevas en CI.
+## 6. Gateway Workflow
 
-## 8. Publicacion
+- [x] 6.1 [M] Conservar resultados y diagnóstico de autorización en el gateway. Área/archivos: `MiApp.Services/Service/Radicacion/Terminar/WorkflowTerminationPolicyGateway.cs`. Origen: D-02, D-03, RQ-03, RQ-04. Verificación: Denied/ConfigurationIncomplete/UnexpectedFailure retienen diagnóstico sin cambiar remapeos.
+- [x] 6.2 [M] Distinguir lookup vacío/ambiguo y propietario ajeno/inconsistente. Área/archivos: `MiApp.Services/Service/Radicacion/Terminar/WorkflowTerminationPolicyGateway.cs`. Origen: D-03, RQ-05. Verificación: Cada condición observada tiene motivo distinto y cada modo mantiene su consulta vigente.
+- [x] 6.3 [M] Conservar motivo de estructura y vínculo DA/WF incompatibles. Área/archivos: `MiApp.Services/Service/Radicacion/Terminar/WorkflowTerminationPolicyGateway.cs`. Origen: D-03, RQ-03, RQ-05. Verificación: El rechazo conserva la condición disponible y no infiere historia ni divulga asignaciones.
+- [x] 6.4 [M] Transportar causa técnica y rechazo gestionado al servicio. Área/archivos: `MiApp.Services/Service/Radicacion/Terminar/WorkflowTerminationPolicyGateway.cs y UnavailableWorkflowTerminationPolicyGateway.cs`. Origen: D-02, D-03, RQ-03, RQ-06. Verificación: La resolución conserva causa/operación y el gateway no preparado sigue fallando cerrado.
+- [x] 6.5 [M] Probar discriminación de motivos y consulta por modo. Área/archivos: `Tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/WorkflowTerminationPolicyGatewayTests.cs`. Origen: D-03, D-06, RQ-03, RQ-05, RQ-06. Verificación: La suite verifica resultado tipado y consultas, sin inferencias de tareas ni modificación de autorización.
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+## 7. Preparación gestionada compartida
+
+- [x] 7.1 [M] Preservar distinciones que colapsa el resultado gestionado compartido. Área/archivos: `MiApp.Models/Models/Workflow/Terminar/ManagedDestinationModels.cs y MiApp.Services/Service/Workflow/Terminar/WorkflowManagedDestinationResolver.cs`. Origen: D-02, D-03, RQ-03, RQ-06. Verificación: Diagnóstico opcional retiene vínculo/causa observados sin cambiar Status/IsReady ni reglas de respuesta/aprobación.
+- [x] 7.2 [M] Proyectar estados no Ready y causas en el adaptador de política. Área/archivos: `MiApp.Services/Service/Radicacion/Terminar/WorkflowManagedDestinationPolicyResolver.cs`. Origen: D-03, RQ-03, RQ-06. Verificación: Respuesta requerida/ambigua/incompatible/incompleta, aprobación y destino conservan motivos distintos.
+- [x] 7.3 [M] Probar adaptación gestionada compatible. Área/archivos: `Tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/WorkflowManagedDestinationPolicyResolverTests.cs`. Origen: D-03, D-06, RQ-06, RQ-09. Verificación: Estados fallidos mantienen motivo y éxito conserva destino/token/versiones/URI.
+- [x] 7.4 [M] Ejecutar regresión de componentes compartidos de preview/POST. Área/archivos: `Tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowPreviewServiceTests.cs, WorkflowManagedDestinationResolverTests.cs y WorkflowTerminationErrorHostingTests.cs`. Origen: D-03, D-06, RQ-09, RQ-10. Verificación: Suites compartidas pasan sobre el conjunto revisado sin cambiar reglas/contratos.
+
+## 8. Fábrica, correlación y frontera HTTP
+
+- [x] 8.1 [M] Agregar proyección controlada de motivos en la fábrica vigente. Área/archivos: `MiApp.Services/Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs`. Origen: D-01, D-04, RQ-01, RQ-02, RQ-03. Verificación: Metadata se agrega sin reemplazar campos; causa específica prevalece y detalle contiene motivo legible.
+- [x] 8.2 [S] Conservar RequestId seguro con dos puntos en fábrica y servicio. Área/archivos: `MiApp.Services/Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs y MiApp.Services/Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs`. Origen: D-05, RQ-07. Verificación: Respuesta/message conservan el ID del host y ningún remapeo genera un ID nuevo.
+- [x] 8.3 [M] Completar diagnóstico de bandera, claims y captura inesperada. Área/archivos: `DocuArchi.Api/Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs`. Origen: D-04, D-05, RQ-02, RQ-08. Verificación: Frontera conserva contrato y produce diagnóstico aun sin invocar servicio; cancelación se propaga.
+- [x] 8.4 [M] Completar log correlacionado y duración del GET. Área/archivos: `DocuArchi.Api/Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs`. Origen: D-05, RQ-07, RQ-08. Verificación: Logger recibe stage/operation/errorCode/metaStatus/durationMs y usuarioId pertinente sin DTO/token/excepción cruda.
+- [x] 8.5 [M] Probar sanitización de causas extensas conocidas/desconocidas. Área/archivos: `Tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs`. Origen: D-04, D-06, RQ-02, RQ-03, RQ-08. Verificación: Sentinelas sensibles antes/después del límite no aparecen en JSON/logs; causa desconocida no se inventa.
+
+## 9. Contrato serializado y consumidor
+
+- [x] 9.1 [M] Agregar pruebas HTTP Production de matriz pública y remapeos. Área/archivos: `Tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs`. Origen: D-01, D-06, RQ-01, RQ-02, RQ-04, RQ-05, RQ-06, RQ-10. Verificación: Cada rechazo conserva status/message/Code/UserMessage y expone motivo esperado en JSON serializado.
+- [x] 9.2 [M] Agregar pruebas HTTP Production de correlación y frontera. Área/archivos: `Tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs`. Origen: D-05, D-06, RQ-07, RQ-08, RQ-10. Verificación: RequestId del host, incluido dos puntos, coincide en JSON/message/logs para fallos antes/después del servicio.
+- [x] 9.3 [M] Probar éxitos serializados y ausencia de escrituras. Área/archivos: `Tests/TramiteDiasVencimiento.Tests/RadicationCompletionPolicyTests.cs y Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs`. Origen: D-01, D-06, RQ-09, RQ-10. Verificación: Manual/gestionado/CloseRadication conservan campos y los dobles de persistencia verifican cero escrituras.
+- [x] 9.4 [S] Ejecutar compatibilidad de parser, servicio y acciones React. Área/archivos: `D:/imagenesda/React/DocuArchiCore.react/src/modules/radicacion/terminarTarea/`. Origen: D-06, RQ-09, RQ-10. Verificación: Suites vigentes pasan y tratan metadata aditiva sin cambios a parser/Axios.
+- [x] 9.5 [M] Ejecutar el conjunto focal/HTTP reconstruido y registrar resultados. Área/archivos: `Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj`. Origen: D-06, RQ-10. Verificación: TRX/resultados identifican commits y comandos reales, sin reutilizar ensamblado anterior.
+
+## 10. E2E real aislada
+
+- [x] 10.1 [M] Implementar runner propio reutilizando auth/httpClient y patrón apto. Área/archivos: `Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js`. Origen: D-07, RQ-11. Verificación: El runner solo inicia con opt-in, verifica ownership de fixtures y escribe evidencia SCRUM-488.
+- [ ] 10.2 [M] Realizar checkpoint development en destino canónico. Área/archivos: `opsxj:orchestrate:local-delivery SCRUM-488 -Stage development`. Origen: D-09, RQ-12. Verificación: Checkpoint verifica entrega y conserva cambios ajenos antes de pruebas sobre API gestionada.
+- [ ] 10.3 [S] Registrar autorización de entorno, cuenta y fixtures para la corrida. Área/archivos: `Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/07-Pruebas.md`. Origen: D-07, RQ-11. Verificación: Existe autorización y supervisión del usuario antes de cualquier preparación mutante; datos históricos quedan excluidos.
+- [ ] 10.4 [M] Ejecutar grupo live de bandera, ausencia y registro no activo. Área/archivos: `Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js; grupo 1`. Origen: D-07, RQ-04, RQ-08, RQ-11. Verificación: JWT real/Production y datos propios observan status baseline con motivos diferentes.
+- [ ] 10.5 [M] Ejecutar grupo live de vínculo y lookup del módulo 2. Área/archivos: `Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js; grupo 2`. Origen: D-07, RQ-05, RQ-11. Verificación: Vínculo ausente difiere de lookup elegible vacío y selección/exclusión no inventa causas.
+- [ ] 10.6 [M] Ejecutar grupo live de propiedad e identidad. Área/archivos: `Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js; grupo 3`. Origen: D-07, RQ-04, RQ-05, RQ-11. Verificación: Perfiles/fixtures autorizados mantienen rechazo y no publican identidades ajenas.
+- [ ] 10.7 [M] Ejecutar grupo live gestionado de respuesta, aprobación y destino. Área/archivos: `Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js; grupo 4`. Origen: D-07, RQ-06, RQ-11. Verificación: Condiciones reales alcanzables producen motivos específicos sin cambiar reglas.
+- [ ] 10.8 [M] Ejecutar grupo live de fallo real controlado de datos. Área/archivos: `Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js; grupo 5`. Origen: D-07, RQ-03, RQ-08, RQ-11. Verificación: Se identifica la lectura real fallida y su causa llega a HTTP; Success=false sin excepción cuando el motor lo expone.
+- [ ] 10.9 [M] Ejecutar grupo live de éxitos Ruta, Flujo, gestionado y módulo 3. Área/archivos: `Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js; grupo 6`. Origen: D-07, RQ-09, RQ-11. Verificación: Contrato/token/URI se validan en memoria y snapshots SQL prueban cero mutaciones del GET.
+- [ ] 10.10 [M] Ejecutar grupo live Production de correlación y no filtración. Área/archivos: `Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js; grupo 7`. Origen: D-07, RQ-07, RQ-08, RQ-11. Verificación: ID real, con dos puntos cuando lo emite el host, coincide en HTTP/logs sanitizados.
+- [ ] 10.11 [S] Verificar limpieza de recursos propios y completar evidencia live. Área/archivos: `Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/`. Origen: D-07, RQ-11. Verificación: Reporte por escenario incluye binario/commits y limpieza sin tokens, conexiones ni DTOs sensibles; skips no son PASS.
+
+## 11. Documentación técnica diferencial
+
+- [x] 11.1 [M] Documentar contratos, motivos y observabilidad implementados. Área/archivos: `Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/03-Cambios-Tecnicos.md, 05-Contratos-Api.md, 08-Observabilidad.md`. Origen: D-08, RQ-01, RQ-02, RQ-03, RQ-12. Verificación: Matriz condición/código/HTTP/motivo/etapa/prueba coincide con fuentes finales y conserva deuda pública.
+- [x] 11.2 [M] Documentar inventario y casos de uso reales. Área/archivos: `Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/04-Funciones.md, 02-Modelo-De-Requerimientos.md y diagram-contract.json`. Origen: D-08, RQ-12. Verificación: Inventario y casos resuelven firmas reales, incluidos interfaces/constructores y autorización/DTOs efectivos.
+- [x] 11.3 [M] Completar cuatro diagramas canónicos del incremento. Área/archivos: `Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/Diagramas/01-Casos-De-Uso.md, 02-Secuencia.md, 03-Estados.md, 04-Clases.md`. Origen: D-08, RQ-12. Verificación: Mermaid e identificadores code_/external_/concept_ resuelven con contratos reales, sin ocultar código.
+- [x] 11.4 [S] Completar compatibilidad, pruebas, riesgos y navegación histórica. Área/archivos: `Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/01-Resumen.md, 06-Documento-Tecnico-Frontend.md, 07-Pruebas.md, 09-Riesgos-Y-Compatibilidad.md`. Origen: D-08, RQ-09, RQ-10, RQ-11, RQ-12. Verificación: Documentos enlazan antecedentes e identifican pruebas ejecutadas/pendientes sin atribuir reparaciones ni cambios frontend.
+
+## 12. Revisión y entrega
+
+- [x] 12.1 [M] Registrar revisión semántica LEG de miembros afectados. Área/archivos: `architecture-review.json.codeReadabilityReview y solicitud de opsxj:code-readability`. Origen: D-08, RQ-12. Verificación: Inventario -Verify acepta nombres/XML y justificaciones por miembro con hashes finales sin renombrado general.
+- [ ] 12.2 [M] Registrar apiErrorReview con evidencia ejecutada ERR-01..08. Área/archivos: `architecture-review.json.apiErrorReview`. Origen: D-08, RQ-01, RQ-02, RQ-03, RQ-07, RQ-08, RQ-10, RQ-11, RQ-12. Verificación: Ocho requisitos tienen explicación, código/prueba/resultado/hash/comando/commit vigentes; ninguna prueba pendiente se aprueba.
+- [x] 12.3 [M] Validar documentación local contra fuentes finales. Área/archivos: `Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/documentation-local.json y local-documentation.json del cambio`. Origen: D-08, RQ-12. Verificación: opsxj:docs-validate-local resuelve mapa real, firmas/diagramas/casos y reporte vigente sin nuevas tareas CI.
+- [ ] 12.4 [M] Reconstruir integración final con commits exactos. Área/archivos: `Tools/jira-open/workspace-reconstruct.ps1 y evidencia del workspace SCRUM-488`. Origen: D-06, D-09, RQ-10, RQ-12. Verificación: full_reconstruct del PR final valida el conjunto de SHAs revisados.
+- [ ] 12.5 [M] Realizar checkpoint final de entrega local. Área/archivos: `opsxj:orchestrate:local-delivery SCRUM-488 -Stage final`. Origen: D-09, RQ-12. Verificación: Entrega final válida y sin solapar configuración/diffs ajenos.
+- [ ] 12.6 [S] Publicar PRs reales solo tras revisión vigente. Área/archivos: `sync.md, orchestration-state.json y opsxj:orchestrate:publish`. Origen: D-08, D-09, RQ-12. Verificación: Tareas previas/evidencias/revisión están completas y solo ejecutores declarados con diff propio reciben PR. <!-- opsxj:post-publish -->
+- [ ] 12.7 [S] Entregar estado por repo y límites de validación. Área/archivos: `Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/01-Resumen.md y sync.md`. Origen: D-08, D-09, RQ-12. Verificación: Informe identifica archivos/commits, pruebas, documentación y riesgos reales sin declarar cerrado antes de merges/E2E. <!-- opsxj:post-publish -->
+
+## 13. Ventana pública y merge final
+
+- [ ] 13.1 [S] Abrir la ventana pública únicamente al iniciar la etapa de merge final. Área/archivos: `Tools/jira-open/repo-visibility.ps1; DocuArchiCore, MiApp.Models, MiApp.Repository, MiApp.Services y DocuArchi.Api`. Origen: D-09, RQ-12. Verificación: Código, pruebas y revisión están preparados y la evidencia registra PRIVATE → PUBLIC solo para estos repositorios; durante planificación e implementación no se cambia su visibilidad. <!-- opsxj:post-publish -->
+- [ ] 13.2 [M] Confirmar checks y merges finales en orden de dependencias. Área/archivos: `PRs SCRUM-488 de Models → Repository → Services → API → Core y sync.md`. Origen: D-09, RQ-10, RQ-12. Verificación: Cada merge tiene checks requeridos satisfactorios sobre su HEAD final y se registran los SHA de merge, sin anticipar merges por la autorización de visibilidad. <!-- opsxj:post-publish -->
+- [ ] 13.3 [S] Restaurar la visibilidad privada tras confirmar los merges y validaciones requeridos. Área/archivos: `Tools/jira-open/repo-visibility.ps1 y evidencia SCRUM-488 de visibilidad`. Origen: D-09, RQ-12. Verificación: Los cinco repositorios de la ventana vuelven a PRIVATE y la consulta remota registra el resultado por repositorio. <!-- opsxj:post-publish -->
