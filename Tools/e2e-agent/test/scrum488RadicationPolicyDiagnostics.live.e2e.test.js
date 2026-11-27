@@ -12,7 +12,8 @@ test('SCRUM-488 live: API Production Kestrel con JWT y datos existentes reales',
 }, () => {
   const output = cp.spawnSync('dotnet', [
     'test', 'Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj',
-    '--no-restore', '--verbosity', 'quiet', '-p:WarningLevel=0', '-p:NuGetAudit=false',
+    '--artifacts-path', '.tmp/scrum488-live-artifacts',
+    '--verbosity', 'quiet', '-p:WarningLevel=0', '-p:NuGetAudit=false',
     '--filter', 'FullyQualifiedName~RadicationCompletionPolicyRealDataTests',
     '--logger', 'trx;LogFileName=real-data.trx',
     '--results-directory', 'Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/real-data'
