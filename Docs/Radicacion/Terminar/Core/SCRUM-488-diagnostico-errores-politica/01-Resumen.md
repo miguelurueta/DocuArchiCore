@@ -2,7 +2,7 @@
 
 Estado: implementación local en revisión. Pasan 143 pruebas .NET, 182 pruebas React y las revisiones estructurales LEG/DOC. Los siete grupos live, aprobación final, publicación de la implementación y merges siguen pendientes.
 
-Ubicación actual: checkout principal del coordinador, rama `scrum-488-radicacion-actualizacion-politica-errore`. El worktree temporal se retiró a petición del usuario, preservando por hash los 16 archivos de planificación y el prompt local previo. El traslado conserva el mismo commit y PR; no añade un merge entre worktrees. Continuar en los checkouts principales, sin crear worktrees temporales para SCRUM-488.
+Ubicación: checkout principal del coordinador. La rama fuente es `scrum-488-radicacion-actualizacion-politica-errore`; el checkpoint development materializa el mismo snapshot en `local-delivery/scrum-488`, dentro de los checkouts principales. El worktree temporal se retiró a petición del usuario, preservando planificación y prompt por hash; no se crearon otros worktrees. El código y las tareas están en los repositorios locales habituales.
 
 El incremento conserva causas y condiciones comprobadas del GET `/api/radicacion/estados/{idEstadoRadicado}/politica-terminacion` y las proyecta de forma sanitizada en HTTP/logs. Mantiene códigos públicos, status, message/UserMessage, permisos, selección y éxito manual/gestionado/CloseRadication. No repara datos históricos ni implementa envío inicial.
 

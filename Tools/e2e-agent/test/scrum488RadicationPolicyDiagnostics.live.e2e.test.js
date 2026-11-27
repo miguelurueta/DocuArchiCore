@@ -16,6 +16,21 @@ const apiRoot = path.resolve(core, '../DocuArchi.Api');
 const binary = path.join(apiRoot, 'bin/Debug/net10.0/DocuArchi.Api.dll');
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
+// Lee nombres de conexión de JSON/JSONC sin publicar ni reescribir sus valores privados.
+function connectionKeys(text) {
+  const tokens = (text.match(/"(?:\\.|[^"\\])*"|\/\/[^\r\n]*|\/\*[\s\S]*?\*\/|[{}:[\],]/g) || [])
+    .filter(token => !token.startsWith('//') && !token.startsWith('/*'));
+  const stack = [], keys = new Set(); let pending;
+  for (let i = 0; i < tokens.length; i++) {
+    if (tokens[i].startsWith('"') && tokens[i+1] === ':') {
+      pending = JSON.parse(tokens[i]);
+      if (stack.some(key => String(key).toLowerCase() === 'connectionstrings')) keys.add(pending);
+    } else if (tokens[i] === '{') { stack.push(pending); pending = undefined; }
+    else if (tokens[i] === '}') stack.pop();
+  }
+  return keys;
+}
+
 test('SCRUM-488 live: siete grupos de política con fixtures propias y GET sin escrituras', {
   skip: process.env.RUN_SCRUM488_LIVE_E2E !== '1' && 'Pendiente opt-in, autorización y supervisión; skip no acredita PASS',
   timeout: 360000
@@ -62,15 +77,20 @@ test('SCRUM-488 live: siete grupos de política con fixtures propias y GET sin e
     const port = listener.address().port; await new Promise(resolve => listener.close(resolve));
     const url = 'http://127.0.0.1:' + port, log = path.join(owned, name + '.jsonl');
     const fd = fs.openSync(log, 'w');
+    const inherited = Object.fromEntries(Object.entries(process.env).filter(([key]) =>
+      !/^(?:(?:ASPNETCORE|DOTNET)_)?ConnectionStrings(?:__|:)/i.test(key)));
     const child = cp.spawn('dotnet', [binary, '--urls', url, '--environment', environment], {
-      cwd: apiRoot, windowsHide: true, stdio: ['ignore', fd, fd], env: { ...process.env,
+      cwd: apiRoot, windowsHide: true, stdio: ['ignore', fd, fd], env: { ...inherited,
         DOTNET_ENVIRONMENT: environment, ASPNETCORE_ENVIRONMENT: environment,
+        DOCUARCHI_EMAIL_CONFIG_FILE: '',
         Logging__LogLevel__Default: 'None', Logging__LogLevel__Microsoft: 'None', Logging__EventLog__LogLevel__Default: 'None',
         Logging__Console__FormatterName: 'json',
         'Logging__LogLevel__DocuArchi.Api.Controllers.Radicacion.Terminar.RadicationCompletionPolicyController': 'Information',
         'Logging__LogLevel__MiApp.Services.Service.Radicacion.Terminar.WorkflowTerminationPolicyGateway': 'Information',
-        EmailDispatch__EnableDispatchService: 'false', DocumentProcessing__OcrWorker__Enabled: 'false', DocumentProcessing__OfficeWorker__Enabled: 'false',
-        RuntimePaths__Root: path.join(owned, name), StoragePaths__Logs: path.join(owned, name, 'logs'), ...settings
+        EmailDispatch__EnableDispatchService: 'false', EmailDispatch__Broker__UseAzureServiceBus: 'false',
+        DocumentProcessing__OcrWorker__Enabled: 'false', DocumentProcessing__OfficeWorker__Enabled: 'false',
+        RuntimePaths__Root: path.join(owned, name), StoragePaths__Logs: path.join(owned, name, 'logs'),
+        StoragePaths__Temp: path.join(owned, name, 'uploads'), ...settings
       }
     });
     fs.closeSync(fd); processes.push(child);
@@ -94,11 +114,15 @@ test('SCRUM-488 live: siete grupos de política con fixtures propias y GET sin e
     run('docker', ['info', '--format', '{{.ServerVersion}}']);
     require('dotenv').config({ path: path.join(core, 'Tools/e2e-agent/.env'), quiet: true });
     assert.equal((process.env.E2E_USER || '').toUpperCase(), authorization.account.toUpperCase(), 'La cuenta configurada debe ser la autorizada');
-    process.env.E2E_INSTRUMENTOS_MANAGER_USER = process.env.E2E_USER;
-    process.env.E2E_INSTRUMENTOS_MANAGER_PASSWORD = process.env.E2E_PASSWORD;
-    const loginHost = await host('login', 'Development');
+    for (const prefix of ['E2E_INSTRUMENTOS_MANAGER', 'E2E_INSTRUMENTOS_ORGANIGRAMA']) {
+      process.env[prefix+'_USER'] = process.env.E2E_USER;
+      process.env[prefix+'_PASSWORD'] = process.env.E2E_PASSWORD;
+    }
     const config = configForAuthProfile(loadConfig(path.join(core, 'Tools/e2e-agent/config.scrum402.local.json')), 'instrumentosManager');
-    config.baseUrl = loginHost.url;
+    // Usar el login real ya configurado; no iniciar un host con conexiones documentales reales.
+    config.baseUrl = process.env.SCRUM488_LOGIN_BASE_URL || config.baseUrl;
+    const loginUrl = new URL(config.baseUrl);
+    assert(['localhost','127.0.0.1','[::1]'].includes(loginUrl.hostname), 'Login local autorizado requerido');
     const auth = await login(config, createHttpClient(config));
     const claims = JSON.parse(Buffer.from(auth.token.split('.')[1], 'base64url').toString('utf8'));
     const claim = name => Object.entries(claims).find(([key]) => key.toLowerCase() === name.toLowerCase())?.[1];
@@ -145,6 +169,18 @@ test('SCRUM-488 live: siete grupos de política con fixtures propias y GET sin e
       ['ConnectionStrings__MySqlConnection_' + wfAlias]: connection,
       DataProtection__KeysPath: path.join(owned, 'keys'), FeatureFlags__RADICACION_TERMINATION_POLICY: 'true',
       WorkflowTermination__ManagedDestinationPreviewToken__TimeToLive: '00:05:00', WorkflowTermination__ManagedDestinationPreviewToken__SharedKeyRingConfirmed: 'true' };
+    // El worker de recuperación enumera todos los aliases: redirigirlos todos, incluidos los no usados por el GET.
+    const configuredKeys = new Set();
+    for (const name of ['appsettings.json','appsettings.Production.json','appsettings.Development.json']) {
+      const file = path.join(apiRoot,name);
+      if(fs.existsSync(file)) for(const key of connectionKeys(fs.readFileSync(file,'utf8'))) configuredKeys.add(key);
+    }
+    for(const key of Object.keys(process.env)) {
+      const match=key.match(/^(?:(?:ASPNETCORE|DOTNET)_)?ConnectionStrings(?:__|:)(.+)$/i);
+      if(match) configuredKeys.add(match[1]);
+    }
+    assert(configuredKeys.size>0,'Catálogo de conexiones requerido para aislamiento completo');
+    for(const key of configuredKeys) settings['ConnectionStrings__'+key]=connection;
     for (const [key, value] of Object.entries(jwt)) settings['Jwt__' + key] = value;
     const api = await host('production', 'Production', settings);
     const disabled = await host('disabled', 'Production', { ...settings, FeatureFlags__RADICACION_TERMINATION_POLICY: 'false' });
