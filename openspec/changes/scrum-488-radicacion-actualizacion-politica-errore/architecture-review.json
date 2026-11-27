@@ -2,9 +2,10 @@
   "issueKey": "SCRUM-488",
   "status": "pending",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-27T13:58:03.981Z",
+  "reviewedAtUtc": "2026-11-27T15:21:02.567Z",
   "pending": [
-    "Siete grupos E2E reales, commits finales, reconstrucción, entrega local y gates finales."
+    "Completar escenarios con registros/cuenta reales aptos; aceptación live parcial.",
+    "Actualizar snapshot/checkpoint, manifiesto definitivo y revisión antes de publicar/mergear."
   ],
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
@@ -385,39 +386,39 @@
       {
         "id": "ERR-05",
         "status": "passed",
-        "explanation": "El filtro del host HTTP fija un TraceIdentifier seguro con dos puntos; la prueba exige igualdad en meta.RequestId, message y estado estructurado del ILogger del controlador, junto con Stage/Operation/ErrorCode/MetaStatus/DurationMs y actor resuelto. Los logs no contienen token ni texto del proveedor. La emisión real Kestrel queda pendiente del grupo live 7.",
+        "explanation": "Kestrel Production con login y MySQL reales observa cinco registros y exige RequestId real del host con dos puntos, igualdad HTTP/log en Stage/Operation/ErrorCode/MetaStatus, duración y actor; sin tokens/contraseñas en el log. Se comparan huellas SQL de los campos observados antes/después.",
         "code": {
           "path": "../DocuArchi.Api/Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
           "sha256": "06de19ba57033bc0da55f4f07586d8f4dd6a45248e71932d745365fed28b47dc"
         },
         "test": {
-          "path": "Tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs",
-          "sha256": "9a57a43aecf6376a65cf632c4bc6126054f0cfbbff83821c027bd98cd7808269"
+          "path": "Tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyRealDataTests.cs",
+          "sha256": "037d95ae61d385c3e98f96f213b0afcf4560d2d6d2a5832e101286ba46b46c70"
         },
         "result": {
-          "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/integracion/integracion.trx",
-          "sha256": "272d7b9780efdb6fb0b78164e2437a24c94873ff1ec640d0bdf1eed8ee0580e4"
+          "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/live-real-data.json",
+          "sha256": "16862bd75f2ab115ea7d103dd288185a85144196dabbc15c99814ba99cabae3c"
         },
-        "testCommand": "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --verbosity quiet -p:WarningLevel=0 -p:NuGetAudit=false --filter 'FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowTerminationPolicyGateway|FullyQualifiedName~WorkflowManagedDestinationPolicyResolver|FullyQualifiedName~WorkflowPreviewServiceTests|FullyQualifiedName~WorkflowManagedDestinationResolverTests|FullyQualifiedName~WorkflowTerminationErrorHostingTests|FullyQualifiedName~Scrum418DocumentationContractTests|FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests|FullyQualifiedName~WorkflowErrorCatalogDocumentationTests' --logger 'trx;LogFileName=integracion.trx' --results-directory Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/integracion",
+        "testCommand": "$env:RUN_SCRUM488_LIVE_E2E='1'; node --test Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js",
         "testOutcome": "passed"
       },
       {
         "id": "ERR-06",
         "status": "passed",
-        "explanation": "WebApplicationFactory inicia Program con Environments.Production, MVC y serialización reales; los 25 rechazos muestran diagnóstico en cuerpo HTTP. Solo autenticación y lectores inferiores usan dobles explícitos. No depende de Development ni de páginas de excepción; no se promete Console frontend.",
+        "explanation": "La API completa ejecuta su Program sobre Kestrel en Environment=Production, con autenticación, servicios, repositorios y proveedor reales. Se desactivan solo jobs de mantenimiento ajenos al GET; el host propio emite JWT tras login real con clave efímera. La metadata segura se observa en HTTP. No se declara producción desplegada ni cobertura de modalidades no disponibles.",
         "code": {
           "path": "../DocuArchi.Api/Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
           "sha256": "06de19ba57033bc0da55f4f07586d8f4dd6a45248e71932d745365fed28b47dc"
         },
         "test": {
-          "path": "Tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs",
-          "sha256": "9a57a43aecf6376a65cf632c4bc6126054f0cfbbff83821c027bd98cd7808269"
+          "path": "Tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyRealDataTests.cs",
+          "sha256": "037d95ae61d385c3e98f96f213b0afcf4560d2d6d2a5832e101286ba46b46c70"
         },
         "result": {
-          "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/integracion/integracion.trx",
-          "sha256": "272d7b9780efdb6fb0b78164e2437a24c94873ff1ec640d0bdf1eed8ee0580e4"
+          "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/live-real-data.json",
+          "sha256": "16862bd75f2ab115ea7d103dd288185a85144196dabbc15c99814ba99cabae3c"
         },
-        "testCommand": "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --verbosity quiet -p:WarningLevel=0 -p:NuGetAudit=false --filter 'FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowTerminationPolicyGateway|FullyQualifiedName~WorkflowManagedDestinationPolicyResolver|FullyQualifiedName~WorkflowPreviewServiceTests|FullyQualifiedName~WorkflowManagedDestinationResolverTests|FullyQualifiedName~WorkflowTerminationErrorHostingTests|FullyQualifiedName~Scrum418DocumentationContractTests|FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests|FullyQualifiedName~WorkflowErrorCatalogDocumentationTests' --logger 'trx;LogFileName=integracion.trx' --results-directory Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/integracion",
+        "testCommand": "$env:RUN_SCRUM488_LIVE_E2E='1'; node --test Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js",
         "testOutcome": "passed"
       },
       {
@@ -442,7 +443,7 @@
       {
         "id": "ERR-08",
         "status": "pending",
-        "explanation": "La parte focal/HTTP Production y compatibilidad ejecutada pasa 143+182 pruebas sin omitidos. La aceptación del ticket exige además siete grupos E2E reales; runner preparado, pendiente autorización/supervisión, Docker, checkpoint y ejecución. No se aprueba el cambio por estas pruebas complementarias.",
+        "explanation": "Pasan 143 pruebas focales/HTTP/documentales y 182 React, además del runner real Kestrel: cinco registros existentes y cuatro controles de frontera, sin omisiones. La cobertura live es parcial: con LUZ.AGUILERA no hay activos gestionados ni de módulo 3, ni vínculo ausente activo. Se registran brechas y no se aprueban siete grupos completos ni se fabrican datos.",
         "code": {
           "path": "../DocuArchi.Api/Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
           "sha256": "06de19ba57033bc0da55f4f07586d8f4dd6a45248e71932d745365fed28b47dc"

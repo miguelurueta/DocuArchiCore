@@ -1,6 +1,6 @@
 # SCRUM-488 — Diagnóstico de errores de la política de terminación
 
-Estado: implementación local en revisión. Pasan 143 pruebas .NET, 182 pruebas React y las revisiones estructurales LEG/DOC. Los siete grupos live, aprobación final, publicación de la implementación y merges siguen pendientes.
+Estado: implementación local en revisión. Pasan 143 pruebas .NET, 182 React, LEG/DOC y la corrida real sobre cinco registros existentes y cuatro controles de frontera. El usuario sustituyó Docker por datos reales. La cobertura completa de siete grupos, aprobación final, publicación de la implementación y merges siguen pendientes.
 
 Ubicación: checkout principal del coordinador. La rama fuente es `scrum-488-radicacion-actualizacion-politica-errore`; el checkpoint development materializa el mismo snapshot en `local-delivery/scrum-488`, dentro de los checkouts principales. El worktree temporal se retiró a petición del usuario, preservando planificación y prompt por hash; no se crearon otros worktrees. El código y las tareas están en los repositorios locales habituales.
 
@@ -36,6 +36,6 @@ Esta carpeta registra solo SCRUM-488 y conserva los antecedentes. El [inventario
 
 ## Validación y normas
 
-Ver [pruebas e inventario E2E](07-Pruebas.md), [resultados de implementación](evidencias/resultados-implementacion.json), [compatibilidad](09-Riesgos-Y-Compatibilidad.md) y [consumidor](06-Documento-Tecnico-Frontend.md). Las pruebas HTTP ejecutan la API con configuración Production y dobles explícitos en los lectores y autenticación. No se ejecutó login ni E2E real de SCRUM-488. Los 30 PASS citados en la fuente son antecedentes.
+Ver [pruebas e inventario E2E](07-Pruebas.md), [corrida real](evidencias/live-real-data.json), [resultados focales](evidencias/resultados-implementacion.json), [compatibilidad](09-Riesgos-Y-Compatibilidad.md) y [consumidor](06-Documento-Tecnico-Frontend.md). Las 28 HTTP previas conservan su clasificación con dobles; la corrida adicional usa Kestrel Production, login y lectores/MySQL reales. Los 30 PASS de la fuente son antecedentes. No hay registros propios activos gestionados ni de módulo 3 en el descubrimiento; esas modalidades no se aprueban por la muestra manual.
 
 Aplican [ERR-01..08](../../../../Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md), [LEG-01..08](../../../../Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md), [DOC-01..08](../../../../Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md) y [AGENTS](../../../../../AGENTS.md). Los traspasos deben incluir enlaces explícitos, archivos autorizados, commits y evidencia: las obligaciones no se heredan en repos hermanos.

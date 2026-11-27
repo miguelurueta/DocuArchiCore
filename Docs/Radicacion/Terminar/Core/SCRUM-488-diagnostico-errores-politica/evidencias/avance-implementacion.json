@@ -1,0 +1,32 @@
+{
+  "issueKey": "SCRUM-488",
+  "recordedAtUtc": "2026-11-27T15:21:02.569Z",
+  "status": "real_data_coverage_partial",
+  "tasks": {
+    "complete": 48,
+    "total": 61
+  },
+  "tests": {
+    "dotnet": 143,
+    "react": 182,
+    "realData": {
+      "nodePassed": 1,
+      "nodeSkipped": 0,
+      "records": 5,
+      "boundaryControls": 4
+    }
+  },
+  "live": {
+    "execution": "passed",
+    "acceptance": "partial",
+    "account": "LUZ.AGUILERA",
+    "pending": "Cuenta/registros con casos gestionados, módulo 3 y demás brechas."
+  },
+  "checkpoint": "Actualizar tras confirmar el nuevo snapshot del runner real.",
+  "ci": "No ejecutado sobre snapshot final; candidato anterior requiere actualización.",
+  "publication": {
+    "implementationPushed": false,
+    "visibilityChanged": false,
+    "merged": false
+  }
+}

@@ -128,12 +128,12 @@ La implementación MUST aportar pruebas ejecutadas sobre HTTP serializado Produc
 - **WHEN** se evalúa el cambio
 - **THEN** se identifican aserciones, comandos, resultados y fuentes revisadas, sin aprobar comportamiento por build o PASS textual
 
-### Requirement: RQ-11 E2E live aisladas obligatorias
+### Requirement: RQ-11 E2E live con datos existentes reales
 
-La validación final MUST ejecutar los siete grupos live de la fuente con JWT real, API completa Production, proveedor real, fixtures propias aisladas y entorno autorizado bajo supervisión del usuario. MUST conservar evidencia redactada HTTP/ID/logs, commits/binario, SQL antes/después y limpieza propia. MUST excluir 271/1070/1071 y datos históricos.
+Por instrucción posterior del usuario, la validación live MUST usar datos existentes reales, JWT emitido por login real, API completa Production sobre Kestrel y proveedor real, sin Docker ni fabricación/clonado de filas. MUST recorrer los grupos de la fuente que permitan las condiciones existentes, conservar evidencia redactada HTTP/ID/logs, commits/binario y huellas SQL antes/después, y registrar explícitamente brechas. MUST limitar la exploración a SELECT y el recorrido documental a GET, excluir 271/1070/1071 y marcas técnicas conocidas, y mantener intactos documentos/estados. Una muestra parcial MUST NOT presentarse como cobertura completa de los siete grupos.
 
 #### Scenario: Falta de prerrequisitos live
-- **WHEN** faltan login, aislamiento, permisos o fixtures aptas
+- **WHEN** faltan login, permisos o registros existentes aptos para un escenario
 - **THEN** la validación sigue pendiente y no se aprueba ni cierra por justificación, skip o dobles
 
 #### Scenario: Rama imposible en esquema real

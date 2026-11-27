@@ -2,7 +2,7 @@
 
 Refinamiento aplicado por continuación del usuario. Origen: design.md D-01..D-09 y specs/jira-scrum-488/spec.md RQ-01..RQ-12. Complejidad relativa: S/M, sin promesa de tiempo. La plantilla original se conserva en evidencias/tasks-inicial.md de la documentación propia; no contenía tareas completadas.
 
-Las rutas MiApp.*/DocuArchi.Api son relativas al workspace del mapa de repositorios. Este plan no acredita ejecución de tareas funcionales. Los siete grupos live requieren autorización de entorno/fixtures y supervisión antes de mutaciones.
+Las rutas MiApp.*/DocuArchi.Api son relativas al workspace del mapa de repositorios. Este plan no acredita ejecución de tareas funcionales. La instrucción posterior del usuario exige datos reales existentes: SELECT/GET, sin Docker, clones ni mutaciones documentales. Registrar brechas de cobertura sin fabricar condiciones.
 
 ## 1. Descubrimiento documentado
 
@@ -67,19 +67,19 @@ Las rutas MiApp.*/DocuArchi.Api son relativas al workspace del mapa de repositor
 - [x] 9.4 [S] Ejecutar compatibilidad de parser, servicio y acciones React. Área/archivos: `D:/imagenesda/React/DocuArchiCore.react/src/modules/radicacion/terminarTarea/`. Origen: D-06, RQ-09, RQ-10. Verificación: Suites vigentes pasan y tratan metadata aditiva sin cambios a parser/Axios.
 - [x] 9.5 [M] Ejecutar el conjunto focal/HTTP reconstruido y registrar resultados. Área/archivos: `Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj`. Origen: D-06, RQ-10. Verificación: TRX/resultados identifican commits y comandos reales, sin reutilizar ensamblado anterior.
 
-## 10. E2E real aislada
+## 10. E2E sobre datos reales existentes
 
-- [x] 10.1 [M] Implementar runner propio reutilizando auth/httpClient y patrón apto. Área/archivos: `Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js`. Origen: D-07, RQ-11. Verificación: El runner solo inicia con opt-in, verifica ownership de fixtures y escribe evidencia SCRUM-488.
+- [x] 10.1 [M] Implementar runner propio sobre Kestrel con login y lectores reales. Área/archivos: `Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js`. Origen: D-07, RQ-11. Verificación: El runner solo inicia con opt-in, descubre registros existentes por SELECT, no crea fixtures y escribe evidencia SCRUM-488.
 - [x] 10.2 [M] Realizar checkpoint development en destino canónico. Área/archivos: `opsxj:orchestrate:local-delivery SCRUM-488 -Stage development`. Origen: D-09, RQ-12. Verificación: Checkpoint verifica entrega y conserva cambios ajenos antes de pruebas sobre API gestionada.
-- [ ] 10.3 [S] Registrar autorización de entorno, cuenta y fixtures para la corrida. Área/archivos: `Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/07-Pruebas.md`. Origen: D-07, RQ-11. Verificación: Existe autorización y supervisión del usuario antes de cualquier preparación mutante; datos históricos quedan excluidos.
-- [ ] 10.4 [M] Ejecutar grupo live de bandera, ausencia y registro no activo. Área/archivos: `Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js; grupo 1`. Origen: D-07, RQ-04, RQ-08, RQ-11. Verificación: JWT real/Production y datos propios observan status baseline con motivos diferentes.
+- [x] 10.3 [S] Registrar la instrucción del usuario para usar datos reales en lectura. Área/archivos: `Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/07-Pruebas.md`. Origen: D-07, RQ-11. Verificación: La instrucción del usuario sustituye Docker por registros existentes; no se autorizan mutaciones documentales ni se consultan 271/1070/1071.
+- [x] 10.4 [M] Ejecutar grupo live de bandera, ausencia y registro no activo. Área/archivos: `Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js; grupo 1`. Origen: D-07, RQ-04, RQ-08, RQ-11. Verificación: JWT real/Production y datos propios observan status baseline con motivos diferentes.
 - [ ] 10.5 [M] Ejecutar grupo live de vínculo y lookup del módulo 2. Área/archivos: `Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js; grupo 2`. Origen: D-07, RQ-05, RQ-11. Verificación: Vínculo ausente difiere de lookup elegible vacío y selección/exclusión no inventa causas.
 - [ ] 10.6 [M] Ejecutar grupo live de propiedad e identidad. Área/archivos: `Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js; grupo 3`. Origen: D-07, RQ-04, RQ-05, RQ-11. Verificación: Perfiles/fixtures autorizados mantienen rechazo y no publican identidades ajenas.
 - [ ] 10.7 [M] Ejecutar grupo live gestionado de respuesta, aprobación y destino. Área/archivos: `Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js; grupo 4`. Origen: D-07, RQ-06, RQ-11. Verificación: Condiciones reales alcanzables producen motivos específicos sin cambiar reglas.
 - [ ] 10.8 [M] Ejecutar grupo live de fallo real controlado de datos. Área/archivos: `Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js; grupo 5`. Origen: D-07, RQ-03, RQ-08, RQ-11. Verificación: Se identifica la lectura real fallida y su causa llega a HTTP; Success=false sin excepción cuando el motor lo expone.
 - [ ] 10.9 [M] Ejecutar grupo live de éxitos Ruta, Flujo, gestionado y módulo 3. Área/archivos: `Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js; grupo 6`. Origen: D-07, RQ-09, RQ-11. Verificación: Contrato/token/URI se validan en memoria y snapshots SQL prueban cero mutaciones del GET.
-- [ ] 10.10 [M] Ejecutar grupo live Production de correlación y no filtración. Área/archivos: `Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js; grupo 7`. Origen: D-07, RQ-07, RQ-08, RQ-11. Verificación: ID real, con dos puntos cuando lo emite el host, coincide en HTTP/logs sanitizados.
-- [ ] 10.11 [S] Verificar limpieza de recursos propios y completar evidencia live. Área/archivos: `Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/`. Origen: D-07, RQ-11. Verificación: Reporte por escenario incluye binario/commits y limpieza sin tokens, conexiones ni DTOs sensibles; skips no son PASS.
+- [x] 10.10 [M] Ejecutar grupo live Production de correlación y no filtración. Área/archivos: `Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js; grupo 7`. Origen: D-07, RQ-07, RQ-08, RQ-11. Verificación: ID real, con dos puntos cuando lo emite el host, coincide en HTTP/logs sanitizados.
+- [x] 10.11 [S] Verificar limpieza de recursos propios y completar evidencia live. Área/archivos: `Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/`. Origen: D-07, RQ-11. Verificación: Reporte por escenario incluye binario/commits y limpieza sin tokens, conexiones ni DTOs sensibles; skips no son PASS.
 
 ## 11. Documentación técnica diferencial
 

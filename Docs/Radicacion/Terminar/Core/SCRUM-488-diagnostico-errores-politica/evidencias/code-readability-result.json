@@ -4,27 +4,27 @@
     {
       "name": "DocuArchiCore",
       "baseSha": "0189aec7a3c6d4be1b825a1fcdbc45d54b5795cb",
-      "head": "408bdb6491b50f4d5bad1bff4170a393b845d99a"
+      "head": "5e617136601544b555dcf5e0ee1ace70b889ddc0"
     },
     {
       "name": "MiApp.Models",
       "baseSha": "c96faebb5c81f8c4538ca1327ccdd958ab398a5b",
-      "head": "c96faebb5c81f8c4538ca1327ccdd958ab398a5b"
+      "head": "b2e13eec0598d3da7bd078335d872e31da66f094"
     },
     {
       "name": "MiApp.Repository",
       "baseSha": "d8280ca36b63d7a5ea872d4a093a9132811a4359",
-      "head": "d8280ca36b63d7a5ea872d4a093a9132811a4359"
+      "head": "fd6c22e44eae0ac6fee67513add36c7bd555b5dd"
     },
     {
       "name": "MiApp.Services",
       "baseSha": "d614447d971bf921006f93e60ecb9bb0ad9e84e9",
-      "head": "d614447d971bf921006f93e60ecb9bb0ad9e84e9"
+      "head": "aae96272de70ce2f3cbca45e3006aa06dfa841f4"
     },
     {
       "name": "DocuArchi.Api",
       "baseSha": "72d236d0cc9c8030e89806b408b53041d9bca4f3",
-      "head": "72d236d0cc9c8030e89806b408b53041d9bca4f3"
+      "head": "396369f32da8bf68aa9243901ad783e3e1e43b46"
     }
   ],
   "members": [
@@ -277,6 +277,7 @@
   ],
   "exclusions": [
     "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyRealDataTests.cs: prueba/tooling/generado",
     "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/WorkflowManagedDestinationPolicyResolverTests.cs: prueba/tooling/generado",
     "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/WorkflowTerminationPolicyGatewayDiagnosticTests.cs: prueba/tooling/generado",
     "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/WorkflowTerminationPolicyGatewayTests.cs: prueba/tooling/generado",

@@ -113,15 +113,17 @@ Observar cuerpo serializado y status con Production, contrato baseline, metadata
 
 El parser/servicio React en D:/imagenesda/React/DocuArchiCore.react/src/modules/radicacion/terminarTarea/ acepta alias PascalCase/camelCase y metadata desconocida. Ejecutar suites vigentes de parser/servicio/acciones sin reimplementar parser ni prometer Console/navegador por pruebas API. Probar preview/POST cuando se amplíen componentes compartidos.
 
-### D-07 — E2E live aisladas, distintas de pruebas con dobles
+### D-07 — E2E con datos existentes reales, distintas de pruebas con dobles
 
 Inventario e2e:inventory ejecutado en modo local_read_only, con evidencia completa. Reutilizar auth/httpClient y patrones de SCRUM-417/418/428 inspeccionados. Los runners históricos realizan mutaciones, comandos y escriben evidencia histórica: extraer patrón apto, no lanzarlos indiscriminadamente.
 
-Crear Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js con JWT real, API completa Production del binario/commits revisados, DI/servicios/repositorios/proveedor reales y fixtures propias aisladas. Preparación mutante requiere entorno/cuenta/conexiones autorizados y supervisión del usuario. Excluir 271/1070/1071 y documentos del actor.
+Corrección explícita del usuario posterior a la planificación: usar datos reales existentes y retirar Docker/datos fabricados de esta corrida. El runner Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js invoca RadicationCompletionPolicyRealDataTests con Kestrel Production, login/JWT y DI/servicios/repositorios/MySQL reales. Reutiliza el patrón local existente de host completo sin trabajos de mantenimiento automáticos de SCRUM-503, sin reemplazar autenticación ni lectores.
+
+La exploración envía únicamente SELECT y el recorrido documental únicamente GET. No clonar, crear, actualizar, terminar ni borrar registros; excluir 271/1070/1071 y marcas técnicas SCRUM/E2E/TEST/PRUEBA/FIXTURE. La cuenta configurada es LUZ.AGUILERA. El host usa las conexiones locales existentes de API/Core y una clave criptográfica efímera propia para emitir JWT mediante el login real; no modifica archivos ni claves de la aplicación existente.
 
 Siete grupos live: (1) bandera/ausencia/no activo; (2) vínculo/selección/exclusión módulo 2; (3) propiedad/identidad; (4) respuesta/aprobación/destino gestionado; (5) fallo real de datos; (6) éxitos Ruta/Flujo/gestionado/módulo 3; (7) Production/correlación sin secretos. Conservar etiqueta vigente.
 
-Guardar HTTP redactado, ID/logs, commits/binario, asserts SQL antes/después y limpieza exclusiva propia. Tokens/etiquetas se validan en memoria y se redactan al guardar. Ramas imposibles por esquema real o éxito artificial incompleto requieren focal/HTTP con dobles identificado; no sustituyen los siete grupos live. Sin Docker/login/permisos/E2E, validación pendiente, sin aprobar/cerrar por skip o build.
+Guardar HTTP redactado, ID/logs, commits/binario y huellas SQL antes/después. Tokens/etiquetas se validan en memoria y se redactan al guardar. Registrar los escenarios disponibles y las brechas sin fabricar condiciones ni declarar aprobados los siete grupos por una muestra parcial. Las pruebas focales/HTTP previas conservan su clasificación con dobles. Sin login/datos aptos/E2E, la validación correspondiente sigue pendiente; no cerrar por skip o build. El enfoque previo de contenedor queda como antecedente de Git y evidencia histórica.
 
 ### D-08 — Documentación y revisión con evidencia vigente
 
