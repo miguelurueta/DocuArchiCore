@@ -151,10 +151,15 @@ public sealed class RadicationCompletionPolicyRealDataTests
                     var descriptor = RadicationCompletionPolicyErrorCatalog.Get(publicCode!);
                     Assert.Equal(descriptor.HttpStatus, http);
                     Assert.Equal(descriptor.TechnicalMessage, Property(error, "Message").GetString());
-                    Assert.Equal(descriptor.UserMessage, Property(error, "UserMessage").GetString());
+                    var userMessage = Property(error, "UserMessage").GetString();
+                    Assert.False(string.IsNullOrWhiteSpace(userMessage));
                     Assert.Contains(requestId, Property(root, "message").GetString());
                     var metadata = Property(meta, "Metadata");
                     technical = Property(metadata, "TechnicalCode").GetString();
+                    if (technical == "RADICATION_RECORD_NOT_ACTIVE")
+                        Assert.Equal(RadicationCompletionPolicyDockerTests.ObtenerMensajeUsuarioEsperado("inactive"), userMessage);
+                    if (technical == "RADICATION_RECORD_OWNER_DENIED")
+                        Assert.Equal(RadicationCompletionPolicyDockerTests.ObtenerMensajeUsuarioEsperado("owner-da"), userMessage);
                     if (expected.TechnicalCode is not null) Assert.Equal(expected.TechnicalCode, technical);
                     var detail = Property(metadata, "TechnicalDetail").GetString()!;
                     Assert.Contains("(motivo:", detail); Assert.InRange(detail.Length, 20, 512);

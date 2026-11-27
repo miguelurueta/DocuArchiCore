@@ -74,7 +74,7 @@ public sealed class RadicationCompletionPolicyErrorHostingTests
         Assert.Equal(JsonValueKind.Null, root.GetProperty("data").ValueKind);
         Assert.Equal(code, root.GetProperty("errors")[0].GetProperty("Code").GetString());
         Assert.Equal(descriptor.TechnicalMessage, root.GetProperty("errors")[0].GetProperty("Message").GetString());
-        Assert.Equal(descriptor.UserMessage, root.GetProperty("errors")[0].GetProperty("UserMessage").GetString());
+        Assert.Equal(RadicationCompletionPolicyDockerTests.ObtenerMensajeUsuarioEsperado(scenario), root.GetProperty("errors")[0].GetProperty("UserMessage").GetString());
         Assert.Equal($"{descriptor.TechnicalMessage} Code={code}; requestId={Scrum488HttpFactory.RequestId}", root.GetProperty("message").GetString());
         var meta = root.GetProperty("meta");
         Assert.Equal(Scrum488HttpFactory.RequestId, meta.GetProperty("RequestId").GetString());
