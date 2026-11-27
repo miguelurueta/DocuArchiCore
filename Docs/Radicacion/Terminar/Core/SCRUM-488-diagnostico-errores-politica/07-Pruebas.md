@@ -23,7 +23,7 @@ $env:RUN_SCRUM488_LIVE_E2E='1'
 node --test Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js
 ```
 
-El wrapper invoca `RadicationCompletionPolicyRealDataTests`. Ejecuta el Program real de DocuArchi.Api sobre Kestrel y obtiene el puerto efectivo del servidor. Usa las conexiones locales existentes de API/Core con `Environment=Production`. La cuenta configurada es LUZ.AGUILERA. El login real emite y valida JWT con clave criptográfica efímera del host propio, sin cambiar claves/archivos/procesos de la aplicación existente. Credenciales y token no se imprimen ni guardan en evidencia.
+El wrapper invoca `RadicationCompletionPolicyRealDataTests`. Compila mediante `--artifacts-path .tmp/scrum488-live-artifacts` para evitar los binarios que Visual Studio mantiene abiertos; no crea un worktree ni detiene la API habitual. Ejecuta el Program real de DocuArchi.Api sobre Kestrel y obtiene el puerto efectivo del servidor. Usa las conexiones locales existentes de API/Core con `Environment=Production`. La cuenta de la primera corrida es LUZ.AGUILERA. El login real emite y valida JWT con clave criptográfica efímera del host propio, sin cambiar claves/archivos/procesos de la aplicación existente. Credenciales y token no se imprimen ni guardan en evidencia.
 
 Se retiran únicamente trabajos automáticos ajenos al GET del host propio: recuperación de tipologías, limpieza de uploads, OCR y Office. Se conserva la DI real de autenticación y negocio. El patrón ya existía en el harness local SCRUM-503; no se reutilizan sus resultados ni su token.
 

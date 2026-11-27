@@ -1,0 +1,123 @@
+{
+  "issueKey": "SCRUM-488",
+  "recordedAtUtc": "2026-11-27T15:21:02.563Z",
+  "executionStatus": "passed",
+  "acceptanceStatus": "partial_actual_data_only",
+  "command": "$env:RUN_SCRUM488_LIVE_E2E='1'; node --test Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js",
+  "test": {
+    "path": "Tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyRealDataTests.cs",
+    "sha256": "037d95ae61d385c3e98f96f213b0afcf4560d2d6d2a5832e101286ba46b46c70"
+  },
+  "runner": {
+    "path": "Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js",
+    "sha256": "1a805ddbd78f079b435d324d9f709a921b10e0fea924b94e12e8c5188fb1c639"
+  },
+  "result": {
+    "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/live-real-data.json",
+    "sha256": "16862bd75f2ab115ea7d103dd288185a85144196dabbc15c99814ba99cabae3c"
+  },
+  "trx": {
+    "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/real-data/real-data.trx",
+    "sha256": "70e3160b8a927c1c71f3833c5a036784f717998d4d489d03738487e4b0471f91"
+  },
+  "provenance": [
+    {
+      "repo": "DocuArchiCore",
+      "commit": "5e617136601544b555dcf5e0ee1ace70b889ddc0",
+      "assembly": {
+        "path": "Tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0/DocuArchiCore.dll",
+        "sha256": "cedbd45077debeeeeacd5cf15e6a3f2c937bcf79ac7c551dc61da0f90f75f6ca"
+      }
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "commit": "396369f32da8bf68aa9243901ad783e3e1e43b46",
+      "assembly": {
+        "path": "Tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0/DocuArchi.Api.dll",
+        "sha256": "a946d66e07330b310a819ae7838673caa33625a556f9e1cea1dba790a5d4821e"
+      }
+    },
+    {
+      "repo": "MiApp.Models",
+      "commit": "b2e13eec0598d3da7bd078335d872e31da66f094",
+      "assembly": {
+        "path": "Tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0/MiApp.Models.dll",
+        "sha256": "695a5715952618a19eadd0d1d7f4c1374536577ec632778ed3aa030d6d9e35b9"
+      }
+    },
+    {
+      "repo": "MiApp.Repository",
+      "commit": "fd6c22e44eae0ac6fee67513add36c7bd555b5dd",
+      "assembly": {
+        "path": "Tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0/MiApp.Repository.dll",
+        "sha256": "a1a4e53d40fa307b3db71c21aeb1b68fa361e9805baf6dd186efe8d489758e0d"
+      }
+    },
+    {
+      "repo": "MiApp.Services",
+      "commit": "aae96272de70ce2f3cbca45e3006aa06dfa841f4",
+      "assembly": {
+        "path": "Tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0/MiApp.Services.dll",
+        "sha256": "50597bc968c5fa7cfb8f8c2f5346851a59abbb879886c7778a465937fd114b23"
+      }
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "commit": "9fd1371b94bffd0d3a1332b81d70abadf76993b6",
+      "assembly": {
+        "path": "Tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0/MiApp.DTOs.dll",
+        "sha256": "fb0911a6c8ed4b66773267511c4338bbc5c98d46f09aba4a5d121c4be3803bb8"
+      }
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "commit": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "assembly": {
+        "path": "Tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0/DocuArchiCore.Abstractions.dll",
+        "sha256": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3"
+      }
+    }
+  ],
+  "sourceNote": "La prueba/runner nuevos se ejecutaron sobre cambios locales; sus hashes identifican los bytes ejecutados. Los commits de producción no cambiaron.",
+  "userDecision": {
+    "instruction": "utliza datos reales, mira que las pruebas de docker con datos ficticios no son serteras",
+    "scope": "Registros existentes por SELECT/GET; no Docker ni fabricación/clonado/mutaciones documentales."
+  },
+  "coverage": {
+    "records": 5,
+    "boundaryControls": 4,
+    "modesObserved": [
+      "WorkflowConnectorSelection"
+    ],
+    "pendingModes": [
+      "WorkflowManagedDestination",
+      "CloseRadication"
+    ],
+    "dataDiscovery": [
+      {
+        "category": 1,
+        "matches": 0
+      },
+      {
+        "category": 2,
+        "matches": 1
+      },
+      {
+        "category": 3,
+        "matches": 0
+      },
+      {
+        "category": 4,
+        "matches": 0
+      },
+      {
+        "category": 5,
+        "matches": 294
+      }
+    ]
+  },
+  "limits": [
+    "Matriz final de cobertura por condiciones realmente observadas; no atribuir escenarios ausentes.",
+    "No se provocan fallos de proveedor ni se alteran identidades/respuestas/aprobaciones en bases reales."
+  ]
+}

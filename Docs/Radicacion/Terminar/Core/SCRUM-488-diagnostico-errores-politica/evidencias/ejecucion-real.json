@@ -1,80 +1,80 @@
 {
   "issueKey": "SCRUM-488",
-  "recordedAtUtc": "2026-11-27T15:21:02.563Z",
+  "recordedAtUtc": "2026-11-27T17:44:43.562Z",
   "executionStatus": "passed",
   "acceptanceStatus": "partial_actual_data_only",
   "command": "$env:RUN_SCRUM488_LIVE_E2E='1'; node --test Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js",
   "test": {
     "path": "Tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyRealDataTests.cs",
-    "sha256": "037d95ae61d385c3e98f96f213b0afcf4560d2d6d2a5832e101286ba46b46c70"
+    "sha256": "74187edbe270335d9574a6ad887deafbf3f6f590bf21c5a5ff8d532a678f4ca9"
   },
   "runner": {
     "path": "Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js",
-    "sha256": "1a805ddbd78f079b435d324d9f709a921b10e0fea924b94e12e8c5188fb1c639"
+    "sha256": "0480495746c4bdd1ecacb2bba982dbeb1a6fb6cc15f1bb69972a2fdd0e4910a8"
   },
   "result": {
     "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/live-real-data.json",
-    "sha256": "16862bd75f2ab115ea7d103dd288185a85144196dabbc15c99814ba99cabae3c"
+    "sha256": "b38e762d1e7255a4e985213c0804a5cf692ca03b77043f411b57dddea69dcb91"
   },
   "trx": {
     "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/real-data/real-data.trx",
-    "sha256": "70e3160b8a927c1c71f3833c5a036784f717998d4d489d03738487e4b0471f91"
+    "sha256": "20cf23acd9ee2faa19a2476604c0ba70fbbaf0fff35c3d1925c67d50fdac1350"
   },
   "provenance": [
     {
       "repo": "DocuArchiCore",
-      "commit": "5e617136601544b555dcf5e0ee1ace70b889ddc0",
+      "commit": "4b9fb9d51a15b8cf529c375976d1597a2b64bbfe",
       "assembly": {
-        "path": "Tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0/DocuArchiCore.dll",
-        "sha256": "cedbd45077debeeeeacd5cf15e6a3f2c937bcf79ac7c551dc61da0f90f75f6ca"
+        "path": ".tmp/scrum488-live-artifacts/bin/TramiteDiasVencimiento.Tests/debug/DocuArchiCore.dll",
+        "sha256": "41eb9fe6f2096ba150d1550eb9ee35a21b6d25f9fd54a4fdbd2ac765141eb804"
       }
     },
     {
       "repo": "DocuArchi.Api",
-      "commit": "396369f32da8bf68aa9243901ad783e3e1e43b46",
+      "commit": "13e2f8a653c35bc3a5eb70599f82cfc402aa3bcc",
       "assembly": {
-        "path": "Tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0/DocuArchi.Api.dll",
-        "sha256": "a946d66e07330b310a819ae7838673caa33625a556f9e1cea1dba790a5d4821e"
+        "path": ".tmp/scrum488-live-artifacts/bin/TramiteDiasVencimiento.Tests/debug/DocuArchi.Api.dll",
+        "sha256": "bc90c9bc80577c3a6e1c65049170a8d5ed78ff15c580ced5a9afc9fbb1530ac6"
       }
     },
     {
       "repo": "MiApp.Models",
       "commit": "b2e13eec0598d3da7bd078335d872e31da66f094",
       "assembly": {
-        "path": "Tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0/MiApp.Models.dll",
-        "sha256": "695a5715952618a19eadd0d1d7f4c1374536577ec632778ed3aa030d6d9e35b9"
+        "path": ".tmp/scrum488-live-artifacts/bin/TramiteDiasVencimiento.Tests/debug/MiApp.Models.dll",
+        "sha256": "28588936ba658c465e8d62fe5d46e4ca5bfa3edae93b79572fbe30dd256009a6"
       }
     },
     {
       "repo": "MiApp.Repository",
       "commit": "fd6c22e44eae0ac6fee67513add36c7bd555b5dd",
       "assembly": {
-        "path": "Tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0/MiApp.Repository.dll",
-        "sha256": "a1a4e53d40fa307b3db71c21aeb1b68fa361e9805baf6dd186efe8d489758e0d"
+        "path": ".tmp/scrum488-live-artifacts/bin/TramiteDiasVencimiento.Tests/debug/MiApp.Repository.dll",
+        "sha256": "5e4e72cb0498a5db6d8a8d1795649b4be708cdc20eecfa5dd81f0981efb5d0e0"
       }
     },
     {
       "repo": "MiApp.Services",
       "commit": "aae96272de70ce2f3cbca45e3006aa06dfa841f4",
       "assembly": {
-        "path": "Tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0/MiApp.Services.dll",
-        "sha256": "50597bc968c5fa7cfb8f8c2f5346851a59abbb879886c7778a465937fd114b23"
+        "path": ".tmp/scrum488-live-artifacts/bin/TramiteDiasVencimiento.Tests/debug/MiApp.Services.dll",
+        "sha256": "e1eaa22deb6f31296bcf44e79941ab6a788259db02b0b45c853856a283abd43d"
       }
     },
     {
       "repo": "MiApp.DTOs",
       "commit": "9fd1371b94bffd0d3a1332b81d70abadf76993b6",
       "assembly": {
-        "path": "Tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0/MiApp.DTOs.dll",
-        "sha256": "fb0911a6c8ed4b66773267511c4338bbc5c98d46f09aba4a5d121c4be3803bb8"
+        "path": ".tmp/scrum488-live-artifacts/bin/TramiteDiasVencimiento.Tests/debug/MiApp.DTOs.dll",
+        "sha256": "be1b41fdd09696124304e9cba34d85219929ab918773b59c6d900530fa87f167"
       }
     },
     {
       "repo": "DocuArchiCore.Abstractions",
       "commit": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
       "assembly": {
-        "path": "Tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0/DocuArchiCore.Abstractions.dll",
-        "sha256": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3"
+        "path": ".tmp/scrum488-live-artifacts/bin/TramiteDiasVencimiento.Tests/debug/DocuArchiCore.Abstractions.dll",
+        "sha256": "c3e86310ecbd9ec5111877d0a8338ec143482dc0bbc0a64a848d821715b649ea"
       }
     }
   ],

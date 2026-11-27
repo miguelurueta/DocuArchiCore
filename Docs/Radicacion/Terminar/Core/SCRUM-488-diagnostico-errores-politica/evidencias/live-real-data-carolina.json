@@ -1,0 +1,56 @@
+{
+  "IssueKey": "SCRUM-488",
+  "ExecutedAtUtc": "2026-11-27T17:42:38.6765038Z",
+  "ExecutionStatus": "failed",
+  "AcceptanceStatus": "pending",
+  "Transport": "Kestrel real, sin dobles; JWT y SQL reales",
+  "Data": "Registros existentes; consultas SELECT; sin crear/clonar/actualizar filas ni ejecutar terminaci\u00F3n",
+  "Authentication": "Login y validaci\u00F3n JWT reales de la API; clave criptogr\u00E1fica ef\u00EDmera solo del host propio, sin modificar configuraci\u00F3n de la aplicaci\u00F3n existente",
+  "Environment": "Production",
+  "DisabledJobs": [
+    "ServicioInicioRecuperacionTipologia",
+    "StorageUploadCleanupHostedService",
+    "OcrWorkerHostedService",
+    "OfficeWorkerHostedService"
+  ],
+  "Scenarios": [],
+  "Discovery": [
+    {
+      "category": 1,
+      "matches": 0
+    },
+    {
+      "category": 2,
+      "matches": 0
+    },
+    {
+      "category": 3,
+      "matches": 0
+    },
+    {
+      "category": 4,
+      "matches": 0
+    },
+    {
+      "category": 5,
+      "matches": 0
+    }
+  ],
+  "BoundaryControls": [],
+  "Pending": [],
+  "Failure": {
+    "stage": "read-only-discovery",
+    "type": "NotEmptyException"
+  },
+  "Login": {
+    "http": 200,
+    "controlledMarkers": [
+      "usuario",
+      "alias"
+    ]
+  },
+  "HttpEndpoint": "http://127.0.0.1:13798/",
+  "StartupErrors": [],
+  "OwnHostDisposed": true,
+  "OwnRuntimeRemoved": true
+}

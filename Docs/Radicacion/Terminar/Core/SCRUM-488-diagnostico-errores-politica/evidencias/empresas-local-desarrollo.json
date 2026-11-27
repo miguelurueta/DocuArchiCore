@@ -1,0 +1,15 @@
+﻿{
+    "status":  "passed",
+    "environment":  "Development",
+    "source":  "User Secrets; conexiones locales existentes de Core, sin sobrescribir conexiones API no vacías",
+    "importedConnections":  3,
+    "http":  200,
+    "companies":  1,
+    "proxyHttp":  200,
+    "realDatabase":  true,
+    "query":  "SELECT de empresas activas mediante el endpoint real",
+    "dataMutations":  0,
+    "maintenanceJobsDisabled":  true,
+    "checkedAtUtc":  "2026-11-27T16:37:18.6552987Z",
+    "command":  "dotnet run --project .tmp/scrum488-jwt-check/JwtLocalCheck.csproj --artifacts-path .tmp/scrum488-jwt-check/artifacts -p:WarningLevel=0 -p:NuGetAudit=false -- D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore --import-connections --companies --proxy-check"
+}

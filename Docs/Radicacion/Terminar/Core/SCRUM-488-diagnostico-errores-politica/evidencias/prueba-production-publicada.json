@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "environment": "Production",
+  "publishRoot": "C:\\publis\\publis",
+  "profile": "appsettings.Production.json",
+  "profileCopiedExactly": true,
+  "applicationAssembliesMatchPublish": 6,
+  "provider": "Default ASP.NET Core Production JSON configuration; no User Secrets or harness JWT/DB overrides",
+  "effectiveSettingsVerified": 6,
+  "realKestrel": true,
+  "unauthorizedHttp": 401,
+  "companiesHttp": 200,
+  "companies": 1,
+  "realDatabase": true,
+  "verifiedDatabaseAliases": [
+    "DA",
+    "WF",
+    "WFR"
+  ],
+  "databaseOperations": "SELECT 1 for each configured alias and existing company SELECT endpoint",
+  "dataMutations": 0,
+  "unrelatedMaintenanceJobsDisabled": true,
+  "iisExecutionTested": false,
+  "limitations": "Checks JWT configuration, connectivity of all three database aliases and active companies through the real API; IIS identity, filesystem permissions and other application operations are outside this check",
+  "checkedAtUtc": "2026-11-27T17:11:43.6422446Z"
+}

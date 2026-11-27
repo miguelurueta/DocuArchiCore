@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "environment": "Development",
+  "provider": "User Secrets autom\u00E1tico de ASP.NET Core; sin reemplazo de Jwt:Key en el harness",
+  "keyConfigured": true,
+  "issuerConfigured": true,
+  "audienceConfigured": true,
+  "http": 401,
+  "realKestrel": true,
+  "tokenValidationPreserved": true,
+  "documentalDatabaseCalls": 0,
+  "checkedAtUtc": "2026-11-27T16:37:17.4298772Z",
+  "command": "dotnet run --project .tmp/scrum488-jwt-check/JwtLocalCheck.csproj --artifacts-path .tmp/scrum488-jwt-check/artifacts -- \u003Ccore\u003E"
+}

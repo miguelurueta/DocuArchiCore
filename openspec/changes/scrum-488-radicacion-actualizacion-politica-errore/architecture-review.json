@@ -2,10 +2,10 @@
   "issueKey": "SCRUM-488",
   "status": "pending",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-27T15:21:02.567Z",
+  "reviewedAtUtc": "2026-11-27T17:47:11.881Z",
   "pending": [
-    "Completar escenarios con registros/cuenta reales aptos; aceptación live parcial.",
-    "Actualizar snapshot/checkpoint, manifiesto definitivo y revisión antes de publicar/mergear."
+    "Faltan registros/cuenta aptos para las modalidades y condiciones reales restantes; carolina no aporta muestra propia.",
+    "Checkpoint final, reconstruccion exacta y atestacion CI/publicacion/merges pendientes tras revision."
   ],
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
@@ -393,11 +393,11 @@
         },
         "test": {
           "path": "Tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyRealDataTests.cs",
-          "sha256": "037d95ae61d385c3e98f96f213b0afcf4560d2d6d2a5832e101286ba46b46c70"
+          "sha256": "74187edbe270335d9574a6ad887deafbf3f6f590bf21c5a5ff8d532a678f4ca9"
         },
         "result": {
           "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/live-real-data.json",
-          "sha256": "16862bd75f2ab115ea7d103dd288185a85144196dabbc15c99814ba99cabae3c"
+          "sha256": "b38e762d1e7255a4e985213c0804a5cf692ca03b77043f411b57dddea69dcb91"
         },
         "testCommand": "$env:RUN_SCRUM488_LIVE_E2E='1'; node --test Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js",
         "testOutcome": "passed"
@@ -412,11 +412,11 @@
         },
         "test": {
           "path": "Tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyRealDataTests.cs",
-          "sha256": "037d95ae61d385c3e98f96f213b0afcf4560d2d6d2a5832e101286ba46b46c70"
+          "sha256": "74187edbe270335d9574a6ad887deafbf3f6f590bf21c5a5ff8d532a678f4ca9"
         },
         "result": {
           "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/live-real-data.json",
-          "sha256": "16862bd75f2ab115ea7d103dd288185a85144196dabbc15c99814ba99cabae3c"
+          "sha256": "b38e762d1e7255a4e985213c0804a5cf692ca03b77043f411b57dddea69dcb91"
         },
         "testCommand": "$env:RUN_SCRUM488_LIVE_E2E='1'; node --test Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js",
         "testOutcome": "passed"
@@ -499,6 +499,24 @@
         "Service/Workflow/Terminar/WorkflowManagedDestinationResolver.cs"
       ],
       "repo": "MiApp.Services"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "commit": "0f7af005892c09ca2ed437ab917393f9f2610000",
+      "files": [
+        "DocuArchi.Api.csproj"
+      ],
+      "status": "committed_local_only",
+      "scope": "Local configuration metadata; no secret values or production C# changes"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "commit": "13e2f8a653c35bc3a5eb70599f82cfc402aa3bcc",
+      "files": [
+        ".gitignore"
+      ],
+      "status": "committed_local_only",
+      "scope": "Local configuration metadata; no secret values or production C# changes"
     }
   ]
 }

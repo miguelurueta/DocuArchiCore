@@ -1,6 +1,6 @@
 {
   "issueKey": "SCRUM-488",
-  "recordedAtUtc": "2026-11-27T15:21:02.569Z",
+  "recordedAtUtc": "2026-11-27T17:47:11.876Z",
   "status": "real_data_coverage_partial",
   "tasks": {
     "complete": 48,
@@ -20,13 +20,31 @@
     "execution": "passed",
     "acceptance": "partial",
     "account": "LUZ.AGUILERA",
-    "pending": "Cuenta/registros con casos gestionados, módulo 3 y demás brechas."
+    "pending": "LUZ.AGUILERA: sin activos gestionados/modulo 3/vinculo ausente. carolina: login 200, cero registros propios en las cinco categorias; no se acredita politica."
   },
-  "checkpoint": "Actualizar tras confirmar el nuevo snapshot del runner real.",
+  "checkpoint": "pending development refresh",
   "ci": "No ejecutado sobre snapshot final; candidato anterior requiere actualización.",
   "publication": {
     "implementationPushed": false,
     "visibilityChanged": false,
     "merged": false
+  },
+  "coordinatorCommit": "cd5a12dc4d406b6a55516a6ec0be095b3cf8ef1c",
+  "localConfiguration": {
+    "development": "verified",
+    "productionPackage": "verified",
+    "reactProxy": "verified",
+    "userConfirmedFunctional": true,
+    "privateSettingsCommitted": false,
+    "apiCommit": "13e2f8a653c35bc3a5eb70599f82cfc402aa3bcc"
+  },
+  "alternateRealProfile": {
+    "profile": "carolina",
+    "loginHttp": 200,
+    "eligibleRecords": 0,
+    "policyScenarios": 0,
+    "execution": "failed_dataset_precondition",
+    "hostDisposed": true,
+    "runtimeRemoved": true
   }
 }
