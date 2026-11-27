@@ -2,7 +2,7 @@
 
 Ubicación actual: checkout principal D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore, en la rama scrum-488-radicacion-actualizacion-politica-errore. Se retiró el worktree temporal a petición del usuario después de verificar todos los archivos y conservar su prompt local. Las observaciones de la tabla siguiente corresponden a la inspección inicial, anterior al traslado. Implementar desde los checkouts principales; no crear worktrees temporales para este cambio.
 
-Ver proposal.md y specs/jira-scrum-488/spec.md (RQ-01..RQ-12). Endpoint único: GET /api/radicacion/estados/{idEstadoRadicado}/politica-terminacion. Estado actual: implementación local; 143 pruebas .NET y 182 React pasan, LEG/DOC estructurales pasan. E2E real y aprobación final pendientes. La tabla siguiente conserva el baseline de planificación; los commits de implementación se registran en evidencias/commits-satelites.json de la carpeta propia.
+Ver proposal.md y specs/jira-scrum-488/spec.md (RQ-01..RQ-12). Endpoint único: GET /api/radicacion/estados/{idEstadoRadicado}/politica-terminacion. Estado actual: implementación local; 173 pruebas .NET en Docker y 182 React pasan, LEG de 42 miembros y DOC de 334 símbolos/cuatro diagramas pasan. La matriz sintética autorizada completa las condiciones reproducibles; la corrida con datos existentes conserva alcance parcial. Aprobación y entrega finales pendientes. La tabla siguiente conserva el baseline de planificación; los commits de implementación se registran en evidencias/commits-satelites.json de la carpeta propia.
 
 La fuente efectiva conserva SHA256 57492c2b9da5f604808fbeca1bcb947abf9b7fca0250b5b4970a99b3b74ab9ba, coincidente con la descripción Jira incorporada por new. El prompt versionado en el worktree es anterior: 38ea96198bf4f025305d0ab4b55d8ac683a7ed81abf572f23a56dbe3bcf08c23. Se guardó una copia exacta de la fuente efectiva en evidencias/prompt-origen.md de la carpeta propia, conservando el cambio local del usuario.
 
@@ -53,7 +53,7 @@ Las rutas del prompt ya concretan los archivos autorizados. No se requieren cont
 
 ### D-01 — Conservar contrato público y remapeos
 
-Ampliar metadata de la fábrica existente sin reemplazar errors ni metadata compatible. Mantener message, errors[].Code/Type/Message/UserMessage/Field, data nula, meta.Status/ResponseVersion y casing (Program.cs usa PropertyNamingPolicy = null).
+Ampliar metadata de la fábrica existente sin reemplazar errors ni metadata compatible. Mantener message, errors[].Code/Type/Message/Field y estructura de UserMessage, data nula, meta.Status/ResponseVersion y casing (Program.cs usa PropertyNamingPolicy = null).
 
 | Código público | HTTP |
 |---|---:|
@@ -113,11 +113,13 @@ Observar cuerpo serializado y status con Production, contrato baseline, metadata
 
 El parser/servicio React en D:/imagenesda/React/DocuArchiCore.react/src/modules/radicacion/terminarTarea/ acepta alias PascalCase/camelCase y metadata desconocida. Ejecutar suites vigentes de parser/servicio/acciones sin reimplementar parser ni prometer Console/navegador por pruebas API. Probar preview/POST cuando se amplíen componentes compartidos.
 
-### D-07 — E2E con datos existentes reales, distintas de pruebas con dobles
+### D-07 — Evidencia real conservada y matriz sintética Docker autorizada
 
 Inventario e2e:inventory ejecutado en modo local_read_only, con evidencia completa. Reutilizar auth/httpClient y patrones de SCRUM-417/418/428 inspeccionados. Los runners históricos realizan mutaciones, comandos y escriben evidencia histórica: extraer patrón apto, no lanzarlos indiscriminadamente.
 
-Corrección explícita del usuario posterior a la planificación: usar datos reales existentes y retirar Docker/datos fabricados de esta corrida. El runner Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js invoca RadicationCompletionPolicyRealDataTests con Kestrel Production, login/JWT y DI/servicios/repositorios/MySQL reales. Reutiliza el patrón local existente de host completo sin trabajos de mantenimiento automáticos de SCRUM-503, sin reemplazar autenticación ni lectores.
+Primera corrección explícita del usuario: usar datos reales existentes y retirar Docker/datos fabricados de aquella corrida. El runner Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js invoca RadicationCompletionPolicyRealDataTests con Kestrel Production, login/JWT y DI/servicios/repositorios/MySQL reales. Su evidencia se conserva como parcial, sin reemplazarla por resultados sintéticos.
+
+Instrucción más reciente: «va tcoar crear las preubas sinteticas es muy complejo» y «dame el resultado de cada prueba, trabaja en docker». Autoriza completar condiciones en MySQL Docker con datos sintéticos propios y devolver cada resultado individual. El nuevo runner Tools/e2e-agent/docker/run-scrum488.ps1 exporta fuentes por Git archive, aplica solo el overlay explícito de la prueba y ejecuta SDK/API/Kestrel Production en un contenedor, con MySQL en otro. No crea worktrees ni copia el perfil Production privado o .env. La prueba conserva middleware JwtBearer, servicios y repositorios reales; el JWT firmado de fixture se identifica como sintético y no acredita login E2E. Cada caso crea un esquema GUID, verifica un marcador de propiedad antes de retirarlo y compara todas sus tablas antes/después del GET. La limpieza de contenedores/volúmenes se limita al proyecto Compose exclusivo de esa corrida. No se modifica la base del usuario.
 
 La exploración envía únicamente SELECT y el recorrido documental únicamente GET. No clonar, crear, actualizar, terminar ni borrar registros; excluir 271/1070/1071 y marcas técnicas SCRUM/E2E/TEST/PRUEBA/FIXTURE. La cuenta configurada es LUZ.AGUILERA. El host usa las conexiones locales existentes de API/Core y una clave criptográfica efímera propia para emitir JWT mediante el login real; no modifica archivos ni claves de la aplicación existente.
 
@@ -184,7 +186,7 @@ PR Plan:
 | 2 | MiApp.Repository | implementation | repo_build | MiApp.Models | Lectura vigente y causa preservada, entrada histórica compatible |
 | 3 | MiApp.Services | consumer | repo_build | MiApp.Models, MiApp.Repository | Focales y regresión preview/POST, revisión ERR/LEG |
 | 4 | DocuArchi.Api | consumer | repo_build | MiApp.Services | HTTP Production compatible y correlacionado |
-| 5 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api | E2E reales, DOC/LEG/ERR y entrega local final |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api | Integración Docker autorizada, evidencia real parcial conservada, DOC/LEG/ERR; entrega local final tras merge |
 
 Solo abrir PRs satélite con diffs propios revisados. Probar localmente el conjunto exacto aunque el merge siga dependencias; no añadir tareas CI. Entradas históricas se conservan mediante extensiones aditivas/delegación.
 
@@ -214,3 +216,6 @@ Reutilizar Tools/jira-open/repo-visibility.ps1 con lista explícita de repositor
 2. Reconstruir conjunto exacto; ejecutar focales, HTTP Production, compatibilidad y siete grupos live autorizados.
 3. Completar documentación, revisiones y entrega local antes de publish; este plan no activa flags ni despliega.
 4. Si falla integración, revertir API → Services → Repository → Models, coordinando consumidores antes de retirar tipos. Sin migración ni reparación de datos.
+
+
+Ampliación autorizada por el usuario: `errors[].UserMessage` explica la condición tipada comprobada e indica el siguiente paso. Se conserva el mensaje genérico del catálogo cuando falta un diagnóstico reconocido. Los textos usan constantes controladas; no incluyen SQL, nombres ajenos ni datos del proveedor. `message`, `errors[].Message`, códigos, HTTP y estructura permanecen compatibles. Véase [mensajes detallados](../../../Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/12-Mensajes-Funcionales-Detallados.md).

@@ -1,6 +1,6 @@
-# SCRUM-488 — Pruebas y datos reales
+# SCRUM-488 — Pruebas y datos
 
-El usuario corrigió el enfoque: «utliza datos reales, mira que las pruebas de docker con datos ficticios no son serteras». La corrida vigente usa registros existentes de las conexiones locales configuradas, sin Docker ni creación/clonado/actualización/terminación/borrado de filas documentales. El prompt original se conserva por bytes; la instrucción posterior queda trazada en D-07/RQ-11.
+La primera corrección del usuario exigió datos existentes: «utliza datos reales, mira que las pruebas de docker con datos ficticios no son serteras». Esa corrida y sus brechas se conservan como evidencia histórica. Después de comprobar la falta de candidatos y distinguir carga directa Workflow de Radicación, el usuario autorizó pruebas sintéticas y pidió «dame el resultado de cada prueba, trabaja en docker». D-07/RQ-11 registran esa instrucción más reciente. La matriz Docker usa fixtures aisladas, API/servicios/repositorios/proveedor reales y JWT sintético validado por el middleware real; no acredita login E2E ni modifica bases/documentos del usuario.
 
 ## Resultados ejecutados
 
@@ -10,9 +10,9 @@ El usuario corrigió el enfoque: «utliza datos reales, mira que las pruebas de 
 | Integración focal/HTTP/documental histórica | 143/143, cero omitidos | Incluye 28 HTTP Production con dobles explícitos; no son E2E real |
 | Seis suites React | 182/182, cero omitidos | Parser, servicio, acciones, hook y componentes sin cambios |
 | Corrida real Kestrel | Una prueba live; cinco registros existentes y cuatro controles | Production, login y MySQL reales, sin dobles de autenticación, servicios ni repositorios |
-| LEG / DOC | PASS: 41 miembros / 333 símbolos y cuatro diagramas | Revisiones del alcance declarado; no certifican todos los casos |
+| LEG / DOC vigente | PASS: 42 miembros / 334 símbolos y cuatro diagramas | Revisiones del alcance declarado; no certifican todos los casos |
 
-[Resultados focales](evidencias/resultados-implementacion.json), [reporte real](evidencias/live-real-data.json), [TRX real](evidencias/real-data/real-data.trx). `ExecutionStatus` distingue ejecución de `AcceptanceStatus`: los casos observados pasan; los siete grupos completos siguen pendientes.
+[Resultados focales](evidencias/resultados-implementacion.json), [reporte real](evidencias/live-real-data.json), [TRX real](evidencias/real-data/real-data.trx). `ExecutionStatus` distingue ejecución de `AcceptanceStatus`: los casos observados pasan; su cobertura de datos existentes sigue siendo parcial. Las condiciones reproducibles se completaron después mediante la matriz Docker sintética autorizada, identificada por separado.
 
 ## Ejecución real vigente
 
@@ -31,7 +31,7 @@ La exploración envía SELECT y el recorrido documental GET. Excluye 271/1070/10
 
 Se observó un éxito manual, tres rechazos de registros no activos y un rechazo de propietario ajeno. Los controles adicionales son 401 sin token, 400 de ID inválido, 404 de ID ausente confirmado por SQL y 503 al apagar la bandera solo en memoria del host propio. Cada caso compara huellas de campos de política, estados Workflow y respuestas antes/después, verifica contrato público, ausencia de HTTP 500 inesperado y correlación HTTP/logs. Huellas iguales acreditan igualdad de los campos observados; no certifican toda la base ni excluyen actividad concurrente externa.
 
-## Cobertura y brechas
+## Cobertura y brechas de la corrida real histórica
 
 | Grupo | Evidencia real actual | Pendiente |
 |---|---|---|
@@ -47,6 +47,8 @@ El descubrimiento de LUZ.AGUILERA encontró 0 activos sin vínculo, 1 activo man
 
 ## Inventario e historia
 
-`e2e:inventory -- --scope radicacion --format json` produjo 1551 hallazgos en modo `local_read_only`; [inventario seleccionado](evidencias/e2e-inventory.json). Los runners 417/418/428 pueden crear filas o ejecutar terminación y no se lanzaron sobre documentos reales. El enfoque previo de contenedor queda en Git y su preflight como evidencia histórica sustituida.
+`e2e:inventory -- --scope radicacion --format json` produjo 1551 hallazgos en modo `local_read_only`; [inventario seleccionado](evidencias/e2e-inventory.json). Los runners 417/418/428 pueden crear filas o ejecutar terminación y no se lanzaron sobre documentos reales. La primera propuesta de contenedor se retiró al solicitar datos existentes; posteriormente el usuario autorizó la matriz Docker actual, con alcance explícito y resultados individuales.
 
-El runner real cambia el snapshot funcional del coordinador: actualizar checkpoint, manifiesto/plan CI y hashes antes de publicar. La aprobación ERR final y la aceptación completa mantienen las brechas declaradas.
+La reconstrucción final por los siete commits exactos pasó restore/build Release, sin omitir esas etapas: [reporte](evidencias/reconstruccion-final.json). El manifiesto integra los runners real y Docker actuales. La validación de runtime Production se acredita con las pruebas Docker, separada del build. Las brechas de datos existentes de esta sección conservan carácter histórico y no se convierten en certificación de datos productivos.
+
+Mensajes detallados autorizados por el usuario: 173/173 pruebas .NET en Docker (incluidas 24/24 integraciones), 182/182 React. Los textos, alcance y evidencias vigentes figuran en [mensajes funcionales detallados](12-Mensajes-Funcionales-Detallados.md).

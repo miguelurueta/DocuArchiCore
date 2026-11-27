@@ -5464,7 +5464,7 @@
       "endpoint": "No aplica",
       "typeKind": "No aplica",
       "baseType": "No aplica",
-      "description": "Mantiene message, Code, UserMessage, Field y HTTP; agrega metadata mediante proyección de condiciones y causas tipadas."
+      "description": "Conserva message técnico, Code, Field, HTTP y metadata; detalla UserMessage por la condición confirmada autorizada por el usuario, con fallback del catálogo sin diagnóstico."
     },
     {
       "id": "MiApp.Services|M:MiApp.Services.Service.Radicacion.Terminar.Errors.RadicationCompletionPolicyErrorResponseFactory.Create``1(System.String,System.String,System.String)",
@@ -5507,6 +5507,27 @@
       "typeKind": "No aplica",
       "baseType": "No aplica",
       "description": "Devuelve el nombre fijo del campo incompleto sin publicar su valor."
+    },
+    {
+      "id": "MiApp.Services|M:MiApp.Services.Service.Radicacion.Terminar.Errors.RadicationCompletionPolicyErrorResponseFactory.DescribirMensajeUsuarioPolitica(MiApp.Models.Models.Radicacion.Terminar.RadicationCompletionPolicyDiagnostic,System.String)",
+      "repo": "MiApp.Services",
+      "file": "Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs",
+      "type": "MiApp.Services.Service.Radicacion.Terminar.Errors.RadicationCompletionPolicyErrorResponseFactory",
+      "kind": "method",
+      "name": "DescribirMensajeUsuarioPolitica",
+      "signature": "DescribirMensajeUsuarioPolitica(diagnostico: MiApp.Models.Models.Radicacion.Terminar.RadicationCompletionPolicyDiagnostic?, mensajePredeterminado: string): string",
+      "parameters": "diagnostico: MiApp.Models.Models.Radicacion.Terminar.RadicationCompletionPolicyDiagnostic?, mensajePredeterminado: string",
+      "return": "string",
+      "access": "Private",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": [],
+      "endpoint": "No aplica",
+      "typeKind": "No aplica",
+      "baseType": "No aplica",
+      "description": "Explica la condición y causa tipadas con mensajes funcionales controlados y orientación al usuario; conserva el catálogo sin diagnóstico y no publica identificadores, SQL o textos del proveedor."
     },
     {
       "id": "MiApp.Services|M:MiApp.Services.Service.Radicacion.Terminar.Errors.RadicationCompletionPolicyErrorResponseFactory.DescribirMotivoPolitica(MiApp.Models.Models.Radicacion.Terminar.RadicationCompletionPolicyFailure)",
@@ -7307,9 +7328,9 @@
   ],
   "review": {
     "reviewedBy": "Codex",
-    "reviewedAtUtc": "2026-11-27T13:47:18.260Z",
-    "sourceDigest": "490680583e069765aaf8836adbe311ca180372ec05ef933ab9f21a56552a08dc",
-    "explanation": "Se contrastaron las fuentes explícitas y firmas Roslyn con la preparación de política, sus guardas, remapeos y límites del GET. Pruebas integradas 143/143 y consumidor React 182/182. La revisión documental cubre correspondencia estructural; los siete grupos E2E reales siguen pendientes y no se acredita fidelidad completa del comportamiento ni cierre.",
+    "reviewedAtUtc": "2026-11-27T21:57:08.566Z",
+    "sourceDigest": "b03d3178ec30116151c99eddbf02fb6ab68d150ed65083e0d2a34462b01185a2",
+    "explanation": "Se contrastaron las fuentes, firmas, inventario, cuatro diagramas y caso UC-488-01 tras la ampliación autorizada de UserMessage. La nueva proyección solo lee condición/causa tipadas y usa textos controlados; no cambia códigos, message, HTTP, selección ni autorización. La correspondencia documental no certifica fidelidad completa del comportamiento; la ejecución funcional se registra por separado.",
     "pending": []
   }
 }

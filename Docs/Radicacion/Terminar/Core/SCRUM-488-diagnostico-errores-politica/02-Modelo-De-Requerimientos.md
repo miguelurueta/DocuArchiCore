@@ -29,4 +29,4 @@ Firmas participantes:
 - `ConsultarPoliticaTerminacionRadicacionAsync(idEstadoRadicado: long, defaultDbAlias: string, diagnostico: MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics?, cancellationToken: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.Models.Models.Radicacion.Terminar.RadicationCompletionPolicyRecord>>`
 - `ResolveAsync(request: MiApp.Models.Models.Radicacion.Terminar.WorkflowTerminationPolicyRequest, cancellationToken: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Models.Models.Radicacion.Terminar.WorkflowTerminationPolicyResolution>`
 
-Cobertura: fuentes explícitas del contrato local; pruebas live pendientes separadas en [07-Pruebas.md](07-Pruebas.md).
+Cobertura: fuentes explícitas del contrato local; alcance histórico de datos reales y matriz Docker autorizada separados en [07-Pruebas.md](07-Pruebas.md).

@@ -6,7 +6,7 @@ Definir el incremento diagnóstico compatible y seguro del GET existente de pol�
 
 ### Requirement: RQ-01 Contrato público estable
 
-El sistema MUST conservar endpoint, autenticación, códigos/HTTP, message, errors[].Code/Type/Message/UserMessage/Field, data nula, meta.Status/ResponseVersion, casing y remapeos del baseline.
+El sistema MUST conservar endpoint, autenticación, códigos/HTTP, message, errors[].Code/Type/Message/Field y estructura de UserMessage, data nula, meta.Status/ResponseVersion, casing y remapeos del baseline.
 
 #### Scenario: Lectura fallida o rechazo remapeado
 - **WHEN** una lectura falla o el servicio remapea un rechazo dependiente
@@ -128,17 +128,17 @@ La implementación MUST aportar pruebas ejecutadas sobre HTTP serializado Produc
 - **WHEN** se evalúa el cambio
 - **THEN** se identifican aserciones, comandos, resultados y fuentes revisadas, sin aprobar comportamiento por build o PASS textual
 
-### Requirement: RQ-11 E2E live con datos existentes reales
+### Requirement: RQ-11 Validación real y matriz sintética aislada autorizada
 
-Por instrucción posterior del usuario, la validación live MUST usar datos existentes reales, JWT emitido por login real, API completa Production sobre Kestrel y proveedor real, sin Docker ni fabricación/clonado de filas. MUST recorrer los grupos de la fuente que permitan las condiciones existentes, conservar evidencia redactada HTTP/ID/logs, commits/binario y huellas SQL antes/después, y registrar explícitamente brechas. MUST limitar la exploración a SELECT y el recorrido documental a GET, excluir 271/1070/1071 y marcas técnicas conocidas, y mantener intactos documentos/estados. Una muestra parcial MUST NOT presentarse como cobertura completa de los siete grupos.
+La instrucción más reciente del usuario autoriza datos sintéticos y exige trabajar en Docker con resultado individual de cada prueba. La validación MUST conservar la evidencia histórica de datos existentes y completar las condiciones reproducibles con fixtures propios en MySQL Docker y la API completa Production sobre Kestrel dentro del contenedor de pruebas. MUST usar middleware JWT, servicios y repositorios reales, identificar el JWT de pruebas como sintético y MUST NOT presentarlo como login E2E real. MUST conservar evidencia individual HTTP/ID/logs, fuentes/binarios y huellas SQL antes/después. La preparación y limpieza MUST afectar solo esquemas propios dentro del contenedor; MUST NOT copiar documentos ni usar conexiones privadas del equipo. Los recorridos sobre datos de negocio existentes conservan SELECT/GET, exclusiones 271/1070/1071 y ninguna mutación. Una muestra parcial o una prueba omitida MUST NOT presentarse como cobertura completa.
 
 #### Scenario: Falta de prerrequisitos live
 - **WHEN** faltan login, permisos o registros existentes aptos para un escenario
-- **THEN** la validación sigue pendiente y no se aprueba ni cierra por justificación, skip o dobles
+- **THEN** la cobertura real se conserva como parcial y se completa la condición con una prueba Docker identificada como sintética, sin aprobar por skip o sustituir servicios de dominio por dobles
 
 #### Scenario: Rama imposible en esquema real
 - **WHEN** una restricción impide duplicidad o un éxito incompleto artificial
-- **THEN** se documenta cobertura focal/HTTP con dobles identificados sin llamarla E2E ni sustituir recorridos live alcanzables
+- **THEN** se documenta cobertura focal/HTTP con dobles identificados sin llamarla integración Docker con proveedor real
 
 ### Requirement: RQ-12 Documentación, revisión y alcance
 
@@ -147,3 +147,6 @@ El cambio MUST conservar documentación propia SCRUM-488 y antecedentes separado
 #### Scenario: Traspaso y cierre
 - **WHEN** se coordina implementación o publicación
 - **THEN** el traspaso incluye normas, archivos, commits y evidencias; pendientes impiden declarar cumplimiento y no se agrega CI de validación documental
+
+
+Ampliación autorizada por el usuario: `errors[].UserMessage` explica la condición tipada comprobada e indica el siguiente paso. Se conserva el mensaje genérico del catálogo cuando falta un diagnóstico reconocido. Los textos usan constantes controladas; no incluyen SQL, nombres ajenos ni datos del proveedor. `message`, `errors[].Message`, códigos, HTTP y estructura permanecen compatibles. Véase [mensajes detallados](../../../../../Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/12-Mensajes-Funcionales-Detallados.md).

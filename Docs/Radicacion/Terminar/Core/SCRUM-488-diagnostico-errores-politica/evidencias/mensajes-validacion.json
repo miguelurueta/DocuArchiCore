@@ -1,0 +1,70 @@
+{
+  "issueKey": "SCRUM-488",
+  "status": "passed",
+  "authorizedChange": "Detallar UserMessage por condición y causa tipadas, con orientación al usuario.",
+  "sourceCommits": [
+    {
+      "repo": "DocuArchiCore",
+      "head": "b0e3b5dfabe7905b4ad2272fd4d13ddd833bb00b"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "head": "13e2f8a653c35bc3a5eb70599f82cfc402aa3bcc"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "head": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "head": "9fd1371b94bffd0d3a1332b81d70abadf76993b6"
+    },
+    {
+      "repo": "MiApp.Models",
+      "head": "b2e13eec0598d3da7bd078335d872e31da66f094"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "head": "fd6c22e44eae0ac6fee67513add36c7bd555b5dd"
+    },
+    {
+      "repo": "MiApp.Services",
+      "head": "50b127aeaac09523fa4dcad85927857db321182e"
+    }
+  ],
+  "code": {
+    "path": "../MiApp.Services/Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs",
+    "sha256": "031cd97ab93dc805ac98d7c98deab8739ce991c88fe37d6731b7832472465610"
+  },
+  "docker": {
+    "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/resultados.json",
+    "sha256": "abe2ca56d3e9493d8018c7860cf689442af1e8b5d9eaa161181d346e88694d84"
+  },
+  "regression": {
+    "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/scrum488-docker.trx",
+    "sha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c"
+  },
+  "react": {
+    "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/react-mensajes.json",
+    "sha256": "1c62f861c3f29313ce43ca5e797cf0e844041660e6774541005e119d72e98d73"
+  },
+  "harness": [
+    {
+      "path": "Tools/e2e-agent/docker/run-scrum488.ps1",
+      "sha256": "9bd4aeb7ad683292bac54866feb78af49bf619c607b7cfcbde8942e466d648a5"
+    },
+    {
+      "path": "Tools/e2e-agent/docker/scrum488.compose.yml",
+      "sha256": "c6f233393984819c137f61b5ed7f1c9724d30be693558f58ac119f3e325c09ab"
+    },
+    {
+      "path": "Tools/e2e-agent/docker/collect-scrum488-results.cjs",
+      "sha256": "c1191c9f4d762d023006640e13c3d38faf3bcdab567c97c329ecd1bb81d0951a"
+    }
+  ],
+  "checkedAtUtc": "2026-11-27T22:12:56.907Z",
+  "limits": [
+    "Synthetic schema and data; not a certification of production data, login or browser UI.",
+    "MySQL 8.0.36 in Docker; compatibility with the legacy MySQL server version is outside this run."
+  ]
+}

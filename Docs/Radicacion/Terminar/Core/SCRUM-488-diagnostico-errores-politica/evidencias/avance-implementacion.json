@@ -1,19 +1,26 @@
 {
   "issueKey": "SCRUM-488",
-  "recordedAtUtc": "2026-11-27T17:47:11.876Z",
-  "status": "real_data_coverage_partial",
+  "recordedAtUtc": "2026-11-27T22:29:40.065Z",
+  "status": "exact_reconstruction_passed_pending_publication",
   "tasks": {
-    "complete": 48,
+    "complete": 55,
     "total": 61
   },
   "tests": {
-    "dotnet": 143,
+    "dotnet": 173,
     "react": 182,
     "realData": {
       "nodePassed": 1,
       "nodeSkipped": 0,
       "records": 5,
       "boundaryControls": 4
+    },
+    "docker": {
+      "expected": 24,
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "report": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/resultados.json"
     }
   },
   "live": {
@@ -22,14 +29,14 @@
     "account": "LUZ.AGUILERA",
     "pending": "LUZ.AGUILERA: sin activos gestionados/modulo 3/vinculo ausente. carolina: login 200, cero registros propios en las cinco categorias; no se acredita politica."
   },
-  "checkpoint": "pending development refresh",
+  "checkpoint": "pending refresh for final documented snapshot",
   "ci": "No ejecutado sobre snapshot final; candidato anterior requiere actualización.",
   "publication": {
-    "implementationPushed": false,
+    "implementationPushed": true,
     "visibilityChanged": false,
     "merged": false
   },
-  "coordinatorCommit": "cd5a12dc4d406b6a55516a6ec0be095b3cf8ef1c",
+  "coordinatorCommit": "171d24626a20b757c7ebf1a1cabc2453e8e1551f",
   "localConfiguration": {
     "development": "verified",
     "productionPackage": "verified",
@@ -46,5 +53,26 @@
     "execution": "failed_dataset_precondition",
     "hostDisposed": true,
     "runtimeRemoved": true
+  },
+  "checkpointBuild": {
+    "exitCode": 0,
+    "artifactsPath": ".tmp/scrum488-checkpoint-artifacts",
+    "sdkEnvironment": {
+      "UseArtifactsOutput": "true",
+      "ArtifactsPath": "absolute Core .tmp/scrum488-checkpoint-artifacts"
+    },
+    "temporaryEnvironmentRestored": true,
+    "reason": "Keep the API opened in Visual Studio running; the normal build first failed on its locked apphost executable"
+  },
+  "validationDecision": {
+    "latestUserInstruction": "dame el resultado de cada prueba, trabaja en docker",
+    "syntheticFixturesAuthorized": true,
+    "existingRealDataEvidencePreserved": true,
+    "authentication": "Synthetic signed JWT; real JwtBearer validation; not login E2E"
+  },
+  "reconstruction": {
+    "status": "passed",
+    "manifestDigest": "sha256:09eb932dc1af3f47a32c3bd95b80a1e8a3211020e91dccf63d1247d0d70bb8c5",
+    "report": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/reconstruccion-final.json"
   }
 }
