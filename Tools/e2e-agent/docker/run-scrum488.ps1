@@ -24,6 +24,7 @@ foreach($name in @('DocuArchiCore','DocuArchi.Api','DocuArchiCore.Abstractions',
     $commits+=@{repo=$name;head=(& git -C $root rev-parse HEAD).Trim()}
 }
 $relative='tests\TramiteDiasVencimiento.Tests\Radicacion\Terminar\RadicationCompletionPolicyDockerTests.cs'
+New-Item -ItemType Directory -Path (Join-Path $sources 'DocuArchiCore\.tmp\docker-artifacts') -Force|Out-Null
 Copy-Item -LiteralPath (Join-Path $coreRoot $relative) -Destination (Join-Path (Join-Path $sources 'DocuArchiCore') $relative)
 if(Test-Path -LiteralPath (Join-Path $sources 'DocuArchi.Api\appsettings.Production.json')){throw 'PRIVATE_PROFILE_IN_DOCKER_EXPORT'}
 if(Test-Path -LiteralPath (Join-Path $sources 'DocuArchiCore\Tools\e2e-agent\.env')){throw 'PRIVATE_ENV_IN_DOCKER_EXPORT'}

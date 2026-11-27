@@ -30,6 +30,7 @@ services:
     volumes:
       - ${SCRUM488_DOCKER_SOURCES:?Set isolated source export}:/workspace:ro
       - ${SCRUM488_DOCKER_ARTIFACTS:?Set isolated build directory}:/artifacts
+      - ${SCRUM488_DOCKER_ARTIFACTS:?Set isolated build directory}:/workspace/DocuArchiCore/.tmp/docker-artifacts
       - ${SCRUM488_DOCKER_RESULTS:?Set evidence directory}:/results
       - ${SCRUM488_NUGET_CACHE:?Set read-only local NuGet packages}:/packages:ro
     command:
@@ -37,7 +38,7 @@ services:
       - test
       - tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj
       - --artifacts-path
-      - /artifacts/build
+      - /workspace/DocuArchiCore/.tmp/docker-artifacts/build
       - --configuration
       - Release
       - -p:SatelliteRoot=/workspace
