@@ -192,7 +192,7 @@ Solo abrir PRs satélite con diffs propios revisados. Probar localmente el conju
 
 ### Ventana pública autorizada para el merge final
 
-Por instrucción del usuario, conservar privados los repositorios durante planificación e implementación. Abrir la ventana pública únicamente al entrar en la etapa de merge final de SCRUM-488, con código, pruebas y revisión preparados. El alcance inicial era DocuArchiCore, MiApp.Models, MiApp.Repository, MiApp.Services y DocuArchi.Api; la continuación github.token descrita al final amplía la ventana a MiApp.DTOs y DocuArchiCore.Abstractions como dependencias requeridas sin implementación ni PR funcional. Web queda fuera de la ventana.
+Por instrucción del usuario, conservar privados los repositorios durante planificación e implementación. Abrir la ventana pública únicamente al entrar en la etapa de merge final de SCRUM-488, con código, pruebas y revisión preparados: DocuArchiCore, MiApp.Models, MiApp.Repository, MiApp.Services y DocuArchi.Api. MiApp.DTOs, Abstractions y Web no reciben autorización por esta ventana al no tener implementación declarada.
 
 En esa etapa, verificar visibilidad, ejecutar o reintentar los checks requeridos sobre los HEAD finales y respetar el orden de dependencias del PR Plan. Después de confirmar los merges y las validaciones requeridas, restaurar PRIVATE y verificarlo por repositorio, conservando evidencia de ambas transiciones. La autorización no adelanta merges ni sustituye CI o pruebas pendientes.
 

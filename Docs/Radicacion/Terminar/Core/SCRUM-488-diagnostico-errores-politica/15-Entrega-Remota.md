@@ -18,4 +18,8 @@ Las pruebas de aplicación anteriores conservan su alcance: 173 .NET en Docker, 
 
 ## Entrega local y privacidad
 
+El intento posterior de metadatos [46166113774](https://github.com/miguelurueta/DocuArchiCore/actions/runs/46166113774) pasó la revisión documental, pero su gate rechazó la reutilización: se habían actualizado design.md/tasks.md después del snapshot aprobado y esos archivos no están en la lista permitida. Se restauran ambos al snapshot 6338547691ca88072f6a043bc8de91b0fa33391b; el avance comprobado queda en estado/evidencias y las casillas finales se completan tras la entrega. No se modifica el gate, la lista permitida, los tests ni el código. [Rechazo conservado](evidencias/ci-github-token/gate-metadata-rejected.json).
+
 Los checkouts principales se conservan; no se crean worktrees. Se mantienen fuera del commit el prompt editado por el usuario, sus seis informes locales de exploración y su configuración personal de API. El checkpoint final requiere que los siete SHAs estén contenidos en origin/main y se ejecuta después de todos los merges. La ventana pública sigue abierta durante esa etapa; la restauración PRIVATE de los siete repositorios debe verificarse remotamente antes de declarar finalizada la entrega.
+
+La reproducción con el plan real y la atestación descargada del run aprobado pasó sin modificar controles: [plan](evidencias/ci-github-token/gate-fixed-plan.json), [gate](evidencias/ci-github-token/gate-fixed-result.json). La revisión remota debe confirmar el nuevo HEAD antes del merge.
