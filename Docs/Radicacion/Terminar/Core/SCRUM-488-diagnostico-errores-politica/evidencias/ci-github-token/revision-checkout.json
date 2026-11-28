@@ -1,0 +1,77 @@
+{
+  "scope": "CI only; no CSharp changes",
+  "actionCommit": "3e670f636a909b3b8d4bd28e87669dc5eca387aa",
+  "focalPassed": 25,
+  "gitRegressionPassed": 6,
+  "yamlParsed": 6,
+  "secretsChanged": false,
+  "sourceCommits": [
+    {
+      "sha": "719e55f627eb30774690695f70f9d10ea07d36b3",
+      "snapshotKind": "functional_commit",
+      "repo": "DocuArchiCore",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.git"
+    },
+    {
+      "sha": "da3a08ef5f3f0285bdb2c4971c6c5645f45d7ca0",
+      "repo": "DocuArchi.Api",
+      "remote": "https://github.com/miguelurueta/DocuArchi.Api.git"
+    },
+    {
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "repo": "DocuArchiCore.Abstractions",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git"
+    },
+    {
+      "sha": "9fd1371b94bffd0d3a1332b81d70abadf76993b6",
+      "repo": "MiApp.DTOs",
+      "remote": "https://github.com/miguelurueta/MiApp.DTOs.git"
+    },
+    {
+      "sha": "2f98bdd1560cd75017df8b7b0257db8b2836458c",
+      "repo": "MiApp.Models",
+      "remote": "https://github.com/miguelurueta/MiApp.Models.git"
+    },
+    {
+      "sha": "c959f777b799cf99df7658d0392f762b91a18e5f",
+      "repo": "MiApp.Repository",
+      "remote": "https://github.com/miguelurueta/MiApp.Repository.git"
+    },
+    {
+      "sha": "0a18dc1704df6d42b8be18be020368208c81f3cc",
+      "repo": "MiApp.Services",
+      "remote": "https://github.com/miguelurueta/MiApp.Services.git"
+    }
+  ],
+  "files": [
+    {
+      "path": ".github/workflows/reusable-multirepo-backend-build.yml",
+      "sha256": "4da013e47bae56541de1d42112e7d471b22c3e8d9a07987fb97472f327ff4a9a"
+    },
+    {
+      "path": ".github/workflows/multirepo-backend-build.yml",
+      "sha256": "7a2c5f06c94e0a6f0133f4362ee752aa6cb0d83eac57a1d7f4c44c2a6adb45fb"
+    },
+    {
+      "path": "../MiApp.Repository/.github/workflows/multirepo-backend-build.yml",
+      "sha256": "4af1d5b4f1d48072a074ee3b89f56e604b18ef3facd8af9370ecb9c2e43062e7"
+    },
+    {
+      "path": "../MiApp.Services/.github/workflows/multirepo-backend-build.yml",
+      "sha256": "2951f7d61ddbbe77423265212cb67755551d0a45e4c6a3aaf8cd152bff9a8e97"
+    },
+    {
+      "path": "../DocuArchi.Api/.github/workflows/multirepo-backend-build.yml",
+      "sha256": "4aa9b05d034123ca105b1ccf20e25c2662a93cd24308ce74b39ae2ffe6960a79"
+    },
+    {
+      "path": ".github/actions/checkout-core/action.yml",
+      "sha256": "1ba6094e9e2c48ddb065a7958b58a2e0db63b2d65b8b6037956e20dc5988e74d"
+    },
+    {
+      "path": ".github/actions/checkout-core/checkout.ps1",
+      "sha256": "c6fdc443544860ec71df998b325ee97f48629fe5206eb66f5041f7059548d1c8"
+    }
+  ],
+  "checkedAtUtc": "2026-11-28T15:57:29.879Z"
+}

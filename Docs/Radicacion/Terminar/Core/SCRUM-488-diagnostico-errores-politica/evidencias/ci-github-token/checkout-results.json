@@ -1,0 +1,44 @@
+{
+    "scope":  "Actual Git against a local mirror, with synthetic job token; validates checkout and credential cleanup, not GitHub authorization.",
+    "status":  "passed",
+    "fixtureRoot":  "C:\\Users\\maum_\\AppData\\Local\\Temp\\scrum488-checkout-614dac5621524226acf9c6c010db7234",
+    "cases":  [
+                  {
+                      "destination":  "DocuArchiCore",
+                      "treeUnchanged":  true,
+                      "scenario":  "real_git_historical_broken_gitlink",
+                      "head":  "715045c905ec34d1f24b97d611fb31981cd53956",
+                      "credentialsPersisted":  false,
+                      "status":  "passed"
+                  },
+                  {
+                      "destination":  ".",
+                      "treeUnchanged":  true,
+                      "scenario":  "real_git_historical_broken_gitlink",
+                      "head":  "715045c905ec34d1f24b97d611fb31981cd53956",
+                      "credentialsPersisted":  false,
+                      "status":  "passed"
+                  },
+                  {
+                      "scenario":  "missing-token",
+                      "status":  "passed",
+                      "error":  "CI_CORE_CHECKOUT_TOKEN_MISSING"
+                  },
+                  {
+                      "scenario":  "invalid-ref",
+                      "status":  "passed",
+                      "error":  "CI_CORE_CHECKOUT_REF_INVALID"
+                  },
+                  {
+                      "scenario":  "unsafe-path",
+                      "status":  "passed",
+                      "error":  "CI_CORE_CHECKOUT_DESTINATION_UNSAFE"
+                  },
+                  {
+                      "scenario":  "nonempty-destination",
+                      "status":  "passed",
+                      "error":  "CI_CORE_CHECKOUT_DESTINATION_NOT_EMPTY"
+                  }
+              ],
+    "passed":  6
+}
