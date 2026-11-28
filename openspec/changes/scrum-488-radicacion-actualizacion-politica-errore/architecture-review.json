@@ -2,7 +2,7 @@
   "issueKey": "SCRUM-488",
   "status": "passed",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-28T16:00:08.526Z",
+  "reviewedAtUtc": "2026-11-28T16:36:58.002Z",
   "pending": [],
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
@@ -526,7 +526,7 @@
   "requiredE2E": true,
   "e2eEvidence": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-vigente.json; Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/live-real-data.json (histórico parcial)",
   "findings": [],
-  "commitSha": "a9c6b24806d0ba7cc9a1eb5379defacf3b75816d",
+  "commitSha": "14f306cb528fb82f61d1a3a64e447ead47cff802",
   "reviewSummary": "Inspección del alcance de diez archivos productivos: capas Models/Repository/Services/API, entradas históricas compatibles, lecturas parametrizadas y cancelables, errores tipados y proyección segura. 42 miembros LEG con hash; DOC de 334 símbolos y cuatro diagramas; 173/173 .NET Docker (24 integraciones Production reales con datos/JWT sintéticos), 182/182 React; reconstrucción exacta de siete commits Release y checkpoint development Debug aprobados. La ejecución real histórica sigue siendo parcial. CI, merge y entrega local final se validan en sus etapas y no se certifican por esta revisión.",
   "localDeliveryReview": {
     "stage": "development",
@@ -731,7 +731,7 @@
     }
   ],
   "remoteIntegration": {
-    "status": "pending_remote_ci_after_github_token_checkout_fix",
+    "status": "satellites_merged_core_ci_success_pending_final_merge",
     "models": {
       "pr": 150,
       "ci": "success",
@@ -739,19 +739,38 @@
     },
     "repository": {
       "pr": 234,
-      "ci": "checkout_auth_failure",
-      "runId": 46096961384
+      "ci": "success",
+      "runId": 46162230894,
+      "head": "c959f777b799cf99df7658d0392f762b91a18e5f",
+      "merge": "e5c33bf78e5bc71c4a93005fe5f7a93b62e25d3b"
     },
     "core": {
       "pr": 798,
-      "ci": "checkout_auth_failure",
-      "runId": 46095478920
+      "ci": "success",
+      "runId": 46162793899,
+      "head": "6338547691ca88072f6a043bc8de91b0fa33391b",
+      "functionalHead": "719e55f627eb30774690695f70f9d10ea07d36b3",
+      "merge": "pending"
     },
     "currentVisibility": "public",
-    "credentialsChanged": false
+    "credentialsChanged": false,
+    "services": {
+      "pr": 344,
+      "ci": "success",
+      "runId": 46163767976,
+      "head": "0a18dc1704df6d42b8be18be020368208c81f3cc",
+      "merge": "d57fee667ea8b75ae0473b0c098c834f396729a1"
+    },
+    "api": {
+      "pr": 270,
+      "ci": "success",
+      "runId": 46165260374,
+      "head": "da3a08ef5f3f0285bdb2c4971c6c5645f45d7ca0",
+      "merge": "7d974af32c2d2b0ef6d9161fdf1964f758b6588e"
+    }
   },
   "workflowAuthenticationReview": {
-    "status": "passed_local_pending_remote_ci",
+    "status": "passed_remote_ci",
     "instruction": "Usar github.token",
     "scope": "CI workflows only; no CSharp, HTTP, application permission or stored credential changes.",
     "checkoutToken": "github.token",
@@ -763,7 +782,7 @@
     "focalPassed": 25,
     "exactReconstruction": "PASS restore/build Release for the seven current pinned commits; reconstruccion-checkout.json",
     "evidence": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/ci-github-token/revision-checkout.json",
-    "remoteCi": "required before merge",
+    "remoteCi": "Core and three satellite HEADs passed actual checkout, reconstruction and build; library workflow test step skipped by design",
     "gitRegressionPassed": 6,
     "checkoutImplementation": "Own composite action pinned at 3e670f636a909b3b8d4bd28e87669dc5eca387aa; process environment authorization, exact HEAD verification, no submodule traversal or disk credentials"
   }
