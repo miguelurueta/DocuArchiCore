@@ -47,9 +47,11 @@ jobs:
       changed_ref: ${{ steps.event.outputs.head_sha }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: miguelurueta/DocuArchiCore/.github/actions/checkout-core@3e670f636a909b3b8d4bd28e87669dc5eca387aa
         with:
-          fetch-depth: 0
+          token: ${{ github.token }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: .
 
       - name: Resolve explicit event SHAs and changed paths
         id: event
@@ -281,12 +283,12 @@ jobs:
         shell: pwsh
         run: git config --global core.longpaths true
 
-      - uses: actions/checkout@v4
+      - name: Checkout verified Core commit
+        uses: miguelurueta/DocuArchiCore/.github/actions/checkout-core@3e670f636a909b3b8d4bd28e87669dc5eca387aa
         with:
+          token: ${{ github.token }}
           ref: ${{ needs.detect-plan.outputs.changed_ref }}
           path: DocuArchiCore
-          token: ${{ github.token }}
-          persist-credentials: false
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: DocuArchiCore/global.json
@@ -347,9 +349,11 @@ jobs:
         run: exit 1
 
       - name: Checkout gate implementation
-        uses: actions/checkout@v4
+        uses: miguelurueta/DocuArchiCore/.github/actions/checkout-core@3e670f636a909b3b8d4bd28e87669dc5eca387aa
         with:
-          fetch-depth: 1
+          token: ${{ github.token }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: .
 
       - name: Download normalized validation plan
         uses: actions/download-artifact@v4
