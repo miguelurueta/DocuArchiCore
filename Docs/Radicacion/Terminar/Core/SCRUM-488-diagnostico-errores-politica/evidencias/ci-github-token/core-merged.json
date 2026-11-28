@@ -1,0 +1,253 @@
+{
+  "repo": "DocuArchiCore",
+  "pr": {
+    "url": "https://github.com/miguelurueta/DocuArchiCore/pull/798",
+    "number": 798,
+    "state": "closed",
+    "merged": true,
+    "mergeable": false,
+    "draft": false,
+    "body": "El GET de política de terminación agrupaba fallos distintos y perdía sus causas. Conserva diagnósticos tipados entre repositorio, servicio y HTTP, mantiene códigos/estados/estructura compatibles y ofrece UserMessage con condición comprobada y siguiente paso. No modifica datos ni la política de negocio.\n\nLos cuatro satélites ya están integrados con CI aprobado: Models #150 (2f98bdd1560cd75017df8b7b0257db8b2836458c), Repository #234 (e5c33bf78e5bc71c4a93005fe5f7a93b62e25d3b), Services #344 (d57fee667ea8b75ae0473b0c098c834f396729a1), API #270 (7d974af32c2d2b0ef6d9161fdf1964f758b6588e). El manifiesto conserva los siete SHAs exactos reconstruidos y el commit funcional Core 719e55f627eb30774690695f70f9d10ea07d36b3. HEAD final: 6e8c0cba25595536f91347f5dacacd04d60ea48c; la revisión arquitectónica se liga a b11c30b8ce70ed7c0a7b3f40bb11bd87174be064.\n\nCI usa github.token, una acción de checkout fijada en 3e670f636a909b3b8d4bd28e87669dc5eca387aa sin credenciales en disco ni recorrido del gitlink histórico inválido y acceso anónimo a dependencias públicas. No se cambian secretos ni se exporta la credencial local de gh. La ventana pública autorizada incluye los siete repositorios requeridos y se cerrará al finalizar las validaciones y merges.\n\nValidación ejecutada: 173/173 .NET Docker, incluidas 24 integraciones con Kestrel Production, JwtBearer y MySQL reales con datos/JWT sintéticos; 182/182 React. Seis YAML, 25 focales de acceso con dobles, seis regresiones con Git real y reconstrucción Release exacta. Revisión local LEG de 42 miembros y DOC de 334 símbolos/cuatro diagramas; ERR-01..08 con código, pruebas serializadas y resultados/commits/hashes. No certifica todas las modalidades con datos productivos ni despliegue IIS.\n\nCore run 46162793899 aprobó reconstrucción, preflight, build, perfiles seleccionados y gate inmutable; esta actualización solo agrega metadatos y evidencia. Los workflows satélite omiten sus tests de solución en eventos PR; esos skips no se cuentan como pruebas ejecutadas. [Entrega y evidencia](https://github.com/miguelurueta/DocuArchiCore/blob/scrum-488-radicacion-actualizacion-politica-errore/Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/15-Entrega-Remota.md).\n\nEl checkpoint final de los checkouts habituales y la restauración PRIVATE se verifican después del merge. Se preservan el prompt y la configuración personal de Visual Studio, sin nuevos worktrees ni despliegue.\n\nLa planeación y tareas conservan el snapshot previamente validado. El avance posterior queda en las rutas de evidencia/estado permitidas; se reprodujo PASS del gate original con la atestación real, sin modificar su código ni su lista permitida.",
+    "title": "SCRUM-488: diagnóstico seguro y mensajes de política de terminación",
+    "base": "main",
+    "base_sha": "0189aec7a3c6d4be1b825a1fcdbc45d54b5795cb",
+    "head": "scrum-488-radicacion-actualizacion-politica-errore",
+    "head_sha": "6e8c0cba25595536f91347f5dacacd04d60ea48c",
+    "head_repo_id": 1106216766,
+    "head_repo_full_name": "miguelurueta/DocuArchiCore",
+    "merge_commit_sha": "f96a5e747519236779e3a0e5ed2e647085c5c253",
+    "user": {
+      "login": "miguelurueta",
+      "name": "miguelurueta",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/196410380?v=4",
+      "id": 196410380
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-11-27T12:01:05Z",
+    "updated_at": "2026-11-28T17:13:01Z",
+    "closed_at": "2026-11-28T17:13:01Z",
+    "merged_at": "2026-11-28T17:13:00Z",
+    "commits": 28,
+    "changed_files": 237,
+    "additions": 41588,
+    "deletions": 58,
+    "display_url": "https://github.com/miguelurueta/DocuArchiCore/pull/798",
+    "display_title": "SCRUM-488: diagnóstico seguro y mensajes de política de terminación"
+  },
+  "ci": {
+    "runId": 46167909192,
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 141049474918,
+        "name": "Detect immutable validation plan",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 46167909192,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Checkout repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Resolve explicit event SHAs and changed paths",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Create plan and locate a compatible remote attestation",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Upload normalized validation plan",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          }
+        ]
+      },
+      {
+        "id": 141049570538,
+        "name": "Validate submitted Email diagrams and semantic source references",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 46167909192,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Enable long Git paths",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Checkout verified Core commit",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-dotnet@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Reconstruct libraries and validate submitted documentation",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Post Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Post Run actions/setup-dotnet@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          }
+        ]
+      },
+      {
+        "id": 141049572194,
+        "name": "Validate immutable unit",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 46167909192,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 141050549713,
+        "name": "Immutable validation gate",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 46167909192,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Require documentation contract result",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 2
+          },
+          {
+            "name": "Checkout gate implementation",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Download normalized validation plan",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Materialize validation-gate inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Download current immutable attestation",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6
+          },
+          {
+            "name": "Evaluate immutable validation gate",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          }
+        ]
+      },
+      {
+        "id": 141050650787,
+        "name": "CI flow summary",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 46167909192,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Publish validation summary",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          }
+        ]
+      }
+    ]
+  },
+  "checkedAtUtc": "2026-11-28T17:13:21.047Z"
+}

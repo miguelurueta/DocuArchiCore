@@ -1,9 +1,8 @@
+# jira-scrum-488 Specification
+
 ## Purpose
-
 Definir el incremento diagnóstico compatible y seguro del GET existente de política de terminación de Radicación, preservando sus reglas, correlación, preparación exitosa y ausencia de escrituras.
-
-## ADDED Requirements
-
+## Requirements
 ### Requirement: RQ-01 Contrato público estable
 
 El sistema MUST conservar endpoint, autenticación, códigos/HTTP, message, errors[].Code/Type/Message/Field y estructura de UserMessage, data nula, meta.Status/ResponseVersion, casing y remapeos del baseline.
@@ -148,5 +147,4 @@ El cambio MUST conservar documentación propia SCRUM-488 y antecedentes separado
 - **WHEN** se coordina implementación o publicación
 - **THEN** el traspaso incluye normas, archivos, commits y evidencias; pendientes impiden declarar cumplimiento y no se agrega CI de validación documental
 
-
-Ampliación autorizada por el usuario: `errors[].UserMessage` explica la condición tipada comprobada e indica el siguiente paso. Se conserva el mensaje genérico del catálogo cuando falta un diagnóstico reconocido. Los textos usan constantes controladas; no incluyen SQL, nombres ajenos ni datos del proveedor. `message`, `errors[].Message`, códigos, HTTP y estructura permanecen compatibles. Véase [mensajes detallados](../../../../../Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/12-Mensajes-Funcionales-Detallados.md).
+Ampliación autorizada por el usuario: `errors[].UserMessage` explica la condición tipada comprobada e indica el siguiente paso. Se conserva el mensaje genérico del catálogo cuando falta un diagnóstico reconocido. Los textos usan constantes controladas; no incluyen SQL, nombres ajenos ni datos del proveedor. `message`, `errors[].Message`, códigos, HTTP y estructura permanecen compatibles. Véase [mensajes detallados](../../../Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/12-Mensajes-Funcionales-Detallados.md).

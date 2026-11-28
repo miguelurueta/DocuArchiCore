@@ -13,7 +13,7 @@ Las instrucciones del coordinador no se heredan automáticamente. Aplicar:
 ## Alcance y evidencia
 
 Fuente por bytes: [prompt-origen.md](../evidencias/prompt-origen.md).
-Diseño: [design.md](../../../../../../openspec/changes/scrum-488-radicacion-actualizacion-politica-errore/design.md).
+Diseño: [design.md](../../../../../../openspec/changes/archive/2026-11-28-scrum-488-radicacion-actualizacion-politica-errore/design.md).
 Requisitos: RQ-01..RQ-12; decisiones D-01..D-09 del cambio.
 Ampliación autorizada por el usuario: detallar `errors[].UserMessage` según la condición tipada confirmada en la fábrica `Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs`. Preservar `message`, `errors[].Message`, Code, HTTP, casing, correlación y metadata. La excepción a la igualdad literal del UserMessage genérico queda documentada en el incremento propio SCRUM-488. Reutilizar ERR/LEG/DOC enlazados en este traspaso; no aceptar texto libre del proveedor ni nombres, identificadores o destinos ajenos en el mensaje del usuario. Validar respuesta serializada en Docker, compatibilidad React y actualizar revisión por hash antes de publicar.
 
