@@ -1,11 +1,9 @@
 {
   "issueKey": "SCRUM-488",
-  "status": "pending",
+  "status": "passed",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-27T22:12:56.880Z",
-  "pending": [
-    "Reconstrucción exacta y checkpoint development pendientes antes de publicar; entrega final requiere merges en origin/main."
-  ],
+  "reviewedAtUtc": "2026-11-28T01:48:07.918Z",
+  "pending": [],
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
     "reviewedAtUtc": "2026-11-27T21:57:08.794Z",
@@ -318,15 +316,15 @@
         "explanation": "Los 25 rechazos HTTP conservan status, message exacto, Code/Type/Message/Field, data nula y RequestId. UserMessage explica la condición tipada por autorización del usuario; el catálogo se mantiene como fallback sin diagnóstico o motivo reconocido. Los tres modos exitosos mantienen sus DTOs.",
         "code": {
           "path": "../MiApp.Services/Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs",
-          "sha256": "031cd97ab93dc805ac98d7c98deab8739ce991c88fe37d6731b7832472465610"
+          "sha256": "266939f1fbc717050d3a39f4933f0a463f86d48dfdf7ec1cac3ec140039fe507"
         },
         "test": {
           "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs",
-          "sha256": "e18f163c7f58f4dfbdae11ecedbc5d1e21275dc6a77fe4e84d604db216328ed7"
+          "sha256": "9bd2287e278de1aac6b444ed901c541ca9a498f4cd248b7fb3c24fb1f68bf93e"
         },
         "result": {
           "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/scrum488-docker.trx",
-          "sha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c"
+          "sha256": "4abd43666ca691928aa530d52b83f16548a86e6c76b34a53fdbdd2c3777a3974"
         },
         "testCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/docker/run-scrum488.ps1 -ArtifactsPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s488docker-8bda74dbcf1f446b93c88f410cfc2b23\\artifacts -TestFilter \"(FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowTerminationPolicyGateway|FullyQualifiedName~WorkflowManagedDestinationPolicyResolver|FullyQualifiedName~WorkflowPreviewServiceTests|FullyQualifiedName~WorkflowManagedDestinationResolverTests|FullyQualifiedName~WorkflowTerminationErrorHostingTests|FullyQualifiedName~Scrum418DocumentationContractTests|FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests|FullyQualifiedName~WorkflowErrorCatalogDocumentationTests)&FullyQualifiedName!~RadicationCompletionPolicyRealDataTests\"",
         "testOutcome": "passed"
@@ -337,15 +335,15 @@
         "explanation": "La respuesta HTTP serializada Production expone Stage/Operation/TechnicalCode/TechnicalDetail. Las condiciones comprobadas se proyectan mediante constantes controladas separadas de UserMessage; se conserva el origen tipado sin inventar causas desconocidas.",
         "code": {
           "path": "../MiApp.Services/Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs",
-          "sha256": "031cd97ab93dc805ac98d7c98deab8739ce991c88fe37d6731b7832472465610"
+          "sha256": "266939f1fbc717050d3a39f4933f0a463f86d48dfdf7ec1cac3ec140039fe507"
         },
         "test": {
           "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs",
-          "sha256": "e18f163c7f58f4dfbdae11ecedbc5d1e21275dc6a77fe4e84d604db216328ed7"
+          "sha256": "9bd2287e278de1aac6b444ed901c541ca9a498f4cd248b7fb3c24fb1f68bf93e"
         },
         "result": {
           "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/scrum488-docker.trx",
-          "sha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c"
+          "sha256": "4abd43666ca691928aa530d52b83f16548a86e6c76b34a53fdbdd2c3777a3974"
         },
         "testCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/docker/run-scrum488.ps1 -ArtifactsPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s488docker-8bda74dbcf1f446b93c88f410cfc2b23\\artifacts -TestFilter \"(FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowTerminationPolicyGateway|FullyQualifiedName~WorkflowManagedDestinationPolicyResolver|FullyQualifiedName~WorkflowPreviewServiceTests|FullyQualifiedName~WorkflowManagedDestinationResolverTests|FullyQualifiedName~WorkflowTerminationErrorHostingTests|FullyQualifiedName~Scrum418DocumentationContractTests|FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests|FullyQualifiedName~WorkflowErrorCatalogDocumentationTests)&FullyQualifiedName!~RadicationCompletionPolicyRealDataTests\"",
         "testOutcome": "passed"
@@ -360,11 +358,11 @@
         },
         "test": {
           "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs",
-          "sha256": "e18f163c7f58f4dfbdae11ecedbc5d1e21275dc6a77fe4e84d604db216328ed7"
+          "sha256": "9bd2287e278de1aac6b444ed901c541ca9a498f4cd248b7fb3c24fb1f68bf93e"
         },
         "result": {
           "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/scrum488-docker.trx",
-          "sha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c"
+          "sha256": "4abd43666ca691928aa530d52b83f16548a86e6c76b34a53fdbdd2c3777a3974"
         },
         "testCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/docker/run-scrum488.ps1 -ArtifactsPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s488docker-8bda74dbcf1f446b93c88f410cfc2b23\\artifacts -TestFilter \"(FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowTerminationPolicyGateway|FullyQualifiedName~WorkflowManagedDestinationPolicyResolver|FullyQualifiedName~WorkflowPreviewServiceTests|FullyQualifiedName~WorkflowManagedDestinationResolverTests|FullyQualifiedName~WorkflowTerminationErrorHostingTests|FullyQualifiedName~Scrum418DocumentationContractTests|FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests|FullyQualifiedName~WorkflowErrorCatalogDocumentationTests)&FullyQualifiedName!~RadicationCompletionPolicyRealDataTests\"",
         "testOutcome": "passed"
@@ -375,15 +373,15 @@
         "explanation": "Las pruebas HTTP introducen SQL, password, rutas y sentinelas antes y después de 2000 caracteres y verifican su ausencia en JSON y logs. La selección de contenido permitido precede al truncado. UserMessage se construye exclusivamente con constantes controladas; los 24 casos Docker verifican sanitización.",
         "code": {
           "path": "../MiApp.Services/Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs",
-          "sha256": "031cd97ab93dc805ac98d7c98deab8739ce991c88fe37d6731b7832472465610"
+          "sha256": "266939f1fbc717050d3a39f4933f0a463f86d48dfdf7ec1cac3ec140039fe507"
         },
         "test": {
           "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs",
-          "sha256": "e18f163c7f58f4dfbdae11ecedbc5d1e21275dc6a77fe4e84d604db216328ed7"
+          "sha256": "9bd2287e278de1aac6b444ed901c541ca9a498f4cd248b7fb3c24fb1f68bf93e"
         },
         "result": {
           "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/scrum488-docker.trx",
-          "sha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c"
+          "sha256": "4abd43666ca691928aa530d52b83f16548a86e6c76b34a53fdbdd2c3777a3974"
         },
         "testCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/docker/run-scrum488.ps1 -ArtifactsPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s488docker-8bda74dbcf1f446b93c88f410cfc2b23\\artifacts -TestFilter \"(FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowTerminationPolicyGateway|FullyQualifiedName~WorkflowManagedDestinationPolicyResolver|FullyQualifiedName~WorkflowPreviewServiceTests|FullyQualifiedName~WorkflowManagedDestinationResolverTests|FullyQualifiedName~WorkflowTerminationErrorHostingTests|FullyQualifiedName~Scrum418DocumentationContractTests|FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests|FullyQualifiedName~WorkflowErrorCatalogDocumentationTests)&FullyQualifiedName!~RadicationCompletionPolicyRealDataTests\"",
         "testOutcome": "passed"
@@ -398,11 +396,11 @@
         },
         "test": {
           "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyDockerTests.cs",
-          "sha256": "0277c9090be035495d6793172774824b465dcbc5ec9350374b82c31fe5c7f9d6"
+          "sha256": "8b12f18ffdbc5922360ea45e5bbc98925591b9534197a785f94b3930a6331dcd"
         },
         "result": {
           "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/resultados.json",
-          "sha256": "abe2ca56d3e9493d8018c7860cf689442af1e8b5d9eaa161181d346e88694d84"
+          "sha256": "6c741f0d377c8224ad891f94d06f5e5b141e7edf616d60976f46310ffcfcb173"
         },
         "testCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/docker/run-scrum488.ps1 -ArtifactsPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s488docker-8bda74dbcf1f446b93c88f410cfc2b23\\artifacts -TestFilter \"(FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowTerminationPolicyGateway|FullyQualifiedName~WorkflowManagedDestinationPolicyResolver|FullyQualifiedName~WorkflowPreviewServiceTests|FullyQualifiedName~WorkflowManagedDestinationResolverTests|FullyQualifiedName~WorkflowTerminationErrorHostingTests|FullyQualifiedName~Scrum418DocumentationContractTests|FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests|FullyQualifiedName~WorkflowErrorCatalogDocumentationTests)&FullyQualifiedName!~RadicationCompletionPolicyRealDataTests\"",
         "testOutcome": "passed"
@@ -417,11 +415,11 @@
         },
         "test": {
           "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyDockerTests.cs",
-          "sha256": "0277c9090be035495d6793172774824b465dcbc5ec9350374b82c31fe5c7f9d6"
+          "sha256": "8b12f18ffdbc5922360ea45e5bbc98925591b9534197a785f94b3930a6331dcd"
         },
         "result": {
           "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/resultados.json",
-          "sha256": "abe2ca56d3e9493d8018c7860cf689442af1e8b5d9eaa161181d346e88694d84"
+          "sha256": "6c741f0d377c8224ad891f94d06f5e5b141e7edf616d60976f46310ffcfcb173"
         },
         "testCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/docker/run-scrum488.ps1 -ArtifactsPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s488docker-8bda74dbcf1f446b93c88f410cfc2b23\\artifacts -TestFilter \"(FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowTerminationPolicyGateway|FullyQualifiedName~WorkflowManagedDestinationPolicyResolver|FullyQualifiedName~WorkflowPreviewServiceTests|FullyQualifiedName~WorkflowManagedDestinationResolverTests|FullyQualifiedName~WorkflowTerminationErrorHostingTests|FullyQualifiedName~Scrum418DocumentationContractTests|FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests|FullyQualifiedName~WorkflowErrorCatalogDocumentationTests)&FullyQualifiedName!~RadicationCompletionPolicyRealDataTests\"",
         "testOutcome": "passed"
@@ -432,15 +430,15 @@
         "explanation": "Se contrastaron MVC PascalCase, AppResponses/DTOs, catálogo, HTTP y remapeos. Solo se amplía el texto de UserMessage por autorización expresa; se conservan root message, Code y HTTP. React ya prioriza ese campo: 182/182 pruebas actuales aprobadas. La regresión documental comprueba contratos históricos.",
         "code": {
           "path": "../MiApp.Services/Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs",
-          "sha256": "031cd97ab93dc805ac98d7c98deab8739ce991c88fe37d6731b7832472465610"
+          "sha256": "266939f1fbc717050d3a39f4933f0a463f86d48dfdf7ec1cac3ec140039fe507"
         },
         "test": {
           "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs",
-          "sha256": "e18f163c7f58f4dfbdae11ecedbc5d1e21275dc6a77fe4e84d604db216328ed7"
+          "sha256": "9bd2287e278de1aac6b444ed901c541ca9a498f4cd248b7fb3c24fb1f68bf93e"
         },
         "result": {
           "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/scrum488-docker.trx",
-          "sha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c"
+          "sha256": "4abd43666ca691928aa530d52b83f16548a86e6c76b34a53fdbdd2c3777a3974"
         },
         "testCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/docker/run-scrum488.ps1 -ArtifactsPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s488docker-8bda74dbcf1f446b93c88f410cfc2b23\\artifacts -TestFilter \"(FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowTerminationPolicyGateway|FullyQualifiedName~WorkflowManagedDestinationPolicyResolver|FullyQualifiedName~WorkflowPreviewServiceTests|FullyQualifiedName~WorkflowManagedDestinationResolverTests|FullyQualifiedName~WorkflowTerminationErrorHostingTests|FullyQualifiedName~Scrum418DocumentationContractTests|FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests|FullyQualifiedName~WorkflowErrorCatalogDocumentationTests)&FullyQualifiedName!~RadicationCompletionPolicyRealDataTests\"",
         "testOutcome": "passed"
@@ -455,11 +453,11 @@
         },
         "test": {
           "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyDockerTests.cs",
-          "sha256": "0277c9090be035495d6793172774824b465dcbc5ec9350374b82c31fe5c7f9d6"
+          "sha256": "8b12f18ffdbc5922360ea45e5bbc98925591b9534197a785f94b3930a6331dcd"
         },
         "result": {
           "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/resultados.json",
-          "sha256": "abe2ca56d3e9493d8018c7860cf689442af1e8b5d9eaa161181d346e88694d84"
+          "sha256": "6c741f0d377c8224ad891f94d06f5e5b141e7edf616d60976f46310ffcfcb173"
         },
         "testCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/docker/run-scrum488.ps1 -ArtifactsPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s488docker-8bda74dbcf1f446b93c88f410cfc2b23\\artifacts -TestFilter \"(FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowTerminationPolicyGateway|FullyQualifiedName~WorkflowManagedDestinationPolicyResolver|FullyQualifiedName~WorkflowPreviewServiceTests|FullyQualifiedName~WorkflowManagedDestinationResolverTests|FullyQualifiedName~WorkflowTerminationErrorHostingTests|FullyQualifiedName~Scrum418DocumentationContractTests|FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests|FullyQualifiedName~WorkflowErrorCatalogDocumentationTests)&FullyQualifiedName!~RadicationCompletionPolicyRealDataTests\"",
         "testOutcome": "passed"
@@ -527,5 +525,209 @@
   "skill": "backend-architecture-review",
   "requiredE2E": true,
   "e2eEvidence": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-vigente.json; Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/live-real-data.json (histórico parcial)",
-  "findings": []
+  "findings": [],
+  "commitSha": "1683db4ad1a63a4fdfbd378297ed068896e17206",
+  "reviewSummary": "Inspección del alcance de diez archivos productivos: capas Models/Repository/Services/API, entradas históricas compatibles, lecturas parametrizadas y cancelables, errores tipados y proyección segura. 42 miembros LEG con hash; DOC de 334 símbolos y cuatro diagramas; 173/173 .NET Docker (24 integraciones Production reales con datos/JWT sintéticos), 182/182 React; reconstrucción exacta de siete commits Release y checkpoint development Debug aprobados. La ejecución real histórica sigue siendo parcial. CI, merge y entrega local final se validan en sus etapas y no se certifican por esta revisión.",
+  "localDeliveryReview": {
+    "stage": "development",
+    "result": "PASS",
+    "buildExitCode": 0,
+    "sourceCommit": "d7fe8678325b0a6127e96f53853d1667b48b13fa",
+    "receipt": ".git/opsxj/local-delivery/SCRUM-488/development.receipt.json",
+    "note": "Ejecutado en checkouts principales; ramas fuente restauradas para publicación. Checkpoint final después de merges."
+  },
+  "evidenceLineEndingReview": [
+    {
+      "requirement": "ERR-01",
+      "field": "code",
+      "path": "../MiApp.Services/Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs",
+      "previousSha256": "031cd97ab93dc805ac98d7c98deab8739ce991c88fe37d6731b7832472465610",
+      "checkoutSha256": "266939f1fbc717050d3a39f4933f0a463f86d48dfdf7ec1cac3ec140039fe507",
+      "commitSha256": "4326eedfbd100b23dfee414625831e4761db94b77f694b6dae4e38dc681eafa9",
+      "executedCommit": "50b127aeaac09523fa4dcad85927857db321182e",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-01",
+      "field": "test",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs",
+      "previousSha256": "e18f163c7f58f4dfbdae11ecedbc5d1e21275dc6a77fe4e84d604db216328ed7",
+      "checkoutSha256": "9bd2287e278de1aac6b444ed901c541ca9a498f4cd248b7fb3c24fb1f68bf93e",
+      "commitSha256": "e18f163c7f58f4dfbdae11ecedbc5d1e21275dc6a77fe4e84d604db216328ed7",
+      "executedCommit": "b0e3b5dfabe7905b4ad2272fd4d13ddd833bb00b",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-01",
+      "field": "result",
+      "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/scrum488-docker.trx",
+      "previousSha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c",
+      "checkoutSha256": "4abd43666ca691928aa530d52b83f16548a86e6c76b34a53fdbdd2c3777a3974",
+      "commitSha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-02",
+      "field": "code",
+      "path": "../MiApp.Services/Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs",
+      "previousSha256": "031cd97ab93dc805ac98d7c98deab8739ce991c88fe37d6731b7832472465610",
+      "checkoutSha256": "266939f1fbc717050d3a39f4933f0a463f86d48dfdf7ec1cac3ec140039fe507",
+      "commitSha256": "4326eedfbd100b23dfee414625831e4761db94b77f694b6dae4e38dc681eafa9",
+      "executedCommit": "50b127aeaac09523fa4dcad85927857db321182e",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-02",
+      "field": "test",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs",
+      "previousSha256": "e18f163c7f58f4dfbdae11ecedbc5d1e21275dc6a77fe4e84d604db216328ed7",
+      "checkoutSha256": "9bd2287e278de1aac6b444ed901c541ca9a498f4cd248b7fb3c24fb1f68bf93e",
+      "commitSha256": "e18f163c7f58f4dfbdae11ecedbc5d1e21275dc6a77fe4e84d604db216328ed7",
+      "executedCommit": "b0e3b5dfabe7905b4ad2272fd4d13ddd833bb00b",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-02",
+      "field": "result",
+      "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/scrum488-docker.trx",
+      "previousSha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c",
+      "checkoutSha256": "4abd43666ca691928aa530d52b83f16548a86e6c76b34a53fdbdd2c3777a3974",
+      "commitSha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-03",
+      "field": "test",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs",
+      "previousSha256": "e18f163c7f58f4dfbdae11ecedbc5d1e21275dc6a77fe4e84d604db216328ed7",
+      "checkoutSha256": "9bd2287e278de1aac6b444ed901c541ca9a498f4cd248b7fb3c24fb1f68bf93e",
+      "commitSha256": "e18f163c7f58f4dfbdae11ecedbc5d1e21275dc6a77fe4e84d604db216328ed7",
+      "executedCommit": "b0e3b5dfabe7905b4ad2272fd4d13ddd833bb00b",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-03",
+      "field": "result",
+      "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/scrum488-docker.trx",
+      "previousSha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c",
+      "checkoutSha256": "4abd43666ca691928aa530d52b83f16548a86e6c76b34a53fdbdd2c3777a3974",
+      "commitSha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-04",
+      "field": "code",
+      "path": "../MiApp.Services/Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs",
+      "previousSha256": "031cd97ab93dc805ac98d7c98deab8739ce991c88fe37d6731b7832472465610",
+      "checkoutSha256": "266939f1fbc717050d3a39f4933f0a463f86d48dfdf7ec1cac3ec140039fe507",
+      "commitSha256": "4326eedfbd100b23dfee414625831e4761db94b77f694b6dae4e38dc681eafa9",
+      "executedCommit": "50b127aeaac09523fa4dcad85927857db321182e",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-04",
+      "field": "test",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs",
+      "previousSha256": "e18f163c7f58f4dfbdae11ecedbc5d1e21275dc6a77fe4e84d604db216328ed7",
+      "checkoutSha256": "9bd2287e278de1aac6b444ed901c541ca9a498f4cd248b7fb3c24fb1f68bf93e",
+      "commitSha256": "e18f163c7f58f4dfbdae11ecedbc5d1e21275dc6a77fe4e84d604db216328ed7",
+      "executedCommit": "b0e3b5dfabe7905b4ad2272fd4d13ddd833bb00b",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-04",
+      "field": "result",
+      "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/scrum488-docker.trx",
+      "previousSha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c",
+      "checkoutSha256": "4abd43666ca691928aa530d52b83f16548a86e6c76b34a53fdbdd2c3777a3974",
+      "commitSha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-05",
+      "field": "test",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyDockerTests.cs",
+      "previousSha256": "0277c9090be035495d6793172774824b465dcbc5ec9350374b82c31fe5c7f9d6",
+      "checkoutSha256": "8b12f18ffdbc5922360ea45e5bbc98925591b9534197a785f94b3930a6331dcd",
+      "commitSha256": "0277c9090be035495d6793172774824b465dcbc5ec9350374b82c31fe5c7f9d6",
+      "executedCommit": "b0e3b5dfabe7905b4ad2272fd4d13ddd833bb00b",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-05",
+      "field": "result",
+      "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/resultados.json",
+      "previousSha256": "abe2ca56d3e9493d8018c7860cf689442af1e8b5d9eaa161181d346e88694d84",
+      "checkoutSha256": "6c741f0d377c8224ad891f94d06f5e5b141e7edf616d60976f46310ffcfcb173",
+      "commitSha256": "abe2ca56d3e9493d8018c7860cf689442af1e8b5d9eaa161181d346e88694d84",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-06",
+      "field": "test",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyDockerTests.cs",
+      "previousSha256": "0277c9090be035495d6793172774824b465dcbc5ec9350374b82c31fe5c7f9d6",
+      "checkoutSha256": "8b12f18ffdbc5922360ea45e5bbc98925591b9534197a785f94b3930a6331dcd",
+      "commitSha256": "0277c9090be035495d6793172774824b465dcbc5ec9350374b82c31fe5c7f9d6",
+      "executedCommit": "b0e3b5dfabe7905b4ad2272fd4d13ddd833bb00b",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-06",
+      "field": "result",
+      "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/resultados.json",
+      "previousSha256": "abe2ca56d3e9493d8018c7860cf689442af1e8b5d9eaa161181d346e88694d84",
+      "checkoutSha256": "6c741f0d377c8224ad891f94d06f5e5b141e7edf616d60976f46310ffcfcb173",
+      "commitSha256": "abe2ca56d3e9493d8018c7860cf689442af1e8b5d9eaa161181d346e88694d84",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-07",
+      "field": "code",
+      "path": "../MiApp.Services/Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs",
+      "previousSha256": "031cd97ab93dc805ac98d7c98deab8739ce991c88fe37d6731b7832472465610",
+      "checkoutSha256": "266939f1fbc717050d3a39f4933f0a463f86d48dfdf7ec1cac3ec140039fe507",
+      "commitSha256": "4326eedfbd100b23dfee414625831e4761db94b77f694b6dae4e38dc681eafa9",
+      "executedCommit": "50b127aeaac09523fa4dcad85927857db321182e",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-07",
+      "field": "test",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs",
+      "previousSha256": "e18f163c7f58f4dfbdae11ecedbc5d1e21275dc6a77fe4e84d604db216328ed7",
+      "checkoutSha256": "9bd2287e278de1aac6b444ed901c541ca9a498f4cd248b7fb3c24fb1f68bf93e",
+      "commitSha256": "e18f163c7f58f4dfbdae11ecedbc5d1e21275dc6a77fe4e84d604db216328ed7",
+      "executedCommit": "b0e3b5dfabe7905b4ad2272fd4d13ddd833bb00b",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-07",
+      "field": "result",
+      "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/scrum488-docker.trx",
+      "previousSha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c",
+      "checkoutSha256": "4abd43666ca691928aa530d52b83f16548a86e6c76b34a53fdbdd2c3777a3974",
+      "commitSha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-08",
+      "field": "test",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyDockerTests.cs",
+      "previousSha256": "0277c9090be035495d6793172774824b465dcbc5ec9350374b82c31fe5c7f9d6",
+      "checkoutSha256": "8b12f18ffdbc5922360ea45e5bbc98925591b9534197a785f94b3930a6331dcd",
+      "commitSha256": "0277c9090be035495d6793172774824b465dcbc5ec9350374b82c31fe5c7f9d6",
+      "executedCommit": "b0e3b5dfabe7905b4ad2272fd4d13ddd833bb00b",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-08",
+      "field": "result",
+      "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/resultados.json",
+      "previousSha256": "abe2ca56d3e9493d8018c7860cf689442af1e8b5d9eaa161181d346e88694d84",
+      "checkoutSha256": "6c741f0d377c8224ad891f94d06f5e5b141e7edf616d60976f46310ffcfcb173",
+      "commitSha256": "abe2ca56d3e9493d8018c7860cf689442af1e8b5d9eaa161181d346e88694d84",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    }
+  ]
 }
