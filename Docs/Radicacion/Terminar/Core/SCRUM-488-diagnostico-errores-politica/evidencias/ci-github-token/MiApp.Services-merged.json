@@ -1,0 +1,218 @@
+{
+  "repo": "MiApp.Services",
+  "pr": {
+    "url": "https://github.com/miguelurueta/MiApp.Services/pull/344",
+    "number": 344,
+    "state": "closed",
+    "merged": true,
+    "mergeable": false,
+    "draft": false,
+    "body": "La consulta de política agrupaba condiciones diferentes en un mismo mensaje. Propaga diagnósticos tipados y genera UserMessage con la causa comprobada y el siguiente paso. Mantiene códigos, HTTP, message y campos existentes; conserva el catálogo genérico si falta diagnóstico y evita datos del proveedor.\n\nDependencias integradas: Models #150 (2f98bdd1560cd75017df8b7b0257db8b2836458c), Repository #234 (e5c33bf78e5bc71c4a93005fe5f7a93b62e25d3b). HEAD revisado: 0a18dc1704df6d42b8be18be020368208c81f3cc.\n\nCI usa github.token y checkout-core fijado en 3e670f636a909b3b8d4bd28e87669dc5eca387aa; dependencias públicas sin PAT. La autorización temporal pública se cierra al terminar los merges. No se cambian secretos.\n\nValidación: 173/173 .NET en Docker, incluidas 24 integraciones con Program/Kestrel Production, JWT sintético y MySQL real; 182/182 React. Las pruebas sintéticas no certifican datos productivos. 25 focales de acceso, seis regresiones Git y reconstrucción Release de los siete SHAs exactos. CI remoto de este HEAD obligatorio antes del merge.\n\n[Evidencia y traspaso](https://github.com/miguelurueta/DocuArchiCore/blob/scrum-488-radicacion-actualizacion-politica-errore/Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/traspasos/MiApp.Services.md). Normas explícitas: [ERR-01..08](https://github.com/miguelurueta/DocuArchiCore/blob/main/Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md), [LEG-01..08](https://github.com/miguelurueta/DocuArchiCore/blob/main/Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md), [DOC-01..08](https://github.com/miguelurueta/DocuArchiCore/blob/main/Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md). apiErrorReview incluye evidencia por requisito, hashes y pruebas serializadas/causa/sanitización/correlación/Production. Coordinador #798.",
+    "title": "SCRUM-488: conservar causas y explicar errores de política de terminación",
+    "base": "main",
+    "base_sha": "d614447d971bf921006f93e60ecb9bb0ad9e84e9",
+    "head": "scrum-488-radicacion-actualizacion-politica-errore",
+    "head_sha": "0a18dc1704df6d42b8be18be020368208c81f3cc",
+    "head_repo_id": 1106239809,
+    "head_repo_full_name": "miguelurueta/MiApp.Services",
+    "merge_commit_sha": "d57fee667ea8b75ae0473b0c098c834f396729a1",
+    "user": {
+      "login": "miguelurueta",
+      "name": "miguelurueta",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/196410380?v=4",
+      "id": 196410380
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-11-28T16:10:58Z",
+    "updated_at": "2026-11-28T16:21:20Z",
+    "closed_at": "2026-11-28T16:21:20Z",
+    "merged_at": "2026-11-28T16:21:20Z",
+    "commits": 4,
+    "changed_files": 7,
+    "additions": 713,
+    "deletions": 347,
+    "display_url": "https://github.com/miguelurueta/MiApp.Services/pull/344",
+    "display_title": "SCRUM-488: conservar causas y explicar errores de política de terminación"
+  },
+  "ci": {
+    "runId": 46163767976,
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 141036650379,
+        "name": "Detect Build-Relevant Changes",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 46163767976,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Checkout repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Detect build-relevant changes",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Post Checkout repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          }
+        ]
+      },
+      {
+        "id": 141036681075,
+        "name": "Multi Repo Backend Build",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 46163767976,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Enable long Git paths",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Checkout DocuArchiCore",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Normalize DocuArchiCore origin",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Setup .NET",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Configure dependency access",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Reconstruct multi-repo workspace",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Checkout changed satellite repository ref",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Cache NuGet packages",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Print reconstructed repository heads",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Select validation target",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Restore validation target",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Build validation target",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Test backend solution",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 15
+          },
+          {
+            "name": "Upload validation artifacts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "Post Cache NuGet packages",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 30
+          },
+          {
+            "name": "Post Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 31
+          },
+          {
+            "name": "Post Setup .NET",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 32
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 33
+          }
+        ]
+      }
+    ]
+  },
+  "checkedAtUtc": "2026-11-28T16:21:51.651Z"
+}

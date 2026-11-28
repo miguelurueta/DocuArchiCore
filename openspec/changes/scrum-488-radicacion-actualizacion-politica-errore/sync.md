@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-488`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | diagnostico HTTP y correlacion de frontera del GET | pending | n/a | pending | in_progress |
+| DocuArchi.Api | yes | implementation_required | diagnostico HTTP y correlacion de frontera del GET | done | https://github.com/miguelurueta/DocuArchi.Api/pull/270 | pending | merged |
 | DocuArchiCore | yes | implementation_required | OpenSpec pruebas documentacion y evidencia de integracion | done | https://github.com/miguelurueta/DocuArchiCore/pull/798 | pending | ci_pending |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | compatibilidad de AppMeta.Metadata existente sin cambios de codigo | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | propagacion de motivos y proyeccion segura del GET | pending | n/a | pending | in_progress |
-| MiApp.Repository | yes | implementation_required | captura compatible de causa en lectura de politica | done | https://github.com/miguelurueta/MiApp.Repository/pull/234 | pending | ci_pending |
+| MiApp.Services | yes | implementation_required | propagacion de motivos y proyeccion segura del GET | done | https://github.com/miguelurueta/MiApp.Services/pull/344 | pending | merged |
+| MiApp.Repository | yes | implementation_required | captura compatible de causa en lectura de politica | done | https://github.com/miguelurueta/MiApp.Repository/pull/234 | pending | merged |
 | MiApp.Models | yes | implementation_required | transporte interno tipado del diagnostico de politica | done | https://github.com/miguelurueta/MiApp.Models/pull/150 | pending | merged |
 
 ## Operating Rule
@@ -73,3 +73,7 @@ Models #150 pasó CI y se mergeó en 2f98bdd1560cd75017df8b7b0257db8b2836458c. R
 ## Corrección posterior: github.token
 
 El usuario indicó usar github.token. Los cinco workflows modificados usan el token automático para checkout y acceso anónimo para dependencias públicas. Se amplía la ventana final a los siete repositorios requeridos por el catálogo, sin cambios ni PR en DTOs/Abstractions. La continuación pasó 25 focales, análisis YAML y reconstrucción por SHAs exactos; falta comprobar CI remoto. No se cambian secretos ni se copia la credencial de gh. Evidencia: 14-CI-Github-Token.md y evidencias/ci-github-token/.
+
+## Resultado de CI con github.token
+
+Los tres satélites restantes pasaron checkout, reconstrucción y build en sus HEAD finales y se integraron en orden. Core pasó el conjunto inmutable sobre 719e55f627eb30774690695f70f9d10ea07d36b3; esta actualización solo agrega metadatos y evidencia. Detalle en 15-Entrega-Remota.md. Faltan merge coordinador, checkpoint final y restitución PRIVATE, que se registrarán solo cuando ocurran.

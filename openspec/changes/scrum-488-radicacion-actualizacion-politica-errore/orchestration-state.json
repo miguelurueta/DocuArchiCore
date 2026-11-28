@@ -6,7 +6,7 @@
   "flowRunId": "041a0dd092894dc4aee1dc5a28a11977",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-11-27T11:46:35.7744170Z",
-  "updatedAtUtc": "2026-11-28T15:15:14.470Z",
+  "updatedAtUtc": "2026-11-28T16:36:05.375Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -18,26 +18,26 @@
       ],
       "branch": "scrum-488-radicacion-actualizacion-politica-errore",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "waiting_dependencies"
+        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/270",
+        "number": 270,
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
-        "runId": "",
-        "conclusion": "pending",
+        "runId": "46165260374",
+        "conclusion": "success",
         "dependencySha": "",
-        "lastCheckedAtUtc": "",
+        "lastCheckedAtUtc": "2026-11-28T16:36:05.375Z",
         "errorCode": "",
         "nextAction": ""
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "7d974af32c2d2b0ef6d9161fdf1964f758b6588e",
+        "mergedAtUtc": "2026-11-28T16:35:30Z"
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "in_progress"
+      "status": "merged"
     },
     {
       "name": "DocuArchiCore",
@@ -171,26 +171,26 @@
       ],
       "branch": "scrum-488-radicacion-actualizacion-politica-errore",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "waiting_dependencies"
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/344",
+        "number": 344,
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
-        "runId": "",
-        "conclusion": "pending",
+        "runId": "46163767976",
+        "conclusion": "success",
         "dependencySha": "",
-        "lastCheckedAtUtc": "",
+        "lastCheckedAtUtc": "2026-11-28T16:21:51.651Z",
         "errorCode": "",
         "nextAction": ""
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "d57fee667ea8b75ae0473b0c098c834f396729a1",
+        "mergedAtUtc": "2026-11-28T16:21:20Z"
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "in_progress"
+      "status": "merged"
     },
     {
       "name": "MiApp.Repository",
@@ -204,24 +204,24 @@
       "pr": {
         "url": "https://github.com/miguelurueta/MiApp.Repository/pull/234",
         "number": 234,
-        "state": "ci_pending"
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
-        "runId": "46096961384",
-        "conclusion": "pending",
+        "runId": "46162230894",
+        "conclusion": "success",
         "dependencySha": "",
-        "lastCheckedAtUtc": "2026-11-28T02:20:18.902Z",
+        "lastCheckedAtUtc": "2026-11-28T16:10:59.816Z",
         "errorCode": "",
-        "nextAction": "Ejecutar CI sobre la corrección github.token en la ventana pública de siete repositorios."
+        "nextAction": ""
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "e5c33bf78e5bc71c4a93005fe5f7a93b62e25d3b",
+        "mergedAtUtc": "2026-11-28T16:03:55Z"
       },
       "opsNew": "done",
       "opsArchive": "pending",
-      "status": "ci_pending"
+      "status": "merged"
     },
     {
       "name": "MiApp.Models",
