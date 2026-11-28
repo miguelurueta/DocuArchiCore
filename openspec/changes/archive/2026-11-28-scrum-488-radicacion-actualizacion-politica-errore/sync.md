@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-488`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | diagnostico HTTP y correlacion de frontera del GET | done | https://github.com/miguelurueta/DocuArchi.Api/pull/270 | pending | merged |
-| DocuArchiCore | yes | implementation_required | OpenSpec pruebas documentacion y evidencia de integracion | done | https://github.com/miguelurueta/DocuArchiCore/pull/798 | pending | ci_pending |
+| DocuArchi.Api | yes | implementation_required | diagnostico HTTP y correlacion de frontera del GET | done | https://github.com/miguelurueta/DocuArchi.Api/pull/270 | done | archived |
+| DocuArchiCore | yes | implementation_required | OpenSpec pruebas documentacion y evidencia de integracion | done | https://github.com/miguelurueta/DocuArchiCore/pull/798 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | compatibilidad de AppMeta.Metadata existente sin cambios de codigo | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | propagacion de motivos y proyeccion segura del GET | done | https://github.com/miguelurueta/MiApp.Services/pull/344 | pending | merged |
-| MiApp.Repository | yes | implementation_required | captura compatible de causa en lectura de politica | done | https://github.com/miguelurueta/MiApp.Repository/pull/234 | pending | merged |
-| MiApp.Models | yes | implementation_required | transporte interno tipado del diagnostico de politica | done | https://github.com/miguelurueta/MiApp.Models/pull/150 | pending | merged |
+| MiApp.DTOs | yes | traceability_only | compatibilidad de AppMeta.Metadata existente sin cambios de codigo | pending | n/a | done | archived |
+| MiApp.Services | yes | implementation_required | propagacion de motivos y proyeccion segura del GET | done | https://github.com/miguelurueta/MiApp.Services/pull/344 | done | archived |
+| MiApp.Repository | yes | implementation_required | captura compatible de causa en lectura de politica | done | https://github.com/miguelurueta/MiApp.Repository/pull/234 | done | archived |
+| MiApp.Models | yes | implementation_required | transporte interno tipado del diagnostico de politica | done | https://github.com/miguelurueta/MiApp.Models/pull/150 | done | archived |
 
 ## Operating Rule
 
@@ -77,3 +77,7 @@ El usuario indicó usar github.token. Los cinco workflows modificados usan el to
 ## Resultado de CI con github.token
 
 Los tres satélites restantes pasaron checkout, reconstrucción y build en sus HEAD finales y se integraron en orden. Core pasó el conjunto inmutable sobre 719e55f627eb30774690695f70f9d10ea07d36b3; esta actualización solo agrega metadatos y evidencia. Detalle en 15-Entrega-Remota.md. Faltan merge coordinador, checkpoint final y restitución PRIVATE, que se registrarán solo cuando ocurran.
+
+## Entrega final local verificada
+
+Los cinco PRs de implementación están merged con CI success; los siete repositorios de la ventana están PRIVATE. Checkpoint final PASS en los checkouts principales, con diez archivos personales preservados y sin nuevos worktrees. Evidencia: 15-Entrega-Remota.md y evidencias/ci-github-token/. Archivo OpenSpec/cierre administrativo pendientes como etapa posterior.

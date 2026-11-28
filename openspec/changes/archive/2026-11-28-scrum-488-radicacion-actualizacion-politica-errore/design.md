@@ -218,7 +218,7 @@ Reutilizar Tools/jira-open/repo-visibility.ps1 con lista explícita de repositor
 4. Si falla integración, revertir API → Services → Repository → Models, coordinando consumidores antes de retirar tipos. Sin migración ni reparación de datos.
 
 
-Ampliación autorizada por el usuario: `errors[].UserMessage` explica la condición tipada comprobada e indica el siguiente paso. Se conserva el mensaje genérico del catálogo cuando falta un diagnóstico reconocido. Los textos usan constantes controladas; no incluyen SQL, nombres ajenos ni datos del proveedor. `message`, `errors[].Message`, códigos, HTTP y estructura permanecen compatibles. Véase [mensajes detallados](../../../Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/12-Mensajes-Funcionales-Detallados.md).
+Ampliación autorizada por el usuario: `errors[].UserMessage` explica la condición tipada comprobada e indica el siguiente paso. Se conserva el mensaje genérico del catálogo cuando falta un diagnóstico reconocido. Los textos usan constantes controladas; no incluyen SQL, nombres ajenos ni datos del proveedor. `message`, `errors[].Message`, códigos, HTTP y estructura permanecen compatibles. Véase [mensajes detallados](../../../../Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/12-Mensajes-Funcionales-Detallados.md).
 
 ### Continuación CI: token automático
 

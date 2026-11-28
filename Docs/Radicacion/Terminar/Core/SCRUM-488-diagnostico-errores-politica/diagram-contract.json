@@ -7328,9 +7328,9 @@
   ],
   "review": {
     "reviewedBy": "Codex",
-    "reviewedAtUtc": "2026-11-28T01:44:00.265Z",
-    "sourceDigest": "fdbf280903e7951adae9995a97a6951a19d87eb055d4771a427d653cfee68c67",
-    "explanation": "Se contrastaron las fuentes, firmas, inventario, cuatro diagramas y caso UC-488-01 tras la ampliación autorizada de UserMessage. La nueva proyección solo lee condición/causa tipadas y usa textos controlados; no cambia códigos, message, HTTP, selección ni autorización. La correspondencia documental no certifica fidelidad completa del comportamiento; la ejecución funcional se registra por separado. Recontraste tras normalización CRLF/LF de checkout: los 334 símbolos exportados son idénticos, con los mismos contratos, firmas y casos; hashes de código/prueba contrastados con los commits ejecutados en Docker.",
+    "reviewedAtUtc": "2026-11-28T17:28:45.522Z",
+    "sourceDigest": "03020b66e8005e87e1c6e9d87c8df1dd279d35dad18df12611f968f50f8c7ca0",
+    "explanation": "Se contrastaron las fuentes, firmas, inventario, cuatro diagramas y caso UC-488-01 tras la ampliación autorizada de UserMessage. La nueva proyección solo lee condición/causa tipadas y usa textos controlados; no cambia códigos, message, HTTP, selección ni autorización. La correspondencia documental no certifica fidelidad completa del comportamiento; la ejecución funcional se registra por separado. Recontraste tras normalización CRLF/LF de checkout: los 334 símbolos exportados son idénticos, con los mismos contratos, firmas y casos; hashes de código/prueba contrastados con los commits ejecutados en Docker. Contraste posterior a entrega final: seis archivos C# cambian finales de línea; fuentes normalizadas idénticas a commits ejecutados en Docker y binarios de referencia sin cambios. Se conservan 334 símbolos, firmas, cuatro diagramas y el caso de uso; evidencia ci-github-token/documentation-post-delivery-eol.json.",
     "pending": []
   }
 }

@@ -2,7 +2,7 @@
   "issueKey": "SCRUM-488",
   "status": "passed",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-28T16:57:37.492Z",
+  "reviewedAtUtc": "2026-11-28T17:36:43.455Z",
   "pending": [],
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
@@ -354,7 +354,7 @@
         "explanation": "Las pruebas atraviesan repositorio, servicio y controlador para fallos sin excepción, Timeout y causa desconocida; gateway y adaptador conservan la cadena. Docker incluye un error MySQL real por tabla ausente y distingue el fallo de lectura de la ausencia de registros. GET no escribe ni realiza compensación.",
         "code": {
           "path": "../MiApp.Services/Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs",
-          "sha256": "2618c2cea3f6783a42be2a4c770683577055dc7e17c862522be8cd8a05226108"
+          "sha256": "7d302d5009cb978fe1440c331955ee3f1d4432814c8ead74c24e90ff7770cfde"
         },
         "test": {
           "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs",
@@ -392,7 +392,7 @@
         "explanation": "En los 23 casos que llegan al controlador Docker se verifica RequestId real del host con dos puntos, igualdad HTTP/log de Stage/Operation/ErrorCode/MetaStatus, duración y actor. No hay tokens ni secretos en los logs capturados. La solicitud 401 es rechazada antes del controlador; los 24 snapshots permanecen iguales.",
         "code": {
           "path": "../DocuArchi.Api/Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
-          "sha256": "06de19ba57033bc0da55f4f07586d8f4dd6a45248e71932d745365fed28b47dc"
+          "sha256": "65ce51074e159be2580fb3d48b6f15a8e8e3b6a292930eb6bd571d88ffb3357e"
         },
         "test": {
           "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyDockerTests.cs",
@@ -411,7 +411,7 @@
         "explanation": "Program real se ejecuta en Kestrel Production dentro de Docker con JwtBearer, servicios, repositorios y MySQL; se observa el diagnóstico seguro en HTTP sin Development. El token y los datos son sintéticos, se desactivan trabajos ajenos al GET. No certifica login, IIS ni datos productivos.",
         "code": {
           "path": "../DocuArchi.Api/Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
-          "sha256": "06de19ba57033bc0da55f4f07586d8f4dd6a45248e71932d745365fed28b47dc"
+          "sha256": "65ce51074e159be2580fb3d48b6f15a8e8e3b6a292930eb6bd571d88ffb3357e"
         },
         "test": {
           "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyDockerTests.cs",
@@ -449,7 +449,7 @@
         "explanation": "Pasan 173/173 pruebas .NET en Docker, incluidas 24/24 integraciones sintéticas con API/Kestrel Production y MySQL reales, 25 rechazos HTTP, propagación, sanitización y compatibilidad; cero omisiones. Cada caso comprueba snapshot sin escrituras y elimina sus recursos propios. No certifica MySQL legado, login ni datos productivos.",
         "code": {
           "path": "../DocuArchi.Api/Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
-          "sha256": "06de19ba57033bc0da55f4f07586d8f4dd6a45248e71932d745365fed28b47dc"
+          "sha256": "65ce51074e159be2580fb3d48b6f15a8e8e3b6a292930eb6bd571d88ffb3357e"
         },
         "test": {
           "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyDockerTests.cs",
@@ -526,15 +526,14 @@
   "requiredE2E": true,
   "e2eEvidence": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-vigente.json; Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/live-real-data.json (histórico parcial)",
   "findings": [],
-  "commitSha": "b11c30b8ce70ed7c0a7b3f40bb11bd87174be064",
+  "commitSha": "f96a5e747519236779e3a0e5ed2e647085c5c253",
   "reviewSummary": "Inspección del alcance de diez archivos productivos: capas Models/Repository/Services/API, entradas históricas compatibles, lecturas parametrizadas y cancelables, errores tipados y proyección segura. 42 miembros LEG con hash; DOC de 334 símbolos y cuatro diagramas; 173/173 .NET Docker (24 integraciones Production reales con datos/JWT sintéticos), 182/182 React; reconstrucción exacta de siete commits Release y checkpoint development Debug aprobados. La ejecución real histórica sigue siendo parcial. CI, merge y entrega local final se validan en sus etapas y no se certifican por esta revisión.",
   "localDeliveryReview": {
-    "stage": "development",
+    "stage": "final",
     "result": "PASS",
     "buildExitCode": 0,
-    "sourceCommit": "d7fe8678325b0a6127e96f53853d1667b48b13fa",
-    "receipt": ".git/opsxj/local-delivery/SCRUM-488/development.receipt.json",
-    "note": "Ejecutado en checkouts principales; ramas fuente restauradas para publicación. Checkpoint final después de merges."
+    "receipt": ".git/opsxj/local-delivery/SCRUM-488/final.receipt.json",
+    "note": "Primary checkouts, seven pinned sources contained in origin/main; real Debug build with isolated output while Visual Studio remains running."
   },
   "evidenceLineEndingReview": [
     {
@@ -731,7 +730,7 @@
     }
   ],
   "remoteIntegration": {
-    "status": "satellites_merged_core_ci_success_pending_final_merge",
+    "status": "merged_ci_passed_local_delivery_verified",
     "models": {
       "pr": 150,
       "ci": "success",
@@ -746,13 +745,12 @@
     },
     "core": {
       "pr": 798,
+      "head": "6e8c0cba25595536f91347f5dacacd04d60ea48c",
       "ci": "success",
-      "runId": 46162793899,
-      "head": "6338547691ca88072f6a043bc8de91b0fa33391b",
-      "functionalHead": "719e55f627eb30774690695f70f9d10ea07d36b3",
-      "merge": "pending"
+      "runId": 46167909192,
+      "merge": "f96a5e747519236779e3a0e5ed2e647085c5c253"
     },
-    "currentVisibility": "public",
+    "currentVisibility": "private",
     "credentialsChanged": false,
     "services": {
       "pr": 344,
@@ -798,6 +796,73 @@
     "attestationRun": 46162793899,
     "controlsChanged": false,
     "evidence": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/ci-github-token/gate-fixed-result.json",
-    "remoteRecheck": "pending"
+    "remoteRecheck": "passed: run 46167909192 and main run 46169295761"
+  },
+  "postDeliveryLineEndingReview": [
+    {
+      "requirement": "ERR-03",
+      "field": "code",
+      "path": "../MiApp.Services/Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs",
+      "previousSha256": "2618c2cea3f6783a42be2a4c770683577055dc7e17c862522be8cd8a05226108",
+      "currentSha256": "7d302d5009cb978fe1440c331955ee3f1d4432814c8ead74c24e90ff7770cfde",
+      "commitSha256": "24636dbf30c3ed3d2c92f8a66ef165be4ed0a42681adcc10c1ad6295579ffbfc",
+      "executedCommit": "50b127aeaac09523fa4dcad85927857db321182e",
+      "reason": "Final delivery changed checkout EOL only: normalized content equals current committed source and the source executed in Docker."
+    },
+    {
+      "requirement": "ERR-05",
+      "field": "code",
+      "path": "../DocuArchi.Api/Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
+      "previousSha256": "06de19ba57033bc0da55f4f07586d8f4dd6a45248e71932d745365fed28b47dc",
+      "currentSha256": "65ce51074e159be2580fb3d48b6f15a8e8e3b6a292930eb6bd571d88ffb3357e",
+      "commitSha256": "9758bd60778b378bb919ceb27922ddc313611c89185b44cb2bcdd2126629867b",
+      "executedCommit": "13e2f8a653c35bc3a5eb70599f82cfc402aa3bcc",
+      "reason": "Final delivery changed checkout EOL only: normalized content equals current committed source and the source executed in Docker."
+    },
+    {
+      "requirement": "ERR-06",
+      "field": "code",
+      "path": "../DocuArchi.Api/Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
+      "previousSha256": "06de19ba57033bc0da55f4f07586d8f4dd6a45248e71932d745365fed28b47dc",
+      "currentSha256": "65ce51074e159be2580fb3d48b6f15a8e8e3b6a292930eb6bd571d88ffb3357e",
+      "commitSha256": "9758bd60778b378bb919ceb27922ddc313611c89185b44cb2bcdd2126629867b",
+      "executedCommit": "13e2f8a653c35bc3a5eb70599f82cfc402aa3bcc",
+      "reason": "Final delivery changed checkout EOL only: normalized content equals current committed source and the source executed in Docker."
+    },
+    {
+      "requirement": "ERR-08",
+      "field": "code",
+      "path": "../DocuArchi.Api/Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
+      "previousSha256": "06de19ba57033bc0da55f4f07586d8f4dd6a45248e71932d745365fed28b47dc",
+      "currentSha256": "65ce51074e159be2580fb3d48b6f15a8e8e3b6a292930eb6bd571d88ffb3357e",
+      "commitSha256": "9758bd60778b378bb919ceb27922ddc313611c89185b44cb2bcdd2126629867b",
+      "executedCommit": "13e2f8a653c35bc3a5eb70599f82cfc402aa3bcc",
+      "reason": "Final delivery changed checkout EOL only: normalized content equals current committed source and the source executed in Docker."
+    }
+  ],
+  "archiveReview": {
+    "status": "passed_local_pending_remote_ci",
+    "scope": "OpenSpec archive/spec sync, navigation and final evidence only",
+    "productionCSharpChanged": false,
+    "credentialsChanged": false,
+    "newWorktrees": 0,
+    "tasksCompleted": 65,
+    "addedRequirements": 12,
+    "canonicalAttestationRunId": "46162793899",
+    "finalImplementationPrRunId": "46167909192",
+    "finalImplementationMainRunId": "46169295761",
+    "documentation": {
+      "status": "passed",
+      "sourceDigest": "03020b66e8005e87e1c6e9d87c8df1dd279d35dad18df12611f968f50f8c7ca0",
+      "symbols": 334,
+      "diagrams": 4,
+      "useCases": 1,
+      "report": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/documentacion-local.json"
+    },
+    "preservedEvidenceReferences": 24,
+    "administrativeClosure": "pending actual archive merge and refreshed delivery",
+    "localGate": "passed",
+    "localGateEvidence": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/ci-github-token/archive-local-gate.json",
+    "referenceAttestation": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/ci-github-token/archive-reference-attestation.json"
   }
 }

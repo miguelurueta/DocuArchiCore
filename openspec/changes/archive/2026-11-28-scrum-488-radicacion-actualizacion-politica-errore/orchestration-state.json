@@ -6,7 +6,7 @@
   "flowRunId": "041a0dd092894dc4aee1dc5a28a11977",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-11-27T11:46:35.7744170Z",
-  "updatedAtUtc": "2026-11-28T16:36:05.375Z",
+  "updatedAtUtc": "2026-11-28T17:35:06.894Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -36,8 +36,8 @@
         "mergedAtUtc": "2026-11-28T16:35:30Z"
       },
       "opsNew": "done",
-      "opsArchive": "pending",
-      "status": "merged"
+      "opsArchive": "done",
+      "status": "archived"
     },
     {
       "name": "DocuArchiCore",
@@ -54,24 +54,27 @@
       "pr": {
         "url": "https://github.com/miguelurueta/DocuArchiCore/pull/798",
         "number": 798,
-        "state": "ci_pending"
+        "state": "merged"
       },
       "validation": {
         "mode": "full_reconstruct",
-        "runId": "46095478920",
-        "conclusion": "pending",
+        "runId": "46162793899",
+        "conclusion": "success",
         "dependencySha": "",
-        "lastCheckedAtUtc": "2026-11-28T02:13:55.168Z",
+        "lastCheckedAtUtc": "2026-11-28T17:13:21.047Z",
         "errorCode": "",
-        "nextAction": "Ejecutar CI sobre la corrección github.token en la ventana pública de siete repositorios."
+        "nextAction": "",
+        "finalHeadRunId": "46167909192",
+        "postMergeRunId": "46169295761",
+        "runIdPurpose": "Original schema-2 remote attestation for the immutable source unit; final PR and main CI are retained separately."
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "f96a5e747519236779e3a0e5ed2e647085c5c253",
+        "mergedAtUtc": "2026-11-28T17:13:00Z"
       },
       "opsNew": "done",
-      "opsArchive": "pending",
-      "status": "ci_pending"
+      "opsArchive": "done",
+      "status": "archived"
     },
     {
       "name": "DocuArchiCore.Abstractions",
@@ -157,8 +160,8 @@
         "mergedAtUtc": ""
       },
       "opsNew": "pending",
-      "opsArchive": "pending",
-      "status": "tracked"
+      "opsArchive": "done",
+      "status": "archived"
     },
     {
       "name": "MiApp.Services",
@@ -189,8 +192,8 @@
         "mergedAtUtc": "2026-11-28T16:21:20Z"
       },
       "opsNew": "done",
-      "opsArchive": "pending",
-      "status": "merged"
+      "opsArchive": "done",
+      "status": "archived"
     },
     {
       "name": "MiApp.Repository",
@@ -220,8 +223,8 @@
         "mergedAtUtc": "2026-11-28T16:03:55Z"
       },
       "opsNew": "done",
-      "opsArchive": "pending",
-      "status": "merged"
+      "opsArchive": "done",
+      "status": "archived"
     },
     {
       "name": "MiApp.Models",
@@ -249,8 +252,8 @@
         "mergedAtUtc": "2026-11-28T02:12:08Z"
       },
       "opsNew": "done",
-      "opsArchive": "pending",
-      "status": "merged"
+      "opsArchive": "done",
+      "status": "archived"
     }
   ],
   "dependencyResolution": {
@@ -264,17 +267,21 @@
     "policy": "required",
     "destination": "catalog_primary_checkouts",
     "development": "pending",
-    "final": "pending"
+    "final": "verified"
   },
   "archive": {
-    "state": "not_started",
+    "state": "prepared",
     "worktreePath": "",
-    "branch": "",
+    "executionMode": "primary_checkout",
+    "branch": "archive/scrum-488-radicacion-actualizacion-politica-errore",
+    "baseBranch": "main",
+    "baseSha": "f96a5e747519236779e3a0e5ed2e647085c5c253",
     "prUrl": "",
     "prNumber": "",
     "commitSha": "",
     "archiveCommitSha": "",
-    "preparedAtUtc": "",
-    "remoteVerifiedAtUtc": ""
+    "preparedAtUtc": "2026-11-28T17:35:06.893Z",
+    "remoteVerifiedAtUtc": "",
+    "referenceRunId": "46162793899"
   }
 }

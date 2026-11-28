@@ -13,7 +13,7 @@ Las instrucciones del coordinador no se heredan automáticamente. Aplicar:
 ## Alcance y evidencia
 
 Fuente por bytes: [prompt-origen.md](../evidencias/prompt-origen.md).
-Diseño: [design.md](../../../../../../openspec/changes/scrum-488-radicacion-actualizacion-politica-errore/design.md).
+Diseño: [design.md](../../../../../../openspec/changes/archive/2026-11-28-scrum-488-radicacion-actualizacion-politica-errore/design.md).
 Requisitos: RQ-01..RQ-12; decisiones D-01..D-09 del cambio.
 Archivos autorizados:
 - Repositorio/Radicacion/Terminar/RadicationCompletionPolicyRepository.cs
