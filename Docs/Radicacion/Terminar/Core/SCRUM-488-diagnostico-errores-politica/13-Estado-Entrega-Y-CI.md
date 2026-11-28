@@ -1,5 +1,7 @@
 # SCRUM-488: estado de entrega y CI
 
+Esta sección conserva el estado de la primera ventana final. La instrucción posterior de usar github.token y su corrección de workflows se documentan en [14-CI-Github-Token](14-CI-Github-Token.md); las fallas registradas aquí son evidencia histórica, no una validación de los workflows corregidos.
+
 La implementación y sus mensajes detallados están subidos a las ramas SCRUM-488. La validación local mantiene 173/173 pruebas .NET en Docker, incluidas 24 integraciones Production, y 182/182 React; LEG de 42 miembros y DOC de 334 símbolos/cuatro diagramas. La [reconstrucción Release por siete commits exactos](evidencias/reconstruccion-final.json) y el checkpoint development Debug aprobaron. Esta evidencia no sustituye CI remoto ni certifica datos productivos, navegador o MySQL legado.
 
 | Repositorio | Fuente revisada | PR / estado remoto |

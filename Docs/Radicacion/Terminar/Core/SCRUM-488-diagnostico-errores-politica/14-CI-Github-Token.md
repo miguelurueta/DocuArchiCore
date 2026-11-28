@@ -1,0 +1,15 @@
+# SCRUM-488: checkout con github.token
+
+Instrucción posterior del usuario: usar `github.token`. Los workflows de Core, Repository, Services y API dejan de seleccionar el PAT configurado para el checkout. Usan el token automático de Actions, con `contents: read` y `persist-credentials: false`. No se copia la credencial local de gh ni se cambian secretos de GitHub.
+
+`github.token` se limita al repositorio del workflow; un repositorio privado diferente requiere una credencial propia con acceso. Es la limitación descrita por [actions/checkout](https://github.com/actions/checkout#checkout-multiple-repos-private). Por eso la ventana pública autorizada para CI/merge debe incluir los siete repositorios requeridos por el catálogo: Core, API, Models, Repository, Services, DTOs y Abstractions. Los dos últimos conservan su papel de contexto/dependencia sin cambios de código ni PR funcional. La ventana se cierra devolviendo los siete a privados.
+
+Antes de materializar, el workflow prueba cada remoto mediante Git anónimo, sin credential helper ni encabezados heredados. Si es público, sigue sin usar MULTIREPO_READ_TOKEN aunque ese secreto esté configurado o rechazado. Si permanece privado, exige una credencial de lectura, la limita al URL exacto del remoto, enmascara su codificación y verifica el acceso; un fallo detiene CI. El token automático no se instala como credencial global para otros repositorios. La credencial adicional es opcional y no se usa durante la ventana pública completa.
+
+La ejecución local de los bloques PowerShell reales cubrió 25 casos focales: cinco bloques y cinco condiciones (público sin secreto, público con secreto no utilizable, privado sin secreto, privado con credencial válida y privado con credencial rechazada). Git y catálogo son dobles explícitos; estas pruebas verifican decisión, alcance y no exposición del secreto. Los cinco YAML se analizaron correctamente. La validación remota debe comprobar el checkout, reconstrucción y build reales antes de merge; las focales no se presentan como CI remoto aprobado.
+
+Esta continuación solo modifica configuración CI; no cambia métodos C#, contrato HTTP, datos, permisos de la API ni mensajes funcionales. Permanecen las evidencias de aplicación de 173 .NET/24 integraciones Docker y 182 React, con su alcance original. Los nuevos commits se fijan en build-manifest y requieren reconstrucción por sus SHAs exactos. Los fallos anteriores se conservan en [13-Estado-Entrega-Y-CI](13-Estado-Entrega-Y-CI.md) como antecedente de autenticación.
+
+No se añade validación documental local a CI. La revisión DOC del coordinador sigue siendo local; ERR/LEG de la implementación se conservan sobre los mismos archivos C# revisados.
+
+Reconstrucción local de la continuación: restore y build Release PASS con los siete SHAs del manifiesto. [Reporte](evidencias/ci-github-token/reconstruccion.json), [25 casos focales](evidencias/ci-github-token/access-results.json) y [hashes de workflows](evidencias/ci-github-token/revision-workflows.json).

@@ -1,0 +1,68 @@
+{
+  "scope": "CI-only; existing API implementation unchanged",
+  "instructions": "Usar github.token; dependencias públicas anónimas durante la ventana autorizada de siete repositorios.",
+  "focalTests": 25,
+  "yamlParsed": 5,
+  "secretsChanged": false,
+  "workflows": [
+    {
+      "path": ".github/workflows/reusable-multirepo-backend-build.yml",
+      "sha256": "42b53b3e715c530a1d4cf7b2f9c82e0978b8b5716fcc9561fe3169e82b1b3dc4"
+    },
+    {
+      "path": ".github/workflows/multirepo-backend-build.yml",
+      "sha256": "4d21d6283a63ce268fcd8d365681ec33dc5ab1453f410eb11bf5759674db4b1b"
+    },
+    {
+      "path": "../MiApp.Repository/.github/workflows/multirepo-backend-build.yml",
+      "sha256": "5e49dc4d5098f43432fea3b07d481c20c13038a3316ae12fa44b291aea0717d3"
+    },
+    {
+      "path": "../MiApp.Services/.github/workflows/multirepo-backend-build.yml",
+      "sha256": "3a3a140edef70f685ceee829bef48847977fc44cad4b76012d0183c3b2160263"
+    },
+    {
+      "path": "../DocuArchi.Api/.github/workflows/multirepo-backend-build.yml",
+      "sha256": "f94f4e0fa34261ba52bdb99f73abc1914489b170fd255425f5090e2c3651f22a"
+    }
+  ],
+  "sourceCommits": [
+    {
+      "sha": "715045c905ec34d1f24b97d611fb31981cd53956",
+      "snapshotKind": "functional_commit",
+      "repo": "DocuArchiCore",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.git"
+    },
+    {
+      "sha": "b1f8ef1af1dbe5d1658980233f7bc59f5a567a0e",
+      "repo": "DocuArchi.Api",
+      "remote": "https://github.com/miguelurueta/DocuArchi.Api.git"
+    },
+    {
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "repo": "DocuArchiCore.Abstractions",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git"
+    },
+    {
+      "sha": "9fd1371b94bffd0d3a1332b81d70abadf76993b6",
+      "repo": "MiApp.DTOs",
+      "remote": "https://github.com/miguelurueta/MiApp.DTOs.git"
+    },
+    {
+      "sha": "2f98bdd1560cd75017df8b7b0257db8b2836458c",
+      "repo": "MiApp.Models",
+      "remote": "https://github.com/miguelurueta/MiApp.Models.git"
+    },
+    {
+      "sha": "23a745d7ff8d6249d558bec9cf94f29ddf92ce95",
+      "repo": "MiApp.Repository",
+      "remote": "https://github.com/miguelurueta/MiApp.Repository.git"
+    },
+    {
+      "sha": "3625b41ba51e77980452179e82892a6d5a865547",
+      "repo": "MiApp.Services",
+      "remote": "https://github.com/miguelurueta/MiApp.Services.git"
+    }
+  ],
+  "checkedAtUtc": "2026-11-28T15:15:14.464Z"
+}

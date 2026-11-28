@@ -6,7 +6,7 @@
   "flowRunId": "041a0dd092894dc4aee1dc5a28a11977",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-11-27T11:46:35.7744170Z",
-  "updatedAtUtc": "2026-11-28T02:20:18.903Z",
+  "updatedAtUtc": "2026-11-28T15:15:14.470Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -54,16 +54,16 @@
       "pr": {
         "url": "https://github.com/miguelurueta/DocuArchiCore/pull/798",
         "number": 798,
-        "state": "ci_failed"
+        "state": "ci_pending"
       },
       "validation": {
         "mode": "full_reconstruct",
         "runId": "46095478920",
-        "conclusion": "failure",
+        "conclusion": "pending",
         "dependencySha": "",
         "lastCheckedAtUtc": "2026-11-28T02:13:55.168Z",
-        "errorCode": "CORE_CI_CHECKOUT_AUTH_FAILED",
-        "nextAction": "Resolver MULTIREPO_READ_TOKEN rechazado en checkout y repetir CI antes de merge."
+        "errorCode": "",
+        "nextAction": "Ejecutar CI sobre la corrección github.token en la ventana pública de siete repositorios."
       },
       "merge": {
         "sha": "",
@@ -71,7 +71,7 @@
       },
       "opsNew": "done",
       "opsArchive": "pending",
-      "status": "ci_failed"
+      "status": "ci_pending"
     },
     {
       "name": "DocuArchiCore.Abstractions",
@@ -204,16 +204,16 @@
       "pr": {
         "url": "https://github.com/miguelurueta/MiApp.Repository/pull/234",
         "number": 234,
-        "state": "ci_failed"
+        "state": "ci_pending"
       },
       "validation": {
         "mode": "repo_build",
         "runId": "46096961384",
-        "conclusion": "failure",
+        "conclusion": "pending",
         "dependencySha": "",
         "lastCheckedAtUtc": "2026-11-28T02:20:18.902Z",
-        "errorCode": "REPOSITORY_CI_CHECKOUT_AUTH_FAILED",
-        "nextAction": "Resolver la credencial de Actions rechazada en checkout y repetir CI antes del merge."
+        "errorCode": "",
+        "nextAction": "Ejecutar CI sobre la corrección github.token en la ventana pública de siete repositorios."
       },
       "merge": {
         "sha": "",
@@ -221,7 +221,7 @@
       },
       "opsNew": "done",
       "opsArchive": "pending",
-      "status": "ci_failed"
+      "status": "ci_pending"
     },
     {
       "name": "MiApp.Models",

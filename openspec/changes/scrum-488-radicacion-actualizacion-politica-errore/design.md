@@ -219,3 +219,7 @@ Reutilizar Tools/jira-open/repo-visibility.ps1 con lista explícita de repositor
 
 
 Ampliación autorizada por el usuario: `errors[].UserMessage` explica la condición tipada comprobada e indica el siguiente paso. Se conserva el mensaje genérico del catálogo cuando falta un diagnóstico reconocido. Los textos usan constantes controladas; no incluyen SQL, nombres ajenos ni datos del proveedor. `message`, `errors[].Message`, códigos, HTTP y estructura permanecen compatibles. Véase [mensajes detallados](../../../Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/12-Mensajes-Funcionales-Detallados.md).
+
+### Continuación CI: token automático
+
+Por instrucción del usuario se usa github.token para checkout y acceso anónimo a dependencias públicas. El secreto de lectura solo se considera para remotos que permanezcan privados y se verifica antes de materializar. La ventana final incluye los siete repositorios de backend, incluidos DTOs/Abstractions como contexto sin PR ni cambios funcionales. Se conserva la autorización pública solo durante CI/merge y la restitución a privados. Detalle y pruebas: Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/14-CI-Github-Token.md.

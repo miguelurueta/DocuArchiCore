@@ -1,7 +1,7 @@
 {
   "status": "passed",
-  "reviewedAtUtc": "2026-11-28T02:20:27.412Z",
-  "fingerprint": "b537475e627e0e8f921e512e869aa2558755f2cb3f3c70be93d2973b046b0f90",
+  "reviewedAtUtc": "2026-11-28T15:15:23.390Z",
+  "fingerprint": "3b8c9facda894b858872718d2990d08a3dcc2d234ff0285ee2c00d26d45f9380",
   "sourceDigest": "fdbf280903e7951adae9995a97a6951a19d87eb055d4771a427d653cfee68c67",
   "cached": false,
   "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\documentation-local.json",
@@ -9,7 +9,7 @@
     {
       "repo": "DocuArchi.Api",
       "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
-      "head": "13e2f8a653c35bc3a5eb70599f82cfc402aa3bcc"
+      "head": "b1f8ef1af1dbe5d1658980233f7bc59f5a567a0e"
     },
     {
       "repo": "MiApp.Models",
@@ -19,12 +19,12 @@
     {
       "repo": "MiApp.Repository",
       "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
-      "head": "fd6c22e44eae0ac6fee67513add36c7bd555b5dd"
+      "head": "23a745d7ff8d6249d558bec9cf94f29ddf92ce95"
     },
     {
       "repo": "MiApp.Services",
       "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
-      "head": "50b127aeaac09523fa4dcad85927857db321182e"
+      "head": "3625b41ba51e77980452179e82892a6d5a865547"
     },
     {
       "repo": "MiApp.DTOs",
@@ -1033,7 +1033,11 @@
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\13-Estado-Entrega-Y-CI.md",
-      "sha256": "003b4d2a6941a3fa48510a5a3c2fe42b967faf657618a484f5a2406b83ea2fab"
+      "sha256": "cdb8139c6d4c557700685bef61e1153be766296ec26878b173b69482b13abc87"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\14-CI-Github-Token.md",
+      "sha256": "c3ee3016d4032d9ff78852e5953d182ef04b8abe647cd00a077a8eac71f15e45"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\diagram-contract.json",
@@ -1057,7 +1061,7 @@
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\documentation-local.json",
-      "sha256": "e15bec2b3d98026be6f7978a80f5bc48f0a52c36c2425d1092f6631d3d29edcd"
+      "sha256": "7d181fb02f25eb85149dc8b536eff4fe99d7acd68296268f67b377e1cfafe482"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\evidencias\\auditoria-merge-ci.json",
@@ -1076,6 +1080,14 @@
       "sha256": "6b8cc9ae44692548c30c3c00ec15be3944bd88fede826df1be5ecdc89add98ee"
     },
     {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\evidencias\\caso-01-vinculo-ausente.json",
+      "sha256": "062269ec95d13245de8cd77c5dd80bf40f22c539bfc05670e3ddf2acc72c7047"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\evidencias\\checkpoint-continuacion.json",
+      "sha256": "ec5d466c9d49a1228554fad09e2db596e1be3b24c0b3b8170ede7de28e33d23b"
+    },
+    {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\evidencias\\ci-final\\core-checkout-auth.json",
       "sha256": "20351af89b789fcb54183c6ba7f858d0e7db91599257a1280f846c1790d91c5b"
     },
@@ -1090,6 +1102,26 @@
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\evidencias\\ci-final\\ventana-visibilidad.json",
       "sha256": "713dcdfb447e0cbb0ef32beb48e67e92f8d7810ecf86ccecaefd8479be62e13c"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\evidencias\\ci-github-token\\access-blocks.json",
+      "sha256": "9ad192683e12b7411239d8a04abfb002fdf6243b9b7c530243791cc725bed39f"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\evidencias\\ci-github-token\\access-results.json",
+      "sha256": "1943c1ad21a822e1b0c5b4c86befd731206ae2d86e1af01ade67b6927a9de95b"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\evidencias\\ci-github-token\\commits.json",
+      "sha256": "f64dd37a721142983ba0c9b1b0009a659b35798b53e6e9b518f933affa574159"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\evidencias\\ci-github-token\\reconstruccion.json",
+      "sha256": "187e36b505f6581843ba1cdc43c45ab1eead6930d423f6409594ee9f4fe90069"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\evidencias\\ci-github-token\\revision-workflows.json",
+      "sha256": "8e8479687cd9e5048be331d47052a3605994bf0447fd624cd44bf5bc16fc8e69"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\evidencias\\ci-plan-candidato.json",
@@ -1114,6 +1146,18 @@
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\evidencias\\correccion-jwt-local.json",
       "sha256": "78da665fa7cbee50759f7a662801116953cac5db6c3a1593636b8389f59067a1"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\evidencias\\cuenta-cobro-caso01-descubrimiento.json",
+      "sha256": "71b235e74d14e29521488555658484648d2c1b1daafd8219cd11a022e4875ac5"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\evidencias\\cuenta-cobro-contexto-api.json",
+      "sha256": "add853f164b257f3795cc127265a951a6ec5c831f31474d74e76869951ae7dc8"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\evidencias\\cuenta-cobro-ubicacion-workflow.json",
+      "sha256": "90c783ea7de940a4efcaf4e6c461afc6d00aa896d7f698ea2e5e8eaebaf8f4c7"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\evidencias\\docker-runs\\scrum488matrix-3273f5468e7f\\docker\\cases\\aprobacion-pendiente.json",
@@ -1537,7 +1581,7 @@
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\evidencias\\documentation-local-result.json",
-      "sha256": "ba51ece83bd67d8e26b3587946e4b7ba1e27636a47829da140ac48ccb5a7ec09"
+      "sha256": "2845beb6402aecbed602e9b7c350d6f1f4cf2ab1a4102f80b0913b5e010eb980"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\evidencias\\e2e-inventory.json",
@@ -1550,6 +1594,10 @@
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\evidencias\\empresas-local-desarrollo.json",
       "sha256": "152bdf02fb34c56ee3052601f4257dd0eae02f5471993fa9bfc50caf12c60f31"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\evidencias\\factura-configuracion-caso01.json",
+      "sha256": "6bcfaa2bbce63638d2162856d017aa7d00af4d934f115a8f1f323cf77434cfe7"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\evidencias\\historial\\antes-artefactos-aislados\\ejecucion-real.json",
@@ -1641,7 +1689,7 @@
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\traspasos\\DocuArchi.Api.md",
-      "sha256": "ab2f9dac8d4cd91bc978439f681a1e756ff83fd62fb0d314e68d83ccdeab36c6"
+      "sha256": "2550132c9ed5d331d40d072c8cbb81766bae5acb22d03a2c40870dfd9b964c56"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\traspasos\\MiApp.Models.md",
@@ -1649,11 +1697,11 @@
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\traspasos\\MiApp.Repository.md",
-      "sha256": "d820eec0843341dde1541df14ef92aecea1bb1c2a65ce33d2c833d655768e200"
+      "sha256": "ee5f915fd23b419bd0d5b172ea3022b192d2591f0dca30af6e905591f7f3c225"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Terminar\\Core\\SCRUM-488-diagnostico-errores-politica\\traspasos\\MiApp.Services.md",
-      "sha256": "389e9da1069c285d5c723c365f6ca29f3d0c06194d60a0176afd2729ad9867cd"
+      "sha256": "d66c955603f4c6074f69b95cd7ef3f7e6cc6fbdfc33cf2cb6f7758f45251299a"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\documentation-tests\\package-lock.json",
