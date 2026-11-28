@@ -2,6 +2,12 @@
 
 Estado: planificación; todavía no se ejecutaron las APIs nuevas.
 
+## Cobertura E2E aprobada
+
+El usuario aprobó cobertura trazable de los 11 endpoints en tres flujos reales: política/pausa (3), operaciones durables (6) y almacenamiento → extracción → consulta autorizada (2). [Matriz por endpoint](Pruebas/Matriz-E2E.md): E2E-01..11, resultados esperados, alternativas, controles comunes y evidencia exigida. Todos los casos siguen pendientes de implementar/ejecutar. No cerrar SCRUM-453 sin los 11 casos y los tres flujos aprobados.
+
+La evidencia inicial `Evidencias/refinamiento.json` conserva el estado histórico anterior a esta aprobación. La ampliación de cobertura y el nuevo desglose de tareas se registran por separado en `Evidencias/aprobacion-plan-e2e.json`; ninguna de las dos constituye un resultado runtime de las APIs pendientes.
+
 ## Inventario y decisión
 
 Se ejecutó e2e:inventory con scope DocumentProcessing: 305 hallazgos, 10 referencias live_e2e. Es un inventario de fuentes, no pruebas aprobadas. Resultado y hashes: [refinamiento](Evidencias/refinamiento.json).

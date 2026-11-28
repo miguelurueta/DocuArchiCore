@@ -44,6 +44,10 @@ Pruebas focales, HTTP serializado en Production, integración MySQL5.1/archivos 
 
 Trabajar en checkouts principales sin worktree nuevo. Mantener privados los siete repos hasta ventana pública de CI/merge final autorizada por el usuario; usar comando existente y restaurar/verificar privacidad al acabar. Actions usa github.token; no subir credencial local de gh. Entrega local obligatoria, merge manual, sin activar OCR productivo automáticamente. PR800 en borrador hasta completar implementación y revisiones.
 
+### D-09 — Cobertura E2E por endpoint aprobada
+
+Cada uno de los 11 endpoints tendrá caso E2E trazable, agrupado en tres flujos que comparten fixtures: política/herencia/pausa (3), intenciones/recuperación/backfill/operaciones (6) y almacenamiento → extracción OCR/Office → texto/búsqueda autorizados (2). Matriz canónica: Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Pruebas/Matriz-E2E.md, casos E2E-01..11. API Production, MySQL, almacenamiento, autenticación y proveedores reales; fixtures aislados y cleanup. Cada caso conserva resultado y evidencia propios. Los tres flujos y los 11 casos deben ejecutarse y aprobarse antes del cierre; skipped o sin evidencia no cuenta como cobertura. Aprobación del usuario de la estrategia, no de pruebas aún pendientes. Mantener pruebas focales de errores/seguridad además del E2E, sin agregar jobs de CI.
+
 ## Contratos HTTP
 
 Prefijo /api/document-processing/storage. Todas las operaciones administrativas usan el permiso D-02; consultas textuales usan D-04. No aceptar alias, SQL, tabla, path ni tenant arbitrarios.

@@ -91,6 +91,8 @@ El sistema MUST respetar D-01 y OPSXJ_BACKEND_RULES, registrar DI modular y mant
 ### Requirement: RQ-09 Salida real del núcleo
 El sistema MUST demostrar almacenamiento → worker OCR/Office → consulta HTTP autorizada en Production antes de integrar Solicitud.
 
+El cierre MUST cubrir los 11 endpoints nuevos con E2E-01..11 de la matriz Pruebas/Matriz-E2E.md, agrupados en política/pausa, operaciones durables y extracción/consulta. Cada caso tendrá aserciones, resultado y evidencia propios sobre API/DB/almacenamiento/proveedores reales; compartir preparación no sustituye la comprobación por endpoint.
+
 #### Scenario: PDF escaneado, PDF textual y DOCX se almacenan en base aislada
 - **WHEN** pdf escaneado, pdf textual y docx se almacenan en base aislada
 - **THEN** consulta devuelve texto/referencias reales; conserva originales y no duplica jobs.
@@ -98,6 +100,10 @@ El sistema MUST demostrar almacenamiento → worker OCR/Office → consulta HTTP
 #### Scenario: Revocación, cambio de versión, worker detenido y OCR apagado
 - **WHEN** revocación, cambio de versión, worker detenido y ocr apagado
 - **THEN** se observan denegaciones/estados reales sin procesar desde GET; base temporal se elimina.
+
+#### Scenario: Cobertura incompleta de un endpoint o flujo
+- **WHEN** cualquiera de E2E-01..11 está pendiente, fallido, omitido o sin evidencia verificable, o uno de los tres flujos no termina
+- **THEN** no se declara cobertura E2E completa ni se cierra SCRUM-453 aunque otras pruebas o el baseline SCRUM-452 pasen.
 
 ### Requirement: RQ-10 Revisión, documentación y entrega
 La entrega MUST aplicar LEG-01..08 y DOC-01..08 locales y registrar evidencia ERR por requisito/hash/commit, comandos y resultados realmente ejecutados.
