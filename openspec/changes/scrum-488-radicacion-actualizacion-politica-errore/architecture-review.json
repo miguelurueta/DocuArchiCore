@@ -2,7 +2,7 @@
   "issueKey": "SCRUM-488",
   "status": "passed",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-28T01:54:57.568Z",
+  "reviewedAtUtc": "2026-11-28T14:14:45.452Z",
   "pending": [],
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
@@ -526,7 +526,7 @@
   "requiredE2E": true,
   "e2eEvidence": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-vigente.json; Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/live-real-data.json (histórico parcial)",
   "findings": [],
-  "commitSha": "f815e8e959bae6c6b2dcfa8c790b35d5dc699f4f",
+  "commitSha": "1b51feba5209e52309b42e690181e7a4b7829eb2",
   "reviewSummary": "Inspección del alcance de diez archivos productivos: capas Models/Repository/Services/API, entradas históricas compatibles, lecturas parametrizadas y cancelables, errores tipados y proyección segura. 42 miembros LEG con hash; DOC de 334 símbolos y cuatro diagramas; 173/173 .NET Docker (24 integraciones Production reales con datos/JWT sintéticos), 182/182 React; reconstrucción exacta de siete commits Release y checkpoint development Debug aprobados. La ejecución real histórica sigue siendo parcial. CI, merge y entrega local final se validan en sus etapas y no se certifican por esta revisión.",
   "localDeliveryReview": {
     "stage": "development",
@@ -729,5 +729,25 @@
       "commitSha256": "abe2ca56d3e9493d8018c7860cf689442af1e8b5d9eaa161181d346e88694d84",
       "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
     }
-  ]
+  ],
+  "remoteIntegration": {
+    "status": "blocked_by_ci_authentication",
+    "models": {
+      "pr": 150,
+      "ci": "success",
+      "merge": "2f98bdd1560cd75017df8b7b0257db8b2836458c"
+    },
+    "repository": {
+      "pr": 234,
+      "ci": "checkout_auth_failure",
+      "runId": 46096961384
+    },
+    "core": {
+      "pr": 798,
+      "ci": "checkout_auth_failure",
+      "runId": 46095478920
+    },
+    "currentVisibility": "private",
+    "credentialsChanged": false
+  }
 }
