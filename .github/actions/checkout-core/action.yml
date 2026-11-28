@@ -1,0 +1,24 @@
+name: Checkout Core with job token
+description: Checkout a verified Core commit without persisting credentials or traversing historical temporary gitlinks.
+inputs:
+  token:
+    description: Automatic token of the calling workflow, with contents read permission.
+    required: true
+  ref:
+    description: Exact commit SHA or main for the bootstrap checkout.
+    required: true
+  path:
+    description: Destination inside GITHUB_WORKSPACE.
+    required: false
+    default: DocuArchiCore
+runs:
+  using: composite
+  steps:
+    - name: Checkout verified Core commit
+      shell: pwsh
+      env:
+        CORE_CHECKOUT_TOKEN: ${{ inputs.token }}
+        CORE_CHECKOUT_REF: ${{ inputs.ref }}
+        CORE_CHECKOUT_PATH: ${{ inputs.path }}
+        CORE_CHECKOUT_ACTION_PATH: ${{ github.action_path }}
+      run: '& "$env:CORE_CHECKOUT_ACTION_PATH/checkout.ps1"'
