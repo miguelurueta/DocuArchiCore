@@ -2,7 +2,7 @@
   "issueKey": "SCRUM-488",
   "status": "passed",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-28T14:14:45.452Z",
+  "reviewedAtUtc": "2026-11-28T15:16:51.162Z",
   "pending": [],
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
@@ -526,7 +526,7 @@
   "requiredE2E": true,
   "e2eEvidence": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-vigente.json; Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/live-real-data.json (histórico parcial)",
   "findings": [],
-  "commitSha": "1b51feba5209e52309b42e690181e7a4b7829eb2",
+  "commitSha": "97460c1754e926613353e1bd8b774a6355ab20ca",
   "reviewSummary": "Inspección del alcance de diez archivos productivos: capas Models/Repository/Services/API, entradas históricas compatibles, lecturas parametrizadas y cancelables, errores tipados y proyección segura. 42 miembros LEG con hash; DOC de 334 símbolos y cuatro diagramas; 173/173 .NET Docker (24 integraciones Production reales con datos/JWT sintéticos), 182/182 React; reconstrucción exacta de siete commits Release y checkpoint development Debug aprobados. La ejecución real histórica sigue siendo parcial. CI, merge y entrega local final se validan en sus etapas y no se certifican por esta revisión.",
   "localDeliveryReview": {
     "stage": "development",
@@ -749,5 +749,20 @@
     },
     "currentVisibility": "private",
     "credentialsChanged": false
+  },
+  "workflowAuthenticationReview": {
+    "status": "passed_local_pending_remote_ci",
+    "instruction": "Usar github.token",
+    "scope": "CI workflows only; no CSharp, HTTP, application permission or stored credential changes.",
+    "checkoutToken": "github.token",
+    "persistCredentials": false,
+    "publicDependencies": "anonymous with credential helpers and inherited authorization disabled",
+    "privateDependencies": "explicitly verified optional read credential restricted to each exact remote URL; fails closed on missing/rejected access",
+    "publicWindowRepositories": 7,
+    "yamlParsed": 5,
+    "focalPassed": 25,
+    "exactReconstruction": "PASS restore/build Release for seven pinned commits",
+    "evidence": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/ci-github-token/revision-workflows.json",
+    "remoteCi": "required before merge"
   }
 }
