@@ -1,0 +1,230 @@
+{
+  "repo": "MiApp.Models",
+  "pr": {
+    "url": "https://github.com/miguelurueta/MiApp.Models/pull/150",
+    "number": 150,
+    "state": "closed",
+    "merged": true,
+    "mergeable": false,
+    "draft": false,
+    "body": "La resolución de política y del destino gestionado perdía la condición que impedía continuar. Añade transporte interno opcional de motivo y causa para que Services y API puedan conservar el diagnóstico.\n\nMantiene los contratos anteriores mediante parámetros opcionales y no cambia los DTO públicos ni las reglas de autorización o selección.\n\nValidación del conjunto exacto: reconstrucción Release de siete commits; 173/173 pruebas .NET en Docker, incluidas 24 integraciones Production con API, servicios, repositorios y MySQL reales; 182/182 React. Los datos y JWT Docker son sintéticos. LEG/DOC/ERR revisados en el coordinador.\n\nPrimer puente de la secuencia SCRUM-488. Repository, Services y API dependen de su merge. Evidencia y normas: https://github.com/miguelurueta/DocuArchiCore/tree/scrum-488-radicacion-actualizacion-politica-errore/Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica . Revisión: https://github.com/miguelurueta/DocuArchiCore/pull/798 .",
+    "title": "SCRUM-488: conservar el diagnóstico interno de la política de terminación",
+    "base": "main",
+    "base_sha": "c96faebb5c81f8c4538ca1327ccdd958ab398a5b",
+    "head": "scrum-488-radicacion-actualizacion-politica-errore",
+    "head_sha": "b2e13eec0598d3da7bd078335d872e31da66f094",
+    "head_repo_id": 1106235933,
+    "head_repo_full_name": "miguelurueta/MiApp.Models",
+    "merge_commit_sha": "2f98bdd1560cd75017df8b7b0257db8b2836458c",
+    "user": {
+      "login": "miguelurueta",
+      "name": "miguelurueta",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/196410380?v=4",
+      "id": 196410380
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-11-28T01:57:57Z",
+    "updated_at": "2026-11-28T02:12:09Z",
+    "closed_at": "2026-11-28T02:12:09Z",
+    "merged_at": "2026-11-28T02:12:08Z",
+    "commits": 1,
+    "changed_files": 2,
+    "additions": 50,
+    "deletions": 0,
+    "display_url": "https://github.com/miguelurueta/MiApp.Models/pull/150",
+    "display_title": "SCRUM-488: conservar el diagnóstico interno de la política de terminación"
+  },
+  "ci": {
+    "runId": 46095705857,
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 140826792137,
+        "name": "Detect Build-Relevant Changes",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 46095705857,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Checkout repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Detect build-relevant changes",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Post Checkout repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          }
+        ]
+      },
+      {
+        "id": 140826815087,
+        "name": "Multi Repo Backend Build",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 46095705857,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Enable long Git paths",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Validate multi-repo read token",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Checkout DocuArchiCore",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Normalize DocuArchiCore origin",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Setup .NET",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Configure private repository access",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Reconstruct multi-repo workspace",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Checkout changed satellite repository ref",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Cache NuGet packages",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Print reconstructed repository heads",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Select validation target",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Restore validation target",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Build validation target",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          },
+          {
+            "name": "Test backend solution",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 16
+          },
+          {
+            "name": "Upload validation artifacts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          },
+          {
+            "name": "Post Cache NuGet packages",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 31
+          },
+          {
+            "name": "Post Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 32
+          },
+          {
+            "name": "Post Setup .NET",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 33
+          },
+          {
+            "name": "Post Checkout DocuArchiCore",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 34
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 35
+          }
+        ]
+      }
+    ]
+  },
+  "checkedAtUtc": "2026-11-28T02:17:47.033Z"
+}

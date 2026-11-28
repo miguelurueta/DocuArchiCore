@@ -13,13 +13,13 @@ Use this template at the start of each Jira ticket (`SCRUM-488`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | implementation_required | diagnostico HTTP y correlacion de frontera del GET | pending | n/a | pending | in_progress |
-| DocuArchiCore | yes | implementation_required | OpenSpec pruebas documentacion y evidencia de integracion | done | https://github.com/miguelurueta/DocuArchiCore/pull/798 | pending | in_progress |
+| DocuArchiCore | yes | implementation_required | OpenSpec pruebas documentacion y evidencia de integracion | done | https://github.com/miguelurueta/DocuArchiCore/pull/798 | pending | ci_failed |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | compatibilidad de AppMeta.Metadata existente sin cambios de codigo | pending | n/a | pending | tracked |
 | MiApp.Services | yes | implementation_required | propagacion de motivos y proyeccion segura del GET | pending | n/a | pending | in_progress |
-| MiApp.Repository | yes | implementation_required | captura compatible de causa en lectura de politica | pending | n/a | pending | in_progress |
-| MiApp.Models | yes | implementation_required | transporte interno tipado del diagnostico de politica | pending | n/a | pending | in_progress |
+| MiApp.Repository | yes | implementation_required | captura compatible de causa en lectura de politica | done | https://github.com/miguelurueta/MiApp.Repository/pull/234 | pending | ci_failed |
+| MiApp.Models | yes | implementation_required | transporte interno tipado del diagnostico de politica | done | https://github.com/miguelurueta/MiApp.Models/pull/150 | pending | merged |
 
 ## Operating Rule
 
@@ -65,3 +65,7 @@ La corrección local autorizada añadió UserSecretsId en API (`0f7af005892c09ca
 La instrucción posterior del usuario autorizó completar casos sintéticos en Docker. Pasan 173/173 pruebas .NET, incluidas 24/24 integraciones con Program/Kestrel Production, JwtBearer, servicios, repositorios y MySQL reales; no certifican login, navegador, datos productivos o MySQL legado. Pasan 182/182 React. Se ampliaron los mensajes funcionales por condición y causa tipadas sin cambiar códigos/HTTP/message. LEG revisa 42 miembros y DOC 334 símbolos/cuatro diagramas; evidencia y límites en 11-Matriz-Sintetica-Docker.md, 12-Mensajes-Funcionales-Detallados.md y evidencias/docker-vigente.json de la carpeta propia. Los estados parciales descritos anteriormente conservan su alcance histórico.
 
 El manifiesto de integración fija Core 171d24626a20b757c7ebf1a1cabc2453e8e1551f y los seis satélites por SHA completo. Se trabaja desde los checkouts principales sin worktrees temporales. La reconstrucción verificará esos commits en un directorio aislado de clones, sin cambiar los repositorios de Visual Studio. La entrega local final se ejecutará después de los merges porque exige que cada SHA esté contenido en origin/main. Los repositorios seguirán privados hasta iniciar la ventana final de CI/merge autorizada por el usuario.
+
+## Estado de la ventana final de CI/merge
+
+Models #150 pasó CI y se mergeó en 2f98bdd1560cd75017df8b7b0257db8b2836458c. Repository #234 y Core #798 fallaron en checkout por autenticación antes de compilar. Services/API esperan sus dependencias. Los cinco repositorios se devolvieron a privados al quedar bloqueada la ventana. No se cambiaron secretos; está pendiente resolver la credencial de lectura de Actions. Evidencia y siguientes pasos en Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/13-Estado-Entrega-Y-CI.md.

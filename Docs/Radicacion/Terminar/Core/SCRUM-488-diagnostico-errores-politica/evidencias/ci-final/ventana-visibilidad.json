@@ -1,0 +1,53 @@
+{
+  "issueKey": "SCRUM-488",
+  "scope": "final_ci_merge_window",
+  "before": "private",
+  "opened": [
+    {
+      "repo": "miguelurueta/DocuArchiCore",
+      "visibility": "public"
+    },
+    {
+      "repo": "miguelurueta/MiApp.Models",
+      "visibility": "public"
+    },
+    {
+      "repo": "miguelurueta/MiApp.Repository",
+      "visibility": "public"
+    },
+    {
+      "repo": "miguelurueta/MiApp.Services",
+      "visibility": "public"
+    },
+    {
+      "repo": "miguelurueta/DocuArchi.Api",
+      "visibility": "public"
+    }
+  ],
+  "closed": [
+    {
+      "repo": "miguelurueta/DocuArchiCore",
+      "visibility": "private"
+    },
+    {
+      "repo": "miguelurueta/MiApp.Models",
+      "visibility": "private"
+    },
+    {
+      "repo": "miguelurueta/MiApp.Repository",
+      "visibility": "private"
+    },
+    {
+      "repo": "miguelurueta/MiApp.Services",
+      "visibility": "private"
+    },
+    {
+      "repo": "miguelurueta/DocuArchi.Api",
+      "visibility": "private"
+    }
+  ],
+  "closureReason": "CI rechazó autenticación en Core y Repository antes de compilar; se requiere credencial válida/autorización del usuario.",
+  "modelsMerged": true,
+  "allMergesCompleted": false,
+  "confirmedAtUtc": "2026-11-28T02:19:05.509Z"
+}

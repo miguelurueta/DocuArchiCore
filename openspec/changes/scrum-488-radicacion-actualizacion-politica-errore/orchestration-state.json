@@ -2,11 +2,11 @@
   "schemaVersion": "1.1",
   "issueKey": "SCRUM-488",
   "changeName": "scrum-488-radicacion-actualizacion-politica-errore",
-  "phase": "implementation",
+  "phase": "publishing",
   "flowRunId": "041a0dd092894dc4aee1dc5a28a11977",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-11-27T11:46:35.7744170Z",
-  "updatedAtUtc": "2026-11-27T20:42:50.825Z",
+  "updatedAtUtc": "2026-11-28T02:20:18.903Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -54,16 +54,16 @@
       "pr": {
         "url": "https://github.com/miguelurueta/DocuArchiCore/pull/798",
         "number": 798,
-        "state": "pr_created"
+        "state": "ci_failed"
       },
       "validation": {
         "mode": "full_reconstruct",
-        "runId": "",
-        "conclusion": "pending",
+        "runId": "46095478920",
+        "conclusion": "failure",
         "dependencySha": "",
-        "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": ""
+        "lastCheckedAtUtc": "2026-11-28T02:13:55.168Z",
+        "errorCode": "CORE_CI_CHECKOUT_AUTH_FAILED",
+        "nextAction": "Resolver MULTIREPO_READ_TOKEN rechazado en checkout y repetir CI antes de merge."
       },
       "merge": {
         "sha": "",
@@ -71,7 +71,7 @@
       },
       "opsNew": "done",
       "opsArchive": "pending",
-      "status": "in_progress"
+      "status": "ci_failed"
     },
     {
       "name": "DocuArchiCore.Abstractions",
@@ -202,26 +202,26 @@
       ],
       "branch": "scrum-488-radicacion-actualizacion-politica-errore",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "waiting_dependencies"
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/234",
+        "number": 234,
+        "state": "ci_failed"
       },
       "validation": {
         "mode": "repo_build",
-        "runId": "",
-        "conclusion": "pending",
+        "runId": "46096961384",
+        "conclusion": "failure",
         "dependencySha": "",
-        "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": ""
+        "lastCheckedAtUtc": "2026-11-28T02:20:18.902Z",
+        "errorCode": "REPOSITORY_CI_CHECKOUT_AUTH_FAILED",
+        "nextAction": "Resolver la credencial de Actions rechazada en checkout y repetir CI antes del merge."
       },
       "merge": {
         "sha": "",
         "mergedAtUtc": ""
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "in_progress"
+      "status": "ci_failed"
     },
     {
       "name": "MiApp.Models",
@@ -231,26 +231,26 @@
       "dependsOn": [],
       "branch": "scrum-488-radicacion-actualizacion-politica-errore",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/150",
+        "number": 150,
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
-        "runId": "",
-        "conclusion": "pending",
+        "runId": "46095705857",
+        "conclusion": "success",
         "dependencySha": "",
-        "lastCheckedAtUtc": "",
+        "lastCheckedAtUtc": "2026-11-28T02:12:21.290Z",
         "errorCode": "",
         "nextAction": ""
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "2f98bdd1560cd75017df8b7b0257db8b2836458c",
+        "mergedAtUtc": "2026-11-28T02:12:08Z"
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "in_progress"
+      "status": "merged"
     }
   ],
   "dependencyResolution": {

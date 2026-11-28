@@ -1,9 +1,9 @@
 {
   "issueKey": "SCRUM-488",
-  "recordedAtUtc": "2026-11-27T22:29:40.065Z",
-  "status": "exact_reconstruction_passed_pending_publication",
+  "recordedAtUtc": "2026-11-28T02:20:18.906Z",
+  "status": "partial_merge_blocked_by_ci_authentication",
   "tasks": {
-    "complete": 55,
+    "complete": 56,
     "total": 61
   },
   "tests": {
@@ -30,11 +30,21 @@
     "pending": "LUZ.AGUILERA: sin activos gestionados/modulo 3/vinculo ausente. carolina: login 200, cero registros propios en las cinco categorias; no se acredita politica."
   },
   "checkpoint": "pending refresh for final documented snapshot",
-  "ci": "No ejecutado sobre snapshot final; candidato anterior requiere actualización.",
+  "ci": "Models: PASS y merge. Repository/Core: checkout authentication failure; no compilation executed.",
   "publication": {
     "implementationPushed": true,
-    "visibilityChanged": false,
-    "merged": false
+    "visibilityChanged": true,
+    "currentVisibility": "PRIVATE",
+    "merged": false,
+    "mergedRepositories": [
+      "MiApp.Models"
+    ],
+    "pendingRepositories": [
+      "MiApp.Repository",
+      "MiApp.Services",
+      "DocuArchi.Api",
+      "DocuArchiCore"
+    ]
   },
   "coordinatorCommit": "171d24626a20b757c7ebf1a1cabc2453e8e1551f",
   "localConfiguration": {
