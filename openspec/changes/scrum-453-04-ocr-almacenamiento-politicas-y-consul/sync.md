@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-453`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | ok | https://github.com/miguelurueta/DocuArchiCore/pull/800 | pending | todo |
+| DocuArchi.Api | yes | implementation_required | rutas nuevas administrativas y consulta autorizada con DI modular | pending | n/a | pending | todo |
+| DocuArchiCore | yes | implementation_required | coordinacion, SQL, pruebas, documentacion y validacion integral | ok | https://github.com/miguelurueta/DocuArchiCore/pull/800 | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | contratos publicos aditivos de politica, operaciones y consulta textual | pending | n/a | pending | todo |
+| MiApp.Services | yes | implementation_required | administracion, autorizacion vigente y consulta sin extraccion HTTP | pending | n/a | pending | todo |
+| MiApp.Repository | yes | implementation_required | persistencia administrativa idempotente y lecturas autorizadas acotadas | pending | n/a | pending | todo |
+| MiApp.Models | yes | implementation_required | modelos internos de consulta y comandos administrativos durables | pending | n/a | pending | todo |
 
 ## Operating Rule
 

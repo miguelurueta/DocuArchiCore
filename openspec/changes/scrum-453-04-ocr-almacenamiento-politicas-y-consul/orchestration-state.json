@@ -6,21 +6,22 @@
     "flowRunId":  "8d5c0338d29a420d9d9271e9188f59ca",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-11-28T20:58:26.7719969Z",
-    "updatedAtUtc":  "2026-11-28T21:25:32.9776419Z",
+    "updatedAtUtc":  "2026-11-28T21:46:21.6887000Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "rutas nuevas administrativas y consulta autorizada con DI modular",
                       "dependsOn":  [
-
+                                        "MiApp.DTOs",
+                                        "MiApp.Services"
                                     ],
                       "branch":  "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -37,15 +38,19 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "DocuArchiCore",
                       "impact":  "yes",
                       "impactType":  "implementation_required",
-                      "reason":  "orquestador openspec central",
+                      "reason":  "coordinacion, SQL, pruebas, documentacion y validacion integral",
                       "dependsOn":  [
-
+                                        "MiApp.Models",
+                                        "MiApp.DTOs",
+                                        "MiApp.Repository",
+                                        "MiApp.Services",
+                                        "DocuArchi.Api"
                                     ],
                       "branch":  "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
                       "pr":  {
@@ -135,8 +140,8 @@
                   {
                       "name":  "MiApp.DTOs",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "contratos publicos aditivos de politica, operaciones y consulta textual",
                       "dependsOn":  [
 
                                     ],
@@ -144,7 +149,7 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -161,21 +166,23 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "MiApp.Services",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "administracion, autorizacion vigente y consulta sin extraccion HTTP",
                       "dependsOn":  [
-
+                                        "MiApp.Models",
+                                        "MiApp.DTOs",
+                                        "MiApp.Repository"
                                     ],
                       "branch":  "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -192,21 +199,21 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "MiApp.Repository",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "persistencia administrativa idempotente y lecturas autorizadas acotadas",
                       "dependsOn":  [
-
+                                        "MiApp.Models"
                                     ],
                       "branch":  "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -223,13 +230,13 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "MiApp.Models",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "modelos internos de consulta y comandos administrativos durables",
                       "dependsOn":  [
 
                                     ],
@@ -237,7 +244,7 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -254,7 +261,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   }
               ],
     "dependencyResolution":  {

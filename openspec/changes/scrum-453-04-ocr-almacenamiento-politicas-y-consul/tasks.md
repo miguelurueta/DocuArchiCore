@@ -1,61 +1,64 @@
-## 1. Discovery
+# Plan ejecutable SCRUM-453
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-453 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+S/M/L expresan complejidad relativa. Cada tarea tiene un entregable y una verificación principal. Sustituye las 38 tareas genéricas iniciales; no había tareas completadas previamente. Rutas con puntos suspensivos se resuelven dentro del componente DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud de la capa indicada.
 
-## 2. Validacion Arquitectonica Inicial
+## 1. Descubrimiento y diseño
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [x] 1.1 [S] Contrastar Jira, fase04 y contratos450–452. Área/archivos: `refinement.md`. Origen: D-01, RQ-08. Verificación: rutas y brechas enlazadas a código real.
+- [x] 1.2 [S] Definir matriz de impacto y secuencia de PRs. Área/archivos: `design.md y orchestration-state.json`. Origen: D-01, D-08, RQ-08. Verificación: seis repos de implementación y DAG sin ciclos.
+- [x] 1.3 [S] Concretar requisitos y decisiones de autorización/frescura. Área/archivos: `specs/jira-scrum-453/spec.md y design.md`. Origen: D-04, D-05, RQ-03, RQ-04, RQ-05. Verificación: escenarios incluyen revocación y OCR deshabilitado.
+- [x] 1.4 [S] Sincronizar el criterio E2E de salida del núcleo en prompt y Jira. Área/archivos: `prompt fase04 y SCRUM-453`. Origen: D-07, RQ-09. Verificación: fuente/Jira exigen consulta autorizada antes de Solicitud.
+- [x] 1.5 [S] Inventariar runners reutilizables y registrar selección. Área/archivos: `Tools/e2e-agent y 07-Pruebas.md`. Origen: D-07, RQ-09. Verificación: e2e:inventory ejecutado y runner452 diferenciado de dobles.
 
-## 3. Especificacion
+## 2. Contratos y persistencia
 
-- [ ] 3.1 Completar specs/jira-scrum-453/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+- [ ] 2.1 [M] Definir DTOs de política y pausa con validación de revisión/límites. Área/archivos: `MiApp.DTOs/DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud`. Origen: D-02, D-06, RQ-01. Verificación: serialización y límites inválidos cubiertos.
+- [ ] 2.2 [M] Definir DTOs de intención y operación asíncrona. Área/archivos: `MiApp.DTOs/DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud`. Origen: D-03, D-06, RQ-02. Verificación: 202 incluye operationId/statusUrl sin campo sensible.
+- [ ] 2.3 [M] Definir DTOs de texto y búsqueda con referencias seguras. Área/archivos: `MiApp.DTOs/DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud`. Origen: D-05, D-06, RQ-04, RQ-06. Verificación: contratos expresan disponibilidad y límites sin paths.
+- [ ] 2.4 [M] Añadir modelos internos de consulta y comando administrativo. Área/archivos: `MiApp.Models/Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud`. Origen: D-03, D-05, RQ-02, RQ-05. Verificación: modelo corresponde al DDL revisado y no depende de HTTP.
+- [ ] 2.5 [M] Preparar migración administrativa aditiva con preflight y verificación. Área/archivos: `carpeta SCRUM-453/Sql`. Origen: D-03, RQ-02. Verificación: SQL válido en MySQL5.1; rollback no borra evidencia.
+- [ ] 2.6 [M] Persistir comandos administrativos con replay canónico. Área/archivos: `MiApp.Repository/.../StorageProcessingAdministrativeOperationRepository.cs`. Origen: D-03, RQ-02. Verificación: misma clave/payload devuelve mismo ID; distinto da409 en DB real.
+- [ ] 2.7 [M] Implementar transición retry y registro de comando atómicos. Área/archivos: `MiApp.Repository/.../StorageProcessingIntentRepository.cs`. Origen: D-03, RQ-02. Verificación: conflicto/lease activo no crea comando ni duplica job.
+- [ ] 2.8 [M] Añadir lecturas acotadas de intenciones/operaciones por scope. Área/archivos: `MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud`. Origen: D-02, D-03, RQ-01, RQ-02. Verificación: lista/detalle no mezclan bases ni snapshots privados.
 
-## 4. Implementacion Por Repo
+## 3. Autorización y consulta
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
-- [ ] 4.8 Aplicar LEG-01..08 de Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md: nombres descriptivos en espanol (verbo y objeto/finalidad), Async y XML util en metodos publicos/privados, interfaces y constructores incluidos primarios. summary explica comportamiento, param coincide con cada parametro real y returns describe resultados. Excepciones de nombre justificadas por compatibilidad; sin renombrado general historico.
+- [ ] 3.1 [M] Extraer autorización documental común preservando precedencia. Área/archivos: `MiApp.Repository y adaptador histórico existente`. Origen: D-04, RQ-03, RQ-08. Verificación: grupo/usuario/ambigüedad/revocación mantienen semántica previa.
+- [ ] 3.2 [M] Construir selección de candidatos autorizados por gabinete. Área/archivos: `MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud`. Origen: D-04, D-05, RQ-03, RQ-04. Verificación: candidatos completos dentro de presupuesto y SQL parametrizado.
+- [ ] 3.3 [M] Verificar vigencia de lectura sin escrituras ni bypass de flag. Área/archivos: `MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud`. Origen: D-05, RQ-05. Verificación: archivo reemplazado excluido incluso con integración apagada.
+- [ ] 3.4 [M] Buscar fragmentos OCR/Office literalmente sobre conjunto permitido. Área/archivos: `MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud`. Origen: D-05, RQ-04. Verificación: wildcards escapados, total/página coherentes y exceso rechazado.
+- [ ] 3.5 [M] Proyectar texto, disponibilidad y referencias de archivo/fragmento. Área/archivos: `MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud`. Origen: D-05, D-06, RQ-05, RQ-06. Verificación: solo versión vigente; pending/excluded distintos de cero coincidencias.
 
-## 5. Documentacion Tecnica
+## 4. Administración y frontera HTTP
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
-- [ ] 5.5 Aplicar DOC-01..08 de Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md al cierre: contrastar documentacion existente con codigo, declarar alcance y diagramas requeridos en documentation-local.json de cada carpeta, inventario/casos de uso en diagram-contract.json y politica local-documentation.json del cambio. No reconstruir documentacion por duplicado ni modificar CI.
+- [ ] 4.1 [M] Orquestar actualización de política y pausa con actor servidor. Área/archivos: `MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud`. Origen: D-02, RQ-01. Verificación: perfil inválido o revisión vencida no altera política/auditoría.
+- [ ] 4.2 [M] Orquestar retry/backfill/resume con operaciones existentes. Área/archivos: `MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud`. Origen: D-03, RQ-02. Verificación: replay y operación pausada no disparan trabajo HTTP.
+- [ ] 4.3 [M] Extender catálogo/factory de errores reutilizando sanitización. Área/archivos: `MiApp.Services/Service/DocumentProcessing y diagnóstico Dapper`. Origen: D-06, RQ-07. Verificación: causa conocida/desconocida y rollback secundario preservados.
+- [ ] 4.4 [M] Exponer política, pausa y estados administrativos. Área/archivos: `DocuArchi.Api/Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud`. Origen: D-02, D-06, RQ-01, RQ-02. Verificación: HTTP serializado aplica autenticación/permiso/status.
+- [ ] 4.5 [M] Exponer comandos retry/backfill/resume con Location. Área/archivos: `DocuArchi.Api/Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud`. Origen: D-03, D-06, RQ-02. Verificación: 202 y Location refieren misma operación durable.
+- [ ] 4.6 [M] Exponer lectura textual y búsqueda autorizadas. Área/archivos: `DocuArchi.Api/Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud`. Origen: D-04, D-05, D-06, RQ-03, RQ-04, RQ-05, RQ-06. Verificación: denegaciones no revelan texto/conteos y GET no escribe.
+- [ ] 4.7 [S] Registrar composición modular y metadata OpenAPI. Área/archivos: `DocuArchi.Api/Infrastructure/DependencyInjection/DocumentProcessingServiceCollectionExtensions.cs`. Origen: D-01, D-06, RQ-08. Verificación: contenedor real resuelve servicios con lifetimes correctos.
 
-## 6. Pruebas
+## 5. Verificación ejecutable
 
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
-- [ ] 6.6 Ejecutar npm.cmd --prefix Tools/jira-open run opsxj:code-readability -- -RequestPath <request.json> sobre repositorios/base del cambio; inspeccionar inventario y exclusiones, corregir nombres genericos y XML ausente/vacio/inconsistente. No confundir estructura valida con significado correcto.
+- [ ] 5.1 [M] Verificar concurrencia/auditoría/replay con MySQL real. Área/archivos: `tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrationMySqlTests.cs`. Origen: D-02, D-03, RQ-01, RQ-02. Verificación: competidores y replays dejan una escritura/operación coherente.
+- [ ] 5.2 [M] Verificar aislamiento, ACL, revocación y paginación real. Área/archivos: `tests/TramiteDiasVencimiento.Tests/StorageProcessingAuthorizedQueryTests.cs`. Origen: D-04, D-05, RQ-03, RQ-04. Verificación: totales y páginas excluyen documentos ajenos antes de limitar.
+- [ ] 5.3 [M] Verificar frescura y pureza de GET con flags apagados. Área/archivos: `tests/TramiteDiasVencimiento.Tests/StorageProcessingTextReadTests.cs`. Origen: D-05, RQ-05, RQ-06. Verificación: versiones obsoletas no aparecen y tablas de jobs/intenciones no cambian.
+- [ ] 5.4 [M] Verificar ERR-01..08 en HTTP serializado Production y logs. Área/archivos: `tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrationHttpTests.cs`. Origen: D-06, RQ-07. Verificación: aserciones observan causa, sanitización antes de truncar y correlación.
+- [ ] 5.5 [M] Ejecutar regresión de jobs, almacenamiento y adaptador histórico. Área/archivos: `tests/TramiteDiasVencimiento.Tests`. Origen: D-01, D-04, RQ-08. Verificación: rutas/message/Code/status y precedencia de permisos permanecen compatibles.
+- [ ] 5.6 [M] Ampliar runner vivo para salida completa del núcleo. Área/archivos: `Tools/e2e-agent/run-scrum453-live.cjs`. Origen: D-07, RQ-09. Verificación: guardar/extraer/consultar OCR y Office con autorización real y cleanup.
+- [ ] 5.7 [S] Medir consultas y confirmar presupuestos con DB/archivos reales. Área/archivos: `evidencias SCRUM-453 y consulta D-05`. Origen: D-05, D-07, RQ-04, RQ-09. Verificación: duraciones/dataset/límites registrados sin rendimiento inventado.
 
-## 7. Revision Arquitectonica Antes De Publish
+## 6. Documentación y revisión
 
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Declarar apiErrorReview.scope y reason; para APIs nuevas o cambios de errores aportar evidencia de codigo, pruebas ejecutadas y resultados por ERR-01..08 con SHA256. Un PASS textual no acredita implementacion.
-- [ ] 7.4 Corregir hallazgos bloqueantes antes de orchestrate:publish.
-- [ ] 7.5 Revisar significado en espanol, comportamiento, errores y efectos por miembro afectado; registrar reviewedBy, reviewedAtUtc, id, sourceHash, status y explanation en architecture-review.json.codeReadabilityReview; justificar nombres impuestos por framework/dependencia/contrato. Ejecutar validador con -Verify antes de publish. Traspasar explicitamente LEG-01..08 y AGENTS.md a repos hermanos.
-- [ ] 7.6 Ejecutar validacion documental final solo local: npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath <documentation-local.json>. Corregir diagramas/simbolos/firmas/inventario/casos y pendientes; conservar reporte vigente por hashes. La prueba estructural no demuestra fidelidad completa del comportamiento. Sin tareas nuevas en CI.
+- [ ] 6.1 [M] Documentar contratos, casos, funciones y cuatro diagramas. Área/archivos: `carpeta propia SCRUM-453, documentos01..09 y Diagramas`. Origen: D-07, RQ-10. Verificación: enlaces a450–452 y fuentes/símbolos exactos.
+- [ ] 6.2 [M] Validar legibilidad y revisión semántica de miembros afectados. Área/archivos: `architecture-review.json.codeReadabilityReview`. Origen: D-07, RQ-10. Verificación: opsxj:code-readability -Verify con nombres/XML/hash vigentes.
+- [ ] 6.3 [M] Registrar revisión ejecutada por ERR-01..08. Área/archivos: `architecture-review.json.apiErrorReview`. Origen: D-06, D-07, RQ-07, RQ-10. Verificación: scope justificado, código/prueba/resultado/comando/hash por requisito.
+- [ ] 6.4 [M] Validar documentación local DOC-01..08 contra fuentes finales. Área/archivos: `local-documentation.json y documentación SCRUM-453`. Origen: D-07, RQ-10. Verificación: docs-validate-local sin pendientes, sin tareas nuevas de CI.
+- [ ] 6.5 [S] Reconstruir solución completa con commits finales y validar entrega local. Área/archivos: `coordinador y cinco satélites; evidencia full_reconstruct`. Origen: D-01, D-08, RQ-08, RQ-10. Verificación: build/tests reales y entrega local verificada; no reutilizar baseline como cierre.
 
-## 8. Publicacion
+## 7. Publicación y cierre
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [ ] 7.1 [S] Publicar PRs con revisión vigente y dependencias fijadas. Área/archivos: `opsxj:orchestrate:publish y sync.md`. Origen: D-08, RQ-10. Verificación: gates previos aprobados y PRs reales por repo; <!-- opsxj:post-publish -->.
+- [ ] 7.2 [S] Completar CI/merge final y restaurar privacidad. Área/archivos: `comando existente de visibilidad y repos declarados`. Origen: D-08, RQ-10. Verificación: siete repos privados al final y commits MERGED comprobados; <!-- opsxj:post-publish -->.
+- [ ] 7.3 [S] Cerrar documentación/Jira tras entrega y archivo verificados. Área/archivos: `opsxj:orchestrate:archive, evidencias y Jira`. Origen: D-07, D-08, RQ-10. Verificación: solo cerrar tras todos los PRs merged, archivo remoto y entrega local; <!-- opsxj:post-publish -->.

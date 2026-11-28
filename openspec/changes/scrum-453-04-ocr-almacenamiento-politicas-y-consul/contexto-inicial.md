@@ -26,3 +26,7 @@ El 2026-11-28 se ejecutó el runner vivo de SCRUM-452 sobre API en Production, M
 - Aplicar [LEG-01 a LEG-08](../../../Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md) a miembros C# nuevos/modificados y [DOC-01 a DOC-08](../../../Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md) al cierre documental local. Incluir estos enlaces y obligaciones en los traspasos a repos hermanos.
 
 Trabajo sobre el checkout principal. Mantener privados los repositorios durante esta etapa; la ventana pública de CI queda reservada al merge final autorizado. La implementación y el cierre permanecen pendientes.
+
+## Actualización del refinamiento
+
+La matriz, estrategia de PRs y tareas iniciales fueron refinadas en design.md, sync.md y refinement.md. El prompt fase04 y Jira incorporan la salida E2E del núcleo; evidencia propia en Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Evidencias/refinamiento.json. Las notas anteriores conservan el contexto del inicio. Implementación y validación runtime pendientes.
