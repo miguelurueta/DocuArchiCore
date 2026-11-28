@@ -1,0 +1,14 @@
+{
+  "issueKey": "SCRUM-488",
+  "status": "passed",
+  "kind": "isolated-configuration-parser-check",
+  "cases": 4,
+  "command": "node .tmp/scrum488-verificar-aislamiento.cjs",
+  "runner": {
+    "path": "Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js",
+    "sha256": "494e51a54e490304dda4a25e950fffb917abf5dc987f31016a02ef3b0cee2dc3"
+  },
+  "limits": [
+    "Verificación en memoria de nombres JSON/JSONC; no conecta, inicia hosts ni ejecuta fixtures/live."
+  ]
+}

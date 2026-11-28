@@ -1,0 +1,280 @@
+{
+  "schemaVersion": "1.1",
+  "issueKey": "SCRUM-488",
+  "changeName": "scrum-488-radicacion-actualizacion-politica-errore",
+  "phase": "publishing",
+  "flowRunId": "041a0dd092894dc4aee1dc5a28a11977",
+  "topologyTemplate": "none",
+  "createdAtUtc": "2026-11-27T11:46:35.7744170Z",
+  "updatedAtUtc": "2026-11-28T16:36:05.375Z",
+  "repos": [
+    {
+      "name": "DocuArchi.Api",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "diagnostico HTTP y correlacion de frontera del GET",
+      "dependsOn": [
+        "MiApp.Services"
+      ],
+      "branch": "scrum-488-radicacion-actualizacion-politica-errore",
+      "pr": {
+        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/270",
+        "number": 270,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "46165260374",
+        "conclusion": "success",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "2026-11-28T16:36:05.375Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "7d974af32c2d2b0ef6d9161fdf1964f758b6588e",
+        "mergedAtUtc": "2026-11-28T16:35:30Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "pending",
+      "status": "merged"
+    },
+    {
+      "name": "DocuArchiCore",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "OpenSpec pruebas documentacion y evidencia de integracion",
+      "dependsOn": [
+        "MiApp.Models",
+        "MiApp.Repository",
+        "MiApp.Services",
+        "DocuArchi.Api"
+      ],
+      "branch": "scrum-488-radicacion-actualizacion-politica-errore",
+      "pr": {
+        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/798",
+        "number": 798,
+        "state": "ci_pending"
+      },
+      "validation": {
+        "mode": "full_reconstruct",
+        "runId": "46095478920",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "2026-11-28T02:13:55.168Z",
+        "errorCode": "",
+        "nextAction": "Ejecutar CI sobre la corrección github.token en la ventana pública de siete repositorios."
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "done",
+      "opsArchive": "pending",
+      "status": "ci_pending"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "impact": "no",
+      "impactType": "no_code_change",
+      "reason": "solo consulta (sin cambios)",
+      "dependsOn": [],
+      "branch": "scrum-488-radicacion-actualizacion-politica-errore",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "n/a",
+      "opsArchive": "n/a",
+      "status": "n_a"
+    },
+    {
+      "name": "DocuArchiCore.Web",
+      "impact": "no",
+      "impactType": "no_code_change",
+      "reason": "solo consulta (sin cambios)",
+      "dependsOn": [],
+      "branch": "scrum-488-radicacion-actualizacion-politica-errore",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "n/a",
+      "opsArchive": "n/a",
+      "status": "n_a"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "impact": "yes",
+      "impactType": "traceability_only",
+      "reason": "compatibilidad de AppMeta.Metadata existente sin cambios de codigo",
+      "dependsOn": [],
+      "branch": "scrum-488-radicacion-actualizacion-politica-errore",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "tracked"
+    },
+    {
+      "name": "MiApp.Services",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "propagacion de motivos y proyeccion segura del GET",
+      "dependsOn": [
+        "MiApp.Models",
+        "MiApp.Repository"
+      ],
+      "branch": "scrum-488-radicacion-actualizacion-politica-errore",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/344",
+        "number": 344,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "46163767976",
+        "conclusion": "success",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "2026-11-28T16:21:51.651Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "d57fee667ea8b75ae0473b0c098c834f396729a1",
+        "mergedAtUtc": "2026-11-28T16:21:20Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "pending",
+      "status": "merged"
+    },
+    {
+      "name": "MiApp.Repository",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "captura compatible de causa en lectura de politica",
+      "dependsOn": [
+        "MiApp.Models"
+      ],
+      "branch": "scrum-488-radicacion-actualizacion-politica-errore",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/234",
+        "number": 234,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "46162230894",
+        "conclusion": "success",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "2026-11-28T16:10:59.816Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "e5c33bf78e5bc71c4a93005fe5f7a93b62e25d3b",
+        "mergedAtUtc": "2026-11-28T16:03:55Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "pending",
+      "status": "merged"
+    },
+    {
+      "name": "MiApp.Models",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "transporte interno tipado del diagnostico de politica",
+      "dependsOn": [],
+      "branch": "scrum-488-radicacion-actualizacion-politica-errore",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/150",
+        "number": 150,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "46095705857",
+        "conclusion": "success",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "2026-11-28T02:12:21.290Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "2f98bdd1560cd75017df8b7b0257db8b2836458c",
+        "mergedAtUtc": "2026-11-28T02:12:08Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "pending",
+      "status": "merged"
+    }
+  ],
+  "dependencyResolution": {
+    "schemaVersion": "1.0",
+    "resolvedAtUtc": "2026-11-27T11:46:35.7253184Z",
+    "source": "opsxj:orchestrate:new",
+    "entries": []
+  },
+  "localDelivery": {
+    "schemaVersion": "1.0",
+    "policy": "required",
+    "destination": "catalog_primary_checkouts",
+    "development": "pending",
+    "final": "pending"
+  },
+  "archive": {
+    "state": "not_started",
+    "worktreePath": "",
+    "branch": "",
+    "prUrl": "",
+    "prNumber": "",
+    "commitSha": "",
+    "archiveCommitSha": "",
+    "preparedAtUtc": "",
+    "remoteVerifiedAtUtc": ""
+  }
+}

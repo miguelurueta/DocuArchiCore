@@ -1,0 +1,11 @@
+# SCRUM-488: observabilidad y diagnóstico seguro
+
+El controlador obtiene una sola vez el RequestId del host y lo propaga a servicio, fábrica, HTTP y logs. El patrón permite los dos puntos emitidos por Kestrel; un ID ausente o no admisible se reemplaza mediante la normalización existente. No se acepta una identidad ajena ni un encabezado cliente como autoridad de correlación.
+
+El evento `Radication completion policy.` usa ILogger y campos estructurados: RequestId, Stage, Operation, ErrorCode, TechnicalCode, MetaStatus, DurationMs y UsuarioId cuando se resolvió. Los rechazos usan Warning y los éxitos Information. La duración cubre la consulta de frontera. Se incluyen bandera apagada, claims rechazados y fallo inesperado. La cancelación no se transforma en un error de negocio.
+
+HTTP expone solo Stage, Operation, TechnicalCode y TechnicalDetail permitidos, separados de UserMessage. Ni respuesta ni evento adjuntan el diagnóstico interno completo, ex.Message, ex.ToString, SQL, tokens, connection strings, contraseñas, rutas, stack traces o DTO documental. La selección de texto controlado ocurre antes de truncar; una causa desconocida permanece desconocida.
+
+La suite HTTP Production introduce sentinelas sensibles antes y después de textos largos y busca su ausencia en JSON y logs capturados. La matriz Docker ejecuta Program/Kestrel Production y verifica igualdad del RequestId y de los campos HTTP/log en los 23 casos que llegan al controlador; el caso 401 queda en autenticación. Los 24 casos comparan todas las tablas del esquema propio antes y después del GET y comprueban limpieza. Véanse [resultado vigente](evidencias/docker-vigente.json), [revisión por requisito](../../../../../openspec/changes/scrum-488-radicacion-actualizacion-politica-errore/architecture-review.json) y [pruebas y límites](07-Pruebas.md).
+
+El diagnóstico seguro está disponible en el cuerpo HTTP con Environment=Production. Puede inspeccionarse en Network; su impresión en Console del navegador no se promete. Esta verificación no equivale a despliegue IIS, prueba de navegador o certificación de datos productivos. Se conserva la evidencia histórica de la corrida real parcial separada de las fixtures sintéticas autorizadas.

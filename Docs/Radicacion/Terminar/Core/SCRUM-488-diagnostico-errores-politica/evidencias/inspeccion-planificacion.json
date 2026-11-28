@@ -1,0 +1,260 @@
+{
+    "issueKey":  "SCRUM-488",
+    "recordedAtUtc":  "2026-11-27T12:20:30.3169210Z",
+    "scope":  "read_only_code_inspection_for_planning",
+    "status":  "observed_not_runtime_validated",
+    "sources":  [
+                    {
+                        "path":  "../DocuArchi.Api/Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "3a2e17c2a4aab44441ebf4a22708d3f8d81c6d3c8732c87b2eb6d383d324a377"
+                    },
+                    {
+                        "path":  "../DocuArchi.Api/Infrastructure/DependencyInjection/RadicacionTerminarServiceCollectionExtensions.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "50897f8a08c3dfce514ebbd29bbd153bca6e312ab76da6f0a8fcc8f60cc8091d"
+                    },
+                    {
+                        "path":  "../DocuArchi.Api/Infrastructure/Observability/RequestCorrelationContext.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "bb149072e475a6681a477cb60e17e4c4cf65c4057ae2dd303ab37026e078b8c4"
+                    },
+                    {
+                        "path":  "../DocuArchi.Api/Program.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "87587c6460d034c949426bfd0beb538a82edfe862fa3cc819d741f1a7d8ab1b5"
+                    },
+                    {
+                        "path":  "../MiApp.Models/Models/Radicacion/Terminar/RadicationCompletionPolicyModels.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "a3068b3c196342a39bfbeb610955fe2523b6d08f8d08565e49df029c2233690c"
+                    },
+                    {
+                        "path":  "../MiApp.Models/Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "73320e198e3604825434c609ec573b872fa3fa6bafe0979de3a1cf5b66f6cebe"
+                    },
+                    {
+                        "path":  "../MiApp.Models/Models/Workflow/Terminar/ManagedDestinationModels.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "0a9c3d01681e25a468d908deea3ee680cc6199081e6059dbf190a80239fb51de"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/Radicacion/Terminar/RadicationCompletionPolicyRepository.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "6096f0f777ff0ee75ed42379009af3a4beafcc66d6d32722e244a83bec9f7f70"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/GestorDocumental/usuario/RemitDestInternoR.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "23379febfbb5096fefb4a7a229fd038580fb9261aadf9d8ac8918ed264b71e53"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/DataAccess/DatabaseOperationDiagnostics.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "47dc890133d42bf5379132bdd752af85a2b830145b220b435dba6e54b23eb0bf"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowPersistenceFailure.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "472bd6dd9d9bb2534b2ec3f2738dd2875a4341df9864e23095cb1f726659398f"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowPreviewRepositories.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "35826e5e8af9e78358a16a9e4be4d2b99055f89f569d719fa5ffb8e445fc3685"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowRadicacionPreparationRepository.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "04e428d9b2dcb666039116a122cec6acb4d8cb13e09e17cb2babd4fab09264f4"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowManagedDestinationRepository.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "b83ab4c2fe5087fc6d99fdf103c06d7eaab18aeae7c943a5ccb9c1f0c1680878"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "6186ec1c779e0943b983b8e5e7ac1912951e4ad82cf003d704c58d3e57b5c558"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/Radicacion/Terminar/WorkflowTerminationPolicyGateway.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "1c84f2de3aeff42c2871e94b8d9536488c2a2798f11d4714deffdc416b127af2"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/Radicacion/Terminar/WorkflowManagedDestinationPolicyResolver.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "9382585f4e0681594d0cba7c1d52da61820075f599133f1dc38164b39332e623"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "6054e17af99f3a016fb16e2954dc85279e30857ad0c73a6b01a1a8b79dee920e"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/Workflow/Terminar/WorkflowPreviewAuthorizationService.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "46d2e38867643017473c8ab8a0dcc363d41b7a8e9ef9bafea30c185aa9486873"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/Workflow/Terminar/WorkflowManagedDestinationResolver.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "0758c5d33057b1aed87c35b3c89a129a705f652d1b764cecf6b814b5a5f8db15"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "751ddd3b4be51660b0f648abc991f80912233457c17f5e0947a7a13098e4a872"
+                    },
+                    {
+                        "path":  "../MiApp.DTOs/DTOs/Utilidades/AppResponses.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "e3f4632945fb4fb4ef891727680e2bfe8bca5f5f9b7641dd7604265b0cad85d1"
+                    },
+                    {
+                        "path":  "../MiApp.DTOs/DTOs/Radicacion/Terminar/RadicationCompletionPolicyDtos.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "417b7956e8d6d3ab07255932b4ff4dc83265de6acd223e79bb3f6c67cd3bef3d"
+                    },
+                    {
+                        "path":  "D:/imagenesda/React/DocuArchiCore.react/src/modules/radicacion/terminarTarea/types/radicationCompletionPolicy.parser.ts",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "efb6abffdfe99fa9b024c6bd9e925d5314e2df779c06b6c134422b1526cf6e2f"
+                    },
+                    {
+                        "path":  "D:/imagenesda/React/DocuArchiCore.react/src/modules/radicacion/terminarTarea/services/radicationCompletionPolicy.service.ts",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "e9f3bbaffd88570c3e52a3798c45668e4257a2644539ffff9a363412b456e978"
+                    },
+                    {
+                        "path":  "Tests/TramiteDiasVencimiento.Tests/RadicationCompletionPolicyTests.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "65b629a634e44f98d6479a5c2c265e3fb00ffecf676b8129014170d128ac240f"
+                    },
+                    {
+                        "path":  "Tests/TramiteDiasVencimiento.Tests/RadicationCompletionPolicyRepositoryTests.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "ef0d2aaabeaddfdbc233c53d59efeb4ef332696045824246791aefbc078175c3"
+                    },
+                    {
+                        "path":  "Tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/WorkflowTerminationPolicyGatewayTests.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "a1d8f8431356d5971cacfbd03685310e9510a3352fda013f9d29d2895cec141d"
+                    },
+                    {
+                        "path":  "Tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/WorkflowManagedDestinationPolicyResolverTests.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "a16b2c3b6713e5cb3fcdb181d1e3bd4224d01ea5a09782cc04429ca86ad94a4e"
+                    },
+                    {
+                        "path":  "Tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationErrorHostingTests.cs",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "8c3fde184e7a8c456ef60db401827d7924f9e50963cdfc928584b73c80edf071"
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/test/scrum417RadicationWorkflowPolicy.live.e2e.test.js",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "b5fb6a512e199f10c9a0a501a159be836824b3d18b3c9c5331de4a698deb85a0"
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/test/scrum418ManagedDestinationCompletion.live.e2e.test.js",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "7d1c68cd8a479993f86dc36d7a128d4abd492aefe87fc654b5eb72200fd06bef"
+                    },
+                    {
+                        "path":  "Tools/e2e-agent/test/scrum428WorkflowTerminationErrors.live.e2e.test.js",
+                        "root":  "checkout principal del coordinador; no resolver ../ desde el worktree anidado",
+                        "sha256":  "7d60b18c3ef53243308b8e414f5b9bddc69ac9360041cd66bfa97c4619e53d89"
+                    }
+                ],
+    "repositories":  [
+                         {
+                             "name":  "DocuArchiCore",
+                             "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+                             "head":  "0189aec7a3c6d4be1b825a1fcdbc45d54b5795cb",
+                             "branch":  "main",
+                             "dirtyPaths":  [
+                                                " M Docs/Architecture/Radicacion/TerminarTarea/Exploracion/PromptBackend/02-corregir-diagnostico-errores-politica-terminacion.md"
+                                            ]
+                         },
+                         {
+                             "name":  "DocuArchi.Api",
+                             "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+                             "head":  "72d236d0cc9c8030e89806b408b53041d9bca4f3",
+                             "branch":  "main",
+                             "dirtyPaths":  [
+                                                " M DocuArchi.Api.csproj.user",
+                                                " M appsettings.Development.json"
+                                            ]
+                         },
+                         {
+                             "name":  "MiApp.Models",
+                             "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+                             "head":  "c96faebb5c81f8c4538ca1327ccdd958ab398a5b",
+                             "branch":  "main",
+                             "dirtyPaths":  [
+
+                                            ]
+                         },
+                         {
+                             "name":  "MiApp.Repository",
+                             "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+                             "head":  "d8280ca36b63d7a5ea872d4a093a9132811a4359",
+                             "branch":  "main",
+                             "dirtyPaths":  [
+
+                                            ]
+                         },
+                         {
+                             "name":  "MiApp.Services",
+                             "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+                             "head":  "d614447d971bf921006f93e60ecb9bb0ad9e84e9",
+                             "branch":  "main",
+                             "dirtyPaths":  [
+
+                                            ]
+                         },
+                         {
+                             "name":  "MiApp.DTOs",
+                             "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs",
+                             "head":  "9fd1371b94bffd0d3a1332b81d70abadf76993b6",
+                             "branch":  "main",
+                             "dirtyPaths":  [
+
+                                            ]
+                         },
+                         {
+                             "name":  "DocuArchiCore.Abstractions",
+                             "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore.Abstractions",
+                             "head":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+                             "branch":  "main",
+                             "dirtyPaths":  [
+                                                "?? packages.lock.json"
+                                            ]
+                         }
+                     ],
+    "observations":  [
+                         "El repositorio de politica descarta QueryResult.Cause y el servicio descarta errores internos al remapear.",
+                         "RemitDestInternoR ya ofrece sobrecarga con DatabaseOperationDiagnostics, incluido Failed con Cause nula.",
+                         "El gateway conserva diferencias en logs pero Reject/Failure devuelven solo ErrorCode.",
+                         "El adaptador gestionado pierde los estados no Ready; la resolucion compartida debe preservar distinciones observadas.",
+                         "AppMeta.Metadata existe; no hace falta modificar el contrato DTO global.",
+                         "La fabrica de politica no publica Metadata y su regex no admite dos puntos en RequestId.",
+                         "Program.cs configura PropertyNamingPolicy=null; el parser React inspeccionado admite aliases Pascal/camel.",
+                         "Los runners 417/418/428 contienen mutaciones y evidencia propia; inventariarlos no autoriza ejecutarlos."
+                     ],
+    "notExecuted":  [
+                        "dotnet build",
+                        "dotnet test",
+                        "React tests",
+                        "login",
+                        "API",
+                        "live E2E",
+                        "Production runtime",
+                        "ERR/LEG/DOC implementation approval"
+                    ],
+    "limitation":  "Hashes acreditan integridad de fuentes leidas y no ejecucion ni fidelidad de comportamiento."
+}

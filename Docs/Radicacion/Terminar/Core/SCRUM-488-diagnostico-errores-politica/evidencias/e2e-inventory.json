@@ -1,0 +1,47 @@
+{
+    "schemaVersion":  1,
+    "issueKey":  "SCRUM-488",
+    "recordedAtUtc":  "2026-11-27T12:20:30.3808443Z",
+    "command":  "npm.cmd --silent --prefix Tools/e2e-agent run e2e:inventory -- --scope radicacion --format json",
+    "cwd":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+    "exitCode":  0,
+    "scope":  "radicacion",
+    "mode":  "local_read_only",
+    "summary":  {
+                    "findings":  1551,
+                    "byType":  {
+                                   "documentation":  1502,
+                                   "live_e2e":  49
+                               },
+                    "specificCoverageFound":  true
+                },
+    "selectionReason":  "Se conservan los tres runners citados por el ticket, de un inventario amplio que no demuestra cobertura funcional.",
+    "fullLocalReport":  {
+                            "path":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum488-e2e-inventory-completo.json",
+                            "sha256":  "5dae7f53c68453a8cca758869f901708c713ae30cdf88304c9c6f46e4ccf3791",
+                            "tracked":  false
+                        },
+    "findings":  [
+                     {
+                         "type":  "live_e2e",
+                         "source":  "Tools/e2e-agent/test/scrum417RadicationWorkflowPolicy.live.e2e.test.js",
+                         "title":  "Runner E2E vivo: scrum417RadicationWorkflowPolicy.live.e2e.test.js",
+                         "command":  "node --test Tools/e2e-agent/test/scrum417RadicationWorkflowPolicy.live.e2e.test.js",
+                         "detail":  "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+                     },
+                     {
+                         "type":  "live_e2e",
+                         "source":  "Tools/e2e-agent/test/scrum418ManagedDestinationCompletion.live.e2e.test.js",
+                         "title":  "Runner E2E vivo: scrum418ManagedDestinationCompletion.live.e2e.test.js",
+                         "command":  "node --test Tools/e2e-agent/test/scrum418ManagedDestinationCompletion.live.e2e.test.js",
+                         "detail":  "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+                     },
+                     {
+                         "type":  "live_e2e",
+                         "source":  "Tools/e2e-agent/test/scrum428WorkflowTerminationErrors.live.e2e.test.js",
+                         "title":  "Runner E2E vivo: scrum428WorkflowTerminationErrors.live.e2e.test.js",
+                         "command":  "node --test Tools/e2e-agent/test/scrum428WorkflowTerminationErrors.live.e2e.test.js",
+                         "detail":  "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+                     }
+                 ]
+}

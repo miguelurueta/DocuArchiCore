@@ -1,0 +1,22 @@
+{
+  "issueKey": "SCRUM-488",
+  "repo": "MiApp.Repository",
+  "pr": 234,
+  "runId": 46096961384,
+  "jobId": 140830462048,
+  "headSha": "fd6c22e44eae0ac6fee67513add36c7bd555b5dd",
+  "status": "failed",
+  "failedStep": "Checkout DocuArchiCore",
+  "compilationExecuted": false,
+  "observedErrors": [
+    "2026-11-28T02:13:22.1506834Z ##[error]fatal: Cannot prompt because user interactivity has been disabled.",
+    "2026-11-28T02:13:22.1637265Z ##[error]fatal: could not read Username for 'https://github.com': terminal prompts disabled",
+    "2026-11-28T02:13:32.6041791Z ##[error]fatal: Cannot prompt because user interactivity has been disabled.",
+    "2026-11-28T02:13:32.6182108Z ##[error]fatal: could not read Username for 'https://github.com': terminal prompts disabled",
+    "2026-11-28T02:13:44.0517103Z ##[error]fatal: Cannot prompt because user interactivity has been disabled.",
+    "2026-11-28T02:13:44.0629819Z ##[error]fatal: could not read Username for 'https://github.com': terminal prompts disabled",
+    "2026-11-28T02:13:44.0733402Z ##[error]The process 'C:\\Program Files\\Git\\bin\\git.exe' failed with exit code 128"
+  ],
+  "nextAction": "Actualizar la credencial de acceso de Actions y repetir el job fallido antes de merge.",
+  "checkedAtUtc": "2026-11-28T02:17:46.659Z"
+}

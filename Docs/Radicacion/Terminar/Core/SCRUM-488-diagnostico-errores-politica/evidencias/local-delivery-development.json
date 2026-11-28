@@ -1,0 +1,70 @@
+{
+  "issue": "SCRUM-488",
+  "stage": "development",
+  "result": "PASS",
+  "tools": "140525ccb9bec65f2eb38723ad7bfd5bc02aba34bf12d1d2ab3216cb78a50533",
+  "catalog": "7b4fc6ef3a989eebb9a7c3c52984daf3ae1387c542c8177baba9ee110cb6f5ab",
+  "verifiedAtUtc": "2026-11-27T18:33:17.227Z",
+  "build": {
+    "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+    "exitCode": 0
+  },
+  "repos": [
+    {
+      "name": "DocuArchiCore",
+      "destination": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+      "projectFile": "DocuArchiCore.csproj",
+      "target": "1c09b7d9067ab49fe38391a419014896ebc6d281",
+      "branch": "local-delivery/scrum-488",
+      "digest": "3c88f96da4433add7ce1d64d97f5e478ef67931de5aa32c1b5ed28bff6a7a8ed"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "destination": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+      "projectFile": "DocuArchi.Api.csproj",
+      "target": "13e2f8a653c35bc3a5eb70599f82cfc402aa3bcc",
+      "branch": "local-delivery/scrum-488",
+      "digest": "62b2671d0e796f69d7201b07ec1abab09c4e304ad4b4555491e20785f6a0e9b3"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "destination": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore.Abstractions",
+      "projectFile": "DocuArchiCore.Abstractions.csproj",
+      "target": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "branch": "main",
+      "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "destination": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs",
+      "projectFile": "MiApp.DTOs.csproj",
+      "target": "9fd1371b94bffd0d3a1332b81d70abadf76993b6",
+      "branch": "main",
+      "digest": "f8f2a2a69846388e47fd1fdc2a58185b263fa6a951dfe4df70ef9826fca4349d"
+    },
+    {
+      "name": "MiApp.Models",
+      "destination": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+      "projectFile": "MiApp.Models.csproj",
+      "target": "b2e13eec0598d3da7bd078335d872e31da66f094",
+      "branch": "local-delivery/scrum-488",
+      "digest": "ef834938ba9dfae4b7c92b599a460a5dc481720714ad207c4387595681f839c9"
+    },
+    {
+      "name": "MiApp.Repository",
+      "destination": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+      "projectFile": "MiApp.Repository.csproj",
+      "target": "fd6c22e44eae0ac6fee67513add36c7bd555b5dd",
+      "branch": "local-delivery/scrum-488",
+      "digest": "b5c69c06f192899dcc03850fa14b22a242466b5052342d967874d960c4156133"
+    },
+    {
+      "name": "MiApp.Services",
+      "destination": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "projectFile": "MiApp.Services.csproj",
+      "target": "aae96272de70ce2f3cbca45e3006aa06dfa841f4",
+      "branch": "local-delivery/scrum-488",
+      "digest": "d46b0c99f52b41441d8846b2b7d20966cf983e805b6d633c7a56ca0f51467067"
+    }
+  ]
+}

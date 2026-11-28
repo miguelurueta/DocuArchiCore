@@ -23,7 +23,7 @@ using Xunit;
 
 namespace TramiteDiasVencimiento.Tests;
 
-public sealed class RadicationCompletionPolicyTests
+public sealed partial class RadicationCompletionPolicyTests
 {
     [Fact]
     public void ContratoPublico_NoExponeContextoInternoDelGateway()
@@ -405,7 +405,7 @@ public sealed class RadicationCompletionPolicyTests
     {
         var remit = new Mock<IRemitDestInternoR>();
         remit
-            .Setup(r => r.SolicitaEstructuraIdUsuarioGestion(10, "DA"))
+            .Setup(r => r.SolicitaEstructuraIdUsuarioGestion(10, "DA", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<RemitDestInterno>
             {
                 success = true,
@@ -432,7 +432,7 @@ public sealed class RadicationCompletionPolicyTests
             });
         repository = new Mock<IRadicationCompletionPolicyRepository>();
         repository
-            .Setup(r => r.GetAsync(99, "DA", It.IsAny<CancellationToken>()))
+            .Setup(r => r.ConsultarPoliticaTerminacionRadicacionAsync(99, "DA", It.IsAny<DatabaseOperationDiagnostics>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(new AppResponses<RadicationCompletionPolicyRecord>
             {
                 success = true,

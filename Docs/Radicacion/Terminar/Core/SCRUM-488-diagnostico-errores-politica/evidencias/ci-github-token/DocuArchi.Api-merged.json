@@ -1,0 +1,212 @@
+{
+  "repo": "DocuArchi.Api",
+  "pr": {
+    "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/270",
+    "number": 270,
+    "state": "closed",
+    "merged": true,
+    "mergeable": false,
+    "draft": false,
+    "body": "GET /api/radicacion/estados/{idEstadoRadicado}/politica-terminacion perdía contexto al generar respuestas genéricas. Transporta el diagnóstico tipado hasta la respuesta HTTP y mantiene correlación, sanitización, códigos, estados HTTP y estructura compatibles. Los UserMessage detallados provienen de constantes controladas del servicio.\n\nIncluye UserSecretsId para Development y exclusión del perfil privado appsettings.Production.json, que el publish estándar incorpora localmente. No se versionan secretos. Son las correcciones de configuración verificadas con el usuario durante SCRUM-488.\n\nDependencias integradas: Models #150, Repository #234 y Services #344 (d57fee667ea8b75ae0473b0c098c834f396729a1). HEAD: da3a08ef5f3f0285bdb2c4971c6c5645f45d7ca0. El workflow usa github.token mediante checkout-core fijado en 3e670f636a909b3b8d4bd28e87669dc5eca387aa y dependencias públicas anónimas; no modifica secretos. CI remoto de este HEAD obligatorio antes del merge.\n\nValidación: 173/173 .NET en Docker, incluidas 24 integraciones con Program/Kestrel Production, JwtBearer y MySQL reales con datos/JWT sintéticos; 182/182 React. No certifica todas las modalidades productivas ni despliegue IIS. Además: seis YAML, 25 focales de acceso, seis regresiones de Git y reconstrucción Release por siete SHAs exactos.\n\n[Traspaso, commits y evidencia](https://github.com/miguelurueta/DocuArchiCore/blob/scrum-488-radicacion-actualizacion-politica-errore/Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/traspasos/DocuArchi.Api.md). Obligaciones explícitas: [ERR-01..08](https://github.com/miguelurueta/DocuArchiCore/blob/main/Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md), [LEG-01..08](https://github.com/miguelurueta/DocuArchiCore/blob/main/Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md) y [DOC-01..08](https://github.com/miguelurueta/DocuArchiCore/blob/main/Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md). apiErrorReview conserva pruebas de HTTP serializado, propagación de causa, sanitización, correlación y Production por requisito. Coordinador #798.",
+    "title": "SCRUM-488: conservar diagnóstico seguro en política de terminación",
+    "base": "main",
+    "base_sha": "72d236d0cc9c8030e89806b408b53041d9bca4f3",
+    "head": "scrum-488-radicacion-actualizacion-politica-errore",
+    "head_sha": "da3a08ef5f3f0285bdb2c4971c6c5645f45d7ca0",
+    "head_repo_id": 1156689817,
+    "head_repo_full_name": "miguelurueta/DocuArchi.Api",
+    "merge_commit_sha": "7d974af32c2d2b0ef6d9161fdf1964f758b6588e",
+    "user": {
+      "login": "miguelurueta",
+      "name": "miguelurueta",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/196410380?v=4",
+      "id": 196410380
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-11-28T16:27:31Z",
+    "updated_at": "2026-11-28T16:35:30Z",
+    "closed_at": "2026-11-28T16:35:30Z",
+    "merged_at": "2026-11-28T16:35:30Z",
+    "commits": 5,
+    "changed_files": 4,
+    "additions": 129,
+    "deletions": 81,
+    "display_url": "https://github.com/miguelurueta/DocuArchi.Api/pull/270",
+    "display_title": "SCRUM-488: conservar diagnóstico seguro en política de terminación"
+  },
+  "ci": {
+    "runId": 46165260374,
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 141041261784,
+        "name": "Detect Build-Relevant Changes",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 46165260374,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Checkout repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Detect build-relevant changes",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Post Checkout repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          }
+        ]
+      },
+      {
+        "id": 141041296733,
+        "name": "Multi Repo Backend Build",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 46165260374,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Enable long Git paths",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Checkout DocuArchiCore",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Normalize DocuArchiCore origin",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Setup .NET",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Configure dependency access",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Reconstruct multi-repo workspace",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Checkout changed satellite repository ref",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Cache NuGet packages",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Print reconstructed repository heads",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Restore backend solution",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Build backend solution",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Test backend solution",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 14
+          },
+          {
+            "name": "Upload validation artifacts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          },
+          {
+            "name": "Post Cache NuGet packages",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 28
+          },
+          {
+            "name": "Post Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 29
+          },
+          {
+            "name": "Post Setup .NET",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 30
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 31
+          }
+        ]
+      }
+    ]
+  },
+  "checkedAtUtc": "2026-11-28T16:36:05.375Z"
+}

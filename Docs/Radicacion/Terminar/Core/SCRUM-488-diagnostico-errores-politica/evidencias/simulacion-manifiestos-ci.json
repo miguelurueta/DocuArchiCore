@@ -1,0 +1,80 @@
+[
+    {
+        "manifest":  "openspec/changes/scrum-488-radicacion-actualizacion-politica-errore/build-manifest.json",
+        "status":  "blocked",
+        "decision":  "blocked",
+        "reason":  "manifest_invalid_or_unavailable",
+        "failureCode":  "OPSXJ_PLAN_MANIFEST_INVALID",
+        "functionalSha":  "",
+        "profiles":  [
+
+                     ],
+        "currentHead":  "408bdb6491b50f4d5bad1bff4170a393b845d99a",
+        "scenario":  "local classifier only; no CI execution"
+    },
+    {
+        "manifest":  "openspec/changes/fix-scrum-391-referencias-copiar-datos/build-manifest.json",
+        "status":  "ready",
+        "decision":  "validate_new_unit",
+        "reason":  "documentation_snapshot_requires_remote_attestation",
+        "failureCode":  "",
+        "functionalSha":  "cb36271bf5705593650a4972205b7c14194fb452",
+        "profiles":  [
+                         "docs"
+                     ],
+        "currentHead":  "408bdb6491b50f4d5bad1bff4170a393b845d99a",
+        "scenario":  "local classifier only; no CI execution"
+    },
+    {
+        "manifest":  "openspec/changes/opsxj-observabilidad-publish-opcional/build-manifest.json",
+        "status":  "ready",
+        "decision":  "validate_new_unit",
+        "reason":  "documentation_snapshot_requires_remote_attestation",
+        "failureCode":  "",
+        "functionalSha":  "21e208c928c61db73116c4db8076001cf1f46a51",
+        "profiles":  [
+                         "docs"
+                     ],
+        "currentHead":  "408bdb6491b50f4d5bad1bff4170a393b845d99a",
+        "scenario":  "local classifier only; no CI execution"
+    },
+    {
+        "manifest":  "openspec/changes/scrum-241-dapper-repositorio-email-service/build-manifest.json",
+        "status":  "ready",
+        "decision":  "validate_new_unit",
+        "reason":  "documentation_snapshot_requires_remote_attestation",
+        "failureCode":  "",
+        "functionalSha":  "2725d53d1a5c6e4c8ba09bb908e0641983fe87e6",
+        "profiles":  [
+                         "docs"
+                     ],
+        "currentHead":  "408bdb6491b50f4d5bad1bff4170a393b845d99a",
+        "scenario":  "local classifier only; no CI execution"
+    },
+    {
+        "manifest":  "openspec/changes/scrum-242-logica-servicio-orquestador-email-servic/build-manifest.json",
+        "status":  "ready",
+        "decision":  "validate_new_unit",
+        "reason":  "documentation_snapshot_requires_remote_attestation",
+        "failureCode":  "",
+        "functionalSha":  "3dbfd004a0bfffce0d3d8f034fe30e69b1ba9ff9",
+        "profiles":  [
+                         "docs"
+                     ],
+        "currentHead":  "408bdb6491b50f4d5bad1bff4170a393b845d99a",
+        "scenario":  "local classifier only; no CI execution"
+    },
+    {
+        "manifest":  "openspec/changes/scrum-245-mensaje-envio-a-cola-servicio-email-serv/build-manifest.json",
+        "status":  "ready",
+        "decision":  "validate_new_unit",
+        "reason":  "documentation_snapshot_requires_remote_attestation",
+        "failureCode":  "",
+        "functionalSha":  "9787244d9e9e6d733c905e1ddf544afd01c67f2b",
+        "profiles":  [
+                         "docs"
+                     ],
+        "currentHead":  "408bdb6491b50f4d5bad1bff4170a393b845d99a",
+        "scenario":  "local classifier only; no CI execution"
+    }
+]

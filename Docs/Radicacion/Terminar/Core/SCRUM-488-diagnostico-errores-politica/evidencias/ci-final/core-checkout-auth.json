@@ -1,0 +1,24 @@
+{
+  "issueKey": "SCRUM-488",
+  "repo": "DocuArchiCore",
+  "pr": 798,
+  "runId": 46095478920,
+  "jobId": 140828590162,
+  "headSha": "f40008fe55d37ecdfb22cbe8e8aa45afd1d1b8ee",
+  "status": "failed",
+  "failedStep": "Checkout DocuArchiCore",
+  "compilationExecuted": false,
+  "observedErrors": [
+    "fatal: Cannot prompt because user interactivity has been disabled.",
+    "fatal: could not read Username for 'https://github.com': terminal prompts disabled",
+    "git fetch terminó con exit code 128 tras tres intentos."
+  ],
+  "configuration": ".github/workflows/reusable-multirepo-backend-build.yml: token MULTIREPO_READ_TOKEN, con fallback a github.token solo cuando el secreto está vacío.",
+  "secretMetadata": {
+    "name": "MULTIREPO_READ_TOKEN",
+    "updatedAt": "2026-09-18T16:12:51Z",
+    "valueInspected": false
+  },
+  "nextAction": "Actualizar la credencial de lectura de Core y repetir el job fallido; autorización solicitada al usuario para cualquier uso de la credencial gh con permisos de escritura.",
+  "checkedAtUtc": "2026-11-28T02:13:53.463Z"
+}

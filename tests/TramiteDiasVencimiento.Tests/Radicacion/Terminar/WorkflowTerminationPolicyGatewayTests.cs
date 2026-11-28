@@ -10,7 +10,7 @@ using Xunit;
 
 namespace TramiteDiasVencimiento.Tests.Radicacion.Terminar;
 
-public sealed class WorkflowTerminationPolicyGatewayTests
+public sealed partial class WorkflowTerminationPolicyGatewayTests
 {
     [Fact]
     public async Task ResolveAsync_ContextoInvalido_FallaCerradoSinConsultarPersistencia()

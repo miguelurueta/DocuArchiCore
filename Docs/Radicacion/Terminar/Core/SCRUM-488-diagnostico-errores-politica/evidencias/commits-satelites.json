@@ -1,0 +1,40 @@
+﻿[
+    {
+        "commit":  "396369f32da8bf68aa9243901ad783e3e1e43b46",
+        "status":  "committed_local_only",
+        "files":  [
+                      "Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs"
+                  ],
+        "repo":  "DocuArchi.Api"
+    },
+    {
+        "commit":  "b2e13eec0598d3da7bd078335d872e31da66f094",
+        "status":  "committed_local_only",
+        "files":  [
+                      "Models/Radicacion/Terminar/RadicationCompletionPolicyModels.cs",
+                      "Models/Workflow/Terminar/ManagedDestinationModels.cs"
+                  ],
+        "repo":  "MiApp.Models"
+    },
+    {
+        "commit":  "fd6c22e44eae0ac6fee67513add36c7bd555b5dd",
+        "status":  "committed_local_only",
+        "files":  [
+                      "Repositorio/Radicacion/Terminar/RadicationCompletionPolicyRepository.cs"
+                  ],
+        "repo":  "MiApp.Repository"
+    },
+    {
+        "commit":  "aae96272de70ce2f3cbca45e3006aa06dfa841f4",
+        "status":  "committed_local_only",
+        "files":  [
+                      "Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs",
+                      "Service/Radicacion/Terminar/UnavailableWorkflowTerminationPolicyGateway.cs",
+                      "Service/Radicacion/Terminar/WorkflowManagedDestinationPolicyResolver.cs",
+                      "Service/Radicacion/Terminar/WorkflowTerminationPolicyGateway.cs",
+                      "Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs",
+                      "Service/Workflow/Terminar/WorkflowManagedDestinationResolver.cs"
+                  ],
+        "repo":  "MiApp.Services"
+    }
+]

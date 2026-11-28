@@ -1,0 +1,237 @@
+{
+  "issueKey": "SCRUM-488",
+  "reviewedAtUtc": "2026-11-27T12:55:45.128Z",
+  "scope": "Revision Git/merge/CI del scaffold publicado y del plan local; sin implementacion C# SCRUM-488",
+  "verdict": "NO_APROBAR_MERGE_FINAL",
+  "publishedHead": "408bdb6491b50f4d5bad1bff4170a393b845d99a",
+  "remoteBase": "0189aec7a3c6d4be1b825a1fcdbc45d54b5795cb",
+  "pr": {
+    "number": 798,
+    "url": "https://github.com/miguelurueta/DocuArchiCore/pull/798",
+    "state": "open",
+    "mergeable": true,
+    "mergeableState": "unstable",
+    "commits": 1,
+    "changedFiles": 7
+  },
+  "remoteChecks": [
+    {
+      "id": 140492587963,
+      "name": "Immutable validation gate",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/45995149248/job/140492587963"
+    },
+    {
+      "id": 140492587866,
+      "name": "Validate submitted Email diagrams and semantic source references",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/45995149248/job/140492587866"
+    },
+    {
+      "id": 140492587385,
+      "name": "Validate immutable unit",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/45995149248/job/140492587385"
+    },
+    {
+      "id": 140492586612,
+      "name": "CI flow summary",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/45995149248/job/140492586612"
+    },
+    {
+      "id": 140492567644,
+      "name": "Detect immutable validation plan",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/45995149248/job/140492567644"
+    }
+  ],
+  "confirmedExternalBlocker": {
+    "source": "gh api repos/miguelurueta/DocuArchiCore/check-runs/140492567644/annotations",
+    "observed": "GitHub informa que el job no inicio por pagos fallidos recientes o limite de gasto; no se ejecutaron los pasos del detector.",
+    "logs": "Conector devolvio BlobNotFound; gh run view --log-failed devolvio log not found. Se obtuvo la anotacion para identificar la causa.",
+    "action": "Resolver facturacion/cuota en la cuenta y reejecutar despues; no modificar codigo para atribuirle este fallo."
+  },
+  "findings": [
+    {
+      "id": "CI-01",
+      "severity": "BLOCKER",
+      "status": "confirmed",
+      "title": "Actions no puede arrancar por facturacion/limite de gasto",
+      "impact": "No existe ejecucion CI valida de este PR; jobs omitidos no son PASS.",
+      "source": "check-run 140492567644 annotation"
+    },
+    {
+      "id": "CI-02",
+      "severity": "HIGH",
+      "status": "confirmed_missing_contract_and_local_simulation",
+      "title": "SCRUM-488 carece de build-manifest.json propio",
+      "evidence": [
+        "No existe openspec/changes/scrum-488-radicacion-actualizacion-politica-errore/build-manifest.json",
+        ".github/workflows/multirepo-backend-build.yml:95 busca por ticket; :106 y :109 permiten fallback a otros cambios",
+        "Simulacion: manifiesto esperado devuelve OPSXJ_PLAN_MANIFEST_INVALID; cinco candidatos ajenos son aceptados como docs con functionalSha antiguo"
+      ],
+      "impact": "Cuando Actions arranque puede elegir otro conjunto de fuentes. No atribuir la simulacion al fallo remoto actual, que fue anterior a ejecutar el job.",
+      "correction": "Incorporar contrato propio con exactamente siete repositorios/SHA, snapshot funcional y atestacion de la misma unidad; declarar preparacion/verificacion explicitamente antes del CI final."
+    },
+    {
+      "id": "GIT-01",
+      "severity": "HIGH",
+      "status": "confirmed",
+      "title": "PR remoto y refinamiento local todavia son distintos",
+      "evidence": [
+        "PR #798 contiene un commit 408bdb64 y siete archivos iniciales",
+        "Refinamiento/state/sync/docs siguen locales sin commit",
+        "No hay diff C# SCRUM-488 y no existen ramas SCRUM-488 locales en satelites"
+      ],
+      "impact": "mergeable=true solo cubre el scaffold publicado, no la implementacion futura ni los cambios locales.",
+      "correction": "Preparar ramas principales, implementar/revisar y publicar solo diffs propios; verificar nuevamente mergeability sobre los HEAD finales."
+    },
+    {
+      "id": "CI-03",
+      "severity": "HIGH",
+      "status": "confirmed_workflow_constraint",
+      "title": "CI satelite usa dependencias de main y solo sustituye el repo del PR",
+      "source": "../MiApp.Services/.github/workflows/multirepo-backend-build.yml:98,139; mismo patron en Models/Repository/API",
+      "impact": "Publicar simultaneamente consumidores de tipos/firmas aun no mergeados puede romper compilacion satelite aunque la solucion local con todos los cambios compile.",
+      "correction": "Models -> Repository -> Services -> API -> Core, esperando merge y CI de cada dependencia. Mantener entradas historicas compatibles y campos nuevos opcionales; sin promesa de compatibilidad para codigo aun no escrito."
+    },
+    {
+      "id": "CI-04",
+      "severity": "HIGH",
+      "status": "prospective_risk_from_confirmed_contracts",
+      "title": "Renombrar firmas historicas puede romper los contratos documentales ya incluidos en CI",
+      "evidence": [
+        "Docs/Workflow/Terminar/Core/SCRUM-418-terminar-tarea-completar-gestion/Diagramas/diagram-contract.json:33,40,47,59 fija GetPolicy/GetAsync/ResolveAsync y parametros",
+        "Tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/Scrum418DocumentationContractTests.cs:62,140 inspecciona sobrecarga/retorno exactos",
+        ".github/workflows/reusable-multirepo-backend-build.yml:231 selecciona esa suite"
+      ],
+      "correction": "Aplicar LEG con puentes y excepciones de compatibilidad por miembro sustentadas; comprobar tambien suites documentales historicas existentes sobre el conjunto final, preservando evidencias historicas. No pedir dispensa general LEG."
+    },
+    {
+      "id": "CI-05",
+      "severity": "HIGH",
+      "status": "confirmed_coverage_limit",
+      "title": "CI verde de build no demuestra las pruebas funcionales de SCRUM-488",
+      "evidence": [
+        "CI satelite ejecuta dotnet test solo en workflow_dispatch run_tests=true",
+        "Perfil backend del coordinador construye; las ejecuciones dotnet test visibles usan filtros documentales",
+        "Runner live requiere opt-in y entorno autorizado"
+      ],
+      "correction": "Ejecutar focales/HTTP Production/compatibilidad y siete grupos live requeridos; guardar evidencias ERR/LEG/DOC vigentes. No ampliar CI documental para satisfacer esta revision."
+    },
+    {
+      "id": "GIT-02",
+      "severity": "HIGH",
+      "status": "confirmed_local_state",
+      "title": "Hay cambios ajenos en el checkout principal y API",
+      "evidence": [
+        "Core conserva prompt local previo",
+        "API tiene .csproj.user y appsettings.Development.json modificados",
+        "Abstractions tiene packages.lock.json sin seguimiento"
+      ],
+      "correction": "Comitear por rutas autorizadas y verificar alcance antes de push; no usar git add -A ni incluir archivos de repos sin cambio. No se inspeccionaron ni publicaron valores de configuracion."
+    },
+    {
+      "id": "CI-06",
+      "severity": "HIGH",
+      "status": "confirmed_remote_branch_metadata",
+      "title": "main figura protected=false en Core y ejecutores consultados",
+      "impact": "No se puede asumir que GitHub bloquee automaticamente un merge con checks rojos.",
+      "limits": "Lectura de branch protection fue denegada por el conector. Rulesets del Core devolvio 403 indicando limitacion del plan privado; no se modifico visibilidad ni configuracion.",
+      "correction": "Verificar las reglas efectivas con el propietario y mantener aprobacion/merge manual supeditados a los gates; no realizar merge mientras CI este bloqueado."
+    },
+    {
+      "id": "GIT-03",
+      "severity": "MEDIUM",
+      "status": "confirmed_overlap_potential_not_current_conflict",
+      "title": "API conserva PR antiguo #203 abierto sobre el mismo controller",
+      "evidence": [
+        "PR203 cambia RadicationCompletionPolicyController.cs y RadicacionTerminarServiceCollectionExtensions.cs"
+      ],
+      "impact": "Un merge posterior de ese PR requiere nueva revision de solapamiento con SCRUM-488; no se ha demostrado conflicto actual de SCRUM-488.",
+      "correction": "Coordinar orden y evitar mezclar cambios del PR203 en esta entrega sin revisar su diff."
+    },
+    {
+      "id": "EVID-01",
+      "severity": "HIGH",
+      "status": "confirmed",
+      "title": "La evidencia global local disponible pertenece a SCRUM-503",
+      "source": "Tools/jira-open/.opsxj/reports/validation-evidence.json:6,8,18",
+      "correction": "Generar evidencia propia SCRUM-488 sobre los commits finales; no reutilizar el PASS de otro ticket o SHA."
+    }
+  ],
+  "confirmedControls": [
+    "main remoto coincide con origin/main local 0189aec7; rama SCRUM-488 esta un commit por delante y cero por detras",
+    "Check-BranchScope SCRUM-488 PASS sobre los siete archivos comprometidos; no cubre los cambios sin commit",
+    "Grafo local state/sync usa secuencia aciclica y el PR coordinador correcto",
+    "El trabajo se encuentra en el checkout principal; no se creo otro worktree",
+    "SDK local requerido 10.0.401 disponible"
+  ],
+  "additionalOpenPRs": [
+    "DocuArchi.Api:203",
+    "MiApp.Repository:163,231",
+    "MiApp.Services:308"
+  ],
+  "branchProtectionObserved": [
+    {
+      "repo": "DocuArchiCore",
+      "protected": false
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "protected": false
+    },
+    {
+      "repo": "MiApp.Models",
+      "protected": false
+    },
+    {
+      "repo": "MiApp.Repository",
+      "protected": false
+    },
+    {
+      "repo": "MiApp.Services",
+      "protected": false
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "protected": false
+    }
+  ],
+  "validation": {
+    "executed": [
+      "Lectura remota PR/check-runs/anotacion/main/PRs abiertos",
+      "git rev-list origin/main...HEAD -> 0 1",
+      "Tools/Check-BranchScope.ps1 -IssueKey SCRUM-488 -> PASS para commits existentes",
+      "Seis simulaciones locales de ci-validation-plan.ps1 sin build/red/ejecucion CI",
+      "dotnet --version -> 10.0.401"
+    ],
+    "notExecuted": [
+      "dotnet build de implementacion nueva",
+      "pruebas funcionales .NET/React",
+      "login/host API/Production/E2E live",
+      "merge o publicacion",
+      "cambios de workflows, secrets, facturacion o proteccion"
+    ]
+  },
+  "recommendedSequence": [
+    "Resolver bloqueo externo de Actions",
+    "Hacer explicita preparacion de manifiesto/atestacion y validacion de contratos documentales historicos en el plan",
+    "Preparar las ramas del ticket en checkouts principales sin mezclar configuracion local",
+    "Implementar contratos aditivos y comprobar compilacion contra consumidores de main",
+    "Merge/CI de Models, despues Repository, Services y API",
+    "Commit funcional de Core y manifiesto propio de siete SHA revisados; CI sobre esa unidad y pruebas funcionales/evidencia propias",
+    "Merge de Core solo con gate real satisfactorio, revisiones vigentes y entrega local completada"
+  ],
+  "limitations": [
+    "La implementacion no existe; esta revision no garantiza compilacion, ausencia de conflictos futuros ni correccion del comportamiento.",
+    "No se conocen valores de secrets ni se certifica acceso futuro del token de reconstruccion.",
+    "No se alteraron ramas, codigo ni estado remoto durante la auditoria."
+  ]
+}

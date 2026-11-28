@@ -1,0 +1,803 @@
+{
+  "issueKey": "SCRUM-488",
+  "status": "passed",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-11-28T16:57:37.492Z",
+  "pending": [],
+  "codeReadabilityReview": {
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-11-27T21:57:08.794Z",
+    "members": [
+      {
+        "id": "MiApp.Models:Models/Radicacion/Terminar/RadicationCompletionPolicyModels.cs:MiApp.Models.Models.Radicacion.Terminar.RadicationCompletionPolicyDiagnostic.primary(:RadicationCompletionPolicyFailure,:MiApp.Models.Models.Workflow.Terminar.WorkflowTerminationDiagnostic?,:RadicationCompletionPolicyField?,:RadicationCompletionPolicyOperation?)",
+        "sourceHash": "13c72b123091d532e5bf2e7b0dda8da2f2f6e60a2ecfc036c75aff28e23eb365",
+        "status": "passed",
+        "explanation": "Compone RadicationCompletionPolicyDiagnostic con los parámetros reales indicados; no agrega consultas ni mutaciones durante construcción. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicacion/Terminar/RadicationCompletionPolicyRepository.cs:MiApp.Repository.Repositorio.Radicacion.Terminar.IRadicationCompletionPolicyRepository.GetAsync`0(:long,:string,:CancellationToken)",
+        "sourceHash": "ba65d732133fec3c7c2e5d6fba30873f8c3b896ad8b7596c76ec07a909e9d751",
+        "status": "passed",
+        "explanation": "Conserva la entrada histórica de consulta; aplica el contrato de lectura del propietario del miembro sin escrituras. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Entrada IRadicationCompletionPolicyRepository.GetAsync usada por RadicationCompletionPolicyRepositoryTests y documentación SCRUM-374; conserva firma y resultados para consumidores previos. Se añadió la operación española con captura como extensión compatible."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicacion/Terminar/RadicationCompletionPolicyRepository.cs:MiApp.Repository.Repositorio.Radicacion.Terminar.IRadicationCompletionPolicyRepository.ConsultarPoliticaTerminacionRadicacionAsync`0(:long,:string,:DatabaseOperationDiagnostics?,:CancellationToken)",
+        "sourceHash": "386de6f11b87affaf807d989a6742636fca0372ad9551cd83e2fca3de42f719f",
+        "status": "passed",
+        "explanation": "Lee hasta dos coincidencias con filtros parametrizados y conserva Failed/Cause fuera de la respuesta; diferencia vacío y ambigüedad. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicacion/Terminar/RadicationCompletionPolicyRepository.cs:MiApp.Repository.Repositorio.Radicacion.Terminar.RadicationCompletionPolicyRepository.GetAsync`0(:long,:string,:CancellationToken)",
+        "sourceHash": "627757132b0b1214083f4b6c30553f79953f7f7af6bab28e7a20be98590f2009",
+        "status": "passed",
+        "explanation": "Conserva la entrada histórica de consulta; aplica el contrato de lectura del propietario del miembro sin escrituras. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Entrada IRadicationCompletionPolicyRepository.GetAsync usada por RadicationCompletionPolicyRepositoryTests y documentación SCRUM-374; conserva firma y resultados para consumidores previos. Se añadió la operación española con captura como extensión compatible."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicacion/Terminar/RadicationCompletionPolicyRepository.cs:MiApp.Repository.Repositorio.Radicacion.Terminar.RadicationCompletionPolicyRepository.ConsultarPoliticaTerminacionRadicacionAsync`0(:long,:string,:DatabaseOperationDiagnostics?,:CancellationToken)",
+        "sourceHash": "e717606cd5725bafe74b5f565ff9da20cf24066c3210322cad162715a8b4d948",
+        "status": "passed",
+        "explanation": "Lee hasta dos coincidencias con filtros parametrizados y conserva Failed/Cause fuera de la respuesta; diferencia vacío y ambigüedad. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs:MiApp.Services.Service.Radicacion.Terminar.Errors.RadicationCompletionPolicyErrorResponseFactory.ObtenerPatronIdentificadorSeguro`0.declaration()",
+        "sourceHash": "534d1ac03c59f05f8ac91babbdd75e9bb04fb81ec59897e23e7da73400632998",
+        "status": "passed",
+        "explanation": "Genera el patrón de caracteres permitidos y longitud máxima 128 del identificador de solicitud. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs:MiApp.Services.Service.Radicacion.Terminar.Errors.RadicationCompletionPolicyErrorResponseFactory.Create`1(:string,:string,:string?)",
+        "sourceHash": "f38b4e1f646ef9de420a330207bd92fcc3f907efb63a8c86f173791f8c86e65e",
+        "status": "passed",
+        "explanation": "Conserva la construcción compatible de descriptores/envelopes de error; no incorpora texto libre del proveedor. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "RadicationCompletionPolicyErrorResponseFactory.Create<T> es la entrada existente usada por controladores/pruebas de política. Se mantiene como wrapper de CrearRespuestaError<T> para no romper consumidores del catálogo previo."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs:MiApp.Services.Service.Radicacion.Terminar.Errors.RadicationCompletionPolicyErrorResponseFactory.CrearRespuestaError`1(:string,:string,:string?,:RadicationCompletionPolicyDiagnostic?)",
+        "sourceHash": "26433b5f54a44b0db8f878eb5cb3ddad9addcb225344afbd247f823036bf4257",
+        "status": "passed",
+        "explanation": "Conserva message técnico, Code, Field, HTTP y metadata; detalla UserMessage por la condición confirmada autorizada por el usuario, con fallback del catálogo sin diagnóstico. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs:MiApp.Services.Service.Radicacion.Terminar.Errors.RadicationCompletionPolicyErrorResponseFactory.DescribirMensajeUsuarioPolitica`0(:RadicationCompletionPolicyDiagnostic?,:string)",
+        "sourceHash": "2bcd61d9da468a01b156c302d85d139e66e0f6075b4c3e534a937546214a28ea",
+        "status": "passed",
+        "explanation": "Explica la condición y causa tipadas con mensajes funcionales controlados y orientación al usuario; conserva el catálogo sin diagnóstico y no publica identificadores, SQL o textos del proveedor. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs:MiApp.Services.Service.Radicacion.Terminar.Errors.RadicationCompletionPolicyErrorResponseFactory.NormalizarIdentificadorSolicitud`0(:string?)",
+        "sourceHash": "b0e92f54b9a2773bf3cb7747bbfbedb1d2ddaccc63244838838eacb864bf1c5b",
+        "status": "passed",
+        "explanation": "Conserva el ID seguro del host, incluidos dos puntos, o genera una correlación segura si falta/no es válida. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs:MiApp.Services.Service.Radicacion.Terminar.Errors.RadicationCompletionPolicyErrorResponseFactory.ProyectarDiagnostico`0(:RadicationCompletionPolicyDiagnostic)",
+        "sourceHash": "974d01518f59d1c5f381c9044d2dd3f351796d7087cf1315c5c8390f5263ac88",
+        "status": "passed",
+        "explanation": "Usa listas permitidas y la proyección Workflow existente; preserva causa conocida y campo faltante, y trunca solo el detalle ya controlado a 512. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs:MiApp.Services.Service.Radicacion.Terminar.Errors.RadicationCompletionPolicyErrorResponseFactory.ResolverMotivoPublico`0(:string)",
+        "sourceHash": "f90cda1660b8b6b11468d4e8953befd8a973ff6ec99354c2986435dd9f5b2cbe",
+        "status": "passed",
+        "explanation": "Selecciona un motivo conservador para consumidores compatibles que solo entregan código público, sin afirmar ausencia de tarea. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs:MiApp.Services.Service.Radicacion.Terminar.Errors.RadicationCompletionPolicyErrorResponseFactory.DescribirCampoRequerido`0(:RadicationCompletionPolicyField)",
+        "sourceHash": "4fa1637ef70ddea0431ae4dfd1d34896beaf594c2c05a74294eeee61cffc071b",
+        "status": "passed",
+        "explanation": "Devuelve el nombre fijo del campo incompleto sin publicar su valor. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs:MiApp.Services.Service.Radicacion.Terminar.Errors.RadicationCompletionPolicyErrorResponseFactory.DescribirOperacionPolitica`0(:RadicationCompletionPolicyOperation)",
+        "sourceHash": "09904e40fe1bedefe60bd7efb70af7b1973a9337256268fe5963a368d04fa7cd",
+        "status": "passed",
+        "explanation": "Proyecta el origen tipado a etapa/operación fijas sin aceptar etiquetas arbitrarias. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs:MiApp.Services.Service.Radicacion.Terminar.Errors.RadicationCompletionPolicyErrorResponseFactory.DescribirMotivoPolitica`0(:RadicationCompletionPolicyFailure)",
+        "sourceHash": "325ee8f4e5a5d6ab485928b41e69b396ff6beb75045aa3935171ab46884d690b",
+        "status": "passed",
+        "explanation": "Asocia cada motivo enum con etapa, operación, código y explicación controlados; no consulta estado ni inventa historia. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs:MiApp.Services.Service.Radicacion.Terminar.RadicationCompletionPolicyService.GetAsync`0(:long,:int,:string,:string?,:string,:CancellationToken)",
+        "sourceHash": "0d0dc4ec48a915c7b674f6294c4e3224c432351c920c1f0a498243ccaaf4a921",
+        "status": "passed",
+        "explanation": "Conserva la entrada histórica de consulta; aplica el contrato de lectura del propietario del miembro sin escrituras. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "IRadicationCompletionPolicyService.GetAsync es llamado por RadicationCompletionPolicyController.GetPolicy y está referenciado por la documentación/contratos SCRUM-418; se conserva la entrada y se nombran en español los nuevos helpers."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs:MiApp.Services.Service.Radicacion.Terminar.RadicationCompletionPolicyService.PrepararPoliticaWorkflowAsync`0(:RadicationCompletionPolicyRecord,:RadicationCompletionMode,:int,:string?,:string?,:string,:CancellationToken)",
+        "sourceHash": "0623f2bb184a1c68cbd1ad8477367f8f09e9053c0fd3cae0d42f093c58888f10",
+        "status": "passed",
+        "explanation": "Rechaza vínculo ausente antes del gateway, conserva diagnóstico al remapear y exige resolución completa antes de construir éxito. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs:MiApp.Services.Service.Radicacion.Terminar.RadicationCompletionPolicyService.DetectarCampoPoliticaIncompleto`0(:WorkflowTerminationPolicyResolution,:RadicationCompletionMode)",
+        "sourceHash": "3f8f3460366639d9384a76c730e686d793342a99573b143ccc34cca66c7b0ed2",
+        "status": "passed",
+        "explanation": "Valida los campos obligatorios vigentes por modalidad; TransitionsPreviewUri puede ser nula en gestionado. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs:MiApp.Services.Service.Radicacion.Terminar.RadicationCompletionPolicyService.DeterminarMotivoConfiguracion`0(:RadicationCompletionPolicyRecord)",
+        "sourceHash": "6e03e1b5c58e4e1f14554aaf42916882c2fc430981173d530245109062e536e0",
+        "status": "passed",
+        "explanation": "Identifica la condición inválida observada sin modificar la matriz previa de módulos o plantillas. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs:MiApp.Services.Service.Radicacion.Terminar.RadicationCompletionPolicyService.CrearDiagnosticoLectura`0(:DatabaseOperationDiagnostics,:RadicationCompletionPolicyFailure,:WorkflowFailureOperation,:RadicationCompletionPolicyOperation)",
+        "sourceHash": "58b75f0a73a33b4d6078c9c4a16b9eb903258f2e09ccd3d4c813fe1ea583df9f",
+        "status": "passed",
+        "explanation": "Convierte la captura existente de datos en causa tipada Workflow y conserva el origen concreto de la consulta. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs:MiApp.Services.Service.Radicacion.Terminar.RadicationCompletionPolicyService.CrearFalloPolitica`0(:string,:string,:string?,:RadicationCompletionPolicyDiagnostic?)",
+        "sourceHash": "79197053f586b6a6e8795fcb3d8f1b4b2662a0be90306b407541fa3043e021d9",
+        "status": "passed",
+        "explanation": "Delega la proyección del rechazo a la fábrica única sin perder motivo al aplicar el código público. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/UnavailableWorkflowTerminationPolicyGateway.cs:MiApp.Services.Service.Radicacion.Terminar.UnavailableWorkflowTerminationPolicyGateway.ResolveAsync`0(:WorkflowTerminationPolicyRequest,:CancellationToken)",
+        "sourceHash": "44096379f6b77670bfc7e873e7315b01e250ae9ee3bed20c7838fae8c9aa14a5",
+        "status": "passed",
+        "explanation": "Conserva la firma compatible del resolvedor; su tipo propietario determina autorización, preparación o rechazo cerrado. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "IWorkflowTerminationPolicyGateway.ResolveAsync pertenece al contrato Models consumido por RadicationCompletionPolicyService y la implementación no disponible. Los contratos históricos SCRUM-418 verifican la firma; se conserva y se agregan helpers españoles."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/WorkflowManagedDestinationPolicyResolver.cs:MiApp.Services.Service.Radicacion.Terminar.WorkflowManagedDestinationPolicyResolver.primary(:IWorkflowManagedDestinationResolver,:IManagedDestinationPreviewTokenService)",
+        "sourceHash": "738c561cc95040848e58f8a60aa52a6bcc4ccec963d0025b4deb08db405f0092",
+        "status": "passed",
+        "explanation": "Compone WorkflowManagedDestinationPolicyResolver con los parámetros reales indicados; no agrega consultas ni mutaciones durante construcción. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/WorkflowManagedDestinationPolicyResolver.cs:MiApp.Services.Service.Radicacion.Terminar.WorkflowManagedDestinationPolicyResolver.ResolveAsync`0(:WorkflowTerminationPolicyRequest,:WorkflowPreviewIdentity,:WorkflowPreviewTaskRow,:CancellationToken)",
+        "sourceHash": "904d705c0cbc42d13c599086ffaac790e819839690a440558672d95c7f95c4c2",
+        "status": "passed",
+        "explanation": "Conserva la firma compatible del resolvedor; su tipo propietario determina autorización, preparación o rechazo cerrado. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "IWorkflowManagedDestinationPolicyResolver.ResolveAsync es la entrada del adaptador y de su implementación no disponible, consumida por WorkflowTerminationPolicyGateway; conserva el contrato de gateway SCRUM-417/418 y sus pruebas de reflexión."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/WorkflowManagedDestinationPolicyResolver.cs:MiApp.Services.Service.Radicacion.Terminar.WorkflowManagedDestinationPolicyResolver.DescribirRechazoGestionado`0(:WorkflowManagedDestinationResolution)",
+        "sourceHash": "bedf3f88ff67de93d871299866b2687984d78bb3eb6384379efcdc995e519b5a",
+        "status": "passed",
+        "explanation": "Traduce estados no Ready y distinciones de vínculo/destino a motivos tipados conservando los estados funcionales. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/WorkflowTerminationPolicyGateway.cs:MiApp.Services.Service.Radicacion.Terminar.IWorkflowManagedDestinationPolicyResolver.ResolveAsync`0(:WorkflowTerminationPolicyRequest,:WorkflowPreviewIdentity,:WorkflowPreviewTaskRow,:CancellationToken)",
+        "sourceHash": "e5355a740059f893ee680d0f73b9beccaebea82afee50a5fdfe4163bd35c857b",
+        "status": "passed",
+        "explanation": "Conserva la firma compatible del resolvedor; su tipo propietario determina autorización, preparación o rechazo cerrado. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "IWorkflowManagedDestinationPolicyResolver.ResolveAsync es la entrada del adaptador y de su implementación no disponible, consumida por WorkflowTerminationPolicyGateway; conserva el contrato de gateway SCRUM-417/418 y sus pruebas de reflexión."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/WorkflowTerminationPolicyGateway.cs:MiApp.Services.Service.Radicacion.Terminar.UnavailableWorkflowManagedDestinationPolicyResolver.ResolveAsync`0(:WorkflowTerminationPolicyRequest,:WorkflowPreviewIdentity,:WorkflowPreviewTaskRow,:CancellationToken)",
+        "sourceHash": "55179966944c0ccc0a8206f5866ffe24bae7f342e8e1dd4fc04b3e0bfd4f4e42",
+        "status": "passed",
+        "explanation": "Conserva la firma compatible del resolvedor; su tipo propietario determina autorización, preparación o rechazo cerrado. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "IWorkflowManagedDestinationPolicyResolver.ResolveAsync es la entrada del adaptador y de su implementación no disponible, consumida por WorkflowTerminationPolicyGateway; conserva el contrato de gateway SCRUM-417/418 y sus pruebas de reflexión."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/WorkflowTerminationPolicyGateway.cs:MiApp.Services.Service.Radicacion.Terminar.WorkflowTerminationPolicyGateway.primary(:IWorkflowPreviewAuthorizationService,:IWorkflowTaskPreviewRepository,:IWorkflowRadicacionPreparationRepository,:IWorkflowManagedDestinationPolicyResolver,:ILogger<WorkflowTerminationPolicyGateway>)",
+        "sourceHash": "1cda0127b648f0a0015e6e5da2731a6d4b2ed54c73b1e6ea8731a9b577797f0c",
+        "status": "passed",
+        "explanation": "Compone WorkflowTerminationPolicyGateway con los parámetros reales indicados; no agrega consultas ni mutaciones durante construcción. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/WorkflowTerminationPolicyGateway.cs:MiApp.Services.Service.Radicacion.Terminar.WorkflowTerminationPolicyGateway.ResolveAsync`0(:WorkflowTerminationPolicyRequest,:CancellationToken)",
+        "sourceHash": "1d652f01a05a2e2783122933545cf4040ef25838794fbebe5f030d60742cf84a",
+        "status": "passed",
+        "explanation": "Conserva la firma compatible del resolvedor; su tipo propietario determina autorización, preparación o rechazo cerrado. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "IWorkflowTerminationPolicyGateway.ResolveAsync pertenece al contrato Models consumido por RadicationCompletionPolicyService y la implementación no disponible. Los contratos históricos SCRUM-418 verifican la firma; se conserva y se agregan helpers españoles."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/WorkflowTerminationPolicyGateway.cs:MiApp.Services.Service.Radicacion.Terminar.WorkflowTerminationPolicyGateway.ValidarContextoPoliticaWorkflow`0(:WorkflowTerminationPolicyRequest)",
+        "sourceHash": "0ad512cdcbbe7182f1ff85b1ec01c3c772fa5fda1a82d8d15cc61d23d1565698",
+        "status": "passed",
+        "explanation": "Comprueba IDs, alias, estado seleccionable y modalidad Workflow antes de consultar lectores. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/WorkflowTerminationPolicyGateway.cs:MiApp.Services.Service.Radicacion.Terminar.WorkflowTerminationPolicyGateway.ResolverPropietarioEfectivo`0(:WorkflowPreviewTaskRow)",
+        "sourceHash": "2430a60b0f25482eb61c94d111a19ab8601a3d72b93e5b796fd76d731a4719d6",
+        "status": "passed",
+        "explanation": "Conserva la regla de propietario de flujo/ruta y devuelve nulo si las asignaciones son inconsistentes. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/WorkflowTerminationPolicyGateway.cs:MiApp.Services.Service.Radicacion.Terminar.WorkflowTerminationPolicyGateway.ResolverOperacionLecturaGestionada`0(:string)",
+        "sourceHash": "b9b79a93c54f219bbca1d9e7fc5d9473c954f5ae1fc04a187ca4968e6941890a",
+        "status": "passed",
+        "explanation": "Reconoce etapas de lectura radicacion/response/approval/destination sin exponer cadena arbitraria del proveedor. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/WorkflowTerminationPolicyGateway.cs:MiApp.Services.Service.Radicacion.Terminar.WorkflowTerminationPolicyGateway.CompletarPoliticaWorkflow`0(:WorkflowTerminationPolicyRequest,:WorkflowTerminationPolicyResolution,:string,:long)",
+        "sourceHash": "46bb2d15ac40b37ad928375dc64305ec2610bf4417d755fa0ae508959cc85c47",
+        "status": "passed",
+        "explanation": "Registra preparación correcta con correlación y actor, devolviendo la misma resolución sin incluir token en logs. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Terminar/WorkflowTerminationPolicyGateway.cs:MiApp.Services.Service.Radicacion.Terminar.WorkflowTerminationPolicyGateway.RechazarPoliticaWorkflow`0(:WorkflowTerminationPolicyRequest,:string,:RadicationCompletionPolicyDiagnostic,:long)",
+        "sourceHash": "ba3ea16f2abf64e22c0329ed295bc659d889188f93febf729b35dd2e57a25b9d",
+        "status": "passed",
+        "explanation": "Registra etapa/operación/códigos controlados y devuelve la misma causa tipada para el remapeo del servicio. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Services:Service/Workflow/Terminar/WorkflowManagedDestinationResolver.cs:MiApp.Services.Service.Workflow.Terminar.WorkflowManagedDestinationResolver.primary(:IWorkflowManagedDestinationRepository,:IWorkflowManagedResponseEvaluator,:IWorkflowManagedDestinationFingerprint)",
+        "sourceHash": "6ba9a680277dc14b87bcb568944417e2298c9df64420d06820fcd4741562a498",
+        "status": "passed",
+        "explanation": "Compone WorkflowManagedDestinationResolver con los parámetros reales indicados; no agrega consultas ni mutaciones durante construcción. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "MiApp.Services:Service/Workflow/Terminar/WorkflowManagedDestinationResolver.cs:MiApp.Services.Service.Workflow.Terminar.WorkflowManagedDestinationResolver.ResolveAsync`0(:WorkflowManagedDestinationRequest,:CancellationToken)",
+        "sourceHash": "10174bbc731d23a6e6ce3db51a5e08a62447a1b956543b850c8dbc1c542b5b78",
+        "status": "passed",
+        "explanation": "Conserva la firma compatible del resolvedor; su tipo propietario determina autorización, preparación o rechazo cerrado. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "IWorkflowManagedDestinationResolver.ResolveAsync es compartido por WorkflowTerminationPreparationResolver del POST y por el adaptador de política. Cambiar esa firma rompería el contrato de preparación intacto SCRUM-418; la regresión compartida verifica su conservación."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/Workflow/Terminar/WorkflowManagedDestinationResolver.cs:MiApp.Services.Service.Workflow.Terminar.WorkflowManagedDestinationResolver.CrearRechazoDestino`0(:WorkflowManagedDestinationStatus,:WorkflowManagedDestinationProblem)",
+        "sourceHash": "5bae75ca0fcc253e78a054a996d82f70a1cb7b9dc90cf572debd0cc893ee8dac",
+        "status": "passed",
+        "explanation": "Conserva Status no Ready e incorpora Problem opcional para distinguir la condición observada sin alterar IsReady. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs:DocuArchi.Api.Controllers.Radicacion.Terminar.RadicationCompletionPolicyController.RadicationCompletionPolicyController.ctor(:IFeatureToggleService,:IClaimValidationService,:IRadicationCompletionPolicyService)",
+        "sourceHash": "e3e66728f0003f38bb1700f38227cad36b77e47090df3568bafc31a582d2425a",
+        "status": "passed",
+        "explanation": "Compone RadicationCompletionPolicyController con los parámetros reales indicados; no agrega consultas ni mutaciones durante construcción. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs:DocuArchi.Api.Controllers.Radicacion.Terminar.RadicationCompletionPolicyController.RadicationCompletionPolicyController.ctor(:IFeatureToggleService,:IClaimValidationService,:IRadicationCompletionPolicyService,:ILogger<RadicationCompletionPolicyController>)",
+        "sourceHash": "558d164cb70a6b02faeb400712dd335dd08b13bc042bb18169efa244db06e394",
+        "status": "passed",
+        "explanation": "Compone RadicationCompletionPolicyController con los parámetros reales indicados; no agrega consultas ni mutaciones durante construcción. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs:DocuArchi.Api.Controllers.Radicacion.Terminar.RadicationCompletionPolicyController.GetPolicy`0(:long,:CancellationToken)",
+        "sourceHash": "98f37afaa283b1eb5e2e4b0efbc73bf6ee3da2accd41f74a9d4c4de6e61b088b",
+        "status": "passed",
+        "explanation": "Evalúa bandera y claims, consulta la política y conserva HTTP y correlación; propaga cancelación y captura fallo inesperado. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Nombre y firma del action público comprobados por Scrum418DocumentationContractTests y el diagrama histórico de SCRUM-418. Mantener también la ausencia histórica de Async evita romper consumidores por reflexión; MVC usa el constructor explícito marcado y los nuevos helpers son españoles."
+        }
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs:DocuArchi.Api.Controllers.Radicacion.Terminar.RadicationCompletionPolicyController.ConstruirRechazoPolitica`0(:string,:string,:RadicationCompletionPolicyDiagnostic,:long,:int?,:string?)",
+        "sourceHash": "a0c1695329e57a2069c624d155b8b85e6fa061cb552e46b0b47b1e8d4f5a1e40",
+        "status": "passed",
+        "explanation": "Construye un rechazo con motivo tipado mediante la fábrica compatible y lo registra en la frontera. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs:DocuArchi.Api.Controllers.Radicacion.Terminar.RadicationCompletionPolicyController.ConstruirResultadoHttpPolitica`0(:AppResponses<RadicationCompletionPolicyDto>,:string,:long,:int?)",
+        "sourceHash": "2604abd0e7f44b80331851eefadf4db9b8a1ed85919a842b6a49e9dc06e0a31d",
+        "status": "passed",
+        "explanation": "Resuelve el status del catálogo y registra campos estructurados sin incluir DTO, token ni excepción cruda. Se revisaron el nombre, XML, parámetros, retorno y propagación de errores contra el cuerpo y las 173 pruebas integradas ejecutadas en Docker; no se atribuye validación E2E real."
+      }
+    ]
+  },
+  "apiErrorReview": {
+    "scope": "existing_api_errors",
+    "reason": "API existente GET de política de terminación: diagnóstico aditivo y ampliación de UserMessage autorizada por el usuario. Verificación actual Docker Production sintética; se conserva evidencia histórica de la ejecución real parcial sin atribuirle cobertura de los textos nuevos.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "passed",
+        "explanation": "Los 25 rechazos HTTP conservan status, message exacto, Code/Type/Message/Field, data nula y RequestId. UserMessage explica la condición tipada por autorización del usuario; el catálogo se mantiene como fallback sin diagnóstico o motivo reconocido. Los tres modos exitosos mantienen sus DTOs.",
+        "code": {
+          "path": "../MiApp.Services/Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs",
+          "sha256": "266939f1fbc717050d3a39f4933f0a463f86d48dfdf7ec1cac3ec140039fe507"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs",
+          "sha256": "9bd2287e278de1aac6b444ed901c541ca9a498f4cd248b7fb3c24fb1f68bf93e"
+        },
+        "result": {
+          "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/scrum488-docker.trx",
+          "sha256": "4abd43666ca691928aa530d52b83f16548a86e6c76b34a53fdbdd2c3777a3974"
+        },
+        "testCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/docker/run-scrum488.ps1 -ArtifactsPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s488docker-8bda74dbcf1f446b93c88f410cfc2b23\\artifacts -TestFilter \"(FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowTerminationPolicyGateway|FullyQualifiedName~WorkflowManagedDestinationPolicyResolver|FullyQualifiedName~WorkflowPreviewServiceTests|FullyQualifiedName~WorkflowManagedDestinationResolverTests|FullyQualifiedName~WorkflowTerminationErrorHostingTests|FullyQualifiedName~Scrum418DocumentationContractTests|FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests|FullyQualifiedName~WorkflowErrorCatalogDocumentationTests)&FullyQualifiedName!~RadicationCompletionPolicyRealDataTests\"",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-02",
+        "status": "passed",
+        "explanation": "La respuesta HTTP serializada Production expone Stage/Operation/TechnicalCode/TechnicalDetail. Las condiciones comprobadas se proyectan mediante constantes controladas separadas de UserMessage; se conserva el origen tipado sin inventar causas desconocidas.",
+        "code": {
+          "path": "../MiApp.Services/Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs",
+          "sha256": "266939f1fbc717050d3a39f4933f0a463f86d48dfdf7ec1cac3ec140039fe507"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs",
+          "sha256": "9bd2287e278de1aac6b444ed901c541ca9a498f4cd248b7fb3c24fb1f68bf93e"
+        },
+        "result": {
+          "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/scrum488-docker.trx",
+          "sha256": "4abd43666ca691928aa530d52b83f16548a86e6c76b34a53fdbdd2c3777a3974"
+        },
+        "testCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/docker/run-scrum488.ps1 -ArtifactsPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s488docker-8bda74dbcf1f446b93c88f410cfc2b23\\artifacts -TestFilter \"(FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowTerminationPolicyGateway|FullyQualifiedName~WorkflowManagedDestinationPolicyResolver|FullyQualifiedName~WorkflowPreviewServiceTests|FullyQualifiedName~WorkflowManagedDestinationResolverTests|FullyQualifiedName~WorkflowTerminationErrorHostingTests|FullyQualifiedName~Scrum418DocumentationContractTests|FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests|FullyQualifiedName~WorkflowErrorCatalogDocumentationTests)&FullyQualifiedName!~RadicationCompletionPolicyRealDataTests\"",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-03",
+        "status": "passed",
+        "explanation": "Las pruebas atraviesan repositorio, servicio y controlador para fallos sin excepción, Timeout y causa desconocida; gateway y adaptador conservan la cadena. Docker incluye un error MySQL real por tabla ausente y distingue el fallo de lectura de la ausencia de registros. GET no escribe ni realiza compensación.",
+        "code": {
+          "path": "../MiApp.Services/Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs",
+          "sha256": "2618c2cea3f6783a42be2a4c770683577055dc7e17c862522be8cd8a05226108"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs",
+          "sha256": "9bd2287e278de1aac6b444ed901c541ca9a498f4cd248b7fb3c24fb1f68bf93e"
+        },
+        "result": {
+          "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/scrum488-docker.trx",
+          "sha256": "4abd43666ca691928aa530d52b83f16548a86e6c76b34a53fdbdd2c3777a3974"
+        },
+        "testCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/docker/run-scrum488.ps1 -ArtifactsPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s488docker-8bda74dbcf1f446b93c88f410cfc2b23\\artifacts -TestFilter \"(FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowTerminationPolicyGateway|FullyQualifiedName~WorkflowManagedDestinationPolicyResolver|FullyQualifiedName~WorkflowPreviewServiceTests|FullyQualifiedName~WorkflowManagedDestinationResolverTests|FullyQualifiedName~WorkflowTerminationErrorHostingTests|FullyQualifiedName~Scrum418DocumentationContractTests|FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests|FullyQualifiedName~WorkflowErrorCatalogDocumentationTests)&FullyQualifiedName!~RadicationCompletionPolicyRealDataTests\"",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-04",
+        "status": "passed",
+        "explanation": "Las pruebas HTTP introducen SQL, password, rutas y sentinelas antes y después de 2000 caracteres y verifican su ausencia en JSON y logs. La selección de contenido permitido precede al truncado. UserMessage se construye exclusivamente con constantes controladas; los 24 casos Docker verifican sanitización.",
+        "code": {
+          "path": "../MiApp.Services/Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs",
+          "sha256": "266939f1fbc717050d3a39f4933f0a463f86d48dfdf7ec1cac3ec140039fe507"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs",
+          "sha256": "9bd2287e278de1aac6b444ed901c541ca9a498f4cd248b7fb3c24fb1f68bf93e"
+        },
+        "result": {
+          "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/scrum488-docker.trx",
+          "sha256": "4abd43666ca691928aa530d52b83f16548a86e6c76b34a53fdbdd2c3777a3974"
+        },
+        "testCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/docker/run-scrum488.ps1 -ArtifactsPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s488docker-8bda74dbcf1f446b93c88f410cfc2b23\\artifacts -TestFilter \"(FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowTerminationPolicyGateway|FullyQualifiedName~WorkflowManagedDestinationPolicyResolver|FullyQualifiedName~WorkflowPreviewServiceTests|FullyQualifiedName~WorkflowManagedDestinationResolverTests|FullyQualifiedName~WorkflowTerminationErrorHostingTests|FullyQualifiedName~Scrum418DocumentationContractTests|FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests|FullyQualifiedName~WorkflowErrorCatalogDocumentationTests)&FullyQualifiedName!~RadicationCompletionPolicyRealDataTests\"",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-05",
+        "status": "passed",
+        "explanation": "En los 23 casos que llegan al controlador Docker se verifica RequestId real del host con dos puntos, igualdad HTTP/log de Stage/Operation/ErrorCode/MetaStatus, duración y actor. No hay tokens ni secretos en los logs capturados. La solicitud 401 es rechazada antes del controlador; los 24 snapshots permanecen iguales.",
+        "code": {
+          "path": "../DocuArchi.Api/Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
+          "sha256": "06de19ba57033bc0da55f4f07586d8f4dd6a45248e71932d745365fed28b47dc"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyDockerTests.cs",
+          "sha256": "8b12f18ffdbc5922360ea45e5bbc98925591b9534197a785f94b3930a6331dcd"
+        },
+        "result": {
+          "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/resultados.json",
+          "sha256": "6c741f0d377c8224ad891f94d06f5e5b141e7edf616d60976f46310ffcfcb173"
+        },
+        "testCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/docker/run-scrum488.ps1 -ArtifactsPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s488docker-8bda74dbcf1f446b93c88f410cfc2b23\\artifacts -TestFilter \"(FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowTerminationPolicyGateway|FullyQualifiedName~WorkflowManagedDestinationPolicyResolver|FullyQualifiedName~WorkflowPreviewServiceTests|FullyQualifiedName~WorkflowManagedDestinationResolverTests|FullyQualifiedName~WorkflowTerminationErrorHostingTests|FullyQualifiedName~Scrum418DocumentationContractTests|FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests|FullyQualifiedName~WorkflowErrorCatalogDocumentationTests)&FullyQualifiedName!~RadicationCompletionPolicyRealDataTests\"",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-06",
+        "status": "passed",
+        "explanation": "Program real se ejecuta en Kestrel Production dentro de Docker con JwtBearer, servicios, repositorios y MySQL; se observa el diagnóstico seguro en HTTP sin Development. El token y los datos son sintéticos, se desactivan trabajos ajenos al GET. No certifica login, IIS ni datos productivos.",
+        "code": {
+          "path": "../DocuArchi.Api/Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
+          "sha256": "06de19ba57033bc0da55f4f07586d8f4dd6a45248e71932d745365fed28b47dc"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyDockerTests.cs",
+          "sha256": "8b12f18ffdbc5922360ea45e5bbc98925591b9534197a785f94b3930a6331dcd"
+        },
+        "result": {
+          "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/resultados.json",
+          "sha256": "6c741f0d377c8224ad891f94d06f5e5b141e7edf616d60976f46310ffcfcb173"
+        },
+        "testCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/docker/run-scrum488.ps1 -ArtifactsPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s488docker-8bda74dbcf1f446b93c88f410cfc2b23\\artifacts -TestFilter \"(FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowTerminationPolicyGateway|FullyQualifiedName~WorkflowManagedDestinationPolicyResolver|FullyQualifiedName~WorkflowPreviewServiceTests|FullyQualifiedName~WorkflowManagedDestinationResolverTests|FullyQualifiedName~WorkflowTerminationErrorHostingTests|FullyQualifiedName~Scrum418DocumentationContractTests|FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests|FullyQualifiedName~WorkflowErrorCatalogDocumentationTests)&FullyQualifiedName!~RadicationCompletionPolicyRealDataTests\"",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-07",
+        "status": "passed",
+        "explanation": "Se contrastaron MVC PascalCase, AppResponses/DTOs, catálogo, HTTP y remapeos. Solo se amplía el texto de UserMessage por autorización expresa; se conservan root message, Code y HTTP. React ya prioriza ese campo: 182/182 pruebas actuales aprobadas. La regresión documental comprueba contratos históricos.",
+        "code": {
+          "path": "../MiApp.Services/Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs",
+          "sha256": "266939f1fbc717050d3a39f4933f0a463f86d48dfdf7ec1cac3ec140039fe507"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs",
+          "sha256": "9bd2287e278de1aac6b444ed901c541ca9a498f4cd248b7fb3c24fb1f68bf93e"
+        },
+        "result": {
+          "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/scrum488-docker.trx",
+          "sha256": "4abd43666ca691928aa530d52b83f16548a86e6c76b34a53fdbdd2c3777a3974"
+        },
+        "testCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/docker/run-scrum488.ps1 -ArtifactsPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s488docker-8bda74dbcf1f446b93c88f410cfc2b23\\artifacts -TestFilter \"(FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowTerminationPolicyGateway|FullyQualifiedName~WorkflowManagedDestinationPolicyResolver|FullyQualifiedName~WorkflowPreviewServiceTests|FullyQualifiedName~WorkflowManagedDestinationResolverTests|FullyQualifiedName~WorkflowTerminationErrorHostingTests|FullyQualifiedName~Scrum418DocumentationContractTests|FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests|FullyQualifiedName~WorkflowErrorCatalogDocumentationTests)&FullyQualifiedName!~RadicationCompletionPolicyRealDataTests\"",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-08",
+        "status": "passed",
+        "explanation": "Pasan 173/173 pruebas .NET en Docker, incluidas 24/24 integraciones sintéticas con API/Kestrel Production y MySQL reales, 25 rechazos HTTP, propagación, sanitización y compatibilidad; cero omisiones. Cada caso comprueba snapshot sin escrituras y elimina sus recursos propios. No certifica MySQL legado, login ni datos productivos.",
+        "code": {
+          "path": "../DocuArchi.Api/Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
+          "sha256": "06de19ba57033bc0da55f4f07586d8f4dd6a45248e71932d745365fed28b47dc"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyDockerTests.cs",
+          "sha256": "8b12f18ffdbc5922360ea45e5bbc98925591b9534197a785f94b3930a6331dcd"
+        },
+        "result": {
+          "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/resultados.json",
+          "sha256": "6c741f0d377c8224ad891f94d06f5e5b141e7edf616d60976f46310ffcfcb173"
+        },
+        "testCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/docker/run-scrum488.ps1 -ArtifactsPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s488docker-8bda74dbcf1f446b93c88f410cfc2b23\\artifacts -TestFilter \"(FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowTerminationPolicyGateway|FullyQualifiedName~WorkflowManagedDestinationPolicyResolver|FullyQualifiedName~WorkflowPreviewServiceTests|FullyQualifiedName~WorkflowManagedDestinationResolverTests|FullyQualifiedName~WorkflowTerminationErrorHostingTests|FullyQualifiedName~Scrum418DocumentationContractTests|FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests|FullyQualifiedName~WorkflowErrorCatalogDocumentationTests)&FullyQualifiedName!~RadicationCompletionPolicyRealDataTests\"",
+        "testOutcome": "passed"
+      }
+    ]
+  },
+  "implementationCommits": [
+    {
+      "commit": "396369f32da8bf68aa9243901ad783e3e1e43b46",
+      "status": "committed_local_only",
+      "files": [
+        "Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs"
+      ],
+      "repo": "DocuArchi.Api"
+    },
+    {
+      "commit": "b2e13eec0598d3da7bd078335d872e31da66f094",
+      "status": "committed_local_only",
+      "files": [
+        "Models/Radicacion/Terminar/RadicationCompletionPolicyModels.cs",
+        "Models/Workflow/Terminar/ManagedDestinationModels.cs"
+      ],
+      "repo": "MiApp.Models"
+    },
+    {
+      "commit": "fd6c22e44eae0ac6fee67513add36c7bd555b5dd",
+      "status": "committed_local_only",
+      "files": [
+        "Repositorio/Radicacion/Terminar/RadicationCompletionPolicyRepository.cs"
+      ],
+      "repo": "MiApp.Repository"
+    },
+    {
+      "commit": "50b127aeaac09523fa4dcad85927857db321182e",
+      "status": "committed_local_only",
+      "files": [
+        "Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs",
+        "Service/Radicacion/Terminar/UnavailableWorkflowTerminationPolicyGateway.cs",
+        "Service/Radicacion/Terminar/WorkflowManagedDestinationPolicyResolver.cs",
+        "Service/Radicacion/Terminar/WorkflowTerminationPolicyGateway.cs",
+        "Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs",
+        "Service/Workflow/Terminar/WorkflowManagedDestinationResolver.cs"
+      ],
+      "repo": "MiApp.Services"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "commit": "0f7af005892c09ca2ed437ab917393f9f2610000",
+      "files": [
+        "DocuArchi.Api.csproj"
+      ],
+      "status": "committed_local_only",
+      "scope": "Local configuration metadata; no secret values or production C# changes"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "commit": "13e2f8a653c35bc3a5eb70599f82cfc402aa3bcc",
+      "files": [
+        ".gitignore"
+      ],
+      "status": "committed_local_only",
+      "scope": "Local configuration metadata; no secret values or production C# changes"
+    }
+  ],
+  "skill": "backend-architecture-review",
+  "requiredE2E": true,
+  "e2eEvidence": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-vigente.json; Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/live-real-data.json (histórico parcial)",
+  "findings": [],
+  "commitSha": "b11c30b8ce70ed7c0a7b3f40bb11bd87174be064",
+  "reviewSummary": "Inspección del alcance de diez archivos productivos: capas Models/Repository/Services/API, entradas históricas compatibles, lecturas parametrizadas y cancelables, errores tipados y proyección segura. 42 miembros LEG con hash; DOC de 334 símbolos y cuatro diagramas; 173/173 .NET Docker (24 integraciones Production reales con datos/JWT sintéticos), 182/182 React; reconstrucción exacta de siete commits Release y checkpoint development Debug aprobados. La ejecución real histórica sigue siendo parcial. CI, merge y entrega local final se validan en sus etapas y no se certifican por esta revisión.",
+  "localDeliveryReview": {
+    "stage": "development",
+    "result": "PASS",
+    "buildExitCode": 0,
+    "sourceCommit": "d7fe8678325b0a6127e96f53853d1667b48b13fa",
+    "receipt": ".git/opsxj/local-delivery/SCRUM-488/development.receipt.json",
+    "note": "Ejecutado en checkouts principales; ramas fuente restauradas para publicación. Checkpoint final después de merges."
+  },
+  "evidenceLineEndingReview": [
+    {
+      "requirement": "ERR-01",
+      "field": "code",
+      "path": "../MiApp.Services/Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs",
+      "previousSha256": "031cd97ab93dc805ac98d7c98deab8739ce991c88fe37d6731b7832472465610",
+      "checkoutSha256": "266939f1fbc717050d3a39f4933f0a463f86d48dfdf7ec1cac3ec140039fe507",
+      "commitSha256": "4326eedfbd100b23dfee414625831e4761db94b77f694b6dae4e38dc681eafa9",
+      "executedCommit": "50b127aeaac09523fa4dcad85927857db321182e",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-01",
+      "field": "test",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs",
+      "previousSha256": "e18f163c7f58f4dfbdae11ecedbc5d1e21275dc6a77fe4e84d604db216328ed7",
+      "checkoutSha256": "9bd2287e278de1aac6b444ed901c541ca9a498f4cd248b7fb3c24fb1f68bf93e",
+      "commitSha256": "e18f163c7f58f4dfbdae11ecedbc5d1e21275dc6a77fe4e84d604db216328ed7",
+      "executedCommit": "b0e3b5dfabe7905b4ad2272fd4d13ddd833bb00b",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-01",
+      "field": "result",
+      "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/scrum488-docker.trx",
+      "previousSha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c",
+      "checkoutSha256": "4abd43666ca691928aa530d52b83f16548a86e6c76b34a53fdbdd2c3777a3974",
+      "commitSha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-02",
+      "field": "code",
+      "path": "../MiApp.Services/Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs",
+      "previousSha256": "031cd97ab93dc805ac98d7c98deab8739ce991c88fe37d6731b7832472465610",
+      "checkoutSha256": "266939f1fbc717050d3a39f4933f0a463f86d48dfdf7ec1cac3ec140039fe507",
+      "commitSha256": "4326eedfbd100b23dfee414625831e4761db94b77f694b6dae4e38dc681eafa9",
+      "executedCommit": "50b127aeaac09523fa4dcad85927857db321182e",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-02",
+      "field": "test",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs",
+      "previousSha256": "e18f163c7f58f4dfbdae11ecedbc5d1e21275dc6a77fe4e84d604db216328ed7",
+      "checkoutSha256": "9bd2287e278de1aac6b444ed901c541ca9a498f4cd248b7fb3c24fb1f68bf93e",
+      "commitSha256": "e18f163c7f58f4dfbdae11ecedbc5d1e21275dc6a77fe4e84d604db216328ed7",
+      "executedCommit": "b0e3b5dfabe7905b4ad2272fd4d13ddd833bb00b",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-02",
+      "field": "result",
+      "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/scrum488-docker.trx",
+      "previousSha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c",
+      "checkoutSha256": "4abd43666ca691928aa530d52b83f16548a86e6c76b34a53fdbdd2c3777a3974",
+      "commitSha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-03",
+      "field": "test",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs",
+      "previousSha256": "e18f163c7f58f4dfbdae11ecedbc5d1e21275dc6a77fe4e84d604db216328ed7",
+      "checkoutSha256": "9bd2287e278de1aac6b444ed901c541ca9a498f4cd248b7fb3c24fb1f68bf93e",
+      "commitSha256": "e18f163c7f58f4dfbdae11ecedbc5d1e21275dc6a77fe4e84d604db216328ed7",
+      "executedCommit": "b0e3b5dfabe7905b4ad2272fd4d13ddd833bb00b",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-03",
+      "field": "result",
+      "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/scrum488-docker.trx",
+      "previousSha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c",
+      "checkoutSha256": "4abd43666ca691928aa530d52b83f16548a86e6c76b34a53fdbdd2c3777a3974",
+      "commitSha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-04",
+      "field": "code",
+      "path": "../MiApp.Services/Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs",
+      "previousSha256": "031cd97ab93dc805ac98d7c98deab8739ce991c88fe37d6731b7832472465610",
+      "checkoutSha256": "266939f1fbc717050d3a39f4933f0a463f86d48dfdf7ec1cac3ec140039fe507",
+      "commitSha256": "4326eedfbd100b23dfee414625831e4761db94b77f694b6dae4e38dc681eafa9",
+      "executedCommit": "50b127aeaac09523fa4dcad85927857db321182e",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-04",
+      "field": "test",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs",
+      "previousSha256": "e18f163c7f58f4dfbdae11ecedbc5d1e21275dc6a77fe4e84d604db216328ed7",
+      "checkoutSha256": "9bd2287e278de1aac6b444ed901c541ca9a498f4cd248b7fb3c24fb1f68bf93e",
+      "commitSha256": "e18f163c7f58f4dfbdae11ecedbc5d1e21275dc6a77fe4e84d604db216328ed7",
+      "executedCommit": "b0e3b5dfabe7905b4ad2272fd4d13ddd833bb00b",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-04",
+      "field": "result",
+      "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/scrum488-docker.trx",
+      "previousSha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c",
+      "checkoutSha256": "4abd43666ca691928aa530d52b83f16548a86e6c76b34a53fdbdd2c3777a3974",
+      "commitSha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-05",
+      "field": "test",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyDockerTests.cs",
+      "previousSha256": "0277c9090be035495d6793172774824b465dcbc5ec9350374b82c31fe5c7f9d6",
+      "checkoutSha256": "8b12f18ffdbc5922360ea45e5bbc98925591b9534197a785f94b3930a6331dcd",
+      "commitSha256": "0277c9090be035495d6793172774824b465dcbc5ec9350374b82c31fe5c7f9d6",
+      "executedCommit": "b0e3b5dfabe7905b4ad2272fd4d13ddd833bb00b",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-05",
+      "field": "result",
+      "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/resultados.json",
+      "previousSha256": "abe2ca56d3e9493d8018c7860cf689442af1e8b5d9eaa161181d346e88694d84",
+      "checkoutSha256": "6c741f0d377c8224ad891f94d06f5e5b141e7edf616d60976f46310ffcfcb173",
+      "commitSha256": "abe2ca56d3e9493d8018c7860cf689442af1e8b5d9eaa161181d346e88694d84",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-06",
+      "field": "test",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyDockerTests.cs",
+      "previousSha256": "0277c9090be035495d6793172774824b465dcbc5ec9350374b82c31fe5c7f9d6",
+      "checkoutSha256": "8b12f18ffdbc5922360ea45e5bbc98925591b9534197a785f94b3930a6331dcd",
+      "commitSha256": "0277c9090be035495d6793172774824b465dcbc5ec9350374b82c31fe5c7f9d6",
+      "executedCommit": "b0e3b5dfabe7905b4ad2272fd4d13ddd833bb00b",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-06",
+      "field": "result",
+      "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/resultados.json",
+      "previousSha256": "abe2ca56d3e9493d8018c7860cf689442af1e8b5d9eaa161181d346e88694d84",
+      "checkoutSha256": "6c741f0d377c8224ad891f94d06f5e5b141e7edf616d60976f46310ffcfcb173",
+      "commitSha256": "abe2ca56d3e9493d8018c7860cf689442af1e8b5d9eaa161181d346e88694d84",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-07",
+      "field": "code",
+      "path": "../MiApp.Services/Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs",
+      "previousSha256": "031cd97ab93dc805ac98d7c98deab8739ce991c88fe37d6731b7832472465610",
+      "checkoutSha256": "266939f1fbc717050d3a39f4933f0a463f86d48dfdf7ec1cac3ec140039fe507",
+      "commitSha256": "4326eedfbd100b23dfee414625831e4761db94b77f694b6dae4e38dc681eafa9",
+      "executedCommit": "50b127aeaac09523fa4dcad85927857db321182e",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-07",
+      "field": "test",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyErrorHostingTests.cs",
+      "previousSha256": "e18f163c7f58f4dfbdae11ecedbc5d1e21275dc6a77fe4e84d604db216328ed7",
+      "checkoutSha256": "9bd2287e278de1aac6b444ed901c541ca9a498f4cd248b7fb3c24fb1f68bf93e",
+      "commitSha256": "e18f163c7f58f4dfbdae11ecedbc5d1e21275dc6a77fe4e84d604db216328ed7",
+      "executedCommit": "b0e3b5dfabe7905b4ad2272fd4d13ddd833bb00b",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-07",
+      "field": "result",
+      "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/scrum488-docker.trx",
+      "previousSha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c",
+      "checkoutSha256": "4abd43666ca691928aa530d52b83f16548a86e6c76b34a53fdbdd2c3777a3974",
+      "commitSha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-08",
+      "field": "test",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyDockerTests.cs",
+      "previousSha256": "0277c9090be035495d6793172774824b465dcbc5ec9350374b82c31fe5c7f9d6",
+      "checkoutSha256": "8b12f18ffdbc5922360ea45e5bbc98925591b9534197a785f94b3930a6331dcd",
+      "commitSha256": "0277c9090be035495d6793172774824b465dcbc5ec9350374b82c31fe5c7f9d6",
+      "executedCommit": "b0e3b5dfabe7905b4ad2272fd4d13ddd833bb00b",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    },
+    {
+      "requirement": "ERR-08",
+      "field": "result",
+      "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/resultados.json",
+      "previousSha256": "abe2ca56d3e9493d8018c7860cf689442af1e8b5d9eaa161181d346e88694d84",
+      "checkoutSha256": "6c741f0d377c8224ad891f94d06f5e5b141e7edf616d60976f46310ffcfcb173",
+      "commitSha256": "abe2ca56d3e9493d8018c7860cf689442af1e8b5d9eaa161181d346e88694d84",
+      "reason": "Mismo contenido normalizado que HEAD y, para código/prueba, el commit ejecutado en Docker; diferencias de CRLF/LF por entrega local/checkout."
+    }
+  ],
+  "remoteIntegration": {
+    "status": "satellites_merged_core_ci_success_pending_final_merge",
+    "models": {
+      "pr": 150,
+      "ci": "success",
+      "merge": "2f98bdd1560cd75017df8b7b0257db8b2836458c"
+    },
+    "repository": {
+      "pr": 234,
+      "ci": "success",
+      "runId": 46162230894,
+      "head": "c959f777b799cf99df7658d0392f762b91a18e5f",
+      "merge": "e5c33bf78e5bc71c4a93005fe5f7a93b62e25d3b"
+    },
+    "core": {
+      "pr": 798,
+      "ci": "success",
+      "runId": 46162793899,
+      "head": "6338547691ca88072f6a043bc8de91b0fa33391b",
+      "functionalHead": "719e55f627eb30774690695f70f9d10ea07d36b3",
+      "merge": "pending"
+    },
+    "currentVisibility": "public",
+    "credentialsChanged": false,
+    "services": {
+      "pr": 344,
+      "ci": "success",
+      "runId": 46163767976,
+      "head": "0a18dc1704df6d42b8be18be020368208c81f3cc",
+      "merge": "d57fee667ea8b75ae0473b0c098c834f396729a1"
+    },
+    "api": {
+      "pr": 270,
+      "ci": "success",
+      "runId": 46165260374,
+      "head": "da3a08ef5f3f0285bdb2c4971c6c5645f45d7ca0",
+      "merge": "7d974af32c2d2b0ef6d9161fdf1964f758b6588e"
+    }
+  },
+  "workflowAuthenticationReview": {
+    "status": "passed_remote_ci",
+    "instruction": "Usar github.token",
+    "scope": "CI workflows only; no CSharp, HTTP, application permission or stored credential changes.",
+    "checkoutToken": "github.token",
+    "persistCredentials": false,
+    "publicDependencies": "anonymous with credential helpers and inherited authorization disabled",
+    "privateDependencies": "explicitly verified optional read credential restricted to each exact remote URL; fails closed on missing/rejected access",
+    "publicWindowRepositories": 7,
+    "yamlParsed": 6,
+    "focalPassed": 25,
+    "exactReconstruction": "PASS restore/build Release for the seven current pinned commits; reconstruccion-checkout.json",
+    "evidence": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/ci-github-token/revision-checkout.json",
+    "remoteCi": "Core and three satellite HEADs passed actual checkout, reconstruction and build; library workflow test step skipped by design",
+    "gitRegressionPassed": 6,
+    "checkoutImplementation": "Own composite action pinned at 3e670f636a909b3b8d4bd28e87669dc5eca387aa; process environment authorization, exact HEAD verification, no submodule traversal or disk credentials"
+  },
+  "gateMetadataReview": {
+    "failedRun": 46166113774,
+    "failureCode": "OPSXJ_PLAN_POST_SNAPSHOT_NOT_ALLOWLISTED",
+    "restoredSnapshot": "6338547691ca88072f6a043bc8de91b0fa33391b",
+    "restoredFiles": [
+      "design.md",
+      "tasks.md"
+    ],
+    "localGate": "passed",
+    "attestationRun": 46162793899,
+    "controlsChanged": false,
+    "evidence": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/ci-github-token/gate-fixed-result.json",
+    "remoteRecheck": "pending"
+  }
+}

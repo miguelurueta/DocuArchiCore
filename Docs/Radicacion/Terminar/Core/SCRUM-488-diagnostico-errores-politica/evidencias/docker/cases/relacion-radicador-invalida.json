@@ -1,0 +1,29 @@
+{
+  "Case": "relacion-radicador-invalida",
+  "Status": "failed",
+  "ExpectedHttp": 403,
+  "ActualHttp": null,
+  "ExpectedPublicCode": "RADICACION_COMPLETION_ACCESS_DENIED",
+  "ExpectedTechnicalCode": "RADICATION_IDENTITY_RELATION_INVALID",
+  "PublicCode": null,
+  "TechnicalCode": null,
+  "Mode": null,
+  "Environment": null,
+  "RequestId": null,
+  "BeforeDigest": null,
+  "AfterDigest": null,
+  "DatabaseUnchanged": false,
+  "LogCorrelated": false,
+  "ManagedTokenValidated": false,
+  "SchemaRemoved": false,
+  "HostDisposed": false,
+  "RuntimeRemoved": true,
+  "Failure": {
+    "stage": "container-preconditions",
+    "type": "ArgumentException"
+  },
+  "CheckedAtUtc": "2026-11-27T20:18:52.6249514Z",
+  "DataOrigin": "Synthetic fixtures in an owned Docker schema; no business records copied",
+  "Authentication": "Synthetic signed JWT; real JwtBearer validation; no login E2E claim",
+  "DomainOrDataDoubles": 0
+}

@@ -1,0 +1,123 @@
+{
+  "issueKey": "SCRUM-488",
+  "recordedAtUtc": "2026-11-27T17:44:43.562Z",
+  "executionStatus": "passed",
+  "acceptanceStatus": "partial_actual_data_only",
+  "command": "$env:RUN_SCRUM488_LIVE_E2E='1'; node --test Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js",
+  "test": {
+    "path": "Tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyRealDataTests.cs",
+    "sha256": "74187edbe270335d9574a6ad887deafbf3f6f590bf21c5a5ff8d532a678f4ca9"
+  },
+  "runner": {
+    "path": "Tools/e2e-agent/test/scrum488RadicationPolicyDiagnostics.live.e2e.test.js",
+    "sha256": "0480495746c4bdd1ecacb2bba982dbeb1a6fb6cc15f1bb69972a2fdd0e4910a8"
+  },
+  "result": {
+    "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/live-real-data.json",
+    "sha256": "b38e762d1e7255a4e985213c0804a5cf692ca03b77043f411b57dddea69dcb91"
+  },
+  "trx": {
+    "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/real-data/real-data.trx",
+    "sha256": "20cf23acd9ee2faa19a2476604c0ba70fbbaf0fff35c3d1925c67d50fdac1350"
+  },
+  "provenance": [
+    {
+      "repo": "DocuArchiCore",
+      "commit": "4b9fb9d51a15b8cf529c375976d1597a2b64bbfe",
+      "assembly": {
+        "path": ".tmp/scrum488-live-artifacts/bin/TramiteDiasVencimiento.Tests/debug/DocuArchiCore.dll",
+        "sha256": "41eb9fe6f2096ba150d1550eb9ee35a21b6d25f9fd54a4fdbd2ac765141eb804"
+      }
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "commit": "13e2f8a653c35bc3a5eb70599f82cfc402aa3bcc",
+      "assembly": {
+        "path": ".tmp/scrum488-live-artifacts/bin/TramiteDiasVencimiento.Tests/debug/DocuArchi.Api.dll",
+        "sha256": "bc90c9bc80577c3a6e1c65049170a8d5ed78ff15c580ced5a9afc9fbb1530ac6"
+      }
+    },
+    {
+      "repo": "MiApp.Models",
+      "commit": "b2e13eec0598d3da7bd078335d872e31da66f094",
+      "assembly": {
+        "path": ".tmp/scrum488-live-artifacts/bin/TramiteDiasVencimiento.Tests/debug/MiApp.Models.dll",
+        "sha256": "28588936ba658c465e8d62fe5d46e4ca5bfa3edae93b79572fbe30dd256009a6"
+      }
+    },
+    {
+      "repo": "MiApp.Repository",
+      "commit": "fd6c22e44eae0ac6fee67513add36c7bd555b5dd",
+      "assembly": {
+        "path": ".tmp/scrum488-live-artifacts/bin/TramiteDiasVencimiento.Tests/debug/MiApp.Repository.dll",
+        "sha256": "5e4e72cb0498a5db6d8a8d1795649b4be708cdc20eecfa5dd81f0981efb5d0e0"
+      }
+    },
+    {
+      "repo": "MiApp.Services",
+      "commit": "aae96272de70ce2f3cbca45e3006aa06dfa841f4",
+      "assembly": {
+        "path": ".tmp/scrum488-live-artifacts/bin/TramiteDiasVencimiento.Tests/debug/MiApp.Services.dll",
+        "sha256": "e1eaa22deb6f31296bcf44e79941ab6a788259db02b0b45c853856a283abd43d"
+      }
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "commit": "9fd1371b94bffd0d3a1332b81d70abadf76993b6",
+      "assembly": {
+        "path": ".tmp/scrum488-live-artifacts/bin/TramiteDiasVencimiento.Tests/debug/MiApp.DTOs.dll",
+        "sha256": "be1b41fdd09696124304e9cba34d85219929ab918773b59c6d900530fa87f167"
+      }
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "commit": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "assembly": {
+        "path": ".tmp/scrum488-live-artifacts/bin/TramiteDiasVencimiento.Tests/debug/DocuArchiCore.Abstractions.dll",
+        "sha256": "c3e86310ecbd9ec5111877d0a8338ec143482dc0bbc0a64a848d821715b649ea"
+      }
+    }
+  ],
+  "sourceNote": "La prueba/runner nuevos se ejecutaron sobre cambios locales; sus hashes identifican los bytes ejecutados. Los commits de producción no cambiaron.",
+  "userDecision": {
+    "instruction": "utliza datos reales, mira que las pruebas de docker con datos ficticios no son serteras",
+    "scope": "Registros existentes por SELECT/GET; no Docker ni fabricación/clonado/mutaciones documentales."
+  },
+  "coverage": {
+    "records": 5,
+    "boundaryControls": 4,
+    "modesObserved": [
+      "WorkflowConnectorSelection"
+    ],
+    "pendingModes": [
+      "WorkflowManagedDestination",
+      "CloseRadication"
+    ],
+    "dataDiscovery": [
+      {
+        "category": 1,
+        "matches": 0
+      },
+      {
+        "category": 2,
+        "matches": 1
+      },
+      {
+        "category": 3,
+        "matches": 0
+      },
+      {
+        "category": 4,
+        "matches": 0
+      },
+      {
+        "category": 5,
+        "matches": 294
+      }
+    ]
+  },
+  "limits": [
+    "Matriz final de cobertura por condiciones realmente observadas; no atribuir escenarios ausentes.",
+    "No se provocan fallos de proveedor ni se alteran identidades/respuestas/aprobaciones en bases reales."
+  ]
+}

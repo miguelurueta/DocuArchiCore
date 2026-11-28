@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="f1fc39f8-6d52-4d74-aa6a-5a3d00c49c03" name="maum_@WORKFLOW 2026-11-27 12:42:41" runUser="WORKFLOW\maum_" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-27T12:42:41.7388897-05:00" queuing="2026-11-27T12:42:41.7388899-05:00" start="2026-11-27T12:42:34.8459255-05:00" finish="2026-11-27T12:42:41.7487519-05:00" />
+  <TestSettings name="default" id="76dbd267-0e96-4c3e-9bc1-5e830a946b07">
+    <Deployment runDeploymentRoot="maum__WORKFLOW_2026-11-27_12_42_41" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="050a7eee-0270-4ddd-85c7-be8c9a37bd13" testId="3828aca1-a260-8a02-c0aa-33b3d61e5368" testName="TramiteDiasVencimiento.Tests.Radicacion.Terminar.RadicationCompletionPolicyRealDataTests.ProductionKestrel_DatosExistentes_ConsultaPoliticaYConservaEstado" computerName="WORKFLOW" duration="00:00:03.1567937" startTime="2026-11-27T12:42:41.6554908-05:00" endTime="2026-11-27T12:42:41.6555171-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="050a7eee-0270-4ddd-85c7-be8c9a37bd13">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : SCRUM488_REAL_DATA_FAILED stage=read-only-discovery; type=NotEmptyException</Message>
+          <StackTrace>   at TramiteDiasVencimiento.Tests.Radicacion.Terminar.RadicationCompletionPolicyRealDataTests.ProductionKestrel_DatosExistentes_ConsultaPoliticaYConservaEstado() in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tests\TramiteDiasVencimiento.Tests\Radicacion\Terminar\RadicationCompletionPolicyRealDataTests.cs:line 210&#xD;
+   at TramiteDiasVencimiento.Tests.Radicacion.Terminar.RadicationCompletionPolicyRealDataTests.ProductionKestrel_DatosExistentes_ConsultaPoliticaYConservaEstado() in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tests\TramiteDiasVencimiento.Tests\Radicacion\Terminar\RadicationCompletionPolicyRealDataTests.cs:line 229&#xD;
+   at TramiteDiasVencimiento.Tests.Radicacion.Terminar.RadicationCompletionPolicyRealDataTests.ProductionKestrel_DatosExistentes_ConsultaPoliticaYConservaEstado() in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tests\TramiteDiasVencimiento.Tests\Radicacion\Terminar\RadicationCompletionPolicyRealDataTests.cs:line 229&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TramiteDiasVencimiento.Tests.Radicacion.Terminar.RadicationCompletionPolicyRealDataTests.ProductionKestrel_DatosExistentes_ConsultaPoliticaYConservaEstado" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\.tmp\scrum488-live-artifacts\bin\tramitediasvencimiento.tests\debug\tramitediasvencimiento.tests.dll" id="3828aca1-a260-8a02-c0aa-33b3d61e5368">
+      <Execution id="050a7eee-0270-4ddd-85c7-be8c9a37bd13" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\scrum488-live-artifacts\bin\TramiteDiasVencimiento.Tests\debug\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.Radicacion.Terminar.RadicationCompletionPolicyRealDataTests" name="ProductionKestrel_DatosExistentes_ConsultaPoliticaYConservaEstado" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="3828aca1-a260-8a02-c0aa-33b3d61e5368" executionId="050a7eee-0270-4ddd-85c7-be8c9a37bd13" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados sin formato de lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos los resultados cargados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="1" executed="1" passed="0" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:01.18]   Discovering: TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:01.90]   Discovered:  TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:01.90]   Starting:    TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:05.11]       System.InvalidOperationException : SCRUM488_REAL_DATA_FAILED stage=read-only-discovery; type=NotEmptyException&#xD;
+[xUnit.net 00:00:05.11]       Stack Trace:&#xD;
+[xUnit.net 00:00:05.11]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tests\TramiteDiasVencimiento.Tests\Radicacion\Terminar\RadicationCompletionPolicyRealDataTests.cs(210,0): at TramiteDiasVencimiento.Tests.Radicacion.Terminar.RadicationCompletionPolicyRealDataTests.ProductionKestrel_DatosExistentes_ConsultaPoliticaYConservaEstado()&#xD;
+[xUnit.net 00:00:05.11]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tests\TramiteDiasVencimiento.Tests\Radicacion\Terminar\RadicationCompletionPolicyRealDataTests.cs(229,0): at TramiteDiasVencimiento.Tests.Radicacion.Terminar.RadicationCompletionPolicyRealDataTests.ProductionKestrel_DatosExistentes_ConsultaPoliticaYConservaEstado()&#xD;
+[xUnit.net 00:00:05.11]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tests\TramiteDiasVencimiento.Tests\Radicacion\Terminar\RadicationCompletionPolicyRealDataTests.cs(229,0): at TramiteDiasVencimiento.Tests.Radicacion.Terminar.RadicationCompletionPolicyRealDataTests.ProductionKestrel_DatosExistentes_ConsultaPoliticaYConservaEstado()&#xD;
+[xUnit.net 00:00:05.11]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:05.12]   Finished:    TramiteDiasVencimiento.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="WORKFLOW" outcome="Error" timestamp="2026-11-27T12:42:41.6532465-05:00">
+        <Text>[xUnit.net 00:00:05.11]     TramiteDiasVencimiento.Tests.Radicacion.Terminar.RadicationCompletionPolicyRealDataTests.ProductionKestrel_DatosExistentes_ConsultaPoliticaYConservaEstado [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

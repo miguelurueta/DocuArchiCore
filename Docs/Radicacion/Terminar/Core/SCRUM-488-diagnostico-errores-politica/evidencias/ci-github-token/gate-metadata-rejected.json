@@ -1,0 +1,27 @@
+{
+  "runId": 46166113774,
+  "head": "06b100360dd435763d1fa2307381c653309c2c90",
+  "reason": "functional_change_after_attestation_snapshot",
+  "failureCode": "OPSXJ_PLAN_POST_SNAPSHOT_NOT_ALLOWLISTED",
+  "postSnapshotChangedPaths": [
+    "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/01-Resumen.md",
+    "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/15-Entrega-Remota.md",
+    "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/documentation-local.json",
+    "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/ci-github-token/core-ci-passed.json",
+    "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/ci-github-token/DocuArchi.Api-merged.json",
+    "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/ci-github-token/MiApp.Repository-merged.json",
+    "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/ci-github-token/MiApp.Services-merged.json",
+    "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/ci-github-token/public-window.json",
+    "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/ci-github-token/repository-merged.json",
+    "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/documentacion-local.json",
+    "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/traspasos/DocuArchi.Api.md",
+    "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/traspasos/MiApp.Repository.md",
+    "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/traspasos/MiApp.Services.md",
+    "openspec/changes/scrum-488-radicacion-actualizacion-politica-errore/architecture-review.json",
+    "openspec/changes/scrum-488-radicacion-actualizacion-politica-errore/design.md",
+    "openspec/changes/scrum-488-radicacion-actualizacion-politica-errore/orchestration-state.json",
+    "openspec/changes/scrum-488-radicacion-actualizacion-politica-errore/sync.md",
+    "openspec/changes/scrum-488-radicacion-actualizacion-politica-errore/tasks.md"
+  ],
+  "correction": "Restore design.md and tasks.md to the approved snapshot; preserve actual progress in allowed evidence/state. No gate or allowlist changes."
+}

@@ -1,0 +1,48 @@
+{
+  "repositories": [
+    {
+      "sha": "da3a08ef5f3f0285bdb2c4971c6c5645f45d7ca0",
+      "repo": "DocuArchi.Api",
+      "remote": "https://github.com/miguelurueta/DocuArchi.Api.git"
+    },
+    {
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "repo": "DocuArchiCore.Abstractions",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git"
+    },
+    {
+      "sha": "9fd1371b94bffd0d3a1332b81d70abadf76993b6",
+      "repo": "MiApp.DTOs",
+      "remote": "https://github.com/miguelurueta/MiApp.DTOs.git"
+    },
+    {
+      "sha": "2f98bdd1560cd75017df8b7b0257db8b2836458c",
+      "repo": "MiApp.Models",
+      "remote": "https://github.com/miguelurueta/MiApp.Models.git"
+    },
+    {
+      "sha": "c959f777b799cf99df7658d0392f762b91a18e5f",
+      "repo": "MiApp.Repository",
+      "remote": "https://github.com/miguelurueta/MiApp.Repository.git"
+    },
+    {
+      "sha": "0a18dc1704df6d42b8be18be020368208c81f3cc",
+      "repo": "MiApp.Services",
+      "remote": "https://github.com/miguelurueta/MiApp.Services.git"
+    }
+  ],
+  "coordinator": {
+    "sha": "719e55f627eb30774690695f70f9d10ea07d36b3",
+    "snapshotKind": "functional_commit",
+    "repo": "DocuArchiCore",
+    "remote": "https://github.com/miguelurueta/DocuArchiCore.git"
+  },
+  "solution": "DocuArchiCore.sln",
+  "catalogVersion": "2026.06.07",
+  "schemaVersion": 1,
+  "validationProfiles": [
+    "backend",
+    "docs",
+    "e2e-node"
+  ]
+}

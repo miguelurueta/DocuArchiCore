@@ -1,0 +1,110 @@
+{
+    "issueKey":  "SCRUM-488",
+    "recordedAtUtc":  "2026-11-27T12:23:54.1662304Z",
+    "status":  "planning_validated",
+    "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum488-auditar-plan.ps1 -RepoRoot .tmp/scrum488-workspaces/DocuArchiCore",
+    "commandRoot":  "checkout principal del coordinador",
+    "auditScriptHash":  "ab415701e1b422c0eee96c969aac2c523ebc020f4bc87fc731fe9b0058bd5286",
+    "openspecStrict":  {
+                           "output":  "Change \u0027scrum-488-radicacion-actualizacion-politica-errore\u0027 is valid",
+                           "exitCode":  0,
+                           "command":  "openspec.cmd validate scrum-488-radicacion-actualizacion-politica-errore --strict"
+                       },
+    "contextReferences":  {
+                              "exitCode":  0,
+                              "output":  "OK: Context-reference checks passed for change \u0027scrum-488-radicacion-actualizacion-politica-errore\u0027.\r\n- proposal.md references context\r\n- design.md references context\r\n- design.md includes \u0027## Context Reference\u0027"
+                          },
+    "taskAudit":  {
+                      "completed":  4,
+                      "total":  58,
+                      "complexity":  {
+                                         "L":  0,
+                                         "S":  14,
+                                         "M":  44
+                                     },
+                      "pending":  54,
+                      "decisions":  9,
+                      "coverage":  {
+                                       "D-07":  11,
+                                       "D-03":  15,
+                                       "RQ-08":  8,
+                                       "RQ-04":  10,
+                                       "RQ-03":  18,
+                                       "D-01":  8,
+                                       "D-02":  10,
+                                       "D-04":  3,
+                                       "D-08":  11,
+                                       "RQ-10":  10,
+                                       "RQ-01":  7,
+                                       "RQ-05":  10,
+                                       "RQ-09":  7,
+                                       "RQ-12":  16,
+                                       "D-09":  10,
+                                       "RQ-11":  13,
+                                       "RQ-02":  7,
+                                       "D-05":  4,
+                                       "RQ-07":  6,
+                                       "D-06":  12,
+                                       "RQ-06":  12
+                                   },
+                      "requirements":  12
+                  },
+    "orchestration":  {
+                          "canonicalValidators":  "Read-OrchestrationState, Get-PublishAuthorizedImpactEntries, Get-OrchestrationDependenciesFromPlan, Get-OrchestrationReposInDependencyOrder",
+                          "correctionReason":  "Explicit planning refinement of generic initial impact values to match the original SCRUM-488 backend scope; no publication or promotion from unrelated diffs.",
+                          "repoRows":  8,
+                          "implementationRequired":  [
+                                                         "DocuArchi.Api",
+                                                         "DocuArchiCore",
+                                                         "MiApp.Services",
+                                                         "MiApp.Repository",
+                                                         "MiApp.Models"
+                                                     ],
+                          "order":  [
+                                        "DocuArchiCore.Abstractions",
+                                        "DocuArchiCore.Web",
+                                        "MiApp.DTOs",
+                                        "MiApp.Models",
+                                        "MiApp.Repository",
+                                        "MiApp.Services",
+                                        "DocuArchi.Api",
+                                        "DocuArchiCore"
+                                    ],
+                          "initialIdentityPreserved":  true,
+                          "initialDependencyResolutionPreserved":  true
+                      },
+    "checkedLocalDocumentationLinks":  18,
+    "artifacts":  [
+                      {
+                          "path":  "openspec/changes/scrum-488-radicacion-actualizacion-politica-errore/proposal.md",
+                          "sha256":  "5e0b208dad3ce6f63f0d00f0ca5856a656868dbb437d5a28b943e890b7f48567"
+                      },
+                      {
+                          "path":  "openspec/changes/scrum-488-radicacion-actualizacion-politica-errore/design.md",
+                          "sha256":  "e8cb7a178f32c35717392c849c5b523523b16cc2e0250075c2eaf3f887926f4f"
+                      },
+                      {
+                          "path":  "openspec/changes/scrum-488-radicacion-actualizacion-politica-errore/specs/jira-scrum-488/spec.md",
+                          "sha256":  "9143f4ef023ed0cb4e428ca95f2dbaa647b203af28b01353f01823b7dcb2185e"
+                      },
+                      {
+                          "path":  "openspec/changes/scrum-488-radicacion-actualizacion-politica-errore/tasks.md",
+                          "sha256":  "8c95a474042f6ccbd3fa6d2111d1e37a1d4d8dbea431e84f5d1589a02526eb4c"
+                      },
+                      {
+                          "path":  "openspec/changes/scrum-488-radicacion-actualizacion-politica-errore/sync.md",
+                          "sha256":  "6fcaa99ca9889b999703726f973436b846e62ab5ad6fd8ca3dcc9c7a2c8e25eb"
+                      },
+                      {
+                          "path":  "openspec/changes/scrum-488-radicacion-actualizacion-politica-errore/orchestration-state.json",
+                          "sha256":  "201823fedc57e4fb15b3f447032303660aa2f5047e92ef271a5b92d6051b8a38"
+                      }
+                  ],
+    "limitations":  [
+                        "Structural planning checks only; no implementation approval.",
+                        "No build, .NET/React tests, login, API, Production runtime or live E2E executed.",
+                        "ERR/LEG/DOC implementation reviews remain pending.",
+                        "No remote PR/Jira state refreshed or modified.",
+                        "Historical evidence and unrelated working-tree changes preserved."
+                    ]
+}

@@ -1,0 +1,157 @@
+{
+    "scope":  "Focal execution of actual workflow PowerShell blocks with explicit Git/catalog doubles; not remote CI.",
+    "status":  "passed",
+    "cases":  [
+                  {
+                      "scenario":  "public-no-secret",
+                      "status":  "passed",
+                      "file":  ".github\\workflows\\reusable-multirepo-backend-build.yml",
+                      "nativeGitCommands":  3
+                  },
+                  {
+                      "scenario":  "public-stale-secret",
+                      "status":  "passed",
+                      "file":  ".github\\workflows\\reusable-multirepo-backend-build.yml",
+                      "nativeGitCommands":  3
+                  },
+                  {
+                      "scenario":  "private-no-secret",
+                      "status":  "passed",
+                      "file":  ".github\\workflows\\reusable-multirepo-backend-build.yml",
+                      "nativeGitCommands":  3
+                  },
+                  {
+                      "scenario":  "private-valid",
+                      "status":  "passed",
+                      "file":  ".github\\workflows\\reusable-multirepo-backend-build.yml",
+                      "nativeGitCommands":  5
+                  },
+                  {
+                      "scenario":  "private-invalid",
+                      "status":  "passed",
+                      "file":  ".github\\workflows\\reusable-multirepo-backend-build.yml",
+                      "nativeGitCommands":  5
+                  },
+                  {
+                      "scenario":  "public-no-secret",
+                      "status":  "passed",
+                      "file":  ".github\\workflows\\multirepo-backend-build.yml",
+                      "nativeGitCommands":  4
+                  },
+                  {
+                      "scenario":  "public-stale-secret",
+                      "status":  "passed",
+                      "file":  ".github\\workflows\\multirepo-backend-build.yml",
+                      "nativeGitCommands":  4
+                  },
+                  {
+                      "scenario":  "private-no-secret",
+                      "status":  "passed",
+                      "file":  ".github\\workflows\\multirepo-backend-build.yml",
+                      "nativeGitCommands":  4
+                  },
+                  {
+                      "scenario":  "private-valid",
+                      "status":  "passed",
+                      "file":  ".github\\workflows\\multirepo-backend-build.yml",
+                      "nativeGitCommands":  6
+                  },
+                  {
+                      "scenario":  "private-invalid",
+                      "status":  "passed",
+                      "file":  ".github\\workflows\\multirepo-backend-build.yml",
+                      "nativeGitCommands":  6
+                  },
+                  {
+                      "scenario":  "public-no-secret",
+                      "status":  "passed",
+                      "file":  ".tmp\\scrum488-ci-token\\DocuArchi.Api.yml",
+                      "nativeGitCommands":  3
+                  },
+                  {
+                      "scenario":  "public-stale-secret",
+                      "status":  "passed",
+                      "file":  ".tmp\\scrum488-ci-token\\DocuArchi.Api.yml",
+                      "nativeGitCommands":  3
+                  },
+                  {
+                      "scenario":  "private-no-secret",
+                      "status":  "passed",
+                      "file":  ".tmp\\scrum488-ci-token\\DocuArchi.Api.yml",
+                      "nativeGitCommands":  3
+                  },
+                  {
+                      "scenario":  "private-valid",
+                      "status":  "passed",
+                      "file":  ".tmp\\scrum488-ci-token\\DocuArchi.Api.yml",
+                      "nativeGitCommands":  5
+                  },
+                  {
+                      "scenario":  "private-invalid",
+                      "status":  "passed",
+                      "file":  ".tmp\\scrum488-ci-token\\DocuArchi.Api.yml",
+                      "nativeGitCommands":  5
+                  },
+                  {
+                      "scenario":  "public-no-secret",
+                      "status":  "passed",
+                      "file":  ".tmp\\scrum488-ci-token\\MiApp.Repository.yml",
+                      "nativeGitCommands":  3
+                  },
+                  {
+                      "scenario":  "public-stale-secret",
+                      "status":  "passed",
+                      "file":  ".tmp\\scrum488-ci-token\\MiApp.Repository.yml",
+                      "nativeGitCommands":  3
+                  },
+                  {
+                      "scenario":  "private-no-secret",
+                      "status":  "passed",
+                      "file":  ".tmp\\scrum488-ci-token\\MiApp.Repository.yml",
+                      "nativeGitCommands":  3
+                  },
+                  {
+                      "scenario":  "private-valid",
+                      "status":  "passed",
+                      "file":  ".tmp\\scrum488-ci-token\\MiApp.Repository.yml",
+                      "nativeGitCommands":  5
+                  },
+                  {
+                      "scenario":  "private-invalid",
+                      "status":  "passed",
+                      "file":  ".tmp\\scrum488-ci-token\\MiApp.Repository.yml",
+                      "nativeGitCommands":  5
+                  },
+                  {
+                      "scenario":  "public-no-secret",
+                      "status":  "passed",
+                      "file":  ".tmp\\scrum488-ci-token\\MiApp.Services.yml",
+                      "nativeGitCommands":  3
+                  },
+                  {
+                      "scenario":  "public-stale-secret",
+                      "status":  "passed",
+                      "file":  ".tmp\\scrum488-ci-token\\MiApp.Services.yml",
+                      "nativeGitCommands":  3
+                  },
+                  {
+                      "scenario":  "private-no-secret",
+                      "status":  "passed",
+                      "file":  ".tmp\\scrum488-ci-token\\MiApp.Services.yml",
+                      "nativeGitCommands":  3
+                  },
+                  {
+                      "scenario":  "private-valid",
+                      "status":  "passed",
+                      "file":  ".tmp\\scrum488-ci-token\\MiApp.Services.yml",
+                      "nativeGitCommands":  5
+                  },
+                  {
+                      "scenario":  "private-invalid",
+                      "status":  "passed",
+                      "file":  ".tmp\\scrum488-ci-token\\MiApp.Services.yml",
+                      "nativeGitCommands":  5
+                  }
+              ],
+    "passed":  25
+}

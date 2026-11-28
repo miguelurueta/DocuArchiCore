@@ -1,0 +1,70 @@
+﻿{
+    "react":  {
+                  "passed":  182,
+                  "sha256":  "2335e74d1a122b9513aaf785b90de8b565f4ebd655df1f69f0a09f4dc76da2b5",
+                  "failed":  0,
+                  "total":  182,
+                  "report":  "react.json",
+                  "command":  "npm.cmd test -- --run src/modules/radicacion/terminarTarea/types/radicationCompletionPolicy.parser.test.ts src/modules/radicacion/terminarTarea/services/radicationCompletionPolicy.service.test.ts src/modules/radicacion/terminarTarea/policies/radicationCompletionActionPolicy.test.ts src/modules/radicacion/terminarTarea/hooks/useRadicationCompletionPolicy.test.tsx src/modules/radicacion/terminarTarea/components/RadicationCompletionAction.test.tsx src/modules/radicacion/terminarTarea/components/RadicationCompletionAction.readiness.test.tsx --reporter=json --outputFile=D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/react.json",
+                  "skipped":  0
+              },
+    "limits":  [
+                   "Pruebas HTTP Production con dobles explicitos de lectores y autenticacion; no acreditan E2E real.",
+                   "Resultados sobre cambios locales no confirmados; actualizar commits y hashes antes de publicar.",
+                   "Siete grupos live pendientes de runner, checkpoint y autorizacion/supervision."
+               ],
+    "sources":  [
+                    {
+                        "sha256":  "06de19ba57033bc0da55f4f07586d8f4dd6a45248e71932d745365fed28b47dc",
+                        "path":  "../DocuArchi.Api/Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs"
+                    },
+                    {
+                        "sha256":  "ccf197197bf72733fdf93c6f63f4dbc1a29294fc5f479d0010606915ebc85622",
+                        "path":  "../MiApp.Models/Models/Radicacion/Terminar/RadicationCompletionPolicyModels.cs"
+                    },
+                    {
+                        "sha256":  "338862b800a3311ccf66c5e679e7744850132da9909a66db998b71e40855d48b",
+                        "path":  "../MiApp.Models/Models/Workflow/Terminar/ManagedDestinationModels.cs"
+                    },
+                    {
+                        "sha256":  "3267829f70d5ce744b3c4e408b6cf232e8a6d3bbf50ceb0c08a894aa8c7c5b90",
+                        "path":  "../MiApp.Repository/Repositorio/Radicacion/Terminar/RadicationCompletionPolicyRepository.cs"
+                    },
+                    {
+                        "sha256":  "2618c2cea3f6783a42be2a4c770683577055dc7e17c862522be8cd8a05226108",
+                        "path":  "../MiApp.Services/Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs"
+                    },
+                    {
+                        "sha256":  "bee3faa39b1e662256d7fbd30194d335dc63a1bcdeb59e145848eefdb1624dfd",
+                        "path":  "../MiApp.Services/Service/Radicacion/Terminar/UnavailableWorkflowTerminationPolicyGateway.cs"
+                    },
+                    {
+                        "sha256":  "b74bda74782288fbe3447307dd70cf40e2c6b0cac000c35bbf09ea4a82bf8412",
+                        "path":  "../MiApp.Services/Service/Radicacion/Terminar/WorkflowManagedDestinationPolicyResolver.cs"
+                    },
+                    {
+                        "sha256":  "585174c80feca4de0fb5a9918b15c72cdf86da89f7242f220f3d5cd089c75475",
+                        "path":  "../MiApp.Services/Service/Radicacion/Terminar/WorkflowTerminationPolicyGateway.cs"
+                    },
+                    {
+                        "sha256":  "c9e7e1df34038c8d831d08a6a4ef1fe6096aa9127b918cea6579c2b5ff94b1d4",
+                        "path":  "../MiApp.Services/Service/Radicacion/Terminar/Errors/RadicationCompletionPolicyErrors.cs"
+                    },
+                    {
+                        "sha256":  "6872a3a517ad4514ae9424f2e1ba8122e22f3496f46d794195d5b74315f6375f",
+                        "path":  "../MiApp.Services/Service/Workflow/Terminar/WorkflowManagedDestinationResolver.cs"
+                    }
+                ],
+    "dotnet":  {
+                   "passed":  143,
+                   "failed":  0,
+                   "total":  143,
+                   "sha256":  "272d7b9780efdb6fb0b78164e2437a24c94873ff1ec640d0bdf1eed8ee0580e4",
+                   "command":  "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --verbosity quiet -p:WarningLevel=0 -p:NuGetAudit=false --filter \u0027FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowTerminationPolicyGateway|FullyQualifiedName~WorkflowManagedDestinationPolicyResolver|FullyQualifiedName~WorkflowPreviewServiceTests|FullyQualifiedName~WorkflowManagedDestinationResolverTests|FullyQualifiedName~WorkflowTerminationErrorHostingTests|FullyQualifiedName~Scrum418DocumentationContractTests|FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests|FullyQualifiedName~WorkflowErrorCatalogDocumentationTests\u0027 --logger \u0027trx;LogFileName=integracion.trx\u0027 --results-directory Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/integracion",
+                   "skipped":  0,
+                   "trx":  "integracion/integracion.trx"
+               },
+    "issueKey":  "SCRUM-488",
+    "status":  "passed",
+    "reviewedAtUtc":  "2026-11-27T13:45:01.7749996Z"
+}

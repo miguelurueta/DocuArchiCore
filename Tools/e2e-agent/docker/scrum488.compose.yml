@@ -1,0 +1,56 @@
+services:
+  mysql:
+    image: mysql:8.0.36
+    environment:
+      MYSQL_ROOT_PASSWORD: scrum488-container-only
+      MYSQL_ROOT_HOST: "%"
+      MYSQL_DATABASE: scrum488_bootstrap
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-pscrum488-container-only"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+    labels:
+      docuarchi.issue: SCRUM-488
+      docuarchi.purpose: synthetic-policy-tests
+  tests:
+    image: mcr.microsoft.com/dotnet/sdk:10.0.401
+    working_dir: /workspace/DocuArchiCore
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      RUN_SCRUM488_DOCKER: "1"
+      SCRUM488_SOURCE_ROOT: /workspace/DocuArchiCore
+      SCRUM488_RESULTS: /results/docker
+      SCRUM488_DOCKER_MYSQL: Server=mysql;Database=scrum488_bootstrap;User ID=root;Password=scrum488-container-only;SslMode=Disabled;AllowPublicKeyRetrieval=True;Pooling=False
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+      NUGET_PACKAGES: /artifacts/nuget
+    volumes:
+      - ${SCRUM488_DOCKER_SOURCES:?Set isolated source export}:/workspace:ro
+      - ${SCRUM488_DOCKER_ARTIFACTS:?Set isolated build directory}:/artifacts
+      - ${SCRUM488_DOCKER_ARTIFACTS:?Set isolated build directory}:/workspace/DocuArchiCore/.tmp/docker-artifacts
+      - ${SCRUM488_DOCKER_RESULTS:?Set evidence directory}:/results
+      - ${SCRUM488_NUGET_CACHE:?Set read-only local NuGet packages}:/packages:ro
+    command:
+      - dotnet
+      - test
+      - tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj
+      - --artifacts-path
+      - /workspace/DocuArchiCore/.tmp/docker-artifacts/build
+      - --configuration
+      - Release
+      - -p:SatelliteRoot=/workspace
+      - -p:WarningLevel=0
+      - -p:NuGetAudit=false
+      - -p:RestoreFallbackFolders=/packages
+      - --filter
+      - ${SCRUM488_DOCKER_FILTER:-FullyQualifiedName~RadicationCompletionPolicyDockerTests}
+      - --logger
+      - trx;LogFileName=scrum488-docker.trx
+      - --results-directory
+      - /results/docker
+    labels:
+      docuarchi.issue: SCRUM-488
+      docuarchi.purpose: synthetic-policy-tests

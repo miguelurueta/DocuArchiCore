@@ -1,0 +1,29 @@
+{
+  "Case": "sin-token",
+  "Status": "failed",
+  "ExpectedHttp": 401,
+  "ActualHttp": null,
+  "ExpectedPublicCode": null,
+  "ExpectedTechnicalCode": null,
+  "PublicCode": null,
+  "TechnicalCode": null,
+  "Mode": null,
+  "Environment": null,
+  "RequestId": null,
+  "BeforeDigest": null,
+  "AfterDigest": null,
+  "DatabaseUnchanged": false,
+  "LogCorrelated": false,
+  "ManagedTokenValidated": false,
+  "SchemaRemoved": false,
+  "HostDisposed": false,
+  "RuntimeRemoved": true,
+  "Failure": {
+    "stage": "container-preconditions",
+    "type": "ArgumentException"
+  },
+  "CheckedAtUtc": "2026-11-27T20:18:52.7677734Z",
+  "DataOrigin": "Synthetic fixtures in an owned Docker schema; no business records copied",
+  "Authentication": "Synthetic signed JWT; real JwtBearer validation; no login E2E claim",
+  "DomainOrDataDoubles": 0
+}

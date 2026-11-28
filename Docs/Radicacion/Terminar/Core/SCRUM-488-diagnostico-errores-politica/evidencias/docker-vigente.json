@@ -1,0 +1,32 @@
+{
+  "issueKey": "SCRUM-488",
+  "status": "passed",
+  "expected": 24,
+  "passed": 24,
+  "failed": 0,
+  "skipped": 0,
+  "regression": {
+    "total": 173,
+    "passed": 173,
+    "failed": 0,
+    "result": {
+      "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/scrum488-docker.trx",
+      "sha256": "8881c1320f2ff6c1a91c418f77b0c45303e550cc1dc67356d86ad552447b656c"
+    }
+  },
+  "result": {
+    "path": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/docker-runs/scrum488matrix-4a08cd1d2c08/docker/resultados.json",
+    "sha256": "abe2ca56d3e9493d8018c7860cf689442af1e8b5d9eaa161181d346e88694d84"
+  },
+  "source": {
+    "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/RadicationCompletionPolicyDockerTests.cs",
+    "sha256": "0277c9090be035495d6793172774824b465dcbc5ec9350374b82c31fe5c7f9d6"
+  },
+  "cleanup": {
+    "exitCode": 0,
+    "remainingContainers": 0,
+    "requestedVolumeRemoval": true,
+    "project": "scrum488matrix-4a08cd1d2c08"
+  },
+  "recordedAtUtc": "2026-11-27T22:12:56.903Z"
+}

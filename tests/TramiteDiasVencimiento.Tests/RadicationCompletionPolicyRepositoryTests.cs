@@ -7,7 +7,7 @@ using Xunit;
 
 namespace TramiteDiasVencimiento.Tests;
 
-public sealed class RadicationCompletionPolicyRepositoryTests
+public sealed partial class RadicationCompletionPolicyRepositoryTests
 {
     [Fact]
     public async Task GetAsync_IdentificadorInvalido_NoInvocaMotor()

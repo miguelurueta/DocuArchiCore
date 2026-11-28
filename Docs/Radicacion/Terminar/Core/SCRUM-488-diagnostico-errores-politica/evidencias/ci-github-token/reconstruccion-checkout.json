@@ -1,0 +1,167 @@
+{
+  "status": "PASS",
+  "command": "workspace:reconstruct",
+  "reconstructionRunId": "8ee5af6c8fa54e238be102f89dff359f",
+  "workspaceMode": "MANIFEST_INTEGRATION",
+  "catalogVersion": "2026.06.07",
+  "repoRoot": "<external>",
+  "workspaceRoot": ".",
+  "materialization": "required",
+  "syncMode": "none",
+  "manifestPath": "provided",
+  "dryRun": false,
+  "reposCloned": [],
+  "reposExisting": [],
+  "reposDirty": [],
+  "reposFailed": [],
+  "sync": [],
+  "hygiene": {
+    "name": "hygiene",
+    "status": "SKIPPED",
+    "exitCode": null,
+    "message": "",
+    "report": null,
+    "durationMs": 0
+  },
+  "bootstrap": {
+    "name": "bootstrap",
+    "status": "SKIPPED",
+    "exitCode": null,
+    "message": "",
+    "report": null,
+    "durationMs": 0
+  },
+  "guard": {
+    "name": "guard",
+    "status": "SKIPPED",
+    "exitCode": null,
+    "message": "",
+    "report": null,
+    "durationMs": 0
+  },
+  "doctor": {
+    "name": "doctor",
+    "status": "SKIPPED",
+    "exitCode": null,
+    "message": "",
+    "report": null,
+    "durationMs": 0
+  },
+  "restore": {
+    "name": "restore",
+    "status": "PASS",
+    "exitCode": 0,
+    "message": "restore pass.",
+    "report": null,
+    "durationMs": 7299
+  },
+  "build": {
+    "name": "build",
+    "status": "PASS",
+    "exitCode": 0,
+    "message": "build pass.",
+    "report": null,
+    "durationMs": 23328
+  },
+  "apiValidation": {
+    "name": "apiValidation",
+    "status": "SKIPPED",
+    "exitCode": null,
+    "message": "Deferred to received validation plan.",
+    "report": null,
+    "durationMs": 0
+  },
+  "manifest": {
+    "name": "manifest",
+    "status": "PASS",
+    "exitCode": 0,
+    "message": "manifest completed with status PASS.",
+    "report": {
+      "command": "materialize",
+      "repositoryCount": 7,
+      "manifestDigest": "sha256:26ee4afe7cbb7a646f6407f85e4c4b3101b94ff26dda2af8b8888c7e814a58bb",
+      "coordinatorSha": "719e55f627eb30774690695f70f9d10ea07d36b3",
+      "heads": [
+        {
+          "repo": "DocuArchiCore",
+          "sha": "719e55f627eb30774690695f70f9d10ea07d36b3"
+        },
+        {
+          "repo": "DocuArchi.Api",
+          "sha": "da3a08ef5f3f0285bdb2c4971c6c5645f45d7ca0"
+        },
+        {
+          "repo": "DocuArchiCore.Abstractions",
+          "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+        },
+        {
+          "repo": "MiApp.DTOs",
+          "sha": "9fd1371b94bffd0d3a1332b81d70abadf76993b6"
+        },
+        {
+          "repo": "MiApp.Models",
+          "sha": "2f98bdd1560cd75017df8b7b0257db8b2836458c"
+        },
+        {
+          "repo": "MiApp.Repository",
+          "sha": "c959f777b799cf99df7658d0392f762b91a18e5f"
+        },
+        {
+          "repo": "MiApp.Services",
+          "sha": "0a18dc1704df6d42b8be18be020368208c81f3cc"
+        }
+      ]
+    },
+    "durationMs": 56746
+  },
+  "manifestDigest": "sha256:26ee4afe7cbb7a646f6407f85e4c4b3101b94ff26dda2af8b8888c7e814a58bb",
+  "materializedHeads": [
+    {
+      "repo": "DocuArchiCore",
+      "sha": "719e55f627eb30774690695f70f9d10ea07d36b3"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "da3a08ef5f3f0285bdb2c4971c6c5645f45d7ca0"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sha": "9fd1371b94bffd0d3a1332b81d70abadf76993b6"
+    },
+    {
+      "repo": "MiApp.Models",
+      "sha": "2f98bdd1560cd75017df8b7b0257db8b2836458c"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "c959f777b799cf99df7658d0392f762b91a18e5f"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "0a18dc1704df6d42b8be18be020368208c81f3cc"
+    }
+  ],
+  "integrationProfile": {
+    "profileId": "backend-integration-release-v1",
+    "schemaVersion": 1,
+    "sdkVersion": "10.0.401",
+    "restore": "dotnet restore DocuArchiCore.sln --locked-mode --configfile NuGet.config",
+    "build": "dotnet build DocuArchiCore.sln --configuration Release --no-restore",
+    "testPlan": "deferred-to-prompt-13"
+  },
+  "validationPlan": {
+    "name": "validationPlan",
+    "status": "SKIPPED",
+    "exitCode": null,
+    "message": "No validation plan supplied.",
+    "report": null,
+    "durationMs": 0
+  },
+  "warnings": [],
+  "errors": [],
+  "durationMs": 87595
+}

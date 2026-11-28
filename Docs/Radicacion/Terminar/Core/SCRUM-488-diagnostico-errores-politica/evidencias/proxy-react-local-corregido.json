@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "url": "http://localhost:5022/api/accout/SolicitaEstructuraEmpresa",
+      "http": 200,
+      "companies": 1
+    },
+    {
+      "url": "http://localhost:5173/api/accout/SolicitaEstructuraEmpresa",
+      "http": 200,
+      "companies": 1
+    }
+  ],
+  "realDatabase": true,
+  "dataMutations": 0,
+  "iisChanged": false,
+  "checkedAtUtc": "2026-11-27T17:22:42.392Z"
+}
