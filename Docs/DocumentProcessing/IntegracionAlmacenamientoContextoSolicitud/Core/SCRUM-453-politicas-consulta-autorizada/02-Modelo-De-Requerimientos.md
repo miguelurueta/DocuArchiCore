@@ -1,6 +1,6 @@
 # Requisitos y casos de uso
 
-Fuente: [diseño y decisiones](../../../../../openspec/changes/scrum-453-04-ocr-almacenamiento-politicas-y-consul/design.md) y [requisitos OpenSpec](../../../../../openspec/changes/scrum-453-04-ocr-almacenamiento-politicas-y-consul/specs/jira-scrum-453/spec.md). La [matriz E2E](Pruebas/Matriz-E2E.md) conserva once casos y tres flujos; una ruta implementada no equivale a una prueba aprobada.
+Fuente: [diseño y decisiones](../../../../../openspec/changes/archive/2026-11-29-scrum-453-04-ocr-almacenamiento-politicas-y-consul/design.md) y [requisitos OpenSpec](../../../../../openspec/changes/archive/2026-11-29-scrum-453-04-ocr-almacenamiento-politicas-y-consul/specs/jira-scrum-453/spec.md). La [matriz E2E](Pruebas/Matriz-E2E.md) conserva once casos y tres flujos; una ruta implementada no equivale a una prueba aprobada.
 
 | Caso | Actor y precondiciones | Flujo principal | Alternativas y errores | Resultado |
 |---|---|---|---|---|

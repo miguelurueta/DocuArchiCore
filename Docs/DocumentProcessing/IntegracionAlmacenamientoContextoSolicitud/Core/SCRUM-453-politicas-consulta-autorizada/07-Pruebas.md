@@ -59,3 +59,7 @@ Las DLL resuelven tipos compatibles; el inventario documenta completos los26 arc
 ## CI de los satélites
 
 Los cinco PR de implementación pasaron sus checks reales y se integraron en orden de dependencias. [Resultados y merges](Evidencias/ci-satelites.json). Models y DTOs reutilizan ahora el acceso CI público existente con github.token tras detectar un secreto antiguo en checkout; [corrección y validación YAML](Evidencias/correccion-ci.json). No se añaden jobs. Los26 archivos C# y las pruebas/runners mantienen los bytes de la ejecución funcional aprobada. La integración final del coordinador se acredita con manifiesto propio de siete SHAs y su ejecución CI.
+
+## Integración final del coordinador
+
+[CI inmutable y merges](Evidencias/ci-final.json): backend, documentación y e2e-node correctos sobre siete commits fijados; el gate inmutable aprobó la unidad antes del merge de PR800. El job Email condicional no ejecutado se conserva como skipped. El seguimiento se realizó en solo lectura para mantener estable la rama durante la validación. Los repos se comprobaron privados al cerrar la integración; archivo/Jira/entrega final tienen verificación posterior.
