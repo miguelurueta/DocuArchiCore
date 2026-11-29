@@ -67,4 +67,4 @@ S/M/L expresan complejidad relativa. Cada tarea tiene un entregable y una verifi
 
 - [x] 7.1 [S] Publicar PRs con revisión vigente y dependencias fijadas. Área/archivos: `opsxj:orchestrate:publish y sync.md`. Origen: D-08, RQ-10. Verificación: gates previos aprobados y PRs reales por repo; <!-- opsxj:post-publish -->.
 - [x] 7.2 [S] Completar CI/merge final y restaurar privacidad. Área/archivos: `comando existente de visibilidad y repos declarados`. Origen: D-08, RQ-10. Verificación: siete repos privados al final y commits MERGED comprobados; <!-- opsxj:post-publish -->.
-- [ ] 7.3 [S] Cerrar documentación/Jira tras entrega y archivo verificados. Área/archivos: `opsxj:orchestrate:archive, evidencias y Jira`. Origen: D-07, D-08, RQ-10. Verificación: solo cerrar tras todos los PRs merged, archivo remoto y entrega local; <!-- opsxj:post-publish -->.
+- [x] 7.3 [S] Cerrar documentación/Jira tras entrega y archivo verificados. Área/archivos: `opsxj:orchestrate:archive, evidencias y Jira`. Origen: D-07, D-08, RQ-10. Verificación: solo cerrar tras todos los PRs merged, archivo remoto y entrega local; <!-- opsxj:post-publish -->.

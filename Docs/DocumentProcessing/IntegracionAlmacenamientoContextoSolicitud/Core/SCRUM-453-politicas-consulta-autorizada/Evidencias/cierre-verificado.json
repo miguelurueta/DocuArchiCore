@@ -1,0 +1,102 @@
+{
+  "status": "passed",
+  "verifiedAtUtc": "2026-11-29T21:54:00.526Z",
+  "archivePr": "https://github.com/miguelurueta/DocuArchiCore/pull/801",
+  "remoteArchiveVerified": true,
+  "jiraState": "Finalizado",
+  "localDelivery": {
+    "state": "verified",
+    "stage": "final",
+    "issueKey": "SCRUM-453",
+    "repos": [
+      {
+        "name": "DocuArchiCore",
+        "sha": "b13a33eb9ee5f9b15c7df1b48226be00546afed0",
+        "digest": "491a27a8a726134eadeacb76f8739ab106393e4f91486186c0e82e1104318b20"
+      },
+      {
+        "name": "DocuArchi.Api",
+        "sha": "915b43f2299e2f4da212b93b3bc9fa9c7267782e",
+        "digest": "2acd302da077452267963777b66dc9962457541b17a370d72a08b0eefd973da7"
+      },
+      {
+        "name": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+      },
+      {
+        "name": "MiApp.DTOs",
+        "sha": "ca5b728ac8c3785930f42c8a654136ba3a1ee1dd",
+        "digest": "aaa14c275df548db53ba6b70e6df45d58497731f554fcc50f49867396350ee2e"
+      },
+      {
+        "name": "MiApp.Models",
+        "sha": "431b0fd27d11b764a3268fb27a72c20b98d7d829",
+        "digest": "c774993dd0303eb4bdb94dfa98a36aa9854783e7bb30be5596770b3f894e7514"
+      },
+      {
+        "name": "MiApp.Repository",
+        "sha": "30d5d4cff265534f6939b528fd11e99c8a0b8a77",
+        "digest": "87251099f22861e95f6dfcaf5b5660d62279c19488a461c08d7fb9e2cd8941e3"
+      },
+      {
+        "name": "MiApp.Services",
+        "sha": "e5b862439afad83d66e3642eb05b94b6b61f6435",
+        "digest": "d4ebf6422e364f2306244c01261d2153ce4ae939950d8938c14377a647fac8de"
+      }
+    ],
+    "build": {
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+      "exitCode": 0
+    }
+  },
+  "localReconciliation": {
+    "state": "completed",
+    "actions": [
+      "archive_worktree_not_recorded",
+      "coordinator_delivery_verified"
+    ],
+    "pending": [],
+    "worktreePath": "",
+    "metadataPath": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj-archive\\metadata\\scrum-453.json",
+    "baseBranch": "main"
+  },
+  "privacy": [
+    {
+      "repository": "miguelurueta/DocuArchiCore",
+      "visibility": "PRIVATE",
+      "observedAtUtc": "2026-11-29T21:53:53.8592753Z"
+    },
+    {
+      "repository": "miguelurueta/DocuArchi.Api",
+      "visibility": "PRIVATE",
+      "observedAtUtc": "2026-11-29T21:53:54.7149704Z"
+    },
+    {
+      "repository": "miguelurueta/DocuArchiCore.Abstractions",
+      "visibility": "PRIVATE",
+      "observedAtUtc": "2026-11-29T21:53:55.7317262Z"
+    },
+    {
+      "repository": "miguelurueta/MiApp.DTOs",
+      "visibility": "PRIVATE",
+      "observedAtUtc": "2026-11-29T21:53:56.9914556Z"
+    },
+    {
+      "repository": "miguelurueta/MiApp.Models",
+      "visibility": "PRIVATE",
+      "observedAtUtc": "2026-11-29T21:53:58.0456656Z"
+    },
+    {
+      "repository": "miguelurueta/MiApp.Repository",
+      "visibility": "PRIVATE",
+      "observedAtUtc": "2026-11-29T21:53:59.0599411Z"
+    },
+    {
+      "repository": "miguelurueta/MiApp.Services",
+      "visibility": "PRIVATE",
+      "observedAtUtc": "2026-11-29T21:53:59.9806950Z"
+    }
+  ],
+  "note": "Cierre registrado después de merge/verificación remota, entrega local y transición real de Jira. Este commit solo acredita hechos ya realizados."
+}

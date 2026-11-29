@@ -6,4 +6,4 @@ Se reutilizan almacenamiento, manifiestos, jobs, procesadores, backfill, checkpo
 
 Las consultas comprueban el conjunto físico vigente incluso con OCR deshabilitado. No llaman a admisión, no publican enlaces, no crean copias `.docproc-input` y no marcan intenciones obsoletas durante GET. El resultado textual diferencia disponibilidad de cantidad de coincidencias y conserva diagnósticos conocidos de extracción.
 
-Estado: implementación y CI integrados en seis PR; 269 pruebas locales y once casos E2E aprobados. Archivo, entrega local final y cierre de Jira en curso.
+Estado: implementación integrada, CI aprobado, OpenSpec archivado, entrega local verificada y Jira cerrado. 269 pruebas locales y once casos E2E aprobados. Evidencia final en Evidencias/cierre-verificado.json.
