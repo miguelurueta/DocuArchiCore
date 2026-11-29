@@ -12,7 +12,7 @@ Use this template at the start of each Jira ticket (`SCRUM-453`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | rutas nuevas administrativas y consulta autorizada con DI modular | done | https://github.com/miguelurueta/DocuArchi.Api/pull/271 | pending | in_review |
+| DocuArchi.Api | yes | implementation_required | rutas nuevas administrativas y consulta autorizada con DI modular | done | https://github.com/miguelurueta/DocuArchi.Api/pull/271 | pending | ci_pending |
 | DocuArchiCore | yes | implementation_required | coordinacion, SQL, pruebas, documentacion y validacion integral | ok | https://github.com/miguelurueta/DocuArchiCore/pull/800 | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
