@@ -16,10 +16,10 @@ Use this template at the start of each Jira ticket (`SCRUM-453`) to decide exact
 | DocuArchiCore | yes | implementation_required | coordinacion, SQL, pruebas, documentacion y validacion integral | ok | https://github.com/miguelurueta/DocuArchiCore/pull/800 | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | contratos publicos aditivos de politica, operaciones y consulta textual | pending | n/a | pending | todo |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/210 | pending | in_review |
 | MiApp.Services | yes | implementation_required | administracion, autorizacion vigente y consulta sin extraccion HTTP | pending | n/a | pending | todo |
 | MiApp.Repository | yes | implementation_required | persistencia administrativa idempotente y lecturas autorizadas acotadas | pending | n/a | pending | todo |
-| MiApp.Models | yes | implementation_required | modelos internos de consulta y comandos administrativos durables | pending | n/a | pending | todo |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/151 | pending | in_review |
 
 ## Operating Rule
 
