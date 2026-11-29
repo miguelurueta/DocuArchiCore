@@ -1,293 +1,283 @@
 {
-    "schemaVersion":  "1.1",
-    "issueKey":  "SCRUM-453",
-    "changeName":  "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
-    "phase":  "publishing",
-    "flowRunId":  "8d5c0338d29a420d9d9271e9188f59ca",
-    "topologyTemplate":  "none",
-    "createdAtUtc":  "2026-11-28T20:58:26.7719969Z",
-    "updatedAtUtc":  "2026-11-29T20:09:31.5583202Z",
-    "repos":  [
-                  {
-                      "name":  "DocuArchi.Api",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "rutas nuevas administrativas y consulta autorizada con DI modular",
-                      "dependsOn":  [
-                                        "MiApp.DTOs",
-                                        "MiApp.Services"
-                                    ],
-                      "branch":  "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/271",
-                                 "number":  271,
-                                 "state":  "merged"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "46303730605",
-                                         "conclusion":  "success",
-                                         "dependencySha":  "MiApp.DTOs=ca5b728ac8c3785930f42c8a654136ba3a1ee1dd;MiApp.Services=e5b862439afad83d66e3642eb05b94b6b61f6435",
-                                         "lastCheckedAtUtc":  "2026-11-29T20:09:26.1490863Z",
-                                         "errorCode":  "",
-                                         "nextAction":  "PR is ready to merge."
-                                     },
-                      "merge":  {
-                                    "sha":  "915b43f2299e2f4da212b93b3bc9fa9c7267782e",
-                                    "mergedAtUtc":  "2026-11-29T20:09:28.6352967Z"
-                                },
-                      "opsNew":  "done",
-                      "opsArchive":  "pending",
-                      "status":  "merged"
-                  },
-                  {
-                      "name":  "DocuArchiCore",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "coordinacion, SQL, pruebas, documentacion y validacion integral",
-                      "dependsOn":  [
-                                        "MiApp.Models",
-                                        "MiApp.DTOs",
-                                        "MiApp.Repository",
-                                        "MiApp.Services",
-                                        "DocuArchi.Api"
-                                    ],
-                      "branch":  "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/800",
-                                 "number":  800,
-                                 "state":  "blocked"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "OPSXJ_VALIDATION_RERUN_UNAVAILABLE",
-                                         "nextAction":  "Trigger the required validation manually, then retry -Resume."
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "ok",
-                      "opsArchive":  "pending",
-                      "status":  "blocked"
-                  },
-                  {
-                      "name":  "DocuArchiCore.Abstractions",
-                      "impact":  "no",
-                      "impactType":  "no_code_change",
-                      "reason":  "solo consulta (sin cambios)",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "n/a",
-                      "opsArchive":  "n/a",
-                      "status":  "n_a"
-                  },
-                  {
-                      "name":  "DocuArchiCore.Web",
-                      "impact":  "no",
-                      "impactType":  "no_code_change",
-                      "reason":  "solo consulta (sin cambios)",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "n/a",
-                      "opsArchive":  "n/a",
-                      "status":  "n_a"
-                  },
-                  {
-                      "name":  "MiApp.DTOs",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "contratos publicos aditivos de politica, operaciones y consulta textual",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/210",
-                                 "number":  210,
-                                 "state":  "merged"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "46301151591",
-                                         "conclusion":  "success",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "2026-11-29T19:38:40.5806653Z",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "ca5b728ac8c3785930f42c8a654136ba3a1ee1dd",
-                                    "mergedAtUtc":  "2026-11-29T19:38:41Z"
-                                },
-                      "opsNew":  "done",
-                      "opsArchive":  "pending",
-                      "status":  "merged"
-                  },
-                  {
-                      "name":  "MiApp.Services",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "administracion, autorizacion vigente y consulta sin extraccion HTTP",
-                      "dependsOn":  [
-                                        "MiApp.Models",
-                                        "MiApp.DTOs",
-                                        "MiApp.Repository"
-                                    ],
-                      "branch":  "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/345",
-                                 "number":  345,
-                                 "state":  "merged"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "46302941458",
-                                         "conclusion":  "success",
-                                         "dependencySha":  "MiApp.DTOs=ca5b728ac8c3785930f42c8a654136ba3a1ee1dd;MiApp.Models=431b0fd27d11b764a3268fb27a72c20b98d7d829;MiApp.Repository=30d5d4cff265534f6939b528fd11e99c8a0b8a77",
-                                         "lastCheckedAtUtc":  "2026-11-29T19:56:59.9779377Z",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "e5b862439afad83d66e3642eb05b94b6b61f6435",
-                                    "mergedAtUtc":  "2026-11-29T19:57:01Z"
-                                },
-                      "opsNew":  "done",
-                      "opsArchive":  "pending",
-                      "status":  "merged"
-                  },
-                  {
-                      "name":  "MiApp.Repository",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "persistencia administrativa idempotente y lecturas autorizadas acotadas",
-                      "dependsOn":  [
-                                        "MiApp.Models"
-                                    ],
-                      "branch":  "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/235",
-                                 "number":  235,
-                                 "state":  "merged"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "46302059608",
-                                         "conclusion":  "success",
-                                         "dependencySha":  "MiApp.Models=431b0fd27d11b764a3268fb27a72c20b98d7d829",
-                                         "lastCheckedAtUtc":  "2026-11-29T19:48:19.0805800Z",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "30d5d4cff265534f6939b528fd11e99c8a0b8a77",
-                                    "mergedAtUtc":  "2026-11-29T19:48:20Z"
-                                },
-                      "opsNew":  "done",
-                      "opsArchive":  "pending",
-                      "status":  "merged"
-                  },
-                  {
-                      "name":  "MiApp.Models",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "modelos internos de consulta y comandos administrativos durables",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/MiApp.Models/pull/151",
-                                 "number":  151,
-                                 "state":  "merged"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "46301183302",
-                                         "conclusion":  "success",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "2026-11-29T19:38:44.2144222Z",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "431b0fd27d11b764a3268fb27a72c20b98d7d829",
-                                    "mergedAtUtc":  "2026-11-29T19:38:45Z"
-                                },
-                      "opsNew":  "done",
-                      "opsArchive":  "pending",
-                      "status":  "merged"
-                  }
-              ],
-    "dependencyResolution":  {
-                                 "schemaVersion":  "1.0",
-                                 "resolvedAtUtc":  "2026-11-28T20:58:26.6674948Z",
-                                 "source":  "opsxj:orchestrate:new",
-                                 "entries":  [
-
-                                             ]
-                             },
-    "localDelivery":  {
-                          "schemaVersion":  "1.0",
-                          "policy":  "required",
-                          "destination":  "catalog_primary_checkouts",
-                          "development":  "pending",
-                          "final":  "pending"
-                      },
-    "archive":  {
-                    "state":  "not_started",
-                    "worktreePath":  "",
-                    "branch":  "",
-                    "prUrl":  "",
-                    "prNumber":  "",
-                    "commitSha":  "",
-                    "archiveCommitSha":  "",
-                    "preparedAtUtc":  "",
-                    "remoteVerifiedAtUtc":  ""
-                }
+  "schemaVersion": "1.1",
+  "issueKey": "SCRUM-453",
+  "changeName": "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
+  "phase": "publishing",
+  "flowRunId": "8d5c0338d29a420d9d9271e9188f59ca",
+  "topologyTemplate": "none",
+  "createdAtUtc": "2026-11-28T20:58:26.7719969Z",
+  "updatedAtUtc": "2026-11-29T20:09:31.5583202Z",
+  "repos": [
+    {
+      "name": "DocuArchi.Api",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "rutas nuevas administrativas y consulta autorizada con DI modular",
+      "dependsOn": [
+        "MiApp.DTOs",
+        "MiApp.Services"
+      ],
+      "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
+      "pr": {
+        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/271",
+        "number": 271,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "46303730605",
+        "conclusion": "success",
+        "dependencySha": "MiApp.DTOs=ca5b728ac8c3785930f42c8a654136ba3a1ee1dd;MiApp.Services=e5b862439afad83d66e3642eb05b94b6b61f6435",
+        "lastCheckedAtUtc": "2026-11-29T20:09:26.1490863Z",
+        "errorCode": "",
+        "nextAction": "PR is ready to merge."
+      },
+      "merge": {
+        "sha": "915b43f2299e2f4da212b93b3bc9fa9c7267782e",
+        "mergedAtUtc": "2026-11-29T20:09:28.6352967Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "pending",
+      "status": "merged"
+    },
+    {
+      "name": "DocuArchiCore",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "coordinacion, SQL, pruebas, documentacion y validacion integral",
+      "dependsOn": [
+        "MiApp.Models",
+        "MiApp.DTOs",
+        "MiApp.Repository",
+        "MiApp.Services",
+        "DocuArchi.Api"
+      ],
+      "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
+      "pr": {
+        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/800",
+        "number": 800,
+        "state": "blocked"
+      },
+      "validation": {
+        "mode": "full_reconstruct",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "OPSXJ_VALIDATION_RERUN_UNAVAILABLE",
+        "nextAction": "Trigger the required validation manually, then retry -Resume."
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "ok",
+      "opsArchive": "pending",
+      "status": "blocked"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "impact": "no",
+      "impactType": "no_code_change",
+      "reason": "solo consulta (sin cambios)",
+      "dependsOn": [],
+      "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "n/a",
+      "opsArchive": "n/a",
+      "status": "n_a"
+    },
+    {
+      "name": "DocuArchiCore.Web",
+      "impact": "no",
+      "impactType": "no_code_change",
+      "reason": "solo consulta (sin cambios)",
+      "dependsOn": [],
+      "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "n/a",
+      "opsArchive": "n/a",
+      "status": "n_a"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "contratos publicos aditivos de politica, operaciones y consulta textual",
+      "dependsOn": [],
+      "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/210",
+        "number": 210,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "46301151591",
+        "conclusion": "success",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "2026-11-29T19:38:40.5806653Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "ca5b728ac8c3785930f42c8a654136ba3a1ee1dd",
+        "mergedAtUtc": "2026-11-29T19:38:41Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "pending",
+      "status": "merged"
+    },
+    {
+      "name": "MiApp.Services",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "administracion, autorizacion vigente y consulta sin extraccion HTTP",
+      "dependsOn": [
+        "MiApp.Models",
+        "MiApp.DTOs",
+        "MiApp.Repository"
+      ],
+      "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/345",
+        "number": 345,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "46302941458",
+        "conclusion": "success",
+        "dependencySha": "MiApp.DTOs=ca5b728ac8c3785930f42c8a654136ba3a1ee1dd;MiApp.Models=431b0fd27d11b764a3268fb27a72c20b98d7d829;MiApp.Repository=30d5d4cff265534f6939b528fd11e99c8a0b8a77",
+        "lastCheckedAtUtc": "2026-11-29T19:56:59.9779377Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "e5b862439afad83d66e3642eb05b94b6b61f6435",
+        "mergedAtUtc": "2026-11-29T19:57:01Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "pending",
+      "status": "merged"
+    },
+    {
+      "name": "MiApp.Repository",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "persistencia administrativa idempotente y lecturas autorizadas acotadas",
+      "dependsOn": [
+        "MiApp.Models"
+      ],
+      "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/235",
+        "number": 235,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "46302059608",
+        "conclusion": "success",
+        "dependencySha": "MiApp.Models=431b0fd27d11b764a3268fb27a72c20b98d7d829",
+        "lastCheckedAtUtc": "2026-11-29T19:48:19.0805800Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "30d5d4cff265534f6939b528fd11e99c8a0b8a77",
+        "mergedAtUtc": "2026-11-29T19:48:20Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "pending",
+      "status": "merged"
+    },
+    {
+      "name": "MiApp.Models",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "modelos internos de consulta y comandos administrativos durables",
+      "dependsOn": [],
+      "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/151",
+        "number": 151,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "46301183302",
+        "conclusion": "success",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "2026-11-29T19:38:44.2144222Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "431b0fd27d11b764a3268fb27a72c20b98d7d829",
+        "mergedAtUtc": "2026-11-29T19:38:45Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "pending",
+      "status": "merged"
+    }
+  ],
+  "dependencyResolution": {
+    "schemaVersion": "1.0",
+    "resolvedAtUtc": "2026-11-28T20:58:26.6674948Z",
+    "source": "opsxj:orchestrate:new",
+    "entries": []
+  },
+  "localDelivery": {
+    "schemaVersion": "1.0",
+    "policy": "required",
+    "destination": "catalog_primary_checkouts",
+    "development": "pending",
+    "final": "pending"
+  },
+  "archive": {
+    "state": "not_started",
+    "worktreePath": "",
+    "branch": "",
+    "prUrl": "",
+    "prNumber": "",
+    "commitSha": "",
+    "archiveCommitSha": "",
+    "preparedAtUtc": "",
+    "remoteVerifiedAtUtc": ""
+  }
 }

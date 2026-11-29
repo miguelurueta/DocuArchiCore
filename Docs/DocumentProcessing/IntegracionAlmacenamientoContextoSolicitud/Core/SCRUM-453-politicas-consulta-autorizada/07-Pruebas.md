@@ -55,3 +55,7 @@ npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath Do
 ```
 
 Las DLL resuelven tipos compatibles; el inventario documenta completos los26 archivos fuente declarados. DOC acredita correspondencia estructural, no ejecución funcional. No se añaden jobs de CI. La reconstrucción final y revisión arquitectónica requieren evidencia propia antes de publicar.
+
+## CI de los satélites
+
+Los cinco PR de implementación pasaron sus checks reales y se integraron en orden de dependencias. [Resultados y merges](Evidencias/ci-satelites.json). Models y DTOs reutilizan ahora el acceso CI público existente con github.token tras detectar un secreto antiguo en checkout; [corrección y validación YAML](Evidencias/correccion-ci.json). No se añaden jobs. Los26 archivos C# y las pruebas/runners mantienen los bytes de la ejecución funcional aprobada. La integración final del coordinador se acredita con manifiesto propio de siete SHAs y su ejecución CI.
