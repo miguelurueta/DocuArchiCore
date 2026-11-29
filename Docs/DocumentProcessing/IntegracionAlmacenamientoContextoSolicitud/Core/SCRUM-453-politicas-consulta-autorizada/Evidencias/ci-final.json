@@ -1,0 +1,173 @@
+{
+  "reviewedAtUtc": "2026-11-29T21:17:41.411Z",
+  "status": "passed",
+  "scope": "immutable_full_reconstruct",
+  "runId": "46309484015",
+  "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/46309484015",
+  "validatedHead": "19a0de852a705a7a898816b86bae8c011b3d4676",
+  "functionalSha": "31044cbc1ecf5181d45b5597559c031e9bf448bc",
+  "validationUnitId": "sha256:ae2dad26e9a4e28eabcddd20bb12cb43817df189d975c8757bba97f3f20d91c9",
+  "profiles": [
+    "backend",
+    "docs",
+    "e2e-node"
+  ],
+  "artifacts": [
+    {
+      "id": 15329357506,
+      "name": "validation-attestation-ae2dad26e9a4e28eabcddd20bb12cb43817df189d975c8757bba97f3f20d91c9",
+      "digest": "sha256:747f625f69127e048954e55091fc0044fab6aa6ee8cd8165b152b58044e99a8d"
+    },
+    {
+      "id": 15330010379,
+      "name": "validation-reports-46309484015",
+      "digest": "sha256:ae731523be135d8b94c0e3a30703675288218421585ae80e736145beb922b69e"
+    }
+  ],
+  "repositories": [
+    {
+      "repository": "DocuArchi.Api",
+      "pr": "https://github.com/miguelurueta/DocuArchi.Api/pull/271",
+      "merge": {
+        "sha": "915b43f2299e2f4da212b93b3bc9fa9c7267782e",
+        "mergedAtUtc": "2026-11-29T20:09:27Z"
+      },
+      "ci": {
+        "mode": "repo_build",
+        "runId": "46303730605",
+        "conclusion": "success",
+        "dependencySha": "MiApp.DTOs=ca5b728ac8c3785930f42c8a654136ba3a1ee1dd;MiApp.Services=e5b862439afad83d66e3642eb05b94b6b61f6435",
+        "lastCheckedAtUtc": "2026-11-29T20:09:26.1490863Z",
+        "errorCode": "",
+        "nextAction": ""
+      }
+    },
+    {
+      "repository": "DocuArchiCore",
+      "pr": "https://github.com/miguelurueta/DocuArchiCore/pull/800",
+      "merge": {
+        "sha": "c181311753fc1078fbc9873770bc43eedb825805",
+        "mergedAtUtc": "2026-11-29T21:08:02.1790623Z"
+      },
+      "ci": {
+        "mode": "full_reconstruct",
+        "runId": "46309484015",
+        "conclusion": "success",
+        "dependencySha": "DocuArchi.Api=915b43f2299e2f4da212b93b3bc9fa9c7267782e;MiApp.DTOs=ca5b728ac8c3785930f42c8a654136ba3a1ee1dd;MiApp.Models=431b0fd27d11b764a3268fb27a72c20b98d7d829;MiApp.Repository=30d5d4cff265534f6939b528fd11e99c8a0b8a77;MiApp.Services=e5b862439afad83d66e3642eb05b94b6b61f6435",
+        "lastCheckedAtUtc": "2026-11-29T21:07:59.7570803Z",
+        "errorCode": "",
+        "nextAction": "PR is ready to merge."
+      }
+    },
+    {
+      "repository": "MiApp.DTOs",
+      "pr": "https://github.com/miguelurueta/MiApp.DTOs/pull/210",
+      "merge": {
+        "sha": "ca5b728ac8c3785930f42c8a654136ba3a1ee1dd",
+        "mergedAtUtc": "2026-11-29T19:38:41Z"
+      },
+      "ci": {
+        "mode": "repo_build",
+        "runId": "46301151591",
+        "conclusion": "success",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "2026-11-29T19:38:40.5806653Z",
+        "errorCode": "",
+        "nextAction": ""
+      }
+    },
+    {
+      "repository": "MiApp.Services",
+      "pr": "https://github.com/miguelurueta/MiApp.Services/pull/345",
+      "merge": {
+        "sha": "e5b862439afad83d66e3642eb05b94b6b61f6435",
+        "mergedAtUtc": "2026-11-29T19:57:01Z"
+      },
+      "ci": {
+        "mode": "repo_build",
+        "runId": "46302941458",
+        "conclusion": "success",
+        "dependencySha": "MiApp.DTOs=ca5b728ac8c3785930f42c8a654136ba3a1ee1dd;MiApp.Models=431b0fd27d11b764a3268fb27a72c20b98d7d829;MiApp.Repository=30d5d4cff265534f6939b528fd11e99c8a0b8a77",
+        "lastCheckedAtUtc": "2026-11-29T19:56:59.9779377Z",
+        "errorCode": "",
+        "nextAction": ""
+      }
+    },
+    {
+      "repository": "MiApp.Repository",
+      "pr": "https://github.com/miguelurueta/MiApp.Repository/pull/235",
+      "merge": {
+        "sha": "30d5d4cff265534f6939b528fd11e99c8a0b8a77",
+        "mergedAtUtc": "2026-11-29T19:48:20Z"
+      },
+      "ci": {
+        "mode": "repo_build",
+        "runId": "46302059608",
+        "conclusion": "success",
+        "dependencySha": "MiApp.Models=431b0fd27d11b764a3268fb27a72c20b98d7d829",
+        "lastCheckedAtUtc": "2026-11-29T19:48:19.0805800Z",
+        "errorCode": "",
+        "nextAction": ""
+      }
+    },
+    {
+      "repository": "MiApp.Models",
+      "pr": "https://github.com/miguelurueta/MiApp.Models/pull/151",
+      "merge": {
+        "sha": "431b0fd27d11b764a3268fb27a72c20b98d7d829",
+        "mergedAtUtc": "2026-11-29T19:38:45Z"
+      },
+      "ci": {
+        "mode": "repo_build",
+        "runId": "46301183302",
+        "conclusion": "success",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "2026-11-29T19:38:44.2144222Z",
+        "errorCode": "",
+        "nextAction": ""
+      }
+    }
+  ],
+  "privacy": [
+    {
+      "repository": "miguelurueta/DocuArchiCore",
+      "visibility": "PRIVATE",
+      "observedAtUtc": "2026-11-29T21:17:34.4903601Z"
+    },
+    {
+      "repository": "miguelurueta/DocuArchi.Api",
+      "visibility": "PRIVATE",
+      "observedAtUtc": "2026-11-29T21:17:35.1803450Z"
+    },
+    {
+      "repository": "miguelurueta/DocuArchiCore.Abstractions",
+      "visibility": "PRIVATE",
+      "observedAtUtc": "2026-11-29T21:17:35.8806555Z"
+    },
+    {
+      "repository": "miguelurueta/MiApp.DTOs",
+      "visibility": "PRIVATE",
+      "observedAtUtc": "2026-11-29T21:17:36.6016811Z"
+    },
+    {
+      "repository": "miguelurueta/MiApp.Models",
+      "visibility": "PRIVATE",
+      "observedAtUtc": "2026-11-29T21:17:37.7888585Z"
+    },
+    {
+      "repository": "miguelurueta/MiApp.Repository",
+      "visibility": "PRIVATE",
+      "observedAtUtc": "2026-11-29T21:17:39.0660054Z"
+    },
+    {
+      "repository": "miguelurueta/MiApp.Services",
+      "visibility": "PRIVATE",
+      "observedAtUtc": "2026-11-29T21:17:39.7729054Z"
+    }
+  ],
+  "notes": [
+    "Se comprobó el PASS de Immutable validation gate y de la unidad real antes del merge. El job Email condicional fue skipped; no se presenta como una prueba ejecutada.",
+    "El seguimiento mutable cancelaba ejecuciones previas al publicar metadatos; se detuvo el gestor propio durante lectura y se esperó el resultado con HEAD estable. No se desactivó ningún gate.",
+    "No se activó OCR ni se aplicó SQL en producción; el cierre de archivo/Jira se verifica por separado."
+  ]
+}

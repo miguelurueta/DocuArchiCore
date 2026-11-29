@@ -6,4 +6,4 @@ Se reutilizan almacenamiento, manifiestos, jobs, procesadores, backfill, checkpo
 
 Las consultas comprueban el conjunto físico vigente incluso con OCR deshabilitado. No llaman a admisión, no publican enlaces, no crean copias `.docproc-input` y no marcan intenciones obsoletas durante GET. El resultado textual diferencia disponibilidad de cantidad de coincidencias y conserva diagnósticos conocidos de extracción.
 
-Estado: código incorporado en los cinco repos hermanos; 264 pruebas del componente, cinco de regresión histórica y once casos E2E en tres flujos aprobados. Revisiones ERR/LEG/DOC y entrega local de desarrollo aprobadas; cinco satélites integrados con CI correcto. Pendiente integración final del coordinador. Esta descripción no declara despliegue ni activación productiva.
+Estado: implementación y CI integrados en seis PR; 269 pruebas locales y once casos E2E aprobados. Archivo, entrega local final y cierre de Jira en curso.
