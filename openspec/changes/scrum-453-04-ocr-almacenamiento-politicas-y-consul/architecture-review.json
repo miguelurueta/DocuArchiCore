@@ -1,8 +1,8 @@
 {
   "skill": "backend-architecture-review",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-29T19:15:27.941Z",
-  "commitSha": "164580fb36a3d5a5cfcc30f43eda694e28d57bbb",
+  "reviewedAtUtc": "2026-11-29T20:10:56.347Z",
+  "commitSha": "745f3c5499f2419a8853aee17a06d59c601b455f",
   "status": "passed",
   "requiredE2E": true,
   "e2eEvidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Evidencias/E2E/resultado.json",
@@ -10,45 +10,59 @@
   "sourceCommits": [
     {
       "repository": "DocuArchiCore",
-      "head": "164580fb36a3d5a5cfcc30f43eda694e28d57bbb",
-      "tree": "98a737261cea0d7c9fff2a9ae5d19c536df99b5a",
-      "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul"
+      "head": "31044cbc1ecf5181d45b5597559c031e9bf448bc",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul"
+      }
     },
     {
       "repository": "MiApp.Models",
-      "head": "c33056509aab4acbe1c848fc3a5c2cd3ebc7b061",
-      "tree": "7a68d10d7755999ff86b298ca02a67d7bce05e72",
-      "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul"
+      "head": "431b0fd27d11b764a3268fb27a72c20b98d7d829",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
     },
     {
       "repository": "MiApp.DTOs",
-      "head": "e3bed23d69d16a5c625a057e1b71793c16028cb4",
-      "tree": "8db3e60f94a64187a3d2edb9c01db16de3c28913",
-      "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul"
+      "head": "ca5b728ac8c3785930f42c8a654136ba3a1ee1dd",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
     },
     {
       "repository": "MiApp.Repository",
-      "head": "1ddd5adadea3bf7fda01d7b420775bd7d3067a8a",
-      "tree": "e456c7c1bcf505040a3f33260a41e1da5a099dd8",
-      "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul"
+      "head": "30d5d4cff265534f6939b528fd11e99c8a0b8a77",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
     },
     {
       "repository": "MiApp.Services",
-      "head": "e6aecb257ed38eaff849a708356f6536d02e918e",
-      "tree": "2570fb7e563a6a15ee46cb1369c9031283466838",
-      "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul"
+      "head": "e5b862439afad83d66e3642eb05b94b6b61f6435",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
     },
     {
       "repository": "DocuArchi.Api",
-      "head": "95275735e94051f83d8a4920c82f085323b749d6",
-      "tree": "94aaae0343fdfe7bbd6f1f7bd60387e06478c1d6",
-      "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul"
+      "head": "915b43f2299e2f4da212b93b3bc9fa9c7267782e",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
     },
     {
       "repository": "DocuArchiCore.Abstractions",
       "head": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
-      "tree": "eb61e8faedb5043807849817a81f9eb731e5151d",
-      "branch": "main"
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
     }
   ],
   "summary": "Contratos aditivos, administración separada de lectura, SQL parametrizado/allowlist, scope servidor y permiso actual antes de total/página. Reintento durable conserva jobs/checkpoints/snapshots; consulta verifica versión sin escribir. DI modular. DDL aditivo probado, no aplicado a negocio. Referencias previas450–452 y carpeta propia453; configuración local intacta.",
@@ -1035,5 +1049,8 @@
         "testOutcome": "passed"
       }
     ]
-  }
+  },
+  "satelliteCiEvidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Evidencias/ci-satelites.json",
+  "buildManifest": "openspec/changes/scrum-453-04-ocr-almacenamiento-politicas-y-consul/build-manifest.json",
+  "provenance": "La ejecución E2E precede a los commits de implementación; sus26 hashes de C# coinciden con el código final. Las dos correcciones posteriores son workflows CI, con YAML validado y CI aprobado. Cada merge satélite conserva el árbol del checkout probado; el manifiesto fija los merges reales y el snapshot funcional del coordinador. El commitSha de revisión incluye el manifiesto y todos los documentos finales; la reconstrucción CI final aún debe completar sus checks antes del merge."
 }
