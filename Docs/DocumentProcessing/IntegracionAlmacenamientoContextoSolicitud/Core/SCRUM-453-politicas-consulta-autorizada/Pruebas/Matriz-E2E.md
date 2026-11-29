@@ -1,6 +1,6 @@
 # Matriz E2E aprobada — SCRUM-453
 
-Estado: diseño aprobado por el usuario; escenarios pendientes de implementar y ejecutar. La cobertura planificada de 11 endpoints no constituye 11 pruebas aprobadas. Prefijo de todas las rutas: `/api/document-processing/storage`.
+Estado: once casos y tres flujos ejecutados y correctos con API/DB/proveedores reales. Evidencia por caso: [resultado](../Evidencias/E2E/resultado.json); comandos, niveles y límites en [07-Pruebas](../07-Pruebas.md). La aprobación del diseño se conserva separada del resultado runtime. Prefijo de todas las rutas: `/api/document-processing/storage`.
 
 ## Flujos compartidos
 

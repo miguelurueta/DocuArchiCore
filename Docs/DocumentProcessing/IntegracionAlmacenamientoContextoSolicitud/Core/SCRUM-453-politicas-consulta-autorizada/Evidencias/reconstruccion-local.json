@@ -1,0 +1,198 @@
+{
+  "status": "passed",
+  "reviewedAtUtc": "2026-11-29T19:15:27.215Z",
+  "scope": "full_reconstruct",
+  "command": "dotnet build DocuArchiCore.sln --no-restore --artifacts-path .tmp/scrum453-implementation/artifacts -property:UseAppHost=false -nologo -verbosity quiet",
+  "exitCode": 0,
+  "solutionSha256": "78c0bec2b2e2370210138ecb73db2dec68cb2e367bbda57ce2ad1099f2b87146",
+  "buildLog": {
+    "path": ".tmp/scrum453-implementation/full-solution-build.log",
+    "sha256": "e7cb38f0d22f9a46f4c32e60f0f1366b48bd9da624d7eb1ca8cb64bda1b85707"
+  },
+  "pins": [
+    {
+      "repository": "DocuArchiCore",
+      "head": "e1691389894ff7f5d82548c6f219795ab168f200",
+      "tree": "d66eedc93533eef3493ff60421e6b1b9775b6f98",
+      "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul"
+    },
+    {
+      "repository": "MiApp.Models",
+      "head": "c33056509aab4acbe1c848fc3a5c2cd3ebc7b061",
+      "tree": "7a68d10d7755999ff86b298ca02a67d7bce05e72",
+      "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul"
+    },
+    {
+      "repository": "MiApp.DTOs",
+      "head": "e3bed23d69d16a5c625a057e1b71793c16028cb4",
+      "tree": "8db3e60f94a64187a3d2edb9c01db16de3c28913",
+      "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul"
+    },
+    {
+      "repository": "MiApp.Repository",
+      "head": "1ddd5adadea3bf7fda01d7b420775bd7d3067a8a",
+      "tree": "e456c7c1bcf505040a3f33260a41e1da5a099dd8",
+      "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul"
+    },
+    {
+      "repository": "MiApp.Services",
+      "head": "e6aecb257ed38eaff849a708356f6536d02e918e",
+      "tree": "2570fb7e563a6a15ee46cb1369c9031283466838",
+      "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul"
+    },
+    {
+      "repository": "DocuArchi.Api",
+      "head": "95275735e94051f83d8a4920c82f085323b749d6",
+      "tree": "94aaae0343fdfe7bbd6f1f7bd60387e06478c1d6",
+      "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul"
+    },
+    {
+      "repository": "DocuArchiCore.Abstractions",
+      "head": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "tree": "eb61e8faedb5043807849817a81f9eb731e5151d",
+      "branch": "main"
+    }
+  ],
+  "sourceCommits": [
+    {
+      "repository": "MiApp.Models",
+      "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
+      "commit": "c33056509aab4acbe1c848fc3a5c2cd3ebc7b061",
+      "files": [
+        {
+          "relative": "Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeModels.cs",
+          "hash": "05a6123c2de2ca016d263f009d5831439e962b758f84a34a60b386e8af422438"
+        },
+        {
+          "relative": "Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeReadModels.cs",
+          "hash": "360583d8281678ea86e8e33b97af958f29a2c0fe51c94331e6f2b016340fc13e"
+        },
+        {
+          "relative": "Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingQueryModels.cs",
+          "hash": "d4adcae66a2c3b3b43e4d642d66708d576a490a2bff8fc3ebb080746e2418807"
+        },
+        {
+          "relative": "Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingQueryOptions.cs",
+          "hash": "118196d58e093cd04c1944a81f31e382a75bf978505ea671a88464960520a18e"
+        },
+        {
+          "relative": "Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingResultModels.cs",
+          "hash": "d31adc4d60d3e4f7822b58380081f315feb8e69179f1a17121b4684894242d2e"
+        }
+      ]
+    },
+    {
+      "repository": "MiApp.DTOs",
+      "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
+      "commit": "e3bed23d69d16a5c625a057e1b71793c16028cb4",
+      "files": [
+        {
+          "relative": "DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDtoRules.cs",
+          "hash": "cefe7acd531651515da7276b5e3a4ec6459fef2da79aa58994d8c56f730c3ebd"
+        },
+        {
+          "relative": "DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingOperationDtos.cs",
+          "hash": "03d6521dc3de33224b99e72a80a7be33f3132b3b585d02b80b9bc31c72b005f2"
+        },
+        {
+          "relative": "DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPolicyDtos.cs",
+          "hash": "4e8590bc1e418cbe28efd0b0f88a9c5c370cfbae47d6c809609fa3d24c45ca0a"
+        },
+        {
+          "relative": "DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryDtos.cs",
+          "hash": "f53a4adcfa62c798242b1280d999842159796771c2d988b008a7d902439f0d59"
+        }
+      ]
+    },
+    {
+      "repository": "MiApp.Repository",
+      "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
+      "commit": "df37dc8ba8124a190a30946fed7398632022d5e8",
+      "files": [
+        {
+          "relative": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeOperationRepository.cs",
+          "hash": "84a12d7e5a3b4eccbdfd8039fc7f88ff9b0eb5cf03bea595e51ee87b1da69533"
+        },
+        {
+          "relative": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeReadRepository.cs",
+          "hash": "1bc97521bd7849034fced1b544d2d0ec433da6bebe38672821131c8ce0553d5a"
+        },
+        {
+          "relative": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingReadAuthorizationRepository.cs",
+          "hash": "e8c6d2477f827ece71baf97e9df26ed327554c89b67fd1a2bef33df99b572920"
+        },
+        {
+          "relative": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryRepository.cs",
+          "hash": "15f72539d69c45fb3ed54ff63f3c5f3a95dab5cbbde82b20f6a9045a7301de81"
+        },
+        {
+          "relative": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingStore.cs",
+          "hash": "bdec5bb963002fcfa5f11ff972f359643c5c971e4bd7ce8f800d88e29d2b8bdb"
+        },
+        {
+          "relative": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatchRepository.cs",
+          "hash": "6835e274d982081b1106dbf832f17b9714dcb2ddc6cd4b3e4693bc5a564ed280"
+        },
+        {
+          "relative": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillRepository.cs",
+          "hash": "55fdfe50efef99a7b90db912036d10238fee7f50864cad3fcb7bad345088a5c9"
+        },
+        {
+          "relative": "Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/Comun/AgentContextRepository.cs",
+          "hash": "5b16086679fb522497068338b67e0babf5cd949e2fbd989643ee65789b907d5a"
+        }
+      ]
+    },
+    {
+      "repository": "MiApp.Services",
+      "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
+      "commit": "cf8a042c716ae3669f37ec3789cf3e008f01dcd7",
+      "files": [
+        {
+          "relative": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs",
+          "hash": "c2740d172c88eff4359ed94f3c80269dc07fed280014940e3c9c72a16d14a793"
+        },
+        {
+          "relative": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingApiErrors.cs",
+          "hash": "11a37be223cadc62aff79710a1874c7324cdbc4660bce18eb91ae4e6bd251ca6"
+        },
+        {
+          "relative": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryService.cs",
+          "hash": "8c4bf4f52de3719bcc5d59741d757ab09bd46b64b5a27e653ab40db5b850d6a0"
+        },
+        {
+          "relative": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextVersionService.cs",
+          "hash": "5244ff6d1f2fcf38d130d7a94d46d3e9f6f3c8c86d9aad107895436463203389"
+        },
+        {
+          "relative": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingResultService.cs",
+          "hash": "1185b608b7cbab25373b118c9203962dff0332267c5796f7109124fed8ae0475"
+        },
+        {
+          "relative": "Service/DocumentProcessing/Core/DocumentProcessingErrorResponseFactory.cs",
+          "hash": "598886ffa143c035e1044a743b2dc98e1f84c7861911ceb011d2087434938df5"
+        }
+      ]
+    },
+    {
+      "repository": "DocuArchi.Api",
+      "branch": "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
+      "commit": "35ab81511689026714f1f69ee711a9bd67b00170",
+      "files": [
+        {
+          "relative": "Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingController.cs",
+          "hash": "f55738bba2181bb373b97ea2b2586d9cf7411eaba72ef4df64c3e2f8aba7a912"
+        },
+        {
+          "relative": "Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingHttpBoundaryAttribute.cs",
+          "hash": "fe61deb63bc846f26394667af75424ba980b64ac28722f53cf7b0b70b7e492d3"
+        },
+        {
+          "relative": "Infrastructure/DependencyInjection/DocumentProcessingServiceCollectionExtensions.cs",
+          "hash": "fe44a1fa029f4d989752200e43bd94571dfeffedc763e58482ba06efe1847d65"
+        }
+      ]
+    }
+  ],
+  "note": "Solución de siete proyectos en checkouts principales, sin worktrees. Salidas aisladas. Pins del coordinador anteriores al commit de estas evidencias; pruebas y tooling funcionales se fijan en architecture-review.commitSha. Sin restore nuevo: caché existente; advertencias históricas y NU1900 conservadas en log local. No se afirma instalación desde cero ni despliegue."
+}

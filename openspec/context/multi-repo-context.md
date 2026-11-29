@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-11-28 16:35:36 -05:00
+- Generated: 2026-11-29 10:30:34 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -44,7 +44,7 @@
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
 - Branch: scrum-453-04-ocr-almacenamiento-politicas-y-consul
-- Last commit: db63744a | 2026-11-28
+- Last commit: e1691389 | 2026-11-28
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -319,7 +319,7 @@
 ### MiApp.DTOs
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
-- Branch: main
+- Branch: scrum-453-04-ocr-almacenamiento-politicas-y-consul
 - Last commit: 9fd1371 | 2026-11-26
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.DTOs.git
@@ -333,7 +333,7 @@
 ### MiApp.Models
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
-- Branch: main
+- Branch: scrum-453-04-ocr-almacenamiento-politicas-y-consul
 - Last commit: 2f98bdd | 2026-11-27
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Models.git
@@ -346,7 +346,7 @@
 ### MiApp.Repository
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-- Branch: main
+- Branch: scrum-453-04-ocr-almacenamiento-politicas-y-consul
 - Last commit: c959f77 | 2026-11-28
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Repository.git
@@ -360,7 +360,7 @@
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-- Branch: main
+- Branch: scrum-453-04-ocr-almacenamiento-politicas-y-consul
 - Last commit: 0a18dc1 | 2026-11-28
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git

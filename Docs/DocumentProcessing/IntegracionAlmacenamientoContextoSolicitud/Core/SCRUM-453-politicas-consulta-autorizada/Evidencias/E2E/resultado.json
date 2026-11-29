@@ -1,0 +1,2586 @@
+{
+  "runId": "scrum453-live-64a1d2f0-3c6c-4071-924d-8bed6cf5ba75",
+  "startedAt": "2026-11-29T18:48:25.478Z",
+  "outcome": "passed",
+  "mysqlVersion": "5.1.37-community",
+  "boundary": "external API process + authenticated HTTP storage + automatic hosted OCR/Office + HTTP job lookup",
+  "mocks": false,
+  "manuallyInvokedWorkers": false,
+  "sourceDatabaseMutated": false,
+  "documents": [
+    {
+      "scenario": "scanned-pdf",
+      "documentId": 700002,
+      "requestId": "scrum453-live-64a1d2f0-3c6c-4071-924d-8bed6cf5ba75-scanned-pdf",
+      "storageHttpStatus": 200,
+      "observations": [
+        {
+          "at": "2026-11-29T18:48:58.785Z",
+          "status": "dispatched"
+        },
+        {
+          "at": "2026-11-29T18:49:02.646Z",
+          "status": "completed"
+        }
+      ],
+      "sourceHashes": [
+        "2617ab2e41ec995723a072059b4b01c1f7d8a0ae45ba3270d9131dca4d8084c9"
+      ],
+      "intentId": 1,
+      "jobs": [
+        {
+          "jobId": 1,
+          "processor": "ocr",
+          "status": "ready",
+          "artifactId": 1,
+          "textBytes": 58,
+          "textSha256": "4b2829721d6eab2c00e9d1ff2e8d64530b905d2815fe7550f9daa63ccd9993c2",
+          "chunks": 1,
+          "logicalFile": "DIG00700002.pdf",
+          "artifactFile": ".tmp/scrum453/scrum453-live-64a1d2f0-3c6c-4071-924d-8bed6cf5ba75/ocr/OCR/2026/11/29/DOCUMENT_PROCESSING/0000000001/plain_text.txt"
+        }
+      ],
+      "originalBytesPreserved": true,
+      "noDuplicatesAfterHostTicks": true,
+      "searchTerm": "DOCUARCHI"
+    },
+    {
+      "scenario": "textual-pdf",
+      "documentId": 700003,
+      "requestId": "scrum453-live-64a1d2f0-3c6c-4071-924d-8bed6cf5ba75-textual-pdf",
+      "storageHttpStatus": 200,
+      "observations": [
+        {
+          "at": "2026-11-29T18:49:10.700Z",
+          "status": "dispatched"
+        },
+        {
+          "at": "2026-11-29T18:49:16.411Z",
+          "status": "completed"
+        }
+      ],
+      "sourceHashes": [
+        "819a8b11c4b93aeb920b8b4e52d6446194511d0b492152f268a3361339ae67d7"
+      ],
+      "intentId": 2,
+      "jobs": [
+        {
+          "jobId": 2,
+          "processor": "ocr",
+          "status": "ready",
+          "artifactId": 3,
+          "textBytes": 83,
+          "textSha256": "25fe3a22aa3af8922a1d92114e70fe40ed44ccf25e1871897bb380d69bc5f8de",
+          "chunks": 1,
+          "logicalFile": "DIG00700003.pdf",
+          "artifactFile": ".tmp/scrum453/scrum453-live-64a1d2f0-3c6c-4071-924d-8bed6cf5ba75/ocr/OCR/2026/11/29/DOCUMENT_PROCESSING/0000000002/plain_text.txt"
+        }
+      ],
+      "originalBytesPreserved": true,
+      "noDuplicatesAfterHostTicks": true,
+      "searchTerm": "SCRUM"
+    },
+    {
+      "scenario": "office-docx",
+      "documentId": 700004,
+      "requestId": "scrum453-live-64a1d2f0-3c6c-4071-924d-8bed6cf5ba75-office-docx",
+      "storageHttpStatus": 200,
+      "observations": [
+        {
+          "at": "2026-11-29T18:49:25.352Z",
+          "status": "dispatched"
+        },
+        {
+          "at": "2026-11-29T18:49:27.446Z",
+          "status": "completed"
+        }
+      ],
+      "sourceHashes": [
+        "d11dedeae771eea0c2c161a234a44c95690a8b21bcbb9376e58320d291baf2d9"
+      ],
+      "intentId": 3,
+      "jobs": [
+        {
+          "jobId": 3,
+          "processor": "office",
+          "status": "ready",
+          "artifactId": 1,
+          "textBytes": 74,
+          "textSha256": "db5dcea8a6188a4e1e59a1538191a52810f796c2106b0213d31c7a912d1c6da3",
+          "chunks": 1,
+          "logicalFile": "DIG00700004.docx",
+          "artifactFile": ".tmp/scrum453/scrum453-live-64a1d2f0-3c6c-4071-924d-8bed6cf5ba75/office/OFFICE/2026/11/29/DOCUMENT_PROCESSING/0000000001/plain_text.txt"
+        }
+      ],
+      "originalBytesPreserved": true,
+      "noDuplicatesAfterHostTicks": true,
+      "searchTerm": "SCRUM"
+    }
+  ],
+  "http": [
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/policy",
+      "status": 401,
+      "durationMs": 158,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/policy",
+      "status": 403,
+      "success": false,
+      "requestId": "0b2612a1fbb6a10a77b5fab5092407ab",
+      "durationMs": 286,
+      "codes": [
+        "STORAGE_PROCESSING_ADMIN_REQUIRED"
+      ],
+      "technicalCode": null
+    },
+    {
+      "method": "PUT",
+      "path": "/api/document-processing/storage/policy",
+      "status": 401,
+      "durationMs": 12,
+      "codes": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/document-processing/storage/policy",
+      "status": 403,
+      "success": false,
+      "requestId": "3ffdc11e42606133592c5c3003448b82",
+      "durationMs": 49,
+      "codes": [
+        "STORAGE_PROCESSING_ADMIN_REQUIRED"
+      ],
+      "technicalCode": null
+    },
+    {
+      "method": "PUT",
+      "path": "/api/document-processing/storage/pause",
+      "status": 401,
+      "durationMs": 2,
+      "codes": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/document-processing/storage/pause",
+      "status": 403,
+      "success": false,
+      "requestId": "d61f272f63ad8c66de74b3323720ceee",
+      "durationMs": 46,
+      "codes": [
+        "STORAGE_PROCESSING_ADMIN_REQUIRED"
+      ],
+      "technicalCode": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/intents?gabinete=ra_e2e453_documents",
+      "status": 401,
+      "durationMs": 2,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/intents?gabinete=ra_e2e453_documents",
+      "status": 403,
+      "success": false,
+      "requestId": "8dcfd51f5fc0ab9b7573edafdaf08ee0",
+      "durationMs": 16,
+      "codes": [
+        "STORAGE_PROCESSING_ADMIN_REQUIRED"
+      ],
+      "technicalCode": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/intents/1",
+      "status": 401,
+      "durationMs": 1,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/intents/1",
+      "status": 403,
+      "success": false,
+      "requestId": "4f2fb414badb5c15f5516a740ba352e5",
+      "durationMs": 11,
+      "codes": [
+        "STORAGE_PROCESSING_ADMIN_REQUIRED"
+      ],
+      "technicalCode": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/document-processing/storage/intents/1/retry",
+      "status": 401,
+      "durationMs": 2,
+      "codes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/document-processing/storage/intents/1/retry",
+      "status": 403,
+      "success": false,
+      "requestId": "751ce77b1a5cadf0b56fae88b78a8248",
+      "durationMs": 25,
+      "codes": [
+        "STORAGE_PROCESSING_ADMIN_REQUIRED"
+      ],
+      "technicalCode": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/document-processing/storage/backfills",
+      "status": 401,
+      "durationMs": 3,
+      "codes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/document-processing/storage/backfills",
+      "status": 403,
+      "success": false,
+      "requestId": "ed1bf4e00504dc78e85e5a2b155512ca",
+      "durationMs": 23,
+      "codes": [
+        "STORAGE_PROCESSING_ADMIN_REQUIRED"
+      ],
+      "technicalCode": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/ffffffffffffffffffffffffffffffff",
+      "status": 401,
+      "durationMs": 3,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/ffffffffffffffffffffffffffffffff",
+      "status": 403,
+      "success": false,
+      "requestId": "af35f97e7d518d7c7f176a3a5e426466",
+      "durationMs": 26,
+      "codes": [
+        "STORAGE_PROCESSING_ADMIN_REQUIRED"
+      ],
+      "technicalCode": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/document-processing/storage/operations/ffffffffffffffffffffffffffffffff/resume",
+      "status": 401,
+      "durationMs": 4,
+      "codes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/document-processing/storage/operations/ffffffffffffffffffffffffffffffff/resume",
+      "status": 403,
+      "success": false,
+      "requestId": "3f321bb8cca614b9a24161c882e58af4",
+      "durationMs": 29,
+      "codes": [
+        "STORAGE_PROCESSING_ADMIN_REQUIRED"
+      ],
+      "technicalCode": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/documents/1/text?gabinete=ra_e2e453_documents",
+      "status": 401,
+      "durationMs": 4,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/search?gabinete=ra_e2e453_documents&query=SCRUM",
+      "status": 401,
+      "durationMs": 4,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/policy",
+      "status": 200,
+      "success": true,
+      "requestId": "94f7145f0d4811b5d08f93508e9df324",
+      "durationMs": 114,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/policy?gabinete=bad%3Bname",
+      "status": 400,
+      "success": false,
+      "requestId": "8371642f6053837968301468503f1f60",
+      "durationMs": 10,
+      "codes": [
+        "STORAGE_PROCESSING_POLICY_INVALID"
+      ],
+      "technicalCode": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/policy",
+      "status": 200,
+      "success": true,
+      "requestId": "7df291386506a85815520fd9c6d16621",
+      "durationMs": 20,
+      "codes": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/document-processing/storage/policy",
+      "status": 200,
+      "success": true,
+      "requestId": "ad0bf49556d074f7f0d1f9fed5d21c89",
+      "durationMs": 79,
+      "codes": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/document-processing/storage/policy",
+      "status": 409,
+      "success": false,
+      "requestId": "103965210f63c3a96dd9f398a86287dd",
+      "durationMs": 125,
+      "codes": [
+        "STORAGE_PROCESSING_REVISION_CONFLICT"
+      ],
+      "technicalCode": "STORAGE_PROCESSING_REVISION_CONFLICT"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/document-processing/storage/policy",
+      "status": 400,
+      "success": false,
+      "requestId": "de9b537c8b776179c15d3c4485e0de96",
+      "durationMs": 15,
+      "codes": [
+        "STORAGE_PROCESSING_PROFILE_INVALID"
+      ],
+      "technicalCode": "STORAGE_PROCESSING_PROFILE_INVALID"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/document-processing/storage/policy",
+      "status": 200,
+      "success": true,
+      "requestId": "e7df65b56813522de20f05cd4d46f995",
+      "durationMs": 73,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/policy?gabinete=ra_e2e453_documents",
+      "status": 200,
+      "success": true,
+      "requestId": "76415306aef6c829a9b2e0854f15b66c",
+      "durationMs": 29,
+      "codes": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/document-processing/storage/pause",
+      "status": 200,
+      "success": true,
+      "requestId": "4ef633f7e2c3a3b37f22fd6fd0168a6f",
+      "durationMs": 26,
+      "codes": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/document-processing/storage/pause",
+      "status": 200,
+      "success": true,
+      "requestId": "b32d33fe5c88312bc11aa5ba7478395f",
+      "durationMs": 34,
+      "codes": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/document-processing/storage/pause",
+      "status": 409,
+      "success": false,
+      "requestId": "23c586326cd420a5b93404fd90c72cd1",
+      "durationMs": 14,
+      "codes": [
+        "STORAGE_PROCESSING_REVISION_CONFLICT"
+      ],
+      "technicalCode": "STORAGE_PROCESSING_REVISION_CONFLICT"
+    },
+    {
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/init",
+      "status": 200,
+      "success": true,
+      "durationMs": 325,
+      "codes": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/usr_7_fcde668b41ac494c806cbd0e43fc7e53/af_9d93746f3e364e3c8e2b4dfeb9bdecef.pdf/chunk/0",
+      "status": 200,
+      "success": true,
+      "durationMs": 94,
+      "codes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/usr_7_fcde668b41ac494c806cbd0e43fc7e53/af_9d93746f3e364e3c8e2b4dfeb9bdecef.pdf/complete",
+      "status": 200,
+      "success": true,
+      "durationMs": 151,
+      "codes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento",
+      "status": 200,
+      "success": true,
+      "requestId": "scrum453-live-64a1d2f0-3c6c-4071-924d-8bed6cf5ba75-scanned-pdf",
+      "durationMs": 767,
+      "codes": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/document-processing/storage/pause",
+      "status": 200,
+      "success": true,
+      "requestId": "52d4ffbdc84f2482d25ca7fdf1b85cdc",
+      "durationMs": 86,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/jobs/1",
+      "status": 200,
+      "success": true,
+      "requestId": "0HNQE95K9AP1B:00000004",
+      "durationMs": 33,
+      "codes": [],
+      "technicalCode": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/init",
+      "status": 200,
+      "success": true,
+      "durationMs": 9,
+      "codes": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/usr_7_fafd2663b40942dfb7ccdd42e0f7e376/af_70ef939e0f394fada5e0719308a45403.pdf/chunk/0",
+      "status": 200,
+      "success": true,
+      "durationMs": 34,
+      "codes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/usr_7_fafd2663b40942dfb7ccdd42e0f7e376/af_70ef939e0f394fada5e0719308a45403.pdf/complete",
+      "status": 200,
+      "success": true,
+      "durationMs": 36,
+      "codes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento",
+      "status": 200,
+      "success": true,
+      "requestId": "scrum453-live-64a1d2f0-3c6c-4071-924d-8bed6cf5ba75-textual-pdf",
+      "durationMs": 169,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/jobs/2",
+      "status": 200,
+      "success": true,
+      "requestId": "0HNQE95K9AP1F:00000001",
+      "durationMs": 9,
+      "codes": [],
+      "technicalCode": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/init",
+      "status": 200,
+      "success": true,
+      "durationMs": 8,
+      "codes": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/usr_7_ff4f6c674b8344e5b10c4e3dedb6b4aa/af_9642740ca49b452796d0de5505db5bc4.docx/chunk/0",
+      "status": 200,
+      "success": true,
+      "durationMs": 29,
+      "codes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/usr_7_ff4f6c674b8344e5b10c4e3dedb6b4aa/af_9642740ca49b452796d0de5505db5bc4.docx/complete",
+      "status": 200,
+      "success": true,
+      "durationMs": 35,
+      "codes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento",
+      "status": 200,
+      "success": true,
+      "requestId": "scrum453-live-64a1d2f0-3c6c-4071-924d-8bed6cf5ba75-office-docx",
+      "durationMs": 153,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/jobs/3",
+      "status": 200,
+      "success": true,
+      "requestId": "0HNQE95K9AP1F:00000004",
+      "durationMs": 9,
+      "codes": [],
+      "technicalCode": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/documents/700002/text?gabinete=ra_e2e453_documents",
+      "status": 200,
+      "success": true,
+      "requestId": "d64d876b3a2350f988109c478f9881d9",
+      "durationMs": 773,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/documents/700003/text?gabinete=ra_e2e453_documents",
+      "status": 200,
+      "success": true,
+      "requestId": "0dc56e3d8c16655516650fde85f80dc5",
+      "durationMs": 158,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/documents/700004/text?gabinete=ra_e2e453_documents",
+      "status": 200,
+      "success": true,
+      "requestId": "047bfc5289b6282fd213574719d8b5fc",
+      "durationMs": 141,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/documents/700004/text?gabinete=ra_e2e453_documents",
+      "status": 200,
+      "success": true,
+      "requestId": "0344dbbcda8fddf51655f9743562644e",
+      "durationMs": 67,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/search?gabinete=ra_e2e453_documents&query=SCRUM&pageSize=1",
+      "status": 200,
+      "success": true,
+      "requestId": "dcf2c1641945967e5a1de5e0f193a778",
+      "durationMs": 196,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/search?gabinete=ra_e2e453_documents&query=SCRUM&pageSize=1&page=2",
+      "status": 200,
+      "success": true,
+      "requestId": "22e0f7a949c5a81a81e0093eefcc3a9d",
+      "durationMs": 302,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/search?gabinete=ra_e2e453_documents&query=%25%25%25",
+      "status": 200,
+      "success": true,
+      "requestId": "45b38b00030d9b8c2c9b2e6b0ed5abd1",
+      "durationMs": 365,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/search?gabinete=ra_e2e453_documents&query=ab",
+      "status": 400,
+      "success": false,
+      "requestId": "1f15bc8e524f7a193bc6560001abeb7d",
+      "durationMs": 16,
+      "codes": [
+        "STORAGE_PROCESSING_QUERY_INVALID"
+      ],
+      "technicalCode": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/search?gabinete=ra_e2e453_documents&query=SCRUM&pageSize=101",
+      "status": 400,
+      "success": false,
+      "requestId": "76dec8647b7306eea032a268ff3729f0",
+      "durationMs": 3,
+      "codes": [
+        "STORAGE_PROCESSING_QUERY_INVALID"
+      ],
+      "technicalCode": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/search?gabinete=ra_e2e453_documents&query=SCRUM",
+      "status": 400,
+      "success": false,
+      "requestId": "461b86e6dd8ec4dedccc65d309862c7d",
+      "durationMs": 426,
+      "codes": [
+        "STORAGE_PROCESSING_QUERY_BUDGET"
+      ],
+      "technicalCode": "STORAGE_PROCESSING_QUERY_BUDGET"
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/documents/700002/text?gabinete=ra_e2e453_hidden",
+      "status": 404,
+      "success": false,
+      "requestId": "39eef9f32a2e834cf9d6b3f5c64ab02a",
+      "durationMs": 385,
+      "codes": [
+        "STORAGE_PROCESSING_DOCUMENT_NOT_VISIBLE"
+      ],
+      "technicalCode": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/search?gabinete=ra_e2e453_hidden&query=SCRUM",
+      "status": 404,
+      "success": false,
+      "requestId": "7a94de33aecb4d3739a81fe1600f95ce",
+      "durationMs": 75,
+      "codes": [
+        "STORAGE_PROCESSING_DOCUMENT_NOT_VISIBLE"
+      ],
+      "technicalCode": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/documents/700002/text?gabinete=ra_e2e453_documents",
+      "status": 404,
+      "success": false,
+      "requestId": "003fdb63d4088c8fdb1fa5d7f6fb6ed1",
+      "durationMs": 42,
+      "codes": [
+        "STORAGE_PROCESSING_DOCUMENT_NOT_VISIBLE"
+      ],
+      "technicalCode": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/search?gabinete=ra_e2e453_documents&query=SCRUM",
+      "status": 404,
+      "success": false,
+      "requestId": "99fe338845f02bc853dba3f485534359",
+      "durationMs": 9,
+      "codes": [
+        "STORAGE_PROCESSING_DOCUMENT_NOT_VISIBLE"
+      ],
+      "technicalCode": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/documents/700002/text?gabinete=ra_e2e453_documents",
+      "status": 404,
+      "success": false,
+      "requestId": "c79b070c56b5e9590d9562bf667a811d",
+      "durationMs": 22,
+      "codes": [
+        "STORAGE_PROCESSING_DOCUMENT_NOT_VISIBLE"
+      ],
+      "technicalCode": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/search?gabinete=ra_e2e453_documents&documentId=700002&query=DOCUARCHI",
+      "status": 200,
+      "success": true,
+      "requestId": "06bfccfba949d855b02bbecd1eaf44d8",
+      "durationMs": 362,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/documents/700002/text?gabinete=ra_e2e453_documents",
+      "status": 200,
+      "success": true,
+      "requestId": "e32f805cb20f121aa958dc409e64b4ce",
+      "durationMs": 37,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/search?gabinete=ra_e2e453_documents&documentId=700002&query=DOCUARCHI",
+      "status": 200,
+      "success": true,
+      "requestId": "d6e442bb5bc9a3f506a91fa10989e817",
+      "durationMs": 38,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/intents?gabinete=ra_e2e453_documents&pageSize=1",
+      "status": 200,
+      "success": true,
+      "requestId": "8ee9641a67906bcd9197e3d7c19388e9",
+      "durationMs": 44,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/intents?gabinete=ra_e2e453_documents&status=bad",
+      "status": 400,
+      "success": false,
+      "requestId": "c68e553cd242e117e934d3058855df01",
+      "durationMs": 3,
+      "codes": [
+        "STORAGE_PROCESSING_QUERY_INVALID"
+      ],
+      "technicalCode": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/intents?gabinete=ra_e2e453_documents&pageSize=101",
+      "status": 400,
+      "success": false,
+      "requestId": "0dbebee4a13d09fe0f561c7217a8cba6",
+      "durationMs": 3,
+      "codes": [
+        "STORAGE_PROCESSING_QUERY_INVALID"
+      ],
+      "technicalCode": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/intents/1",
+      "status": 200,
+      "success": true,
+      "requestId": "87e8db73709eb0a8821f4edbbf0925ef",
+      "durationMs": 23,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/intents/1",
+      "status": 404,
+      "success": false,
+      "requestId": "0c147c6f5df967024a2f79c01ab04a6e",
+      "durationMs": 15,
+      "codes": [
+        "STORAGE_PROCESSING_INTENT_NOT_FOUND"
+      ],
+      "technicalCode": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/document-processing/storage/intents/1/retry",
+      "status": 409,
+      "success": false,
+      "requestId": "c7bab97fd62d55f71e40455151060a9b",
+      "durationMs": 145,
+      "codes": [
+        "STORAGE_PROCESSING_RETRY_NOT_RECOVERABLE"
+      ],
+      "technicalCode": "STORAGE_PROCESSING_RETRY_NOT_RECOVERABLE"
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/policy",
+      "status": 200,
+      "success": true,
+      "requestId": "ddc08fa72e8a842b0701408493cd01d5",
+      "durationMs": 51,
+      "codes": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/document-processing/storage/pause",
+      "status": 200,
+      "success": true,
+      "requestId": "fdb904b5f4ef457da683d613207cf6b0",
+      "durationMs": 93,
+      "codes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/document-processing/storage/backfills",
+      "status": 202,
+      "success": true,
+      "requestId": "facd57ea45b861642174afd8b41deaf1",
+      "durationMs": 56,
+      "codes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/document-processing/storage/backfills",
+      "status": 202,
+      "success": true,
+      "requestId": "f6187277747720662cc0dac721ad1432",
+      "durationMs": 9,
+      "codes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/document-processing/storage/backfills",
+      "status": 409,
+      "success": false,
+      "requestId": "93763c97c8de0ebe7a506ef62f717586",
+      "durationMs": 13,
+      "codes": [
+        "STORAGE_PROCESSING_OPERATION_CONFLICT"
+      ],
+      "technicalCode": "STORAGE_PROCESSING_OPERATION_CONFLICT"
+    },
+    {
+      "method": "POST",
+      "path": "/api/document-processing/storage/backfills",
+      "status": 400,
+      "success": false,
+      "requestId": "7c370bca1e963cb02ca9dc09c14d5f03",
+      "durationMs": 3,
+      "codes": [
+        "STORAGE_PROCESSING_BACKFILL_INVALID"
+      ],
+      "technicalCode": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "911e24beb114085fcb6ac928d9617903",
+      "durationMs": 30,
+      "codes": [],
+      "durableState": {
+        "status": "paused",
+        "revision": 1,
+        "processedCount": 0,
+        "skippedCount": 0,
+        "failedCount": 0,
+        "checkpoint": "ee46826e72b862811f81a49b5343ba01f521a93bcfa7a74427eb92f98992b228"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "08e5b30c539f4be3d6e2eea04675e223",
+      "durationMs": 410,
+      "codes": [],
+      "durableState": {
+        "status": "paused",
+        "revision": 1,
+        "processedCount": 0,
+        "skippedCount": 0,
+        "failedCount": 0,
+        "checkpoint": "ee46826e72b862811f81a49b5343ba01f521a93bcfa7a74427eb92f98992b228"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 404,
+      "success": false,
+      "requestId": "01a804fd1bfdada67e662d4a2fc144ad",
+      "durationMs": 82,
+      "codes": [
+        "STORAGE_PROCESSING_OPERATION_NOT_FOUND"
+      ],
+      "technicalCode": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/policy",
+      "status": 200,
+      "success": true,
+      "requestId": "40904cb75cdcbb0dfbc971290b241c2a",
+      "durationMs": 109,
+      "codes": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/document-processing/storage/pause",
+      "status": 200,
+      "success": true,
+      "requestId": "2bc635289f0d509e51cf7adfb3fc3d2f",
+      "durationMs": 85,
+      "codes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db/resume",
+      "status": 202,
+      "success": true,
+      "requestId": "c56096fc191dba72085f643b92206cec",
+      "durationMs": 48,
+      "codes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db/resume",
+      "status": 202,
+      "success": true,
+      "requestId": "8d4fae93fd4c8f226ba3b862f30aaefa",
+      "durationMs": 8,
+      "codes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db/resume",
+      "status": 409,
+      "success": false,
+      "requestId": "10b3c113684be88226a06057033aca39",
+      "durationMs": 37,
+      "codes": [
+        "STORAGE_PROCESSING_OPERATION_CONFLICT"
+      ],
+      "technicalCode": "STORAGE_PROCESSING_OPERATION_CONFLICT"
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "b5a288943d9119bea2b4ae94aabfddf4",
+      "durationMs": 9,
+      "codes": [],
+      "durableState": {
+        "status": "paused",
+        "revision": 2,
+        "processedCount": 0,
+        "skippedCount": 0,
+        "failedCount": 0,
+        "checkpoint": "baa2d95ebe0d5793f1025b3a489dcf98a025f08e04f398639d34b6617ead8ca5"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db/resume",
+      "status": 202,
+      "success": true,
+      "requestId": "c12cd8c03793579f4e995a8d767ac7ff",
+      "durationMs": 497,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "d2cc3af5856f51c6036504d6782ab443",
+      "durationMs": 49,
+      "codes": [],
+      "durableState": {
+        "status": "accepted",
+        "revision": 3,
+        "processedCount": 0,
+        "skippedCount": 0,
+        "failedCount": 0,
+        "checkpoint": "ccbeb056ff87a6fb9dec7a6a84d04242432e5a4b8dc059cd5489ec9177a1b9ce"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "acc551feb82966dd32a835f0104a2dd0",
+      "durationMs": 43,
+      "codes": [],
+      "durableState": {
+        "status": "accepted",
+        "revision": 3,
+        "processedCount": 0,
+        "skippedCount": 0,
+        "failedCount": 0,
+        "checkpoint": "ccbeb056ff87a6fb9dec7a6a84d04242432e5a4b8dc059cd5489ec9177a1b9ce"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "426a0c9940b3da6cb4998cc4b69f849b",
+      "durationMs": 18,
+      "codes": [],
+      "durableState": {
+        "status": "accepted",
+        "revision": 3,
+        "processedCount": 0,
+        "skippedCount": 0,
+        "failedCount": 0,
+        "checkpoint": "ccbeb056ff87a6fb9dec7a6a84d04242432e5a4b8dc059cd5489ec9177a1b9ce"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "80ac3d32245ca533a853f2bff2cc92f6",
+      "durationMs": 14,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 4,
+        "processedCount": 0,
+        "skippedCount": 0,
+        "failedCount": 0,
+        "checkpoint": "0c08a34748d9c7f3a763c6c76a75876b2941baf8d5d18cb303427895e78cf6b9"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "486a9a839cc03f3ec2cd0bd349438b08",
+      "durationMs": 12,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 4,
+        "processedCount": 0,
+        "skippedCount": 0,
+        "failedCount": 0,
+        "checkpoint": "0c08a34748d9c7f3a763c6c76a75876b2941baf8d5d18cb303427895e78cf6b9"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "107b55cff9599ccceb6bb044ff26bffa",
+      "durationMs": 16,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 5,
+        "processedCount": 0,
+        "skippedCount": 1,
+        "failedCount": 0,
+        "checkpoint": "04a883125f4c78bb4b13e99e5b0bcea3bad8804b2a2bdc51fec167112184f334"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/policy",
+      "status": 200,
+      "success": true,
+      "requestId": "c6ae7b223cd71e724d3be2e537c53adc",
+      "durationMs": 73,
+      "codes": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/document-processing/storage/pause",
+      "status": 200,
+      "success": true,
+      "requestId": "49a693768dc8fdcd7920bf51fa4a848b",
+      "durationMs": 78,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "a4c96c14d30450607daab5f1a1596961",
+      "durationMs": 17,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 5,
+        "processedCount": 0,
+        "skippedCount": 1,
+        "failedCount": 0,
+        "checkpoint": "04a883125f4c78bb4b13e99e5b0bcea3bad8804b2a2bdc51fec167112184f334"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "2602a5cad07c978b41d0ff48a1edc927",
+      "durationMs": 16,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 5,
+        "processedCount": 0,
+        "skippedCount": 1,
+        "failedCount": 0,
+        "checkpoint": "04a883125f4c78bb4b13e99e5b0bcea3bad8804b2a2bdc51fec167112184f334"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "10f60b0811db6bdd05c6746d853efb47",
+      "durationMs": 22,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 5,
+        "processedCount": 0,
+        "skippedCount": 1,
+        "failedCount": 0,
+        "checkpoint": "04a883125f4c78bb4b13e99e5b0bcea3bad8804b2a2bdc51fec167112184f334"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "0d063e7a1f29b96aaa776a0aee28d45e",
+      "durationMs": 20,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 5,
+        "processedCount": 0,
+        "skippedCount": 1,
+        "failedCount": 0,
+        "checkpoint": "04a883125f4c78bb4b13e99e5b0bcea3bad8804b2a2bdc51fec167112184f334"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "d044ef5de45940248fbcf0528f7335fd",
+      "durationMs": 22,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 5,
+        "processedCount": 0,
+        "skippedCount": 1,
+        "failedCount": 0,
+        "checkpoint": "04a883125f4c78bb4b13e99e5b0bcea3bad8804b2a2bdc51fec167112184f334"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "e9caaa052412d5771eea4d26c980aeee",
+      "durationMs": 20,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 5,
+        "processedCount": 0,
+        "skippedCount": 1,
+        "failedCount": 0,
+        "checkpoint": "04a883125f4c78bb4b13e99e5b0bcea3bad8804b2a2bdc51fec167112184f334"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "fac12b360766ea1658e03e549a391f2d",
+      "durationMs": 21,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 5,
+        "processedCount": 0,
+        "skippedCount": 1,
+        "failedCount": 0,
+        "checkpoint": "04a883125f4c78bb4b13e99e5b0bcea3bad8804b2a2bdc51fec167112184f334"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "6a31e213dc5fb969378087ccac459026",
+      "durationMs": 13,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 5,
+        "processedCount": 0,
+        "skippedCount": 1,
+        "failedCount": 0,
+        "checkpoint": "04a883125f4c78bb4b13e99e5b0bcea3bad8804b2a2bdc51fec167112184f334"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "543242471ef59306a32e681e8d709c5c",
+      "durationMs": 22,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 5,
+        "processedCount": 0,
+        "skippedCount": 1,
+        "failedCount": 0,
+        "checkpoint": "04a883125f4c78bb4b13e99e5b0bcea3bad8804b2a2bdc51fec167112184f334"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "9a24d0cee5adc5db48618153158899a3",
+      "durationMs": 21,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 5,
+        "processedCount": 0,
+        "skippedCount": 1,
+        "failedCount": 0,
+        "checkpoint": "04a883125f4c78bb4b13e99e5b0bcea3bad8804b2a2bdc51fec167112184f334"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "a5ecbc627a3709b04a3ab380735a2e61",
+      "durationMs": 22,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 5,
+        "processedCount": 0,
+        "skippedCount": 1,
+        "failedCount": 0,
+        "checkpoint": "04a883125f4c78bb4b13e99e5b0bcea3bad8804b2a2bdc51fec167112184f334"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "bd4bb557923ab635bcbc7aaeb69af742",
+      "durationMs": 20,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 5,
+        "processedCount": 0,
+        "skippedCount": 1,
+        "failedCount": 0,
+        "checkpoint": "04a883125f4c78bb4b13e99e5b0bcea3bad8804b2a2bdc51fec167112184f334"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "49f9d91bc51ba9ef6934dce4ff10fdad",
+      "durationMs": 22,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 5,
+        "processedCount": 0,
+        "skippedCount": 1,
+        "failedCount": 0,
+        "checkpoint": "04a883125f4c78bb4b13e99e5b0bcea3bad8804b2a2bdc51fec167112184f334"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "234e53ce5f9040e0d7389dc473ec8dc7",
+      "durationMs": 22,
+      "codes": [],
+      "durableState": {
+        "status": "paused",
+        "revision": 7,
+        "processedCount": 0,
+        "skippedCount": 1,
+        "failedCount": 0,
+        "checkpoint": "22935aa2a7a2d01457133db09c342002e8e5a30deac5d178bf9a27e9c095ac3e"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "70acb6b56cbcc1ad05ed1516db4f6b14",
+      "durationMs": 426,
+      "codes": [],
+      "durableState": {
+        "status": "paused",
+        "revision": 7,
+        "processedCount": 0,
+        "skippedCount": 1,
+        "failedCount": 0,
+        "checkpoint": "22935aa2a7a2d01457133db09c342002e8e5a30deac5d178bf9a27e9c095ac3e"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/policy",
+      "status": 200,
+      "success": true,
+      "requestId": "90280e0921b1b368c8a0bbbda7f3798c",
+      "durationMs": 74,
+      "codes": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/document-processing/storage/pause",
+      "status": 200,
+      "success": true,
+      "requestId": "3eafdb7bb257d1c21cb2e8594cf4cbce",
+      "durationMs": 149,
+      "codes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db/resume",
+      "status": 202,
+      "success": true,
+      "requestId": "cc1357c02d638d2f83c0719d6b7317c7",
+      "durationMs": 386,
+      "codes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "26f2e1be8276238960ea7d6bbe0c1489",
+      "durationMs": 94,
+      "codes": [],
+      "durableState": {
+        "status": "accepted",
+        "revision": 8,
+        "processedCount": 0,
+        "skippedCount": 1,
+        "failedCount": 0,
+        "checkpoint": "71f4dd417db1d54108b1a089b0480acbb1ed061f98b1635b4845ebd273240ed7"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "ade2e0d7c1c52f0e8e5ae147689a287e",
+      "durationMs": 28,
+      "codes": [],
+      "durableState": {
+        "status": "accepted",
+        "revision": 8,
+        "processedCount": 0,
+        "skippedCount": 1,
+        "failedCount": 0,
+        "checkpoint": "71f4dd417db1d54108b1a089b0480acbb1ed061f98b1635b4845ebd273240ed7"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "9eeb20e6d93f2ac28d17fbb869dc1a9d",
+      "durationMs": 16,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 9,
+        "processedCount": 0,
+        "skippedCount": 1,
+        "failedCount": 0,
+        "checkpoint": "1e7bd86e2130d9464a000570357270a1efb09b5ecdd48a713e1f70a001082562"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "79f357bfe350591555b136173786d3b0",
+      "durationMs": 7,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 9,
+        "processedCount": 0,
+        "skippedCount": 1,
+        "failedCount": 0,
+        "checkpoint": "1e7bd86e2130d9464a000570357270a1efb09b5ecdd48a713e1f70a001082562"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "fd557cd5512ddfcf7076ab000c07802d",
+      "durationMs": 15,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 10,
+        "processedCount": 0,
+        "skippedCount": 2,
+        "failedCount": 0,
+        "checkpoint": "d33ab720fc77089eff63ab70dc67bbbbdc9912161c02ee76475df106a6813c0f"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "f39c84e284cec2be4502d3fc391af719",
+      "durationMs": 21,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 10,
+        "processedCount": 0,
+        "skippedCount": 2,
+        "failedCount": 0,
+        "checkpoint": "d33ab720fc77089eff63ab70dc67bbbbdc9912161c02ee76475df106a6813c0f"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "cf47a963f6eed68bd57c901f74adfeab",
+      "durationMs": 10,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 10,
+        "processedCount": 0,
+        "skippedCount": 2,
+        "failedCount": 0,
+        "checkpoint": "d33ab720fc77089eff63ab70dc67bbbbdc9912161c02ee76475df106a6813c0f"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "f624411b2077e783c9aec8b9045f8bfb",
+      "durationMs": 11,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 10,
+        "processedCount": 0,
+        "skippedCount": 2,
+        "failedCount": 0,
+        "checkpoint": "d33ab720fc77089eff63ab70dc67bbbbdc9912161c02ee76475df106a6813c0f"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "91b2f452d8f2206d0e2df4d757ae1d05",
+      "durationMs": 12,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 10,
+        "processedCount": 0,
+        "skippedCount": 2,
+        "failedCount": 0,
+        "checkpoint": "d33ab720fc77089eff63ab70dc67bbbbdc9912161c02ee76475df106a6813c0f"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "eb308f62ab63cda877b988a77719cb30",
+      "durationMs": 14,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 10,
+        "processedCount": 0,
+        "skippedCount": 2,
+        "failedCount": 0,
+        "checkpoint": "d33ab720fc77089eff63ab70dc67bbbbdc9912161c02ee76475df106a6813c0f"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "be20daad385351d6c984676d042a8d00",
+      "durationMs": 12,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 10,
+        "processedCount": 0,
+        "skippedCount": 2,
+        "failedCount": 0,
+        "checkpoint": "d33ab720fc77089eff63ab70dc67bbbbdc9912161c02ee76475df106a6813c0f"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "4761f7a77f8a39f11effad9d845c9663",
+      "durationMs": 13,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 10,
+        "processedCount": 0,
+        "skippedCount": 2,
+        "failedCount": 0,
+        "checkpoint": "d33ab720fc77089eff63ab70dc67bbbbdc9912161c02ee76475df106a6813c0f"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "57349fabfc71ba234ae4cce72da5c774",
+      "durationMs": 14,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 10,
+        "processedCount": 0,
+        "skippedCount": 2,
+        "failedCount": 0,
+        "checkpoint": "d33ab720fc77089eff63ab70dc67bbbbdc9912161c02ee76475df106a6813c0f"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "871494d1803c0f16d10ed2ab717320dc",
+      "durationMs": 14,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 10,
+        "processedCount": 0,
+        "skippedCount": 2,
+        "failedCount": 0,
+        "checkpoint": "d33ab720fc77089eff63ab70dc67bbbbdc9912161c02ee76475df106a6813c0f"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "486c0164300c297d2fd72a19dc426c25",
+      "durationMs": 22,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 10,
+        "processedCount": 0,
+        "skippedCount": 2,
+        "failedCount": 0,
+        "checkpoint": "d33ab720fc77089eff63ab70dc67bbbbdc9912161c02ee76475df106a6813c0f"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "4289c51418a671c5de6b518a2b1a560f",
+      "durationMs": 16,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 10,
+        "processedCount": 0,
+        "skippedCount": 2,
+        "failedCount": 0,
+        "checkpoint": "d33ab720fc77089eff63ab70dc67bbbbdc9912161c02ee76475df106a6813c0f"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "4b192c55e9443d19ad1ea3131f190f9b",
+      "durationMs": 25,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 10,
+        "processedCount": 0,
+        "skippedCount": 2,
+        "failedCount": 0,
+        "checkpoint": "d33ab720fc77089eff63ab70dc67bbbbdc9912161c02ee76475df106a6813c0f"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "02b3ba899e209d36474920fd6ae37ac7",
+      "durationMs": 25,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 10,
+        "processedCount": 0,
+        "skippedCount": 2,
+        "failedCount": 0,
+        "checkpoint": "d33ab720fc77089eff63ab70dc67bbbbdc9912161c02ee76475df106a6813c0f"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "4b2f5a550c684d2d4f36da30fec73493",
+      "durationMs": 14,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 11,
+        "processedCount": 0,
+        "skippedCount": 2,
+        "failedCount": 0,
+        "checkpoint": "1df2ef678742f87f7ab02991d81711e415a2cffe3e8510b9d6f0c21e537313c3"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db",
+      "status": 200,
+      "success": true,
+      "requestId": "9f9ebee727c06c1647c97a9f12a185fa",
+      "durationMs": 11,
+      "codes": [],
+      "durableState": {
+        "status": "completed",
+        "revision": 12,
+        "processedCount": 0,
+        "skippedCount": 3,
+        "failedCount": 0,
+        "checkpoint": "e115bd63ba7065b286ccf53fac4729fa26fc531099bed924ffdc864bdbb465f0"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/document-processing/storage/operations/a80df22eca224559bf2c345f52f391db/resume",
+      "status": 409,
+      "success": false,
+      "requestId": "565e7940f683d01a59e71751c02f8d03",
+      "durationMs": 65,
+      "codes": [
+        "STORAGE_PROCESSING_REVISION_CONFLICT"
+      ],
+      "technicalCode": "STORAGE_PROCESSING_REVISION_CONFLICT"
+    },
+    {
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/init",
+      "status": 200,
+      "success": true,
+      "durationMs": 80,
+      "codes": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/usr_7_118c33a171004bd8b307d0614c4b2556/af_478546952dae4780b71a75526b6a9031.pdf/chunk/0",
+      "status": 200,
+      "success": true,
+      "durationMs": 97,
+      "codes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/usr_7_118c33a171004bd8b307d0614c4b2556/af_478546952dae4780b71a75526b6a9031.pdf/complete",
+      "status": 200,
+      "success": true,
+      "durationMs": 198,
+      "codes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento",
+      "status": 200,
+      "success": true,
+      "requestId": "scrum453-live-64a1d2f0-3c6c-4071-924d-8bed6cf5ba75-timeout",
+      "durationMs": 639,
+      "codes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/document-processing/storage/intents/4/retry",
+      "status": 202,
+      "success": true,
+      "requestId": "b4323bb5a0b54e8b370770394522502d",
+      "durationMs": 300,
+      "codes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/document-processing/storage/intents/4/retry",
+      "status": 202,
+      "success": true,
+      "requestId": "859da1b2bca97cf8a1126438796cc1ee",
+      "durationMs": 24,
+      "codes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/document-processing/storage/intents/4/retry",
+      "status": 409,
+      "success": false,
+      "requestId": "190e85854ac9fc8d985ee547305d366a",
+      "durationMs": 60,
+      "codes": [
+        "STORAGE_PROCESSING_OPERATION_CONFLICT"
+      ],
+      "technicalCode": "STORAGE_PROCESSING_OPERATION_CONFLICT"
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/70a059b975bd4c7fb78613d61c4ffdc0",
+      "status": 200,
+      "success": true,
+      "requestId": "1b1911be8f8acd6922135abb52ceeee6",
+      "durationMs": 152,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 41,
+        "processedCount": 0,
+        "skippedCount": 0,
+        "failedCount": 0,
+        "checkpoint": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/70a059b975bd4c7fb78613d61c4ffdc0",
+      "status": 200,
+      "success": true,
+      "requestId": "47143f3c9847c7af706ff6f820d9bdec",
+      "durationMs": 16,
+      "codes": [],
+      "durableState": {
+        "status": "running",
+        "revision": 43,
+        "processedCount": 0,
+        "skippedCount": 0,
+        "failedCount": 0,
+        "checkpoint": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/70a059b975bd4c7fb78613d61c4ffdc0",
+      "status": 200,
+      "success": true,
+      "requestId": "5e1ff25d6fc4d8c86946e49250be5f1a",
+      "durationMs": 15,
+      "codes": [],
+      "durableState": {
+        "status": "completed",
+        "revision": 45,
+        "processedCount": 1,
+        "skippedCount": 0,
+        "failedCount": 0,
+        "checkpoint": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/document-processing/storage/intents/4/retry",
+      "status": 202,
+      "success": true,
+      "requestId": "e296ba0397c40936be52a4ef3bba5114",
+      "durationMs": 26,
+      "codes": []
+    }
+  ],
+  "endpoints": [
+    {
+      "caseId": "E2E-01",
+      "flowId": "F-01",
+      "expected": "200 scoped policy; 400 malformed; 401/403 enforced",
+      "observed": "base revision 1; other physical base disabled revision 0",
+      "assertions": [
+        "server scope",
+        "authentication",
+        "admin permission",
+        "canonical cabinet syntax"
+      ],
+      "status": "passed",
+      "at": "2026-11-29T18:48:45.934Z",
+      "method": "GET",
+      "fixture": "three stored PDF/PDF/DOCX documents, isolated cabinet/base and real timeout retry",
+      "actor": {
+        "administrativeId": 7,
+        "daUserId": 42
+      },
+      "scope": "scrum453-live-64a1d2f0-3c6c-4071-924d-8bed6cf5ba75",
+      "httpEvidence": [
+        "http[0]",
+        "http[1]",
+        "http[20]",
+        "http[21]",
+        "http[22]",
+        "http[27]",
+        "http[71]",
+        "http[80]",
+        "http[93]",
+        "http[110]"
+      ]
+    },
+    {
+      "caseId": "E2E-02",
+      "flowId": "F-01",
+      "expected": "one 200 and one 409; invalid profile 400 without audit",
+      "observed": "single base update and audit; cabinet inherits enabled",
+      "assertions": [
+        "independent concurrent HTTP requests",
+        "audit count",
+        "profile validation",
+        "inheritance"
+      ],
+      "status": "passed",
+      "at": "2026-11-29T18:48:49.253Z",
+      "method": "PUT",
+      "fixture": "three stored PDF/PDF/DOCX documents, isolated cabinet/base and real timeout retry",
+      "actor": {
+        "administrativeId": 7,
+        "daUserId": 42
+      },
+      "scope": "scrum453-live-64a1d2f0-3c6c-4071-924d-8bed6cf5ba75",
+      "httpEvidence": [
+        "http[2]",
+        "http[3]",
+        "http[23]",
+        "http[24]",
+        "http[25]",
+        "http[26]"
+      ]
+    },
+    {
+      "caseId": "E2E-03",
+      "flowId": "F-01",
+      "expected": "base pause dominates override; paused intent creates no job; unpause does not start backfill",
+      "observed": "persisted paused intent with zero dispatches; explicit unpause then processing",
+      "assertions": [
+        "base/override pause",
+        "worker real",
+        "optimistic conflict",
+        "no implicit backfill"
+      ],
+      "status": "passed",
+      "at": "2026-11-29T18:48:57.850Z",
+      "method": "PUT",
+      "fixture": "three stored PDF/PDF/DOCX documents, isolated cabinet/base and real timeout retry",
+      "actor": {
+        "administrativeId": 7,
+        "daUserId": 42
+      },
+      "scope": "scrum453-live-64a1d2f0-3c6c-4071-924d-8bed6cf5ba75",
+      "httpEvidence": [
+        "http[4]",
+        "http[5]",
+        "http[28]",
+        "http[29]",
+        "http[30]",
+        "http[35]",
+        "http[72]",
+        "http[81]",
+        "http[94]",
+        "http[111]"
+      ]
+    },
+    {
+      "caseId": "E2E-10",
+      "flowId": "F-03",
+      "expected": "authorized current OCR/Office text with processing off; revoked/other base 404; substituted version obsolete",
+      "observed": "three real provider results readable; revocation and physical replacement rejected",
+      "assertions": [
+        "scanned PDF",
+        "textual PDF",
+        "DOCX",
+        "same token revocation",
+        "physical hash",
+        "no writes on GET"
+      ],
+      "status": "passed",
+      "at": "2026-11-29T18:49:55.474Z",
+      "method": "GET",
+      "fixture": "three stored PDF/PDF/DOCX documents, isolated cabinet/base and real timeout retry",
+      "actor": {
+        "administrativeId": 7,
+        "daUserId": 42
+      },
+      "scope": "scrum453-live-64a1d2f0-3c6c-4071-924d-8bed6cf5ba75",
+      "httpEvidence": [
+        "http[18]",
+        "http[47]",
+        "http[48]",
+        "http[49]",
+        "http[50]",
+        "http[57]",
+        "http[59]",
+        "http[61]",
+        "http[63]"
+      ]
+    },
+    {
+      "caseId": "E2E-11",
+      "flowId": "F-03",
+      "expected": "exact total before page; literal escaping; invalid request rejected; revoked and other base hidden",
+      "observed": "stable total and two pages; wildcard literal zero; 400/404 variants",
+      "assertions": [
+        "current authorization before count",
+        "literal LIKE",
+        "query validation",
+        "OCR disabled"
+      ],
+      "status": "passed",
+      "at": "2026-11-29T18:49:55.474Z",
+      "method": "GET",
+      "fixture": "three stored PDF/PDF/DOCX documents, isolated cabinet/base and real timeout retry",
+      "actor": {
+        "administrativeId": 7,
+        "daUserId": 42
+      },
+      "scope": "scrum453-live-64a1d2f0-3c6c-4071-924d-8bed6cf5ba75",
+      "httpEvidence": [
+        "http[19]",
+        "http[51]",
+        "http[52]",
+        "http[53]",
+        "http[54]",
+        "http[55]",
+        "http[56]",
+        "http[58]",
+        "http[60]",
+        "http[62]",
+        "http[64]"
+      ]
+    },
+    {
+      "caseId": "E2E-04",
+      "flowId": "F-02",
+      "expected": "scoped and filtered total/page; invalid state/page rejected",
+      "observed": "count matches durable intentions; one item page; 400 alternatives",
+      "assertions": [
+        "scope",
+        "paging",
+        "no snapshots"
+      ],
+      "status": "passed",
+      "at": "2026-11-29T18:49:55.707Z",
+      "method": "GET",
+      "fixture": "three stored PDF/PDF/DOCX documents, isolated cabinet/base and real timeout retry",
+      "actor": {
+        "administrativeId": 7,
+        "daUserId": 42
+      },
+      "scope": "scrum453-live-64a1d2f0-3c6c-4071-924d-8bed6cf5ba75",
+      "httpEvidence": [
+        "http[6]",
+        "http[7]",
+        "http[65]",
+        "http[66]",
+        "http[67]"
+      ]
+    },
+    {
+      "caseId": "E2E-05",
+      "flowId": "F-02",
+      "expected": "safe durable state; other physical base 404",
+      "observed": "completed identity and versions; other base denied",
+      "assertions": [
+        "current persisted state",
+        "anti-enumeration"
+      ],
+      "status": "passed",
+      "at": "2026-11-29T18:49:55.707Z",
+      "method": "GET",
+      "fixture": "three stored PDF/PDF/DOCX documents, isolated cabinet/base and real timeout retry",
+      "actor": {
+        "administrativeId": 7,
+        "daUserId": 42
+      },
+      "scope": "scrum453-live-64a1d2f0-3c6c-4071-924d-8bed6cf5ba75",
+      "httpEvidence": [
+        "http[8]",
+        "http[9]",
+        "http[68]",
+        "http[69]"
+      ]
+    },
+    {
+      "caseId": "E2E-07",
+      "flowId": "F-02",
+      "expected": "paused 202 durable backfill; replay; no duplicate jobs",
+      "observed": "one original operation and backfill; skips three extracted documents",
+      "assertions": [
+        "paused acceptance",
+        "replay",
+        "payload conflict",
+        "invalid batch",
+        "checkpoint"
+      ],
+      "status": "passed",
+      "at": "2026-11-29T18:50:11.902Z",
+      "method": "POST",
+      "fixture": "three stored PDF/PDF/DOCX documents, isolated cabinet/base and real timeout retry",
+      "actor": {
+        "administrativeId": 7,
+        "daUserId": 42
+      },
+      "scope": "scrum453-live-64a1d2f0-3c6c-4071-924d-8bed6cf5ba75",
+      "httpEvidence": [
+        "http[12]",
+        "http[13]",
+        "http[73]",
+        "http[74]",
+        "http[75]",
+        "http[76]"
+      ]
+    },
+    {
+      "caseId": "E2E-08",
+      "flowId": "F-02",
+      "expected": "state and checkpoint correspond to original operation across restart",
+      "observed": "same paused checkpoint; completed counters; other base 404",
+      "assertions": [
+        "durable original ID",
+        "opaque checkpoint",
+        "physical base isolation"
+      ],
+      "status": "passed",
+      "at": "2026-11-29T18:50:11.902Z",
+      "method": "GET",
+      "fixture": "three stored PDF/PDF/DOCX documents, isolated cabinet/base and real timeout retry",
+      "actor": {
+        "administrativeId": 7,
+        "daUserId": 42
+      },
+      "scope": "scrum453-live-64a1d2f0-3c6c-4071-924d-8bed6cf5ba75",
+      "httpEvidence": [
+        "http[14]",
+        "http[15]",
+        "http[77]",
+        "http[78]",
+        "http[79]",
+        "http[85]",
+        "http[87]",
+        "http[88]",
+        "http[89]",
+        "http[90]",
+        "http[91]",
+        "http[92]",
+        "http[95]",
+        "http[96]",
+        "http[97]",
+        "http[98]",
+        "http[99]",
+        "http[100]",
+        "http[101]",
+        "http[102]",
+        "http[103]",
+        "http[104]",
+        "http[105]",
+        "http[106]",
+        "http[107]",
+        "http[108]",
+        "http[109]",
+        "http[113]",
+        "http[114]",
+        "http[115]",
+        "http[116]",
+        "http[117]",
+        "http[118]",
+        "http[119]",
+        "http[120]",
+        "http[121]",
+        "http[122]",
+        "http[123]",
+        "http[124]",
+        "http[125]",
+        "http[126]",
+        "http[127]",
+        "http[128]",
+        "http[129]",
+        "http[130]",
+        "http[131]",
+        "http[132]",
+        "http[141]",
+        "http[142]",
+        "http[143]"
+      ]
+    },
+    {
+      "caseId": "E2E-09",
+      "flowId": "F-02",
+      "expected": "resume preserves original identity and checkpoint; disabled gate remains paused",
+      "observed": "202 replay stable; payload conflict; real worker completes",
+      "assertions": [
+        "restart",
+        "gate off",
+        "revision conflict",
+        "no duplicate processing"
+      ],
+      "status": "passed",
+      "at": "2026-11-29T18:50:11.902Z",
+      "method": "POST",
+      "fixture": "three stored PDF/PDF/DOCX documents, isolated cabinet/base and real timeout retry",
+      "actor": {
+        "administrativeId": 7,
+        "daUserId": 42
+      },
+      "scope": "scrum453-live-64a1d2f0-3c6c-4071-924d-8bed6cf5ba75",
+      "httpEvidence": [
+        "http[16]",
+        "http[17]",
+        "http[82]",
+        "http[83]",
+        "http[84]",
+        "http[86]",
+        "http[112]",
+        "http[133]"
+      ]
+    },
+    {
+      "caseId": "E2E-06",
+      "flowId": "F-02",
+      "expected": "real provider timeout followed by durable retry and recovery with same jobs",
+      "observed": "202 original operation replay; actual engine recovers original child",
+      "assertions": [
+        "real timeout fault",
+        "no state fabrication",
+        "no selected-config rewrite",
+        "no HTTP extraction",
+        "same job IDs",
+        "real successful recovery"
+      ],
+      "status": "passed",
+      "at": "2026-11-29T18:50:41.908Z",
+      "method": "POST",
+      "fixture": "three stored PDF/PDF/DOCX documents, isolated cabinet/base and real timeout retry",
+      "actor": {
+        "administrativeId": 7,
+        "daUserId": 42
+      },
+      "scope": "scrum453-live-64a1d2f0-3c6c-4071-924d-8bed6cf5ba75",
+      "httpEvidence": [
+        "http[10]",
+        "http[11]",
+        "http[70]",
+        "http[138]",
+        "http[139]",
+        "http[140]",
+        "http[144]"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "flowId": "F-03",
+      "status": "passed"
+    },
+    {
+      "flowId": "F-01",
+      "status": "passed"
+    },
+    {
+      "flowId": "F-02",
+      "status": "passed"
+    }
+  ],
+  "apiBinarySha256": "a35b866bc32056eb6c8c560954322f9cac1a93c299761c7ac6b479bd6f2b84ed",
+  "runtimeAssemblies": {
+    "DocuArchi.Api": "a35b866bc32056eb6c8c560954322f9cac1a93c299761c7ac6b479bd6f2b84ed",
+    "MiApp.Services": "83b1e0848453ea5977de90df9d11eb6c8eb65081c0aea1c7fdec59af3ca12772",
+    "MiApp.Repository": "c8eb3dc88f508847359ad9d89d892353501c08bea37c302e35aff812b665eaac",
+    "MiApp.Models": "68b8bf11ff76621cb8f907f38a77aba8cb155871db5199d2af1f9d739e0210ff",
+    "MiApp.DTOs": "02493b69d10b53dc0261caf8dfa6409d3febf24858d78abb98dc4abc384d0d69"
+  },
+  "checkpointProof": {
+    "skippedCount": 1,
+    "checkpoint": "22935aa2a7a2d01457133db09c342002e8e5a30deac5d178bf9a27e9c095ac3e",
+    "preservedAfterRestart": true
+  },
+  "providerFault": {
+    "exitCode": 0,
+    "suspended": true,
+    "safeCodes": []
+  },
+  "retryObservation": [
+    {
+      "intent_status": "completed",
+      "revision": 45,
+      "dispatch_status": "queued",
+      "child_status": "ready",
+      "attempt_count": 2,
+      "error_code": null
+    }
+  ],
+  "ownedDatabaseRemoved": true,
+  "finishedAt": "2026-11-29T18:50:43.160Z",
+  "runnerSha256": "a733e7c68eacc036e0df4895214f371c32fbb298625c202501de2d7ab8736196",
+  "ownedStorageRemoved": true,
+  "schemaVersion": 1,
+  "command": "node Tools/e2e-agent/run-scrum453-live.cjs --live",
+  "environment": {
+    "name": "Production",
+    "administrativeActorId": 7,
+    "daUserId": 42,
+    "baseScopes": {
+      "DA": "scrum453-live-64a1d2f0-3c6c-4071-924d-8bed6cf5ba75",
+      "other": "scrum453-live-64a1d2f0-3c6c-4071-924d-8bed6cf5ba75-other"
+    },
+    "fixtureKind": "isolated synthetic files with actual schema and OCR/Office providers"
+  },
+  "sourceResult": {
+    "path": ".tmp/scrum453/scrum453-live-64a1d2f0-3c6c-4071-924d-8bed6cf5ba75/evidence.json",
+    "sha256": "7fb19e2f8d68999ed897f9a0ad720dd1172ad04fefe86f10c8f03c079a391b76"
+  },
+  "helperSources": {
+    "Tools/e2e-agent/src/mysqlQuery.ps1": "dafd097b001b2c96c6821e455a5b02f9cd95439edcea5d923afd366fed3f3f34",
+    "Tools/e2e-agent/src/scrum453MysqlBatch.ps1": "ab79a25ce5ecc9c59b315bea40f6de08e5c26d40b4f86829bbdcfd98de840cd3",
+    "Tools/e2e-agent/src/scrum453PauseOwnedProvider.ps1": "203ac000f3aa8e279ec730cd0b0270200645616edf6278c3fae175896e3cbfb3",
+    "Tools/e2e-agent/src/parseLocalJsonc.cjs": "9d7bf129cf917263abfaabc8201cf6a18d71dde37e5ceefdf0fa9cdd61d10035"
+  },
+  "codeSnapshot": [
+    {
+      "repository": "MiApp.DTOs",
+      "path": "DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDtoRules.cs",
+      "sha256": "cefe7acd531651515da7276b5e3a4ec6459fef2da79aa58994d8c56f730c3ebd"
+    },
+    {
+      "repository": "MiApp.DTOs",
+      "path": "DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingOperationDtos.cs",
+      "sha256": "03d6521dc3de33224b99e72a80a7be33f3132b3b585d02b80b9bc31c72b005f2"
+    },
+    {
+      "repository": "MiApp.DTOs",
+      "path": "DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPolicyDtos.cs",
+      "sha256": "4e8590bc1e418cbe28efd0b0f88a9c5c370cfbae47d6c809609fa3d24c45ca0a"
+    },
+    {
+      "repository": "MiApp.DTOs",
+      "path": "DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryDtos.cs",
+      "sha256": "f53a4adcfa62c798242b1280d999842159796771c2d988b008a7d902439f0d59"
+    },
+    {
+      "repository": "MiApp.Models",
+      "path": "Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeModels.cs",
+      "sha256": "05a6123c2de2ca016d263f009d5831439e962b758f84a34a60b386e8af422438"
+    },
+    {
+      "repository": "MiApp.Models",
+      "path": "Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeReadModels.cs",
+      "sha256": "360583d8281678ea86e8e33b97af958f29a2c0fe51c94331e6f2b016340fc13e"
+    },
+    {
+      "repository": "MiApp.Models",
+      "path": "Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingQueryModels.cs",
+      "sha256": "d4adcae66a2c3b3b43e4d642d66708d576a490a2bff8fc3ebb080746e2418807"
+    },
+    {
+      "repository": "MiApp.Models",
+      "path": "Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingQueryOptions.cs",
+      "sha256": "118196d58e093cd04c1944a81f31e382a75bf978505ea671a88464960520a18e"
+    },
+    {
+      "repository": "MiApp.Models",
+      "path": "Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingResultModels.cs",
+      "sha256": "d31adc4d60d3e4f7822b58380081f315feb8e69179f1a17121b4684894242d2e"
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeOperationRepository.cs",
+      "sha256": "84a12d7e5a3b4eccbdfd8039fc7f88ff9b0eb5cf03bea595e51ee87b1da69533"
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeReadRepository.cs",
+      "sha256": "1bc97521bd7849034fced1b544d2d0ec433da6bebe38672821131c8ce0553d5a"
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingReadAuthorizationRepository.cs",
+      "sha256": "e8c6d2477f827ece71baf97e9df26ed327554c89b67fd1a2bef33df99b572920"
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryRepository.cs",
+      "sha256": "15f72539d69c45fb3ed54ff63f3c5f3a95dab5cbbde82b20f6a9045a7301de81"
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingStore.cs",
+      "sha256": "bdec5bb963002fcfa5f11ff972f359643c5c971e4bd7ce8f800d88e29d2b8bdb"
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatchRepository.cs",
+      "sha256": "6835e274d982081b1106dbf832f17b9714dcb2ddc6cd4b3e4693bc5a564ed280"
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillRepository.cs",
+      "sha256": "55fdfe50efef99a7b90db912036d10238fee7f50864cad3fcb7bad345088a5c9"
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/Comun/AgentContextRepository.cs",
+      "sha256": "5b16086679fb522497068338b67e0babf5cd949e2fbd989643ee65789b907d5a"
+    },
+    {
+      "repository": "MiApp.Services",
+      "path": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs",
+      "sha256": "c2740d172c88eff4359ed94f3c80269dc07fed280014940e3c9c72a16d14a793"
+    },
+    {
+      "repository": "MiApp.Services",
+      "path": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingApiErrors.cs",
+      "sha256": "11a37be223cadc62aff79710a1874c7324cdbc4660bce18eb91ae4e6bd251ca6"
+    },
+    {
+      "repository": "MiApp.Services",
+      "path": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryService.cs",
+      "sha256": "8c4bf4f52de3719bcc5d59741d757ab09bd46b64b5a27e653ab40db5b850d6a0"
+    },
+    {
+      "repository": "MiApp.Services",
+      "path": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextVersionService.cs",
+      "sha256": "5244ff6d1f2fcf38d130d7a94d46d3e9f6f3c8c86d9aad107895436463203389"
+    },
+    {
+      "repository": "MiApp.Services",
+      "path": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingResultService.cs",
+      "sha256": "1185b608b7cbab25373b118c9203962dff0332267c5796f7109124fed8ae0475"
+    },
+    {
+      "repository": "MiApp.Services",
+      "path": "Service/DocumentProcessing/Core/DocumentProcessingErrorResponseFactory.cs",
+      "sha256": "598886ffa143c035e1044a743b2dc98e1f84c7861911ceb011d2087434938df5"
+    },
+    {
+      "repository": "DocuArchi.Api",
+      "path": "Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingController.cs",
+      "sha256": "f55738bba2181bb373b97ea2b2586d9cf7411eaba72ef4df64c3e2f8aba7a912"
+    },
+    {
+      "repository": "DocuArchi.Api",
+      "path": "Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingHttpBoundaryAttribute.cs",
+      "sha256": "fe61deb63bc846f26394667af75424ba980b64ac28722f53cf7b0b70b7e492d3"
+    },
+    {
+      "repository": "DocuArchi.Api",
+      "path": "Infrastructure/DependencyInjection/DocumentProcessingServiceCollectionExtensions.cs",
+      "sha256": "fe44a1fa029f4d989752200e43bd94571dfeffedc763e58482ba06efe1847d65"
+    }
+  ],
+  "checkoutHeads": {
+    "DocuArchiCore": "e1691389894ff7f5d82548c6f219795ab168f200",
+    "MiApp.DTOs": "e3bed23d69d16a5c625a057e1b71793c16028cb4",
+    "MiApp.Models": "c33056509aab4acbe1c848fc3a5c2cd3ebc7b061",
+    "MiApp.Repository": "1ddd5adadea3bf7fda01d7b420775bd7d3067a8a",
+    "MiApp.Services": "e6aecb257ed38eaff849a708356f6536d02e918e",
+    "DocuArchi.Api": "95275735e94051f83d8a4920c82f085323b749d6",
+    "DocuArchiCore.Abstractions": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+  },
+  "checkoutNote": "Execution preceded product commits. The exact C# file hashes identify tested contents; final commit mapping is recorded after committing the unchanged snapshot.",
+  "retryProof": {
+    "knownFailure": {
+      "ocrJobId": 3,
+      "code": "CTX_HIST_OCR_TIMEOUT"
+    },
+    "after": [
+      {
+        "intent_status": "completed",
+        "revision": 45,
+        "dispatch_status": "queued",
+        "child_status": "ready",
+        "attempt_count": 2,
+        "error_code": null
+      }
+    ],
+    "originalJobsAndSelectedConfigPreserved": true,
+    "assertionSource": "E2E-06 runner compares original/final job IDs and selected_config_json, then repeats original command after subsequent physical replacement."
+  },
+  "metrics": {
+    "dataset": {
+      "storedDocuments": 4,
+      "initialReadDocuments": 3,
+      "extractedTextBytes": 215,
+      "byteMeaning": "extracted text bytes for the three initial provider outputs"
+    },
+    "queries": [
+      {
+        "path": "/api/document-processing/storage/documents/1/text?gabinete=ra_e2e453_documents",
+        "status": 401,
+        "durationMs": 4
+      },
+      {
+        "path": "/api/document-processing/storage/search?gabinete=ra_e2e453_documents&query=SCRUM",
+        "status": 401,
+        "durationMs": 4
+      },
+      {
+        "path": "/api/document-processing/storage/documents/700002/text?gabinete=ra_e2e453_documents",
+        "status": 200,
+        "durationMs": 773
+      },
+      {
+        "path": "/api/document-processing/storage/documents/700003/text?gabinete=ra_e2e453_documents",
+        "status": 200,
+        "durationMs": 158
+      },
+      {
+        "path": "/api/document-processing/storage/documents/700004/text?gabinete=ra_e2e453_documents",
+        "status": 200,
+        "durationMs": 141
+      },
+      {
+        "path": "/api/document-processing/storage/documents/700004/text?gabinete=ra_e2e453_documents",
+        "status": 200,
+        "durationMs": 67
+      },
+      {
+        "path": "/api/document-processing/storage/search?gabinete=ra_e2e453_documents&query=SCRUM&pageSize=1",
+        "status": 200,
+        "durationMs": 196
+      },
+      {
+        "path": "/api/document-processing/storage/search?gabinete=ra_e2e453_documents&query=SCRUM&pageSize=1&page=2",
+        "status": 200,
+        "durationMs": 302
+      },
+      {
+        "path": "/api/document-processing/storage/search?gabinete=ra_e2e453_documents&query=%25%25%25",
+        "status": 200,
+        "durationMs": 365
+      },
+      {
+        "path": "/api/document-processing/storage/search?gabinete=ra_e2e453_documents&query=ab",
+        "status": 400,
+        "durationMs": 16
+      },
+      {
+        "path": "/api/document-processing/storage/search?gabinete=ra_e2e453_documents&query=SCRUM&pageSize=101",
+        "status": 400,
+        "durationMs": 3
+      },
+      {
+        "path": "/api/document-processing/storage/search?gabinete=ra_e2e453_documents&query=SCRUM",
+        "status": 400,
+        "durationMs": 426
+      },
+      {
+        "path": "/api/document-processing/storage/documents/700002/text?gabinete=ra_e2e453_hidden",
+        "status": 404,
+        "durationMs": 385
+      },
+      {
+        "path": "/api/document-processing/storage/search?gabinete=ra_e2e453_hidden&query=SCRUM",
+        "status": 404,
+        "durationMs": 75
+      },
+      {
+        "path": "/api/document-processing/storage/documents/700002/text?gabinete=ra_e2e453_documents",
+        "status": 404,
+        "durationMs": 42
+      },
+      {
+        "path": "/api/document-processing/storage/search?gabinete=ra_e2e453_documents&query=SCRUM",
+        "status": 404,
+        "durationMs": 9
+      },
+      {
+        "path": "/api/document-processing/storage/documents/700002/text?gabinete=ra_e2e453_documents",
+        "status": 404,
+        "durationMs": 22
+      },
+      {
+        "path": "/api/document-processing/storage/search?gabinete=ra_e2e453_documents&documentId=700002&query=DOCUARCHI",
+        "status": 200,
+        "durationMs": 362
+      },
+      {
+        "path": "/api/document-processing/storage/documents/700002/text?gabinete=ra_e2e453_documents",
+        "status": 200,
+        "durationMs": 37
+      },
+      {
+        "path": "/api/document-processing/storage/search?gabinete=ra_e2e453_documents&documentId=700002&query=DOCUARCHI",
+        "status": 200,
+        "durationMs": 38
+      }
+    ],
+    "budgetObservation": "A real query with MaxDocuments=1 against three candidates returned STORAGE_PROCESSING_QUERY_BUDGET and data=null; default budgets are design constraints, not a production capacity benchmark."
+  }
+}

@@ -2,7 +2,7 @@
 
 Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMultiRepoContext.ps1`.
 
-- Updated: 2026-11-28 16:37:03 -05:00
+- Updated: 2026-11-29 10:31:45 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Context source: openspec/context/multi-repo-context.md
 - Repositories found: 9
@@ -39,19 +39,19 @@ Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMu
   - Remote(origin): https://github.com/miguelurueta/DocuArchiCore.Abstractions.git
 - MiApp.DTOs
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
-  - Branch: main
+  - Branch: scrum-453-04-ocr-almacenamiento-politicas-y-consul
   - Remote(origin): https://github.com/miguelurueta/MiApp.DTOs.git
 - MiApp.Models
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
-  - Branch: main
+  - Branch: scrum-453-04-ocr-almacenamiento-politicas-y-consul
   - Remote(origin): https://github.com/miguelurueta/MiApp.Models.git
 - MiApp.Repository
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-  - Branch: main
+  - Branch: scrum-453-04-ocr-almacenamiento-politicas-y-consul
   - Remote(origin): https://github.com/miguelurueta/MiApp.Repository.git
 - MiApp.Services
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-  - Branch: main
+  - Branch: scrum-453-04-ocr-almacenamiento-politicas-y-consul
   - Remote(origin): https://github.com/miguelurueta/MiApp.Services.git
 
 ## Referencias

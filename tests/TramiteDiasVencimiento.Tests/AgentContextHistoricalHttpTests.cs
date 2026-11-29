@@ -59,7 +59,7 @@ public sealed class AgentContextHistoricalHttpTests
         Assert.Equal(source.GetProperty("stableSourceId").GetString(), same.GetProperty("sources")[0].GetProperty("stableSourceId").GetString());
         Assert.NotEqual(source.GetProperty("stableSourceId").GetString(), other.GetProperty("sources")[0].GetProperty("stableSourceId").GetString());
         Assert.Equal("source_not_found", (await Resolve(f, common, "other")).Status);
-        var root = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../.."));
+        var root = ResolverRaizRepositorio();
         var node = new ProcessStartInfo("node") { WorkingDirectory = root, RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false };
         node.ArgumentList.Add("--test"); node.ArgumentList.Add("--test-reporter=tap"); node.ArgumentList.Add("Tools/e2e-agent/test/scrum430AgentContext.live.e2e.test.js");
         node.Environment["SCRUM430_E2E_URL"] = f.Client.BaseAddress!.ToString();
@@ -76,6 +76,15 @@ public sealed class AgentContextHistoricalHttpTests
         Assert.False((await Read(f)).GetProperty("data").TryGetProperty("AgentContext", out _));
         Assert.Equal(retained, await f.ScalarAsync<int>("SELECT COUNT(*) FROM ra_context_history_call_evidence"));
     }
+    private static string ResolverRaizRepositorio()
+    {
+        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
+            if ((Directory.Exists(Path.Combine(directory.FullName, ".git")) || File.Exists(Path.Combine(directory.FullName, ".git")))
+                && File.Exists(Path.Combine(directory.FullName, "Tools/e2e-agent/test/scrum430AgentContext.live.e2e.test.js")))
+                return directory.FullName;
+        throw new InvalidOperationException("REPOSITORY_NODE_CONSUMER_NOT_FOUND");
+    }
+
     [Scrum430MySqlFact]
     public async Task RealDatabase_Revocation_Reindex_Delete_Expiry_AndTampering_DenyOldReferences()
     {
