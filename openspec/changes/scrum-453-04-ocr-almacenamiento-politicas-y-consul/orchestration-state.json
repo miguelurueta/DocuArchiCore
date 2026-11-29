@@ -6,7 +6,7 @@
     "flowRunId":  "8d5c0338d29a420d9d9271e9188f59ca",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-11-28T20:58:26.7719969Z",
-    "updatedAtUtc":  "2026-11-29T19:28:55.3229082Z",
+    "updatedAtUtc":  "2026-11-29T19:33:47.8100624Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -30,7 +30,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.DTOs: ci_failed; MiApp.Services: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.DTOs: ci_pending; MiApp.Services: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -65,7 +65,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Models: ci_pending; MiApp.DTOs: ci_failed; MiApp.Repository: waiting_dependencies; MiApp.Services: waiting_dependencies; DocuArchi.Api: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Models: ci_pending; MiApp.DTOs: ci_pending; MiApp.Repository: waiting_dependencies; MiApp.Services: waiting_dependencies; DocuArchi.Api: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -149,16 +149,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/210",
                                  "number":  210,
-                                 "state":  "ci_failed"
+                                 "state":  "ci_pending"
                              },
                       "validation":  {
                                          "mode":  "not_required",
-                                         "runId":  "46300653168",
-                                         "conclusion":  "failed",
+                                         "runId":  "46301151591",
+                                         "conclusion":  "pending",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "2026-11-29T19:28:51.9861683Z",
+                                         "lastCheckedAtUtc":  "2026-11-29T19:33:45.7797308Z",
                                          "errorCode":  "",
-                                         "nextAction":  "Repair or explicitly resolve failed/skipped required GitHub checks."
+                                         "nextAction":  "Wait for required GitHub checks to complete."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -166,7 +166,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "ci_failed"
+                      "status":  "ci_pending"
                   },
                   {
                       "name":  "MiApp.Services",
@@ -191,7 +191,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Models: ci_pending; MiApp.DTOs: ci_failed; MiApp.Repository: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Models: ci_pending; MiApp.DTOs: ci_pending; MiApp.Repository: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -248,10 +248,10 @@
                              },
                       "validation":  {
                                          "mode":  "not_required",
-                                         "runId":  "46300643543",
+                                         "runId":  "46301183302",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "2026-11-29T19:28:53.6559143Z",
+                                         "lastCheckedAtUtc":  "2026-11-29T19:33:46.6449417Z",
                                          "errorCode":  "",
                                          "nextAction":  "Wait for required GitHub checks to complete."
                                      },
