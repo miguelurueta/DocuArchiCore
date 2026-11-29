@@ -11632,9 +11632,9 @@
   ],
   "review": {
     "reviewedBy": "Codex",
-    "reviewedAtUtc": "2026-11-29T19:11:40.918Z",
-    "sourceDigest": "acf34dc387f4fabf1b056736080d7ec41435e010b44c7c33d9cbc33f7d903257",
-    "explanation": "Se contrastaron fuentes completas del alcance, referencias, inventario Roslyn, firmas, diagramas, DTOs y autorización/validaciones de las once rutas. La correspondencia estructural no certifica por sí sola comportamiento ni cobertura completa del repositorio; pruebas runtime se registran por separado.",
+    "reviewedAtUtc": "2026-11-29T21:56:03.728Z",
+    "sourceDigest": "d764e6bd06143add15ee0a83a9600b2464c56e5e1c1ac59357225e505cb52175",
+    "explanation": "Se contrastaron fuentes completas del alcance, referencias, inventario Roslyn, firmas, diagramas, DTOs y autorización/validaciones de las once rutas. La correspondencia estructural no certifica por sí sola comportamiento ni cobertura completa del repositorio; pruebas runtime se registran por separado. Tras la entrega local, Git materializó CRLF: se contrastaron los26 archivos con sus commits originales normalizando únicamente CRLF/LF; contenido y522 símbolos conservados.",
     "pending": []
   }
 }

@@ -1,6 +1,6 @@
 # SCRUM-453 — Políticas y consulta autorizada
 
-Estado: implementación y CI integrados en seis PR; 269 pruebas locales y once casos E2E aprobados. Archivo, entrega local final y cierre de Jira en curso.
+Estado: implementación integrada, CI aprobado, OpenSpec archivado, entrega local verificada y Jira cerrado. 269 pruebas locales y once casos E2E aprobados. Evidencia final en Evidencias/cierre-verificado.json.
 
 - Plan y contratos: [OpenSpec](../../../../../openspec/changes/archive/2026-11-29-scrum-453-04-ocr-almacenamiento-politicas-y-consul/design.md), [requisitos](../../../../../openspec/changes/archive/2026-11-29-scrum-453-04-ocr-almacenamiento-politicas-y-consul/specs/jira-scrum-453/spec.md), [refinamiento](../../../../../openspec/changes/archive/2026-11-29-scrum-453-04-ocr-almacenamiento-politicas-y-consul/refinement.md).
 - Fuentes previas: [contratos450](../SCRUM-450-politica-identidad-persistencia/04-Contratos.md), SCRUM-451 y [extracción452](../SCRUM-452-worker-extraccion-compartida/).
