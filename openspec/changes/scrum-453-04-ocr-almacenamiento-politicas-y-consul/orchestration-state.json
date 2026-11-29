@@ -2,11 +2,11 @@
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-453",
     "changeName":  "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
-    "phase":  "planning",
+    "phase":  "publishing",
     "flowRunId":  "8d5c0338d29a420d9d9271e9188f59ca",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-11-28T20:58:26.7719969Z",
-    "updatedAtUtc":  "2026-11-28T21:46:21.6887000Z",
+    "updatedAtUtc":  "2026-11-29T19:27:34.8027797Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -21,7 +21,7 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "planned"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -30,7 +30,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "Wait for: MiApp.DTOs: pr_created; MiApp.Services: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -38,7 +38,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "waiting_dependencies"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -56,7 +56,7 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/800",
                                  "number":  800,
-                                 "state":  "pr_created"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -65,7 +65,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "Wait for: MiApp.Models: pr_created; MiApp.DTOs: pr_created; MiApp.Repository: waiting_dependencies; MiApp.Services: waiting_dependencies; DocuArchi.Api: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -73,7 +73,7 @@
                                 },
                       "opsNew":  "ok",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "waiting_dependencies"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -147,9 +147,9 @@
                                     ],
                       "branch":  "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/210",
+                                 "number":  210,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -164,9 +164,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "MiApp.Services",
@@ -182,7 +182,7 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "planned"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -191,7 +191,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "Wait for: MiApp.Models: pr_created; MiApp.DTOs: pr_created; MiApp.Repository: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -199,7 +199,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "waiting_dependencies"
                   },
                   {
                       "name":  "MiApp.Repository",
@@ -213,7 +213,7 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "planned"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -222,7 +222,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "Wait for: MiApp.Models: pr_created"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -230,7 +230,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "waiting_dependencies"
                   },
                   {
                       "name":  "MiApp.Models",
@@ -242,9 +242,9 @@
                                     ],
                       "branch":  "scrum-453-04-ocr-almacenamiento-politicas-y-consul",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/MiApp.Models/pull/151",
+                                 "number":  151,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -259,9 +259,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "in_review"
                   }
               ],
     "dependencyResolution":  {
