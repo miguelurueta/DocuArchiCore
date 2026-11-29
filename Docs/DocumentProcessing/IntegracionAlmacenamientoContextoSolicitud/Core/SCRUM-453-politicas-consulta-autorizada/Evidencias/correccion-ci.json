@@ -1,0 +1,34 @@
+{
+  "reviewedAtUtc": "2026-11-29T19:29:51.493Z",
+  "reason": "DTO workflow failed at checkout with legacy secret; reused existing public-window access from Repository in both producer workflows.",
+  "failedRun": 46300653168,
+  "failedJob": 141465338041,
+  "corrections": [
+    {
+      "repository": "MiApp.DTOs",
+      "commit": "7852d933b7ea1bbbd47d2ae8c2dbd19aabe8e00b",
+      "workflowSha256": "76415cee36b139050e9dbf3018f77a89a5f125af1302288ca2cea3510684b60f",
+      "reusedFrom": "MiApp.Repository/.github/workflows/multirepo-backend-build.yml",
+      "productionSourceChanged": false,
+      "yamlParsed": true,
+      "jobsUnchanged": true,
+      "usesWorkflowCredential": true
+    },
+    {
+      "repository": "MiApp.Models",
+      "commit": "c1048bfe4b762737f2670ec42a29b11fcf3c3f78",
+      "workflowSha256": "ca8a60cf328d603579415c5486bdd1c359715475d31bbd53fdd4a2827db3b675",
+      "reusedFrom": "MiApp.Repository/.github/workflows/multirepo-backend-build.yml",
+      "productionSourceChanged": false,
+      "yamlParsed": true,
+      "jobsUnchanged": true,
+      "usesWorkflowCredential": true
+    }
+  ],
+  "notes": [
+    "Sin jobs nuevos ni cambios de C# o secretos.",
+    "GitHub token de Actions permanece limitado al propio repo; dependencias públicas se leen sin credencial durante la ventana autorizada.",
+    "El fallback privado existente se conserva sin subir credenciales locales.",
+    "Validación YAML estática; resultados CI finales se acreditan por separado."
+  ]
+}

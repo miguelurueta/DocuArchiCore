@@ -1,0 +1,332 @@
+{
+  "scope": "implementation_checkpoint",
+  "status": "partial",
+  "runtimeApiApproval": false,
+  "codeReadabilityReview": {
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-11-29T15:30:40.608Z",
+    "members": [
+      {
+        "id": "MiApp.DTOs:DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPolicyDtos.cs:MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.UpdateStorageProcessingPolicyRequestDto.Validate`0(:ValidationContext)",
+        "sourceHash": "0e6083dac4aa52ec5de35400a1decd3322b28f5b8b5667911522408484e3b916",
+        "status": "passed",
+        "explanation": "Valida combinaciones del DTO (herencia de base o longitud efectiva de consulta) sin consultar datos ni autorizar. XML describe el parámetro real y la secuencia de errores; se conserva la firma de IValidatableObject.",
+        "nameException": {
+          "kind": "framework",
+          "reason": "IValidatableObject.Validate(ValidationContext) impone firma y nombre; System.ComponentModel.DataAnnotations ejecuta este contrato."
+        }
+      },
+      {
+        "id": "MiApp.DTOs:DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryDtos.cs:MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingSearchQueryDto.Validate`0(:ValidationContext)",
+        "sourceHash": "f9f9e9e4fc6e75d41b97522e5410633721575fb0aa9ba28e6b4b96dbc04b497e",
+        "status": "passed",
+        "explanation": "Valida combinaciones del DTO (herencia de base o longitud efectiva de consulta) sin consultar datos ni autorizar. XML describe el parámetro real y la secuencia de errores; se conserva la firma de IValidatableObject.",
+        "nameException": {
+          "kind": "framework",
+          "reason": "IValidatableObject.Validate(ValidationContext) impone firma y nombre; System.ComponentModel.DataAnnotations ejecuta este contrato."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeOperationRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingAdministrativeOperationRepository.ConsultarComandoAsync`0(:StorageProcessingScope,:string,:CancellationToken)",
+        "sourceHash": "7d623267535a64cee0bf8a3110c916314fadbe67445953bdc1da093476a6a15b",
+        "status": "passed",
+        "explanation": "Lee identificador hexadecimal opaco dentro del scope del servidor; no ejecuta trabajo ni expone el registro a HTTP. Parámetros, null por ausencia y causa de datos coinciden con XML."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeOperationRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingAdministrativeOperationRepository.RegistrarComandoAsync`0(:StorageProcessingScope,:string,:string,:long?,:long,:string,:string,:int,:string,:CancellationToken)",
+        "sourceHash": "f733a51a13f6710a288cda2824f59f63c5d305c9203c3bcffee7e6cc5daab537",
+        "status": "passed",
+        "explanation": "Registra identidad/payload canónico y devuelve replay equivalente preservando actor y requestId originales. Es persistencia interna; no sustituye los casos atómicos ni una autorización administrativa."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeOperationRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingAdministrativeOperationRepository.RegistrarReintentoAsync`0(:StorageProcessingIdentity,:long,:long,:string,:string,:bool,:int,:string,:CancellationToken)",
+        "sourceHash": "8c61c6a1291ac42bd95c08c9571e15c6c6582c23b398c4d95384f046518070a7",
+        "status": "passed",
+        "explanation": "Comparte commit/rollback de comando y preparación de intención; la versión física la acredita previamente el servicio. Replay evita repetir transición; no crea ni cambia estados de jobs desde HTTP."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeOperationRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdministrativeOperationRepository.primary(:StorageProcessingStore)",
+        "sourceHash": "f854500f0a56251dcf159a89305979202983bd7c0c528525ce1456d2cbbae458",
+        "status": "passed",
+        "explanation": "Constructor inspeccionado: dependencias reales coinciden con param XML, propósito y efectos; no inicia trabajo. AgentContext conserva explícitamente firma de dos argumentos y agrega construcción con lector común sin cambiar consumidores."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeOperationRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdministrativeOperationRepository.ConsultarComandoAsync`0(:StorageProcessingScope,:string,:CancellationToken)",
+        "sourceHash": "d0c23b6186e8a71c9840ee734854147853f9e49c8c0e298c4be366adb6df4f4e",
+        "status": "passed",
+        "explanation": "Lee identificador hexadecimal opaco dentro del scope del servidor; no ejecuta trabajo ni expone el registro a HTTP. Parámetros, null por ausencia y causa de datos coinciden con XML."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeOperationRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdministrativeOperationRepository.RegistrarComandoAsync`0(:StorageProcessingScope,:string,:string,:long?,:long,:string,:string,:int,:string,:CancellationToken)",
+        "sourceHash": "69a956faad257645763848cfbc6e652060f5267a302403c78be61498c30875e0",
+        "status": "passed",
+        "explanation": "Registra identidad/payload canónico y devuelve replay equivalente preservando actor y requestId originales. Es persistencia interna; no sustituye los casos atómicos ni una autorización administrativa."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeOperationRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdministrativeOperationRepository.RegistrarReintentoAsync`0(:StorageProcessingIdentity,:long,:long,:string,:string,:bool,:int,:string,:CancellationToken)",
+        "sourceHash": "196d4cbe47945602a371ecdf6e89cd3cf1be813fc2776dd4557cf8909a541e42",
+        "status": "passed",
+        "explanation": "Comparte commit/rollback de comando y preparación de intención; la versión física la acredita previamente el servicio. Replay evita repetir transición; no crea ni cambia estados de jobs desde HTTP."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeOperationRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdministrativeOperationRepository.RegistrarConTransicionAsync`0(:StorageProcessingScope,:string,:string,:long?,:long,:string,:string,:int,:string,:Func<StorageProcessingStore.Session, StorageProcessingAdministrativeOperation, Task>?,:CancellationToken)",
+        "sourceHash": "56027316372fe3b931e5755fdc33753c18ed0300852e6e6b679d0e1ab7940e5d",
+        "status": "passed",
+        "explanation": "Factoriza identidad idempotente y transición interna opcional dentro de la misma transacción; compara payload antes del replay y maneja carrera por clave única sin borrar la causa."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeOperationRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdministrativeOperationRepository.ConsultarReplayAsync`0(:StorageProcessingStore.Session,:string,:string,:string)",
+        "sourceHash": "75e1c4b2082bc3dc5c56506b61a2e344095c1bb7e3ed07adc051428629703f9b",
+        "status": "passed",
+        "explanation": "Compara digest, gabinete y representación canónica completa; diferencia produce conflicto y ausencia devuelve null. XML no atribuye autorización al replay."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeOperationRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdministrativeOperationRepository.PrepararReintentoAsync`0(:StorageProcessingStore.Session,:StorageProcessingAdministrativeOperation,:StorageProcessingIdentity,:long,:long,:string,:bool)",
+        "sourceHash": "a78b996c488edb270a4d71f491864d38b7ccc99f211ccdbf31881b49d4f25800",
+        "status": "passed",
+        "explanation": "Comprueba política, revisión, lease, última intención, versión/documento y fallos recuperables; marca retry_requested para el dispatcher y actualiza intención junto al comando, sin encolar OCR."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeReadRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingAdministrativeReadRepository.ConsultarIntencionesAsync`0(:StorageProcessingScope,:string,:long?,:string?,:int,:int,:CancellationToken)",
+        "sourceHash": "aa279a8641705f4a90b9be7829510bf21430f8bc5b26c34c09083b225a3b75bc",
+        "status": "passed",
+        "explanation": "Aplica filtros parametrizados de scope/gabinete/documento/estado y offset acotado; incluye scope explícito también en COUNT. Devuelve modelos internos que aún requieren proyección segura."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeReadRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingAdministrativeReadRepository.ConsultarIntencionAsync`0(:StorageProcessingScope,:long,:CancellationToken)",
+        "sourceHash": "3df531a6ea8ebab8f06fb65d5311d2b0361d626c4f9be9f79e8beb610cc825db",
+        "status": "passed",
+        "explanation": "Valida ID y consulta dentro del scope sin conceder acceso al contenido; ausencia devuelve null conforme al retorno XML."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeReadRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdministrativeReadRepository.primary(:StorageProcessingStore)",
+        "sourceHash": "1d9d56235726f5b80e6c8b70ebb71260db8974f4c400009c681183d3fa4485b6",
+        "status": "passed",
+        "explanation": "Constructor inspeccionado: dependencias reales coinciden con param XML, propósito y efectos; no inicia trabajo. AgentContext conserva explícitamente firma de dos argumentos y agrega construcción con lector común sin cambiar consumidores."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeReadRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdministrativeReadRepository.ConsultarIntencionesAsync`0(:StorageProcessingScope,:string,:long?,:string?,:int,:int,:CancellationToken)",
+        "sourceHash": "fb7363be9b7709d6393c943d86d769260b5733759fd208c0f37dee38d7c91af5",
+        "status": "passed",
+        "explanation": "Aplica filtros parametrizados de scope/gabinete/documento/estado y offset acotado; incluye scope explícito también en COUNT. Devuelve modelos internos que aún requieren proyección segura."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeReadRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdministrativeReadRepository.ConsultarIntencionAsync`0(:StorageProcessingScope,:long,:CancellationToken)",
+        "sourceHash": "1d5456fd736152951ee43a1459a4b21d7cf1124e6cfc559f1128ecd87a6775a8",
+        "status": "passed",
+        "explanation": "Valida ID y consulta dentro del scope sin conceder acceso al contenido; ausencia devuelve null conforme al retorno XML."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatchRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingDispatchRepository.RetryFailedChildAsync`0(:StorageProcessingClaim,:long,:int,:int,:CancellationToken)",
+        "sourceHash": "a0f8b326bce62b7c3c3e87425c3c423a5b4fa2acb73e7e10ad6f51d6c0db1254",
+        "status": "passed",
+        "explanation": "Conserva lease, política, cupo y jobs existentes. Solo retry_requested permite un intento manual adicional; contador de intentos se mantiene y el worker hace retry_pending. Regresión automática y manual comprobadas.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Nombre impuesto por la interfaz existente y consumidores previos de AgentContext/dispatcher; se conserva firma sin renombrado histórico general."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatchRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingDispatchRepository.RetryFailedChildAsync`0(:StorageProcessingClaim,:long,:int,:int,:CancellationToken)",
+        "sourceHash": "8c111f59e75994dbd7fa7528b5192895b03add7c1feee4996284bb75447acb73",
+        "status": "passed",
+        "explanation": "Conserva lease, política, cupo y jobs existentes. Solo retry_requested permite un intento manual adicional; contador de intentos se mantiene y el worker hace retry_pending. Regresión automática y manual comprobadas.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Nombre impuesto por la interfaz existente y consumidores previos de AgentContext/dispatcher; se conserva firma sin renombrado histórico general."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingReadAuthorizationRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingReadAuthorizationRepository.ConsultarGabineteVisibleAsync`0(:string,:long,:string,:CancellationToken)",
+        "sourceHash": "8ad2e41a5bceef8fd122501e799359f687c9f076fac5cc43ac33697102cfe483",
+        "status": "passed",
+        "explanation": "Consulta metadatos activos y permiso persistido de grupo con precedencia, fallback a usuario solo sin fila de grupo y denegación ante ambigüedad; no cachea concesiones ni aplica política OCR como permiso."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingReadAuthorizationRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingReadAuthorizationRepository.PuedeLeerDocumentoAsync`0(:long,:string,:long,:string,:CancellationToken)",
+        "sourceHash": "c7e3363a01b26b8b34775747a5b3e038c1f20dd47bf7e3d03ec24eab391244ea",
+        "status": "passed",
+        "explanation": "Revalida permiso y existencia del documento en la tabla acreditada por metadatos; no afirma ACL de módulos no inspeccionados."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingReadAuthorizationRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingReadAuthorizationRepository.primary(:IDapperCrudEngine,:IDbConnectionFactory)",
+        "sourceHash": "f0b893f9912ff791563efadee3ad65fa2422edf1a1f012e317d0740bbdbc3936",
+        "status": "passed",
+        "explanation": "Constructor inspeccionado: dependencias reales coinciden con param XML, propósito y efectos; no inicia trabajo. AgentContext conserva explícitamente firma de dos argumentos y agrega construcción con lector común sin cambiar consumidores."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingReadAuthorizationRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingReadAuthorizationRepository.ConsultarGabineteVisibleAsync`0(:string,:long,:string,:CancellationToken)",
+        "sourceHash": "2539b070f0cbcee3cfbd20972fe5c2b283f1c688b60890ff2e3c1596639fd0f9",
+        "status": "passed",
+        "explanation": "Consulta metadatos activos y permiso persistido de grupo con precedencia, fallback a usuario solo sin fila de grupo y denegación ante ambigüedad; no cachea concesiones ni aplica política OCR como permiso."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingReadAuthorizationRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingReadAuthorizationRepository.PuedeLeerDocumentoAsync`0(:long,:string,:long,:string,:CancellationToken)",
+        "sourceHash": "f91c48377a927713eaf095ffda4aa9fd9fe966342d08f2a60cda50a4134adba4",
+        "status": "passed",
+        "explanation": "Revalida permiso y existencia del documento en la tabla acreditada por metadatos; no afirma ACL de módulos no inspeccionados."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingReadAuthorizationRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingReadAuthorizationRepository.ConsultarFilasAsync`1(:QueryOptions,:CancellationToken)",
+        "sourceHash": "20cce92bb176001a94d746132c1555fcee55ea739b1b5c53deab7f7173683ee3",
+        "status": "passed",
+        "explanation": "Comprueba alias permitido, ejecuta opciones parametrizadas sin auditoría de contenido y preserva result.Cause en fallo controlado. XML documenta cancelación y proyección genérica."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingTextQueryRepository.ConsultarCandidatosAsync`0(:StorageProcessingScope,:string,:long?,:int,:CancellationToken)",
+        "sourceHash": "5ccaf7b192305873962e4eda3c10fec2c489f8bb8b4f7b47aee984a93768dd9e",
+        "status": "passed",
+        "explanation": "Selecciona última intención por documento del scope/gabinete y permite detectar exceso mediante límite interno. No presenta esta selección como página pública ni certifica autorización/frescura."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingTextQueryRepository.ContarFragmentosAsync`0(:StorageProcessingIdentity,:long,:long,:long,:string,:CancellationToken)",
+        "sourceHash": "93632487b35df7a916f987d44aefbc5e708782891a4e477faba2e83b9531e2c1",
+        "status": "passed",
+        "explanation": "Cuenta fragmentos enlazados a intención/manifiesto/documento/artefacto/procesador acreditados para limitar costo antes del filtro literal, sin total global."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingTextQueryRepository.ConsultarFragmentosAsync`0(:StorageProcessingIdentity,:long,:long,:long,:string,:string?,:int,:CancellationToken)",
+        "sourceHash": "77bcb4c02f440a013fa67b66db34b6c393d0cd68753de0faf4059d84c6e1a95e",
+        "status": "passed",
+        "explanation": "Consulta OCR/Office con filtros de identidad y LIKE escapado; genera referencia canónica y devuelve colección interna, sin paginación pública prematura."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingTextQueryRepository.primary(:StorageProcessingStore,:IDapperCrudEngine)",
+        "sourceHash": "76d04897d6e9b1f4872968a4ba23384675a77200c73baaf59626e16d79af3bcd",
+        "status": "passed",
+        "explanation": "Constructor inspeccionado: dependencias reales coinciden con param XML, propósito y efectos; no inicia trabajo. AgentContext conserva explícitamente firma de dos argumentos y agrega construcción con lector común sin cambiar consumidores."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingTextQueryRepository.ConsultarCandidatosAsync`0(:StorageProcessingScope,:string,:long?,:int,:CancellationToken)",
+        "sourceHash": "6477781900ebdda7f28bdd0547c38211dc849af242adb0ea6642321b7b7d6d3c",
+        "status": "passed",
+        "explanation": "Selecciona última intención por documento del scope/gabinete y permite detectar exceso mediante límite interno. No presenta esta selección como página pública ni certifica autorización/frescura."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingTextQueryRepository.ContarFragmentosAsync`0(:StorageProcessingIdentity,:long,:long,:long,:string,:CancellationToken)",
+        "sourceHash": "a7fe1b3575febe69f3cd713fdaea73b3f7cacc743d82b4bd6cbc3e2f1ef33dad",
+        "status": "passed",
+        "explanation": "Cuenta fragmentos enlazados a intención/manifiesto/documento/artefacto/procesador acreditados para limitar costo antes del filtro literal, sin total global."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingTextQueryRepository.ConsultarFragmentosAsync`0(:StorageProcessingIdentity,:long,:long,:long,:string,:string?,:int,:CancellationToken)",
+        "sourceHash": "bd4e38e91df34d653c8314590c7357fbb27c8762476499659d8579c293710d7d",
+        "status": "passed",
+        "explanation": "Consulta OCR/Office con filtros de identidad y LIKE escapado; genera referencia canónica y devuelve colección interna, sin paginación pública prematura."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingTextQueryRepository.CrearConsultaFragmentos`0(:StorageProcessingIdentity,:long,:long,:long,:string,:string?,:int)",
+        "sourceHash": "b2ca7c91a9f6b4adfb671551f0fa893db7be97ac6b8cdb272bd1d2a45452d034",
+        "status": "passed",
+        "explanation": "Selecciona únicamente tablas de procesadores fijos, parametriza valores y escapa !/%/_. Joins acreditan artefacto/job/manifiesto y documento; no acepta SQL/tabla del cliente."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/Comun/AgentContextRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.AgentContext.Comun.AgentContextEvidenceRepository.AgentContextEvidenceRepository.ctor(:IDapperCrudEngine,:IDbConnectionFactory)",
+        "sourceHash": "17fe9cca8d722063475a5825890c7de8ebdd48f2066f73ed92ad432a957cf160",
+        "status": "passed",
+        "explanation": "Constructor inspeccionado: dependencias reales coinciden con param XML, propósito y efectos; no inicia trabajo. AgentContext conserva explícitamente firma de dos argumentos y agrega construcción con lector común sin cambiar consumidores."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/Comun/AgentContextRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.AgentContext.Comun.AgentContextEvidenceRepository.AgentContextEvidenceRepository.ctor(:IDapperCrudEngine,:IDbConnectionFactory,:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingReadAuthorizationRepository)",
+        "sourceHash": "9019443ad9be23e25338a063b3e8a5c0c0f47f44abc6e5396c4fafad005ee10a",
+        "status": "passed",
+        "explanation": "Constructor inspeccionado: dependencias reales coinciden con param XML, propósito y efectos; no inicia trabajo. AgentContext conserva explícitamente firma de dos argumentos y agrega construcción con lector común sin cambiar consumidores."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/Comun/AgentContextRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.AgentContext.Comun.AgentContextEvidenceRepository.CanReadAsync`0(:long,:string,:long,:string)",
+        "sourceHash": "4204300a6709a8cfc5ef70db7afa643e14c0d59826581b48fb752119058f8abf",
+        "status": "passed",
+        "explanation": "Delega autorización al lector común y conserva envoltura histórica de fallos read-evidence con la causa original; mantiene contrato existente y constructor binario de dos argumentos.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Nombre impuesto por la interfaz existente y consumidores previos de AgentContext/dispatcher; se conserva firma sin renombrado histórico general."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingTextQueryService.ConsultarTextoDocumentoAsync`0(:long,:StorageProcessingTextQueryDto,:CancellationToken)",
+        "sourceHash": "845f85e1bd6a26d081720f1678d638b35554d7a17d741f5b6f9ad38d9aa0cb9d",
+        "status": "passed",
+        "explanation": "Autoriza antes de leer y revalida al entregar; distingue excluded/pending/obsolete, versión y archivo solicitado. Pagina solo fragmentos acreditados sin llamar creación de jobs."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingTextQueryService.BuscarTextoGabineteAsync`0(:StorageProcessingSearchQueryDto,:CancellationToken)",
+        "sourceHash": "5c0ff4481b8a2da3aba5b2eb7a1b482570c723108013f7bd379fbf35b30aad29",
+        "status": "passed",
+        "explanation": "Reúne conjunto completo dentro de presupuesto, excluye denegados y versiones sustituidas antes de total/página y revalida gabinete; error de presupuesto no devuelve resultados parciales."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingTextQueryService.primary(:ICurrentUserService,:IStorageProcessingReadAuthorizationRepository,:IStorageProcessingIdentityResolver,:IStorageProcessingTextQueryRepository,:IStorageProcessingIntentRepository,:IStorageProcessingPolicyRepository,:IStorageProcessingDispatchRepository,:IStorageProcessingResultService,:IStorageProcessingTextVersionService,:IOptions<StorageProcessingQueryOptions>)",
+        "sourceHash": "9d821cc897c5c8f77935ea1db0ef12fed0003e867092dac47d11683007620013",
+        "status": "passed",
+        "explanation": "Constructor inspeccionado: dependencias reales coinciden con param XML, propósito y efectos; no inicia trabajo. AgentContext conserva explícitamente firma de dos argumentos y agrega construcción con lector común sin cambiar consumidores."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingTextQueryService.ConsultarTextoDocumentoAsync`0(:long,:StorageProcessingTextQueryDto,:CancellationToken)",
+        "sourceHash": "f9d36de4f9603b13bf05c3391cf4b72221e9c111562b354a430c24da3a63e70e",
+        "status": "passed",
+        "explanation": "Autoriza antes de leer y revalida al entregar; distingue excluded/pending/obsolete, versión y archivo solicitado. Pagina solo fragmentos acreditados sin llamar creación de jobs."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingTextQueryService.BuscarTextoGabineteAsync`0(:StorageProcessingSearchQueryDto,:CancellationToken)",
+        "sourceHash": "0a2d0cdc04c1009a212c2bce4e6a6dd55ccceed84c9513f428eef06eb3665a7c",
+        "status": "passed",
+        "explanation": "Reúne conjunto completo dentro de presupuesto, excluye denegados y versiones sustituidas antes de total/página y revalida gabinete; error de presupuesto no devuelve resultados parciales."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingTextQueryService.ResolverContextoAsync`0(:string,:long?,:CancellationToken)",
+        "sourceHash": "b08e96fe0e5cbcc6dce33a68731083cad26f57d1407a84070b807d16e7d43ffe",
+        "status": "passed",
+        "explanation": "Resuelve alias autenticado e IdUsuarioDa, no actor administrativo, y obtiene gabinete canónico por permiso/metadatos. Falta de acceso produce rechazo anti-enumeración."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingTextQueryService.AcreditarDocumentoAsync`0(:ContextoLectura,:long,:CancellationToken)",
+        "sourceHash": "61705c13ca513bbbf4f7565694a731127c5a28dec42cbedf2c2755921f8dfb59",
+        "status": "passed",
+        "explanation": "Revalida permiso y existencia sin inferir acceso por política OCR; su retorno es tarea completada o rechazo controlado."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingTextQueryService.LeerDocumentoAsync`0(:ContextoLectura,:StorageProcessingQueryCandidate,:long?,:string?,:PresupuestoLectura,:CancellationToken)",
+        "sourceHash": "58c44e9b5bf5cc4a37bf8ca014c5e65132907ad9544f1ed420d98e6ee8e7cf32",
+        "status": "passed",
+        "explanation": "Acumula presupuesto de bytes/fragmentos, verifica versión y llama InspectFileAsync con publishLinks=false; distingue disponibilidad, archivo ajeno y fragmentos ausentes sin paginar públicamente."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingTextQueryService.EjecutarConPresupuestoAsync`1(:Func<PresupuestoLectura, CancellationToken, Task<T>>,:CancellationToken)",
+        "sourceHash": "ca331b3618f882813e37b3ed11139510dd76ce2fa480266b58e10b58e9aa54d6",
+        "status": "passed",
+        "explanation": "Valida límites del servidor y aplica cancelación cooperativa; conserva cancelación del cliente y traduce vencimiento propio a rechazo por presupuesto, sin prometer deadline SQL estricto."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingTextQueryService.ValidarSolicitud`0(:object)",
+        "sourceHash": "ca997fc36ce94a1defd3e89eea3a74498215af8968bc90aed8bee0c58a8fb34a",
+        "status": "passed",
+        "explanation": "Ejecuta DataAnnotations también fuera de MVC y devuelve rechazo funcional controlado; no incluye valores crudos del cliente en mensajes."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingTextQueryService.CrearExtracto`0(:string,:string)",
+        "sourceHash": "0e497670802d9414fa9c625fa37db47411e6af29a15c4f446ad733fa4500e67c",
+        "status": "passed",
+        "explanation": "Recorta alrededor de la coincidencia hasta 320 caracteres; no modifica semántica del collation SQL ni retorna el fragmento completo sin límite."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextVersionService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingTextVersionService.VerificarVersionAsync`0(:StorageProcessingIdentity,:StorageProcessingIntent,:CancellationToken)",
+        "sourceHash": "efc685e741dfe0df602a4e4aeb3feaffd1e5d0c0bbecd631179f9c2b7b324169",
+        "status": "passed",
+        "explanation": "Comprueba identidad, última intención, existencia y conjunto físico; revalida al terminar y no llama IsCurrentAsync ni transiciones. No depende de activación OCR y preserva causas de configuración/datos."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextVersionService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingTextVersionService.primary(:IStorageProcessingIntentRepository,:IStorageProcessingFileSourceResolver)",
+        "sourceHash": "2a7f95a9b9b6b7e57cb5a805b1ecd14d30d01360ebd5676231ba798a5b914f2e",
+        "status": "passed",
+        "explanation": "Constructor inspeccionado: dependencias reales coinciden con param XML, propósito y efectos; no inicia trabajo. AgentContext conserva explícitamente firma de dos argumentos y agrega construcción con lector común sin cambiar consumidores."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextVersionService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingTextVersionService.VerificarVersionAsync`0(:StorageProcessingIdentity,:StorageProcessingIntent,:CancellationToken)",
+        "sourceHash": "20da464fc59316a3855f4e9f142cb60255b090660317d23a5e0f15b87f47f437",
+        "status": "passed",
+        "explanation": "Comprueba identidad, última intención, existencia y conjunto físico; revalida al terminar y no llama IsCurrentAsync ni transiciones. No depende de activación OCR y preserva causas de configuración/datos."
+      }
+    ]
+  },
+  "reason": "Revision de miembros actuales por hash; deben revalidarse fuentes finales e incorporarse en architecture-review.json. HTTP nuevo, ERR-01..08 y E2E de once endpoints siguen pendientes."
+}

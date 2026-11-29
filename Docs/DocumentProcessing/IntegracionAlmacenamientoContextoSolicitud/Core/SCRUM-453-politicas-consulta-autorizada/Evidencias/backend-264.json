@@ -1,0 +1,1074 @@
+{
+    "scope":  "StorageProcessing completo, incluidos contratos/SQL/HTTP Production y regresiones previas",
+    "outcome":  "Completed",
+    "total":  264,
+    "passed":  264,
+    "failed":  0,
+    "notExecuted":  0,
+    "completedAt":  "2026-11-29T13:22:14.7472068-05:00",
+    "command":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter FullyQualifiedName~StorageProcessing --no-restore --artifacts-path .tmp/scrum453-implementation/artifacts -property:UseAppHost=false --logger trx;LogFileName=contracts-and-migration.trx --results-directory .tmp/scrum453-implementation/results -nologo -verbosity quiet",
+    "sourceResult":  ".tmp/scrum453-implementation/results/storage-processing-264.trx",
+    "sourceSha256":  "b353e6a9fec4dded8e44a5fb976c49a40908d81fe06ee0c9fedcc4e2fdfe39f0",
+    "environmentKeys":  [
+                            "SCRUM450_TEST_ADMIN_CONNECTION",
+                            "SCRUM430_TEST_ADMIN_CONNECTION"
+                        ],
+    "cases":  [
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Sanitizador_compartido_limpia_antes_de_truncar",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchHttpTests.ProductionGet_PreservesHttpContract_CauseAndSafeCorrelatedLogs",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMachine_RequiresPhysicalConfirmationAndRealCompletion",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrativeOperationRepositoryTests.Datos_invalidos_no_registran_comandos_ni_interpretan_identificador_como_sql",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingHostedTests.DisabledHost_DoesNotResolveOrRunRecovery",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingRecoveryMySqlTests.CancellationAndFreshRecoveryRace_NeverLeavesCancelledContentReady",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingTextQueryServiceTests.Revocacion_durante_consulta_no_devuelve_pagina_o_total",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.Migration_RequiresCompatiblePredecessorsAndRollbackRefusesExternalReferences",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Once_rutas_serializan_envelope_con_correlacion_y_location",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.CurrentRead_RejectsUnlinkedOldJobAndInvalidatesDeletedDocument",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests.RetryHistory_UsesDatabaseClock_AndPollingOrShutdownDoesNotConsumeFailureBudget",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.Policy_DefaultInheritanceAndOverride",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingTextVersionServiceTests.Vigencia_lee_archivos_reales_sin_depender_de_activacion_ocr_ni_escribir_intenciones",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Requests_rechazan_identidad_y_campos_tecnicos_del_cliente",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.IdentityResolver_UsesConfiguredBaseAndCanonicalMetadataWithoutUser",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Politica_rechaza_revision_ausente_y_limites_invalidos",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.Manifest_IsCompleteOrderedAndRejectsDuplicateOrInvalidInput",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.DisabledIntegration_DoesNotAccessPolicyPersistenceFilesOrOcr",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Once_rutas_serializan_envelope_con_correlacion_y_location",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Politica_rechaza_revision_ausente_y_limites_invalidos",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Consulta_acota_paginacion",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Politica_rechaza_revision_ausente_y_limites_invalidos",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Pausa_false_es_valor_explicito_y_no_equivale_a_campo_ausente",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Once_rutas_serializan_envelope_con_correlacion_y_location",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.Migration_RefusesExistingNamesAndIncompleteRollbackWithoutCreatingRoutines",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.ExtractionIdentity_ChangesWithProfileAndExtractorButNotRequestOrUser",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.Policy_DefaultInheritanceAndOverride",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchHttpTests.Sanitizer_ReusedByDiagnosticFactory_CleansBeforeTruncating",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Once_rutas_serializan_envelope_con_correlacion_y_location",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrativeBackfillTests.Reanudacion_conserva_checkpoint_y_replay_aunque_la_revision_haya_avanzado",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingTextQueryServiceTests.Solo_un_artefacto_con_cero_texto_confirmado_puede_presentarse_como_listo_vacio",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrativeOperationRepositoryTests.Replay_equivalente_conserva_operacion_actor_y_correlacion_originales",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Requests_rechazan_identidad_y_campos_tecnicos_del_cliente",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrativeBackfillTests.Alta_administrativa_y_backfill_tienen_un_solo_commit_y_replay",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchPipelineTests.ScannedPdfAndNumberedDocx_RealWorkers_RepairProjectionAndReadCurrentFragments",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingTextQueryServiceTests.Fallo_de_extraccion_conserva_causa_conocida_y_no_simula_cero_coincidencias",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingReadAuthorizationTests.Permiso_usuario_y_existencia_se_revocan_sin_cache_en_lector_nuevo_e_historico",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Binding_invalido_y_selectores_privados_no_invocan_caso_de_uso",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.Materialization_DeduplicatesCompleteContentAndPreservesAdmissionEvidence",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Production_preserva_causa_principal_y_diagnostico_seguro_en_http_y_log",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Once_rutas_serializan_envelope_con_correlacion_y_location",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrativeOperationRepositoryTests.Payload_o_revision_distintos_con_misma_clave_producen_conflicto_sin_escritura",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingTextQueryServiceTests.Consulta_de_texto_rechaza_archivo_que_no_pertenece_al_manifiesto",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchHttpTests.ProductionGet_PreservesHttpContract_CauseAndSafeCorrelatedLogs",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Consulta_exige_tres_caracteres_efectivos",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Production_preserva_causa_principal_y_diagnostico_seguro_en_http_y_log",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests.InactiveEngine_PreservesQueuedChildAndOnlyBlocksNewFiles",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.Policy_PauseDoesNotCancelRunningWorkAndLimitsCannotExceedProfile",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchPipelineTests.TextualPdfAndNumberedDocx_RealWorkers_UseJobSnapshotAndPreserveOriginalBytes",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Consulta_acota_paginacion",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Politica_rechaza_revision_ausente_y_limites_invalidos",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrativeRetryTests.Lease_activo_version_distinta_y_revision_vencida_no_crean_comando",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Politica_rechaza_revision_ausente_y_limites_invalidos",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Production_preserva_causa_principal_y_diagnostico_seguro_en_http_y_log",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrativeReadTests.Lectura_rechaza_offset_desbordado_estado_desconocido_y_gabinete_sql",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Politica_valida_distingue_base_y_override",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.CurrentRead_RejectsUnlinkedOldJobAndInvalidatesDeletedDocument",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.Policy_DefaultInheritanceAndOverride",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrativeOperationRepositoryTests.Conexiones_independientes_compiten_y_obtienen_una_operacion_durable",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingTextQueryServiceTests.Documento_con_version_sustituida_no_devuelve_texto_y_get_no_crea_trabajo",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdmissionMySqlTests.CommittedAdmission_IsRecoverableIdempotentAndCursorPagesRemainScoped",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Binding_invalido_y_selectores_privados_no_invocan_caso_de_uso",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Politica_valida_distingue_base_y_override",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.PhysicalCompensation_PreservesPrimaryAndRetainsBytesIfCancellationIsUnavailable",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrativeBackfillTests.Gate_deshabilitado_conserva_operacion_pausada_y_no_recorre_documentos",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Consulta_conserva_texto_literal_para_parametrizacion_posterior",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchHttpTests.ProductionGet_PreservesHttpContract_CauseAndSafeCorrelatedLogs",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrativeRetryTests.Estado_completado_distingue_no_recuperable_de_revision_vencida",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrativeBackfillTests.Fallo_del_registro_administrativo_revierte_tambien_el_alta_backfill",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchServiceTests.PureFileInspection_PreservesProcessorCause_WithoutPublishingLinksOrRewritingParent",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.CanonicalIdentity_UsesIndependentReferenceVectorAndSeparatesScopes",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RecoveryEnvelope_RejectsUnsafeRelativeLocations",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingTextQueryServiceTests.Autorizacion_y_version_se_aplican_antes_de_total_y_pagina",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingHttpTests.ProductionHttp_PreservesPublicContractAndAvailableCauseWithSafeCorrelatedLogs",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchHttpTests.ProductionGet_ValidationAndNotFoundKeepExistingStatusCodeAndMessage",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationMigrationTests.Indices_impiden_doble_identidad_y_la_migracion_no_oculta_colision",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchServiceTests.UnsupportedFile_UsesExistingRoutingWithoutForcingOcrOrOffice",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchServiceTests.TypedStoragePath_DelegatesToAsyncFactory_WithoutInvokingLegacySyncWorker",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationServiceTests.Retry_aceptado_se_repite_sin_rechazar_cambio_fisico_posterior",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RecoveryPage_AdvancesPastIncompleteFirstPageInsteadOfStarvingLaterRows",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Contratos_publicos_no_exponen_scope_payload_canonico_o_ubicaciones",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingTextVersionServiceTests.Vigencia_lee_archivos_reales_sin_depender_de_activacion_ocr_ni_escribir_intenciones",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Consulta_acota_paginacion",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests.OfficeParentChildAndReservation_RollBackTogether_AndReplayKeepsSameChild",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationServiceTests.Falta_permiso_no_resuelve_base_ni_consulta_datos",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingReadAuthorizationTests.Grupos_o_permisos_ambiguos_no_fabrican_concesion",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Once_rutas_serializan_envelope_con_correlacion_y_location",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingTextQueryServiceTests.Gabinete_denegado_no_consulta_candidatos",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingTextQueryRepositoryTests.Fragmentos_ocr_se_acotan_por_identidad_artefacto_y_comodines_literales",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.ConcurrentAdmission_IsUniqueAndScopeQueriesDoNotCrossBasesOrCabinets",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationServiceTests.Resume_replay_conserva_id_publico_original_y_no_verifica_version_posterior",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchHttpTests.ProductionGet_JobFailureRemainsSuccessfulLookup_WithOriginalDataAndSafeDiagnostic",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrativeRetryTests.Fallo_al_insertar_comando_revierte_transicion_de_intencion",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.Policy_DefaultInheritanceAndOverride",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RecoveryEnvelope_RejectsUnsafeRelativeLocations",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Politica_valida_distingue_base_y_override",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.ManifestVersions_AndPolicyAuditRemainDurable",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingTextQueryRepositoryTests.Fragmentos_office_usan_tablas_y_referencias_comunes_sin_sheetname_opcional",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.PhysicalCompensation_PreservesPrimaryAndRetainsBytesIfCancellationIsUnavailable",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests.ParentInsertFailure_RollsBackChildAndReservation_ThenReplayReusesCommittedPair",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.GuardedRollback_PreservesUnrelatedDataAndRefusesPopulatedIntegration",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingHttpTests.Sanitization_CleansBeforeTruncatingAcrossSensitiveBoundary",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Binding_invalido_y_selectores_privados_no_invocan_caso_de_uso",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingReadAuthorizationTests.Constructor_historico_de_dos_argumentos_sigue_existiendo",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Requests_rechazan_identidad_y_campos_tecnicos_del_cliente",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingTextVersionServiceTests.Intencion_sustituida_se_rechaza_antes_de_leer_archivos",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Production_preserva_causa_principal_y_diagnostico_seguro_en_http_y_log",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingTextQueryServiceTests.Fallo_de_extraccion_conserva_causa_conocida_y_no_simula_cero_coincidencias",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.FailedRepositoryResultWithoutProviderException_IsPropagatedWithoutInventingACause",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests.PagedSelector_UsesCursorAndDoesNotCrossLogicalBase",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Once_rutas_serializan_envelope_con_correlacion_y_location",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Backfill_rechaza_lote_fuera_de_presupuesto",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Operacion_aceptada_serializa_los_nombres_congelados_con_politica_global_nula",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdmissionMySqlTests.EnlistedAdmission_SharesCallerTransactionAndRollbackLeavesNeitherDocumentNorIntent",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RecoveryEnvelope_RejectsUnsafeRelativeLocations",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingRecoveryMySqlTests.PartialRealWriterFailure_FreshServiceRecoversOnlyAfterEveryFileAndOwnXmlExist",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RecoveryEnvelope_RejectsUnsafeRelativeLocations",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.Policy_DefaultInheritanceAndOverride",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Requests_rechazan_identidad_y_campos_tecnicos_del_cliente",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.Composition_RegistersScopedInternalModuleWithoutAdditionalWorker",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Requests_rechazan_identidad_y_campos_tecnicos_del_cliente",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingTextQueryServiceTests.Limite_de_bytes_se_aplica_antes_de_verificacion_fisica",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrativeRetryTests.Hijo_no_recuperable_no_cambia_intencion_dispatch_ni_comando",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchIdentityTests.FailureBeforeEnqueue_RequiresExplicitFailureContext",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchHttpTests.ProductionGet_JobFailureRemainsSuccessfulLookup_WithOriginalDataAndSafeDiagnostic",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationServiceTests.Perfil_inexistente_no_guarda_politica_ni_auditoria",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests.DisabledPolicy_PausesPending_ButCanReconcileAlreadyDispatchedWithoutCreatingNextFile",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Politica_rechaza_revision_ausente_y_limites_invalidos",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingTextVersionServiceTests.Vigencia_lee_archivos_reales_sin_depender_de_activacion_ocr_ni_escribir_intenciones",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrativeRetryTests.Reintento_manual_conserva_jobs_y_permite_un_intento_adicional_del_worker",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchServiceTests.BackfillAdministration_RequiresExistingPermissionBeforeResolvingAnyBaseOrCabinet",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Politica_rechaza_revision_ausente_y_limites_invalidos",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdmissionMySqlTests.AtomicCancellation_WinsAgainstConcurrentMaterializationAndRetainsHistoricalManifest",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchHttpTests.ProductionGet_ValidationAndNotFoundKeepExistingStatusCodeAndMessage",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Binding_invalido_y_selectores_privados_no_invocan_caso_de_uso",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrativeOperationRepositoryTests.Consulta_de_replay_verifica_payload_y_ambito_sin_mutar_registro",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.Policy_DefaultInheritanceAndOverride",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Identificadores_y_estado_de_consulta_invalidos_se_rechazan",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.PostMutationObservation_UnavailablePersistenceDoesNotChangeCommittedMutationOutcome",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Requests_rechazan_identidad_y_campos_tecnicos_del_cliente",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingTextQueryServiceTests.Solo_un_artefacto_con_cero_texto_confirmado_puede_presentarse_como_listo_vacio",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests.Backfill_CheckpointAndAdmissionsCommitTogether_AndSurviveCrashWithExpiredOwner",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingHttpTests.ProductionHttp_PreservesPublicContractAndAvailableCauseWithSafeCorrelatedLogs",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.RetainedLinks_ProtectExistingJobsAndArtifactsFromCascadeDeletion",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests.ExpiredOwner_CannotRenewReleaseOrCreateAfterTakeover",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Consulta_exige_tres_caracteres_efectivos",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchServiceTests.NumberedFiles_UseVerifiedSharedCopy_AndChangesNeverOverwriteThatCopyOrOriginal",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Once_rutas_serializan_envelope_con_correlacion_y_location",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Reintento_y_reanudacion_exigen_revision_y_clave_acotada",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.ConfirmationFailure_AfterSuccessfulPhysicalStorageDoesNotRollBackDocumentOrChangeSuccess",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingTextQueryServiceTests.Documento_visible_sin_extraccion_y_politica_ausente_queda_excluido_no_listo_vacio",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingReadAuthorizationTests.Fallo_de_datos_preserva_causa_y_contrato_historico",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrativeReadTests.Pagina_total_y_detalle_usan_ambito_gabinete_y_filtros_parametrizados",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.Policy_DefaultInheritanceAndOverride",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Consulta_exige_tres_caracteres_efectivos",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Consulta_exige_tres_caracteres_efectivos",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationMigrationTests.Migracion_aditiva_coincide_con_modelo_en_mysql51_sin_cambiar_politicas",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchHttpTests.ProductionGet_PreservesHttpContract_CauseAndSafeCorrelatedLogs",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Once_rutas_serializan_envelope_con_correlacion_y_location",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingHttpTests.ProductionHttp_PreservesPublicContractAndAvailableCauseWithSafeCorrelatedLogs",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Binding_invalido_y_selectores_privados_no_invocan_caso_de_uso",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingTextQueryServiceTests.Presupuesto_documentos_se_rechaza_sin_recuperar_fragmentos",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Consulta_conserva_texto_literal_para_parametrizacion_posterior",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Politica_rechaza_revision_ausente_y_limites_invalidos",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests.TimeoutChild_RetriesSameJobOnlyAfterDueDate_WithBudgetAndFencing",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrativeBackfillTests.Reanudacion_de_retry_pausado_conserva_operacion_original_y_no_crea_jobs",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationServiceTests.Revision_vencida_se_rechaza_antes_de_validar_perfil_y_escribir",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchServiceTests.OfficeReferences_KeepUnknownPageNull_AndMissingArtifactMakesResultPartial",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Extraccion_fallida_conserva_200_de_consulta_y_causa_segura_en_Production",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchIdentityTests.FileKey_UsesCanonicalExtractionAndWholeFileDescriptor_NotDatabaseIds",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests.Reactivation_OnlyReleasesExistingIntent_AndDoesNotCreateBackfill",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Production_preserva_causa_principal_y_diagnostico_seguro_en_http_y_log",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingHttpTests.ProductionHttp_PreservesPublicContractAndAvailableCauseWithSafeCorrelatedLogs",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.DisabledCabinetPolicy_DoesNotRequireOcrConfigurationOrComputeFiles",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingReadAuthorizationTests.Grupo_tiene_precedencia_y_solo_ausencia_de_fila_permite_fallback_usuario",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Jwt_ausente_no_invoca_servicios_y_conserva_challenge_401",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationServiceTests.Pausa_puede_detener_perfil_roto_y_conserva_actor_y_configuracion",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Once_rutas_serializan_envelope_con_correlacion_y_location",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationMigrationTests.Referencia_backfill_no_permite_huerfanos_ni_borrar_ejecucion_referenciada",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Once_rutas_serializan_envelope_con_correlacion_y_location",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingRecoveryMySqlTests.OwnXmlMissing_BlocksConfirmation_AndRepeatedRecoveryDoesNotDuplicate",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingRecoveryMySqlTests.PhysicalMutationAndDeletion_InvalidateRealPersistedVersionAndKeepItsHistory",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingHostedTests.ExistingHost_ReconcilesOnePagePerTickWithCursorAndFreshScope",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrativeOperationRepositoryTests.Ambito_gabinete_tipo_y_objetivo_separan_claves_y_lectura_no_cruza_base_logica",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingTextQueryServiceTests.Solo_un_artefacto_con_cero_texto_confirmado_puede_presentarse_como_listo_vacio",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrativeRetryTests.Politica_pausada_acepta_operacion_pausada_sin_despachar",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Binding_invalido_y_selectores_privados_no_invocan_caso_de_uso",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests.IndependentConnections_ClaimOneOwnerAndOneProfileSlot",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingReadAuthorizationTests.Mismo_documento_en_dos_bases_no_transfiere_permiso_y_entradas_invalidas_denegan",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Texto_y_busqueda_serializan_pagina_version_y_disponibilidad_sin_modelos_internos",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingTextQueryServiceTests.Presupuesto_fragmentos_cuenta_antes_del_filtro_textual_y_no_devuelve_resultados_parciales",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingTextQueryRepositoryTests.Candidatos_son_ultima_intencion_por_documento_y_no_cruzan_ambito_o_gabinete",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrativeRetryTests.Comando_y_transicion_se_confirman_juntos_y_replay_no_repite_transicion",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationContractTests.Backfill_rechaza_lote_fuera_de_presupuesto",
+                      "outcome":  "Passed"
+                  }
+              ]
+}

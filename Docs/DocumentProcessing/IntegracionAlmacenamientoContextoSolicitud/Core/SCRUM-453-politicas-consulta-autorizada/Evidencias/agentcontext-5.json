@@ -1,0 +1,33 @@
+{
+    "outcome":  "Completed",
+    "total":  5,
+    "passed":  5,
+    "failed":  0,
+    "notExecuted":  0,
+    "completedAt":  "2026-11-29T13:33:09.0564294-05:00",
+    "command":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter FullyQualifiedName~AgentContextHistoricalHttpTests --no-restore --no-build --artifacts-path .tmp/scrum453-implementation/artifacts -property:UseAppHost=false",
+    "sourceResult":  ".tmp/scrum453-implementation/results/agentcontext-regression.trx",
+    "sourceSha256":  "a01095d6c79d84d455636e04df2cb563560e6f28a0702ea5c4af9a46149274d6",
+    "cases":  [
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.AgentContextHistoricalHttpTests.RealMigration_PreservesOtherData_AndRollbackBlocksPopulatedEvidence",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.AgentContextHistoricalHttpTests.Production_RealHttp_ImmutableCalls_ExactSource_StableAliases_AndNodeConsumer",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.AgentContextHistoricalHttpTests.RealDatabase_Revocation_Reindex_Delete_Expiry_AndTampering_DenyOldReferences",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.AgentContextHistoricalHttpTests.LegacyMissingProvenance_OmittedFragments_AndEmpty_AreConservative",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.AgentContextHistoricalHttpTests.RealPreparedStates_ReadyPartialStale_AndMalformedFragments_RemainConservative",
+                      "outcome":  "Passed"
+                  }
+              ]
+}

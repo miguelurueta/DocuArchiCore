@@ -29,6 +29,30 @@ namespace TramiteDiasVencimiento.Tests;
 public sealed class StorageProcessingDispatchServiceTests
 {
     [Fact]
+    public async Task PureFileInspection_PreservesProcessorCause_WithoutPublishingLinksOrRewritingParent()
+    {
+        using var files = new SourceFiles();
+        var dispatches = new Mock<IStorageProcessingDispatchRepository>(MockBehavior.Strict);
+        dispatches.Setup(x => x.GetAsync(files.Claim.Identity, files.Claim.Intent.Id, files.Secondary.Id, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new StorageProcessingDispatch { DocprocJobId = 17, OcrJobId = 18, ProcessorType = "OCR" });
+        var jobs = new Mock<IDocumentProcessingRepository>(MockBehavior.Strict);
+        jobs.Setup(x => x.GetJobAsync(17, "da")).ReturnsAsync(new DocumentProcessingJob { Id = 17, StoredAlias = "da", StoredGabinete = "G", StoredIdDocumento = 1, Status = "processing" });
+        var children = new Mock<IOcrJobRepository>(MockBehavior.Strict);
+        children.Setup(x => x.GetByIdAsync(18, "da")).ReturnsAsync(new OcrJob { Id = 18, Status = "failed", ErrorCode = "OCR_TIMEOUT", ErrorMessage = "private-sentinel" });
+        var links = new Mock<IStorageProcessingExtractionLinkRepository>(MockBehavior.Strict);
+        var result = new StorageProcessingResultService(dispatches.Object, Mock.Of<IStorageProcessingIntentRepository>(), links.Object, jobs.Object,
+            children.Object, Mock.Of<IOfficeJobRepository>(), Mock.Of<IOcrArtifactRepository>(), Mock.Of<IOfficeArtifactRepository>(),
+            Mock.Of<IOcrArtifactReflectionService>(), Mock.Of<IOfficeArtifactReflectionService>(), Mock.Of<IDocumentProcessingOcrTextReadService>(),
+            Mock.Of<IStorageProcessingResultRepository>(), Mock.Of<IStorageProcessingAdmissionService>(), Mock.Of<IStorageProcessingFileSourceResolver>(),
+            new StoragePathResolver(), Options.Create(new RespuestaHistoricalOcrOptions()), Options.Create(new RespuestaHistoricalOfficeExtractionOptions()));
+        var inspected = await result.InspectFileAsync(files.Claim, files.Secondary, false);
+        Assert.Equal("failed", inspected.Availability); Assert.Equal("OCR_TIMEOUT", inspected.ProcessorErrorCode);
+        Assert.Equal("STORAGE_PROCESSING_EXTRACTION_FAILED", inspected.ErrorCode);
+        Assert.DoesNotContain("private-sentinel", JsonSerializer.Serialize(inspected));
+        links.VerifyNoOtherCalls(); jobs.Verify(x => x.GetJobAsync(17, "da"), Times.Once); jobs.VerifyNoOtherCalls();
+    }
+
+    [Fact]
     public async Task BackfillAdministration_RequiresExistingPermissionBeforeResolvingAnyBaseOrCabinet()
     {
         var actor=new Mock<MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ICurrentUserService>(MockBehavior.Strict);

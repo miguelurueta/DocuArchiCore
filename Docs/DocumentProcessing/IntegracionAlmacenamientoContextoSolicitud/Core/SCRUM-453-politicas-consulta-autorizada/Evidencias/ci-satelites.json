@@ -1,0 +1,80 @@
+{
+  "reviewedAtUtc": "2026-11-29T20:10:29.054Z",
+  "status": "passed",
+  "stage": "satellite_pr_checks_and_merges",
+  "sourceFilesVerified": 26,
+  "coordinator": "PR800 pendiente de manifest y CI final; no se declara merged.",
+  "repositories": [
+    {
+      "repository": "MiApp.Models",
+      "pr": "https://github.com/miguelurueta/MiApp.Models/pull/151",
+      "ci": {
+        "runId": "46301183302",
+        "conclusion": "success",
+        "url": "https://github.com/miguelurueta/MiApp.Models/actions/runs/46301183302"
+      },
+      "merge": {
+        "sha": "431b0fd27d11b764a3268fb27a72c20b98d7d829",
+        "mergedAtUtc": "2026-11-29T19:38:45Z"
+      }
+    },
+    {
+      "repository": "MiApp.DTOs",
+      "pr": "https://github.com/miguelurueta/MiApp.DTOs/pull/210",
+      "ci": {
+        "runId": "46301151591",
+        "conclusion": "success",
+        "url": "https://github.com/miguelurueta/MiApp.DTOs/actions/runs/46301151591"
+      },
+      "merge": {
+        "sha": "ca5b728ac8c3785930f42c8a654136ba3a1ee1dd",
+        "mergedAtUtc": "2026-11-29T19:38:41Z"
+      }
+    },
+    {
+      "repository": "MiApp.Repository",
+      "pr": "https://github.com/miguelurueta/MiApp.Repository/pull/235",
+      "ci": {
+        "runId": "46302059608",
+        "conclusion": "success",
+        "url": "https://github.com/miguelurueta/MiApp.Repository/actions/runs/46302059608"
+      },
+      "merge": {
+        "sha": "30d5d4cff265534f6939b528fd11e99c8a0b8a77",
+        "mergedAtUtc": "2026-11-29T19:48:20Z"
+      }
+    },
+    {
+      "repository": "MiApp.Services",
+      "pr": "https://github.com/miguelurueta/MiApp.Services/pull/345",
+      "ci": {
+        "runId": "46302941458",
+        "conclusion": "success",
+        "url": "https://github.com/miguelurueta/MiApp.Services/actions/runs/46302941458"
+      },
+      "merge": {
+        "sha": "e5b862439afad83d66e3642eb05b94b6b61f6435",
+        "mergedAtUtc": "2026-11-29T19:57:01Z"
+      }
+    },
+    {
+      "repository": "DocuArchi.Api",
+      "pr": "https://github.com/miguelurueta/DocuArchi.Api/pull/271",
+      "ci": {
+        "runId": "46303730605",
+        "conclusion": "success",
+        "url": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/46303730605"
+      },
+      "merge": {
+        "sha": "915b43f2299e2f4da212b93b3bc9fa9c7267782e",
+        "mergedAtUtc": "2026-11-29T20:09:28.6352967Z"
+      }
+    }
+  ],
+  "notes": [
+    "Fuente: snapshots reales de GitHub reconciliados por el flujo original; no se aprobaron checks manualmente.",
+    "Models y DTOs añaden corrección de autenticación CI; los26 archivos C# y pruebas/runners permanecen con los bytes aprobados.",
+    "Las referencias de CI posteriores al merge se acreditaron con timestamps cuando el orquestador intentaba reiniciar una ejecución aún activa.",
+    "El manifiesto final fija siete SHAs y se valida antes del merge del coordinador."
+  ]
+}

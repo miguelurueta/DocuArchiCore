@@ -1,0 +1,149 @@
+{
+    "outcome":  "Completed",
+    "total":  34,
+    "passed":  34,
+    "failed":  0,
+    "notExecuted":  0,
+    "completedAt":  "2026-11-29T13:44:06.1474006-05:00",
+    "command":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~StorageProcessingAdministrationHttpTests|FullyQualifiedName~StorageProcessingDispatchHttpTests\" --no-restore --artifacts-path .tmp/scrum453-implementation/artifacts -property:UseAppHost=false",
+    "sourceResult":  ".tmp/scrum453-implementation/results/http-final-34.trx",
+    "sourceSha256":  "e361d0ca0c834518e760e218717ed6ec181fcc9a1486a0fa715c61b4f8894ea1",
+    "cases":  [
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchHttpTests.ProductionGet_PreservesHttpContract_CauseAndSafeCorrelatedLogs",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Binding_invalido_y_selectores_privados_no_invocan_caso_de_uso",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Binding_invalido_y_selectores_privados_no_invocan_caso_de_uso",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchHttpTests.ProductionGet_PreservesHttpContract_CauseAndSafeCorrelatedLogs",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Binding_invalido_y_selectores_privados_no_invocan_caso_de_uso",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchHttpTests.ProductionGet_ValidationAndNotFoundKeepExistingStatusCodeAndMessage",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Once_rutas_serializan_envelope_con_correlacion_y_location",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Extraccion_fallida_conserva_200_de_consulta_y_causa_segura_en_Production",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Once_rutas_serializan_envelope_con_correlacion_y_location",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Binding_invalido_y_selectores_privados_no_invocan_caso_de_uso",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Once_rutas_serializan_envelope_con_correlacion_y_location",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchHttpTests.Sanitizer_ReusedByDiagnosticFactory_CleansBeforeTruncating",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Once_rutas_serializan_envelope_con_correlacion_y_location",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Once_rutas_serializan_envelope_con_correlacion_y_location",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Binding_invalido_y_selectores_privados_no_invocan_caso_de_uso",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchHttpTests.ProductionGet_ValidationAndNotFoundKeepExistingStatusCodeAndMessage",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchHttpTests.ProductionGet_PreservesHttpContract_CauseAndSafeCorrelatedLogs",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Once_rutas_serializan_envelope_con_correlacion_y_location",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchHttpTests.ProductionGet_JobFailureRemainsSuccessfulLookup_WithOriginalDataAndSafeDiagnostic",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Sanitizador_compartido_limpia_antes_de_truncar",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchHttpTests.ProductionGet_PreservesHttpContract_CauseAndSafeCorrelatedLogs",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Production_preserva_causa_principal_y_diagnostico_seguro_en_http_y_log",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Once_rutas_serializan_envelope_con_correlacion_y_location",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Production_preserva_causa_principal_y_diagnostico_seguro_en_http_y_log",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Once_rutas_serializan_envelope_con_correlacion_y_location",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Once_rutas_serializan_envelope_con_correlacion_y_location",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Production_preserva_causa_principal_y_diagnostico_seguro_en_http_y_log",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Production_preserva_causa_principal_y_diagnostico_seguro_en_http_y_log",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Binding_invalido_y_selectores_privados_no_invocan_caso_de_uso",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Once_rutas_serializan_envelope_con_correlacion_y_location",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDispatchHttpTests.ProductionGet_JobFailureRemainsSuccessfulLookup_WithOriginalDataAndSafeDiagnostic",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Once_rutas_serializan_envelope_con_correlacion_y_location",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Jwt_ausente_no_invoca_servicios_y_conserva_challenge_401",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingAdministrationHttpTests.Production_preserva_causa_principal_y_diagnostico_seguro_en_http_y_log",
+                      "outcome":  "Passed"
+                  }
+              ]
+}

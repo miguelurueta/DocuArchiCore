@@ -31,6 +31,8 @@ Reutilizar IDapperCrudEngine, DapperCrudEngine y QueryOptions con SQL parametriz
 
 Para DI, reutilizar extensión modular en DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs o extensión existente equivalente documentada. Program.cs conserva solo builder.Services.Add<Modulo>(builder.Configuration). Comprobar lifetimes; no capturar servicio scoped dentro de singleton/worker.
 
+Aplicar [LEG-01 a LEG-08](../../Core/REGLA-LEGIBILIDAD-METODOS.md) a métodos C# nuevos o modificados, firmas de interfaces y constructores explícitos/primarios: nombres descriptivos en español con verbo y objeto/finalidad, conservando Async; XML útil en español sobre cada miembro, con summary del comportamiento real, param no vacíos para los parámetros reales y returns del resultado cuando corresponde. Justificar por miembro nombres impuestos por framework, dependencia o contrato compatible; no ordenar un renombrado general histórico. Inspeccionar inventario y código, ejecutar code-readability y registrar revisión semántica por miembro con sourceHash vigente en architecture-review.json.codeReadabilityReview; un control estructural no aprueba significado. Incluir explícitamente AGENTS.md, esta norma, ERR-01..08 y DOC-01..08 en los traspasos a repos hermanos.
+
 ## REQUISITOS EJECUTABLES DE ERRORES Y OBSERVABILIDAD
 
 Aplicar [ERR-01 a ERR-08](../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md) según la aplicabilidad de esta fase. Las reglas siguientes gobiernan las superficies HTTP afectadas y sus productores internos; no amplían el alcance a APIs ajenas.
@@ -103,3 +105,7 @@ Tipo: API nueva. Aplicar ERR-01..08 del contrato común. Si se amplían endpoint
 ## Pruebas y aceptación
 
 HTTP serializado/Production: admin autorizado/no autorizado, cruce de bases, mismo id en gabinetes diferentes, ACL por documento, revocación, paginación/conteos sin filtración, inyección y consultas costosas. Verificar errores según norma, estados reales con worker detenido y reintentos duplicados. OpenAPI con ejemplos sanitizados y límites concretos medidos; no resultados de rendimiento inventados.
+
+### Salida del núcleo — SCRUM-453
+
+Antes de integrar consumidores de Solicitud, demostrar el recorrido completo almacenamiento → intención durable → extracción OCR/Office real → consulta HTTP autorizada del texto y sus referencias de versión. Incluir PDF escaneado, PDF textual y DOCX, preservación de originales, ausencia de trabajos duplicados, revocación, aislamiento de base/gabinete y sustitución del conjunto de archivos. Verificar que la lectura de una extracción vigente sigue autorizada con OCR deshabilitado y que ningún GET inicia extracción ni altera intenciones. Ejecutar sobre API en Production y persistencia/proveedores reales con base de prueba aislada; conservar resultados sanitizados y verificar su limpieza. El baseline de SCRUM-452 cubre extracción, no acredita por sí solo las nuevas APIs de SCRUM-453. No diferir estas pruebas hasta SCRUM-455.

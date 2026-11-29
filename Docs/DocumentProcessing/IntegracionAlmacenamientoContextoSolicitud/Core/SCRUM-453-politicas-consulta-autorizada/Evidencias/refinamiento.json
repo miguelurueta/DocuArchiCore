@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "scope": "planning_only",
+  "issueKey": "SCRUM-453",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-11-28T21:47:19.785Z",
+  "runtimeApproved": false,
+  "sourceCommits": [
+    {
+      "name": "DocuArchiCore",
+      "head": "db63744a038f120aae50c0589311bd9215429ee1"
+    },
+    {
+      "name": "MiApp.Models",
+      "head": "2f98bdd1560cd75017df8b7b0257db8b2836458c"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "head": "9fd1371b94bffd0d3a1332b81d70abadf76993b6"
+    },
+    {
+      "name": "MiApp.Repository",
+      "head": "c959f777b799cf99df7658d0392f762b91a18e5f"
+    },
+    {
+      "name": "MiApp.Services",
+      "head": "0a18dc1704df6d42b8be18be020368208c81f3cc"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "head": "da3a08ef5f3f0285bdb2c4971c6c5645f45d7ca0"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "head": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    }
+  ],
+  "decisions": [
+    "D-01",
+    "D-02",
+    "D-03",
+    "D-04",
+    "D-05",
+    "D-06",
+    "D-07",
+    "D-08"
+  ],
+  "requirements": [
+    "RQ-01",
+    "RQ-02",
+    "RQ-03",
+    "RQ-04",
+    "RQ-05",
+    "RQ-06",
+    "RQ-07",
+    "RQ-08",
+    "RQ-09",
+    "RQ-10"
+  ],
+  "tasks": {
+    "total": 40,
+    "complete": 5,
+    "pending": 35,
+    "byComplexity": {
+      "S": 11,
+      "M": 29
+    }
+  },
+  "jiraSync": {
+    "scope": "planning_source_alignment",
+    "verifiedAtUtc": "2026-11-28T21:46:24.9859259Z",
+    "sourceSha256": "9ADF16DBB8C79AF3B50DAE5A606959097CD7875F8C62430ED38C02DA33175593",
+    "issueKey": "SCRUM-453",
+    "status": "En revisión",
+    "url": "https://contasoftcompany.atlassian.net/browse/SCRUM-453"
+  },
+  "e2eInventory": {
+    "command": "npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope DocumentProcessing --format json",
+    "exitCode": 0,
+    "summary": {
+      "findings": 305,
+      "byType": {
+        "documentation": 295,
+        "live_e2e": 10
+      },
+      "specificCoverageFound": true
+    },
+    "rawLocalPath": ".tmp/scrum453-init/e2e-inventory.json"
+  },
+  "selectedRunner": {
+    "path": "Tools/e2e-agent/run-scrum452-live.cjs",
+    "reason": "Runner vivo Production/DB/almacenamiento/workers OCR y Office; ampliar con consultas y autorización SCRUM-453, sin modificar aún el runner existente."
+  },
+  "runnerHashes": [
+    {
+      "path": "Tools/e2e-agent/run-scrum452-live.cjs",
+      "sha256": "1dd985f38b8e9ad604ae9ef7654bfaa1ba625def64d13a745ee5d262e4f9a0be"
+    },
+    {
+      "path": "Tools/e2e-agent/run-scrum451-real.cjs",
+      "sha256": "9f64cce7ee653ce11e86319cb738bd84d308aae254fdb55e1365f600e969778a"
+    },
+    {
+      "path": "Tools/e2e-agent/test/scrum308DocumentProcessingOcrTextRead.e2e.test.js",
+      "sha256": "e1297f7ae5028803b422c52bc92546902158f8778bb0e935a6db765de1a5714b"
+    }
+  ],
+  "promptReview": {
+    "command": "npm.cmd --prefix Tools/jira-open run opsxj:prompt-review -- Docs/Architecture/ServicioDocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/04-api-politicas-consulta-autorizada.md",
+    "exitCode": 0,
+    "blockers": 0,
+    "majors": [
+      "LEG_SCOPE_REVIEW_REQUIRED"
+    ],
+    "manualAssessment": "Aplica LEG a métodos C# productivos nuevos/modificados en API, servicios, repositorios, modelos y contratos; alcance descrito en D-01 y D-07 y traspaso en refinement.md. La advertencia textual fue revisada; no acredita cumplimiento del código pendiente."
+  },
+  "validation": {
+    "command": "openspec.cmd validate scrum-453-04-ocr-almacenamiento-politicas-y-consul --strict",
+    "exitCode": 0,
+    "outcome": "valid"
+  },
+  "reviewedFiles": [
+    {
+      "path": "openspec/changes/scrum-453-04-ocr-almacenamiento-politicas-y-consul/proposal.md",
+      "sha256": "973a965e261385abb01063e094a8aebdc9291773bc5d24b6068b3f2adf7ebd8f"
+    },
+    {
+      "path": "openspec/changes/scrum-453-04-ocr-almacenamiento-politicas-y-consul/design.md",
+      "sha256": "e98ecbcc97e523804ab927bcd8b18f487b4da0cc93e564a7fa9db404fbbb4a14"
+    },
+    {
+      "path": "openspec/changes/scrum-453-04-ocr-almacenamiento-politicas-y-consul/tasks.md",
+      "sha256": "bd8b1a89826f8627f36b23d045ef37739290f9458e44e06f1aae421d4b71c500"
+    },
+    {
+      "path": "openspec/changes/scrum-453-04-ocr-almacenamiento-politicas-y-consul/refinement.md",
+      "sha256": "16df547391dec03de52ac9c2fdf9ed14be865c2c9ac1be2d183634dbb5338ad4"
+    },
+    {
+      "path": "openspec/changes/scrum-453-04-ocr-almacenamiento-politicas-y-consul/specs/jira-scrum-453/spec.md",
+      "sha256": "957363bdf4b637c48d1cd76dd0863bea5dadbaebb6505a05748cebe5a66df085"
+    },
+    {
+      "path": "openspec/changes/scrum-453-04-ocr-almacenamiento-politicas-y-consul/sync.md",
+      "sha256": "30ac22dce52366c2e6d181782806bbc7218fb436da7f5d0eefe820cac7e42499"
+    },
+    {
+      "path": "openspec/changes/scrum-453-04-ocr-almacenamiento-politicas-y-consul/orchestration-state.json",
+      "sha256": "86b37d07eb4c6cc534c31fea0b0c8d94cf6e2420bb3ebb5c972c95e938eef6c0"
+    }
+  ]
+}

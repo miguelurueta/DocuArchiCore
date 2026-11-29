@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "issueKey": "SCRUM-453",
+  "scope": "planning_only",
+  "approvedBy": "user",
+  "approvalSource": "conversation",
+  "approvalText": "aprobado",
+  "recordedAtUtc": "2026-11-28T22:02:11.716Z",
+  "runtimeApproved": false,
+  "runtimeTestsExecuted": false,
+  "decisions": [
+    "D-07",
+    "D-09"
+  ],
+  "requirements": [
+    "RQ-09",
+    "RQ-10"
+  ],
+  "flows": [
+    {
+      "id": "F-01",
+      "cases": 3
+    },
+    {
+      "id": "F-02",
+      "cases": 6
+    },
+    {
+      "id": "F-03",
+      "cases": 2
+    }
+  ],
+  "cases": [
+    {
+      "caseId": "E2E-01",
+      "endpoint": "GET /policy",
+      "flowId": "F-01",
+      "status": "planned"
+    },
+    {
+      "caseId": "E2E-02",
+      "endpoint": "PUT /policy",
+      "flowId": "F-01",
+      "status": "planned"
+    },
+    {
+      "caseId": "E2E-03",
+      "endpoint": "PUT /pause",
+      "flowId": "F-01",
+      "status": "planned"
+    },
+    {
+      "caseId": "E2E-04",
+      "endpoint": "GET /intents",
+      "flowId": "F-02",
+      "status": "planned"
+    },
+    {
+      "caseId": "E2E-05",
+      "endpoint": "GET /intents/{intentId}",
+      "flowId": "F-02",
+      "status": "planned"
+    },
+    {
+      "caseId": "E2E-06",
+      "endpoint": "POST /intents/{intentId}/retry",
+      "flowId": "F-02",
+      "status": "planned"
+    },
+    {
+      "caseId": "E2E-07",
+      "endpoint": "POST /backfills",
+      "flowId": "F-02",
+      "status": "planned"
+    },
+    {
+      "caseId": "E2E-08",
+      "endpoint": "GET /operations/{operationId}",
+      "flowId": "F-02",
+      "status": "planned"
+    },
+    {
+      "caseId": "E2E-09",
+      "endpoint": "POST /operations/{operationId}/resume",
+      "flowId": "F-02",
+      "status": "planned"
+    },
+    {
+      "caseId": "E2E-10",
+      "endpoint": "GET /documents/{documentId}/text",
+      "flowId": "F-03",
+      "status": "planned"
+    },
+    {
+      "caseId": "E2E-11",
+      "endpoint": "GET /search",
+      "flowId": "F-03",
+      "status": "planned"
+    }
+  ],
+  "tasks": {
+    "total": 46,
+    "complete": 6,
+    "pending": 40,
+    "byComplexity": {
+      "S": 14,
+      "M": 32,
+      "L": 0
+    }
+  },
+  "checks": {
+    "endpointCoverage": "11/11 planned; 0/11 executed",
+    "completedTasksPreserved": 5,
+    "personalFilesByteIdentical": 7,
+    "openSpecStrict": {
+      "command": "openspec.cmd validate scrum-453-04-ocr-almacenamiento-politicas-y-consul --strict",
+      "exitCode": 0,
+      "result": "valid"
+    }
+  },
+  "files": [
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Pruebas/Matriz-E2E.md",
+      "sha256": "f0a92949c429927bbaa1d2a08896794265aae71d4b4c3fa7798b62e4dda00ea7"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/07-Pruebas.md",
+      "sha256": "67d4e056c171b599dfb216baa8d0cd9dca8be217f635e41c441bcdebaa173ae6"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/README.md",
+      "sha256": "d56742a4fd472251d74a799afdf418640230cd2eb1121b47befa99ce4619e63e"
+    },
+    {
+      "path": "openspec/changes/scrum-453-04-ocr-almacenamiento-politicas-y-consul/design.md",
+      "sha256": "1fffe9c52e42648f77daed1c12e65e0c8552c98f56f433b6114bb4dbd6e99a0e"
+    },
+    {
+      "path": "openspec/changes/scrum-453-04-ocr-almacenamiento-politicas-y-consul/tasks.md",
+      "sha256": "5c145714c945d89bf526f98b9ed169054738310aefac0be603cda12eb114174a"
+    },
+    {
+      "path": "openspec/changes/scrum-453-04-ocr-almacenamiento-politicas-y-consul/specs/jira-scrum-453/spec.md",
+      "sha256": "f24a1e751d84375bd9a14bb6d1b37ef9a86017baa3de68e1f9b304b008c666b8"
+    }
+  ]
+}
