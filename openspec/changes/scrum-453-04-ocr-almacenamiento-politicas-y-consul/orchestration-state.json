@@ -6,7 +6,7 @@
     "flowRunId":  "8d5c0338d29a420d9d9271e9188f59ca",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-11-28T20:58:26.7719969Z",
-    "updatedAtUtc":  "2026-11-29T19:41:28.4386836Z",
+    "updatedAtUtc":  "2026-11-29T19:42:44.0668435Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -65,7 +65,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Repository: blocked; MiApp.Services: waiting_dependencies; DocuArchi.Api: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Repository: ci_pending; MiApp.Services: waiting_dependencies; DocuArchi.Api: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -191,7 +191,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Repository: blocked"
+                                         "nextAction":  "Wait for: MiApp.Repository: ci_pending"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -213,16 +213,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/235",
                                  "number":  235,
-                                 "state":  "blocked"
+                                 "state":  "ci_pending"
                              },
                       "validation":  {
                                          "mode":  "not_required",
-                                         "runId":  "",
+                                         "runId":  "46302059608",
                                          "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "OPSXJ_VALIDATION_RERUN_UNAVAILABLE",
-                                         "nextAction":  "Trigger the required validation manually, then retry -Resume."
+                                         "dependencySha":  "MiApp.Models=431b0fd27d11b764a3268fb27a72c20b98d7d829",
+                                         "lastCheckedAtUtc":  "2026-11-29T19:42:43.0467012Z",
+                                         "errorCode":  "",
+                                         "nextAction":  "Wait for required GitHub checks to complete."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -230,7 +230,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "blocked"
+                      "status":  "ci_pending"
                   },
                   {
                       "name":  "MiApp.Models",
