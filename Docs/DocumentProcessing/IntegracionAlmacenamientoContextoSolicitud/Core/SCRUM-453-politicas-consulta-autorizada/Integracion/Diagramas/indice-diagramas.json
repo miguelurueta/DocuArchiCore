@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "scope": "SCRUM-453",
+  "requiredViews": [
+    "use_case",
+    "sequence",
+    "states",
+    "class"
+  ],
+  "endpoints": [
+    {
+      "id": "01",
+      "endpoint": "GET /api/document-processing/storage/policy",
+      "action": "ConsultarPoliticaAsync",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ConsultarPoliticaAsync(MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingPolicyQueryDto,System.Threading.CancellationToken)",
+      "document": "Integracion/01-GET-Politica.md",
+      "useCase": "UC-01",
+      "caseId": "E2E-01",
+      "directory": "Integracion/Diagramas/01-GET-Politica",
+      "diagrams": [
+        {
+          "kind": "use_case",
+          "file": "Integracion/Diagramas/01-GET-Politica/01-Casos-De-Uso.md",
+          "title": "Caso de uso"
+        },
+        {
+          "kind": "sequence",
+          "file": "Integracion/Diagramas/01-GET-Politica/02-Secuencia.md",
+          "title": "Secuencia"
+        },
+        {
+          "kind": "states",
+          "file": "Integracion/Diagramas/01-GET-Politica/03-Estados.md",
+          "title": "Estados y decisiones"
+        },
+        {
+          "kind": "class",
+          "file": "Integracion/Diagramas/01-GET-Politica/04-Clases.md",
+          "title": "Clases y contratos"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "endpoint": "PUT /api/document-processing/storage/policy",
+      "action": "ActualizarPoliticaAsync",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ActualizarPoliticaAsync(MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.UpdateStorageProcessingPolicyRequestDto,System.Threading.CancellationToken)",
+      "document": "Integracion/02-PUT-Politica.md",
+      "useCase": "UC-01",
+      "caseId": "E2E-02",
+      "directory": "Integracion/Diagramas/02-PUT-Politica",
+      "diagrams": [
+        {
+          "kind": "use_case",
+          "file": "Integracion/Diagramas/02-PUT-Politica/01-Casos-De-Uso.md",
+          "title": "Caso de uso"
+        },
+        {
+          "kind": "sequence",
+          "file": "Integracion/Diagramas/02-PUT-Politica/02-Secuencia.md",
+          "title": "Secuencia"
+        },
+        {
+          "kind": "states",
+          "file": "Integracion/Diagramas/02-PUT-Politica/03-Estados.md",
+          "title": "Estados y decisiones"
+        },
+        {
+          "kind": "class",
+          "file": "Integracion/Diagramas/02-PUT-Politica/04-Clases.md",
+          "title": "Clases y contratos"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "endpoint": "PUT /api/document-processing/storage/pause",
+      "action": "ActualizarPausaAsync",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ActualizarPausaAsync(MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.UpdateStorageProcessingPauseRequestDto,System.Threading.CancellationToken)",
+      "document": "Integracion/03-PUT-Pausa.md",
+      "useCase": "UC-01",
+      "caseId": "E2E-03",
+      "directory": "Integracion/Diagramas/03-PUT-Pausa",
+      "diagrams": [
+        {
+          "kind": "use_case",
+          "file": "Integracion/Diagramas/03-PUT-Pausa/01-Casos-De-Uso.md",
+          "title": "Caso de uso"
+        },
+        {
+          "kind": "sequence",
+          "file": "Integracion/Diagramas/03-PUT-Pausa/02-Secuencia.md",
+          "title": "Secuencia"
+        },
+        {
+          "kind": "states",
+          "file": "Integracion/Diagramas/03-PUT-Pausa/03-Estados.md",
+          "title": "Estados y decisiones"
+        },
+        {
+          "kind": "class",
+          "file": "Integracion/Diagramas/03-PUT-Pausa/04-Clases.md",
+          "title": "Clases y contratos"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "endpoint": "GET /api/document-processing/storage/intents",
+      "action": "ConsultarIntencionesAsync",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ConsultarIntencionesAsync(MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingIntentQueryDto,System.Threading.CancellationToken)",
+      "document": "Integracion/04-GET-Intenciones.md",
+      "useCase": "UC-02",
+      "caseId": "E2E-04",
+      "directory": "Integracion/Diagramas/04-GET-Intenciones",
+      "diagrams": [
+        {
+          "kind": "use_case",
+          "file": "Integracion/Diagramas/04-GET-Intenciones/01-Casos-De-Uso.md",
+          "title": "Caso de uso"
+        },
+        {
+          "kind": "sequence",
+          "file": "Integracion/Diagramas/04-GET-Intenciones/02-Secuencia.md",
+          "title": "Secuencia"
+        },
+        {
+          "kind": "states",
+          "file": "Integracion/Diagramas/04-GET-Intenciones/03-Estados.md",
+          "title": "Estados y decisiones"
+        },
+        {
+          "kind": "class",
+          "file": "Integracion/Diagramas/04-GET-Intenciones/04-Clases.md",
+          "title": "Clases y contratos"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "endpoint": "GET /api/document-processing/storage/intents/{intentId}",
+      "action": "ConsultarIntencionAsync",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ConsultarIntencionAsync(System.Int64,System.Threading.CancellationToken)",
+      "document": "Integracion/05-GET-Intencion.md",
+      "useCase": "UC-02",
+      "caseId": "E2E-05",
+      "directory": "Integracion/Diagramas/05-GET-Intencion",
+      "diagrams": [
+        {
+          "kind": "use_case",
+          "file": "Integracion/Diagramas/05-GET-Intencion/01-Casos-De-Uso.md",
+          "title": "Caso de uso"
+        },
+        {
+          "kind": "sequence",
+          "file": "Integracion/Diagramas/05-GET-Intencion/02-Secuencia.md",
+          "title": "Secuencia"
+        },
+        {
+          "kind": "states",
+          "file": "Integracion/Diagramas/05-GET-Intencion/03-Estados.md",
+          "title": "Estados y decisiones"
+        },
+        {
+          "kind": "class",
+          "file": "Integracion/Diagramas/05-GET-Intencion/04-Clases.md",
+          "title": "Clases y contratos"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "endpoint": "POST /api/document-processing/storage/intents/{intentId}/retry",
+      "action": "SolicitarReintentoIntencionAsync",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.SolicitarReintentoIntencionAsync(System.Int64,MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.RetryStorageProcessingIntentRequestDto,System.Threading.CancellationToken)",
+      "document": "Integracion/06-POST-Reintento.md",
+      "useCase": "UC-02",
+      "caseId": "E2E-06",
+      "directory": "Integracion/Diagramas/06-POST-Reintento",
+      "diagrams": [
+        {
+          "kind": "use_case",
+          "file": "Integracion/Diagramas/06-POST-Reintento/01-Casos-De-Uso.md",
+          "title": "Caso de uso"
+        },
+        {
+          "kind": "sequence",
+          "file": "Integracion/Diagramas/06-POST-Reintento/02-Secuencia.md",
+          "title": "Secuencia"
+        },
+        {
+          "kind": "states",
+          "file": "Integracion/Diagramas/06-POST-Reintento/03-Estados.md",
+          "title": "Estados y decisiones"
+        },
+        {
+          "kind": "class",
+          "file": "Integracion/Diagramas/06-POST-Reintento/04-Clases.md",
+          "title": "Clases y contratos"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "endpoint": "POST /api/document-processing/storage/backfills",
+      "action": "IniciarBackfillAsync",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.IniciarBackfillAsync(MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StartStorageProcessingBackfillRequestDto,System.Threading.CancellationToken)",
+      "document": "Integracion/07-POST-Backfill.md",
+      "useCase": "UC-02",
+      "caseId": "E2E-07",
+      "directory": "Integracion/Diagramas/07-POST-Backfill",
+      "diagrams": [
+        {
+          "kind": "use_case",
+          "file": "Integracion/Diagramas/07-POST-Backfill/01-Casos-De-Uso.md",
+          "title": "Caso de uso"
+        },
+        {
+          "kind": "sequence",
+          "file": "Integracion/Diagramas/07-POST-Backfill/02-Secuencia.md",
+          "title": "Secuencia"
+        },
+        {
+          "kind": "states",
+          "file": "Integracion/Diagramas/07-POST-Backfill/03-Estados.md",
+          "title": "Estados y decisiones"
+        },
+        {
+          "kind": "class",
+          "file": "Integracion/Diagramas/07-POST-Backfill/04-Clases.md",
+          "title": "Clases y contratos"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "endpoint": "GET /api/document-processing/storage/operations/{operationId}",
+      "action": "ConsultarOperacionAsync",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ConsultarOperacionAsync(System.String,System.Threading.CancellationToken)",
+      "document": "Integracion/08-GET-Operacion.md",
+      "useCase": "UC-02",
+      "caseId": "E2E-08",
+      "directory": "Integracion/Diagramas/08-GET-Operacion",
+      "diagrams": [
+        {
+          "kind": "use_case",
+          "file": "Integracion/Diagramas/08-GET-Operacion/01-Casos-De-Uso.md",
+          "title": "Caso de uso"
+        },
+        {
+          "kind": "sequence",
+          "file": "Integracion/Diagramas/08-GET-Operacion/02-Secuencia.md",
+          "title": "Secuencia"
+        },
+        {
+          "kind": "states",
+          "file": "Integracion/Diagramas/08-GET-Operacion/03-Estados.md",
+          "title": "Estados y decisiones"
+        },
+        {
+          "kind": "class",
+          "file": "Integracion/Diagramas/08-GET-Operacion/04-Clases.md",
+          "title": "Clases y contratos"
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "endpoint": "POST /api/document-processing/storage/operations/{operationId}/resume",
+      "action": "ReanudarOperacionAsync",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ReanudarOperacionAsync(System.String,MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.ResumeStorageProcessingOperationRequestDto,System.Threading.CancellationToken)",
+      "document": "Integracion/09-POST-Reanudar-Operacion.md",
+      "useCase": "UC-02",
+      "caseId": "E2E-09",
+      "directory": "Integracion/Diagramas/09-POST-Reanudar-Operacion",
+      "diagrams": [
+        {
+          "kind": "use_case",
+          "file": "Integracion/Diagramas/09-POST-Reanudar-Operacion/01-Casos-De-Uso.md",
+          "title": "Caso de uso"
+        },
+        {
+          "kind": "sequence",
+          "file": "Integracion/Diagramas/09-POST-Reanudar-Operacion/02-Secuencia.md",
+          "title": "Secuencia"
+        },
+        {
+          "kind": "states",
+          "file": "Integracion/Diagramas/09-POST-Reanudar-Operacion/03-Estados.md",
+          "title": "Estados y decisiones"
+        },
+        {
+          "kind": "class",
+          "file": "Integracion/Diagramas/09-POST-Reanudar-Operacion/04-Clases.md",
+          "title": "Clases y contratos"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "endpoint": "GET /api/document-processing/storage/documents/{documentId}/text",
+      "action": "ConsultarTextoDocumentoAsync",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ConsultarTextoDocumentoAsync(System.Int64,MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingTextQueryDto,System.Threading.CancellationToken)",
+      "document": "Integracion/10-GET-Texto-Documento.md",
+      "useCase": "UC-03",
+      "caseId": "E2E-10",
+      "directory": "Integracion/Diagramas/10-GET-Texto-Documento",
+      "diagrams": [
+        {
+          "kind": "use_case",
+          "file": "Integracion/Diagramas/10-GET-Texto-Documento/01-Casos-De-Uso.md",
+          "title": "Caso de uso"
+        },
+        {
+          "kind": "sequence",
+          "file": "Integracion/Diagramas/10-GET-Texto-Documento/02-Secuencia.md",
+          "title": "Secuencia"
+        },
+        {
+          "kind": "states",
+          "file": "Integracion/Diagramas/10-GET-Texto-Documento/03-Estados.md",
+          "title": "Estados y decisiones"
+        },
+        {
+          "kind": "class",
+          "file": "Integracion/Diagramas/10-GET-Texto-Documento/04-Clases.md",
+          "title": "Clases y contratos"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "endpoint": "GET /api/document-processing/storage/search",
+      "action": "BuscarTextoGabineteAsync",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.BuscarTextoGabineteAsync(MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingSearchQueryDto,System.Threading.CancellationToken)",
+      "document": "Integracion/11-GET-Busqueda-Texto.md",
+      "useCase": "UC-04",
+      "caseId": "E2E-11",
+      "directory": "Integracion/Diagramas/11-GET-Busqueda-Texto",
+      "diagrams": [
+        {
+          "kind": "use_case",
+          "file": "Integracion/Diagramas/11-GET-Busqueda-Texto/01-Casos-De-Uso.md",
+          "title": "Caso de uso"
+        },
+        {
+          "kind": "sequence",
+          "file": "Integracion/Diagramas/11-GET-Busqueda-Texto/02-Secuencia.md",
+          "title": "Secuencia"
+        },
+        {
+          "kind": "states",
+          "file": "Integracion/Diagramas/11-GET-Busqueda-Texto/03-Estados.md",
+          "title": "Estados y decisiones"
+        },
+        {
+          "kind": "class",
+          "file": "Integracion/Diagramas/11-GET-Busqueda-Texto/04-Clases.md",
+          "title": "Clases y contratos"
+        }
+      ]
+    }
+  ]
+}

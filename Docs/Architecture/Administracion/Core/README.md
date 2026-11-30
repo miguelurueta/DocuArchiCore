@@ -7,6 +7,12 @@ del modulo `Administrador`. No reemplaza el detalle de cada prompt: define el or
 dependencias, la frontera entre desarrollo y provisionamiento SQL, la evidencia minima y los
 controles que debe revisar el implementador antes de solicitar aceptacion.
 
+Para configurar un perfil, sus permisos y la asignacion a un usuario hasta
+mostrar OCR de almacenamiento, seguir el
+[manual paso a paso de RBAC y menu OCR](MANUAL-PASO-A-PASO-PERFIL-RBAC-MENU-OCR-ALMACENAMIENTO.md).
+Incluye ensayos SQL, verificacion de relaciones, nuevo login y limites actuales
+de la integracion React y de las APIs.
+
 Prompts cubiertos en este repositorio:
 
 - `PROMPT-BE-01-RBAC-PERSISTENCIA-ADMINISTRADOR.md`.

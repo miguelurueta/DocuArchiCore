@@ -67,3 +67,30 @@ Los cinco PR de implementación pasaron sus checks reales y se integraron en ord
 ## Cierre verificado
 
 [Archivo remoto, Jira y entrega local](Evidencias/cierre-verificado.json) comprobados después de los merges. Las46 tareas se completaron; la confirmación terminal se registra después de ejecutar su acción. Los siete repos se verificaron privados. La entrega final se vuelve a comprobar sobre main tras incorporar este registro documental.
+
+## Corrección documental posterior
+
+La revisión posterior confirmó omisiones de contenido aunque el cierre anterior hubiera pasado el validador estructural. Se corrigieron contratos/guía frontend, fichas funcionales, persistencia/DI/despliegue y diagramas. [Hallazgos y límites](Evidencias/Correccion-Documental.md), [resultado nuevo](Evidencias/correccion-documental.json) y [tabla legible por endpoint E2E](Pruebas/Resultados-E2E.md).
+
+Validaciones de la corrección: DOC local con Refresh sobre26 archivos/522 símbolos y seis diagramas, ejemplos JSON y correspondencia de campos de once DTOs de salida,126 fichas y enlaces relativos. El ejemplo cliente-storage.ts se comprueba con node --check (sintaxis, no compilación tsc ni UI). Los reportes actuales se conservan separados de los históricos. No se reejecuta la batería runtime por editar únicamente documentación y no se añaden jobs CI.
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/documentation-local.json -Refresh
+node --check Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Contratos/cliente-storage.ts
+node Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Evidencias/verificar-contenido.cjs
+```
+
+La ampliación de integración individual añade11 documentos y un índice trazado a acciones/DTOs/casos. El mismo verificador comprueba correspondencia uno a uno con las once rutas, sus firmas y campos de respuesta; el nuevo resultado DOC y de contenido se conservan en [integracion-por-endpoint.json](Evidencias/integracion-por-endpoint.json). No se modifica la evidencia runtime histórica.
+
+La ampliación de diagramas exige cuatro vistas por cada ruta,44 en total, además de los seis generales. El índice de diagramas, diagram-contract.json y requiredDiagrams registran cada archivo de forma independiente. DOC con Refresh valida los50 Mermaid, sus nodos/categorías, firmas y relaciones de constructor/implementación. El verificador complementario exige cobertura11×4 y enlaces desde cada guía. [Matriz](Integracion/Diagramas/README.md) y [evidencia de esta ampliación](Evidencias/diagramas-por-endpoint.json). Los estados de lectura son proyecciones/respuestas, no transiciones durables ejecutadas por GET; los POST terminan en aceptación HTTP y separan el trabajo posterior del worker. No se ejecutan backend/E2E al añadir estos diagramas.
+
+Se declaran PolicyRepository y PolicyResolver previos como fuentes de contexto para esa revisión, de modo que el digest también detecte cambios allí. Se exportó un inventario independiente y se contrastaron los522 símbolos: ninguna diferencia estructural respecto al alcance anterior. Exportar no constituye PASS; después se ejecuta DOC con Refresh sobre el conjunto final y el digest actualizado. La comparación de hashes confirma por separado que las26 fuentes documentadas no cambiaron.
+
+## Maqueta React de administración de almacenamiento
+
+La maqueta posterior se verifica con TypeScript estricto y recorridos de Chromium sobre HTML autónomo. Usa componentes reales AppButton/AppInputSelect/AppModal/AppTabs/AppDataTableMui del frontend, fixtures sintéticos y backend de demostración en memoria. Es verificación de diseño/interacción y responsive, no E2E del servidor ni seguridad real de permisos. Fuentes, dependencias, comandos, capturas y límites en [Maqueta/README](Maqueta/README.md) y [procedencia](Maqueta/Evidencias/procedencia-maqueta.json). No cambia las269 pruebas backend ni los once E2E históricos.
+
+```powershell
+node Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Maqueta/generar-maqueta.mjs
+node Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Maqueta/verificar-maqueta.mjs
+```

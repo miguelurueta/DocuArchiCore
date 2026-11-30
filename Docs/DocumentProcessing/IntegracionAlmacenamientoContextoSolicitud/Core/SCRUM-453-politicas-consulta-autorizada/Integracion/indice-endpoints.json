@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "scope": "SCRUM-453",
+  "prefix": "/api/document-processing/storage",
+  "endpoints": [
+    {
+      "id": "01",
+      "file": "01-GET-Politica.md",
+      "endpoint": "GET /api/document-processing/storage/policy",
+      "action": "ConsultarPoliticaAsync",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ConsultarPoliticaAsync(MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingPolicyQueryDto,System.Threading.CancellationToken)",
+      "inputDto": "MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingPolicyQueryDto",
+      "outputDto": "MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingPolicyDto",
+      "caseId": "E2E-01",
+      "useCase": "UC-01"
+    },
+    {
+      "id": "02",
+      "file": "02-PUT-Politica.md",
+      "endpoint": "PUT /api/document-processing/storage/policy",
+      "action": "ActualizarPoliticaAsync",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ActualizarPoliticaAsync(MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.UpdateStorageProcessingPolicyRequestDto,System.Threading.CancellationToken)",
+      "inputDto": "MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.UpdateStorageProcessingPolicyRequestDto",
+      "outputDto": "MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingPolicyDto",
+      "caseId": "E2E-02",
+      "useCase": "UC-01"
+    },
+    {
+      "id": "03",
+      "file": "03-PUT-Pausa.md",
+      "endpoint": "PUT /api/document-processing/storage/pause",
+      "action": "ActualizarPausaAsync",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ActualizarPausaAsync(MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.UpdateStorageProcessingPauseRequestDto,System.Threading.CancellationToken)",
+      "inputDto": "MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.UpdateStorageProcessingPauseRequestDto",
+      "outputDto": "MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingPauseDto",
+      "caseId": "E2E-03",
+      "useCase": "UC-01"
+    },
+    {
+      "id": "04",
+      "file": "04-GET-Intenciones.md",
+      "endpoint": "GET /api/document-processing/storage/intents",
+      "action": "ConsultarIntencionesAsync",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ConsultarIntencionesAsync(MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingIntentQueryDto,System.Threading.CancellationToken)",
+      "inputDto": "MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingIntentQueryDto",
+      "outputDto": "MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingIntentPageDto",
+      "caseId": "E2E-04",
+      "useCase": "UC-02"
+    },
+    {
+      "id": "05",
+      "file": "05-GET-Intencion.md",
+      "endpoint": "GET /api/document-processing/storage/intents/{intentId}",
+      "action": "ConsultarIntencionAsync",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ConsultarIntencionAsync(System.Int64,System.Threading.CancellationToken)",
+      "inputDto": null,
+      "outputDto": "MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingIntentSummaryDto",
+      "caseId": "E2E-05",
+      "useCase": "UC-02"
+    },
+    {
+      "id": "06",
+      "file": "06-POST-Reintento.md",
+      "endpoint": "POST /api/document-processing/storage/intents/{intentId}/retry",
+      "action": "SolicitarReintentoIntencionAsync",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.SolicitarReintentoIntencionAsync(System.Int64,MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.RetryStorageProcessingIntentRequestDto,System.Threading.CancellationToken)",
+      "inputDto": "MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.RetryStorageProcessingIntentRequestDto",
+      "outputDto": "MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingOperationAcceptedDto",
+      "caseId": "E2E-06",
+      "useCase": "UC-02"
+    },
+    {
+      "id": "07",
+      "file": "07-POST-Backfill.md",
+      "endpoint": "POST /api/document-processing/storage/backfills",
+      "action": "IniciarBackfillAsync",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.IniciarBackfillAsync(MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StartStorageProcessingBackfillRequestDto,System.Threading.CancellationToken)",
+      "inputDto": "MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StartStorageProcessingBackfillRequestDto",
+      "outputDto": "MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingOperationAcceptedDto",
+      "caseId": "E2E-07",
+      "useCase": "UC-02"
+    },
+    {
+      "id": "08",
+      "file": "08-GET-Operacion.md",
+      "endpoint": "GET /api/document-processing/storage/operations/{operationId}",
+      "action": "ConsultarOperacionAsync",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ConsultarOperacionAsync(System.String,System.Threading.CancellationToken)",
+      "inputDto": null,
+      "outputDto": "MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingOperationStatusDto",
+      "caseId": "E2E-08",
+      "useCase": "UC-02"
+    },
+    {
+      "id": "09",
+      "file": "09-POST-Reanudar-Operacion.md",
+      "endpoint": "POST /api/document-processing/storage/operations/{operationId}/resume",
+      "action": "ReanudarOperacionAsync",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ReanudarOperacionAsync(System.String,MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.ResumeStorageProcessingOperationRequestDto,System.Threading.CancellationToken)",
+      "inputDto": "MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.ResumeStorageProcessingOperationRequestDto",
+      "outputDto": "MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingOperationAcceptedDto",
+      "caseId": "E2E-09",
+      "useCase": "UC-02"
+    },
+    {
+      "id": "10",
+      "file": "10-GET-Texto-Documento.md",
+      "endpoint": "GET /api/document-processing/storage/documents/{documentId}/text",
+      "action": "ConsultarTextoDocumentoAsync",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ConsultarTextoDocumentoAsync(System.Int64,MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingTextQueryDto,System.Threading.CancellationToken)",
+      "inputDto": "MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingTextQueryDto",
+      "outputDto": "MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingDocumentTextDto",
+      "caseId": "E2E-10",
+      "useCase": "UC-03"
+    },
+    {
+      "id": "11",
+      "file": "11-GET-Busqueda-Texto.md",
+      "endpoint": "GET /api/document-processing/storage/search",
+      "action": "BuscarTextoGabineteAsync",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.BuscarTextoGabineteAsync(MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingSearchQueryDto,System.Threading.CancellationToken)",
+      "inputDto": "MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingSearchQueryDto",
+      "outputDto": "MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingSearchPageDto",
+      "caseId": "E2E-11",
+      "useCase": "UC-04"
+    }
+  ]
+}

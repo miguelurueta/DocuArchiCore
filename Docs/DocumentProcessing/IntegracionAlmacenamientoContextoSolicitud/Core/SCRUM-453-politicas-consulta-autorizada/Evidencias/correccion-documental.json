@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "scope": "documentation_correction_only",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-11-29T22:39:25.284Z",
+  "reason": "Corrección tras observación del usuario: documentación anterior incompleta pese a validación estructural. Se contrasta contenido con código y se mantiene evidencia histórica separada.",
+  "baseHead": "6d7970c5740db6445bb207bd47f90222859b738b",
+  "delivery": "local_working_copy_not_published",
+  "applicability": {
+    "apiErrorReview": {
+      "scope": "not_applicable",
+      "reason": "Esta corrección no modifica API ni manejo runtime de errores. Se documenta contrato existente; revisión new_api de implementación se conserva en archivo OpenSpec."
+    },
+    "codeReadabilityReview": {
+      "scope": "not_applicable",
+      "reason": "Sin métodos C# productivos nuevos/modificados;126 fichas enlazan revisión histórica y522 símbolos se contrastan con fuentes actuales."
+    }
+  },
+  "documentationRules": [
+    {
+      "id": "DOC-01",
+      "status": "passed",
+      "explanation": "26 fuentes completas de cinco repos; repos/contexto/exclusiones declarados en config y03; pruebas/runners fuera del inventario productivo con explicación."
+    },
+    {
+      "id": "DOC-02",
+      "status": "passed",
+      "explanation": "Cuatro diagramas canónicos conservados y dos ampliaciones; seis requeridos independientemente en config."
+    },
+    {
+      "id": "DOC-03",
+      "status": "passed",
+      "explanation": "Nodos code/external/concept y etiquetas clasificados; referencias y18 relaciones de clase verificadas por inventario/Mermaid."
+    },
+    {
+      "id": "DOC-04",
+      "status": "passed",
+      "explanation": "Inventario Roslyn completo522 símbolos sin resolución pendiente; firmas de llamadas y126 fichas de miembros nuevos/modificados."
+    },
+    {
+      "id": "DOC-05",
+      "status": "passed",
+      "explanation": "Tabla completa de inventario y diccionario JSON con tipos/atributos/nulabilidad; Required funcional se distingue de DeclaredRequired."
+    },
+    {
+      "id": "DOC-06",
+      "status": "passed",
+      "explanation": "Cuatro casos desarrollados con actores/pre/postcondiciones/alternos/errores/resultados; RQ-01..10 y once rutas vinculadas a firmas y contratos."
+    },
+    {
+      "id": "DOC-07",
+      "status": "passed",
+      "explanation": "DOC con Refresh sin caché sobre sourceDigest actual; revisión de contenido y validaciones complementarias ejecutadas; runtime previo preservado sin recertificar."
+    },
+    {
+      "id": "DOC-08",
+      "status": "passed",
+      "explanation": "Comandos/resultados/hashes/alcance y límites registrados aquí; no nuevos jobs CI ni aprobación funcional derivada del PASS documental."
+    }
+  ],
+  "codeSnapshot": {
+    "sourceDigest": "d764e6bd06143add15ee0a83a9600b2464c56e5e1c1ac59357225e505cb52175",
+    "currentHeads": [
+      {
+        "repo": "MiApp.DTOs",
+        "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs",
+        "head": "ca5b728ac8c3785930f42c8a654136ba3a1ee1dd"
+      },
+      {
+        "repo": "MiApp.Models",
+        "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+        "head": "431b0fd27d11b764a3268fb27a72c20b98d7d829"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+        "head": "30d5d4cff265534f6939b528fd11e99c8a0b8a77"
+      },
+      {
+        "repo": "MiApp.Services",
+        "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+        "head": "e5b862439afad83d66e3642eb05b94b6b61f6435"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+        "head": "915b43f2299e2f4da212b93b3bc9fa9c7267782e"
+      }
+    ],
+    "scope": [
+      {
+        "repo": "MiApp.DTOs",
+        "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs",
+        "sources": [
+          "DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDtoRules.cs",
+          "DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingOperationDtos.cs",
+          "DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPolicyDtos.cs",
+          "DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryDtos.cs"
+        ],
+        "contextSources": []
+      },
+      {
+        "repo": "MiApp.Models",
+        "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+        "sources": [
+          "Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeModels.cs",
+          "Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeReadModels.cs",
+          "Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingQueryModels.cs",
+          "Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingQueryOptions.cs",
+          "Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingResultModels.cs"
+        ],
+        "contextSources": []
+      },
+      {
+        "repo": "MiApp.Repository",
+        "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+        "sources": [
+          "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeOperationRepository.cs",
+          "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeReadRepository.cs",
+          "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillRepository.cs",
+          "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatchRepository.cs",
+          "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingReadAuthorizationRepository.cs",
+          "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingStore.cs",
+          "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryRepository.cs",
+          "Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/Comun/AgentContextRepository.cs"
+        ],
+        "contextSources": []
+      },
+      {
+        "repo": "MiApp.Services",
+        "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+        "sources": [
+          "Service/DocumentProcessing/Core/DocumentProcessingErrorResponseFactory.cs",
+          "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs",
+          "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingApiErrors.cs",
+          "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingResultService.cs",
+          "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryService.cs",
+          "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextVersionService.cs"
+        ],
+        "contextSources": []
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+        "sources": [
+          "Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingController.cs",
+          "Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingHttpBoundaryAttribute.cs",
+          "Infrastructure/DependencyInjection/DocumentProcessingServiceCollectionExtensions.cs"
+        ],
+        "contextSources": []
+      }
+    ],
+    "exclusions": []
+  },
+  "verifications": [
+    {
+      "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/documentation-local.json -Refresh",
+      "exitCode": 0,
+      "cached": false,
+      "result": {
+        "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Evidencias/documentacion-local-correccion.json",
+        "sha256": "ff93e99de15d3bee09a9596774292a7c6e6508a915a09637a8f4495f9caa66c3"
+      },
+      "fingerprint": "cf3b624eeaa42c6e38f06b0a33d7f15661bc4f4bfbc6d776bbaf91ca24b9bc25",
+      "symbols": 522,
+      "diagrams": 6,
+      "useCases": 4
+    },
+    {
+      "command": "node Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Evidencias/verificar-contenido.cjs",
+      "exitCode": 0,
+      "result": {
+        "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Evidencias/contenido-correccion.json",
+        "sha256": "c185d5795277972ceb2af6dba4f0fb742a518a20a457f09fa6bf0d5f104a93ca"
+      },
+      "jsonExamples": 27,
+      "endpointResponseExamples": 11,
+      "functionSheets": 126,
+      "localLinks": 579
+    },
+    {
+      "command": "node --check Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Contratos/cliente-storage.ts",
+      "exitCode": 0,
+      "scope": "syntax_only_not_tsc_or_frontend_integration"
+    }
+  ],
+  "historicalEvidencePreserved": [
+    "Evidencias/documentacion-local.json",
+    "Evidencias/legibilidad-backend.json",
+    "Evidencias/backend-264.json",
+    "Evidencias/agentcontext-5.json",
+    "Evidencias/http-final-34.json",
+    "Evidencias/E2E/resultado.json",
+    "Evidencias/cierre-verificado.json",
+    "../../../../../openspec/changes/archive/2026-11-29-scrum-453-04-ocr-almacenamiento-politicas-y-consul/architecture-review.json"
+  ],
+  "files": [
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/01-Resumen.md",
+      "sha256": "7084856af0dd1031535772ce51c0235cbc96c1d3dd8c3a8efa7d4e82723aa1ed"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/02-Modelo-De-Requerimientos.md",
+      "sha256": "96fd288fd4e9149d8f4a6423e4486f4d3c38bd732fe1689e8824a74182fa3b14"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/03-Cambios-Tecnicos.md",
+      "sha256": "4455f6b5a42f2b9ff8bf7f2592766273d61de0de3b72361d9cb3db7667fb5a4c"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/04-Funciones.md",
+      "sha256": "be9459831d1b89fedc8e4ec3ced66180b40ef126132cdaa6198235b35c012163"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/05-Contratos-Api.md",
+      "sha256": "ee8c3c7a5f471a33eba0bded419403af0cefddf82ad7f207b0c38359b809f36b"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/06-Documento-Tecnico-Frontend.md",
+      "sha256": "12e9aae5c474926ca2587426ae3f84f1776d2aeeaac440e2695c75984d9e9663"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/07-Pruebas.md",
+      "sha256": "68119322d227f3bb70136f9376b07ffd2c9dfe140a925a9e24520575f05d4a83"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/08-Observabilidad.md",
+      "sha256": "f8bbb19e9d6c5be68b3cb90794ca0cae27c1e7dda16f66f5d64581795ab3ff40"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/09-Riesgos-Y-Compatibilidad.md",
+      "sha256": "c40cce77c037752f0f64748662582f668619689670a4be5f4760a59b0d64b41d"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Contratos/Diccionario-De-Campos.md",
+      "sha256": "55b9be36a988e89e0b7dd63bb8326b891e5bdf6c3f59dedfb14e60ef1b67355b"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Contratos/cliente-storage.ts",
+      "sha256": "4ce6146fadb5dbede0fa314796493942c752d66d0cbdabe690a1eab195122a81"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Diagramas/01-Casos-De-Uso.md",
+      "sha256": "18821a993ff6eac034a5b5ead72d786c8f7db2f13c6435d25ae1fda32c974378"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Diagramas/02-Secuencia.md",
+      "sha256": "09fd4553c1d8c9dde51080efd7779f2d996cdb616e835b32dcccf81ac15f26dd"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Diagramas/03-Estados.md",
+      "sha256": "bad238f816cf50ec04aab717b9d9fce98338a4d39c854b57423d2dc31cc7e316"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Diagramas/04-Clases.md",
+      "sha256": "96d5239e7809bc7dd872842fc9cb4e16d17818452dd28b23a49fa2bca1e03632"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Diagramas/05-Contratos-Y-Modelos.md",
+      "sha256": "0f36d3c5069c6b9e32785429d60e274c16d99459a68a2555662cef8ca22e2d76"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Diagramas/06-Secuencia-Administrativa.md",
+      "sha256": "26f52c68af29d9421ae00d4af1d917ac1cee42cb3ef0287f55f4c5241088c3d4"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Evidencias/Correccion-Documental.md",
+      "sha256": "b77fac232b18111b1fd35af4e8b664a7ba629a642e1a3c9bbf9819c5abe1c8e3"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Evidencias/verificar-contenido.cjs",
+      "sha256": "52815297e5fb92b0bbd061d86b1b822027d589ba96e58c2c128a3eba5135f2a1"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/DocuArchi.Api-DocumentProcessingServiceCollectionExtensions.md",
+      "sha256": "04deb8f8f3f58907a3f137d69485bc2afece55b7da2cf951f11e8cda317db539"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/DocuArchi.Api-StorageProcessingController.md",
+      "sha256": "8a7ac663e74365c5f25e8162debbd6c8d3c4216eec1e7b6a19ab9d339181cfcf"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/DocuArchi.Api-StorageProcessingHttpBoundaryAttribute.md",
+      "sha256": "698a4c4a0f8043f076fedf35151765d5410bafe1529ed3831f277c278703997e"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.DTOs-StorageProcessingPolicyDtos.md",
+      "sha256": "7774af30e294920cb4a6fe302611c4926cccec25d96de588d2b907286e4efdce"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.DTOs-StorageProcessingTextQueryDtos.md",
+      "sha256": "111dd041008e71f867159c153e67eb49d44b11d24189b4ba7fea35af7ba5f2c2"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Models-StorageProcessingResultModels.md",
+      "sha256": "9af3b0eacfb2360aa43313ae6e31b09473fa9ddab9cdd7d4eb55fc6f7c3316ea"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Repository-AgentContextRepository.md",
+      "sha256": "e1a8147cee7f9e8e6214d1e340e7a0f6f2da7283124181e0495adc115af1554c"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Repository-StorageProcessingAdministrativeOperationRepository.md",
+      "sha256": "6054e494f1b893acaa5cfb241599d3133804ef28cda7c9a4286e9b8bbb29c765"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Repository-StorageProcessingAdministrativeReadRepository.md",
+      "sha256": "0829d947b603089a16198fa2ce441cf4722fb2211b63be1c8040b9675a30d2fc"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Repository-StorageProcessingBackfillRepository.md",
+      "sha256": "011deee6428eb068e831837246ad1066188081dabf428e088ca2019641b68374"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Repository-StorageProcessingDispatchRepository.md",
+      "sha256": "eac8a20860b3a5d353606f509576eee59b2fae86a442fb4209ad9faa00cdfde9"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Repository-StorageProcessingReadAuthorizationRepository.md",
+      "sha256": "b1c25912510a2e6a6fe1080389e00278e07124dc2d23b1e86846ed78ac86fb5f"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Repository-StorageProcessingTextQueryRepository.md",
+      "sha256": "9ba898b605ebaefee2af9e335cb22f525e42d33f68c3c9722a600826a91d9540"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Services-DocumentProcessingErrorResponseFactory.md",
+      "sha256": "06505102ea44bca03fc0469d4f44be1d5c913463171362f9f1d0ce9c253c4108"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Services-StorageProcessingAdministrationService.md",
+      "sha256": "70f21fc307c00f42d3d5dc6841eb7f0ada27fc5fd0e1081dd339d1dff9bc3d69"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Services-StorageProcessingApiErrors.md",
+      "sha256": "f6cc5526a3ebf7e95e9e9480e8c1bea339fbdb10bd276b370931fc5cd35bbf36"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Services-StorageProcessingResultService.md",
+      "sha256": "26aa6a1d7b54b6df01d0d2ecff05574e331a2568d4714bbcb8ad9d7dc3afbe7e"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Services-StorageProcessingTextQueryService.md",
+      "sha256": "e69b972a88a944852ef77c77b16eefda224aa62976a7b6bd008b23d27eb24a50"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Services-StorageProcessingTextVersionService.md",
+      "sha256": "b4568b0cd6f75e5992caab8b46b7adf0c339087a4d7abbb05c25bfef9bcfb8f9"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/README.md",
+      "sha256": "c9a9d7078b66f694fae4f97c2a64a1c743dc222524162c316c87b6733b684048"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Implementacion/Despliegue-Y-Recuperacion.md",
+      "sha256": "7c5f462aabf3d47db40f7600e273e4c5c63cd7c02a6d50c2fb50f6f58b48df2e"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Implementacion/Persistencia-Y-Transacciones.md",
+      "sha256": "15140e448b0a107041f33f1bf7cda2d6206204323e2a227dba1f620355217457"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Pruebas/Resultados-E2E.md",
+      "sha256": "a61b1fb6cdd24242192e23cfde88efcd03dfe800de33d973a1ebb2b0f3298bf2"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/README.md",
+      "sha256": "c1d9895e83c2852c1e387e3978153e55e862d9c223f93c2702532568f75e945f"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/diagram-contract.json",
+      "sha256": "d59e5bdf03fb4685d937489ed3cc9c1ff02467ac6a536eb76900dad4e9ef3203"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/documentation-local.json",
+      "sha256": "a91bcde30e301c6eddf7b1bb2a3fb39121cb4f778ae3b4e6800702f8d2afd6fd"
+    }
+  ],
+  "changedDocumentationFiles": [
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/01-Resumen.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/02-Modelo-De-Requerimientos.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/03-Cambios-Tecnicos.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/04-Funciones.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/05-Contratos-Api.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/06-Documento-Tecnico-Frontend.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/07-Pruebas.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/08-Observabilidad.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/09-Riesgos-Y-Compatibilidad.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Diagramas/02-Secuencia.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Diagramas/03-Estados.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Diagramas/04-Clases.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/README.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/diagram-contract.json",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/documentation-local.json",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Contratos/Diccionario-De-Campos.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Contratos/cliente-storage.ts",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Diagramas/05-Contratos-Y-Modelos.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Diagramas/06-Secuencia-Administrativa.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Evidencias/Correccion-Documental.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Evidencias/contenido-correccion.json",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Evidencias/correccion-documental.json",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Evidencias/documentacion-local-correccion.json",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Evidencias/verificar-contenido.cjs",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/DocuArchi.Api-DocumentProcessingServiceCollectionExtensions.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/DocuArchi.Api-StorageProcessingController.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/DocuArchi.Api-StorageProcessingHttpBoundaryAttribute.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.DTOs-StorageProcessingPolicyDtos.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.DTOs-StorageProcessingTextQueryDtos.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Models-StorageProcessingResultModels.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Repository-AgentContextRepository.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Repository-StorageProcessingAdministrativeOperationRepository.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Repository-StorageProcessingAdministrativeReadRepository.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Repository-StorageProcessingBackfillRepository.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Repository-StorageProcessingDispatchRepository.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Repository-StorageProcessingReadAuthorizationRepository.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Repository-StorageProcessingTextQueryRepository.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Services-DocumentProcessingErrorResponseFactory.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Services-StorageProcessingAdministrationService.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Services-StorageProcessingApiErrors.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Services-StorageProcessingResultService.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Services-StorageProcessingTextQueryService.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Services-StorageProcessingTextVersionService.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/README.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Implementacion/Despliegue-Y-Recuperacion.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Implementacion/Persistencia-Y-Transacciones.md",
+    "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Pruebas/Resultados-E2E.md"
+  ],
+  "limits": [
+    "Correspondencia documental del alcance explícito; no demuestra fidelidad completa ni todas las ramas.",
+    "Pruebas runtime históricas:269 backend/11 E2E; no se reejecutan por esta edición documental.",
+    "JSON y campos de ejemplos se validan contra inventario, sin ejecutar HTTP.",
+    "TypeScript solo sintaxis; no tsc ni UI implementada.",
+    "Sin cambios de producción/settings, despliegue, worktrees, privacidad o CI."
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "generatedAtUtc": "2026-11-30T03:02:26.950Z",
+  "status": "passed",
+  "scope": "SQL incremental, asignacion individual y arbol con buildMenuTree real",
+  "fixture": "Sintetico, provisionado externamente en MySQL Docker aislado",
+  "image": "mysql:5.7",
+  "database": "menu_sql_prueba",
+  "applicationDatabaseTouched": false,
+  "portsPublished": false,
+  "limits": [
+    "No acredita MySQL 5.1 ejecutado",
+    "No inspecciona DDL/datos reales",
+    "No es E2E de login, HTTP, autorizacion backend ni rutas React"
+  ],
+  "cases": [
+    {
+      "name": "Parametros sin completar: ninguna escritura",
+      "status": "passed"
+    },
+    {
+      "name": "Ensayo con ROLLBACK conserva la base",
+      "status": "passed"
+    },
+    {
+      "name": "Commit: seis nodos y cuatro permisos sin ampliar ADMINISTRADOR",
+      "status": "passed"
+    },
+    {
+      "name": "Segunda ejecucion no duplica nodos, perfiles ni relaciones",
+      "status": "passed"
+    },
+    {
+      "name": "Colision de ID bloquea todas las escrituras",
+      "status": "passed"
+    },
+    {
+      "name": "ValueNode duplicado bloquea sin alterar el registro original",
+      "status": "passed"
+    },
+    {
+      "name": "Se conservan los IDs OCR existentes fuera del rango propuesto",
+      "status": "passed"
+    },
+    {
+      "name": "Jerarquia base inconsistente bloquea sin mover nodos",
+      "status": "passed"
+    },
+    {
+      "name": "Permiso base inactivo bloquea y no reactiva la concesion",
+      "status": "passed"
+    },
+    {
+      "name": "Perfil reutilizado con mas privilegios se rechaza",
+      "status": "passed"
+    },
+    {
+      "name": "Asociacion OCR revocada permanece revocada",
+      "status": "passed"
+    },
+    {
+      "name": "Asignacion con parametros sin completar no concede acceso",
+      "status": "passed"
+    },
+    {
+      "name": "Asignacion individual e idempotente conserva auditoria y otros usuarios",
+      "status": "passed"
+    },
+    {
+      "name": "Asignacion revocada solo se reactiva mediante opcion explicita",
+      "status": "passed"
+    },
+    {
+      "name": "Operador inexistente bloquea la asignacion",
+      "status": "passed"
+    },
+    {
+      "name": "Ensayo de asignacion con ROLLBACK no persiste accesos",
+      "status": "passed"
+    },
+    {
+      "name": "Perfil administrativo inactivo no se asigna ni se reactiva",
+      "status": "passed"
+    },
+    {
+      "name": "Funcion React existente construye y ordena la jerarquia de tres niveles",
+      "status": "passed"
+    },
+    {
+      "name": "Referencias locales del procedimiento resuelven a archivos existentes",
+      "status": "passed"
+    }
+  ],
+  "sources": [
+    {
+      "path": "Docs/Architecture/Administracion/Sql/01-admin-rbac-menu-base.sql",
+      "sha256": "7be6be95a9a981401d54e56c80426effb07f7cc38f31658b88e3021a6fbb7960"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Sql/02-admin-menu-procesamiento-documental-ocr.sql",
+      "sha256": "04e9c4da54419a2de54809dcd62b9909bce4dea21a218deee17a041ddef33c43"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Sql/03-admin-menu-asignacion-usuario.sql",
+      "sha256": "d6c9fa09705f4838c6aa6a9b8a8520174f940ee87fa57f458ff83fb363c01071"
+    },
+    {
+      "path": "../MiApp.Services/Service/Home/Menu/MenuL.cs",
+      "sha256": "7c09d00dc1c402aa68711c5bcb583f7c0cae659adc13401bed19ec7f49df231f"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Home/Menu/MenuR.cs",
+      "sha256": "69516653a2255c10438228155eab0b8129825442051f5910b6b60730d058c155"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/IRbacPermissionRepository.cs",
+      "sha256": "52140c0bc01d5f41224f50f2113ee74b15ee5cc916728a1c2fefa62adfb8f926"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/AdministracionClaimsProvider.cs",
+      "sha256": "982b42cf31592e0301d80b7e202caf6934b9c11d873eade8a493f6b52df5367a"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/Inicio/InicioModuloGestorL.cs",
+      "sha256": "ca4eb77edb10d894fc014f4d1d9e7b1580bfca4e8b5976480dd02db359110c86"
+    },
+    {
+      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs",
+      "sha256": "98d99a7ddae40f86a2c40b7c2dc146bb079051a033120cdcc7abbcd6e52e198b"
+    },
+    {
+      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillService.cs",
+      "sha256": "a451ee45acbb88b9d02f0e041f53eae03d98a56845eab27ded6e2c7302a8eb81"
+    },
+    {
+      "path": "../../../React/DocuArchiCore.react/src/modules/dashboard/utils/buildMenuTree.ts",
+      "sha256": "841685651b2fdd1c02d30bfa2d918478f6c85c6d28d91ece076e14cca6fddabb"
+    },
+    {
+      "path": "../../../React/DocuArchiCore.react/src/modules/dashboard/components/Sidebar.tsx",
+      "sha256": "919c983d4c63c4f75dd02ee02e0096f9c555e552db4243719c2dd65e60f8c75f"
+    },
+    {
+      "path": "../../../React/DocuArchiCore.react/src/modules/dashboard/hooks/useMenuItems.ts",
+      "sha256": "17f90546d86224530634ad0e749e163a12e614d294202cf08ef21b8a6b7816dd"
+    },
+    {
+      "path": "../../../React/DocuArchiCore.react/src/app/routes/routes.tsx",
+      "sha256": "ed5ba47bd33aa7034d0cef1e4f5a193567182656a73cb1016a58eca432b4ae3a"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Implementacion/Menu-Administrativo/README.md",
+      "sha256": "faf2dce3884052701a41445e03a5f9a6e8e1edeacc8becbb453a82a09990ae8e"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Implementacion/Menu-Administrativo/verificar-sql-menu.mjs",
+      "sha256": "6898dd4476fbad32a320a052e0c470446c8bbee7ece9aeccbf66466194fd521c"
+    }
+  ],
+  "cleanup": "removed",
+  "serverVersion": "5.7.44",
+  "imageId": "sha256:4bc6bc963e6d8443453676cae56536f4b8156d78bae03c0145cbe47c2aad73bb"
+}
