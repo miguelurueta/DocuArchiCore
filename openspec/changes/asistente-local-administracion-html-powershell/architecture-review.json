@@ -1,0 +1,27 @@
+{
+  "phase": "planning",
+  "status": "pending_implementation",
+  "note": "Artefacto de revisión preparado. No certifica código ni pruebas de APIs todavía inexistentes.",
+  "apiErrorReview": {
+    "scope": "new_api",
+    "reason": "El diseño incorpora endpoints HTTP locales PowerShell consumidos por HTML. ERR-01..08 aplica aunque no se modifique DocuArchi.Api.",
+    "requirements": [
+      { "id": "ERR-01", "status": "pending", "explanation": "Exigir HTTP serializado con Code, UserMessage, RequestId y significado funcional de message." },
+      { "id": "ERR-02", "status": "pending", "explanation": "Exigir Stage/Operation y causa técnica segura disponible; desconocidos null sin inventar diagnóstico." },
+      { "id": "ERR-03", "status": "pending", "explanation": "Exigir propagación de causa conocida y fallo sin excepción, separando un fallo secundario de cierre/staging." },
+      { "id": "ERR-04", "status": "pending", "explanation": "Exigir señuelos de SQL, secretos, rutas y datos personales para probar sanitización antes de truncar en errores/logs." },
+      { "id": "ERR-05", "status": "pending", "explanation": "Exigir correlación observable por requestId en HTTP y logs seguros con etapa/operación/estado/duración." },
+      { "id": "ERR-06", "status": "pending", "explanation": "Exigir diagnóstico visible en Network y UI bajo Production sin depender de stdout ni páginas de excepción." },
+      { "id": "ERR-07", "status": "pending", "explanation": "API local nueva: justificar aplicabilidad de compatibilidad histórica y comprobar su consumidor HTML/serialización sin alterar APIs existentes." },
+      { "id": "ERR-08", "status": "pending", "explanation": "Exigir pruebas/comandos/resultados y hashes reales del código ejecutado antes de cambiar estados a passed." }
+    ]
+  },
+  "codeReadabilityReview": {
+    "scope": "not_applicable_at_planning",
+    "reason": "No se implementa C# productivo en estos artefactos. Si se incorpora C#, se revisará por miembro bajo LEG-01..08 antes de publicar."
+  },
+  "documentationReview": {
+    "status": "pending_implementation",
+    "reason": "La validación OpenSpec acredita forma y consistencia del plan. La implementación necesita revisión documental propia sobre fuentes PowerShell/JS, sin simular un PASS Roslyn para lenguajes no soportados."
+  }
+}

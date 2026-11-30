@@ -1,0 +1,215 @@
+<div id="docuarchi-rbac-preview" class="viz-dotted-background">
+  <section class="rbac-terminal" aria-label="Prototipo del asistente de Administración">
+    <header class="rbac-chrome"><span class="rbac-mark" aria-hidden="true">PS</span><span>DocuArchi · Asistente de Administración</span><span class="rbac-demo">Demostración</span></header>
+    <div class="rbac-command"><span aria-hidden="true">PS &gt;</span> .\Asistente-Administracion.ps1</div>
+    <div class="rbac-status">Datos ficticios · Sin conexión a bases de datos · Sin ejecución de SQL</div>
+    <div class="rbac-workspace">
+      <nav class="rbac-steps" aria-label="Etapas del asistente"></nav>
+      <div class="rbac-content"></div>
+    </div>
+  </section>
+</div>
+<style>
+  #docuarchi-rbac-preview { color-scheme:light dark; padding:18px 0; }
+  #docuarchi-rbac-preview * { box-sizing:border-box; }
+  #docuarchi-rbac-preview [hidden] { display:none !important; }
+  #docuarchi-rbac-preview .rbac-terminal { --r-bg:light-dark(#f8fafc,#121923); --r-panel:light-dark(#ffffff,#1b2532); --r-text:light-dark(#17283b,#e2eaf4); --r-muted:light-dark(#52647b,#a7b8ce); --r-line:light-dark(#d4deea,#37485b); --r-active:light-dark(#174f87,#9dc8ff); --r-soft:light-dark(#e8f0fa,#253951); --r-error:light-dark(#a32323,#ffb6b6); --r-button:light-dark(#174f87,#b9d6ff); --r-button-text:light-dark(#ffffff,#10233b); background:var(--r-bg); color:var(--r-text); border:1px solid var(--r-line); border-radius:12px; overflow:hidden; font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; }
+  #docuarchi-rbac-preview .rbac-chrome { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:13px 18px; background:var(--r-panel); border-bottom:1px solid var(--r-line); font-family:system-ui,sans-serif; font-weight:500; padding-right:92px; }
+  #docuarchi-rbac-preview .rbac-mark { color:var(--r-active); font-family:Consolas,monospace; }
+  #docuarchi-rbac-preview .rbac-demo { margin-left:auto; font-size:12px; color:var(--r-muted); }
+  #docuarchi-rbac-preview .rbac-command { padding:18px 20px 5px; overflow-wrap:anywhere; }
+  #docuarchi-rbac-preview .rbac-command>span { color:var(--r-active); }
+  #docuarchi-rbac-preview .rbac-status { padding:0 20px 18px; color:var(--r-muted); font:12px/1.5 system-ui,sans-serif; }
+  #docuarchi-rbac-preview .rbac-workspace { display:grid; grid-template-columns:145px minmax(0,1fr); border-top:1px solid var(--r-line); }
+  #docuarchi-rbac-preview .rbac-steps { padding:18px 12px; border-right:1px solid var(--r-line); font:13px/1.45 system-ui,sans-serif; }
+  #docuarchi-rbac-preview .rbac-step { display:flex; gap:8px; padding:8px; color:var(--r-muted); border-radius:5px; }
+  #docuarchi-rbac-preview .rbac-step[aria-current="step"] { background:var(--r-soft); color:var(--r-active); font-weight:500; }
+  #docuarchi-rbac-preview .rbac-step-number { min-width:16px; }
+  #docuarchi-rbac-preview .rbac-content { padding:22px; min-width:0; }
+  #docuarchi-rbac-preview .rbac-overline { color:var(--r-muted); font:12px/1.5 system-ui,sans-serif; margin-bottom:7px; }
+  #docuarchi-rbac-preview h2 { font:500 20px/1.35 system-ui,sans-serif; margin:0 0 9px; }
+  #docuarchi-rbac-preview .rbac-help { margin:0 0 20px; color:var(--r-muted); font:14px/1.5 system-ui,sans-serif; }
+  #docuarchi-rbac-preview label { display:block; font:500 13px/1.5 system-ui,sans-serif; margin-bottom:7px; }
+  #docuarchi-rbac-preview input,#docuarchi-rbac-preview select,#docuarchi-rbac-preview textarea { display:block; width:100%; min-width:0; padding:11px 12px; border:1px solid var(--r-line); border-radius:6px; color:var(--r-text); background:var(--r-panel); font:14px/1.45 ui-monospace,Consolas,monospace; }
+  #docuarchi-rbac-preview textarea { min-height:95px; resize:vertical; }
+  #docuarchi-rbac-preview .rbac-field-detail { margin-top:12px; padding:12px; background:var(--r-soft); border-radius:6px; overflow-wrap:anywhere; font-size:13px; }
+  #docuarchi-rbac-preview .rbac-field-detail>div+div { margin-top:5px; }
+  #docuarchi-rbac-preview .rbac-actions { display:flex; gap:9px; flex-wrap:wrap; margin-top:22px; }
+  #docuarchi-rbac-preview button { border:1px solid var(--r-line); background:var(--r-panel); color:var(--r-text); border-radius:6px; padding:10px 15px; font:500 14px/1.4 system-ui,sans-serif; }
+  #docuarchi-rbac-preview button.rbac-primary { background:var(--r-button); color:var(--r-button-text); border-color:var(--r-button); }
+  #docuarchi-rbac-preview button:hover { filter:brightness(.96); }
+  #docuarchi-rbac-preview .rbac-error { color:var(--r-error); font:14px/1.5 system-ui,sans-serif; margin-top:12px; }
+  #docuarchi-rbac-preview .rbac-permissions { padding:0; margin:12px 0 0; list-style:none; font-size:12px; overflow-wrap:anywhere; }
+  #docuarchi-rbac-preview .rbac-permissions li { padding:5px 0; }
+  #docuarchi-rbac-preview .rbac-permissions li::before { content:'✓ '; color:var(--r-active); }
+  #docuarchi-rbac-preview .rbac-summary { margin:16px 0; }
+  #docuarchi-rbac-preview .rbac-summary>div { display:grid; grid-template-columns:100px minmax(0,1fr); gap:12px; padding:7px 0; border-bottom:1px solid var(--r-line); }
+  #docuarchi-rbac-preview dt { color:var(--r-muted); font:13px/1.5 system-ui,sans-serif; }
+  #docuarchi-rbac-preview dd { margin:0; overflow-wrap:anywhere; font-size:13px; }
+  #docuarchi-rbac-preview .rbac-tree { margin:15px 0; padding:12px; border-left:3px solid var(--r-active); white-space:pre-wrap; overflow-wrap:anywhere; font-size:13px; }
+  #docuarchi-rbac-preview .rbac-files { display:flex; gap:7px; flex-wrap:wrap; margin:16px 0 12px; }
+  #docuarchi-rbac-preview .rbac-files button { padding:8px 10px; font-size:12px; }
+  #docuarchi-rbac-preview .rbac-files button[aria-pressed="true"] { background:var(--r-soft); color:var(--r-active); }
+  #docuarchi-rbac-preview .rbac-code { white-space:pre-wrap; overflow-wrap:anywhere; margin:0; padding:14px; background:var(--r-panel); border:1px solid var(--r-line); border-radius:6px; font:12px/1.6 ui-monospace,Consolas,monospace; }
+  #docuarchi-rbac-preview .rbac-note { color:var(--r-muted); font:12px/1.5 system-ui,sans-serif; margin-top:14px; }
+  #docuarchi-rbac-preview .rbac-field+ .rbac-field { margin-top:16px; }
+  #docuarchi-rbac-preview .rbac-live-tree { margin-top:16px; }
+  #docuarchi-rbac-preview .rbac-check { display:flex; gap:10px; align-items:flex-start; margin-top:16px; }
+  #docuarchi-rbac-preview .rbac-check input { width:auto; min-height:20px; flex:none; margin-top:1px; }
+  @media(max-width:560px) {
+    #docuarchi-rbac-preview .rbac-workspace { grid-template-columns:minmax(0,1fr); }
+    #docuarchi-rbac-preview .rbac-steps { border-right:0; border-bottom:1px solid var(--r-line); display:flex; flex-wrap:wrap; gap:2px; padding:9px; }
+    #docuarchi-rbac-preview .rbac-step { padding:5px 7px; font-size:12px; }
+    #docuarchi-rbac-preview .rbac-content { padding:18px 15px; }
+    #docuarchi-rbac-preview .rbac-chrome { padding:12px 15px; }
+    #docuarchi-rbac-preview .rbac-demo { margin-left:0; }
+    #docuarchi-rbac-preview .rbac-summary>div { grid-template-columns:80px minmax(0,1fr); }
+    #docuarchi-rbac-preview input,#docuarchi-rbac-preview select,#docuarchi-rbac-preview textarea { font-size:16px; }
+  }
+</style>
+<script>
+(() => {
+  const root=document.getElementById('docuarchi-rbac-preview');
+  const content=root.querySelector('.rbac-content'), rail=root.querySelector('.rbac-steps');
+  const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const connections={documental:{label:'Documental de demostración',server:'mysql-demo.local',database:'docuarchi_demo'},ensayo:{label:'Documental de ensayo',server:'mysql-ensayo.local',database:'docuarchi_ensayo'}};
+  const users={'USUARIO.DEMO':{id:100,status:'Sin asignación previa',revoked:false,assigned:false},'USUARIO.ACTIVO':{id:101,status:'Perfil ya asignado y activo',revoked:false,assigned:true},'USUARIO.REVOCADO':{id:102,status:'Asignación revocada',revoked:true,assigned:false}};
+  const actions={nuevo:'Definir un nuevo menú administrativo',completo:'Preparar menú OCR, perfil y asignación',asignar:'Asignar el perfil existente',verificar:'Verificar configuración'};
+  const permissions=['ADM_MENU_VER','ADM_CTX_HIST_CONSULTA','ADM_TERCEROS_HOMONIMIA_CONSULTA','ADM_OCR_ALMACENAMIENTO_CONSULTA'];
+  const reusable=permissions.slice(1);
+  const knownPermissions=[...permissions,'ADM_CTX_HIST_CONFIG','ADM_CTX_HIST_AUDITORIA','ADM_CTX_HIST_OPERAR','ADM_TERCEROS_HOMONIMIA_OPERAR'];
+  const parents={admin:{name:'Administrador',code:'ADM-PR-00',path:['Administrador']},procesamiento:{name:'Administrador → Procesamiento documental',code:'ADM-PDOC-01',path:['Administrador','Procesamiento documental']},terceros:{name:'Administrador → Terceros',code:'ADM-TER-01',path:['Administrador','Terceros']}};
+  const existingNodes=['ADM-PR-00','ADM-PDOC-01','ADM-PDOC-OCR-01','ADM-CTX-HIST-01','ADM-TER-01','ADM-TER-HOM-01'];
+  const existingRoutes=['/dashboard/administrador/contexto-historico','/dashboard/administrador/terceros/homonimia','/dashboard/administrador/procesamiento-documental/ocr-almacenamiento'];
+  const icons={'fa-solid fa-file-lines':'Documento','fa-solid fa-clock-rotate-left':'Historial','fa-solid fa-gears':'Configuración','fa-solid fa-users':'Personas'};
+  const defaults={connection:'documental',action:'nuevo',operator:'OPERADOR.DEMO',user:'USUARIO.DEMO',motive:'Solicitud DEMO-001: habilitar consulta administrativa',reactivate:'no',menuName:'Auditoría de procesos',nodeCode:'ADM-AUD-PROC-01',menuType:'pantalla',parent:'admin',route:'/dashboard/administrador/auditoria-procesos',icon:'fa-solid fa-clock-rotate-left',order:'40',permissionSource:'nuevo',newPermission:'ADM_AUDITORIA_PROCESOS_CONSULTA',existingPermission:reusable[0],profileMode:'nuevo',profileCode:'MENU_AUDITORIA_CONSULTA',confirmShared:false};
+  let state={...defaults},position=0,view='questions',file='resumen';
+  const isNew=()=>state.action==='nuevo';
+  const isLeaf=()=>state.menuType==='pantalla';
+  const profileCode=()=>isNew()&&state.profileMode==='nuevo'?state.profileCode:'ADMIN_MENU_CONSULTA';
+  const permissionCode=()=>state.permissionSource==='nuevo'?state.newPermission:state.existingPermission;
+  const user=()=>users[state.user];
+  const assignment=()=>isNew()&&state.profileMode==='nuevo'?{revoked:false,assigned:false,status:'Sin relación con este perfil nuevo'}:user();
+  const assignedRequest=()=>state.action!=='verificar'&&(!assignment().revoked||state.reactivate==='si');
+  const sharedImpact=()=>isNew()&&state.profileMode==='existente'&&!permissions.includes(permissionCode());
+  const labels={connection:'Conexión',action:'Operación',operator:'Responsable',menu:'Nuevo menú',parent:'Ubicación',route:'Ruta React',presentation:'Presentación',permission:'Permiso',customProfile:'Perfil',user:'Usuario',profile:'Perfil',motive:'Motivo',reactivate:'Revocación'};
+  const steps=()=>['connection','action',...(state.action==='verificar'?[]:['operator']),...(isNew()?['menu','parent',...(isLeaf()?['route']:[]),'presentation','permission','customProfile']:[]),'user',...(isNew()?[]:['profile']),...(state.action==='verificar'?[]:['motive']),...(assignment()?.revoked&&state.action!=='verificar'?['reactivate']:[])];
+  const option=(value,label,current)=>`<option value="${escape(value)}" ${value===current?'selected':''}>${escape(label)}</option>`;
+  const input=(name,label,max=120)=>`<div class="rbac-field"><label for="rbac-${name}">${label}</label><input id="rbac-${name}" name="${name}" value="${escape(state[name])}" maxlength="${max}" autocomplete="off" spellcheck="false"></div>`;
+  const select=(name,label,options)=>`<div class="rbac-field"><label for="rbac-${name}">${label}</label><select id="rbac-${name}" name="${name}">${Object.entries(options).map(([v,l])=>option(v,l,state[name])).join('')}</select></div>`;
+  const allPermissions=()=>isNew()?[...new Set([...(state.profileMode==='nuevo'?['ADM_MENU_VER']:permissions),permissionCode()])]:permissions;
+  const tree=()=>{
+    if(!isNew())return 'Administrador\n├── Procesamiento documental\n│   └── OCR de almacenamiento\n├── Contexto Histórico\n└── Terceros\n    └── Índice de homonimia';
+    const chain=[...parents[state.parent].path,state.menuName||'(nombre pendiente)'];
+    return chain.map((name,i)=>i===0?name:`${'    '.repeat(i-1)}└── ${name}${i===chain.length-1?'  [nuevo]':''}`).join('\n');
+  };
+  const prompt=key=>{
+    if(key==='connection')return{title:'¿Qué conexión utilizará?',help:'La conexión preparada ya identifica servidor y base. Todos los datos de esta muestra son ficticios.',field:select('connection','Conexión configurada',Object.fromEntries(Object.entries(connections).map(([k,v])=>[k,v.label])))+`<div class="rbac-field-detail"><div>Servidor: ${escape(connections[state.connection].server)}</div><div>Base: ${escape(connections[state.connection].database)}</div></div>`};
+    if(key==='action')return{title:'¿Qué desea preparar?',help:'Puede definir una opción nueva o continuar con el recorrido OCR ya preparado.',field:select('action','Operación',actions)};
+    if(key==='operator')return{title:'¿Quién es el responsable?',help:'Usuario de Gestión que figuraría como responsable del cambio.',field:input('operator','Login del operador')+'<div class="rbac-field-detail">Disponible en esta muestra: OPERADOR.DEMO → ID 200.</div>'};
+    if(key==='menu')return{title:'¿Cómo será el nuevo menú?',help:'El nombre es lo que verá la persona. ValueNode es su identificador estable, independiente de los IDs reservados por el DBA.',field:input('menuName','Nombre visible',70)+input('nodeCode','Identificador estable · ValueNode',70)+select('menuType','Tipo de opción',{pantalla:'Pantalla: abre una ruta',contenedor:'Contenedor: agrupa otras opciones'})};
+    if(key==='parent')return{title:'¿Dónde debe aparecer?',help:'Elija un contenedor del catálogo de demostración. El asistente real debe consultar el catálogo del ambiente.',field:select('parent','Contenedor padre',Object.fromEntries(Object.entries(parents).map(([k,v])=>[k,v.name])))+`<div class="rbac-live-tree"><div class="rbac-overline">Ubicación propuesta</div><div class="rbac-tree">${escape(tree())}</div></div>`};
+    if(key==='route')return{title:'¿Qué ruta abrirá?',help:'Debe ser una ruta interna de Administración. Registrar el menú no crea la pantalla ni su guard en React.',field:input('route','Ruta de la pantalla',300)+'<div class="rbac-field-detail">La pantalla de ejemplo Auditoría de procesos no está implementada.</div>'};
+    if(key==='presentation')return{title:'¿Cómo se presentará?',help:'Orden menor aparece primero entre hermanos. Los IDs numéricos los reserva el DBA; no se calculan con MAX(id)+1.',field:select('icon','Icono',icons)+`<div class="rbac-field"><label for="rbac-order">Orden entre opciones hermanas · 0 a 9999</label><input id="rbac-order" name="order" type="number" min="0" max="9999" step="1" value="${escape(state.order)}"></div>`};
+    if(key==='permission')return{title:'¿Qué permiso mostrará la opción?',help:'Una capacidad nueva requiere su revisión e implementación. Crear el código no implementa autorización en una API.',field:select('permissionSource','Origen del permiso',{nuevo:'Proponer un permiso nuevo',existente:'Reutilizar un permiso de consulta'})+(state.permissionSource==='nuevo'?input('newPermission','Código propuesto · ADM_DOMINIO_CAPACIDAD',120):select('existingPermission','Permiso existente',Object.fromEntries(reusable.map(p=>[p,p]))))+'<p class="rbac-note">Asociar varios permisos a un nodo aplica OR: basta uno. Esta propuesta asocia un solo permiso de entrada.</p>'};
+    if(key==='customProfile')return{title:'¿Qué perfil recibirá el permiso?',help:'El perfil nuevo agrupa el permiso de entrada y ADM_MENU_VER. Puede asignarse después a una persona concreta.',field:select('profileMode','Destino del permiso',{nuevo:'Preparar un perfil nuevo',existente:'Ampliar ADMIN_MENU_CONSULTA'})+(state.profileMode==='nuevo'?input('profileCode','Código del perfil nuevo',80):'<div class="rbac-field-detail">ADMIN_MENU_CONSULTA es compartido. Ampliarlo modifica los permisos de todas las personas que lo tienen.</div>')+`<ul class="rbac-permissions">${allPermissions().map(p=>`<li>${escape(p)}</li>`).join('')}</ul>`};
+    if(key==='user')return{title:'¿A qué usuario corresponde?',help:'El estado se interpreta para el perfil seleccionado. No se modifica ninguna cuenta real.',field:select('user','Usuario de Gestión',Object.fromEntries(Object.entries(users).map(([k,v])=>[k,`${k} · ID ${v.id}`])))+`<div class="rbac-field-detail"><div>Perfil: ${escape(profileCode())}</div><div>Estado del ejemplo: ${escape(assignment().status)}</div></div>`};
+    if(key==='profile')return{title:'Este es el perfil del recorrido',help:'El recorrido OCR conserva el perfil ya definido. Las APIs validan su autorización por separado.',field:'<div class="rbac-field-detail">ADMIN_MENU_CONSULTA</div>'+`<ul class="rbac-permissions">${permissions.map(p=>`<li>${p}</li>`).join('')}</ul>`};
+    if(key==='motive')return{title:'¿Cuál es el motivo del cambio?',help:'Incluya una explicación breve y la referencia de la solicitud.',field:`<label for="rbac-motive">Motivo · hasta 250 caracteres</label><textarea id="rbac-motive" name="motive" maxlength="250">${escape(state.motive)}</textarea>`};
+    return{title:'La asignación está revocada',help:'La revocación corresponde a la relación con este perfil. Se conserva salvo aprobación expresa para solicitar su reactivación.',field:select('reactivate','¿Preparar una solicitud de reactivación?',{no:'No. Mantener la asignación revocada',si:'Sí. Preparar reactivación para revisión del DBA'})};
+  };
+  const validate=key=>{
+    if(key==='operator'&&state.operator.trim().toUpperCase()!=='OPERADOR.DEMO')return 'Este operador no existe en los datos de demostración. Use OPERADOR.DEMO.';
+    if(key==='motive'&&(!state.motive.trim()||state.motive.length>250))return 'Escriba un motivo de 1 a 250 caracteres.';
+    if(key==='menu'){
+      if(!state.menuName.trim()||state.menuName.length>70||/[\x00-\x1f\x7f]/.test(state.menuName))return 'Escriba un nombre visible de 1 a 70 caracteres, sin caracteres de control.';
+      if(!/^ADM-[A-Z0-9]+(?:-[A-Z0-9]+)*$/.test(state.nodeCode)||state.nodeCode.length>70)return 'ValueNode debe comenzar por ADM- y usar letras mayúsculas, números y guiones; máximo 70 caracteres.';
+      if(existingNodes.includes(state.nodeCode))return 'Ese ValueNode ya existe en el catálogo de demostración. Use un identificador nuevo.';
+    }
+    if(key==='route'){
+      if(state.route.length>300||!/^\/dashboard\/administrador\/[a-z0-9]+(?:[\/_-][a-z0-9]+)*$/.test(state.route))return 'Use una ruta interna /dashboard/administrador/... sin espacios, parámetros, puntos ni URL externa.';
+      if(existingRoutes.includes(state.route))return 'Esa ruta ya pertenece a otra opción del catálogo. Revise si debe reutilizarse en lugar de crear un menú nuevo.';
+    }
+    if(key==='presentation'&&(!state.order.trim()||!Number.isInteger(Number(state.order))||Number(state.order)<0||Number(state.order)>9999))return 'Indique un orden entero entre 0 y 9999.';
+    if(key==='permission'&&state.permissionSource==='nuevo'){
+      if(state.newPermission.length>120||!/^ADM_[A-Z0-9]+(?:_[A-Z0-9]+)+$/.test(state.newPermission))return 'Use un código ADM_DOMINIO_CAPACIDAD en mayúsculas, con números o guiones bajos; máximo 120 caracteres.';
+      if(knownPermissions.includes(state.newPermission))return 'Ese permiso ya existe. Seleccione Reutilizar un permiso de consulta para los códigos disponibles.';
+    }
+    if(key==='customProfile'&&state.profileMode==='nuevo'){
+      if(state.profileCode.length>80||! /^[A-Z][A-Z0-9_]{1,79}$/.test(state.profileCode))return 'Use un código de perfil de 2 a 80 caracteres, con letras mayúsculas, números y guiones bajos.';
+      if(['ADMINISTRADOR','ADMIN_MENU_CONSULTA'].includes(state.profileCode))return 'Ese perfil ya existe. Elija ampliar el perfil disponible o proponga otro código.';
+    }
+    return '';
+  };
+  const row=(name,value)=>`<div><dt>${name}</dt><dd>${escape(value)}</dd></div>`;
+  const summary=()=>`<dl class="rbac-summary">${row('Servidor',connections[state.connection].server)}${row('Base',connections[state.connection].database)}${row('Operación',actions[state.action])}${isNew()?row('Nuevo menú',state.menuName)+row('ValueNode',state.nodeCode)+row('Tipo',isLeaf()?'Pantalla':'Contenedor')+row('Padre',parents[state.parent].code)+row('Ruta',isLeaf()?state.route:'Vacía: contenedor')+row('Icono',state.icon)+row('Orden',state.order)+row('Permiso',permissionCode())+row('Origen',state.permissionSource==='nuevo'?'Permiso nuevo propuesto':'Permiso existente reutilizado'):''}${row('Usuario',`${state.user} → ID ${user().id}`)}${state.action==='verificar'?'':row('Responsable','OPERADOR.DEMO → ID 200')}${row('Perfil',profileCode())}${state.action==='verificar'?'':row('Motivo',state.motive)}</dl>`;
+  const reportText=()=>`MUESTRA · SIN CONSULTAS NI CAMBIOS REALES\n\nServidor: ${connections[state.connection].server}\nBase: ${connections[state.connection].database}\nOperación: ${actions[state.action]}\nUsuario: ${state.user} (${user().id})\nPerfil: ${profileCode()}\n${isNew()?`\nNUEVA OPCIÓN\nNombre: ${state.menuName}\nValueNode: ${state.nodeCode}\nPadre: ${parents[state.parent].code}\nTipo: ${state.menuType}\nRuta: ${isLeaf()?state.route:'(vacía)'}\nIcono: ${state.icon}\nOrden: ${state.order}\nPermiso: ${permissionCode()} (${state.permissionSource})\n\nRelaciones propuestas:\n• ra_menu_principal: nuevo nodo bajo el padre seleccionado.\n• adm_menu_permiso: nodo → permiso de entrada.\n• adm_perfil_permiso: perfil → permiso.\n${state.profileMode==='nuevo'?'• adm_perfil: perfil nuevo con sus permisos.\n':''}${state.permissionSource==='nuevo'?'• adm_permiso: código nuevo sujeto a revisión técnica.\n':''}${sharedImpact()?'• El permiso nuevo alcanza a todos los usuarios del perfil compartido.\n':''}`:''}\n${state.action==='verificar'?'Consultas de solo lectura.':assignment().revoked&&state.reactivate==='no'?'La asignación permanece revocada. No se propone una concesión de acceso al usuario.':assignment().revoked?'Propuesta de reactivación explícita, pendiente de revisión del DBA.':assignment().assigned?'La asignación ya está activa. Conservar fechas y responsable.':'Propuesta de asignación individual en adm_usuario_perfil.'}\n\nEl DBA reserva IDs, contrasta la base y revisa el SQL completo.\nNuevo login en Gestor Documental después de aplicar.\nLa ruta React, su guard y las APIs requieren implementación independiente.\nLos demás perfiles y accesos del usuario se conservan.`;
+  const sqlLiteral=value=>{const bytes=new TextEncoder().encode(value);return bytes.length?`CONVERT(0x${Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('')} USING utf8)`:`''`;};
+  const menuSql=()=>`-- MODELO PARCIAL PARA REVISIÓN. NO ES UN SCRIPT PRODUCTIVO VALIDADO.\n-- Datos ficticios. El DBA reserva el ID y completa las precondiciones del ambiente.\n-- Nombre visible: ${state.menuName}\nSET @base_esperada := 'REEMPLAZAR_BASE';\nSET @id_menu_reservado := NULL; -- debe permanecer sin elegir hasta la revisión DBA\nSET @operador_gestion := 200; -- ejemplo ficticio\nSET @codigo_permiso := '${permissionCode()}';\nSET @nombre_menu := ${sqlLiteral(state.menuName)};\nSET @id_padre := (SELECT MIN(IdMenuPrincipal)\n  FROM ra_menu_principal WHERE ValueNode = '${parents[state.parent].code}');\n\nSTART TRANSACTION;\nSET @puede_preparar := IF(\n  DATABASE() = @base_esperada\n  AND @base_esperada <> 'REEMPLAZAR_BASE'\n  AND @id_menu_reservado BETWEEN 1 AND 2147483647\n  AND (SELECT COUNT(*) FROM ra_menu_principal\n    WHERE ValueNode = '${parents[state.parent].code}'\n    AND VisibleNode = 1 AND TIpoModulo = 'ADM') = 1\n  AND EXISTS (SELECT 1 FROM remit_dest_interno\n    WHERE id_Remit_Dest_Int = @operador_gestion)\n  AND NOT EXISTS (SELECT 1 FROM ra_menu_principal\n    WHERE IdMenuPrincipal = @id_menu_reservado\n       OR ValueNode = '${state.nodeCode}')\n  AND (SELECT COUNT(*) FROM adm_permiso\n    WHERE codigo = @codigo_permiso AND activo = 1) = 1, 1, 0);\n\n-- El permiso debe provisionarse y revisarse antes de este fragmento.\nINSERT INTO ra_menu_principal (\n  IdMenuPrincipal, NombreModulo, ValueNode, ToltipNode, UrlNode, PageName,\n  VisibleNode, NodoPlantillaRadicado, TipoPlantilla, IdPlantilla,\n  UrlExterna, UrlContent, ValueContent, ValueCard, ValueCardConten,\n  TIpoModulo, AcesoDirecto, IdPadre, Orden, Icono\n)\nSELECT @id_menu_reservado, @nombre_menu, '${state.nodeCode}',\n  @nombre_menu, '${isLeaf()?state.route:''}', '',\n  1, '', '', 0, '', '', '', '', '',\n  'ADM', ${isLeaf()?1:0}, @id_padre, ${Number(state.order)}, '${state.icon}'\nFROM DUAL WHERE @puede_preparar = 1;\n\nINSERT INTO adm_menu_permiso\n  (id_menu_principal, id_permiso, activo, creado_en, creado_por)\nSELECT @id_menu_reservado, p.id_permiso, 1, NOW(), @operador_gestion\nFROM adm_permiso p\nWHERE @puede_preparar = 1 AND p.codigo = @codigo_permiso\n  AND NOT EXISTS (SELECT 1 FROM adm_menu_permiso mp\n    WHERE mp.id_menu_principal = @id_menu_reservado\n      AND mp.id_permiso = p.id_permiso);\n\n-- Pendientes del paquete completo: provisionar perfil/permiso si corresponde,\n-- relacionar perfil-permiso y preparar la asignación individual autorizada.\n-- Los scripts 02/03 anteriores son específicos del recorrido OCR;\n-- no crean automáticamente esta opción personalizada.\nROLLBACK;`;
+  const parametersSql=()=>`-- VISTA PARCIAL DE PARÁMETROS · DATOS FICTICIOS\n-- Los scripts 02/03 son únicamente para el recorrido OCR predefinido.\n${isNew()?'-- Para este perfil personalizado se requiere un script específico revisado.\n':''}SET @menu_bd_esperada := 'REEMPLAZAR_BASE';\nSET @menu_id_usuario_gestion := ${user().id};\nSET @menu_id_operador_gestion := 200;\nSET @menu_reactivar_asignacion := ${state.reactivate==='si'?1:0};\n${isNew()?`SET @perfil_propuesto := '${profileCode()}';\nSET @permiso_propuesto := '${permissionCode()}';\n`:''}\n-- El ensayo completo termina en:\nROLLBACK;`;
+  const verificationSql=()=>`-- CONSULTAS DE REFERENCIA · DEMOSTRACIÓN\nSELECT id_perfil, codigo, activo\nFROM adm_perfil WHERE codigo = '${profileCode()}';\n\nSELECT up.id_Remit_Dest_Int, perfil.codigo, up.activo\nFROM adm_usuario_perfil up\nJOIN adm_perfil perfil ON perfil.id_perfil = up.id_perfil\nWHERE up.id_Remit_Dest_Int = ${user().id}\n  AND perfil.codigo = '${profileCode()}';\n\nSELECT m.ValueNode, m.IdPadre, m.VisibleNode, m.UrlNode,\n       p.codigo AS permiso, mp.activo\nFROM ra_menu_principal m\nLEFT JOIN adm_menu_permiso mp ON mp.id_menu_principal = m.IdMenuPrincipal\nLEFT JOIN adm_permiso p ON p.id_permiso = mp.id_permiso\nWHERE m.ValueNode = '${isNew()?state.nodeCode:'ADM-PDOC-OCR-01'}';`;
+  function render(focus=false){
+    const sequence=steps();position=Math.min(position,sequence.length-1);
+    rail.innerHTML=sequence.map((k,i)=>`<div class="rbac-step" ${view==='questions'&&position===i?'aria-current="step"':''}><span class="rbac-step-number">${view!=='questions'||i<position?'✓':i+1}</span><span>${labels[k]}</span></div>`).join('')+`<div class="rbac-step" ${view!=='questions'?'aria-current="step"':''}><span class="rbac-step-number">→</span><span>Revisión</span></div>`;
+    if(view==='questions'){
+      const p=prompt(sequence[position]);
+      content.innerHTML=`<div class="rbac-overline" aria-live="polite">Paso ${position+1} de ${sequence.length}</div><h2>${p.title}</h2><p class="rbac-help">${p.help}</p><form novalidate>${p.field}<div class="rbac-error" role="alert" hidden></div><div class="rbac-actions">${position?'<button type="button" data-action="back">Anterior</button>':''}<button type="submit" class="rbac-primary">${position===sequence.length-1?'Revisar propuesta':'Continuar →'}</button></div></form>`;
+    }else if(view==='review'){
+      content.innerHTML=`<div class="rbac-overline">Revisión de la propuesta</div><h2>¿Es correcta esta propuesta?</h2>${summary()}<div class="rbac-overline">${isNew()?'Ubicación de la nueva opción':'Árbol administrativo del recorrido'}</div><div class="rbac-tree">${escape(tree())}</div>${assignment().revoked?`<div class="rbac-field-detail">${state.action==='verificar'?'Consulta de una asignación revocada.':state.reactivate==='no'?'Se mantiene la revocación para este usuario.':'Reactivación propuesta para revisión del DBA.'}</div>`:''}${sharedImpact()?`<label class="rbac-check"><input name="confirmShared" type="checkbox" ${state.confirmShared?'checked':''}><span>Entiendo que agregar el permiso a ADMIN_MENU_CONSULTA afecta a todos sus usuarios, además del usuario elegido.</span></label>`:''}<p class="rbac-note">La propuesta registra navegación. La pantalla React, su guard y la autorización de las APIs se implementan por separado. Un contenedor no abre una ruta y puede quedar sin hijos.</p><div class="rbac-error" role="alert" hidden></div><div class="rbac-actions"><button data-action="edit">Editar respuestas</button><button data-action="generate" class="rbac-primary">Preparar vista previa</button></div>`;
+    }else{
+      const files={resumen:'Resumen',...(isNew()?{menu:'SQL de menú'}:{}),...(assignedRequest()?{parametros:'Parámetros SQL'}:{}),verificacion:'Verificación SQL'};
+      if(!files[file])file='resumen';
+      content.innerHTML=`<div class="rbac-overline" aria-live="polite">Paquete de muestra en memoria</div><h2>Revisar antes de aplicar</h2><p class="rbac-help">${isNew()?'Revise el nodo y su asociación al permiso en SQL de menú.':'Explore los archivos propuestos.'} Son vistas parciales; no se ejecuta SQL.</p><div class="rbac-files" aria-label="Archivos de muestra">${Object.entries(files).map(([k,v])=>`<button data-file="${k}" aria-pressed="${file===k}">${v}</button>`).join('')}</div><pre class="rbac-code"></pre><p class="rbac-note">El DBA debe revisar el paquete completo, IDs, esquema, transacciones y auditoría del ambiente. Las plantillas parciales no están certificadas para producción.</p><div class="rbac-actions"><button data-action="review">Volver al resumen</button><button data-action="edit">Cambiar respuestas</button></div>`;
+      content.querySelector('.rbac-code').textContent=file==='menu'?menuSql():file==='parametros'?parametersSql():file==='verificacion'?verificationSql():reportText();
+    }
+    if(focus)content.querySelector('input,select,textarea,button')?.focus();
+  }
+  const capture=()=>{content.querySelectorAll('[name]').forEach(input=>{if(Object.hasOwn(defaults,input.name))state[input.name]=input.type==='checkbox'?input.checked:input.value;});};
+  const showError=message=>{const alert=content.querySelector('.rbac-error');alert.textContent=message;alert.hidden=false;};
+  const validProposal=()=>{for(const [i,key]of steps().entries()){const error=validate(key);if(error){view='questions';position=i;render(true);showError(error);return false;}}return true;};
+  const persist=()=>{if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{demo:'Asistente RBAC',version:2,...state,view},privateContent:{position,file}}).catch(()=>{});};
+  const restore=saved=>{
+    if(saved?.modelContent?.demo!=='Asistente RBAC'||saved.modelContent.version!==2)return;
+    const s=saved.modelContent;state={...defaults};
+    for(const key of Object.keys(defaults))if(typeof s[key]===typeof defaults[key])state[key]=typeof s[key]==='string'?s[key].slice(0,300):s[key];
+    for(const [key,allowed]of Object.entries({connection:connections,action:actions,user:users,parent:parents,icon:icons,menuType:{pantalla:1,contenedor:1},profileMode:{nuevo:1,existente:1},permissionSource:{nuevo:1,existente:1},reactivate:{si:1,no:1}}))if(!Object.hasOwn(allowed,state[key]))state[key]=defaults[key];
+    if(!reusable.includes(state.existingPermission))state.existingPermission=defaults.existingPermission;
+    position=Math.min(Math.max(Math.floor(Number(saved.privateContent?.position)||0),0),steps().length-1);
+    view=['review','package'].includes(s.view)&&steps().every(k=>!validate(k))?s.view:'questions';
+    file=['resumen','menu','parametros','verificacion'].includes(saved.privateContent?.file)?saved.privateContent.file:'resumen';
+    if(view==='package'&&sharedImpact()&&!state.confirmShared)view='review';
+  };
+  root.addEventListener('change',event=>{
+    if(!event.target.name)return;
+    capture();
+    if(event.target.name!=='confirmShared')state.confirmShared=false;
+    if(['user','profileMode','profileCode'].includes(event.target.name))state.reactivate='no';
+    if(['connection','action','user','menuType','parent','permissionSource','profileMode','existingPermission'].includes(event.target.name))render();
+    persist();
+  });
+  root.addEventListener('submit',event=>{
+    event.preventDefault();capture();const key=steps()[position];
+    for(const name of ['menuName','nodeCode','route','newPermission','profileCode','motive','operator'])state[name]=state[name].trim();
+    const error=validate(key);if(error){showError(error);return;}
+    if(key==='operator')state.operator='OPERADOR.DEMO';
+    if(position===steps().length-1)view='review';else position++;
+    render(true);persist();
+  });
+  root.addEventListener('click',event=>{
+    const button=event.target.closest('button');if(!button)return;
+    const action=button.dataset.action;
+    if(action==='back'){capture();position=Math.max(position-1,0);render(true);persist();}
+    if(action==='edit'){view='questions';position=0;state.confirmShared=false;render(true);persist();}
+    if(action==='review'){view='review';render(true);persist();}
+    if(action==='generate'){
+      capture();if(!validProposal())return;
+      if(sharedImpact()&&!state.confirmShared){showError('Revise y confirme el impacto sobre todos los usuarios del perfil compartido.');return;}
+      view='package';file='resumen';render(true);persist();
+    }
+    if(button.dataset.file){file=button.dataset.file;render();content.querySelector(`[data-file="${file}"]`)?.focus();persist();}
+  });
+  restore(window.openai?.widgetState);
+  window.addEventListener('openai:set_globals',event=>{restore(event.detail?.globals?.widgetState);render();});
+  render();
+})();
+</script>

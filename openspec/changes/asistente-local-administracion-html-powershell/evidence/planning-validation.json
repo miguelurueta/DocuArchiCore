@@ -1,0 +1,269 @@
+{
+  "reviewedAtUtc": "2026-11-30T18:39:33.514Z",
+  "reviewedBy": "Codex",
+  "change": "asistente-local-administracion-html-powershell",
+  "status": "passed_planning_validation",
+  "command": "node \"C:/Users/maum_/AppData/Roaming/npm/node_modules/@fission-ai/openspec/bin/openspec.js\" validate asistente-local-administracion-html-powershell --strict --json",
+  "result": {
+    "items": [
+      {
+        "id": "asistente-local-administracion-html-powershell",
+        "type": "change",
+        "valid": true,
+        "issues": [],
+        "durationMs": 7
+      }
+    ],
+    "summary": {
+      "totals": {
+        "items": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "byType": {
+        "change": {
+          "items": 1,
+          "passed": 1,
+          "failed": 0
+        }
+      }
+    },
+    "version": "1.0",
+    "root": {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+      "source": "nearest"
+    }
+  },
+  "consistency": {
+    "capabilities": 4,
+    "requirements": 25,
+    "scenarios": 52,
+    "decisions": 9,
+    "tasks": 48,
+    "complexity": {
+      "S": 7,
+      "M": 41,
+      "L": 0
+    },
+    "requirementsCovered": 25,
+    "decisionsCovered": 9,
+    "checkedLocalLinks": 40,
+    "apiErrorRequirementsPending": 8
+  },
+  "implementationStarted": false,
+  "productionCodeChanged": false,
+  "databaseReadOrWritten": false,
+  "limits": [
+    "La validación acredita estructura y trazabilidad de artefactos, no comportamiento runtime.",
+    "Todas las tareas y ERR-01..08 de las APIs locales siguen pendientes.",
+    "No se instalaron dependencias, iniciaron servidores ni ejecutaron SQL.",
+    "Contextos de repos hermanos y prototipo son referencias, no fuentes modificadas por este cambio."
+  ],
+  "sources": [
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/.openspec.yaml",
+      "role": "planning-artifact",
+      "sha256": "4fc0a5c3b9228bd9c5b1f2e271155536a96ee14296299e2371dea615497a02e2"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/README.md",
+      "role": "planning-artifact",
+      "sha256": "80c28d34d1d620d320fca8e55d92b43bcba0069136f40df76d4fccc84854a376"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/proposal.md",
+      "role": "planning-artifact",
+      "sha256": "61cc248b582c2a1ace17a935e85db799aa9988952d0cd8fee0fa3ba509ad083d"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/exploracion.md",
+      "role": "planning-artifact",
+      "sha256": "5cef83a4eea8510590fa1ef377545a4719c669d1c7ec3b97679473767d6ed0f5"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/design.md",
+      "role": "planning-artifact",
+      "sha256": "217ae862fffa25222b88fe223012268ce33b3c4965a1b674aae12b2bab788306"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/contrato-local.md",
+      "role": "planning-artifact",
+      "sha256": "94bc4b2adcf994774dcaabd150c1cb9ee654c4487ed33da372cf31c3e4d2d86b"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/tasks.md",
+      "role": "planning-artifact",
+      "sha256": "4775c15e234492c20dfadf1ec1ad7606eaaa6dda07414576eecd3c3420d04589"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/architecture-review.json",
+      "role": "planning-artifact",
+      "sha256": "19cf5ca8e3d0501f93a8c0fe3380c47c61cfcdc773841e2fc04909d5ff045ea6"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/trazabilidad.md",
+      "role": "planning-artifact",
+      "sha256": "07e4c3c9262dc39a1699be1889122469f580f46fbb928cbf3f5bdc0bfc933ef1"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/specs/admin-assistant-html-workflow/spec.md",
+      "role": "planning-artifact",
+      "sha256": "cbc7f9cf5009720b4cfb0826848065d18864202f84f12bc8c480526bb7943938"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/specs/admin-assistant-local-runtime/spec.md",
+      "role": "planning-artifact",
+      "sha256": "ac240deacf581bd0b5ffa03553db98afc640e5ab387f27337b90214962cb0147"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/specs/admin-assistant-rbac-planning/spec.md",
+      "role": "planning-artifact",
+      "sha256": "47cbbb964e6d2e12ed10611a4b7e0dbc1ad3f3a1f5d511659499cae4947093af"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/specs/admin-assistant-sql-packages/spec.md",
+      "role": "planning-artifact",
+      "sha256": "dfa71e0f3c8162fe1d68fd542ed4f9b7abe383a13f6f3475f92acf9884222b55"
+    },
+    {
+      "path": "AGENTS.md",
+      "role": "read-only-context",
+      "sha256": "90c36e8282b2ba94a30e9f28038f4301648f86737c1ed90d6b2b0ddaac707ce6"
+    },
+    {
+      "path": "openspec/config.yaml",
+      "role": "read-only-context",
+      "sha256": "b3065613a24fbb249f7fc61a4645c3e76d6aca08b1e209955336a110ad45982e"
+    },
+    {
+      "path": ".codex/skills/openspec-propose/SKILL.md",
+      "role": "read-only-context",
+      "sha256": "a41d8fda28db18ff9afd548fdc4076c89e492460ac3b8ee0fa4cb33b7034a3e0"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/README.md",
+      "role": "read-only-context",
+      "sha256": "3532081b49ccf2f122690e47b8de1e154353dddcef1a3c3f521d7a88eef06553"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/PROMPT-BE-01-RBAC-PERSISTENCIA-ADMINISTRADOR.md",
+      "role": "read-only-context",
+      "sha256": "716f3ba22dc651de38bca74439fee8b3b5fa04b5941e630cc8d39888db488fec"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/MANUAL-PASO-A-PASO-PERFIL-RBAC-MENU-OCR-ALMACENAMIENTO.md",
+      "role": "read-only-context",
+      "sha256": "de75c771781c95ebaf4f4dfc637426231de33116ea66a5fa1eb5b685ede3dbe3"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/Prototipos/asistente-rbac-terminal.html",
+      "role": "read-only-context",
+      "sha256": "25a439173d0cf4e35871370b57c86a488e4f6c7ab294a621d068af919f03d0e3"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Sql/01-admin-rbac-menu-base.sql",
+      "role": "read-only-context",
+      "sha256": "7be6be95a9a981401d54e56c80426effb07f7cc38f31658b88e3021a6fbb7960"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Sql/02-admin-menu-procesamiento-documental-ocr.sql",
+      "role": "read-only-context",
+      "sha256": "04e9c4da54419a2de54809dcd62b9909bce4dea21a218deee17a041ddef33c43"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Sql/03-admin-menu-asignacion-usuario.sql",
+      "role": "read-only-context",
+      "sha256": "d6c9fa09705f4838c6aa6a9b8a8520174f940ee87fa57f458ff83fb363c01071"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md",
+      "role": "read-only-context",
+      "sha256": "e15be5f533c4a439a1f001138fbd9dbc1fe1d548dfb095c1439d9607d6030514"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md",
+      "role": "read-only-context",
+      "sha256": "61eb3e82e4f0469120a2e3c390021d6e931ff049f951f34c071af5210033d2ed"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md",
+      "role": "read-only-context",
+      "sha256": "005d89e519444a8b87fd48c9326c970aeecdd1747f9816ff905f68b0634f7a3f"
+    },
+    {
+      "path": "Tools/e2e-agent/src/mysqlQuery.ps1",
+      "role": "read-only-context",
+      "sha256": "dafd097b001b2c96c6821e455a5b02f9cd95439edcea5d923afd366fed3f3f34"
+    },
+    {
+      "path": "Tools/e2e-agent/src/scrum453MysqlBatch.ps1",
+      "role": "read-only-context",
+      "sha256": "ab79a25ce5ecc9c59b315bea40f6de08e5c26d40b4f86829bbdcfd98de840cd3"
+    },
+    {
+      "path": "DocuArchiCore.csproj",
+      "role": "read-only-context",
+      "sha256": "24bf47f82c8d3d4f15e11265618fb21ef972c32ba0e67be294f7274affbbec04"
+    },
+    {
+      "path": "../MiApp.Repository/MiApp.Repository.csproj",
+      "role": "read-only-context",
+      "sha256": "46c639bbc832e085245517cd0480633927ff170ea5313d8ddd80b4ac81ac49ff"
+    },
+    {
+      "path": "Directory.Build.props",
+      "role": "read-only-context",
+      "sha256": "e5adca3f2ec2f649b0fbd3fb92812e95231ff28a955f22da152faa73746c4a35"
+    },
+    {
+      "path": "DocuArchiCore.sln",
+      "role": "read-only-context",
+      "sha256": "78c0bec2b2e2370210138ecb73db2dec68cb2e367bbda57ce2ad1099f2b87146"
+    },
+    {
+      "path": "../DocuArchi.Api/DocuArchi.Api.csproj",
+      "role": "read-only-context",
+      "sha256": "06b4599a7b802f5bc42c2951d0814a925dd524be82b9cc81e9134212058ccfc9"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/IRbacPermissionRepository.cs",
+      "role": "read-only-context",
+      "sha256": "52140c0bc01d5f41224f50f2113ee74b15ee5cc916728a1c2fefa62adfb8f926"
+    },
+    {
+      "path": "../MiApp.Services/Service/Home/Menu/MenuL.cs",
+      "role": "read-only-context",
+      "sha256": "7c09d00dc1c402aa68711c5bcb583f7c0cae659adc13401bed19ec7f49df231f"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Home/Menu/MenuR.cs",
+      "role": "read-only-context",
+      "sha256": "69516653a2255c10438228155eab0b8129825442051f5910b6b60730d058c155"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/AdministracionClaimsProvider.cs",
+      "role": "read-only-context",
+      "sha256": "982b42cf31592e0301d80b7e202caf6934b9c11d873eade8a493f6b52df5367a"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/Inicio/InicioModuloGestorL.cs",
+      "role": "read-only-context",
+      "sha256": "ca4eb77edb10d894fc014f4d1d9e7b1580bfca4e8b5976480dd02db359110c86"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/Account/MenuController.cs",
+      "role": "read-only-context",
+      "sha256": "1f57ef0f5df46f1d07927642b58616358c2e9a6360429a68f23d2a49fbc28111"
+    },
+    {
+      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs",
+      "role": "read-only-context",
+      "sha256": "98d99a7ddae40f86a2c40b7c2dc146bb079051a033120cdcc7abbcd6e52e198b"
+    },
+    {
+      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillService.cs",
+      "role": "read-only-context",
+      "sha256": "a451ee45acbb88b9d02f0e041f53eae03d98a56845eab27ded6e2c7302a8eb81"
+    }
+  ]
+}

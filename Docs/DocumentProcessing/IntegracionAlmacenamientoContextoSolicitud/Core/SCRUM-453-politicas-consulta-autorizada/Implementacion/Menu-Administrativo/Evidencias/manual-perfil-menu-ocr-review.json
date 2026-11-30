@@ -1,0 +1,201 @@
+{
+  "reviewedAtUtc": "2026-11-30T14:20:01.792Z",
+  "reviewedBy": "Codex",
+  "status": "passed_local_document_review",
+  "scope": "Manual operacional solicitado y enlace de acceso desde Core/README.md",
+  "command": "node .tmp/scrum453-implementation/verificar-manual-rbac.mjs",
+  "checks": {
+    "sections": 17,
+    "localLinks": 30,
+    "sqlBlocks": 18,
+    "qualifiedSqlColumnReferences": 124,
+    "coreReadmeLink": true,
+    "revocationExampleScopedToOneUser": true,
+    "revocationDefaultRollback": true
+  },
+  "semanticReview": [
+    "Perfil de menu separado del perfil ADMINISTRADOR y de autorizacion de APIs OCR",
+    "Identidades de Gestion y alias del servidor; ejemplos de IDs marcados ficticios",
+    "Ensayo ROLLBACK y repeticion completa con COMMIT; DDL base no cubierto por esa promesa",
+    "Estados activos en toda la cadena; OR por nodo y union de perfiles",
+    "Reactivacion explicita, preservacion de otros usuarios y antecedentes",
+    "Nuevo login y limitacion de JWT anterior; filtro WF/DA y rutas React pendientes"
+  ],
+  "priorSqlEvidence": {
+    "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Implementacion/Menu-Administrativo/Evidencias/verificacion-sql-menu.json",
+    "sha256": "b14a1d821c1378efe6d656ad0c369916ac980a7c01392ef2facc0302433f30f3",
+    "serverVersion": "5.7.44",
+    "passedCases": 19,
+    "allSourceHashesUnchanged": true,
+    "comparisons": [
+      {
+        "path": "Docs/Architecture/Administracion/Sql/01-admin-rbac-menu-base.sql",
+        "unchanged": true
+      },
+      {
+        "path": "Docs/Architecture/Administracion/Sql/02-admin-menu-procesamiento-documental-ocr.sql",
+        "unchanged": true
+      },
+      {
+        "path": "Docs/Architecture/Administracion/Sql/03-admin-menu-asignacion-usuario.sql",
+        "unchanged": true
+      },
+      {
+        "path": "../MiApp.Services/Service/Home/Menu/MenuL.cs",
+        "unchanged": true
+      },
+      {
+        "path": "../MiApp.Repository/Repositorio/Home/Menu/MenuR.cs",
+        "unchanged": true
+      },
+      {
+        "path": "../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/IRbacPermissionRepository.cs",
+        "unchanged": true
+      },
+      {
+        "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/AdministracionClaimsProvider.cs",
+        "unchanged": true
+      },
+      {
+        "path": "../MiApp.Services/Service/GestorDocumental/Inicio/InicioModuloGestorL.cs",
+        "unchanged": true
+      },
+      {
+        "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs",
+        "unchanged": true
+      },
+      {
+        "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillService.cs",
+        "unchanged": true
+      },
+      {
+        "path": "../../../React/DocuArchiCore.react/src/modules/dashboard/utils/buildMenuTree.ts",
+        "unchanged": true
+      },
+      {
+        "path": "../../../React/DocuArchiCore.react/src/modules/dashboard/components/Sidebar.tsx",
+        "unchanged": true
+      },
+      {
+        "path": "../../../React/DocuArchiCore.react/src/modules/dashboard/hooks/useMenuItems.ts",
+        "unchanged": true
+      },
+      {
+        "path": "../../../React/DocuArchiCore.react/src/app/routes/routes.tsx",
+        "unchanged": true
+      },
+      {
+        "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Implementacion/Menu-Administrativo/README.md",
+        "unchanged": true
+      },
+      {
+        "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Implementacion/Menu-Administrativo/verificar-sql-menu.mjs",
+        "unchanged": true
+      }
+    ],
+    "rerunForDocumentationOnlyChange": false
+  },
+  "limits": [
+    "No se ejecutaron los bloques nuevos del manual contra MySQL",
+    "La comprobacion de columnas es estructural, no un parser ni una ejecucion SQL",
+    "No es un PASS del contrato documental Roslyn/Mermaid DOC-01 a DOC-08",
+    "No se consulto ni modifico una base real, usuario real, API o frontend en ejecucion",
+    "No certifica E2E, permisos reales del ambiente ni disponibilidad de pantallas"
+  ],
+  "productionChanges": {
+    "csharp": false,
+    "sqlScripts": false,
+    "apiContracts": false,
+    "frontend": false
+  },
+  "sources": [
+    {
+      "path": "Docs/Architecture/Administracion/Core/MANUAL-PASO-A-PASO-PERFIL-RBAC-MENU-OCR-ALMACENAMIENTO.md",
+      "sha256": "de75c771781c95ebaf4f4dfc637426231de33116ea66a5fa1eb5b685ede3dbe3"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/README.md",
+      "sha256": "3532081b49ccf2f122690e47b8de1e154353dddcef1a3c3f521d7a88eef06553"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Sql/01-admin-rbac-menu-base.sql",
+      "sha256": "7be6be95a9a981401d54e56c80426effb07f7cc38f31658b88e3021a6fbb7960"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Sql/02-admin-menu-procesamiento-documental-ocr.sql",
+      "sha256": "04e9c4da54419a2de54809dcd62b9909bce4dea21a218deee17a041ddef33c43"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Sql/03-admin-menu-asignacion-usuario.sql",
+      "sha256": "d6c9fa09705f4838c6aa6a9b8a8520174f940ee87fa57f458ff83fb363c01071"
+    },
+    {
+      "path": "../MiApp.Services/Service/Home/Menu/MenuL.cs",
+      "sha256": "7c09d00dc1c402aa68711c5bcb583f7c0cae659adc13401bed19ec7f49df231f"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Home/Menu/MenuR.cs",
+      "sha256": "69516653a2255c10438228155eab0b8129825442051f5910b6b60730d058c155"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/IRbacPermissionRepository.cs",
+      "sha256": "52140c0bc01d5f41224f50f2113ee74b15ee5cc916728a1c2fefa62adfb8f926"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/AdministracionClaimsProvider.cs",
+      "sha256": "982b42cf31592e0301d80b7e202caf6934b9c11d873eade8a493f6b52df5367a"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/Inicio/InicioModuloGestorL.cs",
+      "sha256": "ca4eb77edb10d894fc014f4d1d9e7b1580bfca4e8b5976480dd02db359110c86"
+    },
+    {
+      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs",
+      "sha256": "98d99a7ddae40f86a2c40b7c2dc146bb079051a033120cdcc7abbcd6e52e198b"
+    },
+    {
+      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillService.cs",
+      "sha256": "a451ee45acbb88b9d02f0e041f53eae03d98a56845eab27ded6e2c7302a8eb81"
+    },
+    {
+      "path": "../../../React/DocuArchiCore.react/src/modules/dashboard/utils/buildMenuTree.ts",
+      "sha256": "841685651b2fdd1c02d30bfa2d918478f6c85c6d28d91ece076e14cca6fddabb"
+    },
+    {
+      "path": "../../../React/DocuArchiCore.react/src/modules/dashboard/components/Sidebar.tsx",
+      "sha256": "919c983d4c63c4f75dd02ee02e0096f9c555e552db4243719c2dd65e60f8c75f"
+    },
+    {
+      "path": "../../../React/DocuArchiCore.react/src/modules/dashboard/hooks/useMenuItems.ts",
+      "sha256": "17f90546d86224530634ad0e749e163a12e614d294202cf08ef21b8a6b7816dd"
+    },
+    {
+      "path": "../../../React/DocuArchiCore.react/src/app/routes/routes.tsx",
+      "sha256": "ed5ba47bd33aa7034d0cef1e4f5a193567182656a73cb1016a58eca432b4ae3a"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Implementacion/Menu-Administrativo/README.md",
+      "sha256": "faf2dce3884052701a41445e03a5f9a6e8e1edeacc8becbb453a82a09990ae8e"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Implementacion/Menu-Administrativo/verificar-sql-menu.mjs",
+      "sha256": "6898dd4476fbad32a320a052e0c470446c8bbee7ece9aeccbf66466194fd521c"
+    },
+    {
+      "path": "../MiApp.Models/Models/Home/Menu/RaMenuPrincipal.cs",
+      "sha256": "8fd2d78052302bb859a988cfe839a969b55385265013f29c7e50f118cb2494c6"
+    },
+    {
+      "path": "../MiApp.Models/Models/GestorDocumental/usuario/RemitDestInterno.cs",
+      "sha256": "4f486c0c62dc5e30f445fff90caed492c98304776b5f4e02cbc6990742f04e1e"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/Account/MenuController.cs",
+      "sha256": "1f57ef0f5df46f1d07927642b58616358c2e9a6360429a68f23d2a49fbc28111"
+    },
+    {
+      "path": "../../../React/DocuArchiCore.react/src/modules/dashboard/services/menuService.ts",
+      "sha256": "a32f52990595503d8380d636dde8beb1c1ad83eea9ae2b733ae0e52dea2a44a5"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "checkedAtUtc": "2026-11-29T22:50:28.545Z",
+  "checks": {
+    "jsonExamples": 27,
+    "endpointResponseExamples": 11,
+    "functionSheets": 126,
+    "localLinks": 732,
+    "individualIntegrationDocuments": 11,
+    "integrationJsonExamples": 25
+  },
+  "problems": [],
+  "limits": [
+    "Comprueba ejemplos, firmas, presencia de secciones y destinos de enlaces, sin validar anchors.",
+    "No ejecuta HTTP, SQL, extracción, pruebas UI ni acredita comportamiento de todas las ramas.",
+    "Complementa DOC local y revisión manual; no sustituye ninguno de los dos."
+  ]
+}

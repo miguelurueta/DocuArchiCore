@@ -1,0 +1,18 @@
+{
+  "status": "failed",
+  "checkedAtUtc": "2026-11-30T02:10:02.292Z",
+  "scope": "local_react_mockup_only",
+  "checks": [
+    "Selección y cancelación sin escritura; política se aplica solo tras confirmación y con revisión.",
+    "Pausa separada de política y perfil; conserva valores incluso con edición de perfil inválida.",
+    "Política base sin herencia y pausa general prevalente sobre el gabinete.",
+    "Conflicto conserva edición, exige lectura actual y nueva confirmación; sin sobrescritura automática."
+  ],
+  "errors": [],
+  "network": [],
+  "limits": [
+    "Datos sintéticos y backend simulado en memoria; no prueba API/DB/OCR reales.",
+    "La maqueta no está instalada en rutas productivas ni consume JWT.",
+    "Los componentes UI se compilan desde el frontend existente sin modificarlo."
+  ]
+}

@@ -1,0 +1,928 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-11-29T23:11:30.337Z",
+  "scope": "documentation_diagrams_per_endpoint",
+  "delivery": "local_working_copy_not_published",
+  "request": "Documentación técnica con diagramas propios por cada endpoint de SCRUM-453.",
+  "totals": {
+    "endpoints": 11,
+    "diagramsPerEndpoint": 4,
+    "individualDiagrams": 44,
+    "generalDiagrams": 6,
+    "totalDiagrams": 50,
+    "symbols": 522,
+    "documentedProductionFiles": 26,
+    "contextSourceFiles": 2
+  },
+  "coverage": [
+    {
+      "endpoint": "GET /api/document-processing/storage/policy",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ConsultarPoliticaAsync(MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingPolicyQueryDto,System.Threading.CancellationToken)",
+      "document": "Integracion/01-GET-Politica.md",
+      "useCase": "UC-01",
+      "historicalE2E": "E2E-01",
+      "diagrams": [
+        {
+          "kind": "use_case",
+          "file": "Integracion/Diagramas/01-GET-Politica/01-Casos-De-Uso.md",
+          "title": "Caso de uso"
+        },
+        {
+          "kind": "sequence",
+          "file": "Integracion/Diagramas/01-GET-Politica/02-Secuencia.md",
+          "title": "Secuencia"
+        },
+        {
+          "kind": "states",
+          "file": "Integracion/Diagramas/01-GET-Politica/03-Estados.md",
+          "title": "Estados y decisiones"
+        },
+        {
+          "kind": "class",
+          "file": "Integracion/Diagramas/01-GET-Politica/04-Clases.md",
+          "title": "Clases y contratos"
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/document-processing/storage/policy",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ActualizarPoliticaAsync(MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.UpdateStorageProcessingPolicyRequestDto,System.Threading.CancellationToken)",
+      "document": "Integracion/02-PUT-Politica.md",
+      "useCase": "UC-01",
+      "historicalE2E": "E2E-02",
+      "diagrams": [
+        {
+          "kind": "use_case",
+          "file": "Integracion/Diagramas/02-PUT-Politica/01-Casos-De-Uso.md",
+          "title": "Caso de uso"
+        },
+        {
+          "kind": "sequence",
+          "file": "Integracion/Diagramas/02-PUT-Politica/02-Secuencia.md",
+          "title": "Secuencia"
+        },
+        {
+          "kind": "states",
+          "file": "Integracion/Diagramas/02-PUT-Politica/03-Estados.md",
+          "title": "Estados y decisiones"
+        },
+        {
+          "kind": "class",
+          "file": "Integracion/Diagramas/02-PUT-Politica/04-Clases.md",
+          "title": "Clases y contratos"
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/document-processing/storage/pause",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ActualizarPausaAsync(MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.UpdateStorageProcessingPauseRequestDto,System.Threading.CancellationToken)",
+      "document": "Integracion/03-PUT-Pausa.md",
+      "useCase": "UC-01",
+      "historicalE2E": "E2E-03",
+      "diagrams": [
+        {
+          "kind": "use_case",
+          "file": "Integracion/Diagramas/03-PUT-Pausa/01-Casos-De-Uso.md",
+          "title": "Caso de uso"
+        },
+        {
+          "kind": "sequence",
+          "file": "Integracion/Diagramas/03-PUT-Pausa/02-Secuencia.md",
+          "title": "Secuencia"
+        },
+        {
+          "kind": "states",
+          "file": "Integracion/Diagramas/03-PUT-Pausa/03-Estados.md",
+          "title": "Estados y decisiones"
+        },
+        {
+          "kind": "class",
+          "file": "Integracion/Diagramas/03-PUT-Pausa/04-Clases.md",
+          "title": "Clases y contratos"
+        }
+      ]
+    },
+    {
+      "endpoint": "GET /api/document-processing/storage/intents",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ConsultarIntencionesAsync(MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingIntentQueryDto,System.Threading.CancellationToken)",
+      "document": "Integracion/04-GET-Intenciones.md",
+      "useCase": "UC-02",
+      "historicalE2E": "E2E-04",
+      "diagrams": [
+        {
+          "kind": "use_case",
+          "file": "Integracion/Diagramas/04-GET-Intenciones/01-Casos-De-Uso.md",
+          "title": "Caso de uso"
+        },
+        {
+          "kind": "sequence",
+          "file": "Integracion/Diagramas/04-GET-Intenciones/02-Secuencia.md",
+          "title": "Secuencia"
+        },
+        {
+          "kind": "states",
+          "file": "Integracion/Diagramas/04-GET-Intenciones/03-Estados.md",
+          "title": "Estados y decisiones"
+        },
+        {
+          "kind": "class",
+          "file": "Integracion/Diagramas/04-GET-Intenciones/04-Clases.md",
+          "title": "Clases y contratos"
+        }
+      ]
+    },
+    {
+      "endpoint": "GET /api/document-processing/storage/intents/{intentId}",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ConsultarIntencionAsync(System.Int64,System.Threading.CancellationToken)",
+      "document": "Integracion/05-GET-Intencion.md",
+      "useCase": "UC-02",
+      "historicalE2E": "E2E-05",
+      "diagrams": [
+        {
+          "kind": "use_case",
+          "file": "Integracion/Diagramas/05-GET-Intencion/01-Casos-De-Uso.md",
+          "title": "Caso de uso"
+        },
+        {
+          "kind": "sequence",
+          "file": "Integracion/Diagramas/05-GET-Intencion/02-Secuencia.md",
+          "title": "Secuencia"
+        },
+        {
+          "kind": "states",
+          "file": "Integracion/Diagramas/05-GET-Intencion/03-Estados.md",
+          "title": "Estados y decisiones"
+        },
+        {
+          "kind": "class",
+          "file": "Integracion/Diagramas/05-GET-Intencion/04-Clases.md",
+          "title": "Clases y contratos"
+        }
+      ]
+    },
+    {
+      "endpoint": "POST /api/document-processing/storage/intents/{intentId}/retry",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.SolicitarReintentoIntencionAsync(System.Int64,MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.RetryStorageProcessingIntentRequestDto,System.Threading.CancellationToken)",
+      "document": "Integracion/06-POST-Reintento.md",
+      "useCase": "UC-02",
+      "historicalE2E": "E2E-06",
+      "diagrams": [
+        {
+          "kind": "use_case",
+          "file": "Integracion/Diagramas/06-POST-Reintento/01-Casos-De-Uso.md",
+          "title": "Caso de uso"
+        },
+        {
+          "kind": "sequence",
+          "file": "Integracion/Diagramas/06-POST-Reintento/02-Secuencia.md",
+          "title": "Secuencia"
+        },
+        {
+          "kind": "states",
+          "file": "Integracion/Diagramas/06-POST-Reintento/03-Estados.md",
+          "title": "Estados y decisiones"
+        },
+        {
+          "kind": "class",
+          "file": "Integracion/Diagramas/06-POST-Reintento/04-Clases.md",
+          "title": "Clases y contratos"
+        }
+      ]
+    },
+    {
+      "endpoint": "POST /api/document-processing/storage/backfills",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.IniciarBackfillAsync(MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StartStorageProcessingBackfillRequestDto,System.Threading.CancellationToken)",
+      "document": "Integracion/07-POST-Backfill.md",
+      "useCase": "UC-02",
+      "historicalE2E": "E2E-07",
+      "diagrams": [
+        {
+          "kind": "use_case",
+          "file": "Integracion/Diagramas/07-POST-Backfill/01-Casos-De-Uso.md",
+          "title": "Caso de uso"
+        },
+        {
+          "kind": "sequence",
+          "file": "Integracion/Diagramas/07-POST-Backfill/02-Secuencia.md",
+          "title": "Secuencia"
+        },
+        {
+          "kind": "states",
+          "file": "Integracion/Diagramas/07-POST-Backfill/03-Estados.md",
+          "title": "Estados y decisiones"
+        },
+        {
+          "kind": "class",
+          "file": "Integracion/Diagramas/07-POST-Backfill/04-Clases.md",
+          "title": "Clases y contratos"
+        }
+      ]
+    },
+    {
+      "endpoint": "GET /api/document-processing/storage/operations/{operationId}",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ConsultarOperacionAsync(System.String,System.Threading.CancellationToken)",
+      "document": "Integracion/08-GET-Operacion.md",
+      "useCase": "UC-02",
+      "historicalE2E": "E2E-08",
+      "diagrams": [
+        {
+          "kind": "use_case",
+          "file": "Integracion/Diagramas/08-GET-Operacion/01-Casos-De-Uso.md",
+          "title": "Caso de uso"
+        },
+        {
+          "kind": "sequence",
+          "file": "Integracion/Diagramas/08-GET-Operacion/02-Secuencia.md",
+          "title": "Secuencia"
+        },
+        {
+          "kind": "states",
+          "file": "Integracion/Diagramas/08-GET-Operacion/03-Estados.md",
+          "title": "Estados y decisiones"
+        },
+        {
+          "kind": "class",
+          "file": "Integracion/Diagramas/08-GET-Operacion/04-Clases.md",
+          "title": "Clases y contratos"
+        }
+      ]
+    },
+    {
+      "endpoint": "POST /api/document-processing/storage/operations/{operationId}/resume",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ReanudarOperacionAsync(System.String,MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.ResumeStorageProcessingOperationRequestDto,System.Threading.CancellationToken)",
+      "document": "Integracion/09-POST-Reanudar-Operacion.md",
+      "useCase": "UC-02",
+      "historicalE2E": "E2E-09",
+      "diagrams": [
+        {
+          "kind": "use_case",
+          "file": "Integracion/Diagramas/09-POST-Reanudar-Operacion/01-Casos-De-Uso.md",
+          "title": "Caso de uso"
+        },
+        {
+          "kind": "sequence",
+          "file": "Integracion/Diagramas/09-POST-Reanudar-Operacion/02-Secuencia.md",
+          "title": "Secuencia"
+        },
+        {
+          "kind": "states",
+          "file": "Integracion/Diagramas/09-POST-Reanudar-Operacion/03-Estados.md",
+          "title": "Estados y decisiones"
+        },
+        {
+          "kind": "class",
+          "file": "Integracion/Diagramas/09-POST-Reanudar-Operacion/04-Clases.md",
+          "title": "Clases y contratos"
+        }
+      ]
+    },
+    {
+      "endpoint": "GET /api/document-processing/storage/documents/{documentId}/text",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ConsultarTextoDocumentoAsync(System.Int64,MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingTextQueryDto,System.Threading.CancellationToken)",
+      "document": "Integracion/10-GET-Texto-Documento.md",
+      "useCase": "UC-03",
+      "historicalE2E": "E2E-10",
+      "diagrams": [
+        {
+          "kind": "use_case",
+          "file": "Integracion/Diagramas/10-GET-Texto-Documento/01-Casos-De-Uso.md",
+          "title": "Caso de uso"
+        },
+        {
+          "kind": "sequence",
+          "file": "Integracion/Diagramas/10-GET-Texto-Documento/02-Secuencia.md",
+          "title": "Secuencia"
+        },
+        {
+          "kind": "states",
+          "file": "Integracion/Diagramas/10-GET-Texto-Documento/03-Estados.md",
+          "title": "Estados y decisiones"
+        },
+        {
+          "kind": "class",
+          "file": "Integracion/Diagramas/10-GET-Texto-Documento/04-Clases.md",
+          "title": "Clases y contratos"
+        }
+      ]
+    },
+    {
+      "endpoint": "GET /api/document-processing/storage/search",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.BuscarTextoGabineteAsync(MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingSearchQueryDto,System.Threading.CancellationToken)",
+      "document": "Integracion/11-GET-Busqueda-Texto.md",
+      "useCase": "UC-04",
+      "historicalE2E": "E2E-11",
+      "diagrams": [
+        {
+          "kind": "use_case",
+          "file": "Integracion/Diagramas/11-GET-Busqueda-Texto/01-Casos-De-Uso.md",
+          "title": "Caso de uso"
+        },
+        {
+          "kind": "sequence",
+          "file": "Integracion/Diagramas/11-GET-Busqueda-Texto/02-Secuencia.md",
+          "title": "Secuencia"
+        },
+        {
+          "kind": "states",
+          "file": "Integracion/Diagramas/11-GET-Busqueda-Texto/03-Estados.md",
+          "title": "Estados y decisiones"
+        },
+        {
+          "kind": "class",
+          "file": "Integracion/Diagramas/11-GET-Busqueda-Texto/04-Clases.md",
+          "title": "Clases y contratos"
+        }
+      ]
+    }
+  ],
+  "contentReview": {
+    "status": "reviewed_with_limits",
+    "observations": [
+      "Capacidad/actor y resultado específicos por verbo/ruta.",
+      "Secuencias de controller/caso de uso/repositorios/DB y proyección explícita; firmas reales y propietario de cada llamada code.",
+      "Replay de backfill no ejecuta alta ni otra escritura; comando nuevo comparte commit con el recorrido.",
+      "Estados de GET son decisiones/proyecciones, no mutaciones de intención/jobs.",
+      "GET operation separa estado de intención de estado público; backfill conserva estado persistido.",
+      "Texto distingue disponibilidad ready/partial/failed/processing/unsupported/pending/excluded/obsolete, prioridad de agregación y revalidación final.",
+      "POST202 termina en aceptación; procesamiento posterior del worker queda fuera del endpoint HTTP.",
+      "Clases/DTOs y relaciones DI/implementación contrastadas con inventario; dependencias previas fuera del inventario se justifican como external de contexto."
+    ],
+    "notApprovedByThisReview": [
+      "Comportamiento completo de todas las ramas",
+      "Nueva ejecución backend/E2E",
+      "UI compilada o desplegada"
+    ]
+  },
+  "documentationReview": {
+    "sourceDigest": "8cd9da22daac894a597501132c96df61f716c04e575ab3398048e9367e2a4387",
+    "fingerprint": "aa574faeec654a9d095433117ddaf4ebf10584e50bd0b89163824e0b92867f16",
+    "cached": false,
+    "findings": [],
+    "pending": [],
+    "currentHeads": [
+      {
+        "repo": "MiApp.DTOs",
+        "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs",
+        "head": "ca5b728ac8c3785930f42c8a654136ba3a1ee1dd"
+      },
+      {
+        "repo": "MiApp.Models",
+        "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+        "head": "431b0fd27d11b764a3268fb27a72c20b98d7d829"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+        "head": "30d5d4cff265534f6939b528fd11e99c8a0b8a77"
+      },
+      {
+        "repo": "MiApp.Services",
+        "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+        "head": "e5b862439afad83d66e3642eb05b94b6b61f6435"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+        "head": "915b43f2299e2f4da212b93b3bc9fa9c7267782e"
+      }
+    ]
+  },
+  "sourceContrast": {
+    "status": "passed",
+    "previousSourceDigest": "d764e6bd06143add15ee0a83a9600b2464c56e5e1c1ac59357225e505cb52175",
+    "currentSourceDigest": "8cd9da22daac894a597501132c96df61f716c04e575ab3398048e9367e2a4387",
+    "symbols": 522,
+    "structuralDifferences": [],
+    "reason": "Se agregan dos fuentes previas de contexto al digest. Las26 fuentes documentadas mantienen exactamente sus bytes; los522 símbolos no tienen diferencias estructurales.",
+    "productionFiles": [
+      {
+        "repo": "MiApp.DTOs",
+        "file": "DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDtoRules.cs",
+        "sha256": "004b644e82d00856f1dfe19d45259819cea03c6796138f2d15bdf971e2b63f99",
+        "unchanged": true
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "file": "DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingOperationDtos.cs",
+        "sha256": "856c5451030cb29364a1bcb18a9981dcd54607053e27533cb57ec214a6392e35",
+        "unchanged": true
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "file": "DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPolicyDtos.cs",
+        "sha256": "d90e21bbfbe6ed8648063f47da0a137c68798170656856bef8218eaa7221f73f",
+        "unchanged": true
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "file": "DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryDtos.cs",
+        "sha256": "350ec7679fa8a7c626d515796795c4530a574e434c9673c55d17aad44c4f6ada",
+        "unchanged": true
+      },
+      {
+        "repo": "MiApp.Models",
+        "file": "Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeModels.cs",
+        "sha256": "96a2e39b45dd688efd193a01927d9521b0d64493384595d7222ea0c27decf297",
+        "unchanged": true
+      },
+      {
+        "repo": "MiApp.Models",
+        "file": "Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeReadModels.cs",
+        "sha256": "e45365e3f67bea76e923985f65108f26bf00e190e560326a5abf4fa5cb280fed",
+        "unchanged": true
+      },
+      {
+        "repo": "MiApp.Models",
+        "file": "Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingQueryModels.cs",
+        "sha256": "3dace17dd41cb72ebf75c06ce19828c83679aad79f3f3bcc1f1c454fe324d6fe",
+        "unchanged": true
+      },
+      {
+        "repo": "MiApp.Models",
+        "file": "Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingQueryOptions.cs",
+        "sha256": "9740d946145de579325b026f4d5d346bd0430c0e0762f88149e5f39311787102",
+        "unchanged": true
+      },
+      {
+        "repo": "MiApp.Models",
+        "file": "Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingResultModels.cs",
+        "sha256": "1ad6e3930972ce7afd66a32962a93f36d2b36358e97c0e81f97de809f8e99654",
+        "unchanged": true
+      },
+      {
+        "repo": "MiApp.Repository",
+        "file": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeOperationRepository.cs",
+        "sha256": "40d801f967d9bec8f9f1e3098f4c91a03a7d25641f015719395d132ab20854e1",
+        "unchanged": true
+      },
+      {
+        "repo": "MiApp.Repository",
+        "file": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeReadRepository.cs",
+        "sha256": "37159cf03c9eb2c3c4a78521c7f780e9f904672f6e987ed09cabd4373a3b261e",
+        "unchanged": true
+      },
+      {
+        "repo": "MiApp.Repository",
+        "file": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingReadAuthorizationRepository.cs",
+        "sha256": "7684bff6d7b919de824edea34f3c336275e588f7b59b5d2ff3327cb49c9989ff",
+        "unchanged": true
+      },
+      {
+        "repo": "MiApp.Repository",
+        "file": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryRepository.cs",
+        "sha256": "01a05ac17922506a3fd3184a8fdda4ed56e5ce246a8bdf458b029efd637cddbd",
+        "unchanged": true
+      },
+      {
+        "repo": "MiApp.Repository",
+        "file": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingStore.cs",
+        "sha256": "bdec5bb963002fcfa5f11ff972f359643c5c971e4bd7ce8f800d88e29d2b8bdb",
+        "unchanged": true
+      },
+      {
+        "repo": "MiApp.Repository",
+        "file": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatchRepository.cs",
+        "sha256": "cd02e7b5b345048aeb4227b0a2c3df8730e9dffe985dae15e3bc3b099ffbbf4f",
+        "unchanged": true
+      },
+      {
+        "repo": "MiApp.Repository",
+        "file": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillRepository.cs",
+        "sha256": "fad6b7302ac2a869c62d6758b53a5eb50be274e5e876e3ce105a20fca0060c6f",
+        "unchanged": true
+      },
+      {
+        "repo": "MiApp.Repository",
+        "file": "Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/Comun/AgentContextRepository.cs",
+        "sha256": "98fe3b7804d11f014a17b1890973395ffa6e283bb97643dda64b6fac874fa7ac",
+        "unchanged": true
+      },
+      {
+        "repo": "MiApp.Services",
+        "file": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs",
+        "sha256": "98d99a7ddae40f86a2c40b7c2dc146bb079051a033120cdcc7abbcd6e52e198b",
+        "unchanged": true
+      },
+      {
+        "repo": "MiApp.Services",
+        "file": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingApiErrors.cs",
+        "sha256": "92f22a87d4c6095740edcd61810e748624f906a209ba3bd2b38f5289b375ad8e",
+        "unchanged": true
+      },
+      {
+        "repo": "MiApp.Services",
+        "file": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryService.cs",
+        "sha256": "c22edb01f73677436e21bf4b4fdb7d904311bdaf5cb277de08ef3c06441c9d4a",
+        "unchanged": true
+      },
+      {
+        "repo": "MiApp.Services",
+        "file": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextVersionService.cs",
+        "sha256": "5757921ffb1db1a1513018d8670139015ea33345a8759d3f5930d9186012d405",
+        "unchanged": true
+      },
+      {
+        "repo": "MiApp.Services",
+        "file": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingResultService.cs",
+        "sha256": "121fa7fdedc03b3e1f9c8b4839fc149f5e9eafb843262d1b81bf8816ab47b56d",
+        "unchanged": true
+      },
+      {
+        "repo": "MiApp.Services",
+        "file": "Service/DocumentProcessing/Core/DocumentProcessingErrorResponseFactory.cs",
+        "sha256": "8337e79a43490f5988078dcd11221bf65f471a6b48464add09384aca9f7b0500",
+        "unchanged": true
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "file": "Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingController.cs",
+        "sha256": "0cb492e14b38324b09f85a1718bf131dc7c4e96cc5cb6bd322c5360888cb47db",
+        "unchanged": true
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "file": "Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingHttpBoundaryAttribute.cs",
+        "sha256": "f55eccc0dfb89fecffe9042253cba74abe9e6e20bc523ba2759feb5963f4ca05",
+        "unchanged": true
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "file": "Infrastructure/DependencyInjection/DocumentProcessingServiceCollectionExtensions.cs",
+        "sha256": "3f2f64a194cd405a93818508bf54e8a2cbe444bfb302a2a0a5e3721326116a5e",
+        "unchanged": true
+      }
+    ],
+    "contextSources": [
+      {
+        "repo": "MiApp.Repository",
+        "file": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPolicyRepository.cs",
+        "sha256": "abf4e698b0366adaeb7e4724994bbd6f4610c53623479e2581130a8eb3a6abce",
+        "role": "context_only_not_inventoried_as_new_implementation"
+      },
+      {
+        "repo": "MiApp.Services",
+        "file": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPolicyResolver.cs",
+        "sha256": "2d44d17b470ce73e4ad686adabd5f392e1a78d3b1c08f638c39a42d34904856f",
+        "role": "context_only_not_inventoried_as_new_implementation"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/documentation-local.json -Refresh",
+      "exitCode": 0,
+      "result": {
+        "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Evidencias/documentacion-diagramas-endpoints.json",
+        "sha256": "112dd7685b54839483d1c951c5286d8cd69b723774c5a28427eb8d14a37e2c5e"
+      }
+    },
+    {
+      "command": "node Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Evidencias/verificar-contenido.cjs",
+      "exitCode": 0,
+      "observed": {
+        "jsonExamples": 27,
+        "endpointResponseExamples": 11,
+        "functionSheets": 126,
+        "localLinks": 993,
+        "individualIntegrationDocuments": 11,
+        "integrationJsonExamples": 25,
+        "endpointsWithDiagrams": 11,
+        "individualEndpointDiagrams": 44
+      },
+      "result": {
+        "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Evidencias/contenido-diagramas-endpoints.json",
+        "sha256": "8511f2e1089be0d5d8de4fcebbbb33dedbe50ccab47a31dd754fa87252c569e5"
+      }
+    },
+    {
+      "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/documentation-local.json -ExportPath .tmp/scrum453-implementation/inventario-diagramas-contexto.json",
+      "exitCode": 0,
+      "role": "inventory_export_only_not_validation",
+      "comparison": {
+        "symbols": 522,
+        "structuralDifferences": 0
+      }
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check -- Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada",
+      "exitCode": 0
+    }
+  ],
+  "files": [
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/01-GET-Politica.md",
+      "sha256": "daa578fec76a55181e07faa613aa36aaf706d65f4d26443b4d0411752ed64325"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/01-GET-Politica/README.md",
+      "sha256": "8d07c3fba384904ee9a5de6e9f1ed6c6e182b02edde27ee0992e3db02ea6fac3"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/01-GET-Politica/01-Casos-De-Uso.md",
+      "sha256": "bddb6e600a369a4a960432ed644713024b51f3242f1d66188cd150619420fbe2"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/01-GET-Politica/02-Secuencia.md",
+      "sha256": "ea23c84217ed39283a57d5390d0b1658c8b42ab93f0ca4856a72eccb8a4760c2"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/01-GET-Politica/03-Estados.md",
+      "sha256": "136654c76f9307f675a77bd0fefdfc468da17490dcd89bf1e2998498ba094a36"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/01-GET-Politica/04-Clases.md",
+      "sha256": "8b331649eb4683f694c1bdb2bf0b4970fd804d243acb562da31c2f1146c9e5f1"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/02-PUT-Politica.md",
+      "sha256": "5e47c3d0013cf0ba5b9de562e5c63b0a0c45818480bdd13e6f298a67563f39dd"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/02-PUT-Politica/README.md",
+      "sha256": "e99e64b4be223f360968578f8730f5ca222c763bb8a1635a4ac07d3a04d6ad2c"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/02-PUT-Politica/01-Casos-De-Uso.md",
+      "sha256": "2248f807a50021e0cf53f53c8d7f2000599679484997ca78a0577c461399d05e"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/02-PUT-Politica/02-Secuencia.md",
+      "sha256": "3f645d76281a88a9b66875e5691fcb658f728fd604e5373d04e694d270efd067"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/02-PUT-Politica/03-Estados.md",
+      "sha256": "1787f5dbbd11a87e95491aadec984d5c2d203a96e8e36e9bf199eb38d5be8154"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/02-PUT-Politica/04-Clases.md",
+      "sha256": "68e6a41101ecea66c7ff69f38d4a7e61be1861171fa6b600f210986776a8e756"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/03-PUT-Pausa.md",
+      "sha256": "0622f32bd1f9b5ea4266d9891be93358dc9008fff952bad36d4e066ce5399cc3"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/03-PUT-Pausa/README.md",
+      "sha256": "07bb7b70967ee101cb7450245a8a979c4003c407c8d791ad57291cfa8eb09825"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/03-PUT-Pausa/01-Casos-De-Uso.md",
+      "sha256": "1a718926a5d14d46968793036cacdc7f1b424b3a85a6d7562df21ea2b67dc570"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/03-PUT-Pausa/02-Secuencia.md",
+      "sha256": "4d4b9e47488f8028bff58c24b13e66f968393493c622ee90931676f2aee3d04c"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/03-PUT-Pausa/03-Estados.md",
+      "sha256": "773383383be55a42a88a7f58ac381221be4650914214456db17292331803016e"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/03-PUT-Pausa/04-Clases.md",
+      "sha256": "668ad41b1933e5231457f6cd6578e73ef9f2cae9a08a7126caaf6e668cf27527"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/04-GET-Intenciones.md",
+      "sha256": "6449ba16a4c103249d290d760658e6c0e2a20b84a4aae2685c0f34e5a9545ed3"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/04-GET-Intenciones/README.md",
+      "sha256": "cd7a601446975c7a367b110b5854e5ea25ef31f7a34ce914b8e4b0c94512a28f"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/04-GET-Intenciones/01-Casos-De-Uso.md",
+      "sha256": "586e1e022852c67eac43d563aa589b6fa9e0f3947d73d235f80a9a32dff99e1f"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/04-GET-Intenciones/02-Secuencia.md",
+      "sha256": "47c387d459d7c1688ac894d404fa5edc0238146c1e0022511b435ac54f1f19f5"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/04-GET-Intenciones/03-Estados.md",
+      "sha256": "3e216500cf4741ae27eb66b422e5218fe34a5c429d1a53013613f670cce6f9d6"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/04-GET-Intenciones/04-Clases.md",
+      "sha256": "c1a8e29696ae4220db38a468e7e10473e9287b72f7ca2ed71b487243ea0837d4"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/05-GET-Intencion.md",
+      "sha256": "f5280c7d002e98ebd394cca9724880cb26e72528cc4a9bcd5c86d25f871a9cc9"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/05-GET-Intencion/README.md",
+      "sha256": "1e5f0a31911e5d37c8d9be65743000aa29d7348f2ad460c0fbc0cdcd75604611"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/05-GET-Intencion/01-Casos-De-Uso.md",
+      "sha256": "860db9f3186cc8420e033a2b3dfc0c0e4a0fa9fe5d373c7e9b6be0558bbee80b"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/05-GET-Intencion/02-Secuencia.md",
+      "sha256": "ab75bd14bdd8d1100daaa68a3e84b0fe016087c5377dd686c585743ab5a89988"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/05-GET-Intencion/03-Estados.md",
+      "sha256": "ed1aedecb71a05b0cef17f2e63a276eb19d3b887de003aeb41f40514e0cc9219"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/05-GET-Intencion/04-Clases.md",
+      "sha256": "8726d759aeb3aeda22e2bc138e162dc6902bfe7698251e3b77890996b862f254"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/06-POST-Reintento.md",
+      "sha256": "aa98c8810fb6e61089f40f7f1ddece24717847d4909c09dd079b9f173ae4f087"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/06-POST-Reintento/README.md",
+      "sha256": "6f85b7246851da380f3aef8bdf8ea3075ad4c182ca0bdad4bc0f994b37dbe454"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/06-POST-Reintento/01-Casos-De-Uso.md",
+      "sha256": "794cfb6c8274b645d2d6c821c8f403e2d41c2f70ea65011cdccd8369431af6dc"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/06-POST-Reintento/02-Secuencia.md",
+      "sha256": "d7c7106f6da3eae95d1dd9e8cbce3371bd46618b16c9f3bb59937f553e8cc5dc"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/06-POST-Reintento/03-Estados.md",
+      "sha256": "4ffbcf596061d9a05d2e261cf1db5e02e51f38eb1e2078b299b315e3d5491bd4"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/06-POST-Reintento/04-Clases.md",
+      "sha256": "73ae0a6c717fd57312a09a3f859a31eb8a3e4303c393157172904dd7a3c310e0"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/07-POST-Backfill.md",
+      "sha256": "921c7d70450ea87799653a19589cfbdef7d63df858a07a279917de6c3a39b7c0"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/07-POST-Backfill/README.md",
+      "sha256": "95d57dad2afc000d9c865dffd5e36db98cc95f1bef174577c8431c23f50ad09c"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/07-POST-Backfill/01-Casos-De-Uso.md",
+      "sha256": "bb9fe0b34605c6eff8a7a1dfc752464373d3d76810124ac9129e4e9732f8d42b"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/07-POST-Backfill/02-Secuencia.md",
+      "sha256": "fd0dd5f52d0ad61cdeb5f3fb771e0e21da87e8b34147b8c3adec9a2dea33e540"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/07-POST-Backfill/03-Estados.md",
+      "sha256": "40137bd4affdbada9bcfc5a2e9d9b89d58cfbceab53d429665d921459d2fa5b6"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/07-POST-Backfill/04-Clases.md",
+      "sha256": "de67e8802e92fcd6c9afbd7ffbb88871c77f0c0c0186d1c79da69f0201f63045"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/08-GET-Operacion.md",
+      "sha256": "2bde99e17af943feba420ec476102fab935f575c414cabbd23898d64e6e4e57c"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/08-GET-Operacion/README.md",
+      "sha256": "a2c052bfbf888a426ff7df693789630a8b7acca2a7c01f465351d244c98430ee"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/08-GET-Operacion/01-Casos-De-Uso.md",
+      "sha256": "14084f19a4135861cb8a712d26ec0602d29076022cb71926ebef0968da81dc05"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/08-GET-Operacion/02-Secuencia.md",
+      "sha256": "fd9c17a1adf4d15530c49eee200412b5efeabd3c1e945e4fe56ac13715276261"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/08-GET-Operacion/03-Estados.md",
+      "sha256": "d82de069222ce5ff20da5d408ba59a6ce947ea063baa29f84df1285c36090365"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/08-GET-Operacion/04-Clases.md",
+      "sha256": "b2f1165c8d6d901cd23a30e82e16663c3012f89e0a6cbca14afcb93ed10a53d5"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/09-POST-Reanudar-Operacion.md",
+      "sha256": "408df3eaeddb17f725059cd34a88e96bb60d586862ab3048d28df820f36445c5"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/09-POST-Reanudar-Operacion/README.md",
+      "sha256": "9117f11885345b1fcafde8412f22c99dfc95c027c460020edf35af8091946c63"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/09-POST-Reanudar-Operacion/01-Casos-De-Uso.md",
+      "sha256": "afca6cee52c6ef084e1adb589a66f00064cecbd6d0814c4f2ae7739433b182db"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/09-POST-Reanudar-Operacion/02-Secuencia.md",
+      "sha256": "bd62610b0a8ff633e8cbbd27b4b410ce0c1e24a661db5a7f2685ab071920335e"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/09-POST-Reanudar-Operacion/03-Estados.md",
+      "sha256": "669d300037216cba3380837d3d2b58abdcdbc5c0fa4710a7936c62877edd3854"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/09-POST-Reanudar-Operacion/04-Clases.md",
+      "sha256": "508a2681e9fce29dc24ddb662fdefce476d46e5dd611b45aaee3016ecc887658"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/10-GET-Texto-Documento.md",
+      "sha256": "d5e9c5150de54c1ed460bcad7ad5f034e8d1846814d58a6f5cf52a25b48e0e7c"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/10-GET-Texto-Documento/README.md",
+      "sha256": "dca4529148e5091562b31aa1c1d0d4a4e0f707d0625ccc597e3e3b0ab87989f6"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/10-GET-Texto-Documento/01-Casos-De-Uso.md",
+      "sha256": "d205e196d2717a9a4fbd33e68a0e04075eaf21739ddc1ef79f26e80902418d31"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/10-GET-Texto-Documento/02-Secuencia.md",
+      "sha256": "4dbd4c1a439de31d281a9ce6884e327e96d05c1f9899db912dba178e0abfd977"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/10-GET-Texto-Documento/03-Estados.md",
+      "sha256": "08db9f0fba6ac08b4a471cfa41f8d4ef42e792c025c6353268b6f353d0cb04dd"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/10-GET-Texto-Documento/04-Clases.md",
+      "sha256": "68ef087ed5a346c97b586cb178eb75c090141ff601adcf3d15bc90125f1f402d"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/11-GET-Busqueda-Texto.md",
+      "sha256": "19fe6d765edda36a2f69c37a16a45a3fb7925cd3e723a9ad5f0515033d687720"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/11-GET-Busqueda-Texto/README.md",
+      "sha256": "3ef649d740beec8f86e1f3db51240b2945aeadefd48a41d309277e1116e56509"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/11-GET-Busqueda-Texto/01-Casos-De-Uso.md",
+      "sha256": "5d6c42227abdc1aee11461e031fd539f1a4bb6ca661703c5e8edd4ceaa557c87"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/11-GET-Busqueda-Texto/02-Secuencia.md",
+      "sha256": "f607402b83a6300e8a3a5777f73dc09bea9dab153858cd20a4f82b6d9ebed277"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/11-GET-Busqueda-Texto/03-Estados.md",
+      "sha256": "71b2fc48f4d7f7f65eacefdd40143ebe1e4b95e35d8e6d04980c1ef4ab8a47f5"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/11-GET-Busqueda-Texto/04-Clases.md",
+      "sha256": "4806ce97ae3174a46a3c65324001194db1010a2615984d3b3f3f2774d490cf88"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/README.md",
+      "sha256": "d4370b83d7f87d866f4f48718c2ec1322165d1702744b9b58fa1d228fdf4f683"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/README.md",
+      "sha256": "0ae672df006a1d774c4c014bc9977296622328261ba38df9de56db008ca1b8e4"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/indice-diagramas.json",
+      "sha256": "071e53d96f7618637b4d7561854053f65fb4d8e4523e972be6b2096f0078b495"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/README.md",
+      "sha256": "3c0c0a17c1ca7971be965e008dcda977c27f218affab36c6cc520e07f4c84174"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/07-Pruebas.md",
+      "sha256": "9511403de060b9a5dc6fb9e4b4bf2e4d3a45cf7e76fb96c807f91b0e4582f7af"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/diagram-contract.json",
+      "sha256": "3e84aaca85352bb6d04809416660e66f7bdd32b1b6577e5dd583c665d93923f4"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/documentation-local.json",
+      "sha256": "63ce31007bd3db53dabfb9de55ecbda01414ff1e16a03874a4e2aa3b16e32200"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Evidencias/verificar-contenido.cjs",
+      "sha256": "8c621f6c9673ce0efd8803d509fd7edc79246d671a38b63e170b35b7c55bb439"
+    }
+  ],
+  "apiErrorReview": {
+    "scope": "not_applicable",
+    "reason": "Cambio documental; no modifica contratos ni manejo de errores runtime."
+  },
+  "productionCsharpMethodsChanged": 0,
+  "preservedHistoricalEvidence": [
+    "Evidencias/integracion-por-endpoint.json",
+    "Evidencias/documentacion-integracion-endpoints.json",
+    "Evidencias/correccion-documental.json",
+    "Evidencias/E2E/resultado.json",
+    "Evidencias/cierre-verificado.json"
+  ],
+  "limitations": [
+    "La validación local acredita estructura/referencias/consistencia del alcance, no fidelidad total de comportamiento.",
+    "El contraste manual de diagramas no sustituye las pruebas runtime históricas, que no se reejecutan por esta documentación.",
+    "Sin cambios en API/settings, despliegue, worktrees, CI ni privacidad remota."
+  ]
+}
