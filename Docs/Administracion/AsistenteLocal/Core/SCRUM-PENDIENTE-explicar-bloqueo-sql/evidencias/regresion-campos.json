@@ -1,0 +1,67 @@
+{
+  "resultado": "passed",
+  "fechaUtc": "2026-12-01T15:19:03.182Z",
+  "alcance": "UI Chromium real; sesión/validación real HttpListener Production. Catálogos y envío de planes interceptados solo en navegador. Sin DB ni datos reales.",
+  "casos": [
+    {
+      "nombre": "responsable-vacio-cero-decimal-y-fuera-de-rango",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "motivo-vacio-y-espacios-identifica-campo-sin-peticion",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "motivo-largo-y-multilinea-detectados",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "corregir-campo-limpia-error-y-borrador-sin-reservas-envia",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "reserva-id-sin-referencia",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "referencia-sin-id",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "reserva-decimal-o-fuera-de-rango",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "reservas-repetidas-identifica-segundo-id",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "busqueda-login-vacio-se-detecta-antes-de-consulta",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "constructor-no-edita-json-si-nombre-o-codigo-invalidos",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "constructor-ruta-y-orden-invalidos-identificados",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "constructor-valido-servidor-real-y-contenedor-sin-ruta",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "perfil-definir-exige-nombre-y-requerir-lo-omite",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "asignacion-opcional-valida-destinatario-solo-si-activa",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "asignacion-valida-preserva-payload-y-no-hay-errores-js",
+      "resultado": "passed"
+    }
+  ]
+}

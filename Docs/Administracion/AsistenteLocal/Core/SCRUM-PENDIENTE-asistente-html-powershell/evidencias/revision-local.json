@@ -1,0 +1,414 @@
+{
+  "fechaUtc": "2026-12-01T02:58:55.035Z",
+  "resultado": "PASS",
+  "alcance": "Revision local PS/HTML/JS; no Roslyn; no certificacion E2E del producto",
+  "fuentes": [
+    {
+      "path": "DocuArchiCore.csproj",
+      "sha256": "dfe32d78051ebe0c2f356ef0d977de2f73b44aeb8fc8d57987525054c362dab4"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "19995e96adc7f8596a1b6b94b715c5911eaab6ed14a6508b1df263ec73835a11"
+    },
+    {
+      "path": "Tools/administracion-local/iniciar-asistente.ps1",
+      "sha256": "4abf6a16bef710ce282e9e20ce0c221e38cd4172b58cb72ca64f3a346e32d218"
+    },
+    {
+      "path": "Tools/administracion-local/asistente.html",
+      "sha256": "a7e1a716f44b2af207eeb44cca0fdeda1d3a3e4606d5fd898ebecde07fddedbf"
+    },
+    {
+      "path": "Tools/administracion-local/config/conexiones.example.json",
+      "sha256": "06e6b2f8a22dd4007e0334245d9e676b4c08853ce16c89f2535ee6a5cd5f400c"
+    },
+    {
+      "path": "Tools/administracion-local/src/ConsultasRbac.ps1",
+      "sha256": "c72364caceb3caf2c72cd735daafa1ac940fd27f27343efe81a7b2c888b120c1"
+    },
+    {
+      "path": "Tools/administracion-local/src/Diagnostico.ps1",
+      "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+    },
+    {
+      "path": "Tools/administracion-local/src/InformesHtml.ps1",
+      "sha256": "305113a8b574323b404c1fe1230de64ede58f1be193bde4d1b1d3ec02393ba4c"
+    },
+    {
+      "path": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "sha256": "e2a2290e6c7fb579e99c2c5fa5f52c4771463a3b53fdfefa1bf0b8370a63df7d"
+    },
+    {
+      "path": "Tools/administracion-local/src/PlanRbac.ps1",
+      "sha256": "108c8e23502102972ac34dec014035c8808ce4aad0bd26fa3f7d1e8cee0ee222"
+    },
+    {
+      "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "sha256": "302a2ddc913eb256a3e8774fe500068629176e0d3a9a4879cf1f6aba531e18f9"
+    }
+  ],
+  "pruebas": [
+    {
+      "path": "Tools/administracion-local/tests/aceptacion.mjs",
+      "sha256": "839b67aae7a18af985872dbf1661e2641a3ee7b4821fd5f2a0bba0c8ca46ba14"
+    },
+    {
+      "path": "Tools/administracion-local/tests/ayudas-campos.mjs",
+      "sha256": "c9f67c6fe95cecacd005797377ed60cd9bd45efe374ca4394f4eb7379ab23bc5"
+    },
+    {
+      "path": "Tools/administracion-local/tests/ayudas-casos.mjs",
+      "sha256": "08abe6d58263a055b5f503d7de7e289827aa800d67cafce0fc942ba988853d9c"
+    },
+    {
+      "path": "Tools/administracion-local/tests/componentes.mjs",
+      "sha256": "84434298972d4b64aaba0e5b108b6abe852179303d13fd8820c855d2000a1d02"
+    },
+    {
+      "path": "Tools/administracion-local/tests/comprobar-configuracion.ps1",
+      "sha256": "c8a7099790fd87d3c63310dd704140b338f88ef80ccb22ed0214b239c8b15a53"
+    },
+    {
+      "path": "Tools/administracion-local/tests/consulta-timeout.ps1",
+      "sha256": "c85c7538d69f2ad5804b92829a578be4ef731865a2a975660f76aa03875dc9bd"
+    },
+    {
+      "path": "Tools/administracion-local/tests/diagnostico-componentes.ps1",
+      "sha256": "525b3d0bf7976d6652abbbdfb2381d82af4993765a875ec2bc5556ef8ef62ed4"
+    },
+    {
+      "path": "Tools/administracion-local/tests/errores-http.mjs",
+      "sha256": "81d71ba20b4251624e524fe8a49d6b07dc1e41685f379225820f8d34a22bc8a6"
+    },
+    {
+      "path": "Tools/administracion-local/tests/exportacion-componentes.ps1",
+      "sha256": "da6639fad49bf9fdb16184ad7e763813064aacb39ca97beed8744208d16763d8"
+    },
+    {
+      "path": "Tools/administracion-local/tests/fronteras-componentes.ps1",
+      "sha256": "ba00795e471e257a5e30d66fc0b9a4266f1a9a3d2c5fa03670532c664b606301"
+    },
+    {
+      "path": "Tools/administracion-local/tests/inicio-predeterminado.mjs",
+      "sha256": "71ec3e068d63c63398671b1940322832762ec2e267c99883815f563c04269833"
+    },
+    {
+      "path": "Tools/administracion-local/tests/navegador.mjs",
+      "sha256": "aa1c3139f57c8c54f704ed1b03d5c390145e245cc101c0dfe566eefe02277832"
+    },
+    {
+      "path": "Tools/administracion-local/tests/registrar-revision.mjs",
+      "sha256": "04c725e86e5b4a6b404a5d98b66d2dbd53c60f0dd0a5a9b8d5dfd7aa75737886"
+    },
+    {
+      "path": "Tools/administracion-local/tests/servidor-diagnostico.ps1",
+      "sha256": "01354bad34503a9aa010d89199340bf3fc3881a34d79dffa5234fcaef389ddd6"
+    },
+    {
+      "path": "Tools/administracion-local/tests/validar-sintaxis.ps1",
+      "sha256": "1bcb313e122569902f74843c42eb2f0a64347b8526e9357f58705c1ab8cc0991"
+    },
+    {
+      "path": "Tools/administracion-local/tests/verificar-aislamiento-sdk.mjs",
+      "sha256": "9037a519d5e2c17790f322af6fe1d0211bfe6d465df0df8ac9153cc8119dcceb"
+    }
+  ],
+  "resultados": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/evidencias/aceptacion.json",
+      "sha256": "b3289d88dba0df7d25eddfeaa70ae9c5a5aca161671430609b6fc67b9fe778f8"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/evidencias/errores-http-production.json",
+      "sha256": "d91ba6b6636a89a10a65b3292e9142300f763e813a7beafbb4b834cfe1f5d1fc"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/evidencias/sdk-aislamiento.json",
+      "sha256": "c1cd04c7e28cf5363ed916eb0cabf14d5feab294d269c3ea6a7f74a44b907768"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/evidencias/componentes.json",
+      "sha256": "37c6397d582937ce773da41fe7400d8068e0d570d857c5bf22582e8184afc03c"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/evidencias/inicio-predeterminado.json",
+      "sha256": "b6aa55b8bbe995a9f5ea28f1fbd40016f2cffbd10ffc320c12391d5dec23bb13"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/evidencias/ayudas-campos.json",
+      "sha256": "08928d607396d0254128a3b5b898d0ff34ca0dbe7ac8f235ddb9f952c14797ee"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/evidencias/ayudas-casos.json",
+      "sha256": "1d6fcc4542df0ce7915c2cdc2c598ee9d9b55c98e21366a48409d93c142212ce"
+    }
+  ],
+  "funciones": [
+    {
+      "archivo": "Tools/administracion-local/src/ConsultasRbac.ps1",
+      "nombre": "Leer-ConfiguracionAsistente"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/ConsultasRbac.ps1",
+      "nombre": "Comprobar-ProveedorAsistente"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/ConsultasRbac.ps1",
+      "nombre": "Obtener-ConexionConfigurada"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/ConsultasRbac.ps1",
+      "nombre": "Convertir-FalloProveedor"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/ConsultasRbac.ps1",
+      "nombre": "Abrir-ConexionLectura"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/ConsultasRbac.ps1",
+      "nombre": "Leer-FilasCatalogo"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/ConsultasRbac.ps1",
+      "nombre": "Leer-TablaRbac"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/ConsultasRbac.ps1",
+      "nombre": "Leer-MetadatosLectura"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/ConsultasRbac.ps1",
+      "nombre": "Leer-EsquemaRbac"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/ConsultasRbac.ps1",
+      "nombre": "Obtener-SnapshotRbac"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/ConsultasRbac.ps1",
+      "nombre": "Seleccionar-PaginaRbac"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/ConsultasRbac.ps1",
+      "nombre": "Consultar-CatalogoRbac"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/Diagnostico.ps1",
+      "nombre": "Lanzar-FalloAsistente"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/Diagnostico.ps1",
+      "nombre": "Obtener-FalloControlado"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/Diagnostico.ps1",
+      "nombre": "Agregar-FalloSecundario"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/Diagnostico.ps1",
+      "nombre": "Convertir-AObjetoSimple"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/Diagnostico.ps1",
+      "nombre": "Convertir-AJsonAsistente"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/Diagnostico.ps1",
+      "nombre": "Obtener-HuellaAsistente"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/Diagnostico.ps1",
+      "nombre": "Obtener-SecretoAsistente"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/Diagnostico.ps1",
+      "nombre": "Comparar-SecretoAsistente"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/Diagnostico.ps1",
+      "nombre": "Comprobar-ClavesAsistente"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/Diagnostico.ps1",
+      "nombre": "Obtener-NumeroAsistente"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/Diagnostico.ps1",
+      "nombre": "Obtener-TextoAsistente"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/Diagnostico.ps1",
+      "nombre": "Crear-RespuestaAsistente"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/Diagnostico.ps1",
+      "nombre": "Registrar-OperacionAsistente"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/InformesHtml.ps1",
+      "nombre": "Crear-InformeHtmlRbac"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "nombre": "Crear-ReferenciaRbac"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "nombre": "Obtener-RegistrosPlan"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "nombre": "Convertir-ValorSqlRbac"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "nombre": "Crear-PredicadoFilaRbac"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "nombre": "Crear-CondicionesSnapshotSql"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "nombre": "Crear-SqlEnsayoRbac"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "nombre": "Crear-SqlVerificacionRbac"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "nombre": "Resolver-ValorRegistroActual"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "nombre": "Comparar-PlanAplicadoRbac"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "nombre": "Exportar-PaqueteRbac"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/PlanRbac.ps1",
+      "nombre": "Buscar-RegistroCodigo"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/PlanRbac.ps1",
+      "nombre": "Comprobar-CodigoRbac"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/PlanRbac.ps1",
+      "nombre": "Comprobar-TextoDestino"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/PlanRbac.ps1",
+      "nombre": "Crear-NodoMenuPropuesto"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/PlanRbac.ps1",
+      "nombre": "Comprobar-PadreAdministrativo"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/PlanRbac.ps1",
+      "nombre": "Agregar-PermisoPlan"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/PlanRbac.ps1",
+      "nombre": "Crear-ModeloPlanRbac"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/PlanRbac.ps1",
+      "nombre": "Crear-PlanRbac"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/PlanRbac.ps1",
+      "nombre": "Obtener-PlanPublico"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/PlanRbac.ps1",
+      "nombre": "Obtener-PlanSesion"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/PlanRbac.ps1",
+      "nombre": "Releer-SnapshotPlan"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "nombre": "Leer-CuerpoAsistente"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "nombre": "Obtener-SesionAsistente"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "nombre": "Resolver-PeticionAsistente"
+    },
+    {
+      "archivo": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "nombre": "Iniciar-ServidorAsistente"
+    }
+  ],
+  "diagramas": {
+    "archivo": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/02-Arquitectura.md",
+    "cantidad": 4
+  },
+  "limitaciones": [
+    "MySQL y proveedor: solo la combinacion en aceptacion.json",
+    "Fixture sintetico aislado, no datos productivos",
+    "Sin pantalla React ni autenticacion/autorizacion del producto",
+    "Sin nuevos jobs CI",
+    "Identificador SCRUM pendiente de asignacion"
+  ],
+  "revisor": "Codex",
+  "sourceDigest": "276187be3c07b015724027bf76268a943946528517120ca54b9d3dd7137aa485",
+  "documentacion": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/00-Indice.md",
+      "sha256": "da046e50b1605fcbc2517a89db648c9bac2640d46f91aa7a80fc2c2ff75eeb69"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/01-Operacion.md",
+      "sha256": "32487f624ea8375be6f2da679d6a56c54026d74a1614fa1bc342619c798d450e"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/02-Arquitectura.md",
+      "sha256": "b2e4b3c078f722a85b7e89645caef1adcadc4d6aa1012e3b786963b23bf94f9f"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/03-Pruebas.md",
+      "sha256": "3de3cb0aa77ff48d56b36c0fcf3d9c4447c1a746c918e50034151fe39fe9a02e"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/04-Inventario.md",
+      "sha256": "e96fd3aefc99b72421f5999908320626585ff2266cb356c14e91d605863d80cf"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/05-Referencia-Visual.md",
+      "sha256": "dce65f2465463f997792e9bbe2a9257203ccdcabb1d0453ba5aee7be7b6e0187"
+    }
+  ],
+  "contexto": [
+    {
+      "path": "Docs/Architecture/Administracion/Sql/01-admin-rbac-menu-base.sql",
+      "sha256": "7be6be95a9a981401d54e56c80426effb07f7cc38f31658b88e3021a6fbb7960"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/Prototipos/asistente-rbac-terminal.html",
+      "sha256": "25a439173d0cf4e35871370b57c86a488e4f6c7ab294a621d068af919f03d0e3"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md",
+      "sha256": "005d89e519444a8b87fd48c9326c970aeecdd1747f9816ff905f68b0634f7a3f"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md",
+      "sha256": "61eb3e82e4f0469120a2e3c390021d6e931ff049f951f34c071af5210033d2ed"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md",
+      "sha256": "e15be5f533c4a439a1f001138fbd9dbc1fe1d548dfb095c1439d9607d6030514"
+    }
+  ]
+}

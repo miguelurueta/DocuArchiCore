@@ -1,0 +1,26 @@
+{
+  "phase": "implementation",
+  "status": "implemented_locally",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-01T14:47:29.194Z",
+  "reviewedHead": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "checkoutIncludesUncommittedImplementation": true,
+  "apiErrorReview": {
+    "scope": "not_applicable",
+    "reason": "Cambio exclusivamente frontend: validacion por campo antes de solicitar, estilos y foco. No crea ni modifica endpoint, contrato serializado, codigos/estados/mensajes HTTP o manejo de causa del servidor. Se conserva solicitar y CSRF."
+  },
+  "codeReadabilityReview": {
+    "scope": "not_applicable",
+    "reason": "Sin metodos C# nuevos/modificados. Inventario y revision semantica manual JS en documentos propios."
+  },
+  "documentationReview": {
+    "scope": "manual_incremental_javascript",
+    "status": "passed_with_explicit_scope",
+    "evidence": {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-validacion-campos/evidencias/revision-local.json",
+      "sha256": "4a52b961b77514af97ff56f2919f8b76cbecf581c79a55bfe0fe2f1dd9571e25"
+    },
+    "reason": "Codigo y validadores de contexto inspeccionados, inventario incremental, casos, cuatro vistas, evidencia y hashes; no declara PASS Roslyn DOC v1."
+  },
+  "note": "3/3 tareas, 15 pruebas de campos y 10 de sesion PASS. Recursos actuales verificados y otra pestaña abierta en la instancia existente; sin reiniciar ni cerrar la ventana previa."
+}

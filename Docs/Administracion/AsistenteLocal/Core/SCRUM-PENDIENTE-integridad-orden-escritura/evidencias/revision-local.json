@@ -1,0 +1,146 @@
+{
+  "status": "verified_documentation_against_metadata_and_generator",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-03T17:46:46.614Z",
+  "scope": "Diagrama SVG de integridad y flujo de escritura dentro del manual; lectura real solo de metadatos, sin modificar datos/esquema.",
+  "apiErrorReview": {
+    "scope": "not_applicable",
+    "reason": "Documentacion/visualizacion estatica; sin nuevas APIs, contratos, errores, autorizacion o serializacion modificados."
+  },
+  "codeReadabilityReview": {
+    "scope": "not_applicable",
+    "reason": "Sin metodos C# ni funciones productivas nuevas/modificadas; el script PS es temporal de revision."
+  },
+  "documentationReview": {
+    "scope": "manual_diagram_content_incremental",
+    "reason": "Siete entidades,10 columnasPK y14FK comparadas con metadatos; siete etapas comparadas con Obtener-RegistrosPlan y orden padres/hijos en fuente; vistas/capturas/enlaces revisados. Sin adopcion/certificacion Roslyn DOC v1."
+  },
+  "commands": [
+    {
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/leer-integridad-rbac.ps1",
+      "outcome": "passed",
+      "scope": "Solo SELECT information_schema de PK/FK, conexion ya autorizada; sin registros/DDL/DML"
+    },
+    {
+      "command": "node .tmp/verificar-integridad-orden.mjs",
+      "outcome": "passed",
+      "scope": "Correspondencia SVG/metadata y etapas/fuente, HTTP/file offline,320/oscuro/teclado/print; sin SQL aplicado"
+    },
+    {
+      "command": "node Tools/administracion-local/tests/ayuda-perfiles-navegador.mjs",
+      "outcome": "passed",
+      "cases": 6
+    }
+  ],
+  "sources": [
+    {
+      "path": "Tools/administracion-local/ayuda-perfiles.html",
+      "sha256": "ab00cb4c5771a590710a6f7fedba21460e1c696105a081d1fbaa013e8e313bff"
+    },
+    {
+      "path": "Tools/administracion-local/README.md",
+      "sha256": "44e16fcbeb1d999fc88c2b2dfe5bbca509f81f7a62065d4bb65ff8fe933cedbe"
+    }
+  ],
+  "documents": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-integridad-orden-escritura/README.md",
+      "sha256": "94decf3d65ebcff045cdef3b05e624aca11ff7b21463bdf34b3cde7971cbb201"
+    }
+  ],
+  "context": [
+    {
+      "path": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "sha256": "4213160beb085b1adf6d895dea5cac52b393cc68a25695a2e69c8ad90e78c396"
+    },
+    {
+      "path": "Tools/administracion-local/src/DesplieguesRbac.ps1",
+      "sha256": "8c34aa37c027f75ce487d043c5a2a4e4e66279c8455d0a5b57d968a6d8aabb4d"
+    },
+    {
+      "path": "Tools/administracion-local/src/ConsultasRbac.ps1",
+      "sha256": "004e98dbb29cd2a5af3fc8c6f63c8f0c04480b7fc48a86684ede0946b7d64d1e"
+    },
+    {
+      "path": "Tools/administracion-local/src/Diagnostico.ps1",
+      "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Sql/01-admin-rbac-menu-base.sql",
+      "sha256": "7be6be95a9a981401d54e56c80426effb07f7cc38f31658b88e3021a6fbb7960"
+    }
+  ],
+  "localVerificationScripts": [
+    {
+      "path": ".tmp/leer-integridad-rbac.ps1",
+      "sha256": "6bb6590dbe1a0b1aa631add68f3ce9af3567e5a412841492f4281d445129edb7"
+    },
+    {
+      "path": ".tmp/verificar-integridad-orden.mjs",
+      "sha256": "8034227b267f2b64dc5dda76ef624c39787feebbf6b5e7aee212930d36a92fe7"
+    }
+  ],
+  "results": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-integridad-orden-escritura/evidencias/metadatos-integridad-real.json",
+      "sha256": "70fb24e88757613c1f6bbaf13e6c098f695671a403724b9ce4825f907ec1ce93"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-integridad-orden-escritura/evidencias/verificacion-diagrama-orden.json",
+      "sha256": "9efccb8e0d4d19f048ddae4362238ac76bff6bf400136365e485471c411f953c"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-integridad-orden-escritura/evidencias/regresion-ayuda.json",
+      "sha256": "d1210574a4298bbf4631806856011769c5b39dfae9ba610a7e24516dc4e93b99"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-integridad-orden-escritura/evidencias/diagrama-integridad.png",
+      "sha256": "81e7f98fd2db7459853a9299f1731e900275ea8b8e54f991e4b51898ff447a67"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-integridad-orden-escritura/evidencias/diagrama-integridad-oscuro.png",
+      "sha256": "bb48643d18b1d759ccdec3b65b2bf12564f165b2f19d3a69ebef49de2c7e2c79"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-integridad-orden-escritura/evidencias/orden-escritura-320.png",
+      "sha256": "735e8ec02e0068af729df4944b1099c45dfc91504b8d1d8fae4e0124a91f40dd"
+    }
+  ],
+  "manualReview": {
+    "entities": 7,
+    "physicalForeignKeys": 14,
+    "functionalForeignKeys": 6,
+    "auditForeignKeys": 8,
+    "primaryKeyColumns": 10,
+    "logicalParentWithoutPhysicalForeignKey": true,
+    "writeStages": [
+      "adm_permiso",
+      "adm_perfil",
+      "ra_menu_principal",
+      "adm_menu_permiso",
+      "adm_perfil_permiso",
+      "adm_usuario_perfil",
+      "ra_menu_principal"
+    ],
+    "observations": [
+      "Metadata real fechada, sin inferir FK de DDL historico ni de otro destino",
+      "Flechas FK->PK funcionales y camposPK/FK compuestos, cardinalidades explicadas",
+      "Ocho FK de auditoria separadas para legibilidad y responsables diferenciados de destinatarios",
+      "IdPadre discontinuo, logico, sin FK fisica en base consultada; ciclo/visibilidad no quedan certificados",
+      "TodasFK RESTRICT en metadata; no se promete cascada o bloqueo de toda edicion de columnas",
+      "Orden real permiso, perfil opcional, nodos padre/hijo, menu-permiso, perfil-permiso, usuario-perfil opcional y orden expreso",
+      "Conservar no escribe; segundo caso asignacion de fuente no se presenta como etapa adicional",
+      "00+02 misma conexion, ensayoROLLBACK, copiaDBA COMMIT revisada y03 consulta",
+      "SVGinline sin recursos/CDN/rutas nuevas; texto alternativo y region desplazable por teclado",
+      "Captura diagrama inspeccionada y etiquetas ajustadas para lectura"
+    ],
+    "pending": []
+  },
+  "manualOpenedAtIntegrity": true,
+  "limits": [
+    "Metadata de una conexion/fecha, no certifica otros destinos ni cambios posteriores",
+    "No se ejecutan paquetes SQL ni DDL/DML; la comparacion documental no es E2E de escritura",
+    "No se crean/reparan FK ni se corrigen limites del filtro de menu",
+    "No APIs, C#, CI, commits, merge o publicacion"
+  ]
+}

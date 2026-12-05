@@ -1,0 +1,253 @@
+{
+  "resultado": "reviewed_locally",
+  "fechaUtc": "2026-12-04T16:23:35.109Z",
+  "reviewedBy": "Codex",
+  "sourceDigest": "dc8e428ba995491f2550daef8695b77b9c0f655a413dbbb7cbf2f459dbddc5a1",
+  "head": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "uncommitted": true,
+  "scope": "D-11/RQ-32..35, extensión UX del asistente HTML/PowerShell existente; tareas13.",
+  "progress": {
+    "total": 80,
+    "complete": 80,
+    "remaining": 0
+  },
+  "sources": [
+    {
+      "path": "Tools/administracion-local/src/PerfilesRbac.ps1",
+      "sha256": "0e15c060ea684b25b20968b729898bca661c6e04586e6cab9b4c2735579c9658"
+    },
+    {
+      "path": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "sha256": "4453601ba1c987f6df8619485a7763c82c5d0be370faa7ca3a60b5ad466a2040"
+    },
+    {
+      "path": "Tools/administracion-local/src/PlanRbac.ps1",
+      "sha256": "40530cefcb7a7dbdb9b1bf636c6178939ba1c75e3018690030c83273b7403c5b"
+    },
+    {
+      "path": "Tools/administracion-local/src/AlcancePlanRbac.ps1",
+      "sha256": "905770d6a3991fe82021bc3d2bd30f14919c8c9e8ad0b1a7d65378e89fbffb7a"
+    },
+    {
+      "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "sha256": "0812ce410e21ec715c621c77661c75f200dac0f9493ea184cab7def7dd2d282b"
+    },
+    {
+      "path": "Tools/administracion-local/src/InformesHtml.ps1",
+      "sha256": "30923a0ce7abc23d39d9339ecab706a7279bae9fd3517370025eccea9ce0f043"
+    },
+    {
+      "path": "Tools/administracion-local/perfiles.js",
+      "sha256": "44e2aba9875619e7cbf1cba1491d364e1ab455f681bf9a92f05ff33f9c929be9"
+    },
+    {
+      "path": "Tools/administracion-local/asistente.html",
+      "sha256": "6f3a1435bf0ad2919e6d17eebddb985fdffad2a4bbfe84ff911e77af629f8b8a"
+    },
+    {
+      "path": "Tools/administracion-local/src/ConsultasRbac.ps1",
+      "sha256": "004e98dbb29cd2a5af3fc8c6f63c8f0c04480b7fc48a86684ede0946b7d64d1e"
+    },
+    {
+      "path": "Tools/administracion-local/src/Diagnostico.ps1",
+      "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+    },
+    {
+      "path": "Tools/administracion-local/ayuda-perfiles.html",
+      "sha256": "88a5a8ff131a8ef8b581dec0543c4f95c076634e52ecae34c6838044047f4f15"
+    }
+  ],
+  "tests": [
+    {
+      "path": "Tools/administracion-local/tests/permisos-ux-aceptacion.mjs",
+      "sha256": "5f03fcfcf21423167ec361c8ec3dbabe2014dd5cbfee65744d3166e4cc05538f"
+    },
+    {
+      "path": "Tools/administracion-local/tests/casos-permisos-ux.mjs",
+      "sha256": "4ad8141aa036d941ce6f2b490b3e9a84869954b72b070c82197611070dfa68a5"
+    },
+    {
+      "path": "Tools/administracion-local/tests/perfiles-aceptacion.mjs",
+      "sha256": "e48246e9ba0d58dbb825d296f62fb81e1fa430a233be23b9ef25b9a95338547f"
+    },
+    {
+      "path": "Tools/administracion-local/tests/catalogo-perfil-componentes.ps1",
+      "sha256": "30ff72d323c0249786d17d64f881acdb813efb7658889bcfc4fb378cc6633e87"
+    },
+    {
+      "path": "Tools/administracion-local/tests/errores-perfiles-http.mjs",
+      "sha256": "535098c412ac4a6697258f76405962f97aa2856f9971a16e9237285ae0386306"
+    },
+    {
+      "path": "Tools/administracion-local/tests/servidor-errores-perfiles.ps1",
+      "sha256": "ae8413eea5daa6f8e9569c6500692b172d00839ab83dd206ecf20fbb407b295c"
+    },
+    {
+      "path": "Tools/administracion-local/tests/ayuda-perfiles-navegador.mjs",
+      "sha256": "51a543b1375321081e0edb7ea5d19b4dd53e565b49a07667336b12ff4156c708"
+    },
+    {
+      "path": "Tools/administracion-local/tests/perfil-opcional-navegador.mjs",
+      "sha256": "12f2612908a95dfa2e5cbb815e25d8b402fbe4adf258a0e7e79fb1600df475bc"
+    },
+    {
+      "path": "Tools/administracion-local/tests/perfiles-teclado.mjs",
+      "sha256": "b4ce45d4b3c1609a48319ee2cd24e9d61313144edc24638167af595ba89f2d6a"
+    },
+    {
+      "path": "Tools/administracion-local/tests/verificar-aislamiento-sdk.mjs",
+      "sha256": "13b1694873a74d339d284645d757c0da64f9ee5500daf85481f0bde9b498193c"
+    }
+  ],
+  "documents": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/README.md",
+      "sha256": "4b2ceac858d8aff83cbf1e48d547c2babedfe2a5000739420716e23603eea09b"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/04-Funciones-Y-Contrato.md",
+      "sha256": "64b081e6066724e34fbda81574f62b575ca9faa8b4dab5f3d747548c1aa2139d"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/02-Casos-Y-Diagramas.md",
+      "sha256": "36b15cb6043ae037e7b8447f22fe1e912370eba5437b90c42f8d828bc62a5592"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/05-Pruebas.md",
+      "sha256": "b09d4c9a065a1da36556b6dadf6e75cca3d2bd8bb215d7f46d1d22e1b1826dc5"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/tasks.md",
+      "sha256": "16263e9a6d23f3bf9448a4f58ebc98bd9a9b6147d0fefd95a7e5ccecf7f73ed6"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/proposal.md",
+      "sha256": "ebf1e0fdc7ef8ba3313a20a24a2608d3a71b3ca6090ded239e2266a451018216"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/design.md",
+      "sha256": "d97a0169f649727930d5881b134879842edecbe7107dd9b0b0bd0499c36f8196"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/contrato-local.md",
+      "sha256": "4b0cf143ce7036ba4494f4d372fbc93c6f1601cb667b4761bc7ed8575bc130e9"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/trazabilidad.md",
+      "sha256": "f304f69b1e12ef64c27a8fb2bb55cd144ca31f2b2b0a7c3fbfa9e30bd69394af"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/specs/admin-assistant-profile-permission-browser/spec.md",
+      "sha256": "1d5ef500e014a263cebc579f55dacf83a7b1386ddf0d2cbc0d11add93004aa76"
+    },
+    {
+      "path": "Tools/administracion-local/README.md",
+      "sha256": "d25f042c8d43011a768a6b9b68d3382ee09531408b5c2c76e433654d1ca73972"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/aceptacion-perfiles.json",
+      "sha256": "8ca9c63ecd9ede938a5f015c0ad1b443adbc7843fb52453daca06593f322b54a",
+      "cases": 25
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/componentes-catalogo.json",
+      "sha256": "b564e1d719656684f1e9212bd73cab80c3fa58c562864112f05dd2911a8453ea",
+      "cases": 2
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/errores-http-production.json",
+      "sha256": "0c99d9b8d7b88ea1815bbc66016d6d339f987f0483eddeb6be80f6c8efbd1a6f",
+      "cases": 12
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/aceptacion-ayuda.json",
+      "sha256": "53d5bc03055abc3345ee635bd2dbf722262811cacc7fe6ad928e3b432eeb0e28",
+      "cases": 6
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/aceptacion-perfil-opcional.json",
+      "sha256": "cb9dcbafc7957d175cd512319b2e144deffb34c977d58d2a9eaea26843daf717",
+      "cases": 8
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/teclado-ayuda-perfiles.json",
+      "sha256": "bd1f270b7a9dd266684f2bc3071f5f3de5492ec2ea0e63da9adfe5ac72ed6b62",
+      "cases": 3
+    }
+  ],
+  "sdk": {
+    "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/sdk-aislamiento.json",
+    "sha256": "9ef7ecefb48a3ab65198a6f8559ef7f63beb683b8ecd81d610cc20b27e0744fb"
+  },
+  "visualReview": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/ux-escritorio.png",
+      "sha256": "e6214dc945c92d9fbe35b25c7224957192d686715b33ad822cd16966414588a2"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/ux-320.png",
+      "sha256": "3db9cb9272fc9af8920cec47d26aa029904590e3f3aa50b4e3e169614005bd2b"
+    }
+  ],
+  "summary": {
+    "functionalCases": 56,
+    "acceptanceDockerHttpBrowser": 25,
+    "errorHttpProduction": 12,
+    "components": 2,
+    "helpOptionalKeyboard": 17,
+    "sdk": "PASS",
+    "syntaxPsJs": "PASS",
+    "openSpecStrict": "PASS"
+  },
+  "documentationReview": {
+    "scope": "PS/JS/HTML y SQL parametrizado de catálogo",
+    "method": "Lectura manual de nueva función de catálogo, dispatcher, renderer/estado/handlers/serialización y ayuda, contraste de firmas/inventario/contratos/casos. Comprobación local de enlaces, cinco diagramas y hashes contra aceptación.",
+    "canonicalViews": 4,
+    "endpointSequences": 1,
+    "useCases": 4,
+    "requiredSymbols": [
+      "Consultar-CatalogoPermisosPerfil",
+      "Resolver-PeticionAsistente"
+    ],
+    "excluded": [
+      {
+        "scope": "C# y repos hermanos",
+        "reason": "No modificados; LEG-01..08 no aplica"
+      },
+      {
+        "scope": "Otros métodos del asistente",
+        "reason": "Contratos previos enlazados, regresiones funcionales; no se declara reinventario completo"
+      },
+      {
+        "scope": "Roslyn/documentation-local-policy v1",
+        "reason": "No soporta inventario semántico PS/JS/SQL; revisión manual explícita sin certificación automática"
+      }
+    ]
+  },
+  "limits": [
+    "MySQL5.7.44 Docker y proveedor6.9.12 aprobados en QA; no se acredita MySQL5.1 ni bases de usuario.",
+    "Solo exploración deja de descargar permisos completos; el selector histórico de perfiles y planes conserva límite20000 filas por tabla.",
+    "Hasta100 cambios; catálogo200 máximo por página, UI25. Conteos agregados y transacción de lectura breve, sin DML HTTP.",
+    "Auditoría adm_rbac_evento conserva prerrequisito DBA del incremento anterior; no DDL nuevo ni provisión en destinos reales.",
+    "Sin invalidación inmediata JWT ni garantías de login/API/React/OCR. Sin CI/publicación/commit."
+  ],
+  "commands": [
+    "node Tools/administracion-local/tests/permisos-ux-aceptacion.mjs",
+    "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/administracion-local/tests/catalogo-perfil-componentes.ps1 -Salida Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/componentes-catalogo.json",
+    "node Tools/administracion-local/tests/errores-perfiles-http.mjs (ASISTENTE_QA_UX_PERMISOS=1; ASISTENTE_QA_EVIDENCIA carpeta propia)",
+    "node Tools/administracion-local/tests/ayuda-perfiles-navegador.mjs (ASISTENTE_QA_EVIDENCIA carpeta propia)",
+    "node Tools/administracion-local/tests/perfil-opcional-navegador.mjs (ASISTENTE_QA_EVIDENCIA carpeta propia)",
+    "node Tools/administracion-local/tests/perfiles-teclado.mjs (ASISTENTE_QA_EVIDENCIA carpeta propia)",
+    "node Tools/administracion-local/tests/verificar-aislamiento-sdk.mjs (ASISTENTE_QA_EVIDENCIA archivo propio)",
+    "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/administracion-local/tests/validar-sintaxis.ps1",
+    "node --check Tools/administracion-local/perfiles.js",
+    "openspec.cmd validate asistente-local-administracion-html-powershell --strict",
+    "node .tmp/revisar-ux-permisos.mjs"
+  ],
+  "validator": {
+    "path": ".tmp/revisar-ux-permisos.mjs",
+    "sha256": "299ad1b08e44a123ad98c8df7c200acf70286dcc2c684bd339c0fa1190f82da8"
+  }
+}

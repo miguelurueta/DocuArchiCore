@@ -1,0 +1,21 @@
+{
+  "resultado": "PASS",
+  "fechaUtc": "2026-12-01T13:59:43.702Z",
+  "casos": [
+    {
+      "nombre": "validar-sintaxis.ps1",
+      "resultado": "PASS",
+      "salida": "Sintaxis PowerShell: correcta"
+    },
+    {
+      "nombre": "diagnostico-componentes.ps1",
+      "resultado": "PASS",
+      "salida": "Causa primaria/secundaria/desconocida y log: PASS"
+    },
+    {
+      "nombre": "exportacion-componentes.ps1",
+      "resultado": "PASS",
+      "salida": "Staging parcial, limite, conservacion de archivos y replay: PASS"
+    }
+  ]
+}

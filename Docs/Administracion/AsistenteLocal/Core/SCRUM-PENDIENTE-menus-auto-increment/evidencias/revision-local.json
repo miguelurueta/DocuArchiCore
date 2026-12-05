@@ -1,0 +1,313 @@
+{
+  "resultado": "passed_scoped_manual_review",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-01T16:49:53.412Z",
+  "reviewedHead": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "checkoutIncludesUncommittedImplementation": true,
+  "sourceDigest": "a19d7ff5c28b797ed60278f57f3cd0e07ec3c67408f6702a17a5321764006f50",
+  "scope": "Asistente PS/HTML/JS: IDs automaticos de menus, esquema/guards/contratos y ambos modos de UI",
+  "commands": [
+    {
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/administracion-local/tests/plantillas-componentes.ps1",
+      "outcome": "passed",
+      "cases": 28
+    },
+    {
+      "command": "node Tools/administracion-local/tests/aceptacion.mjs",
+      "environment": {
+        "ASISTENTE_QA_PORTABILIDAD": "1",
+        "ASISTENTE_QA_PLAYWRIGHT": "cached Playwright",
+        "ASISTENTE_QA_CHROME": "cached Chromium"
+      },
+      "outcome": "passed",
+      "regressionCases": 29,
+      "portabilityCases": 19
+    },
+    {
+      "command": "node Tools/administracion-local/tests/bloqueo-sql.mjs",
+      "outcome": "passed"
+    },
+    {
+      "command": "node Tools/administracion-local/tests/validacion-campos.mjs",
+      "outcome": "passed"
+    },
+    {
+      "command": "node Tools/administracion-local/tests/recuperacion-sesion.mjs",
+      "outcome": "passed"
+    },
+    {
+      "command": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+      "outcome": "passed"
+    },
+    {
+      "command": "node Tools/administracion-local/tests/errores-http.mjs",
+      "outcome": "passed"
+    },
+    {
+      "command": "node Tools/administracion-local/tests/componentes.mjs",
+      "outcome": "passed"
+    },
+    {
+      "command": "node Tools/administracion-local/tests/ayudas-campos.mjs",
+      "outcome": "passed"
+    },
+    {
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/inventario-auto.ps1; node .tmp/inventario-auto.mjs",
+      "outcome": "extracted_and_compared",
+      "scope": "Inventario AST PS/JS; revision semantica incremental manual"
+    }
+  ],
+  "manualReview": {
+    "members": "03-Inventario.md",
+    "diagrams": "02-Arquitectura-Y-Diagramas.md",
+    "requiredViews": [
+      "flujo",
+      "secuencia preparacion",
+      "componentes/datos",
+      "estados",
+      "secuencia exportacion/verificacion"
+    ],
+    "findings": [
+      "Se eliminan reservas manuales de todas las interfaces de creacion",
+      "INSERT nuevo omite PK; IdPadre y permiso refieren ValueNode dentro de la transaccion",
+      "Plan nuevo con id null es revisable; ID existente equivalente se conserva",
+      "EXTRA y clave unica son comprobados en lectura y guards; contador no se fija",
+      "Comparacion posterior busca por clave estable y resuelve IDs actuales",
+      "DDL de fixture reproduce AUTO_INCREMENT/UNIQUE aportados; FK ajustada unsigned solo en bootstrap QA",
+      "Norma ERR aplicada con evidencia; LEG C# no aplicable; sin cambios CI/build"
+    ],
+    "pending": [],
+    "documentationPolicy": "Manual incremental PS/JS, no certificacion Roslyn ni documentation-local-policy v1"
+  },
+  "inventory": {
+    "powershell": 63,
+    "javascript": 165
+  },
+  "sources": [
+    {
+      "path": "Tools/administracion-local/src/ConfiguracionRbac.ps1",
+      "sha256": "86835de716a501b8f5816abd8cc5410cfde2cd99af1b4d206d99a7a6d7e98f72"
+    },
+    {
+      "path": "Tools/administracion-local/src/DesplieguesRbac.ps1",
+      "sha256": "8c34aa37c027f75ce487d043c5a2a4e4e66279c8455d0a5b57d968a6d8aabb4d"
+    },
+    {
+      "path": "Tools/administracion-local/src/PlanRbac.ps1",
+      "sha256": "0d986d02d8cf5469385b2ca6ff88a79a9dac4960aeca642ff18928a0c0977616"
+    },
+    {
+      "path": "Tools/administracion-local/src/ConsultasRbac.ps1",
+      "sha256": "004e98dbb29cd2a5af3fc8c6f63c8f0c04480b7fc48a86684ede0946b7d64d1e"
+    },
+    {
+      "path": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "sha256": "8f1beb5efc5118ba4d705a8b39044558236e765a6f5d48ef6c7b172fa25e6685"
+    },
+    {
+      "path": "Tools/administracion-local/src/InformesHtml.ps1",
+      "sha256": "21dd431d00a18af5298a333d4f00ac3a8c7ed063a5477c3d6b4c65cceb61af1c"
+    },
+    {
+      "path": "Tools/administracion-local/asistente.html",
+      "sha256": "b3db91d321526a6fdbb316779402ed81355d972cf9164ae6ac8f89e981197a3f"
+    },
+    {
+      "path": "Tools/administracion-local/plantillas.js",
+      "sha256": "cd4902483f1711c0d541353d85276d0c148f7e43c79a0984ca9309b4688bc406"
+    },
+    {
+      "path": "Tools/administracion-local/README.md",
+      "sha256": "5640395213f0f5d9e65b33f48483505d81b6591bdd85318e2bfa7974e50ea9e5"
+    }
+  ],
+  "context": [
+    {
+      "path": "Tools/administracion-local/src/Diagnostico.ps1",
+      "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+    },
+    {
+      "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "sha256": "0c01a906fff19c7455b76595f1dc3ed1d0fa6ac829c2a0942f951540d5d4e50f"
+    },
+    {
+      "path": "Tools/administracion-local/iniciar-asistente.ps1",
+      "sha256": "54c92c9df7abd822d4cb8bce83bb24a3a215de14b8f01798a9d673d0d66c68b8"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Sql/01-admin-rbac-menu-base.sql",
+      "sha256": "7be6be95a9a981401d54e56c80426effb07f7cc38f31658b88e3021a6fbb7960"
+    },
+    {
+      "path": "DocuArchiCore.csproj",
+      "sha256": "dfe32d78051ebe0c2f356ef0d977de2f73b44aeb8fc8d57987525054c362dab4"
+    }
+  ],
+  "tests": [
+    {
+      "path": "Tools/administracion-local/tests/aceptacion.mjs",
+      "sha256": "c13ad2c32fa8fa6a4a07f8af32ff7a834087be90e86f13ce0a008a7455776b0f"
+    },
+    {
+      "path": "Tools/administracion-local/tests/portabilidad-rbac.mjs",
+      "sha256": "68de0a85ff211c8f78336088421567bc6c77d8ea9911761cc89e21811682be50"
+    },
+    {
+      "path": "Tools/administracion-local/tests/portabilidad-navegador.mjs",
+      "sha256": "9b95033934c0d89712f18ec1459ec63ef56233fdd8993272f33c5e6e589b0e82"
+    },
+    {
+      "path": "Tools/administracion-local/tests/navegador.mjs",
+      "sha256": "724e2c28a7b9cac890e079d9fbe6545a8d8c93223c49b5bafe0e4edecd17efd9"
+    },
+    {
+      "path": "Tools/administracion-local/tests/plantillas-componentes.ps1",
+      "sha256": "dcdaa42f6bdbdcc4e650f64c6f20bab1ec46549beea037f580623601b2b04592"
+    },
+    {
+      "path": "Tools/administracion-local/tests/validacion-campos.mjs",
+      "sha256": "b7fe7434b208cd9806527c0d431a0ea9b43c1d5c2fc7d45e252fb41d9532c848"
+    },
+    {
+      "path": "Tools/administracion-local/tests/bloqueo-sql.mjs",
+      "sha256": "a34a17f8554b1e037ceb869dbb4de7726878425b751cb429105a715d2ed2e13f"
+    },
+    {
+      "path": "Tools/administracion-local/tests/servidor-bloqueo-sql.ps1",
+      "sha256": "10b6271bd22241bd070fc3ea19360d6d171558217b0bd9afe636c84cd9c3c541"
+    },
+    {
+      "path": "Tools/administracion-local/tests/ayudas-campos.mjs",
+      "sha256": "a83e1a782f0148b37c43c238555857e476f93d973092deca7bed189cccedd1df"
+    },
+    {
+      "path": "Tools/administracion-local/tests/recuperacion-sesion.mjs",
+      "sha256": "1cdbcbd31d01ff67f37fe12c6a2688fd088a7d4c7fbdc1376bd2eb41519361de"
+    },
+    {
+      "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+      "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+    },
+    {
+      "path": "Tools/administracion-local/tests/servidor-errores-portables.ps1",
+      "sha256": "2c42266cab71c817324c02bff1fc1de5f1da5f8dff31d55b7b7f020b35e7e578"
+    },
+    {
+      "path": "Tools/administracion-local/tests/errores-http.mjs",
+      "sha256": "81d71ba20b4251624e524fe8a49d6b07dc1e41685f379225820f8d34a22bc8a6"
+    },
+    {
+      "path": "Tools/administracion-local/tests/componentes.mjs",
+      "sha256": "84434298972d4b64aaba0e5b108b6abe852179303d13fd8820c855d2000a1d02"
+    },
+    {
+      "path": "Tools/administracion-local/tests/fixtures/ra-menu-principal.sql",
+      "sha256": "9c303f298be32ded4152e59f1f1a4c1b8948335c98a4c25c5b2af034827192f1"
+    }
+  ],
+  "documents": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/README.md",
+      "sha256": "0c740ea5e2cf43a3df799aa33d6394c3ebff8ca5ed025aac55e6ddf969b3584c"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/01-Contrato-Y-Compatibilidad.md",
+      "sha256": "c8e4ac4506fba1d1dd144b21452b0233318e55eb120cd715bb9e4b775c863a94"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/02-Arquitectura-Y-Diagramas.md",
+      "sha256": "55a9697880474d9b4b66809c5a7fdca8ccf4c6d8d9491a1d7d440152a53e653a"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/03-Inventario.md",
+      "sha256": "08829786a22e74e49122d509006421e7767f243bc2125cd95bf3ae3c49bba885"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/04-Pruebas-Y-Limites.md",
+      "sha256": "059ceb7e2079556bc12e1a67930dce398dfc8433e9180bd2647c8d31c1d03f8c"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/08-Inventario.md",
+      "sha256": "e0015db39b4aad034bd8c9d98a17094061697e421d73189ee96c358a526f3811"
+    }
+  ],
+  "spec": [
+    {
+      "path": "openspec/changes/asistente-local-menus-auto-increment/proposal.md",
+      "sha256": "042527ac04091ce0d80ce78f75816f63d02b47fe7d570cfdedf7a1a12848c846"
+    },
+    {
+      "path": "openspec/changes/asistente-local-menus-auto-increment/design.md",
+      "sha256": "c3714cb80e44a871c28fb805ec869de5f3ad607a6eabaa0b22aae3b6f251b096"
+    },
+    {
+      "path": "openspec/changes/asistente-local-menus-auto-increment/tasks.md",
+      "sha256": "03462293dbd62de24fc8fa749814fddd19988772f441220b9bd37239319dfed6"
+    },
+    {
+      "path": "openspec/changes/asistente-local-menus-auto-increment/specs/asistente-local-menus-auto-increment/spec.md",
+      "sha256": "55d31ee2157067ac0cb0a99a58647060c6d273f64ced52ad55708c215ff5c108"
+    }
+  ],
+  "results": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/evidencias/regresion-docker.json",
+      "sha256": "338cd5e46d52f364fe35a691a2c198f3a46f35f41bec951b3afc8389f50d27a3"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/evidencias/portabilidad-docker.json",
+      "sha256": "39b97f949b4ad4d87cf7be6d28ae9f38e47b720be19e7f3f554b671384244495"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/evidencias/componentes-portables.json",
+      "sha256": "777912c4b560d25beb240c3743a81dfc74c45bf7fc06d000427d2c2952f8732f"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/evidencias/aceptacion-navegador-auto.json",
+      "sha256": "dd2740435f6345faa3fcb6b994fbc0450869d7c83463e22d92802c3c457ab104"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/evidencias/aceptacion-campos.json",
+      "sha256": "22a4010a231b63f3528ed17277e11a245cfa29d6e92ef7c20c38be9577becfaa"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/evidencias/ayudas-campos.json",
+      "sha256": "e17a671683b7c5b832511bd99a560056fa675d8429996a3b974ae6eddd9b2728"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/evidencias/recarga/aceptacion-recarga.json",
+      "sha256": "8efa8165961fbc2d8b6fbbf1d8d69ba7cf33d2deceab33466cea300b73a9b0c6"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/evidencias/errores-portables/errores-http-production.json",
+      "sha256": "4265a1a3c40d9be401c26ea8fdfbf1c71663d9a431321c3f48331cc4eaf08142"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/evidencias/errores-originales/errores-http-production.json",
+      "sha256": "9293c4689fe817cd60a15d3feb0440655ad35bc4289a1319a037ee114b18a4dd"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/evidencias/componentes-generales/componentes.json",
+      "sha256": "8ece10a8b0d59a6c1f9a0447971049dbdfcd6a96ef07e17d794e3bb20d1af9b7"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/evidencias/instancia-iniciada.json",
+      "sha256": "2db2a75337f84cff96d2fd361f3266198c9c6c0aff4332593d89cfb8aad79104"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/evidencias/inventario-powershell.json",
+      "sha256": "bceedcf2f83e8df4aa7cdf1bb377391b0ad66fe46804f9d0e17d94aff2801ae6"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/evidencias/inventario-javascript.json",
+      "sha256": "7819d6c89ba0dd3989c26544efd656aa93247b498323b31d2a30ec8d920c98b5"
+    }
+  ],
+  "limits": [
+    "MySQL probado 5.7.44; fixtures sin datos reales",
+    "SQL aplicado solo dentro de contenedor propio; runtime normal solo SELECT",
+    "Primeros intentos fallidos del fixture se preservan pero no se usan como PASS",
+    "Sin commit, merge, publicacion o APIs BE-04",
+    "No se migran schemas reales ni sesiones/planes anteriores"
+  ]
+}

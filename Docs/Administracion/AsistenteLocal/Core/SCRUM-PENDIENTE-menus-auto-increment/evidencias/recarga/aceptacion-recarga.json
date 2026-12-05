@@ -1,0 +1,48 @@
+{
+  "resultado": "passed",
+  "fechaUtc": "2026-12-01T16:19:48.518Z",
+  "ambiente": "Production",
+  "alcance": "HTTP real y navegador, dos instancias sin DB, F5 y descarga, cookies/CSRF, expiracion y logs privados",
+  "casos": [
+    {
+      "nombre": "sin-cookie-y-origen-incorrecto-no-recuperan",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "bootstrap-real-retira-fragmento-y-cookie-es-HttpOnly",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "f5-recupera-misma-sesion-y-descarga-catalogo-sin-db",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "validar-espera-recuperacion-en-curso-sin-error-transitorio",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "dos-instancias-no-sobrescriben-cookie-ni-csrf",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "cookie-de-otra-instancia-y-bootstrap-repetido-rechazados",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "contrato-cerrado-reanudar-y-origen-exacto",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "validacion-sigue-exigiendo-csrf-tras-recuperar",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "sesion-vencida-no-resucita-y-ui-explica-reinicio",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "logs-correlacionados-sin-secretos-ni-cookies",
+      "resultado": "passed"
+    }
+  ]
+}

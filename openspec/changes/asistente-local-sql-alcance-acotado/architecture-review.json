@@ -1,0 +1,185 @@
+{
+  "phase": "implementation",
+  "status": "implemented_locally",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-02T12:44:17.351Z",
+  "reviewedHead": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "checkoutIncludesUncommittedImplementation": true,
+  "progress": {
+    "total": 5,
+    "complete": 5,
+    "remaining": 0
+  },
+  "apiErrorReview": {
+    "scope": "existing_api_errors",
+    "reason": "Se acota que cambios provocan 409 al exportar y como se clasifica pendiente en API local existente; envelope/codigos/estados preservados con pruebas de compatibilidad.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "passed",
+        "explanation": "Contrato AppResponses real conserva success/message/errors.Code/UserMessage y meta.RequestId; campos funcionales y tecnicos separados. Pruebas HTTP serializadas y regresion observan mismos envelopes/estados.",
+        "code": {
+          "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+          "sha256": "0c01a906fff19c7455b76595f1dc3ed1d0fa6ac829c2a0942f951540d5d4e50f"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-alcance-acotado/evidencias/errores-portables-production.json",
+          "sha256": "fb4e24f1da692bf6785568e144eebddd413e6c4460f5b4cb062ec79957c9d432"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-02",
+        "status": "passed",
+        "explanation": "Stage/Operation y TechnicalCode/TechnicalDetail seguros del catalogo existente se preservan. Causa desconocida deja tecnicos null. El conflicto de alcance conserva revalidar-snapshot y RBAC_STATE_CONFLICT.",
+        "code": {
+          "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+          "sha256": "0c01a906fff19c7455b76595f1dc3ed1d0fa6ac829c2a0942f951540d5d4e50f"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-alcance-acotado/evidencias/errores-portables-production.json",
+          "sha256": "fb4e24f1da692bf6785568e144eebddd413e6c4460f5b4cb062ec79957c9d432"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-03",
+        "status": "passed",
+        "explanation": "Causa conocida/desconocida, resultado fallido sin excepcion y secundaria se prueban por transporte real; principal no se sustituye y secondaryFailureCount la distingue. Componentes preservan InnerException en memoria.",
+        "code": {
+          "path": "Tools/administracion-local/src/Diagnostico.ps1",
+          "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-alcance-acotado/evidencias/errores-portables-production.json",
+          "sha256": "fb4e24f1da692bf6785568e144eebddd413e6c4460f5b4cb062ec79957c9d432"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-04",
+        "status": "passed",
+        "explanation": "Se reutiliza Diagnostico sin ex.Message ni SQL/rutas/secretos en HTTP/log. Pruebas incluyen senuelos al inicio/final de causa larga, sin exposicion. SQL privado usa literales escapados/hex; miembros ajenos se expresan solo por IDs pertinentes.",
+        "code": {
+          "path": "Tools/administracion-local/src/Diagnostico.ps1",
+          "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-alcance-acotado/evidencias/errores-portables-production.json",
+          "sha256": "fb4e24f1da692bf6785568e144eebddd413e6c4460f5b4cb062ec79957c9d432"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-05",
+        "status": "passed",
+        "explanation": "X-Request-Id coincide con meta.RequestId y fila de log con stage/operation/errorCode/metaStatus/durationMs/usuarioId. No se registran tokens/password/SQL sensible; usuarioId null cuando no hay identidad de usuario autenticada por sesion local.",
+        "code": {
+          "path": "Tools/administracion-local/src/Diagnostico.ps1",
+          "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-alcance-acotado/evidencias/errores-portables-production.json",
+          "sha256": "fb4e24f1da692bf6785568e144eebddd413e6c4460f5b4cb062ec79957c9d432"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-06",
+        "status": "passed",
+        "explanation": "Pruebas de causas y Docker usan HttpListener real en Production; el diagnostico seguro esta en la respuesta serializada sin Development ni dependencia de consola.",
+        "code": {
+          "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+          "sha256": "0c01a906fff19c7455b76595f1dc3ed1d0fa6ac829c2a0942f951540d5d4e50f"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-alcance-acotado/evidencias/errores-portables-production.json",
+          "sha256": "fb4e24f1da692bf6785568e144eebddd413e6c4460f5b4cb062ec79957c9d432"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-07",
+        "status": "passed",
+        "explanation": "Consumidores, dispatcher y serializador inspeccionados. Bodies/codigos/estados se conservan; cambio deliberado: actividad ajena ya no produce 409 y dependencia modificada si. Prueba HTTP/SQL de ancestro/ruta/vinculo/miembro no revisado bloquea; exportar tras 300 perfiles ajenos conserva paquete; verificacion pendiente ignora actividad ajena.",
+        "code": {
+          "path": "Tools/administracion-local/src/PaquetesSql.ps1",
+          "sha256": "57f4dbb5d89937db1a738525e8405b1056a84ddfaf43c8fedf7b186f30f00871"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/sql-alcance-docker.mjs",
+          "sha256": "8a71c9dc1cebf644e1f8d9ae060e02274d138872ae5791836703f497b1b5afd7"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-alcance-acotado/evidencias/aceptacion-alcance-docker.json",
+          "sha256": "4696e2adea343de7b45970af6b7a4c6f613e9cf97821a7b6b03e1561edefe708"
+        },
+        "testCommand": "node Tools/administracion-local/tests/aceptacion.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-08",
+        "status": "passed",
+        "explanation": "Catorce pruebas Docker especificas, veintinueve generales, diecinueve de portabilidad/browser, veintiocho componentes y doce causas HTTP Production. Incluyen replay, rollback, esquema, textos/NO_BACKSLASH_ESCAPES, membresias de mismo total, diagnostico y conflictos. No DML en DB real ni modificacion de SQL del operador.",
+        "code": {
+          "path": "Tools/administracion-local/src/PaquetesSql.ps1",
+          "sha256": "57f4dbb5d89937db1a738525e8405b1056a84ddfaf43c8fedf7b186f30f00871"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/sql-alcance-docker.mjs",
+          "sha256": "8a71c9dc1cebf644e1f8d9ae060e02274d138872ae5791836703f497b1b5afd7"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-alcance-acotado/evidencias/aceptacion-alcance-docker.json",
+          "sha256": "4696e2adea343de7b45970af6b7a4c6f613e9cf97821a7b6b03e1561edefe708"
+        },
+        "testCommand": "node Tools/administracion-local/tests/aceptacion.mjs",
+        "testOutcome": "passed"
+      }
+    ]
+  },
+  "codeReadabilityReview": {
+    "scope": "not_applicable",
+    "reason": "No C# nuevo/modificado. Nombres y SYNOPSIS PS, firmas/efectos revisados manualmente en siete miembros."
+  },
+  "documentationReview": {
+    "scope": "manual_incremental_powershell",
+    "status": "passed_with_explicit_scope",
+    "evidence": {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-alcance-acotado/evidencias/revision-local.json",
+      "sha256": "43b05d0b866ef09aa244fb877cd583a843b5b8f4c56e5e34b8ea01414380ccf7"
+    },
+    "reason": "Inventario AST complementario, contratos/diagramas/casos y hashes vigentes; no se declara PASS Roslyn DOC v1."
+  },
+  "note": "5/5 tareas. Proceso nuevo y ventana abierta para regenerar; archivo Downloads y bases reales intactos."
+}

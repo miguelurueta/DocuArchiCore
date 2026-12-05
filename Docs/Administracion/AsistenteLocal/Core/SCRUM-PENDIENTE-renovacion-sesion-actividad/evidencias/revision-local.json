@@ -1,0 +1,125 @@
+{
+  "resultado": "passed_scoped_manual_review",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-01T17:53:11.312Z",
+  "reviewedHead": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "checkoutIncludesUncommittedImplementation": true,
+  "scope": "Renovacion frontend por actividad visible, sin cambios en servidor",
+  "sourceDigest": "e120b0242a6dba3c21fdd1e88ce81007d3105b30bc8a234f2bf0d06fc19f90cf",
+  "incident": {
+    "requestId": "94593736e0584129a4a26c50d028bed7",
+    "observedHttp": 401,
+    "observedCode": "ADMIN_ASSISTANT_SESSION_REQUIRED",
+    "observedOperation": "validar-solicitud",
+    "causeLimit": "Log no distingue cookie ausente/desconocida/vencida. Edicion sin HTTP detectada como condicion de perdida posible, no causa individual probada."
+  },
+  "commands": [
+    {
+      "command": "node Tools/administracion-local/tests/renovacion-sesion-actividad.mjs",
+      "result": "passed",
+      "cases": 8
+    },
+    {
+      "command": "node Tools/administracion-local/tests/recuperacion-sesion.mjs",
+      "result": "passed",
+      "cases": 10
+    }
+  ],
+  "manualReview": {
+    "inventory": "01-Inventario-Y-Diagramas.md",
+    "requiredViews": [
+      "flujo",
+      "secuencia",
+      "componentes",
+      "estados"
+    ],
+    "findings": [
+      "Solo eventos confiables visibles registran actividad",
+      "Renovacion a lo sumo cada cinco minutos, una peticion en curso",
+      "Sin actividad reciente o documento oculto no hay renovacion",
+      "No reutiliza bootstrap ni ejecuta/reintenta operaciones de negocio",
+      "401 detiene renovaciones y conserva formulario; sin Web Storage",
+      "TTL/cookies/Origin/CSRF del servidor sin cambios"
+    ],
+    "pending": [],
+    "policy": "DOC manual incremental JS, sin certificacion Roslyn; LEG C# no aplica"
+  },
+  "sources": [
+    {
+      "path": "Tools/administracion-local/asistente.html",
+      "sha256": "dec8f897b6d2d6f218d83f9a65e19d49c2663fa01adefbf23d217a03ebc9c142"
+    }
+  ],
+  "context": [
+    {
+      "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "sha256": "0c01a906fff19c7455b76595f1dc3ed1d0fa6ac829c2a0942f951540d5d4e50f"
+    },
+    {
+      "path": "Tools/administracion-local/plantillas.js",
+      "sha256": "cd4902483f1711c0d541353d85276d0c148f7e43c79a0984ca9309b4688bc406"
+    }
+  ],
+  "tests": [
+    {
+      "path": "Tools/administracion-local/tests/renovacion-sesion-actividad.mjs",
+      "sha256": "c2d6907e236d82ea8fafc3b8de3d6e6345b1c0896410c33ee5bdf4c402c16e1a"
+    },
+    {
+      "path": "Tools/administracion-local/tests/servidor-sesion-recarga.ps1",
+      "sha256": "bdd74150fc618fe71786e78171fce6977423a55b99bac7723c729b99ecdf0713"
+    },
+    {
+      "path": "Tools/administracion-local/tests/recuperacion-sesion.mjs",
+      "sha256": "1cdbcbd31d01ff67f37fe12c6a2688fd088a7d4c7fbdc1376bd2eb41519361de"
+    }
+  ],
+  "documents": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-renovacion-sesion-actividad/README.md",
+      "sha256": "9299084e81e1be441af02e8e97fb03938c632b0bff486da22c8d823e68f2c48a"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-renovacion-sesion-actividad/01-Inventario-Y-Diagramas.md",
+      "sha256": "ee631d5e87352db6720937023e62d28091acf142a21c1b08cf9790cde0180893"
+    }
+  ],
+  "spec": [
+    {
+      "path": "openspec/changes/asistente-local-renovacion-sesion-actividad/proposal.md",
+      "sha256": "89d495c63909988e8cf379adc0e5568ffa574573c6beaad77b73cd1a1c5915ea"
+    },
+    {
+      "path": "openspec/changes/asistente-local-renovacion-sesion-actividad/design.md",
+      "sha256": "adec3acd1c59990dc15fcd1867f1de8615f2d8c5f56835724e6d00b48ea23709"
+    },
+    {
+      "path": "openspec/changes/asistente-local-renovacion-sesion-actividad/tasks.md",
+      "sha256": "51af8704e2a4027a85915ec631b72127f25950fb33eec6b3bfc54a627f0105dd"
+    },
+    {
+      "path": "openspec/changes/asistente-local-renovacion-sesion-actividad/specs/asistente-local-renovacion-sesion-actividad/spec.md",
+      "sha256": "51b1513b5c637525a8ee50fc75731dcd57f413babf664e30c0cc3299e180494a"
+    }
+  ],
+  "results": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-renovacion-sesion-actividad/evidencias/aceptacion-actividad.json",
+      "sha256": "772fb8c6af533460e2952e230d520990f91e804a36b83f6d83b98919490306e9"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-renovacion-sesion-actividad/evidencias/regresion-recarga.json",
+      "sha256": "db23f705bd8d40b1490ba28745c6d8ca005db5c13396c1b59163b4369ef73595"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-renovacion-sesion-actividad/evidencias/instancia-iniciada.json",
+      "sha256": "9920bd7981665aa1b7f0eeb17769b71a4132cef7dfe76372a7ebfceb6dea6d84"
+    }
+  ],
+  "limits": [
+    "Reloj y document.visibilityState controlados en test, no espera de minutos reales",
+    "Vencimiento provocado solo en harness sin DB",
+    "Ventana nueva no transfiere campos/planes de sesion anterior",
+    "Sin commit/merge/CI ni cambios DB"
+  ]
+}

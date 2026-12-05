@@ -1,0 +1,166 @@
+{
+  "kind": "planning_validation_only",
+  "checkedAtUtc": "2026-12-01T11:53:29.539Z",
+  "command": "openspec.cmd validate asistente-local-plantillas-portables-rbac --strict",
+  "outcome": "passed",
+  "output": "Change 'asistente-local-plantillas-portables-rbac' is valid",
+  "statement": "Solo valida artefactos y enlaces locales; no prueba producto, HTTP, SQL, Docker ni cumplimiento ERR. El alcance ampliado requiere reformulación antes de ejecutar el plan inicial.",
+  "externalSourcesConsulted": [
+    "https://documentation.red-gate.com/flyway/getting-started-with-flyway/system-requirements/supported-databases-and-versions",
+    "https://docs.liquibase.com/community/integration-guide-5-0/what-support-does-liquibase-have-for-mysql",
+    "https://json-schema.org/draft/2020-12",
+    "https://semver.org/spec/v2.0.0.html"
+  ],
+  "pendingTasks": 26,
+  "requirements": 14,
+  "scenarios": 36,
+  "links": [
+    {
+      "file": "openspec/changes/asistente-local-plantillas-portables-rbac/README.md",
+      "target": "../../../Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/03-Alcance-Menus-Y-Asignacion.md",
+      "exists": true
+    },
+    {
+      "file": "openspec/changes/asistente-local-plantillas-portables-rbac/README.md",
+      "target": "../../../Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/02-Alternativas-Arquitectura-Escalable.md",
+      "exists": true
+    },
+    {
+      "file": "openspec/changes/asistente-local-plantillas-portables-rbac/README.md",
+      "target": "proposal.md",
+      "exists": true
+    },
+    {
+      "file": "openspec/changes/asistente-local-plantillas-portables-rbac/README.md",
+      "target": "design.md",
+      "exists": true
+    },
+    {
+      "file": "openspec/changes/asistente-local-plantillas-portables-rbac/README.md",
+      "target": "tasks.md",
+      "exists": true
+    },
+    {
+      "file": "openspec/changes/asistente-local-plantillas-portables-rbac/README.md",
+      "target": "specs/plantillas-portables-rbac/spec.md",
+      "exists": true
+    },
+    {
+      "file": "openspec/changes/asistente-local-plantillas-portables-rbac/README.md",
+      "target": "specs/preparacion-rbac-destino/spec.md",
+      "exists": true
+    },
+    {
+      "file": "openspec/changes/asistente-local-plantillas-portables-rbac/README.md",
+      "target": "../../../Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/01-Analisis-Arquitectonico.md",
+      "exists": true
+    },
+    {
+      "file": "openspec/changes/asistente-local-plantillas-portables-rbac/README.md",
+      "target": "../asistente-local-administracion-html-powershell/README.md",
+      "exists": true
+    },
+    {
+      "file": "openspec/changes/asistente-local-plantillas-portables-rbac/design.md",
+      "target": "../../../Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/03-Alcance-Menus-Y-Asignacion.md",
+      "exists": true
+    },
+    {
+      "file": "openspec/changes/asistente-local-plantillas-portables-rbac/design.md",
+      "target": "../../../Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/02-Alternativas-Arquitectura-Escalable.md",
+      "exists": true
+    },
+    {
+      "file": "openspec/changes/asistente-local-plantillas-portables-rbac/design.md",
+      "target": "../../../Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md",
+      "exists": true
+    },
+    {
+      "file": "openspec/changes/asistente-local-plantillas-portables-rbac/design.md",
+      "target": "../../../Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md",
+      "exists": true
+    },
+    {
+      "file": "openspec/changes/asistente-local-plantillas-portables-rbac/design.md",
+      "target": "../../../Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md",
+      "exists": true
+    },
+    {
+      "file": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/01-Analisis-Arquitectonico.md",
+      "target": "../SCRUM-PENDIENTE-asistente-html-powershell/00-Indice.md",
+      "exists": true
+    },
+    {
+      "file": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/01-Analisis-Arquitectonico.md",
+      "target": "../../../../../openspec/changes/asistente-local-plantillas-portables-rbac/README.md",
+      "exists": true
+    },
+    {
+      "file": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/01-Analisis-Arquitectonico.md",
+      "target": "../../../../../openspec/changes/asistente-local-plantillas-portables-rbac/design.md",
+      "exists": true
+    },
+    {
+      "file": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/01-Analisis-Arquitectonico.md",
+      "target": "../../../../../openspec/changes/asistente-local-plantillas-portables-rbac/tasks.md",
+      "exists": true
+    },
+    {
+      "file": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/02-Alternativas-Arquitectura-Escalable.md",
+      "target": "01-Analisis-Arquitectonico.md",
+      "exists": true
+    },
+    {
+      "file": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/02-Alternativas-Arquitectura-Escalable.md",
+      "target": "../../../../../openspec/changes/asistente-local-plantillas-portables-rbac/design.md",
+      "exists": true
+    },
+    {
+      "file": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/03-Alcance-Menus-Y-Asignacion.md",
+      "target": "02-Alternativas-Arquitectura-Escalable.md",
+      "exists": true
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "openspec/changes/asistente-local-plantillas-portables-rbac/README.md",
+      "sha256": "a00646816c785e497bd585ecff59b632a11defc45ebee305d6c6a76aa2d01a96"
+    },
+    {
+      "path": "openspec/changes/asistente-local-plantillas-portables-rbac/proposal.md",
+      "sha256": "2bf3432d7a7ae0849d1ad8ee3c0c3eb17bb3c24b32cc86a3ebd0a3db6afe5b4a"
+    },
+    {
+      "path": "openspec/changes/asistente-local-plantillas-portables-rbac/design.md",
+      "sha256": "0706b398e642c572380b7e228b6cc00bb14f312af196439548cb11c5559a736a"
+    },
+    {
+      "path": "openspec/changes/asistente-local-plantillas-portables-rbac/tasks.md",
+      "sha256": "094ba648605d4cb60a712e2687806d7a9feba1fe2fb6315cb89d27622b565554"
+    },
+    {
+      "path": "openspec/changes/asistente-local-plantillas-portables-rbac/specs/plantillas-portables-rbac/spec.md",
+      "sha256": "bfb9bfc708b587872e86c146c96b7d340f369862baac028e09a5e2d7b8f16153"
+    },
+    {
+      "path": "openspec/changes/asistente-local-plantillas-portables-rbac/specs/preparacion-rbac-destino/spec.md",
+      "sha256": "0fd9ca3e1c99f8dda492e5fbc0b4fc4403db51e43f373134a7b2ac14c43465b2"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/01-Analisis-Arquitectonico.md",
+      "sha256": "bb5a4166428bd9e1842d4efab4e2ee13e0f121079a34f32e21cd9361f0e83895"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/02-Alternativas-Arquitectura-Escalable.md",
+      "sha256": "4d7219c6ad61cd2ed33ee3ffb2e406eb95ec97f56138596a8dc724958d7d36b9"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/03-Alcance-Menus-Y-Asignacion.md",
+      "sha256": "97300d7bc219dc9c5fcb642e39762aa0e364a585dd5bfb7c488f4785a062786e"
+    },
+    {
+      "path": "openspec/changes/asistente-local-plantillas-portables-rbac/architecture-review.json",
+      "sha256": "6a61f4aea07838ed49db914b22f69ef9878331ffac37c6da61b71ac4ef157250"
+    }
+  ]
+}

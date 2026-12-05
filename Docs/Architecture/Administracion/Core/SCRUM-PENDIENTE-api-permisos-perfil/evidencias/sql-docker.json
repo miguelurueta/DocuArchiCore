@@ -1,0 +1,95 @@
+{
+  "checkedAtUtc": "2026-12-01T12:29:13.647Z",
+  "outcome": "passed",
+  "mysql": "5.7.44",
+  "cases": [
+    {
+      "case": "parametros-default-no-escriben",
+      "result": "passed"
+    },
+    {
+      "case": "ensayo-configurado-revierte",
+      "result": "passed"
+    },
+    {
+      "case": "bootstrap-selectivo-sin-usuarios",
+      "result": "passed"
+    },
+    {
+      "case": "replay-conserva-auditoria",
+      "result": "passed"
+    },
+    {
+      "case": "primer-operador-explicito",
+      "result": "passed"
+    },
+    {
+      "case": "no-reactiva-usuario-revocado",
+      "result": "passed"
+    },
+    {
+      "case": "base-equivocada-no-escribe",
+      "result": "passed"
+    },
+    {
+      "case": "operador-ausente-no-escribe",
+      "result": "passed"
+    },
+    {
+      "case": "destinatario-ausente-rechaza-todo",
+      "result": "passed"
+    },
+    {
+      "case": "permiso-incompatible-no-se-sobrescribe",
+      "result": "passed"
+    },
+    {
+      "case": "codigo-ambiguo-por-mayusculas-rechazado",
+      "result": "passed"
+    },
+    {
+      "case": "permiso-inactivo-no-se-reactiva",
+      "result": "passed"
+    },
+    {
+      "case": "relacion-inactiva-no-se-reactiva",
+      "result": "passed"
+    },
+    {
+      "case": "perfil-con-otros-permisos-bloqueado",
+      "result": "passed"
+    },
+    {
+      "case": "segundo-destino-resuelve-ids-y-actores-locales",
+      "result": "passed"
+    },
+    {
+      "case": "ddl-auditoria-instalable-e-idempotente",
+      "result": "passed"
+    },
+    {
+      "case": "auditoria-insert-y-unique-idempotencia",
+      "result": "passed"
+    },
+    {
+      "case": "auditoria-y-cambio-revierten-juntos",
+      "result": "passed"
+    }
+  ],
+  "scope": "SQL documental en fixture aislado; no APIs, no bases reales, no certifica MySQL 5.1",
+  "command": "node Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/tests/validar-sql-bootstrap.mjs",
+  "sources": [
+    {
+      "file": "Sql/01-bootstrap-permisos-gestion-rbac.sql",
+      "sha256": "e0078b9904144cbb1e639114281f6412946b2d21e7f51ee0f8bab6df7977e9e7"
+    },
+    {
+      "file": "Sql/02-auditoria-permisos-perfil.sql",
+      "sha256": "879b3394fcaa9348d048d20d82920076c225ab4406448dc58d0cf7c10f1b1651"
+    },
+    {
+      "file": "tests/validar-sql-bootstrap.mjs",
+      "sha256": "38997fa6da1fea6f28dffb6839c831f367a15a302f957e3b13db44149e9b7f22"
+    }
+  ]
+}

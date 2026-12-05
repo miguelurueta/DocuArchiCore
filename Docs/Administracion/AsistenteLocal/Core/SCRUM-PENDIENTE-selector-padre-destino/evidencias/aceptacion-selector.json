@@ -1,0 +1,48 @@
+{
+  "resultado": "passed",
+  "fechaUtc": "2026-12-04T14:28:11.311Z",
+  "ambiente": "Production",
+  "alcance": "UI/HTTP reales y snapshots sinteticos multiconexion; sin DB ni SQL ejecutado.",
+  "casos": [
+    {
+      "nombre": "conexiones-aprobadas-sin-consulta-db-automatica",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "catalogo-paginado-jerarquia-elegible-y-texto-seguro",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "seleccion-completa-padre-y-muestra-opciones-actuales",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "pantalla-y-subgrupo-por-seleccion-sin-ids-fisicos",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "cambio-destino-retira-catalogo-y-sincroniza-selecciones",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "fallo-no-reutiliza-grupos-del-destino-anterior",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "fallo-segunda-pagina-no-publica-respuesta-parcial",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "destino-conservado-reconsulta-y-paquete-cinco-archivos",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "validacion-servidor-rechaza-pantalla-como-padre",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "selector-legible-a320-y-sin-errores-js",
+      "resultado": "passed"
+    }
+  ]
+}

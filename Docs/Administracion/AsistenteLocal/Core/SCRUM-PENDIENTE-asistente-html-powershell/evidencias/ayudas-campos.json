@@ -1,0 +1,42 @@
+{
+  "resultado": "PASS",
+  "fechaUtc": "2026-12-01T02:58:54.739Z",
+  "alcance": "Ayudas nativas de interfaz; sin HTTP ni base de datos. La matriz de integración se conserva en aceptacion.json.",
+  "camposCubiertos": [
+    "conexion",
+    "recorrido",
+    "loginOperador",
+    "operador",
+    "nombreMenu",
+    "valueNode",
+    "tipo",
+    "padre",
+    "ruta",
+    "icono",
+    "orden",
+    "reserva",
+    "refReserva",
+    "origenPermiso",
+    "permiso",
+    "origenPerfil",
+    "perfil",
+    "nombrePerfil",
+    "reservaPdoc",
+    "reservaOcr",
+    "refOcr",
+    "login",
+    "usuario",
+    "motivo",
+    "reactivar"
+  ],
+  "casos": [
+    "Cada campo editable tiene resumen, ayuda y aria-describedby",
+    "Abrir y cerrar con teclado",
+    "Tres reservas OCR detalladas",
+    "Sin modificación de valores ni envíos de formulario",
+    "Ayuda de reactivación fuera del label: no marca la casilla",
+    "320 px sin desbordamiento",
+    "Esquema oscuro",
+    "Sin solicitudes HTTP ni errores JavaScript"
+  ]
+}

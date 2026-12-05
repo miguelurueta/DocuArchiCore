@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Manual · Menús y perfiles de Administración</title>
+  <style>
+    :root{color-scheme:light dark;--fondo:light-dark(#f3f6fa,#101923);--panel:light-dark(#fff,#192634);--texto:light-dark(#17283b,#e2eaf4);--muted:light-dark(#425873,#b5c7db);--borde:light-dark(#ccd8e5,#405167);--acento:light-dark(#174f87,#a7d0ff)}
+    *{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.65 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:28px 24px 64px}header,article,.ejemplo{background:var(--panel);border:1px solid var(--borde);border-radius:10px;padding:20px;margin-bottom:16px}h1{font-size:1.8rem;line-height:1.25}h2{margin-top:36px;font-size:1.4rem}h3{font-size:1.1rem;margin:0 0 12px}p{margin:0 0 12px}p:last-child{margin-bottom:0}nav{display:flex;gap:10px 20px;flex-wrap:wrap;margin-top:18px}a{color:var(--acento);text-underline-offset:3px}button{font:inherit;border:1px solid var(--acento);background:var(--panel);color:var(--acento);padding:9px 16px;border-radius:6px;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #d78815;outline-offset:4px}table{border-collapse:collapse;width:100%;background:var(--panel)}th,td{border:1px solid var(--borde);padding:12px;text-align:left;vertical-align:top}th{width:29%}code,pre{font:0.92em/1.65 ui-monospace,Consolas,monospace}pre{white-space:pre-wrap}article,td,th,code,p,a{overflow-wrap:anywhere}article{scroll-margin-top:20px}.ayuda-ejemplo{color:var(--muted)}.nota{border-left:4px solid var(--acento);padding:14px 18px;background:var(--panel)}li+li{margin-top:9px}.acciones{margin-top:14px}
+    @media(max-width:560px){main{padding:16px 12px 40px}header,article,.ejemplo{padding:16px}h1{font-size:1.5rem}th,td{padding:8px;font-size:14px}}
+    @media print{:root{color-scheme:light}body{background:white;color:black}main{max-width:none;padding:0}nav,button{display:none}article,.ejemplo{break-inside:avoid}a{color:inherit}header{border:0;padding:0}th,td{border-color:#999}}
+    .diagrama-rbac{max-width:100%;overflow:auto;border:1px solid var(--borde);border-radius:8px;background:var(--panel);padding:8px;margin:16px 0}.diagrama-rbac svg{display:block;width:100%;min-width:960px;height:auto}.diagrama-rbac text{fill:var(--texto);font-family:system-ui,sans-serif}.diagrama-rbac rect{fill:var(--panel);stroke:var(--borde);stroke-width:2}.diagrama-rbac .er-fk,.diagrama-rbac .er-logica{fill:none;stroke:var(--acento);stroke-width:2.5}.diagrama-rbac .er-logica{stroke-dasharray:8 6}.diagrama-rbac .er-titulo{font-size:16px;font-weight:700}.diagrama-rbac .er-tabla{font-size:17px;font-family:ui-monospace,Consolas,monospace}.diagrama-rbac .er-clave{font-size:15px;font-family:ui-monospace,Consolas,monospace}.diagrama-rbac .er-etiqueta{font-size:15px}.flujo-escritura{list-style:none;padding:0}.flujo-escritura li{position:relative;background:var(--panel);border:1px solid var(--borde);border-radius:8px;padding:14px 18px;margin:0 0 30px;overflow-wrap:anywhere}.flujo-escritura li:not(:last-child)::after{content:'↓';position:absolute;left:calc(50% - 8px);bottom:-32px;font-size:25px;color:var(--acento)}
+    @media print{.diagrama-rbac{overflow:visible;border:0;padding:0}.diagrama-rbac svg{min-width:0}.flujo-escritura li{break-inside:avoid}}
+  </style>
+  <script src="ayuda-campos.js" defer></script>
+</head>
+<body><main>
+  <header>
+    <p>DocuArchi · Asistente de Administración</p>
+    <h1>Construir un menú y un perfil, paso a paso</h1>
+    <p>Guía para quien prepara la configuración. Puedes mantenerla abierta mientras completas el asistente. Cada campo también muestra su explicación junto al lugar donde escribes.</p>
+    <p>Un <strong>menú</strong> es una opción para entrar a una pantalla. Un <strong>permiso</strong> representa una autorización. Un <strong>perfil</strong> agrupa permisos. Una <strong>asignación</strong> relaciona una persona con un perfil.</p>
+    <nav aria-label="Índice del manual"><a href="#guia-relaciones">Empieza aquí: usuario, perfil, permisos y nodos</a><a href="#guia-tablas-afectadas">Tablas que intervienen y cuándo cambian</a><a href="#guia-integridad">Diagrama de integridad</a><a href="#guia-orden-escritura">Orden de escritura</a><a href="#politica-visibilidad">Permisos: reglas y ejemplos</a><a href="#sin-perfil">Solo menú, sin perfil</a><a href="#ejemplo-ocr">Ejemplo: perfil OCR</a><a href="#ejemplo-modulo-nuevo">Ejemplo: un módulo nuevo</a><a href="#ejemplo-modulo-existente">Ejemplo: ampliar un módulo existente</a><a href="#etapa-1">Campos del menú</a><a href="#etapa-2">Campos del perfil</a><a href="#etapa-3">Destino</a><a href="#etapa-4">Usuario de prueba</a><a href="#etapa-5">Revisión</a><a href="#botones">Botones</a><a href="#archivos">Archivos y aplicación</a></nav>
+    <div class="acciones"><button type="button" id="imprimirManual">Imprimir o guardar como PDF</button></div>
+  </header>
+  <noscript><p class="nota">Activa JavaScript en tu navegador para leer la explicación de todos los campos. Conserva ayuda-campos.js junto a este archivo HTML. El ejemplo y las instrucciones siguientes también pueden leerse sin JavaScript.</p></noscript>
+  <section id="guia-relaciones" aria-labelledby="tituloGuiaRelaciones">
+    <h2 id="tituloGuiaRelaciones">Empieza aquí: cómo se relacionan usuario, perfil, permisos y nodos</h2>
+    <p>Esta guía sigue <strong>un solo ejemplo de principio a fin</strong>. Ana y Luis son personas ficticias y todos los números son ilustrativos. Sirven para entender las relaciones; no son registros para ejecutar ni números que debas copiar en el formulario.</p>
+    <p class="nota"><strong>La cadena es: Usuario → Perfil → Permisos → Nodos autorizados.</strong> El perfil reúne permisos. Cada nodo se relaciona con los permisos que permiten verlo. El perfil no se conecta directamente con el nodo.</p>
+    <article id="guia-conceptos">
+      <h3>1. Entender las cuatro piezas</h3>
+      <table><caption>Qué significa cada palabra</caption><thead><tr><th scope="col">Pieza</th><th scope="col">Explicación sencilla</th><th scope="col">Ejemplo</th></tr></thead><tbody>
+        <tr><th scope="row">Usuario</th><td>La persona que entra al sistema.</td><td>Ana o Luis.</td></tr>
+        <tr><th scope="row">Perfil</th><td>Un grupo de permisos que se entrega a una o varias personas.</td><td>Consulta de contratos; Consulta y reportes.</td></tr>
+        <tr><th scope="row">Permiso</th><td>Una autorización que, en este ejemplo, permite ver determinadas opciones.</td><td>Consultar contratos; Consultar reportes.</td></tr>
+        <tr><th scope="row">Nodo</th><td>Una opción del menú. Puede ser un grupo que contiene otras opciones o una pantalla que se abre.</td><td>Contratos es un grupo. Consulta de contratos es una pantalla.</td></tr>
+      </tbody></table>
+      <p>Un menú padre y un submenú son <strong>dos nodos diferentes</strong>. Ambos pueden tener sus propias relaciones con permisos.</p>
+    </article>
+    <article id="guia-ubicacion">
+      <h3>2. Definir dónde aparece cada opción</h3>
+      <pre aria-label="Nodos del ejemplo consolidado">Administrador — ya existe
+└── Contratos — nodo 100
+    ├── Consulta de contratos — nodo 101
+    └── Reportes — nodo 102</pre>
+      <table><caption>Ubicación de los nodos en el ejemplo</caption><thead><tr><th scope="col">Nodo</th><th scope="col">Tipo</th><th scope="col">Padre</th></tr></thead><tbody id="guia-tabla-nodos">
+        <tr data-nodo="100"><th scope="row">100 — Contratos</th><td>Contenedor</td><td>Administrador existente.</td></tr>
+        <tr data-nodo="101" data-padre="100"><th scope="row">101 — Consulta de contratos</th><td>Pantalla</td><td>100 — Contratos.</td></tr>
+        <tr data-nodo="102" data-padre="100"><th scope="row">102 — Reportes</th><td>Pantalla</td><td>100 — Contratos.</td></tr>
+      </tbody></table>
+      <p>Esta relación padre–hijo responde <strong>“¿dónde está la opción?”</strong>. No concede permisos al usuario. Los números reales de los menús nuevos los genera MySQL; en la plantilla se utiliza el código estable del menú.</p>
+      <p><strong>Tabla de este paso:</strong> <code>ra_menu_principal</code> guarda cada nodo. <code>IdMenuPrincipal</code> lo identifica y <code>IdPadre</code> señala el nodo que lo contiene.</p>
+    </article>
+    <article id="guia-permisos">
+      <h3>3. Tener los permisos que se van a utilizar</h3>
+      <table><caption>Permisos del ejemplo, centrados en Contratos</caption><thead><tr><th scope="col">Número de ejemplo</th><th scope="col">Nombre legible</th><th scope="col">Código de ejemplo</th></tr></thead><tbody>
+        <tr><th scope="row">20</th><td>Consultar contratos</td><td><code>ADM_CONTRATOS_CONSULTA</code></td></tr>
+        <tr><th scope="row">30</th><td>Consultar reportes</td><td><code>ADM_CONTRATOS_REPORTES</code></td></tr>
+      </tbody></table>
+      <p>En el formulario <strong>Código del permiso de navegación</strong> se escribe un código como <code>ADM_CONTRATOS_CONSULTA</code>, no el número 20. Crear el permiso en el catálogo todavía no lo entrega a una persona ni lo conecta con una pantalla.</p>
+      <p><strong>Tabla de este paso:</strong> <code>adm_permiso</code> guarda el número interno, código, nombre y estado de cada permiso.</p>
+    </article>
+    <article id="guia-vinculos">
+      <h3>4. Relacionar directamente cada nodo con su permiso</h3>
+      <p>Esta es la relación que guarda <code>adm_menu_permiso</code>. <strong>Cada fila significa: “este permiso permite ver este nodo”.</strong></p>
+      <table><caption>Relación nodo–permiso del ejemplo</caption><thead><tr><th scope="col">Nodo del menú</th><th scope="col">Permiso asociado</th></tr></thead><tbody id="guia-tabla-menu-permiso">
+        <tr data-nodo="100" data-permiso="20"><th scope="row">100 — Contratos</th><td>20 — Consultar contratos.</td></tr>
+        <tr data-nodo="101" data-permiso="20"><th scope="row">101 — Consulta de contratos</th><td>20 — Consultar contratos.</td></tr>
+        <tr data-nodo="102" data-permiso="30"><th scope="row">102 — Reportes</th><td>30 — Consultar reportes.</td></tr>
+      </tbody></table>
+      <p><strong>El permiso 20 se relacionó expresamente con dos nodos: 100 y 101.</strong> Por eso permite ver ambos. Esa autorización no ocurre porque Contratos sea el padre: ocurre por las dos filas registradas.</p>
+      <pre aria-label="Un permiso relacionado con varios nodos">Permiso 20: Consultar contratos
+├── permite ver el nodo 100: Contratos
+└── permite ver el nodo 101: Consulta de contratos
+
+Permiso 30: Consultar reportes
+└── permite ver el nodo 102: Reportes</pre>
+      <p>Un permiso puede relacionarse con varios nodos. Un nodo también puede tener varios permisos asociados; en ese caso basta tener uno, como explica la <a href="#politica-regla-2">regla de alternativas OR</a>.</p>
+    </article>
+    <article id="guia-perfiles">
+      <h3>5. Agrupar esos permisos en perfiles</h3>
+      <p>Ahora interviene el perfil. <code>adm_perfil</code> guarda el perfil, por ejemplo Consulta de contratos. <code>adm_perfil_permiso</code> indica <strong>qué permisos reúne cada perfil</strong>. Aquí se prepara esta configuración de ejemplo:</p>
+      <table><caption>Relación perfil–permiso del ejemplo</caption><thead><tr><th scope="col">Perfil</th><th scope="col">Permiso que contiene</th></tr></thead><tbody id="guia-tabla-perfil-permiso">
+        <tr data-perfil="consulta" data-permiso="20"><th scope="row">Consulta de contratos</th><td>20 — Consultar contratos.</td></tr>
+        <tr data-perfil="completo" data-permiso="20"><th scope="row">Consulta y reportes</th><td>20 — Consultar contratos.</td></tr>
+        <tr data-perfil="completo" data-permiso="30"><th scope="row">Consulta y reportes</th><td>30 — Consultar reportes.</td></tr>
+      </tbody></table>
+      <p>El primer perfil contiene el permiso 20. El segundo contiene 20 y 30. <strong>El perfil reúne permisos; las relaciones del paso anterior conectan esos permisos con los nodos.</strong></p>
+      <p>Los nombres de los perfiles ayudan a reconocerlos, pero lo que determina el acceso son sus permisos. Llamar un perfil “Consulta” no impide que muestre Reportes si también le incorporas el permiso 30.</p>
+    </article>
+    <article id="guia-asignaciones">
+      <h3>6. Relacionar cada usuario con su perfil</h3>
+      <p><code>adm_usuario_perfil</code> indica qué perfil tiene cada persona. Para completar este ejemplo:</p>
+      <p><strong>La persona ya debe existir:</strong> se consulta su identidad en <code>remit_dest_interno</code>. El asistente no crea usuarios en esa tabla.</p>
+      <table><caption>Relación usuario–perfil del ejemplo</caption><thead><tr><th scope="col">Usuario</th><th scope="col">Perfil asignado</th></tr></thead><tbody id="guia-tabla-usuario-perfil">
+        <tr data-usuario="ana" data-perfil="consulta"><th scope="row">Ana</th><td>Consulta de contratos.</td></tr>
+        <tr data-usuario="luis" data-perfil="completo"><th scope="row">Luis</th><td>Consulta y reportes.</td></tr>
+      </tbody></table>
+      <p>Crear un perfil no lo asigna automáticamente a Ana o Luis. Esa asignación es otra relación y se realiza por el procedimiento autorizado. En el asistente, la asignación individual solo está disponible como prueba en conexiones habilitadas para ello.</p>
+      <p>Un usuario puede tener varios perfiles. Se reúnen los permisos activos que le aportan; si otro perfil también le concede Reportes, ese permiso no desaparece por cambiar solamente su perfil de Consulta. El menú utiliza los permisos del token de la sesión, como explica la <a href="#politica-regla-8">regla de perfiles y token</a>.</p>
+    </article>
+    <article id="guia-recorrido">
+      <h3>7. Seguir la cadena completa y ver el resultado</h3>
+      <pre aria-label="Cadena completa de Ana">ANA
+└── Perfil: Consulta de contratos
+    └── Permiso 20: Consultar contratos
+        ├── Nodo 100: Contratos
+        └── Nodo 101: Consulta de contratos</pre>
+      <p><strong>Ana verá:</strong></p>
+      <pre aria-label="Menu visible para Ana">Administrador
+└── Contratos
+    └── Consulta de contratos</pre>
+      <pre aria-label="Cadena completa de Luis">LUIS
+└── Perfil: Consulta y reportes
+    ├── Permiso 20 → nodos 100 y 101
+    └── Permiso 30 → nodo 102</pre>
+      <p><strong>Luis verá:</strong></p>
+      <pre aria-label="Menu visible para Luis">Administrador
+└── Contratos
+    ├── Consulta de contratos
+    └── Reportes</pre>
+      <p><strong>¿Y si una persona solo tiene el permiso 30?</strong> Reportes queda autorizado. El filtro puede conservar Contratos y Administrador para llegar a Reportes, aunque esa persona no tenga el permiso 20 del grupo. Consulta de contratos permanece oculta. Mostrar un padre para permitir el recorrido no entrega acceso a sus otras pantallas.</p>
+      <details><summary>Detalle para el responsable: dónde se guarda cada relación</summary>
+        <table><caption>Las relaciones son independientes</caption><thead><tr><th scope="col">Relación</th><th scope="col">Dónde se registra</th></tr></thead><tbody>
+          <tr><th scope="row">Padre → hijo</th><td><code>ra_menu_principal.IdPadre</code>: ubicación del nodo.</td></tr>
+          <tr><th scope="row">Nodo ↔ permiso</th><td><code>adm_menu_permiso</code>: id_menu_principal e id_permiso.</td></tr>
+          <tr><th scope="row">Perfil ↔ permiso</th><td><code>adm_perfil_permiso</code>: id_perfil e id_permiso.</td></tr>
+          <tr><th scope="row">Usuario ↔ perfil</th><td><code>adm_usuario_perfil</code>: id_Remit_Dest_Int e id_perfil.</td></tr>
+        </tbody></table>
+      </details>
+    </article>
+    <article id="guia-formulario">
+      <h3>8. Llevar estas ideas al formulario sin confundir las relaciones</h3>
+      <ol>
+        <li><strong>Elegir ubicación</strong> completa el padre del nodo. Decide dónde aparece, sin entregar permisos a la persona.</li>
+        <li><strong>Código del permiso de navegación</strong> relaciona la nueva opción con un permiso. Para exigir un permiso que ya existe en la base, revisa su declaración avanzada con el responsable; escribir el mismo código no reemplaza esa revisión.</li>
+        <li><strong>Incluir perfil</strong> prepara las relaciones perfil–permiso. Actualmente reúne <strong>todos los permisos declarados en la plantilla en ese momento</strong>.</li>
+        <li><strong>Asignar una persona</strong> es el paso separado usuario–perfil; preparar el menú o el perfil no realiza por sí solo esa asignación.</li>
+      </ol>
+      <p class="nota"><strong>Para reproducir los dos perfiles distintos del ejemplo:</strong> no basta cambiar el nombre del perfil. Si la plantilla contiene Consulta y Reportes y pulsas Incluir perfil, el constructor incorporará ambos permisos. Para que el perfil de Ana tenga solo Consulta y el de Luis ambos, prepara plantillas por alcance o pide al responsable ajustar la selección de permisos de cada perfil en la definición avanzada. El ejemplo explica la relación deseada; el constructor no ofrece aquí una selección individual de permisos por perfil.</p>
+      <p><strong>Si eliges No incluir perfil:</strong> se preparan los nodos y sus vínculos con permisos, pero no se crean ni amplían perfiles ni se asignan personas. Si alguien ya tiene el permiso asociado mediante otro perfil y su token, puede ver la nueva opción cuando se aplique. Omitir el perfil no equivale a ocultar el menú para todos.</p>
+      <p>Para validar el resultado, revisa por separado: ubicación del nodo, vínculo nodo–permiso, permisos del perfil y asignación usuario–perfil. Revisa después <a href="#politica-visibilidad">las once reglas y los límites de la jerarquía</a>. Ver una pantalla no concede por sí solo sus operaciones de API.</p>
+    </article>
+    <article id="guia-tablas-afectadas">
+      <h3>9. Identificar qué tablas intervienen y cuáles pueden cambiar</h3>
+      <p>Estos son los registros que corresponden al ejemplo de Contratos, Ana y Luis. Los números siguen siendo ficticios. <strong>Generar el paquete solo prepara archivos:</strong> los cambios se guardan cuando el responsable ejecuta y confirma el SQL revisado. El ensayo predeterminado termina en ROLLBACK y revierte sus registros.</p>
+      <table><caption>Tablas administrativas del ejemplo y condición de cambio</caption><thead><tr><th scope="col">Tabla</th><th scope="col">Qué guarda y ejemplo</th><th scope="col">Cuándo puede cambiar</th></tr></thead><tbody id="guia-tabla-afectacion">
+        <tr data-tabla="ra_menu_principal" data-uso="navegacion"><th scope="row"><code>ra_menu_principal</code></th><td>Los nodos y su ubicación: Contratos100, Consulta101 y Reportes102. IdPadre relaciona los hijos con Contratos.</td><td>Se insertan las opciones nuevas. Las existentes equivalentes se conservan. Un cambio de orden se prepara únicamente cuando se solicita expresamente.</td></tr>
+        <tr data-tabla="adm_permiso" data-uso="navegacion"><th scope="row"><code>adm_permiso</code></th><td>El catálogo: permiso20 Consultar contratos y permiso30 Consultar reportes.</td><td>Se inserta un permiso propuesto que no exista. Un permiso existente compatible se conserva; las diferencias se revisan como conflicto.</td></tr>
+        <tr data-tabla="adm_menu_permiso" data-uso="navegacion"><th scope="row"><code>adm_menu_permiso</code></th><td>Los vínculos nodo–permiso: 100→20, 101→20 y 102→30.</td><td>Se insertan los vínculos que falten para la propuesta. Los equivalentes existentes se conservan.</td></tr>
+        <tr data-tabla="adm_perfil" data-uso="perfil"><th scope="row"><code>adm_perfil</code></th><td>Los perfiles Consulta de contratos y Consulta y reportes.</td><td>Se inserta el perfil nuevo que se haya declarado y todavía no exista. Al reutilizar uno existente, su registro se conserva. No incluir perfil omite cambios de esta tabla.</td></tr>
+        <tr data-tabla="adm_perfil_permiso" data-uso="perfil"><th scope="row"><code>adm_perfil_permiso</code></th><td>Los permisos del perfil: Consulta contiene20; Consulta y reportes contiene20 y30.</td><td>Se insertan relaciones faltantes de los perfiles declarados. Reutilizar un perfil puede añadirle permisos sin crear otro perfil. No incluir perfil omite estos cambios.</td></tr>
+        <tr data-tabla="adm_usuario_perfil" data-uso="asignacion"><th scope="row"><code>adm_usuario_perfil</code></th><td>Las asignaciones: Ana→Consulta; Luis→Consulta y reportes.</td><td>En este asistente solo se prepara si solicitas una asignación individual en una conexión habilitada para prueba. Puede insertar la relación o reactivarla si se pidió expresamente. Crear el menú o el perfil no realiza esta asignación por sí solo.</td></tr>
+        <tr data-tabla="remit_dest_interno" data-uso="consulta"><th scope="row"><code>remit_dest_interno</code></th><td>Las identidades ya existentes del responsable y del usuario destinatario, cuando corresponde.</td><td><strong>Solo se consulta y valida.</strong> Este asistente no inserta ni modifica usuarios en esta tabla.</td></tr>
+      </tbody></table>
+      <p>Las consultas de comprobación pueden leer también tablas para validar el destino. En este apartado, “cambiar” significa preparar inserciones o actualizaciones de registros en el paquete. Se utilizan tablas existentes; no se crea ni se altera su estructura.</p>
+      <h4>Resumen según lo que elijas en el formulario</h4>
+      <table><caption>Tablas que pueden recibir cambios según la elección</caption><thead><tr><th scope="col">Elección</th><th scope="col">Cambios que puede preparar el paquete</th></tr></thead><tbody id="guia-tabla-elecciones">
+        <tr data-caso="sin-perfil"><th scope="row">No incluir perfil</th><td><code>ra_menu_principal</code>, <code>adm_permiso</code> y <code>adm_menu_permiso</code>, según lo que falte.</td></tr>
+        <tr data-caso="perfil-nuevo"><th scope="row">Crear o conservar equivalente</th><td>Los de navegación anteriores y, cuando corresponda, <code>adm_perfil</code> y <code>adm_perfil_permiso</code>.</td></tr>
+        <tr data-caso="perfil-existente"><th scope="row">Reutilizar perfil existente</th><td>Los de navegación y los vínculos faltantes de <code>adm_perfil_permiso</code>. El registro del perfil en <code>adm_perfil</code> se conserva.</td></tr>
+        <tr data-caso="asignacion-prueba"><th scope="row">Asignar un usuario para probar</th><td>Además de lo declarado en la propuesta, <code>adm_usuario_perfil</code>, únicamente en la conexión local de prueba habilitada.</td></tr>
+      </tbody></table>
+      <p class="nota"><strong>Ejemplo práctico:</strong> si preparas Contratos, Consulta y Reportes con No incluir perfil, puedes generar los nodos, los permisos y sus vínculos. Las tablas de perfiles y asignaciones no reciben cambios por esa elección. Ana y Luis siguen existiendo en remit_dest_interno; su acceso depende de los permisos que ya tengan o de la asignación autorizada posterior.</p>
+    </article>
+  </section>
+  <section id="guia-integridad" aria-labelledby="tituloGuiaIntegridad">
+    <h2 id="tituloGuiaIntegridad">Diagrama de integridad de la base de datos</h2>
+    <p>Este diagrama representa las siete tablas del ejemplo y sus relaciones principales. Se contrastó mediante <strong>consulta de metadatos de la base configurada el 03/12/2026</strong>: se encontraron catorce claves foráneas físicas. Se muestran seis relaciones funcionales con flechas y las otras ocho, de auditoría, en la tabla inferior. No se modificaron datos ni estructura.</p>
+    <p><strong>Cómo leerlo:</strong> PK es la clave que identifica un registro. FK es un campo que referencia un registro de otra tabla. La flecha continua sale del campo FK y apunta a la tabla cuyo registro debe existir. La línea discontinua muestra una relación lógica que comprueba la aplicación.</p>
+    <p>En pantalla pequeña puedes desplazar horizontalmente el diagrama. La tabla siguiente contiene las mismas relaciones en texto.</p>
+    <div class="diagrama-rbac" tabindex="0" role="region" aria-label="Diagrama de integridad desplazable de las tablas administrativas">
+      <svg id="diagrama-integridad-rbac" viewBox="0 0 1160 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tituloSvgIntegridad descripcionSvgIntegridad">
+        <title id="tituloSvgIntegridad">Integridad principal de usuarios, perfiles, permisos y menús</title>
+        <desc id="descripcionSvgIntegridad">Usuario perfil referencia usuarios y perfiles. Perfil permiso referencia perfiles y permisos. Menu permiso referencia nodos y permisos. IdPadre referencia lógicamente otro nodo de la misma tabla; no es una clave foránea física en la base consultada. Las referencias de auditoría se detallan debajo.</desc>
+        <defs><marker id="flecha-integridad-rbac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--acento)"/></marker></defs>
+        <g data-entidad="remit_dest_interno"><rect x="20" y="40" width="300" height="150" rx="10"/><text x="38" y="68" class="er-titulo">USUARIOS EXISTENTES</text><text x="38" y="98" class="er-tabla">remit_dest_interno</text><text x="38" y="133" class="er-clave">PK id_Remit_Dest_Int</text><text x="38" y="165" class="er-etiqueta">Aquí se valida la identidad.</text></g>
+        <g data-entidad="adm_usuario_perfil"><rect x="420" y="40" width="300" height="150" rx="10"/><text x="438" y="68" class="er-titulo">USUARIO ↔ PERFIL</text><text x="438" y="98" class="er-tabla">adm_usuario_perfil</text><text x="438" y="133" class="er-clave">PK/FK id_Remit_Dest_Int</text><text x="438" y="165" class="er-clave">PK/FK id_perfil</text></g>
+        <g data-entidad="adm_perfil"><rect x="820" y="40" width="300" height="150" rx="10"/><text x="838" y="68" class="er-titulo">PERFILES</text><text x="838" y="98" class="er-tabla">adm_perfil</text><text x="838" y="133" class="er-clave">PK id_perfil</text><text x="838" y="165" class="er-etiqueta">Código y nombre del perfil.</text></g>
+        <g data-entidad="ra_menu_principal"><rect x="20" y="330" width="300" height="150" rx="10"/><text x="38" y="358" class="er-titulo">MENÚS Y SUBMENÚS</text><text x="38" y="388" class="er-tabla">ra_menu_principal</text><text x="38" y="423" class="er-clave">PK IdMenuPrincipal</text><text x="38" y="455" class="er-clave">IdPadre: relación lógica</text></g>
+        <g data-entidad="adm_menu_permiso"><rect x="420" y="330" width="300" height="150" rx="10"/><text x="438" y="358" class="er-titulo">NODO ↔ PERMISO</text><text x="438" y="388" class="er-tabla">adm_menu_permiso</text><text x="438" y="423" class="er-clave">PK/FK id_menu_principal</text><text x="438" y="455" class="er-clave">PK/FK id_permiso</text></g>
+        <g data-entidad="adm_permiso"><rect x="820" y="330" width="300" height="150" rx="10"/><text x="838" y="358" class="er-titulo">PERMISOS</text><text x="838" y="388" class="er-tabla">adm_permiso</text><text x="838" y="423" class="er-clave">PK id_permiso</text><text x="838" y="455" class="er-etiqueta">Código y nombre del permiso.</text></g>
+        <g data-entidad="adm_perfil_permiso"><rect x="820" y="580" width="300" height="150" rx="10"/><text x="838" y="608" class="er-titulo">PERFIL ↔ PERMISO</text><text x="838" y="638" class="er-tabla">adm_perfil_permiso</text><text x="838" y="673" class="er-clave">PK/FK id_perfil</text><text x="838" y="705" class="er-clave">PK/FK id_permiso</text></g>
+        <path class="er-fk" data-origen="adm_usuario_perfil.id_Remit_Dest_Int" data-destino="remit_dest_interno.id_Remit_Dest_Int" d="M420 110 H320" marker-end="url(#flecha-integridad-rbac)"/><text x="370" y="90" text-anchor="middle" class="er-etiqueta">usuario</text>
+        <path class="er-fk" data-origen="adm_usuario_perfil.id_perfil" data-destino="adm_perfil.id_perfil" d="M720 110 H820" marker-end="url(#flecha-integridad-rbac)"/><text x="770" y="90" text-anchor="middle" class="er-etiqueta">perfil</text>
+        <path class="er-fk" data-origen="adm_menu_permiso.id_menu_principal" data-destino="ra_menu_principal.IdMenuPrincipal" d="M420 400 H320" marker-end="url(#flecha-integridad-rbac)"/><text x="390" y="380" text-anchor="middle" class="er-etiqueta">nodo</text>
+        <path class="er-fk" data-origen="adm_menu_permiso.id_permiso" data-destino="adm_permiso.id_permiso" d="M720 400 H820" marker-end="url(#flecha-integridad-rbac)"/><text x="770" y="380" text-anchor="middle" class="er-etiqueta">permiso</text>
+        <path class="er-fk" data-origen="adm_perfil_permiso.id_permiso" data-destino="adm_permiso.id_permiso" d="M970 580 V480" marker-end="url(#flecha-integridad-rbac)"/><text x="992" y="535" class="er-etiqueta">permiso</text>
+        <path class="er-fk" data-origen="adm_perfil_permiso.id_perfil" data-destino="adm_perfil.id_perfil" d="M1120 650 H1140 V115 H1120" marker-end="url(#flecha-integridad-rbac)"/><text x="1142" y="270" transform="rotate(90 1142 270)" class="er-etiqueta">perfil</text>
+        <path class="er-logica" data-origen="ra_menu_principal.IdPadre" data-destino="ra_menu_principal.IdMenuPrincipal" d="M100 480 V530 H360 V310 H170 V330" marker-end="url(#flecha-integridad-rbac)"/><text x="20" y="560" class="er-etiqueta">IdPadre → IdMenuPrincipal: otro nodo de la misma tabla.</text>
+      </svg>
+    </div>
+    <table><caption>Las seis claves foráneas funcionales del diagrama</caption><thead><tr><th scope="col">Campo que referencia</th><th scope="col">Registro que debe existir</th></tr></thead><tbody id="integridad-fk-funcionales">
+      <tr><th scope="row"><code>adm_usuario_perfil.id_Remit_Dest_Int</code></th><td><code>remit_dest_interno.id_Remit_Dest_Int</code></td></tr>
+      <tr><th scope="row"><code>adm_usuario_perfil.id_perfil</code></th><td><code>adm_perfil.id_perfil</code></td></tr>
+      <tr><th scope="row"><code>adm_perfil_permiso.id_perfil</code></th><td><code>adm_perfil.id_perfil</code></td></tr>
+      <tr><th scope="row"><code>adm_perfil_permiso.id_permiso</code></th><td><code>adm_permiso.id_permiso</code></td></tr>
+      <tr><th scope="row"><code>adm_menu_permiso.id_menu_principal</code></th><td><code>ra_menu_principal.IdMenuPrincipal</code></td></tr>
+      <tr><th scope="row"><code>adm_menu_permiso.id_permiso</code></th><td><code>adm_permiso.id_permiso</code></td></tr>
+    </tbody></table>
+    <p><strong>Cardinalidad:</strong> un usuario puede tener varios perfiles y un perfil puede corresponder a varios usuarios. Un perfil puede contener varios permisos y un permiso puede estar en varios perfiles. Un nodo puede asociarse con varios permisos y un permiso con varios nodos. Las tablas puente guardan cada pareja; su PK compuesta evita repetir exactamente la misma pareja.</p>
+    <p class="nota"><strong>La jerarquía del menú es una relación lógica:</strong> en la base consultada, <code>IdPadre</code> no tiene una FK física hacia <code>IdMenuPrincipal</code>. El asistente valida padres y ciclos al preparar el plan. La raíz Administrador utiliza IdPadre=0; los hijos apuntan al número real de su padre. Una FK por sí sola tampoco acreditaría permisos o estados activos.</p>
+    <h3>Otras ocho referencias: quién creó, asignó o actualizó</h3>
+    <p>Estas relaciones de auditoría apuntan a <code>remit_dest_interno.id_Remit_Dest_Int</code>. Identifican al responsable de una acción; no le entregan permisos por figurar como autor.</p>
+    <table><caption>Claves foráneas de auditoría hacia usuarios existentes</caption><thead><tr><th scope="col">Tabla</th><th scope="col">Campos que referencian al usuario</th></tr></thead><tbody id="integridad-fk-auditoria">
+      <tr data-tabla="adm_perfil" data-columnas="creado_por,actualizado_por"><th scope="row"><code>adm_perfil</code></th><td><code>creado_por</code> y <code>actualizado_por</code>.</td></tr>
+      <tr data-tabla="adm_permiso" data-columnas="creado_por,actualizado_por"><th scope="row"><code>adm_permiso</code></th><td><code>creado_por</code> y <code>actualizado_por</code>.</td></tr>
+      <tr data-tabla="adm_menu_permiso" data-columnas="creado_por"><th scope="row"><code>adm_menu_permiso</code></th><td><code>creado_por</code>.</td></tr>
+      <tr data-tabla="adm_perfil_permiso" data-columnas="asignado_por"><th scope="row"><code>adm_perfil_permiso</code></th><td><code>asignado_por</code>.</td></tr>
+      <tr data-tabla="adm_usuario_perfil" data-columnas="asignado_por,revocado_por"><th scope="row"><code>adm_usuario_perfil</code></th><td><code>asignado_por</code> y <code>revocado_por</code>.</td></tr>
+    </tbody></table>
+    <p><strong>Ejemplo:</strong> al registrar un perfil con creado_por, ese número debe corresponder a un usuario existente. Si después se asigna el perfil a Ana, el destinatario se guarda en id_Remit_Dest_Int y el responsable de asignarlo en asignado_por: pueden ser personas distintas.</p>
+    <p>En la base consultada, las catorce FK tienen reglas <strong>RESTRICT</strong> al borrar o actualizar la clave referenciada: impiden esas operaciones mientras existan referencias que las bloqueen; no realizan borrados en cascada. Esto no impide editar otros datos del registro. Cada instalación debe comprobar sus propias restricciones.</p>
+  </section>
+  <section id="guia-orden-escritura" aria-labelledby="tituloOrdenEscritura">
+    <h2 id="tituloOrdenEscritura">Orden real de escritura del paquete</h2>
+    <p>Este es el orden que utiliza el generador actual. Primero prepara registros que serán referenciados y después sus relaciones. <strong>Un paso se omite si no fue solicitado o si el registro equivalente ya existe.</strong></p>
+    <p class="nota"><strong>Antes de escribir:</strong> ya deben existir el responsable y, si hay asignación de prueba, el destinatario en remit_dest_interno. Administrador y cualquier padre externo a la plantilla deben estar registrados. El archivo 00 comprueba el destino e inicia la transacción; si falla o devuelve 0, se detiene y se cancela con ROLLBACK.</p>
+    <ol class="flujo-escritura" id="orden-escritura-rbac">
+      <li data-orden="1" data-tabla="adm_permiso"><strong>1. Permisos — adm_permiso.</strong><br>Inserta los permisos nuevos que falten, como Consultar contratos y Consultar reportes. Sus IDs estarán disponibles para las relaciones posteriores.</li>
+      <li data-orden="2" data-tabla="adm_perfil"><strong>2. Perfiles — adm_perfil, si se incluyeron.</strong><br>Inserta perfiles nuevos faltantes. Si eliges No incluir perfil, este paso se omite. Si reutilizas uno existente, conserva su registro.</li>
+      <li data-orden="3" data-tabla="ra_menu_principal"><strong>3. Nodos — ra_menu_principal, de padres a hijos.</strong><br>En el ejemplo: primero Contratos, después Consulta y Reportes. MySQL genera los IDs; el generador resuelve el padre por su código estable. Administrador existente no se vuelve a crear.</li>
+      <li data-orden="4" data-tabla="adm_menu_permiso"><strong>4. Nodo ↔ permiso — adm_menu_permiso.</strong><br>Con nodos y permisos ya existentes, inserta relaciones faltantes como Contratos→Consultar contratos y Consulta→Consultar contratos.</li>
+      <li data-orden="5" data-tabla="adm_perfil_permiso"><strong>5. Perfil ↔ permiso — adm_perfil_permiso, si se incluyeron perfiles.</strong><br>Relaciona cada perfil declarado con sus permisos. No incluir perfil omite este paso. Reutilizar uno puede añadir relaciones sin crear otro perfil.</li>
+      <li data-orden="6" data-tabla="adm_usuario_perfil"><strong>6. Usuario ↔ perfil — adm_usuario_perfil, solo asignación de prueba solicitada.</strong><br>Con usuario y perfil existentes, inserta o reactiva la relación según lo revisado. No crea al usuario y no habilita asignación productiva por este asistente.</li>
+      <li data-orden="7" data-tabla="ra_menu_principal"><strong>7. Orden explícito de opciones existentes — ra_menu_principal, cuando se solicitó.</strong><br>Actualiza Orden al final. El catálogo OCR predeterminado no reordena automáticamente las otras opciones.</li>
+    </ol>
+    <p>Cada SQL es autónomo y puede ejecutarse en una conexión distinta. Configure responsable y destinatario en el bloque editable del archivo que va a ejecutar. 00-prevalidacion.sql es un diagnóstico opcional y cierra su transacción. Elija 02-ensayo.sql para revertir (ROLLBACK) o 02-aplicacion.sql para guardar (COMMIT): cada alternativa inicia su transacción y vuelve a validar; no requiere ejecutar ni repetir 00. Ejecute el archivo completo en una conexión dedicada sin transacciones pendientes, con parada al primer error; si falla, ejecute ROLLBACK y no continúe hasta COMMIT. 03-verificacion.sql tiene su propio bloque de personas: use los valores aplicados. Regenerar paquetes anteriores; no mezclar fragmentos de distintos paquetes.</p>
+    <h3>Ejemplo de recorrido mínimo</h3>
+    <pre aria-label="Escritura minima sin perfil">No incluir perfil:
+adm_permiso → ra_menu_principal → adm_menu_permiso
+
+Si el permiso ya existe y es compatible:
+se conserva el permiso → se crean nodos faltantes → se relacionan
+
+remit_dest_interno: solo lectura para validar identidades.</pre>
+    <p>La integridad de la base comprueba que los registros referenciados existan. La aplicación comprueba además estados, permisos, jerarquía y condiciones del plan. El diagrama y este orden explican el comportamiento revisado; no crean restricciones nuevas ni corrigen los límites del filtro de menú descritos en la política.</p>
+  </section>
+  <section id="politica-visibilidad" aria-labelledby="tituloPoliticaVisibilidad">
+    <h2 id="tituloPoliticaVisibilidad">Política de visibilidad: once reglas con ejemplos</h2>
+    <p>Estas reglas explican el filtro administrativo revisado en el código local del backend. Se aplican a opciones administrativas que llegan a ese filtro; no significan que cualquier módulo o versión instalada tenga exactamente el mismo recorrido. Los ejemplos de cada regla muestran situaciones independientes. Para seguir una sola configuración de principio a fin, empieza por <a href="#guia-relaciones">la guía de usuario, perfil, permisos y nodos</a>. Los nombres de personas, perfiles y permisos son ficticios.</p>
+    <div class="ejemplo"><h3>El ejemplo que usaremos</h3>
+      <pre aria-label="Menú utilizado en los ejemplos de permisos">Administrador
+└── Contratos
+    ├── Consulta de contratos
+    └── Reportes de contratos</pre>
+      <p><strong>Ana</strong> y <strong>Luis</strong> son usuarios de ejemplo. Un permiso puede llamarse <em>Consultar contratos</em>, <em>Ver grupo Contratos</em> o <em>Consultar reportes</em>. El perfil reúne esos permisos y después se relaciona con el usuario.</p>
+      <p>La ubicación del menú indica <strong>dónde aparece</strong>. Su relación con permisos indica <strong>qué autorización permite verlo</strong>. Dar acceso al grupo no entrega automáticamente acceso a sus pantallas.</p>
+    </div>
+    <article class="politica-regla" id="politica-regla-1">
+      <h3>1. Cada pantalla se autoriza mediante sus permisos asociados</h3>
+      <p><strong>Regla:</strong> el sistema comprueba los permisos relacionados con esa opción. El nombre de la pantalla o del usuario no concede acceso por sí solo.</p>
+      <p><strong>Ejemplo:</strong> Ana tiene <em>Consultar contratos</em>. Puede ver <em>Consulta de contratos</em>. Si no tiene un permiso asociado a <em>Reportes de contratos</em>, esa pantalla queda oculta.</p>
+      <p><strong>Al configurar:</strong> relaciona cada pantalla con el permiso que debe permitir verla; después incorpora ese permiso al perfil correspondiente.</p>
+    </article>
+    <article class="politica-regla" id="politica-regla-2">
+      <h3>2. Varios permisos en una opción son alternativas: basta uno</h3>
+      <p><strong>Regla:</strong> si una misma opción tiene dos o más permisos asociados, el filtro aplica OR, que significa <strong>uno u otro</strong>. No exige reunirlos todos.</p>
+      <p><strong>Ejemplo:</strong> Reportes está relacionado con <em>Consultar reportes</em> y <em>Administrar reportes</em>. Luis tiene solamente Consultar reportes y puede ver esa opción. Ana tiene solamente Administrar reportes y también puede verla. Quien no tenga ninguno no la verá.</p>
+      <p><strong>Al configurar:</strong> no agregues un segundo permiso a la misma opción esperando que ambos se vuelvan obligatorios; el comportamiento actual ofrece otra alternativa de acceso.</p>
+    </article>
+    <article class="politica-regla" id="politica-regla-3">
+      <h3>3. El permiso del padre no se hereda a sus hijos</h3>
+      <p><strong>Regla:</strong> estar autorizado para ver un grupo no autoriza automáticamente las pantallas que contiene.</p>
+      <p><strong>Ejemplo:</strong> Luis tiene <em>Ver grupo Contratos</em>, pero no Consultar contratos ni Consultar reportes. El grupo Contratos puede aparecer, pero esas dos pantallas siguen ocultas.</p>
+      <p><strong>Al configurar:</strong> asigna expresamente los permisos de las pantallas que la persona necesita utilizar.</p>
+    </article>
+    <article class="politica-regla" id="politica-regla-4">
+      <h3>4. Un hijo autorizado mantiene visibles sus padres</h3>
+      <p><strong>Regla:</strong> en una jerarquía válida y con padres visibles, el filtro conserva los grupos necesarios para llegar a una opción autorizada.</p>
+      <p><strong>Ejemplo:</strong> Ana tiene Consultar contratos. El sistema puede mostrarle <strong>Administrador → Contratos → Consulta de contratos</strong>, aunque no tenga el permiso propio de Administrador o de Contratos. Reportes permanece oculto si no tiene un permiso para esa pantalla.</p>
+      <p><strong>Al configurar:</strong> conserva una cadena de padres correcta. Que aparezcan para permitir el recorrido no entrega acceso a las demás opciones.</p>
+    </article>
+    <article class="politica-regla" id="politica-regla-5">
+      <h3>5. El permiso propio del padre no es obligatorio para llegar al hijo autorizado</h3>
+      <p><strong>Regla:</strong> el grupo padre no funciona como una segunda autorización obligatoria para todos sus submenús.</p>
+      <p><strong>Ejemplo:</strong> para que Ana llegue a Consulta de contratos, el filtro puede conservar el grupo Contratos gracias al permiso de Consulta. No necesitas agregarle <em>Ver grupo Contratos</em> únicamente para que aparezca esa carpeta del recorrido.</p>
+      <p><strong>Al configurar:</strong> revisa el alcance de cada permiso antes de añadirlo. Si el permiso del grupo también está relacionado con otra pantalla, agregarlo podría mostrar esa otra pantalla.</p>
+    </article>
+    <article class="politica-regla" id="politica-regla-6">
+      <h3>6. Un padre con permiso propio puede permanecer visible sin hijos autorizados</h3>
+      <p><strong>Regla:</strong> el permiso del grupo sí tiene efecto sobre su propia visibilidad, incluso cuando no queda ninguna pantalla autorizada dentro de él.</p>
+      <p><strong>Ejemplo:</strong> Luis conserva Ver grupo Contratos, pero no tiene permisos de Consulta ni de Reportes. Puede ver un grupo Contratos vacío. Eso no significa que las pantallas se hayan borrado.</p>
+      <p><strong>Al configurar:</strong> un grupo visible vacío puede ser el resultado de los permisos del usuario. Revisa las autorizaciones de sus hijos antes de volver a crear opciones.</p>
+    </article>
+    <article class="politica-regla" id="politica-regla-7">
+      <h3>7. Una pantalla administrativa sin relación de permiso queda oculta</h3>
+      <p><strong>Regla:</strong> una pantalla administrativa sin hijos necesita su relación de permiso para quedar autorizada. Registrar solamente el menú o crear solamente el permiso no establece esa relación.</p>
+      <p><strong>Ejemplo:</strong> se registra una pantalla <em>Exportación de contratos</em> y se crea un permiso llamado Exportar contratos, pero no se relacionan. Esa pantalla queda oculta aunque Ana tenga el permiso en su perfil.</p>
+      <p><strong>Al configurar:</strong> comprueba el vínculo menú–permiso. Esta regla habla de pantallas sin hijos; un grupo sin permiso propio puede conservarse para llegar a un hijo autorizado, como en la regla 4.</p>
+    </article>
+    <article class="politica-regla" id="politica-regla-8">
+      <h3>8. Se reúnen permisos de perfiles activos y el menú utiliza los del token</h3>
+      <p><strong>Regla:</strong> al resolver permisos administrativos se consideran los perfiles, permisos y relaciones activas. Los permisos de los perfiles válidos se reúnen; el filtro del menú utiliza los que contiene el token de la sesión.</p>
+      <p><strong>Ejemplo:</strong> Ana tiene un perfil activo de Consulta y otro perfil inactivo de Reportes. Al resolver sus permisos recibe los de Consulta, pero no los del perfil inactivo. Si después se cambia su perfil en la base, una sesión que conserve un token anterior puede seguir mostrando los permisos que ese token contiene.</p>
+      <p><strong>Al configurar:</strong> después de un cambio de acceso, comprueba que se hayan actualizado los permisos de la sesión. El filtro del menú no recalcula todos los permisos del usuario desde sus perfiles en cada solicitud.</p>
+    </article>
+    <article class="politica-regla" id="politica-regla-9">
+      <h3>9. Una opción marcada como oculta se excluye</h3>
+      <p><strong>Regla:</strong> una opción con <code>VisibleNode = 0</code> se retira antes de evaluar sus permisos.</p>
+      <p><strong>Ejemplo:</strong> Reportes de contratos está marcado como oculto. Luis tiene Consultar reportes, pero esa opción no se incluye en el menú recibido.</p>
+      <p><strong>Al configurar:</strong> revisa tanto visibilidad como permisos. Ocultar solo un padre no garantiza ocultar toda su rama; consulta el límite de padres ocultos que se explica al final.</p>
+    </article>
+    <article class="politica-regla" id="politica-regla-10">
+      <h3>10. Si no se puede resolver la configuración RBAC, se oculta Administración</h3>
+      <p><strong>Regla:</strong> cuando la fuente de configuración menú–permiso no está disponible, el filtro oculta los nodos administrativos. RBAC es el conjunto de tablas y relaciones que organiza estos accesos.</p>
+      <p><strong>Ejemplo:</strong> falla la lectura de las relaciones entre menús y permisos. Aunque Ana tenga permisos administrativos en su token, el filtro retira las opciones administrativas de la respuesta.</p>
+      <p><strong>Al configurar:</strong> si Administración desaparece por un fallo de consulta, el responsable debe revisar la fuente de permisos. El menú oculto no demuestra que los registros se hayan eliminado.</p>
+    </article>
+    <article class="politica-regla" id="politica-regla-11">
+      <h3>11. Ver el menú no autoriza todas las operaciones de la pantalla</h3>
+      <p><strong>Regla:</strong> la visibilidad de navegación y la autorización de las operaciones son comprobaciones diferentes. Cada API debe verificar el permiso de la operación que ejecuta.</p>
+      <p><strong>Ejemplo:</strong> Ana puede entrar a Reportes porque tiene permiso para ver esa pantalla. Si la operación Exportar exige un permiso adicional, el servicio debe comprobarlo y rechazar la exportación cuando Ana no lo tenga.</p>
+      <p><strong>Al configurar:</strong> comprueba los permisos de las operaciones por separado. El registro del menú o un botón visible no demuestra que la API esté autorizada correctamente.</p>
+    </article>
+    <div class="ejemplo" id="politica-limites">
+      <h3>Límites detectados: requieren revisar la configuración</h3>
+      <p>Los ejemplos anteriores presuponen una jerarquía válida. La revisión local también reprodujo los siguientes comportamientos del código actual; documentarlos no los corrige:</p>
+      <p><strong>Padre oculto e hijo autorizado.</strong> Si Administrador o Contratos se retira por estar oculto, un descendiente autorizado puede permanecer sin ese padre en la respuesta. El frontend puede mostrar la opción restante como una raíz. Por eso ocultar el padre no debe utilizarse como garantía de retirar todas sus pantallas.</p>
+      <p><strong>Ciclo entre grupos.</strong> Si el grupo A tiene a B como padre y B tiene a A como padre, la jerarquía está dañada. El filtro puede mantener ambos porque cada uno encuentra un hijo, aunque el usuario no tenga permisos. El asistente comprueba ciclos al preparar propuestas, pero el filtro actual del menú no resuelve por sí solo una estructura corrupta que ya exista.</p>
+      <p><strong>Qué hacer:</strong> informar al responsable para revisar padres, visibilidad y relaciones. Una estructura correcta llega a Administrador y ningún grupo termina siendo su propio antecesor.</p>
+    </div>
+  </section>
+  <section class="ejemplo" id="ejemplo-ocr">
+    <h2>Ejemplo completo: preparar un perfil de consulta OCR</h2>
+    <p>Este ejemplo prepara menús y un perfil. Puedes dejar la asignación de personas para el procedimiento autorizado de tu instalación.</p>
+    <ol>
+      <li>En <strong>Área de trabajo</strong>, elige <strong>Plantillas de menús reutilizables</strong>.</li>
+      <li>En <strong>Punto de partida</strong>, selecciona <strong>OCR de almacenamiento</strong> y pulsa <strong>Cargar definición</strong>. Puedes dejar Importar plantilla JSON vacío.</li>
+      <li>Revisa que la estructura incluya Procesamiento documental y OCR de almacenamiento. Ya vienen en el catálogo: no necesitas agregarlos otra vez.</li>
+      <li>Abre <strong>Preparar también un perfil de navegación (opcional)</strong>. Selecciona <strong>Crear o conservar equivalente</strong>, escribe <code>ADMIN_OCR_CONSULTA</code> como código y <code>Consulta de OCR de almacenamiento</code> como nombre.</li>
+      <li>Pulsa <strong>Incluir perfil</strong>. El perfil reúne los permisos declarados en ese momento: en el catálogo OCR actual, ver Administrador y ver el menú OCR. Si agregas otras opciones después, vuelve a incluir el perfil para recoger sus permisos.</li>
+      <li>Pulsa <strong>Preparar en un destino</strong>. Selecciona la instalación, busca al responsable y completa el motivo. Los números internos se resuelven en cada destino.</li>
+      <li>Deja <strong>Asignar un usuario para probar</strong> desmarcado si solo prepararás menús y perfil. Esa opción aparece únicamente en conexiones locales autorizadas para prueba.</li>
+      <li>Pulsa <strong>Preparar propuesta</strong>, revisa el resultado y las personas afectadas cuando corresponda. Marca las confirmaciones después de comprobar los datos.</li>
+      <li>Pulsa <strong>Generar paquete SQL</strong> y entrega los archivos al responsable de la base de datos para su revisión y ejecución.</li>
+    </ol>
+    <pre aria-label="Estructura propuesta">Administrador — existente
+└── Procesamiento documental
+    └── OCR de almacenamiento</pre>
+    <p class="nota">Crear el menú y el perfil no entrega acceso automáticamente a una persona. Registrar la ruta tampoco construye la pantalla ni concede las operaciones del servicio OCR.</p>
+  </section>
+  <section class="ejemplo" id="ejemplo-modulo-nuevo">
+    <h2>Ejemplo completo: crear un módulo nuevo de Contratos</h2>
+    <p>Construiremos un grupo llamado <strong>Contratos</strong>, una opción dentro de él llamada <strong>Consulta de contratos</strong> y un perfil para acceder a esas opciones. Este ejemplo muestra cómo configurar la navegación desde cero.</p>
+    <p class="nota">Los nombres, códigos y ruta siguientes son de ejemplo. Antes de aplicarlos en una instalación, confirma que los códigos estén disponibles y que el equipo de desarrollo haya implementado la pantalla y autorizado la ruta. El asistente prepara menús, permisos y perfiles; el desarrollo de la pantalla y sus operaciones se realiza por separado.</p>
+    <h3>1. Comenzar una definición vacía</h3>
+    <p>En <strong>Área de trabajo</strong>, elige <strong>Plantillas de menús reutilizables</strong>. En <strong>Punto de partida</strong>, selecciona <strong>Un módulo nuevo</strong>. Se carga automáticamente: el constructor se abrirá y el resumen indicará cero opciones, sin menús OCR. Deja <strong>Importar plantilla JSON</strong> vacío. <strong>Cargar definición</strong> permite reiniciar voluntariamente el punto de partida seleccionado.</p>
+    <p class="nota"><strong>Escribir no es incorporar.</strong> Después de completar una opción, pulsa <strong>Agregar a la definición</strong> y comprueba que aparezca con su nombre y código en el resumen. Si omites este paso, el asistente avisará y bloqueará la descarga y el avance. <strong>Descartar campos de esta opción</strong> permite abandonar el borrador: limpia los campos, conserva los menús ya incorporados y no modifica la base de datos. Lo mismo ocurre con un perfil pendiente: pulsa <strong>Incluir perfil</strong> o elige <strong>No incluir perfil</strong>.</p>
+    <p>Si ya estabas preparando otra configuración, puedes conservarla primero con <strong>Validar y descargar JSON</strong>. Cargar una definición reemplaza la propuesta en preparación; no borra registros de la base.</p>
+    <h3>2. Crear el grupo principal: Contratos</h3>
+    <p>Completa <strong>Agregar una opción personalizada</strong> con estos valores. Un contenedor es un grupo que reúne otras opciones.</p>
+    <table><caption>Primera opción: el grupo Contratos</caption><thead><tr><th scope="col">Campo del formulario</th><th scope="col">Valor que debes colocar</th></tr></thead><tbody id="ejemplo-contenedor">
+      <tr data-campo="portableNombre"><th scope="row">Nombre visible</th><td>Contratos</td></tr>
+      <tr data-campo="portableCodigo"><th scope="row">Código estable del menú</th><td>ADM-CONTRATOS-01</td></tr>
+      <tr data-campo="portablePadre"><th scope="row">Código del contenedor padre</th><td>ADM-PR-00</td></tr>
+      <tr data-campo="portableTipo"><th scope="row">Tipo</th><td>Contenedor</td></tr>
+      <tr><th scope="row">Ruta de pantalla</th><td>Queda deshabilitada y vacía al elegir Contenedor.</td></tr>
+      <tr data-campo="portableIcono"><th scope="row">Icono</th><td>Configuración</td></tr>
+      <tr data-campo="portableOrden"><th scope="row">Orden entre hermanos</th><td>10</td></tr>
+      <tr data-campo="portablePermiso"><th scope="row">Código del permiso de navegación</th><td>ADM_CONTRATOS_MENU_VER</td></tr>
+    </tbody></table>
+    <p>Pulsa <strong>Agregar a la definición</strong>. Revisa que el resumen indique <strong>1 opción</strong> y que el grupo dependa de Administrador. Todavía no incluyas el perfil: primero agregaremos la pantalla.</p>
+    <h3>3. Crear la pantalla dentro del grupo</h3>
+    <p>En el mismo constructor, reemplaza los valores anteriores por los siguientes. Pulsar Agregar a la definición incorporó el grupo; ahora prepararás una segunda opción.</p>
+    <table><caption>Segunda opción: Consulta de contratos</caption><thead><tr><th scope="col">Campo del formulario</th><th scope="col">Valor que debes colocar</th></tr></thead><tbody id="ejemplo-pantalla">
+      <tr data-campo="portableNombre"><th scope="row">Nombre visible</th><td>Consulta de contratos</td></tr>
+      <tr data-campo="portableCodigo"><th scope="row">Código estable del menú</th><td>ADM-CONTRATOS-CONSULTA-01</td></tr>
+      <tr data-campo="portablePadre"><th scope="row">Código del contenedor padre</th><td>ADM-CONTRATOS-01</td></tr>
+      <tr data-campo="portableTipo"><th scope="row">Tipo</th><td>Pantalla</td></tr>
+      <tr data-campo="portableRuta"><th scope="row">Ruta de pantalla</th><td>/dashboard/administrador/contratos/consulta</td></tr>
+      <tr data-campo="portableIcono"><th scope="row">Icono</th><td>Documento</td></tr>
+      <tr data-campo="portableOrden"><th scope="row">Orden entre hermanos</th><td>10</td></tr>
+      <tr data-campo="portablePermiso"><th scope="row">Código del permiso de navegación</th><td>ADM_CONTRATOS_CONSULTA</td></tr>
+    </tbody></table>
+    <p>Pulsa <strong>Agregar a la definición</strong>. El resumen debe indicar <strong>2 opciones</strong>. El padre de la pantalla es el código del grupo que acabas de agregar; no necesitas conocer su número interno.</p>
+    <h3>4. Crear el perfil para este módulo</h3>
+    <p>Abre <strong>Preparar también un perfil de navegación (opcional)</strong> y completa:</p>
+    <table><caption>Perfil de consulta del módulo Contratos</caption><thead><tr><th scope="col">Campo del formulario</th><th scope="col">Valor que debes colocar</th></tr></thead><tbody id="ejemplo-perfil-nuevo">
+      <tr data-campo="portablePerfilModo"><th scope="row">Definición del perfil</th><td>Crear o conservar equivalente</td></tr>
+      <tr data-campo="portablePerfilCodigo"><th scope="row">Código del perfil</th><td>ADMIN_CONTRATOS_CONSULTA</td></tr>
+      <tr data-campo="portablePerfilNombre"><th scope="row">Nombre al definir perfil</th><td>Consulta del módulo Contratos</td></tr>
+    </tbody></table>
+    <p>Pulsa <strong>Incluir perfil</strong>. El resumen debe mostrar dos opciones y un perfil. El perfil reúne tres permisos: <code>ADM_MENU_VER</code> para Administrador, <code>ADM_CONTRATOS_MENU_VER</code> para el grupo y <code>ADM_CONTRATOS_CONSULTA</code> para la pantalla. Si agregas más opciones después, vuelve a incluir el perfil para recoger sus permisos.</p>
+    <pre aria-label="Resultado del módulo Contratos">Administrador — existente
+└── Contratos — contenedor nuevo
+    └── Consulta de contratos — pantalla nueva
+
+Perfil: ADMIN_CONTRATOS_CONSULTA
+Personas asignadas: ninguna</pre>
+    <h3>5. Guardar la plantilla y preparar el destino</h3>
+    <p>Si quieres reutilizarla, pulsa <strong>Validar y descargar JSON</strong>. Al comenzar con Un módulo nuevo, el archivo se descarga como <code>ADMIN_PERSONALIZADO.json</code>: es el nombre técnico inicial de la plantilla. Puedes renombrar la copia descargada como <code>contratos-consulta.json</code> para reconocerla; eso no cambia sus códigos internos.</p>
+    <p>Pulsa <strong>Preparar en un destino</strong>, selecciona la conexión, busca al responsable y escribe un motivo como <em>Preparar el módulo Contratos y su perfil de consulta</em>. Deja la asignación de prueba desmarcada si solo necesitas menús y perfil. Administrador y su permiso <code>ADM_MENU_VER</code> deben existir previamente en esa instalación.</p>
+    <h3>6. Revisar y generar los archivos</h3>
+    <p>Pulsa <strong>Preparar propuesta</strong>. Revisa que se propongan el grupo, la pantalla, sus permisos y el perfil correcto. Confirma lo revisado y pulsa <strong>Generar paquete SQL</strong>. Si un código ya existe con datos diferentes, revisa el conflicto antes de continuar.</p>
+    <p>Configure las personas en cada SQL.00 es diagnóstico opcional cerrado. Ejecute completo02-ensayo para revertir o02-aplicacion para guardar: cada uno inicia su transacción y vuelve a validar, incluso en otra conexión dedicada.03 declara sus variables. Detenga el cliente al primer error y ejecute ROLLBACK. Regenerar paquetes anteriores.</p>
+  </section>
+  <section class="ejemplo" id="ejemplo-modulo-existente">
+    <h2>Ejemplo completo: agregar una pantalla o un subgrupo a un módulo existente</h2>
+    <p>Supongamos que <strong>Terceros</strong> ya está registrado dentro de Administrador y necesitas agregarle opciones. Puedes añadir una pantalla directamente o crear un subgrupo y colocar pantallas dentro de él.</p>
+    <h3>1. Identificar el grupo que ya existe</h3>
+    <p>En el constructor, selecciona la <strong>Instalación para consultar ubicaciones</strong> y pulsa <strong>Consultar grupos de la base de datos</strong>. En <strong>¿Dónde desea agregar esta opción?</strong>, elige <strong>Administrador / Terceros</strong>. Verás su contenido y el campo <strong>Código del contenedor padre</strong> se completará automáticamente. Para este ejemplo usaremos <code>ADM-TER-01</code>, correspondiente a Terceros en la configuración base.</p>
+    <p>La lista ofrece contenedores administrativos visibles que llegan a Administrador por una cadena válida. Las pantallas se muestran como contenido del grupo, pero no pueden elegirse como padre. Si usas el campo avanzado de código, escribe el código estable, no el nombre ni el número interno. Si no aparece el grupo esperado, revisa la instalación seleccionada o consulta al responsable.</p>
+    <h3>2. Comenzar la propuesta de ampliación</h3>
+    <p>En <strong>Punto de partida</strong>, selecciona <strong>Un módulo nuevo</strong>; se carga automáticamente. Ese punto de partida también permite preparar opciones para un grupo existente: la ubicación la decide el campo <strong>Código del contenedor padre</strong>. Deja Importar plantilla JSON vacío. Después de completar cada opción, pulsa <strong>Agregar a la definición</strong> y verifica su presencia en el resumen antes de avanzar.</p>
+    <p>Si tienes una propuesta en preparación que quieras conservar, descárgala primero. <strong>No vuelvas a agregar Terceros</strong>: elige su ubicación como padre de las nuevas opciones. La consulta es solo lectura y la instalación elegida se conserva al pasar a Destino; allí el menú se consulta de nuevo. Si cambias de instalación, la lista anterior se retira y se comprueba el nuevo destino.</p>
+    <h3>3. Opción A: agregar una pantalla directamente a Terceros</h3>
+    <p>En <strong>Agregar una opción personalizada</strong>, completa:</p>
+    <table><caption>Pantalla dentro del grupo existente Terceros</caption><thead><tr><th scope="col">Campo del formulario</th><th scope="col">Valor de ejemplo</th></tr></thead><tbody id="ejemplo-pantalla-existente">
+      <tr data-campo="portableNombre"><th scope="row">Nombre visible</th><td>Consulta adicional de terceros</td></tr>
+      <tr data-campo="portableCodigo"><th scope="row">Código estable del menú</th><td>ADM-TER-CONSULTA-02</td></tr>
+      <tr data-campo="portablePadre"><th scope="row">Código del contenedor padre</th><td>ADM-TER-01</td></tr>
+      <tr data-campo="portableTipo"><th scope="row">Tipo</th><td>Pantalla</td></tr>
+      <tr data-campo="portableRuta"><th scope="row">Ruta de pantalla</th><td>/dashboard/administrador/terceros/consulta</td></tr>
+      <tr data-campo="portableIcono"><th scope="row">Icono</th><td>Personas</td></tr>
+      <tr data-campo="portableOrden"><th scope="row">Orden entre hermanos</th><td>20</td></tr>
+      <tr data-campo="portablePermiso"><th scope="row">Código del permiso de navegación</th><td>ADM_TERCEROS_CONSULTA</td></tr>
+    </tbody></table>
+    <p>Pulsa <strong>Agregar a la definición</strong>. Si solo necesitas esta pantalla, puedes pasar al apartado 5 de este ejemplo.</p>
+    <h3>4. Opción B: crear un subgrupo dentro de Terceros</h3>
+    <p>Puedes agregar este subgrupo en la misma propuesta o comenzar otra definición para preparar únicamente esta alternativa.</p>
+    <table><caption>Subgrupo nuevo dentro de Terceros</caption><thead><tr><th scope="col">Campo del formulario</th><th scope="col">Valor de ejemplo</th></tr></thead><tbody id="ejemplo-subgrupo-existente">
+      <tr data-campo="portableNombre"><th scope="row">Nombre visible</th><td>Reportes de terceros</td></tr>
+      <tr data-campo="portableCodigo"><th scope="row">Código estable del menú</th><td>ADM-TER-REPORTES-01</td></tr>
+      <tr data-campo="portablePadre"><th scope="row">Código del contenedor padre</th><td>ADM-TER-01</td></tr>
+      <tr data-campo="portableTipo"><th scope="row">Tipo</th><td>Contenedor</td></tr>
+      <tr><th scope="row">Ruta de pantalla</th><td>Se deshabilita y queda vacía.</td></tr>
+      <tr data-campo="portableIcono"><th scope="row">Icono</th><td>Configuración</td></tr>
+      <tr data-campo="portableOrden"><th scope="row">Orden entre hermanos</th><td>30</td></tr>
+      <tr data-campo="portablePermiso"><th scope="row">Código del permiso de navegación</th><td>ADM_TERCEROS_REPORTES_VER</td></tr>
+    </tbody></table>
+    <p>Pulsa <strong>Agregar a la definición</strong>. El nuevo subgrupo aparecerá en la lista de ubicaciones como <strong>[en definición]</strong>. Para colocarle una pantalla, selecciónalo en <strong>¿Dónde desea agregar esta opción?</strong> y reemplaza los demás datos del constructor por los siguientes:</p>
+    <table><caption>Pantalla dentro del subgrupo Reportes de terceros</caption><thead><tr><th scope="col">Campo del formulario</th><th scope="col">Valor de ejemplo</th></tr></thead><tbody id="ejemplo-pantalla-subgrupo">
+      <tr data-campo="portableNombre"><th scope="row">Nombre visible</th><td>Reporte general de terceros</td></tr>
+      <tr data-campo="portableCodigo"><th scope="row">Código estable del menú</th><td>ADM-TER-REPORTE-01</td></tr>
+      <tr data-campo="portablePadre"><th scope="row">Código del contenedor padre</th><td>ADM-TER-REPORTES-01</td></tr>
+      <tr data-campo="portableTipo"><th scope="row">Tipo</th><td>Pantalla</td></tr>
+      <tr data-campo="portableRuta"><th scope="row">Ruta de pantalla</th><td>/dashboard/administrador/terceros/reportes/general</td></tr>
+      <tr data-campo="portableIcono"><th scope="row">Icono</th><td>Documento</td></tr>
+      <tr data-campo="portableOrden"><th scope="row">Orden entre hermanos</th><td>10</td></tr>
+      <tr data-campo="portablePermiso"><th scope="row">Código del permiso de navegación</th><td>ADM_TERCEROS_REPORTE_CONSULTA</td></tr>
+    </tbody></table>
+    <p>Pulsa <strong>Agregar a la definición</strong>. Observa que el padre de esta última pantalla es el código del subgrupo nuevo. Si realizaste ambas alternativas en una propuesta, el resultado será:</p>
+    <pre aria-label="Ampliación de un módulo existente">Administrador — existente
+└── Terceros — existente, ADM-TER-01
+    ├── Opciones anteriores — se conservan
+    ├── Consulta adicional de terceros — pantalla nueva
+    └── Reportes de terceros — subgrupo nuevo
+        └── Reporte general de terceros — pantalla nueva</pre>
+    <h3>5. Preparar el acceso mediante un perfil</h3>
+    <p>Para preparar únicamente las opciones y coordinar después sus accesos, deja <strong>No incluir perfil</strong> en Definición del perfil. Si deseas ampliar un perfil existente, selecciona <strong>Reutilizar perfil existente</strong>, escribe el código real del perfil indicado por el responsable y pulsa <strong>Incluir perfil</strong> después de agregar todas las opciones.</p>
+    <p class="nota">Indicar el código padre no copia permisos al perfil. El filtro puede conservar <strong>Administrador y Terceros</strong> para llegar a un hijo autorizado, aunque la persona no tenga el permiso propio de esos padres; no es necesario agregarlo únicamente para mostrar el recorrido. Revisa qué pantallas autoriza cada permiso antes de ampliar el perfil. El constructor incorpora los permisos declarados en la plantilla y reutilizar un perfil puede ampliar el acceso de sus integrantes actuales. Consulta <a href="#politica-visibilidad">la política con ejemplos</a>.</p>
+    <h3>6. Revisar el destino y generar el paquete</h3>
+    <p>Pulsa <strong>Preparar en un destino</strong>, elige la instalación, busca al responsable y completa el motivo. Pulsa <strong>Preparar propuesta</strong> y revisa la ubicación de las nuevas opciones y el impacto del perfil, si lo incluiste. Después de confirmar lo revisado, genera el paquete.</p>
+    <p>Los nombres y rutas de este ejemplo deben adaptarse a las pantallas realmente implementadas. Si el padre no existe, es una pantalla o un código/ruta ya está utilizado de forma incompatible, corrige la propuesta. No uses otro código padre solo para superar una validación: cambiaría la ubicación del menú.</p>
+    <p>La revisión SQL debe mostrar creación de las nuevas opciones y sus relaciones, sin recrear ni reordenar Terceros. Sigue <a href="#archivos">las instrucciones del paquete</a>; el ensayo finaliza en ROLLBACK.</p>
+  </section>
+  <section class="ejemplo" id="perfiles-independientes"><h2>Crear un perfil o mantener sus permisos sin crear menús</h2>
+    <p>En <strong>Área de trabajo</strong>, elige <strong>Perfiles y permisos</strong>. Es una extensión de esta misma aplicación: conserva el iniciador, sesión, conexiones y archivos. No necesitas preparar un menú ni editar JSON.</p>
+    <ol><li>Selecciona la <strong>Conexión aprobada</strong> del destino.</li><li>Elige <strong>Crear un perfil</strong> y completa código, nombre y descripción opcional. Ejemplo: <code>ADMIN_OCR_CONSULTA</code>, <em>Consulta de OCR de almacenamiento</em>. También puedes elegir <strong>Administrar permisos de un perfil existente</strong>.</li><li>Pulsa <strong>Consultar perfiles y permisos</strong>. Al mantener un perfil, selecciónalo en la lista del destino. Un perfil inactivo requiere revisión; aquí no se reactiva el perfil completo.</li><li>Abre <strong>Asignados</strong> para retirar, <strong>Disponibles para agregar</strong> para incorporar o <strong>Retirados</strong> para reactivar. Busca por nombre, código, módulo o descripción y filtra por módulo; pulsa <strong>Buscar / aplicar filtros</strong> o Enter. Se consultan páginas de25 permisos. Para crear un perfil vacío no selecciones ninguno.</li><li>Marca las casillas de los permisos y pulsa la acción del lote. <strong>Marcar una casilla no cambia la propuesta.</strong> Seleccionar la página incluye solo sus permisos administrables, sin cambios ya preparados ni permisos de catálogo inactivos; nunca selecciona otras páginas.</li><li>En <strong>Cambios pendientes</strong> revisa el estado actual y la acción propuesta. <strong>Deshacer</strong> elimina únicamente ese cambio. Buscar, filtrar o paginar conserva todos los cambios; cambiar de perfil, operación o destino pide confirmar su descarte. La barra muestra los cambios sin aplicar.</li><li>Hay un máximo de <strong>100 cambios por propuesta</strong>. Si un lote supera ese límite, no se agrega ninguna acción de ese lote. Reduce las selecciones; no se divide ni aplica silenciosamente.</li><li>Busca el login exacto del responsable o completa su ID confirmado del destino y escribe el motivo. El responsable queda en auditoría; elegirlo no lo autentica ni le asigna acceso.</li><li>Prepara la propuesta y revisa sus cambios e impacto. Confirma la revisión y, cuando corresponda, los miembros afectados y reactivaciones. Genera el paquete y sigue las instrucciones de aplicación externa del DBA.</li></ol>
+    <p><strong>Ejemplo:</strong> para retirar Consultar y Auditar Contexto Histórico, abre Asignados, filtra por su módulo, marca ambos y pulsa Preparar retiro. La barra indicará2 para quitar. Después puedes abrir Disponibles, elegir un permiso OCR y pulsar Agregar seleccionados: tendrás2 retiros y1 alta pendientes, todavía sin aplicar. Si deshaces uno de los retiros, los otros dos cambios se conservan.</p>
+    <p><strong>Si marcaste casillas pero todavía no pulsaste la acción:</strong> la cabecera avisa cuántos permisos están seleccionados sin preparar y ofrece el botón correspondiente, por ejemplo <em>Preparar retiro (7)</em>. Revisar propuesta y Preparar propuesta bloquean el avance hasta preparar el lote, desmarcar las casillas o pulsar Limpiar selección. Esto también aplica si ya tenías otros cambios preparados: no se pierden ni se mezclan automáticamente. Para crear un perfil vacío basta con no dejar casillas seleccionadas.</p>
+    <table><caption>Acciones por relación perfil–permiso</caption><thead><tr><th>Acción</th><th>Qué prepara</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Agregar</td><td>Incorpora un permiso existente que el perfil aún no tiene. No crea el permiso del catálogo.</td><td>Agregar <code>ADM_OCR_ALMACENAMIENTO_CONSULTA</code> a un perfil que todavía no lo tiene.</td></tr><tr><td>Quitar</td><td>Desactiva solo esa relación. Conserva el permiso global, el perfil y la auditoría de asignación anterior.</td><td>Retirar OCR del perfil Consulta, manteniendo sus demás permisos.</td></tr><tr><td>Reactivar</td><td>Vuelve a habilitar una relación retirada. Requiere decisión y confirmación explícitas.</td><td>Restituir OCR después de una autorización nueva, sin borrar la retirada anterior.</td></tr><tr><td>Conservar</td><td>No cambia la relación. Nada se quita ni reactiva por defecto.</td><td>Mantener los demás permisos del perfil mientras se modifica uno.</td></tr></tbody></table>
+    <p class="nota"><strong>Impacto compartido:</strong> Ana y Luis tienen el mismo perfil Consulta OCR. Retirar OCR de ese perfil afecta a ambos. Si Luis lo recibe también por otro perfil activo, conserva esa capacidad. La revisión muestra totales y vías alternativas con una muestra acotada, sin prometer que un token abierto pierda sus permisos inmediatamente. Se requiere renovar la sesión para volver a resolverlos.</p>
+    <p><strong>Auditoría necesaria:</strong> las altas, retiradas y reactivaciones de relaciones necesitan la tabla compatible <code>adm_rbac_evento</code>. Si falta o difiere, la propuesta se explica pero no se exporta SQL aplicable. El DBA debe revisar e instalar por separado el DDL propuesto en <code>Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/Sql/02-auditoria-permisos-perfil.sql</code>. El asistente no lo instala ni lo mezcla con el ensayo. Crear únicamente un perfil vacío no requiere eventos de permisos ficticios.</p>
+    <p>Las capacidades <code>ADM_RBAC_*</code> y el perfil de bootstrap <code>ADMIN_SEGURIDAD_RBAC</code> permanecen fuera de esta sección. La sesión local no es un login de producto. Las APIs productivas de administración de permisos pertenecen a otro ticket.</p>
+    <p>Cada SQL es autónomo y puede ejecutarse en una conexión distinta. Configure responsable y destinatario en el bloque editable del archivo que va a ejecutar. 00-prevalidacion.sql es un diagnóstico opcional y cierra su transacción. Elija 02-ensayo.sql para revertir (ROLLBACK) o 02-aplicacion.sql para guardar (COMMIT): cada alternativa inicia su transacción y vuelve a validar; no requiere ejecutar ni repetir 00. Ejecute el archivo completo en una conexión dedicada sin transacciones pendientes, con parada al primer error; si falla, ejecute ROLLBACK y no continúe hasta COMMIT. 03-verificacion.sql tiene su propio bloque de personas: use los valores aplicados. Regenerar paquetes anteriores; no mezclar fragmentos de distintos paquetes.</p>
+  </section>
+  <div id="manualCampos"></div>
+  <section class="ejemplo" id="elegir-perfil-existente"><h2>Elegir un perfil existente para el menú</h2><ol><li>En Definición del perfil selecciona Crear o conservar equivalente, o Reutilizar perfil existente.</li><li>Selecciona la <strong>Instalación para consultar perfiles</strong> y pulsa Consultar perfiles existentes si necesitas actualizar. Con una sola conexión disponible se consulta al abrir el modo.</li><li>Busca por nombre, código o descripción y elige el candidato activo en <strong>Perfiles existentes para elegir</strong>. El código, nombre y descripción se completan sin incluir todavía el perfil en la plantilla.</li><li>Revisa los campos y pulsa <strong>Incluir perfil</strong>. Si agregas más opciones después, vuelve a incluirlo para recoger sus permisos.</li><li>Prepara el destino final. La herramienta vuelve a comprobar allí el perfil por su código y muestra conservación, permisos agregados o conflicto.</li></ol><p><strong>Ejemplo:</strong> un perfil Consulta documental ya tiene Ver Administrador y Auditar Contexto Histórico. Si eliges Reutilizar, los permisos adicionales se conservan. Si eliges Crear o conservar equivalente y tu plantilla solo declara Ver Administrador, la preparación informa conflicto por ese permiso adicional. Que aparezca en la lista no lo convierte en equivalente.</p><p>La instalación consultada no se guarda en la plantilla ni se impone como destino. Elegir un candidato no asigna usuarios ni cambia permisos. Los inactivos no se pueden seleccionar; el perfil reservado de seguridad no aparece. También puedes escribir el código manualmente o importar una plantilla. Una descripción importada se conserva; si un candidato no tiene descripción, elige Reutilizar para preservar sus datos sin inventar equivalencia.</p></section>
+  <section class="ejemplo" id="sin-perfil"><h2>Preparar el menú sin declarar perfiles</h2><p>En <strong>Definición del perfil</strong>, deja seleccionada <strong>No incluir perfil</strong>. El panel aparece abierto por defecto y los campos de código/nombre permanecen ocultos. Puedes continuar con el menú y sus permisos de navegación; no necesitas pulsar Incluir perfil.</p><p>Si antes habías incluido perfiles, elegir No incluir perfil retira <strong>todas sus declaraciones de esta propuesta</strong> y limpia la asignación de prueba pendiente. No borra ni revoca perfiles o accesos existentes en la base de datos. Los menús y permisos de navegación se conservan.</p><p>Si importas una plantilla con perfiles, estos se conservan y el formulario muestra su modo y cantidad. Para crear o reutilizar otro perfil, selecciona el modo, completa los campos y pulsa <strong>Incluir perfil</strong>. Elegir ese modo por sí solo no declara un perfil.</p></section>
+  <section id="botones"><h2>Qué hace cada botón</h2><table><caption>Acciones del asistente</caption><thead><tr><th scope="col">Botón</th><th scope="col">Resultado</th></tr></thead><tbody id="manualAcciones"></tbody></table></section>
+  <section id="archivos"><h2>Archivos y aplicación</h2><table><caption>Paquete de seis archivos</caption><thead><tr><th scope="col">Archivo</th><th scope="col">Para qué sirve</th></tr></thead><tbody id="manualArchivos"></tbody></table>
+    <p>Configure las personas en cada SQL.00 es diagnóstico opcional cerrado. Ejecute completo02-ensayo para revertir o02-aplicacion para guardar: cada uno inicia su transacción y vuelve a validar, incluso en otra conexión dedicada.03 declara sus variables. Detenga el cliente al primer error y ejecute ROLLBACK. Regenerar paquetes anteriores.</p>
+    <p>Cada SQL es autónomo y puede ejecutarse en una conexión distinta. Configure responsable y destinatario en el bloque editable del archivo que va a ejecutar. 00-prevalidacion.sql es un diagnóstico opcional y cierra su transacción. Elija 02-ensayo.sql para revertir (ROLLBACK) o 02-aplicacion.sql para guardar (COMMIT): cada alternativa inicia su transacción y vuelve a validar; no requiere ejecutar ni repetir 00. Ejecute el archivo completo en una conexión dedicada sin transacciones pendientes, con parada al primer error; si falla, ejecute ROLLBACK y no continúe hasta COMMIT. 03-verificacion.sql tiene su propio bloque de personas: use los valores aplicados. Regenerar paquetes anteriores; no mezclar fragmentos de distintos paquetes.</p>
+    <p>Conserva los archivos del mismo paquete juntos. Verificar registros no acredita por sí solo que una persona pueda iniciar sesión y utilizar la pantalla; esa comprobación se realiza después en la aplicación.</p>
+  </section>
+</main></body></html>

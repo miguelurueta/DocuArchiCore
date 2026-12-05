@@ -1,0 +1,150 @@
+{
+  "resultado": "passed_with_explicit_scope",
+  "fechaUtc": "2026-12-04T12:47:48.070Z",
+  "reviewedBy": "Codex",
+  "reviewedHead": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "checkoutIncludesUncommittedImplementation": true,
+  "sourceDigest": "28390810e8f8d1b6c40b343fed2a026e19624f307bbcf279b90963d67a1ab60f",
+  "sources": [
+    {
+      "path": "Docs/Architecture/Administracion/Sql/00-admin-menu-procesamiento-documental-ocr-prevalidacion.sql",
+      "sha256": "4bd70d258db72b78280fcd896fd4e8dc86dab20426977df60d0eeb546fcfaca4"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Sql/02-admin-menu-procesamiento-documental-ocr.sql",
+      "sha256": "ead487d89e392456552707a4ed8a285bb60eeec0aca3bcee334dc971ad68b01e"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Sql/03-admin-menu-asignacion-usuario.sql",
+      "sha256": "421ae2d913a2b75133a7ffda4fc1d74d956d9fe5d86dc99dfe1864a5d7aff925"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Sql/04-admin-menu-procesamiento-documental-ocr-verificacion.sql",
+      "sha256": "689c8458e4bf95727be634b92ee404623feae8de064365226430d3ec4e5c627b"
+    }
+  ],
+  "context": [
+    {
+      "path": "Docs/Architecture/Administracion/Sql/01-admin-rbac-menu-base.sql",
+      "sha256": "7be6be95a9a981401d54e56c80426effb07f7cc38f31658b88e3021a6fbb7960"
+    },
+    {
+      "path": "Tools/administracion-local/catalogo/administracion-ocr.json",
+      "sha256": "8a2619228d9c66ab9fadc546c23b209d91d11701129fdf72371e7bef86818728"
+    },
+    {
+      "path": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "sha256": "4213160beb085b1adf6d895dea5cac52b393cc68a25695a2e69c8ad90e78c396"
+    },
+    {
+      "path": "Tools/administracion-local/src/DesplieguesRbac.ps1",
+      "sha256": "8c34aa37c027f75ce487d043c5a2a4e4e66279c8455d0a5b57d968a6d8aabb4d"
+    }
+  ],
+  "documents": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ocr-alineado-asistente/README.md",
+      "sha256": "c36b0a0ae188ef4627ec4152bf1b772341a8c4a1a9146511ed657f84417c80e6"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ocr-alineado-asistente/01-Contrato-Inventario-Y-Diagramas.md",
+      "sha256": "7898d10fb13f1fb39a1dde45f0b7a9952092a3750b36e910af49c9461fca2641"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/MANUAL-PASO-A-PASO-PERFIL-RBAC-MENU-OCR-ALMACENAMIENTO.md",
+      "sha256": "072c6bde411023a6125c8944255585cc254846842daceded61f53067ef7e94f6"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Implementacion/Menu-Administrativo/README.md",
+      "sha256": "12bb0ed2c224690d7d33da542b92e0034016bb04cf51f2b5aac21df545b011f1"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/README.md",
+      "sha256": "0b000d14b234c99c3e10dc16886eef6ded226f9a19591b6201300e364501b825"
+    },
+    {
+      "path": "openspec/changes/admin-sql-ocr-alineado-asistente/proposal.md",
+      "sha256": "e0652859040769dd3ce1b13db1486f791242286587607c9c3f6ca9fceed6f7bd"
+    },
+    {
+      "path": "openspec/changes/admin-sql-ocr-alineado-asistente/design.md",
+      "sha256": "786597e8b6262751903aa2555b8fcacb40ead4087faee083129d71ce826ffed5"
+    },
+    {
+      "path": "openspec/changes/admin-sql-ocr-alineado-asistente/tasks.md",
+      "sha256": "0c7bc4c6aca2de39ac29a93d293cd6492dfbb759e3ff6ff3b7991b74d4aab9a8"
+    },
+    {
+      "path": "openspec/changes/admin-sql-ocr-alineado-asistente/specs/admin-sql-ocr-acotado/spec.md",
+      "sha256": "6ae792dc8f2e40b883d8a367393091af214c5e7e2289af7e406012cd44d3e616"
+    }
+  ],
+  "test": [
+    {
+      "path": "Tools/administracion-local/tests/sql-ocr-alineado.mjs",
+      "sha256": "461dbdca0accce486c0e15194f47b56354e171b3252742898db2097970f53bdf"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Implementacion/Menu-Administrativo/verificar-sql-menu.mjs",
+      "sha256": "15cb6e74ad226025fb5807f2eb55cbe8b57ba59992f8bf808795fe30043cce95"
+    }
+  ],
+  "functionalEvidence": {
+    "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ocr-alineado-asistente/evidencias/verificacion-sql-menu.json",
+    "sha256": "42922e9f356c527f1810b57f5eb622edce6c39cf29b9b0289a6018c70321fbb4",
+    "cases": 35,
+    "serverVersion": "5.7.44",
+    "cleanup": "removed"
+  },
+  "historicalEvidence": {
+    "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Implementacion/Menu-Administrativo/Evidencias/verificacion-sql-menu.json",
+    "sha256": "b14a1d821c1378efe6d656ad0c369916ac980a7c01392ef2facc0302433f30f3",
+    "note": "Reporte historico preservado, no reutilizado como PASS de fuentes nuevas."
+  },
+  "structuralReview": {
+    "command": "node .tmp/revisar-sql-ocr-documentacion.mjs",
+    "validatorSha256": "49d1df54c70b3c5a2ef4f4e0e44999f6f9f09609150f25383bfc87466ac8a2c5",
+    "linksChecked": 32,
+    "requiredViews": 4,
+    "foundViews": 4,
+    "functionsReviewed": [
+      "docker",
+      "reset",
+      "profile",
+      "test",
+      "conflict"
+    ],
+    "sqlCreationInserts": 5
+  },
+  "semanticReview": "SQL 00 valida y abre transaccion; 02 crea solo catalogo OCR con autoincrementos, consume marca y revierte por defecto; sin perfiles/reordenacion. 03 exige perfil existente seleccionado, minimos activos, revision de extras y reactivacion explicita. Datos/relaciones reales del fixture y funcion React contrastados; inventario, parametros, resultados, errores y cuatro vistas revisados manualmente.",
+  "commands": [
+    {
+      "command": "node Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Implementacion/Menu-Administrativo/verificar-sql-menu.mjs",
+      "result": "passed,35 casos mediante entrada historica"
+    },
+    {
+      "command": "node --check Tools/administracion-local/tests/sql-ocr-alineado.mjs",
+      "result": "passed"
+    },
+    {
+      "command": "node --check Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Implementacion/Menu-Administrativo/verificar-sql-menu.mjs",
+      "result": "passed"
+    },
+    {
+      "command": "openspec.cmd validate admin-sql-ocr-alineado-asistente --strict",
+      "result": "passed"
+    },
+    {
+      "command": "git diff --check -- Docs/Architecture/Administracion Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Implementacion/Menu-Administrativo",
+      "result": "passed"
+    }
+  ],
+  "limits": [
+    "Revision documental manual SQL/JS, sin certificacion Roslyn DOC v1.",
+    "MySQL Docker sintetico; no DB de aplicacion ni DML real de destino.",
+    "No E2E de login/API/pantallas ni MySQL 5.1 ejecutado.",
+    "Marca estatica no es firma/fingerprint de destino ni control de concurrencia.",
+    "Sin C# ni APIs nuevas/modificadas, LEG y ERR no aplicables.",
+    "Sin CI/publicacion/despliegue/commits."
+  ]
+}

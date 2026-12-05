@@ -1,0 +1,305 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plantilla portable de navegacion administrativa v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "modulo",
+    "menus",
+    "permisos",
+    "perfiles",
+    "enlacesMenu",
+    "ordenExistente"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "modulo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "codigo",
+        "version",
+        "nombre"
+      ],
+      "properties": {
+        "codigo": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{1,79}$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "nombre": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      }
+    },
+    "menus": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "valueNode",
+          "padreValueNode",
+          "nombre",
+          "tipo",
+          "ruta",
+          "icono",
+          "orden",
+          "tooltip",
+          "valueCard"
+        ],
+        "properties": {
+          "valueNode": {
+            "type": "string",
+            "maxLength": 70,
+            "pattern": "^ADM-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+          },
+          "padreValueNode": {
+            "type": "string",
+            "maxLength": 70,
+            "pattern": "^ADM-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+          },
+          "nombre": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70
+          },
+          "tipo": {
+            "enum": [
+              "pantalla",
+              "contenedor"
+            ]
+          },
+          "ruta": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "icono": {
+            "enum": [
+              "fa-solid fa-file-lines",
+              "fa-solid fa-clock-rotate-left",
+              "fa-solid fa-gears",
+              "fa-solid fa-users",
+              "fa-solid fa-shield-halved"
+            ]
+          },
+          "orden": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9999
+          },
+          "tooltip": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 250
+          },
+          "valueCard": {
+            "type": "string",
+            "maxLength": 100
+          }
+        }
+      }
+    },
+    "permisos": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 100,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "modo",
+              "codigo"
+            ],
+            "properties": {
+              "modo": {
+                "const": "requerir"
+              },
+              "codigo": {
+                "type": "string",
+                "maxLength": 120,
+                "pattern": "^ADM_[A-Z0-9]+(?:_[A-Z0-9]+)+$"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "modo",
+              "codigo",
+              "nombre",
+              "descripcion",
+              "modulo"
+            ],
+            "properties": {
+              "modo": {
+                "const": "definir"
+              },
+              "codigo": {
+                "type": "string",
+                "maxLength": 120,
+                "pattern": "^ADM_[A-Z0-9]+(?:_[A-Z0-9]+)+$"
+              },
+              "nombre": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "descripcion": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 250
+              },
+              "modulo": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            }
+          }
+        ]
+      }
+    },
+    "perfiles": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 20,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "modo",
+              "codigo",
+              "permisos"
+            ],
+            "properties": {
+              "modo": {
+                "const": "requerir"
+              },
+              "codigo": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]{1,79}$"
+              },
+              "permisos": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 100,
+                "items": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "pattern": "^ADM_[A-Z0-9]+(?:_[A-Z0-9]+)+$"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "modo",
+              "codigo",
+              "nombre",
+              "descripcion",
+              "permisos"
+            ],
+            "properties": {
+              "modo": {
+                "const": "definir"
+              },
+              "codigo": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]{1,79}$"
+              },
+              "nombre": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "descripcion": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 250
+              },
+              "permisos": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 100,
+                "items": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "pattern": "^ADM_[A-Z0-9]+(?:_[A-Z0-9]+)+$"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "enlacesMenu": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "valueNode",
+          "permisoCodigo"
+        ],
+        "properties": {
+          "valueNode": {
+            "type": "string",
+            "maxLength": 70,
+            "pattern": "^ADM-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+          },
+          "permisoCodigo": {
+            "type": "string",
+            "maxLength": 120,
+            "pattern": "^ADM_[A-Z0-9]+(?:_[A-Z0-9]+)+$"
+          }
+        }
+      }
+    },
+    "ordenExistente": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "valueNode",
+          "orden"
+        ],
+        "properties": {
+          "valueNode": {
+            "type": "string",
+            "maxLength": 70,
+            "pattern": "^ADM-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+          },
+          "orden": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9999
+          }
+        }
+      }
+    }
+  },
+  "$comment": "Validar ademas claves JSON duplicadas, referencias, ciclos, rutas, capacidades reservadas y charset del destino. No resolver referencias de red."
+}

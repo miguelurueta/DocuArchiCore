@@ -1,0 +1,178 @@
+{
+  "resultado": "passed",
+  "ambiente": "Production",
+  "applicationDatabaseTouched": false,
+  "alcance": "Componentes/HTTP/SQL/navegador reales en dos bases Docker sinteticas; cuenta SELECT separada de DBA. No E2E de login/API productiva.",
+  "casos": [
+    {
+      "nombre": "consulta-real-con-cuenta-select-y-seguridad-local",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "perfil-vacio-sin-auditoria-sin-menu-ni-permiso",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "auditoria-ausente-bloquea-exportacion-con-diagnostico",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "auditoria-incompatible-bloquea-sin-instalar-o-reparar",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "catalogo-paginado-supera-200-permisos-sin-resultados-parciales",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "retirada-con-impacto-real-y-auditoria-correlacionada",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "replay-no-duplica-evento-y-reactivacion-es-explicita",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "paquete-antiguo-no-revoca-de-nuevo-tras-reactivacion",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "dos-planes-del-mismo-cambio-no-fabrican-eventos",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "perfil-con-permisos-y-dos-destinos-resuelve-ids-locales",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "cambio-relevante-invalida-exportacion-y-actividad-ajena-no",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "fallo-de-evento-revierte-relacion-en-misma-transaccion",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "http-production-validaciones-causa-sanitizacion-y-correlacion",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "navegador-integrado-perfil-vacio-mantenimiento-y-ayudas",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "ux-catalogo-sql-paginado-conteos-modulos-y-estados",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "ux-busqueda-sql-acentos-modulo-y-caracteres-literales",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "ux-contrato-invalido-cerrado-y-compatibilidad-previa",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "ux-limite-100-y-101-en-plan-y-sql-solo-cambios",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "seleccion-siete-sin-preparar-bloquea-ambos-accesos-sin-post",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "ux-vista-asignados-casilla-sin-cambio-y-retiro-explicito",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "seleccion-mixta-agregar-reactivar-no-omite-ni-pierde-cambio-previo",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "ux-pagina-busqueda-y-modulo-conservan-cambios-sin-descargar-todo",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "ux-pendientes-estado-propuesto-y-deshacer-individual",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "ux-descarte-de-perfil-operacion-y-conexion-se-puede-cancelar",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "ux-revision-compartida-reactivacion-y-paquete-existente",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "ux-lote-no-incluye-otras-paginas-ni-catalogo-inactivo",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "ux-teclado-cabecera-persistente-y-ancho320",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "modos-seis-archivos-manifiesto-v3-y-dml-identico",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "modos-aplicacion-sin00-o-con-otro-plan-no-aplica",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "modos-ensayo-revierte-y-no-habilita-aplicacion-sin-repetir00",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "modos-aplicacion-real-commit-y-replay-no-duplica-auditoria",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "modos-descarga-autenticada-y-hash-con-errores-seguros-correlacionados",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "modos-navegador-perfiles-elige-y-descarga-aplicacion-definitiva",
+      "resultado": "passed"
+    }
+  ],
+  "serverVersion": "5.7.44",
+  "providerVersion": "6.9.12.0",
+  "cleanup": "removed",
+  "fechaUtc": "2026-12-04T17:27:57.090Z",
+  "sources": [
+    {
+      "path": "Tools/administracion-local/src/PerfilesRbac.ps1",
+      "sha256": "0e15c060ea684b25b20968b729898bca661c6e04586e6cab9b4c2735579c9658"
+    },
+    {
+      "path": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "sha256": "5c9c81572b17e3fcf309d07078b174287ba5633a6223c6c4c2e43c07b1881af1"
+    },
+    {
+      "path": "Tools/administracion-local/src/PlanRbac.ps1",
+      "sha256": "40530cefcb7a7dbdb9b1bf636c6178939ba1c75e3018690030c83273b7403c5b"
+    },
+    {
+      "path": "Tools/administracion-local/src/AlcancePlanRbac.ps1",
+      "sha256": "905770d6a3991fe82021bc3d2bd30f14919c8c9e8ad0b1a7d65378e89fbffb7a"
+    },
+    {
+      "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "sha256": "2a6746a3c6a7f2a364fea7de2b99c4016371d3700b863c3d90839b1ee53d8280"
+    },
+    {
+      "path": "Tools/administracion-local/src/InformesHtml.ps1",
+      "sha256": "f0db5b8860d80907b5831ae261af64871c9ecf8153c2116be170bab6e2574b5e"
+    },
+    {
+      "path": "Tools/administracion-local/perfiles.js",
+      "sha256": "5b5e97a5f2309c469d6c1719b16d5388b9b6fb2d0625abc2dc00715c27b37104"
+    },
+    {
+      "path": "Tools/administracion-local/asistente.html",
+      "sha256": "b046114fe837d0dfef2894a2854fed93e893ac69ec4fa6afd2ccabe5b1035f26"
+    }
+  ]
+}

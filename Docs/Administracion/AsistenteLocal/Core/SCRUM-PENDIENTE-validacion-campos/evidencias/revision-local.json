@@ -1,0 +1,149 @@
+{
+  "resultado": "passed_scoped_manual_review",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-01T14:47:29.194Z",
+  "reviewedHead": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "checkoutIncludesUncommittedImplementation": true,
+  "scope": "Frontend de plantillas: validaciones por accion, mensajes accesibles, condiciones y foco",
+  "sourceDigest": "8644e4b1b658effd593bfef84b96858374cb1c6ad8b0db1ca529a704e854d649",
+  "commands": [
+    {
+      "command": "node --check Tools/administracion-local/plantillas.js",
+      "result": "passed"
+    },
+    {
+      "command": "node Tools/administracion-local/tests/validacion-campos.mjs",
+      "result": "passed",
+      "cases": 15
+    },
+    {
+      "command": "node Tools/administracion-local/tests/recuperacion-sesion.mjs",
+      "result": "passed",
+      "cases": 10
+    }
+  ],
+  "manualReview": {
+    "members": "01-Inventario.md",
+    "diagrams": "02-Diagramas.md",
+    "requiredViews": [
+      "flujo",
+      "secuencia",
+      "componentes",
+      "estado del campo"
+    ],
+    "semanticFindings": [
+      "Motivo vacio/espacios se rechaza localmente con campo identificado",
+      "Numero vacio no se convierte implicitamente a cero",
+      "Reservas opcionales; parejas incompletas o IDs duplicados se rechazan antes de enviar",
+      "Controles condicionales no se exigen cuando inactivos",
+      "Foco se aplica despues de habilitar controles; se mantienen descripciones aria ajenas",
+      "Sin cambios de validacion/autorizacion/contrato HTTP PS",
+      "Captura sintetica inspeccionada: resumen, mensaje inline y foco en Motivo visibles"
+    ],
+    "documentationPolicy": "Manual incremental PS/JS sin certificacion Roslyn ni adopcion documentation-local-policy v1",
+    "pending": []
+  },
+  "limits": [
+    "Destinos y envios de plan interceptados solo en navegador; no demuestra consulta ni plan real de DB",
+    "Sesion y validacion de definicion usan HttpListener real",
+    "No ejecuta SQL ni APIs productivas BE-04",
+    "No guarda formulario al F5",
+    "No publica, hace merge ni toca CI"
+  ],
+  "sources": [
+    {
+      "path": "Tools/administracion-local/plantillas.js",
+      "sha256": "9db010a12f13a345013d672664a1b1a6e317d55b1c462597dc75432bd673a0bb"
+    },
+    {
+      "path": "Tools/administracion-local/asistente.html",
+      "sha256": "1a1472f269fa04fe68bf4366cf182c7cc0286dd336ec44fc3e7c30dac06d5806"
+    }
+  ],
+  "context": [
+    {
+      "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "sha256": "0c01a906fff19c7455b76595f1dc3ed1d0fa6ac829c2a0942f951540d5d4e50f"
+    },
+    {
+      "path": "Tools/administracion-local/src/Diagnostico.ps1",
+      "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+    },
+    {
+      "path": "Tools/administracion-local/src/ConfiguracionRbac.ps1",
+      "sha256": "a3035b00fd5e47c12c7d87c36c630f80ddbaf17365d3ddde79f5f08240ffc585"
+    },
+    {
+      "path": "Tools/administracion-local/src/PlantillasRbac.ps1",
+      "sha256": "159c7d966d0b945b07d6a24ef938470f28b60c0b073729a7ea7907f802e4cf12"
+    },
+    {
+      "path": "Tools/administracion-local/src/DesplieguesRbac.ps1",
+      "sha256": "00c42371f21d9d551aa54061594a586ecc46207416e19ec6e61f84dfcd7f0e7e"
+    }
+  ],
+  "tests": [
+    {
+      "path": "Tools/administracion-local/tests/validacion-campos.mjs",
+      "sha256": "71b33a13464b9427e032da0685128e18e1aadae7a564aa88c94dc5f9bca1d80c"
+    },
+    {
+      "path": "Tools/administracion-local/tests/recuperacion-sesion.mjs",
+      "sha256": "1cdbcbd31d01ff67f37fe12c6a2688fd088a7d4c7fbdc1376bd2eb41519361de"
+    },
+    {
+      "path": "Tools/administracion-local/tests/servidor-sesion-recarga.ps1",
+      "sha256": "bdd74150fc618fe71786e78171fce6977423a55b99bac7723c729b99ecdf0713"
+    }
+  ],
+  "documents": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-validacion-campos/README.md",
+      "sha256": "2348afca55aa352e99ca7dee027a68950b67dadb3c365821d2f0ad55602561d9"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-validacion-campos/01-Inventario.md",
+      "sha256": "46b017dbfce9f1fc0b5024d2540703ce2c4feb3a1bbc5645eb6e57b82431cfc9"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-validacion-campos/02-Diagramas.md",
+      "sha256": "ca7b9c7345200b2a91a94e6d12bc76429a0590dd38e1f58ef31a7de2f5d3934e"
+    }
+  ],
+  "spec": [
+    {
+      "path": "openspec/changes/asistente-local-validacion-campos/proposal.md",
+      "sha256": "fde6495a6e98e8f7f548a2b5a0319d1dac16ba41a98cd1e941db35e4b4c9756e"
+    },
+    {
+      "path": "openspec/changes/asistente-local-validacion-campos/design.md",
+      "sha256": "c0f1f6e74782a8a02b1ef2362a7a9df8f53781b02880ea90a09d7e8da1d724a8"
+    },
+    {
+      "path": "openspec/changes/asistente-local-validacion-campos/tasks.md",
+      "sha256": "49c5a7b8a37f6f0726512b070641c66cc97892ea54ca0f4ae92659d7307ea04e"
+    },
+    {
+      "path": "openspec/changes/asistente-local-validacion-campos/specs/asistente-local-validacion-campos/spec.md",
+      "sha256": "cd94c021bc40aa3a427f5e9afcf7eed32c349dca075e967d2dcf2769c45baec0"
+    }
+  ],
+  "results": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-validacion-campos/evidencias/aceptacion-campos.json",
+      "sha256": "5784a628dc25f1e6dbb815e84afe6940185b8ec11392d552f63bccdee1a2cbbb"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-validacion-campos/evidencias/regresion-recarga.json",
+      "sha256": "00a7d3d20bba04dd3ec9277ac52fd0a94e94be614e964f9610d32d6999cd54f1"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-validacion-campos/evidencias/motivo-obligatorio.png",
+      "sha256": "8027b6d6aa84dd9302f7070f2c89c2509edc64446883201f3fa3a272dc477290"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-validacion-campos/evidencias/recursos-actuales.json",
+      "sha256": "d87b638a34ffa46615d6e8e39326f48ed0d3a9d9f229a3fc337c7d574b395593"
+    }
+  ]
+}

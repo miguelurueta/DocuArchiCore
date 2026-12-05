@@ -1,0 +1,51 @@
+{
+  "fechaUtc": "2026-12-01T16:19:40.309Z",
+  "resultado": "FAIL",
+  "casos": [
+    {
+      "nombre": "sintaxis-powershell",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "doctor-version-hash-proveedor",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "doctor-bloquea-hash-runtime-y-dll-ausente",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "timeout-real-y-recursos-liberados",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "aislamiento-base-ajena-plan-ajeno-y-vencido",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "anonimo-sin-datos",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "bootstrap-origen-y-cookie",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "csrf-host-origen-contenido-limites",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "consulta-select-paginacion-identidad-inyeccion",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "root-local-requiere-autorizacion-y-no-simula-cuenta-select",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "cuenta-con-privilegios-escritura-rechazada",
+      "resultado": "PASS"
+    }
+  ],
+  "error": "docker exec -i: ERROR 1833 (HY000) at line 1: Cannot change column 'IdMenuPrincipal': used in a foreign key constraint 'fk_adm_menu_permiso_menu' of table 'fixture.adm_menu_permiso'\n"
+}

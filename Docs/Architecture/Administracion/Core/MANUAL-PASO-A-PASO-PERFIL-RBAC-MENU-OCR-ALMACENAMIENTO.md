@@ -1,16 +1,10 @@
 # Manual paso a paso: configurar un perfil y mostrar OCR de almacenamiento
 
-Fecha de revisión: **30 de noviembre de 2026**.
+Fecha de revisión: **4 de diciembre de 2026**.
 
-Este manual explica cómo utilizar el RBAC administrativo existente para que un
-usuario vea **Administrador → Procesamiento documental → OCR de almacenamiento**.
-Está dirigido a una persona que no conoce las tablas ni el procedimiento.
+Esta guía explica cómo preparar **Administrador → Procesamiento documental → OCR de almacenamiento**, y cómo habilitar después un perfil y una persona para una prueba local. Crear el menú, crear un perfil y asignar una persona son decisiones separadas. **El script 02 ya no crea perfiles, no asigna usuarios y no cambia el orden de otras opciones.**
 
-Se utiliza el perfil `ADMIN_MENU_CONSULTA`, preparado en el script 02. También
-permite ver Contexto Histórico y Homonimia. El procedimiento incluye el permiso,
-el perfil, las relaciones entre tablas, la asignación al usuario y la comprobación
-en el navegador. Las escrituras las realiza un DBA u operador autorizado desde
-su herramienta SQL; la aplicación no instala ni repara tablas.
+El cambio actual tiene [documentación y evidencia propias](../../../Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ocr-alineado-asistente/README.md). La versión anterior del procedimiento se conserva en el historial Git y las evidencias históricas de SCRUM-453. No ejecute una copia antigua junto con los archivos nuevos.
 
 ## Índice
 
@@ -34,833 +28,268 @@ su herramienta SQL; la aplicación no instala ni repara tablas.
 
 ## 1. Resultado esperado y alcance
 
-Después de aplicar los scripts, asignar el perfil e iniciar una sesión nueva,
-el usuario debe recibir esta estructura, además de las demás opciones que ya
-tenga autorizadas:
-
 ```text
-Administrador
-├── Procesamiento documental
-│   └── OCR de almacenamiento
-├── Contexto Histórico
-└── Terceros
-    └── Índice de homonimia
+Administrador                         existente
+├── Otras opciones existentes          conservan sus datos y su orden
+└── Procesamiento documental           nuevo, orden 10
+    └── OCR de almacenamiento          nuevo, orden 10
 ```
 
-Hay tres resultados diferentes que conviene comprobar por separado:
+La posición real depende de los órdenes que ya tengan los hermanos. Contexto Histórico, Terceros y Homonimia no son requisitos para crear OCR y no se conceden automáticamente. Si un perfil anterior ya concede esas opciones, se conservan sus accesos; este procedimiento no los revoca.
 
-| Resultado | Qué lo permite | Estado de referencia al revisar este manual |
-|---|---|---|
-| Mostrar la opción OCR en el menú | Registros SQL, asignación activa y permisos emitidos al iniciar sesión | Se prepara con los scripts 02 y 03. Su aplicación en cada ambiente debe verificarse. |
-| Abrir una pantalla al pulsar OCR | Ruta, guard y pantalla implementados y desplegados en React | FE-01 y las rutas administrativas siguen pendientes en el checkout React revisado. |
-| Consultar o modificar datos reales de OCR | Autorización y contratos de las APIs de almacenamiento | Las nueve operaciones administrativas actuales comprueban `gd.manager.configuracion`; el permiso nuevo de menú no las concede. |
+Hay tres comprobaciones diferentes:
 
-Este manual completa la configuración para la **visibilidad del menú**. No
-declara instalada la pantalla ni cambia los permisos del backend OCR.
-Tampoco oculta automáticamente otros módulos del usuario.
+| Resultado | Requisito |
+|---|---|
+| Registrar el menú | Dos nodos, un permiso y dos vínculos menú–permiso aplicados en la base correcta. |
+| Mostrarlo a una persona | Perfil y asignación activos, permisos efectivos y sesión nueva en el contexto de Gestión Documental. |
+| Abrir y usar la pantalla | Ruta/pantalla React desplegadas y permisos propios de las APIs. El SQL no instala una pantalla ni habilita las APIs OCR. |
 
 ## 2. Conceptos básicos
 
 | Concepto | Explicación sencilla |
 |---|---|
-| Usuario | La persona que ya existe en Gestión Documental y puede autenticarse. |
-| Perfil | Un conjunto de permisos. Al asignarlo a una persona, esta recibe sus permisos activos. |
-| Permiso | Un código que representa una capacidad reconocida por el sistema. Por ejemplo, mostrar la opción OCR. |
-| Menú | Una opción visible de navegación. Puede ser un contenedor o una opción que abre una ruta. |
-| ID | Número que identifica un registro. Los IDs de usuario, perfil, permiso y menú son distintos. |
-| Relación | Registro que une dos entidades, por ejemplo un usuario con un perfil. |
-| `activo = 1` | La fila participa en la concesión, si las demás relaciones necesarias también están activas. |
-| `activo = 0` | La fila no concede ese acceso. No es necesario borrarla. |
-| `VisibleNode = 1` | El nodo de menú puede participar en la presentación, sujeto al filtrado del backend. |
-| `ValueNode` | Identificador estable del nodo, por ejemplo `ADM-PDOC-OCR-01`. Permite encontrarlo aunque su ID numérico cambie entre ambientes. |
-| JWT | Token de la sesión autenticada. Contiene los permisos resueltos por el servidor al iniciar sesión. |
-| Alias | Contexto que el servidor utiliza para resolver la conexión a la base de datos. No es un permiso ni un parámetro que React deba elegir libremente. |
-| Ensayo | Ejecución de cambios dentro de una transacción que termina deshaciéndolos. |
-| `COMMIT` | Guarda los cambios de una transacción. |
-| `ROLLBACK` | Deshace los cambios pendientes de una transacción. |
-| Idempotente | Se puede repetir el procedimiento previsto sin duplicar sus registros. No significa que deba saltarse una revocación previa. |
-
-El perfil `ADMIN_MENU_CONSULTA` es diferente del perfil `ADMINISTRADOR` del SQL
-base. No es necesario asignar `ADMINISTRADOR` para seguir este manual: ese perfil
-incluye más capacidades administrativas. La palabra «consulta» del perfil usado
-aquí describe sus permisos de menú; no limita los permisos que la persona ya
-tenga por otras vías ni crea un modo de solo lectura en las APIs OCR actuales.
+| Menú contenedor | Grupo que organiza opciones. Procesamiento documental no abre una pantalla y tiene ruta vacía. |
+| Pantalla | Opción con una ruta. OCR usa `/dashboard/administrador/procesamiento-documental/ocr-almacenamiento`. |
+| `ValueNode` | Código estable del menú. Se usa para encontrarlo en cada destino aunque cambie su número. |
+| ID | Número de un registro. MySQL genera el de los menús nuevos mediante AUTO_INCREMENT; no se reserva ni se calcula con MAX+1. |
+| Permiso | Código de una capacidad. `ADM_OCR_ALMACENAMIENTO_CONSULTA` permite presentar los nodos OCR protegidos con él. |
+| Perfil | Conjunto de permisos. No depende de un menú: se vincula con sus permisos mediante otra tabla. |
+| Usuario | Persona ya registrada en Gestión Documental, que puede recibir uno o más perfiles. |
+| Operador responsable | Persona existente del destino que queda registrada en la auditoría de la creación. No recibe acceso por ser responsable. |
+| Ensayo | Cambios temporales que terminan en ROLLBACK y no dejan filas nuevas persistidas. |
+| COMMIT | Confirma los cambios pendientes. Requiere ejecutar de nuevo ambos pasos completos después de un ensayo ya revertido. |
+| Sesión nueva | Login que vuelve a resolver los permisos y emitir el token. Cambiar SQL no modifica tokens ya emitidos. |
 
 ## 3. Tablas y relaciones
 
-Los siguientes números son **ficticios** para explicar la relación. Los IDs
-reales se consultan en la base; no se deben insertar los números de ejemplo.
-
-| Tabla | Qué guarda | Ejemplo explicativo |
-|---|---|---|
-| `remit_dest_interno` | Usuarios de Gestión Documental ya existentes. | Usuario `100`, login `USUARIO.DEMO`. |
-| `adm_perfil` | Catálogo de perfiles administrativos. | Perfil `10`, código `ADMIN_MENU_CONSULTA`, activo. |
-| `adm_permiso` | Catálogo de permisos administrativos. | Permiso `20`, código `ADM_OCR_ALMACENAMIENTO_CONSULTA`, activo. |
-| `adm_usuario_perfil` | Qué perfiles tiene cada usuario. | Usuario `100` relacionado con perfil `10`, asignación activa. |
-| `adm_perfil_permiso` | Qué permisos contiene cada perfil. | Perfil `10` relacionado con permiso `20`, relación activa. |
-| `ra_menu_principal` | Nodos, nombres, rutas, padres, orden, iconos y visibilidad. | Nodo `900005`, `ADM-PDOC-OCR-01`, hijo de Procesamiento documental. |
-| `adm_menu_permiso` | Qué permisos permiten mostrar cada nodo. | Nodo `900005` relacionado con permiso `20`, asociación activa. |
-
-La idea se puede leer así:
-
 ```text
-USUARIO.DEMO
-    │ adm_usuario_perfil: asignación activa
-    ▼
-ADMIN_MENU_CONSULTA
-    │ adm_perfil_permiso: relación activa
-    ▼
-ADM_OCR_ALMACENAMIENTO_CONSULTA
-    │ adm_menu_permiso: asociación activa
-    ▼
-Procesamiento documental → OCR de almacenamiento
+remit_dest_interno (usuario)
+    └── adm_usuario_perfil ── adm_perfil
+                                 └── adm_perfil_permiso ── adm_permiso
+                                                              └── adm_menu_permiso ── ra_menu_principal
+                                                                                        └── IdPadre: jerarquía
 ```
 
-Registrar un permiso en `adm_permiso` no lo asigna automáticamente. Para llegar
-al usuario debe existir la relación perfil–permiso y la relación usuario–perfil.
-Para proteger la opción debe existir también la asociación menú–permiso.
+| Tabla | Qué guarda | ¿La crea o modifica este recorrido? |
+|---|---|---|
+| `ra_menu_principal` | Nombre, código, ruta, padre, orden e icono de cada nodo. | 02 incorpora los dos nodos OCR si faltan. |
+| `adm_permiso` | Catálogo de capacidades. | 02 incorpora el permiso OCR si falta. |
+| `adm_menu_permiso` | Qué permiso permite ver cada nodo. | 02 incorpora dos vínculos OCR si faltan. |
+| `remit_dest_interno` | Personas existentes del destino. | Solo lectura para identidad y auditoría. |
+| `adm_perfil` | Catálogo de perfiles. | Opcional: se prepara con el asistente, no con 02 ni 03. |
+| `adm_perfil_permiso` | Permisos reunidos por un perfil. | Opcional: se prepara con el asistente. |
+| `adm_usuario_perfil` | Qué persona tiene qué perfil. | Solo 03 o la opción de prueba local del asistente, si se solicita expresamente. |
 
-Un usuario puede tener varios perfiles. Sus permisos efectivos se reúnen a
-partir de todas las relaciones activas. Cuando un nodo tiene varios permisos
-asociados, el filtro actual aplica **OR**: basta con poseer uno. Añadir un segundo
-permiso al mismo nodo no hace obligatorio poseer ambos.
-
-`IdPadre` organiza la jerarquía de `ra_menu_principal`. Los scripts resuelven los
-padres por su `ValueNode`; no suponen que el ID del Administrador siempre sea
-`900000`.
+Un usuario reúne los permisos activos de todos sus perfiles activos. Un nodo con varios permisos asociados aplica **OR**: basta uno. El permiso del padre no concede automáticamente el de los hijos; el backend puede conservar los ancestros de un hijo autorizado. Consulte la [guía visual de relaciones y política](../../../../Tools/administracion-local/ayuda-perfiles.html#guia-relaciones).
 
 ## 4. Archivos que se utilizarán
 
-| Archivo | Función | Cuándo utilizarlo |
+Todos los SQL siguientes están en `Docs/Architecture/Administracion/Sql/`.
+
+| Archivo | Función | Uso |
 |---|---|---|
-| [01-admin-rbac-menu-base.sql](../Sql/01-admin-rbac-menu-base.sql) | Crea las cinco tablas RBAC y los datos iniciales de Administrador, Histórico y Homonimia. | Solo durante el provisionamiento revisado del ambiente, si corresponde. No es el archivo que se modifica para agregar OCR. |
-| [02-admin-menu-procesamiento-documental-ocr.sql](../Sql/02-admin-menu-procesamiento-documental-ocr.sql) | Agrega los dos nodos OCR, el permiso y el perfil `ADMIN_MENU_CONSULTA` con cuatro permisos. | Una vez preparada y comprobada la base administrativa. Puede repetirse respetando sus precondiciones. |
-| [03-admin-menu-asignacion-usuario.sql](../Sql/03-admin-menu-asignacion-usuario.sql) | Asigna el perfil anterior a una persona concreta. | Una vez aplicado 02 con `COMMIT`. Se prepara por cada usuario autorizado. |
+| [01-admin-rbac-menu-base.sql](../Sql/01-admin-rbac-menu-base.sql) | Referencia del provisionamiento inicial. | DBA contrasta su DDL con el destino. No volver a instalar indiscriminadamente para agregar OCR; los tipos de claves/FK deben ser compatibles. |
+| [00-admin-menu-procesamiento-documental-ocr-prevalidacion.sql](../Sql/00-admin-menu-procesamiento-documental-ocr-prevalidacion.sql) | Comprueba destino, dependencias y equivalencia; abre la transacción. | Primer paso de cada ensayo o aplicación OCR. |
+| [02-admin-menu-procesamiento-documental-ocr.sql](../Sql/02-admin-menu-procesamiento-documental-ocr.sql) | Crea únicamente permiso, dos nodos y dos vínculos. | Segundo paso, **en la misma conexión que 00**. Final ROLLBACK por defecto. |
+| [04-admin-menu-procesamiento-documental-ocr-verificacion.sql](../Sql/04-admin-menu-procesamiento-documental-ocr-verificacion.sql) | Consulta nodos, permiso y vínculos OCR. | Después de aplicar, preferentemente desde otra conexión. |
+| [03-admin-menu-asignacion-usuario.sql](../Sql/03-admin-menu-asignacion-usuario.sql) | Asigna un perfil ya existente elegido por código. | Opcional, por usuario autorizado para prueba local, después de preparar el perfil. También termina en ROLLBACK. |
 
-Los archivos están en:
-
-```text
-D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\
-Docs\Architecture\Administracion\Sql\
-```
-
-Prepare copias de ejecución identificadas por ambiente y cambio. Conserve los
-archivos originales del repositorio como referencia. No reescriba el SQL base
-para incorporar nuevas opciones.
-
-**Preparación de la herramienta SQL:** use una sola conexión por ejecución de
-cada archivo y configure la herramienta para detenerse ante el primer error.
-Si aparece un error, ejecute `ROLLBACK` en esa conexión y revise el motivo.
-No continúe hasta un `COMMIT` después de un error.
+**Los nombres del paquete generado por el asistente son diferentes:** allí se usan `00-prevalidacion.sql`, `02-ensayo.sql` y `03-verificacion.sql`, acompañados de informe y manifiesto. No mezcle esos archivos con los SQL estáticos de esta carpeta ni combine paquetes de planes diferentes.
 
 ## 5. Identificar la base correcta
 
-El DBA debe confirmar cuál es la base que corresponde al alias de la sesión
-objetivo. El nombre visible de una empresa y el nombre físico de la base pueden
-ser diferentes.
-
-Conéctese al servidor y seleccione esa base en su herramienta SQL. Compruebe:
+Pida al responsable técnico confirmar la base que resuelve el alias de la sesión. No basta con reconocer el nombre de una empresa en la pantalla.
 
 ```sql
-SELECT DATABASE() AS base_seleccionada,
-       VERSION() AS version_mysql;
+SELECT DATABASE() AS base_actual, VERSION() AS version_motor;
 ```
 
-Si `base_seleccionada` devuelve `NULL`, todavía no hay una base seleccionada.
-Si devuelve un nombre diferente al confirmado para el ambiente, corríjalo antes
-de continuar. Puede seleccionarla en la herramienta o con `USE`, utilizando el
-nombre real confirmado por el DBA.
-
-Los parámetros `@menu_bd_esperada` de los scripts son una comprobación: **no
-cambian de base ni ejecutan `USE` por usted**.
-
-Las variables que empiezan por `@` pertenecen a la conexión SQL. Si abre otra
-conexión, vuelva a declararlas. Los scripts 02 y 03 incluyen sus propios `SET`:
-edite esos valores dentro de la copia que ejecutará. Establecerlos antes y luego
-ejecutar un archivo con los valores originales los sobrescribe.
+Anote servidor/base/motor y referencia del cambio en el registro operativo autorizado. Los ejemplos usan `BASE_CONFIRMADA`; es un marcador, no el nombre que debe copiar literalmente. No copie contraseñas, cadenas de conexión ni tokens a documentación o evidencias versionadas.
 
 ## 6. Comprobar las tablas y el menú base
 
-### 6.1 Verificar las siete tablas
-
-Esta consulta solo lee información:
+Para crear solo OCR se necesitan `ra_menu_principal`, `adm_permiso`, `adm_menu_permiso` y `remit_dest_interno`, transaccionales InnoDB. Para preparar/asignar perfiles también se necesitan `adm_perfil`, `adm_perfil_permiso` y `adm_usuario_perfil`.
 
 ```sql
-SELECT TABLE_NAME, ENGINE
-FROM information_schema.TABLES
-WHERE TABLE_SCHEMA = DATABASE()
-  AND TABLE_NAME IN (
-      'remit_dest_interno', 'ra_menu_principal',
-      'adm_perfil', 'adm_permiso', 'adm_usuario_perfil',
-      'adm_perfil_permiso', 'adm_menu_permiso'
-  )
-ORDER BY TABLE_NAME;
+SHOW CREATE TABLE ra_menu_principal;
+SHOW CREATE TABLE adm_permiso;
+SHOW CREATE TABLE adm_menu_permiso;
+SELECT IdMenuPrincipal,ValueNode,IdPadre,VisibleNode,TIpoModulo,UrlNode
+FROM ra_menu_principal WHERE ValueNode='ADM-PR-00';
 ```
 
-Se esperan siete filas y motor `InnoDB` para los ensayos transaccionales de estos
-scripts. Si falta alguna o el motor es otro, detenga el procedimiento y solicite
-la revisión del DBA. El DBA también debe revisar tipos, signedness, claves e
-índices contra el DDL: ver siete nombres no demuestra compatibilidad completa.
+El DBA debe confirmar AUTO_INCREMENT y claves únicas completas para los códigos, claves/FK compatibles, tipos y capacidad de los campos. El menú raíz debe ser un contenedor ADM visible, sin padre, y tener su vínculo activo con `ADM_MENU_VER`. 00 comprueba condiciones concretas, pero no certifica todo el DDL legacy.
 
-**Si las tablas no existen:** el DBA debe preparar y revisar el provisionamiento
-con el archivo 01. Ese archivo contiene DDL; no se debe suponer que un `ROLLBACK`
-revierte sus `CREATE TABLE`. Las garantías de ensayo de los archivos 02 y 03 se
-refieren a sus cambios de datos sobre tablas transaccionales ya existentes.
-
-### 6.2 Verificar las cuatro opciones iniciales
-
-```sql
-SELECT IdMenuPrincipal, NombreModulo, ValueNode,
-       IdPadre, Orden, VisibleNode, TIpoModulo, UrlNode
-FROM ra_menu_principal
-WHERE ValueNode IN (
-    'ADM-PR-00', 'ADM-CTX-HIST-01', 'ADM-TER-01', 'ADM-TER-HOM-01'
-)
-ORDER BY IdPadre, Orden;
-```
-
-Debe existir exactamente un registro para cada `ValueNode`, con estas relaciones:
-
-| Nodo | Padre esperado |
-|---|---|
-| `ADM-PR-00` | `IdPadre = 0`. |
-| `ADM-CTX-HIST-01` | ID real de `ADM-PR-00`. |
-| `ADM-TER-01` | ID real de `ADM-PR-00`. |
-| `ADM-TER-HOM-01` | ID real de `ADM-TER-01`. |
-
-Los cuatro deben tener `VisibleNode = 1` y `TIpoModulo = 'ADM'` para las
-precondiciones del script 02. Si no coincide, investigue el estado del ambiente;
-no fuerce estos valores sin revisar por qué se deshabilitaron o reorganizaron.
-
-También se requieren los permisos base activos `ADM_MENU_VER`,
-`ADM_CTX_HIST_CONSULTA` y `ADM_TERCEROS_HOMONIMIA_CONSULTA`, con sus asociaciones
-originales al menú. El script 02 comprueba esa base y bloquea sus escrituras
-si está incompleta.
+Si falta la base administrativa, resolver su provisionamiento antes. El procedimiento no crea ni repara tablas automáticamente. Si un nodo OCR ya existe, debe ser funcionalmente equivalente al catálogo; una diferencia se revisa, no se sobrescribe.
 
 ## 7. Identificar usuario y operador
 
-Se necesitan dos identidades de aplicación:
-
-| Identidad | Para qué se utiliza |
-|---|---|
-| Usuario objetivo | Persona a la que se mostrará Administración y OCR. |
-| Operador responsable | Persona que autoriza/realiza el cambio y queda identificada en la auditoría de las filas nuevas. |
-
-El operador de aplicación no es necesariamente el usuario técnico de conexión a
-MySQL. Para estos campos se utiliza un ID real de `remit_dest_interno`.
-
-Busque al usuario mediante su login, reemplazando el texto de ejemplo:
+Busque al responsable real en la base de destino. Solo busque destinatario si va a asignar un perfil para una prueba.
 
 ```sql
-SET @manual_login_objetivo := 'REEMPLAZAR_LOGIN_USUARIO';
-
-SELECT id_Remit_Dest_Int, Login_Usuario, Estado_Usuario
-FROM remit_dest_interno
-WHERE Login_Usuario = @manual_login_objetivo;
+SELECT id_Remit_Dest_Int,Login_Usuario,Estado_Usuario
+FROM remit_dest_interno WHERE Login_Usuario='LOGIN_EXACTO_CONFIRMADO';
 ```
 
-Busque al operador del mismo modo:
-
-```sql
-SET @manual_login_operador := 'REEMPLAZAR_LOGIN_OPERADOR';
-
-SELECT id_Remit_Dest_Int, Login_Usuario, Estado_Usuario
-FROM remit_dest_interno
-WHERE Login_Usuario = @manual_login_operador;
-```
-
-Cada búsqueda debe identificar una sola persona. Si no hay filas, revise login y
-base. Si hay varias, resuelva la ambigüedad antes de elegir un ID. Confirme que
-la cuenta objetivo puede iniciar sesión según las reglas del ambiente; no cambie
-`Estado_Usuario` únicamente para hacer pasar este procedimiento.
-
-No consulte contraseñas, hashes ni firmas. No utilice el ID de Workflow,
-Radicación o del usuario documental como sustituto del ID de Gestión.
-
-**Ejemplo que se usará para explicar los parámetros:** supongamos que la consulta
-devuelve usuario objetivo `100` y operador `200`. Son números ficticios. Use los
-que realmente obtenga de su consulta.
+Exija una identidad inequívoca y habilitada según las reglas del ambiente. El ID es de `remit_dest_interno`; no usar un ID de Workflow, Radicación ni documental. El responsable de auditoría puede ser distinto del destinatario y debe resolverse nuevamente en otro destino.
 
 ## 8. Guardar el estado anterior
 
-Antes de guardar cambios, el operador debe exportar localmente:
+Antes de aplicar, conserve una exportación operativa de los nodos raíz/OCR existentes, permiso OCR y vínculos correspondientes. Si preparará perfil/asignación, respalde también sus filas y relaciones. Registre fecha, destino, responsable, referencia y hashes de los archivos.
 
-- Los nodos administrativos implicados y sus valores actuales de `IdPadre`,
-  `Orden`, `VisibleNode` y ruta.
-- Sus asociaciones en `adm_menu_permiso`.
-- El perfil `ADMIN_MENU_CONSULTA` y sus relaciones, si ya existen.
-- La relación del usuario objetivo con ese perfil, si ya existe, incluidos
-  fechas, responsables y motivo de una revocación anterior.
-
-Utilice las consultas de los apartados 6 y 10 para localizar los registros. Para
-comprobar la asignación anterior, declare primero el ID real obtenido:
-
-```sql
-SET @manual_usuario_id := 100; -- EJEMPLO: sustituir por el ID real.
-
-SELECT up.id_Remit_Dest_Int, p.codigo AS perfil, up.activo,
-       up.asignado_en, up.asignado_por,
-       up.revocado_en, up.revocado_por, up.motivo
-FROM adm_usuario_perfil up
-JOIN adm_perfil p ON p.id_perfil = up.id_perfil
-WHERE up.id_Remit_Dest_Int = @manual_usuario_id
-  AND p.codigo = 'ADMIN_MENU_CONSULTA';
-```
-
-Que no haya filas es normal si el usuario todavía no tiene ese perfil.
-
-Conserve el respaldo y el registro de ambiente, fecha, responsable, referencia
-del cambio y versión/hash de los scripts en la ubicación operativa autorizada.
-Los resultados con información personal no se deben versionar en el repositorio.
+No se necesita reservar números de menú. Si los códigos OCR ya existen, se conservan sus IDs y auditoría cuando son equivalentes. Un ROLLBACK puede consumir números de AUTO_INCREMENT: los saltos de numeración no significan que se hayan guardado filas.
 
 ## 9. Crear el perfil, el permiso OCR y la jerarquía
 
-### 9.1 Abrir la copia del script 02
+### 9.1 Preparar la pareja 00 y 02
 
-Abra [02-admin-menu-procesamiento-documental-ocr.sql](../Sql/02-admin-menu-procesamiento-documental-ocr.sql)
-en la herramienta SQL. Cambie los parámetros al comienzo de esa copia.
-
-Ejemplo ilustrativo:
+Abra copias actuales de ambos archivos. **Solo en 00**, complete:
 
 ```sql
-SET @menu_bd_esperada := 'BASE_REAL_CONFIRMADA';
-SET @menu_id_operador_gestion := 200; -- Sustituir por el operador real.
-SET @menu_nuevo_id_proceso := 900004;
-SET @menu_nuevo_id_ocr := 900005;
+SET @menu_bd_esperada := 'BASE_CONFIRMADA';
+SET @menu_id_operador_gestion := 200; -- ejemplo; reemplazar por ID real del destino
 ```
 
-El nombre `BASE_REAL_CONFIRMADA` también es un marcador: escriba el nombre que
-comprobó con `SELECT DATABASE()`.
+02 no pide IDs nuevos ni perfil. Configure el cliente para detenerse al primer error y use una conexión DBA dedicada, sin otra transacción pendiente ni cambios administrativos concurrentes. No cierre ni cambie la conexión entre 00 y 02.
 
-### 9.2 Comprobar los IDs propuestos
+### 9.2 Ejecutar el ensayo
 
-```sql
-SELECT IdMenuPrincipal, ValueNode, NombreModulo, IdPadre
-FROM ra_menu_principal
-WHERE IdMenuPrincipal IN (900004, 900005)
-   OR ValueNode IN ('ADM-PDOC-01', 'ADM-PDOC-OCR-01');
-```
+1. Ejecute 00 completo. Debe indicar `precondiciones_ok = 1`. Aún no crea registros y deja la transacción abierta.
+2. Si indica cero o hay error, ejecute `ROLLBACK` y deténgase. Revise esquema, identidad, raíz, conflictos o concesiones revocadas.
+3. En la misma conexión, ejecute 02 completo sin cambiar su final. Debe indicar `precondiciones_ok = 1` y finalizar sin errores. El ROLLBACK revierte las filas propuestas.
+4. Para inspeccionar las filas durante el ensayo, el DBA puede ejecutar 02 por bloques hasta antes de su ROLLBACK final, ejecutar las consultas de 04 y terminar expresamente con ROLLBACK. No dejar esa transacción abierta.
 
-- Si no hay filas, esos números no están ocupados en la consulta; el DBA debe
-  confirmar además que pertenecen al rango reservado para este cambio.
-- Si los `ValueNode` OCR ya existen, 02 conserva sus IDs reales.
-- Si uno de los números pertenece a otra opción, el DBA debe reservar otros
-  IDs y actualizar los parámetros de la copia de ejecución. No sobrescriba
-  el registro que ocupa ese número y no calcule el siguiente ID con `MAX(id)+1`.
+No interprete filas antiguas como prueba de que el ensayo fue habilitado. La marca de prevalidación es un control de recorrido, no un mecanismo de autenticación ni un bloqueo contra otros administradores.
 
-Ejecute sin modificaciones administrativas concurrentes sobre esos registros.
+### 9.3 Aplicar después de revisar
 
-### 9.3 Entender lo que crea el script
+En una copia revisada de 02, cambie **solamente el ROLLBACK final** por `COMMIT;`. Repita 00 completo y después esa copia completa de 02, en la misma conexión. Tras COMMIT, consulte 04 desde otra conexión al mismo destino.
 
-| Registro | Tabla | Función |
-|---|---|---|
-| `ADM_OCR_ALMACENAMIENTO_CONSULTA` | `adm_permiso` | Permiso nuevo para mostrar el menú OCR. |
-| `ADMIN_MENU_CONSULTA` | `adm_perfil` | Perfil que reúne los cuatro permisos de menú de este ejemplo. |
-| `ADM-PDOC-01` | `ra_menu_principal` | Contenedor Procesamiento documental, hijo de Administrador, orden 10. |
-| `ADM-PDOC-OCR-01` | `ra_menu_principal` | Opción OCR, hija de Procesamiento documental, orden 10. |
-| Dos asociaciones OCR | `adm_menu_permiso` | Relacionan el permiso OCR con el contenedor y la opción OCR. |
-| Cuatro relaciones perfil–permiso | `adm_perfil_permiso` | Conceden al perfil los permisos del apartado 10.2. |
+Un COMMIT suelto después del ensayo no sirve: el ensayo ya terminó en ROLLBACK. Ejecutar 02 aislado o repetirlo sin repetir 00 no habilita nuevas escrituras.
 
-El script también deja Histórico con orden 20 y Terceros con orden 30. Conserva
-sus rutas y los IDs existentes. No modifica el perfil `ADMINISTRADOR` ni asigna
-este perfil nuevo a personas automáticamente.
+### 9.4 Preparar un perfil, solo si lo necesita
 
-Si encuentra concesiones desactivadas, nodos incompatibles, un perfil del mismo
-código con permisos adicionales o IDs en colisión, bloquea sus escrituras. Eso
-requiere revisión; no se resuelve poniendo indiscriminadamente todo en activo.
+El menú puede registrarse sin perfiles. Para habilitar a una persona en la prueba:
 
-### 9.4 Ejecutar el ensayo
+1. Abra el asistente local, área **Plantillas de menús reutilizables**.
+2. Elija **OCR de almacenamiento**. Revise sus dos nodos; la plantilla no declara perfiles inicialmente.
+3. En **Definición del perfil**, seleccione **Crear o conservar equivalente**, o **Reutilizar perfil existente** si corresponde.
+4. Ejemplo de perfil nuevo: código `ADMIN_OCR_CONSULTA`, nombre `Consulta de OCR de almacenamiento`. El código es una decisión de configuración, no una obligación de los scripts.
+5. Pulse **Incluir perfil**. La plantilla OCR reúne `ADM_MENU_VER` y `ADM_OCR_ALMACENAMIENTO_CONSULTA`; no añade Histórico/Homonimia.
+6. Prepare el destino, revise impacto y genere el paquete. El DBA aplica la pareja generada según su informe. Los menús ya equivalentes se conservan; el perfil y sus vínculos se incorporan solo si se declararon.
 
-Mantenga el `ROLLBACK;` que está al final del archivo y ejecute el script completo
-en una sola conexión. Revise todos los paneles de resultados de la herramienta.
-
-Se espera:
-
-1. `precondiciones_ok = 1`.
-2. Seis nodos administrativos de este ejemplo en la consulta final del menú.
-3. Dos asociaciones OCR en la consulta de `adm_menu_permiso`.
-4. Cuatro permisos en `ADMIN_MENU_CONSULTA`.
-5. Ningún error SQL.
-
-Los `SELECT` finales se ejecutan antes del `ROLLBACK`: muestran el resultado del
-ensayo. Cuando termina el archivo, esos cambios se deshacen.
-
-Si `precondiciones_ok = 0`, el script omite sus escrituras. Que los `SELECT`
-muestren registros antiguos no significa que se haya aplicado correctamente.
-
-### 9.5 Guardar de forma definitiva
-
-Tras revisar el ensayo, cambie **solamente la instrucción `ROLLBACK;` final** de
-la copia de ejecución por:
-
-```sql
-COMMIT;
-```
-
-Ejecute nuevamente **todo el script 02** y verifique los mismos resultados.
-
-**No sirve ejecutar un `COMMIT` suelto después de un ensayo ya terminado:** el
-`ROLLBACK` anterior ya deshizo los cambios. Se debe repetir el archivo completo
-con la terminación elegida.
-
-Compruebe luego desde otra conexión las consultas del apartado 10. La lectura
-desde otra conexión permite verificar que los datos quedaron guardados.
+Para preparar únicamente menú, mantenga **No incluir perfil**. Si un perfil existente concede permisos adicionales, revise a quiénes afecta y qué accesos conserva; no se eliminan automáticamente. Las APIs productivas para administrar permisos de perfiles siguen en su [ticket/propuesta independiente](SCRUM-PENDIENTE-api-permisos-perfil/README.md).
 
 ## 10. Verificar las relaciones creadas
 
-Las consultas de este apartado son de lectura y se pueden ejecutar después del
-`COMMIT` de 02.
+Ejecute 04 después del COMMIT. Debe encontrar:
 
-### 10.1 Comprobar perfil y permiso OCR
-
-```sql
-SELECT id_perfil, codigo, nombre, activo, creado_en, creado_por
-FROM adm_perfil
-WHERE codigo = 'ADMIN_MENU_CONSULTA';
-
-SELECT id_permiso, codigo, nombre, modulo, activo, creado_en, creado_por
-FROM adm_permiso
-WHERE codigo = 'ADM_OCR_ALMACENAMIENTO_CONSULTA';
-```
-
-Se espera una fila por consulta, ambas activas. Anote los IDs reales únicamente
-para interpretar las relaciones; no es necesario sustituirlos a mano en las
-consultas siguientes, que resuelven por código.
-
-### 10.2 Comprobar los permisos del perfil
-
-```sql
-SELECT perfil.codigo AS perfil, perfil.activo AS perfil_activo,
-       permiso.codigo AS permiso, permiso.activo AS permiso_activo,
-       pp.activo AS relacion_activa
-FROM adm_perfil_permiso pp
-JOIN adm_perfil perfil ON perfil.id_perfil = pp.id_perfil
-JOIN adm_permiso permiso ON permiso.id_permiso = pp.id_permiso
-WHERE perfil.codigo = 'ADMIN_MENU_CONSULTA'
-ORDER BY permiso.codigo;
-```
-
-Se esperan exactamente estos cuatro códigos y todos los indicadores activos:
-
-| Código | Qué permite mostrar |
+| Registro | Resultado esperado |
 |---|---|
-| `ADM_MENU_VER` | Contenedor Administrador. |
-| `ADM_CTX_HIST_CONSULTA` | Contexto Histórico. |
-| `ADM_TERCEROS_HOMONIMIA_CONSULTA` | Terceros e Índice de homonimia. |
-| `ADM_OCR_ALMACENAMIENTO_CONSULTA` | Procesamiento documental y OCR de almacenamiento. |
+| `ADM-PDOC-01` | Contenedor ADM visible, hijo del ID real de `ADM-PR-00`, orden 10, ruta vacía. |
+| `ADM-PDOC-OCR-01` | Pantalla ADM visible, hija del ID real de `ADM-PDOC-01`, orden 10, ruta OCR indicada. |
+| `ADM_OCR_ALMACENAMIENTO_CONSULTA` | Permiso activo, módulo `PROCESAMIENTO_DOCUMENTAL`. |
+| Dos filas en `adm_menu_permiso` | Cada nodo OCR está relacionado activamente con ese permiso. |
 
-Si el catálogo tiene el permiso pero esta consulta no lo devuelve, falta la
-relación en `adm_perfil_permiso`. Si alguna fila está inactiva, no concede ese
-permiso. Un cambio del perfil afecta a todas las personas que lo tengan.
-
-### 10.3 Comprobar padres, orden y ruta
+No se esperan perfiles nuevos por ejecutar 00/02. Si preparó uno por separado, compruébelo por su código elegido:
 
 ```sql
-SELECT m.IdMenuPrincipal, m.NombreModulo, m.ValueNode,
-       m.IdPadre, padre.ValueNode AS nodo_padre,
-       m.Orden, m.VisibleNode, m.TIpoModulo, m.UrlNode
-FROM ra_menu_principal m
-LEFT JOIN ra_menu_principal padre ON padre.IdMenuPrincipal = m.IdPadre
-WHERE m.ValueNode IN (
-    'ADM-PR-00', 'ADM-PDOC-01', 'ADM-PDOC-OCR-01',
-    'ADM-CTX-HIST-01', 'ADM-TER-01', 'ADM-TER-HOM-01'
-)
-ORDER BY m.IdPadre, m.Orden;
+SET @perfil_elegido := 'ADMIN_OCR_CONSULTA'; -- ejemplo, sustituir por el elegido
+SELECT f.codigo,p.codigo AS permiso,pp.activo,p.activo AS permiso_activo
+FROM adm_perfil f
+JOIN adm_perfil_permiso pp ON pp.id_perfil=f.id_perfil
+JOIN adm_permiso p ON p.id_permiso=pp.id_permiso
+WHERE BINARY f.codigo=BINARY @perfil_elegido ORDER BY p.codigo;
 ```
-
-La consulta devuelve una tabla plana; el navegador la convierte en árbol.
-Compruebe especialmente:
-
-| Nodo | Padre | Orden |
-|---|---|---:|
-| `ADM-PDOC-01` | `ADM-PR-00` | 10 |
-| `ADM-CTX-HIST-01` | `ADM-PR-00` | 20 |
-| `ADM-TER-01` | `ADM-PR-00` | 30 |
-| `ADM-PDOC-OCR-01` | `ADM-PDOC-01` | 10 |
-| `ADM-TER-HOM-01` | `ADM-TER-01` | Se conserva el del ambiente; el SQL base propone 1. |
-
-Todos estos nodos administrativos deben tener `TIpoModulo = 'ADM'`. La hoja OCR
-debe tener exactamente esta ruta:
-
-```text
-/dashboard/administrador/procesamiento-documental/ocr-almacenamiento
-```
-
-El contenedor Procesamiento documental tiene ruta vacía: su función es agrupar
-opciones. No cambie el tipo a `WF` o `DA` para intentar mostrarlo desde otra sesión.
-
-### 10.4 Comprobar la relación menú–permiso
-
-```sql
-SELECT m.ValueNode, m.NombreModulo,
-       permiso.codigo AS permiso,
-       mp.activo AS asociacion_activa,
-       permiso.activo AS permiso_activo
-FROM adm_menu_permiso mp
-JOIN ra_menu_principal m ON m.IdMenuPrincipal = mp.id_menu_principal
-JOIN adm_permiso permiso ON permiso.id_permiso = mp.id_permiso
-WHERE m.ValueNode IN (
-    'ADM-PR-00', 'ADM-PDOC-01', 'ADM-PDOC-OCR-01',
-    'ADM-CTX-HIST-01', 'ADM-TER-01', 'ADM-TER-HOM-01'
-)
-ORDER BY m.ValueNode, permiso.codigo;
-```
-
-La configuración base más el script 02 produce estas seis asociaciones:
-
-| `ValueNode` | Permiso asociado |
-|---|---|
-| `ADM-PR-00` | `ADM_MENU_VER` |
-| `ADM-PDOC-01` | `ADM_OCR_ALMACENAMIENTO_CONSULTA` |
-| `ADM-PDOC-OCR-01` | `ADM_OCR_ALMACENAMIENTO_CONSULTA` |
-| `ADM-CTX-HIST-01` | `ADM_CTX_HIST_CONSULTA` |
-| `ADM-TER-01` | `ADM_TERCEROS_HOMONIMIA_CONSULTA` |
-| `ADM-TER-HOM-01` | `ADM_TERCEROS_HOMONIMIA_CONSULTA` |
-
-Si el ambiente tiene asociaciones adicionales, deben revisarse como concesiones
-adicionales bajo la semántica OR. No las elimine para hacer coincidir una captura
-con este ejemplo sin conocer su propósito.
 
 ## 11. Asignar el perfil al usuario
 
-### 11.1 Preparar el script 03
+Este paso es opcional y por persona. 03 **no crea el perfil ni agrega permisos**. Para una prueba local también puede usar la asignación opcional del asistente cuando la conexión esté habilitada para pruebas.
 
-Abra [03-admin-menu-asignacion-usuario.sql](../Sql/03-admin-menu-asignacion-usuario.sql).
-El archivo 02 debe estar aplicado con `COMMIT` antes de continuar.
-
-Edite los parámetros dentro de la copia de 03. Ejemplo ficticio:
+En una copia de 03, complete:
 
 ```sql
-SET @menu_bd_esperada := 'BASE_REAL_CONFIRMADA';
-SET @menu_id_usuario_gestion := 100;  -- ID real de la persona objetivo.
-SET @menu_id_operador_gestion := 200; -- ID real de quien realiza el cambio.
+SET @menu_bd_esperada := 'BASE_CONFIRMADA';
+SET @menu_id_usuario_gestion := 100;   -- destinatario real de este destino
+SET @menu_id_operador_gestion := 200;  -- responsable real de este destino
+SET @menu_codigo_perfil := 'ADMIN_OCR_CONSULTA'; -- perfil existente elegido
+SET @menu_confirmar_permisos_adicionales := 0;
 SET @menu_reactivar_asignacion := 0;
-SET @menu_motivo := 'Habilitacion de menu administrativo - referencia del cambio';
+SET @menu_motivo := 'Prueba local OCR - referencia del cambio';
 ```
 
-El motivo debe describir el cambio y su referencia operativa. No incluya claves
-ni información documental. El archivo asigna específicamente
-`ADMIN_MENU_CONSULTA`; no es un asignador genérico de cualquier perfil.
+Los números anteriores son ejemplos. Antes de ejecutar, revise la consulta del perfil y todos sus permisos. El script exige activos `ADM_MENU_VER` y `ADM_OCR_ALMACENAMIENTO_CONSULTA`. Si tiene otros permisos activos, se bloquea salvo que el operador los haya revisado y cambie expresamente `@menu_confirmar_permisos_adicionales` a 1. Eso acepta el alcance existente: no retira permisos ni crea otros.
 
-### 11.2 Comprender los tres estados posibles
-
-| Estado anterior | Resultado de 03 |
+| Estado previo | Resultado |
 |---|---|
-| No existe la relación usuario–perfil | Inserta una asignación activa con fecha, responsable y motivo. |
-| La relación ya está activa | Conserva la asignación y su auditoría; no crea un duplicado. |
-| La relación está revocada, `activo = 0` | La conserva revocada por defecto. Para reactivarla se requiere revisar la revocación y aprobar explícitamente `@menu_reactivar_asignacion = 1`. |
+| No hay relación | Puede proponer una nueva asignación si cumple las precondiciones. |
+| Relación activa | Se conserva, incluidas fechas y auditoría. |
+| Relación revocada | Sigue revocada salvo que se apruebe expresamente reactivar con valor 1. |
 
-La tabla permite un registro por combinación usuario/perfil. Antes de reactivar,
-exporte el registro anterior: las columnas de auditoría no constituyen un
-historial completo de todos sus ciclos de asignación y revocación.
-
-### 11.3 Ensayar y aplicar
-
-Primero ejecute el archivo completo con su `ROLLBACK;` final. Se espera:
-
-1. `asignacion_ok = 1`.
-2. Una fila del usuario con perfil `ADMIN_MENU_CONSULTA` y `activo = 1`.
-3. Los cuatro permisos de menú en la consulta de permisos efectivos.
-4. Ningún error SQL.
-
-`asignacion_ok = 1` significa que las precondiciones son válidas. **No garantiza
-que una relación revocada se haya reactivado**: compruebe también `activo`.
-
-Tras revisar, sustituya solamente el `ROLLBACK;` final por `COMMIT;` y vuelva a
-ejecutar todo 03. Verifique la asignación guardada desde otra conexión.
+Ensaye con ROLLBACK. Exija `asignacion_ok = 1` y revise también `activo` de la relación. Para persistir, revise una copia con COMMIT final y ejecute de nuevo 03 completo. Este procedimiento DBA no implementa las APIs productivas pendientes ni habilita asignaciones automáticas en producción.
 
 ## 12. Comprobar los permisos efectivos
 
-Declare el ID real en la conexión de verificación. Los `SET` de una conexión
-anterior no se trasladan automáticamente a otra.
-
-### 12.1 Revisar cada enlace de la asignación
+Después de aplicar la asignación, consulte por el ID de destinatario confirmado:
 
 ```sql
-SET @manual_usuario_id := 100; -- EJEMPLO: sustituir por el ID real.
-
-SELECT up.id_Remit_Dest_Int,
-       perfil.codigo AS perfil,
-       up.activo AS usuario_perfil_activo,
-       perfil.activo AS perfil_activo,
-       permiso.codigo AS permiso,
-       pp.activo AS perfil_permiso_activo,
-       permiso.activo AS permiso_activo
+SET @usuario_elegido := 100; -- sustituir por ID real
+SELECT DISTINCT p.codigo
 FROM adm_usuario_perfil up
-JOIN adm_perfil perfil ON perfil.id_perfil = up.id_perfil
-JOIN adm_perfil_permiso pp ON pp.id_perfil = perfil.id_perfil
-JOIN adm_permiso permiso ON permiso.id_permiso = pp.id_permiso
-WHERE up.id_Remit_Dest_Int = @manual_usuario_id
-  AND perfil.codigo = 'ADMIN_MENU_CONSULTA'
-ORDER BY permiso.codigo;
+JOIN adm_perfil f ON f.id_perfil=up.id_perfil AND f.activo=1
+JOIN adm_perfil_permiso pp ON pp.id_perfil=f.id_perfil AND pp.activo=1
+JOIN adm_permiso p ON p.id_permiso=pp.id_permiso AND p.activo=1
+WHERE up.id_Remit_Dest_Int=@usuario_elegido AND up.activo=1
+ORDER BY p.codigo;
 ```
 
-Se esperan cuatro filas, todas con sus cuatro indicadores de actividad en 1.
-Esta consulta muestra también estados inactivos para facilitar el diagnóstico.
-
-### 12.2 Consultar solo los permisos concedidos
-
-```sql
-SELECT DISTINCT permiso.codigo AS permiso_efectivo
-FROM adm_usuario_perfil up
-JOIN adm_perfil perfil
-  ON perfil.id_perfil = up.id_perfil AND perfil.activo = 1
-JOIN adm_perfil_permiso pp
-  ON pp.id_perfil = perfil.id_perfil AND pp.activo = 1
-JOIN adm_permiso permiso
-  ON permiso.id_permiso = pp.id_permiso AND permiso.activo = 1
-WHERE up.id_Remit_Dest_Int = @manual_usuario_id
-  AND up.activo = 1
-ORDER BY permiso.codigo;
-```
-
-Aquí deben aparecer los cuatro códigos indicados en el apartado 10.2. También
-pueden aparecer permisos de otros perfiles activos del usuario. No se borran ni
-se revocan esos perfiles al ejecutar 03. El proveedor de claims administrativos
-emite los códigos `ADM_*` que resuelve desde el servidor.
-
-### 12.3 Demostrar la conexión entre ese usuario y el nodo OCR
-
-```sql
-SELECT DISTINCT up.id_Remit_Dest_Int,
-       perfil.codigo AS perfil,
-       permiso.codigo AS permiso,
-       m.ValueNode, m.NombreModulo, m.UrlNode
-FROM adm_usuario_perfil up
-JOIN adm_perfil perfil
-  ON perfil.id_perfil = up.id_perfil AND perfil.activo = 1
-JOIN adm_perfil_permiso pp
-  ON pp.id_perfil = perfil.id_perfil AND pp.activo = 1
-JOIN adm_permiso permiso
-  ON permiso.id_permiso = pp.id_permiso AND permiso.activo = 1
-JOIN adm_menu_permiso mp
-  ON mp.id_permiso = permiso.id_permiso AND mp.activo = 1
-JOIN ra_menu_principal m
-  ON m.IdMenuPrincipal = mp.id_menu_principal AND m.VisibleNode = 1
-WHERE up.id_Remit_Dest_Int = @manual_usuario_id
-  AND up.activo = 1
-  AND m.ValueNode = 'ADM-PDOC-OCR-01'
-ORDER BY perfil.codigo, permiso.codigo;
-```
-
-Debe devolver al menos una fila que una el usuario con el nodo OCR mediante un
-perfil y permiso activos. Esta es una comprobación de datos; el resultado final
-también depende del contexto de sesión, el JWT y el filtro del servicio de menú.
+Debe incluir los dos permisos mínimos del ejemplo. También pueden aparecer accesos de otros perfiles: esta asignación no convierte toda la cuenta en una cuenta de solo lectura ni retira permisos anteriores. Nunca comparta el token completo para demostrarlo.
 
 ## 13. Mostrar el menú en React
 
-### 13.1 Crear una sesión nueva en el módulo correcto
-
-Pida al usuario que cierre sesión e ingrese de nuevo en **Gestor Documental**.
-El backend emite los permisos administrativos durante el inicio de sesión.
-Guardar SQL no modifica un token ya emitido; recargar solamente la página no
-sustituye ese nuevo inicio de sesión.
-
-En el código revisado:
-
-| Contexto de sesión | Consulta de menú | Consecuencia para los nodos `ADM` |
-|---|---|---|
-| Gestor Documental | Sin filtro de tipo de módulo en el repositorio. | Los nodos ADM pueden llegar al filtro RBAC. |
-| Workflow Documental | Filtra `WF`. | Los nodos ADM quedan fuera de esa consulta. |
-| DocuArchi Contenedor | Filtra `DA`. | Los nodos ADM quedan fuera de esa consulta. |
-
-Esta restricción requiere un cambio de código si se necesita Administración en
-los otros dos contextos. Asignar más perfiles o cambiar el tipo de los nodos no
-es la solución de este procedimiento.
-
-### 13.2 Recargar el menú
-
-Después del nuevo login, recargue la página. React mantiene la consulta
-`dashboard-menu` con un tiempo de frescura de cinco minutos; una recarga completa
-evita seguir mostrando el árbol anterior de esa instancia de la aplicación.
-
-El Sidebar existente soporta la jerarquía y ordena las opciones por `Orden`.
-No es necesario agregar una condición especial por OCR dentro del Sidebar.
-
-### 13.3 Verificar qué devuelve el backend
-
-Si necesita revisar el resultado:
-
-1. Abra las herramientas de desarrollador del navegador, normalmente con F12.
-2. Abra la pestaña **Red / Network**.
-3. Recargue la página y busque la solicitud **`POST /api/Menu/inicioMenu`**.
-4. Abra **Respuesta / Response** y revise `success` y `data`.
-5. Busque los nodos `ADM-PR-00`, `ADM-PDOC-01` y `ADM-PDOC-OCR-01`, con sus
-   padres y `VisibleNode = 1`. Para el perfil de este manual también se esperan
-   los nodos de Histórico, Terceros y Homonimia.
-
-React envía actualmente `{ userId: 0 }` en esta consulta. Ese valor no es el ID
-que debe cambiar para elegir al usuario: el contexto autenticado del servidor
-determina la identidad. Tampoco se deben fabricar permisos en el navegador.
-
-Si se revisan los claims del JWT, hágalo con herramientas locales autorizadas,
-sin copiar el token a sitios externos ni incluirlo en capturas o evidencias.
-En los reportes de errores conserve el `requestId` disponible, no el token.
-
-### 13.4 Diferenciar menú visible y pantalla disponible
-
-La condición de éxito de este manual es ver la opción en el árbol del usuario.
-Para abrirla, el frontend desplegado debe implementar exactamente la ruta OCR
-del apartado 10.3, con autenticación y guard reutilizable.
-
-Al revisar este manual no se encontraron rutas administrativas en
-`D:/imagenesda/React/DocuArchiCore.react/src/app/routes/routes.tsx`.
-La maqueta HTML es una demostración autónoma, no una ruta instalada. Por eso,
-si el menú aparece pero el clic no abre la pantalla, la configuración SQL puede
-estar correcta y la integración frontend continuar pendiente.
-
-Aunque posteriormente se instale la pantalla, no se debe conceder por este
-manual `gd.manager.configuracion` para intentar simular una separación de consulta
-y operación que las APIs OCR actuales aún no aplican con los permisos nuevos.
-Las consultas documentales de texto/búsqueda mantienen además sus permisos de
-gabinete/documento, independientes del menú administrativo.
+1. Cierre sesión e inicie una nueva en Gestión Documental para volver a resolver los permisos.
+2. Recargue el menú y compruebe la respuesta de `POST /api/Menu/inicioMenu` en el contexto correcto.
+3. Verifique los códigos OCR, sus IDs reales, padres, visibilidad y órdenes. El frontend construye el árbol con esos datos.
+4. Compruebe por separado que la ruta y pantalla OCR estén implementadas y desplegadas. El SQL no crea rutas React.
+5. Compruebe las autorizaciones reales de las APIs antes de probar acciones. El permiso de navegación OCR no sustituye los permisos de almacenamiento/gabinete/documento.
 
 ## 14. Resolver problemas
 
-| Síntoma | Qué revisar | Acción concreta |
-|---|---|---|
-| `DATABASE()` devuelve otra base o NULL | Selección de conexión/esquema. | Seleccionar la base confirmada del alias y volver a verificar. |
-| Faltan tablas o no son InnoDB | Provisionamiento y compatibilidad. | Detener y solicitar revisión del DBA; no ejecutar DDL desde la aplicación. |
-| 02 devuelve `precondiciones_ok = 0` | Base esperada, operador, nodos iniciales, asociaciones, revocaciones, IDs o perfil incompatible. | Revisar apartados 6, 7, 9 y 10; no cambiar la condición para forzar la escritura. |
-| El ensayo muestra datos pero luego desaparecen | El archivo terminó en ROLLBACK. | Tras aprobar el ensayo, repetir todo el archivo con COMMIT final. |
-| 03 devuelve `asignacion_ok = 0` | Parámetros, usuario/operador inexistente, 02 sin guardar o perfil/permisos incompletos. | Corregir el dato y volver a ensayar. |
-| 03 devuelve 1 pero la asignación sigue inactiva | Existía una revocación. | Revisar su motivo y autorizar expresamente una reactivación si corresponde. |
-| El usuario tiene perfil pero no permiso OCR | Relación perfil–permiso o permiso inactivos. | Consultar 10.2 y 12.1; revisar la concesión sin reactivar todo indiscriminadamente. |
-| SQL correcto pero el token no contiene ADM_* | Sesión anterior, identidad/base incorrecta o fuente RBAC no disponible. | Nuevo login Gestor Documental y diagnóstico sanitizado del backend. |
-| No hay Administrador desde Workflow o Contenedor | Filtro por tipo de módulo. | Probar en Gestor Documental; registrar la ampliación de contextos como cambio de código. |
-| La API devuelve el árbol pero React muestra el anterior | Caché o build desplegado. | Recarga completa y revisión de la respuesta de Network. |
-| Se ve Administrador pero no OCR | Permiso de hoja, asociación o visibilidad. | Tener ADM_MENU_VER no basta: revisar la cadena del apartado 12.3 y la respuesta del menú. |
-| OCR aparece, pero su clic falla | Ruta/pantalla React pendiente o ruta distinta. | Implementar y desplegar FE-01 y la pantalla con la ruta acordada. |
-| La pantalla llama storage y recibe 403 | Autorización de APIs independiente del menú. | Revisar el contrato vigente; ADM_OCR_ALMACENAMIENTO_CONSULTA no sustituye gd.manager.configuracion. |
-| El usuario sigue viendo otros módulos | Permisos previos y reglas legacy del menú. | Este perfil agrega visibilidad administrativa; no elimina otros accesos. |
-| Tras revocar todavía conserva acceso | Otro perfil concede el permiso o el JWT anterior sigue vigente. | Consultar permisos efectivos y probar con una sesión nueva. |
-
-Si el esquema RBAC no está disponible, el código falla cerrado para la parte
-administrativa: no crea tablas ni concede permisos administrativos para ocultar
-el problema. Un Administrador con permiso propio puede permanecer visible sin
-hijos; el código no elimina incondicionalmente todos los contenedores vacíos.
+| Síntoma | Qué revisar |
+|---|---|
+| 00 devuelve cero | Base/operador, InnoDB, AUTO_INCREMENT, índices únicos, raíz y equivalencia OCR. Revisar diferencias; no poner todo en activo. |
+| 02 devuelve cero | Falta 00 correcto en la misma conexión, marca consumida, copia de otra versión o cambio de base/operador. |
+| No se creó un perfil | Es el resultado esperado de 00/02. Prepararlo expresamente con el asistente si se necesita. |
+| 03 devuelve cero | Código de perfil omitido/inactivo, permisos mínimos faltantes/inactivos, extras sin revisar, identidad o base equivocada. |
+| Asignación sigue revocada | Reactivación no aprobada. `asignacion_ok` no sustituye revisar `activo`. |
+| Hay salto en IDs después del ensayo | AUTO_INCREMENT puede consumir números aunque se reviertan filas. No corregirlo con MAX+1. |
+| SQL correcto, menú no visible | Sesión/token nuevo, contexto de Gestión Documental, alias/base, relaciones activas y respuesta del backend. |
+| Menú visible, pantalla no abre | Ruta/pantalla/guard React y despliegue; se verifica independientemente. |
+| Pantalla responde 403 al consultar OCR | Autorización de APIs independiente de la navegación. |
 
 ## 15. Revocar el acceso o revertir
 
-### 15.1 Retirar este perfil a una sola persona
+El ensayo revierte filas con ROLLBACK. Después de un COMMIT, prepare una reversión revisada contra el respaldo: no borre o desactive registros compartidos indiscriminadamente.
 
-Primero confirme la base, los IDs y la asignación. Conserve el registro anterior.
-Este bloque es un ejemplo de revocación individual con ensayo; sus valores
-`NULL` y el nombre pendiente de base impiden una modificación accidental sin
-prepararlo. Complételo con los IDs ya verificados y un motivo real.
+Para retirar un perfil a una persona, la operación autorizada debe actuar solo sobre esa relación, registrar responsable/fecha/motivo y conservar auditoría. No desactivar globalmente el perfil o permiso para retirar acceso a una sola persona. La API productiva correspondiente pertenece a su ticket independiente.
 
-```sql
-SET @manual_base_esperada := 'REEMPLAZAR_BASE';
-SET @manual_usuario_id := NULL;
-SET @manual_operador_id := NULL;
-SET @manual_motivo := 'Revocacion del perfil de menu - referencia del cambio';
-
-START TRANSACTION;
-
-UPDATE adm_usuario_perfil up
-JOIN adm_perfil perfil ON perfil.id_perfil = up.id_perfil
-SET up.activo = 0,
-    up.revocado_en = NOW(),
-    up.revocado_por = @manual_operador_id,
-    up.motivo = @manual_motivo
-WHERE DATABASE() = @manual_base_esperada
-  AND @manual_base_esperada <> 'REEMPLAZAR_BASE'
-  AND @manual_usuario_id > 0
-  AND @manual_operador_id > 0
-  AND CHAR_LENGTH(TRIM(@manual_motivo)) BETWEEN 1 AND 250
-  AND up.id_Remit_Dest_Int = @manual_usuario_id
-  AND perfil.codigo = 'ADMIN_MENU_CONSULTA'
-  AND up.activo = 1
-  AND EXISTS (
-      SELECT 1 FROM remit_dest_interno operador
-      WHERE operador.id_Remit_Dest_Int = @manual_operador_id
-  );
-
-SELECT up.id_Remit_Dest_Int, perfil.codigo, up.activo,
-       up.revocado_en, up.revocado_por, up.motivo
-FROM adm_usuario_perfil up
-JOIN adm_perfil perfil ON perfil.id_perfil = up.id_perfil
-WHERE up.id_Remit_Dest_Int = @manual_usuario_id
-  AND perfil.codigo = 'ADMIN_MENU_CONSULTA';
-
-ROLLBACK;
-```
-
-Para guardar una revocación autorizada y ensayada, vuelva a ejecutar el bloque
-completo con `COMMIT` final. No desactive el perfil global ni el permiso OCR
-para retirar el acceso de una sola persona: afectaría a los demás usuarios.
-
-La revocación de esta relación no retira un permiso que otra relación activa
-también conceda. Verifique de nuevo el apartado 12.2. Un JWT ya emitido conserva
-sus permisos hasta expirar bajo el comportamiento actual; el cambio SQL no
-invalida instantáneamente ese token.
-
-### 15.2 Revertir la ampliación del menú
-
-Si solo se ensayó, el ROLLBACK ya deshizo sus cambios. Si se aplicó con COMMIT,
-la reversión debe partir del respaldo:
-
-- Restaurar exactamente los valores anteriores de `Orden` de los nodos existentes.
-- Si los nodos OCR fueron creados por este cambio y se retira la opción,
-  deshabilitarlos con `VisibleNode = 0` mediante una operación revisada.
-- Si los nodos ya existían, conservar/restaurar su estado previo según el cambio.
-- No borrar asignaciones históricas ni revocar relaciones que ya existían y que
-  no se concedieron en esta ejecución.
-
-La revisión de antecedentes es necesaria porque ejecutar un script idempotente
-no demuestra que todos los registros encontrados hayan sido creados por esa
-ejecución.
+Al retirar navegación, revisar también descendientes y el comportamiento del filtro de menú: ocultar un padre por sí solo no certifica revocación del acceso de un hijo o su API. Conservar o restaurar registros existentes según respaldo. Este cambio no modifica órdenes ajenos, por lo que no hay órdenes de Histórico/Terceros que revertir por 00/02.
 
 ## 16. Lista de comprobación final
 
-Complete esta lista con resultados del ambiente objetivo; no la marque por el
-solo hecho de leer el manual:
-
-- [ ] Base y alias confirmados por el responsable del ambiente.
-- [ ] Tablas, motores, tipos y claves revisados.
-- [ ] Usuario y operador identificados inequívocamente por sus IDs de Gestión.
-- [ ] Respaldo del estado previo y referencia del cambio conservados localmente.
-- [ ] 02 ensayado con precondiciones válidas y sin errores.
-- [ ] 02 aplicado con COMMIT y verificado desde otra conexión.
-- [ ] Perfil activo con sus cuatro relaciones y permisos activos.
-- [ ] Nodo OCR con padre, ruta, tipo, orden y visibilidad correctos.
-- [ ] Asociaciones menú–permiso verificadas.
-- [ ] 03 ensayado, aplicado con COMMIT y asignación activa comprobada.
-- [ ] Nuevo login en Gestor Documental y recarga del navegador.
-- [ ] Respuesta del menú con los nodos esperados y opción OCR visible.
-- [ ] Estado de la ruta/pantalla y acceso a APIs registrado por separado.
-- [ ] Ningún token, contraseña ni dato personal publicado en el repositorio.
-
-La casilla de visibilidad puede completarse aunque la pantalla siga pendiente;
-en ese caso debe registrarse expresamente ese pendiente. No declarar la
-administración OCR funcional de extremo a extremo solo por ver su nombre.
+- Base, responsable y versiones de archivos confirmados.
+- Pareja 00/02 actual, misma conexión, sin errores y precondiciones correctas.
+- Dos nodos, un permiso y dos vínculos verificados después de COMMIT desde otra conexión.
+- Sin reservas manuales, perfiles obligatorios ni cambios de orden ajenos.
+- Perfil y asignación solo si se solicitaron; alcance y auditoría revisados.
+- Prueba de sesión nueva y presentación del menú separada de pantalla/API.
+- Evidencia operativa sin secretos ni datos personales versionados.
 
 ## 17. Fuentes, evidencia y mantenimiento
 
-Esta guía operacional enlaza las implementaciones previas y el incremento SQL;
-no traslada ni mezcla sus contratos, pruebas o evidencias históricas:
+La definición funcional de referencia es el [catálogo OCR](../../../../Tools/administracion-local/catalogo/administracion-ocr.json). Sus campos se contrastan con las filas creadas en la aceptación SQL. Para paquetes vinculados a la revisión concreta de un destino, se recomienda el asistente y su informe/manifiesto.
 
-- [Guía base de Administración](README.md).
-- [Exploración arquitectónica](../01-exploracion-configuracion-base-modulo-administrador.md).
-- [SCRUM-361: persistencia RBAC](../../../Administracion/Seguridad/Core/SCRUM-361-rbac-administrador/01-Resumen.md).
-- [SCRUM-362: permisos y JWT](../../../Administracion/Seguridad/Core/SCRUM-362-permisos-claim-base-administracion/01-Resumen.md).
-- [SCRUM-364: pruebas y matriz integral pendiente](../../../Administracion/Seguridad/Core/SCRUM-364-rbac-administrador/05-Pruebas.md).
-- [SCRUM-453: registro del menú y acceso individual](../../../DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Implementacion/Menu-Administrativo/README.md).
-- [Evidencia SQL aislada: 19 casos](../../../DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Implementacion/Menu-Administrativo/Evidencias/verificacion-sql-menu.json).
-- [Revisión local de este manual](../../../DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Implementacion/Menu-Administrativo/Evidencias/manual-perfil-menu-ocr-review.json).
+La [documentación de este ajuste](../../../Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ocr-alineado-asistente/README.md) contiene alcance, inventario, diagramas y evidencia actual. El [procedimiento histórico de SCRUM-453 actualizado](../../../DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Implementacion/Menu-Administrativo/README.md) conserva los enlaces y distingue las evidencias anteriores.
 
-Fuentes de código contrastadas: `MenuController`, `MenuL`, `MenuR`, `RbacPermissionRepository`,
-`AdministracionClaimsProvider`, `InicioModuloGestorL`, los servicios administrativos
-storage, y en React `buildMenuTree`, `Sidebar`, `useMenuItems`, `menuService` y
-`routes.tsx`. Las rutas y hashes se registran en la revisión local.
-
-Los 19 casos existentes se ejecutaron en **MySQL 5.7.44 aislado en Docker, con
-datos sintéticos**. No certifican MySQL 5.1 ejecutado, el DDL real de otro ambiente
-ni E2E de autenticación, HTTP o frontend. La revisión de este manual distingue
-esa evidencia previa de sus propias comprobaciones documentales. No se aplicó
-SQL a una base real ni se asignó un usuario real al redactarlo.
-
-El alta de capacidades y la evolución del esquema siguen en SQL versionado de
-despliegue. La administración diaria de perfiles y asignaciones podrá pasar a
-APIs cuando esa fase se implemente con autorización, auditoría y pruebas. Este
-manual no presupone que esas APIs existan actualmente.
+La aceptación usa MySQL Docker sintético y la función existente que construye el árbol React; no aplica SQL a bases reales, no demuestra login/API/pantallas E2E y no acredita ejecución en MySQL 5.1. No hay cambios C# ni contratos/manejo de errores HTTP. No añade tareas a CI.

@@ -1,0 +1,104 @@
+{
+  "resultado": "passed",
+  "fechaUtc": "2026-12-04T16:20:18.425Z",
+  "ambiente": "Production",
+  "alcance": "Tres rutas reales HttpListener con cuatro causas inyectadas solo en harness de tests. Complementa contratos reales del fixture Docker; no implementa APIs BE-04.",
+  "casos": [
+    {
+      "ruta": "/local/perfiles/consultas",
+      "caso": "conocido",
+      "http": 400,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    },
+    {
+      "ruta": "/local/perfiles/consultas",
+      "caso": "desconocido",
+      "http": 500,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    },
+    {
+      "ruta": "/local/perfiles/consultas",
+      "caso": "sin-excepcion",
+      "http": 409,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    },
+    {
+      "ruta": "/local/perfiles/consultas",
+      "caso": "secundario",
+      "http": 504,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 1
+    },
+    {
+      "ruta": "/local/perfiles/planes",
+      "caso": "conocido",
+      "http": 400,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    },
+    {
+      "ruta": "/local/perfiles/planes",
+      "caso": "desconocido",
+      "http": 500,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    },
+    {
+      "ruta": "/local/perfiles/planes",
+      "caso": "sin-excepcion",
+      "http": 409,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    },
+    {
+      "ruta": "/local/perfiles/planes",
+      "caso": "secundario",
+      "http": 504,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 1
+    },
+    {
+      "ruta": "/local/perfiles/catalogo",
+      "caso": "conocido",
+      "http": 400,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    },
+    {
+      "ruta": "/local/perfiles/catalogo",
+      "caso": "desconocido",
+      "http": 500,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    },
+    {
+      "ruta": "/local/perfiles/catalogo",
+      "caso": "sin-excepcion",
+      "http": 409,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    },
+    {
+      "ruta": "/local/perfiles/catalogo",
+      "caso": "secundario",
+      "http": 504,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 1
+    }
+  ]
+}

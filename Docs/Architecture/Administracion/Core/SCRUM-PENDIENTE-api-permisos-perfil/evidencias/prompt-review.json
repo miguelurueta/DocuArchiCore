@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "promptPath": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\rbac-api-review.md",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-12-01T12:28:34.6068304Z",
+  "summary": {
+    "blockers": 0,
+    "major": 0,
+    "minor": 0,
+    "info": 1
+  },
+  "findings": [
+    {
+      "severity": "INFO",
+      "code": "MANUAL_REVIEW_RECOMMENDED",
+      "message": "Validacion automatica sin bloqueantes; revisar manualmente coherencia semantica antes de Jira.",
+      "expected": "Revision humana del prompt.",
+      "evidence": ""
+    }
+  ],
+  "sourcePrompt": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md",
+  "sourcePromptSha256": "88f90bee0cc48e23acfb586fc221322b396e5be28c3822991f8d0dbd7afbf26b",
+  "evaluatedCopySha256": "88f90bee0cc48e23acfb586fc221322b396e5be28c3822991f8d0dbd7afbf26b",
+  "note": "Copia identica de ruta corta para el bloqueo operativo de opsxj. Solo instrucciones textuales; no certifica backend.",
+  "command": "npm.cmd --prefix Tools/jira-open run opsxj:prompt-review -- .tmp/rbac-api-review.md"
+}

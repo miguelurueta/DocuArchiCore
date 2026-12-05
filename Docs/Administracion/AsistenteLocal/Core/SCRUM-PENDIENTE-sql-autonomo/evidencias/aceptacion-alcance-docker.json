@@ -1,0 +1,69 @@
+{
+  "resultado": "passed",
+  "fechaUtc": "2026-12-05T15:33:11.439Z",
+  "mysql": "5.7.44",
+  "casos": [
+    {
+      "nombre": "un-menu-sin-volcado-de-catalogo-ni-perfiles-ajenos",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "crecimiento-ajeno-no-aumenta-sql-ni-invalida-exportacion",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "update-ajeno-no-bloquea-ensayo-ni-exportacion",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "cambio-de-ancestro-bloquea-http-y-sql",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "relacion-extra-en-padre-bloquea-conjunto-completo",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "ruta-ocupada-por-otro-codigo-bloquea",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "aplicar-y-repetir-conserva-ids-auditoria-y-apostrofes",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "fila-insertada-divergente-no-se-sobrescribe",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "perfil-compartido-incluye-membresia-sin-datos-personales",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "miembro-adicional-bloquea-impacto-no-revisado",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "intercambio-de-miembro-con-mismo-total-no-evade-guard",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "permiso-extra-de-perfil-bloquea-hasta-nueva-revision",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "perfil-compartido-aplica-repite-y-verifica",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "actor-modificado-bloquea-sql-relevante",
+      "resultado": "passed"
+    }
+  ],
+  "medicion": {
+    "sqlUnMenuBytes": 49298,
+    "sqlTras300PerfilesAjenosBytes": 49298,
+    "sqlPerfilCompartidoBytes": 78067
+  },
+  "alcance": "MySQL Docker exclusivo con datos sinteticos, HTTP Production y aplicacion/replay/rollback solo en fixture. No archivo SQL ni DB del operador modificados."
+}

@@ -1,0 +1,25 @@
+-- DDL aportado por el operador; fixture exclusivo de pruebas, sin datos reales.
+CREATE TABLE `ra_menu_principal` (
+  `IdMenuPrincipal` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `NombreModulo` varchar(70) NOT NULL,
+  `ValueNode` varchar(70) NOT NULL,
+  `ToltipNode` text NOT NULL,
+  `UrlNode` varchar(300) NOT NULL,
+  `PageName` varchar(60) NOT NULL,
+  `VisibleNode` int(10) NOT NULL,
+  `NodoPlantillaRadicado` varchar(60) NOT NULL,
+  `TipoPlantilla` varchar(20) NOT NULL,
+  `IdPlantilla` int(10) NOT NULL,
+  `UrlExterna` text NOT NULL,
+  `UrlContent` text NOT NULL,
+  `ValueContent` varchar(40) NOT NULL,
+  `ValueCard` varchar(60) NOT NULL,
+  `ValueCardConten` varchar(120) NOT NULL,
+  `TIpoModulo` varchar(20) NOT NULL,
+  `AcesoDirecto` int(10) NOT NULL DEFAULT '0',
+  `IdPadre` int(10) DEFAULT '0',
+  `Orden` int(10) NOT NULL DEFAULT '1',
+  `Icono` varchar(120) NOT NULL DEFAULT '',
+  PRIMARY KEY (`IdMenuPrincipal`),
+  UNIQUE KEY `ra_menu_principal_index3476` (`ValueNode`)
+) ENGINE=InnoDB AUTO_INCREMENT=900004 DEFAULT CHARSET=latin1;

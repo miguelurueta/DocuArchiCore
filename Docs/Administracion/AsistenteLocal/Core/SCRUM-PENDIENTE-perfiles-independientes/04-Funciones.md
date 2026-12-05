@@ -1,0 +1,45 @@
+# Inventario incremental y revisión semántica
+
+Repositorio: DocuArchiCore. Fuente productiva del incremento: `Tools/administracion-local/src/PerfilesRbac.ps1`, miembros modificados de PaquetesSql/PlanRbac/AlcancePlanRbac/ServidorLocal/InformesHtml, `perfiles.js`, integración en asistente.html y ayuda. Contexto sin modificación: ConsultasRbac, ConfiguracionRbac, Diagnostico, DDL de eventos propuesto y generador/fixture anteriores. Se excluyen otros miembros sin cambios, C#, API/React productivos y bases reales: no pertenecen a esta extensión. Funciones de prueba se revisan como QA, no como contratos de aplicación.
+
+No hay clases/interfaces/constructores C# nuevos: LEG-01..08 no aplica. Se revisan nombres, ayuda SYNOPSIS, parámetros, retornos y propagación de causa PS/JS manualmente. DOC-01..08 guía alcance/inventario/casos/diagramas/evidencia; no se declara certificación automatizada Roslyn sobre SQL/PS/JS.
+
+Rutas abreviadas relativas a Tools/administracion-local. Clase/interfaz: No aplica en todas las filas; funciones de módulo PowerShell o IIFE JS, sin clase inventada. Los tipos JS son descriptivos de ejecución; obligatoriedad se controla por validadores reales del servidor, no por presencia visual de campos.
+
+| Repo | Tipo | Ruta | Clase/interfaz | Nombre exacto | Parámetros/tipos | Retorno | Propósito/dependencias |
+|---|---|---|---|---|---|---|---|
+| DocuArchiCore | Nueva PS | src/PerfilesRbac.ps1 | No aplica | Obtener-ColumnasAuditoriaPerfil | Ninguno | OrderedDictionary | Contrato16 columnas, sin agregar tabla obligatoria a los validadores base |
+| DocuArchiCore | Nueva PS | Misma | No aplica | Leer-AuditoriaPerfil | Estado:objeto, ConexionId:string, Claves:string[]=@() | Objeto compatible/schema/events | SELECT de metadatos y UUID acotados; Abrir-ConexionLectura, Leer-FilasCatalogo, Convertir-FalloProveedor; conserva primaria/secundaria al cerrar |
+| DocuArchiCore | Nueva PS | Misma | No aplica | Comprobar-EsquemaAuditoriaPerfil | Esquema:objeto | boolean | Columnas exactas/tipos/nulabilidad/longitudes/ASCII/unsigned/AI, índices únicos completos y tres FK |
+| DocuArchiCore | Nueva PS | Misma | No aplica | Obtener-SnapshotPerfilesRbac | Estado, ConexionId:string, OperadorId:long=0, Claves:string[]=@() | Objeto snapshot | Reutiliza base y añade auditoría pertinente; no obliga a que existan raíz/nodos |
+| DocuArchiCore | Nueva PS | Misma | No aplica | Comprobar-CodigoPerfilAdministrable | Codigo:objeto | string | Código canónico y exclusión ADMIN_SEGURIDAD_RBAC |
+| DocuArchiCore | Nueva PS | Misma | No aplica | Consultar-PerfilesRbac | Estado, Solicitud:objetos | Objeto paginado | Lista o detalle; valida cuerpo, código/página/estado; nunca retorna historial completo |
+| DocuArchiCore | Nueva PS | Misma | No aplica | Obtener-ImpactoCambiosPerfil | Modelo, Snapshot, Perfil:objetos | Objeto impacto | Totales/muestra200, altas/retiros/reactivaciones y conservación por otros perfiles activos |
+| DocuArchiCore | Nueva PS | Misma | No aplica | Crear-ModeloPerfilIndependiente | Solicitud, Snapshot:objetos, PlanId:string | Objeto modelo | Valida perfil/permiso/expectativa, compone pares/eventos; parámetro PlanId recibe correlación HTTP cuando se crea desde servidor |
+| DocuArchiCore | Nueva PS | Misma | No aplica | Crear-PlanPerfilIndependiente | Estado, Sesion, Solicitud:objetos, RequestId:string='' | Objeto plan público | Guarda plan privado TTL15, UUID de eventos, fingerprint; no escribe en DB |
+| DocuArchiCore | Nueva PS | Misma | No aplica | Obtener-SnapshotAlcancePerfilesRbac | Plan, Snapshot:objetos | Objeto acotado | Perfil/roles/permisos/miembros/actor y auditoría relevante; excluye catálogos ajenos |
+| DocuArchiCore | Modificada PS | src/AlcancePlanRbac.ps1 | No aplica | Obtener-SnapshotAlcancePlanRbac | Plan, Snapshot:objetos | Objeto | Deriva perfiles al alcance específico; conserva demás recorridos |
+| DocuArchiCore | Modificada PS | Misma | No aplica | Crear-CondicionesEsquemaAcotadoSqlRbac | Alcance:objeto, VersionServidor:string | string[] | Incluye contrato de columnas de eventos solo si participa |
+| DocuArchiCore | Modificada PS | src/PaquetesSql.ps1 | No aplica | Obtener-RegistrosPlan | Plan:objeto | Registros[] | Estados activo0/1, ausencia explícita y eventos, sin tocar catálogos/menús/usuarios |
+| DocuArchiCore | Modificada PS | Misma | No aplica | Convertir-ValorSqlRbac | Valor:objeto, VersionServidor:string | string SQL controlado | Añade UTC_TIMESTAMP a expresiones permitidas; no SQL desde cliente |
+| DocuArchiCore | Modificada PS | Misma | No aplica | Crear-CondicionesSnapshotSql | Plan:objeto, Registros:object[] | string[] | Alternativas old/final, ausencia, membresías, evento propio y esquema; bloquea stale/replay ambiguo |
+| DocuArchiCore | Modificada PS | Misma | No aplica | Crear-SqlEnsayoRbac | Plan:objeto | string | Omite ausencias, UPDATE selectivo y eventos transaccionales; ROLLBACK |
+| DocuArchiCore | Modificada PS | Misma | No aplica | Crear-SqlVerificacionRbac | Plan:objeto | string | Consultas de eventos por UUID y perfil/pares |
+| DocuArchiCore | Modificada PS | Misma | No aplica | Comparar-PlanAplicadoRbac | Estado, Sesion, Solicitud:objetos | Objeto | Comprueba ausencia esperada y eventos, estados pendiente/coincidente/divergente |
+| DocuArchiCore | Modificada PS | Misma | No aplica | Exportar-PaqueteRbac | Estado, Sesion, Solicitud:objetos | Objeto paquete | Rechaza todo plan no aplicable, conserva revalidación/publicación atómica; manifiesto alcance perfiles |
+| DocuArchiCore | Modificada PS | src/PlanRbac.ps1 | No aplica | Obtener-PlanPublico | Plan:objeto | Objeto | Incluye revocaciones/reactivaciones en diff/confirmaciones y vacío de árbol en perfiles |
+| DocuArchiCore | Modificada PS | Misma | No aplica | Releer-SnapshotPlan | Estado, Plan:objetos | Objeto | Relee responsables y UUID de eventos de este plan |
+| DocuArchiCore | Modificada PS | src/InformesHtml.ps1 | No aplica | Crear-InformeHtmlRbac | Plan:objeto | HTML string | Impacto de perfiles y guía de auditoría, escapando datos; sin sección de nodos vacía engañosa |
+| DocuArchiCore | Integración PS | src/ServidorLocal.ps1 | No aplica | Resolver-PeticionAsistente | Estado, Contexto:objetos | undefined; escribe respuesta HTTP en Contexto | Dos rutas y recurso fijo nuevos, etapa/operación y correlación, mismo control de sesión/CSRF y envelope |
+| DocuArchiCore | Nuevas JS | perfiles.js | No aplica | invalidar, mostrarEtapa, actualizarCondiciones, ejecutar, texto, opcion, todas | respectivamente (); n:number; (); tarea:function; id:string,max:number,opciones={opcional:false}; select:Element,value:string,label:string; consulta:function | undefined; ejecutar/todas Promise, texto:string | Estado UI, serialización, campos y paginación; solicitar/inicioSesionLocal compartidos |
+| DocuArchiCore | Nuevas JS | Misma | No aplica | limpiarConsulta, consultar, cargarPerfil, renderizarPermisos, actualizarResumen, preparar | Ninguno | undefined o Promise | Consulta y acciones por código/estado esperado, sin JSON obligatorio ni SQL libre |
+| DocuArchiCore | Nuevas JS | Misma | No aplica | mostrarRevision, actualizarExportacion, exportar | Ninguno | undefined o Promise | Confirmaciones, impacto, detalle DBA y cinco archivos privados |
+| DocuArchiCore | Estado/callbacks JS | Misma | No aplica | ocupado, plan, paquete, permisos, cambios, etapaActual, perfilCargado, conexionCargada; handlers DOM | boolean/objeto/array/Map/number; eventos | Estado/DOM | Cambios invalidan revisión; selector del área envuelve handler previo y preserva recorridos |
+| DocuArchiCore | Integración UI | asistente.html | No aplica | modoAsistente, flujoPerfiles, mostrarPaso, script perfiles.js | No aplica/firma existente | DOM | Misma navegación/sesión; formulario local histórico solo se dibuja en su área |
+| DocuArchiCore | Ayuda | ayuda-campos.js, ayuda-perfiles.html, README.md | No aplica | modoAsistente, perfiles-independientes | No aplica | Texto/HTML | Conceptos, campos, acciones y prerrequisito DBA |
+
+`Resolver-PeticionAsistente` es la función real propietaria del dispatcher; los cambios son bloques de su switch de ruta, sin otro listener ni endpoint para ejecutar escrituras.
+
+Revisión semántica: en PowerShell los diccionarios se agrupan/ordenan mediante expresiones de sus claves para conservar todas las membresías; la prueba detecta cambios de vía alternativa. Claves UUID no se confunden con metadatos FK. Se conservan causas de lectura y fallos de Dispose por separado. Motivo/textos de eventos se validan contra charset real. Esquema de auditoría no se añade a las siete tablas base obligatorias. Las identidades resueltas son auditoría, no autenticación.
+
+Replay: no se admite el estado final como supuesto previo sin evento propio equivalente. Si otra ejecución ya cambió el par, el segundo plan se bloquea; si una reactivación siguió a una retirada, el paquete viejo se bloquea. Persistir motivo/evento no autoriza registrarlos en logs; estos conservan solo metadatos sanitizados. Cambiar un rol no implica revocación inmediata de tokens abiertos.

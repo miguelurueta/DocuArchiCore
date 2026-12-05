@@ -1,0 +1,32 @@
+{
+  "phase": "implementation",
+  "status": "implemented_locally",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-04T12:47:48.070Z",
+  "reviewedHead": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "checkoutIncludesUncommittedImplementation": true,
+  "progress": {
+    "total": 4,
+    "complete": 4,
+    "remaining": 0
+  },
+  "apiErrorReview": {
+    "scope": "not_applicable",
+    "reason": "SQL manual y pruebas aisladas; no API nueva ni cambio de contrato/autorizacion/manejo de errores HTTP. Las APIs RBAC pendientes no se implementan."
+  },
+  "codeReadabilityReview": {
+    "scope": "not_applicable",
+    "reason": "Sin C# productivo nuevo/modificado. Inventario SQL y funciones QA revisado manualmente."
+  },
+  "documentationReview": {
+    "scope": "manual_incremental_sql_javascript",
+    "status": "passed_with_explicit_scope",
+    "sourceDigest": "28390810e8f8d1b6c40b343fed2a026e19624f307bbcf279b90963d67a1ab60f",
+    "evidence": {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ocr-alineado-asistente/evidencias/revision-local.json",
+      "sha256": "95d273e832a1641417ad7eba296dba359c2f1871985b744a84981dd26331ab8d"
+    },
+    "reason": "Carpeta propia, antecedentes y evidencias historicas preservadas. Cuatro vistas, inventario, casos, enlaces y hashes actuales; sin certificacion Roslyn."
+  },
+  "note": "4/4 tareas y35 casos MySQL Docker; contenedor propio eliminado. Solo menu por defecto; perfil/asignacion independientes. No DB real ni CI/publicacion."
+}

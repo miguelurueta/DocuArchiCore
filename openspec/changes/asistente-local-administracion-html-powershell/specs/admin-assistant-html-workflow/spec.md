@@ -13,6 +13,11 @@ El operador SHALL NOT necesitar React, Node, Vite, CDN ni editar JSON para cada
 plan. La configuración de conexiones/proveedor permanece a cargo del responsable
 del ambiente antes del uso.
 
+La presentación SHALL conservar la maqueta `asistente-rbac-terminal.html`: marco
+de terminal, cabecera PS, barra lateral de etapas, una pregunta por paso, botones
+Anterior/Continuar, revisión con árbol y pestañas de archivos reales. Los datos
+de demostración del prototipo SHALL sustituirse por lecturas del backend local.
+
 #### Scenario: Uso normal desde el navegador
 - **WHEN** el operador abre la dirección del iniciador autorizado
 - **THEN** completa el recorrido y ve resultados sin responder preguntas de negocio en la terminal ni iniciar un proyecto React.
@@ -23,6 +28,12 @@ y verificación. SHALL pedir conexión, operación, datos del nodo/perfil pertin
 usuario, responsable y motivo solo cuando correspondan. SHALL mostrar estados y
 preguntas condicionales reales, sin fixtures en modo real ni una pregunta de
 ambiente redundante. La verificación SHALL NOT preparar escrituras.
+
+La ayuda de cada operación SHALL explicar cuándo elegirla, qué prepara, qué
+revisar y su resultado; SHALL permitir comparar las cuatro opciones. La revisión
+SHALL explicar los tipos de cambio presentes con términos comprensibles y
+distinguir borrador, propuesta revisable y consulta, dejando el detalle de tablas
+y SQL identificado para el DBA.
 
 #### Scenario: Nueva opción de menú
 - **WHEN** se selecciona nuevo menú

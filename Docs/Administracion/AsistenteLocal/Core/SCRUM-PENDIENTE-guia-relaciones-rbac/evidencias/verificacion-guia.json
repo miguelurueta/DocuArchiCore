@@ -1,0 +1,78 @@
+{
+  "resultado": "passed",
+  "fechaUtc": "2026-12-03T16:50:20.589Z",
+  "command": "node .tmp/verificar-guia-relaciones.mjs",
+  "alcance": "Consistencia del ejemplo y revision documental UI/HTTP/file; sin DB ni SQL aplicado. Calculo sobre tablas del manual no es ejecucion del filtro de permisos.",
+  "fuentesBackendAuditadasSinCambios": true,
+  "pasos": 8,
+  "relaciones": {
+    "nodos": [
+      {
+        "nodo": "100"
+      },
+      {
+        "nodo": "101",
+        "padre": "100"
+      },
+      {
+        "nodo": "102",
+        "padre": "100"
+      }
+    ],
+    "menuPermiso": [
+      {
+        "nodo": "100",
+        "permiso": "20"
+      },
+      {
+        "nodo": "101",
+        "permiso": "20"
+      },
+      {
+        "nodo": "102",
+        "permiso": "30"
+      }
+    ],
+    "perfilPermiso": [
+      {
+        "perfil": "consulta",
+        "permiso": "20"
+      },
+      {
+        "perfil": "completo",
+        "permiso": "20"
+      },
+      {
+        "perfil": "completo",
+        "permiso": "30"
+      }
+    ],
+    "usuarioPerfil": [
+      {
+        "usuario": "ana",
+        "perfil": "consulta"
+      },
+      {
+        "usuario": "luis",
+        "perfil": "completo"
+      }
+    ]
+  },
+  "accesosDirectosIlustrados": {
+    "ana": [
+      "100",
+      "101"
+    ],
+    "luis": [
+      "100",
+      "101",
+      "102"
+    ]
+  },
+  "manualHttp": true,
+  "manualFileOffline": true,
+  "ancho320SinDesbordamiento": true,
+  "modoOscuro": true,
+  "impresionLegible": true,
+  "erroresJs": 0
+}

@@ -1,0 +1,48 @@
+{
+  "resultado": "passed",
+  "fechaUtc": "2026-12-04T14:26:40.687Z",
+  "ambiente": "Production",
+  "alcance": "UI y HTTP reales; snapshot QA sintetico. SQL solo generado e inspeccionado, sin DB ni DML aplicado.",
+  "casos": [
+    {
+      "nombre": "nuevo-se-carga-al-seleccionar-sin-pulsar-cargar",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "borrador-del-video-no-se-omite-al-descargar-ni-avanzar",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "grupo-y-pantalla-se-incorporan-con-sus-propios-codigos",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "modificar-campos-incorporados-bloquea-y-descartar-conserva-menu",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "rechazo-http-de-padre-pantalla-no-muta-el-editor",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "perfil-pendiente-exige-incluir-o-elegir-ninguno",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "paquete-sql-personalizado-sin-menu-permiso-o-perfil-ocr",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "fallo-de-catalogo-conserva-definicion-y-seleccion",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "importacion-identificada-descarga-correcta-y-json-invalido-atomico",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "ocr-sigue-disponible-y-cambio-nuevo-no-arrastre-campos-incorporados",
+      "resultado": "passed"
+    }
+  ]
+}

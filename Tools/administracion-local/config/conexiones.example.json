@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "provider": {
+    "path": "C:\\proveedores-aprobados\\MySql.Data.dll",
+    "sha256": "REEMPLAZAR_SHA256_APROBADO",
+    "runtimeMajor": 5,
+    "version": "REEMPLAZAR_VERSION_ENSAMBLADO",
+    "serverVersions": [
+      "REEMPLAZAR_VERSION_SERVIDOR_PROBADA"
+    ],
+    "approvalReference": "REEMPLAZAR_REFERENCIA_APROBACION"
+  },
+  "connections": [
+    {
+      "id": "documental",
+      "label": "Base documental aprobada",
+      "server": "REEMPLAZAR_SERVIDOR",
+      "database": "REEMPLAZAR_BASE",
+      "secretEnvironmentVariable": "DOCUARCHI_ADMIN_READONLY",
+      "organizationIsolation": "dedicated-database",
+      "isolationReference": "REEMPLAZAR_EVIDENCIA_AISLAMIENTO",
+      "purpose": "deployment"
+    }
+  ]
+}

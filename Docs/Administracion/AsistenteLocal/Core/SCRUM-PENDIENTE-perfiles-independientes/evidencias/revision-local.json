@@ -1,0 +1,275 @@
+{
+  "resultado": "reviewed_locally",
+  "fechaUtc": "2026-12-04T15:13:59.921Z",
+  "reviewedBy": "Codex",
+  "head": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "uncommitted": true,
+  "scope": "Extensión del mismo asistente HTML/PowerShell: perfiles independientes y mantenimiento de permisos; tareas9–12.",
+  "sourceDigest": "6eafbb82a8a05eb8b1343bceea08d4554a36a22c67ac00c7cc6a24f76348233b",
+  "sources": [
+    {
+      "path": "Tools/administracion-local/src/PerfilesRbac.ps1",
+      "sha256": "eb0cc8889c84e68d26f054dbc4dd22e64cb2a457645cc324ba59c837ebbc29e6"
+    },
+    {
+      "path": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "sha256": "4453601ba1c987f6df8619485a7763c82c5d0be370faa7ca3a60b5ad466a2040"
+    },
+    {
+      "path": "Tools/administracion-local/src/PlanRbac.ps1",
+      "sha256": "40530cefcb7a7dbdb9b1bf636c6178939ba1c75e3018690030c83273b7403c5b"
+    },
+    {
+      "path": "Tools/administracion-local/src/AlcancePlanRbac.ps1",
+      "sha256": "905770d6a3991fe82021bc3d2bd30f14919c8c9e8ad0b1a7d65378e89fbffb7a"
+    },
+    {
+      "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "sha256": "de604e554ddefe84718742d0efb70254ccad3770326c4805edfaafca25076cee"
+    },
+    {
+      "path": "Tools/administracion-local/src/InformesHtml.ps1",
+      "sha256": "30923a0ce7abc23d39d9339ecab706a7279bae9fd3517370025eccea9ce0f043"
+    },
+    {
+      "path": "Tools/administracion-local/src/Diagnostico.ps1",
+      "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+    },
+    {
+      "path": "Tools/administracion-local/perfiles.js",
+      "sha256": "538f12f18583d10f2589f2cddaee5145055ba8d55c0dfa08445eca719f9681f7"
+    },
+    {
+      "path": "Tools/administracion-local/asistente.html",
+      "sha256": "6f3a1435bf0ad2919e6d17eebddb985fdffad2a4bbfe84ff911e77af629f8b8a"
+    },
+    {
+      "path": "Tools/administracion-local/ayuda-campos.js",
+      "sha256": "b91fba86d060ed680998c88e632f829c045f70f9a49f32596f6408a724b5ee0c"
+    },
+    {
+      "path": "Tools/administracion-local/ayuda-perfiles.html",
+      "sha256": "8b7259a4cfd2bb8a78461423ad8b64bedb76fad371c053e43b555d7ab1cd99ee"
+    }
+  ],
+  "tests": [
+    {
+      "path": "Tools/administracion-local/tests/perfiles-componentes.ps1",
+      "sha256": "a1548802b7bbe7c245371c585b403bbc6628ef10f9ad5f0f9bfbb92649462b6c"
+    },
+    {
+      "path": "Tools/administracion-local/tests/perfiles-aceptacion.mjs",
+      "sha256": "26d39a4b4e06f49c1b7c450bc503e59d6ef69f6768a30439bdf02c0a4f46507e"
+    },
+    {
+      "path": "Tools/administracion-local/tests/errores-perfiles-http.mjs",
+      "sha256": "fbc9f24cbdd8b1fa24f9b21acc8719315996869b4e4fc115e832a0f1599423cc"
+    },
+    {
+      "path": "Tools/administracion-local/tests/servidor-errores-perfiles.ps1",
+      "sha256": "5de7b66c87f87f9a08ef14ecfdf40783c73270bd0f8e6a9484b0756b38710e1b"
+    },
+    {
+      "path": "Tools/administracion-local/tests/perfiles-teclado.mjs",
+      "sha256": "0eec09c77f03c09618d2128aa0b7beff4f54e6b22eed83e2838ae3b51f7fdc41"
+    },
+    {
+      "path": "Tools/administracion-local/tests/verificar-aislamiento-sdk.mjs",
+      "sha256": "13b1694873a74d339d284645d757c0da64f9ee5500daf85481f0bde9b498193c"
+    },
+    {
+      "path": "Tools/administracion-local/tests/definicion-modulo-navegador.mjs",
+      "sha256": "7744eb56ae97e0185e8d5131cbce8b8ed9d0985cafa3195d0f47b555a6f5f70c"
+    },
+    {
+      "path": "Tools/administracion-local/tests/perfil-opcional-navegador.mjs",
+      "sha256": "4f1eddf3aec25a36bd3241a1edb0f9bff729e0a35d517fbe267ae0e2f2ed4468"
+    },
+    {
+      "path": "Tools/administracion-local/tests/ayuda-perfiles-navegador.mjs",
+      "sha256": "7b7a20be58ba6e6ee5bffc83812699622e0f816fcdbc70214f51d99cbaa79730"
+    },
+    {
+      "path": "Tools/administracion-local/tests/selector-ubicacion-navegador.mjs",
+      "sha256": "0e11448f4b09585327b92ddf4417948729739abb95235b080917d433dabc6e61"
+    },
+    {
+      "path": "Tools/administracion-local/tests/bloqueo-sql.mjs",
+      "sha256": "6f2ff164c511bda62bad4334d2d1851b3eb511cc5ed3e97a147a595ecfe5456c"
+    },
+    {
+      "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+      "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+    }
+  ],
+  "documents": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/README.md",
+      "sha256": "46c9d016f2f91a55458c20d09b179f51c0bce069f4b2169f029194d4f4e2f2cc"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/05-Contratos-Locales.md",
+      "sha256": "e749d6bd386f61ca10d584a2469b3adf78e9010f67b7dc8d576ad3b670519f74"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/04-Funciones.md",
+      "sha256": "55fba8988fadb91fc39376993cb4511a74afe9ff3bea532b00bbc5c7fdd5fb14"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/02-Casos-Y-Diagramas.md",
+      "sha256": "141b9ddda35aa94cecb13d8bbb86e54d78732dcfb37bd52d63d0f1f66b871ee0"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/05-Pruebas.md",
+      "sha256": "30241551af4adfc7eb9593b6da9452244e1921777d093ad286646d95f2dc936a"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/tasks.md",
+      "sha256": "cbd13eb1ae3b8489cce39886475b079bea757c19c89ca83e0da32fa9e40a6478"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/proposal.md",
+      "sha256": "d66efdc32375b838e8119d51cf8a26f429d0060cf0be9fa7a4290f0152567b2a"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/design.md",
+      "sha256": "352625d589dc0e37f177eeb7d723fb3bc9fc2d18458d45487524c13d1b15eb4d"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/contrato-local.md",
+      "sha256": "94b533eda783ff006233167ac0258e6c127f1e2d34ab46229066a525141ad98a"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/trazabilidad.md",
+      "sha256": "6cb88074087b6eb41c5c3ca4df9c6faf6255f1da4a8162192ac8aa3afea207d0"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/specs/admin-assistant-independent-profiles/spec.md",
+      "sha256": "f32bddf5113e4bdd65ed64d372cffe15bf959e7e0cbb61af15f021e211292ab1"
+    },
+    {
+      "path": "Tools/administracion-local/README.md",
+      "sha256": "72372e2223dabef6918277bf6171046e07699d3347432c1d461f7d86c6042b0d"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/aceptacion-perfiles.json",
+      "sha256": "fbfaa2d02435fbeb6b2217f75eafb96ea027f34c99992a5bbeb691b1ed151526",
+      "cases": 14
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/componentes-perfiles.json",
+      "sha256": "8d6baba8b6ff104869260c2ce4543056c0ccad24bc4dcd91d5600af68792eb80",
+      "cases": 13
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/errores-http-production.json",
+      "sha256": "e78ab57ab54fdda5443defe6d01f9d3d8e9bee9e0dc749cd272cd026634f38d9",
+      "cases": 8
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/teclado-ayuda-perfiles.json",
+      "sha256": "4f08c09c740a46cfe42d05c0456e0261405d5457c3f167546115a9240b2c451c",
+      "cases": 3
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-definicion-modulo-coherente/evidencias/aceptacion-definicion-modulo.json",
+      "sha256": "2e9a2c810641681004e4b0996dcd33e3fded0180345fc9018d3a613b35844f41",
+      "cases": 10
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfil-opcional-explicito/evidencias/aceptacion-perfil-opcional.json",
+      "sha256": "5907832f3d40d194156d71e7381a6c852716d7691613e8064937b0e09b4da743",
+      "cases": 8
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ayuda-visible-perfiles/evidencias/aceptacion-ayuda.json",
+      "sha256": "89e6774208bfb6ca00c4b29b2d98e3961e68f0dd4d96d43a5d77ea18f69d8fe5",
+      "cases": 6
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-selector-padre-destino/evidencias/aceptacion-selector.json",
+      "sha256": "14b29863c5761671623f77f86cbde0fa36aad74b99fe597c1e2fefaca5c8a215",
+      "cases": 10
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-prevalidacion-separada/evidencias/aceptacion-navegador-auto.json",
+      "sha256": "fed001df6f4480ddc45789913f0f8f35f5adc975fd95dadeb55c948affff45a3",
+      "cases": 8
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/evidencias/errores-http-production.json",
+      "sha256": "79e6688314c285212cc44e35f23fd9821a31bcd23a7979f09d35379435f06f55",
+      "cases": 8
+    }
+  ],
+  "sdkEvidence": {
+    "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/sdk-aislamiento.json",
+    "sha256": "3d6adf19a8822b15e95c53957665baa349e02d6d5448635948f54d7122eed2be"
+  },
+  "launchEvidence": {
+    "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/instancia-iniciada.json",
+    "sha256": "21899cf697dc3e0ad89d1a5dd7f4850fd7f164668d5d444dd83f99966041276e"
+  },
+  "progress": {
+    "total": 72,
+    "complete": 72,
+    "remaining": 0
+  },
+  "summary": {
+    "newCases": 38,
+    "regressionCases": 50,
+    "totalCases": 88,
+    "sdk": "PASS",
+    "psJsSyntax": "PASS",
+    "openSpecStrict": "PASS"
+  },
+  "documentationReview": {
+    "method": "Contraste manual de fuentes/firmas, inventario, contratos y casos; comprobaciones locales de enlaces, seis diagramas, diez funciones nuevas y hashes de fuentes ejecutadas.",
+    "requiredDiagrams": [
+      "estructura",
+      "integridad",
+      "estados",
+      "flujo de casos",
+      "secuencia consultas",
+      "secuencia planes"
+    ],
+    "canonicalViews": 4,
+    "additionalSequences": 2,
+    "newFunctions": 10,
+    "useCases": 5,
+    "roslyn": "No aplicable a PS/JS/SQL; no se emite certificación Roslyn ni adopción automática del marcador documental v1.",
+    "exclusions": [
+      "Otros métodos sin cambios: contexto histórico conservado",
+      "C# productivo y repos hermanos: no modificados",
+      "APIs BE-04, login/React/OCR y datos productivos: fuera del incremento"
+    ]
+  },
+  "operationalPrerequisite": {
+    "table": "adm_rbac_evento",
+    "ddl": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/Sql/02-auditoria-permisos-perfil.sql",
+    "installedInUserDestination": false,
+    "owner": "DBA",
+    "behavior": "Falta/incompatibilidad bloquea exportación de cambios de permisos; permite consulta y creación de perfil vacío."
+  },
+  "limits": [
+    "Docker MySQL5.7.44 con datos sintéticos; no acredita ejecución MySQL5.1 ni bases reales.",
+    "Sin ejecución DML por HTTP; aplicación externa por DBA con prevalidación/ensayo ROLLBACK.",
+    "Ventana DBA sin cambios concurrentes; no promete locking distribuido ni revocación inmediata de JWT.",
+    "Sin cambios a CI ni publicación, commits o despliegues."
+  ],
+  "commands": [
+    "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/administracion-local/tests/perfiles-componentes.ps1",
+    "node Tools/administracion-local/tests/perfiles-aceptacion.mjs",
+    "node Tools/administracion-local/tests/errores-perfiles-http.mjs",
+    "node Tools/administracion-local/tests/perfiles-teclado.mjs",
+    "node Tools/administracion-local/tests/verificar-aislamiento-sdk.mjs (ASISTENTE_QA_EVIDENCIA en carpeta propia)",
+    "openspec.cmd validate asistente-local-administracion-html-powershell --strict",
+    "node .tmp/revisar-perfiles-documentacion.mjs"
+  ],
+  "validator": {
+    "path": ".tmp/revisar-perfiles-documentacion.mjs",
+    "sha256": "9c35d04300aa80e5c4e13ec63d7d4e87e6da30a08106fbbca616272838647d22"
+  }
+}

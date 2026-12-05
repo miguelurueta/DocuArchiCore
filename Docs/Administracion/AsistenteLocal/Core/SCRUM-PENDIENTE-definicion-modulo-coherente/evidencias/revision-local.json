@@ -1,0 +1,193 @@
+{
+  "resultado": "passed_with_explicit_scope",
+  "fechaUtc": "2026-12-04T03:40:24.832Z",
+  "reviewedBy": "Codex",
+  "reviewedHead": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "checkoutIncludesUncommittedImplementation": true,
+  "sourceDigest": "d6f3a495b4e8700857d8b53712776687fa17cdd6449204189b6418e0170ef662",
+  "sources": [
+    {
+      "path": "Tools/administracion-local/plantillas.js",
+      "sha256": "77c691c3e760c66368a95705b66983b278cd2fa4ce200a0bd335486e4cb880ba"
+    },
+    {
+      "path": "Tools/administracion-local/ayuda-campos.js",
+      "sha256": "479f06f45bcc000c146f8e13d086f9bc4132423a5cfbb71a298c74b1006a114f"
+    },
+    {
+      "path": "Tools/administracion-local/ayuda-perfiles.html",
+      "sha256": "afd8e0ffdd643516193b65515890e06537f37a16a4b74f8dfac6223ebb820faa"
+    }
+  ],
+  "context": [
+    {
+      "path": "Tools/administracion-local/src/PlantillasRbac.ps1",
+      "sha256": "159c7d966d0b945b07d6a24ef938470f28b60c0b073729a7ea7907f802e4cf12"
+    },
+    {
+      "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "sha256": "cc979c6c677604d21e45a95cf63197aa80102e1e3a9c33151e749ec1a30a47e8"
+    },
+    {
+      "path": "Tools/administracion-local/src/DesplieguesRbac.ps1",
+      "sha256": "8c34aa37c027f75ce487d043c5a2a4e4e66279c8455d0a5b57d968a6d8aabb4d"
+    },
+    {
+      "path": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "sha256": "4213160beb085b1adf6d895dea5cac52b393cc68a25695a2e69c8ad90e78c396"
+    },
+    {
+      "path": "Tools/administracion-local/tests/servidor-bloqueo-sql.ps1",
+      "sha256": "76f9f8e455cd43690c0f9f2143a2009dff765bf1d867d9f3538b6f8f67d483d9"
+    }
+  ],
+  "documents": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-definicion-modulo-coherente/README.md",
+      "sha256": "ed73c629356b411891c82a2d8896afd9ad98bd9747fd22096cc0c9709197ec16"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-definicion-modulo-coherente/01-Contrato-Inventario-Y-Diagramas.md",
+      "sha256": "2dc68ee54ee80872d2906cbffe23aadb6a700d48a273cb9e095d005c30169fa1"
+    },
+    {
+      "path": "openspec/changes/asistente-local-definicion-modulo-coherente/proposal.md",
+      "sha256": "983776d32b5e2875953877829a18a9314fe4928c19e8ca9b84afd1c73390c777"
+    },
+    {
+      "path": "openspec/changes/asistente-local-definicion-modulo-coherente/design.md",
+      "sha256": "4c21b822d48a435e3ff96c5e78f0e2522abe5bdab4b16a4850d58cf29acb2853"
+    },
+    {
+      "path": "openspec/changes/asistente-local-definicion-modulo-coherente/tasks.md",
+      "sha256": "bd526adcb909e7274530a45dd48a61944499d1134b1164603edffa0cf6c48ba6"
+    },
+    {
+      "path": "openspec/changes/asistente-local-definicion-modulo-coherente/specs/asistente-local-definicion-coherente/spec.md",
+      "sha256": "d28b219020e6e5e11ba475e703506c477fe05f305038cf18fdde6f7db10d32d2"
+    }
+  ],
+  "suites": [
+    {
+      "comando": "node Tools/administracion-local/tests/definicion-modulo-navegador.mjs",
+      "resultado": "passed",
+      "casos": 10,
+      "fechaUtc": "2026-12-04T00:44:32.960Z",
+      "test": {
+        "path": "Tools/administracion-local/tests/definicion-modulo-navegador.mjs",
+        "sha256": "7744eb56ae97e0185e8d5131cbce8b8ed9d0985cafa3195d0f47b555a6f5f70c"
+      },
+      "evidencia": {
+        "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-definicion-modulo-coherente/evidencias/aceptacion-definicion-modulo.json",
+        "sha256": "b0a75866979340898f8dd319dbce83f16f73a52b5603c86ebe890ea0aa88407b"
+      }
+    },
+    {
+      "comando": "node Tools/administracion-local/tests/ayuda-perfiles-navegador.mjs",
+      "resultado": "passed",
+      "casos": 6,
+      "fechaUtc": "2026-12-04T03:32:54.526Z",
+      "test": {
+        "path": "Tools/administracion-local/tests/ayuda-perfiles-navegador.mjs",
+        "sha256": "7b7a20be58ba6e6ee5bffc83812699622e0f816fcdbc70214f51d99cbaa79730"
+      },
+      "evidencia": {
+        "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ayuda-visible-perfiles/evidencias/aceptacion-ayuda.json",
+        "sha256": "b386710e6e6dab5b51fc37911b52fcde597149439b1d0a44c237f223887cbb18"
+      }
+    },
+    {
+      "comando": "node Tools/administracion-local/tests/perfil-opcional-navegador.mjs",
+      "resultado": "passed",
+      "casos": 8,
+      "fechaUtc": "2026-12-04T03:32:44.199Z",
+      "test": {
+        "path": "Tools/administracion-local/tests/perfil-opcional-navegador.mjs",
+        "sha256": "4f1eddf3aec25a36bd3241a1edb0f9bff729e0a35d517fbe267ae0e2f2ed4468"
+      },
+      "evidencia": {
+        "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfil-opcional-explicito/evidencias/aceptacion-perfil-opcional.json",
+        "sha256": "5586b4f3c4f35fb793b902e66d86ec1ba9b4c945e210672901a2f00c70b7fa0c"
+      }
+    },
+    {
+      "comando": "node Tools/administracion-local/tests/selector-ubicacion-navegador.mjs",
+      "resultado": "passed",
+      "casos": 10,
+      "fechaUtc": "2026-12-04T03:32:45.876Z",
+      "test": {
+        "path": "Tools/administracion-local/tests/selector-ubicacion-navegador.mjs",
+        "sha256": "0e11448f4b09585327b92ddf4417948729739abb95235b080917d433dabc6e61"
+      },
+      "evidencia": {
+        "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-selector-padre-destino/evidencias/aceptacion-selector.json",
+        "sha256": "a39894270a1be5b0397f8dcfc06530ce0f7d60a8ae39e8c848449d24eda9771c"
+      }
+    },
+    {
+      "comando": "node Tools/administracion-local/tests/bloqueo-sql.mjs",
+      "resultado": "passed",
+      "casos": 8,
+      "fechaUtc": "2026-12-04T03:32:43.054Z",
+      "test": {
+        "path": "Tools/administracion-local/tests/bloqueo-sql.mjs",
+        "sha256": "6f2ff164c511bda62bad4334d2d1851b3eb511cc5ed3e97a147a595ecfe5456c"
+      },
+      "evidencia": {
+        "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-prevalidacion-separada/evidencias/aceptacion-navegador-auto.json",
+        "sha256": "62df739604c693c27852e542e45fde978ab7dcc78e2b8c9eb4381b573701e55f"
+      }
+    }
+  ],
+  "totalCasos": 42,
+  "structuralChecks": {
+    "comando": "node .tmp/revision-definicion-modulo.mjs",
+    "validatorSha256": "ca7513689ac250b87a251fe8a42ac504b4ecd289e1f9649a0dddb154d0149636",
+    "membersReviewed": [
+      "cargarCatalogo",
+      "huellaOpcion",
+      "hayOpcionPendiente",
+      "hayPerfilPendiente",
+      "actualizarBorradores",
+      "comprobarBorradores",
+      "descartarCamposOpcion",
+      "sincronizarCondiciones"
+    ],
+    "diagramasRequeridos": 4,
+    "diagramasEncontrados": 4,
+    "enlacesVerificados": true,
+    "privacidadDocumentosVerificada": true
+  },
+  "additionalCommands": [
+    {
+      "comando": "node --check Tools/administracion-local/plantillas.js",
+      "resultado": "passed"
+    },
+    {
+      "comando": "openspec.cmd validate asistente-local-definicion-modulo-coherente --strict",
+      "resultado": "passed"
+    }
+  ],
+  "semanticReview": "Selección y origen, huella solo tras validación válida, copias atómicas, borradores bloqueados sin POST/descarga, descarte sin borrar nodos, JSON avanzado validado y perfil opcional conservados. Diagramas/casos/inventario contrastados manualmente con los miembros indicados.",
+  "limitations": [
+    "Revisión manual incremental JS, sin certificación automatizada DOC v1/Roslyn.",
+    "Navegador y HTTP reales con snapshot QA sintético en Production; sin conexión DB ni SQL aplicado.",
+    "No certifica React, autenticación final, APIs de negocio ni despliegue productivo.",
+    "Sin cambios C# ni contratos/manejo de errores HTTP; LEG y ERR no aplicables a este incremento.",
+    "Sin publicación, CI, commits ni cambios de visibilidad."
+  ],
+  "launch": {
+    "fechaUtc": "2026-12-04T03:40:13.1506385Z",
+    "navegador": "Microsoft Edge, ventana nueva",
+    "paginaHttp": 200,
+    "scriptHttp": 200,
+    "correccionPresente": true,
+    "bootstrap": {
+      "metaStatus": 200,
+      "operation": "crear-sesion",
+      "stage": "http",
+      "requestId": "1a20d12abd5849de9a52b234dbb465ab"
+    },
+    "nota": "Sin tokens, cookies, datos personales ni direccion de bootstrap en esta evidencia."
+  }
+}

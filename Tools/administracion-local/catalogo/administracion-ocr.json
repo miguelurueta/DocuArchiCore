@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "modulo": {
+    "codigo": "ADMIN_OCR_ALMACENAMIENTO",
+    "version": "1.1.0",
+    "nombre": "OCR de almacenamiento"
+  },
+  "menus": [
+    {
+      "valueNode": "ADM-PDOC-01",
+      "padreValueNode": "ADM-PR-00",
+      "nombre": "Procesamiento documental",
+      "tipo": "contenedor",
+      "ruta": "",
+      "icono": "fa-solid fa-gears",
+      "orden": 10,
+      "tooltip": "Administracion del procesamiento documental",
+      "valueCard": ""
+    },
+    {
+      "valueNode": "ADM-PDOC-OCR-01",
+      "padreValueNode": "ADM-PDOC-01",
+      "nombre": "OCR de almacenamiento",
+      "tipo": "pantalla",
+      "ruta": "/dashboard/administrador/procesamiento-documental/ocr-almacenamiento",
+      "icono": "fa-solid fa-file-lines",
+      "orden": 10,
+      "tooltip": "Politicas, documentos y operaciones OCR de almacenamiento",
+      "valueCard": "ADM-PDOC-OCR-01_card_boton"
+    }
+  ],
+  "permisos": [
+    {
+      "modo": "requerir",
+      "codigo": "ADM_MENU_VER"
+    },
+    {
+      "modo": "definir",
+      "codigo": "ADM_OCR_ALMACENAMIENTO_CONSULTA",
+      "nombre": "Ver menu OCR de almacenamiento",
+      "descripcion": "Visibilidad del menu OCR; no sustituye autorizacion de las APIs storage",
+      "modulo": "PROCESAMIENTO_DOCUMENTAL"
+    }
+  ],
+  "perfiles": [],
+  "enlacesMenu": [
+    {
+      "valueNode": "ADM-PDOC-01",
+      "permisoCodigo": "ADM_OCR_ALMACENAMIENTO_CONSULTA"
+    },
+    {
+      "valueNode": "ADM-PDOC-OCR-01",
+      "permisoCodigo": "ADM_OCR_ALMACENAMIENTO_CONSULTA"
+    }
+  ],
+  "ordenExistente": []
+}

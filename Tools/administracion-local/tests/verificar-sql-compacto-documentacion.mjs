@@ -1,0 +1,44 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+import {execFileSync} from 'node:child_process';
+
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..');
+const base='Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-compacto',change='openspec/changes/asistente-local-administracion-html-powershell';
+const read=p=>fs.readFileSync(path.join(root,p),'utf8'),json=p=>JSON.parse(read(p));
+const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex');
+const refs=paths=>paths.map(p=>({path:p,sha256:hash(p)}));
+const doc=read(base+'/README.md'),symbols={'AlcancePlanRbac.ps1':['Convertir-MetadatosColumnaSqlRbac','Crear-CondicionesEsquemaAcotadoSqlRbac'],'PaquetesSql.ps1':['Crear-PredicadoFilaRbac','Crear-ComprobacionesSqlRbac','Crear-SqlOperacionRbac']};
+for(const [file,names] of Object.entries(symbols))for(const name of names){assert.ok(doc.includes('| '+name+' |'));assert.match(read('Tools/administracion-local/src/'+file),new RegExp('function '+name+' \\{'));}
+assert.equal((doc.match(/```mermaid/g)||[]).length,4);
+for(let n=1;n<=4;n++)assert.ok(doc.includes('UC-COMP-0'+n));
+for(const marker of ['DOC-01..08','LEG-01..08','ERR-01..08','No aplica','5.1.37-community','no certifica DML5.1','HASH','NULL']){
+  if(marker==='HASH')assert.ok(doc.includes('no hay MD5'));else assert.ok(doc.includes(marker),marker);
+}
+for(const match of doc.matchAll(/\]\(([^)]+\.md)\)/g))assert.ok(fs.existsSync(path.resolve(path.dirname(path.join(root,base,'README.md')),match[1])),match[1]);
+const comparisonPath=base+'/evidencias/comparacion-tamano.json',comparison=json(comparisonPath);
+assert.equal(comparison.resultado,'passed');assert.equal(comparison.casos.length,40);
+assert.equal(comparison.sha256ReferenciaAntes,hash(base+'/evidencias/referencia-antes.json'));
+for(const c of comparison.casos){assert.equal(c.resultado,'passed');if(c.archivo==='03-verificacion.sql')assert.equal(c.despuesBytes,c.antesBytes);else{assert.ok(c.reduccionBytesPorcentaje>=50);assert.ok(c.reduccionLineasPorcentaje>=65);}}
+for(const source of comparison.fuentesDespues)assert.equal(hash('Tools/administracion-local/src/'+source.nombre),source.sha256);
+const resultNames=['aceptacion-perfiles.json','regresion-docker.json','aceptacion-menus-autonomos.json','aceptacion-alcance-docker.json','perfiles-componentes.json','sql-modos-componentes.json'],expected=[50,28,9,14,13,2];
+const results=resultNames.map((name,i)=>{
+  const p=base+'/evidencias/'+name,r=json(p);assert.match(r.resultado,/^(passed|PASS)$/);assert.equal(r.casos.length,expected[i]);assert.ok(r.casos.every(c=>/^(passed|PASS)$/.test(c.resultado)));
+  if(r.sources)for(const source of r.sources)assert.equal(hash(source.path),source.sha256,source.path);
+  return {path:p,sha256:hash(p),cases:r.casos.length};
+});
+const compatibilityPath=base+'/evidencias/compatibilidad-select-real.json',compatibility=json(compatibilityPath);
+assert.equal(compatibility.resultado,'passed');assert.equal(compatibility.precondicionesOk,true);assert.equal(compatibility.soloSelect,true);assert.equal(compatibility.dmlEjecutado,false);assert.equal(compatibility.transaccionPaqueteEjecutada,false);
+const sdkPath=base+'/evidencias/sdk-aislamiento.json';assert.equal(json(sdkPath).resultado,'PASS');
+const restartPath=base+'/evidencias/reinicio-local.json',restart=json(restartPath);assert.equal(restart.resultado,'passed');assert.equal(restart.httpStatus,200);assert.equal(restart.bootstrapSecretRecorded,false);
+const syntax=execFileSync('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File','Tools/administracion-local/tests/validar-sintaxis.ps1'],{cwd:root,encoding:'utf8',windowsHide:true});assert.match(syntax,/correcta/);
+const sources=refs(['PaquetesSql.ps1','AlcancePlanRbac.ps1'].map(p=>'Tools/administracion-local/src/'+p));
+const contextSources=refs(['src/ServidorLocal.ps1','src/PlanRbac.ps1','src/PerfilesRbac.ps1','src/DesplieguesRbac.ps1','src/ConsultasRbac.ps1','src/InformesHtml.ps1','iniciar-asistente.ps1','asistente.html','plantillas.js','perfiles.js','README.md'].map(p=>'Tools/administracion-local/'+p).concat(['DocuArchiCore.csproj']));
+const tests=refs(['sql-compacto-aceptacion.mjs','casos-sql-compacto.mjs','medir-sql-compacto.ps1','casos-sql-autonomo.mjs','perfiles-aceptacion.mjs','aceptacion.mjs','sql-menus-autonomo-docker.mjs','sql-alcance-docker.mjs','compatibilidad-select-real.ps1','perfiles-componentes.ps1','sql-modos-componentes.ps1','verificar-aislamiento-sdk.mjs','validar-sintaxis.ps1','verificar-sql-compacto-documentacion.mjs'].map(p=>'Tools/administracion-local/tests/'+p));
+const documents=refs([base+'/README.md',change+'/tasks.md',change+'/design.md',change+'/README.md',change+'/proposal.md',change+'/contrato-local.md',change+'/trazabilidad.md',change+'/specs/admin-assistant-compact-sql/spec.md']);
+const sourceDigest=crypto.createHash('sha256').update(JSON.stringify({sources,contextSources,tests,documents})).digest('hex');
+const report={resultado:'reviewed_locally',fechaUtc:new Date().toISOString(),reviewedBy:'Codex',scope:'D-17/RQ-49..51/tareas19: compactacion PS/SQL con autonomia preservada; revision manual acotada.',head:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),uncommitted:true,sourceDigest,sources,contextSources,tests,documents,results,totalCases:results.reduce((n,r)=>n+r.cases,0),measurement:{path:comparisonPath,sha256:hash(comparisonPath),generatedOutputs:40},compatibility:{path:compatibilityPath,sha256:hash(compatibilityPath),mysql:compatibility.mysql,scope:'SELECT real exclusivamente; no DML.'},sdk:{path:sdkPath,sha256:hash(sdkPath)},restart:{path:restartPath,sha256:hash(restartPath)},syntax:syntax.trim(),commands:['node Tools/administracion-local/tests/sql-compacto-aceptacion.mjs',"$env:ASISTENTE_QA_DOCROOT=(Join-Path (Get-Location).Path '"+base+"'); $env:ASISTENTE_QA_SQL_ACOTADO='1'; $env:ASISTENTE_QA_SQL_SEPARADO='1'; $env:ASISTENTE_QA_EVIDENCIA=(Join-Path $env:ASISTENTE_QA_DOCROOT 'evidencias'); node Tools/administracion-local/tests/aceptacion.mjs",'powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/administracion-local/tests/medir-sql-compacto.ps1 -Antes .tmp/sql-compacto-antes.json -Evidencia '+comparisonPath,'powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/administracion-local/tests/compatibilidad-select-real.ps1 -Configuracion Tools/administracion-local/config/conexiones.local.json -OperadorGestionId 141 -Evidencia '+compatibilityPath,'powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/administracion-local/tests/perfiles-componentes.ps1 -Salida '+base+'/evidencias/perfiles-componentes.json','powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/administracion-local/tests/sql-modos-componentes.ps1 -Salida '+base+'/evidencias/sql-modos-componentes.json',"$env:ASISTENTE_QA_EVIDENCIA='"+sdkPath+"'; node Tools/administracion-local/tests/verificar-aislamiento-sdk.mjs",'node Tools/administracion-local/tests/verificar-sql-compacto-documentacion.mjs','openspec.cmd validate asistente-local-administracion-html-powershell --strict'],manualReview:{pending:[],DOC01:'Dos fuentes PS documentadas y contexto/exclusiones declarados; no API/C#/CI ni DML real.',DOC02:'Cuatro vistas y cuatro casos requeridos contrastados con fuentes y pruebas.',DOC03:'Funciones code reales, archivos/codificacion conceptuales, DBA/MySQL externos.',DOC04:'Cinco funciones PS nuevas/modificadas con firmas/retornos revisados manualmente; no Roslyn C#.',DOC05:'Inventario con ruta, repo, tipo, parametros, retorno, descripcion y dependencias.',DOC06:'Casos de generacion, metadatos, aplicacion/replay y medicion/verificacion con alternativas/errores.',DOC07:'116 casos actuales y medicion40; SELECT real5.1 separado de DML Docker5.7; hashes actuales, sin PASS historico reutilizado.',DOC08:'Comandos/reportes/alcance/limites; CI intacto, no certifica fidelidad total del producto.'},limits:['Datos sinteticos en Docker MySQL5.7 para DML; en MySQL5.1.37 solo SELECT, sin certificar DML.','No bloquea toda escritura concurrente de otros DBA; mantener ventana operativa controlada.','Cliente debe detenerse al primer error; no prometer atomicidad si ignora errores.','Predicados/CASE siguen presentes para conservar guardas; no se promete un archivo de DML sin validacion.','Medicion corresponde a10 fixtures, no al archivo real del usuario.','Revision documental manual PS/SQL; sin certificacion Roslyn ni fidelidad total de producto.']};
+fs.writeFileSync(path.join(root,base,'evidencias/revision-local.json'),JSON.stringify(report,null,2)+'\n');
+console.log('Revision SQL compacto: '+report.totalCases+' casos,40 salidas medidas, SELECT '+compatibility.mysql+', SDK/sintaxis y hashes actuales.');

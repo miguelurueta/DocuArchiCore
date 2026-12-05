@@ -1,0 +1,139 @@
+{
+  "resultado": "passed_scoped_manual_review",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-01T15:22:24.157Z",
+  "reviewedHead": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "checkoutIncludesUncommittedImplementation": true,
+  "scope": "Frontend: explicar bloqueo de exportacion, completar reservas y respetar confirmaciones del plan",
+  "sourceDigest": "77d4623d63294967b7651506aa0be8d4e346412535011822f7c7cbdf2acc56cf",
+  "commands": [
+    {
+      "command": "node --check Tools/administracion-local/plantillas.js",
+      "result": "passed"
+    },
+    {
+      "command": "node Tools/administracion-local/tests/bloqueo-sql.mjs",
+      "result": "passed",
+      "cases": 8
+    },
+    {
+      "command": "node Tools/administracion-local/tests/validacion-campos.mjs",
+      "result": "passed",
+      "cases": 15
+    }
+  ],
+  "manualReview": {
+    "members": "01-Inventario-Y-Diagramas.md",
+    "requiredDiagrams": [
+      "flujo",
+      "secuencia",
+      "componentes",
+      "estados"
+    ],
+    "semanticFindings": [
+      "!aplicable sigue bloqueando aunque se confirme revision",
+      "Pendientes provienen de nodos nuevos id null del arbol real; nombres insertados con textContent",
+      "Volver invalida plan y enfoca primer pendiente sin recargar destino ni borrar campos",
+      "Repreparar reinicia confirmaciones y vuelve a evaluar estado; confirmaciones compartidas siguen exigidas",
+      "Servidor intacto rechaza bypass y exporta cuatro archivos con reservas completas",
+      "Captura sintetica inspeccionada: motivo/lista/accion visibles junto a boton",
+      "cuentaLectura false reproducido; no se interpreta como causa de bloqueo de reservas"
+    ],
+    "documentationPolicy": "Manual incremental JS sin certificacion Roslyn/documentation-local-policy v1",
+    "pending": []
+  },
+  "limits": [
+    "Snapshot sintetico solo dentro del harness; no consulta DB real ni acredita reserva DBA real",
+    "Genera/descarga SQL de ensayo; no ejecuta SQL",
+    "No modifica servidor/contratos ni permite evadir guards",
+    "Sin commit, merge, CI ni APIs BE-04"
+  ],
+  "sources": [
+    {
+      "path": "Tools/administracion-local/plantillas.js",
+      "sha256": "a8b2ea669b8256d18a1655d0404c265c1edd2a6b7ea705920f5e4b01d40a05a6"
+    }
+  ],
+  "context": [
+    {
+      "path": "Tools/administracion-local/asistente.html",
+      "sha256": "1a1472f269fa04fe68bf4366cf182c7cc0286dd336ec44fc3e7c30dac06d5806"
+    },
+    {
+      "path": "Tools/administracion-local/src/PlanRbac.ps1",
+      "sha256": "c2fc33281084437b903301d033c70b30c90f91e4eec87dfa570ed96000ff275c"
+    },
+    {
+      "path": "Tools/administracion-local/src/DesplieguesRbac.ps1",
+      "sha256": "00c42371f21d9d551aa54061594a586ecc46207416e19ec6e61f84dfcd7f0e7e"
+    },
+    {
+      "path": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "sha256": "30363f7476184772888bbc42026742558c644ff79825479896801d8fd698244a"
+    },
+    {
+      "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "sha256": "0c01a906fff19c7455b76595f1dc3ed1d0fa6ac829c2a0942f951540d5d4e50f"
+    }
+  ],
+  "tests": [
+    {
+      "path": "Tools/administracion-local/tests/bloqueo-sql.mjs",
+      "sha256": "c2c53c858bb8a13b5ccafeab311478d058d7dc6ca1c5b010400f868924d87925"
+    },
+    {
+      "path": "Tools/administracion-local/tests/servidor-bloqueo-sql.ps1",
+      "sha256": "3bedd176b3be49523a93a0c7a59d96256f5105914413447bc8b3a931bb6a9e31"
+    },
+    {
+      "path": "Tools/administracion-local/tests/validacion-campos.mjs",
+      "sha256": "71b33a13464b9427e032da0685128e18e1aadae7a564aa88c94dc5f9bca1d80c"
+    }
+  ],
+  "documents": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-explicar-bloqueo-sql/README.md",
+      "sha256": "84a265901d5d436239ae85296edc9a1cea1a02cdba889ea6b37219f14ff994e3"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-explicar-bloqueo-sql/01-Inventario-Y-Diagramas.md",
+      "sha256": "3f7a622c37d586232d894fafafbfa0f0c21042e73d5d9822f0ac309f34b1008b"
+    }
+  ],
+  "spec": [
+    {
+      "path": "openspec/changes/asistente-local-explicar-bloqueo-sql/proposal.md",
+      "sha256": "e622f36207eaef6617e5c742cf01bf0dbbf4eb7b7577562a5264978ee549d812"
+    },
+    {
+      "path": "openspec/changes/asistente-local-explicar-bloqueo-sql/design.md",
+      "sha256": "a3d8f15153cdefa0e59f6e52c5061cf1ed83f22524206d455f410f3a3d37ac48"
+    },
+    {
+      "path": "openspec/changes/asistente-local-explicar-bloqueo-sql/tasks.md",
+      "sha256": "2262385b6647fa065d3fbc0dc5af710c0317d27469c8122bc882288a5bdf74e1"
+    },
+    {
+      "path": "openspec/changes/asistente-local-explicar-bloqueo-sql/specs/asistente-local-explicar-bloqueo-sql/spec.md",
+      "sha256": "6932bf19e43efcb6a20a87509d0d5eafe8aa786093c7a4c1217c38a407c3d8bf"
+    }
+  ],
+  "results": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-explicar-bloqueo-sql/evidencias/aceptacion-bloqueo-sql.json",
+      "sha256": "e8c80e3dc3322833f9fc6f40d71d73ce4943128bc9c6b0134971fe8053c6fd67"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-explicar-bloqueo-sql/evidencias/regresion-campos.json",
+      "sha256": "bb07d2484ede33f16d9623024f90057087c784b3f90495d65e803537e7d6b458"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-explicar-bloqueo-sql/evidencias/borrador-explicado.png",
+      "sha256": "8f9d4e86671159bfd9a7d5a1b125047127d5619b13c730390dc9987c5e221aa8"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-explicar-bloqueo-sql/evidencias/recursos-actuales.json",
+      "sha256": "b587f1c674df17490e5ffc10c249e46ece06301f2397a48fac86952f9e9d68c6"
+    }
+  ]
+}

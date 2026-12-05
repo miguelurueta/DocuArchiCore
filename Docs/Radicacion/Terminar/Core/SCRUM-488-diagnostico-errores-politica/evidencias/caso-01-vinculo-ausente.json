@@ -1,0 +1,37 @@
+{
+    "issueKey":  "SCRUM-488",
+    "caseId":  "01",
+    "objective":  "Active module 2 record with no Workflow task link",
+    "status":  "pending_no_existing_candidate",
+    "discoveryScope":  "Existing configured DA database; all owners, manual and managed; SELECT only",
+    "activeModule2WithoutLink":  0,
+    "candidatesPassingConfigurationPrerequisites":  0,
+    "excludedIds":  [
+                        271,
+                        1070,
+                        1071
+                    ],
+    "excludedPrefixes":  [
+                             "SCRUM",
+                             "E2E",
+                             "TEST",
+                             "PRUEBA",
+                             "FIXTURE"
+                         ],
+    "sampledReferences":  [
+
+                          ],
+    "expectedHttp":  409,
+    "expectedPublicCode":  "WORKFLOW_TASK_NOT_ACTIVE",
+    "expectedTechnicalCode":  "RADICATION_TASK_LINK_MISSING",
+    "httpExecuted":  false,
+    "dataMutations":  0,
+    "credentialsChanged":  false,
+    "checkedAtUtc":  "2026-11-27T19:00:35.9846471Z",
+    "command":  "dotnet run --project .tmp/scrum488-caso1-check/CaseOneCheck.csproj --artifacts-path .tmp/scrum488-live-artifacts -p:WarningLevel=0 -p:NuGetAudit=false -- \u003cCoreRoot\u003e",
+    "runner":  {
+                   "path":  ".tmp/scrum488-caso1-check/Program.cs",
+                   "sha256":  "a189967d8f8d275e5f81c59bec04bcc4a21a16054cdc1ed48e73c448a91cabf8"
+               },
+    "conclusion":  "Discovery completed with zero operational candidates across all owners; HTTP test not executed and case not approved."
+}

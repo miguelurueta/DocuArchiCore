@@ -1,0 +1,153 @@
+{
+  "resultado": "PASS",
+  "fechaUtc": "2026-12-01T13:59:41.902Z",
+  "ambiente": "Production",
+  "alcance": "Transporte real HttpListener; causas controladas exclusivamente en harness de tests",
+  "casos": [
+    {
+      "operation": "conocido",
+      "status": 504,
+      "requestId": "2ae5dd70e40549de8d208ede5dfe1289",
+      "respuesta": {
+        "data": null,
+        "errors": [
+          {
+            "Code": "ADMIN_ASSISTANT_QUERY_TIMEOUT",
+            "UserMessage": "La consulta supero el tiempo permitido. Intente de nuevo."
+          }
+        ],
+        "message": "La consulta supero el tiempo permitido. Intente de nuevo.",
+        "meta": {
+          "Metadata": {
+            "Operation": "leer-catalogo",
+            "Stage": "consulta-rbac",
+            "TechnicalCode": "DB_QUERY_TIMEOUT",
+            "TechnicalDetail": "La lectura no termino dentro del limite de 15 segundos."
+          },
+          "RequestId": "2ae5dd70e40549de8d208ede5dfe1289"
+        },
+        "success": false
+      },
+      "log": {
+        "durationMs": 41.85,
+        "errorCode": "ADMIN_ASSISTANT_QUERY_TIMEOUT",
+        "metaStatus": 504,
+        "operation": "leer-catalogo",
+        "requestId": "2ae5dd70e40549de8d208ede5dfe1289",
+        "secondaryFailureCount": 0,
+        "stage": "consulta-rbac",
+        "technicalCode": "DB_QUERY_TIMEOUT",
+        "usuarioId": null
+      }
+    },
+    {
+      "operation": "desconocido",
+      "status": 500,
+      "requestId": "541736ed50e14624bd1254070cf44e73",
+      "respuesta": {
+        "data": null,
+        "errors": [
+          {
+            "Code": "ADMIN_ASSISTANT_INTERNAL_ERROR",
+            "UserMessage": "No fue posible completar la operacion."
+          }
+        ],
+        "message": "No fue posible completar la operacion.",
+        "meta": {
+          "Metadata": {
+            "Operation": "consultar-catalogo",
+            "Stage": "http",
+            "TechnicalCode": null,
+            "TechnicalDetail": null
+          },
+          "RequestId": "541736ed50e14624bd1254070cf44e73"
+        },
+        "success": false
+      },
+      "log": {
+        "durationMs": 39.92,
+        "errorCode": "ADMIN_ASSISTANT_INTERNAL_ERROR",
+        "metaStatus": 500,
+        "operation": "consultar-catalogo",
+        "requestId": "541736ed50e14624bd1254070cf44e73",
+        "secondaryFailureCount": 0,
+        "stage": "http",
+        "technicalCode": null,
+        "usuarioId": null
+      }
+    },
+    {
+      "operation": "sin-excepcion",
+      "status": 409,
+      "requestId": "f1549d2899d045b9bc0834737aa70a43",
+      "respuesta": {
+        "data": null,
+        "errors": [
+          {
+            "Code": "ADMIN_ASSISTANT_CONFLICT",
+            "UserMessage": "Los datos cambiaron o son incompatibles. Revise la propuesta de nuevo."
+          }
+        ],
+        "message": "Los datos cambiaron o son incompatibles. Revise la propuesta de nuevo.",
+        "meta": {
+          "Metadata": {
+            "Operation": "validar-reserva",
+            "Stage": "planificacion",
+            "TechnicalCode": "RBAC_STATE_CONFLICT",
+            "TechnicalDetail": "El estado consultado no permite reutilizar la propuesta."
+          },
+          "RequestId": "f1549d2899d045b9bc0834737aa70a43"
+        },
+        "success": false
+      },
+      "log": {
+        "durationMs": 6.37,
+        "errorCode": "ADMIN_ASSISTANT_CONFLICT",
+        "metaStatus": 409,
+        "operation": "validar-reserva",
+        "requestId": "f1549d2899d045b9bc0834737aa70a43",
+        "secondaryFailureCount": 0,
+        "stage": "planificacion",
+        "technicalCode": "RBAC_STATE_CONFLICT",
+        "usuarioId": null
+      }
+    },
+    {
+      "operation": "secundario",
+      "status": 504,
+      "requestId": "3a008b2b409b430f921445698924258e",
+      "respuesta": {
+        "data": null,
+        "errors": [
+          {
+            "Code": "ADMIN_ASSISTANT_QUERY_TIMEOUT",
+            "UserMessage": "La consulta supero el tiempo permitido. Intente de nuevo."
+          }
+        ],
+        "message": "La consulta supero el tiempo permitido. Intente de nuevo.",
+        "meta": {
+          "Metadata": {
+            "Operation": "leer-catalogo",
+            "Stage": "consulta-rbac",
+            "TechnicalCode": "DB_QUERY_TIMEOUT",
+            "TechnicalDetail": "La lectura no termino dentro del limite de 15 segundos."
+          },
+          "RequestId": "3a008b2b409b430f921445698924258e"
+        },
+        "success": false
+      },
+      "log": {
+        "durationMs": 9.83,
+        "errorCode": "ADMIN_ASSISTANT_QUERY_TIMEOUT",
+        "metaStatus": 504,
+        "operation": "leer-catalogo",
+        "requestId": "3a008b2b409b430f921445698924258e",
+        "secondaryFailureCount": 1,
+        "stage": "consulta-rbac",
+        "technicalCode": "DB_QUERY_TIMEOUT",
+        "usuarioId": null
+      }
+    }
+  ],
+  "sesionVencida": 401
+}

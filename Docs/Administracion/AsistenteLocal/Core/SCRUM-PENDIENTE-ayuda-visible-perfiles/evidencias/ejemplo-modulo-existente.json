@@ -1,0 +1,14 @@
+{
+  "resultado": "passed",
+  "fechaUtc": "2026-12-02T15:42:20.950Z",
+  "command": "node .tmp/comprobar-ejemplo-modulo-existente.mjs",
+  "alcance": "Comprobacion documental temporal con navegador/HTTP reales y snapshot sintetico; sin DB ni SQL aplicado, no acredita permisos de login/pantalla.",
+  "pasos": [
+    "Enlace abre apartado de modulo existente",
+    "Tres tablas completan pantalla directa, subgrupo y pantalla anidada",
+    "Padre existente no se incluye como nuevo en plantilla",
+    "Plan aplicable conserva padre900002 y solo propone tres inserciones de menu",
+    "Paquete5, tres INSERT de menu, cero UPDATE, sin usuarios y ROLLBACK",
+    "Manual legible320 y sin errores JS"
+  ]
+}

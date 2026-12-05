@@ -1,0 +1,194 @@
+{
+  "phase": "implementation",
+  "status": "implemented_locally",
+  "reviewedAtUtc": "2026-12-01T13:30:27.138Z",
+  "reviewedHead": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "checkoutIncludesUncommittedImplementation": true,
+  "note": "26/26 tareas, implementacion local del asistente. Sin merge/publicacion/archivo, sin escrituras en bases reales. API productiva BE-04 diferida a ticket posterior.",
+  "apiErrorReview": {
+    "scope": "new_api",
+    "reason": "Dos rutas HTTP locales PowerShell nuevas y extension de paquetes/verificacion, independientes de DocuArchi.Api.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "passed",
+        "explanation": "Dos rutas nuevas emiten AppResponses serializado con Code/UserMessage, message funcional, meta.RequestId y X-Request-Id; casos de negocio reales y errores 400/401/403/409/500/504 observados.",
+        "code": {
+          "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+          "sha256": "c6a2a0bf84dc79d773a91eb14c058298574de7658432cb038d650f95abd3ff6c"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/evidencias/errores-http-production.json",
+          "sha256": "cf3fe1f62f719225e15f344584249eecebad87863824b3bca4c72c5d40640c52"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-02",
+        "status": "passed",
+        "explanation": "Stage/Operation y causas publicas seguras se observan por HTTP. Causa conocida usa catalogo controlado; desconocida deja TechnicalCode/Detail null, sin inventar diagnostico.",
+        "code": {
+          "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+          "sha256": "c6a2a0bf84dc79d773a91eb14c058298574de7658432cb038d650f95abd3ff6c"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/evidencias/errores-http-production.json",
+          "sha256": "cf3fe1f62f719225e15f344584249eecebad87863824b3bca4c72c5d40640c52"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-03",
+        "status": "passed",
+        "explanation": "Harness por ambas rutas preserva excepcion principal y secundaria, y resultado fallido sin excepcion. Logs distinguen secondaryFailureCount=1 sin sustituir el codigo de la causa principal.",
+        "code": {
+          "path": "Tools/administracion-local/src/Diagnostico.ps1",
+          "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/evidencias/errores-http-production.json",
+          "sha256": "cf3fe1f62f719225e15f344584249eecebad87863824b3bca4c72c5d40640c52"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-04",
+        "status": "passed",
+        "explanation": "Errores/logs no extraen mensajes del proveedor: allowlist de diagnostico antes de cualquier recorte. Se probaron senuelos de secretos, SQL, rutas y datos personales al principio/final de una causa grande; no aparecen en HTTP/log.",
+        "code": {
+          "path": "Tools/administracion-local/src/Diagnostico.ps1",
+          "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/evidencias/errores-http-production.json",
+          "sha256": "cf3fe1f62f719225e15f344584249eecebad87863824b3bca4c72c5d40640c52"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-05",
+        "status": "passed",
+        "explanation": "RequestId de cada HTTP coincide con X-Request-Id y fila de log con etapa, operacion, errorCode, metaStatus y duracion. usuarioId null porque la sesion local no autentica una identidad de Gestion; responsable elegido solo es auditoria del plan.",
+        "code": {
+          "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+          "sha256": "c6a2a0bf84dc79d773a91eb14c058298574de7658432cb038d650f95abd3ff6c"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/evidencias/errores-http-production.json",
+          "sha256": "cf3fe1f62f719225e15f344584249eecebad87863824b3bca4c72c5d40640c52"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-06",
+        "status": "passed",
+        "explanation": "Ocho casos sobre ambas rutas ejecutados con ASPNETCORE_ENVIRONMENT=Production y transporte HttpListener real. Diagnostico seguro visible en HTTP sin consola/Development.",
+        "code": {
+          "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+          "sha256": "c6a2a0bf84dc79d773a91eb14c058298574de7658432cb038d650f95abd3ff6c"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/evidencias/errores-http-production.json",
+          "sha256": "cf3fe1f62f719225e15f344584249eecebad87863824b3bca4c72c5d40640c52"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-07",
+        "status": "passed",
+        "explanation": "Regresion real de 29 casos conserva envelope, login local, cuatro recorridos y diagnosticos; se añade contrato de catalogo/plan. Restriccion de asignacion a test es cambio acordado del asistente aun no publicado, verificado tambien por ruta anterior.",
+        "code": {
+          "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+          "sha256": "c6a2a0bf84dc79d773a91eb14c058298574de7658432cb038d650f95abd3ff6c"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/aceptacion.mjs",
+          "sha256": "33b025e516d26f7996b5abfda5ed7523772d667e944ab98ec1c06b77346917b6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/evidencias/aceptacion.json",
+          "sha256": "067c82e9221fc50cbec1967b7176e7054349beef0a105e3d6e325e3a6a8210da"
+        },
+        "testCommand": "node Tools/administracion-local/tests/aceptacion.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-08",
+        "status": "passed",
+        "explanation": "28 casos de componentes, 18 de portabilidad Docker/navegador, 29 de regresion y ocho casos HTTP de causas/correlacion vigentes. La evidencia no certifica futuras APIs BE-04 ni login/pantalla de React.",
+        "code": {
+          "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+          "sha256": "c6a2a0bf84dc79d773a91eb14c058298574de7658432cb038d650f95abd3ff6c"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/evidencias/errores-http-production.json",
+          "sha256": "cf3fe1f62f719225e15f344584249eecebad87863824b3bca4c72c5d40640c52"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      }
+    ]
+  },
+  "codeReadabilityReview": {
+    "status": "not_applicable_csharp",
+    "reason": "No se crean ni modifican metodos C# en esta implementacion. PS/JS revisados manualmente con inventario AST, nombres, parametros y efectos.",
+    "inventory": {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/evidencias/inventario-powershell.json",
+      "sha256": "32d1f346f9f7a8f61cdcf28b8d53a61b64f84092273b94637fafb0cfe801edae"
+    }
+  },
+  "documentationReview": {
+    "status": "manual_scoped_powershell_html_javascript",
+    "reason": "Inventario AST de 62 funciones PS y 155 funciones/callbacks JS, contratos, diagramas y casos contrastados manualmente. No certificacion Roslyn ni adopcion ficticia de marcador DOC v1.",
+    "evidence": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/evidencias/revision-local.json"
+  },
+  "progress": {
+    "total": 26,
+    "complete": 26,
+    "remaining": 0
+  },
+  "deferred": {
+    "ticket": "pendiente de asignacion",
+    "scope": "APIs productivas BE-04; no implementadas aqui."
+  },
+  "limits": [
+    "MySQL probado: 5.7.44, no certifica otros motores/versiones.",
+    "IDs de menus nuevos reservados por DBA del destino.",
+    "Snapshot completo, tope 20.000 filas por tabla; puede invalidarse por actividad ajena.",
+    "No ledger ni upgrades automaticos de versiones instaladas."
+  ]
+}
