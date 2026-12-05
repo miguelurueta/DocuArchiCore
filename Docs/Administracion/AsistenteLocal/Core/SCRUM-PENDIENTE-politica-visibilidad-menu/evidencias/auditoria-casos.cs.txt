@@ -1,0 +1,37 @@
+using AutoMapper;
+using DocuArchiCore.Abstractions.Security;
+using Microsoft.Extensions.Logging.Abstractions;
+using MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac;
+using MiApp.Models.Models.Home.Menu;
+using MiApp.Repository.Repositorio.Home.Menu;
+using MiApp.Repository.Repositorio.Radicador.PlantillaRadicado;
+using MiApp.Services.Service.Administracion.Seguridad.Rbac;
+using MiApp.Services.Service.Home.Menu;
+using MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim;
+using MiApp.Services.Service.Usuario;
+using Moq;
+using Xunit;
+
+// Sondeo temporal: compila el MenuL.cs actual, no una reimplementacion del filtro.
+public class AuditoriaCasos
+{
+    private static List<RaMenuPrincipal> Arbol() => [Nodo(100,0,"Administrador"),Nodo(110,100,"Contratos"),Nodo(111,110,"Consulta"),Nodo(112,110,"Reportes")];
+    private static RaMenuPrincipal Nodo(int id,int padre,string nombre) => new(){IdMenuPrincipal=id,IdPadre=padre,NombreModulo=nombre,ValueNode="ADM-"+id,TIpoModulo="ADM",VisibleNode=1};
+    private static async Task<int[]> Filtrar(List<RaMenuPrincipal> arbol,string[] permisos, (uint id,string permiso)[] relaciones,bool disponible=true)
+    {
+        var user=new Mock<ICurrentUserService>();user.SetupGet(x=>x.Permisos).Returns(permisos.ToList());user.Setup(x=>x.HasPermission(It.IsAny<string>())).Returns(false);
+        var rbac=new Mock<IRbacPermissionService>();rbac.Setup(x=>x.ResolveMenuPermissionsAsync("DA")).ReturnsAsync(new MenuPermissionResolutionDto{SourceAvailable=disponible,ProtectedMenuIds=relaciones.Select(x=>x.id).ToHashSet(),Requirements=relaciones.Select(x=>new MenuPermissionRequirementDto{MenuId=x.id,PermissionCode=x.permiso}).ToList()});
+        var servicio=new MenuL(Mock.Of<ISesionRadicacion>(),Mock.Of<ISesionWorkflow>(),Mock.Of<ISesionGestionDocumental>(),Mock.Of<IPermisosPlantillaR>(),Mock.Of<ISesionActual>(),Mock.Of<IMenuR>(),Mock.Of<IMapper>(),user.Object,Mock.Of<IRemitDestInternoR>(),rbac.Object,NullLogger<MenuL>.Instance);
+        var resultado=await servicio.FiltraEstructuraPermisosMenuPrincipal("GESTOR DOCUMENTAL",27,arbol,"DA");Assert.True(resultado.Success);return Assert.IsType<List<RaMenuPrincipal>>(resultado.Data).Select(x=>x.IdMenuPrincipal).Order().ToArray();
+    }
+    private static (uint,string)[] Relaciones() => [(100,"ADM_MENU_VER"),(110,"ADM_CONTRATOS_VER"),(111,"ADM_CONSULTA"),(112,"ADM_REPORTES")];
+    private static void Iguales(int[] esperados,int[] actuales) => Assert.Equal(esperados,actuales);
+
+    [Fact] public async Task Un_permiso_de_dos_en_hoja_basta_OR(){var relaciones=Relaciones().Append((111u,"ADM_CONSULTA_ALTERNATIVA")).ToArray();Iguales([100,110,111],await Filtrar(Arbol(),["ADM_CONSULTA_ALTERNATIVA"],relaciones));}
+    [Fact] public async Task Solo_padre_no_autoriza_hojas(){Iguales([100,110],await Filtrar(Arbol(),["ADM_CONTRATOS_VER"],Relaciones()));}
+    [Fact] public async Task Solo_hijo_conserva_dos_ancestros_protegidos_y_oculta_hermano(){Iguales([100,110,111],await Filtrar(Arbol(),["ADM_CONSULTA"],Relaciones()));}
+    [Fact] public async Task Sin_permisos_se_poda_arbol_administrativo_completo(){Assert.Empty(await Filtrar(Arbol(),[],Relaciones()));}
+    [Fact] public async Task Hoja_ADM_sin_relacion_no_se_habilita_por_nombre_de_permiso(){var relaciones=Relaciones().Where(x=>x.Item1!=111).ToArray();Assert.Empty(await Filtrar(Arbol(),["ADM_CONSULTA"],relaciones));}
+    [Fact] public async Task Padre_invisible_ya_se_excluye_y_hijo_autorizado_puede_quedar_huerfano(){var arbol=Arbol();arbol[0].VisibleNode=0;Iguales([110,111],await Filtrar(arbol,["ADM_CONSULTA"],Relaciones()));}
+    [Fact] public async Task Ciclo_corrupto_con_hijos_mutuos_no_es_podado_aunque_no_haya_permisos(){Iguales([200,201],await Filtrar([Nodo(200,201,"Ciclo A"),Nodo(201,200,"Ciclo B")],[],[(200,"ADM_A"),(201,"ADM_B")]));}
+}

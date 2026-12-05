@@ -1,0 +1,39 @@
+{
+  "resultado": "passed",
+  "fechaUtc": "2026-12-01T17:50:32.907Z",
+  "alcance": "HTTP y navegador reales sin DB. Reloj JS adelantado solo en test; document.visibilityState simulado para rama hidden; expiracion artificial solo en harness existente.",
+  "casos": [
+    {
+      "nombre": "inicio-conserva-bootstrap-y-sin-renovar-ventana-sin-uso",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "actividad-visible-renueva-misma-sesion-sin-cambiar-campos",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "interacciones-no-generan-trafico-por-cada-tecla",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "sin-actividad-reciente-no-renueva-indefinidamente",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "eventos-sinteticos-no-cuentan-como-uso",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "documento-oculto-no-renueva-y-visible-vuelve-a-operar",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "renovacion-pendiente-no-se-duplica",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "401-detiene-renovacion-conserva-formulario-y-explica-reinicio",
+      "resultado": "passed"
+    }
+  ]
+}

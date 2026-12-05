@@ -1,0 +1,40 @@
+{
+  "resultado": "passed",
+  "fechaUtc": "2026-12-02T15:42:14.413Z",
+  "ambiente": "Production",
+  "alcance": "UI y HttpListener con modulos reales; solo snapshot DB sintetico dentro del harness. SQL generado/descargado, no ejecutado. Sin conexiones a DB real.",
+  "casos": [
+    {
+      "nombre": "sin-reservas-plan-aplicable-y-mensaje-de-confirmacion",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "http-directo-no-evade-confirmaciones-ni-publica-parcial",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "volver-conserva-datos-e-invalida-plan",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "rechaza-reservas-manuales-por-http",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "repreparar-sin-reservas-reinicia-confirmaciones",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "confirmaciones-siguen-protegidas-en-http-y-ui",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "exportacion-real-cinco-archivos-y-ensayo-rollback",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "perfil-compartido-exige-impacto-y-repreparar-reinicia-todo",
+      "resultado": "passed"
+    }
+  ]
+}

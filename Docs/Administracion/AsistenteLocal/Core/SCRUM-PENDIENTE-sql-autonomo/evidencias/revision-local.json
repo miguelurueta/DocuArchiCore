@@ -1,0 +1,252 @@
+{
+  "resultado": "reviewed_locally",
+  "fechaUtc": "2026-12-05T15:34:40.724Z",
+  "reviewedBy": "Codex",
+  "scope": "D-16/RQ-46..48/tareas18: SQL autonomo y comprobaciones individuales; manual PS/JS/SQL, sin certificacion Roslyn.",
+  "head": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "uncommitted": true,
+  "sourceDigest": "9a03a89f8b9dbbf269dd5e6ff0f65273e2410c4f508648c4e6446c257502e895",
+  "sources": [
+    {
+      "path": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "sha256": "72793969f5cd2aae8d5f7162cfaa07ec96d5e1d11412b82cbf771ba602c40dc0"
+    },
+    {
+      "path": "Tools/administracion-local/src/AlcancePlanRbac.ps1",
+      "sha256": "4384d7e475cbd5604874ad39a6db40c0ed9c189343919b5867b09b8b81d0ce78"
+    },
+    {
+      "path": "Tools/administracion-local/src/InformesHtml.ps1",
+      "sha256": "5d36e7fbd430439e78d806e4b11e5c184eaedc8ad05e6436410a96f6cc8fd6e6"
+    },
+    {
+      "path": "Tools/administracion-local/asistente.html",
+      "sha256": "164fd018eaae8181b156a1f454bba95ab80224d4cf3508bba5c6f8a7fd88be2b"
+    },
+    {
+      "path": "Tools/administracion-local/perfiles.js",
+      "sha256": "ebcc00ea8fbe7a8a91d74c9f88b842db2d0131b1b81f6a8547bc7c78019c76bb"
+    },
+    {
+      "path": "Tools/administracion-local/plantillas.js",
+      "sha256": "300a820aaead87fb806971b14d56120e3a2c9f2a4a4dcb2ef26b87df188b232c"
+    },
+    {
+      "path": "Tools/administracion-local/ayuda-campos.js",
+      "sha256": "c78fa5ce3d3957110cf3b27023441c4603ced5afdb2c158f734c72ac42367e63"
+    },
+    {
+      "path": "Tools/administracion-local/ayuda-perfiles.html",
+      "sha256": "329aafa08deee77270fc8a22360d5b299d71b2acd9235d26e7f146bc2f43e508"
+    },
+    {
+      "path": "Tools/administracion-local/README.md",
+      "sha256": "9c46e414f54d3b589c57a095b9762b6d00334a89f127188ebf259b522dbeb191"
+    }
+  ],
+  "contextSources": [
+    {
+      "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "sha256": "2a6746a3c6a7f2a364fea7de2b99c4016371d3700b863c3d90839b1ee53d8280"
+    },
+    {
+      "path": "Tools/administracion-local/src/PlanRbac.ps1",
+      "sha256": "40530cefcb7a7dbdb9b1bf636c6178939ba1c75e3018690030c83273b7403c5b"
+    },
+    {
+      "path": "Tools/administracion-local/src/PerfilesRbac.ps1",
+      "sha256": "0e15c060ea684b25b20968b729898bca661c6e04586e6cab9b4c2735579c9658"
+    },
+    {
+      "path": "Tools/administracion-local/src/DesplieguesRbac.ps1",
+      "sha256": "8c34aa37c027f75ce487d043c5a2a4e4e66279c8455d0a5b57d968a6d8aabb4d"
+    },
+    {
+      "path": "Tools/administracion-local/src/ConsultasRbac.ps1",
+      "sha256": "004e98dbb29cd2a5af3fc8c6f63c8f0c04480b7fc48a86684ede0946b7d64d1e"
+    },
+    {
+      "path": "Tools/administracion-local/iniciar-asistente.ps1",
+      "sha256": "54c92c9df7abd822d4cb8bce83bb24a3a215de14b8f01798a9d673d0d66c68b8"
+    },
+    {
+      "path": "DocuArchiCore.csproj",
+      "sha256": "dfe32d78051ebe0c2f356ef0d977de2f73b44aeb8fc8d57987525054c362dab4"
+    }
+  ],
+  "tests": [
+    {
+      "path": "Tools/administracion-local/tests/sql-autonomo-aceptacion.mjs",
+      "sha256": "41d2bd6e2c32e579d6113fa750269285cea0abf973b7f26eab9638b29be4c1c2"
+    },
+    {
+      "path": "Tools/administracion-local/tests/casos-sql-autonomo.mjs",
+      "sha256": "a481fa68c08e9ea137d1d2e3268f74e92251d1e6136f7e2a332576d0acb86d6d"
+    },
+    {
+      "path": "Tools/administracion-local/tests/sql-menus-autonomo-docker.mjs",
+      "sha256": "4f3ad217e858f342392eb8eb3b192e2f5e96ece258dfdb33bf26b8ac3a6f7e3b"
+    },
+    {
+      "path": "Tools/administracion-local/tests/sql-archivos-separados-docker.mjs",
+      "sha256": "3bbe4a474f132a7ea7491fb199ef6295965d2a9f594f2f8c12ac74a7e00cce50"
+    },
+    {
+      "path": "Tools/administracion-local/tests/sql-alcance-docker.mjs",
+      "sha256": "a33524a3bd81fe2dd20c08564439768ec64d71e85bdcaad47b1155c00b25faa7"
+    },
+    {
+      "path": "Tools/administracion-local/tests/casos-sql-variables.mjs",
+      "sha256": "d7c5c9eef2d7f6be21c84ca42af3a42192290f84925af47de25fddc2a12ed4d7"
+    },
+    {
+      "path": "Tools/administracion-local/tests/casos-sql-modos.mjs",
+      "sha256": "caf2285fbc377e05272a689a7f3ecb6a564ef59233f8f76b3a1ececaf5d90e24"
+    },
+    {
+      "path": "Tools/administracion-local/tests/perfiles-aceptacion.mjs",
+      "sha256": "d53615b3dfdaf3aea2048c7815706d8893ff28e970c0ebe1f01a6049b746dbde"
+    },
+    {
+      "path": "Tools/administracion-local/tests/aceptacion.mjs",
+      "sha256": "4757b5f8d743aa83b3ef71e358af4d9ba7eb444cde608fdf91dd47fa2caad84c"
+    },
+    {
+      "path": "Tools/administracion-local/tests/perfiles-componentes.ps1",
+      "sha256": "a1548802b7bbe7c245371c585b403bbc6628ef10f9ad5f0f9bfbb92649462b6c"
+    },
+    {
+      "path": "Tools/administracion-local/tests/sql-modos-componentes.ps1",
+      "sha256": "61611d6d7ea336b974f82154c23b3da661364a0d673030e63dba634353be216f"
+    },
+    {
+      "path": "Tools/administracion-local/tests/verificar-aislamiento-sdk.mjs",
+      "sha256": "13b1694873a74d339d284645d757c0da64f9ee5500daf85481f0bde9b498193c"
+    },
+    {
+      "path": "Tools/administracion-local/tests/validar-sintaxis.ps1",
+      "sha256": "1bcb313e122569902f74843c42eb2f0a64347b8526e9357f58705c1ab8cc0991"
+    },
+    {
+      "path": "Tools/administracion-local/tests/verificar-sql-autonomo-documentacion.mjs",
+      "sha256": "92369be05adccdd7f9ca4c113f405c75b629e74e1e61689f8d0c69e0e176ff06"
+    }
+  ],
+  "documents": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-autonomo/README.md",
+      "sha256": "f98268410072ce09b662475a6ac7df6b00431db1e4f4d03f5a243d1fc10ba77d"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/tasks.md",
+      "sha256": "77361d8f489e238c19d434db490173a50741555b568e43d7065d93a58ee501cf"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/design.md",
+      "sha256": "b715b3f4acb8740c83aee0d8d64089b98b7696fdb5684b680c8d76c471b42363"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/README.md",
+      "sha256": "097503bc95de65dd503c401421c2dd200be39700dd4d51f05a8027feaff62bf9"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/proposal.md",
+      "sha256": "e19ecd2836636c7a1e6fa5b1a1c53ac672f587c2eb0fd87c90fd84830949ee74"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/contrato-local.md",
+      "sha256": "b5bae9abffc138d473213cdf07cb8ff9439ea7181ca5a2d08b9e79b359a946cd"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/trazabilidad.md",
+      "sha256": "0d16bf5eba72e4ff2917cdf18944fb53c1068dc7866b503b026b035414e039b2"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/specs/admin-assistant-autonomous-sql/spec.md",
+      "sha256": "1e2adab3a5c3428f4f3076962f3334d1909fc6647ee857229426ae05e74600c2"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/specs/admin-assistant-sql-packages/spec.md",
+      "sha256": "693287bf86e55c0a6994f2c548654e02f56c8e2b71256dd1852e83ffa67e2b42"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/specs/admin-assistant-sql-person-variables/spec.md",
+      "sha256": "2e99853fb58f6aee3ec7a492ad9b05216e4bf89e63fbe4824966c64c47e12e9c"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/specs/admin-assistant-sql-execution-modes/spec.md",
+      "sha256": "0d12e1acb627fb90141424eaaf2c2603576ac251ef1e892afa7412cb540f2f66"
+    }
+  ],
+  "results": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-autonomo/evidencias/aceptacion-perfiles.json",
+      "sha256": "3400a585de24ffba9d49e2d287160f7b3f3467d2d0d93bece2beb4d6a5c522c7",
+      "cases": 41
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-autonomo/evidencias/regresion-docker.json",
+      "sha256": "b8877186d263247768eed8efb815a7553a6c77b7b425a22d5826100194afe75c",
+      "cases": 28
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-autonomo/evidencias/aceptacion-menus-autonomos.json",
+      "sha256": "9492ced787c64ae1e3e77c6bae523ade1d2d23a2e9e41359b969efa5765da9e9",
+      "cases": 9
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-autonomo/evidencias/aceptacion-alcance-docker.json",
+      "sha256": "26cedc2ca1c1df43b5ef3d3b67b44efe58ab1ca5e456ded426195cadaab1b275",
+      "cases": 14
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-autonomo/evidencias/perfiles-componentes.json",
+      "sha256": "a076737237ef01a9bf558e2c708b0fe2df56743f85f207301f6efae27a278e96",
+      "cases": 13
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-autonomo/evidencias/sql-modos-componentes.json",
+      "sha256": "d14a66563748bf04c9257768ea193e9cf6f880dc457581095cfd56caf17d4548",
+      "cases": 2
+    }
+  ],
+  "totalCases": 107,
+  "sdk": {
+    "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-autonomo/evidencias/sdk-aislamiento.json",
+    "sha256": "a17ea50fc0b557bdb308cecaeb50179f98582603f6423b879521b1dd280fb270"
+  },
+  "syntax": "Sintaxis PowerShell: correcta",
+  "commands": [
+    "$env:ASISTENTE_QA_SQL_VARIABLES='1'; $env:ASISTENTE_QA_SQL_MODOS='1'; node Tools/administracion-local/tests/sql-autonomo-aceptacion.mjs",
+    "$env:ASISTENTE_QA_SQL_ACOTADO='1'; $env:ASISTENTE_QA_SQL_SEPARADO='1'; $env:ASISTENTE_QA_EVIDENCIA='Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-autonomo/evidencias'; node Tools/administracion-local/tests/aceptacion.mjs",
+    "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/administracion-local/tests/perfiles-componentes.ps1 -Salida Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-autonomo/evidencias/perfiles-componentes.json",
+    "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/administracion-local/tests/sql-modos-componentes.ps1 -Salida Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-autonomo/evidencias/sql-modos-componentes.json",
+    "$env:ASISTENTE_QA_EVIDENCIA='Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-autonomo/evidencias/sdk-aislamiento.json'; node Tools/administracion-local/tests/verificar-aislamiento-sdk.mjs",
+    "node Tools/administracion-local/tests/verificar-sql-autonomo-documentacion.mjs",
+    "openspec.cmd validate asistente-local-administracion-html-powershell --strict",
+    "Invoke-WebRequest -Uri 'http://127.0.0.1:8766/' -UseBasicParsing -TimeoutSec 10"
+  ],
+  "manualReview": {
+    "pending": [],
+    "DOC01": "Fuentes documentadas/contexto/exclusiones declarados; solo tooling de este repo.",
+    "DOC02": "Cuatro vistas requeridas y cuatro casos contrastados con el codigo.",
+    "DOC03": "Simbolos de codigo reales; archivos/estados conceptuales; DBA y MySQL externos.",
+    "DOC04": "Firmas PS inspeccionadas manualmente; Roslyn C# no aplicable.",
+    "DOC05": "Nueve funciones afectadas inventariadas con parametros/retorno y funcion interna retirada identificada.",
+    "DOC06": "Cuatro casos con precondiciones/principal/alternativas/errores; no cambia autorizacion HTTP.",
+    "DOC07": "Resultados actuales ejecutados y hashes actuales; sin reutilizar PASS historico ni afirmar fidelidad total.",
+    "DOC08": "Comandos, resultados, alcance y limites registrados; CI intacto."
+  },
+  "limits": [
+    "MySQL5.7 Docker sintetico no certifica DML MySQL5.1 ni bases reales.",
+    "Revalidacion propia no excluye modificaciones de otros DBA: ventana operativa controlada.",
+    "Cliente debe detenerse al primer error; no atomicidad garantizada si ignora errores.",
+    "Personas editadas requieren configurar03; verificador HTTP conserva el plan original.",
+    "Paquetes viejos inmutables y proceso anterior requieren regeneracion/reinicio.",
+    "Correspondencia documental manual y pruebas acotadas no prueban fidelidad total del producto."
+  ],
+  "restart": {
+    "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-autonomo/evidencias/reinicio-local.json",
+    "sha256": "804f0e806e8f4d56c35139ba3a0a7600434c20bc5d4a83750e412f2827f31f3f"
+  }
+}

@@ -24,6 +24,18 @@ autenticación de producto/JWT, migración RBAC legacy ni pantallas de negocio.
 
 ## Decisions
 
+### D-10 Extensión de perfiles independientes (4 de diciembre de 2026)
+
+La misma aplicación incorpora un área Perfiles y permisos, con el mismo iniciador, listener, sesión, conexiones y generador. Nuevo módulo interno `PerfilesRbac.ps1` y formulario `perfiles.js`; no otro servicio ni configuración. No se flexibiliza el mínimo de menús de las plantillas v1. POST /local/perfiles/consultas lista perfiles/detalle paginado; POST /local/perfiles/planes construye planes, sin escribir. Se conservan paquetes/verificación existentes y sus garantías. RQ-12 sigue describiendo usuario–perfil; las transiciones de perfil–permiso se especifican separadamente en RQ-26..31.
+
+Contrato plan: {connectionId,operacion,perfil,operadorGestionId,motivo,cambios}; operacion=crear|mantener; perfil={codigo,nombre,descripcion} al crear, solo {codigo} al mantener; cambios=[{permisoCodigo,accion,estadoEsperado}], accion=agregar|quitar|reactivar y estadoEsperado=ausente|activo|inactivo. Máximo 100 cambios únicos, todos los campos desconocidos rechazados. Se exige estado consultado para no transformar intención en otra transición. Crear admite cero cambios; exige permisos existentes activos para altas iniciales y no crea catálogo ni agrega ADM_MENU_VER automáticamente. Código reservado ADMIN_SEGURIDAD_RBAC y permisos ADM_RBAC_* no son administrables aquí. Perfiles inactivos bloqueados. Las identidades son responsables de auditoría del destino, no autenticación de producto.
+
+Consulta: {connectionId,perfilCodigo,page,pageSize}; perfilCodigo vacío devuelve perfiles; con código devuelve perfil, permisos administrativos no reservados paginados, estado de sus relaciones e impacto. Reutiliza SELECT parametrizados/snapshot, máximo página 200 y límites vigentes. Un perfil inexistente solicitado produce conflicto. No requiere raíz ni nodos; esquema base requerido sigue siendo el que acredita la herramienta. No retorna credenciales ni datos personales ajenos.
+
+Auditoría: reutilizar el DDL propuesto de adm_rbac_evento, sin crear otra tabla ni ejecutarlo. Validar columnas/tipos/nullable/longitudes, motor, índice único de clave_idempotencia y FK; ausencia/incompatibilidad bloquea cambios de relación, no la consulta o perfil vacío. Cada cambio real genera UUID/huella estables en el plan, una fila append-only con operación/estados/actor/motivo/impacto/request_id de la petición HTTP que crea el plan y fecha UTC. Sin cambio no produce eventos ficticios. Crear perfil vacío utiliza creado_en/por. DML de relación y evento se ejecuta en una única transacción de la pareja SQL; no hay DDL en ella. Retirar actualiza solo activo=0 y conserva asignado_en/por; reactivar actualiza asignación y conserva su historia en eventos. Replay de paquete equivalente no duplica evento ni auditoría. Se comprueban expectativas y membresías en prevalidación; no se promete bloqueo de otros DBA entre SELECT y COMMIT y se mantiene ventana operativa sin cambios concurrentes.
+
+Impacto: contar miembros activos y distinguir permiso conservado por otro perfil activo. Mostrar totales y muestra máxima 200, sin prometer invalidación de JWT existente. Scope/fingerprint incluye perfil objetivo, relaciones, permisos, miembros y perfiles alternativos relevantes, responsable y metadatos de auditoría; actividad ajena al alcance no invalida. Consultar eventos solo por UUID del plan para verificar, sin descargar historial global. Revalidar al exportar y bloquear cambios incompatibles. Se mantienen ERR-01..08 en rutas nuevas y compatibilidad de rutas previas; C# no aplicable, revisión manual PS/JS y documentación propia del incremento.
+
 ### D-01 Entrega autónoma y dependencias comprobadas
 
 Usar Windows PowerShell 5.1 x64, HTML/CSS/JavaScript nativo y `HttpListener` en
@@ -113,6 +125,12 @@ el cliente solo envía un connectionId conocido, nunca host/DSN/SQL/tabla/alias.
 No importar appsettings, github.token ni credenciales de E2E por conveniencia.
 
 La cuenta debe tener SELECT sobre las tablas necesarias e information_schema.
+Por instrucción expresa posterior del usuario, la configuración local puede admitir
+root con `allowPrivilegedLocalAccount: true` y `privilegedAccountAuthorization`.
+La excepción exige loopback y comprobar CURRENT_USER() = root; no se recibe por HTTP.
+El catálogo sigue exclusivamente SELECT. Los metadatos separan `readOnly` (cuenta)
+de `queryOnly` (operaciones), y el plan informa el uso de root. La credencial externa
+se resuelve por la variable indicada, primero de proceso y luego del usuario Windows.
 Sin CREATE/INSERT/UPDATE/DELETE, procedimientos ni permisos de administración.
 La herramienta tampoco llama ExecuteNonQuery/DDL/DML: incluso ensayo con
 ROLLBACK se limita a un archivo. No aceptar SQL enviado por el navegador.
@@ -305,8 +323,42 @@ declarar DOC-01..08 completo por un chequeo de enlaces. No añadir jobs a CI.
    DBA haya aplicado se revierten con su evidencia previa y SQL revisado; no
    ejecutar una reversión automática desde el asistente.
 
+## D-11 — Administrador de permisos por estado y lotes
+
+Extensión UX del mismo asistente y del incremento D-10, aprobada tras revisar el video del4-dic. Cuatro vistas: Asignados(activo), Disponibles(ausente), Retirados(inactivo), Pendientes(local). Tabla compacta, selección de página y acción explícita por vista; seleccionados no equivalen a cambios. Map por código conserva acciones/estado esperado/datos de presentación al paginar/filtrar. Deshacer elimina la acción; cambiar destino/perfil/operación confirma descarte. Cabecera y resumen sticky, límite100 sin aplicación parcial, nombres primero/códigos secundarios, ayudas breves ampliables y320px.
+
+Nueva ruta POST /local/perfiles/catalogo con connectionId/perfilCodigo/page/pageSize/buscar/modulo/estado; perfilCodigo vacío consulta catálogo para crear, relaciones ausentes. SELECT parametrizados de perfil/relaciones/permiso, conteos agregados y módulos, página LIMIT/OFFSET con orden estable por código. Transacción breve RepeatableRead para coherencia; no descarga snapshots ni membresías al explorar. Se reutilizan validación de conexión, versión, privilegios, esquema, lector, sanitización y auditoría. Los planes conservan snapshot y revalidación completas: este cambio mejora exploración, no cambia garantías de aplicación ni instala DDL. Consultas anteriores mantienen contrato; ERR aplica a la ruta nueva. Documentación propia: SCRUM-PENDIENTE-ux-permisos-perfil.
+
+## D-12 — Selección pendiente antes de revisar
+
+Corrección frontend derivada del video114900 y SQL02-ensayo(6): siete casillas marcadas y cero acciones dieron un paquete sin DML. Se conserva separación selección/acción; preparar() rechaza seleccionados.size>0 antes del POST de plan, compartido por ambos botones. actualizarControles muestra cantidad/acción pendiente en cabecera y acceso a prepararLote explícito. Desmarcar/limpiar o preparar elimina bloqueo; acciones anteriores se conservan. Sin cambio de API, SQL, auditoría ni creación vacía. Documentación propia SCRUM-PENDIENTE-seleccion-permisos-sin-preparar; RQ-36, tareas14.
+
+## D-13 — Ensayo y aplicación definitiva sin edición manual
+
+Mismo paquete inmutable y plan: generar02-ensayo.sql(ROLLBACK) y02-aplicacion.sql(COMMIT) desde Crear-SqlOperacionRbac(Plan,Modo), con wrappers compatibles de ensayo/aplicación. No reemplazar terminadores en SQL generado.00 inicia y valida la transacción, luego se ejecuta solo una alternativa; repetir00 antes de aplicar tras un ensayo. Mantener identidad/guardas, auditoría y revalidación. Paquete pasa a seis archivos, templateVersion3, fileId nuevo aplicacion; POST conserva cuerpo y GET enum aditivo con ausencia404. Consumidores genéricos recorren files; textos de tres áreas y ayuda explican elección. No selector automático que aplique SQL ni llamadas de escritura a DB. DML puede fallar: cliente DBA debe abortar al primer error, cerrar/ROLLBACK antes de COMMIT. ERR aplica por contrato HTTP aditivo; pruebas reales de ambos archivos/descarga/correlación y regresión. Documentación propia SCRUM-PENDIENTE-sql-ensayo-aplicacion, tareas15/RQ-37..39.
+
+## D-14 — Selector de perfiles en definición portable
+
+Extensión UI del mismo constructor: instalación de consulta (contexto efímero independiente del destino final), búsqueda y selector de candidatos con nombre/código/estado para definir/requerir. Reutiliza /local/consultas/perfiles con páginas200, colección completa o vacía al fallar, límite operativo previo20.000 y hasta100 opciones visibles por filtro, conservando selección explícita. Inactivos/reservados bloqueados. Elegir copia código/nombre/descripción al borrador; Incluir declara, nunca asigna personas. Campo de descripción visible para definir y conservación de descripción importada. Equivalencia no se deduce del nombre ni de la lista: el backend vigente compara código/textos/permisos al preparar cada destino; requerir conserva extras y definir los rechaza. Candidatos de descripción vacía orientan a requerir sin ensanchar contrato API. Manual/JSON/No incluir siguen compatibles. Sin nueva ruta ni DML/DDL/C#/CI. Tareas16, RQ-40..42, documentación propia SCRUM-PENDIENTE-selector-perfil-existente.
+
+## D-15 — Personas variables únicamente en SQL
+
+Alcance corregido por el usuario: solo salidas SQL, sin formularios ni APIs. Proyección de registros para SQL con referencias tipadas a responsable_id/usuario_destinatario_id; registros/modelo originales se conservan para transporte/verificación HTTP.00 contiene bloque editable, valida activos/forma/contexto y sella valores;02 comprueba sellos y plan, borra sellos y conserva terminador. Nuevas auditorías/eventos usan responsable; claves de asignación usan destinatario solo si solicitado. No reemplazar IDs históricos por coincidencia numérica. Huella_solicitud sigue identificando solicitud original; id_actor registra responsable aplicado y replay exige mismo actor del evento.03 usa variables de sesión y muestra auditoría; en otra conexión copiar solo bloque SET. Verificación HTTP sigue ligada al plan original y puede divergir si se editaron IDs; no simular sincronización. Seis archivos, misma sesión/base/snapshot/privilegios y restricciones de asignación, sin DDL/API/C#/CI. Tareas17/RQ-43..45; documentación propia SCRUM-PENDIENTE-variables-personas-sql.
+
+## D-16 — SQL autonomo y comprobaciones separadas (5 de diciembre de 2026)
+
+Correccion solicitada tras auditar los cuatro SQL. Sustituye el protocolo de misma conexion de D-06/D-13/D-15 para paquetes nuevos:00 diagnostica con transaccion propia y ROLLBACK;02-ensayo/02-aplicacion declaran personas, inician transaccion y repiten todas las comprobaciones antes de DML, con final ROLLBACK/COMMIT propio;03 declara personas y consulta sin estado heredado. Se retiran sellos/autorizacion entre archivos. Cada comprobacion conserva un codigo ordinal y muestra su fallo; las columnas del esquema se contrastan individualmente sin UNION ALL masivo. No se elimina ninguna guarda de estado/esquema/equivalencia/auditoria por reducir longitud. Son necesarias una conexion dedicada por ejecucion y parada al primer error; no hay exclusividad sobre otros DBA ni nuevas promesas de aislamiento. Se mantienen seis archivos e IDs, templateVersion4 distingue el nuevo protocolo; descargas anteriores permanecen inmutables y deben regenerarse. Personas editadas se configuran en cada archivo; HTTP sigue comparando el plan original. Cambian solo archivos generados, instrucciones y pruebas: contratos HTTP/errores/C#/CI sin cambios. Documentacion propia SCRUM-PENDIENTE-sql-autonomo.
+
 ## Open Questions
 
-Solo datos de despliegue: SCRUM real, perfiles de conexión aprobados, proveedor
-comprobado para el servidor objetivo e IDs reservados. Ninguna ausencia de esos
+### D-18 — Collations y comprobaciones completas
+
+El log del usuario muestra1270 de CONCAT_WS y continuacion hasta seis inserciones. La prueba anterior ejecutaba un SELECT global, no los SET de acumulacion, y no acredita esa frontera. Binarios explicitos en separadores, marcadores, valores y variables antes de concatenar. Cada comprobacion incrementa un contador solo como resultado de evaluar su condicion y, si es falsa, registrar su codigo. Aplicabilidad final requiere contador esperado y ausencia de fallos: omision/error de validacion no habilita DML aunque el cliente continue. Sigue exigiendose cliente con parada al primer error; el cambio no garantiza atomicidad si se ignoran errores durante DML. No se cambian collations de tablas/globales ni el contrato HTTP. Version4 del protocolo autonomo conservada. Reproduccion real solo SET/SELECT y lecturas de estado; DML/pruebas de continuar ante error solo Docker. Evidencia propia SCRUM-PENDIENTE-sql-collations, RQ-52..54 y tareas20.
+
+### D-17 — Compactar sin duplicacion por columna
+
+Correccion posterior a D-16: la autonomia se conserva, pero no se repiten tres SET y comentario largo por condicion. Una sentencia acumula el codigo de fallo; el resultado global se calcula al final. Metadatos por tabla: SUM de comparaciones exactas entre una representacion canonica no agregada por columna y CASE de columnas esperadas. Campos textuales codificados HEX, longitudes decimales y marcador NULL reservado; sin hashes, GROUP_CONCAT ni su riesgo de truncacion. Se mantienen tipo/nullable/longitud/charset/extra, motores/indices y todas las guardas de filas/relaciones. Se compacta el formato de predicados sin cambiar comparaciones. Una condicion fallida sigue localizable por su codigo. Paquetes nuevos conservan templateVersion4 porque no cambia el protocolo autonomo; no se reescriben anteriores. Evidencia propia SCRUM-PENDIENTE-sql-compacto; RQ-49..51, tareas19.
+
+Solo datos de despliegue: SCRUM real, perfiles de conexión aprobados y proveedor
+comprobado para el servidor objetivo. Los menús nuevos usan AUTO_INCREMENT. Ninguna ausencia de esos
 datos habilita exportación aplicable o acceso a una base no aprobada.

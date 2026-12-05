@@ -1,0 +1,65 @@
+{
+  "phase": "prompt_and_sql",
+  "status": "prompt_ready_api_not_implemented",
+  "reviewedAtUtc": "2026-12-01T12:30:02.392Z",
+  "scope": "Documentacion, SQL revisable y fixture de validacion aislado; sin cambios de codigo C# ni bases reales.",
+  "apiErrorReview": {
+    "scope": "new_api",
+    "reason": "El prompt prescribe dos APIs nuevas. Aprobacion textual y SQL aislado no certifican ERR en su implementacion futura.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "pending",
+        "explanation": "Obligacion incluida en el prompt; pendiente evidencia de codigo y respuesta HTTP real al implementar."
+      },
+      {
+        "id": "ERR-02",
+        "status": "pending",
+        "explanation": "Obligacion incluida en el prompt; pendiente evidencia de codigo y respuesta HTTP real al implementar."
+      },
+      {
+        "id": "ERR-03",
+        "status": "pending",
+        "explanation": "Obligacion incluida en el prompt; pendiente evidencia de codigo y respuesta HTTP real al implementar."
+      },
+      {
+        "id": "ERR-04",
+        "status": "pending",
+        "explanation": "Obligacion incluida en el prompt; pendiente evidencia de codigo y respuesta HTTP real al implementar."
+      },
+      {
+        "id": "ERR-05",
+        "status": "pending",
+        "explanation": "Obligacion incluida en el prompt; pendiente evidencia de codigo y respuesta HTTP real al implementar."
+      },
+      {
+        "id": "ERR-06",
+        "status": "pending",
+        "explanation": "Obligacion incluida en el prompt; pendiente evidencia de codigo y respuesta HTTP real al implementar."
+      },
+      {
+        "id": "ERR-07",
+        "status": "pending",
+        "explanation": "Obligacion incluida en el prompt; pendiente evidencia de codigo y respuesta HTTP real al implementar."
+      },
+      {
+        "id": "ERR-08",
+        "status": "pending",
+        "explanation": "Obligacion incluida en el prompt; pendiente evidencia de codigo y respuesta HTTP real al implementar."
+      }
+    ]
+  },
+  "codeReadabilityReview": {
+    "status": "pending_implementation",
+    "reason": "No hay metodos C# nuevos/modificados en esta entrega; LEG se exige expresamente al futuro implementador y en traspasos."
+  },
+  "documentationReview": {
+    "status": "manual_prompt_scope",
+    "reason": "Fuentes y tablas contrastadas; contratos y diagramas futuros no se presentan como simbolos ya implementados. No se adopta marcador DOC de implementacion."
+  },
+  "evidence": {
+    "context": "evidencias/contexto-y-validacion.json",
+    "prompt": "evidencias/prompt-review.json",
+    "sql": "evidencias/sql-docker.json"
+  }
+}

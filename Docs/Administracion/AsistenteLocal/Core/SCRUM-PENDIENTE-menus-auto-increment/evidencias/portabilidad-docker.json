@@ -1,0 +1,85 @@
+{
+  "resultado": "passed",
+  "fechaUtc": "2026-12-01T16:32:45.031Z",
+  "casos": [
+    {
+      "nombre": "validacion-definicion-y-catalogo-sin-actores",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "hash-estable-y-version-incompatible",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "claves-duplicadas-y-datos-privados-no-se-aceptan",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "nuevas-rutas-exigen-sesion-y-csrf",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "crear-configuracion-sin-destinatario-ni-perfil",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "ids-manuales-rechazados-y-ausencia-de-reservas-valida",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "despliegue-no-autoriza-asignacion-ni-por-ruta-anterior",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "paquete-privado-cuatro-archivos-y-manifiesto",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "sql-bloquea-esquema-sin-auto-increment-o-unique",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "ensayo-real-revierte-y-dba-aplica-idempotente",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "misma-plantilla-segundo-destino-ids-y-auditoria-propios",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "reutilizacion-equivalente-y-reserva-manual-rechazada",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "perfil-compartido-sin-asignacion-e-impacto-completo",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "asignacion-opcional-en-test-y-revocacion-preservada",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "stale-snapshot-rechazado-y-divergencia-posterior",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "nuevo-permiso-inactivo-no-se-reactiva",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "sql-inserta-padre-antes-de-hijo-aunque-codigo-ordene-al-reves",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "varios-perfiles-asignan-exactamente-el-seleccionado",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "navegador-plantillas-destino-archivos-320px",
+      "resultado": "passed"
+    }
+  ],
+  "scope": "HTTP Production, dos bases Docker sinteticas y navegador; no prueba APIs BE-04 ni login de React",
+  "mysql": "5.7.44",
+  "catalogoSha256": "102103c8299ea93da6e5fbecfaddaf2bf6d6ceb725de30dcbc36adb3c7b6b731"
+}

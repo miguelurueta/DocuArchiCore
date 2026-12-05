@@ -1,0 +1,56 @@
+{
+  "resultado": "passed",
+  "fechaUtc": "2026-12-02T13:11:17.517Z",
+  "mysql": "5.7.44",
+  "casos": [
+    {
+      "nombre": "cinco-archivos-y-manifiesto-version-dos-con-hashes-reales",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "principal-solo-creacion-sin-columnas-ni-reordenamientos",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "principal-sin-prevalidacion-no-escribe",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "prevalidacion-en-otra-conexion-no-habilita-principal",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "prevalidacion-de-otro-paquete-no-habilita-principal",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "misma-conexion-valida-ensayo-y-revierte",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "autorizacion-se-limpia-al-final-del-ensayo",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "aplicacion-y-replay-con-prevalidacion-preservan-identidad-y-auditoria",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "prevalidacion-privada-rechaza-descarga-anonima",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "prevalidacion-alterada-no-supera-integridad",
+      "resultado": "passed"
+    }
+  ],
+  "medicion": {
+    "principalBytes": 4074,
+    "principalLineas": 67,
+    "prevalidacionBytes": 16364,
+    "insert": 5,
+    "update": 0,
+    "archivos": 5
+  },
+  "alcance": "HTTP/SQL reales en Docker exclusivo, datos sinteticos; no aplica a bases reales ni modifica descargas del operador."
+}

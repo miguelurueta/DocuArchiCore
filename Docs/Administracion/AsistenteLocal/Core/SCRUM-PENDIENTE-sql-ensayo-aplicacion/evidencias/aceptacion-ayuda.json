@@ -1,0 +1,32 @@
+{
+  "resultado": "passed",
+  "fechaUtc": "2026-12-04T18:22:57.643Z",
+  "ambiente": "Production",
+  "alcance": "Ayuda en UI/HTTP real con snapshot sintetico. Manual file offline y recursos locales. Sin conexiones DB ni SQL ejecutado.",
+  "casos": [
+    {
+      "nombre": "cobertura-de-campos-ayuda-visible-y-descripcion-accesible",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "perfil-ocr-se-construye-y-ayuda-contextual-conserva-respuestas",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "ayuda-conservada-al-validar-campo-y-cambio-de-modo-perfil",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "destino-revision-y-paquete-seis-archivos-con-perfil-sin-personas",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "manual-http-sin-sesion-csp-y-metodo-exacto",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "manual-local-sin-red-con-indice-movil-oscuro-e-impresion",
+      "resultado": "passed"
+    }
+  ]
+}

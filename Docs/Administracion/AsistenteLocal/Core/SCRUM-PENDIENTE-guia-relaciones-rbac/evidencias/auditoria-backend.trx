@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="da0bc53b-ab3f-40b6-8cfd-25b97bedf2b3" name="maum_@WORKFLOW 2026-12-03 10:06:17" runUser="workflow\CodexSandboxOffline" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-03T10:06:17.6250768-05:00" queuing="2026-12-03T10:06:17.6250772-05:00" start="2026-12-03T10:06:13.9360835-05:00" finish="2026-12-03T10:06:17.6551878-05:00" />
+  <TestSettings name="default" id="1af296c1-efdf-4c9e-ab6a-87bf861d702a">
+    <Deployment runDeploymentRoot="maum__WORKFLOW_2026-12-03_10_06_17" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="c2b13aac-2069-4e79-becb-0d00c016a11c" testId="49b00cec-2d5e-7771-a45e-650a1a046aa7" testName="AuditoriaCasos.Hoja_ADM_sin_relacion_no_se_habilita_por_nombre_de_permiso" computerName="WORKFLOW" duration="00:00:00.0038986" startTime="2026-12-03T10:06:17.5669385-05:00" endTime="2026-12-03T10:06:17.5669387-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c2b13aac-2069-4e79-becb-0d00c016a11c" />
+    <UnitTestResult executionId="b10e8bf4-3ee7-4cf6-932d-85dfe0632972" testId="640fa37c-bff5-64f1-d03d-7b9f7a0601f0" testName="TramiteDiasVencimiento.Tests.AdministracionMenuRbacTests.FiltraEstructuraPermisosMenuPrincipal_when_rbac_source_is_unavailable_fails_closed_for_administrative_nodes" computerName="WORKFLOW" duration="00:00:00.0028508" startTime="2026-12-03T10:06:17.5941478-05:00" endTime="2026-12-03T10:06:17.5941479-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b10e8bf4-3ee7-4cf6-932d-85dfe0632972" />
+    <UnitTestResult executionId="0169daeb-48ce-4508-b341-9bcfbeab2462" testId="e33c7964-0384-0020-e0a2-0cf2ab30d0da" testName="AuditoriaCasos.Ciclo_corrupto_con_hijos_mutuos_no_es_podado_aunque_no_haya_permisos" computerName="WORKFLOW" duration="00:00:00.0007777" startTime="2026-12-03T10:06:17.5694078-05:00" endTime="2026-12-03T10:06:17.5694079-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0169daeb-48ce-4508-b341-9bcfbeab2462" />
+    <UnitTestResult executionId="7daa2082-f3df-4eaa-af58-734f65196cfc" testId="4149409b-9c03-8334-387d-69c021d760da" testName="AuditoriaCasos.Padre_invisible_ya_se_excluye_y_hijo_autorizado_puede_quedar_huerfano" computerName="WORKFLOW" duration="00:00:00.0014859" startTime="2026-12-03T10:06:17.5651387-05:00" endTime="2026-12-03T10:06:17.5651390-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7daa2082-f3df-4eaa-af58-734f65196cfc" />
+    <UnitTestResult executionId="0ddf4ab4-e0dc-433e-aa23-d6981290c067" testId="d91acb3a-1e72-c989-586e-f538a1a28996" testName="TramiteDiasVencimiento.Tests.AdministracionMenuRbacTests.FiltraEstructuraPermisosMenuPrincipal_without_administrative_permission_hides_protected_node_and_empty_ancestor" computerName="WORKFLOW" duration="00:00:00.5644829" startTime="2026-12-03T10:06:17.5657417-05:00" endTime="2026-12-03T10:06:17.5657418-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0ddf4ab4-e0dc-433e-aa23-d6981290c067" />
+    <UnitTestResult executionId="3301c57d-4165-4d0e-ac4f-2abfe6954773" testId="29664ed4-8179-1764-3614-14dfdf4dd596" testName="AuditoriaCasos.Solo_padre_no_autoriza_hojas" computerName="WORKFLOW" duration="00:00:00.0007166" startTime="2026-12-03T10:06:17.5685580-05:00" endTime="2026-12-03T10:06:17.5685580-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3301c57d-4165-4d0e-ac4f-2abfe6954773" />
+    <UnitTestResult executionId="991cf870-f6e3-4d04-841c-b8f4aadcbc7e" testId="1b4f8f6d-e41b-f4b3-71c1-2c56f2de76ee" testName="AuditoriaCasos.Un_permiso_de_dos_en_hoja_basta_OR" computerName="WORKFLOW" duration="00:00:00.5574314" startTime="2026-12-03T10:06:17.5619286-05:00" endTime="2026-12-03T10:06:17.5619607-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="991cf870-f6e3-4d04-841c-b8f4aadcbc7e" />
+    <UnitTestResult executionId="8403534b-fb23-4ff6-96ea-b96cdb73c333" testId="39a1bc31-7d75-e5bd-cc46-686e14cd9cab" testName="TramiteDiasVencimiento.Tests.AdministracionMenuRbacTests.FiltraEstructuraPermisosMenuPrincipal_with_child_permission_preserves_administrative_ancestor" computerName="WORKFLOW" duration="00:00:00.0014849" startTime="2026-12-03T10:06:17.5673085-05:00" endTime="2026-12-03T10:06:17.5673086-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8403534b-fb23-4ff6-96ea-b96cdb73c333" />
+    <UnitTestResult executionId="54132b02-d5be-4fda-980c-b6b2108cf191" testId="115ec871-57e2-bc5d-8316-8f5554bd8973" testName="AuditoriaCasos.Solo_hijo_conserva_dos_ancestros_protegidos_y_oculta_hermano" computerName="WORKFLOW" duration="00:00:00.0007557" startTime="2026-12-03T10:06:17.5939811-05:00" endTime="2026-12-03T10:06:17.5939813-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="54132b02-d5be-4fda-980c-b6b2108cf191" />
+    <UnitTestResult executionId="bb1dea83-da8e-4a19-92e7-ad3493b1794f" testId="f2fec69b-933b-1525-0a9c-29e4e1f2a47d" testName="AuditoriaCasos.Sin_permisos_se_poda_arbol_administrativo_completo" computerName="WORKFLOW" duration="00:00:00.0007926" startTime="2026-12-03T10:06:17.5678055-05:00" endTime="2026-12-03T10:06:17.5678057-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bb1dea83-da8e-4a19-92e7-ad3493b1794f" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="AuditoriaCasos.Un_permiso_de_dos_en_hoja_basta_OR" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\.tmp\auditoria-menu-rbac\bin\debug\net10.0\auditoriamenurbac.dll" id="1b4f8f6d-e41b-f4b3-71c1-2c56f2de76ee">
+      <Execution id="991cf870-f6e3-4d04-841c-b8f4aadcbc7e" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\auditoria-menu-rbac\bin\Debug\net10.0\AuditoriaMenuRbac.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AuditoriaCasos" name="Un_permiso_de_dos_en_hoja_basta_OR" />
+    </UnitTest>
+    <UnitTest name="AuditoriaCasos.Hoja_ADM_sin_relacion_no_se_habilita_por_nombre_de_permiso" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\.tmp\auditoria-menu-rbac\bin\debug\net10.0\auditoriamenurbac.dll" id="49b00cec-2d5e-7771-a45e-650a1a046aa7">
+      <Execution id="c2b13aac-2069-4e79-becb-0d00c016a11c" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\auditoria-menu-rbac\bin\Debug\net10.0\AuditoriaMenuRbac.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AuditoriaCasos" name="Hoja_ADM_sin_relacion_no_se_habilita_por_nombre_de_permiso" />
+    </UnitTest>
+    <UnitTest name="AuditoriaCasos.Sin_permisos_se_poda_arbol_administrativo_completo" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\.tmp\auditoria-menu-rbac\bin\debug\net10.0\auditoriamenurbac.dll" id="f2fec69b-933b-1525-0a9c-29e4e1f2a47d">
+      <Execution id="bb1dea83-da8e-4a19-92e7-ad3493b1794f" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\auditoria-menu-rbac\bin\Debug\net10.0\AuditoriaMenuRbac.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AuditoriaCasos" name="Sin_permisos_se_poda_arbol_administrativo_completo" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.AdministracionMenuRbacTests.FiltraEstructuraPermisosMenuPrincipal_without_administrative_permission_hides_protected_node_and_empty_ancestor" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\.tmp\auditoria-menu-rbac\bin\debug\net10.0\auditoriamenurbac.dll" id="d91acb3a-1e72-c989-586e-f538a1a28996">
+      <Execution id="0ddf4ab4-e0dc-433e-aa23-d6981290c067" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\auditoria-menu-rbac\bin\Debug\net10.0\AuditoriaMenuRbac.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.AdministracionMenuRbacTests" name="FiltraEstructuraPermisosMenuPrincipal_without_administrative_permission_hides_protected_node_and_empty_ancestor" />
+    </UnitTest>
+    <UnitTest name="AuditoriaCasos.Solo_padre_no_autoriza_hojas" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\.tmp\auditoria-menu-rbac\bin\debug\net10.0\auditoriamenurbac.dll" id="29664ed4-8179-1764-3614-14dfdf4dd596">
+      <Execution id="3301c57d-4165-4d0e-ac4f-2abfe6954773" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\auditoria-menu-rbac\bin\Debug\net10.0\AuditoriaMenuRbac.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AuditoriaCasos" name="Solo_padre_no_autoriza_hojas" />
+    </UnitTest>
+    <UnitTest name="AuditoriaCasos.Ciclo_corrupto_con_hijos_mutuos_no_es_podado_aunque_no_haya_permisos" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\.tmp\auditoria-menu-rbac\bin\debug\net10.0\auditoriamenurbac.dll" id="e33c7964-0384-0020-e0a2-0cf2ab30d0da">
+      <Execution id="0169daeb-48ce-4508-b341-9bcfbeab2462" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\auditoria-menu-rbac\bin\Debug\net10.0\AuditoriaMenuRbac.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AuditoriaCasos" name="Ciclo_corrupto_con_hijos_mutuos_no_es_podado_aunque_no_haya_permisos" />
+    </UnitTest>
+    <UnitTest name="AuditoriaCasos.Solo_hijo_conserva_dos_ancestros_protegidos_y_oculta_hermano" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\.tmp\auditoria-menu-rbac\bin\debug\net10.0\auditoriamenurbac.dll" id="115ec871-57e2-bc5d-8316-8f5554bd8973">
+      <Execution id="54132b02-d5be-4fda-980c-b6b2108cf191" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\auditoria-menu-rbac\bin\Debug\net10.0\AuditoriaMenuRbac.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AuditoriaCasos" name="Solo_hijo_conserva_dos_ancestros_protegidos_y_oculta_hermano" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.AdministracionMenuRbacTests.FiltraEstructuraPermisosMenuPrincipal_with_child_permission_preserves_administrative_ancestor" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\.tmp\auditoria-menu-rbac\bin\debug\net10.0\auditoriamenurbac.dll" id="39a1bc31-7d75-e5bd-cc46-686e14cd9cab">
+      <Execution id="8403534b-fb23-4ff6-96ea-b96cdb73c333" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\auditoria-menu-rbac\bin\Debug\net10.0\AuditoriaMenuRbac.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.AdministracionMenuRbacTests" name="FiltraEstructuraPermisosMenuPrincipal_with_child_permission_preserves_administrative_ancestor" />
+    </UnitTest>
+    <UnitTest name="AuditoriaCasos.Padre_invisible_ya_se_excluye_y_hijo_autorizado_puede_quedar_huerfano" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\.tmp\auditoria-menu-rbac\bin\debug\net10.0\auditoriamenurbac.dll" id="4149409b-9c03-8334-387d-69c021d760da">
+      <Execution id="7daa2082-f3df-4eaa-af58-734f65196cfc" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\auditoria-menu-rbac\bin\Debug\net10.0\AuditoriaMenuRbac.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AuditoriaCasos" name="Padre_invisible_ya_se_excluye_y_hijo_autorizado_puede_quedar_huerfano" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.AdministracionMenuRbacTests.FiltraEstructuraPermisosMenuPrincipal_when_rbac_source_is_unavailable_fails_closed_for_administrative_nodes" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\.tmp\auditoria-menu-rbac\bin\debug\net10.0\auditoriamenurbac.dll" id="640fa37c-bff5-64f1-d03d-7b9f7a0601f0">
+      <Execution id="b10e8bf4-3ee7-4cf6-932d-85dfe0632972" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\auditoria-menu-rbac\bin\Debug\net10.0\AuditoriaMenuRbac.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.AdministracionMenuRbacTests" name="FiltraEstructuraPermisosMenuPrincipal_when_rbac_source_is_unavailable_fails_closed_for_administrative_nodes" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="49b00cec-2d5e-7771-a45e-650a1a046aa7" executionId="c2b13aac-2069-4e79-becb-0d00c016a11c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="640fa37c-bff5-64f1-d03d-7b9f7a0601f0" executionId="b10e8bf4-3ee7-4cf6-932d-85dfe0632972" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e33c7964-0384-0020-e0a2-0cf2ab30d0da" executionId="0169daeb-48ce-4508-b341-9bcfbeab2462" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4149409b-9c03-8334-387d-69c021d760da" executionId="7daa2082-f3df-4eaa-af58-734f65196cfc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d91acb3a-1e72-c989-586e-f538a1a28996" executionId="0ddf4ab4-e0dc-433e-aa23-d6981290c067" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="29664ed4-8179-1764-3614-14dfdf4dd596" executionId="3301c57d-4165-4d0e-ac4f-2abfe6954773" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1b4f8f6d-e41b-f4b3-71c1-2c56f2de76ee" executionId="991cf870-f6e3-4d04-841c-b8f4aadcbc7e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="39a1bc31-7d75-e5bd-cc46-686e14cd9cab" executionId="8403534b-fb23-4ff6-96ea-b96cdb73c333" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="115ec871-57e2-bc5d-8316-8f5554bd8973" executionId="54132b02-d5be-4fda-980c-b6b2108cf191" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f2fec69b-933b-1525-0a9c-29e4e1f2a47d" executionId="bb1dea83-da8e-4a19-92e7-ad3493b1794f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados sin formato de lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos los resultados cargados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="10" executed="10" passed="10" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:00.56]   Discovering: AuditoriaMenuRbac&#xD;
+[xUnit.net 00:00:00.59]   Discovered:  AuditoriaMenuRbac&#xD;
+[xUnit.net 00:00:00.59]   Starting:    AuditoriaMenuRbac&#xD;
+[xUnit.net 00:00:01.23]   Finished:    AuditoriaMenuRbac&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

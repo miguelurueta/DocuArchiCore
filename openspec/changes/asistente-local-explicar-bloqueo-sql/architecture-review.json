@@ -1,0 +1,26 @@
+{
+  "phase": "implementation",
+  "status": "implemented_locally",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-01T15:22:24.157Z",
+  "reviewedHead": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "checkoutIncludesUncommittedImplementation": true,
+  "apiErrorReview": {
+    "scope": "not_applicable",
+    "reason": "Solo frontend plantillas.js: usa aplicable/arbol/confirmacionesRequeridas existentes para mostrar bloqueo y volver a reservas. Sin cambios a endpoints, estados/codigos/mensajes HTTP, serializacion ni propagacion de causa. Servidor y sus rechazos se prueban como regresion."
+  },
+  "codeReadabilityReview": {
+    "scope": "not_applicable",
+    "reason": "Sin metodos C# nuevos/modificados. Inventario y revision semantica JS manual en documentos propios."
+  },
+  "documentationReview": {
+    "scope": "manual_incremental_javascript",
+    "status": "passed_with_explicit_scope",
+    "evidence": {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-explicar-bloqueo-sql/evidencias/revision-local.json",
+      "sha256": "446ac3c8ad410993f0fd69593932095bcb1cfbe5583201a1addc13605b3a9e15"
+    },
+    "reason": "Codigo contextual inspeccionado, inventario/casos/cuatro vistas, evidencia con hashes y limites; no PASS Roslyn DOC v1."
+  },
+  "note": "3/3 tareas, 8 pruebas de bloqueo/exportacion y 15 regresiones de campos PASS; recursos actuales verificados y nueva pestaña abierta sin cerrar la anterior."
+}

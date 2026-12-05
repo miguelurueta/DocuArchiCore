@@ -1,0 +1,73 @@
+{
+  "issueKey": "SCRUM-488",
+  "status": "verified_development",
+  "checkedAtUtc": "2026-11-27T18:34:25.378Z",
+  "receipt": "Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/evidencias/local-delivery-development.json",
+  "verification": {
+    "state": "verified",
+    "stage": "development",
+    "issueKey": "SCRUM-488",
+    "repos": [
+      {
+        "name": "DocuArchiCore",
+        "sha": "1c09b7d9067ab49fe38391a419014896ebc6d281",
+        "digest": "3c88f96da4433add7ce1d64d97f5e478ef67931de5aa32c1b5ed28bff6a7a8ed"
+      },
+      {
+        "name": "DocuArchi.Api",
+        "sha": "13e2f8a653c35bc3a5eb70599f82cfc402aa3bcc",
+        "digest": "62b2671d0e796f69d7201b07ec1abab09c4e304ad4b4555491e20785f6a0e9b3"
+      },
+      {
+        "name": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+      },
+      {
+        "name": "MiApp.DTOs",
+        "sha": "9fd1371b94bffd0d3a1332b81d70abadf76993b6",
+        "digest": "f8f2a2a69846388e47fd1fdc2a58185b263fa6a951dfe4df70ef9826fca4349d"
+      },
+      {
+        "name": "MiApp.Models",
+        "sha": "b2e13eec0598d3da7bd078335d872e31da66f094",
+        "digest": "ef834938ba9dfae4b7c92b599a460a5dc481720714ad207c4387595681f839c9"
+      },
+      {
+        "name": "MiApp.Repository",
+        "sha": "fd6c22e44eae0ac6fee67513add36c7bd555b5dd",
+        "digest": "b5c69c06f192899dcc03850fa14b22a242466b5052342d967874d960c4156133"
+      },
+      {
+        "name": "MiApp.Services",
+        "sha": "aae96272de70ce2f3cbca45e3006aa06dfa841f4",
+        "digest": "d46b0c99f52b41441d8846b2b7d20966cf983e805b6d633c7a56ca0f51467067"
+      }
+    ],
+    "build": {
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+      "exitCode": 0
+    }
+  },
+  "buildContext": {
+    "exitCode": 0,
+    "artifactsPath": ".tmp/scrum488-checkpoint-artifacts",
+    "sdkEnvironment": {
+      "UseArtifactsOutput": "true",
+      "ArtifactsPath": "absolute Core .tmp/scrum488-checkpoint-artifacts"
+    },
+    "temporaryEnvironmentRestored": true,
+    "reason": "Keep the API opened in Visual Studio running; the normal build first failed on its locked apphost executable"
+  },
+  "scope": "Complete solution build and seven repository delivery verification; no remote CI or final acceptance attestation",
+  "tasks": {
+    "complete": 48,
+    "total": 61
+  },
+  "coverage": "partial_actual_data_only",
+  "pendingProfile": "Existing records with managed destination, module 3 and other required conditions; carolina returned no eligible own records",
+  "published": false,
+  "visibilityChanged": false,
+  "merged": false,
+  "privateCredentialsCommitted": false
+}

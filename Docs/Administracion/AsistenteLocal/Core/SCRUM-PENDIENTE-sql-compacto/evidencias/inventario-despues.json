@@ -1,0 +1,692 @@
+{
+    "fuentes":  [
+                    {
+                        "nombre":  "AlcancePlanRbac.ps1",
+                        "sha256":  "87ded282f4295384e3a4fc2d13431b9653ae8d8fb8e9c4ef9cde590c2b8e02e0"
+                    },
+                    {
+                        "nombre":  "ConfiguracionRbac.ps1",
+                        "sha256":  "4b7da6ed7302df66c9205581859fb588c88bcaef8af91ce7c810d78d627fe733"
+                    },
+                    {
+                        "nombre":  "ConsultasRbac.ps1",
+                        "sha256":  "004e98dbb29cd2a5af3fc8c6f63c8f0c04480b7fc48a86684ede0946b7d64d1e"
+                    },
+                    {
+                        "nombre":  "DesplieguesRbac.ps1",
+                        "sha256":  "8c34aa37c027f75ce487d043c5a2a4e4e66279c8455d0a5b57d968a6d8aabb4d"
+                    },
+                    {
+                        "nombre":  "Diagnostico.ps1",
+                        "sha256":  "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+                    },
+                    {
+                        "nombre":  "InformesHtml.ps1",
+                        "sha256":  "5d36e7fbd430439e78d806e4b11e5c184eaedc8ad05e6436410a96f6cc8fd6e6"
+                    },
+                    {
+                        "nombre":  "PaquetesSql.ps1",
+                        "sha256":  "3583b3c3d50721aa3388f10fb4a5c686e864d6dd6bb0c4c7fec1debbf5631db4"
+                    },
+                    {
+                        "nombre":  "PerfilesRbac.ps1",
+                        "sha256":  "0e15c060ea684b25b20968b729898bca661c6e04586e6cab9b4c2735579c9658"
+                    },
+                    {
+                        "nombre":  "PlanRbac.ps1",
+                        "sha256":  "40530cefcb7a7dbdb9b1bf636c6178939ba1c75e3018690030c83273b7403c5b"
+                    },
+                    {
+                        "nombre":  "PlantillasRbac.ps1",
+                        "sha256":  "159c7d966d0b945b07d6a24ef938470f28b60c0b073729a7ea7907f802e4cf12"
+                    },
+                    {
+                        "nombre":  "ServidorLocal.ps1",
+                        "sha256":  "2a6746a3c6a7f2a364fea7de2b99c4016371d3700b863c3d90839b1ee53d8280"
+                    }
+                ],
+    "alcance":  "Generadores actuales ejecutados con 10 modelos sinteticos, sin conexion ni ejecucion SQL; no modifica codigo o evidencias previas.",
+    "fechaUtc":  "2026-12-05T15:58:29.8200819Z",
+    "resultados":  [
+                       {
+                           "caso":  "plantilla-sin-perfil",
+                           "archivo":  "00-prevalidacion.sql",
+                           "bytes":  19029,
+                           "lineas":  107,
+                           "iniciaTransaccion":  true,
+                           "commit":  false,
+                           "rollback":  true,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  0,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "plantilla-sin-perfil",
+                           "archivo":  "02-ensayo.sql",
+                           "bytes":  22832,
+                           "lineas":  169,
+                           "iniciaTransaccion":  true,
+                           "commit":  false,
+                           "rollback":  true,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  5,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "plantilla-sin-perfil",
+                           "archivo":  "02-aplicacion.sql",
+                           "bytes":  22826,
+                           "lineas":  169,
+                           "iniciaTransaccion":  true,
+                           "commit":  true,
+                           "rollback":  false,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  5,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "plantilla-sin-perfil",
+                           "archivo":  "03-verificacion.sql",
+                           "bytes":  1191,
+                           "lineas":  13,
+                           "iniciaTransaccion":  false,
+                           "commit":  false,
+                           "rollback":  false,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  0,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "plantilla-con-perfil",
+                           "archivo":  "00-prevalidacion.sql",
+                           "bytes":  25621,
+                           "lineas":  142,
+                           "iniciaTransaccion":  true,
+                           "commit":  false,
+                           "rollback":  true,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  0,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "plantilla-con-perfil",
+                           "archivo":  "02-ensayo.sql",
+                           "bytes":  30371,
+                           "lineas":  222,
+                           "iniciaTransaccion":  true,
+                           "commit":  false,
+                           "rollback":  true,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  7,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "plantilla-con-perfil",
+                           "archivo":  "02-aplicacion.sql",
+                           "bytes":  30365,
+                           "lineas":  222,
+                           "iniciaTransaccion":  true,
+                           "commit":  true,
+                           "rollback":  false,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  7,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "plantilla-con-perfil",
+                           "archivo":  "03-verificacion.sql",
+                           "bytes":  1549,
+                           "lineas":  15,
+                           "iniciaTransaccion":  false,
+                           "commit":  false,
+                           "rollback":  false,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  0,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "plantilla-con-asignacion",
+                           "archivo":  "00-prevalidacion.sql",
+                           "bytes":  26975,
+                           "lineas":  145,
+                           "iniciaTransaccion":  true,
+                           "commit":  false,
+                           "rollback":  true,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  0,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "plantilla-con-asignacion",
+                           "archivo":  "02-ensayo.sql",
+                           "bytes":  32264,
+                           "lineas":  234,
+                           "iniciaTransaccion":  true,
+                           "commit":  false,
+                           "rollback":  true,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  8,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "plantilla-con-asignacion",
+                           "archivo":  "02-aplicacion.sql",
+                           "bytes":  32258,
+                           "lineas":  234,
+                           "iniciaTransaccion":  true,
+                           "commit":  true,
+                           "rollback":  false,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  8,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "plantilla-con-asignacion",
+                           "archivo":  "03-verificacion.sql",
+                           "bytes":  1839,
+                           "lineas":  16,
+                           "iniciaTransaccion":  false,
+                           "commit":  false,
+                           "rollback":  false,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  true,
+                           "inserts":  0,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "ocr-completo",
+                           "archivo":  "00-prevalidacion.sql",
+                           "bytes":  28692,
+                           "lineas":  147,
+                           "iniciaTransaccion":  true,
+                           "commit":  false,
+                           "rollback":  true,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  0,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "ocr-completo",
+                           "archivo":  "02-ensayo.sql",
+                           "bytes":  34759,
+                           "lineas":  245,
+                           "iniciaTransaccion":  true,
+                           "commit":  false,
+                           "rollback":  true,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  9,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "ocr-completo",
+                           "archivo":  "02-aplicacion.sql",
+                           "bytes":  34753,
+                           "lineas":  245,
+                           "iniciaTransaccion":  true,
+                           "commit":  true,
+                           "rollback":  false,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  9,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "ocr-completo",
+                           "archivo":  "03-verificacion.sql",
+                           "bytes":  1860,
+                           "lineas":  16,
+                           "iniciaTransaccion":  false,
+                           "commit":  false,
+                           "rollback":  false,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  true,
+                           "inserts":  0,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "nuevo-menu",
+                           "archivo":  "00-prevalidacion.sql",
+                           "bytes":  24369,
+                           "lineas":  136,
+                           "iniciaTransaccion":  true,
+                           "commit":  false,
+                           "rollback":  true,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  0,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "nuevo-menu",
+                           "archivo":  "02-ensayo.sql",
+                           "bytes":  28651,
+                           "lineas":  210,
+                           "iniciaTransaccion":  true,
+                           "commit":  false,
+                           "rollback":  true,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  7,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "nuevo-menu",
+                           "archivo":  "02-aplicacion.sql",
+                           "bytes":  28645,
+                           "lineas":  210,
+                           "iniciaTransaccion":  true,
+                           "commit":  true,
+                           "rollback":  false,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  7,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "nuevo-menu",
+                           "archivo":  "03-verificacion.sql",
+                           "bytes":  1686,
+                           "lineas":  15,
+                           "iniciaTransaccion":  false,
+                           "commit":  false,
+                           "rollback":  false,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  true,
+                           "inserts":  0,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "asignar-perfil",
+                           "archivo":  "00-prevalidacion.sql",
+                           "bytes":  7632,
+                           "lineas":  56,
+                           "iniciaTransaccion":  true,
+                           "commit":  false,
+                           "rollback":  true,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  0,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "asignar-perfil",
+                           "archivo":  "02-ensayo.sql",
+                           "bytes":  8461,
+                           "lineas":  70,
+                           "iniciaTransaccion":  true,
+                           "commit":  false,
+                           "rollback":  true,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  1,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "asignar-perfil",
+                           "archivo":  "02-aplicacion.sql",
+                           "bytes":  8455,
+                           "lineas":  70,
+                           "iniciaTransaccion":  true,
+                           "commit":  true,
+                           "rollback":  false,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  1,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "asignar-perfil",
+                           "archivo":  "03-verificacion.sql",
+                           "bytes":  1346,
+                           "lineas":  12,
+                           "iniciaTransaccion":  false,
+                           "commit":  false,
+                           "rollback":  false,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  true,
+                           "inserts":  0,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "perfil-vacio",
+                           "archivo":  "00-prevalidacion.sql",
+                           "bytes":  5339,
+                           "lineas":  43,
+                           "iniciaTransaccion":  true,
+                           "commit":  false,
+                           "rollback":  true,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  0,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "perfil-vacio",
+                           "archivo":  "02-ensayo.sql",
+                           "bytes":  5951,
+                           "lineas":  57,
+                           "iniciaTransaccion":  true,
+                           "commit":  false,
+                           "rollback":  true,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  1,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "perfil-vacio",
+                           "archivo":  "02-aplicacion.sql",
+                           "bytes":  5945,
+                           "lineas":  57,
+                           "iniciaTransaccion":  true,
+                           "commit":  true,
+                           "rollback":  false,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  1,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "perfil-vacio",
+                           "archivo":  "03-verificacion.sql",
+                           "bytes":  1048,
+                           "lineas":  11,
+                           "iniciaTransaccion":  false,
+                           "commit":  false,
+                           "rollback":  false,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  0,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "perfil-agregar",
+                           "archivo":  "00-prevalidacion.sql",
+                           "bytes":  21034,
+                           "lineas":  126,
+                           "iniciaTransaccion":  true,
+                           "commit":  false,
+                           "rollback":  true,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  0,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "perfil-agregar",
+                           "archivo":  "02-ensayo.sql",
+                           "bytes":  22829,
+                           "lineas":  153,
+                           "iniciaTransaccion":  true,
+                           "commit":  false,
+                           "rollback":  true,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  2,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "perfil-agregar",
+                           "archivo":  "02-aplicacion.sql",
+                           "bytes":  22823,
+                           "lineas":  153,
+                           "iniciaTransaccion":  true,
+                           "commit":  true,
+                           "rollback":  false,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  2,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "perfil-agregar",
+                           "archivo":  "03-verificacion.sql",
+                           "bytes":  1350,
+                           "lineas":  13,
+                           "iniciaTransaccion":  false,
+                           "commit":  false,
+                           "rollback":  false,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  0,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "perfil-quitar",
+                           "archivo":  "00-prevalidacion.sql",
+                           "bytes":  20156,
+                           "lineas":  126,
+                           "iniciaTransaccion":  true,
+                           "commit":  false,
+                           "rollback":  true,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  0,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "perfil-quitar",
+                           "archivo":  "02-ensayo.sql",
+                           "bytes":  21849,
+                           "lineas":  145,
+                           "iniciaTransaccion":  true,
+                           "commit":  false,
+                           "rollback":  true,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  1,
+                           "updates":  1
+                       },
+                       {
+                           "caso":  "perfil-quitar",
+                           "archivo":  "02-aplicacion.sql",
+                           "bytes":  21843,
+                           "lineas":  145,
+                           "iniciaTransaccion":  true,
+                           "commit":  true,
+                           "rollback":  false,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  1,
+                           "updates":  1
+                       },
+                       {
+                           "caso":  "perfil-quitar",
+                           "archivo":  "03-verificacion.sql",
+                           "bytes":  1350,
+                           "lineas":  13,
+                           "iniciaTransaccion":  false,
+                           "commit":  false,
+                           "rollback":  false,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  0,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "perfil-reactivar",
+                           "archivo":  "00-prevalidacion.sql",
+                           "bytes":  20201,
+                           "lineas":  128,
+                           "iniciaTransaccion":  true,
+                           "commit":  false,
+                           "rollback":  true,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  0,
+                           "updates":  0
+                       },
+                       {
+                           "caso":  "perfil-reactivar",
+                           "archivo":  "02-ensayo.sql",
+                           "bytes":  21724,
+                           "lineas":  147,
+                           "iniciaTransaccion":  true,
+                           "commit":  false,
+                           "rollback":  true,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  1,
+                           "updates":  1
+                       },
+                       {
+                           "caso":  "perfil-reactivar",
+                           "archivo":  "02-aplicacion.sql",
+                           "bytes":  21718,
+                           "lineas":  147,
+                           "iniciaTransaccion":  true,
+                           "commit":  true,
+                           "rollback":  false,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  1,
+                           "updates":  1
+                       },
+                       {
+                           "caso":  "perfil-reactivar",
+                           "archivo":  "03-verificacion.sql",
+                           "bytes":  1348,
+                           "lineas":  13,
+                           "iniciaTransaccion":  false,
+                           "commit":  false,
+                           "rollback":  false,
+                           "variablesSinDeclaracion":  [
+
+                                                       ],
+                           "consumeEstadoPrevio":  false,
+                           "consultaDestinatario":  false,
+                           "inserts":  0,
+                           "updates":  0
+                       }
+                   ]
+}

@@ -1,0 +1,150 @@
+{
+  "issueKey": "SCRUM-488",
+  "caseId": "01",
+  "search": "FACTURA",
+  "configuration": "Effective local Development files and User Secrets",
+  "sameDaConnectionAsProduction": true,
+  "status": "type_found_no_eligible_record",
+  "types": [
+    {
+      "Id": 7,
+      "Description": "FACTURAS",
+      "ProcedureName": null,
+      "Enabled": 1,
+      "Template": 67,
+      "SendModule": 1,
+      "RequiresResponse": 0,
+      "records": [
+        {
+          "State": 1,
+          "HasTask": 1,
+          "Records": 1
+        },
+        {
+          "State": 2,
+          "HasTask": 1,
+          "Records": 23
+        }
+      ],
+      "candidatesForCaseOne": 0
+    },
+    {
+      "Id": 15,
+      "Description": "FACTURAS",
+      "ProcedureName": null,
+      "Enabled": 1,
+      "Template": 69,
+      "SendModule": 1,
+      "RequiresResponse": 1,
+      "records": [],
+      "candidatesForCaseOne": 0
+    },
+    {
+      "Id": 258,
+      "Description": "cancelacionfacturas",
+      "ProcedureName": "cancelacionfacturas",
+      "Enabled": 1,
+      "Template": 67,
+      "SendModule": 1,
+      "RequiresResponse": 0,
+      "records": [],
+      "candidatesForCaseOne": 0
+    },
+    {
+      "Id": 293,
+      "Description": "FACTURA INTERNA",
+      "ProcedureName": null,
+      "Enabled": 1,
+      "Template": 67,
+      "SendModule": 1,
+      "RequiresResponse": 0,
+      "records": [],
+      "candidatesForCaseOne": 0
+    },
+    {
+      "Id": 296,
+      "Description": "FACTURA SERVICIOS PUBLICOS",
+      "ProcedureName": null,
+      "Enabled": 1,
+      "Template": 67,
+      "SendModule": 2,
+      "RequiresResponse": 0,
+      "records": [
+        {
+          "State": 0,
+          "HasTask": 1,
+          "Records": 1
+        },
+        {
+          "State": 1,
+          "HasTask": 1,
+          "Records": 13
+        },
+        {
+          "State": 2,
+          "HasTask": 1,
+          "Records": 26
+        }
+      ],
+      "candidatesForCaseOne": 0
+    },
+    {
+      "Id": 298,
+      "Description": "FACTURA CONTRATACION SERVICIO",
+      "ProcedureName": null,
+      "Enabled": 1,
+      "Template": 67,
+      "SendModule": 2,
+      "RequiresResponse": 0,
+      "records": [
+        {
+          "State": 1,
+          "HasTask": 0,
+          "Records": 10
+        },
+        {
+          "State": 1,
+          "HasTask": 1,
+          "Records": 14
+        },
+        {
+          "State": 2,
+          "HasTask": 1,
+          "Records": 47
+        }
+      ],
+      "candidatesForCaseOne": 0
+    },
+    {
+      "Id": 307,
+      "Description": "FACTURA FLUJO",
+      "ProcedureName": null,
+      "Enabled": 1,
+      "Template": 67,
+      "SendModule": 2,
+      "RequiresResponse": 0,
+      "records": [
+        {
+          "State": 1,
+          "HasTask": 1,
+          "Records": 2
+        },
+        {
+          "State": 2,
+          "HasTask": 1,
+          "Records": 5
+        }
+      ],
+      "candidatesForCaseOne": 0
+    }
+  ],
+  "eligibleCandidates": 0,
+  "httpExecuted": false,
+  "dataMutations": 0,
+  "excludedIds": [
+    271,
+    1070,
+    1071
+  ],
+  "checkedAtUtc": "2026-11-27T19:12:32.4470913Z"
+}

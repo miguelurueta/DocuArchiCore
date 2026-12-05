@@ -1,0 +1,72 @@
+{
+  "resultado": "passed",
+  "fechaUtc": "2026-12-04T14:28:03.565Z",
+  "ambiente": "Production",
+  "alcance": "Dos rutas reales HttpListener con cuatro causas inyectadas solo en harness de tests. Complementa contratos reales del fixture Docker; no implementa APIs BE-04.",
+  "casos": [
+    {
+      "ruta": "/local/plantillas/validaciones",
+      "caso": "conocido",
+      "http": 400,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    },
+    {
+      "ruta": "/local/plantillas/validaciones",
+      "caso": "desconocido",
+      "http": 500,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    },
+    {
+      "ruta": "/local/plantillas/validaciones",
+      "caso": "sin-excepcion",
+      "http": 409,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    },
+    {
+      "ruta": "/local/plantillas/validaciones",
+      "caso": "secundario",
+      "http": 504,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 1
+    },
+    {
+      "ruta": "/local/despliegues/planes",
+      "caso": "conocido",
+      "http": 400,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    },
+    {
+      "ruta": "/local/despliegues/planes",
+      "caso": "desconocido",
+      "http": 500,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    },
+    {
+      "ruta": "/local/despliegues/planes",
+      "caso": "sin-excepcion",
+      "http": 409,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    },
+    {
+      "ruta": "/local/despliegues/planes",
+      "caso": "secundario",
+      "http": 504,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 1
+    }
+  ]
+}

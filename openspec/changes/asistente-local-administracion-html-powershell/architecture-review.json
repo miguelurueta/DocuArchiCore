@@ -1,27 +1,1361 @@
 {
-  "phase": "planning",
-  "status": "pending_implementation",
-  "note": "Artefacto de revisión preparado. No certifica código ni pruebas de APIs todavía inexistentes.",
+  "phase": "implementation",
+  "status": "implemented_locally",
+  "note": "D-18:1270 reproducido en cliente5.1 utf8 y corregido con operandos binarios; completitud bloquea errores/omisiones aun con cliente que continua.110/110 tareas,122 casos y40 salidas; SET/SELECT reales con/sin ADMINISTRADOR, DML solo Docker. Seis registros del usuario observados sin alterarlos. Asistente reiniciado; sin archivo/publicacion.",
   "apiErrorReview": {
-    "scope": "new_api",
-    "reason": "El diseño incorpora endpoints HTTP locales PowerShell consumidos por HTML. ERR-01..08 aplica aunque no se modifique DocuArchi.Api.",
-    "requirements": [
-      { "id": "ERR-01", "status": "pending", "explanation": "Exigir HTTP serializado con Code, UserMessage, RequestId y significado funcional de message." },
-      { "id": "ERR-02", "status": "pending", "explanation": "Exigir Stage/Operation y causa técnica segura disponible; desconocidos null sin inventar diagnóstico." },
-      { "id": "ERR-03", "status": "pending", "explanation": "Exigir propagación de causa conocida y fallo sin excepción, separando un fallo secundario de cierre/staging." },
-      { "id": "ERR-04", "status": "pending", "explanation": "Exigir señuelos de SQL, secretos, rutas y datos personales para probar sanitización antes de truncar en errores/logs." },
-      { "id": "ERR-05", "status": "pending", "explanation": "Exigir correlación observable por requestId en HTTP y logs seguros con etapa/operación/estado/duración." },
-      { "id": "ERR-06", "status": "pending", "explanation": "Exigir diagnóstico visible en Network y UI bajo Production sin depender de stdout ni páginas de excepción." },
-      { "id": "ERR-07", "status": "pending", "explanation": "API local nueva: justificar aplicabilidad de compatibilidad histórica y comprobar su consumidor HTML/serialización sin alterar APIs existentes." },
-      { "id": "ERR-08", "status": "pending", "explanation": "Exigir pruebas/comandos/resultados y hashes reales del código ejecutado antes de cambiar estados a passed." }
-    ]
+    "scope": "not_applicable",
+    "reason": "Se corrige el contenido y diagnostico SQL descargado, sin modificar rutas, peticiones/respuestas/envelopes, serializacion, autorizacion o errores HTTP. Se conservan seis archivos/templateVersion4. Regresion HTTP Production y descargas actual ejecutada; dictamenes ERR previos historicos."
   },
   "codeReadabilityReview": {
-    "scope": "not_applicable_at_planning",
-    "reason": "No se implementa C# productivo en estos artefactos. Si se incorpora C#, se revisará por miembro bajo LEG-01..08 antes de publicar."
+    "scope": "no_production_csharp",
+    "reason": "No C# productivo nuevo/modificado. Tres funciones PS modificadas y una funcion QA revisadas manualmente con firmas/semantica; no certificacion Roslyn sobre PS/SQL.",
+    "inventory": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-collations/README.md",
+    "evidence": {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-collations/evidencias/revision-local.json",
+      "sha256": "218dc193b5feb41b5ca4df6d3b0fe31900f59c3d1220147879a83d6f5ecab5ca"
+    }
   },
   "documentationReview": {
-    "status": "pending_implementation",
-    "reason": "La validación OpenSpec acredita forma y consistencia del plan. La implementación necesita revisión documental propia sobre fuentes PowerShell/JS, sin simular un PASS Roslyn para lenguajes no soportados."
-  }
+    "status": "reviewed_locally",
+    "scope": "PS_SQL_manual",
+    "automatedDoc01To08": "not_supported_for_ps_sql",
+    "reason": "DOC-01..08 revisados manualmente: fuentes/contexto/exclusiones, inventario de firmas, cuatro vistas/casos y evidencia actual con hashes. Se delimita la prueba historica que no cubrio SET. No certifica fidelidad total ni DML5.1.",
+    "evidence": {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-collations/evidencias/revision-local.json",
+      "sha256": "218dc193b5feb41b5ca4df6d3b0fe31900f59c3d1220147879a83d6f5ecab5ca"
+    }
+  },
+  "historicalReviews": [
+    {
+      "scope": "Revisión previa del asistente original; evidencia conservada sin reutilizar como certificación del incremento.",
+      "apiErrorReview": {
+        "scope": "new_api",
+        "reason": "El diseño incorpora endpoints HTTP locales PowerShell consumidos por HTML. ERR-01..08 aplica aunque no se modifique DocuArchi.Api.",
+        "requirements": [
+          {
+            "id": "ERR-01",
+            "status": "passed",
+            "explanation": "Verificado: HTTP serializado con Code, UserMessage, RequestId y significado funcional de message. Evidencia real del transporte local y consumidor; nueva API local sin cambio a contratos productivos.",
+            "code": {
+              "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+              "sha256": "302a2ddc913eb256a3e8774fe500068629176e0d3a9a4879cf1f6aba531e18f9"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/errores-http.mjs",
+              "sha256": "81d71ba20b4251624e524fe8a49d6b07dc1e41685f379225820f8d34a22bc8a6"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/evidencias/errores-http-production.json",
+              "sha256": "d91ba6b6636a89a10a65b3292e9142300f763e813a7beafbb4b834cfe1f5d1fc"
+            },
+            "testCommand": "node Tools/administracion-local/tests/errores-http.mjs",
+            "testOutcome": "passed"
+          },
+          {
+            "id": "ERR-02",
+            "status": "passed",
+            "explanation": "Verificado: Stage/Operation y causa técnica segura disponible; desconocidos null sin inventar diagnóstico. Evidencia real del transporte local y consumidor; nueva API local sin cambio a contratos productivos.",
+            "code": {
+              "path": "Tools/administracion-local/src/Diagnostico.ps1",
+              "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/errores-http.mjs",
+              "sha256": "81d71ba20b4251624e524fe8a49d6b07dc1e41685f379225820f8d34a22bc8a6"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/evidencias/errores-http-production.json",
+              "sha256": "d91ba6b6636a89a10a65b3292e9142300f763e813a7beafbb4b834cfe1f5d1fc"
+            },
+            "testCommand": "node Tools/administracion-local/tests/errores-http.mjs",
+            "testOutcome": "passed"
+          },
+          {
+            "id": "ERR-03",
+            "status": "passed",
+            "explanation": "Verificado: propagación de causa conocida y fallo sin excepción, separando un fallo secundario de cierre/staging. Evidencia real del transporte local y consumidor; nueva API local sin cambio a contratos productivos.",
+            "code": {
+              "path": "Tools/administracion-local/src/Diagnostico.ps1",
+              "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/errores-http.mjs",
+              "sha256": "81d71ba20b4251624e524fe8a49d6b07dc1e41685f379225820f8d34a22bc8a6"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/evidencias/errores-http-production.json",
+              "sha256": "d91ba6b6636a89a10a65b3292e9142300f763e813a7beafbb4b834cfe1f5d1fc"
+            },
+            "testCommand": "node Tools/administracion-local/tests/errores-http.mjs",
+            "testOutcome": "passed"
+          },
+          {
+            "id": "ERR-04",
+            "status": "passed",
+            "explanation": "Verificado: señuelos de SQL, secretos, rutas y datos personales para probar sanitización antes de truncar en errores/logs. Evidencia real del transporte local y consumidor; nueva API local sin cambio a contratos productivos.",
+            "code": {
+              "path": "Tools/administracion-local/src/Diagnostico.ps1",
+              "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/errores-http.mjs",
+              "sha256": "81d71ba20b4251624e524fe8a49d6b07dc1e41685f379225820f8d34a22bc8a6"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/evidencias/errores-http-production.json",
+              "sha256": "d91ba6b6636a89a10a65b3292e9142300f763e813a7beafbb4b834cfe1f5d1fc"
+            },
+            "testCommand": "node Tools/administracion-local/tests/errores-http.mjs",
+            "testOutcome": "passed"
+          },
+          {
+            "id": "ERR-05",
+            "status": "passed",
+            "explanation": "Verificado: correlación observable por requestId en HTTP y logs seguros con etapa/operación/estado/duración. Evidencia real del transporte local y consumidor; nueva API local sin cambio a contratos productivos.",
+            "code": {
+              "path": "Tools/administracion-local/src/Diagnostico.ps1",
+              "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/errores-http.mjs",
+              "sha256": "81d71ba20b4251624e524fe8a49d6b07dc1e41685f379225820f8d34a22bc8a6"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/evidencias/errores-http-production.json",
+              "sha256": "d91ba6b6636a89a10a65b3292e9142300f763e813a7beafbb4b834cfe1f5d1fc"
+            },
+            "testCommand": "node Tools/administracion-local/tests/errores-http.mjs",
+            "testOutcome": "passed"
+          },
+          {
+            "id": "ERR-06",
+            "status": "passed",
+            "explanation": "Verificado: diagnóstico visible en Network y UI bajo Production sin depender de stdout ni páginas de excepción. Evidencia real del transporte local y consumidor; nueva API local sin cambio a contratos productivos.",
+            "code": {
+              "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+              "sha256": "302a2ddc913eb256a3e8774fe500068629176e0d3a9a4879cf1f6aba531e18f9"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/errores-http.mjs",
+              "sha256": "81d71ba20b4251624e524fe8a49d6b07dc1e41685f379225820f8d34a22bc8a6"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/evidencias/errores-http-production.json",
+              "sha256": "d91ba6b6636a89a10a65b3292e9142300f763e813a7beafbb4b834cfe1f5d1fc"
+            },
+            "testCommand": "node Tools/administracion-local/tests/errores-http.mjs",
+            "testOutcome": "passed"
+          },
+          {
+            "id": "ERR-07",
+            "status": "passed",
+            "explanation": "API local nueva: justificar aplicabilidad de compatibilidad histórica y comprobar su consumidor HTML/serialización sin alterar APIs existentes. Evidencia real del transporte local y consumidor; nueva API local sin cambio a contratos productivos.",
+            "code": {
+              "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+              "sha256": "302a2ddc913eb256a3e8774fe500068629176e0d3a9a4879cf1f6aba531e18f9"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/navegador.mjs",
+              "sha256": "aa1c3139f57c8c54f704ed1b03d5c390145e245cc101c0dfe566eefe02277832"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/evidencias/aceptacion.json",
+              "sha256": "b3289d88dba0df7d25eddfeaa70ae9c5a5aca161671430609b6fc67b9fe778f8"
+            },
+            "testCommand": "node Tools/administracion-local/tests/aceptacion.mjs (ASISTENTE_QA_PLAYWRIGHT y ASISTENTE_QA_CHROME configurados)",
+            "testOutcome": "passed"
+          },
+          {
+            "id": "ERR-08",
+            "status": "passed",
+            "explanation": "Verificado: pruebas/comandos/resultados y hashes reales del código ejecutado antes de cambiar estados a passed. Evidencia real del transporte local y consumidor; nueva API local sin cambio a contratos productivos.",
+            "code": {
+              "path": "Tools/administracion-local/src/Diagnostico.ps1",
+              "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/errores-http.mjs",
+              "sha256": "81d71ba20b4251624e524fe8a49d6b07dc1e41685f379225820f8d34a22bc8a6"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/evidencias/errores-http-production.json",
+              "sha256": "d91ba6b6636a89a10a65b3292e9142300f763e813a7beafbb4b834cfe1f5d1fc"
+            },
+            "testCommand": "node Tools/administracion-local/tests/errores-http.mjs",
+            "testOutcome": "passed"
+          }
+        ]
+      },
+      "codeReadabilityReview": {
+        "scope": "no_production_csharp",
+        "reason": "LEG-01..08: no hay C# productivo nuevo/modificado. Funciones PowerShell en español con ayuda SYNOPSIS y parámetros; revisión JavaScript documentada. Sin XML/Roslyn ficticio.",
+        "inventory": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/04-Inventario.md",
+        "evidence": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/evidencias/revision-local.json",
+          "sha256": "52959180f8219d7f6790f320c3eb31380d7ed213fcb8d44dd7f344e181642b2a"
+        }
+      },
+      "documentationReview": {
+        "status": "reviewed_locally",
+        "scope": "PS_HTML_JS_manual",
+        "automatedDoc01To08": "not_supported_for_ps_html_js",
+        "reason": "Contraste manual de fuentes, firmas, cuatro diagramas, inventario, contrato HTTP y casos. No se adopta documentation-local-policy v1 ni se emite PASS de su validador Roslyn. No certifica comportamiento del producto.",
+        "evidence": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/evidencias/revision-local.json",
+          "sha256": "52959180f8219d7f6790f320c3eb31380d7ed213fcb8d44dd7f344e181642b2a"
+        }
+      }
+    },
+    {
+      "scope": "Revisión de perfiles independientes D-10 previa a UX D-11.",
+      "reviewedAtUtc": "2026-12-04T15:13:59.921Z",
+      "sourceDigest": "6eafbb82a8a05eb8b1343bceea08d4554a36a22c67ac00c7cc6a24f76348233b",
+      "progress": {
+        "total": 72,
+        "complete": 72,
+        "remaining": 0
+      },
+      "apiErrorReview": {
+        "scope": "new_api",
+        "reason": "Dos operaciones HTTP locales nuevas /local/perfiles/consultas y /local/perfiles/planes en el mismo listener. ERR-01..08 aplica. Sin APIs productivas BE-04.",
+        "requirements": [
+          {
+            "id": "ERR-01",
+            "status": "passed",
+            "explanation": "Las dos rutas nuevas responden con el envelope existente, Code/UserMessage/RequestId y HTTP status controlado; el ensayo observa serialización real y conserva message.",
+            "code": {
+              "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+              "sha256": "de604e554ddefe84718742d0efb70254ccad3770326c4805edfaafca25076cee"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/errores-perfiles-http.mjs",
+              "sha256": "fbc9f24cbdd8b1fa24f9b21acc8719315996869b4e4fc115e832a0f1599423cc"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/errores-http-production.json",
+              "sha256": "e78ab57ab54fdda5443defe6d01f9d3d8e9bee9e0dc749cd272cd026634f38d9"
+            },
+            "testCommand": "node Tools/administracion-local/tests/errores-perfiles-http.mjs",
+            "testOutcome": "passed",
+            "additionalEvidence": [
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/aceptacion-perfiles.json",
+                "sha256": "fbfaa2d02435fbeb6b2217f75eafb96ea027f34c99992a5bbeb691b1ed151526"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/componentes-perfiles.json",
+                "sha256": "8d6baba8b6ff104869260c2ce4543056c0ccad24bc4dcd91d5600af68792eb80"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/revision-local.json",
+                "sha256": "cd6c5080246c49fb839d3aa6e8e54c754401d890a962c78b0047ec44b95f9692"
+              }
+            ]
+          },
+          {
+            "id": "ERR-02",
+            "status": "passed",
+            "explanation": "Stage/Operation y causa conocida controlada son visibles; los campos desconocidos permanecen null sin inventar causas. Dos rutas por cuatro escenarios reales de transporte.",
+            "code": {
+              "path": "Tools/administracion-local/src/Diagnostico.ps1",
+              "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/errores-perfiles-http.mjs",
+              "sha256": "fbc9f24cbdd8b1fa24f9b21acc8719315996869b4e4fc115e832a0f1599423cc"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/errores-http-production.json",
+              "sha256": "e78ab57ab54fdda5443defe6d01f9d3d8e9bee9e0dc749cd272cd026634f38d9"
+            },
+            "testCommand": "node Tools/administracion-local/tests/errores-perfiles-http.mjs",
+            "testOutcome": "passed",
+            "additionalEvidence": [
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/aceptacion-perfiles.json",
+                "sha256": "fbfaa2d02435fbeb6b2217f75eafb96ea027f34c99992a5bbeb691b1ed151526"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/componentes-perfiles.json",
+                "sha256": "8d6baba8b6ff104869260c2ce4543056c0ccad24bc4dcd91d5600af68792eb80"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/revision-local.json",
+                "sha256": "cd6c5080246c49fb839d3aa6e8e54c754401d890a962c78b0047ec44b95f9692"
+              }
+            ]
+          },
+          {
+            "id": "ERR-03",
+            "status": "passed",
+            "explanation": "Lectura de auditoría conserva la causa primaria y el fallo secundario Dispose (componentes13). Harness HTTP distingue causa conocida, resultado fallido sin excepción y secundario; integración observa borrador sin auditoría/exportación409.",
+            "code": {
+              "path": "Tools/administracion-local/src/PerfilesRbac.ps1",
+              "sha256": "eb0cc8889c84e68d26f054dbc4dd22e64cb2a457645cc324ba59c837ebbc29e6"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/errores-perfiles-http.mjs",
+              "sha256": "fbc9f24cbdd8b1fa24f9b21acc8719315996869b4e4fc115e832a0f1599423cc"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/errores-http-production.json",
+              "sha256": "e78ab57ab54fdda5443defe6d01f9d3d8e9bee9e0dc749cd272cd026634f38d9"
+            },
+            "testCommand": "node Tools/administracion-local/tests/errores-perfiles-http.mjs",
+            "testOutcome": "passed",
+            "additionalEvidence": [
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/aceptacion-perfiles.json",
+                "sha256": "fbfaa2d02435fbeb6b2217f75eafb96ea027f34c99992a5bbeb691b1ed151526"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/componentes-perfiles.json",
+                "sha256": "8d6baba8b6ff104869260c2ce4543056c0ccad24bc4dcd91d5600af68792eb80"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/revision-local.json",
+                "sha256": "cd6c5080246c49fb839d3aa6e8e54c754401d890a962c78b0047ec44b95f9692"
+              }
+            ]
+          },
+          {
+            "id": "ERR-04",
+            "status": "passed",
+            "explanation": "Causa desconocida de más de20k caracteres con señuelos de SQL, secretos, rutas y datos personales no se expone en HTTP/logs. Solo catálogo técnico controlado; sanitización previa al truncado.",
+            "code": {
+              "path": "Tools/administracion-local/src/Diagnostico.ps1",
+              "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/errores-perfiles-http.mjs",
+              "sha256": "fbc9f24cbdd8b1fa24f9b21acc8719315996869b4e4fc115e832a0f1599423cc"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/errores-http-production.json",
+              "sha256": "e78ab57ab54fdda5443defe6d01f9d3d8e9bee9e0dc749cd272cd026634f38d9"
+            },
+            "testCommand": "node Tools/administracion-local/tests/errores-perfiles-http.mjs",
+            "testOutcome": "passed",
+            "additionalEvidence": [
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/aceptacion-perfiles.json",
+                "sha256": "fbfaa2d02435fbeb6b2217f75eafb96ea027f34c99992a5bbeb691b1ed151526"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/componentes-perfiles.json",
+                "sha256": "8d6baba8b6ff104869260c2ce4543056c0ccad24bc4dcd91d5600af68792eb80"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/revision-local.json",
+                "sha256": "cd6c5080246c49fb839d3aa6e8e54c754401d890a962c78b0047ec44b95f9692"
+              }
+            ]
+          },
+          {
+            "id": "ERR-05",
+            "status": "passed",
+            "explanation": "RequestId coincide entre header, cuerpo y log seguro con Stage/Operation/status/duración; aceptación Docker comprueba además correlación del evento persistido con la petición HTTP que creó el plan.",
+            "code": {
+              "path": "Tools/administracion-local/src/Diagnostico.ps1",
+              "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/errores-perfiles-http.mjs",
+              "sha256": "fbc9f24cbdd8b1fa24f9b21acc8719315996869b4e4fc115e832a0f1599423cc"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/errores-http-production.json",
+              "sha256": "e78ab57ab54fdda5443defe6d01f9d3d8e9bee9e0dc749cd272cd026634f38d9"
+            },
+            "testCommand": "node Tools/administracion-local/tests/errores-perfiles-http.mjs",
+            "testOutcome": "passed",
+            "additionalEvidence": [
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/aceptacion-perfiles.json",
+                "sha256": "fbfaa2d02435fbeb6b2217f75eafb96ea027f34c99992a5bbeb691b1ed151526"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/componentes-perfiles.json",
+                "sha256": "8d6baba8b6ff104869260c2ce4543056c0ccad24bc4dcd91d5600af68792eb80"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/revision-local.json",
+                "sha256": "cd6c5080246c49fb839d3aa6e8e54c754401d890a962c78b0047ec44b95f9692"
+              }
+            ]
+          },
+          {
+            "id": "ERR-06",
+            "status": "passed",
+            "explanation": "HttpListener bajo Production expone diagnóstico seguro serializado sin páginas Development/stdout. Navegador integrado recibe y muestra el contrato; no modifica la API de producto.",
+            "code": {
+              "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+              "sha256": "de604e554ddefe84718742d0efb70254ccad3770326c4805edfaafca25076cee"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/errores-perfiles-http.mjs",
+              "sha256": "fbc9f24cbdd8b1fa24f9b21acc8719315996869b4e4fc115e832a0f1599423cc"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/errores-http-production.json",
+              "sha256": "e78ab57ab54fdda5443defe6d01f9d3d8e9bee9e0dc749cd272cd026634f38d9"
+            },
+            "testCommand": "node Tools/administracion-local/tests/errores-perfiles-http.mjs",
+            "testOutcome": "passed",
+            "additionalEvidence": [
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/aceptacion-perfiles.json",
+                "sha256": "fbfaa2d02435fbeb6b2217f75eafb96ea027f34c99992a5bbeb691b1ed151526"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/componentes-perfiles.json",
+                "sha256": "8d6baba8b6ff104869260c2ce4543056c0ccad24bc4dcd91d5600af68792eb80"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/revision-local.json",
+                "sha256": "cd6c5080246c49fb839d3aa6e8e54c754401d890a962c78b0047ec44b95f9692"
+              }
+            ]
+          },
+          {
+            "id": "ERR-07",
+            "status": "passed",
+            "explanation": "Se conserva el consumidor/envelope del asistente existente:42 casos de regresión de navegador más8 errores portables HTTP pasan. Las APIs BE-04 productivas no se modifican.",
+            "code": {
+              "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+              "sha256": "de604e554ddefe84718742d0efb70254ccad3770326c4805edfaafca25076cee"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/errores-perfiles-http.mjs",
+              "sha256": "fbc9f24cbdd8b1fa24f9b21acc8719315996869b4e4fc115e832a0f1599423cc"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/errores-http-production.json",
+              "sha256": "e78ab57ab54fdda5443defe6d01f9d3d8e9bee9e0dc749cd272cd026634f38d9"
+            },
+            "testCommand": "node Tools/administracion-local/tests/errores-perfiles-http.mjs",
+            "testOutcome": "passed",
+            "additionalEvidence": [
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/aceptacion-perfiles.json",
+                "sha256": "fbfaa2d02435fbeb6b2217f75eafb96ea027f34c99992a5bbeb691b1ed151526"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/componentes-perfiles.json",
+                "sha256": "8d6baba8b6ff104869260c2ce4543056c0ccad24bc4dcd91d5600af68792eb80"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/revision-local.json",
+                "sha256": "cd6c5080246c49fb839d3aa6e8e54c754401d890a962c78b0047ec44b95f9692"
+              }
+            ]
+          },
+          {
+            "id": "ERR-08",
+            "status": "passed",
+            "explanation": "Pruebas HTTP Production, componentes, dos bases MySQL Docker/cuenta SELECT, navegador/teclado y regresiones observadas. Los escenarios inyectados de causa complementan lecturas/SQL reales; no certifican incidentes ni producción.",
+            "code": {
+              "path": "Tools/administracion-local/src/Diagnostico.ps1",
+              "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/errores-perfiles-http.mjs",
+              "sha256": "fbc9f24cbdd8b1fa24f9b21acc8719315996869b4e4fc115e832a0f1599423cc"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/errores-http-production.json",
+              "sha256": "e78ab57ab54fdda5443defe6d01f9d3d8e9bee9e0dc749cd272cd026634f38d9"
+            },
+            "testCommand": "node Tools/administracion-local/tests/errores-perfiles-http.mjs",
+            "testOutcome": "passed",
+            "additionalEvidence": [
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/aceptacion-perfiles.json",
+                "sha256": "fbfaa2d02435fbeb6b2217f75eafb96ea027f34c99992a5bbeb691b1ed151526"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/componentes-perfiles.json",
+                "sha256": "8d6baba8b6ff104869260c2ce4543056c0ccad24bc4dcd91d5600af68792eb80"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/revision-local.json",
+                "sha256": "cd6c5080246c49fb839d3aa6e8e54c754401d890a962c78b0047ec44b95f9692"
+              }
+            ]
+          }
+        ]
+      },
+      "documentationReview": {
+        "status": "reviewed_locally",
+        "scope": "PS_HTML_JS_manual",
+        "automatedDoc01To08": "not_supported_for_ps_html_js",
+        "reason": "DOC-01..08 guía contraste manual: cuatro vistas, dos secuencias, cinco casos, inventario y contratos HTTP. No certificación Roslyn ni fidelidad completa del producto.",
+        "evidence": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/revision-local.json",
+          "sha256": "cd6c5080246c49fb839d3aa6e8e54c754401d890a962c78b0047ec44b95f9692"
+        }
+      },
+      "codeReadabilityReview": {
+        "scope": "no_production_csharp",
+        "reason": "LEG-01..08 no aplica: sin C# productivo nuevo/modificado. Firmas/retornos/causas PowerShell y estado/callbacks JS revisados manualmente.",
+        "inventory": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/04-Funciones.md",
+        "evidence": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfiles-independientes/evidencias/revision-local.json",
+          "sha256": "cd6c5080246c49fb839d3aa6e8e54c754401d890a962c78b0047ec44b95f9692"
+        }
+      }
+    },
+    {
+      "scope": "Revisión UX D-11 anterior al bloqueo de selección D-12.",
+      "reviewedAtUtc": "2026-12-04T16:23:35.109Z",
+      "sourceDigest": "dc8e428ba995491f2550daef8695b77b9c0f655a413dbbb7cbf2f459dbddc5a1",
+      "progress": {
+        "total": 80,
+        "complete": 80,
+        "remaining": 0
+      },
+      "apiErrorReview": {
+        "scope": "new_api",
+        "reason": "Nueva ruta local POST /local/perfiles/catalogo con SQL paginado; consumidores HTML propios y compatibilidad de dos rutas de perfiles existentes. Sin APIs productivas BE-04.",
+        "requirements": [
+          {
+            "id": "ERR-01",
+            "status": "passed",
+            "explanation": "POST /local/perfiles/catalogo serializa envelope previo, Code/UserMessage/RequestId y estados controlados. HTTP Production cubre tres rutas,4 causas por ruta; éxito/entrada cerrada y método/CSRF observados en Docker.",
+            "code": {
+              "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+              "sha256": "0812ce410e21ec715c621c77661c75f200dac0f9493ea184cab7def7dd2d282b"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/errores-perfiles-http.mjs",
+              "sha256": "535098c412ac4a6697258f76405962f97aa2856f9971a16e9237285ae0386306"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/errores-http-production.json",
+              "sha256": "0c99d9b8d7b88ea1815bbc66016d6d339f987f0483eddeb6be80f6c8efbd1a6f"
+            },
+            "testCommand": "ASISTENTE_QA_UX_PERMISOS=1; ASISTENTE_QA_EVIDENCIA=Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias; node Tools/administracion-local/tests/errores-perfiles-http.mjs (variables de entorno PowerShell registradas en05-Pruebas.md)",
+            "testOutcome": "passed",
+            "additionalEvidence": [
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/aceptacion-perfiles.json",
+                "sha256": "8ca9c63ecd9ede938a5f015c0ad1b443adbc7843fb52453daca06593f322b54a"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/componentes-catalogo.json",
+                "sha256": "b564e1d719656684f1e9212bd73cab80c3fa58c562864112f05dd2911a8453ea"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/revision-local.json",
+                "sha256": "390cf413826ee89b118b3a7d4bd8c7380d622018836e045389ffeb3f8b01af75"
+              }
+            ]
+          },
+          {
+            "id": "ERR-02",
+            "status": "passed",
+            "explanation": "Etapa/operación y código/detalle técnico conocido permanecen disponibles y sanitizados; desconocidos null. No se deriva diagnóstico de mensajes SQL/proveedor.",
+            "code": {
+              "path": "Tools/administracion-local/src/Diagnostico.ps1",
+              "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/errores-perfiles-http.mjs",
+              "sha256": "535098c412ac4a6697258f76405962f97aa2856f9971a16e9237285ae0386306"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/errores-http-production.json",
+              "sha256": "0c99d9b8d7b88ea1815bbc66016d6d339f987f0483eddeb6be80f6c8efbd1a6f"
+            },
+            "testCommand": "ASISTENTE_QA_UX_PERMISOS=1; ASISTENTE_QA_EVIDENCIA=Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias; node Tools/administracion-local/tests/errores-perfiles-http.mjs (variables de entorno PowerShell registradas en05-Pruebas.md)",
+            "testOutcome": "passed",
+            "additionalEvidence": [
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/aceptacion-perfiles.json",
+                "sha256": "8ca9c63ecd9ede938a5f015c0ad1b443adbc7843fb52453daca06593f322b54a"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/componentes-catalogo.json",
+                "sha256": "b564e1d719656684f1e9212bd73cab80c3fa58c562864112f05dd2911a8453ea"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/revision-local.json",
+                "sha256": "390cf413826ee89b118b3a7d4bd8c7380d622018836e045389ffeb3f8b01af75"
+              }
+            ]
+          },
+          {
+            "id": "ERR-03",
+            "status": "passed",
+            "explanation": "Función real Consultar-CatalogoPermisosPerfil conserva timeout primario y2 fallos secundarios Dispose (componente2casos). Frontera HTTP observa causa conocida, resultado fallido y compensación secundaria; sin reemplazar primaria ni exponer crudos.",
+            "code": {
+              "path": "Tools/administracion-local/src/PerfilesRbac.ps1",
+              "sha256": "0e15c060ea684b25b20968b729898bca661c6e04586e6cab9b4c2735579c9658"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/errores-perfiles-http.mjs",
+              "sha256": "535098c412ac4a6697258f76405962f97aa2856f9971a16e9237285ae0386306"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/errores-http-production.json",
+              "sha256": "0c99d9b8d7b88ea1815bbc66016d6d339f987f0483eddeb6be80f6c8efbd1a6f"
+            },
+            "testCommand": "ASISTENTE_QA_UX_PERMISOS=1; ASISTENTE_QA_EVIDENCIA=Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias; node Tools/administracion-local/tests/errores-perfiles-http.mjs (variables de entorno PowerShell registradas en05-Pruebas.md)",
+            "testOutcome": "passed",
+            "additionalEvidence": [
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/aceptacion-perfiles.json",
+                "sha256": "8ca9c63ecd9ede938a5f015c0ad1b443adbc7843fb52453daca06593f322b54a"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/componentes-catalogo.json",
+                "sha256": "b564e1d719656684f1e9212bd73cab80c3fa58c562864112f05dd2911a8453ea"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/revision-local.json",
+                "sha256": "390cf413826ee89b118b3a7d4bd8c7380d622018836e045389ffeb3f8b01af75"
+              }
+            ]
+          },
+          {
+            "id": "ERR-04",
+            "status": "passed",
+            "explanation": "HTTP Production inyecta mensaje extenso con señuelos SQL/secretos/rutas/PII; no aparecen en respuestas/logs. Catálogo usa parámetros y proyección fija; errores desconocidos no publican texto del proveedor.",
+            "code": {
+              "path": "Tools/administracion-local/src/Diagnostico.ps1",
+              "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/errores-perfiles-http.mjs",
+              "sha256": "535098c412ac4a6697258f76405962f97aa2856f9971a16e9237285ae0386306"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/errores-http-production.json",
+              "sha256": "0c99d9b8d7b88ea1815bbc66016d6d339f987f0483eddeb6be80f6c8efbd1a6f"
+            },
+            "testCommand": "ASISTENTE_QA_UX_PERMISOS=1; ASISTENTE_QA_EVIDENCIA=Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias; node Tools/administracion-local/tests/errores-perfiles-http.mjs (variables de entorno PowerShell registradas en05-Pruebas.md)",
+            "testOutcome": "passed",
+            "additionalEvidence": [
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/aceptacion-perfiles.json",
+                "sha256": "8ca9c63ecd9ede938a5f015c0ad1b443adbc7843fb52453daca06593f322b54a"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/componentes-catalogo.json",
+                "sha256": "b564e1d719656684f1e9212bd73cab80c3fa58c562864112f05dd2911a8453ea"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/revision-local.json",
+                "sha256": "390cf413826ee89b118b3a7d4bd8c7380d622018836e045389ffeb3f8b01af75"
+              }
+            ]
+          },
+          {
+            "id": "ERR-05",
+            "status": "passed",
+            "explanation": "Tres rutas correlacionan RequestId header/cuerpo/log con etapa/operación/status/duración y secundarios. UsuarioId null es pertinente al catálogo sin identidad de producto resuelta. La aceptación conserva además evento/requestId de creación de plan.",
+            "code": {
+              "path": "Tools/administracion-local/src/Diagnostico.ps1",
+              "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/errores-perfiles-http.mjs",
+              "sha256": "535098c412ac4a6697258f76405962f97aa2856f9971a16e9237285ae0386306"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/errores-http-production.json",
+              "sha256": "0c99d9b8d7b88ea1815bbc66016d6d339f987f0483eddeb6be80f6c8efbd1a6f"
+            },
+            "testCommand": "ASISTENTE_QA_UX_PERMISOS=1; ASISTENTE_QA_EVIDENCIA=Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias; node Tools/administracion-local/tests/errores-perfiles-http.mjs (variables de entorno PowerShell registradas en05-Pruebas.md)",
+            "testOutcome": "passed",
+            "additionalEvidence": [
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/aceptacion-perfiles.json",
+                "sha256": "8ca9c63ecd9ede938a5f015c0ad1b443adbc7843fb52453daca06593f322b54a"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/componentes-catalogo.json",
+                "sha256": "b564e1d719656684f1e9212bd73cab80c3fa58c562864112f05dd2911a8453ea"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/revision-local.json",
+                "sha256": "390cf413826ee89b118b3a7d4bd8c7380d622018836e045389ffeb3f8b01af75"
+              }
+            ]
+          },
+          {
+            "id": "ERR-06",
+            "status": "passed",
+            "explanation": "Pruebas HttpListener con ASPNETCORE_ENVIRONMENT Production verifican diagnóstico en respuesta HTTP sin depender de stdout/Development; navegador real consume éxito/error mediante solicitar existente.",
+            "code": {
+              "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+              "sha256": "0812ce410e21ec715c621c77661c75f200dac0f9493ea184cab7def7dd2d282b"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/errores-perfiles-http.mjs",
+              "sha256": "535098c412ac4a6697258f76405962f97aa2856f9971a16e9237285ae0386306"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/errores-http-production.json",
+              "sha256": "0c99d9b8d7b88ea1815bbc66016d6d339f987f0483eddeb6be80f6c8efbd1a6f"
+            },
+            "testCommand": "ASISTENTE_QA_UX_PERMISOS=1; ASISTENTE_QA_EVIDENCIA=Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias; node Tools/administracion-local/tests/errores-perfiles-http.mjs (variables de entorno PowerShell registradas en05-Pruebas.md)",
+            "testOutcome": "passed",
+            "additionalEvidence": [
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/aceptacion-perfiles.json",
+                "sha256": "8ca9c63ecd9ede938a5f015c0ad1b443adbc7843fb52453daca06593f322b54a"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/componentes-catalogo.json",
+                "sha256": "b564e1d719656684f1e9212bd73cab80c3fa58c562864112f05dd2911a8453ea"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/revision-local.json",
+                "sha256": "390cf413826ee89b118b3a7d4bd8c7380d622018836e045389ffeb3f8b01af75"
+              }
+            ]
+          },
+          {
+            "id": "ERR-07",
+            "status": "passed",
+            "explanation": "Ruta nueva no ensancha cuerpo ni cambia serialización de /consultas o /planes. Aceptación prueba respuesta previa sin conteos nuevos,14 casos anteriores de perfil/SQL y17 regresiones de ayuda/opcional/teclado con consumidores reales.",
+            "code": {
+              "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+              "sha256": "0812ce410e21ec715c621c77661c75f200dac0f9493ea184cab7def7dd2d282b"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/errores-perfiles-http.mjs",
+              "sha256": "535098c412ac4a6697258f76405962f97aa2856f9971a16e9237285ae0386306"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/errores-http-production.json",
+              "sha256": "0c99d9b8d7b88ea1815bbc66016d6d339f987f0483eddeb6be80f6c8efbd1a6f"
+            },
+            "testCommand": "ASISTENTE_QA_UX_PERMISOS=1; ASISTENTE_QA_EVIDENCIA=Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias; node Tools/administracion-local/tests/errores-perfiles-http.mjs (variables de entorno PowerShell registradas en05-Pruebas.md)",
+            "testOutcome": "passed",
+            "additionalEvidence": [
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/aceptacion-perfiles.json",
+                "sha256": "8ca9c63ecd9ede938a5f015c0ad1b443adbc7843fb52453daca06593f322b54a"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/componentes-catalogo.json",
+                "sha256": "b564e1d719656684f1e9212bd73cab80c3fa58c562864112f05dd2911a8453ea"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/revision-local.json",
+                "sha256": "390cf413826ee89b118b3a7d4bd8c7380d622018836e045389ffeb3f8b01af75"
+              }
+            ]
+          },
+          {
+            "id": "ERR-08",
+            "status": "passed",
+            "explanation": "Se ejecutaron25 casos Docker/HTTP/navegador,12 errores Production,2 componentes y17 regresiones de UI/ayuda/teclado; SDK y sintaxis adicionales. Evidencias/hash vigentes; no equivalen a pruebas de producto o datos reales.",
+            "code": {
+              "path": "Tools/administracion-local/src/Diagnostico.ps1",
+              "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/errores-perfiles-http.mjs",
+              "sha256": "535098c412ac4a6697258f76405962f97aa2856f9971a16e9237285ae0386306"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/errores-http-production.json",
+              "sha256": "0c99d9b8d7b88ea1815bbc66016d6d339f987f0483eddeb6be80f6c8efbd1a6f"
+            },
+            "testCommand": "ASISTENTE_QA_UX_PERMISOS=1; ASISTENTE_QA_EVIDENCIA=Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias; node Tools/administracion-local/tests/errores-perfiles-http.mjs (variables de entorno PowerShell registradas en05-Pruebas.md)",
+            "testOutcome": "passed",
+            "additionalEvidence": [
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/aceptacion-perfiles.json",
+                "sha256": "8ca9c63ecd9ede938a5f015c0ad1b443adbc7843fb52453daca06593f322b54a"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/componentes-catalogo.json",
+                "sha256": "b564e1d719656684f1e9212bd73cab80c3fa58c562864112f05dd2911a8453ea"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/revision-local.json",
+                "sha256": "390cf413826ee89b118b3a7d4bd8c7380d622018836e045389ffeb3f8b01af75"
+              }
+            ]
+          }
+        ]
+      },
+      "codeReadabilityReview": {
+        "scope": "no_production_csharp",
+        "reason": "No C# nuevo/modificado: LEG no aplica. Revisión manual de nombres/ayuda SYNOPSIS, parámetros/retornos y causas PS, funciones/estado/eventos JS.",
+        "inventory": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/04-Funciones-Y-Contrato.md",
+        "evidence": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/revision-local.json",
+          "sha256": "390cf413826ee89b118b3a7d4bd8c7380d622018836e045389ffeb3f8b01af75"
+        }
+      },
+      "documentationReview": {
+        "status": "reviewed_locally",
+        "scope": "PS_HTML_JS_manual",
+        "automatedDoc01To08": "not_supported_for_ps_html_js",
+        "reason": "DOC guía revisión manual de contrato/consumidores/funciones/casos, cuatro vistas y secuencia, con hashes actuales. No certificación Roslyn ni fidelidad completa del producto.",
+        "evidence": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ux-permisos-perfil/evidencias/revision-local.json",
+          "sha256": "390cf413826ee89b118b3a7d4bd8c7380d622018836e045389ffeb3f8b01af75"
+        }
+      }
+    },
+    {
+      "scope": "Revisión D-12 previa a alternativas SQL D-13.",
+      "reviewedAtUtc": "2026-12-04T16:57:45.565Z",
+      "sourceDigest": "b0368e72f55fcc9fc5367558006d0b71d69d72905214e850fbf398e631e25215",
+      "progress": {
+        "total": 83,
+        "complete": 83,
+        "remaining": 0
+      },
+      "apiErrorReview": {
+        "scope": "not_applicable",
+        "reason": "Solo validación de formulario anterior a HTTP y ayuda. No cambia endpoint, contrato ni manejo de errores HTTP; la revisión API D-11 se conserva como histórica."
+      },
+      "documentationReview": {
+        "status": "reviewed_locally",
+        "scope": "JS_HTML_manual",
+        "automatedDoc01To08": "not_supported_for_ps_html_js",
+        "reason": "Fuentes, inventario, tres casos, cuatro vistas y evidencia actual contrastados manualmente. Sin certificación Roslyn ni fidelidad total del producto.",
+        "evidence": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-seleccion-permisos-sin-preparar/evidencias/revision-local.json",
+          "sha256": "3e2f945f045fece0387938ed20fa4268f204d6e05073196a9a54bcb6ecf8970f"
+        }
+      },
+      "codeReadabilityReview": {
+        "scope": "no_production_csharp",
+        "reason": "Sin C# nuevo/modificado, LEG no aplica. Funciones y controles JS contrastados manualmente con inventario y regresión real.",
+        "inventory": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-seleccion-permisos-sin-preparar/README.md",
+        "evidence": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-seleccion-permisos-sin-preparar/evidencias/revision-local.json",
+          "sha256": "3e2f945f045fece0387938ed20fa4268f204d6e05073196a9a54bcb6ecf8970f"
+        }
+      }
+    },
+    {
+      "scope": "Revisión D-13 previa al selector de perfiles D-14.",
+      "reviewedAtUtc": "2026-12-04T18:29:33.411Z",
+      "sourceDigest": "e6fb6a8224acd4ce6f08aa9b59175f3bcaf343390bf1bc01d7a345cea94bf86c",
+      "progress": {
+        "total": 88,
+        "complete": 88,
+        "remaining": 0
+      },
+      "apiErrorReview": {
+        "scope": "existing_api_errors",
+        "reason": "Ampliación explícita del contrato de POST /local/paquetes (nuevo descriptor) y GET archivos (aplicacion, ausencia404), sin API de DML. ERR-01..08 aplica a transporte/errores/compatibilidad existentes.",
+        "requirements": [
+          {
+            "id": "ERR-01",
+            "status": "passed",
+            "explanation": "Contrato aditivo: POST conserva solicitud/envelope201 y GET agrega fileId aplicacion.33 casos reales comprueban seis archivos, manifest3/hashes y descarga;14 errores Production observan Code/UserMessage/message/status/RequestId.",
+            "code": {
+              "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+              "sha256": "2a6746a3c6a7f2a364fea7de2b99c4016371d3700b863c3d90839b1ee53d8280"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/sql-modos-errores-http.mjs",
+              "sha256": "ab6220ff39ae960049b309f0d8fb4d8d96442bb7d0c1539eab027f841214f1d7"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/errores-http-production.json",
+              "sha256": "61fe7db23b1ffbd2b30436de6bd08b1846f1179e58cf93f250dbc367a0b191b6"
+            },
+            "testCommand": "node Tools/administracion-local/tests/sql-modos-errores-http.mjs",
+            "testOutcome": "passed",
+            "additionalEvidence": [
+              {
+                "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+                "sha256": "c3579fe78922bc2a71021bcdcf0789799b20126e37fa703610e98d0e38d15e2c"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/aceptacion-perfiles.json",
+                "sha256": "08e39b118c4929e74b91b438e76db4dfee091ff56f0da12f557b13c7bb55b5cd"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/componentes-exportacion.json",
+                "sha256": "d805be483d139c7fdb5de6e114350ef8a512b11688b2b4efe6355a93c707ee17"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/regresion-docker.json",
+                "sha256": "e8b6e99dc497ad1f6889f203a4df6f42c1040b1ed5b150a868e7704cdae99186"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/revision-local.json",
+                "sha256": "fc0e07bcbc4aa5f428e691260a0f77b16a82d4ab86cb0e503c618d285f2cd957"
+              }
+            ]
+          },
+          {
+            "id": "ERR-02",
+            "status": "passed",
+            "explanation": "Causa conocida conserva etapa/operación/código/detalle controlados. Desconocida extensa y fallo IO real de descarga retornan técnicos null sin inventar diagnóstico ni publicar mensajes del proveedor.",
+            "code": {
+              "path": "Tools/administracion-local/src/Diagnostico.ps1",
+              "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/sql-modos-errores-http.mjs",
+              "sha256": "ab6220ff39ae960049b309f0d8fb4d8d96442bb7d0c1539eab027f841214f1d7"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/errores-http-production.json",
+              "sha256": "61fe7db23b1ffbd2b30436de6bd08b1846f1179e58cf93f250dbc367a0b191b6"
+            },
+            "testCommand": "node Tools/administracion-local/tests/sql-modos-errores-http.mjs",
+            "testOutcome": "passed",
+            "additionalEvidence": [
+              {
+                "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+                "sha256": "c3579fe78922bc2a71021bcdcf0789799b20126e37fa703610e98d0e38d15e2c"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/aceptacion-perfiles.json",
+                "sha256": "08e39b118c4929e74b91b438e76db4dfee091ff56f0da12f557b13c7bb55b5cd"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/componentes-exportacion.json",
+                "sha256": "d805be483d139c7fdb5de6e114350ef8a512b11688b2b4efe6355a93c707ee17"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/regresion-docker.json",
+                "sha256": "e8b6e99dc497ad1f6889f203a4df6f42c1040b1ed5b150a868e7704cdae99186"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/revision-local.json",
+                "sha256": "fc0e07bcbc4aa5f428e691260a0f77b16a82d4ab86cb0e503c618d285f2cd957"
+              }
+            ]
+          },
+          {
+            "id": "ERR-03",
+            "status": "passed",
+            "explanation": "Exportar-PaqueteRbac real preserva timeout al fallar nueva alternativa; segundo componente provoca además fallo IO real de limpieza y conserva primaria/secundaria. HTTP Production incluye resultado fallido sin excepción y secundario; falla real de evento SQL revierte ambos cambios con cliente que aborta.",
+            "code": {
+              "path": "Tools/administracion-local/src/PaquetesSql.ps1",
+              "sha256": "5c9c81572b17e3fcf309d07078b174287ba5633a6223c6c4c2e43c07b1881af1"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/sql-modos-errores-http.mjs",
+              "sha256": "ab6220ff39ae960049b309f0d8fb4d8d96442bb7d0c1539eab027f841214f1d7"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/errores-http-production.json",
+              "sha256": "61fe7db23b1ffbd2b30436de6bd08b1846f1179e58cf93f250dbc367a0b191b6"
+            },
+            "testCommand": "node Tools/administracion-local/tests/sql-modos-errores-http.mjs",
+            "testOutcome": "passed",
+            "additionalEvidence": [
+              {
+                "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+                "sha256": "c3579fe78922bc2a71021bcdcf0789799b20126e37fa703610e98d0e38d15e2c"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/aceptacion-perfiles.json",
+                "sha256": "08e39b118c4929e74b91b438e76db4dfee091ff56f0da12f557b13c7bb55b5cd"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/componentes-exportacion.json",
+                "sha256": "d805be483d139c7fdb5de6e114350ef8a512b11688b2b4efe6355a93c707ee17"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/regresion-docker.json",
+                "sha256": "e8b6e99dc497ad1f6889f203a4df6f42c1040b1ed5b150a868e7704cdae99186"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/revision-local.json",
+                "sha256": "fc0e07bcbc4aa5f428e691260a0f77b16a82d4ab86cb0e503c618d285f2cd957"
+              }
+            ]
+          },
+          {
+            "id": "ERR-04",
+            "status": "passed",
+            "explanation": "Harness Production usa señuelos extensos de SQL/secretos/rutas/PII y comprueba ausencia en respuesta/log. Descarga con IO real no revela ruta ni Exception/StackTrace. Archivos SQL son descarga autorizada de negocio, nunca diagnóstico/log.",
+            "code": {
+              "path": "Tools/administracion-local/src/Diagnostico.ps1",
+              "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/sql-modos-errores-http.mjs",
+              "sha256": "ab6220ff39ae960049b309f0d8fb4d8d96442bb7d0c1539eab027f841214f1d7"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/errores-http-production.json",
+              "sha256": "61fe7db23b1ffbd2b30436de6bd08b1846f1179e58cf93f250dbc367a0b191b6"
+            },
+            "testCommand": "node Tools/administracion-local/tests/sql-modos-errores-http.mjs",
+            "testOutcome": "passed",
+            "additionalEvidence": [
+              {
+                "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+                "sha256": "c3579fe78922bc2a71021bcdcf0789799b20126e37fa703610e98d0e38d15e2c"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/aceptacion-perfiles.json",
+                "sha256": "08e39b118c4929e74b91b438e76db4dfee091ff56f0da12f557b13c7bb55b5cd"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/componentes-exportacion.json",
+                "sha256": "d805be483d139c7fdb5de6e114350ef8a512b11688b2b4efe6355a93c707ee17"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/regresion-docker.json",
+                "sha256": "e8b6e99dc497ad1f6889f203a4df6f42c1040b1ed5b150a868e7704cdae99186"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/revision-local.json",
+                "sha256": "fc0e07bcbc4aa5f428e691260a0f77b16a82d4ab86cb0e503c618d285f2cd957"
+              }
+            ]
+          },
+          {
+            "id": "ERR-05",
+            "status": "passed",
+            "explanation": "RequestId correlaciona header/cuerpo/log con stage/operation/status/duración; metadatos de usuario null donde no se resuelve identidad del producto. Éxitos de descarga llevan X-Request-Id y negativos verifican correlación. No se registran SQL/credenciales/rutas.",
+            "code": {
+              "path": "Tools/administracion-local/src/Diagnostico.ps1",
+              "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/sql-modos-errores-http.mjs",
+              "sha256": "ab6220ff39ae960049b309f0d8fb4d8d96442bb7d0c1539eab027f841214f1d7"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/errores-http-production.json",
+              "sha256": "61fe7db23b1ffbd2b30436de6bd08b1846f1179e58cf93f250dbc367a0b191b6"
+            },
+            "testCommand": "node Tools/administracion-local/tests/sql-modos-errores-http.mjs",
+            "testOutcome": "passed",
+            "additionalEvidence": [
+              {
+                "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+                "sha256": "c3579fe78922bc2a71021bcdcf0789799b20126e37fa703610e98d0e38d15e2c"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/aceptacion-perfiles.json",
+                "sha256": "08e39b118c4929e74b91b438e76db4dfee091ff56f0da12f557b13c7bb55b5cd"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/componentes-exportacion.json",
+                "sha256": "d805be483d139c7fdb5de6e114350ef8a512b11688b2b4efe6355a93c707ee17"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/regresion-docker.json",
+                "sha256": "e8b6e99dc497ad1f6889f203a4df6f42c1040b1ed5b150a868e7704cdae99186"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/revision-local.json",
+                "sha256": "fc0e07bcbc4aa5f428e691260a0f77b16a82d4ab86cb0e503c618d285f2cd957"
+              }
+            ]
+          },
+          {
+            "id": "ERR-06",
+            "status": "passed",
+            "explanation": "HttpListener con Production devuelve diagnóstico seguro observable por HTTP, sin Development/stdout. Consumidores reales de3 áreas muestran/descargan ensayo y aplicación, sin ejecutar SQL ni requerir edición manual.",
+            "code": {
+              "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+              "sha256": "2a6746a3c6a7f2a364fea7de2b99c4016371d3700b863c3d90839b1ee53d8280"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/sql-modos-errores-http.mjs",
+              "sha256": "ab6220ff39ae960049b309f0d8fb4d8d96442bb7d0c1539eab027f841214f1d7"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/errores-http-production.json",
+              "sha256": "61fe7db23b1ffbd2b30436de6bd08b1846f1179e58cf93f250dbc367a0b191b6"
+            },
+            "testCommand": "node Tools/administracion-local/tests/sql-modos-errores-http.mjs",
+            "testOutcome": "passed",
+            "additionalEvidence": [
+              {
+                "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+                "sha256": "c3579fe78922bc2a71021bcdcf0789799b20126e37fa703610e98d0e38d15e2c"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/aceptacion-perfiles.json",
+                "sha256": "08e39b118c4929e74b91b438e76db4dfee091ff56f0da12f557b13c7bb55b5cd"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/componentes-exportacion.json",
+                "sha256": "d805be483d139c7fdb5de6e114350ef8a512b11688b2b4efe6355a93c707ee17"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/regresion-docker.json",
+                "sha256": "e8b6e99dc497ad1f6889f203a4df6f42c1040b1ed5b150a868e7704cdae99186"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/revision-local.json",
+                "sha256": "fc0e07bcbc4aa5f428e691260a0f77b16a82d4ab86cb0e503c618d285f2cd957"
+              }
+            ]
+          },
+          {
+            "id": "ERR-07",
+            "status": "passed",
+            "explanation": "Se inspeccionaron solicitudes/serializador/consumidores y enum previo.29 casos de compatibilidad de menús/asignación/OCR y navegador,33 perfiles/UX/modos y14 ayuda/bloqueos pasan. Rutas/fileIds previos y significados de message/status se conservan; ausencia en paquete legado ahora404 explícito, observado por HTTP.",
+            "code": {
+              "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+              "sha256": "2a6746a3c6a7f2a364fea7de2b99c4016371d3700b863c3d90839b1ee53d8280"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/sql-modos-errores-http.mjs",
+              "sha256": "ab6220ff39ae960049b309f0d8fb4d8d96442bb7d0c1539eab027f841214f1d7"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/errores-http-production.json",
+              "sha256": "61fe7db23b1ffbd2b30436de6bd08b1846f1179e58cf93f250dbc367a0b191b6"
+            },
+            "testCommand": "node Tools/administracion-local/tests/sql-modos-errores-http.mjs",
+            "testOutcome": "passed",
+            "additionalEvidence": [
+              {
+                "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+                "sha256": "c3579fe78922bc2a71021bcdcf0789799b20126e37fa703610e98d0e38d15e2c"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/aceptacion-perfiles.json",
+                "sha256": "08e39b118c4929e74b91b438e76db4dfee091ff56f0da12f557b13c7bb55b5cd"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/componentes-exportacion.json",
+                "sha256": "d805be483d139c7fdb5de6e114350ef8a512b11688b2b4efe6355a93c707ee17"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/regresion-docker.json",
+                "sha256": "e8b6e99dc497ad1f6889f203a4df6f42c1040b1ed5b150a868e7704cdae99186"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/revision-local.json",
+                "sha256": "fc0e07bcbc4aa5f428e691260a0f77b16a82d4ab86cb0e503c618d285f2cd957"
+              }
+            ]
+          },
+          {
+            "id": "ERR-08",
+            "status": "passed",
+            "explanation": "92 casos actuales más SDK/sintaxis/OpenSpec: archivos SQL reales y transacciones Docker,3 consumidores navegador, errores/correlación/sanitización Production y propagación real del exportador. Hashes vinculan fuentes/tests/resultados; no se certifica producción ni incidentes reales.",
+            "code": {
+              "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+              "sha256": "2a6746a3c6a7f2a364fea7de2b99c4016371d3700b863c3d90839b1ee53d8280"
+            },
+            "test": {
+              "path": "Tools/administracion-local/tests/sql-modos-errores-http.mjs",
+              "sha256": "ab6220ff39ae960049b309f0d8fb4d8d96442bb7d0c1539eab027f841214f1d7"
+            },
+            "result": {
+              "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/errores-http-production.json",
+              "sha256": "61fe7db23b1ffbd2b30436de6bd08b1846f1179e58cf93f250dbc367a0b191b6"
+            },
+            "testCommand": "node Tools/administracion-local/tests/sql-modos-errores-http.mjs",
+            "testOutcome": "passed",
+            "additionalEvidence": [
+              {
+                "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+                "sha256": "c3579fe78922bc2a71021bcdcf0789799b20126e37fa703610e98d0e38d15e2c"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/aceptacion-perfiles.json",
+                "sha256": "08e39b118c4929e74b91b438e76db4dfee091ff56f0da12f557b13c7bb55b5cd"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/componentes-exportacion.json",
+                "sha256": "d805be483d139c7fdb5de6e114350ef8a512b11688b2b4efe6355a93c707ee17"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/regresion-docker.json",
+                "sha256": "e8b6e99dc497ad1f6889f203a4df6f42c1040b1ed5b150a868e7704cdae99186"
+              },
+              {
+                "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/revision-local.json",
+                "sha256": "fc0e07bcbc4aa5f428e691260a0f77b16a82d4ab86cb0e503c618d285f2cd957"
+              }
+            ]
+          }
+        ]
+      },
+      "codeReadabilityReview": {
+        "scope": "no_production_csharp",
+        "reason": "LEG C# no aplica. Nuevas funciones PS en español con SYNOPSIS, parámetros reales y retorno, delegación tipada sin sustitución SQL; funciones/UI revisadas manualmente.",
+        "inventory": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/04-Funciones-Y-Contrato.md",
+        "evidence": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/revision-local.json",
+          "sha256": "fc0e07bcbc4aa5f428e691260a0f77b16a82d4ab86cb0e503c618d285f2cd957"
+        }
+      },
+      "documentationReview": {
+        "status": "reviewed_locally",
+        "scope": "PS_HTML_JS_manual",
+        "automatedDoc01To08": "not_supported_for_ps_html_js",
+        "reason": "DOC guía contraste manual de fuentes/firmas/inventario/casos, cuatro vistas y dos secuencias, con pruebas y hashes vigentes. Sin certificación Roslyn ni fidelidad total del producto.",
+        "evidence": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ensayo-aplicacion/evidencias/revision-local.json",
+          "sha256": "fc0e07bcbc4aa5f428e691260a0f77b16a82d4ab86cb0e503c618d285f2cd957"
+        }
+      }
+    },
+    {
+      "scope": "D-14 selector de perfiles: dictamen previo preservado, no reutilizado para certificar D-15.",
+      "apiErrorReview": {
+        "scope": "not_applicable",
+        "reason": "Solo frontend/ayuda y datos de campos del contrato portable ya existente. Se consume /local/consultas (operation perfiles) y plan previo sin modificar ruta, contrato, serialización, autorización ni errores HTTP. Revisión API D-13 preservada como histórica."
+      },
+      "codeReadabilityReview": {
+        "scope": "no_production_csharp",
+        "reason": "Sin C# nuevo/modificado. Funciones/estado/eventos JS y semántica backend de contexto contrastados manualmente.",
+        "inventory": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-selector-perfil-existente/README.md",
+        "evidence": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-selector-perfil-existente/evidencias/revision-local.json",
+          "sha256": "cc6bb26714fba4f090eb152a604a53b5e3199d06932f72f2c4b543cd361ac72e"
+        }
+      },
+      "documentationReview": {
+        "status": "reviewed_locally",
+        "scope": "JS_HTML_manual",
+        "automatedDoc01To08": "not_supported_for_ps_html_js",
+        "reason": "Fuentes, firmas/inventario, cuatro casos/cuatro vistas, consultas y consumidores reales con hashes actuales. Sin certificación Roslyn ni fidelidad total del producto.",
+        "evidence": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-selector-perfil-existente/evidencias/revision-local.json",
+          "sha256": "cc6bb26714fba4f090eb152a604a53b5e3199d06932f72f2c4b543cd361ac72e"
+        }
+      },
+      "sourceDigest": "10efa137232f9f8dec16d8036a57dbb28bce81507f01a4ab6f233daf2a9fee88",
+      "reviewedAtUtc": "2026-12-04T22:21:42.089Z"
+    },
+    {
+      "scope": "D-15 previo a SQL autonomo D-16; dictamen historico conservado, sin reutilizar como aceptacion actual.",
+      "review": {
+        "phase": "implementation",
+        "status": "implemented_locally",
+        "note": "D-15 implementado: solo salidas SQL, personas tipadas/configuradas en00, sellos en02 y verificacion SQL03.96/96 tareas;68 casos actuales mas sintaxis. Sin bases reales/publicacion.",
+        "apiErrorReview": {
+          "scope": "not_applicable",
+          "reason": "Solo generacion de archivos SQL y condiciones SQL del paquete existente. Sin cambios de UI, rutas, contrato, serializacion, autorizacion o manejo de errores HTTP. Dictamenes API anteriores preservados en historicalReviews."
+        },
+        "codeReadabilityReview": {
+          "scope": "no_production_csharp",
+          "reason": "LEG C# no aplica: sin C# nuevo/modificado. Proyeccion PS tipada y lista cerrada de variables, sin reemplazo numerico global; firmas y semantica revisadas manualmente.",
+          "inventory": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-variables-personas-sql/README.md",
+          "evidence": {
+            "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-variables-personas-sql/evidencias/revision-local.json",
+            "sha256": "c0c5ddce5b7831b516c646895b6cd40d31ffe77c4e48a52f499b8890ffbd9ae1"
+          }
+        },
+        "documentationReview": {
+          "status": "reviewed_locally",
+          "scope": "PS_SQL_manual",
+          "automatedDoc01To08": "not_supported_for_ps_sql",
+          "reason": "DOC-01..08 contrastados manualmente: alcance, inventario/firmas, cuatro vistas/cuatro casos y evidencia con hashes actuales. Sin certificacion Roslyn ni fidelidad total del producto.",
+          "evidence": {
+            "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-variables-personas-sql/evidencias/revision-local.json",
+            "sha256": "c0c5ddce5b7831b516c646895b6cd40d31ffe77c4e48a52f499b8890ffbd9ae1"
+          }
+        },
+        "reviewedAtUtc": "2026-12-04T23:55:00.490Z",
+        "sourceDigest": "c2b9c37bfa7fb0f5d89fe4c967988998bb51ecc4d0d1b3cda9afd1b07091f700",
+        "progress": {
+          "total": 96,
+          "complete": 96,
+          "remaining": 0
+        },
+        "head": "cd512b8eca54aa6786b2c70897662a72a551096b",
+        "uncommitted": true
+      }
+    },
+    {
+      "scope": "D-16 previo a compactacion D-17; evidencia historica preservada, sin reutilizar PASS para las fuentes actuales.",
+      "review": {
+        "phase": "implementation",
+        "status": "implemented_locally",
+        "note": "D-16 implementado: cuatro SQL autonomos, configuracion por archivo, transacciones propias y comprobaciones individuales. 101/101 tareas;107 casos actuales mas sintaxis, SDK y OpenSpec. Asistente reiniciado. Sin SQL en bases reales, archivo OpenSpec o publicacion.",
+        "apiErrorReview": {
+          "scope": "not_applicable",
+          "reason": "Solo cambia contenido SQL/HTML de archivos descargados y textos de operacion. Manifiesto de contenido version4 conserva estructura e IDs. No se modifican rutas, contratos de peticion/envelope/respuesta HTTP, serializacion, autorizacion ni manejo de errores. Regresion HTTP Production y descargas con integridad ejecutadas; dictamenes ERR anteriores historicos preservados."
+        },
+        "codeReadabilityReview": {
+          "scope": "no_production_csharp",
+          "reason": "Sin metodos/interfaces/constructores C# de produccion afectados. Funciones PS nuevas descriptivas en espanol y semantica revisada manualmente; inventario incluye funcion interna retirada. No certificacion Roslyn sobre PS/JS/SQL.",
+          "inventory": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-autonomo/README.md",
+          "evidence": {
+            "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-autonomo/evidencias/revision-local.json",
+            "sha256": "ccec2fd0398509f1f0e8ef29625bc35ad8c75c2cf40ce286db667ec133c63569"
+          }
+        },
+        "documentationReview": {
+          "status": "reviewed_locally",
+          "scope": "PS_JS_SQL_manual",
+          "automatedDoc01To08": "not_supported_for_ps_sql",
+          "reason": "DOC-01..08 contrastados manualmente: alcance/contexto/exclusiones, nueve funciones/firma/retorno, cuatro vistas y cuatro casos, pruebas y hashes actuales. Verificacion estructural acotada; no certifica fidelidad completa del comportamiento.",
+          "evidence": {
+            "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-autonomo/evidencias/revision-local.json",
+            "sha256": "ccec2fd0398509f1f0e8ef29625bc35ad8c75c2cf40ce286db667ec133c63569"
+          }
+        },
+        "reviewedAtUtc": "2026-12-05T15:34:40.724Z",
+        "sourceDigest": "9a03a89f8b9dbbf269dd5e6ff0f65273e2410c4f508648c4e6446c257502e895",
+        "progress": {
+          "total": 101,
+          "complete": 101,
+          "remaining": 0
+        },
+        "head": "cd512b8eca54aa6786b2c70897662a72a551096b",
+        "uncommitted": true
+      }
+    },
+    {
+      "scope": "D-17 previo a correccion D-18: SELECT global no ejercito SET de acumulacion; historial conservado sin reutilizar PASS.",
+      "review": {
+        "phase": "implementation",
+        "status": "implemented_locally",
+        "note": "D-17 implementado: SQL compacto, CASE exacto por tabla y una acumulacion por condicion, con autonomia y guardas conservadas.105/105 tareas,116 casos actuales y40 salidas medidas. SELECT real5.1.37 correcto; DML solo Docker5.7. Sitio reiniciado. Sin archivo OpenSpec/publicacion.",
+        "apiErrorReview": {
+          "scope": "not_applicable",
+          "reason": "Compactacion del contenido SQL de los archivos existentes; no cambia estructura/IDs/templateVersion4 ni rutas, contratos HTTP, serializacion, autorizacion o errores. Regresion HTTP Production/descargas actual ejecutada. Revisiones ERR previas conservadas como historicas."
+        },
+        "codeReadabilityReview": {
+          "scope": "no_production_csharp",
+          "reason": "Sin C# de produccion nuevo/modificado. Cinco funciones PS nuevas/modificadas con nombres descriptivos, firmas y semantica revisados manualmente. Sin certificacion Roslyn sobre PS/SQL.",
+          "inventory": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-compacto/README.md",
+          "evidence": {
+            "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-compacto/evidencias/revision-local.json",
+            "sha256": "cbc9c8d2bde0d891cad1d1ffea15c343b84f9b2c5d4714fcef56f629fcc98907"
+          }
+        },
+        "documentationReview": {
+          "status": "reviewed_locally",
+          "scope": "PS_SQL_manual",
+          "automatedDoc01To08": "not_supported_for_ps_sql",
+          "reason": "DOC-01..08 contrastados manualmente: fuentes/contexto/exclusiones, cinco firmas/retornos, cuatro vistas/casos, comparacion antes/despues y evidencia actual con hashes. No certifica fidelidad total ni DML5.1.",
+          "evidence": {
+            "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-compacto/evidencias/revision-local.json",
+            "sha256": "cbc9c8d2bde0d891cad1d1ffea15c343b84f9b2c5d4714fcef56f629fcc98907"
+          }
+        },
+        "reviewedAtUtc": "2026-12-05T17:03:36.663Z",
+        "sourceDigest": "d04ca1a3c8f1dfdecf4061888d97dbcf8d4ff4684930eff403288831b4672b00",
+        "progress": {
+          "total": 105,
+          "complete": 105,
+          "remaining": 0
+        },
+        "head": "cd512b8eca54aa6786b2c70897662a72a551096b",
+        "uncommitted": true
+      }
+    }
+  ],
+  "reviewedAtUtc": "2026-12-05T21:38:10.280Z",
+  "sourceDigest": "a62526690e6315d39b89b25968e4483fe97b5969e42fff0ef42af6bccb28cff5",
+  "progress": {
+    "total": 110,
+    "complete": 110,
+    "remaining": 0
+  },
+  "head": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "uncommitted": true
 }

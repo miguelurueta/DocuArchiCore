@@ -1,0 +1,27 @@
+{
+  "resultado": "passed",
+  "fechaUtc": "2026-12-03T17:32:24.878Z",
+  "command": "node .tmp/verificar-integridad-orden.mjs",
+  "alcance": "Correspondencia documental SVG/metadatos y orden/fuente. Navegador/HTTP con fixture y file offline. No ejecuta DDL/DML ni scripts del paquete.",
+  "entidades": 7,
+  "fkPrincipales": 6,
+  "fkAuditoria": 8,
+  "pkColumnas": 10,
+  "idPadreSoloLogico": true,
+  "restriccionesRestrict": true,
+  "ordenEscritura": [
+    "adm_permiso",
+    "adm_perfil",
+    "ra_menu_principal",
+    "adm_menu_permiso",
+    "adm_perfil_permiso",
+    "adm_usuario_perfil",
+    "ra_menu_principal"
+  ],
+  "manualHttp": true,
+  "manualFileOffline": true,
+  "movil320SinDesbordamiento": true,
+  "scrollTeclado": true,
+  "impresion": true,
+  "erroresJs": 0
+}

@@ -1,0 +1,153 @@
+{
+  "resultado": "reviewed_locally",
+  "fechaUtc": "2026-12-04T23:55:00.490Z",
+  "reviewedBy": "Codex",
+  "scope": "D-15/RQ-43..45/tareas17: solo salidas SQL del asistente existente",
+  "head": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "uncommitted": true,
+  "sourceDigest": "c2b9c37bfa7fb0f5d89fe4c967988998bb51ecc4d0d1b3cda9afd1b07091f700",
+  "sources": [
+    {
+      "path": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "sha256": "f6d480817d3f9f29949e814116c89743881bca90221f41d47bb9225d626689d6"
+    },
+    {
+      "path": "Tools/administracion-local/src/AlcancePlanRbac.ps1",
+      "sha256": "29e632d99c11b89148df54d0dab14c75411f272d61a7820c7941528f710ecf55"
+    }
+  ],
+  "contextSources": [
+    {
+      "path": "Tools/administracion-local/src/PlanRbac.ps1",
+      "sha256": "40530cefcb7a7dbdb9b1bf636c6178939ba1c75e3018690030c83273b7403c5b"
+    },
+    {
+      "path": "Tools/administracion-local/src/PerfilesRbac.ps1",
+      "sha256": "0e15c060ea684b25b20968b729898bca661c6e04586e6cab9b4c2735579c9658"
+    },
+    {
+      "path": "Tools/administracion-local/src/DesplieguesRbac.ps1",
+      "sha256": "8c34aa37c027f75ce487d043c5a2a4e4e66279c8455d0a5b57d968a6d8aabb4d"
+    },
+    {
+      "path": "Tools/administracion-local/src/PlantillasRbac.ps1",
+      "sha256": "159c7d966d0b945b07d6a24ef938470f28b60c0b073729a7ea7907f802e4cf12"
+    },
+    {
+      "path": "Tools/administracion-local/src/ConsultasRbac.ps1",
+      "sha256": "004e98dbb29cd2a5af3fc8c6f63c8f0c04480b7fc48a86684ede0946b7d64d1e"
+    },
+    {
+      "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "sha256": "2a6746a3c6a7f2a364fea7de2b99c4016371d3700b863c3d90839b1ee53d8280"
+    }
+  ],
+  "tests": [
+    {
+      "path": "Tools/administracion-local/tests/sql-variables-aceptacion.mjs",
+      "sha256": "dce33d882ac53f913e7ad2bfdf7b8cd627ec227ca1ef667f473d72d436ae88f5"
+    },
+    {
+      "path": "Tools/administracion-local/tests/casos-sql-variables.mjs",
+      "sha256": "7e804b675f01e73449d97c141fc14ca9fa61ad2c5d291a793b915261368a8f66"
+    },
+    {
+      "path": "Tools/administracion-local/tests/perfiles-aceptacion.mjs",
+      "sha256": "346f4e1da8c4d82b3771b2775b1d0ec9d565054a00f6181453588aa720fca07f"
+    },
+    {
+      "path": "Tools/administracion-local/tests/aceptacion.mjs",
+      "sha256": "c4167f4cb358ceab6af6e42d31e5057536a87985d6c4d34c97db8845a9fbda82"
+    },
+    {
+      "path": "Tools/administracion-local/tests/perfiles-componentes.ps1",
+      "sha256": "a1548802b7bbe7c245371c585b403bbc6628ef10f9ad5f0f9bfbb92649462b6c"
+    },
+    {
+      "path": "Tools/administracion-local/tests/sql-modos-componentes.ps1",
+      "sha256": "61611d6d7ea336b974f82154c23b3da661364a0d673030e63dba634353be216f"
+    },
+    {
+      "path": "Tools/administracion-local/tests/validar-sintaxis.ps1",
+      "sha256": "1bcb313e122569902f74843c42eb2f0a64347b8526e9357f58705c1ab8cc0991"
+    },
+    {
+      "path": "Tools/administracion-local/tests/verificar-sql-variables-documentacion.mjs",
+      "sha256": "49fe94204c09d486e345e7efb52154757ccd5df70ea709d382d43041bf86b2c5"
+    }
+  ],
+  "documents": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-variables-personas-sql/README.md",
+      "sha256": "b60c59b5635962d2751302aade328703e0d0abae56dd25b5d85fbe198992d116"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/tasks.md",
+      "sha256": "aff5548965a86afb127311513fe74e2595451e015b16ff1201fe769bab288eee"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/design.md",
+      "sha256": "bcb9c3aa734187fef2199184478ac8a34492997f07e01c51df4840124524d44b"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/README.md",
+      "sha256": "814e6653a4f81e688b1f3054f3aac8fcf4f202da62cde16d0792ebca5990a7d0"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/trazabilidad.md",
+      "sha256": "1812eb53d5dcaffe3c920a550edfaaa51b1928e6b7d0d57ef71f3e551bb5f707"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/specs/admin-assistant-sql-person-variables/spec.md",
+      "sha256": "3296ef52a6db3d9e42fc263d9244388b76e32b8264f26d092fe8c1fa4c0d2c4d"
+    }
+  ],
+  "results": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-variables-personas-sql/evidencias/aceptacion-perfiles.json",
+      "sha256": "575752fc1a0396541ba4df70151b549fc828bd618ac077b15c4731dee15d28ef",
+      "cases": 25
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-variables-personas-sql/evidencias/regresion-docker.json",
+      "sha256": "2e5001499d3814cd98547e5086dd79ea690d53242cb52bf6a2445dbb8a431f63",
+      "cases": 28
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-variables-personas-sql/evidencias/perfiles-componentes.json",
+      "sha256": "e08baee84a054570b8b0c9923dc105ca615b3fbd944cb256e0005add4badad09",
+      "cases": 13
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-variables-personas-sql/evidencias/sql-modos-componentes.json",
+      "sha256": "5775933e748e688490fd5df05e994344f918ad4d5a35a521ab6188895f9cb625",
+      "cases": 2
+    }
+  ],
+  "totalCases": 68,
+  "syntax": "Sintaxis PowerShell: correcta",
+  "commands": [
+    "node Tools/administracion-local/tests/sql-variables-aceptacion.mjs",
+    "$env:ASISTENTE_QA_EVIDENCIA='Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-variables-personas-sql/evidencias'; node Tools/administracion-local/tests/aceptacion.mjs",
+    "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/administracion-local/tests/perfiles-componentes.ps1 -Salida Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-variables-personas-sql/evidencias/perfiles-componentes.json",
+    "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/administracion-local/tests/sql-modos-componentes.ps1 -Salida Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-variables-personas-sql/evidencias/sql-modos-componentes.json",
+    "node Tools/administracion-local/tests/verificar-sql-variables-documentacion.mjs"
+  ],
+  "manualReview": {
+    "pending": [],
+    "DOC01": "Dos fuentes PS documentadas; modelo y transporte como contexto; exclusiones explicitas.",
+    "DOC02": "Cuatro vistas requeridas comprobadas independientemente de su inventario.",
+    "DOC03": "Funciones/tablas code reales; DBA/servidor externos; archivos/estados conceptuales.",
+    "DOC04": "Firmas e inventario PS contrastados manualmente; sin Roslyn/C# aplicable.",
+    "DOC05": "Tabla repo/tipo/ruta/clase/nombre/parametros/retorno/dependencias revisada.",
+    "DOC06": "Cuatro casos, precondiciones/alternativas/errores/resultados; sin endpoints nuevos.",
+    "DOC07": "68 casos actuales mas sintaxis; hashes actuales; revision semantica PS/SQL limitada al alcance.",
+    "DOC08": "Comandos/resultados/reportes preservados; sin afirmar fidelidad total ni certificacion documental automatica."
+  },
+  "limits": [
+    "Docker MySQL5.7 sintetico, no certifica MySQL5.1 ni bases reales",
+    "Verificacion HTTP conserva IDs del plan original; SQL03 consume variables",
+    "Sin UI/contratos API/C#/CI nuevos; revisiones previas historicas",
+    "Conteo/estructura documental y revision manual no prueban fidelidad total del producto"
+  ]
+}

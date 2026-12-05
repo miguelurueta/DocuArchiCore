@@ -1,0 +1,225 @@
+{
+  "phase": "prompt_and_sql_only",
+  "checkedAtUtc": "2026-12-01T12:30:02.392Z",
+  "head": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "sourceTreeIncludesUncommittedChanges": true,
+  "meaning": "Inspeccion de fuentes locales, enlaces e integridad; no inventario de una base real ni prueba de API.",
+  "sources": [
+    {
+      "file": "Docs/Architecture/Administracion/Sql/01-admin-rbac-menu-base.sql",
+      "sha256": "7be6be95a9a981401d54e56c80426effb07f7cc38f31658b88e3021a6fbb7960"
+    },
+    {
+      "file": "Docs/Architecture/Administracion/Core/PROMPT-BE-02-PERMISOS-CLAIMS-ADMINISTRADOR.md",
+      "sha256": "48e20686325a15c27da6286447d56d79a7fc734dac87097268e45f71310f16b4"
+    },
+    {
+      "file": "../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/IRbacPermissionRepository.cs",
+      "sha256": "52140c0bc01d5f41224f50f2113ee74b15ee5cc916728a1c2fefa62adfb8f926"
+    },
+    {
+      "file": "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/AdministracionClaimsProvider.cs",
+      "sha256": "982b42cf31592e0301d80b7e202caf6934b9c11d873eade8a493f6b52df5367a"
+    },
+    {
+      "file": "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/PermissionClaimsOrchestrator.cs",
+      "sha256": "951565ad9059b8f2e1f20dabd8d9212db2cb358f53a028246fec1f2f40cd6660"
+    },
+    {
+      "file": "../MiApp.Services/Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs",
+      "sha256": "8a0eff42e6ed743df20a2d056f10507bbe9563855ff83241b48208cf762e9291"
+    },
+    {
+      "file": "../MiApp.Services/Service/Seguridad/Autorizacion/Extensiones/AuthorizationExtensions.cs",
+      "sha256": "f2b27a98699c0b4e943993dd41c81bcafc930954fa7486f8bfab2eb9bf62083c"
+    },
+    {
+      "file": "../MiApp.Services/Service/Seguridad/Autorizacion/Extensiones/ServiceCollectionExtensions.cs",
+      "sha256": "c4a59ff922e3383261b7228b65e44dac55728209d4ed5969d7ab2990d84fb10a"
+    },
+    {
+      "file": "../MiApp.Services/Service/Seguridad/Autorizacion/Permisos/PermissionCatalogRegistry.cs",
+      "sha256": "996b411a8a0d8445e924a31643322dbcedd4b1fe5305e69c5cb7969c4c1d3c3f"
+    },
+    {
+      "file": "../MiApp.Services/Service/Seguridad/Autorizacion/Permisos/PermissionClaimNormalizer.cs",
+      "sha256": "c6efa6d37255460959237b7a0e00c4cf9da0357a2bc23c0242988cc4a3e4f242"
+    },
+    {
+      "file": "../DocuArchiCore.Abstractions/Security/ISesionActual.cs",
+      "sha256": "deb8e15d0c56748a010ddbb04d1f0296b07503fde7bd5bb3e0a10755495ec4f6"
+    },
+    {
+      "file": "../DocuArchi.Api/Infrastructure/DependencyInjection/AdministracionServiceCollectionExtensions.cs",
+      "sha256": "961b9ca00881735bd549c040d77c5fccf96f822bddfe6e1d2ac11758f27d60cf"
+    },
+    {
+      "file": "../MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.cs",
+      "sha256": "84ee22739b30046465acef5b14bb93c6809fe36de0fdd5751adea4df4548c9ee"
+    },
+    {
+      "file": "../MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.Transactions.cs",
+      "sha256": "557ec03fed05eb286d7621c38e2a3a4f4a253bbea4d49a77b1a45e8de0e1e4fe"
+    },
+    {
+      "file": "../MiApp.Repository/Repositorio/DataAccess/DbConnectionFactory.cs",
+      "sha256": "f4f59cd65d0b553425165d61cff51bad84610268a8dd2a7ee1488b5c452f8feb"
+    },
+    {
+      "file": "../MiApp.Repository/Repositorio/GestorDocumental/Common/Audit/ILogDocuarchiRepository.cs",
+      "sha256": "3c30850f564c32cb9c7c45b63a3acc97a9403bc1025c895541caa69eba121e04"
+    },
+    {
+      "file": "../MiApp.Models/Models/GestorDocumental/Common/Audit/LogDocuarchiEntryModel.cs",
+      "sha256": "6610b7902afbc80f0fb9d6d63e68f4ad35ee63f933c3da4733e493c85fe6ad7a"
+    },
+    {
+      "file": "../MiApp.Models/Models/GestorDocumental/Common/Audit/AuditModuleCatalog.cs",
+      "sha256": "62e012c31768967164c604237053bf28d07e5896a2cfccd119a8c90a09a1f6fc"
+    },
+    {
+      "file": "../MiApp.DTOs/DTOs/Utilidades/AppResponses.cs",
+      "sha256": "e3f4632945fb4fb4ef891727680e2bfe8bca5f5f9b7641dd7604265b0cad85d1"
+    },
+    {
+      "file": "Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md",
+      "sha256": "e15be5f533c4a439a1f001138fbd9dbc1fe1d548dfb095c1439d9607d6030514"
+    },
+    {
+      "file": "Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md",
+      "sha256": "61eb3e82e4f0469120a2e3c390021d6e931ff049f951f34c071af5210033d2ed"
+    },
+    {
+      "file": "Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md",
+      "sha256": "005d89e519444a8b87fd48c9326c970aeecdd1747f9816ff905f68b0634f7a3f"
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/README.md",
+      "sha256": "73c6848032bc8554b03c41fcc1df67e31b217210e3c818a06a6cc5a87c2ca12e"
+    },
+    {
+      "file": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md",
+      "sha256": "88f90bee0cc48e23acfb586fc221322b396e5be28c3822991f8d0dbd7afbf26b"
+    },
+    {
+      "file": "Docs/Architecture/Administracion/Core/README.md",
+      "sha256": "a2b37ea3f983cc2759245beb877d9d263b7bf7de71d46301f7253896c6d3b3de"
+    },
+    {
+      "file": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/Sql/01-bootstrap-permisos-gestion-rbac.sql",
+      "sha256": "e0078b9904144cbb1e639114281f6412946b2d21e7f51ee0f8bab6df7977e9e7"
+    },
+    {
+      "file": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/Sql/02-auditoria-permisos-perfil.sql",
+      "sha256": "879b3394fcaa9348d048d20d82920076c225ab4406448dc58d0cf7c10f1b1651"
+    },
+    {
+      "file": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/tests/validar-sql-bootstrap.mjs",
+      "sha256": "38997fa6da1fea6f28dffb6839c831f367a15a302f957e3b13db44149e9b7f22"
+    }
+  ],
+  "links": [
+    {
+      "file": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/README.md",
+      "target": "PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md",
+      "exists": true
+    },
+    {
+      "file": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/README.md",
+      "target": "Sql/01-bootstrap-permisos-gestion-rbac.sql",
+      "exists": true
+    },
+    {
+      "file": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/README.md",
+      "target": "Sql/02-auditoria-permisos-perfil.sql",
+      "exists": true
+    },
+    {
+      "file": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/README.md",
+      "target": "../../Sql/01-admin-rbac-menu-base.sql",
+      "exists": true
+    },
+    {
+      "file": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/README.md",
+      "target": "../README.md",
+      "exists": true
+    },
+    {
+      "file": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/README.md",
+      "target": "../PROMPT-BE-01-RBAC-PERSISTENCIA-ADMINISTRADOR.md",
+      "exists": true
+    },
+    {
+      "file": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/README.md",
+      "target": "../PROMPT-BE-02-PERMISOS-CLAIMS-ADMINISTRADOR.md",
+      "exists": true
+    },
+    {
+      "file": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/README.md",
+      "target": "../PROMPT-BE-03-MENU-DECLARATIVO-ADMINISTRADOR.md",
+      "exists": true
+    },
+    {
+      "file": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/README.md",
+      "target": "../MANUAL-PASO-A-PASO-PERFIL-RBAC-MENU-OCR-ALMACENAMIENTO.md",
+      "exists": true
+    },
+    {
+      "file": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md",
+      "target": "README.md",
+      "exists": true
+    },
+    {
+      "file": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md",
+      "target": "../../Sql/01-admin-rbac-menu-base.sql",
+      "exists": true
+    },
+    {
+      "file": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md",
+      "target": "Sql/02-auditoria-permisos-perfil.sql",
+      "exists": true
+    },
+    {
+      "file": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md",
+      "target": "../../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md",
+      "exists": true
+    },
+    {
+      "file": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md",
+      "target": "../../../Core/REGLA-LEGIBILIDAD-METODOS.md",
+      "exists": true
+    },
+    {
+      "file": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md",
+      "target": "../../../Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md",
+      "exists": true
+    },
+    {
+      "file": "Docs/Architecture/Administracion/Core/README.md",
+      "target": "MANUAL-PASO-A-PASO-PERFIL-RBAC-MENU-OCR-ALMACENAMIENTO.md",
+      "exists": true
+    },
+    {
+      "file": "Docs/Architecture/Administracion/Core/README.md",
+      "target": "SCRUM-PENDIENTE-api-permisos-perfil/README.md",
+      "exists": true
+    }
+  ],
+  "semanticReview": [
+    "Dos APIs sobre adm_perfil_permiso; usuario-perfil fuera de alcance salvo bootstrap manual opcional.",
+    "Columnas de revocacion no existen en esa relacion; auditoria aditiva propuesta y diferenciada de tablas existentes.",
+    "Capacidades y perfil bootstrap reservados; autoadministracion y permisos no ADM bloqueados.",
+    "Politicas registradas explicitamente, claims canonicos y autoridad viva por DB/ambito.",
+    "SQL no modifica perfiles generales ni reactiva relaciones; defaults no escriben y ensayo revierte.",
+    "Transaccion de relacion/evento, replay y diagnostico definidos; futuro ejecutor debe probarlos realmente."
+  ],
+  "checks": {
+    "promptReview": "passed_text_only",
+    "sqlDocker": "passed_18_cases_mysql_5_7_44",
+    "localLinks": "passed",
+    "apiTests": "not_run_not_implemented",
+    "realDatabasesModified": false
+  }
+}

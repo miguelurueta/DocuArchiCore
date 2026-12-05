@@ -1,0 +1,449 @@
+{
+  "reviewedAtUtc": "2026-12-01T13:30:27.138Z",
+  "head": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "uncommittedSources": true,
+  "status": "passed_with_declared_scope",
+  "meaning": "Integridad/contraste local PS/HTML/JS y resultados realmente ejecutados. No certifica fidelidad total ni APIs/productos fuera del alcance.",
+  "commands": [
+    {
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/administracion-local/tests/plantillas-componentes.ps1",
+      "outcome": "passed",
+      "cases": 28
+    },
+    {
+      "command": "node Tools/administracion-local/tests/aceptacion.mjs",
+      "environmentNames": [
+        "ASISTENTE_QA_PORTABILIDAD=1",
+        "ASISTENTE_QA_PLAYWRIGHT",
+        "ASISTENTE_QA_CHROME"
+      ],
+      "outcome": "passed",
+      "regressionCases": 29,
+      "portableCases": 18
+    },
+    {
+      "command": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+      "outcome": "passed",
+      "cases": 8
+    },
+    {
+      "command": "node Tools/administracion-local/tests/errores-http.mjs",
+      "outcome": "passed",
+      "cases": 4
+    },
+    {
+      "command": "node Tools/administracion-local/tests/componentes.mjs",
+      "outcome": "passed",
+      "suites": 3
+    },
+    {
+      "command": "node Tools/administracion-local/tests/verificar-aislamiento-sdk.mjs",
+      "outcome": "passed",
+      "scope": "Evaluacion SDK/ComputeFilesToPublish NoBuild; sin compilar API"
+    },
+    {
+      "command": "openspec.cmd validate asistente-local-plantillas-portables-rbac --strict",
+      "outcome": "passed",
+      "scope": "Estructura de artefactos"
+    }
+  ],
+  "sources": [
+    {
+      "path": "Tools/administracion-local/catalogo/administracion-ocr.json",
+      "sha256": "102103c8299ea93da6e5fbecfaddaf2bf6d6ceb725de30dcbc36adb3c7b6b731"
+    },
+    {
+      "path": "Tools/administracion-local/catalogo/plantilla-rbac.schema.json",
+      "sha256": "a4210dce2db1149d1bf9d2e94c4121e0bb4c5275122d6a2fae92eb19e93ea939"
+    },
+    {
+      "path": "Tools/administracion-local/config/conexiones.example.json",
+      "sha256": "2c90bd80ac3c1cc853711d38a9b42842d6714cd90406debd3d3e80778f172c90"
+    },
+    {
+      "path": "Tools/administracion-local/iniciar-asistente.ps1",
+      "sha256": "54c92c9df7abd822d4cb8bce83bb24a3a215de14b8f01798a9d673d0d66c68b8"
+    },
+    {
+      "path": "Tools/administracion-local/plantillas.js",
+      "sha256": "2b88a0c738cde1f5008da6059b5815bfb4c80c035d0e49cde9119acadf43fc03"
+    },
+    {
+      "path": "Tools/administracion-local/README.md",
+      "sha256": "99d954ad8830ebea817ea227cfe85f2a02a4f04ab93251104b64ed22881f8398"
+    },
+    {
+      "path": "Tools/administracion-local/src/ConfiguracionRbac.ps1",
+      "sha256": "a3035b00fd5e47c12c7d87c36c630f80ddbaf17365d3ddde79f5f08240ffc585"
+    },
+    {
+      "path": "Tools/administracion-local/src/ConsultasRbac.ps1",
+      "sha256": "c8f7a1879b2b208719a892ad305df2a0199f1439b28f3e5802949c200f62c6c8"
+    },
+    {
+      "path": "Tools/administracion-local/src/DesplieguesRbac.ps1",
+      "sha256": "00c42371f21d9d551aa54061594a586ecc46207416e19ec6e61f84dfcd7f0e7e"
+    },
+    {
+      "path": "Tools/administracion-local/src/Diagnostico.ps1",
+      "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+    },
+    {
+      "path": "Tools/administracion-local/src/InformesHtml.ps1",
+      "sha256": "52168c862234f33627db2e159161f22c9a8534c2d4ff3a1f93186be7ab2b28cc"
+    },
+    {
+      "path": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "sha256": "30363f7476184772888bbc42026742558c644ff79825479896801d8fd698244a"
+    },
+    {
+      "path": "Tools/administracion-local/src/PlanRbac.ps1",
+      "sha256": "c2fc33281084437b903301d033c70b30c90f91e4eec87dfa570ed96000ff275c"
+    },
+    {
+      "path": "Tools/administracion-local/src/PlantillasRbac.ps1",
+      "sha256": "159c7d966d0b945b07d6a24ef938470f28b60c0b073729a7ea7907f802e4cf12"
+    },
+    {
+      "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "sha256": "c6a2a0bf84dc79d773a91eb14c058298574de7658432cb038d650f95abd3ff6c"
+    },
+    {
+      "path": "Tools/administracion-local/tests/aceptacion.mjs",
+      "sha256": "33b025e516d26f7996b5abfda5ed7523772d667e944ab98ec1c06b77346917b6"
+    },
+    {
+      "path": "Tools/administracion-local/tests/ayudas-campos.mjs",
+      "sha256": "c9f67c6fe95cecacd005797377ed60cd9bd45efe374ca4394f4eb7379ab23bc5"
+    },
+    {
+      "path": "Tools/administracion-local/tests/ayudas-casos.mjs",
+      "sha256": "08abe6d58263a055b5f503d7de7e289827aa800d67cafce0fc942ba988853d9c"
+    },
+    {
+      "path": "Tools/administracion-local/tests/componentes.mjs",
+      "sha256": "84434298972d4b64aaba0e5b108b6abe852179303d13fd8820c855d2000a1d02"
+    },
+    {
+      "path": "Tools/administracion-local/tests/comprobar-configuracion.ps1",
+      "sha256": "c8a7099790fd87d3c63310dd704140b338f88ef80ccb22ed0214b239c8b15a53"
+    },
+    {
+      "path": "Tools/administracion-local/tests/consulta-timeout.ps1",
+      "sha256": "c85c7538d69f2ad5804b92829a578be4ef731865a2a975660f76aa03875dc9bd"
+    },
+    {
+      "path": "Tools/administracion-local/tests/diagnostico-componentes.ps1",
+      "sha256": "525b3d0bf7976d6652abbbdfb2381d82af4993765a875ec2bc5556ef8ef62ed4"
+    },
+    {
+      "path": "Tools/administracion-local/tests/errores-http.mjs",
+      "sha256": "81d71ba20b4251624e524fe8a49d6b07dc1e41685f379225820f8d34a22bc8a6"
+    },
+    {
+      "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+      "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+    },
+    {
+      "path": "Tools/administracion-local/tests/exportacion-componentes.ps1",
+      "sha256": "da6639fad49bf9fdb16184ad7e763813064aacb39ca97beed8744208d16763d8"
+    },
+    {
+      "path": "Tools/administracion-local/tests/exportar-inventario-portable.ps1",
+      "sha256": "d053b7b826c5d408b3b4565f561d9df77d78215d65bb61efe7bdbbc2e9c5f839"
+    },
+    {
+      "path": "Tools/administracion-local/tests/fronteras-componentes.ps1",
+      "sha256": "ba00795e471e257a5e30d66fc0b9a4266f1a9a3d2c5fa03670532c664b606301"
+    },
+    {
+      "path": "Tools/administracion-local/tests/generar-inventario-portable.mjs",
+      "sha256": "b171752b75c4d9210b072689288d3e2ce4440beadbb63ad79e623fdf1e6c28c4"
+    },
+    {
+      "path": "Tools/administracion-local/tests/inicio-predeterminado.mjs",
+      "sha256": "71ec3e068d63c63398671b1940322832762ec2e267c99883815f563c04269833"
+    },
+    {
+      "path": "Tools/administracion-local/tests/navegador.mjs",
+      "sha256": "f1e909fd76925553d7a89d1cfe0a0e750d02bc140f70c3c93ddfca6d3e14af44"
+    },
+    {
+      "path": "Tools/administracion-local/tests/plantillas-componentes.ps1",
+      "sha256": "40bc8021da705f5d4a7d22f92c69e8189a5f14afbb0c001656a54eb5c5333e9d"
+    },
+    {
+      "path": "Tools/administracion-local/tests/portabilidad-navegador.mjs",
+      "sha256": "7570637f6a3b4c1afb5624cd9cf23765b394a3e7e414e35882afd34bfa4946c0"
+    },
+    {
+      "path": "Tools/administracion-local/tests/portabilidad-rbac.mjs",
+      "sha256": "a47ca4122ca5ea53c30bb7a2163013982fd79d43ecac992405fe9d5c971d006a"
+    },
+    {
+      "path": "Tools/administracion-local/tests/registrar-portabilidad.mjs",
+      "sha256": "7a36c5ae1082b6cc5cc2d0448d2bb4b09732b4654ad17223b81a5e9d38b0a640"
+    },
+    {
+      "path": "Tools/administracion-local/tests/registrar-revision.mjs",
+      "sha256": "04c725e86e5b4a6b404a5d98b66d2dbd53c60f0dd0a5a9b8d5dfd7aa75737886"
+    },
+    {
+      "path": "Tools/administracion-local/tests/servidor-diagnostico.ps1",
+      "sha256": "01354bad34503a9aa010d89199340bf3fc3881a34d79dffa5234fcaef389ddd6"
+    },
+    {
+      "path": "Tools/administracion-local/tests/servidor-errores-portables.ps1",
+      "sha256": "2c42266cab71c817324c02bff1fc1de5f1da5f8dff31d55b7b7f020b35e7e578"
+    },
+    {
+      "path": "Tools/administracion-local/tests/validar-sintaxis.ps1",
+      "sha256": "1bcb313e122569902f74843c42eb2f0a64347b8526e9357f58705c1ab8cc0991"
+    },
+    {
+      "path": "Tools/administracion-local/tests/verificar-aislamiento-sdk.mjs",
+      "sha256": "9037a519d5e2c17790f322af6fe1d0211bfe6d465df0df8ac9153cc8119dcceb"
+    }
+  ],
+  "context": [
+    {
+      "path": "DocuArchiCore.csproj",
+      "sha256": "dfe32d78051ebe0c2f356ef0d977de2f73b44aeb8fc8d57987525054c362dab4"
+    }
+  ],
+  "documents": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/01-Analisis-Arquitectonico.md",
+      "sha256": "bb5a4166428bd9e1842d4efab4e2ee13e0f121079a34f32e21cd9361f0e83895"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/02-Alternativas-Arquitectura-Escalable.md",
+      "sha256": "4d7219c6ad61cd2ed33ee3ffb2e406eb95ec97f56138596a8dc724958d7d36b9"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/03-Alcance-Menus-Y-Asignacion.md",
+      "sha256": "97300d7bc219dc9c5fcb642e39762aa0e364a585dd5bfb7c488f4785a062786e"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/04-Operacion.md",
+      "sha256": "f2c8b145b59aba95fd3f700d7608ce5d6a38076171f21b43e2329e6876a8f77e"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/05-Contrato-Local.md",
+      "sha256": "4166a9a8728ebc6b6b60355e3868bb21e5900fccdeab6e108dd563ed17330146"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/06-Arquitectura-Y-Diagramas.md",
+      "sha256": "f5cb4315a2a0524136b53bb1263f2c99a4178f5a3c7e77494252c188f6448ead"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/07-Pruebas-Y-Limites.md",
+      "sha256": "357d0f289c1c09d7341a4a1af38522ab4036c7350d400317b83b65bb06b87595"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/08-Inventario.md",
+      "sha256": "dcd217de97dcab8c2991ced0fe2caf7008244350e97555336028cbaa692440d4"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/README.md",
+      "sha256": "1c2af83136efc9d18bacf97deb1aefd4ab1987133ad2f02e16d67115c65d3ebd"
+    },
+    {
+      "path": "openspec/changes/asistente-local-plantillas-portables-rbac/design.md",
+      "sha256": "cf4441c14e7747867807d8d8031673c1d9eeb155e8a93667e5a2db4eebb8b87a"
+    },
+    {
+      "path": "openspec/changes/asistente-local-plantillas-portables-rbac/proposal.md",
+      "sha256": "f723b35fb9e882bee2a6438bbbb187d892c8f2b83679e522a3a87b24d5291934"
+    },
+    {
+      "path": "openspec/changes/asistente-local-plantillas-portables-rbac/README.md",
+      "sha256": "a0139b7595a768d0363f00bb170884c99814e51e9b6c920cce83a1380fd5a93a"
+    },
+    {
+      "path": "openspec/changes/asistente-local-plantillas-portables-rbac/specs/plantillas-portables-rbac/spec.md",
+      "sha256": "7b3a765490f6d09b63c400ce0c4520e99c813bd6a9b4227575fed1c52cbd589d"
+    },
+    {
+      "path": "openspec/changes/asistente-local-plantillas-portables-rbac/specs/preparacion-rbac-destino/spec.md",
+      "sha256": "0fd9ca3e1c99f8dda492e5fbc0b4fc4403db51e43f373134a7b2ac14c43465b2"
+    },
+    {
+      "path": "openspec/changes/asistente-local-plantillas-portables-rbac/tasks.md",
+      "sha256": "437868e779586f0f8c1f748a1745c1d4c29c1e208b6a672577e2de5a00333438"
+    },
+    {
+      "path": "Tools/administracion-local/README.md",
+      "sha256": "99d954ad8830ebea817ea227cfe85f2a02a4f04ab93251104b64ed22881f8398"
+    }
+  ],
+  "review": {
+    "path": "openspec/changes/asistente-local-plantillas-portables-rbac/architecture-review.json",
+    "sha256": "33c89e4477386c93f7b6c2a9ddcc6441eb84f917fbca3f9688024e6bb296f919"
+  },
+  "results": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/evidencias/componentes.json",
+      "sha256": "06cbe7f99c70195ed7bfa441d7255167968bb88feb581b423ec8d34ec1e82671"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/evidencias/aceptacion-docker.json",
+      "sha256": "b165dae4cf3ad94cd3319e311ff135758997b33d62f891f6f4efaaf124679de2"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/evidencias/errores-http-production.json",
+      "sha256": "cf3fe1f62f719225e15f344584249eecebad87863824b3bca4c72c5d40640c52"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/evidencias/aceptacion.json",
+      "sha256": "067c82e9221fc50cbec1967b7176e7054349beef0a105e3d6e325e3a6a8210da"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/evidencias/errores-http-production.json",
+      "sha256": "957300dcd12b07d2bde0f44e519e8cb130504f5917e885d18c07fe77f4236ddc"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/evidencias/componentes.json",
+      "sha256": "28275ef431b134092494427530a8761e9ea4916f956c1c805634dd3e86d2ec93"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/evidencias/sdk-aislamiento.json",
+      "sha256": "de05ef8239231767f1c47d097aea4476843583800272513ba48dad917ba7092d"
+    }
+  ],
+  "linksChecked": 29,
+  "links": [
+    {
+      "file": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/01-Analisis-Arquitectonico.md",
+      "target": "../SCRUM-PENDIENTE-asistente-html-powershell/00-Indice.md"
+    },
+    {
+      "file": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/01-Analisis-Arquitectonico.md",
+      "target": "../../../../../openspec/changes/asistente-local-plantillas-portables-rbac/README.md"
+    },
+    {
+      "file": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/01-Analisis-Arquitectonico.md",
+      "target": "../../../../../openspec/changes/asistente-local-plantillas-portables-rbac/design.md"
+    },
+    {
+      "file": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/01-Analisis-Arquitectonico.md",
+      "target": "../../../../../openspec/changes/asistente-local-plantillas-portables-rbac/tasks.md"
+    },
+    {
+      "file": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/02-Alternativas-Arquitectura-Escalable.md",
+      "target": "01-Analisis-Arquitectonico.md"
+    },
+    {
+      "file": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/02-Alternativas-Arquitectura-Escalable.md",
+      "target": "../../../../../openspec/changes/asistente-local-plantillas-portables-rbac/design.md"
+    },
+    {
+      "file": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/03-Alcance-Menus-Y-Asignacion.md",
+      "target": "02-Alternativas-Arquitectura-Escalable.md"
+    },
+    {
+      "file": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/04-Operacion.md",
+      "target": "../SCRUM-PENDIENTE-asistente-html-powershell/01-Operacion.md"
+    },
+    {
+      "file": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/05-Contrato-Local.md",
+      "target": "../../../../../openspec/changes/asistente-local-administracion-html-powershell/contrato-local.md"
+    },
+    {
+      "file": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/README.md",
+      "target": "../SCRUM-PENDIENTE-asistente-html-powershell/00-Indice.md"
+    },
+    {
+      "file": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/README.md",
+      "target": "../../../../../openspec/changes/asistente-local-plantillas-portables-rbac/tasks.md"
+    },
+    {
+      "file": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/README.md",
+      "target": "04-Operacion.md"
+    },
+    {
+      "file": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/README.md",
+      "target": "05-Contrato-Local.md"
+    },
+    {
+      "file": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/README.md",
+      "target": "06-Arquitectura-Y-Diagramas.md"
+    },
+    {
+      "file": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/README.md",
+      "target": "07-Pruebas-Y-Limites.md"
+    },
+    {
+      "file": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/README.md",
+      "target": "../../../../Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/README.md"
+    },
+    {
+      "file": "openspec/changes/asistente-local-plantillas-portables-rbac/README.md",
+      "target": "proposal.md"
+    },
+    {
+      "file": "openspec/changes/asistente-local-plantillas-portables-rbac/README.md",
+      "target": "design.md"
+    },
+    {
+      "file": "openspec/changes/asistente-local-plantillas-portables-rbac/README.md",
+      "target": "tasks.md"
+    },
+    {
+      "file": "openspec/changes/asistente-local-plantillas-portables-rbac/README.md",
+      "target": "specs/plantillas-portables-rbac/spec.md"
+    },
+    {
+      "file": "openspec/changes/asistente-local-plantillas-portables-rbac/README.md",
+      "target": "specs/preparacion-rbac-destino/spec.md"
+    },
+    {
+      "file": "openspec/changes/asistente-local-plantillas-portables-rbac/README.md",
+      "target": "../../../Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/README.md"
+    },
+    {
+      "file": "openspec/changes/asistente-local-plantillas-portables-rbac/README.md",
+      "target": "architecture-review.json"
+    },
+    {
+      "file": "openspec/changes/asistente-local-plantillas-portables-rbac/README.md",
+      "target": "../asistente-local-administracion-html-powershell/README.md"
+    },
+    {
+      "file": "Tools/administracion-local/README.md",
+      "target": "../../Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/00-Indice.md"
+    },
+    {
+      "file": "Tools/administracion-local/README.md",
+      "target": "../../Docs/Architecture/Administracion/Core/MANUAL-PASO-A-PASO-PERFIL-RBAC-MENU-OCR-ALMACENAMIENTO.md"
+    },
+    {
+      "file": "Tools/administracion-local/README.md",
+      "target": "../../openspec/changes/asistente-local-administracion-html-powershell/README.md"
+    },
+    {
+      "file": "Tools/administracion-local/README.md",
+      "target": "../../Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/03-Pruebas.md"
+    },
+    {
+      "file": "Tools/administracion-local/README.md",
+      "target": "../../Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac/README.md"
+    }
+  ],
+  "inventory": {
+    "powershell": 62,
+    "javascript": 155
+  },
+  "semanticReview": [
+    "Catalogo sin IDs/personas/secretos; JSON cerrado y normalizado.",
+    "Motor por datos y SQL con padres antes de hijos.",
+    "Responsable del destino, asignacion opcional solo test y control tambien al exportar.",
+    "Cero DML usuario/perfil cuando no se declaran; impacto completo y extras revisados.",
+    "Plan propio de sesion, TTL, snapshot y guard SQL; archivos atomicos privados.",
+    "Causas/logs/HTTP reales seguros y corrrelacionados; UI importada como texto, teclado y 320px."
+  ],
+  "historicalEvidence": "analisis-fuentes.json y validacion-planificacion.json conservan la inspeccion inicial para su fecha/hash; no se reutilizan para certificar fuentes posteriores.",
+  "productDatabasesModified": false,
+  "productionApiImplemented": false,
+  "documentationPolicy": "manual PS/HTML/JS; no Roslyn ni CI agregado"
+}

@@ -1,28 +1,32 @@
 # Prompt 02 — Corregir diagnóstico de errores de la política de terminación
 
-Fecha: 2026-10-30. Estado: prompt para implementación posterior; no acredita cambios runtime, reparación histórica ni publicación Jira. Asignar un SCRUM nuevo.
+Origen: 2026-10-30. Revisado: 2026-11-26. SCRUM-488: diagnóstico del GET pendiente de implementación y E2E; no acredita reparación histórica.
 
 ## ROL ESPERADO
 
-Actúa como arquitecto y desarrollador backend senior .NET de Radicación/Workflow. Inspecciona código, consumidores, instrucciones locales y pruebas antes de editar. Corrige la propagación y presentación segura de errores reutilizando catálogos, diagnósticos y repositorios existentes. Conservar cambios ajenos.
+Actúa como arquitecto/desarrollador backend senior .NET de Radicación/Workflow. Inspecciona código, consumidores, normas y pruebas; reutiliza infraestructura y conserva cambios ajenos.
 
 ## CONTEXTO Y DIAGNÓSTICO
 
 La API de política clasifica la modalidad y prepara la respuesta que consume React. Existen respuestas 409/503 genéricas que no explican la condición detectada: vínculo ausente, consulta sin estado elegible, ambigüedad, propietario incompatible, respuesta incompleta o fallo de dependencia pueden perderse entre capas.
 
-Hallazgos a revalidar contra los commits actuales: repositorio/servicio descartan causas de lectura; el gateway agrupa autorización, cardinalidad, propietario y vínculo; el adaptador gestionado pierde estados no Ready; ResolveWorkflowErrorCode remapea por modo. Guardas y catches devuelven errores genéricos. La fábrica no agrega diagnóstico y su regex rechaza RequestId con dos puntos. El logger TEMP no cubre todos los rechazos. D-02 detalla las correcciones por capa.
+Revalidado: repositorio/servicio pierden causas; gateway agrupa rechazos; adaptador pierde estados no Ready y el servicio remapea códigos. Fábrica sin diagnóstico y regex que rechaza RequestId con dos puntos. Hay logs estructurados del gateway; faltan cobertura integral y contexto del GET. No se encontró logger TEMP.
 
 El estado histórico 271 tenía id_tarea_workflow=0: vínculo ausente, sin demostrar que nunca se creó una tarea. No es fixture ni dato actual certificado; este cambio no repara su alta.
+
+Baseline: Core `0189aec7`, API `72d236d0`, Services `d614447d`, Repository `d8280ca3`, Models `c96faebb`, DTOs `9fd1371b`. Treinta pruebas focales del ensamblado disponible: 30 PASS, cero fallos/omitidas; no son E2E ni certifican diagnóstico. SCRUM-503 no modifica este GET. Revalidar y reconstruir al implementar.
 
 ## OBJETIVO Y ALCANCE
 
 Implementar el diagnóstico seguro de errores de la API existente:
 
+Este cambio modifica funciones C# de producción. Aplicar [LEG-01 a LEG-08](../../../../Core/REGLA-LEGIBILIDAD-METODOS.md): exigir nombres descriptivos en español, con verbo y objeto/finalidad coherentes con el comportamiento. Aplicar a funciones nuevas y modificadas; conservar Async, sin renombrado general del histórico intacto. Exigir XML útil encima de métodos públicos y privados, interfaces y constructores incluidos primarios: summary del propósito, param reales no vacíos y returns significativo cuando aplica. Justificar por miembro excepciones de nombre impuestas por framework, dependencia o contrato compatible; mantener XML obligatorio. Inspeccionar código y registrar revisión semántica por miembro/hash SHA256 en architecture-review.json.codeReadabilityReview; PASS textual no certifica significado.
+
 ```http
 GET /api/radicacion/estados/{idEstadoRadicado}/politica-terminacion
 ```
 
-Propagar la condición disponible desde su origen hasta HTTP y logs mediante diagnóstico interno tipado y una proyección pública sanitizada. En errores conservar código público, significado de message, UserMessage, HTTP status y reglas vigentes; añadir Stage, Operation, TechnicalCode y TechnicalDetail en meta.Metadata, o demostrar el contrato equivalente existente.
+Propagar la condición real hasta HTTP/logs con diagnóstico interno tipado y proyección sanitizada. Conservar código público, message, UserMessage, HTTP y reglas; añadir Stage, Operation, TechnicalCode y TechnicalDetail en meta.Metadata o demostrar equivalencia existente.
 
 Formato requerido para TechnicalDetail:
 
@@ -38,9 +42,11 @@ Conservar la respuesta exitosa y su preparación, incluidos destino/token gestio
 
 Leer y enlazar:
 
+Antecedentes implementados: [SCRUM-428](../../../../../Workflow/Terminar/Core/SCRUM-428-propagacion-diagnostico-errores/01-Resumen.md) y [SCRUM-417](../../../../../Radicacion/Terminar/Core/SCRUM-417-gateway-politica-workflow/01-Resumen.md). Reutilizar su implementación y conservar sus evidencias históricas.
+
 - [Exploración de errores, fuente de este prompt](../ANALISIS-CONTRATO-ERRORES-POLITICA-TERMINACION-RADICACION.md), en particular matrices 5/6, pérdidas de causa, límites y contrato exitoso.
 - [Diagnóstico de política/envío](../DIAGNOSTICO-POLITICA-Y-ENVIO-RADICACION-2026-10-28.md) y [exploración original](../EXPLORACION-TERMINAR-TAREA-RADICACION-ENTRANTE.md).
-- [FE-02: parsing JSON](../PromptFront/02-corregir-contrato-json-politica-terminacion-react.md): independiente; mejorar errores backend no corrige el parser de respuestas exitosas.
+- [FE-02: parsing JSON](../PromptFront/02-corregir-contrato-json-politica-terminacion-react.md): el parser actual ya acepta alias PascalCase/camelCase. Conservarlo y probar compatibilidad; no reimplementar esa corrección dentro de SCRUM-488.
 - [BE-13: normalización al tomar pendiente](../../../Core/PROMPT-13-BE-NORMALIZAR-SELECCION-WORKFLOW-AL-TOMAR-PENDIENTE.md): otro endpoint, no duplicar.
 - [Prompt 17 de errores del POST Workflow](../../../../Workflow/Terminar/Prompt/BackEnd/17-corregir-propagacion-diagnostico-errores-terminacion.md): reutilizar lo implementado y comprobar su regresión al ampliar componentes compartidos.
 - [Prompt 18 de envío inicial manual](../../../../Workflow/Terminar/Prompt/BackEnd/18-corregir-envio-inicial-radicacion-terminacion-manual.md): retiro del rechazo de marcador y conexión DA son otro alcance.
@@ -98,15 +104,15 @@ Inventariar y preservar los códigos/status actuales del GET:
 
 Revalidar el catálogo y remapeos del checkout. El código de preview inválido está definido, pero el GET no recibe un preview token para validarlo: no inventar un nuevo fallo ni una prueba live imposible para emitirlo.
 
-Mantener message, errors[].Code, Type, Message, UserMessage, Field, data nula, meta.Status/ResponseVersion según su semántica y consumidor actuales. El nuevo motivo va en meta.Metadata, no reemplaza mensajes funcionales. Este corte no convierte todos los 404 técnicos en 500 ni cambia 503 a 409/422 por analogía con el Prompt 17. Documentar la deuda semántica conocida y reservar cualquier cambio público de clasificación para un alcance con compatibilidad explícita.
+Mantener message, errors[].Code/Type/Message/UserMessage/Field, data nula y meta.Status/ResponseVersion conforme al baseline/consumidor. Agregar motivo en meta.Metadata sin sustituir mensajes. No reclasificar 404 técnicos a500 ni503 a409/422 por analogía con Prompt17; documentar deuda y exigir compatibilidad en otro alcance.
 
 La política global del host conserva PascalCase en AppMeta/DTOs y miembros exteriores existentes en minúscula. No normalizar globalmente el JSON para agregar Metadata. Preservar los campos adicionales ya presentes; no sustituir toda la metadata cuando deba conservarse información compatible.
 
 ### D-02. Causa interna tipada de extremo a extremo
 
-Ampliar mínimamente resultados internos/fábrica para transportar diagnóstico, sin duplicar la capa de datos ni alterar el contrato HTTP de éxito. Reutilizar ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, diagnósticos de datos y WorkflowTerminationDiagnostics cuando su contrato sea apto; no crear otra infraestructura por cumplir nombres.
+Ampliar mínimamente resultados internos/fábrica sin alterar éxito. Ya existen AppMeta.Metadata, WorkflowTerminationDiagnostic, WorkflowTerminationDiagnostics y WorkflowPersistenceFailure; reutilizarlos cuando su contrato sea apto, junto con ErrorCatalog, ErrorDescriptor y ErrorResponseFactory actuales. SCRUM-428 implementó diagnóstico del POST Workflow; comprobar su regresión al conectar las piezas al GET, sin duplicar infraestructura.
 
-Conservar por separado código público, etapa/operación originales, condición comprobada, causa técnica disponible y correlación. El remapeo público por modo no debe borrar el diagnóstico de origen. No analizar cadenas de message, prefijos de excepción o SQL para decidir el código funcional. Los wrappers pueden agregar contexto interno, pero no sustituir la etapa que falló por un éxito o un error genérico posterior.
+Conservar código público, etapa/operación originales, condición comprobada, causa técnica y correlación. El remapeo público no borra el diagnóstico de origen. No clasificar negocio por message, prefijos de excepción o SQL; los wrappers agregan contexto sin reemplazar la etapa fallida.
 
 Revisar, en orden:
 
@@ -119,11 +125,11 @@ Revisar, en orden:
 7. Guardas finales: si una resolución declara éxito pero incumple su contrato, diagnosticar WORKFLOW_POLICY_RESULT_INCOMPLETE y el campo requerido ausente mediante descriptores controlados; no emitir éxito parcial.
 8. Catches: conservar causa disponible, incluida captura sin excepción propagada; OperationCanceledException conserva cancelación y no se transforma en error técnico público.
 
-No cambiar consultas compartidas para permitir tareas no seleccionadas ni relajar reglas de respuesta/aprobación. Si el GET requiere nuevas proyecciones internas para transportar causa, comprobar regresión de preview y POST que comparten esas fuentes.
+Conservar la distinción vigente: WorkflowManagedDestination consulta FindActiveAsync y WorkflowConnectorSelection consulta FindSelectedActiveAsync. No unificar consultas ni relajar selección, respuesta o aprobación para eliminar errores. Comprobar regresión de preview y POST al ampliar proyecciones internas de diagnóstico.
 
 ### D-03. Matriz de motivos técnicos
 
-Implementar las familias de la exploración como catálogo/resultado tipado interno. Estos identificadores son TechnicalCode, no reemplazos de errors[].Code. Preferir códigos técnicos existentes equivalentes si ya hay contrato estable y documentar la correspondencia; conservar una causa más específica disponible, por ejemplo timeout, sin degradarla al identificador genérico de dependencia.
+Implementar estas familias como TechnicalCode interno tipado; no reemplazan errors[].Code. Reutilizar equivalentes estables y documentar correspondencias; conservar causas específicas como timeout frente al genérico de dependencia.
 
 | TechnicalCode de referencia | Condición que permite afirmarlo |
 |---|---|
@@ -183,13 +189,13 @@ El ejemplo omite miembros exteriores existentes para abreviar; no eliminarlos ni
 
 ### D-04. Límites de inferencia y seguridad del detalle
 
-Un lookup vacío con filtros/joins no demuestra que la tarea no exista, esté cerrada o no seleccionada. Publicar WORKFLOW_TASK_LOOKUP_EMPTY con motivo de falta de elegibilidad. No introducir búsquedas amplias adicionales para adivinar una causa o revelar asignaciones ajenas; una precisión mayor requiere evidencia autorizada explícita y pruebas, no conocimiento del fixture.
+Un lookup filtrado vacío no prueba inexistencia, cierre o falta de selección. Emitir WORKFLOW_TASK_LOOKUP_EMPTY como falta de elegibilidad. No buscar asignaciones ajenas para inferir causa; mayor precisión requiere evidencia autorizada y pruebas.
 
-La completitud/aprobación gestionada depende del evaluador y del contexto del actor. Mantener sus condiciones actuales: no exigir confirmación o los mismos campos a todos por introducir un nuevo código técnico. Que TransitionsPreviewUri esté ausente en modo gestionado es válido y no produce resultado incompleto.
+Conservar condiciones del evaluador y actor; no exigir confirmación/campos uniformes por añadir TechnicalCode. TransitionsPreviewUri nula es válida en modo gestionado.
 
 Formatear TechnicalDetail desde descriptores y motivos controlados, sanitizar antes de truncar y respetar límites existentes adecuados. Si no hay causa verificable: “No fue posible consultar la política (motivo: no se dispone de una causa técnica verificable).”, conservando etapa conocida. No fabricar un código del proveedor ni inferirlo por texto.
 
-No volcar exceptions, modelos internos, configuración, DTO completo, SQL ni respuesta gestionada dentro de paréntesis. Excluir propietarios/destinatarios ajenos, nombres, IDs sensibles, JWT, preview tokens, credenciales, conexiones, rutas, stack traces y datos documentales de errores/logs. Esta restricción no elimina los campos funcionales autorizados de una respuesta exitosa.
+Excluir de TechnicalDetail/logs excepciones, modelos, configuración, DTOs, SQL, identidades/destinatarios ajenos, IDs sensibles, JWT/tokens, credenciales, conexiones, rutas, stack traces y contenido documental. Conservar campos exitosos autorizados.
 
 ### D-05. Correlación única y observabilidad definitiva
 
@@ -197,9 +203,9 @@ Inspeccionar el mecanismo HTTP de correlación existente y resolver un RequestId
 
 Cambiar la fábrica que actualmente regenera IDs válidos por su regex restrictiva; revisar también éxito y errores tempranos para evitar divergencia entre capas. No resolverlo copiando el ID final al log después de haber emitido correlaciones diferentes.
 
-Reemplazar el logger TEMP por observabilidad estructurada definitiva del GET: RequestId, Stage, Operation, ErrorCode, TechnicalCode, TechnicalDetail, MetaStatus, duración y usuarioId del actor cuando esté resuelto y sea pertinente. El rechazo por bandera/claims y los catches deben quedar cubiertos; no depender de pasar por la línea posterior al servicio. Evitar logs redundantes sin etapa ni contexto; se admite el trazado correlacionado por capas.
+Ampliar logs estructurados del gateway y cubrir bandera/claims/catches del GET con RequestId, Stage, Operation, ErrorCode, TechnicalCode, TechnicalDetail, MetaStatus, duración y usuarioId cuando resuelto y pertinente. No depender de llegar al gateway; evitar duplicación sin contexto. No sustituir un logger TEMP inexistente.
 
-Conservar diagnosticabilidad Production y no registrar el DTO completo en éxito: contiene token y etiqueta del destino. No prometas Console en React por agregar logs backend. El servidor puede emitir errores de autenticación/enrutamiento antes del controller; inventariarlos y conservar su contrato actual, sin reescribir globalmente 401/404 del host para aparentar cobertura de esta factoría.
+Conservar diagnóstico Production sin registrar DTOs exitosos con token/destino ni prometer Console React. Inventariar errores de autenticación/enrutamiento previos al controller; conservar sus contratos sin reescribir globalmente 401/404.
 
 ### D-06. Contrato exitoso preservado
 
@@ -207,11 +213,13 @@ Probar los tres modos y mantener PolicyVersion, Mode, Action.Key/Label/RequiresC
 
 WorkflowConnectorSelection conserva TransitionsPreviewUri canónica y el recorrido Ruta/Flujo actual. WorkflowManagedDestination conserva DestinationLabel, PreviewToken, versión y CommandUri calculados por servidor; TransitionsPreviewUri puede ser nula. CloseRadication de módulo 3 sigue sin exigir tarea Workflow. No cambiar los campos funcionales del destino por datos parciales para evitar un error, ni separar modalidad/preparación por esta mejora de diagnóstico.
 
-No cambiar selección, marcador, versiones, TTL de token, lecturas canónicas, estado DA, permisos o destinos. GET sigue sin mutaciones de negocio: ni alta, reparación, asignación, normalización, cierre, auditoría transaccional de éxito, outbox ni notificaciones de terminación. La emisión del preview token gestionado existente se conserva.
+Conservar selección, marcador, versiones, TTL, lecturas, estado DA, permisos y destinos. GET no crea/repara/asigna/normaliza/cierra ni escribe auditoría transaccional, outbox o notificaciones. Mantener emisión del preview token gestionado existente.
 
 ## APLICABILIDAD / CONTRATO DE ERRORES
 
 Tipo: API existente. Alcance: modificar explícitamente diagnóstico, propagación y correlación del GET de política, manteniendo códigos/status/reglas de negocio. Aplicar [ERR-01 a ERR-08](../../../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md) durante diseño, implementación y pruebas; no migrar otras APIs.
+
+Modificar métodos C# de producción del controller, servicios, gateway/adaptador, fábrica y repositorios afectados para propagar diagnóstico seguro del GET; aplicar las obligaciones LEG-01..08 anteriores.
 
 - ERR-01/02: Publicar en respuesta HTTP diagnóstico sanitizado con Stage, Operation, TechnicalCode y TechnicalDetail disponibles; separar errors[].Code estable, errors[].UserMessage funcional, message y meta.RequestId. El motivo entre paréntesis expresa la condición real, no repite el código público ni inventa información desconocida.
 - ERR-03: Preservar causa/cadena entre repositorio, servicio, gateway/adaptador y frontera HTTP, incluso resultado fallido sin excepción (Success=false). Diferenciar error principal de fallos secundarios de rollback/compensación cuando existan en dependencias. No introducir compensaciones o escrituras en el GET.
@@ -221,7 +229,7 @@ Tipo: API existente. Alcance: modificar explícitamente diagnóstico, propagaci�
 - ERR-07: Inspeccionar consumidores, serializadores y resolución de HTTP status; conservar message, códigos/status y campos de éxito. Probar compatibilidad del consumidor y remapeos. Identificar y demostrar cualquier contrato equivalente existente sin duplicarlo.
 - ERR-08: Ejecutar pruebas de contrato HTTP serializado, causa conocida/desconocida, resultados fallidos sin excepción, sanitización, correlación, compatibilidad y Production. Una aprobación textual o build no acredita ejecución ni resolución del incidente del estado 271.
 
-Registrar architecture-review.json.apiErrorReview con scope existing_api_errors, reason y ocho requisitos ERR-01..08, explicación de comportamiento observado, referencias/hash finales de código/pruebas/resultados, comandos ejecutados y commits revisados. No marcar passed con pruebas pendientes. Los traspasos a repos hermanos incluyen estas obligaciones y rutas de evidencia.
+Registrar architecture-review.json.apiErrorReview: scope existing_api_errors, reason, ocho requisitos ERR-01..08 con explicación, rutas/hash finales de código/pruebas/resultados, comandos y commits. No aprobar pruebas pendientes. Incluir obligaciones/evidencia en traspasos.
 
 ## PRUEBAS OBLIGATORIAS
 
@@ -261,11 +269,13 @@ dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.cspr
 
 ### E2E REALES OBLIGATORIOS
 
-Realizar inventario E2E en Tools/e2e-agent y registrar la decisión antes de crear runner. Revisar `Tools/e2e-agent/test/scrum417RadicationWorkflowPolicy.live.e2e.test.js`, `scrum418ManagedDestinationCompletion.live.e2e.test.js` y `scrum428WorkflowTerminationErrors.live.e2e.test.js` como antecedentes, reutilizando auth/httpClient/fixtures aptos. No ejecutar variantes que alteren documentos reales ni sobrescribir evidencias históricas.
+Realizar inventario E2E en Tools/e2e-agent y registrar la decision con evidencia antes de crear runner. Revisar `Tools/e2e-agent/test/scrum417RadicationWorkflowPolicy.live.e2e.test.js`, `scrum418ManagedDestinationCompletion.live.e2e.test.js` y `scrum428WorkflowTerminationErrors.live.e2e.test.js`; reutilizar auth/httpClient/fixtures aptos. No alterar documentos reales ni evidencias históricas.
 
-Ejecutar login real, JWT real, API completa desde commits/binario revisados, DI/servicios/repositorios reales y proveedor real, con host Production para diagnóstico. No simular claims, servicios, repositorios ni respuestas HTTP. TestServer con autenticación/servicios simulados es complementario, no satisface el E2E real.
+Ejecutar las E2E reales con supervisión del usuario y registrar resultados por escenario; las mutaciones de preparación requieren autorización y aislamiento según las restricciones siguientes.
 
-Mutaciones de preparación de fixtures solo en bases/containers y filas propias aisladas, con conexiones verificadas y cuenta/entorno autorizados. Las llamadas GET bajo prueba no deben mutar negocio. La cuenta de login no autoriza modificar sus documentos; no usar 271, 1070, 1071 u otros datos del diagnóstico. Limpiar únicamente recursos creados por la ejecución.
+Ejecutar login/JWT reales y API completa Production desde commits/binario revisados, con DI, servicios, repositorios y proveedor reales. Prohibir claims/servicios/respuestas simulados en E2E; TestServer con dobles solo aporta cobertura complementaria.
+
+Preparar fixtures solo en bases/containers y filas propias aisladas, con conexiones/cuenta/entorno autorizados. GET no muta negocio. Login no autoriza modificar documentos del actor: excluir 271/1070/1071 y datos del diagnóstico. Limpiar solo recursos propios creados por la corrida.
 
 Probar al menos estos recorridos alcanzables con configuración/datos reales:
 
@@ -277,11 +287,11 @@ Probar al menos estos recorridos alcanzables con configuración/datos reales:
 6. Éxitos Ruta, Flujo, gestionado y módulo 3: contrato, tokens/URI y cero mutaciones comprobadas antes/después.
 7. Production: RequestId real, con dos puntos cuando lo emite el host, coincide en HTTP/logs; sin secretos/SQL/datos documentales.
 
-Las ramas internas no provocables con el esquema/host real, por ejemplo una duplicidad impedida por una clave única o una resolución exitosa artificialmente incompleta, se verifican mediante pruebas focales/HTTP con dobles y se identifican como tales. No falsear el esquema de producción ni llamar E2E real a un mock; esa cobertura no exime los siete recorridos live anteriores. Si un fallo no puede ejercerse con el runner actual, completar el fixture/infraestructura aislada o dejar la validación pendiente.
+Ramas imposibles con esquema/host real, como duplicidad impedida por clave única o éxito incompleto artificial, requieren pruebas focales/HTTP con dobles identificadas. No falsear producción ni llamarlas E2E: no sustituyen los siete recorridos live. Completar infraestructura aislada o dejar validación pendiente.
 
-Guardar comandos, fecha, configuración segura, versiones/commits/binario, status/JSON sanitizado, RequestId/logs, consultas/asserts antes/después y limpieza. Redactar tokens/etiquetas personales al persistir evidencia, validándolos en memoria. Sin credenciales, conexiones ni DTOs completos con tokens; no atribuir prueba de navegador a este E2E de API.
+Guardar comandos/fecha, configuración segura, commits/binario, HTTP/JSON sanitizado, RequestId/logs, asserts SQL antes/después y limpieza. Validar tokens/etiquetas en memoria y redactarlos al persistir. Sin secretos, conexiones ni DTOs con tokens; no certificar navegador.
 
-No aprobar la implementación ni declarar completo el SCRUM sin ejecutar/aprobar los E2E reales obligatorios. Falta de login, API, Docker o permisos deja precondiciones pendientes: una justificación, skip, build, unitario o PASS de prompt-review no reemplaza su ejecución. Proveedores no ejecutados no quedan certificados.
+No aprobar ni cerrar sin ejecutar/aprobar E2E reales obligatorias. Login/API/Docker/permisos faltantes dejan validación pendiente. Justificación, skip, build, unitarios o prompt-review no sustituyen E2E ni certifican proveedores no ejecutados.
 
 ## RESTRICCIONES CRÍTICAS
 
@@ -296,20 +306,20 @@ No aprobar la implementación ni declarar completo el SCRUM sin ejecutar/aprobar
 
 ## CRITERIOS DE ACEPTACIÓN
 
-Cada causa comprobada cubierta llega a HTTP y logs sin perderse por wrappers/remapeos; TechnicalCode es estructurado y TechnicalDetail contiene motivo sanitizado entre paréntesis. Se conserva correlación única y contrato anterior, incluidos los tres modos exitosos y sus campos. No hay escrituras de negocio ni nuevas autorizaciones/consultas invasivas.
+Cada causa comprobada llega a HTTP/logs pese a wrappers/remapeos, con TechnicalCode y TechnicalDetail sanitizado entre paréntesis. Conservar correlación, contrato y tres modos exitosos; sin escrituras, nuevas autorizaciones o consultas invasivas.
 
-Revisión de código y pruebas demuestra ERR-01..08 en Production, compatibilidad y E2E reales. Una matriz de campos o ejemplos JSON no acredita cumplimiento. No declarar solucionados el alta incompleta del estado 271, el envío inicial o el parser React.
+Demostrar ERR-01..08, Production, compatibilidad y E2E con código/pruebas, no ejemplos. No declarar reparado el estado271, envío inicial o parser React.
 
 ## DOCUMENTACIÓN TÉCNICA Y TRASPASO
 
-Ubicar documentación existente y actualizar documentación existente de navegación con referencias al nuevo SCRUM. Preservar historia de SCRUM-374/417/418/421 y crear carpeta propia siguiendo `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/`, concretada en `Docs/Radicacion/Terminar/Core/SCRUM-[ID]-diagnostico-errores-politica/`, con ID real antes de implementar.
+Ubicar documentación existente y actualizar su navegación hacia SCRUM-488. Preservar historia de SCRUM-374/417/418/421/428. Crear carpeta propia siguiendo `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/`, concretada en `Docs/Radicacion/Terminar/Core/SCRUM-488-diagnostico-errores-politica/`; no acumular cambios nuevos en antecedentes. Si no se encuentra documentación previa, solicitar su ruta antes de duplicarla.
 
 Generar 01-Resumen.md, 03-Cambios-Tecnicos.md, 05-Contratos-Api.md, 06-Documento-Tecnico-Frontend.md, 07-Pruebas.md, 08-Observabilidad.md, 09-Riesgos-Y-Compatibilidad.md y diagramas Mermaid renderizables Diagramas/01-Casos-De-Uso.md, Diagramas/02-Secuencia.md, Diagramas/03-Estados.md, Diagramas/04-Clases.md. Los antecedentes pueden usar 02-Cambios-Tecnicos.md / 05-Pruebas.md; enlazarlos con sus nombres reales, sin duplicados vacíos.
 
-Documentar matriz código público/HTTP -> condición -> TechnicalCode/TechnicalDetail -> etapa/fuente -> prueba/evidencia; puntos de pérdida corregidos; compatibilidad exitosa y fallida; motivos conocidos/desconocidos; formato de correlación, límites y sanitización; comando/resultado live y limitaciones. Frontend documenta compatibilidad, sin atribuir cambios no realizados.
+Documentar matriz código/HTTP → condición → TechnicalCode/TechnicalDetail → etapa/fuente → prueba. Registrar pérdidas corregidas, compatibilidad, causa desconocida, correlación, sanitización y resultados live/límites. Frontend acredita solo cambios realizados.
 
-Cada traspaso a API/Services/Repository/Models/DTOs incluye [AGENTS del coordinador](../../../../../../AGENTS.md), [ERR-01..08](../../../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md), este prompt, archivos autorizados, rutas de evidencia y commits revisados. Las obligaciones no se heredan automáticamente en repos hermanos. No publicar ni ejecutar código productivo por crear este documento.
+Cada traspaso a API/Services/Repository/Models/DTOs incluye [AGENTS del coordinador](../../../../../../AGENTS.md), [ERR-01..08](../../../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md), [LEG-01..08](../../../../Core/REGLA-LEGIBILIDAD-METODOS.md), [DOC-01..08](../../../../Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md), este prompt, archivos autorizados, rutas de evidencia y commits revisados. Las obligaciones no se heredan automáticamente en repos hermanos. No publicar ni ejecutar código productivo por crear este documento.
 
 ## ENTREGABLE FINAL
 
-Entregar commits/archivos por repo, contrato antes/después, catálogo y propagación de causa, revisión apiErrorReview sustentada, resultados focales/HTTP/E2E con evidencia, documentación propia enlazada y riesgos pendientes. No atribuir implementación o reparación de otros alcances a esta mejora de diagnóstico.
+Entregar commits/archivos por repo, contrato antes/después, catálogo/propagación, apiErrorReview sustentada, pruebas focales/HTTP/E2E, documentación enlazada y riesgos. No atribuir reparaciones de otros alcances.

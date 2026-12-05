@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <IsTestProject>true</IsTestProject><IsPackable>false</IsPackable><EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>$(NoWarn);CS0436</NoWarn><NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="AutoMapper" Version="16.1.0" />
+    <PackageReference Include="Moq" Version="4.20.72" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <Reference Include="MiApp.Services" HintPath="../../../MiApp.Services/bin/Debug/net10.0/MiApp.Services.dll" />
+    <Reference Include="MiApp.Repository" HintPath="../../../MiApp.Services/bin/Debug/net10.0/MiApp.Repository.dll" />
+    <Reference Include="MiApp.DTOs" HintPath="../../../MiApp.Services/bin/Debug/net10.0/MiApp.DTOs.dll" />
+    <Reference Include="MiApp.Models" HintPath="../../../MiApp.Services/bin/Debug/net10.0/MiApp.Models.dll" />
+    <Reference Include="DocuArchiCore.Abstractions" HintPath="../../../MiApp.Services/bin/Debug/net10.0/DocuArchiCore.Abstractions.dll" />
+    <Compile Include="../../../MiApp.Services/Service/Home/Menu/MenuL.cs" Link="Produccion/MenuL.cs" />
+    <Compile Include="../../../MiApp.Services/Service/Administracion/Seguridad/Rbac/IRbacPermissionService.cs" Link="Produccion/IRbacPermissionService.cs" />
+    <Compile Include="../../../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/IRbacPermissionRepository.cs" Link="Produccion/IRbacPermissionRepository.cs" />
+    <Compile Include="../../Tests/TramiteDiasVencimiento.Tests/AdministracionMenuRbacTests.cs" Link="AdministracionMenuRbacTests.cs" />
+    <Compile Include="AuditoriaCasos.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,197 @@
+{
+  "resultado": "reviewed_locally",
+  "fechaUtc": "2026-12-04T22:21:42.089Z",
+  "reviewedBy": "Codex",
+  "scope": "D-14/RQ-40..42/tareas16; selector de perfiles existentes en definición portable del mismo asistente.",
+  "sourceDigest": "10efa137232f9f8dec16d8036a57dbb28bce81507f01a4ab6f233daf2a9fee88",
+  "head": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "uncommitted": true,
+  "sources": [
+    {
+      "path": "Tools/administracion-local/plantillas.js",
+      "sha256": "eba95b8a0eb3e28dc5aa5bb4ccc2ef9d2e2b8190cfc0e6959561e91ab978b43f"
+    },
+    {
+      "path": "Tools/administracion-local/ayuda-campos.js",
+      "sha256": "442ea80c24c2433541692513d3a33cb856f5fd869a2b2d572ce2dd8e97839b6b"
+    },
+    {
+      "path": "Tools/administracion-local/ayuda-perfiles.html",
+      "sha256": "497e92a9f0c65de5cf10867337038394bc038066edb6432967d668b872a86e73"
+    }
+  ],
+  "contextSources": [
+    {
+      "path": "Tools/administracion-local/src/PerfilesRbac.ps1",
+      "sha256": "0e15c060ea684b25b20968b729898bca661c6e04586e6cab9b4c2735579c9658"
+    },
+    {
+      "path": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "sha256": "5c9c81572b17e3fcf309d07078b174287ba5633a6223c6c4c2e43c07b1881af1"
+    },
+    {
+      "path": "Tools/administracion-local/src/PlanRbac.ps1",
+      "sha256": "40530cefcb7a7dbdb9b1bf636c6178939ba1c75e3018690030c83273b7403c5b"
+    },
+    {
+      "path": "Tools/administracion-local/src/AlcancePlanRbac.ps1",
+      "sha256": "905770d6a3991fe82021bc3d2bd30f14919c8c9e8ad0b1a7d65378e89fbffb7a"
+    },
+    {
+      "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "sha256": "2a6746a3c6a7f2a364fea7de2b99c4016371d3700b863c3d90839b1ee53d8280"
+    },
+    {
+      "path": "Tools/administracion-local/src/InformesHtml.ps1",
+      "sha256": "f0db5b8860d80907b5831ae261af64871c9ecf8153c2116be170bab6e2574b5e"
+    },
+    {
+      "path": "Tools/administracion-local/perfiles.js",
+      "sha256": "5b5e97a5f2309c469d6c1719b16d5388b9b6fb2d0625abc2dc00715c27b37104"
+    },
+    {
+      "path": "Tools/administracion-local/asistente.html",
+      "sha256": "b046114fe837d0dfef2894a2854fed93e893ac69ec4fa6afd2ccabe5b1035f26"
+    },
+    {
+      "path": "Tools/administracion-local/src/DesplieguesRbac.ps1",
+      "sha256": "8c34aa37c027f75ce487d043c5a2a4e4e66279c8455d0a5b57d968a6d8aabb4d"
+    },
+    {
+      "path": "Tools/administracion-local/src/PlantillasRbac.ps1",
+      "sha256": "159c7d966d0b945b07d6a24ef938470f28b60c0b073729a7ea7907f802e4cf12"
+    },
+    {
+      "path": "Tools/administracion-local/src/ConsultasRbac.ps1",
+      "sha256": "004e98dbb29cd2a5af3fc8c6f63c8f0c04480b7fc48a86684ede0946b7d64d1e"
+    }
+  ],
+  "tests": [
+    {
+      "path": "Tools/administracion-local/tests/selector-perfil-aceptacion.mjs",
+      "sha256": "c7ac9da237bad423e3ca85d1ec8e049aff7a1e47b7b989ecb0d1c70a4616e552"
+    },
+    {
+      "path": "Tools/administracion-local/tests/casos-selector-perfil.mjs",
+      "sha256": "205fe08687c0c173a1812d8b6b571694797f2b5ecd1df146c3e97c9baacf0e2e"
+    },
+    {
+      "path": "Tools/administracion-local/tests/perfiles-aceptacion.mjs",
+      "sha256": "d5c52ed49ac2c59dfc7677a9f3ce32bfd722eeb5c9bad33ab7373ab313138f9a"
+    },
+    {
+      "path": "Tools/administracion-local/tests/ayuda-perfiles-navegador.mjs",
+      "sha256": "cc89440d2f71b0f0ffc62fc1a468fcef340bdcec0ced01d1222a0dc138cbff28"
+    },
+    {
+      "path": "Tools/administracion-local/tests/perfil-opcional-navegador.mjs",
+      "sha256": "758203036d6ee938a417e038b63844d3793567fd1342ea57d0481a657e3a10f5"
+    }
+  ],
+  "documents": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-selector-perfil-existente/README.md",
+      "sha256": "0b6e95e11212c3c577806cb3658327b5a852f07901ba9239417f4de84acc1179"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/tasks.md",
+      "sha256": "363a074c16f0fd298d78781d14d3cdf859981386967cc24a8a109dd53ffa6874"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/proposal.md",
+      "sha256": "177b7cd0d05abcf16be46b639bc3e9e2e587c4eed1003b4e006b8b58c804378c"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/design.md",
+      "sha256": "784ee693d6cbace5fa0c33ecd441f8dd0ec2eec53fa86a7e407f70ba8eae68d1"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/trazabilidad.md",
+      "sha256": "ce67859c80414b3e0061fdf4ba9bc7fb1e1a16904c3c80b45bac9f15025c8455"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/specs/admin-assistant-profile-picker/spec.md",
+      "sha256": "9f8126e8e8baf287d59aa2b908a4d00ad10d288ad28dc7937d1415acf363101a"
+    },
+    {
+      "path": "Tools/administracion-local/README.md",
+      "sha256": "0df19a3992c4aeae487fd5ce71cf44a47eb92f64a5c447f366090c47016b215c"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-selector-perfil-existente/evidencias/aceptacion-perfiles.json",
+      "sha256": "94a4d0b9086bdf159cb979e9aa943ffe497191c649bdacbebdb8fde22a931de8",
+      "cases": 24
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-selector-perfil-existente/evidencias/aceptacion-ayuda.json",
+      "sha256": "09ce063b303846ef83629a7a2e78006277bfd0b987670bacb0d901927ed6e1f2",
+      "cases": 6
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-selector-perfil-existente/evidencias/aceptacion-perfil-opcional.json",
+      "sha256": "cdc1c05fac6839464b7ac823007650e5d20eed9f11ffb94f5b7fe47dafff72e6",
+      "cases": 8
+    }
+  ],
+  "progress": {
+    "total": 92,
+    "complete": 92,
+    "remaining": 0
+  },
+  "summary": {
+    "reportedCases": 38,
+    "dockerHttpBrowser": 24,
+    "priorProfileCasesRerun": 14,
+    "newSelectorCases": 10,
+    "helpOptionalBrowser": 14,
+    "helpArticles": 33,
+    "syntaxJs": "PASS",
+    "openSpecStrict": "PASS"
+  },
+  "manualReview": {
+    "method": "Lectura de cuatro funciones nuevas, controles/handlers y sincronización del constructor; comparación backend real de código/nombre/descripción y permisos extra; contrato de consulta previo conservado. Inventario/casos/cuatro vistas/enlaces/hashes contrastados.",
+    "canonicalViews": 4,
+    "newHttpSequences": 0,
+    "useCases": 4,
+    "exclusions": [
+      {
+        "scope": "Backend/SQL/transporte y C#",
+        "reason": "Contexto sin modificación; sin endpoint/contrato/manejo de errores HTTP nuevo, LEG C# no aplica"
+      },
+      {
+        "scope": "Funciones previas no modificadas",
+        "reason": "Contratos históricos enlazados y regresión de ayuda/perfil opcional; no reinventario global"
+      },
+      {
+        "scope": "Roslyn/documentation-local-policy v1",
+        "reason": "Inventario PS/JS no soportado; contraste manual explícito sin certificación automática"
+      }
+    ]
+  },
+  "apiErrorScope": {
+    "scope": "not_applicable",
+    "reason": "Solo frontend/ayuda y datos de campos del contrato portable ya existente. Se consume /local/consultas (operation perfiles) y plan previo sin modificar ruta, contrato, serialización, autorización ni errores HTTP. Revisión API D-13 preservada como histórica."
+  },
+  "commands": [
+    "node Tools/administracion-local/tests/selector-perfil-aceptacion.mjs",
+    "node Tools/administracion-local/tests/ayuda-perfiles-navegador.mjs (ASISTENTE_QA_EVIDENCIA carpeta propia)",
+    "node Tools/administracion-local/tests/perfil-opcional-navegador.mjs (ASISTENTE_QA_EVIDENCIA carpeta propia)",
+    "node --check Tools/administracion-local/plantillas.js",
+    "node --check Tools/administracion-local/ayuda-campos.js",
+    "openspec.cmd validate asistente-local-administracion-html-powershell --strict",
+    "node .tmp/revisar-selector-perfil.mjs"
+  ],
+  "limits": [
+    "Docker MySQL5.7.44 y datos sintéticos/PS5.1/proveedor aprobado/HttpListener/Chromium reales. Fallo parcial inyectado solo en navegador QA. Sin base ni SQL de usuario ejecutados.",
+    "La consulta existente conserva coste/límite20.000; páginas200 completas y100 coincidencias visibles más selección persistente. No catálogo ilimitado ni nuevo SQL de búsqueda.",
+    "Elegir candidato no declara perfil ni asigna personas; equivalencia en destino se comprueba por código/textos/permisos, no por nombre parecido.",
+    "Descripciones vacías orientan a reutilizar; otros textos conservan validación previa. No cambio de API/DDL/DML/C#/CI ni publicación/commit.",
+    "No se acredita MySQL5.1, login/JWT/React/OCR ni producción. Exclusión SDK del proyecto no modificada; no se compila/publica API."
+  ],
+  "validator": {
+    "path": ".tmp/revisar-selector-perfil.mjs",
+    "sha256": "fc2bacdea4d4a87a8f4ab48164a4fc897916376f18199454191ad5cae8bffbea"
+  }
+}

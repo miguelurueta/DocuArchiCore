@@ -1,0 +1,129 @@
+{
+  "fechaUtc": "2026-12-04T18:24:14.772Z",
+  "resultado": "PASS",
+  "runtime": "Windows PowerShell 5.1 x64",
+  "provider": {
+    "version": "6.9.12.0",
+    "sha256": "fb4c76776ce92464d72cc8b725c4085b8aceab49a05a9a60d6db4bf7625b20f8"
+  },
+  "mysql": "5.7.44",
+  "datos": "Fixture sintetico aislado; runtime SELECT; DBA externo",
+  "casos": [
+    {
+      "nombre": "sintaxis-powershell",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "doctor-version-hash-proveedor",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "doctor-bloquea-hash-runtime-y-dll-ausente",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "timeout-real-y-recursos-liberados",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "aislamiento-base-ajena-plan-ajeno-y-vencido",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "anonimo-sin-datos",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "bootstrap-origen-y-cookie",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "csrf-host-origen-contenido-limites",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "consulta-select-paginacion-identidad-inyeccion",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "root-local-requiere-autorizacion-y-no-simula-cuenta-select",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "cuenta-con-privilegios-escritura-rechazada",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "esquema-columna-tipo-auto-increment-y-unique",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "identidad-ambigua-no-elige-primera",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "motor-no-transaccional-bloqueado-sin-reparacion",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "plan-menu-completo-auto-increment",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "exportar-manifiesto-replay-reporte-escapado",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "verificacion-pendiente-y-ensayo-rollback",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "dba-aplica-repite-conserva-auditoria",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "sql-no-backslash-escapes-conserva-valores",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "permisos-efectivos-excluyen-perfiles-inactivos",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "error-intermedio-cliente-dba-aborta-y-revierte",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "preset-ocr-cadena-completa",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "perfil-compartido-total-mayor-200-confirmacion",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "revocacion-explicita-y-asignacion-existente",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "verificar-sin-propuestas-de-escritura",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "snapshot-ajeno-permitido-y-dependencia-rechazada",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "charset-latin1-rechaza-emoji-y-rutas-externas",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "navegador-real-cuatro-recorridos-320px-teclado-xss",
+      "resultado": "PASS"
+    },
+    {
+      "nombre": "correlacion-production-sin-secretos",
+      "resultado": "PASS"
+    }
+  ]
+}

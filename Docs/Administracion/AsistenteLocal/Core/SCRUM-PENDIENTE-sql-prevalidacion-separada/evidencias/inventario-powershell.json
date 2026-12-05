@@ -1,0 +1,1284 @@
+[
+    {
+        "dependencias":  [
+                             "ForEach-Object",
+                             "Obtener-RegistrosPlan",
+                             "Sort-Object",
+                             "Where-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "c1f33cf177f4ad795efd75872dc297633a360c905e0d4b4a2f52597fccd66a59",
+        "parametros":  [
+                           "$Plan",
+                           "$Snapshot"
+                       ],
+        "nombre":  "Obtener-SnapshotAlcancePlanRbac",
+        "linea":  3,
+        "descripcion":  "Proyecta filas y conjuntos de dependencias del plan sin incluir catalogos ajenos ni auditoria de otros miembros.",
+        "ruta":  "Tools/administracion-local/src/AlcancePlanRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Convertir-ValorSqlRbac",
+                             "ForEach-Object",
+                             "New-Object",
+                             "Sort-Object",
+                             "Where-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "c1f33cf177f4ad795efd75872dc297633a360c905e0d4b4a2f52597fccd66a59",
+        "parametros":  [
+                           "$Alcance",
+                           "[string]$VersionServidor"
+                       ],
+        "nombre":  "Crear-CondicionesEsquemaAcotadoSqlRbac",
+        "linea":  61,
+        "descripcion":  "Compara por tabla las columnas involucradas sin repetir metadatos del catalogo ni usar agregados truncables.",
+        "ruta":  "Tools/administracion-local/src/AlcancePlanRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Convertir-ValorSqlRbac",
+                             "Crear-PredicadoFilaRbac",
+                             "Crear-ReferenciaRbac",
+                             "ForEach-Object",
+                             "New-Object",
+                             "Sort-Object",
+                             "Where-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "c1f33cf177f4ad795efd75872dc297633a360c905e0d4b4a2f52597fccd66a59",
+        "parametros":  [
+                           "$Plan",
+                           "$Alcance",
+                           "[object[]]$Registros"
+                       ],
+        "nombre":  "Crear-CondicionesRelacionesSqlRbac",
+        "linea":  93,
+        "descripcion":  "Cierra relaciones de menus/perfiles y membresias revisadas sin imponer conteos globales ni copiar personas ajenas.",
+        "ruta":  "Tools/administracion-local/src/AlcancePlanRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Lanzar-FalloAsistente",
+                             "Where-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "4b7da6ed7302df66c9205581859fb588c88bcaef8af91ce7c810d78d627fe733",
+        "parametros":  [
+                           "[object[]]$Filas",
+                           "[string]$Campo",
+                           "[string]$Codigo"
+                       ],
+        "nombre":  "Buscar-RegistroCodigo",
+        "linea":  6,
+        "descripcion":  "Resuelve un codigo inequívoco y detecta diferencias de mayusculas o duplicados.",
+        "ruta":  "Tools/administracion-local/src/ConfiguracionRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Lanzar-FalloAsistente",
+                             "Obtener-TextoAsistente"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "4b7da6ed7302df66c9205581859fb588c88bcaef8af91ce7c810d78d627fe733",
+        "parametros":  [
+                           "$Valor",
+                           "[ValidateSet(\u0027perfil\u0027,\u0027permiso\u0027,\u0027nodo\u0027)][string]$Tipo"
+                       ],
+        "nombre":  "Comprobar-CodigoRbac",
+        "linea":  15,
+        "descripcion":  "Valida identificadores de perfil, permiso o nodo sin permitir SQL arbitrario.",
+        "ruta":  "Tools/administracion-local/src/ConfiguracionRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Lanzar-FalloAsistente",
+                             "New-Object",
+                             "Obtener-FalloControlado",
+                             "Where-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "4b7da6ed7302df66c9205581859fb588c88bcaef8af91ce7c810d78d627fe733",
+        "parametros":  [
+                           "$Snapshot",
+                           "[string]$Tabla",
+                           "[string]$Columna",
+                           "[string]$Texto"
+                       ],
+        "nombre":  "Comprobar-TextoDestino",
+        "linea":  26,
+        "descripcion":  "Comprueba longitud y representabilidad del valor en la columna real antes de generar SQL.",
+        "ruta":  "Tools/administracion-local/src/ConfiguracionRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Comprobar-ClavesAsistente",
+                             "Comprobar-CodigoRbac",
+                             "Comprobar-TextoDestino",
+                             "Lanzar-FalloAsistente",
+                             "Obtener-NumeroAsistente",
+                             "Obtener-TextoAsistente"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "4b7da6ed7302df66c9205581859fb588c88bcaef8af91ce7c810d78d627fe733",
+        "parametros":  [
+                           "$Solicitud",
+                           "$Snapshot"
+                       ],
+        "nombre":  "Crear-NodoMenuPropuesto",
+        "linea":  44,
+        "descripcion":  "Construye los veinte campos del nodo usando solo valores validados y constantes de servidor.",
+        "ruta":  "Tools/administracion-local/src/ConfiguracionRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Buscar-RegistroCodigo",
+                             "Lanzar-FalloAsistente",
+                             "Where-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "4b7da6ed7302df66c9205581859fb588c88bcaef8af91ce7c810d78d627fe733",
+        "parametros":  [
+                           "[object[]]$Menu",
+                           "[string]$Codigo"
+                       ],
+        "nombre":  "Comprobar-PadreAdministrativo",
+        "linea":  60,
+        "descripcion":  "Exige un contenedor ADM bajo Administrador y detecta ciclos sin deducir permisos del cliente.",
+        "ruta":  "Tools/administracion-local/src/ConfiguracionRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Buscar-RegistroCodigo",
+                             "Comprobar-TextoDestino",
+                             "Lanzar-FalloAsistente"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "4b7da6ed7302df66c9205581859fb588c88bcaef8af91ce7c810d78d627fe733",
+        "parametros":  [
+                           "$Modelo",
+                           "$Snapshot",
+                           "[string]$Codigo",
+                           "[string]$Origen",
+                           "[string]$Nombre",
+                           "[switch]$Preset"
+                       ],
+        "nombre":  "Agregar-PermisoPlan",
+        "linea":  78,
+        "descripcion":  "Reutiliza un permiso activo o propone un codigo nuevo de menu sin inventar autorizacion API.",
+        "ruta":  "Tools/administracion-local/src/ConfiguracionRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Comprobar-ClavesAsistente",
+                             "ConvertFrom-Json",
+                             "Convertir-AObjetoSimple",
+                             "Lanzar-FalloAsistente",
+                             "Obtener-TextoAsistente"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "004e98dbb29cd2a5af3fc8c6f63c8f0c04480b7fc48a86684ede0946b7d64d1e",
+        "parametros":  [
+                           "[string]$Ruta"
+                       ],
+        "nombre":  "Leer-ConfiguracionAsistente",
+        "linea":  17,
+        "descripcion":  "Lee configuracion explicita sin importar secretos de la API ni de E2E.",
+        "ruta":  "Tools/administracion-local/src/ConsultasRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Add-Type",
+                             "Comprobar-ClavesAsistente",
+                             "Lanzar-FalloAsistente",
+                             "Obtener-FalloControlado",
+                             "Obtener-HuellaAsistente",
+                             "Where-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "004e98dbb29cd2a5af3fc8c6f63c8f0c04480b7fc48a86684ede0946b7d64d1e",
+        "parametros":  [
+                           "$Configuracion"
+                       ],
+        "nombre":  "Comprobar-ProveedorAsistente",
+        "linea":  40,
+        "descripcion":  "Comprueba runtime y hash/version del DLL aprobado sin instalar ni buscar reemplazos.",
+        "ruta":  "Tools/administracion-local/src/ConsultasRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Lanzar-FalloAsistente",
+                             "Where-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "004e98dbb29cd2a5af3fc8c6f63c8f0c04480b7fc48a86684ede0946b7d64d1e",
+        "parametros":  [
+                           "$Estado",
+                           "[string]$Identificador"
+                       ],
+        "nombre":  "Obtener-ConexionConfigurada",
+        "linea":  63,
+        "descripcion":  "Resuelve un identificador conocido y verifica aislamiento fisico declarado.",
+        "ruta":  "Tools/administracion-local/src/ConsultasRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Lanzar-FalloAsistente",
+                             "Obtener-FalloControlado"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "004e98dbb29cd2a5af3fc8c6f63c8f0c04480b7fc48a86684ede0946b7d64d1e",
+        "parametros":  [
+                           "[Exception]$Excepcion",
+                           "[string]$Operacion",
+                           "[switch]$Apertura"
+                       ],
+        "nombre":  "Convertir-FalloProveedor",
+        "linea":  74,
+        "descripcion":  "Traduce numeros/tipos conocidos sin extraer causas de mensajes potencialmente sensibles.",
+        "ruta":  "Tools/administracion-local/src/ConsultasRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Agregar-FalloSecundario",
+                             "Convertir-FalloProveedor",
+                             "Lanzar-FalloAsistente",
+                             "New-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "004e98dbb29cd2a5af3fc8c6f63c8f0c04480b7fc48a86684ede0946b7d64d1e",
+        "parametros":  [
+                           "$Estado",
+                           "$Perfil"
+                       ],
+        "nombre":  "Abrir-ConexionLectura",
+        "linea":  92,
+        "descripcion":  "Abre solo el DSN externo del perfil y compara host/base, sin aceptar cambios del cliente.",
+        "ruta":  "Tools/administracion-local/src/ConsultasRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Agregar-FalloSecundario",
+                             "Convertir-AObjetoSimple",
+                             "Convertir-FalloProveedor",
+                             "Lanzar-FalloAsistente",
+                             "New-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "004e98dbb29cd2a5af3fc8c6f63c8f0c04480b7fc48a86684ede0946b7d64d1e",
+        "parametros":  [
+                           "$Conexion",
+                           "[string]$Sentencia",
+                           "$Parametros = @{}",
+                           "$Transaccion = $null"
+                       ],
+        "nombre":  "Leer-FilasCatalogo",
+        "linea":  113,
+        "descripcion":  "Ejecuta una sentencia SELECT interna y parametrizada, liberando lector y comando aun ante fallo.",
+        "ruta":  "Tools/administracion-local/src/ConsultasRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Lanzar-FalloAsistente",
+                             "Leer-FilasCatalogo",
+                             "New-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "004e98dbb29cd2a5af3fc8c6f63c8f0c04480b7fc48a86684ede0946b7d64d1e",
+        "parametros":  [
+                           "$Conexion",
+                           "[string]$Tabla",
+                           "$Transaccion"
+                       ],
+        "nombre":  "Leer-TablaRbac",
+        "linea":  147,
+        "descripcion":  "Lee por paginas internas unicamente tablas y columnas fijadas por el servidor.",
+        "ruta":  "Tools/administracion-local/src/ConsultasRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Lanzar-FalloAsistente",
+                             "Leer-FilasCatalogo",
+                             "Where-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "004e98dbb29cd2a5af3fc8c6f63c8f0c04480b7fc48a86684ede0946b7d64d1e",
+        "parametros":  [
+                           "$Conexion",
+                           "$Perfil",
+                           "$Estado",
+                           "$Transaccion"
+                       ],
+        "nombre":  "Leer-MetadatosLectura",
+        "linea":  162,
+        "descripcion":  "Acredita base/version y privilegios propios sin consultar contrasenas ni SHOW GRANTS.",
+        "ruta":  "Tools/administracion-local/src/ConsultasRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "ForEach-Object",
+                             "Group-Object",
+                             "Lanzar-FalloAsistente",
+                             "Leer-FilasCatalogo",
+                             "Where-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "004e98dbb29cd2a5af3fc8c6f63c8f0c04480b7fc48a86684ede0946b7d64d1e",
+        "parametros":  [
+                           "$Conexion",
+                           "[string]$Base",
+                           "$Transaccion"
+                       ],
+        "nombre":  "Leer-EsquemaRbac",
+        "linea":  176,
+        "descripcion":  "Contrasta columnas, claves y motores existentes sin crear ni reparar estructura.",
+        "ruta":  "Tools/administracion-local/src/ConsultasRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Abrir-ConexionLectura",
+                             "Agregar-FalloSecundario",
+                             "Convertir-FalloProveedor",
+                             "Group-Object",
+                             "Lanzar-FalloAsistente",
+                             "Leer-EsquemaRbac",
+                             "Leer-FilasCatalogo",
+                             "Leer-MetadatosLectura",
+                             "Leer-TablaRbac",
+                             "Obtener-ConexionConfigurada",
+                             "Select-Object",
+                             "Sort-Object",
+                             "Where-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "004e98dbb29cd2a5af3fc8c6f63c8f0c04480b7fc48a86684ede0946b7d64d1e",
+        "parametros":  [
+                           "$Estado",
+                           "[string]$ConexionId",
+                           "[long[]]$Identidades = @()",
+                           "[string]$LoginExacto = \u0027\u0027"
+                       ],
+        "nombre":  "Obtener-SnapshotRbac",
+        "linea":  210,
+        "descripcion":  "Materializa lecturas coherentes y acotadas dentro de una transaccion breve sin locks de escritura.",
+        "ruta":  "Tools/administracion-local/src/ConsultasRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Select-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "004e98dbb29cd2a5af3fc8c6f63c8f0c04480b7fc48a86684ede0946b7d64d1e",
+        "parametros":  [
+                           "[object[]]$Filas",
+                           "[int]$Pagina = 1",
+                           "[int]$Tamano = 100"
+                       ],
+        "nombre":  "Seleccionar-PaginaRbac",
+        "linea":  247,
+        "descripcion":  "Devuelve una pagina con total real sin confundirla con el conjunto completo.",
+        "ruta":  "Tools/administracion-local/src/ConsultasRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Comprobar-ClavesAsistente",
+                             "ForEach-Object",
+                             "Lanzar-FalloAsistente",
+                             "Obtener-NumeroAsistente",
+                             "Obtener-SnapshotRbac",
+                             "Obtener-TextoAsistente",
+                             "Seleccionar-PaginaRbac",
+                             "Select-Object",
+                             "Where-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "004e98dbb29cd2a5af3fc8c6f63c8f0c04480b7fc48a86684ede0946b7d64d1e",
+        "parametros":  [
+                           "$Estado",
+                           "$Solicitud"
+                       ],
+        "nombre":  "Consultar-CatalogoRbac",
+        "linea":  253,
+        "descripcion":  "Valida la operacion publica y devuelve solo su proyeccion de lectura permitida.",
+        "ruta":  "Tools/administracion-local/src/ConsultasRbac.ps1"
+    },
+    {
+        "dependencias":  [
+
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "8c34aa37c027f75ce487d043c5a2a4e4e66279c8455d0a5b57d968a6d8aabb4d",
+        "parametros":  [
+                           "$Conexion"
+                       ],
+        "nombre":  "Obtener-CapacidadAsignacionPrueba",
+        "linea":  3,
+        "descripcion":  "Deriva la capacidad de prueba de configuracion confiable y aislamiento, nunca del body HTTP.",
+        "ruta":  "Tools/administracion-local/src/DesplieguesRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Lanzar-FalloAsistente",
+                             "Obtener-CapacidadAsignacionPrueba",
+                             "Obtener-ConexionConfigurada"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "8c34aa37c027f75ce487d043c5a2a4e4e66279c8455d0a5b57d968a6d8aabb4d",
+        "parametros":  [
+                           "$Estado",
+                           "[string]$ConexionId",
+                           "$Asignacion"
+                       ],
+        "nombre":  "Comprobar-AsignacionPruebaRbac",
+        "linea":  9,
+        "descripcion":  "Rechaza asignaciones fuera de la base de prueba aprobada, tambien al exportar planes anteriores.",
+        "ruta":  "Tools/administracion-local/src/DesplieguesRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Lanzar-FalloAsistente",
+                             "New-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "8c34aa37c027f75ce487d043c5a2a4e4e66279c8455d0a5b57d968a6d8aabb4d",
+        "parametros":  [
+                           "[object[]]$Nodos"
+                       ],
+        "nombre":  "Ordenar-NodosDespliegueRbac",
+        "linea":  17,
+        "descripcion":  "Ordena padres antes de hijos para resolver sus referencias al ejecutar el SQL.",
+        "ruta":  "Tools/administracion-local/src/DesplieguesRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Buscar-RegistroCodigo",
+                             "Comprobar-ClavesAsistente",
+                             "Comprobar-CodigoRbac",
+                             "Comprobar-PadreAdministrativo",
+                             "Comprobar-TextoDestino",
+                             "Crear-NodoMenuPropuesto",
+                             "ForEach-Object",
+                             "Lanzar-FalloAsistente",
+                             "New-Object",
+                             "Obtener-HuellaAsistente",
+                             "Obtener-NumeroAsistente",
+                             "Obtener-TextoAsistente",
+                             "Ordenar-NodosDespliegueRbac",
+                             "Select-Object",
+                             "Sort-Object",
+                             "Where-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "8c34aa37c027f75ce487d043c5a2a4e4e66279c8455d0a5b57d968a6d8aabb4d",
+        "parametros":  [
+                           "$Solicitud",
+                           "$Plantilla",
+                           "$Snapshot"
+                       ],
+        "nombre":  "Crear-ModeloDespliegueRbac",
+        "linea":  33,
+        "descripcion":  "Compone navegacion y perfiles por datos contra el destino, con asignacion independiente opcional.",
+        "ruta":  "Tools/administracion-local/src/DesplieguesRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Comprobar-AsignacionPruebaRbac",
+                             "Comprobar-ClavesAsistente",
+                             "Convertir-AObjetoSimple",
+                             "Crear-ModeloDespliegueRbac",
+                             "Lanzar-FalloAsistente",
+                             "Normalizar-PlantillaRbac",
+                             "Obtener-HuellaAsistente",
+                             "Obtener-NumeroAsistente",
+                             "Obtener-PlanPublico",
+                             "Obtener-SnapshotRbac",
+                             "Obtener-TextoAsistente"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "8c34aa37c027f75ce487d043c5a2a4e4e66279c8455d0a5b57d968a6d8aabb4d",
+        "parametros":  [
+                           "$Estado",
+                           "$Sesion",
+                           "$Solicitud"
+                       ],
+        "nombre":  "Crear-PlanDespliegueRbac",
+        "linea":  163,
+        "descripcion":  "Liga el catalogo portable a una sesion y al snapshot real del destino, sin ejecutar escrituras.",
+        "ruta":  "Tools/administracion-local/src/DesplieguesRbac.ps1"
+    },
+    {
+        "dependencias":  [
+
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f",
+        "parametros":  [
+                           "[string]$Codigo",
+                           "[string]$Etapa = \u0027\u0027",
+                           "[string]$Operacion = \u0027\u0027",
+                           "[Exception]$Causa = $null"
+                       ],
+        "nombre":  "Lanzar-FalloAsistente",
+        "linea":  28,
+        "descripcion":  "Crea un fallo controlado conservando la causa solo en memoria.",
+        "ruta":  "Tools/administracion-local/src/Diagnostico.ps1"
+    },
+    {
+        "dependencias":  [
+
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f",
+        "parametros":  [
+                           "[Exception]$Excepcion"
+                       ],
+        "nombre":  "Obtener-FalloControlado",
+        "linea":  39,
+        "descripcion":  "Busca la causa controlada entre envoltorios sin examinar mensajes del proveedor.",
+        "ruta":  "Tools/administracion-local/src/Diagnostico.ps1"
+    },
+    {
+        "dependencias":  [
+                             "New-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f",
+        "parametros":  [
+                           "[Exception]$Principal",
+                           "[Exception]$Secundario"
+                       ],
+        "nombre":  "Agregar-FalloSecundario",
+        "linea":  50,
+        "descripcion":  "Conserva una causa de limpieza separada de la causa principal, sin registrarla cruda.",
+        "ruta":  "Tools/administracion-local/src/Diagnostico.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Convertir-AObjetoSimple",
+                             "ForEach-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f",
+        "parametros":  [
+                           "$Valor"
+                       ],
+        "nombre":  "Convertir-AObjetoSimple",
+        "linea":  57,
+        "descripcion":  "Normaliza JSON y valores de proveedor a diccionarios y arrays sin perder null o booleanos.",
+        "ruta":  "Tools/administracion-local/src/Diagnostico.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Convertir-AObjetoSimple",
+                             "ConvertTo-Json"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f",
+        "parametros":  [
+                           "$Valor"
+                       ],
+        "nombre":  "Convertir-AJsonAsistente",
+        "linea":  82,
+        "descripcion":  "Serializa el contrato local o el snapshot con orden estable.",
+        "ruta":  "Tools/administracion-local/src/Diagnostico.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Convertir-AJsonAsistente"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f",
+        "parametros":  [
+                           "$Valor",
+                           "[switch]$Bytes"
+                       ],
+        "nombre":  "Obtener-HuellaAsistente",
+        "linea":  88,
+        "descripcion":  "Calcula SHA256 de bytes o de JSON canonico para ligar revision y evidencia.",
+        "ruta":  "Tools/administracion-local/src/Diagnostico.ps1"
+    },
+    {
+        "dependencias":  [
+                             "New-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f",
+        "parametros":  [
+
+                       ],
+        "nombre":  "Obtener-SecretoAsistente",
+        "linea":  97,
+        "descripcion":  "Genera un secreto criptografico de 256 bits para una sesion local.",
+        "ruta":  "Tools/administracion-local/src/Diagnostico.ps1"
+    },
+    {
+        "dependencias":  [
+
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f",
+        "parametros":  [
+                           "[string]$Esperado",
+                           "[string]$Recibido"
+                       ],
+        "nombre":  "Comparar-SecretoAsistente",
+        "linea":  105,
+        "descripcion":  "Compara secretos sin detener la comparacion en el primer caracter distinto.",
+        "ruta":  "Tools/administracion-local/src/Diagnostico.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Lanzar-FalloAsistente"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f",
+        "parametros":  [
+                           "$Objeto",
+                           "[string[]]$Permitidas",
+                           "[string[]]$Obligatorias = @()"
+                       ],
+        "nombre":  "Comprobar-ClavesAsistente",
+        "linea":  114,
+        "descripcion":  "Rechaza campos desconocidos y ausencias sin imprimir datos del solicitante.",
+        "ruta":  "Tools/administracion-local/src/Diagnostico.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Lanzar-FalloAsistente"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f",
+        "parametros":  [
+                           "$Valor",
+                           "[long]$Minimo = 1",
+                           "[long]$Maximo = 2147483647"
+                       ],
+        "nombre":  "Obtener-NumeroAsistente",
+        "linea":  122,
+        "descripcion":  "Valida enteros JSON reales dentro del rango del contrato.",
+        "ruta":  "Tools/administracion-local/src/Diagnostico.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Lanzar-FalloAsistente"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f",
+        "parametros":  [
+                           "$Valor",
+                           "[int]$Maximo",
+                           "[switch]$Vacio"
+                       ],
+        "nombre":  "Obtener-TextoAsistente",
+        "linea":  130,
+        "descripcion":  "Valida texto acotado sin controles y conserva su significado funcional.",
+        "ruta":  "Tools/administracion-local/src/Diagnostico.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Obtener-FalloControlado"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f",
+        "parametros":  [
+                           "$Datos",
+                           "[string]$SolicitudId",
+                           "[string]$Etapa",
+                           "[string]$Operacion",
+                           "[Exception]$Excepcion = $null"
+                       ],
+        "nombre":  "Crear-RespuestaAsistente",
+        "linea":  139,
+        "descripcion":  "Construye exito o error publico usando exclusivamente diagnostico controlado.",
+        "ruta":  "Tools/administracion-local/src/Diagnostico.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Convertir-AJsonAsistente",
+                             "New-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f",
+        "parametros":  [
+                           "[string]$Archivo",
+                           "$Respuesta",
+                           "[double]$DuracionMs",
+                           "$UsuarioId = $null",
+                           "[Exception]$Excepcion = $null"
+                       ],
+        "nombre":  "Registrar-OperacionAsistente",
+        "linea":  156,
+        "descripcion":  "Registra solo metadatos controlados, nunca parametros, SQL o mensajes de excepcion.",
+        "ruta":  "Tools/administracion-local/src/Diagnostico.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Convertir-AJsonAsistente",
+                             "ForEach-Object",
+                             "Obtener-PlanPublico",
+                             "Sort-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "3e6dfa875394fa3bc1f2190b0686d056a6e99695faccdad2cdd0e988a892875c",
+        "parametros":  [
+                           "$Plan"
+                       ],
+        "nombre":  "Crear-InformeHtmlRbac",
+        "linea":  3,
+        "descripcion":  "Produce un reporte estatico autonomo con datos codificados y limites de la verificacion.",
+        "ruta":  "Tools/administracion-local/src/InformesHtml.ps1"
+    },
+    {
+        "dependencias":  [
+
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "4213160beb085b1adf6d895dea5cac52b393cc68a25695a2e69c8ad90e78c396",
+        "parametros":  [
+                           "[ValidateSet(\u0027adm_perfil\u0027,\u0027adm_permiso\u0027,\u0027ra_menu_principal\u0027)][string]$Tabla",
+                           "[string]$Codigo"
+                       ],
+        "nombre":  "Crear-ReferenciaRbac",
+        "linea":  5,
+        "descripcion":  "Representa una FK por codigo estable para resolver IDs autogenerados dentro del SQL.",
+        "ruta":  "Tools/administracion-local/src/PaquetesSql.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Crear-ReferenciaRbac",
+                             "New-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "4213160beb085b1adf6d895dea5cac52b393cc68a25695a2e69c8ad90e78c396",
+        "parametros":  [
+                           "$Plan"
+                       ],
+        "nombre":  "Obtener-RegistrosPlan",
+        "linea":  11,
+        "descripcion":  "Compone todas las filas y relaciones del plan sin usar sustituciones de scripts anteriores.",
+        "ruta":  "Tools/administracion-local/src/PaquetesSql.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Convertir-ValorSqlRbac",
+                             "Lanzar-FalloAsistente"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "4213160beb085b1adf6d895dea5cac52b393cc68a25695a2e69c8ad90e78c396",
+        "parametros":  [
+                           "$Valor",
+                           "[string]$VersionServidor"
+                       ],
+        "nombre":  "Convertir-ValorSqlRbac",
+        "linea":  57,
+        "descripcion":  "Codifica valores como hex UTF-8 o referencias de servidor, sin depender de escapes SQL.",
+        "ruta":  "Tools/administracion-local/src/PaquetesSql.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Convertir-ValorSqlRbac",
+                             "Lanzar-FalloAsistente",
+                             "Sort-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "4213160beb085b1adf6d895dea5cac52b393cc68a25695a2e69c8ad90e78c396",
+        "parametros":  [
+                           "$Campos",
+                           "[string]$VersionServidor",
+                           "[string[]]$Excluir = @()"
+                       ],
+        "nombre":  "Crear-PredicadoFilaRbac",
+        "linea":  80,
+        "descripcion":  "Compara valores exactos y null de una fila usando solo identificadores controlados.",
+        "ruta":  "Tools/administracion-local/src/PaquetesSql.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Convertir-AJsonAsistente",
+                             "Convertir-ValorSqlRbac",
+                             "Crear-CondicionesEsquemaAcotadoSqlRbac",
+                             "Crear-CondicionesRelacionesSqlRbac",
+                             "Crear-PredicadoFilaRbac",
+                             "New-Object",
+                             "Obtener-SnapshotAlcancePlanRbac",
+                             "Where-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "4213160beb085b1adf6d895dea5cac52b393cc68a25695a2e69c8ad90e78c396",
+        "parametros":  [
+                           "$Plan",
+                           "[object[]]$Registros"
+                       ],
+        "nombre":  "Crear-CondicionesSnapshotSql",
+        "linea":  100,
+        "descripcion":  "Protege filas y dependencias de la operacion, permite replay equivalente y tolera actividad ajena al alcance.",
+        "ruta":  "Tools/administracion-local/src/PaquetesSql.ps1"
+    },
+    {
+        "dependencias":  [
+
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "4213160beb085b1adf6d895dea5cac52b393cc68a25695a2e69c8ad90e78c396",
+        "parametros":  [
+                           "$Plan"
+                       ],
+        "nombre":  "Obtener-IdentidadEjecucionSqlRbac",
+        "linea":  133,
+        "descripcion":  "Vincula los dos archivos SQL al mismo plan, revision y contenido preparado.",
+        "ruta":  "Tools/administracion-local/src/PaquetesSql.ps1"
+    },
+    {
+        "dependencias":  [
+
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "4213160beb085b1adf6d895dea5cac52b393cc68a25695a2e69c8ad90e78c396",
+        "parametros":  [
+                           "[string[]]$Elementos",
+                           "[int]$PorLinea = 4"
+                       ],
+        "nombre":  "Formatear-ListaSqlRbac",
+        "linea":  139,
+        "descripcion":  "Agrupa expresiones ya codificadas para que el registro SQL pueda revisarse sin lineas desmesuradas.",
+        "ruta":  "Tools/administracion-local/src/PaquetesSql.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Convertir-ValorSqlRbac",
+                             "Crear-CondicionesSnapshotSql",
+                             "New-Object",
+                             "Obtener-IdentidadEjecucionSqlRbac",
+                             "Obtener-RegistrosPlan"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "4213160beb085b1adf6d895dea5cac52b393cc68a25695a2e69c8ad90e78c396",
+        "parametros":  [
+                           "$Plan"
+                       ],
+        "nombre":  "Crear-SqlPrevalidacionRbac",
+        "linea":  147,
+        "descripcion":  "Inicia la transaccion y valida dependencias en un archivo tecnico separado, sin aplicar DML.",
+        "ruta":  "Tools/administracion-local/src/PaquetesSql.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Convertir-ValorSqlRbac",
+                             "Crear-PredicadoFilaRbac",
+                             "ForEach-Object",
+                             "Formatear-ListaSqlRbac",
+                             "New-Object",
+                             "Obtener-IdentidadEjecucionSqlRbac",
+                             "Obtener-RegistrosPlan",
+                             "Where-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "4213160beb085b1adf6d895dea5cac52b393cc68a25695a2e69c8ad90e78c396",
+        "parametros":  [
+                           "$Plan"
+                       ],
+        "nombre":  "Crear-SqlEnsayoRbac",
+        "linea":  164,
+        "descripcion":  "Genera solamente el DML solicitado y su control minimo de prevalidacion, finalizando en ROLLBACK.",
+        "ruta":  "Tools/administracion-local/src/PaquetesSql.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Convertir-ValorSqlRbac"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "4213160beb085b1adf6d895dea5cac52b393cc68a25695a2e69c8ad90e78c396",
+        "parametros":  [
+                           "$Plan"
+                       ],
+        "nombre":  "Crear-SqlVerificacionRbac",
+        "linea":  201,
+        "descripcion":  "Verifica configuracion y solo consulta asignacion cuando el plan la solicita.",
+        "ruta":  "Tools/administracion-local/src/PaquetesSql.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Buscar-RegistroCodigo"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "4213160beb085b1adf6d895dea5cac52b393cc68a25695a2e69c8ad90e78c396",
+        "parametros":  [
+                           "$Valor",
+                           "$Snapshot"
+                       ],
+        "nombre":  "Resolver-ValorRegistroActual",
+        "linea":  222,
+        "descripcion":  "Resuelve referencias de un registro esperado contra el snapshot posterior.",
+        "ruta":  "Tools/administracion-local/src/PaquetesSql.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Buscar-RegistroCodigo",
+                             "Comprobar-ClavesAsistente",
+                             "Obtener-HuellaAsistente",
+                             "Obtener-PlanSesion",
+                             "Obtener-RegistrosPlan",
+                             "Obtener-SnapshotAlcancePlanRbac",
+                             "Releer-SnapshotPlan",
+                             "Resolver-ValorRegistroActual",
+                             "Where-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "4213160beb085b1adf6d895dea5cac52b393cc68a25695a2e69c8ad90e78c396",
+        "parametros":  [
+                           "$Estado",
+                           "$Sesion",
+                           "$Solicitud"
+                       ],
+        "nombre":  "Comparar-PlanAplicadoRbac",
+        "linea":  235,
+        "descripcion":  "Distingue datos pendientes/coincidentes/divergentes por lecturas reales, sin declarar funcionalidad E2E.",
+        "ruta":  "Tools/administracion-local/src/PaquetesSql.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Agregar-FalloSecundario",
+                             "Comprobar-AsignacionPruebaRbac",
+                             "Comprobar-ClavesAsistente",
+                             "Convertir-AJsonAsistente",
+                             "Crear-InformeHtmlRbac",
+                             "Crear-SqlEnsayoRbac",
+                             "Crear-SqlPrevalidacionRbac",
+                             "Crear-SqlVerificacionRbac",
+                             "Join-Path",
+                             "Lanzar-FalloAsistente",
+                             "New-Object",
+                             "Obtener-FalloControlado",
+                             "Obtener-HuellaAsistente",
+                             "Obtener-PlanPublico",
+                             "Obtener-PlanSesion",
+                             "Obtener-SnapshotAlcancePlanRbac",
+                             "Releer-SnapshotPlan"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "4213160beb085b1adf6d895dea5cac52b393cc68a25695a2e69c8ad90e78c396",
+        "parametros":  [
+                           "$Estado",
+                           "$Sesion",
+                           "$Solicitud"
+                       ],
+        "nombre":  "Exportar-PaqueteRbac",
+        "linea":  277,
+        "descripcion":  "Revalida revision y dependencias del plan, y publica un paquete atomico local sin aplicar SQL.",
+        "ruta":  "Tools/administracion-local/src/PaquetesSql.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Agregar-PermisoPlan",
+                             "Buscar-RegistroCodigo",
+                             "Comprobar-ClavesAsistente",
+                             "Comprobar-CodigoRbac",
+                             "Comprobar-PadreAdministrativo",
+                             "Comprobar-TextoDestino",
+                             "Crear-NodoMenuPropuesto",
+                             "ForEach-Object",
+                             "Lanzar-FalloAsistente",
+                             "New-Object",
+                             "Obtener-NumeroAsistente",
+                             "Obtener-TextoAsistente",
+                             "Ordenar-NodosDespliegueRbac",
+                             "Select-Object",
+                             "Where-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "0ad196279ae0945bf1b3712ee5b19df083ed05a79ff10f94e670876181aea0ab",
+        "parametros":  [
+                           "$Solicitud",
+                           "$Snapshot"
+                       ],
+        "nombre":  "Crear-ModeloPlanRbac",
+        "linea":  5,
+        "descripcion":  "Normaliza los cuatro recorridos y compara sus relaciones con el snapshot real.",
+        "ruta":  "Tools/administracion-local/src/PlanRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Comprobar-AsignacionPruebaRbac",
+                             "Comprobar-ClavesAsistente",
+                             "ConvertFrom-Json",
+                             "Convertir-AJsonAsistente",
+                             "Convertir-AObjetoSimple",
+                             "Crear-ModeloPlanRbac",
+                             "Lanzar-FalloAsistente",
+                             "Obtener-HuellaAsistente",
+                             "Obtener-NumeroAsistente",
+                             "Obtener-PlanPublico",
+                             "Obtener-SnapshotRbac",
+                             "Obtener-TextoAsistente"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "0ad196279ae0945bf1b3712ee5b19df083ed05a79ff10f94e670876181aea0ab",
+        "parametros":  [
+                           "$Estado",
+                           "$Sesion",
+                           "$Solicitud"
+                       ],
+        "nombre":  "Crear-PlanRbac",
+        "linea":  147,
+        "descripcion":  "Liga una propuesta validada a snapshot, sesion y vencimiento, sin escribir en la base.",
+        "ruta":  "Tools/administracion-local/src/PlanRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "ForEach-Object",
+                             "Where-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "0ad196279ae0945bf1b3712ee5b19df083ed05a79ff10f94e670876181aea0ab",
+        "parametros":  [
+                           "$Plan"
+                       ],
+        "nombre":  "Obtener-PlanPublico",
+        "linea":  174,
+        "descripcion":  "Proyecta perfiles opcionales, orden final e impacto sin revelar el snapshot completo.",
+        "ruta":  "Tools/administracion-local/src/PlanRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Lanzar-FalloAsistente",
+                             "Obtener-NumeroAsistente"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "0ad196279ae0945bf1b3712ee5b19df083ed05a79ff10f94e670876181aea0ab",
+        "parametros":  [
+                           "$Estado",
+                           "$Sesion",
+                           "[string]$PlanId",
+                           "$Revision",
+                           "[switch]$PermitirVencido"
+                       ],
+        "nombre":  "Obtener-PlanSesion",
+        "linea":  203,
+        "descripcion":  "Rechaza planes ajenos, vencidos o de revision diferente sin revelar su contenido.",
+        "ruta":  "Tools/administracion-local/src/PlanRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Obtener-SnapshotRbac"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "0ad196279ae0945bf1b3712ee5b19df083ed05a79ff10f94e670876181aea0ab",
+        "parametros":  [
+                           "$Estado",
+                           "$Plan"
+                       ],
+        "nombre":  "Releer-SnapshotPlan",
+        "linea":  213,
+        "descripcion":  "Consulta los mismos actores y catalogos para detectar cambios antes de exportar o verificar.",
+        "ruta":  "Tools/administracion-local/src/PlanRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "ConvertFrom-Json",
+                             "Lanzar-FalloAsistente",
+                             "New-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "159c7d966d0b945b07d6a24ef938470f28b60c0b073729a7ea7907f802e4cf12",
+        "parametros":  [
+                           "[string]$Texto"
+                       ],
+        "nombre":  "Comprobar-ClavesJsonUnicas",
+        "linea":  3,
+        "descripcion":  "Rechaza claves JSON duplicadas o ambiguas antes de que el parser las sustituya.",
+        "ruta":  "Tools/administracion-local/src/PlantillasRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Comprobar-ClavesJsonUnicas",
+                             "ConvertFrom-Json",
+                             "Convertir-AObjetoSimple",
+                             "Lanzar-FalloAsistente",
+                             "Obtener-FalloControlado"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "159c7d966d0b945b07d6a24ef938470f28b60c0b073729a7ea7907f802e4cf12",
+        "parametros":  [
+                           "[string]$Texto"
+                       ],
+        "nombre":  "Leer-JsonPlantillaRbac",
+        "linea":  37,
+        "descripcion":  "Lee JSON acotado con claves unicas, conservando arrays y errores controlados.",
+        "ruta":  "Tools/administracion-local/src/PlantillasRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Lanzar-FalloAsistente"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "159c7d966d0b945b07d6a24ef938470f28b60c0b073729a7ea7907f802e4cf12",
+        "parametros":  [
+                           "$Valor",
+                           "[int]$Maximo",
+                           "[int]$Minimo = 0"
+                       ],
+        "nombre":  "Comprobar-ColeccionPlantilla",
+        "linea":  46,
+        "descripcion":  "Exige arrays JSON y limita sus elementos antes de recorrer referencias.",
+        "ruta":  "Tools/administracion-local/src/PlantillasRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Lanzar-FalloAsistente",
+                             "New-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "159c7d966d0b945b07d6a24ef938470f28b60c0b073729a7ea7907f802e4cf12",
+        "parametros":  [
+                           "[object[]]$Registros",
+                           "[string]$Campo"
+                       ],
+        "nombre":  "Ordenar-ColeccionPlantilla",
+        "linea":  52,
+        "descripcion":  "Ordena registros por clave ordinal para que el hash no dependa de cultura ni orden de entrada.",
+        "ruta":  "Tools/administracion-local/src/PlantillasRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Comprobar-ClavesAsistente",
+                             "Comprobar-CodigoRbac",
+                             "Comprobar-ColeccionPlantilla",
+                             "Convertir-AJsonAsistente",
+                             "ForEach-Object",
+                             "Lanzar-FalloAsistente",
+                             "Leer-JsonPlantillaRbac",
+                             "Obtener-NumeroAsistente",
+                             "Obtener-TextoAsistente",
+                             "Ordenar-ColeccionPlantilla",
+                             "Where-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "159c7d966d0b945b07d6a24ef938470f28b60c0b073729a7ea7907f802e4cf12",
+        "parametros":  [
+                           "$Plantilla"
+                       ],
+        "nombre":  "Normalizar-PlantillaRbac",
+        "linea":  64,
+        "descripcion":  "Valida el contrato declarativo independiente del destino y calcula su representacion estable.",
+        "ruta":  "Tools/administracion-local/src/PlantillasRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Comprobar-ClavesAsistente",
+                             "Normalizar-PlantillaRbac",
+                             "Obtener-HuellaAsistente"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "159c7d966d0b945b07d6a24ef938470f28b60c0b073729a7ea7907f802e4cf12",
+        "parametros":  [
+                           "$Solicitud"
+                       ],
+        "nombre":  "Validar-PlantillaRbac",
+        "linea":  159,
+        "descripcion":  "Expone definicion y hash sin abrir conexiones ni registrar contenido privado.",
+        "ruta":  "Tools/administracion-local/src/PlantillasRbac.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Comprobar-ClavesJsonUnicas",
+                             "ConvertFrom-Json",
+                             "Convertir-AObjetoSimple",
+                             "Lanzar-FalloAsistente",
+                             "New-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "18c2609c231d625170aff27e10a1338778292f3b8b165dafb72bcd3c9f017833",
+        "parametros":  [
+                           "$Peticion"
+                       ],
+        "nombre":  "Leer-CuerpoAsistente",
+        "linea":  5,
+        "descripcion":  "Lee JSON UTF-8 acotado antes de consultar datos o crear paquetes.",
+        "ruta":  "Tools/administracion-local/src/ServidorLocal.ps1"
+    },
+    {
+        "dependencias":  [
+
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "18c2609c231d625170aff27e10a1338778292f3b8b165dafb72bcd3c9f017833",
+        "parametros":  [
+                           "$Estado"
+                       ],
+        "nombre":  "Obtener-NombreCookieSesionAsistente",
+        "linea":  24,
+        "descripcion":  "Aisla la cookie por puerto para que otras instancias locales no sobrescriban la sesion.",
+        "ruta":  "Tools/administracion-local/src/ServidorLocal.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Lanzar-FalloAsistente",
+                             "Obtener-NombreCookieSesionAsistente"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "18c2609c231d625170aff27e10a1338778292f3b8b165dafb72bcd3c9f017833",
+        "parametros":  [
+                           "$Estado",
+                           "$Peticion"
+                       ],
+        "nombre":  "Obtener-SesionAsistente",
+        "linea":  30,
+        "descripcion":  "Resuelve una cookie opaca y expira la sesion tras treinta minutos de inactividad.",
+        "ruta":  "Tools/administracion-local/src/ServidorLocal.ps1"
+    },
+    {
+        "dependencias":  [
+                             "Agregar-FalloSecundario",
+                             "Comparar-PlanAplicadoRbac",
+                             "Comparar-SecretoAsistente",
+                             "Comprobar-ClavesAsistente",
+                             "Consultar-CatalogoRbac",
+                             "Convertir-AJsonAsistente",
+                             "Crear-PlanDespliegueRbac",
+                             "Crear-PlanRbac",
+                             "Crear-RespuestaAsistente",
+                             "Exportar-PaqueteRbac",
+                             "ForEach-Object",
+                             "Join-Path",
+                             "Lanzar-FalloAsistente",
+                             "Leer-CuerpoAsistente",
+                             "Obtener-CapacidadAsignacionPrueba",
+                             "Obtener-HuellaAsistente",
+                             "Obtener-NombreCookieSesionAsistente",
+                             "Obtener-SecretoAsistente",
+                             "Obtener-SesionAsistente",
+                             "Registrar-OperacionAsistente",
+                             "Split-Path",
+                             "Validar-PlantillaRbac",
+                             "Where-Object"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "18c2609c231d625170aff27e10a1338778292f3b8b165dafb72bcd3c9f017833",
+        "parametros":  [
+                           "$Estado",
+                           "$Contexto"
+                       ],
+        "nombre":  "Resolver-PeticionAsistente",
+        "linea":  41,
+        "descripcion":  "Despacha un contrato cerrado despues de comprobar Host, origen, sesion y CSRF.",
+        "ruta":  "Tools/administracion-local/src/ServidorLocal.ps1"
+    },
+    {
+        "dependencias":  [
+                             "New-Object",
+                             "Resolver-PeticionAsistente",
+                             "Start-Process",
+                             "Write-Output"
+                         ],
+        "retornoDeclarado":  "No anotado; resultado dinamico de PowerShell",
+        "sha256":  "18c2609c231d625170aff27e10a1338778292f3b8b165dafb72bcd3c9f017833",
+        "parametros":  [
+                           "$Estado"
+                       ],
+        "nombre":  "Iniciar-ServidorAsistente",
+        "linea":  140,
+        "descripcion":  "Mantiene un listener exclusivo loopback y lo cierra incluso ante interrupcion.",
+        "ruta":  "Tools/administracion-local/src/ServidorLocal.ps1"
+    }
+]

@@ -1,0 +1,203 @@
+{
+  "status": "confirmed_with_findings",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-03T15:07:50.500Z",
+  "scope": "Auditoria de lectura del recorrido administrativo local y sondeo aislado compilando MenuL.cs actual, sin modificar produccion.",
+  "commands": [
+    "dotnet restore .tmp/auditoria-menu-rbac/AuditoriaMenuRbac.csproj --source .tmp/auditoria-menu-rbac/nuget-vacio --ignore-failed-sources --verbosity minimal",
+    "dotnet test .tmp/auditoria-menu-rbac/AuditoriaMenuRbac.csproj --no-restore --logger \"trx;LogFileName=auditoria-menu-rbac.trx\" --results-directory .tmp/auditoria-menu-rbac/resultados --verbosity minimal"
+  ],
+  "tests": [
+    {
+      "name": "AuditoriaCasos.Hoja_ADM_sin_relacion_no_se_habilita_por_nombre_de_permiso",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.AdministracionMenuRbacTests.FiltraEstructuraPermisosMenuPrincipal_when_rbac_source_is_unavailable_fails_closed_for_administrative_nodes",
+      "outcome": "Passed"
+    },
+    {
+      "name": "AuditoriaCasos.Ciclo_corrupto_con_hijos_mutuos_no_es_podado_aunque_no_haya_permisos",
+      "outcome": "Passed"
+    },
+    {
+      "name": "AuditoriaCasos.Padre_invisible_ya_se_excluye_y_hijo_autorizado_puede_quedar_huerfano",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.AdministracionMenuRbacTests.FiltraEstructuraPermisosMenuPrincipal_without_administrative_permission_hides_protected_node_and_empty_ancestor",
+      "outcome": "Passed"
+    },
+    {
+      "name": "AuditoriaCasos.Solo_padre_no_autoriza_hojas",
+      "outcome": "Passed"
+    },
+    {
+      "name": "AuditoriaCasos.Un_permiso_de_dos_en_hoja_basta_OR",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.AdministracionMenuRbacTests.FiltraEstructuraPermisosMenuPrincipal_with_child_permission_preserves_administrative_ancestor",
+      "outcome": "Passed"
+    },
+    {
+      "name": "AuditoriaCasos.Solo_hijo_conserva_dos_ancestros_protegidos_y_oculta_hermano",
+      "outcome": "Passed"
+    },
+    {
+      "name": "AuditoriaCasos.Sin_permisos_se_poda_arbol_administrativo_completo",
+      "outcome": "Passed"
+    }
+  ],
+  "sources": [
+    {
+      "path": "../MiApp.Services/Service/Home/Menu/MenuL.cs",
+      "sha256": "7c09d00dc1c402aa68711c5bcb583f7c0cae659adc13401bed19ec7f49df231f"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/IRbacPermissionRepository.cs",
+      "sha256": "52140c0bc01d5f41224f50f2113ee74b15ee5cc916728a1c2fefa62adfb8f926"
+    },
+    {
+      "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/IRbacPermissionService.cs",
+      "sha256": "70f045786a709d5b9f777237800c367059bb801136551276894dedf716b03e0d"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/AdministracionClaimsProvider.cs",
+      "sha256": "982b42cf31592e0301d80b7e202caf6934b9c11d873eade8a493f6b52df5367a"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/PermissionClaimsOrchestrator.cs",
+      "sha256": "951565ad9059b8f2e1f20dabd8d9212db2cb358f53a028246fec1f2f40cd6660"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs",
+      "sha256": "8a0eff42e6ed743df20a2d056f10507bbe9563855ff83241b48208cf762e9291"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Home/Menu/MenuR.cs",
+      "sha256": "69516653a2255c10438228155eab0b8129825442051f5910b6b60730d058c155"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/Account/MenuController.cs",
+      "sha256": "1f57ef0f5df46f1d07927642b58616358c2e9a6360429a68f23d2a49fbc28111"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/Inicio/InicioModuloGestorL.cs",
+      "sha256": "ca4eb77edb10d894fc014f4d1d9e7b1580bfca4e8b5976480dd02db359110c86"
+    },
+    {
+      "path": "../MiApp.Services/Service/Workflow/Inicio/IncioModuloWorkflowL.cs",
+      "sha256": "d5f816cad7dc0e382c04cdbf41ebe38c36eb2b771a8e1218bd3cd0d02d84e56b"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/dashboard/utils/buildMenuTree.ts",
+      "sha256": "841685651b2fdd1c02d30bfa2d918478f6c85c6d28d91ece076e14cca6fddabb"
+    }
+  ],
+  "compiledProductionSources": [
+    {
+      "path": "../MiApp.Services/Service/Home/Menu/MenuL.cs",
+      "sha256": "7c09d00dc1c402aa68711c5bcb583f7c0cae659adc13401bed19ec7f49df231f"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/IRbacPermissionRepository.cs",
+      "sha256": "52140c0bc01d5f41224f50f2113ee74b15ee5cc916728a1c2fefa62adfb8f926"
+    },
+    {
+      "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/IRbacPermissionService.cs",
+      "sha256": "70f045786a709d5b9f777237800c367059bb801136551276894dedf716b03e0d"
+    }
+  ],
+  "testSources": [
+    {
+      "path": "Tests/TramiteDiasVencimiento.Tests/AdministracionMenuRbacTests.cs",
+      "sha256": "76a08117266edcb71537f90e96f3c7acc8e1b925e6bbdfcc7e03439fd5452d3d"
+    },
+    {
+      "path": ".tmp/auditoria-menu-rbac/AuditoriaCasos.cs",
+      "sha256": "c416eaa8db4ead7b740a62f04a2cb87b6670c728b7de6adba647f1bf89b81c8b"
+    },
+    {
+      "path": ".tmp/auditoria-menu-rbac/AuditoriaMenuRbac.csproj",
+      "sha256": "93d213893f203c5d8984970356fbe1a7375b23371c69934ca362275ac29cdb1a"
+    }
+  ],
+  "result": {
+    "path": ".tmp/auditoria-menu-rbac/resultados/auditoria-menu-rbac.trx",
+    "sha256": "21b0a20c8061ca5eb0d5a317f82c273a0750e85368445967dd7a251d064bfb88"
+  },
+  "dependencyBinaries": [
+    {
+      "path": "../MiApp.Services/bin/Debug/net10.0/MiApp.Services.dll",
+      "sha256": "2b19a4dca7bf5ad6447fddddfeaa0cea369508b0443b9fee96d6f17ed3b5e6e9"
+    },
+    {
+      "path": "../MiApp.Services/bin/Debug/net10.0/MiApp.Repository.dll",
+      "sha256": "0be18893f4baaed0279cdeda1cfd0db24edb3f0b365edae79248adf91aa7a80a"
+    },
+    {
+      "path": "../MiApp.Services/bin/Debug/net10.0/MiApp.DTOs.dll",
+      "sha256": "c735bb265279e86cfe6e1f85ea657ad6c0c444a4e31b77f7e705c3916b2119b1"
+    },
+    {
+      "path": "../MiApp.Services/bin/Debug/net10.0/MiApp.Models.dll",
+      "sha256": "8d41f04e244e68dcf962167ab61eb473f00b5f1adc5fb51b102aefcf7479c6ac"
+    },
+    {
+      "path": "../MiApp.Services/bin/Debug/net10.0/DocuArchiCore.Abstractions.dll",
+      "sha256": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3"
+    }
+  ],
+  "confirmed": [
+    "Permisos efectivos: relaciones activas usuario/perfil, perfil y perfil/permiso, permiso; AdministracionClaimsProvider emite ADM_ y CurrentUserService lee claims perm.",
+    "MenuController autorizado llama InicioMenuPrincipal: repositorio consulta por tipo de modulo, filtro legacy elimina nodos/descendientes y luego filtro declarativo.",
+    "Requisitos agrupados por nodo se aplican OR; basta un permiso en la hoja.",
+    "En arbol valido un hijo autorizado conserva padre/ancestros visibles aunque no posean su permiso propio; hermano sin permiso se elimina.",
+    "Permiso solo del padre no habilita hojas protegidas; padre puede permanecer vacio si tiene permiso.",
+    "Hoja administrativa sin relacion activa de menu/permiso se elimina.",
+    "Fuente RBAC no disponible oculta nodos administrativos.",
+    "Filtro de menu compara claims existentes del token; en Gestor se construyen permisos administrativos con BuildAsync, no se recalculan permisos efectivos del usuario dentro de cada solicitud de menu."
+  ],
+  "findings": [
+    {
+      "id": "MENU-RBAC-001",
+      "kind": "jerarquia_ciclica",
+      "observed": "Dos nodos ADM protegidos con hijos mutuos se conservan incluso sin permisos. hasVisibleChild sostiene el ciclo; el filtro no valida topologia.",
+      "syntheticInput": [
+        {
+          "id": 200,
+          "parent": 201
+        },
+        {
+          "id": 201,
+          "parent": 200
+        }
+      ],
+      "permissions": [],
+      "returnedIds": [
+        200,
+        201
+      ],
+      "scope": "Requiere datos ciclicos. La planificacion del asistente rechaza ciclos; no demuestra que existan en DB real."
+    },
+    {
+      "id": "MENU-RBAC-002",
+      "kind": "ancestro_oculto",
+      "observed": "VisibleNode=0 elimina el ancestro antes del filtro; hijo autorizado y su padre intermedio permanecen huerfanos. buildMenuTree del frontend promueve a raiz los nodos cuyo padre no esta en respuesta.",
+      "syntheticInput": "Administrador100 oculto -> Contratos110 -> Consulta111 autorizada",
+      "returnedIds": [
+        110,
+        111
+      ],
+      "scope": "Comportamiento reproducido en filtro; transformacion frontend contrastada por lectura de fuente, no por E2E de navegador/API."
+    }
+  ],
+  "limits": [
+    "No HTTP/API desplegada ni DB real en este sondeo; servicio RBAC y usuario mockeados.",
+    "Se enlazo codigo productivo actual de MenuL, servicio RBAC y repositorio; dependencias restantes son binarios Debug existentes, no rebuild integral.",
+    "La ruta Gestor usa BuildAsync con permisos administrativos; Workflow usa Build legacy y repositorio puede filtrar TipoModulo=WF. No se afirma identidad de recorrido entre modulos.",
+    "Las pruebas de casos limite acreditan comportamiento observado, no correccion de ese comportamiento.",
+    "No cambios a APIs, errores, C#, datos, CI, commits ni despliegues de produccion; solo archivos temporales del sondeo."
+  ]
+}

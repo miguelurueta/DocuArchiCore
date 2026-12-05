@@ -1,0 +1,121 @@
+{
+  "status": "verified_documentation_local",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-03T17:04:31.272Z",
+  "scope": "Tablas y condiciones de cambio dentro del ejemplo administrativo; HTML y referencias por paso, sin cambio de comportamiento.",
+  "apiErrorReview": {
+    "scope": "not_applicable",
+    "reason": "Ayuda/documentacion sobre tablas actuales; no APIs, contratos, errores, autorizacion ni serializacion modificados."
+  },
+  "codeReadabilityReview": {
+    "scope": "not_applicable",
+    "reason": "Sin metodos C# o funciones productivas nuevas/modificadas; HTML estatico y README."
+  },
+  "documentationReview": {
+    "scope": "manual_content_incremental",
+    "reason": "Comparacion de siete tablas del ejemplo con seis destinos DML de Obtener-RegistrosPlan y validacion de identidades/asignacion en DesplieguesRbac; enlaces/presentacion/coherencia comprobados. Sin certificacion Roslyn DOC v1."
+  },
+  "commands": [
+    {
+      "command": "node .tmp/verificar-tablas-ayuda.mjs",
+      "outcome": "passed",
+      "scope": "9 pasos,7 tablas,6 destinos DML coincidentes con fuente,4 elecciones y usuarios solo consulta; HTTP/file,320/oscuro/impresion"
+    },
+    {
+      "command": "node Tools/administracion-local/tests/ayuda-perfiles-navegador.mjs",
+      "outcome": "passed",
+      "cases": 6
+    }
+  ],
+  "sources": [
+    {
+      "path": "Tools/administracion-local/ayuda-perfiles.html",
+      "sha256": "8a116c00f6e8cff0ca70eb96f849e797c38b28b4401ff2d984bbb3571fd91af6"
+    },
+    {
+      "path": "Tools/administracion-local/README.md",
+      "sha256": "6a1fec7ca8ee9d487af8328bc728cf113277bf8a01864e858c448cc76628c9ed"
+    }
+  ],
+  "documents": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-tablas-ejemplo-administracion/README.md",
+      "sha256": "ac172cc7c339fa65b27d5c0520545536853b6dc5d68a5b823b6d2ee0c3e6add8"
+    }
+  ],
+  "context": [
+    {
+      "path": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "sha256": "4213160beb085b1adf6d895dea5cac52b393cc68a25695a2e69c8ad90e78c396"
+    },
+    {
+      "path": "Tools/administracion-local/src/DesplieguesRbac.ps1",
+      "sha256": "8c34aa37c027f75ce487d043c5a2a4e4e66279c8455d0a5b57d968a6d8aabb4d"
+    },
+    {
+      "path": "Tools/administracion-local/src/ConsultasRbac.ps1",
+      "sha256": "004e98dbb29cd2a5af3fc8c6f63c8f0c04480b7fc48a86684ede0946b7d64d1e"
+    },
+    {
+      "path": "Tools/administracion-local/plantillas.js",
+      "sha256": "1e92e250f0221cab5cf71cd07100992419e5b54269b5016ea5b9f697d7743b7e"
+    },
+    {
+      "path": "Tools/administracion-local/ayuda-campos.js",
+      "sha256": "cfc40002896045ec43875762eb65e892fef59abf1ac47f3046027623d53feca5"
+    }
+  ],
+  "localVerificationScripts": [
+    {
+      "path": ".tmp/verificar-tablas-ayuda.mjs",
+      "sha256": "2a3d40c89ce06e2e0c6d45a892d963f64bcf8b184edbc0a7a936a859e73f46e3"
+    },
+    {
+      "path": ".tmp/verificar-guia-relaciones.mjs",
+      "sha256": "102382b44371c614b09cf446a05aac4332fd7e87af17954efcf2069c9cf9f3e1"
+    }
+  ],
+  "results": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-tablas-ejemplo-administracion/evidencias/verificacion-tablas.json",
+      "sha256": "bd2241e1fb689f97191320eb6563383367917ddc937fd6d2514f64530041a94a"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-tablas-ejemplo-administracion/evidencias/regresion-ayuda.json",
+      "sha256": "e06ea15b0a5cfa44d5305ce492ffda34a9005b06267dd438014f981c9a60c298"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-tablas-ejemplo-administracion/evidencias/tablas-afectadas-320.png",
+      "sha256": "63ee53713736ada93299e715ac49b3e31a6f3f77436ccbabeca467ccb9c31646"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-tablas-ejemplo-administracion/evidencias/tablas-elecciones-oscuro.png",
+      "sha256": "b9366bc739a4d91ff75301ebcaca527ff807735b6eb28bbcdd0263aab09da906"
+    }
+  ],
+  "manualReview": {
+    "tables": 7,
+    "possibleDmlTables": 6,
+    "readOnlyIdentityTable": "remit_dest_interno",
+    "observations": [
+      "Catalogo de nodos y campos IdMenuPrincipal/IdPadre identificados en paso2",
+      "Catalogo adm_permiso y perfil adm_perfil identificados junto a relaciones",
+      "Siete tablas diferenciadas por navegacion/perfil/asignacion/consulta",
+      "No incluir perfil omite cambios de perfiles y usuarios; conserva navegacion",
+      "Reutilizar conserva registro de perfil y puede insertar relaciones perfil-permiso faltantes",
+      "Asignacion individual limitada a prueba habilitada; reactivacion expresa",
+      "Identidades se consultan en remit_dest_interno, sin altas o modificaciones",
+      "Cambios son posibles registros del paquete, no ejecucion al generar ni DDL",
+      "Ejemplo Ana/Luis y tres vinculos nodo-permiso se conservan coherentes",
+      "Captura matriz de elecciones en modo oscuro inspeccionada"
+    ],
+    "pending": []
+  },
+  "manualOpenedAtTables": true,
+  "limits": [
+    "Comprobacion documental, no E2E de SQL ni escritura DB",
+    "No se ejecutan scripts del paquete ni se modifica DB real",
+    "No certifica binario desplegado, permisos efectivos o APIs",
+    "Sin C#, CI, commit, merge o publicacion"
+  ]
+}

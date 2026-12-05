@@ -1,0 +1,194 @@
+{
+  "generatedAtUtc": "2026-12-04T12:44:44.063Z",
+  "status": "passed",
+  "scope": "SQL OCR acotado, asignacion elegida y arbol React existente",
+  "fixture": "Sintetico; MySQL Docker provisionado externamente",
+  "image": "mysql:5.7",
+  "database": "menu_sql_prueba",
+  "applicationDatabaseTouched": false,
+  "portsPublished": false,
+  "limits": [
+    "No acredita MySQL 5.1 ejecutado ni DDL/datos reales",
+    "No es E2E de login, HTTP, autorizacion backend ni rutas React",
+    "Rollback revierte filas; AUTO_INCREMENT puede consumir numeros"
+  ],
+  "cases": [
+    {
+      "name": "02 aislado no crea ni utiliza variables heredadas",
+      "status": "passed"
+    },
+    {
+      "name": "Parametros sin completar bloquean todas las escrituras",
+      "status": "passed"
+    },
+    {
+      "name": "00 solo valida y deja transaccion sin cambios",
+      "status": "passed"
+    },
+    {
+      "name": "Ensayo ROLLBACK conserva filas y no crea perfiles",
+      "status": "passed"
+    },
+    {
+      "name": "Commit crea 2 nodos 1 permiso 2 vinculos sin perfiles usuarios ni reordenacion",
+      "status": "passed"
+    },
+    {
+      "name": "Registros creados corresponden al catalogo vigente",
+      "status": "passed"
+    },
+    {
+      "name": "Solo raiz funciona sin Historico Homonimia ni tablas de perfil",
+      "status": "passed"
+    },
+    {
+      "name": "AUTO_INCREMENT evita IDs ocupados y usa padre real",
+      "status": "passed"
+    },
+    {
+      "name": "Equivalentes preservan IDs de otro rango y auditoria",
+      "status": "passed"
+    },
+    {
+      "name": "Signedness unsigned con FK compatible admite IDs automaticos",
+      "status": "passed"
+    },
+    {
+      "name": "02 consume habilitacion y repetir sin 00 no repara registros",
+      "status": "passed"
+    },
+    {
+      "name": "Cambiar operador tras 00 invalida habilitacion",
+      "status": "passed"
+    },
+    {
+      "name": "Cambiar base tras 00 invalida habilitacion",
+      "status": "passed"
+    },
+    {
+      "name": "No AUTO_INCREMENT bloquea sin insertar",
+      "status": "passed"
+    },
+    {
+      "name": "Sin indice unico ValueNode bloquea incluso duplicados OCR",
+      "status": "passed"
+    },
+    {
+      "name": "Raiz incompatible bloquea sin mover nodos",
+      "status": "passed"
+    },
+    {
+      "name": "Permiso raiz revocado bloquea sin reactivar",
+      "status": "passed"
+    },
+    {
+      "name": "Conflicto OCR NombreModulo bloquea sin sobrescribir",
+      "status": "passed"
+    },
+    {
+      "name": "Conflicto OCR Icono bloquea sin sobrescribir",
+      "status": "passed"
+    },
+    {
+      "name": "Conflicto OCR AcesoDirecto bloquea sin sobrescribir",
+      "status": "passed"
+    },
+    {
+      "name": "Conflicto OCR Orden bloquea sin sobrescribir",
+      "status": "passed"
+    },
+    {
+      "name": "Permiso OCR diferente bloquea sin sobrescribir",
+      "status": "passed"
+    },
+    {
+      "name": "Vinculo OCR revocado permanece revocado",
+      "status": "passed"
+    },
+    {
+      "name": "Ruta ocupada por otra opcion bloquea",
+      "status": "passed"
+    },
+    {
+      "name": "Vinculo adicional no amplia OR del nodo silenciosamente",
+      "status": "passed"
+    },
+    {
+      "name": "Error SQL intermedio detiene cliente y revierte toda la transaccion",
+      "status": "passed"
+    },
+    {
+      "name": "Prevalidacion fallida retira habilitacion anterior en la misma conexion",
+      "status": "passed"
+    },
+    {
+      "name": "Perfil fijo anterior y permisos adicionales no bloquean crear menu",
+      "status": "passed"
+    },
+    {
+      "name": "03 no crea perfil ni asigna si no se elige",
+      "status": "passed"
+    },
+    {
+      "name": "Perfil elegido admite asignacion idempotente conservando auditoria y otro usuario",
+      "status": "passed"
+    },
+    {
+      "name": "Permisos adicionales requieren confirmacion explicita",
+      "status": "passed"
+    },
+    {
+      "name": "Perfil inactivo o permiso minimo revocado no asignan",
+      "status": "passed"
+    },
+    {
+      "name": "Asignacion revocada solo se reactiva explicitamente",
+      "status": "passed"
+    },
+    {
+      "name": "Ensayo de asignacion no persiste y operador inexistente bloquea",
+      "status": "passed"
+    },
+    {
+      "name": "React construye tres niveles conservando orden previo",
+      "status": "passed"
+    }
+  ],
+  "sources": [
+    {
+      "path": "Docs/Architecture/Administracion/Sql/01-admin-rbac-menu-base.sql",
+      "sha256": "7be6be95a9a981401d54e56c80426effb07f7cc38f31658b88e3021a6fbb7960"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Sql/00-admin-menu-procesamiento-documental-ocr-prevalidacion.sql",
+      "sha256": "4bd70d258db72b78280fcd896fd4e8dc86dab20426977df60d0eeb546fcfaca4"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Sql/02-admin-menu-procesamiento-documental-ocr.sql",
+      "sha256": "ead487d89e392456552707a4ed8a285bb60eeec0aca3bcee334dc971ad68b01e"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Sql/03-admin-menu-asignacion-usuario.sql",
+      "sha256": "421ae2d913a2b75133a7ffda4fc1d74d956d9fe5d86dc99dfe1864a5d7aff925"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Sql/04-admin-menu-procesamiento-documental-ocr-verificacion.sql",
+      "sha256": "689c8458e4bf95727be634b92ee404623feae8de064365226430d3ec4e5c627b"
+    },
+    {
+      "path": "Tools/administracion-local/catalogo/administracion-ocr.json",
+      "sha256": "8a2619228d9c66ab9fadc546c23b209d91d11701129fdf72371e7bef86818728"
+    },
+    {
+      "path": "Tools/administracion-local/tests/sql-ocr-alineado.mjs",
+      "sha256": "461dbdca0accce486c0e15194f47b56354e171b3252742898db2097970f53bdf"
+    }
+  ],
+  "cleanup": "removed",
+  "serverVersion": "5.7.44",
+  "imageId": "sha256:4bc6bc963e6d8443453676cae56536f4b8156d78bae03c0145cbe47c2aad73bb",
+  "reactSource": {
+    "path": "D:\\imagenesda\\React\\DocuArchiCore.react\\src\\modules\\dashboard\\utils\\buildMenuTree.ts",
+    "sha256": "841685651b2fdd1c02d30bfa2d918478f6c85c6d28d91ece076e14cca6fddabb"
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "phase": "implementation",
+  "status": "implemented_locally",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-02T13:35:10.836Z",
+  "reviewedHead": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "checkoutIncludesUncommittedImplementation": true,
+  "progress": {
+    "total": 5,
+    "complete": 5,
+    "remaining": 0
+  },
+  "apiErrorReview": {
+    "scope": "existing_api_errors",
+    "reason": "Extension del contrato de exportacion/descarga local a cinco archivos y manifiesto v2, con estados/codigos/envelope existentes.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "passed",
+        "explanation": "HTTP serializado conserva message, errors.Code/UserMessage y meta.RequestId; agregar fileId prevalidacion no altera el envelope existente.",
+        "code": {
+          "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+          "sha256": "18c2609c231d625170aff27e10a1338778292f3b8b165dafb72bcd3c9f017833"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-prevalidacion-separada/evidencias/errores-portables-production.json",
+          "sha256": "c466315ebd9e26d65cd2891cd4df3bbbbad5560beb0abee6db174f8b74a89ce4"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-02",
+        "status": "passed",
+        "explanation": "Stage/Operation/TechnicalCode/TechnicalDetail seguros conservados. Causa desconocida queda null, sin fabricar diagnostico.",
+        "code": {
+          "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+          "sha256": "18c2609c231d625170aff27e10a1338778292f3b8b165dafb72bcd3c9f017833"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-prevalidacion-separada/evidencias/errores-portables-production.json",
+          "sha256": "c466315ebd9e26d65cd2891cd4df3bbbbad5560beb0abee6db174f8b74a89ce4"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-03",
+        "status": "passed",
+        "explanation": "Transporte real prueba causa conocida/desconocida, resultado fallido y secundaria; secundaria no reemplaza principal. Componentes preservan InnerException.",
+        "code": {
+          "path": "Tools/administracion-local/src/Diagnostico.ps1",
+          "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-prevalidacion-separada/evidencias/errores-portables-production.json",
+          "sha256": "c466315ebd9e26d65cd2891cd4df3bbbbad5560beb0abee6db174f8b74a89ce4"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-04",
+        "status": "passed",
+        "explanation": "Diagnostico sanitiza antes de recorte; pruebas con senuelos en cadena larga observan ausencia de secretos/rutas/SQL en respuesta y log.",
+        "code": {
+          "path": "Tools/administracion-local/src/Diagnostico.ps1",
+          "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-prevalidacion-separada/evidencias/errores-portables-production.json",
+          "sha256": "c466315ebd9e26d65cd2891cd4df3bbbbad5560beb0abee6db174f8b74a89ce4"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-05",
+        "status": "passed",
+        "explanation": "X-Request-Id/meta.RequestId/log coinciden. Log incluye stage/operation/errorCode/metaStatus/durationMs y usuarioId cuando resuelto; no tokens/SQL.",
+        "code": {
+          "path": "Tools/administracion-local/src/Diagnostico.ps1",
+          "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-prevalidacion-separada/evidencias/errores-portables-production.json",
+          "sha256": "c466315ebd9e26d65cd2891cd4df3bbbbad5560beb0abee6db174f8b74a89ce4"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-06",
+        "status": "passed",
+        "explanation": "HTTP real con configuracion Production conserva diagnostico seguro observable, sin requerir Development o stdout.",
+        "code": {
+          "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+          "sha256": "18c2609c231d625170aff27e10a1338778292f3b8b165dafb72bcd3c9f017833"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-prevalidacion-separada/evidencias/errores-portables-production.json",
+          "sha256": "c466315ebd9e26d65cd2891cd4df3bbbbad5560beb0abee6db174f8b74a89ce4"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-07",
+        "status": "passed",
+        "explanation": "Dispatcher/serializador/consumidor inspeccionados. Cambio deliberado: cinco archivos y manifiesto v2; selector adicional hereda autorizacion/hash. Anonimo 401, paquete ajeno 404 y archivo alterado 409; mismos estados/codigos. OCR predeterminado requiere solo raiz/OCR y no reordena vecinos.",
+        "code": {
+          "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+          "sha256": "18c2609c231d625170aff27e10a1338778292f3b8b165dafb72bcd3c9f017833"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/sql-archivos-separados-docker.mjs",
+          "sha256": "ccafff4c3686cfe7bacc4c2166f65983c9e7033fc478cb254db3849667b7e1bf"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-prevalidacion-separada/evidencias/aceptacion-archivos-separados.json",
+          "sha256": "e26670445a5c66eb581366c2a3b75e32291ea5dfc27ec5da0e50d41c282ecabc"
+        },
+        "testCommand": "node Tools/administracion-local/tests/aceptacion.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-08",
+        "status": "passed",
+        "explanation": "Diez casos especificos observan cinco archivos, hashes, protocolo de sesion/plan, principal aislado, rollback/aplicacion/replay y descargas. Regresion Docker 29+19+14, navegador 8, PS 28 y causas HTTP 8+4 mas 3 suites. SELECT real MySQL5.1 es evidencia adicional, no certifica DML real.",
+        "code": {
+          "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+          "sha256": "18c2609c231d625170aff27e10a1338778292f3b8b165dafb72bcd3c9f017833"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/sql-archivos-separados-docker.mjs",
+          "sha256": "ccafff4c3686cfe7bacc4c2166f65983c9e7033fc478cb254db3849667b7e1bf"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-prevalidacion-separada/evidencias/aceptacion-archivos-separados.json",
+          "sha256": "e26670445a5c66eb581366c2a3b75e32291ea5dfc27ec5da0e50d41c282ecabc"
+        },
+        "testCommand": "node Tools/administracion-local/tests/aceptacion.mjs",
+        "testOutcome": "passed"
+      }
+    ]
+  },
+  "codeReadabilityReview": {
+    "scope": "not_applicable",
+    "reason": "Sin C# nuevo/modificado; nombres/SYNOPSIS PS y efectos revisados incrementalmente."
+  },
+  "documentationReview": {
+    "scope": "manual_incremental_powershell_javascript",
+    "status": "passed_with_explicit_scope",
+    "evidence": {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-prevalidacion-separada/evidencias/revision-local.json",
+      "sha256": "934f7967b7e41e7efa4b2c2047ee4f76c7eee73bd511b28bdd18399dd2a58392"
+    },
+    "reason": "Inventario AST complementario, contrato/diagramas/casos/hash; sin declarar certificacion Roslyn DOC v1."
+  },
+  "note": "5/5 tareas; instancia nueva activa y bootstrap200. Paquetes anteriores deben regenerarse; ensayo finaliza ROLLBACK."
+}

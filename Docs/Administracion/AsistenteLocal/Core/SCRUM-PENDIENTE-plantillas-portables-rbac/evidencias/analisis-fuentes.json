@@ -1,0 +1,101 @@
+{
+  "kind": "architecture_analysis_source_inventory",
+  "capturedAtUtc": "2026-12-01T11:53:28.888Z",
+  "head": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "includesUncommittedSource": true,
+  "meaning": "Hashes de archivos contrastados en el análisis; no certifican pruebas ni implementación de la extensión.",
+  "sources": [
+    {
+      "path": "Tools/administracion-local/src/PlanRbac.ps1",
+      "sha256": "108c8e23502102972ac34dec014035c8808ce4aad0bd26fa3f7d1e8cee0ee222"
+    },
+    {
+      "path": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "sha256": "e2a2290e6c7fb579e99c2c5fa5f52c4771463a3b53fdfefa1bf0b8370a63df7d"
+    },
+    {
+      "path": "Tools/administracion-local/src/ConsultasRbac.ps1",
+      "sha256": "c72364caceb3caf2c72cd735daafa1ac940fd27f27343efe81a7b2c888b120c1"
+    },
+    {
+      "path": "Tools/administracion-local/src/InformesHtml.ps1",
+      "sha256": "305113a8b574323b404c1fe1230de64ede58f1be193bde4d1b1d3ec02393ba4c"
+    },
+    {
+      "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "sha256": "302a2ddc913eb256a3e8774fe500068629176e0d3a9a4879cf1f6aba531e18f9"
+    },
+    {
+      "path": "Tools/administracion-local/src/Diagnostico.ps1",
+      "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+    },
+    {
+      "path": "Tools/administracion-local/asistente.html",
+      "sha256": "a7e1a716f44b2af207eeb44cca0fdeda1d3a3e4606d5fd898ebecde07fddedbf"
+    },
+    {
+      "path": "Tools/administracion-local/iniciar-asistente.ps1",
+      "sha256": "4abf6a16bef710ce282e9e20ce0c221e38cd4172b58cb72ca64f3a346e32d218"
+    },
+    {
+      "path": "DocuArchiCore.csproj",
+      "sha256": "dfe32d78051ebe0c2f356ef0d977de2f73b44aeb8fc8d57987525054c362dab4"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/tasks.md",
+      "sha256": "a22f9fa15a63c221a14076cf5792e415f59bcbc3e6864828757d88cc26c1d0e3"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md",
+      "sha256": "e15be5f533c4a439a1f001138fbd9dbc1fe1d548dfb095c1439d9607d6030514"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md",
+      "sha256": "61eb3e82e4f0469120a2e3c390021d6e931ff049f951f34c071af5210033d2ed"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md",
+      "sha256": "005d89e519444a8b87fd48c9326c970aeecdd1747f9816ff905f68b0634f7a3f"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Sql/01-admin-rbac-menu-base.sql",
+      "sha256": "7be6be95a9a981401d54e56c80426effb07f7cc38f31658b88e3021a6fbb7960"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Sql/02-admin-menu-procesamiento-documental-ocr.sql",
+      "sha256": "04e9c4da54419a2de54809dcd62b9909bce4dea21a218deee17a041ddef33c43"
+    },
+    {
+      "path": "Tools/administracion-local/tests/aceptacion.mjs",
+      "sha256": "839b67aae7a18af985872dbf1661e2641a3ee7b4821fd5f2a0bba0c8ca46ba14"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/evidencias/aceptacion.json",
+      "sha256": "b3289d88dba0df7d25eddfeaa70ae9c5a5aca161671430609b6fc67b9fe778f8"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/IRbacPermissionRepository.cs",
+      "sha256": "52140c0bc01d5f41224f50f2113ee74b15ee5cc916728a1c2fefa62adfb8f926"
+    },
+    {
+      "path": "../MiApp.Services/Service/Home/Menu/MenuL.cs",
+      "sha256": "7c09d00dc1c402aa68711c5bcb583f7c0cae659adc13401bed19ec7f49df231f"
+    },
+    {
+      "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/IRbacPermissionService.cs",
+      "sha256": "70f045786a709d5b9f777237800c367059bb801136551276894dedf716b03e0d"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingController.cs",
+      "sha256": "0cb492e14b38324b09f85a1718bf131dc7c4e96cc5cb6bd322c5360888cb47db"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/dashboard/utils/buildMenuTree.ts",
+      "sha256": "841685651b2fdd1c02d30bfa2d918478f6c85c6d28d91ece076e14cca6fddabb"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/dashboard/services/menuService.ts",
+      "sha256": "a32f52990595503d8380d636dde8beb1c1ad83eea9ae2b733ae0e52dea2a44a5"
+    }
+  ]
+}

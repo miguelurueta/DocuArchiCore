@@ -1,0 +1,117 @@
+{
+  "resultado": "passed",
+  "fechaUtc": "2026-12-03T17:01:52.926Z",
+  "command": "node .tmp/verificar-tablas-ayuda.mjs",
+  "alcance": "Consistencia del ejemplo y revision documental UI/HTTP/file; sin DB ni SQL aplicado. Calculo sobre tablas del manual no es ejecucion del filtro de permisos.",
+  "fuentesBackendAuditadasSinCambios": true,
+  "pasos": 9,
+  "tablas": [
+    {
+      "tabla": "ra_menu_principal",
+      "uso": "navegacion"
+    },
+    {
+      "tabla": "adm_permiso",
+      "uso": "navegacion"
+    },
+    {
+      "tabla": "adm_menu_permiso",
+      "uso": "navegacion"
+    },
+    {
+      "tabla": "adm_perfil",
+      "uso": "perfil"
+    },
+    {
+      "tabla": "adm_perfil_permiso",
+      "uso": "perfil"
+    },
+    {
+      "tabla": "adm_usuario_perfil",
+      "uso": "asignacion"
+    },
+    {
+      "tabla": "remit_dest_interno",
+      "uso": "consulta"
+    }
+  ],
+  "tablasDmlEnFuente": [
+    "adm_menu_permiso",
+    "adm_perfil",
+    "adm_perfil_permiso",
+    "adm_permiso",
+    "adm_usuario_perfil",
+    "ra_menu_principal"
+  ],
+  "remitSoloConsulta": true,
+  "relaciones": {
+    "nodos": [
+      {
+        "nodo": "100"
+      },
+      {
+        "nodo": "101",
+        "padre": "100"
+      },
+      {
+        "nodo": "102",
+        "padre": "100"
+      }
+    ],
+    "menuPermiso": [
+      {
+        "nodo": "100",
+        "permiso": "20"
+      },
+      {
+        "nodo": "101",
+        "permiso": "20"
+      },
+      {
+        "nodo": "102",
+        "permiso": "30"
+      }
+    ],
+    "perfilPermiso": [
+      {
+        "perfil": "consulta",
+        "permiso": "20"
+      },
+      {
+        "perfil": "completo",
+        "permiso": "20"
+      },
+      {
+        "perfil": "completo",
+        "permiso": "30"
+      }
+    ],
+    "usuarioPerfil": [
+      {
+        "usuario": "ana",
+        "perfil": "consulta"
+      },
+      {
+        "usuario": "luis",
+        "perfil": "completo"
+      }
+    ]
+  },
+  "accesosDirectosIlustrados": {
+    "ana": [
+      "100",
+      "101"
+    ],
+    "luis": [
+      "100",
+      "101",
+      "102"
+    ]
+  },
+  "manualHttp": true,
+  "manualFileOffline": true,
+  "ancho320SinDesbordamiento": true,
+  "modoOscuro": true,
+  "impresionLegible": true,
+  "erroresJs": 0
+}

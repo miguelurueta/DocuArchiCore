@@ -1,0 +1,43 @@
+{
+  "resultado": "passed",
+  "fechaUtc": "2026-12-05T17:50:52.585Z",
+  "casos": [
+    {
+      "nombre": "seis-archivos-version4-integridad",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "consultas-separadas-transaccion-propia-y-solo-dml-solicitado",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "ensayo-solo-sin00-valida-y-revierte",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "diagnostico-y-ensayo-en-conexiones-distintas",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "repetir-ensayo-no-requiere00-ni-autorizacion-previa",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "cambio-tras-diagnostico-bloquea-aplicacion-nueva",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "aplicacion-sola-y-replay-preservan-padre-hijo-y-auditoria",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "descarga-anonima-y-paquete-inexistente-rechazados",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "archivo-alterado-no-supera-integridad",
+      "resultado": "passed"
+    }
+  ],
+  "alcance": "SQL/HTTP reales en Docker exclusivo, configuracion sin personas y padre/hijo; sin bases reales."
+}

@@ -1,0 +1,213 @@
+{
+  "resultado": "passed_scoped_manual_review",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-02T16:11:05.329Z",
+  "reviewedHead": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "checkoutIncludesUncommittedImplementation": true,
+  "scope": "Selector frontend de ubicacion con consultas existentes, aislamiento de destinos, ayudas y manual",
+  "sourceDigest": "c699a9aa4da4f7cb7e14a5853da07de4684f0f82d09469d366993266dd31ea7d",
+  "commands": [
+    {
+      "command": "node Tools/administracion-local/tests/selector-ubicacion-navegador.mjs",
+      "result": "passed",
+      "cases": 10,
+      "environment": "Production; HttpListener real, fixture multiconexion sin DB"
+    },
+    {
+      "command": "node Tools/administracion-local/tests/ayuda-perfiles-navegador.mjs",
+      "result": "passed",
+      "cases": 6
+    },
+    {
+      "command": "node Tools/administracion-local/tests/bloqueo-sql.mjs",
+      "result": "passed",
+      "cases": 8
+    },
+    {
+      "command": "node Tools/administracion-local/tests/selector-ubicacion-real.mjs --consultar-base-real",
+      "result": "passed",
+      "scope": "Solo lectura con proveedor y configuracion real ya autorizada; no planes/paquetes, datos destino no persistidos"
+    },
+    {
+      "command": "node --check Tools/administracion-local/plantillas.js",
+      "result": "passed"
+    },
+    {
+      "command": "node --check Tools/administracion-local/ayuda-campos.js",
+      "result": "passed"
+    }
+  ],
+  "manualReview": {
+    "members": "01-Contrato-Inventario-Y-Diagramas.md",
+    "functionsReviewed": [
+      "obtenerContenedoresDestino()",
+      "sincronizarSelectorPadres()",
+      "mostrarContenidoUbicacion()",
+      "cargarConexionesUbicacion()",
+      "consultarUbicacionesDestino()",
+      "cargarDestino()",
+      "mostrarDefinicion(value)",
+      "sincronizarCondiciones()",
+      "callbacks de selector, continuar e inicializacion"
+    ],
+    "findings": [
+      "Conexiones aprobadas reutilizadas desde sesion inicial; lectura DB solo por boton o etapa Destino existente",
+      "Catalogo borrado antes de cada consulta; no se publica pagina parcial; fallo no restaura datos antiguos",
+      "Filtro por contenedor/ADM/visible/cadena raiz, sin ciclos/huerfanos/IDs o codigos repetidos",
+      "Opciones por nombre/ruta y codigo; contenido directo y propuestas renderizados por textContent",
+      "Seleccion completa codigo padre; grupos de definicion disponibles sin IDs fisicos",
+      "Conexiones sincronizadas; conservar seleccion al continuar y reconsultar antes de plan",
+      "JSON mantiene portabilidad; no se copian permisos de ancestros automaticamente",
+      "Backend conserva comprobacion de padre y plan; peticion de padre pantalla devuelve409 existente",
+      "Ayuda29 controles, manual y teclado/movil; inspeccion visual de captura escritorio",
+      "Base real: lectura de menu y seleccion correctas, sin generar plan ni ejecutar SQL de paquete"
+    ],
+    "requiredViews": [
+      "flujo",
+      "secuencia",
+      "componentes",
+      "estados"
+    ],
+    "pending": [],
+    "documentationPolicy": "Manual incremental PS/JS; LEG C# no aplica; sin certificacion Roslyn/DOC v1"
+  },
+  "sources": [
+    {
+      "path": "Tools/administracion-local/plantillas.js",
+      "sha256": "f6c710c9801ac9995d3a9b76462e45eaebaa6a29ffd35c0801a74d0618e66124"
+    },
+    {
+      "path": "Tools/administracion-local/ayuda-campos.js",
+      "sha256": "51f1db21632755730b1def90091612bc1abe286115c90753b887a14b564c08ac"
+    },
+    {
+      "path": "Tools/administracion-local/ayuda-perfiles.html",
+      "sha256": "1f0d43af38c9e06708b9971bd51ee45e367a3200604c642179972e18e59c9b32"
+    },
+    {
+      "path": "Tools/administracion-local/README.md",
+      "sha256": "b6fd95b2c02aefdc4d8e3befddff296363ff56f9c8cb5eef802c62aa9d8507f2"
+    }
+  ],
+  "context": [
+    {
+      "path": "Tools/administracion-local/asistente.html",
+      "sha256": "c71120476b0bceac895eb6116fb10a3af546618309d39b221ad936ae8e610a5e"
+    },
+    {
+      "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "sha256": "cc979c6c677604d21e45a95cf63197aa80102e1e3a9c33151e749ec1a30a47e8"
+    },
+    {
+      "path": "Tools/administracion-local/src/ConsultasRbac.ps1",
+      "sha256": "004e98dbb29cd2a5af3fc8c6f63c8f0c04480b7fc48a86684ede0946b7d64d1e"
+    },
+    {
+      "path": "Tools/administracion-local/src/ConfiguracionRbac.ps1",
+      "sha256": "4b7da6ed7302df66c9205581859fb588c88bcaef8af91ce7c810d78d627fe733"
+    },
+    {
+      "path": "Tools/administracion-local/src/DesplieguesRbac.ps1",
+      "sha256": "8c34aa37c027f75ce487d043c5a2a4e4e66279c8455d0a5b57d968a6d8aabb4d"
+    },
+    {
+      "path": "Tools/administracion-local/src/PlantillasRbac.ps1",
+      "sha256": "159c7d966d0b945b07d6a24ef938470f28b60c0b073729a7ea7907f802e4cf12"
+    },
+    {
+      "path": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "sha256": "4213160beb085b1adf6d895dea5cac52b393cc68a25695a2e69c8ad90e78c396"
+    },
+    {
+      "path": "Tools/administracion-local/src/Diagnostico.ps1",
+      "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+    }
+  ],
+  "tests": [
+    {
+      "path": "Tools/administracion-local/tests/selector-ubicacion-navegador.mjs",
+      "sha256": "0e11448f4b09585327b92ddf4417948729739abb95235b080917d433dabc6e61"
+    },
+    {
+      "path": "Tools/administracion-local/tests/selector-ubicacion-real.mjs",
+      "sha256": "4b3cc166a1bc68d279da91960c2700729362ccd170b2de3309dc6526aaa97936"
+    },
+    {
+      "path": "Tools/administracion-local/tests/servidor-bloqueo-sql.ps1",
+      "sha256": "2e8cbbad9284077b4037e177ce1bf4004751ddaad3f44637931ddfc510ee30ce"
+    },
+    {
+      "path": "Tools/administracion-local/tests/ayuda-perfiles-navegador.mjs",
+      "sha256": "e64a389678c5701d1f6d314b8307a54c26ddc096400bb736fc2c5a4a54e0beb6"
+    },
+    {
+      "path": "Tools/administracion-local/tests/bloqueo-sql.mjs",
+      "sha256": "6f2ff164c511bda62bad4334d2d1851b3eb511cc5ed3e97a147a595ecfe5456c"
+    }
+  ],
+  "documents": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-selector-padre-destino/README.md",
+      "sha256": "c53a42fb335b33b152452e08a58bb4ca869ef510165493197adef891932ad028"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-selector-padre-destino/01-Contrato-Inventario-Y-Diagramas.md",
+      "sha256": "ae588f6491b236d97b09e8abebbd55a1553b90fdede6ebc6ffdb2394e8e1aba1"
+    }
+  ],
+  "spec": [
+    {
+      "path": "openspec/changes/asistente-local-selector-padre-destino/proposal.md",
+      "sha256": "b839ba970a8077fbef835cc0755f792c56313f04b5f1db36d42b63e5e1ea872d"
+    },
+    {
+      "path": "openspec/changes/asistente-local-selector-padre-destino/design.md",
+      "sha256": "420ed9a0fcf553ee651ad082dce06691bb64f3d2f91016121565fbebf61322f7"
+    },
+    {
+      "path": "openspec/changes/asistente-local-selector-padre-destino/tasks.md",
+      "sha256": "0eb38abfa47359667ade800234987c7ee139a594804f1cc50ba1654a4b045981"
+    },
+    {
+      "path": "openspec/changes/asistente-local-selector-padre-destino/specs/asistente-local-selector-padre-destino/spec.md",
+      "sha256": "1ded154379f688ea89d92125d4f551b58da382e4afbf05a1871e5a325707161c"
+    }
+  ],
+  "results": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-selector-padre-destino/evidencias/aceptacion-selector.json",
+      "sha256": "e11e56d2c9784e71b07ad46adb02142fdcb84157f039acd90942ba125b6805f8"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-selector-padre-destino/evidencias/regresion-ayuda.json",
+      "sha256": "11d636087c7c59013a2143f4b5c4d5ce1936ac5a6795492a82aeca6e67061474"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-selector-padre-destino/evidencias/regresion-bloqueo.json",
+      "sha256": "7b0819e2374eccff369bab2c635b0a9699c01c3dc559c299d6dda88445aa2d06"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-selector-padre-destino/evidencias/consulta-real-selector.json",
+      "sha256": "25857101713474ae987c1b536b8f512611d33e374ee39deba9593c727a12a44c"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-selector-padre-destino/evidencias/instancia-iniciada.json",
+      "sha256": "2a515101e438997bf09157dcd3a30ed9605949a2d6dff9e3b91515fea14f9687"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-selector-padre-destino/evidencias/selector-320.png",
+      "sha256": "23d54d18f32ff8c52b1563d69d110e7de1eaea8e649bc31dc0b7f30e16b95e0a"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-selector-padre-destino/evidencias/selector-escritorio.png",
+      "sha256": "210c23f1504abf7756e53ed0c4a70fb04de71b00ac8fb1e0933f958ebc68414b"
+    }
+  ],
+  "limits": [
+    "Fixtures sinteticos para jerarquia/paginacion/fallo; no SQL aplicado",
+    "Lectura real no certifica permisos/login ni implementacion de pantallas",
+    "Lecturas entre paginas no son un snapshot atomico; backend y prevalidacion existentes revalidan dependencias",
+    "Codigo manual avanzado puede quedar pendiente de comprobar; selector no reemplaza validacion backend",
+    "Sin C#, API principal, schema, CI, commit, merge ni publicacion"
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "resultado": "passed",
+  "ambiente": "Production",
+  "applicationDatabaseTouched": false,
+  "alcance": "Componentes/HTTP/SQL/navegador reales en dos bases Docker sinteticas; cuenta SELECT separada de DBA. No E2E de login/API productiva.",
+  "casos": [
+    {
+      "nombre": "consulta-real-con-cuenta-select-y-seguridad-local",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "perfil-vacio-sin-auditoria-sin-menu-ni-permiso",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "auditoria-ausente-bloquea-exportacion-con-diagnostico",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "auditoria-incompatible-bloquea-sin-instalar-o-reparar",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "catalogo-paginado-supera-200-permisos-sin-resultados-parciales",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "retirada-con-impacto-real-y-auditoria-correlacionada",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "replay-no-duplica-evento-y-reactivacion-es-explicita",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "paquete-antiguo-no-revoca-de-nuevo-tras-reactivacion",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "dos-planes-del-mismo-cambio-no-fabrican-eventos",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "perfil-con-permisos-y-dos-destinos-resuelve-ids-locales",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "cambio-relevante-invalida-exportacion-y-actividad-ajena-no",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "fallo-de-evento-revierte-relacion-en-misma-transaccion",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "http-production-validaciones-causa-sanitizacion-y-correlacion",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "navegador-integrado-perfil-vacio-mantenimiento-y-ayudas",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "modos-seis-archivos-manifiesto-v3-y-dml-identico",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "modos-ensayo-autonomo-sin00-o-tras-diagnostico-de-otro-plan",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "modos-ensayo-revierte-y-puede-repetirse-sin00",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "modos-aplicacion-autonoma-commit-y-replay-no-duplica-auditoria",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "modos-descarga-autenticada-y-hash-con-errores-seguros-correlacionados",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "modos-navegador-perfiles-elige-y-descarga-aplicacion-definitiva",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "variables-configuracion-unica-seis-archivos-y-ambos-modos",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "variables-responsable-invalido-inactivo-nulo-y-destinatario-no-solicitado-bloquean",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "variables-cada-archivo-configura-personas-sin-heredar-de00",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "variables-responsable-distinto-en-perfil-relacion-evento-y-verificacion-sql",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "variables-replay-mismo-actor-conserva-y-otro-actor-no-reescribe-evento",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "variables-revocar-preserva-auditoria-historica-con-mismo-id-numerico",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "variables-plantilla-menu-permiso-y-relaciones-usan-responsable-sin-personas",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "variables-destinatario-invalido-y-cambio-despues-de00-no-asignan",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "variables-destinatario-distinto-asigna-solo-al-elegido-y03-lo-filtra",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "variables-destinatario-con-relacion-incompatible-no-se-reactiva",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "variables-reactivar-usa-responsable-y-conservar-no-renueva-auditoria",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "autonomo-seis-archivos-version4-hashes-y-configuracion-en-cada-sql",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "autonomo-diagnostico-cierra-transaccion-y-no-deja-autorizacion",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "autonomo-ensayo-sin00-revierte-en-conexion-nueva",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "autonomo-estado-previo-de-sesion-no-autoriza-personas-invalidas",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "autonomo-revalida-cambio-posterior-a00-y-muestra-comprobacion-fallida",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "autonomo-esquema-auditoria-incompatible-bloquea-aplicacion-aislada",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "autonomo-aplicacion-sin00-personas-propias-replay-y-verificacion-nueva-conexion",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "autonomo-comprobaciones-individuales-sin-union-masivo-ni-if-global",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "autonomo-menu-sin-perfil-ensayo-y-aplicacion-en-conexiones-distintas",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "autonomo-destinatario-propio-solo-asignacion-solicitada-y03-filtra",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "compacto-esquema-exacto-por-tabla-sin-hash-ni-concatenacion-agregada",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "compacto-detecta-tipo-y-longitud",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "compacto-detecta-nullable",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "compacto-detecta-charset",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "compacto-detecta-extra-auto-increment",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "compacto-columna-ausente-detectada-sin-perder-datos",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "compacto-columna-extra-ajena-no-invalida",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "compacto-marcadores-null-vacio-distinguidos",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "compacto-aplicacion-autonoma-y-replay-despues-de-validar-esquema",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "collations-latin1-y-utf8-metadata-y-variable-heredada-mixta",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "collations-error-ignorado-no-habilita-dml",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "collations-comprobacion-omitida-no-habilita-dml",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "collations-contador-nulo-no-habilita-dml",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "collations-fallo-logico-completa-conteo-pero-bloquea",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "collations-aplicacion-utf8-y-replay-latin1-preservan-datos",
+      "resultado": "passed"
+    }
+  ],
+  "serverVersion": "5.7.44",
+  "providerVersion": "6.9.12.0",
+  "cleanup": "removed",
+  "fechaUtc": "2026-12-05T17:49:10.753Z",
+  "sources": [
+    {
+      "path": "Tools/administracion-local/src/PerfilesRbac.ps1",
+      "sha256": "0e15c060ea684b25b20968b729898bca661c6e04586e6cab9b4c2735579c9658"
+    },
+    {
+      "path": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "sha256": "077ccfb82c632fab75103ffde09e77a2e484b67f3725625c4cb4f9046a7f7e65"
+    },
+    {
+      "path": "Tools/administracion-local/src/PlanRbac.ps1",
+      "sha256": "40530cefcb7a7dbdb9b1bf636c6178939ba1c75e3018690030c83273b7403c5b"
+    },
+    {
+      "path": "Tools/administracion-local/src/AlcancePlanRbac.ps1",
+      "sha256": "44640f4a9a913a3d98663c26098cc542fb99c75f9f19678384668e07acd63e4e"
+    },
+    {
+      "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "sha256": "2a6746a3c6a7f2a364fea7de2b99c4016371d3700b863c3d90839b1ee53d8280"
+    },
+    {
+      "path": "Tools/administracion-local/src/InformesHtml.ps1",
+      "sha256": "5d36e7fbd430439e78d806e4b11e5c184eaedc8ad05e6436410a96f6cc8fd6e6"
+    },
+    {
+      "path": "Tools/administracion-local/perfiles.js",
+      "sha256": "ebcc00ea8fbe7a8a91d74c9f88b842db2d0131b1b81f6a8547bc7c78019c76bb"
+    },
+    {
+      "path": "Tools/administracion-local/asistente.html",
+      "sha256": "164fd018eaae8181b156a1f454bba95ab80224d4cf3508bba5c6f8a7fd88be2b"
+    },
+    {
+      "path": "Tools/administracion-local/plantillas.js",
+      "sha256": "300a820aaead87fb806971b14d56120e3a2c9f2a4a4dcb2ef26b87df188b232c"
+    },
+    {
+      "path": "Tools/administracion-local/ayuda-campos.js",
+      "sha256": "c78fa5ce3d3957110cf3b27023441c4603ced5afdb2c158f734c72ac42367e63"
+    },
+    {
+      "path": "Tools/administracion-local/ayuda-perfiles.html",
+      "sha256": "329aafa08deee77270fc8a22360d5b299d71b2acd9235d26e7f146bc2f43e508"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# Renovación de sesión durante uso activo
+
+Cambio `asistente-local-renovacion-sesion-actividad`, SCRUM pendiente. Antecedentes: [recuperación tras recarga](../SCRUM-PENDIENTE-recuperacion-sesion-local/README.md) y [menús AUTO_INCREMENT](../SCRUM-PENDIENTE-menus-auto-increment/README.md).
+
+El registro de la solicitud 94593736e0584129a4a26c50d028bed7 confirma HTTP 401, ADMIN_ASSISTANT_SESSION_REQUIRED, etapa http y operación validar-solicitud. Ese registro no distingue cookie ausente, sesión desconocida o vencida; no se atribuye una causa exacta que no registra. La inspección encontró que escribir en el formulario no renovaba el plazo del servidor, que se actualiza por peticiones HTTP. Esa condición puede vencer una sesión durante edición prolongada.
+
+Ahora la UI registra pointerdown, keydown e input confiables (isTrusted) solo en documento visible. Cada minuto comprueba si hubo actividad posterior al último intento y dentro de los últimos cinco minutos. Como máximo cada cinco minutos recupera la misma sesión mediante POST /local/session {reanudar:true}, sin volver a consumir el secreto inicial. No reejecuta validaciones, planes, SQL ni exportaciones automáticamente.
+
+Las ventanas ocultas o sin actividad reciente no se mantienen abiertas indefinidamente. Puede realizarse una última renovación asociada a actividad reciente antes de detenerse; la sesión conserva el plazo de 30 minutos del servidor. Ante 401 en renovación se detienen intentos, se limpia CSRF en memoria y se indica ejecutar el iniciador. Los campos permanecen para copiar antes de cerrar. No se guardan en Web Storage ni se transfieren a otra sesión/puerto. Un error de red no se presenta como vencimiento confirmado.
+
+Se abre una instancia nueva con enlace de inicio nuevo para el operador. No se cierra su ventana anterior ni se modifica DB/configuración/SQL. El trabajo previo sobre AUTO_INCREMENT permanece. ERR-01..08 no aplican a esta modificación exclusivamente frontend que reutiliza contrato/autorización HTTP intactos; LEG C# no aplica. Revisión DOC manual incremental JS, sin afirmar certificación Roslyn.
+
+Pruebas ejecutadas: `node Tools/administracion-local/tests/renovacion-sesion-actividad.mjs` (8 casos) y `node Tools/administracion-local/tests/recuperacion-sesion.mjs` (10 regresiones). Navegador y HTTP reales, sin DB. El test adelanta solo el reloj JS, simula document.visibilityState para la rama oculta y usa el harness existente para provocar vencimiento. No equivale a una prueba de 40 minutos reales ni de cambios de visibilidad del sistema operativo. Se verifican identidad/CSRF estables, campos conservados, frecuencia acotada, ausencia de tráfico sin actividad, eventos sintéticos ignorados, exclusión concurrente y 401 sin resurrección.
+
+Resultados propios en evidencias; hashes, comandos y alcance en revision-local.json y [architecture-review.json](../../../../../openspec/changes/asistente-local-renovacion-sesion-actividad/architecture-review.json). [Inventario y diagramas](01-Inventario-Y-Diagramas.md). Sin commit, merge, CI, API productiva o migración de sesiones.

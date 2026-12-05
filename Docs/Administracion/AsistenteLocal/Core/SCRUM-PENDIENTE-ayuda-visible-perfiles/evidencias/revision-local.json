@@ -1,0 +1,247 @@
+{
+  "resultado": "passed_scoped_manual_review",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-02T15:45:38.757Z",
+  "reviewedHead": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "checkoutIncludesUncommittedImplementation": true,
+  "scope": "Ayuda visible de 27 controles, manual HTML local, recursos estaticos e integracion del recorrido portable",
+  "sourceDigest": "264553c1f92256b6b5da9c338d62f9dbd149627ff77a03c5e2bcb0bb0a376b21",
+  "commands": [
+    {
+      "command": "node Tools/administracion-local/tests/ayuda-perfiles-navegador.mjs",
+      "result": "passed",
+      "cases": 6,
+      "environment": "Production; HttpListener real; navegador Chromium; snapshot sintetico; manual file offline"
+    },
+    {
+      "command": "node Tools/administracion-local/tests/bloqueo-sql.mjs",
+      "result": "passed",
+      "cases": 8
+    },
+    {
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/administracion-local/tests/validar-sintaxis.ps1",
+      "result": "passed",
+      "observedOutput": "Sintaxis PowerShell: correcta"
+    },
+    {
+      "command": "node --check Tools/administracion-local/ayuda-campos.js",
+      "result": "passed"
+    },
+    {
+      "command": "node --check Tools/administracion-local/plantillas.js",
+      "result": "passed"
+    },
+    {
+      "command": "node .tmp/comprobar-ejemplo-modulo-nuevo.mjs",
+      "result": "passed",
+      "documentedSteps": 8,
+      "scope": "Comprobacion documental temporal, valores leidos del manual introducidos en constructor real; sin suite permanente nueva ni DB/SQL aplicado."
+    },
+    {
+      "command": "node .tmp/comprobar-ejemplo-modulo-existente.mjs",
+      "result": "passed",
+      "documentedSteps": 6,
+      "scope": "Comprobacion documental temporal con tablas del ejemplo; padre real del snapshot conservado, jerarquia y paquete sin DML ejecutado."
+    }
+  ],
+  "manualReview": {
+    "members": "01-Contrato-Inventario-Y-Diagramas.md",
+    "functionsReviewed": [
+      "crearElementoAyuda(etiqueta, texto, clase)",
+      "crearContenidoCampo(campo)",
+      "instalarAyudaFormulario()",
+      "mostrarManualAyuda()",
+      "Resolver-PeticionAsistente(Estado, Contexto) - solo rama estatica modificada",
+      "IIFE principal de plantillas.js - integracion y nota"
+    ],
+    "findings": [
+      "Textos estaticos por textContent; no datos de destino/respuestas incorporados al manual",
+      "Ayuda y manual comparten contenido; 27 controles cubiertos por pruebas DOM",
+      "aria-describedby preservado con error/correccion; navegacion por teclado al enlace",
+      "Campos condicionales conservan secciones; ayuda de confirmaciones ocultas sigue visibilidad por selector CSS de label adyacente",
+      "No valores/checks/eventos modificados por instalador; idempotencia por ID",
+      "Lista de recursos literal; Content-Type/CSP apropiados y sin servidor generico de archivos",
+      "Manual file sin red externa; noscript explica dependencia JS; estilos print/oscuro/movil inspeccionados",
+      "Perfil OCR incluye raiz y OCR; paquete5 y ROLLBACK; sin asignacion individual",
+      "Captura de UI inspeccionada visualmente; ejemplos/nombres actuales, fuentes legibles y sin desbordamiento320",
+      "Ejemplo Un modulo nuevo: grupo Contratos y su pantalla, tres permisos de perfil, nombre JSON documentado y cinco archivos comprobados en ocho pasos; enlace visible del formulario y manual abierto en el apartado nuevo.",
+      "Ampliacion de modulo existente: codigo padre confirmado como contenedor ADM, tres opciones nuevas y padre900002 conservado; cero UPDATE. Guia explica permisos de ancestros sin atribuir autorizacion/login al plan."
+    ],
+    "requiredViews": [
+      "flujo",
+      "secuencia",
+      "componentes",
+      "estados"
+    ],
+    "pending": [],
+    "documentationPolicy": "Revision documental manual incremental PS/JS, sin certificacion Roslyn/DOC politica v1; LEG C# no aplicable"
+  },
+  "sources": [
+    {
+      "path": "Tools/administracion-local/ayuda-campos.js",
+      "sha256": "7e023ae989cecec91444cc61603b7cc6d70572d8647e89df3158f7d0ab0b45df"
+    },
+    {
+      "path": "Tools/administracion-local/ayuda-perfiles.html",
+      "sha256": "682fb3932ca40843949ecf67bf4d69e4c5c6d84487ad4420727fc7199f573998"
+    },
+    {
+      "path": "Tools/administracion-local/asistente.html",
+      "sha256": "c71120476b0bceac895eb6116fb10a3af546618309d39b221ad936ae8e610a5e"
+    },
+    {
+      "path": "Tools/administracion-local/plantillas.js",
+      "sha256": "c143d54a3417da88cc8094a5a7709715f2d5bb1bbdb16e08510f3daa3c16c939"
+    },
+    {
+      "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "sha256": "cc979c6c677604d21e45a95cf63197aa80102e1e3a9c33151e749ec1a30a47e8"
+    },
+    {
+      "path": "Tools/administracion-local/README.md",
+      "sha256": "c29b1de3416b8262e7e4083e5d0c6c07fa3dfd0a66b56e8adcd1b99fbfd170b0"
+    }
+  ],
+  "context": [
+    {
+      "path": "Tools/administracion-local/catalogo/administracion-ocr.json",
+      "sha256": "8a2619228d9c66ab9fadc546c23b209d91d11701129fdf72371e7bef86818728"
+    },
+    {
+      "path": "Tools/administracion-local/src/DesplieguesRbac.ps1",
+      "sha256": "8c34aa37c027f75ce487d043c5a2a4e4e66279c8455d0a5b57d968a6d8aabb4d"
+    },
+    {
+      "path": "Tools/administracion-local/src/PlantillasRbac.ps1",
+      "sha256": "159c7d966d0b945b07d6a24ef938470f28b60c0b073729a7ea7907f802e4cf12"
+    },
+    {
+      "path": "Tools/administracion-local/src/PlanRbac.ps1",
+      "sha256": "0ad196279ae0945bf1b3712ee5b19df083ed05a79ff10f94e670876181aea0ab"
+    },
+    {
+      "path": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "sha256": "4213160beb085b1adf6d895dea5cac52b393cc68a25695a2e69c8ad90e78c396"
+    },
+    {
+      "path": "Tools/administracion-local/src/Diagnostico.ps1",
+      "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+    }
+  ],
+  "tests": [
+    {
+      "path": "Tools/administracion-local/tests/ayuda-perfiles-navegador.mjs",
+      "sha256": "ce42cba5789b5d7691634823579ce8d8f83ec3d626dd443dcdaf01ee07422bd3"
+    },
+    {
+      "path": "Tools/administracion-local/tests/bloqueo-sql.mjs",
+      "sha256": "6f2ff164c511bda62bad4334d2d1851b3eb511cc5ed3e97a147a595ecfe5456c"
+    },
+    {
+      "path": "Tools/administracion-local/tests/servidor-bloqueo-sql.ps1",
+      "sha256": "10b6271bd22241bd070fc3ea19360d6d171558217b0bd9afe636c84cd9c3c541"
+    },
+    {
+      "path": "Tools/administracion-local/tests/validar-sintaxis.ps1",
+      "sha256": "1bcb313e122569902f74843c42eb2f0a64347b8526e9357f58705c1ab8cc0991"
+    }
+  ],
+  "documents": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ayuda-visible-perfiles/README.md",
+      "sha256": "919dcb4502e22d75947fed5d539ccf1debe55a1162390bd7025e94afd8f8354c"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ayuda-visible-perfiles/01-Contrato-Inventario-Y-Diagramas.md",
+      "sha256": "975181cc68e8ec5b1827ea13cd73f5f51f701404904a6b00fb823b7bd5232bd3"
+    }
+  ],
+  "spec": [
+    {
+      "path": "openspec/changes/asistente-local-ayuda-visible-perfiles/proposal.md",
+      "sha256": "23bdd74f0911d6cf6230ac31cae004297eac4c4fc3f74f190d3c97ebc2f4cd7e"
+    },
+    {
+      "path": "openspec/changes/asistente-local-ayuda-visible-perfiles/design.md",
+      "sha256": "578bd51907848ad7218dd64b93ad54a58428b9cdf67b96ea17ca312118476a57"
+    },
+    {
+      "path": "openspec/changes/asistente-local-ayuda-visible-perfiles/tasks.md",
+      "sha256": "13b0ac713057ea39f5bf03859dc44aebe807c5b32fcaba8940df7a62fc2b3528"
+    },
+    {
+      "path": "openspec/changes/asistente-local-ayuda-visible-perfiles/specs/asistente-local-ayuda-visible-perfiles/spec.md",
+      "sha256": "284001d0a6993138cb838aced06595d1e8046c6bdbf93f379650df8f7f2b5a43"
+    }
+  ],
+  "results": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ayuda-visible-perfiles/evidencias/aceptacion-ayuda.json",
+      "sha256": "8042807a69f567d37b651703c75c7dfd1f0f07c9042642d3ba7d902e10f32faf"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ayuda-visible-perfiles/evidencias/regresion-bloqueo.json",
+      "sha256": "94441b5abaece93e80c712ec01c0145cf5a8e194d06b7c95b41b2072dee62895"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ayuda-visible-perfiles/evidencias/instancia-iniciada.json",
+      "sha256": "435b36182bf80de0a61f465436a3c078ef49e3a589c57dc963a3ced71dfafbe9"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ayuda-visible-perfiles/evidencias/perfil-ayuda-320.png",
+      "sha256": "a4f47767043e68a887fcf5ca15bab3908b2f16d9d8f0c980af70d73726245816"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ayuda-visible-perfiles/evidencias/perfil-ayuda-oscuro.png",
+      "sha256": "c243f6b5cf8ec9ae267d8622fc5cd09245519b6be2531689f730f5f2f0e73162"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ayuda-visible-perfiles/evidencias/manual-local-320.png",
+      "sha256": "27996ec186b1d4817688810e0c0af894fd7c058495745b42e741b881b488bbf2"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ayuda-visible-perfiles/evidencias/manual-local-oscuro.png",
+      "sha256": "2294e5179b432071ca24ee3d681375d8ceb254f729594cccba89853d46b34522"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ayuda-visible-perfiles/evidencias/ejemplo-modulo-nuevo.json",
+      "sha256": "fe608e3ebc757c5dc0f9c03fda82f5a34f3e62754c33fede030e590a308e5fff"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ayuda-visible-perfiles/evidencias/ejemplo-modulo-nuevo-320.png",
+      "sha256": "271cba972601464e4af60244e8c7ef998d9ad95ad28cf3cf5220f22e74e2e514"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ayuda-visible-perfiles/evidencias/manual-modulo-abierto.json",
+      "sha256": "90757fa54aec400ded243e79e7abc9d62fdda06adaeb481916a1b630b3361da2"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ayuda-visible-perfiles/evidencias/ejemplo-modulo-existente.json",
+      "sha256": "489eb6b7f7599e8cb9d49104da3509e8373f1ea6687ddef06f1f916d13b7dda5"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ayuda-visible-perfiles/evidencias/ejemplo-modulo-existente-320.png",
+      "sha256": "75ca864d35049fe441059578f1a08dc0ac472f856b0d27fae6fe2bc310e67d5d"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-ayuda-visible-perfiles/evidencias/manual-existente-abierto.json",
+      "sha256": "df599b8d63060033683fdeff070b737fe0e98670f85ce2a14647473dce71e52c"
+    }
+  ],
+  "limits": [
+    "Pruebas con snapshot sintetico sin conexion DB ni ejecucion SQL",
+    "Verificacion de registros no certifica login/React ni OCR",
+    "Manual requiere ayuda-campos.js local para inventario completo de campos",
+    "Sin cambios en API principal, C#, permisos, SQL, CI, commit, merge ni publicacion"
+  ],
+  "localReviewScripts": [
+    {
+      "path": ".tmp/comprobar-ejemplo-modulo-nuevo.mjs",
+      "sha256": "e2ef5df784c5f44e26b2e63059168ba2e2bd33479218993ea8f2c7764bc993ae"
+    },
+    {
+      "path": ".tmp/comprobar-ejemplo-modulo-existente.mjs",
+      "sha256": "22d45e74628706ee9ddd2d406befe930563fd6f8538217b2c9b37f7930854e9f"
+    }
+  ]
+}

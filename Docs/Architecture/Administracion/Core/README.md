@@ -13,7 +13,14 @@ mostrar OCR de almacenamiento, seguir el
 Incluye ensayos SQL, verificacion de relaciones, nuevo login y limites actuales
 de la integracion React y de las APIs.
 
+Actualización SQL OCR: usar la pareja **00 de prevalidación + 02 de creación**
+en la misma conexión, y **04 de verificación**. Los IDs nuevos son automáticos;
+02 no crea perfiles ni modifica órdenes ajenos. La asignación 03 exige un perfil
+existente elegido. Ver [alcance y evidencia del ajuste](../../../Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ocr-alineado-asistente/README.md).
+
 Prompts cubiertos en este repositorio:
+
+Ampliación independiente pendiente de implementación: [BE-04 — APIs para asignar/revocar permisos de un perfil y bootstrap SQL](SCRUM-PENDIENTE-api-permisos-perfil/README.md). No confundir con asignar perfiles a personas ni con crear opciones de menú.
 
 - `PROMPT-BE-01-RBAC-PERSISTENCIA-ADMINISTRADOR.md`.
 - `PROMPT-BE-02-PERMISOS-CLAIMS-ADMINISTRADOR.md`.

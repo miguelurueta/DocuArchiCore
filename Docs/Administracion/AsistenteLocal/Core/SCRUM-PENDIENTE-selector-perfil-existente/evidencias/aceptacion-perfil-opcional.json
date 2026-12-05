@@ -1,0 +1,40 @@
+{
+  "resultado": "passed",
+  "fechaUtc": "2026-12-04T22:17:08.498Z",
+  "ambiente": "Production",
+  "alcance": "Navegador/HTTP reales con snapshot sintetico; no conexiones DB ni SQL aplicado.",
+  "casos": [
+    {
+      "nombre": "ninguno-visible-predeterminado-y-campos-no-obligatorios",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "paquete-solo-menu-sin-dml-de-perfil-o-asignacion",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "crear-perfil-es-explicito-y-ninguno-conserva-menu",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "reutilizar-y-omitir-no-revoca-perfil-del-destino",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "importacion-multiple-preserva-perfiles-y-muestra-modo",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "fallo-de-json-no-omite-perfiles-silenciosamente",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "omitir-limpia-asignacion-de-prueba-pendiente",
+      "resultado": "passed"
+    },
+    {
+      "nombre": "nuevo-modulo-reinicia-ninguno-y-layout320",
+      "resultado": "passed"
+    }
+  ]
+}

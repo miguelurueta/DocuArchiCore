@@ -1,0 +1,148 @@
+{
+  "resultado": "reviewed_locally",
+  "fechaUtc": "2026-12-04T16:57:45.565Z",
+  "reviewedBy": "Codex",
+  "scope": "D-12/RQ-36/tareas14; frontend del mismo asistente, selección sin preparar antes de revisar.",
+  "sourceDigest": "b0368e72f55fcc9fc5367558006d0b71d69d72905214e850fbf398e631e25215",
+  "head": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "uncommitted": true,
+  "sources": [
+    {
+      "path": "Tools/administracion-local/perfiles.js",
+      "sha256": "52970bdb1b89ebd1497c5638f0eded54cf94d52f362acd54d9a83736403a1e0e"
+    },
+    {
+      "path": "Tools/administracion-local/ayuda-perfiles.html",
+      "sha256": "1f9419e4b2be17c60f06ab13fb6b6d2a5db4431ec226b65d7d45bcf944687346"
+    }
+  ],
+  "contextSources": [
+    {
+      "path": "Tools/administracion-local/src/PerfilesRbac.ps1",
+      "sha256": "0e15c060ea684b25b20968b729898bca661c6e04586e6cab9b4c2735579c9658"
+    },
+    {
+      "path": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "sha256": "4453601ba1c987f6df8619485a7763c82c5d0be370faa7ca3a60b5ad466a2040"
+    },
+    {
+      "path": "Tools/administracion-local/src/PlanRbac.ps1",
+      "sha256": "40530cefcb7a7dbdb9b1bf636c6178939ba1c75e3018690030c83273b7403c5b"
+    },
+    {
+      "path": "Tools/administracion-local/src/AlcancePlanRbac.ps1",
+      "sha256": "905770d6a3991fe82021bc3d2bd30f14919c8c9e8ad0b1a7d65378e89fbffb7a"
+    },
+    {
+      "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "sha256": "0812ce410e21ec715c621c77661c75f200dac0f9493ea184cab7def7dd2d282b"
+    },
+    {
+      "path": "Tools/administracion-local/src/InformesHtml.ps1",
+      "sha256": "30923a0ce7abc23d39d9339ecab706a7279bae9fd3517370025eccea9ce0f043"
+    },
+    {
+      "path": "Tools/administracion-local/asistente.html",
+      "sha256": "6f3a1435bf0ad2919e6d17eebddb985fdffad2a4bbfe84ff911e77af629f8b8a"
+    }
+  ],
+  "tests": [
+    {
+      "path": "Tools/administracion-local/tests/seleccion-permisos-aceptacion.mjs",
+      "sha256": "7611573454a30df78f111359a669790d20c76ce589368924f200318a9165b677"
+    },
+    {
+      "path": "Tools/administracion-local/tests/casos-permisos-ux.mjs",
+      "sha256": "1947a23127b936f58f339b26ebc1eaa21156bb683c2b1b33cc33b324437c4b49"
+    },
+    {
+      "path": "Tools/administracion-local/tests/perfiles-aceptacion.mjs",
+      "sha256": "e48246e9ba0d58dbb825d296f62fb81e1fa430a233be23b9ef25b9a95338547f"
+    }
+  ],
+  "documents": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-seleccion-permisos-sin-preparar/README.md",
+      "sha256": "1341150230489eb2fa53f9bf672f78f8af28b851129e2e3f0d15d03283d06ec2"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/tasks.md",
+      "sha256": "55fc0b7e0ec25efb451bd51de578c9c543c32fd88ce18d1c75a2dc1fad7d162d"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/design.md",
+      "sha256": "df6afc6d027e3741b34d3a531bd74ce29685244e02a76d5c3a4cf04c00680b9d"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/trazabilidad.md",
+      "sha256": "1865de871f374a98e86644c7dc08516770ceaea113b38eb49538fc62de3541fa"
+    },
+    {
+      "path": "openspec/changes/asistente-local-administracion-html-powershell/specs/admin-assistant-profile-permission-browser/spec.md",
+      "sha256": "815728a15f9ea049b301bea2db7e6fb9740ec2f8b68a4fa0f3e4c8f97bc52d7e"
+    },
+    {
+      "path": "Tools/administracion-local/README.md",
+      "sha256": "7170e40b88c20a449046ca08852b4ec95fa436b604678e92d340958006d440ef"
+    }
+  ],
+  "evidence": {
+    "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-seleccion-permisos-sin-preparar/evidencias/aceptacion-perfiles.json",
+    "sha256": "6daf70b2a3e20a2540aee3ac503a5201b72dd584225cc224656ea9d599756d73"
+  },
+  "progress": {
+    "total": 83,
+    "complete": 83,
+    "remaining": 0
+  },
+  "summary": {
+    "acceptanceCases": 27,
+    "newRegressionCases": 2,
+    "priorCasesRerun": 25,
+    "psJsSyntax": "PASS",
+    "openSpecStrict": "PASS"
+  },
+  "manualReview": {
+    "inventory": "mensajeSeleccionSinPreparar(), actualizarControles(), preparar(), DOM aviso/botón y handler explícito de lote.",
+    "diagrams": {
+      "canonical": 4,
+      "newHttpSequences": 0,
+      "reason": "No endpoint nuevo o modificado"
+    },
+    "cases": 3,
+    "checks": [
+      "Guard compartido antes del POST para los dos accesos; mensaje cantidad/acción sin datos privados.",
+      "Evento del botón de cabecera llama ejecutar(prepararLote) existente; no selección implícita ni cambio de contrato.",
+      "aria-live en aviso y error role alert/foco existentes; desmarcar/limpiar y preparar eliminan bloqueo.",
+      "Creación vacía y acciones anteriores preservadas; validaciones del servidor siguen siendo autoridad."
+    ],
+    "docPolicy": "DOC-01..08 como contraste manual PS/JS/HTML; no certificación Roslyn/documentation-local-policy v1.",
+    "exclusions": [
+      "Otros métodos/contextos documentados en incrementos previos; no reinventario completo",
+      "APIs de producto/C# no modificados; LEG no aplica",
+      "Datos del video/SQL del usuario no copiados ni ejecutados"
+    ]
+  },
+  "apiErrorScope": {
+    "scope": "not_applicable",
+    "reason": "Solo validación de formulario anterior a HTTP y ayuda. No cambia endpoint, contrato ni manejo de errores HTTP; la revisión API D-11 se conserva como histórica."
+  },
+  "commands": [
+    "node Tools/administracion-local/tests/seleccion-permisos-aceptacion.mjs",
+    "node --check Tools/administracion-local/perfiles.js",
+    "node --check Tools/administracion-local/tests/casos-permisos-ux.mjs",
+    "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/administracion-local/tests/validar-sintaxis.ps1",
+    "openspec.cmd validate asistente-local-administracion-html-powershell --strict",
+    "node .tmp/revisar-seleccion-permisos.mjs"
+  ],
+  "limits": [
+    "Docker MySQL5.7/HttpListener/Chromium/PowerShell reales con datos sintéticos; sin bases de usuario ni ejecución de su SQL.",
+    "No acredita MySQL5.1, login/React/OCR o revocación inmediata JWT.",
+    "Sin selección, mantenimiento sin acciones conserva el comportamiento previo; se bloquea selección sin preparar, no toda propuesta sin DML.",
+    "Sin cambios a API/SQL/tablas, C#, CI/publicación/commit."
+  ],
+  "validator": {
+    "path": ".tmp/revisar-seleccion-permisos.mjs",
+    "sha256": "86610b425742058b1bcaeac9654c3649c99173f7b66539ce77319e4a4a788686"
+  }
+}

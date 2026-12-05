@@ -1,0 +1,120 @@
+{
+  "resultado": "passed",
+  "fechaUtc": "2026-12-04T18:11:35.401Z",
+  "ambiente": "Production",
+  "alcance": "Tres rutas por cuatro causas QA y dos descargas: paquete legado sin aplicacion y error IO real. Complementa exportacion/SQL/Docker; sin APIs de producto.",
+  "casos": [
+    {
+      "ruta": "/local/plantillas/validaciones",
+      "caso": "conocido",
+      "http": 400,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    },
+    {
+      "ruta": "/local/plantillas/validaciones",
+      "caso": "desconocido",
+      "http": 500,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    },
+    {
+      "ruta": "/local/plantillas/validaciones",
+      "caso": "sin-excepcion",
+      "http": 409,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    },
+    {
+      "ruta": "/local/plantillas/validaciones",
+      "caso": "secundario",
+      "http": 504,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 1
+    },
+    {
+      "ruta": "/local/despliegues/planes",
+      "caso": "conocido",
+      "http": 400,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    },
+    {
+      "ruta": "/local/despliegues/planes",
+      "caso": "desconocido",
+      "http": 500,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    },
+    {
+      "ruta": "/local/despliegues/planes",
+      "caso": "sin-excepcion",
+      "http": 409,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    },
+    {
+      "ruta": "/local/despliegues/planes",
+      "caso": "secundario",
+      "http": 504,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 1
+    },
+    {
+      "ruta": "/local/paquetes",
+      "caso": "conocido",
+      "http": 400,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    },
+    {
+      "ruta": "/local/paquetes",
+      "caso": "desconocido",
+      "http": 500,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    },
+    {
+      "ruta": "/local/paquetes",
+      "caso": "sin-excepcion",
+      "http": 409,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    },
+    {
+      "ruta": "/local/paquetes",
+      "caso": "secundario",
+      "http": 504,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 1
+    },
+    {
+      "ruta": "/local/paquetes/d52d07476bd2451e98ecbb7881cddf56/archivos/aplicacion",
+      "caso": "legacy",
+      "http": 404,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    },
+    {
+      "ruta": "/local/paquetes/de01c0abfa5d44f98e5d9452dd22243e/archivos/aplicacion",
+      "caso": "archivo-error",
+      "http": 500,
+      "correlacion": true,
+      "sanitizacion": true,
+      "secundarios": 0
+    }
+  ]
+}

@@ -38,9 +38,10 @@ con parámetros NULL que no habiliten escrituras. SHALL NOT elegir MAX(id)+1.
 ### Requirement: RQ-16 Ensayo, aplicación manual y precondiciones
 El SQL SHALL contener precondiciones de base, estado relevante, identidades y
 equivalencia, cambios de datos transaccionales acotados, comprobación final y
-ROLLBACK por defecto. Las precondiciones inválidas SHALL impedir escrituras.
-El procedimiento SHALL exigir cliente con parada al primer error, repetición
-completa con COMMIT tras revisar y ROLLBACK ante fallo, sin ejecutar esos pasos
+alternativa explícita de ensayo con ROLLBACK y alternativa de aplicación con COMMIT
+según RQ-37..39. Las precondiciones inválidas SHALL impedir escrituras.
+El procedimiento SHALL exigir cliente con parada al primer error, ejecución
+completa del archivo02 elegido, con configuracion editable y validaciones propias, y ROLLBACK ante fallo.00 es diagnostico opcional cerrado y03 declara sus personas (D-16/RQ-46..48). SHALL NOT ejecutar esos pasos
 desde la herramienta ni prometer reversión de DDL.
 
 #### Scenario: Ensayo de un plan válido

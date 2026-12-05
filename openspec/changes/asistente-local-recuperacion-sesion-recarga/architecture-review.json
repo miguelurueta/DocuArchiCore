@@ -1,0 +1,194 @@
+{
+  "phase": "implementation",
+  "status": "implemented_locally",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-01T14:06:00.224Z",
+  "reviewedHead": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "checkoutIncludesUncommittedImplementation": true,
+  "apiErrorReview": {
+    "scope": "existing_api_errors",
+    "reason": "Extension aditiva de POST /local/session para recuperacion y aislamiento de cookie; rutas locales PS sin cambios en APIs productivas.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "passed",
+        "explanation": "Se reutiliza Crear-RespuestaAsistente: respuesta serializada con errors.Code/UserMessage, message funcional, meta.RequestId igual a X-Request-Id. Ocho causas HTTP y recuperacion autentica pasan.",
+        "code": {
+          "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+          "sha256": "0c01a906fff19c7455b76595f1dc3ed1d0fa6ac829c2a0942f951540d5d4e50f"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-recuperacion-sesion-local/evidencias/compatibilidad-errores-portables.json",
+          "sha256": "78d2b3241bdd733731571e0544d6541bab8338c4be301fc3c224398519f237fb"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-02",
+        "status": "passed",
+        "explanation": "Respuestas HTTP conservan Metadata.Stage/Operation y causa controlada. Causas desconocidas retornan TechnicalCode/TechnicalDetail null; no se inventa causa.",
+        "code": {
+          "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+          "sha256": "0c01a906fff19c7455b76595f1dc3ed1d0fa6ac829c2a0942f951540d5d4e50f"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-recuperacion-sesion-local/evidencias/compatibilidad-errores-portables.json",
+          "sha256": "78d2b3241bdd733731571e0544d6541bab8338c4be301fc3c224398519f237fb"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-03",
+        "status": "passed",
+        "explanation": "Las dos fronteras HTTP preservan causas conocidas, desconocidas y resultado fallido sin excepcion; causa secundaria se distingue por secondaryFailureCount sin reemplazar la primaria. Componentes verifican InnerException en memoria.",
+        "code": {
+          "path": "Tools/administracion-local/src/Diagnostico.ps1",
+          "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-recuperacion-sesion-local/evidencias/compatibilidad-errores-portables.json",
+          "sha256": "78d2b3241bdd733731571e0544d6541bab8338c4be301fc3c224398519f237fb"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-04",
+        "status": "passed",
+        "explanation": "Diagnostico usa catalogo seguro antes de exponer campos; no lee mensajes crudos para HTTP/logs. Senuelos SQL, ruta, dato personal y secreto al principio y final de una excepcion larga no se exponen. Recarga tambien comprueba ausencia de tokens/cookies.",
+        "code": {
+          "path": "Tools/administracion-local/src/Diagnostico.ps1",
+          "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-recuperacion-sesion-local/evidencias/compatibilidad-errores-portables.json",
+          "sha256": "78d2b3241bdd733731571e0544d6541bab8338c4be301fc3c224398519f237fb"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-05",
+        "status": "passed",
+        "explanation": "HTTP y log se vinculan por requestId; ocho casos observan stage/operation/errorCode/metaStatus/durationMs/usuarioId. Usuario null corresponde a sesion local sin identidad de usuario DB. Tokens y cookies ausentes.",
+        "code": {
+          "path": "Tools/administracion-local/src/Diagnostico.ps1",
+          "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-recuperacion-sesion-local/evidencias/compatibilidad-errores-portables.json",
+          "sha256": "78d2b3241bdd733731571e0544d6541bab8338c4be301fc3c224398519f237fb"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-06",
+        "status": "passed",
+        "explanation": "HttpListener con ASPNETCORE_ENVIRONMENT Production devuelve diagnostico JSON observable sin depender de Development ni consola del navegador; pruebas inspeccionan respuesta real.",
+        "code": {
+          "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+          "sha256": "0c01a906fff19c7455b76595f1dc3ed1d0fa6ac829c2a0942f951540d5d4e50f"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-recuperacion-sesion-local/evidencias/compatibilidad-errores-portables.json",
+          "sha256": "78d2b3241bdd733731571e0544d6541bab8338c4be301fc3c224398519f237fb"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-07",
+        "status": "passed",
+        "explanation": "Consumidores solicitar, inicioSesionLocal y validarEditor inspeccionados. Bootstrap conserva uso unico, envelope, mensaje/codigo/estado y rechazo 401 del replay; recuperacion es aditiva. Set-Cookie cambia deliberadamente a nombre por puerto, leido dinamicamente. F5/descarga real y CSRF posterior pasan; dos instancias no interfieren.",
+        "code": {
+          "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+          "sha256": "0c01a906fff19c7455b76595f1dc3ed1d0fa6ac829c2a0942f951540d5d4e50f"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/recuperacion-sesion.mjs",
+          "sha256": "1cdbcbd31d01ff67f37fe12c6a2688fd088a7d4c7fbdc1376bd2eb41519361de"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-recuperacion-sesion-local/evidencias/aceptacion-recarga.json",
+          "sha256": "0b8ce1b568e8595ea9ad90604aa79eabfe374ca11d0f476b7c4a3752b3d88827"
+        },
+        "testCommand": "node Tools/administracion-local/tests/recuperacion-sesion.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-08",
+        "status": "passed",
+        "explanation": "Diez casos con navegador/HTTP reales y dos instancias, ocho causas portables, cuatro originales y tres suites de componentes. Contrato cerrado, sesiones vencidas, Origin, aislamiento, CSRF, sanitizacion, correlacion y compatibilidad revisados. Evidencia no certifica SQL/DB reales.",
+        "code": {
+          "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+          "sha256": "0c01a906fff19c7455b76595f1dc3ed1d0fa6ac829c2a0942f951540d5d4e50f"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/recuperacion-sesion.mjs",
+          "sha256": "1cdbcbd31d01ff67f37fe12c6a2688fd088a7d4c7fbdc1376bd2eb41519361de"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-recuperacion-sesion-local/evidencias/aceptacion-recarga.json",
+          "sha256": "0b8ce1b568e8595ea9ad90604aa79eabfe374ca11d0f476b7c4a3752b3d88827"
+        },
+        "testCommand": "node Tools/administracion-local/tests/recuperacion-sesion.mjs",
+        "testOutcome": "passed"
+      }
+    ]
+  },
+  "codeReadabilityReview": {
+    "scope": "not_applicable",
+    "reason": "No metodos C# nuevos o modificados; revision semantica PS/JS en revision-local.json."
+  },
+  "documentationReview": {
+    "scope": "manual_incremental_powershell_javascript",
+    "status": "passed_with_explicit_scope",
+    "evidence": {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-recuperacion-sesion-local/evidencias/revision-local.json",
+      "sha256": "d3e44c04b4cc9e3f39324290b7e7f12cc1a5cfaf3c971729cb61f7dac9a55640"
+    },
+    "reason": "Contrato y casos/inventario, cuatro vistas manuales, links y hashes actuales; sin afirmar certificacion Roslyn DOC v1."
+  },
+  "supplementalResults": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-recuperacion-sesion-local/evidencias/compatibilidad-errores-originales.json",
+      "sha256": "d5cab55a6eafc1f8180ec6aa942cad2f5dfcb5b245f05de9325328a32f9ae34b"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-recuperacion-sesion-local/evidencias/compatibilidad-componentes.json",
+      "sha256": "4abe94e54cf577751ff71fbd7284a6db56189d370a86de8bc8d0602b693c8c22"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-recuperacion-sesion-local/evidencias/instancia-iniciada.json",
+      "sha256": "eb1bbd7f44cb0181935a856b0c6ee252778b462898371a5cea6f10ba276e530e"
+    }
+  ],
+  "note": "5/5 tareas completadas. Instancia corregida nueva abierta por iniciador y recursos 200. Sin DB, sin publicar ni archivar."
+}

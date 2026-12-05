@@ -36,8 +36,11 @@ del navegador. La sesión local SHALL NOT presentarse como login de producto.
 - **THEN** se rechaza sin lecturas de datos ni generación de archivos.
 
 ### Requirement: RQ-03 Frontera de lectura y ausencia de ejecución SQL
-El servidor local SHALL utilizar una cuenta SELECT y operaciones de consulta
-cerradas con valores parametrizados. SHALL NOT aceptar SQL, DSN, tablas, alias
+El servidor local SHALL utilizar una cuenta SELECT por defecto y operaciones de consulta
+cerradas con valores parametrizados. Por instrucción expresa del usuario, SHALL admitir
+root únicamente en loopback mediante opt-in en configuración local y referencia de
+autorización. SHALL distinguir permisos reales de la cuenta y consultas limitadas
+a lectura, sin declarar root como cuenta SELECT. SHALL NOT aceptar SQL, DSN, tablas, alias
 arbitrarios ni scripts del navegador. SHALL NOT ejecutar DDL, DML, seeds,
 ensayos, reparaciones o paquetes generados en la base.
 
@@ -48,6 +51,10 @@ ensayos, reparaciones o paquetes generados en la base.
 #### Scenario: Intento de ejecutar o inyectar SQL
 - **WHEN** el cliente envía una sentencia, una operación desconocida o solicita aplicar un paquete
 - **THEN** la solicitud se rechaza y las filas/esquema conservan su estado.
+
+#### Scenario: Root local autorizado expresamente
+- **WHEN** la conexión local declara allowPrivilegedLocalAccount y una referencia de autorización expresa
+- **THEN** root puede consultar el catálogo cerrado; metadata informa readOnly false y queryOnly true, y sin esa autorización la misma cuenta se rechaza.
 
 ### Requirement: RQ-04 Errores locales observables y sanitizados
 Las respuestas HTTP nuevas SHALL cumplir ERR-01..08 con código público estable,

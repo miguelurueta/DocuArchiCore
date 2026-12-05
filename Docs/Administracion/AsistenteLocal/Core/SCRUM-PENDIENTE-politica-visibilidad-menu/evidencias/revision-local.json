@@ -1,0 +1,175 @@
+{
+  "status": "verified_documentation_with_known_backend_limits",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-03T16:13:15.313Z",
+  "scope": "Seccion estatica de once reglas con ejemplos, enlace UI y correccion de nota previa sobre padres; sin cambios funcionales.",
+  "apiErrorReview": {
+    "scope": "not_applicable",
+    "reason": "Contenido de ayuda y enlace literal del consumidor; sin rutas, contratos, status, autorizacion o manejo de errores API nuevos/modificados."
+  },
+  "codeReadabilityReview": {
+    "scope": "not_applicable",
+    "reason": "Sin metodos C# ni funciones de produccion nuevas/modificadas; solo HTML y literal de enlace en IIFE JS existente."
+  },
+  "documentationReview": {
+    "scope": "manual_content_incremental",
+    "reason": "Contenido contrastado con codigo local auditado sin cambios, ejemplos revisados manualmente, enlaces y presentacion comprobados; sin adopcion Roslyn/DOC v1."
+  },
+  "commands": [
+    {
+      "command": "node .tmp/verificar-politica-manual.mjs",
+      "outcome": "passed",
+      "scope": "Once ejemplos/anclas, formulario HTTP, manual file offline,320/oscuro/impresion, sin DB"
+    },
+    {
+      "command": "node Tools/administracion-local/tests/ayuda-perfiles-navegador.mjs",
+      "outcome": "passed",
+      "cases": 6
+    },
+    {
+      "command": "node --check Tools/administracion-local/plantillas.js",
+      "outcome": "passed"
+    }
+  ],
+  "backendAuditReuse": {
+    "originallyExecutedAtUtc": "2026-12-03T15:07:50.500Z",
+    "sourceTestAndDependencyHashesUnchanged": true,
+    "result": {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-politica-visibilidad-menu/evidencias/auditoria-backend.trx",
+      "sha256": "21b0a20c8061ca5eb0d5a317f82c273a0750e85368445967dd7a251d064bfb88"
+    },
+    "cases": 10,
+    "status": "observed_with_two_known_limits",
+    "note": "No se declara nueva ejecucion ni aprobacion de seguridad; pruebas de ciclo/padre oculto reproducen limites. Sondeo aislado sin DB ni HTTP desplegado."
+  },
+  "sources": [
+    {
+      "path": "Tools/administracion-local/ayuda-perfiles.html",
+      "sha256": "9376be653f078b5a81e512a60c861414c91fa2da7eddf5c332f302f7d4cd5337"
+    },
+    {
+      "path": "Tools/administracion-local/plantillas.js",
+      "sha256": "cfe288c061df1a5556cb3415e0a93cc7f3d5390dd2dd11e2782f74e5a4246cb2"
+    },
+    {
+      "path": "Tools/administracion-local/README.md",
+      "sha256": "195c5c3c827b1ca16b473c53f2ab9b531d675049de76c2c6c19206c3833d53e7"
+    }
+  ],
+  "documents": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-politica-visibilidad-menu/README.md",
+      "sha256": "001864592cfb05d241fdadfce2b4dd3fc0d80cbc07d5eace07285285d724431d"
+    }
+  ],
+  "context": [
+    {
+      "path": "Tools/administracion-local/ayuda-campos.js",
+      "sha256": "cfc40002896045ec43875762eb65e892fef59abf1ac47f3046027623d53feca5"
+    },
+    {
+      "path": "../MiApp.Services/Service/Home/Menu/MenuL.cs",
+      "sha256": "7c09d00dc1c402aa68711c5bcb583f7c0cae659adc13401bed19ec7f49df231f"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/IRbacPermissionRepository.cs",
+      "sha256": "52140c0bc01d5f41224f50f2113ee74b15ee5cc916728a1c2fefa62adfb8f926"
+    },
+    {
+      "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/IRbacPermissionService.cs",
+      "sha256": "70f045786a709d5b9f777237800c367059bb801136551276894dedf716b03e0d"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/AdministracionClaimsProvider.cs",
+      "sha256": "982b42cf31592e0301d80b7e202caf6934b9c11d873eade8a493f6b52df5367a"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/PermissionClaimsOrchestrator.cs",
+      "sha256": "951565ad9059b8f2e1f20dabd8d9212db2cb358f53a028246fec1f2f40cd6660"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs",
+      "sha256": "8a0eff42e6ed743df20a2d056f10507bbe9563855ff83241b48208cf762e9291"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Home/Menu/MenuR.cs",
+      "sha256": "69516653a2255c10438228155eab0b8129825442051f5910b6b60730d058c155"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/Account/MenuController.cs",
+      "sha256": "1f57ef0f5df46f1d07927642b58616358c2e9a6360429a68f23d2a49fbc28111"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/Inicio/InicioModuloGestorL.cs",
+      "sha256": "ca4eb77edb10d894fc014f4d1d9e7b1580bfca4e8b5976480dd02db359110c86"
+    },
+    {
+      "path": "../MiApp.Services/Service/Workflow/Inicio/IncioModuloWorkflowL.cs",
+      "sha256": "d5f816cad7dc0e382c04cdbf41ebe38c36eb2b771a8e1218bd3cd0d02d84e56b"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/dashboard/utils/buildMenuTree.ts",
+      "sha256": "841685651b2fdd1c02d30bfa2d918478f6c85c6d28d91ece076e14cca6fddabb"
+    }
+  ],
+  "localVerificationScript": {
+    "path": ".tmp/verificar-politica-manual.mjs",
+    "sha256": "021de289d3f39ac851ab7e46860c67a7ea4e2f65af63540c30ee602c1ed9ac27"
+  },
+  "results": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-politica-visibilidad-menu/evidencias/verificacion-manual.json",
+      "sha256": "a596232bdc87e18bd59eee3ff9f220583567a356c162e7fac8a740df7edf7876"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-politica-visibilidad-menu/evidencias/regresion-ayuda.json",
+      "sha256": "5f9323f40e97e065ceb9b01ee29b1b2541769d1ced02a70e19625bb3fc4ec7e5"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-politica-visibilidad-menu/evidencias/auditoria-backend.json",
+      "sha256": "2b341b5d3424b724f910d7efca1b89caa47a17b4da806d2457104b749b3bd323"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-politica-visibilidad-menu/evidencias/auditoria-backend.trx",
+      "sha256": "21b0a20c8061ca5eb0d5a317f82c273a0750e85368445967dd7a251d064bfb88"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-politica-visibilidad-menu/evidencias/auditoria-casos.cs.txt",
+      "sha256": "c416eaa8db4ead7b740a62f04a2cb87b6670c728b7de6adba647f1bf89b81c8b"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-politica-visibilidad-menu/evidencias/auditoria-proyecto.csproj.txt",
+      "sha256": "93d213893f203c5d8984970356fbe1a7375b23371c69934ca362275ac29cdb1a"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-politica-visibilidad-menu/evidencias/regla-or-320.png",
+      "sha256": "7e0f096d1a5a50b084e6ce6962a1ee504fcdd080cdcf07a7d6cf7a3a2bed4a4c"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-politica-visibilidad-menu/evidencias/regla-padre-oscuro.png",
+      "sha256": "2cc0bcf585b5e90ef2f939a0cb2b1463b5d6dc54b7979c1ebd880b9c5d1397de"
+    }
+  ],
+  "manualReview": {
+    "rules": 11,
+    "examples": 11,
+    "observations": [
+      "Ejemplo comun Contratos/Consulta/Reportes con usuarios ficticios",
+      "OR explicado como alternativas sin exigir ambos permisos",
+      "Padre no implica herencia ni requisito adicional al hijo autorizado",
+      "Pantalla sin relacion oculta acotada a hojas; contenedores estructurales separados",
+      "Token y perfiles activos diferenciados de consulta de relaciones menu/permiso",
+      "VisibleNode0 no promete ocultacion de toda la rama",
+      "Regla API es obligacion separada, no certificacion de APIs actuales",
+      "Nota anterior que exigia permisos propios de todos los padres corregida",
+      "Limites de ciclos/padres ocultos separados de reglas y no declarados corregidos",
+      "Enlace visible al manual y capturas inspeccionadas"
+    ],
+    "pending": []
+  },
+  "limits": [
+    "Actualizacion documental; ningun defecto backend corregido",
+    "No prueba de binario desplegado, API HTTP de negocio ni DB real",
+    "Sin CI, cambios C#, SQL, commits, merge ni publicacion"
+  ]
+}

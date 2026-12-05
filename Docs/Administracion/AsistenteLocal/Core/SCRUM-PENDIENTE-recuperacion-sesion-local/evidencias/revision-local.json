@@ -1,0 +1,142 @@
+{
+  "resultado": "passed_scoped_manual_review",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-01T14:06:00.224Z",
+  "reviewedHead": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "checkoutIncludesUncommittedImplementation": true,
+  "documentationPolicy": "Manual incremental PS/JS; no certificacion Roslyn/DOC v1",
+  "scope": [
+    "ServidorLocal.ps1: tres funciones",
+    "asistente.html: inicializador y errorSesionLocal",
+    "plantillas.js: validarEditor"
+  ],
+  "semanticReview": [
+    "Helper deriva nombre del puerto autorizado; sin cookie compartida de fallback",
+    "Recuperacion valida cookie vigente y Origin exacto; no crea sesion anonima ni resucita expiradas",
+    "CSRF estable al recuperar; POST de negocio aun lo exige",
+    "UI espera inicializacion y evita Web Storage; formulario no guardado se pierde al F5"
+  ],
+  "requiredViews": [
+    "flujo",
+    "secuencia",
+    "componentes",
+    "estado/datos"
+  ],
+  "checks": {
+    "existingDocumentationCompared": true,
+    "symbolsAndSignaturesCompared": true,
+    "linksResolved": true,
+    "recoveryCases": 10,
+    "compatibilityHttpCases": 12,
+    "componentSuites": 3,
+    "sourceOfVideoFramesExcluded": true
+  },
+  "limits": [
+    "Sin DB ni SQL nuevos",
+    "No certificacion de fidelidad completa por hash",
+    "Reportes anteriores historicos; snapshots propios del codigo actual",
+    "Sin commit, merge, CI o implementacion BE-04"
+  ],
+  "files": [
+    {
+      "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "sha256": "0c01a906fff19c7455b76595f1dc3ed1d0fa6ac829c2a0942f951540d5d4e50f"
+    },
+    {
+      "path": "Tools/administracion-local/src/Diagnostico.ps1",
+      "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+    },
+    {
+      "path": "Tools/administracion-local/asistente.html",
+      "sha256": "ccba6e4f4ebbafbb2608f48ccad8bd94286b0f01945e89aa16ff171b5fa046ef"
+    },
+    {
+      "path": "Tools/administracion-local/plantillas.js",
+      "sha256": "37840fce0b24cb7431842edb25478770d763a061d6e34407899038df23d14a5f"
+    },
+    {
+      "path": "Tools/administracion-local/tests/recuperacion-sesion.mjs",
+      "sha256": "1cdbcbd31d01ff67f37fe12c6a2688fd088a7d4c7fbdc1376bd2eb41519361de"
+    },
+    {
+      "path": "Tools/administracion-local/tests/servidor-sesion-recarga.ps1",
+      "sha256": "bdd74150fc618fe71786e78171fce6977423a55b99bac7723c729b99ecdf0713"
+    },
+    {
+      "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+      "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+    },
+    {
+      "path": "Tools/administracion-local/tests/servidor-errores-portables.ps1",
+      "sha256": "2c42266cab71c817324c02bff1fc1de5f1da5f8dff31d55b7b7f020b35e7e578"
+    },
+    {
+      "path": "Tools/administracion-local/tests/errores-http.mjs",
+      "sha256": "81d71ba20b4251624e524fe8a49d6b07dc1e41685f379225820f8d34a22bc8a6"
+    },
+    {
+      "path": "Tools/administracion-local/tests/componentes.mjs",
+      "sha256": "84434298972d4b64aaba0e5b108b6abe852179303d13fd8820c855d2000a1d02"
+    },
+    {
+      "path": "Tools/administracion-local/tests/diagnostico-componentes.ps1",
+      "sha256": "525b3d0bf7976d6652abbbdfb2381d82af4993765a875ec2bc5556ef8ef62ed4"
+    },
+    {
+      "path": "openspec/changes/asistente-local-recuperacion-sesion-recarga/proposal.md",
+      "sha256": "3becf7be23991066c47270455ef216b47d93c44ed36bb57509ba5c18c0e4b0c1"
+    },
+    {
+      "path": "openspec/changes/asistente-local-recuperacion-sesion-recarga/design.md",
+      "sha256": "26ff8d038851c08c6095c216607be870f93f1e6a42716811399d679ba0e588a6"
+    },
+    {
+      "path": "openspec/changes/asistente-local-recuperacion-sesion-recarga/specs/asistente-local-recuperacion-sesion/spec.md",
+      "sha256": "09953225e5241b785e5d3c30abafda046e354cdf6519dcbc4406b7fb4919fa68"
+    },
+    {
+      "path": "openspec/changes/asistente-local-recuperacion-sesion-recarga/tasks.md",
+      "sha256": "579e7af51f7d9436de5dad1eb171385f7b7fe2a85f70d6c7a93bd3cf146ed297"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-recuperacion-sesion-local/README.md",
+      "sha256": "85e03a08c397f848b47525b3d683862e98328277eb40513ea262dcd7755d49cd"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-recuperacion-sesion-local/01-Contrato-Casos-Inventario.md",
+      "sha256": "198e4536b83b453e17baa671e48259ad3012be53de22af47cf892d998a916cf5"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-recuperacion-sesion-local/02-Diagramas.md",
+      "sha256": "49760d5e9bea4aad87bcf16b09743311e0c78615011e5f2f20aa7b1686e72eb8"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-recuperacion-sesion-local/03-Pruebas-Y-Revision.md",
+      "sha256": "f4ecb9fff70e29e35c42c15aac48279f934743123c12625aa3ef1254cd3b4bad"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-recuperacion-sesion-local/evidencias/aceptacion-recarga.json",
+      "sha256": "0b8ce1b568e8595ea9ad90604aa79eabfe374ca11d0f476b7c4a3752b3d88827"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-recuperacion-sesion-local/evidencias/recarga-validacion.png",
+      "sha256": "1cb88f9b5aea84c585b91897acca3d37c354e225278f1cc9ee62211ef8b0b8f8"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-recuperacion-sesion-local/evidencias/compatibilidad-errores-portables.json",
+      "sha256": "78d2b3241bdd733731571e0544d6541bab8338c4be301fc3c224398519f237fb"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-recuperacion-sesion-local/evidencias/compatibilidad-errores-originales.json",
+      "sha256": "d5cab55a6eafc1f8180ec6aa942cad2f5dfcb5b245f05de9325328a32f9ae34b"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-recuperacion-sesion-local/evidencias/compatibilidad-componentes.json",
+      "sha256": "4abe94e54cf577751ff71fbd7284a6db56189d370a86de8bc8d0602b693c8c22"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-recuperacion-sesion-local/evidencias/instancia-iniciada.json",
+      "sha256": "eb1bbd7f44cb0181935a856b0c6ee252778b462898371a5cea6f10ba276e530e"
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "resultado": "passed_scoped_manual_review",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-03T14:28:00.623Z",
+  "reviewedHead": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "checkoutIncludesUncommittedImplementation": true,
+  "scope": "Opcion UI explicita de omitir perfiles, sincronizacion conservadora e importacion, ayudas/manual",
+  "sourceDigest": "02d700a14a015880646860059862a567e066c5d0cdf92296502d59264135d84f",
+  "commands": [
+    {
+      "command": "node Tools/administracion-local/tests/perfil-opcional-navegador.mjs",
+      "result": "passed",
+      "cases": 8,
+      "environment": "Production; navegador/HttpListener reales, snapshot sintetico sin DB"
+    },
+    {
+      "command": "node Tools/administracion-local/tests/ayuda-perfiles-navegador.mjs",
+      "result": "passed",
+      "cases": 6
+    },
+    {
+      "command": "node Tools/administracion-local/tests/bloqueo-sql.mjs",
+      "result": "passed",
+      "cases": 8
+    },
+    {
+      "command": "node Tools/administracion-local/tests/selector-ubicacion-navegador.mjs",
+      "result": "passed",
+      "cases": 10
+    },
+    {
+      "command": "node --check Tools/administracion-local/plantillas.js",
+      "result": "passed"
+    },
+    {
+      "command": "node --check Tools/administracion-local/ayuda-campos.js",
+      "result": "passed"
+    }
+  ],
+  "manualReview": {
+    "members": "01-Contrato-Inventario-Y-Diagramas.md",
+    "functionsReviewed": [
+      "sincronizarDatosPerfil(plantilla, reiniciar=false)",
+      "cambiarModoPerfil()",
+      "sincronizarCondiciones()",
+      "mostrarDefinicion(value, opciones={})",
+      "validarEditor(opciones={})",
+      "cargarCatalogo()",
+      "callbacks de modo, incluir e importar"
+    ],
+    "findings": [
+      "Ninguno es UI y se serializa como perfiles:[]; contrato backend sin cambios",
+      "Panel abierto y opcion predeterminada para plantilla sin perfiles; codigo/nombre/boton ocultos y deshabilitados",
+      "Crear/reutilizar requiere Incluir perfil; cambiar modo no declara borrador",
+      "Copia sin perfiles validada antes de reemplazar editor; fallo conserva JSON y restaura modo",
+      "Importacion multiple conserva todos los perfiles y refleja primero/cantidad; opcion explicita retira todos de propuesta",
+      "Omitir conserva menus/permisos y limpia destinatario/login/reactivar/asignacion pendientes; no toca DB",
+      "JSON/diff/SQL de ninguno no incluyen DML de perfiles/asignacion, mantienen navegacion y ROLLBACK",
+      "Menu y selector existentes conservados; ayuda de29 controles y manual accesible",
+      "Ocho casos especificos mas24 de regresion; nueva ventana y bootstrap200"
+    ],
+    "requiredViews": [
+      "flujo",
+      "secuencia",
+      "componentes",
+      "estados"
+    ],
+    "pending": [],
+    "documentationPolicy": "Manual incremental JS; LEG C# no aplica; sin certificacion Roslyn/DOC v1"
+  },
+  "sources": [
+    {
+      "path": "Tools/administracion-local/plantillas.js",
+      "sha256": "edbae2178cf95e4868adf235560631f6f9e1963cd6d5a4fdacd9a27a95c7869d"
+    },
+    {
+      "path": "Tools/administracion-local/ayuda-campos.js",
+      "sha256": "cfc40002896045ec43875762eb65e892fef59abf1ac47f3046027623d53feca5"
+    },
+    {
+      "path": "Tools/administracion-local/ayuda-perfiles.html",
+      "sha256": "932d93db7712d17a1dc03ec553e06ea95721d7720c1dc825940289cb176d8574"
+    },
+    {
+      "path": "Tools/administracion-local/README.md",
+      "sha256": "985d4ecc13624fc4e59732e259c6b5c5b73bf6751ba863909c9147e03956f40a"
+    }
+  ],
+  "context": [
+    {
+      "path": "Tools/administracion-local/asistente.html",
+      "sha256": "c71120476b0bceac895eb6116fb10a3af546618309d39b221ad936ae8e610a5e"
+    },
+    {
+      "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "sha256": "cc979c6c677604d21e45a95cf63197aa80102e1e3a9c33151e749ec1a30a47e8"
+    },
+    {
+      "path": "Tools/administracion-local/src/DesplieguesRbac.ps1",
+      "sha256": "8c34aa37c027f75ce487d043c5a2a4e4e66279c8455d0a5b57d968a6d8aabb4d"
+    },
+    {
+      "path": "Tools/administracion-local/src/PlantillasRbac.ps1",
+      "sha256": "159c7d966d0b945b07d6a24ef938470f28b60c0b073729a7ea7907f802e4cf12"
+    },
+    {
+      "path": "Tools/administracion-local/src/PaquetesSql.ps1",
+      "sha256": "4213160beb085b1adf6d895dea5cac52b393cc68a25695a2e69c8ad90e78c396"
+    },
+    {
+      "path": "Tools/administracion-local/src/Diagnostico.ps1",
+      "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+    }
+  ],
+  "tests": [
+    {
+      "path": "Tools/administracion-local/tests/perfil-opcional-navegador.mjs",
+      "sha256": "4f1eddf3aec25a36bd3241a1edb0f9bff729e0a35d517fbe267ae0e2f2ed4468"
+    },
+    {
+      "path": "Tools/administracion-local/tests/servidor-bloqueo-sql.ps1",
+      "sha256": "76f9f8e455cd43690c0f9f2143a2009dff765bf1d867d9f3538b6f8f67d483d9"
+    },
+    {
+      "path": "Tools/administracion-local/tests/ayuda-perfiles-navegador.mjs",
+      "sha256": "7b7a20be58ba6e6ee5bffc83812699622e0f816fcdbc70214f51d99cbaa79730"
+    },
+    {
+      "path": "Tools/administracion-local/tests/bloqueo-sql.mjs",
+      "sha256": "6f2ff164c511bda62bad4334d2d1851b3eb511cc5ed3e97a147a595ecfe5456c"
+    },
+    {
+      "path": "Tools/administracion-local/tests/selector-ubicacion-navegador.mjs",
+      "sha256": "0e11448f4b09585327b92ddf4417948729739abb95235b080917d433dabc6e61"
+    }
+  ],
+  "documents": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfil-opcional-explicito/README.md",
+      "sha256": "c0211903bc9d76db3f1537fe8f13e4b51fb0b30c26914b1d8f5034d15fb24a11"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfil-opcional-explicito/01-Contrato-Inventario-Y-Diagramas.md",
+      "sha256": "572d714cc60565e2080e27eb361093e7810230629b9a64d6c6f2ef2891f7bb12"
+    }
+  ],
+  "spec": [
+    {
+      "path": "openspec/changes/asistente-local-perfil-opcional-explicito/proposal.md",
+      "sha256": "c1d888d76e11c503c6734c9b98f5dfe80896672f0917a26b95fe30ff7f59a0c3"
+    },
+    {
+      "path": "openspec/changes/asistente-local-perfil-opcional-explicito/design.md",
+      "sha256": "5b766d251c049283e47242b7026af4367083498ff605d11674489a564b42fcb9"
+    },
+    {
+      "path": "openspec/changes/asistente-local-perfil-opcional-explicito/tasks.md",
+      "sha256": "16cf4b1250a433b0f8b0b6e23533adf14e382a385e30baa44bb02932f5e5750c"
+    },
+    {
+      "path": "openspec/changes/asistente-local-perfil-opcional-explicito/specs/asistente-local-perfil-opcional-explicito/spec.md",
+      "sha256": "6c06388f43bdb66def0fae4e1c21d12c8a40d4dc44379ca5e938a445e5c6d759"
+    }
+  ],
+  "results": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfil-opcional-explicito/evidencias/aceptacion-perfil-opcional.json",
+      "sha256": "eed98d9c2309651649a1ef60aea44f948270341cdf155b940f8f94f4f71b507b"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfil-opcional-explicito/evidencias/regresion-ayuda.json",
+      "sha256": "eac36033d61d22ff98481a5d467c0b8950b678f8a243295555299530ee61108c"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfil-opcional-explicito/evidencias/regresion-bloqueo.json",
+      "sha256": "ea99edf2b25753858a90fb381fe0ca8291806335420e12b3b9aec181f51850dd"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfil-opcional-explicito/evidencias/regresion-selector.json",
+      "sha256": "13616985be07b38c31a830069f597f00f70926b18612059414d2f0d6cdddf98d"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfil-opcional-explicito/evidencias/instancia-iniciada.json",
+      "sha256": "ad0d9c3c585af8ab42f9726cdfbd25252a0210610833937f64bbad994a243874"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfil-opcional-explicito/evidencias/sin-perfil-320.png",
+      "sha256": "35f8323e3871e2844aaf15cd1ad4ee1be2b7eaed2cb324ef46ff8716ee250a80"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-perfil-opcional-explicito/evidencias/sin-perfil-escritorio.png",
+      "sha256": "86fda6d0fb667d4cd473cd042d213c8a608943f0b8a2edfd1916168efb1c16f9"
+    }
+  ],
+  "limits": [
+    "Pruebas sinteticas con HTTP/UI reales sin DB ni SQL aplicado",
+    "No certifica permisos de login/pantalla ni OCR",
+    "No incluir perfil no revoca registros ya existentes en destino",
+    "Sin API principal, C#, esquema/SQL, CI, commit, merge o publicacion"
+  ]
+}

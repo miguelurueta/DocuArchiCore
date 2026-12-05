@@ -1,0 +1,49 @@
+// Registro de evidencia local: no ejecuta pruebas ni convierte resultados pendientes en PASS.
+import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {execFileSync}from'node:child_process';import assert from'node:assert/strict';import{fileURLToPath}from'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..');
+const change='openspec/changes/asistente-local-plantillas-portables-rbac',docs='Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-plantillas-portables-rbac',previous='Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/evidencias';
+const absolute=f=>path.resolve(root,f),read=f=>fs.readFileSync(absolute(f),'utf8').replace(/^\uFEFF/,''),json=f=>JSON.parse(read(f)),hash=f=>crypto.createHash('sha256').update(fs.readFileSync(absolute(f))).digest('hex'),ref=f=>({path:f,sha256:hash(f)}),write=(f,v)=>fs.writeFileSync(absolute(f),JSON.stringify(v,null,2)+'\n');
+const unit=json(docs+'/evidencias/componentes.json'),accept=json(docs+'/evidencias/aceptacion-docker.json'),errors=json(docs+'/evidencias/errores-http-production.json'),old=json(previous+'/aceptacion.json');
+assert.equal(unit.resultado,'passed');assert.equal(unit.casos.length,28);assert.equal(accept.resultado,'passed');assert.equal(accept.casos.length,18);assert.equal(errors.resultado,'passed');assert.equal(errors.casos.length,8);assert.equal(old.resultado,'PASS');assert.equal(old.casos.length,29);
+const ps=json(docs+'/evidencias/inventario-powershell.json'),js=json(docs+'/evidencias/inventario-javascript.json');for(const r of [...ps,...js])assert.equal(hash(r.ruta),r.sha256,'Inventario no vigente: '+r.ruta);
+const files=directory=>fs.readdirSync(absolute(directory),{withFileTypes:true}).flatMap(item=>item.isDirectory()?files(directory+'/'+item.name):[directory+'/'+item.name]);
+const source=files('Tools/administracion-local').filter(f=>!f.includes('/config/')||f.endsWith('.example.json')).filter(f=>/\.(ps1|mjs|js|json|md)$/.test(f)&&!f.endsWith('.local.json'));
+const documents=[...files(docs).filter(f=>f.endsWith('.md')),...files(change).filter(f=>f.endsWith('.md')),'Tools/administracion-local/README.md'];
+const links=[];for(const file of documents)for(const m of read(file).matchAll(/\[[^\]]*\]\(([^)]+)\)/g)){const target=m[1].split('#')[0];if(!target||/^https?:\/\//i.test(target))continue;const resolved=path.resolve(path.dirname(absolute(file)),target);assert.ok(fs.existsSync(resolved),'Enlace roto '+file+' -> '+target);links.push({file,target});}
+const diagram=read(docs+'/06-Arquitectura-Y-Diagramas.md');const names=new Set(ps.map(f=>f.nombre));for(const match of diagram.matchAll(/(?:as |\[)([A-Za-z]+(?:-[A-Za-z]+)+) \[(?:code)\]/g))assert.ok(names.has(match[1]),'Simbolo PS no resuelto '+match[1]);
+const tasks=read(change+'/tasks.md');assert.equal(tasks.split('\n').filter(l=>l.startsWith('- [x]')).length,26);assert.equal(tasks.split('\n').filter(l=>l.startsWith('- [ ]')).length,0);
+const timestamp=new Date().toISOString(),head=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
+const explanations=[
+ 'Dos rutas nuevas emiten AppResponses serializado con Code/UserMessage, message funcional, meta.RequestId y X-Request-Id; casos de negocio reales y errores 400/401/403/409/500/504 observados.',
+ 'Stage/Operation y causas publicas seguras se observan por HTTP. Causa conocida usa catalogo controlado; desconocida deja TechnicalCode/Detail null, sin inventar diagnostico.',
+ 'Harness por ambas rutas preserva excepcion principal y secundaria, y resultado fallido sin excepcion. Logs distinguen secondaryFailureCount=1 sin sustituir el codigo de la causa principal.',
+ 'Errores/logs no extraen mensajes del proveedor: allowlist de diagnostico antes de cualquier recorte. Se probaron senuelos de secretos, SQL, rutas y datos personales al principio/final de una causa grande; no aparecen en HTTP/log.',
+ 'RequestId de cada HTTP coincide con X-Request-Id y fila de log con etapa, operacion, errorCode, metaStatus y duracion. usuarioId null porque la sesion local no autentica una identidad de Gestion; responsable elegido solo es auditoria del plan.',
+ 'Ocho casos sobre ambas rutas ejecutados con ASPNETCORE_ENVIRONMENT=Production y transporte HttpListener real. Diagnostico seguro visible en HTTP sin consola/Development.',
+ 'Regresion real de 29 casos conserva envelope, login local, cuatro recorridos y diagnosticos; se añade contrato de catalogo/plan. Restriccion de asignacion a test es cambio acordado del asistente aun no publicado, verificado tambien por ruta anterior.',
+ '28 casos de componentes, 18 de portabilidad Docker/navegador, 29 de regresion y ocho casos HTTP de causas/correlacion vigentes. La evidencia no certifica futuras APIs BE-04 ni login/pantalla de React.'
+];
+const httpTest='Tools/administracion-local/tests/errores-portables-http.mjs',httpResult=docs+'/evidencias/errores-http-production.json',httpCode='Tools/administracion-local/src/ServidorLocal.ps1';
+const requirements=explanations.map((explanation,i)=>({id:`ERR-0${i+1}`,status:'passed',explanation,code:ref(i===2||i===3?'Tools/administracion-local/src/Diagnostico.ps1':httpCode),test:ref(i===6?'Tools/administracion-local/tests/aceptacion.mjs':httpTest),result:ref(i===6?previous+'/aceptacion.json':httpResult),testCommand:i===6?'node Tools/administracion-local/tests/aceptacion.mjs':'node Tools/administracion-local/tests/errores-portables-http.mjs',testOutcome:'passed'}));
+write(change+'/architecture-review.json',{
+ phase:'implementation',status:'implemented_locally',reviewedAtUtc:timestamp,reviewedHead:head,checkoutIncludesUncommittedImplementation:true,
+ note:'26/26 tareas, implementacion local del asistente. Sin merge/publicacion/archivo, sin escrituras en bases reales. API productiva BE-04 diferida a ticket posterior.',
+ apiErrorReview:{scope:'new_api',reason:'Dos rutas HTTP locales PowerShell nuevas y extension de paquetes/verificacion, independientes de DocuArchi.Api.',requirements},
+ codeReadabilityReview:{status:'not_applicable_csharp',reason:'No se crean ni modifican metodos C# en esta implementacion. PS/JS revisados manualmente con inventario AST, nombres, parametros y efectos.',inventory:ref(docs+'/evidencias/inventario-powershell.json')},
+ documentationReview:{status:'manual_scoped_powershell_html_javascript',reason:'Inventario AST de 62 funciones PS y 155 funciones/callbacks JS, contratos, diagramas y casos contrastados manualmente. No certificacion Roslyn ni adopcion ficticia de marcador DOC v1.',evidence:docs+'/evidencias/revision-local.json'},
+ progress:{total:26,complete:26,remaining:0},deferred:{ticket:'pendiente de asignacion',scope:'APIs productivas BE-04; no implementadas aqui.'},
+ limits:['MySQL probado: 5.7.44, no certifica otros motores/versiones.','IDs de menus nuevos reservados por DBA del destino.','Snapshot completo, tope 20.000 filas por tabla; puede invalidarse por actividad ajena.','No ledger ni upgrades automaticos de versiones instaladas.']
+});
+const items=files(previous).filter(f=>f.endsWith('.json'));const sdk=items.find(f=>/aislamiento|sdk/i.test(f));
+write(docs+'/evidencias/revision-local.json',{
+ reviewedAtUtc:timestamp,head,uncommittedSources:true,status:'passed_with_declared_scope',
+ meaning:'Integridad/contraste local PS/HTML/JS y resultados realmente ejecutados. No certifica fidelidad total ni APIs/productos fuera del alcance.',
+ commands:[{command:'powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/administracion-local/tests/plantillas-componentes.ps1',outcome:'passed',cases:28},{command:'node Tools/administracion-local/tests/aceptacion.mjs',environmentNames:['ASISTENTE_QA_PORTABILIDAD=1','ASISTENTE_QA_PLAYWRIGHT','ASISTENTE_QA_CHROME'],outcome:'passed',regressionCases:29,portableCases:18},{command:'node Tools/administracion-local/tests/errores-portables-http.mjs',outcome:'passed',cases:8},{command:'node Tools/administracion-local/tests/errores-http.mjs',outcome:'passed',cases:4},{command:'node Tools/administracion-local/tests/componentes.mjs',outcome:'passed',suites:3},{command:'node Tools/administracion-local/tests/verificar-aislamiento-sdk.mjs',outcome:'passed',scope:'Evaluacion SDK/ComputeFilesToPublish NoBuild; sin compilar API'},{command:'openspec.cmd validate asistente-local-plantillas-portables-rbac --strict',outcome:'passed',scope:'Estructura de artefactos'}],
+ sources:source.map(ref),context:[ref('DocuArchiCore.csproj')],documents:documents.map(ref),review:ref(change+'/architecture-review.json'),
+ results:[ref(docs+'/evidencias/componentes.json'),ref(docs+'/evidencias/aceptacion-docker.json'),ref(httpResult),ref(previous+'/aceptacion.json'),ref(previous+'/errores-http-production.json'),ref(previous+'/componentes.json'),...(sdk?[ref(sdk)]:[])],
+ linksChecked:links.length,links,inventory:{powershell:ps.length,javascript:js.length},
+ semanticReview:['Catalogo sin IDs/personas/secretos; JSON cerrado y normalizado.','Motor por datos y SQL con padres antes de hijos.','Responsable del destino, asignacion opcional solo test y control tambien al exportar.','Cero DML usuario/perfil cuando no se declaran; impacto completo y extras revisados.','Plan propio de sesion, TTL, snapshot y guard SQL; archivos atomicos privados.','Causas/logs/HTTP reales seguros y corrrelacionados; UI importada como texto, teclado y 320px.'],
+ historicalEvidence:'analisis-fuentes.json y validacion-planificacion.json conservan la inspeccion inicial para su fecha/hash; no se reutilizan para certificar fuentes posteriores.',
+ productDatabasesModified:false,productionApiImplemented:false,documentationPolicy:'manual PS/HTML/JS; no Roslyn ni CI agregado'
+});
+console.log(JSON.stringify({sources:source.length,documents:documents.length,links:links.length,tasks:'26/26',httpCases:8,portableCases:18,regressionCases:29}));

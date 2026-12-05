@@ -1,0 +1,70 @@
+{
+  "resultado": "passed",
+  "fechaUtc": "2026-12-03T16:09:52.298Z",
+  "command": "node .tmp/verificar-politica-manual.mjs",
+  "alcance": "Revision documental de HTML/enlace UI; harness con snapshot sintetico, sin DB ni SQL aplicado.",
+  "fuentesBackendAuditadasSinCambios": true,
+  "reglas": [
+    {
+      "id": "politica-regla-1",
+      "titulo": "1. Cada pantalla se autoriza mediante sus permisos asociados",
+      "ejemplo": true
+    },
+    {
+      "id": "politica-regla-2",
+      "titulo": "2. Varios permisos en una opción son alternativas: basta uno",
+      "ejemplo": true
+    },
+    {
+      "id": "politica-regla-3",
+      "titulo": "3. El permiso del padre no se hereda a sus hijos",
+      "ejemplo": true
+    },
+    {
+      "id": "politica-regla-4",
+      "titulo": "4. Un hijo autorizado mantiene visibles sus padres",
+      "ejemplo": true
+    },
+    {
+      "id": "politica-regla-5",
+      "titulo": "5. El permiso propio del padre no es obligatorio para llegar al hijo autorizado",
+      "ejemplo": true
+    },
+    {
+      "id": "politica-regla-6",
+      "titulo": "6. Un padre con permiso propio puede permanecer visible sin hijos autorizados",
+      "ejemplo": true
+    },
+    {
+      "id": "politica-regla-7",
+      "titulo": "7. Una pantalla administrativa sin relación de permiso queda oculta",
+      "ejemplo": true
+    },
+    {
+      "id": "politica-regla-8",
+      "titulo": "8. Se reúnen permisos de perfiles activos y el menú utiliza los del token",
+      "ejemplo": true
+    },
+    {
+      "id": "politica-regla-9",
+      "titulo": "9. Una opción marcada como oculta se excluye",
+      "ejemplo": true
+    },
+    {
+      "id": "politica-regla-10",
+      "titulo": "10. Si no se puede resolver la configuración RBAC, se oculta Administración",
+      "ejemplo": true
+    },
+    {
+      "id": "politica-regla-11",
+      "titulo": "11. Ver el menú no autoriza todas las operaciones de la pantalla",
+      "ejemplo": true
+    }
+  ],
+  "manualHttp": true,
+  "manualFileOffline": true,
+  "ancho320SinDesbordamiento": true,
+  "modoOscuro": true,
+  "impresionLegible": true,
+  "erroresJs": 0
+}

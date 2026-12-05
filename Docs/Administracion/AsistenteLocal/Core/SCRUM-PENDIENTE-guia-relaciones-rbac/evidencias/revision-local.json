@@ -1,0 +1,174 @@
+{
+  "status": "verified_user_guide_with_known_backend_limits",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-03T16:53:11.023Z",
+  "scope": "Guia estatica consolidada y enlace literal de formulario; sin modificaciones funcionales.",
+  "apiErrorReview": {
+    "scope": "not_applicable",
+    "reason": "Documentacion y enlace de consumidor, sin cambio de API, contrato/serializacion, status, autorizacion o manejo de errores."
+  },
+  "codeReadabilityReview": {
+    "scope": "not_applicable",
+    "reason": "Sin metodos C# ni funciones productivas nuevas/modificadas; seccion HTML y enlace literal de IIFE existente."
+  },
+  "documentationReview": {
+    "scope": "manual_content_incremental",
+    "reason": "Contenido y tablas contrastados con fuentes y ejemplo unico; revision de enlaces, accesibilidad y lectura movil. Sin adopcion/certificacion Roslyn DOC v1."
+  },
+  "commands": [
+    {
+      "command": "node .tmp/verificar-guia-relaciones.mjs",
+      "outcome": "passed",
+      "scope": "Consistencia documental de8 pasos y tablas, formulario HTTP, file offline,320/oscuro/impresion; sin DB/SQL"
+    },
+    {
+      "command": "node Tools/administracion-local/tests/ayuda-perfiles-navegador.mjs",
+      "outcome": "passed",
+      "cases": 6
+    },
+    {
+      "command": "node --check Tools/administracion-local/plantillas.js",
+      "outcome": "passed"
+    }
+  ],
+  "backendAuditReuse": {
+    "originallyExecutedAtUtc": "2026-12-03T15:07:50.500Z",
+    "sourceTestAndDependencyHashesUnchanged": true,
+    "result": {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-guia-relaciones-rbac/evidencias/auditoria-backend.trx",
+      "sha256": "21b0a20c8061ca5eb0d5a317f82c273a0750e85368445967dd7a251d064bfb88"
+    },
+    "cases": 10,
+    "status": "observed_with_two_known_limits",
+    "note": "Reutilizacion de resultado aislado vigente, no nueva ejecucion ni certificacion de APIs/despliegue. Casos limite documentan padre oculto/ciclo."
+  },
+  "sources": [
+    {
+      "path": "Tools/administracion-local/ayuda-perfiles.html",
+      "sha256": "7c277bd80893bf48898d3b08342aff1d32971beea3aa5a9f689eea8152a30d7e"
+    },
+    {
+      "path": "Tools/administracion-local/plantillas.js",
+      "sha256": "1e92e250f0221cab5cf71cd07100992419e5b54269b5016ea5b9f697d7743b7e"
+    },
+    {
+      "path": "Tools/administracion-local/README.md",
+      "sha256": "e585141044312cecb583cc3603ff6ade30903ba91c49685c066f1bc0bcd4c743"
+    }
+  ],
+  "documents": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-guia-relaciones-rbac/README.md",
+      "sha256": "1bcc3af92c696b16224567b72542fdf6ea18a1faa35f7b7047641ca6c459d504"
+    }
+  ],
+  "context": [
+    {
+      "path": "Tools/administracion-local/ayuda-campos.js",
+      "sha256": "cfc40002896045ec43875762eb65e892fef59abf1ac47f3046027623d53feca5"
+    },
+    {
+      "path": "Tools/administracion-local/tests/ayuda-perfiles-navegador.mjs",
+      "sha256": "7b7a20be58ba6e6ee5bffc83812699622e0f816fcdbc70214f51d99cbaa79730"
+    },
+    {
+      "path": "../MiApp.Services/Service/Home/Menu/MenuL.cs",
+      "sha256": "7c09d00dc1c402aa68711c5bcb583f7c0cae659adc13401bed19ec7f49df231f"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/IRbacPermissionRepository.cs",
+      "sha256": "52140c0bc01d5f41224f50f2113ee74b15ee5cc916728a1c2fefa62adfb8f926"
+    },
+    {
+      "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/IRbacPermissionService.cs",
+      "sha256": "70f045786a709d5b9f777237800c367059bb801136551276894dedf716b03e0d"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/AdministracionClaimsProvider.cs",
+      "sha256": "982b42cf31592e0301d80b7e202caf6934b9c11d873eade8a493f6b52df5367a"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/PermissionClaimsOrchestrator.cs",
+      "sha256": "951565ad9059b8f2e1f20dabd8d9212db2cb358f53a028246fec1f2f40cd6660"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs",
+      "sha256": "8a0eff42e6ed743df20a2d056f10507bbe9563855ff83241b48208cf762e9291"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Home/Menu/MenuR.cs",
+      "sha256": "69516653a2255c10438228155eab0b8129825442051f5910b6b60730d058c155"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/Account/MenuController.cs",
+      "sha256": "1f57ef0f5df46f1d07927642b58616358c2e9a6360429a68f23d2a49fbc28111"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/Inicio/InicioModuloGestorL.cs",
+      "sha256": "ca4eb77edb10d894fc014f4d1d9e7b1580bfca4e8b5976480dd02db359110c86"
+    },
+    {
+      "path": "../MiApp.Services/Service/Workflow/Inicio/IncioModuloWorkflowL.cs",
+      "sha256": "d5f816cad7dc0e382c04cdbf41ebe38c36eb2b771a8e1218bd3cd0d02d84e56b"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/dashboard/utils/buildMenuTree.ts",
+      "sha256": "841685651b2fdd1c02d30bfa2d918478f6c85c6d28d91ece076e14cca6fddabb"
+    }
+  ],
+  "localVerificationScript": {
+    "path": ".tmp/verificar-guia-relaciones.mjs",
+    "sha256": "102382b44371c614b09cf446a05aac4332fd7e87af17954efcf2069c9cf9f3e1"
+  },
+  "results": [
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-guia-relaciones-rbac/evidencias/verificacion-guia.json",
+      "sha256": "35be88440e34cc44002169493df4582807f5d1ff207bf9ad89b3548f5c81ced8"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-guia-relaciones-rbac/evidencias/regresion-ayuda.json",
+      "sha256": "c60feb8c1adbd25a0aca9b494aa790add65229dc79d1aee1e5e7dfe6473efdc3"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-guia-relaciones-rbac/evidencias/auditoria-backend.json",
+      "sha256": "2b341b5d3424b724f910d7efca1b89caa47a17b4da806d2457104b749b3bd323"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-guia-relaciones-rbac/evidencias/auditoria-backend.trx",
+      "sha256": "21b0a20c8061ca5eb0d5a317f82c273a0750e85368445967dd7a251d064bfb88"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-guia-relaciones-rbac/evidencias/nodo-permiso-320.png",
+      "sha256": "a279485eb5623d35b07bb3e9e78a52daaffeac93dee3d1e05b89c5d5359f85fd"
+    },
+    {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-guia-relaciones-rbac/evidencias/cadena-completa-oscuro.png",
+      "sha256": "a215d6954eafce5076d11a8c8bbcdb06de01efccf6253e6391d4e0352a1f250f"
+    }
+  ],
+  "manualReview": {
+    "steps": 8,
+    "example": "Ana:Consulta20->100/101; Luis:Completo20+30->100/101/102",
+    "observations": [
+      "Conceptos diferenciados y numeros ficticios; campos operativos usan codigos, no IDs de ejemplo",
+      "Arbol y relaciones nodo-permiso/perfil-permiso/usuario-perfil explicitados en tablas separadas",
+      "Permiso20 relacionado expresamente con padre e hijo; no herencia ni relacion directa nodo-perfil",
+      "Un unico ejemplo coherente y dos resultados visibles; reglas posteriores son escenarios independientes",
+      "SoloReporte30 conserva ancestros para el recorrido sin dar Consulta20",
+      "Incluir perfil agrupa todos los permisos de la plantilla; no se promete selector granular inexistente",
+      "Para distintos alcances de perfiles se indican plantillas separadas o seleccion avanzada revisada",
+      "No incluir perfil no modifica perfiles/usuarios; usuarios ya autorizados pueden ver nuevas opciones",
+      "Asignacion de personas independiente y limitada a pruebas donde esta habilitada; permisos de token explicados",
+      "Politica11 y limites siguen presentes; no se declaran corregidos",
+      "Captura nodo-permiso320 inspeccionada visualmente, sin desbordamiento y con texto legible"
+    ],
+    "pending": []
+  },
+  "manualOpenedAtGuide": true,
+  "limits": [
+    "Verificacion documental del ejemplo no ejecuta filtro backend ni E2E de acceso",
+    "Sin DB real, SQL aplicado ni cambios de seguridad/backend",
+    "Auditoria previa local no demuestra binario desplegado",
+    "Sin CI, commit, merge o publicacion"
+  ]
+}

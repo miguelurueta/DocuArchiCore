@@ -1,0 +1,185 @@
+{
+  "phase": "implementation",
+  "status": "implemented_locally",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-01T16:49:53.412Z",
+  "reviewedHead": "cd512b8eca54aa6786b2c70897662a72a551096b",
+  "checkoutIncludesUncommittedImplementation": true,
+  "progress": {
+    "total": 6,
+    "complete": 6,
+    "remaining": 0
+  },
+  "apiErrorReview": {
+    "scope": "existing_api_errors",
+    "reason": "Modificacion de contratos locales de planes sin reservas y validacion de identidad AUTO_INCREMENT/UNIQUE; conservacion incremental de errores y consumidores.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "passed",
+        "explanation": "Se reutiliza AppResponses serializado con Code/UserMessage separados de message funcional y meta.RequestId. Rutas nuevas no se crean; ocho causas HTTP reales mantienen envelope y estados.",
+        "code": {
+          "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+          "sha256": "0c01a906fff19c7455b76595f1dc3ed1d0fa6ac829c2a0942f951540d5d4e50f"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/evidencias/errores-portables/errores-http-production.json",
+          "sha256": "4265a1a3c40d9be401c26ea8fdfbf1c71663d9a431321c3f48331cc4eaf08142"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-02",
+        "status": "passed",
+        "explanation": "Metadata.Stage/Operation y TechnicalCode/TechnicalDetail controlados se observan por HTTP; causa desconocida deja tecnicos null. Nuevas validaciones usan INVALID_REQUEST/SCHEMA_INVALID existentes sin inventar mensajes tecnicos.",
+        "code": {
+          "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+          "sha256": "0c01a906fff19c7455b76595f1dc3ed1d0fa6ac829c2a0942f951540d5d4e50f"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/evidencias/errores-portables/errores-http-production.json",
+          "sha256": "4265a1a3c40d9be401c26ea8fdfbf1c71663d9a431321c3f48331cc4eaf08142"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-03",
+        "status": "passed",
+        "explanation": "Harness comprueba causa conocida/desconocida, resultado fallido sin excepcion y secundaria por ambas rutas, preservando principal. Componentes adicionales verifican InnerException en memoria y secundarios separados.",
+        "code": {
+          "path": "Tools/administracion-local/src/Diagnostico.ps1",
+          "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/evidencias/errores-portables/errores-http-production.json",
+          "sha256": "4265a1a3c40d9be401c26ea8fdfbf1c71663d9a431321c3f48331cc4eaf08142"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-04",
+        "status": "passed",
+        "explanation": "Diagnostico usa catalogo seguro sin ex.Message; pruebas incluyen secretos/SQL/ruta/dato personal al principio/final de una excepcion larga y comprueban ausencia en HTTP/log. Sanitizacion precede cualquier recorte.",
+        "code": {
+          "path": "Tools/administracion-local/src/Diagnostico.ps1",
+          "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/evidencias/errores-portables/errores-http-production.json",
+          "sha256": "4265a1a3c40d9be401c26ea8fdfbf1c71663d9a431321c3f48331cc4eaf08142"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-05",
+        "status": "passed",
+        "explanation": "Cada respuesta HTTP correlaciona X-Request-Id/meta.RequestId y log con stage/operation/errorCode/metaStatus/durationMs/usuarioId. Usuario null es coherente con sesion local; tokens, password, SQL y rutas privadas no se registran.",
+        "code": {
+          "path": "Tools/administracion-local/src/Diagnostico.ps1",
+          "sha256": "e06231ae2eef2290ec464303267205d8d8e8b166519ae82861cd7315635df04f"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/evidencias/errores-portables/errores-http-production.json",
+          "sha256": "4265a1a3c40d9be401c26ea8fdfbf1c71663d9a431321c3f48331cc4eaf08142"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-06",
+        "status": "passed",
+        "explanation": "Transporte real HttpListener bajo Production expone JSON seguro observado por pruebas; no depende de stdout ni Development. Docker tambien usa Production para las rutas del asistente.",
+        "code": {
+          "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+          "sha256": "0c01a906fff19c7455b76595f1dc3ed1d0fa6ac829c2a0942f951540d5d4e50f"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/errores-portables-http.mjs",
+          "sha256": "73ab2d16d7b6063cedeca42d29203d5f9e8aa1907561f1d5e5d6eca5eb3872d6"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/evidencias/errores-portables/errores-http-production.json",
+          "sha256": "4265a1a3c40d9be401c26ea8fdfbf1c71663d9a431321c3f48331cc4eaf08142"
+        },
+        "testCommand": "node Tools/administracion-local/tests/errores-portables-http.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-07",
+        "status": "passed",
+        "explanation": "Consumidores HTML/JS y serializador inspeccionados. Ausencia/[] de reservas es compatible; PK manual se rechaza 400 deliberadamente y schema incompatible 503 con codigos previos. Plan/paquete conserva 201, envelope, CSRF y confirmaciones. Diecinueve casos de portabilidad verifican contratos/snapshot y SQL con IDs propios de dos destinos; se documenta reinicio de clientes anteriores.",
+        "code": {
+          "path": "Tools/administracion-local/src/PaquetesSql.ps1",
+          "sha256": "8f1beb5efc5118ba4d705a8b39044558236e765a6f5d48ef6c7b172fa25e6685"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/portabilidad-rbac.mjs",
+          "sha256": "68de0a85ff211c8f78336088421567bc6c77d8ea9911761cc89e21811682be50"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/evidencias/portabilidad-docker.json",
+          "sha256": "39b97f949b4ad4d87cf7be6d28ae9f38e47b720be19e7f3f554b671384244495"
+        },
+        "testCommand": "node Tools/administracion-local/tests/aceptacion.mjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-08",
+        "status": "passed",
+        "explanation": "Veintinueve casos Docker de regresion y diecinueve de portabilidad/navegador con DDL real, rollback que consume IDs, replay, PK omitida y referencias correctas. Mas componentes, navegador y causas HTTP Production actuales. No certifica DB real ni APIs BE-04.",
+        "code": {
+          "path": "Tools/administracion-local/src/PaquetesSql.ps1",
+          "sha256": "8f1beb5efc5118ba4d705a8b39044558236e765a6f5d48ef6c7b172fa25e6685"
+        },
+        "test": {
+          "path": "Tools/administracion-local/tests/portabilidad-rbac.mjs",
+          "sha256": "68de0a85ff211c8f78336088421567bc6c77d8ea9911761cc89e21811682be50"
+        },
+        "result": {
+          "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/evidencias/portabilidad-docker.json",
+          "sha256": "39b97f949b4ad4d87cf7be6d28ae9f38e47b720be19e7f3f554b671384244495"
+        },
+        "testCommand": "node Tools/administracion-local/tests/aceptacion.mjs",
+        "testOutcome": "passed"
+      }
+    ]
+  },
+  "codeReadabilityReview": {
+    "scope": "not_applicable",
+    "reason": "No metodos C# nuevos/modificados. PS/JS con nombres/SYNOPSIS y revision semantica incremental en inventarios y revision-local."
+  },
+  "documentationReview": {
+    "scope": "manual_scoped_powershell_html_javascript",
+    "status": "passed_with_explicit_scope",
+    "evidence": {
+      "path": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-menus-auto-increment/evidencias/revision-local.json",
+      "sha256": "a1e3b8860ad2d95d978b7ddabec1e10fc863033fd140fd3433f418f9b33add14"
+    },
+    "reason": "Contratos, casos, inventario AST y vistas requeridas contrastados manualmente; no certificacion Roslyn DOC v1."
+  },
+  "note": "6/6 tareas. Instancia nueva abierta. Sin bases reales modificadas, commit, merge o cambios CI."
+}
