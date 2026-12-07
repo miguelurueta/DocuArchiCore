@@ -2,6 +2,14 @@
 
 Estado: instrucciones de implementación, no API implementada. SCRUM pendiente de asignación. No reutilizar SCRUM-453 ni SCRUM-488 para esta implementación.
 
+Exploración previa vigente: [fuentes, contratos, reutilización y ampliación RBAC](EXPLORACION-EXHAUSTIVA-RBAC.md). BE-04 conserva las dos operaciones permiso–perfil de este documento; la asignación de perfiles a usuarios y las demás familias tienen [prompts complementarios](PLAN-DE-PROMPTS.md). Consultar esa exploración antes de implementar y revalidar únicamente cambios de fuentes/requisitos; las propuestas ampliadas de auditoría/delegación deben formalizarse antes de sustituir un contrato de este prompt. La revisión textual histórica corresponde a su versión original conservada en la evidencia de la exploración.
+
+## Identificación en el plan de implementación
+
+Este es el tercer y último archivo del [plan consolidado](PLAN-DE-PROMPTS.md). Conserva su identificador histórico **BE-04** y abarca únicamente **R10/R11: asignar/reactivar y revocar permisos de un perfil**.
+
+Consumir los contratos, seguridad y auditoría del [prompt 01](PROMPT-01-BASE-Y-CONSULTAS-RBAC.md). La gestión de perfiles y sus asignaciones a personas corresponde al [prompt 02](PROMPT-02-GESTION-PERFILES-Y-USUARIOS-RBAC.md). Reconciliar las adendas aceptadas de auditoría/delegación antes de escribir; no sustituir silenciosamente este contrato. Pruebas, documentación y aceptación integrada forman parte de esta entrega.
+
 ## ROL ESPERADO
 
 Actúa como arquitecto senior .NET, especialista en RBAC, MySQL legacy, transacciones y diagnóstico HTTP. Implementa con contratos explícitos y evidencia real; una compilación o aprobación textual no certifica seguridad ni funcionamiento.
@@ -12,11 +20,11 @@ Construir dos APIs para asignar/reactivar y revocar **una relación permiso-perf
 
 Crear y modificar funciones C# de producción en Controllers, DTOs, Models, Services y Repository del alcance indicado, aplicando LEG-01..08; no se trata solo de actualizar documentación.
 
-Permisos que habilitan estas operaciones: `ADM_RBAC_ASIGNAR` y `ADM_RBAC_REVOCAR`. El SQL adjunto los registra y los vincula exclusivamente al perfil de bootstrap `ADMIN_SEGURIDAD_RBAC`; no son permisos existentes verificados en una base real. Registrar datos no sustituye registrar las políticas de autorización del servidor.
+Permisos requeridos: `ADM_RBAC_ASIGNAR` y `ADM_RBAC_REVOCAR`. Consumir su provisión y políticas aceptadas en el prompt 01; el SQL histórico es antecedente y no una tarea de instalación que deba repetirse aquí. Este prompt no crea capacidades, ejecuta bootstrap ni registra de nuevo la base de autorización. Agrega únicamente los casos de uso R10/R11 y sus dependencias específicas.
 
 ## CONTEXTO OBLIGATORIO Y TABLAS
 
-Leer el [análisis de fuentes](README.md), los prompts BE-01..03 y el [SQL base](../../Sql/01-admin-rbac-menu-base.sql). Contrastar con el checkout al empezar: no asumir que los archivos de una conversación anterior conservan su contenido. Fuentes de repos hermanos se resuelven desde la raíz del coordinador:
+Leer el [análisis de fuentes y bootstrap anteriores](../SCRUM-PENDIENTE-api-permisos-perfil/README.md), los prompts BE-01..03 y el [SQL base](../../Sql/01-admin-rbac-menu-base.sql). Contrastar con el checkout al empezar: no asumir que los archivos de una conversación anterior conservan su contenido. Fuentes de repos hermanos se resuelven desde la raíz del coordinador:
 
 - `../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/IRbacPermissionRepository.cs`: resolución de permisos activos y menú; su contrato es de lectura y convierte errores en SourceAvailable=false. No reutilizar ese resultado como si conservara siempre la causa de una escritura.
 - `../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/AdministracionClaimsProvider.cs` y `PermissionClaimsOrchestrator.cs`: emisión de claims canónicos `perm` para códigos `ADM_` desde servidor.
@@ -37,7 +45,7 @@ Leer el [análisis de fuentes](README.md), los prompts BE-01..03 y el [SQL base]
 | remit_dest_interno | Identidad del operador del servidor; PK referenciada por auditoría. No duplicar usuarios |
 | adm_menu_permiso / ra_menu_principal | Consumidores indirectos del cambio de permisos; sin DML ni nuevas opciones de menú desde estas APIs |
 
-adm_perfil_permiso **no tiene** revocado_por, revocado_en ni motivo. No agregar esos nombres a un UPDATE sobre el esquema actual ni sobrescribir asignado_por con el revocador. Usar la tabla aditiva propuesta `adm_rbac_evento`, con instalación manual separada, para conservar motivo, actor, estado anterior/posterior, idempotencia y correlación. El [SQL/02](Sql/02-auditoria-permisos-perfil.sql) es propuesta nueva, no evidencia de tabla existente.
+adm_perfil_permiso **no tiene** revocado_por, revocado_en ni motivo. No agregar esos nombres a un UPDATE sobre el esquema actual ni sobrescribir asignado_por con el revocador. Consumir el contrato y servicio de auditoría/idempotencia aceptados en el prompt 01, conservando motivo, actor, estados y correlación. El [SQL/02 histórico](../SCRUM-PENDIENTE-api-permisos-perfil/Sql/02-auditoria-permisos-perfil.sql) documenta la propuesta inicial permiso–perfil; no crear otra tabla/servicio ni aplicarlo de nuevo como tarea de BE-04.
 
 ## ALCANCE Y RUTAS CANÓNICAS
 
@@ -92,7 +100,7 @@ Los códigos nuevos son propuestas de este contrato. Mantener los códigos y sig
 
 ## AUTORIZACIÓN Y FRONTERA DE DELEGACIÓN
 
-1. Registrar dos políticas explícitas para ADM_RBAC_ASIGNAR/REVOCAR en la extensión del módulo administrativo. Basarlas en el claim canónico `perm` y comparación consistente con los códigos de DB. No basta colocar Authorize(Policy=...) si esa política no existe. No usar nombres de perfil, visibilidad del menú o gd.manager.configuracion como sustitutos.
+1. Consumir y verificar las políticas ADM_RBAC_ASIGNAR/REVOCAR registradas en el prompt 01, basadas en `perm`. Si no están disponibles, la dependencia está incompleta; no duplicar aquí su registro/infraestructura ni sustituirlas por nombre de perfil, menú o gd.manager.configuracion.
 2. Exigir además autorización **viva** del operador sobre las relaciones activas de su DB/ámbito: usuario-perfil, perfil, perfil-permiso y permiso. Un JWT viejo con claim administrativo no autoriza estas mutaciones si la concesión fue revocada. Ausencia real ->403; indisponibilidad de la fuente ->503 y cero DML. No aceptar permiso a partir de un JWT autogenerado para una prueba de aceptación final.
 3. Los destinos actuales de adm_* no tienen columna empresa/tenant: validar aislamiento de base desde configuración y resolución real del servidor. No prometer separación entre organizaciones que comparten esas tablas; bloquear tal ámbito hasta disponer de un contrato verificable. No implementar cambio de alias por parámetro del cliente.
 4. Solo permisos administrativos existentes `ADM_*`; no crear códigos ni conceder permisos legacy de otros catálogos que el proveedor administrativo no emite. Los códigos `ADM_RBAC_*` y el perfil ADMIN_SEGURIDAD_RBAC quedan reservados al bootstrap/DBA: estas APIs no pueden otorgar ni retirar su propia autoridad. Documentar esta política para las futuras APIs usuario-perfil.
@@ -111,33 +119,11 @@ Los códigos nuevos son propuestas de este contrato. Mantener los códigos y sig
 - adm_rbac_evento propuesta conserva ambos estados y permite reconstruir transiciones; no sustituir asignado_por con el revocador. SQL de bootstrap tiene auditoría original de adm_*; su instalación es anterior a las APIs y no se presenta como un evento HTTP.
 - Reutilizar QueryResult/diagnóstico técnico estructurado del engine y los patrones de excepción existentes que preservan causa. No envolver un error con un texto que elimina InnerException/diagnóstico ni usar ex.Message como respuesta. Falla secundaria de rollback se agrega a la causa principal sin sustituirla.
 
-## APLICABILIDAD / CONTRATO DE ERRORES
+## Reglas y alcance de esta entrega
 
-Tipo: API nueva.
-Alcance: los dos comandos HTTP de permisos de perfil, sus validaciones, autorización, persistencia y auditoría; no migración general de errores de otras APIs.
+Tipo: API nueva. Alcance exclusivo: R10/R11, asignación/reactivación y revocación permiso–perfil. Consumir seguridad, transacción y auditoría/idempotencia del prompt 01. Mantener los contratos HTTP de este archivo; no implementar aquí usuario–perfil o ciclo de perfil.
 
-Aplicar [ERR-01..08](../../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md) durante diseño, implementación y pruebas, reutilizando ErrorCatalog, ErrorDescriptor, ErrorResponseFactory y Sanitizacion existentes o sus equivalentes verificados:
-
-- Separar código público estable, mensaje funcional y diagnóstico técnico. Conservar AppResponses con errors[].Code, errors[].UserMessage, meta.RequestId y el significado funcional de message; data de fallo no contiene un éxito parcial.
-- Publicar contexto técnico seguro en meta.Metadata.Stage, Operation, TechnicalCode, TechnicalDetail cuando esté disponible. Conocidos/desconocidos se distinguen; no inventar causa ni convertir un código genérico en diagnóstico aparente.
-- Preservar la causa desde Repository a Service y frontera HTTP, incluidos QueryResult.Success=false sin excepción y fallos secundarios de rollback/compensación. No borrar el diagnóstico al mapear un resultado entre capas.
-- Sanitizar antes de truncar respuestas y logs. Prohibidos ex.Message crudo, ex.ToString(), SQL, rutas absolutas, stack traces, tokens, passwords, connection strings y datos personales/documentales; usar descripciones controladas para causas del proveedor.
-- Correlacionar respuesta y logs por requestId, registrando stage, operation, errorCode, metaStatus, durationMs y usuarioId resuelto cuando pertinente. No registrar motivo, body ni listas de permisos por persona en logs de error.
-- Mantener diagnóstico público seguro en Production, visible en Network sin depender de stdout, Development o páginas de excepción. No prometer Console del navegador desde backend.
-- Inspeccionar consumidores, serializadores y resolución de HTTP status antes de cambiar contratos existentes; aportar pruebas de compatibilidad de login, menú y APIs vecinas. No modificar el envelope global solo para este módulo.
-- Ejecutar pruebas de HTTP serializado, propagación, sanitización, correlación y Production; registrar exactamente ERR-01..08 en architecture-review.json.apiErrorReview con scope=new_api, explicación observada, código/prueba/resultado y SHA256 vigente, comandos realmente ejecutados y resultados. Solo marcar passed cuando exista esa evidencia. Un PASS de prompt-review o build no certifica runtime.
-
-## LEGIBILIDAD Y TRASPASO ENTRE REPOSITORIOS
-
-Aplicar [LEG-01..08](../../../Core/REGLA-LEGIBILIDAD-METODOS.md) a **todos los métodos C# nuevos o modificados**, interfaces y constructores afectados: nombres descriptivos en español con verbo/objeto, conservar Async y no renombrar código histórico intacto. Ejemplos previstos: AsignarPermisoPerfilAsync, RevocarPermisoPerfilAsync, ValidarDelegacionRbacAsync, RegistrarEventoPermisoPerfilAsync.
-
-XML útil sobre cada método público/privado afectado, firma de interfaz y constructor explícito/primario: summary en español con comportamiento real, param no vacío por cada parámetro real sin sobrantes y returns útil cuando corresponda; documentar errores/efectos sin inventarlos.
-
-LEG-EXCEPCIONES: Justificar por miembro excepciones de nombre impuestas por framework, dependencia o contrato compatible. Mantener XML obligatorio y enlazar el contrato concreto.
-
-LEG-EVIDENCIA: Exigir inspeccion del codigo y registrar revision semantica por miembro y hash SHA256 vigente en architecture-review.json.codeReadabilityReview. Revisar nombre, parámetros, retorno y efectos reales; sourceHash debe corresponder al inventario vigente. Un PASS textual no acredita el significado del codigo.
-
-En cada prompt de traspaso a DocuArchi.Api/MiApp.DTOs/MiApp.Models/MiApp.Services/MiApp.Repository incluir explícitamente los enlaces completos desde el coordinador a ERR, LEG y [DOC-01..08](../../../Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md), alcance, contratos, rutas de evidencia y commits revisados. AGENTS del coordinador no se hereda allí. Consultar `openspec/context/multi-repo-context.md` y regenerarlo antes de crear un cambio OpenSpec multi-repo; no mezclar con el cambio del asistente local.
+Leer y transportar [REGLAS-COMUNES-RBAC.md](REGLAS-COMUNES-RBAC.md) con el prompt; contiene las reglas transversales y la propiedad del soporte compartido. Aplicar explícitamente [ERR-01..08](../../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md), [LEG-01..08](../../../Core/REGLA-LEGIBILIDAD-METODOS.md) y [DOC-01..08](../../../Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md). Exigir evidencia HTTP serializada, causa/sanitización/correlación/Production, XML y revisión semántica de métodos afectados, y documentación contrastada con fuentes vigentes. Un PASS textual o build no acredita comportamiento.
 
 ## PRUEBAS OBLIGATORIAS
 
@@ -169,26 +155,16 @@ Diagramas: casos de uso, clases, estados y **secuencia técnica de cada endpoint
 
 Archivos mínimos: Diagramas/01-Casos-De-Uso.md, Diagramas/02-Secuencia.md, Diagramas/03-Estados.md y Diagramas/04-Clases.md. La secuencia incluye ambas operaciones con secciones separadas, o documentos adicionales por endpoint. Ubicar documentación existente y actualizar documentación existente de índices/antecedentes mediante enlaces; los cambios propios y evidencias permanecen en la nueva carpeta, sin mezclar distintos SCRUM.
 
-## RESTRICCIONES CRITICAS
-
-Aplicar las plantillas de rutas del estándar local: `DocuArchi.Api/Controllers/<Dominio>/<Componente>/`, `DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs` y `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/`. Son plantillas, no rutas literales ni una incidencia SCRUM-000 real. Sus destinos concretos son los indicados arriba; la carpeta documental solicitada es Docs/Architecture/Administracion/Core/SCRUM-<real>-api-permisos-perfil/.
-
-No SQL, no acceso directo a repositorios desde controller; delegar a service/use case. Usar extension method modular para DI; Program.cs debe limitarse a `builder.Services.Add<Modulo>(builder.Configuration)`, resuelto aquí a AddAdministracion, sin registros individuales allí.
-
-Antes de diseñar pruebas E2E, ejecutar inventario local E2E o exploración E2E de Tools/e2e-agent y registrar evidencia de la decisión de reutilización. Ejecutar build, unit tests, pruebas focales, contract, repository, DI y E2E real según el alcance.
-
-ERR-01/02: Se debe publicar en la respuesta HTTP diagnostico sanitizado con etapa (Stage), operacion (Operation), codigo tecnico (TechnicalCode) y detalle (TechnicalDetail) disponibles. Separar errors[].Code estable y errors[].UserMessage funcional, conservar message y meta.RequestId. No inventar informacion desconocida.
-
-ERR-03: Preservar la causa y cadena interna entre repositorio, servicio y frontera HTTP, incluso un resultado fallido (Success=false). Conservar la causa principal y distinguir fallos secundarios de compensacion o rollback.
-
-ERR-05: Correlacionar respuesta y logs por RequestId; registrar stage, operation, errorCode, metaStatus, durationMs y usuarioId cuando resuelto y pertinente. No registrar tokens, passwords, connection strings, contenido documental ni SQL sensible.
-
-ERR-08: Ejecutar pruebas de contrato, sanitizacion, propagacion de causa, compatibilidad y correlacion observable. Una aprobacion textual no demuestra cumplimiento runtime ni resuelve el incidente original.
-
 ## CRITERIOS DE ACEPTACION
 
-Dos endpoints autorizados y documentados, bootstrap selectivo y esquema de auditoría provisionados manualmente, cambios e idempotencia atómicos, prohibición de autodelegación y capacidades reservadas, aislamiento y contrato de errores probados. Evidencias reales de ambas APIs, de login y de cada requisito ERR/LEG/DOC vigente; sin pendientes marcados como PASS.
+Dos endpoints autorizados y documentados sobre la base aceptada del prompt 01, cambios/eventos atómicos, prohibición de autodelegación y capacidades reservadas, aislamiento y contrato de errores probados. El estado de provisión de capacidades y auditoría se recibe como dependencia; no se repite el bootstrap o DDL. Evidencias reales de ambas APIs, de login y de cada requisito ERR/LEG/DOC vigente; sin pendientes marcados como PASS.
 
 ## ENTREGABLE FINAL
 
 Informe final: archivos/commits por repositorio, SQL realmente provisionado o pendiente, rutas finales, pruebas ejecutadas y resultados, revisión ERR/LEG/DOC, límites de revocación de tokens y procedimiento de bootstrap/reversión. No publicar, mergear ni cambiar visibilidad de repos como efecto de ejecutar este prompt sin una instrucción de entrega correspondiente.
+
+## Cierre integrado del plan consolidado
+
+Además de las pruebas propias exigidas arriba, verificar con las otras entregas el recorrido login real ->consultar ->asignar perfil a una persona ->asignar o revocar un permiso del perfil ->consultar auditoría/permisos efectivos ->nuevo login. Probar múltiples perfiles y ausencia de cambios parciales, autorización vigente, error seguro en Production y compatibilidad de menú/legacy. Conservar evidencias por entrega/SCRUM y no acreditar APIs pendientes por un build o prompt-review.
+
+La entrega autorizada aplica el procedimiento del proyecto ante límites de Actions: ventana pública explícita, validación, merge tras comprobar resultado y retorno a PRIVATE en finally aun si falla. Verificar privacidad final; este prompt no autoriza publicación, cambio de visibilidad o SQL real por sí mismo.

@@ -1,0 +1,217 @@
+{
+  "status": "plan_reviewed_implementation_pending",
+  "reviewedAtUtc": "2026-12-06T00:40:54.954155+00:00",
+  "reviewedBy": "Codex",
+  "scope": "Plan documental e inspeccion local; sin codigo productivo, consultas DB, SQL ejecutado, despliegue ni cambios de visibilidad.",
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "head": "c3c001a4642671a8de4419ff5d323d7fb4e51d02",
+      "branch": "main"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "head": "915b43f2299e2f4da212b93b3bc9fa9c7267782e",
+      "branch": "main"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "head": "ca5b728ac8c3785930f42c8a654136ba3a1ee1dd",
+      "branch": "main"
+    },
+    {
+      "repo": "MiApp.Models",
+      "head": "431b0fd27d11b764a3268fb27a72c20b98d7d829",
+      "branch": "main"
+    },
+    {
+      "repo": "MiApp.Services",
+      "head": "e5b862439afad83d66e3642eb05b94b6b61f6435",
+      "branch": "main"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "head": "30d5d4cff265534f6939b528fd11e99c8a0b8a77",
+      "branch": "main"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "head": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "branch": "main"
+    }
+  ],
+  "sources": [
+    {
+      "path": "../DocuArchi.Api/Controllers/Account/MenuController.cs",
+      "sha256": "1f57ef0f5df46f1d07927642b58616358c2e9a6360429a68f23d2a49fbc28111"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/Account/AccountController.cs",
+      "sha256": "181853e5034073e5374e238bf025e2c7793a282e0ac38d1ec8eca46f9f5ad204"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/Account/PermissionTestController.cs",
+      "sha256": "9fdb8a17d2945ec103301ae39ba1440b3cad3013be754f416e70f3150e53d880"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/GestorDocumental/PermisosVisorPdf/PermisosVisorPdfController.cs",
+      "sha256": "b7da9f223038aac7ca43a4e3f5c8fd55b9b071f3a8e7b771ca2f2861bbe02922"
+    },
+    {
+      "path": "../DocuArchi.Api/Infrastructure/DependencyInjection/AdministracionServiceCollectionExtensions.cs",
+      "sha256": "961b9ca00881735bd549c040d77c5fccf96f822bddfe6e1d2ac11758f27d60cf"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/IRbacPermissionRepository.cs",
+      "sha256": "52140c0bc01d5f41224f50f2113ee74b15ee5cc916728a1c2fefa62adfb8f926"
+    },
+    {
+      "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/IRbacPermissionService.cs",
+      "sha256": "70f045786a709d5b9f777237800c367059bb801136551276894dedf716b03e0d"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/AdministracionClaimsProvider.cs",
+      "sha256": "982b42cf31592e0301d80b7e202caf6934b9c11d873eade8a493f6b52df5367a"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/PermissionClaimsOrchestrator.cs",
+      "sha256": "951565ad9059b8f2e1f20dabd8d9212db2cb358f53a028246fec1f2f40cd6660"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Permisos/PermissionCatalogRegistry.cs",
+      "sha256": "996b411a8a0d8445e924a31643322dbcedd4b1fe5305e69c5cb7969c4c1d3c3f"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Extensiones/AuthorizationExtensions.cs",
+      "sha256": "f2b27a98699c0b4e943993dd41c81bcafc930954fa7486f8bfab2eb9bf62083c"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Sql/01-admin-rbac-menu-base.sql",
+      "sha256": "7be6be95a9a981401d54e56c80426effb07f7cc38f31658b88e3021a6fbb7960"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md",
+      "sha256": "88f90bee0cc48e23acfb586fc221322b396e5be28c3822991f8d0dbd7afbf26b"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/Sql/02-auditoria-permisos-perfil.sql",
+      "sha256": "879b3394fcaa9348d048d20d82920076c225ab4406448dc58d0cf7c10f1b1651"
+    },
+    {
+      "path": "Tools/administracion-local/src/PerfilesRbac.ps1",
+      "sha256": "0e15c060ea684b25b20968b729898bca661c6e04586e6cab9b4c2735579c9658"
+    },
+    {
+      "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "sha256": "2a6746a3c6a7f2a364fea7de2b99c4016371d3700b863c3d90839b1ee53d8280"
+    },
+    {
+      "path": "Tools/jira-open/README.md",
+      "sha256": "c5bb0ab80a20de70c10ad2473fa0caedcd4a4eec66bbda5941d760a950d2d9d9"
+    },
+    {
+      "path": "openspec/context/multi-repo-context.md",
+      "sha256": "5f9a055fcb25536a9a3a0bf00849f04a9db84b87e471933b7dda6caae3cbe3b7"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md",
+      "sha256": "e15be5f533c4a439a1f001138fbd9dbc1fe1d548dfb095c1439d9607d6030514"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md",
+      "sha256": "61eb3e82e4f0469120a2e3c390021d6e931ff049f951f34c071af5210033d2ed"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md",
+      "sha256": "005d89e519444a8b87fd48c9326c970aeecdd1747f9816ff905f68b0634f7a3f"
+    }
+  ],
+  "documents": [
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/README.md",
+      "sha256": "3ec5d4848caa81c451b0a76382c7259231887e1085bcfc9d58e8258767c306c4"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/PLAN-DE-PROMPTS.md",
+      "sha256": "c3f93e234145120f8b7808baa587cd5860e0291546e40696e4c88577d14e4883"
+    }
+  ],
+  "checks": {
+    "candidateRoutes": 16,
+    "promptBlocks": 8,
+    "runtimeTestsExecuted": false,
+    "sqlExecuted": false,
+    "openSpecChangeCreated": false,
+    "relativeLinksChecked": 10,
+    "allRelativeLinksExist": true
+  },
+  "manualReview": [
+    "Se distinguen endpoints existentes, metodos internos y rutas candidatas; las 16 rutas no se declaran implementadas.",
+    "Se reutilizan claims, menu, DI y datos; TestUserClaim y visor PDF no sustituyen administracion RBAC.",
+    "La auditoria original exige permiso NOT NULL: P00 debe resolver auditoria aditiva e idempotencia antes de escrituras nuevas.",
+    "P00 cierra delegacion, seleccion de personas, contratos, estados y concurrencia antes de las entregas de codigo.",
+    "P03 prioriza usuario-perfil; P04 conserva BE-04; P05 separa ciclo de perfil de sus relaciones.",
+    "Se exigen pruebas desde cada entrega: perfiles multiples, autoridad viva, fuente indisponible y compatibilidad.",
+    "Traspasos llevan ERR/LEG/DOC y carpeta por SCRUM; publicacion requiere alcance autorizado y retorno a PRIVATE en finally."
+  ],
+  "apiErrorReview": {
+    "scope": "new_api",
+    "reason": "Contratos futuros planificados; encabezado exige ERR sin certificar implementacion HTTP.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "pending",
+        "explanation": "Pendiente implementacion y evidencia HTTP serializada por entrega."
+      },
+      {
+        "id": "ERR-02",
+        "status": "pending",
+        "explanation": "Pendiente implementacion y evidencia HTTP serializada por entrega."
+      },
+      {
+        "id": "ERR-03",
+        "status": "pending",
+        "explanation": "Pendiente implementacion y evidencia HTTP serializada por entrega."
+      },
+      {
+        "id": "ERR-04",
+        "status": "pending",
+        "explanation": "Pendiente implementacion y evidencia HTTP serializada por entrega."
+      },
+      {
+        "id": "ERR-05",
+        "status": "pending",
+        "explanation": "Pendiente implementacion y evidencia HTTP serializada por entrega."
+      },
+      {
+        "id": "ERR-06",
+        "status": "pending",
+        "explanation": "Pendiente implementacion y evidencia HTTP serializada por entrega."
+      },
+      {
+        "id": "ERR-07",
+        "status": "pending",
+        "explanation": "Pendiente implementacion y evidencia HTTP serializada por entrega."
+      },
+      {
+        "id": "ERR-08",
+        "status": "pending",
+        "explanation": "Pendiente implementacion y evidencia HTTP serializada por entrega."
+      }
+    ]
+  },
+  "codeReadabilityReview": {
+    "status": "not_applicable_to_current_documentation",
+    "reason": "No C# nuevo/modificado; LEG se exige a implementaciones futuras."
+  },
+  "documentationReview": {
+    "status": "manual_plan_scope",
+    "reason": "Fuentes/contratos previstos contrastados; no acredita simbolos futuros, Roslyn ni comportamiento runtime."
+  },
+  "limits": [
+    "Solo checkout local, sin verificar servidor desplegado o base real.",
+    "Inventario candidato sujeto a reconciliacion P00.",
+    "Contexto historico debe regenerarse antes del cambio multi-repo.",
+    "BE-04 y sus evidencias historicas no se modificaron."
+  ]
+}

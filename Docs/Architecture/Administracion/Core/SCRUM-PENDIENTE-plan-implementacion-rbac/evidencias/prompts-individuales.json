@@ -1,0 +1,137 @@
+{
+  "atUtc": "2026-12-06T16:38:33.716243+00:00",
+  "scope": "Correspondencia entre ocho prompts físicos, índice y 16 rutas propuestas; sin implementación runtime.",
+  "previousVersions": [
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/PLAN-DE-PROMPTS.md",
+      "archive": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/evidencias/antes-prompts-individuales/PLAN-DE-PROMPTS.md",
+      "sha256": "d2507a9bf519ddf7d697bd7ec7fc63f3829c89eeb0fd2f9ec4a19cf5c808e641"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/README.md",
+      "archive": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/evidencias/antes-prompts-individuales/README.md",
+      "sha256": "428cb3bb0f7a077367bd58afd37557d3f5dacf83e52107cf08923c655eea8068"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md",
+      "archive": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/evidencias/antes-prompts-individuales/PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md",
+      "sha256": "a1c0830785c0cf52928a4c0b3bc67c5cdad8efc994e55a406ad0005924a4e065"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/evidencias/exploracion-rbac.json",
+      "archive": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/evidencias/antes-prompts-individuales/exploracion-rbac.json",
+      "sha256": "49703cd7418fd11a49931b51726e3c373375dd5cdec45c96efef3b7902c6bb7c"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "P00",
+      "file": "PROMPT-P00-FORMALIZAR-CONTRATOS-RBAC.md",
+      "title": "Formalizar contratos sobre la exploración realizada",
+      "routeIds": [],
+      "dependencies": "Exploración y contexto vigentes",
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/PROMPT-P00-FORMALIZAR-CONTRATOS-RBAC.md",
+      "sha256": "572cc5a5832607fea209658bea076390e1a616e75d0fc31b7a78561786a1b292",
+      "bytes": 10847
+    },
+    {
+      "id": "P01",
+      "file": "PROMPT-P01-SEGURIDAD-PERSISTENCIA-RBAC.md",
+      "title": "Preparar seguridad y persistencia transversal",
+      "routeIds": [],
+      "dependencies": "P00",
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/PROMPT-P01-SEGURIDAD-PERSISTENCIA-RBAC.md",
+      "sha256": "14804c67279ea1a892d073ab774e10827c499fdd3e4db3e309e9d2dd914ef9d3",
+      "bytes": 9357
+    },
+    {
+      "id": "P02",
+      "file": "PROMPT-P02-CONSULTAS-ADMINISTRATIVAS-RBAC.md",
+      "title": "Implementar las consultas administrativas",
+      "routeIds": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "dependencies": "P00 y P01",
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/PROMPT-P02-CONSULTAS-ADMINISTRATIVAS-RBAC.md",
+      "sha256": "d07b93395b1bd6cc5b729f6b9b2875572d485edd6af450c3c8c5283886500220",
+      "bytes": 9739
+    },
+    {
+      "id": "P03",
+      "file": "PROMPT-P03-ASIGNAR-REVOCAR-PERFILES-USUARIO.md",
+      "title": "Asignar y revocar perfiles de usuarios",
+      "routeIds": [
+        "R08",
+        "R09"
+      ],
+      "dependencies": "P00, P01 y P02",
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/PROMPT-P03-ASIGNAR-REVOCAR-PERFILES-USUARIO.md",
+      "sha256": "f0e7d6b4d1b87ce2912173fa9ea65d7ff3c039a065d7ecc72d1e6831d9c5ee53",
+      "bytes": 9508
+    },
+    {
+      "id": "P04",
+      "file": "PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md",
+      "title": "Asignar y revocar permisos de perfiles",
+      "routeIds": [
+        "R10",
+        "R11"
+      ],
+      "dependencies": "P00, P01 y P02",
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md",
+      "sha256": "a1df28375c8959ef78b373dff6d3ced2e1af1afd4568fc33df952821b14f1a42",
+      "bytes": 28159
+    },
+    {
+      "id": "P05",
+      "file": "PROMPT-P05-GESTION-PERFILES-RBAC.md",
+      "title": "Completar el ciclo de vida del perfil",
+      "routeIds": [
+        "R12",
+        "R13",
+        "R14",
+        "R15"
+      ],
+      "dependencies": "P00, P01 y P02; regresión integrada con P03/P04",
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/PROMPT-P05-GESTION-PERFILES-RBAC.md",
+      "sha256": "a3d622b922201f6e4b23179114ba74eec5fa63fdd1842878bf4f6d225f115671",
+      "bytes": 9600
+    },
+    {
+      "id": "P06",
+      "file": "PROMPT-P06-CONSULTA-AUDITORIA-RBAC.md",
+      "title": "Consultar auditoría",
+      "routeIds": [
+        "R16"
+      ],
+      "dependencies": "P01 y contrato de eventos; aceptación integrada con P03/P04/P05",
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/PROMPT-P06-CONSULTA-AUDITORIA-RBAC.md",
+      "sha256": "701c8d9ad8c8870f4b8a3fbb785db8c83faf07214e586a522413f54aa0330e71",
+      "bytes": 8990
+    },
+    {
+      "id": "P07",
+      "file": "PROMPT-P07-ACEPTACION-ENTREGA-RBAC.md",
+      "title": "Aceptación integral y entrega",
+      "routeIds": [],
+      "dependencies": "P02, P03, P04, P05 y P06",
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/PROMPT-P07-ACEPTACION-ENTREGA-RBAC.md",
+      "sha256": "4e02a7800611e8db756380cf6a3cf87c2d46a3f9913d43f38288a6bf43853f90",
+      "bytes": 9656
+    }
+  ],
+  "validation": {
+    "status": "files_links_route_coverage_checked",
+    "promptFiles": 8,
+    "candidateRoutes": 16,
+    "duplicateRouteAssignments": 0,
+    "relativeLinks": 89,
+    "runtimeTestsExecuted": false
+  }
+}

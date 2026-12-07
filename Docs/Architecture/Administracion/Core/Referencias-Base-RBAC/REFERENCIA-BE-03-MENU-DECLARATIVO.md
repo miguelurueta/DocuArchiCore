@@ -1,4 +1,6 @@
-# PROMPT BE-03 - Filtrado declarativo y jerarquico del menu Administrador
+# Referencia BE-03 - Filtrado declarativo y jerarquico del menu Administrador
+
+> **Referencia de la base, fuera de la secuencia de ampliación.** Describe el filtrado de menú existente que las nuevas operaciones deben preservar. Para el trabajo pendiente, seguir el [plan de tres prompts](../SCRUM-PENDIENTE-plan-implementacion-rbac/PLAN-DE-PROMPTS.md); no crear otro menú ni repetir esta entrega. Este aviso no certifica la ejecución de todas las pruebas originales.
 
 ## ROL ESPERADO
 

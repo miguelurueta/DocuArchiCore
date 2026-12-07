@@ -1,4 +1,6 @@
-# PROMPT BE-02 - Resolucion de permisos y claims del modulo Administrador
+# Referencia BE-02 - Resolucion de permisos y claims del modulo Administrador
+
+> **Referencia de la base, fuera de la secuencia de ampliación.** Describe la integración existente de permisos y claims en el flujo de Gestión inspeccionado; conservarla y verificar regresiones. No confundir este BE-02 con el nuevo prompt 02 de perfiles y usuarios. Para el trabajo pendiente, seguir el [plan de tres prompts](../SCRUM-PENDIENTE-plan-implementacion-rbac/PLAN-DE-PROMPTS.md). Este aviso no acredita todos los flujos de login ni pruebas originales.
 
 ## ROL ESPERADO
 

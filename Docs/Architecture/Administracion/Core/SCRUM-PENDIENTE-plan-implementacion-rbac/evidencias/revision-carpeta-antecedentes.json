@@ -1,0 +1,78 @@
+{
+  "atUtc": "2026-12-06T16:54:54.165842+00:00",
+  "scope": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil",
+  "status": "documentation_clarified_no_runtime_change",
+  "fileCount": 8,
+  "markdownPromptCount": 0,
+  "currentPromptDirectory": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac",
+  "currentPrompts": [
+    "PROMPT-01-BASE-Y-CONSULTAS-RBAC.md",
+    "PROMPT-02-GESTION-PERFILES-Y-USUARIOS-RBAC.md",
+    "PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md"
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "finding": "README presentaba el alcance original como una entrega activa sin separar las tres instrucciones actuales.",
+      "action": "Reemplazado por indice de antecedentes y tabla exacta de tres prompts."
+    },
+    {
+      "id": "F02",
+      "finding": "prompt-review/contexto conservan nombre y ubicacion antigua de BE-04.",
+      "action": "Se conservan bytes/fechas; se explican como evidencia historica y se enlaza el original archivado."
+    },
+    {
+      "id": "F03",
+      "finding": "Bootstrap y auditoria iniciales corresponden a permiso-perfil, no a toda la gestion ampliada.",
+      "action": "Se explicita el limite; formalizacion ampliada en prompt 01."
+    }
+  ],
+  "previousReadme": {
+    "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/evidencias/revision-carpeta-antecedentes/README-anterior.md",
+    "sha256": "d89f07b33feafb4b484f5520cb5666f2d77f1181739ded23b95e38491e7f0ac1"
+  },
+  "unchangedFiles": [
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/architecture-review.json",
+      "sha256": "b4e9a3d2fa66dd5382b477b522acf2b2fd2e10e87c95f911b5f2e6ab84f71da5"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/evidencias/contexto-y-validacion.json",
+      "sha256": "91b8c4599793fac19bc37195e1ab365feec5b18fbbb6a34817575d2ef0575a11"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/evidencias/prompt-review.json",
+      "sha256": "a64d67ef97f5221972d3967d2fd217ffc54c029ad0c505d0a17b3f9dffc9564e"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/evidencias/sql-docker.json",
+      "sha256": "fb88db1d05f536ce77844a31f509e070cc0f59265d81e0eecb1a87038d478cfe"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/Sql/01-bootstrap-permisos-gestion-rbac.sql",
+      "sha256": "e0078b9904144cbb1e639114281f6412946b2d21e7f51ee0f8bab6df7977e9e7"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/Sql/02-auditoria-permisos-perfil.sql",
+      "sha256": "879b3394fcaa9348d048d20d82920076c225ab4406448dc58d0cf7c10f1b1651"
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/tests/validar-sql-bootstrap.mjs",
+      "sha256": "38997fa6da1fea6f28dffb6839c831f367a15a302f957e3b13db44149e9b7f22"
+    }
+  ],
+  "currentReadme": {
+    "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/README.md",
+    "sha256": "f6776996a0af5a179fff0b94b06dd692efccda846bf8684eaa4c917e01564c9c"
+  },
+  "operations": {
+    "sqlExecuted": false,
+    "runtimeChanged": false,
+    "historicalJsonRewritten": false
+  },
+  "validation": {
+    "currentPromptsExist": true,
+    "relativeLinksChecked": 14,
+    "otherSevenFilesUnchanged": true
+  }
+}

@@ -1,0 +1,7 @@
+> jira-open-tools@0.1.0 opsxj:test-prompt-review
+> powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-prompt-review.ps1
+
+PASS LEG prompt review: 40 casos locales AST, sin servicios externos.
+PASS API error prompt review: 27 cases (local AST functions; no network/runtime API).
+PASS API implementation evidence: 21 cases, including publication gate (local stubs).
+PASS: opsxj:prompt-review validates prompts and exit codes.

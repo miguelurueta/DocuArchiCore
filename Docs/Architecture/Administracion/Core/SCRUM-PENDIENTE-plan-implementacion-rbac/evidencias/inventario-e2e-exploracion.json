@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "scope": "rbac administracion perfiles",
+  "mode": "local_read_only",
+  "summary": {
+    "findings": 0,
+    "byType": {},
+    "specificCoverageFound": false
+  },
+  "findings": [],
+  "recommendations": [
+    "No hay cobertura específica para 'rbac administracion perfiles'; documentar el vacío y declarar un escenario seguro si el flujo genérico no expresa la semántica requerida."
+  ],
+  "interpretation": "Scope literal comparado como substring; cero coincidencias no demuestra ausencia global de pruebas RBAC. Se inspecciono el antecedente SCRUM-364 de otro modulo."
+}

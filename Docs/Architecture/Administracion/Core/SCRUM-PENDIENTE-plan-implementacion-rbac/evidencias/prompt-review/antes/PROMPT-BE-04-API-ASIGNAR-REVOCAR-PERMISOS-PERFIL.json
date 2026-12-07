@@ -1,0 +1,140 @@
+﻿{
+    "status":  "fail",
+    "promptPath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\rbac-prompt-review\\PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md",
+    "skillSource":  "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+    "reviewedAtUtc":  "2026-12-06T17:33:01.7346257Z",
+    "summary":  {
+                    "blockers":  14,
+                    "major":  4,
+                    "minor":  0,
+                    "info":  0
+                },
+    "findings":  [
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "LEG_SCOPE_REQUIRED",
+                         "message":  "Instruccion LEG ausente, opcional o insuficiente.",
+                         "expected":  "Aplicar a funciones nuevas y modificadas, conservar Async y excluir renombrado general del historico intacto. Ver Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md.",
+                         "evidence":  "Patrones no acreditados: nuev[oa]s?.*(?:modificad[oa]s?|que se modifiquen)"
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "LEG_XML_REQUIRED",
+                         "message":  "Instruccion LEG ausente, opcional o insuficiente.",
+                         "expected":  "Exigir XML util encima de metodos publicos/privados, interfaces y constructores incluidos primarios; summary, param reales no vacios y returns cuando aplica. Ver Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md.",
+                         "evidence":  "Patrones no acreditados: encima|sobre cada"
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "ENTERPRISE_SECTION_REQUIRED",
+                         "message":  "Falta seccion obligatoria: RESTRICCIONES CRITICAS.",
+                         "expected":  "RESTRICCIONES CRITICAS",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "DOCS_REQUIRED",
+                         "message":  "Falta ruta obligatoria de documentacion tecnica.",
+                         "expected":  "Docs/\u003cDominio\u003e/\u003cComponente\u003e[/\u003cSubcomponente\u003e]/Core/SCRUM-000-resumen-del-asunto/",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "CONTROLLER_ROUTE_REQUIRED",
+                         "message":  "API/controller debe exigir ruta fisica canonica.",
+                         "expected":  "DocuArchi.Api/Controllers/\u003cDominio\u003e/\u003cComponente\u003e/",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "API_BASE_ERROR_SANITIZATION_REQUIRED",
+                         "message":  "API debe exigir sanitizacion de errores tecnicos.",
+                         "expected":  "Sanitizacion de SQL, rutas, secretos, stack trace y ex.Message crudo.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "API_RAW_EXCEPTION_FORBIDDEN_REQUIRED",
+                         "message":  "API debe prohibir ex.Message crudo hacia frontend.",
+                         "expected":  "No ex.Message crudo hacia frontend; usar mensaje sanitizado y UserMessage.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "CONTROLLER_BOUNDARY_REQUIRED",
+                         "message":  "Controller debe prohibir SQL/acceso directo a repositorios y delegar a service/use case.",
+                         "expected":  "No SQL, no repository directo, delegar a service/use case.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "API_ERROR_PATTERN_REQUIRED",
+                         "message":  "API critica debe exigir patron de errores: ErrorCatalog.",
+                         "expected":  "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "API_ERROR_PATTERN_REQUIRED",
+                         "message":  "API critica debe exigir patron de errores: ErrorDescriptor.",
+                         "expected":  "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "API_ERROR_PATTERN_REQUIRED",
+                         "message":  "API critica debe exigir patron de errores: ErrorResponseFactory.",
+                         "expected":  "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "API_ERROR_PATTERN_REQUIRED",
+                         "message":  "API critica debe exigir patron de errores: Sanitizacion.",
+                         "expected":  "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "DI_EXTENSION_REQUIRED",
+                         "message":  "DI debe exigir extension method modular.",
+                         "expected":  "DocuArchi.Api/Infrastructure/DependencyInjection/\u003cModulo\u003eServiceCollectionExtensions.cs",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "DI_PROGRAM_HIGH_LEVEL_ONLY",
+                         "message":  "DI debe limitar Program.cs a llamada de alto nivel.",
+                         "expected":  "builder.Services.Add\u003cModulo\u003e(builder.Configuration)",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "MAJOR",
+                         "code":  "TEST_REQUIRED",
+                         "message":  "Falta exigir prueba focal segun impacto.",
+                         "expected":  "build, unit/focal, contract/DI/repository/E2E segun aplique.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "MAJOR",
+                         "code":  "LOG_SANITIZATION_REQUIRED",
+                         "message":  "Falta prohibir logs de connection strings.",
+                         "expected":  "No registrar secretos ni contenido sensible.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "MAJOR",
+                         "code":  "LOG_SANITIZATION_REQUIRED",
+                         "message":  "Falta prohibir logs de contenido documental.",
+                         "expected":  "No registrar secretos ni contenido sensible.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "MAJOR",
+                         "code":  "API_ERROR_SCOPE_REVIEW_REQUIRED",
+                         "message":  "Alcance de errores ambiguo: requiere revision manual; no acredita conformidad semantica.",
+                         "expected":  "Declarar Tipo y alcance en APLICABILIDAD / CONTRATO DE ERRORES. Ver Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md.",
+                         "evidence":  "Objetivo/alcance ausente, insuficiente o contradictorio."
+                     }
+                 ]
+}

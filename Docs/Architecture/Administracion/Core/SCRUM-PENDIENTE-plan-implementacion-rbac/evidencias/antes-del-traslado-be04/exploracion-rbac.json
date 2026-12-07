@@ -1,0 +1,639 @@
+{
+  "status": "explored_not_implemented",
+  "reviewedAtUtc": "2026-12-06T01:27:22.429658+00:00",
+  "reviewedBy": "Codex",
+  "scope": "Exploracion del alcance BE-04 y ampliacion R01..R16; solo fuentes locales e inventario E2E read-only.",
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "pathFromCoordinator": ".",
+      "head": "c3c001a4642671a8de4419ff5d323d7fb4e51d02",
+      "branch": "main",
+      "trackedWorktreeChanged": true
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "pathFromCoordinator": "../DocuArchi.Api",
+      "head": "915b43f2299e2f4da212b93b3bc9fa9c7267782e",
+      "branch": "main",
+      "trackedWorktreeChanged": true
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "pathFromCoordinator": "../MiApp.DTOs",
+      "head": "ca5b728ac8c3785930f42c8a654136ba3a1ee1dd",
+      "branch": "main",
+      "trackedWorktreeChanged": false
+    },
+    {
+      "repo": "MiApp.Models",
+      "pathFromCoordinator": "../MiApp.Models",
+      "head": "431b0fd27d11b764a3268fb27a72c20b98d7d829",
+      "branch": "main",
+      "trackedWorktreeChanged": false
+    },
+    {
+      "repo": "MiApp.Services",
+      "pathFromCoordinator": "../MiApp.Services",
+      "head": "e5b862439afad83d66e3642eb05b94b6b61f6435",
+      "branch": "main",
+      "trackedWorktreeChanged": false
+    },
+    {
+      "repo": "MiApp.Repository",
+      "pathFromCoordinator": "../MiApp.Repository",
+      "head": "30d5d4cff265534f6939b528fd11e99c8a0b8a77",
+      "branch": "main",
+      "trackedWorktreeChanged": false
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "pathFromCoordinator": "../DocuArchiCore.Abstractions",
+      "head": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "branch": "main",
+      "trackedWorktreeChanged": false
+    },
+    {
+      "repo": "React-usado-por-QA-local",
+      "path": "D:/imagenesda/React/DocuArchiCore.react",
+      "head": "2d2e16645ecb05eef10bacbffd668a1ec832948f",
+      "branch": "main",
+      "metadataMethod": "git rev-parse/branch leidos con permiso fuera del sandbox; no cambio safe.directory"
+    },
+    {
+      "repo": "React-checkout-anterior",
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore.react",
+      "head": "e151f131659629ec120a4b84004d4299e19f1cb7",
+      "branch": "feature/SCRUMCORE-360",
+      "metadataMethod": "git rev-parse/branch, solo lectura"
+    }
+  ],
+  "sources": [
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md",
+      "sha256": "b7bd22ea0209821d6c68e9372122cd50bf8eccbcb4e981a478f8cc49049d8d8f",
+      "bytes": 27153
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/README.md",
+      "sha256": "73c6848032bc8554b03c41fcc1df67e31b217210e3c818a06a6cc5a87c2ca12e",
+      "bytes": 6746
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/Sql/01-bootstrap-permisos-gestion-rbac.sql",
+      "sha256": "e0078b9904144cbb1e639114281f6412946b2d21e7f51ee0f8bab6df7977e9e7",
+      "bytes": 7253
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/Sql/02-auditoria-permisos-perfil.sql",
+      "sha256": "879b3394fcaa9348d048d20d82920076c225ab4406448dc58d0cf7c10f1b1651",
+      "bytes": 2306
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/evidencias/sql-docker.json",
+      "sha256": "fb88db1d05f536ce77844a31f509e070cc0f59265d81e0eecb1a87038d478cfe",
+      "bytes": 2398
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/tests/validar-sql-bootstrap.mjs",
+      "sha256": "38997fa6da1fea6f28dffb6839c831f367a15a302f957e3b13db44149e9b7f22",
+      "bytes": 10214
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Sql/01-admin-rbac-menu-base.sql",
+      "sha256": "7be6be95a9a981401d54e56c80426effb07f7cc38f31658b88e3021a6fbb7960",
+      "bytes": 16976
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/PROMPT-BE-01-RBAC-PERSISTENCIA-ADMINISTRADOR.md",
+      "sha256": "716f3ba22dc651de38bca74439fee8b3b5fa04b5941e630cc8d39888db488fec",
+      "bytes": 7932
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/PROMPT-BE-02-PERMISOS-CLAIMS-ADMINISTRADOR.md",
+      "sha256": "48e20686325a15c27da6286447d56d79a7fc734dac87097268e45f71310f16b4",
+      "bytes": 5962
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/PROMPT-BE-03-MENU-DECLARATIVO-ADMINISTRADOR.md",
+      "sha256": "55b86afb91b662cad6b7244845dc68d1c66177989b1486f13cdc7c870d5692e3",
+      "bytes": 5845
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md",
+      "sha256": "e15be5f533c4a439a1f001138fbd9dbc1fe1d548dfb095c1439d9607d6030514",
+      "bytes": 8951
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md",
+      "sha256": "61eb3e82e4f0469120a2e3c390021d6e931ff049f951f34c071af5210033d2ed",
+      "bytes": 6862
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md",
+      "sha256": "005d89e519444a8b87fd48c9326c970aeecdd1747f9816ff905f68b0634f7a3f",
+      "bytes": 6948
+    },
+    {
+      "path": "openspec/context/repo-catalog.json",
+      "sha256": "64a79ec4f8e4a44fbc815b6a742ca4a4318afc2cbb7812ec9ed1928056ae0d92",
+      "bytes": 6157
+    },
+    {
+      "path": "openspec/context/multi-repo-context.md",
+      "sha256": "5f9a055fcb25536a9a3a0bf00849f04a9db84b87e471933b7dda6caae3cbe3b7",
+      "bytes": 53105
+    },
+    {
+      "path": "Program.cs",
+      "sha256": "a712953446aeb26fa4b579ca9c7b12a915d3da8911b3e2ff1939b8fe1d2c1d4e",
+      "bytes": 9120
+    },
+    {
+      "path": "DocuArchiCore.csproj",
+      "sha256": "dfe32d78051ebe0c2f356ef0d977de2f73b44aeb8fc8d57987525054c362dab4",
+      "bytes": 3305
+    },
+    {
+      "path": "../DocuArchi.Api/Program.cs",
+      "sha256": "87587c6460d034c949426bfd0beb538a82edfe862fa3cc819d741f1a7d8ab1b5",
+      "bytes": 38996
+    },
+    {
+      "path": "../DocuArchi.Api/DocuArchi.Api.csproj",
+      "sha256": "06b4599a7b802f5bc42c2951d0814a925dd524be82b9cc81e9134212058ccfc9",
+      "bytes": 1517
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/Account/AccountController.cs",
+      "sha256": "181853e5034073e5374e238bf025e2c7793a282e0ac38d1ec8eca46f9f5ad204",
+      "bytes": 14459
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/Account/MenuController.cs",
+      "sha256": "1f57ef0f5df46f1d07927642b58616358c2e9a6360429a68f23d2a49fbc28111",
+      "bytes": 2600
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/Account/PermissionTestController.cs",
+      "sha256": "9fdb8a17d2945ec103301ae39ba1440b3cad3013be754f416e70f3150e53d880",
+      "bytes": 5547
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/GestorDocumental/PermisosVisorPdf/PermisosVisorPdfController.cs",
+      "sha256": "b7da9f223038aac7ca43a4e3f5c8fd55b9b071f3a8e7b771ca2f2861bbe02922",
+      "bytes": 10556
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/Radicacion/PlantillaRadicado/PlantillaRadicacionController.cs",
+      "sha256": "89f961589b7ddc537d49f84e04dbd6a91c5031804d4257ad9c2657c0db37a3ce",
+      "bytes": 22853
+    },
+    {
+      "path": "../DocuArchi.Api/Infrastructure/Security/SesionActual.cs",
+      "sha256": "17d89d60e2b48fff4ee918d351a856b41404ad365e4895fd0972277e490c4fa0",
+      "bytes": 3796
+    },
+    {
+      "path": "../DocuArchi.Api/Infrastructure/DependencyInjection/AdministracionServiceCollectionExtensions.cs",
+      "sha256": "961b9ca00881735bd549c040d77c5fccf96f822bddfe6e1d2ac11758f27d60cf",
+      "bytes": 676
+    },
+    {
+      "path": "../DocuArchi.Api/Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs",
+      "sha256": "98b1292ff595c536c40ed230f734dc48dff425499199c0748342a499e9f5f54f",
+      "bytes": 9746
+    },
+    {
+      "path": "../DocuArchiCore.Abstractions/Security/ISesionActual.cs",
+      "sha256": "deb8e15d0c56748a010ddbb04d1f0296b07503fde7bd5bb3e0a10755495ec4f6",
+      "bytes": 502
+    },
+    {
+      "path": "../MiApp.DTOs/DTOs/Administracion/Seguridad/Rbac/RbacPermissionDtos.cs",
+      "sha256": "90169f2c0bfd5974dd910645adff2c9c1a2b3c936eee2e23c61aad7dd4190ae5",
+      "bytes": 1350
+    },
+    {
+      "path": "../MiApp.DTOs/DTOs/Utilidades/AppResponses.cs",
+      "sha256": "e3f4632945fb4fb4ef891727680e2bfe8bca5f5f9b7641dd7604265b0cad85d1",
+      "bytes": 876
+    },
+    {
+      "path": "../MiApp.DTOs/DTOs/Errors/AppError.cs",
+      "sha256": "03ad75650b6471d1c4e92438b07cf73f9518f50369efa5b84dfac76bb6bd9748",
+      "bytes": 467
+    },
+    {
+      "path": "../MiApp.Models/Models/Administracion/Seguridad/Rbac/RbacModels.cs",
+      "sha256": "0bd6ad8cc8485629f21652b4b0b371e2558f296830831e0d896e1993b076466e",
+      "bytes": 466
+    },
+    {
+      "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/IRbacPermissionService.cs",
+      "sha256": "70f045786a709d5b9f777237800c367059bb801136551276894dedf716b03e0d",
+      "bytes": 1618
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/AdministracionClaimsProvider.cs",
+      "sha256": "982b42cf31592e0301d80b7e202caf6934b9c11d873eade8a493f6b52df5367a",
+      "bytes": 4313
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/PermissionClaimsOrchestrator.cs",
+      "sha256": "951565ad9059b8f2e1f20dabd8d9212db2cb358f53a028246fec1f2f40cd6660",
+      "bytes": 2903
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs",
+      "sha256": "8a0eff42e6ed743df20a2d056f10507bbe9563855ff83241b48208cf762e9291",
+      "bytes": 5017
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Permisos/PermissionCatalogRegistry.cs",
+      "sha256": "996b411a8a0d8445e924a31643322dbcedd4b1fe5305e69c5cb7969c4c1d3c3f",
+      "bytes": 1053
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Extensiones/AuthorizationExtensions.cs",
+      "sha256": "f2b27a98699c0b4e943993dd41c81bcafc930954fa7486f8bfab2eb9bf62083c",
+      "bytes": 659
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Extensiones/ServiceCollectionExtensions.cs",
+      "sha256": "c4a59ff922e3383261b7228b65e44dac55728209d4ed5969d7ab2990d84fb10a",
+      "bytes": 903
+    },
+    {
+      "path": "../MiApp.Services/Service/Account/AutenticacionApplicationService.cs",
+      "sha256": "8aeff7dc2cac21cd44f1713f9b0d1de59d89be2b1b741588b335c12a493a3cd4",
+      "bytes": 12881
+    },
+    {
+      "path": "../MiApp.Services/Service/Account/InicioSesionL.cs",
+      "sha256": "0b23b8c5f8a0f725f789296207bb1b086b79f482c9b2f7284abe544e54ae1dd7",
+      "bytes": 43372
+    },
+    {
+      "path": "../MiApp.Services/Service/Autenticacion/TokenService.cs",
+      "sha256": "a85e331b1d8b63329de47b4738af2a3c5e5dcd576ecff24396e7f20721955d2a",
+      "bytes": 6331
+    },
+    {
+      "path": "../MiApp.Services/Service/Autenticacion/SecondFactor/TokenIssuer.cs",
+      "sha256": "b4056facf6e837e71129d3c3b22d56f5c3edf8a553464f8a279cec1239109246",
+      "bytes": 1000
+    },
+    {
+      "path": "../MiApp.Services/Service/Autenticacion/SecondFactor/SecondFactorService.cs",
+      "sha256": "6b1ce1583f6faed18e032f0f9b0ac407fa75ac78be3dc223219759bf10a9fdad",
+      "bytes": 12947
+    },
+    {
+      "path": "../MiApp.Services/Service/Autenticacion/RefreshTokenService.cs",
+      "sha256": "641cd0903d2c06b5478c0eda48deef47359f8ff1d57dd88884805857a3836c7f",
+      "bytes": 3104
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/Inicio/InicioModuloGestorL.cs",
+      "sha256": "ca4eb77edb10d894fc014f4d1d9e7b1580bfca4e8b5976480dd02db359110c86",
+      "bytes": 17809
+    },
+    {
+      "path": "../MiApp.Services/Service/Workflow/Inicio/IncioModuloWorkflowL.cs",
+      "sha256": "d5f816cad7dc0e382c04cdbf41ebe38c36eb2b771a8e1218bd3cd0d02d84e56b",
+      "bytes": 23114
+    },
+    {
+      "path": "../MiApp.Services/Service/Home/Menu/MenuL.cs",
+      "sha256": "7c09d00dc1c402aa68711c5bcb583f7c0cae659adc13401bed19ec7f49df231f",
+      "bytes": 25212
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/AutoCompleteDestinatarioRestriccionService.cs",
+      "sha256": "847a0dac8394d43dc73bd36ef44d90898ecd83fde72533f1b79bb223a96fb5db",
+      "bytes": 2452
+    },
+    {
+      "path": "../MiApp.Services/Service/DocumentProcessing/Core/DocumentProcessingErrorResponseFactory.cs",
+      "sha256": "8337e79a43490f5988078dcd11221bf65f471a6b48464add09384aca9f7b0500",
+      "bytes": 4849
+    },
+    {
+      "path": "../MiApp.Repository/MiApp.Repository.csproj",
+      "sha256": "46c639bbc832e085245517cd0480633927ff170ea5313d8ddd80b4ac81ac49ff",
+      "bytes": 1205
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/IRbacPermissionRepository.cs",
+      "sha256": "52140c0bc01d5f41224f50f2113ee74b15ee5cc916728a1c2fefa62adfb8f926",
+      "bytes": 7788
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/usuario/RemitDestInternoR.cs",
+      "sha256": "23379febfbb5096fefb4a7a229fd038580fb9261aadf9d8ac8918ed264b71e53",
+      "bytes": 26254
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/Common/Audit/ILogDocuarchiRepository.cs",
+      "sha256": "3c30850f564c32cb9c7c45b63a3acc97a9403bc1025c895541caa69eba121e04",
+      "bytes": 8363
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/DataAccess/DbConnectionFactory.cs",
+      "sha256": "f4f59cd65d0b553425165d61cff51bad84610268a8dd2a7ee1488b5c452f8feb",
+      "bytes": 4214
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.cs",
+      "sha256": "84ee22739b30046465acef5b14bb93c6809fe36de0fdd5751adea4df4548c9ee",
+      "bytes": 90360
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.Transactions.cs",
+      "sha256": "557ec03fed05eb286d7621c38e2a3a4f4a253bbea4d49a77b1a45e8de0e1e4fe",
+      "bytes": 4823
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/DataAccess/DatabaseOperationDiagnostics.cs",
+      "sha256": "47dc890133d42bf5379132bdd752af85a2b830145b220b435dba6e54b23eb0bf",
+      "bytes": 1510
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingStore.cs",
+      "sha256": "bdec5bb963002fcfa5f11ff972f359643c5c971e4bd7ce8f800d88e29d2b8bdb",
+      "bytes": 12722
+    },
+    {
+      "path": "Tools/administracion-local/src/PerfilesRbac.ps1",
+      "sha256": "0e15c060ea684b25b20968b729898bca661c6e04586e6cab9b4c2735579c9658",
+      "bytes": 24568
+    },
+    {
+      "path": "Tools/administracion-local/src/ServidorLocal.ps1",
+      "sha256": "2a6746a3c6a7f2a364fea7de2b99c4016371d3700b863c3d90839b1ee53d8280",
+      "bytes": 13820
+    },
+    {
+      "path": "Tools/administracion-local/tests/perfiles-aceptacion.mjs",
+      "sha256": "f8690587c6b335b0a400e8ae774b7af21287c973b41ceaecf1b6f665b6934388",
+      "bytes": 23930
+    },
+    {
+      "path": "Tools/e2e-agent/README.md",
+      "sha256": "cb55c8ee0e5e09edd9ff69821bde1ce7bd2f12d5da14fb49fa82bd4ba0f87cc4",
+      "bytes": 22551
+    },
+    {
+      "path": "Tools/e2e-agent/package.json",
+      "sha256": "4b177c0aca1435929eb68df3ce2a282876e3170bd760704a7c7eb8bbdd7af3a8",
+      "bytes": 3925
+    },
+    {
+      "path": "Tools/e2e-agent/src/e2eInventory.js",
+      "sha256": "2c843b98ada754148f0146ee506a84201406c9332fd6510951b06a31a139f498",
+      "bytes": 10868
+    },
+    {
+      "path": "Tools/e2e-agent/test/scrum364RbacContextHistory.live.e2e.test.js",
+      "sha256": "e0e204242141e3b78f95fe0fd061b684ef83cc4b59c327f0931cfabc509fabb9",
+      "bytes": 11636
+    },
+    {
+      "path": "Tools/e2e-agent/scenarios/scrum-364-context-read-only.scenario.json",
+      "sha256": "e23be95fb270aa5688ad900643deef085082f408ca5a52a54069d8347da9f6aa",
+      "bytes": 2124
+    },
+    {
+      "path": "Tools/jira-open/README.md",
+      "sha256": "c5bb0ab80a20de70c10ad2473fa0caedcd4a4eec66bbda5941d760a950d2d9d9",
+      "bytes": 28344
+    },
+    {
+      "path": "Tools/Generate-OpenSpecMultiRepoContext.ps1",
+      "sha256": "32b7bec87a470626b7ffa120a29f05bfcbd9d5fa1cd69ca82b3081da55f443b1",
+      "bytes": 7614
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/RbacPermissionServiceTests.cs",
+      "sha256": "2cacf00c2fcc20b5c35d6a8240b0688421383a4c8ce4d0803b16dbf29cb23874",
+      "bytes": 2956
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/AdministracionClaimsProviderTests.cs",
+      "sha256": "d4fdeae248596d0292860d85ddf5ad5646421bc94e564d285e6f7eac963c2e8e",
+      "bytes": 3686
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/AdministracionMenuRbacTests.cs",
+      "sha256": "76a08117266edcb71537f90e96f3c7acc8e1b925e6bbdfcc7e03439fd5452d3d",
+      "bytes": 5755
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj",
+      "sha256": "620e1e96922bb2956e11da204971e2aa4a66b5a53f232cde154395165a2c0e94",
+      "bytes": 6673
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/login/services/seLoginUsuario.ts",
+      "sha256": "e18880ca4a22d6e9d0284067d2a4992bad002631c3e11a7c14ce78b8efcd37bc",
+      "bytes": 439
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/dashboard/services/menuService.ts",
+      "sha256": "a32f52990595503d8380d636dde8beb1c1ad83eea9ae2b733ae0e52dea2a44a5",
+      "bytes": 457
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/app/auth/Infraestructura/authClaimsAdapter.ts",
+      "sha256": "e1be6a8602639c6ef461bad94904e31d7a12f1da651e17508344ccb903540082",
+      "bytes": 4837
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/app/auth/ProteccionRuta/Autorizado.tsx",
+      "sha256": "ec330a52088bccb3a804787e47705b0eedae390b0568418f3b6d14bac2ec3826",
+      "bytes": 2185
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/dashboard/utils/buildMenuTree.ts",
+      "sha256": "841685651b2fdd1c02d30bfa2d918478f6c85c6d28d91ece076e14cca6fddabb",
+      "bytes": 1248
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore.react/src/modules/login/services/seLoginUsuario.ts",
+      "sha256": "e18880ca4a22d6e9d0284067d2a4992bad002631c3e11a7c14ce78b8efcd37bc",
+      "bytes": 439
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore.react/src/modules/dashboard/services/menuService.ts",
+      "sha256": "234d0775b7b98af1b1379302de35bd980607f50345cba11ec1a5c776df912fec",
+      "bytes": 513
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore.react/src/app/auth/Infraestructura/authClaimsAdapter.ts",
+      "sha256": "e1be6a8602639c6ef461bad94904e31d7a12f1da651e17508344ccb903540082",
+      "bytes": 4837
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore.react/src/app/auth/ProteccionRuta/Autorizado.tsx",
+      "sha256": "ec330a52088bccb3a804787e47705b0eedae390b0568418f3b6d14bac2ec3826",
+      "bytes": 2185
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore.react/src/modules/dashboard/utils/buildMenuTree.ts",
+      "sha256": "8409c4233f855c27004bc4ade1ea74df76cf2c0f9a3cd92ae9b5b37c6332cf5c",
+      "bytes": 1991
+    }
+  ],
+  "documents": [
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/README.md",
+      "sha256": "2e6651ad60e92d9e7c68bfddec5da74a1ed0820d4a7a210a99756dd9bdc29cb5",
+      "bytes": 11432
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/PLAN-DE-PROMPTS.md",
+      "sha256": "e1565ff2eb84307e5a87ec8715aee911bb8883ff8a4469154b7e19314fa916a2",
+      "bytes": 21111
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/EXPLORACION-EXHAUSTIVA-RBAC.md",
+      "sha256": "9fb0f017a46b2b2fa9661139ac09334962280812fcdad7139a6114dfe5dc8c86",
+      "bytes": 38719
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/CONTEXTO-MULTIREPO-RBAC.md",
+      "sha256": "15fc9797384d5bba4d73993612847b3d0ee7d832d8592d809b0bc50def01621e",
+      "bytes": 2145
+    }
+  ],
+  "controllerInventory": {
+    "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/evidencias/controladores-inspeccionados.json",
+    "controllers": 80,
+    "rbacAttributeHits": 0,
+    "kind": "lexical_not_compiled"
+  },
+  "existingTestsInspected": [
+    {
+      "file": "tests/TramiteDiasVencimiento.Tests/RbacPermissionServiceTests.cs",
+      "factsInspected": 4,
+      "executed": false
+    },
+    {
+      "file": "tests/TramiteDiasVencimiento.Tests/AdministracionClaimsProviderTests.cs",
+      "factsInspected": 3,
+      "executed": false
+    },
+    {
+      "file": "tests/TramiteDiasVencimiento.Tests/AdministracionMenuRbacTests.cs",
+      "factsInspected": 3,
+      "executed": false
+    }
+  ],
+  "e2eInventory": {
+    "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/evidencias/inventario-e2e-exploracion.json",
+    "command": "node Tools/e2e-agent/src/cli.js e2e:inventory --scope \"rbac administracion perfiles\" --format json",
+    "mode": "local_read_only",
+    "interpretation": "Scope literal comparado como substring; cero coincidencias no demuestra ausencia global de pruebas RBAC. Se inspecciono el antecedente SCRUM-364 de otro modulo."
+  },
+  "operations": {
+    "productionCodeChanged": false,
+    "siblingFilesChanged": false,
+    "databaseQueried": false,
+    "sqlExecuted": false,
+    "buildExecuted": false,
+    "unitTestsExecuted": false,
+    "liveE2eExecuted": false,
+    "visibilityChanged": false
+  },
+  "historicalPlan": {
+    "directory": "evidencias/plan-inicial",
+    "reason": "Se preservan bytes del plan/revision previa antes de integrar esta exploracion; su inventario inicial no acredita los cambios posteriores."
+  },
+  "designProposals": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11",
+    "D12"
+  ],
+  "pending": [
+    "Formalizar DTOs, estados y matriz de delegacion de la ampliacion.",
+    "Disenar DDL aditivo de auditoria y compatibilidad de idempotencia/historia.",
+    "Validar aislamiento real de destinos antes de habilitar escrituras.",
+    "Ejecutar contrato HTTP, concurrencia, compatibilidad MySQL/proveedor, login y E2E en implementacion."
+  ],
+  "apiErrorReview": {
+    "scope": "new_api",
+    "reason": "La exploracion revisa contratos futuros. No hay evidencia HTTP de implementacion; ERR se exige por entrega.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "pending",
+        "explanation": "Pendiente implementacion y pruebas reales por endpoint."
+      },
+      {
+        "id": "ERR-02",
+        "status": "pending",
+        "explanation": "Pendiente implementacion y pruebas reales por endpoint."
+      },
+      {
+        "id": "ERR-03",
+        "status": "pending",
+        "explanation": "Pendiente implementacion y pruebas reales por endpoint."
+      },
+      {
+        "id": "ERR-04",
+        "status": "pending",
+        "explanation": "Pendiente implementacion y pruebas reales por endpoint."
+      },
+      {
+        "id": "ERR-05",
+        "status": "pending",
+        "explanation": "Pendiente implementacion y pruebas reales por endpoint."
+      },
+      {
+        "id": "ERR-06",
+        "status": "pending",
+        "explanation": "Pendiente implementacion y pruebas reales por endpoint."
+      },
+      {
+        "id": "ERR-07",
+        "status": "pending",
+        "explanation": "Pendiente implementacion y pruebas reales por endpoint."
+      },
+      {
+        "id": "ERR-08",
+        "status": "pending",
+        "explanation": "Pendiente implementacion y pruebas reales por endpoint."
+      }
+    ]
+  },
+  "codeReadabilityReview": {
+    "status": "no_production_csharp_change",
+    "reason": "No C# modificado; inventario lexical/manual, no certificacion LEG de implementacion futura."
+  },
+  "documentationReview": {
+    "status": "manual_exploration_scope",
+    "reason": "Fuentes, esquemas versionados, contratos y consumidores contrastados; cuatro vistas existentes/conceptuales diferenciadas; no Roslyn ni fidelidad runtime completa."
+  },
+  "validation": {
+    "sourceHashes": 83,
+    "documentHashes": 4,
+    "controllerHashes": 80,
+    "relativeLinks": 20,
+    "candidateRoutes": 16,
+    "designProposals": 12,
+    "promptBlocks": 8,
+    "manualViews": 4,
+    "historicalSnapshotsVerified": true,
+    "result": "document_integrity_checked_not_runtime_pass"
+  }
+}

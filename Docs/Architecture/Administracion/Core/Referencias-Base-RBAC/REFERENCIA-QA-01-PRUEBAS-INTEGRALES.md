@@ -1,4 +1,6 @@
-# PROMPT QA-01 - Pruebas integrales de la base RBAC del modulo Administrador
+# Referencia QA-01 - Pruebas integrales de la base RBAC del modulo Administrador
+
+> **Referencia de validación de la base, fuera de la secuencia de ampliación.** Reutilizar sus criterios aplicables en las pruebas de las entregas del [plan de tres prompts](../SCRUM-PENDIENTE-plan-implementacion-rbac/PLAN-DE-PROMPTS.md). No es un cuarto prompt pendiente ni prueba que la integración esté aprobada. Registrar resultados reales y pendientes; la cobertura React y de otros módulos depende del alcance y ambiente comprobados.
 
 ## ROL ESPERADO
 
