@@ -1,0 +1,879 @@
+{
+  "reviewedAtUtc": "2026-12-06T17:36:13.153497+00:00",
+  "reviewedBy": "Codex",
+  "status": "textual_review_passed_for_three_prompts_with_required_common_rules",
+  "scope": "Suite del revisor y tres instrucciones de implementacion con su documento comun obligatorio; sin implementar APIs ni certificar comportamiento runtime.",
+  "suite": {
+    "command": "npm.cmd --prefix Tools/jira-open run opsxj:test-prompt-review --",
+    "exitCode": 0,
+    "status": "pass",
+    "legCases": 40,
+    "errorPromptCases": 27,
+    "implementationEvidenceCases": 21,
+    "cliRegression": "passed",
+    "output": {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/evidencias/prompt-review/suite-salida.txt",
+      "sha256": "dcd7cff2722c69a2e9ca98e5be87c6c3dfdabe52dac2a8c7b047cce585aa9d5d",
+      "bytes": 444
+    },
+    "outputCapture": "Transcripcion del stdout observado en las dos respuestas de la sesion 37399."
+  },
+  "assembly": {
+    "recipe": "Leer ambos textos UTF8 normalizando terminadores a LF; unir prompt + LF + LF + REGLAS-COMUNES-RBAC.md; guardar UTF8 sin BOM con terminadores CRLF de Windows, conservando el texto completo.",
+    "reason": "Cada prompt exige transportar y aplicar las reglas comunes. El CLI lee un archivo y no expande los enlaces. Los PASS corresponden al conjunto obligatorio, no al archivo individual aislado.",
+    "persistentInputs": [
+      {
+        "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/REGLAS-COMUNES-RBAC.md",
+        "sha256": "c76e32711e43aac5c1001d65062c444312dbed25a427c06ac65232f39a33dcc9",
+        "bytes": 13018
+      },
+      {
+        "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/PROMPT-01-BASE-Y-CONSULTAS-RBAC.md",
+        "sha256": "54ddeb9c0f50bf294f371fe9cc384b4acf66a13ec0c530184c117161b32e0f53",
+        "bytes": 6145
+      },
+      {
+        "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/PROMPT-02-GESTION-PERFILES-Y-USUARIOS-RBAC.md",
+        "sha256": "fc83c76b06cead799de53150bd239df849400f29676bb59347a8972bc50a07ea",
+        "bytes": 5553
+      },
+      {
+        "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md",
+        "sha256": "2b2165060786426a3525ed80dcd88e47d2dc1d5c4c7477bc3b3194d73f7206f9",
+        "bytes": 23615
+      }
+    ]
+  },
+  "results": [
+    {
+      "prompt": {
+        "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/PROMPT-01-BASE-Y-CONSULTAS-RBAC.md",
+        "sha256": "54ddeb9c0f50bf294f371fe9cc384b4acf66a13ec0c530184c117161b32e0f53",
+        "bytes": 6145
+      },
+      "commonRules": {
+        "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/REGLAS-COMUNES-RBAC.md",
+        "sha256": "c76e32711e43aac5c1001d65062c444312dbed25a427c06ac65232f39a33dcc9",
+        "bytes": 13018
+      },
+      "assembledInput": {
+        "path": ".tmp/rbac-prompt-review/PROMPT-01-BASE-Y-CONSULTAS-RBAC.md",
+        "sha256": "be0d0397d7fddaa6a80e303af2df07e53201566c9e49a47a9c0adf7b48528cd5",
+        "bytes": 19167
+      },
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/opsxj.ps1 prompt-review .tmp/rbac-prompt-review/PROMPT-01-BASE-Y-CONSULTAS-RBAC.md",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": {
+        "blockers": 0,
+        "major": 0,
+        "minor": 0,
+        "info": 1
+      },
+      "report": {
+        "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/evidencias/prompt-review/actual/01-reporte.json",
+        "sha256": "258d80ba588bb954e11219d09808b6f639c49a055f36ce3a1b640d9dce11fa76",
+        "bytes": 956
+      },
+      "output": {
+        "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/evidencias/prompt-review/actual/01-salida.txt",
+        "sha256": "fc009c04bfaea3b18cf776a55132a4b1fcc09525eb47819d372b921ad457858f",
+        "bytes": 931
+      }
+    },
+    {
+      "prompt": {
+        "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/PROMPT-02-GESTION-PERFILES-Y-USUARIOS-RBAC.md",
+        "sha256": "fc83c76b06cead799de53150bd239df849400f29676bb59347a8972bc50a07ea",
+        "bytes": 5553
+      },
+      "commonRules": {
+        "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/REGLAS-COMUNES-RBAC.md",
+        "sha256": "c76e32711e43aac5c1001d65062c444312dbed25a427c06ac65232f39a33dcc9",
+        "bytes": 13018
+      },
+      "assembledInput": {
+        "path": ".tmp/rbac-prompt-review/PROMPT-02-GESTION-PERFILES-Y-USUARIOS-RBAC.md",
+        "sha256": "130f3b9d0496881141cebbc68109ac379e4409bf7f4381de1cf61966ad8ace0f",
+        "bytes": 18575
+      },
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/opsxj.ps1 prompt-review .tmp/rbac-prompt-review/PROMPT-02-GESTION-PERFILES-Y-USUARIOS-RBAC.md",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": {
+        "blockers": 0,
+        "major": 0,
+        "minor": 0,
+        "info": 1
+      },
+      "report": {
+        "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/evidencias/prompt-review/actual/02-reporte.json",
+        "sha256": "c4936aa100a1fb4477595df70f36a57280ac1136cec4f99ef5245a2d1f48af4d",
+        "bytes": 967
+      },
+      "output": {
+        "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/evidencias/prompt-review/actual/02-salida.txt",
+        "sha256": "4c6113d59ab870e872215ba1dbe5bc1031c96048329cf2a08b92fcc0f85a7cda",
+        "bytes": 953
+      }
+    },
+    {
+      "prompt": {
+        "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md",
+        "sha256": "2b2165060786426a3525ed80dcd88e47d2dc1d5c4c7477bc3b3194d73f7206f9",
+        "bytes": 23615
+      },
+      "commonRules": {
+        "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/REGLAS-COMUNES-RBAC.md",
+        "sha256": "c76e32711e43aac5c1001d65062c444312dbed25a427c06ac65232f39a33dcc9",
+        "bytes": 13018
+      },
+      "assembledInput": {
+        "path": ".tmp/rbac-prompt-review/PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md",
+        "sha256": "ec5ad629409a2aa81a95d5c123c1492d285ac5a99908f96fb0d285159ef4b623",
+        "bytes": 36637
+      },
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/opsxj.ps1 prompt-review .tmp/rbac-prompt-review/PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md",
+      "exitCode": 0,
+      "status": "pass",
+      "summary": {
+        "blockers": 0,
+        "major": 0,
+        "minor": 0,
+        "info": 1
+      },
+      "report": {
+        "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/evidencias/prompt-review/actual/03-reporte.json",
+        "sha256": "c9d6ea6b7795471c9897a1a0c12baa4e4079647e9f819a39266a5b3fd7646744",
+        "bytes": 973
+      },
+      "output": {
+        "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/evidencias/prompt-review/actual/03-salida.txt",
+        "sha256": "11fc98c5c99e7c92dd01b6e0f1a5fbb1c3e4fd2429537a7ffacc33aab1e6ac0c",
+        "bytes": 965
+      }
+    }
+  ],
+  "initialFindings": [
+    {
+      "prompt": "PROMPT-01-BASE-Y-CONSULTAS-RBAC.md",
+      "exitCode": 1,
+      "status": "fail",
+      "summary": {
+        "blockers": 22,
+        "major": 16,
+        "minor": 0,
+        "info": 0
+      },
+      "findings": [
+        {
+          "severity": "MAJOR",
+          "code": "LEG_SCOPE_REVIEW_REQUIRED",
+          "message": "Alcance C# insuficiente o contradictorio; requiere revision manual.",
+          "expected": "Declarar en OBJETIVO/ALCANCE si crea o modifica funciones C# de produccion.",
+          "evidence": "Las referencias o una declaracion de tipo no resuelven el alcance de implementacion."
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "ENTERPRISE_SECTION_REQUIRED",
+          "message": "Falta seccion obligatoria: ROL ESPERADO.",
+          "expected": "ROL ESPERADO",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "ENTERPRISE_SECTION_REQUIRED",
+          "message": "Falta seccion obligatoria: RESTRICCIONES CRITICAS.",
+          "expected": "RESTRICCIONES CRITICAS",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "ENTERPRISE_SECTION_REQUIRED",
+          "message": "Falta seccion obligatoria: CRITERIOS DE ACEPTACION.",
+          "expected": "CRITERIOS DE ACEPTACION",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "ENTERPRISE_SECTION_RECOMMENDED",
+          "message": "Falta seccion recomendada: PRUEBAS OBLIGATORIAS.",
+          "expected": "PRUEBAS OBLIGATORIAS",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "ENTERPRISE_SECTION_RECOMMENDED",
+          "message": "Falta seccion recomendada: DOCUMENTACION TECNICA.",
+          "expected": "DOCUMENTACION TECNICA",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "ENTERPRISE_SECTION_RECOMMENDED",
+          "message": "Falta seccion recomendada: ENTREGABLE FINAL.",
+          "expected": "ENTREGABLE FINAL",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "DOCS_REQUIRED",
+          "message": "Falta ruta obligatoria de documentacion tecnica.",
+          "expected": "Docs/<Dominio>/<Componente>[/<Subcomponente>]/Core/SCRUM-000-resumen-del-asunto/",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "DOCS_FILE_REQUIRED",
+          "message": "Falta documento tecnico esperado: 01-Resumen.md.",
+          "expected": "01-Resumen.md",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "DOCS_FILE_REQUIRED",
+          "message": "Falta documento tecnico esperado: 02-Cambios-Tecnicos.md.",
+          "expected": "02-Cambios-Tecnicos.md",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "DOCS_FILE_REQUIRED",
+          "message": "Falta documento tecnico esperado: 05-Pruebas.md.",
+          "expected": "05-Pruebas.md",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "FUNCTION_DOC_REQUIRED",
+          "message": "Falta exigir documentacion de funciones, parametros, retorno y errores.",
+          "expected": "Funciones, parametros, retorno y errores.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "FIX_DOC_UPDATE_REQUIRED",
+          "message": "FIX/actualizacion debe exigir ubicar y actualizar documentacion existente o solicitar ruta.",
+          "expected": "Ubicar documentacion existente, actualizarla y solicitar ruta si no se encuentra.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "CONTROLLER_ROUTE_REQUIRED",
+          "message": "API/controller debe exigir ruta fisica canonica.",
+          "expected": "DocuArchi.Api/Controllers/<Dominio>/<Componente>/",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "CONTROLLER_CONTRACT_REQUIRED",
+          "message": "Controller debe exigir [ApiController].",
+          "expected": "[ApiController]",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "CONTROLLER_CONTRACT_REQUIRED",
+          "message": "Controller debe exigir [Authorize].",
+          "expected": "[Authorize]",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "CONTROLLER_CONTRACT_REQUIRED",
+          "message": "Controller debe exigir AppResponses<T>.",
+          "expected": "AppResponses<T>",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "API_BASE_ERROR_SANITIZATION_REQUIRED",
+          "message": "API debe exigir sanitizacion de errores tecnicos.",
+          "expected": "Sanitizacion de SQL, rutas, secretos, stack trace y ex.Message crudo.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "API_RAW_EXCEPTION_FORBIDDEN_REQUIRED",
+          "message": "API debe prohibir ex.Message crudo hacia frontend.",
+          "expected": "No ex.Message crudo hacia frontend; usar mensaje sanitizado y UserMessage.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "CONTROLLER_BOUNDARY_REQUIRED",
+          "message": "Controller debe prohibir SQL/acceso directo a repositorios y delegar a service/use case.",
+          "expected": "No SQL, no repository directo, delegar a service/use case.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "SWAGGER_REQUIRED",
+          "message": "API nueva debe exigir Swagger/OpenAPI.",
+          "expected": "Swagger/OpenAPI, request/response, codigos HTTP y AppResponses<T>.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "API_DOC_REQUIRED",
+          "message": "API/end-to-end debe exigir 05-Contratos-Api.md.",
+          "expected": "05-Contratos-Api.md",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "API_DOC_REQUIRED",
+          "message": "API/end-to-end debe exigir 06-Documento-Tecnico-Frontend.md.",
+          "expected": "06-Documento-Tecnico-Frontend.md",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "API_DIAGRAM_REQUIRED",
+          "message": "API/end-to-end debe exigir diagrama: Diagramas/01-Casos-De-Uso.md.",
+          "expected": "Diagramas/01-Casos-De-Uso.md con Mermaid o representacion renderizable.",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "API_DIAGRAM_REQUIRED",
+          "message": "API/end-to-end debe exigir diagrama: Diagramas/02-Secuencia.md.",
+          "expected": "Diagramas/02-Secuencia.md con Mermaid o representacion renderizable.",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "API_DIAGRAM_REQUIRED",
+          "message": "API/end-to-end debe exigir diagrama: Diagramas/03-Estados.md.",
+          "expected": "Diagramas/03-Estados.md con Mermaid o representacion renderizable.",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "API_DIAGRAM_REQUIRED",
+          "message": "API/end-to-end debe exigir diagrama: Diagramas/04-Clases.md.",
+          "expected": "Diagramas/04-Clases.md con Mermaid o representacion renderizable.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "API_ERROR_PATTERN_REQUIRED",
+          "message": "API critica debe exigir patron de errores: ErrorCatalog.",
+          "expected": "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "API_ERROR_PATTERN_REQUIRED",
+          "message": "API critica debe exigir patron de errores: ErrorDescriptor.",
+          "expected": "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "API_ERROR_PATTERN_REQUIRED",
+          "message": "API critica debe exigir patron de errores: ErrorResponseFactory.",
+          "expected": "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "API_ERROR_PATTERN_REQUIRED",
+          "message": "API critica debe exigir patron de errores: Sanitizacion.",
+          "expected": "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "DI_EXTENSION_REQUIRED",
+          "message": "DI debe exigir extension method modular.",
+          "expected": "DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "DI_PROGRAM_HIGH_LEVEL_ONLY",
+          "message": "DI debe limitar Program.cs a llamada de alto nivel.",
+          "expected": "builder.Services.Add<Modulo>(builder.Configuration)",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "TEST_REQUIRED",
+          "message": "Falta exigir prueba unit segun impacto.",
+          "expected": "build, unit/focal, contract/DI/repository/E2E segun aplique.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "E2E_REQUIRED",
+          "message": "Implementacion grande/end-to-end debe exigir E2E en Tools/e2e-agent o justificacion formal.",
+          "expected": "Tools/e2e-agent/ o justificacion.",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "LOG_SANITIZATION_REQUIRED",
+          "message": "Falta prohibir logs de connection strings.",
+          "expected": "No registrar secretos ni contenido sensible.",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "LOG_SANITIZATION_REQUIRED",
+          "message": "Falta prohibir logs de contenido documental.",
+          "expected": "No registrar secretos ni contenido sensible.",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "API_ERROR_SCOPE_REVIEW_REQUIRED",
+          "message": "Alcance de errores ambiguo: requiere revision manual; no acredita conformidad semantica.",
+          "expected": "Declarar Tipo y alcance en APLICABILIDAD / CONTRATO DE ERRORES. Ver Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md.",
+          "evidence": "Objetivo/alcance ausente, insuficiente o contradictorio."
+        }
+      ]
+    },
+    {
+      "prompt": "PROMPT-02-GESTION-PERFILES-Y-USUARIOS-RBAC.md",
+      "exitCode": 1,
+      "status": "fail",
+      "summary": {
+        "blockers": 22,
+        "major": 17,
+        "minor": 0,
+        "info": 0
+      },
+      "findings": [
+        {
+          "severity": "MAJOR",
+          "code": "LEG_SCOPE_REVIEW_REQUIRED",
+          "message": "Alcance C# insuficiente o contradictorio; requiere revision manual.",
+          "expected": "Declarar en OBJETIVO/ALCANCE si crea o modifica funciones C# de produccion.",
+          "evidence": "Las referencias o una declaracion de tipo no resuelven el alcance de implementacion."
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "ENTERPRISE_SECTION_REQUIRED",
+          "message": "Falta seccion obligatoria: ROL ESPERADO.",
+          "expected": "ROL ESPERADO",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "ENTERPRISE_SECTION_REQUIRED",
+          "message": "Falta seccion obligatoria: RESTRICCIONES CRITICAS.",
+          "expected": "RESTRICCIONES CRITICAS",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "ENTERPRISE_SECTION_REQUIRED",
+          "message": "Falta seccion obligatoria: CRITERIOS DE ACEPTACION.",
+          "expected": "CRITERIOS DE ACEPTACION",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "ENTERPRISE_SECTION_RECOMMENDED",
+          "message": "Falta seccion recomendada: PRUEBAS OBLIGATORIAS.",
+          "expected": "PRUEBAS OBLIGATORIAS",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "ENTERPRISE_SECTION_RECOMMENDED",
+          "message": "Falta seccion recomendada: DOCUMENTACION TECNICA.",
+          "expected": "DOCUMENTACION TECNICA",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "ENTERPRISE_SECTION_RECOMMENDED",
+          "message": "Falta seccion recomendada: ENTREGABLE FINAL.",
+          "expected": "ENTREGABLE FINAL",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "DOCS_REQUIRED",
+          "message": "Falta ruta obligatoria de documentacion tecnica.",
+          "expected": "Docs/<Dominio>/<Componente>[/<Subcomponente>]/Core/SCRUM-000-resumen-del-asunto/",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "DOCS_FILE_REQUIRED",
+          "message": "Falta documento tecnico esperado: 01-Resumen.md.",
+          "expected": "01-Resumen.md",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "DOCS_FILE_REQUIRED",
+          "message": "Falta documento tecnico esperado: 02-Cambios-Tecnicos.md.",
+          "expected": "02-Cambios-Tecnicos.md",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "DOCS_FILE_REQUIRED",
+          "message": "Falta documento tecnico esperado: 05-Pruebas.md.",
+          "expected": "05-Pruebas.md",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "FUNCTION_DOC_REQUIRED",
+          "message": "Falta exigir documentacion de funciones, parametros, retorno y errores.",
+          "expected": "Funciones, parametros, retorno y errores.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "FIX_DOC_UPDATE_REQUIRED",
+          "message": "FIX/actualizacion debe exigir ubicar y actualizar documentacion existente o solicitar ruta.",
+          "expected": "Ubicar documentacion existente, actualizarla y solicitar ruta si no se encuentra.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "CONTROLLER_ROUTE_REQUIRED",
+          "message": "API/controller debe exigir ruta fisica canonica.",
+          "expected": "DocuArchi.Api/Controllers/<Dominio>/<Componente>/",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "CONTROLLER_CONTRACT_REQUIRED",
+          "message": "Controller debe exigir [ApiController].",
+          "expected": "[ApiController]",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "CONTROLLER_CONTRACT_REQUIRED",
+          "message": "Controller debe exigir [Authorize].",
+          "expected": "[Authorize]",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "CONTROLLER_CONTRACT_REQUIRED",
+          "message": "Controller debe exigir AppResponses<T>.",
+          "expected": "AppResponses<T>",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "API_BASE_ERROR_SANITIZATION_REQUIRED",
+          "message": "API debe exigir sanitizacion de errores tecnicos.",
+          "expected": "Sanitizacion de SQL, rutas, secretos, stack trace y ex.Message crudo.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "API_RAW_EXCEPTION_FORBIDDEN_REQUIRED",
+          "message": "API debe prohibir ex.Message crudo hacia frontend.",
+          "expected": "No ex.Message crudo hacia frontend; usar mensaje sanitizado y UserMessage.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "CONTROLLER_BOUNDARY_REQUIRED",
+          "message": "Controller debe prohibir SQL/acceso directo a repositorios y delegar a service/use case.",
+          "expected": "No SQL, no repository directo, delegar a service/use case.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "SWAGGER_REQUIRED",
+          "message": "API nueva debe exigir Swagger/OpenAPI.",
+          "expected": "Swagger/OpenAPI, request/response, codigos HTTP y AppResponses<T>.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "API_DOC_REQUIRED",
+          "message": "API/end-to-end debe exigir 05-Contratos-Api.md.",
+          "expected": "05-Contratos-Api.md",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "API_DOC_REQUIRED",
+          "message": "API/end-to-end debe exigir 06-Documento-Tecnico-Frontend.md.",
+          "expected": "06-Documento-Tecnico-Frontend.md",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "API_DIAGRAM_REQUIRED",
+          "message": "API/end-to-end debe exigir diagrama: Diagramas/01-Casos-De-Uso.md.",
+          "expected": "Diagramas/01-Casos-De-Uso.md con Mermaid o representacion renderizable.",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "API_DIAGRAM_REQUIRED",
+          "message": "API/end-to-end debe exigir diagrama: Diagramas/02-Secuencia.md.",
+          "expected": "Diagramas/02-Secuencia.md con Mermaid o representacion renderizable.",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "API_DIAGRAM_REQUIRED",
+          "message": "API/end-to-end debe exigir diagrama: Diagramas/03-Estados.md.",
+          "expected": "Diagramas/03-Estados.md con Mermaid o representacion renderizable.",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "API_DIAGRAM_REQUIRED",
+          "message": "API/end-to-end debe exigir diagrama: Diagramas/04-Clases.md.",
+          "expected": "Diagramas/04-Clases.md con Mermaid o representacion renderizable.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "API_ERROR_PATTERN_REQUIRED",
+          "message": "API critica debe exigir patron de errores: ErrorCatalog.",
+          "expected": "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "API_ERROR_PATTERN_REQUIRED",
+          "message": "API critica debe exigir patron de errores: ErrorDescriptor.",
+          "expected": "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "API_ERROR_PATTERN_REQUIRED",
+          "message": "API critica debe exigir patron de errores: ErrorResponseFactory.",
+          "expected": "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "API_ERROR_PATTERN_REQUIRED",
+          "message": "API critica debe exigir patron de errores: Sanitizacion.",
+          "expected": "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "DI_EXTENSION_REQUIRED",
+          "message": "DI debe exigir extension method modular.",
+          "expected": "DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "DI_PROGRAM_HIGH_LEVEL_ONLY",
+          "message": "DI debe limitar Program.cs a llamada de alto nivel.",
+          "expected": "builder.Services.Add<Modulo>(builder.Configuration)",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "TEST_REQUIRED",
+          "message": "Falta exigir prueba unit segun impacto.",
+          "expected": "build, unit/focal, contract/DI/repository/E2E segun aplique.",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "TEST_REQUIRED",
+          "message": "Falta exigir prueba focal segun impacto.",
+          "expected": "build, unit/focal, contract/DI/repository/E2E segun aplique.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "E2E_REQUIRED",
+          "message": "Implementacion grande/end-to-end debe exigir E2E en Tools/e2e-agent o justificacion formal.",
+          "expected": "Tools/e2e-agent/ o justificacion.",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "LOG_SANITIZATION_REQUIRED",
+          "message": "Falta prohibir logs de connection strings.",
+          "expected": "No registrar secretos ni contenido sensible.",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "LOG_SANITIZATION_REQUIRED",
+          "message": "Falta prohibir logs de contenido documental.",
+          "expected": "No registrar secretos ni contenido sensible.",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "API_ERROR_SCOPE_REVIEW_REQUIRED",
+          "message": "Alcance de errores ambiguo: requiere revision manual; no acredita conformidad semantica.",
+          "expected": "Declarar Tipo y alcance en APLICABILIDAD / CONTRATO DE ERRORES. Ver Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md.",
+          "evidence": "Objetivo/alcance ausente, insuficiente o contradictorio."
+        }
+      ]
+    },
+    {
+      "prompt": "PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md",
+      "exitCode": 1,
+      "status": "fail",
+      "summary": {
+        "blockers": 14,
+        "major": 4,
+        "minor": 0,
+        "info": 0
+      },
+      "findings": [
+        {
+          "severity": "BLOCKER",
+          "code": "LEG_SCOPE_REQUIRED",
+          "message": "Instruccion LEG ausente, opcional o insuficiente.",
+          "expected": "Aplicar a funciones nuevas y modificadas, conservar Async y excluir renombrado general del historico intacto. Ver Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md.",
+          "evidence": "Patrones no acreditados: nuev[oa]s?.*(?:modificad[oa]s?|que se modifiquen)"
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "LEG_XML_REQUIRED",
+          "message": "Instruccion LEG ausente, opcional o insuficiente.",
+          "expected": "Exigir XML util encima de metodos publicos/privados, interfaces y constructores incluidos primarios; summary, param reales no vacios y returns cuando aplica. Ver Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md.",
+          "evidence": "Patrones no acreditados: encima|sobre cada"
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "ENTERPRISE_SECTION_REQUIRED",
+          "message": "Falta seccion obligatoria: RESTRICCIONES CRITICAS.",
+          "expected": "RESTRICCIONES CRITICAS",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "DOCS_REQUIRED",
+          "message": "Falta ruta obligatoria de documentacion tecnica.",
+          "expected": "Docs/<Dominio>/<Componente>[/<Subcomponente>]/Core/SCRUM-000-resumen-del-asunto/",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "CONTROLLER_ROUTE_REQUIRED",
+          "message": "API/controller debe exigir ruta fisica canonica.",
+          "expected": "DocuArchi.Api/Controllers/<Dominio>/<Componente>/",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "API_BASE_ERROR_SANITIZATION_REQUIRED",
+          "message": "API debe exigir sanitizacion de errores tecnicos.",
+          "expected": "Sanitizacion de SQL, rutas, secretos, stack trace y ex.Message crudo.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "API_RAW_EXCEPTION_FORBIDDEN_REQUIRED",
+          "message": "API debe prohibir ex.Message crudo hacia frontend.",
+          "expected": "No ex.Message crudo hacia frontend; usar mensaje sanitizado y UserMessage.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "CONTROLLER_BOUNDARY_REQUIRED",
+          "message": "Controller debe prohibir SQL/acceso directo a repositorios y delegar a service/use case.",
+          "expected": "No SQL, no repository directo, delegar a service/use case.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "API_ERROR_PATTERN_REQUIRED",
+          "message": "API critica debe exigir patron de errores: ErrorCatalog.",
+          "expected": "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "API_ERROR_PATTERN_REQUIRED",
+          "message": "API critica debe exigir patron de errores: ErrorDescriptor.",
+          "expected": "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "API_ERROR_PATTERN_REQUIRED",
+          "message": "API critica debe exigir patron de errores: ErrorResponseFactory.",
+          "expected": "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "API_ERROR_PATTERN_REQUIRED",
+          "message": "API critica debe exigir patron de errores: Sanitizacion.",
+          "expected": "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "DI_EXTENSION_REQUIRED",
+          "message": "DI debe exigir extension method modular.",
+          "expected": "DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs",
+          "evidence": ""
+        },
+        {
+          "severity": "BLOCKER",
+          "code": "DI_PROGRAM_HIGH_LEVEL_ONLY",
+          "message": "DI debe limitar Program.cs a llamada de alto nivel.",
+          "expected": "builder.Services.Add<Modulo>(builder.Configuration)",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "TEST_REQUIRED",
+          "message": "Falta exigir prueba focal segun impacto.",
+          "expected": "build, unit/focal, contract/DI/repository/E2E segun aplique.",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "LOG_SANITIZATION_REQUIRED",
+          "message": "Falta prohibir logs de connection strings.",
+          "expected": "No registrar secretos ni contenido sensible.",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "LOG_SANITIZATION_REQUIRED",
+          "message": "Falta prohibir logs de contenido documental.",
+          "expected": "No registrar secretos ni contenido sensible.",
+          "evidence": ""
+        },
+        {
+          "severity": "MAJOR",
+          "code": "API_ERROR_SCOPE_REVIEW_REQUIRED",
+          "message": "Alcance de errores ambiguo: requiere revision manual; no acredita conformidad semantica.",
+          "expected": "Declarar Tipo y alcance en APLICABILIDAD / CONTRATO DE ERRORES. Ver Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md.",
+          "evidence": "Objetivo/alcance ausente, insuficiente o contradictorio."
+        }
+      ]
+    }
+  ],
+  "corrections": [
+    "Estructura explicita de rol, restricciones, criterios, pruebas, documentacion y entrega en reglas comunes.",
+    "Rutas canonicas, atributos HTTP, DI modular, Swagger y documentos requeridos.",
+    "Alcance C# productivo y LEG explicitos; ERR exige descripciones controladas y pruebas de contrato.",
+    "Mantener tres prompts, reparto de las dieciseis rutas y soporte compartido con propietario unico."
+  ],
+  "manualReview": {
+    "scope": "Instrucciones del plan, reglas comunes y alcance de las tres entregas.",
+    "conclusion": "Se conservan 8 consultas, 6 comandos perfil/usuario-perfil y 2 comandos permiso-perfil; las reglas comunes se implementan solo en 01 y se aplican en las tres entregas. Sin nueva infraestructura paralela ni ampliacion de rutas.",
+    "runtimeAccepted": false,
+    "remaining": "Asignar SCRUM reales y completar diseno de contratos/delegacion en 01; evidencia funcional ERR/LEG/DOC y regresiones durante cada implementacion."
+  },
+  "apiErrorReview": {
+    "scope": "new_api",
+    "reason": "Se revisan instrucciones para APIs nuevas. ERR-01..08 son obligaciones futuras; no se aportan ni declaran passed requisitos de implementacion sin codigo y pruebas ejecutadas."
+  }
+}

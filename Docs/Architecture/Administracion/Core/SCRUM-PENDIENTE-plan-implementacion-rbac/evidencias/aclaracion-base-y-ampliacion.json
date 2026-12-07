@@ -1,0 +1,93 @@
+{
+  "reviewedAtUtc": "2026-12-06T17:12:17.291893+00:00",
+  "reviewedBy": "Codex",
+  "status": "documentary_clarification_verified",
+  "scope": "Distinguir los cuatro documentos de referencia de la base de los tres prompts de ampliacion. No implementa ni certifica APIs.",
+  "canonicalPlan": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/PLAN-DE-PROMPTS.md",
+  "referenceDocuments": [
+    "PROMPT-BE-01-RBAC-PERSISTENCIA-ADMINISTRADOR.md",
+    "PROMPT-BE-02-PERMISOS-CLAIMS-ADMINISTRADOR.md",
+    "PROMPT-BE-03-MENU-DECLARATIVO-ADMINISTRADOR.md",
+    "PROMPT-QA-01-PRUEBAS-INTEGRALES-RBAC-ADMINISTRADOR.md"
+  ],
+  "executionPrompts": [
+    "PROMPT-01-BASE-Y-CONSULTAS-RBAC.md",
+    "PROMPT-02-GESTION-PERFILES-Y-USUARIOS-RBAC.md",
+    "PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md"
+  ],
+  "documents": [
+    {
+      "path": "Docs/Architecture/Administracion/Core/README.md",
+      "sha256": "1ababc6b572da3c304399fa057fe45ebcdc78ed07a1490b43f70134092401141",
+      "bytes": 20295
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/PROMPT-BE-01-RBAC-PERSISTENCIA-ADMINISTRADOR.md",
+      "sha256": "e991c9dd26a1f0c6e7a7ac99da75cf74f20f250772418d7a7ade793fd07ed51a",
+      "bytes": 8370
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/PROMPT-BE-02-PERMISOS-CLAIMS-ADMINISTRADOR.md",
+      "sha256": "97dce9a5ee44df035aa8e40d4f48c844d058d23ae1ee3ab96b59d8a2a06d2a2a",
+      "bytes": 6429
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/PROMPT-BE-03-MENU-DECLARATIVO-ADMINISTRADOR.md",
+      "sha256": "c1317edf01caacecc0ba580865e65d3acc882c5b5d4149de54f5331b13997734",
+      "bytes": 6237
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/PROMPT-QA-01-PRUEBAS-INTEGRALES-RBAC-ADMINISTRADOR.md",
+      "sha256": "9550eb1de976795c862543ac0c5e730634e69841048fca43a4c8abd748478f4b",
+      "bytes": 6385
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/PLAN-DE-PROMPTS.md",
+      "sha256": "966adc4000a3db1307ed8bbf3763a75d7678210cabc2cdea6e4bd13ce94ccb4d",
+      "bytes": 3050
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/REGLAS-COMUNES-RBAC.md",
+      "sha256": "eef575d77d75bb81c5ca8c84fc2f82d51f684db2edc31f8093b7e07e9f3d3450",
+      "bytes": 8750
+    }
+  ],
+  "previousExplorationFingerprints": [
+    {
+      "path": "Docs/Architecture/Administracion/Core/PROMPT-BE-01-RBAC-PERSISTENCIA-ADMINISTRADOR.md",
+      "sha256": "716f3ba22dc651de38bca74439fee8b3b5fa04b5941e630cc8d39888db488fec",
+      "bytes": 7932
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/PROMPT-BE-02-PERMISOS-CLAIMS-ADMINISTRADOR.md",
+      "sha256": "48e20686325a15c27da6286447d56d79a7fc734dac87097268e45f71310f16b4",
+      "bytes": 5962
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/PROMPT-BE-03-MENU-DECLARATIVO-ADMINISTRADOR.md",
+      "sha256": "55b86afb91b662cad6b7244845dc68d1c66177989b1486f13cdc7c870d5692e3",
+      "bytes": 5845
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/PLAN-DE-PROMPTS.md",
+      "sha256": "e2f9903fe40bcfd01ba1169428a8a46a22787e254d432e2caef07a854aca0b03",
+      "bytes": 1813
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/REGLAS-COMUNES-RBAC.md",
+      "sha256": "42529dedceb288fe480299a7f77124ca59ddc08ce9e541955ac81b233bae62c2",
+      "bytes": 8402
+    }
+  ],
+  "validation": {
+    "executionPromptCount": 3,
+    "referenceNotices": 4,
+    "relativeLinksChecked": 36,
+    "runtimeTestsExecuted": false,
+    "scopeLimit": "Revision de navegacion, avisos y hashes documentales; no renueva la inspeccion runtime original ni acredita pruebas de aceptacion."
+  },
+  "apiErrorReview": {
+    "scope": "not_applicable",
+    "reason": "Solo aclara el orden y las referencias; conserva ERR-01 a ERR-08 de las futuras APIs en las reglas comunes, sin modificar contratos ni errores runtime."
+  }
+}

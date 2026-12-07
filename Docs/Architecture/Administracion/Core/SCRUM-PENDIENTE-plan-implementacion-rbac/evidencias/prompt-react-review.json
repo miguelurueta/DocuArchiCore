@@ -1,0 +1,74 @@
+{
+  "reviewedAtUtc": "2026-12-06T18:21:49.436Z",
+  "reviewedBy": "Codex",
+  "status": "frontend_prompt_text_review_passed",
+  "prompt": {
+    "path": "D:/imagenesda/React/DocuArchiCore.react/docs/Architecture/Administracion/Core/PROMPT-FE-02-ADMINISTRACION-RBAC-PERFILES-USUARIOS-PERMISOS.md",
+    "sha256": "a7ddfa8acf773fece253edaf9f973aef36a3306b1658a4fc49c119318d14bb38",
+    "bytes": 35122
+  },
+  "reviewer": {
+    "path": "D:/imagenesda/React/DocuArchiCore.react/scripts/lib/frontendPromptReviewService.js",
+    "sha256": "1b1405e0f1cdf7913ec8bfa05becf6818028608c25c1ed43f89ea1f32a8ed70b",
+    "function": "testFrontendPromptReview"
+  },
+  "command": "node .tmp/registrar-prompt-react-rbac.mjs",
+  "summary": {
+    "blockers": 0,
+    "major": 0,
+    "minor": 0,
+    "info": 1
+  },
+  "findings": [
+    {
+      "severity": "INFO",
+      "code": "MANUAL_REVIEW_RECOMMENDED",
+      "message": "Validacion automatica sin bloqueantes; revisar coherencia semantica antes de Jira.",
+      "expected": "Revision humana del prompt.",
+      "evidence": null
+    }
+  ],
+  "validation": {
+    "actualDestinationReadBack": true,
+    "exactReviewedBytes": true,
+    "relativeLinksChecked": 15,
+    "backendOperations": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R09",
+      "R10",
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "R15",
+      "R16"
+    ],
+    "extraExecutionPromptsCreated": 0
+  },
+  "manualReview": {
+    "scope": "Prompt React productivo basado en maqueta y contratos backend propuestos; sin implementar la funcionalidad.",
+    "decisions": [
+      "Checkout React correcto y shell minimo sin duplicar menu/login.",
+      "Selector de personas como dependencia explicita fuera de las dieciseis operaciones.",
+      "Separacion UI/services/adapters; controles reutilizados y paginacion de servidor.",
+      "Diferenciar revocacion parcial, conflicto, commit incierto y fallo de recarga tras exito.",
+      "Consumo ERR con aplicabilidad frontend y traspasos backend normativos, sin certificar pruebas futuras."
+    ],
+    "pending": [
+      "Asignar SCRUMCORE real.",
+      "Formalizar contratos y capacidades de backend antes de integrar.",
+      "Implementacion, pruebas y aceptacion productiva."
+    ]
+  },
+  "apiErrorReview": {
+    "scope": "not_applicable",
+    "reason": "Creacion de instrucciones frontend; no cambia contratos HTTP ni comportamiento runtime. El prompt incluye obligaciones de consumo ERR y evidencia de APIs si un traspaso las modifica."
+  }
+}

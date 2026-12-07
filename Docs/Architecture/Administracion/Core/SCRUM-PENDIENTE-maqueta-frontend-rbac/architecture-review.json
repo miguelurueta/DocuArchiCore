@@ -1,0 +1,150 @@
+{
+  "reviewedAtUtc": "2026-12-06T18:04:45.951869+00:00",
+  "reviewedBy": "Codex",
+  "status": "prototype_ready_for_visual_review",
+  "scope": "Maqueta HTML autonoma con componentes reales del frontend. Sin cambios en fuentes del checkout React ni integracion productiva.",
+  "frontendRoot": "D:\\imagenesda\\React\\DocuArchiCore.react",
+  "frontendWritten": false,
+  "uiReview": {
+    "reusedUiComponents": [
+      "AppToolbar",
+      "AppTabs",
+      "AppTable",
+      "AppButton",
+      "AppModal",
+      "AppInputSearch",
+      "AppInputSelect",
+      "AppInput",
+      "AppCheckbox"
+    ],
+    "reusedShellComponents": [
+      "Sidebar"
+    ],
+    "visualScreenshotsReviewed": [
+      "01-escritorio-perfiles.png",
+      "02-confirmacion-permiso.png",
+      "06-movil-perfiles.png",
+      "07-movil-asignacion.png"
+    ],
+    "decisions": [
+      "Mantener componentes y paleta del frontend.",
+      "Una relacion por cambio con impacto y motivo.",
+      "Mostrar procedencia de permisos efectivos y conservar vias alternativas.",
+      "Tabla en escritorio, tarjetas y acciones accesibles en movil."
+    ],
+    "limits": [
+      "Fixtures locales, no JWT real ni autorizacion de APIs.",
+      "Sin auditoria integral de accesibilidad ni aceptacion productiva.",
+      "Contrato de busqueda de personas pendiente de formalizar."
+    ]
+  },
+  "validation": {
+    "typescriptStrict": "passed",
+    "browserChecks": 14,
+    "browserStatus": "passed",
+    "viewportWidths": [
+      1440,
+      1024,
+      768,
+      390,
+      320
+    ],
+    "httpRequestsFromPrototype": 0,
+    "pageErrors": 0,
+    "consoleErrors": 0,
+    "artifactHashVerified": true,
+    "sourceHashesVerified": 54,
+    "readmeLinksVerified": 4,
+    "localPreview": "http://127.0.0.1:8768/maqueta-rbac.html",
+    "localPreviewHttpStatus": 200
+  },
+  "apiErrorReview": {
+    "scope": "not_applicable",
+    "reason": "Solo maqueta aislada; no crea ni modifica contrato HTTP o manejo de errores real. Los escenarios 403/503/conflicto son representaciones de UI, no evidencia ERR de APIs."
+  },
+  "codeReadabilityReview": {
+    "scope": "not_applicable",
+    "reason": "No hay metodos C# nuevos o modificados; fuentes TSX de prototipo y componentes React existentes."
+  },
+  "documentationReview": {
+    "scope": "ui_prototype_sources_and_limits",
+    "reason": "README relaciona las diez dependencias directas con rutas reales, documenta las dieciseis operaciones propuestas, decisiones y limites. No declara validacion Roslyn/DOC completa de una implementacion C#."
+  },
+  "files": [
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-maqueta-frontend-rbac/generar-maqueta.mjs",
+      "sha256": "48807682a9637867f467b145bf6e29c99beacb14656d3e5d78325a7777174a92",
+      "bytes": 6573
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-maqueta-frontend-rbac/maqueta-rbac.css",
+      "sha256": "78085674df0794943ce702eb45732a976246cbf85d3927cc75eaae5dfd2b9464",
+      "bytes": 17211
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-maqueta-frontend-rbac/maqueta-rbac.html",
+      "sha256": "a5a338455fa96c538dc8a83e0fb6a03314f732fe632f196e67113e06d5005107",
+      "bytes": 3444743
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-maqueta-frontend-rbac/maqueta-rbac.tsx",
+      "sha256": "5d24b05729b64315115b6fc591d6352b452f4cb92eb65f85825590a4f5e010bc",
+      "bytes": 64436
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-maqueta-frontend-rbac/README.md",
+      "sha256": "5642439af5f8e2e32e26eb0009519c3de37e59d74941f95cbfbce9878cf2fc5b",
+      "bytes": 7487
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-maqueta-frontend-rbac/verificar-maqueta.mjs",
+      "sha256": "eb92ffcf258baa9758f6712bbbdcdf29f99920d5b90f279fd68e9eb9c22fbbe7",
+      "bytes": 14181
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-maqueta-frontend-rbac/evidencias/01-escritorio-perfiles.png",
+      "sha256": "c55f12587bf68e120c675e58775acddedad44a0ecec85ac9bb66d9978d42c0b9",
+      "bytes": 232366
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-maqueta-frontend-rbac/evidencias/02-confirmacion-permiso.png",
+      "sha256": "0efe8ffba4ae81a670e15562b486dd9324a858303037e0951b7379f461b71990",
+      "bytes": 232058
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-maqueta-frontend-rbac/evidencias/03-usuarios-del-perfil.png",
+      "sha256": "ba083b8533769677be240710ba4c8840025a8e5f4c89db8074b8ed9c7234e41c",
+      "bytes": 200220
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-maqueta-frontend-rbac/evidencias/04-permisos-efectivos.png",
+      "sha256": "f45584d3bf9f69187923c824e47edb22a2a7457546cc3816a4633bd8d4c3bdd5",
+      "bytes": 155437
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-maqueta-frontend-rbac/evidencias/05-auditoria.png",
+      "sha256": "0bf7b669f66b51b4b3d90b14bf8be583ececcc57952a6749642b9b4d48025333",
+      "bytes": 146098
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-maqueta-frontend-rbac/evidencias/06-movil-perfiles.png",
+      "sha256": "6cc183d2763dbb9bbad83a1c7ef1705ec5c353230db8ae1017f5fbdc2b95d1e7",
+      "bytes": 188422
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-maqueta-frontend-rbac/evidencias/07-movil-asignacion.png",
+      "sha256": "199116ad49f0e18d1542b97351f8940ff393306292e0d58ec735d46c1afa3434",
+      "bytes": 60451
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-maqueta-frontend-rbac/evidencias/construccion.json",
+      "sha256": "d88fb29a886a0222bd602f1b9b8213f99cb3d84bea8d2f4f5dfb44ec65d016da",
+      "bytes": 13102
+    },
+    {
+      "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-maqueta-frontend-rbac/evidencias/verificacion.json",
+      "sha256": "57dae626788c243524f29b5931b1f366063efd9e1a73a8dda019fd36f51366ee",
+      "bytes": 1547
+    }
+  ]
+}

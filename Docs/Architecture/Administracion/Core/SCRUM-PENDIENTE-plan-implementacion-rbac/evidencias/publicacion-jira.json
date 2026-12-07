@@ -1,0 +1,172 @@
+{
+  "publishedAtUtc": "2026-12-07T13:22:25.978727+00:00",
+  "publishedBy": "Codex",
+  "status": "four_issues_and_six_dependency_links_verified",
+  "scope": "Publicacion solicitada de tres prompts backend y uno React; no implementa ni aprueba funcionalidad.",
+  "project": {
+    "id": "10000",
+    "key": "SCRUM",
+    "name": "DocuAchiCore"
+  },
+  "sprint": {
+    "id": 1962,
+    "name": "ADMINISTRACION-RBAC-PERFILES"
+  },
+  "command": "npm.cmd --prefix Tools/jira-open run opsxj:jira-batch --",
+  "planId": "d3c32b00-9f62-4443-a40f-5fc58da569c6",
+  "operations": [
+    "plan",
+    "apply",
+    "resume con verificacion integrada"
+  ],
+  "verificationSource": "Resultado real de la sesion 95449: el comando resume devolvio verified=true tras BatchService.apply -> verify. No se ejecuto otro verify redundante.",
+  "recovery": "Las cuatro creaciones quedaron confirmadas. Los vinculos con respuesta no confirmada se reconciliaron mediante resume del MISMO lote; no se publicaron tareas nuevas para recuperarlos.",
+  "tickets": [
+    {
+      "id": "rbac-admin-01-base-consultas",
+      "key": "SCRUM-504",
+      "url": "https://contasoftcompany.atlassian.net/browse/SCRUM-504",
+      "summary": "RBAC-01 — Base segura y consultas administrativas (8 APIs)",
+      "source": {
+        "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/PROMPT-01-BASE-Y-CONSULTAS-RBAC.md",
+        "sha256": "54ddeb9c0f50bf294f371fe9cc384b4acf66a13ec0c530184c117161b32e0f53",
+        "bytes": 6145
+      },
+      "publication": {
+        "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/rbac-jira-publicacion/01-base-consultas.md",
+        "sha256": "4f9d93857b7543e7034075d0a17773e05b30a0dc20691aef0bb7b5c4127c55c9",
+        "bytes": 6811
+      },
+      "editorialChanges": [],
+      "dependencies": [],
+      "identity": "opsxj-prompt-a239922380edce7a3e791a65f66d71f1"
+    },
+    {
+      "id": "rbac-admin-02-perfiles-usuarios",
+      "key": "SCRUM-505",
+      "url": "https://contasoftcompany.atlassian.net/browse/SCRUM-505",
+      "summary": "RBAC-02 — Gestionar perfiles y asignaciones de usuarios (6 APIs)",
+      "source": {
+        "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/PROMPT-02-GESTION-PERFILES-Y-USUARIOS-RBAC.md",
+        "sha256": "fc83c76b06cead799de53150bd239df849400f29676bb59347a8972bc50a07ea",
+        "bytes": 5553
+      },
+      "publication": {
+        "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/rbac-jira-publicacion/02-perfiles-usuarios.md",
+        "sha256": "174680fb2a7668518e7a945ac01cd2ceae543205fda50c4030931d2d7bf5373f",
+        "bytes": 6231
+      },
+      "editorialChanges": [],
+      "dependencies": [
+        "rbac-admin-01-base-consultas"
+      ],
+      "identity": "opsxj-prompt-91f3e25943546962e6a6834c927b0f0e"
+    },
+    {
+      "id": "rbac-admin-03-permisos-perfil",
+      "key": "SCRUM-506",
+      "url": "https://contasoftcompany.atlassian.net/browse/SCRUM-506",
+      "summary": "RBAC-BE-04 — Asignar y revocar permisos de perfiles (2 APIs)",
+      "source": {
+        "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md",
+        "sha256": "2b2165060786426a3525ed80dcd88e47d2dc1d5c4c7477bc3b3194d73f7206f9",
+        "bytes": 23615
+      },
+      "publication": {
+        "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/rbac-jira-publicacion/03-permisos-perfil.md",
+        "sha256": "8a0a1669a9ac597acbfcfdac02a7fe3b8b9845fab342bfb176ca4d7299e11c53",
+        "bytes": 24201
+      },
+      "editorialChanges": [],
+      "dependencies": [
+        "rbac-admin-01-base-consultas",
+        "rbac-admin-02-perfiles-usuarios"
+      ],
+      "identity": "opsxj-prompt-8649c7faa130adee4652c1ba4b340b6f"
+    },
+    {
+      "id": "rbac-admin-fe-02-interfaz",
+      "key": "SCRUM-507",
+      "url": "https://contasoftcompany.atlassian.net/browse/SCRUM-507",
+      "summary": "RBAC-FE-02 — Interfaz React de perfiles, usuarios, permisos y auditoria",
+      "source": {
+        "path": "D:/imagenesda/React/DocuArchiCore.react/docs/Architecture/Administracion/Core/PROMPT-FE-02-ADMINISTRACION-RBAC-PERFILES-USUARIOS-PERMISOS.md",
+        "sha256": "f22a9fd162aa5d1d6af3c86f40ed44aedb82f49f2c49d6ab2d3213906fa68143",
+        "bytes": 34617
+      },
+      "publication": {
+        "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/rbac-jira-publicacion/04-react-rbac.md",
+        "sha256": "66cbeb926e90750b1841bf0a09a0070304fb83800ff80a421221da0034bb5637",
+        "bytes": 32483
+      },
+      "editorialChanges": [
+        "Paquete documental compacto, mismas obligaciones.",
+        "Referencias Docs/... resueltas desde la raiz del coordinador.",
+        "Espaciado compacto.",
+        "Clave de implementacion SCRUM de este proyecto, sin ticket duplicado SCRUMCORE."
+      ],
+      "dependencies": [
+        "rbac-admin-01-base-consultas",
+        "rbac-admin-02-perfiles-usuarios",
+        "rbac-admin-03-permisos-perfil"
+      ],
+      "identity": "opsxj-prompt-262da5158bab3c3f6eac5e1dd6f09da9"
+    }
+  ],
+  "verified": {
+    "planId": "d3c32b00-9f62-4443-a40f-5fc58da569c6",
+    "tickets": [
+      "SCRUM-504",
+      "SCRUM-505",
+      "SCRUM-506",
+      "SCRUM-507"
+    ],
+    "verified": true
+  },
+  "links": [
+    {
+      "from": "SCRUM-504",
+      "to": "SCRUM-505"
+    },
+    {
+      "from": "SCRUM-504",
+      "to": "SCRUM-506"
+    },
+    {
+      "from": "SCRUM-505",
+      "to": "SCRUM-506"
+    },
+    {
+      "from": "SCRUM-504",
+      "to": "SCRUM-507"
+    },
+    {
+      "from": "SCRUM-505",
+      "to": "SCRUM-507"
+    },
+    {
+      "from": "SCRUM-506",
+      "to": "SCRUM-507"
+    }
+  ],
+  "review": {
+    "scope": "Revision textual nativa y semantica; backend con reglas comunes, React compacto.",
+    "manualModeReason": "El comando batch admite revision manual con evidencia para fuentes ensambladas y frontend. No equivale a aceptacion runtime.",
+    "runtimeAccepted": false
+  },
+  "archive": {
+    "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/evidencias/publicacion-jira-fuentes.zip",
+    "sha256": "c11bf6a5f4d21e22837020619e5fd27b2fb8243d0d058aeddc4110581505fdd2",
+    "entries": 15,
+    "hashesVerified": true
+  },
+  "localRecovery": {
+    "stateDirectory": ".opsxj/jira-batch",
+    "sourceDirectory": ".tmp/rbac-jira-publicacion",
+    "instruction": "Conservar mapping/journal/fuentes. No generar identidades nuevas para volver a publicar. El ZIP conserva fuentes originales y copias congeladas del lote."
+  },
+  "apiErrorReview": {
+    "scope": "not_applicable",
+    "reason": "Solo publicacion de instrucciones a Jira, sin cambios de contrato o comportamiento de APIs."
+  }
+}

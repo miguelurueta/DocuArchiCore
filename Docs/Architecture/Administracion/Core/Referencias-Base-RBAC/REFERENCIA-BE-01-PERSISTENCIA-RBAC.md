@@ -1,4 +1,6 @@
-# PROMPT BE-01 - Persistencia RBAC base del modulo Administrador
+# Referencia BE-01 - Persistencia RBAC base del modulo Administrador
+
+> **Referencia de la base, fuera de la secuencia de ampliación.** Describe la persistencia y los lectores RBAC que el nuevo desarrollo debe reutilizar. No confundir este BE-01 con el nuevo prompt 01 de gestión y consultas. Para el trabajo pendiente, seguir el [plan de tres prompts](../SCRUM-PENDIENTE-plan-implementacion-rbac/PLAN-DE-PROMPTS.md). Este aviso no certifica todos los criterios originales ni autoriza repetir el SQL base.
 
 ## ROL ESPERADO
 

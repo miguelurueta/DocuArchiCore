@@ -1,0 +1,44 @@
+# PROMPT 02 — Gestión de perfiles y asignaciones de usuarios
+
+Estado: instrucciones de implementación, no APIs implementadas. SCRUM pendiente. [Orden y alcance](PLAN-DE-PROMPTS.md).
+
+Base: `/api/administracion/seguridad/rbac`.
+
+| ID | Método y ruta relativa | Objetivo |
+|---|---|---|
+| R08 | POST `/usuarios/{usuarioId}/perfiles/{perfilCodigo}/asignar` | Asignar o reactivar explícitamente una relación, conservando las demás. |
+| R09 | POST `/usuarios/{usuarioId}/perfiles/{perfilCodigo}/revocar` | Desactivar la relación concreta y conservar su auditoría. |
+| R12 | POST `/perfiles` | Crear perfil vacío, con código único y auditoría. |
+| R13 | PATCH `/perfiles/{perfilCodigo}` | Editar nombre/descripción; no cambiar código, miembros o permisos. |
+| R14 | POST `/perfiles/{perfilCodigo}/activar` | Activar con revisión de impacto y de toda concesión que se recuperaría. |
+| R15 | POST `/perfiles/{perfilCodigo}/desactivar` | Desactivar globalmente preservando relaciones/historia. |
+
+## Reglas y alcance de esta entrega
+
+Tipo: API nueva. Alcance exclusivo: R08/R09/R12..R15 (seis operaciones de perfil y usuario–perfil). Consumir los contratos y servicios del prompt 01; no volver a implementar soporte, DDL, seeds, políticas, consultas ni los comandos permiso–perfil de BE-04.
+
+Leer y transportar [REGLAS-COMUNES-RBAC.md](REGLAS-COMUNES-RBAC.md) con el prompt; contiene las reglas transversales y la propiedad del soporte compartido. Aplicar explícitamente [ERR-01..08](../../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md), [LEG-01..08](../../../Core/REGLA-LEGIBILIDAD-METODOS.md) y [DOC-01..08](../../../Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md). Exigir evidencia HTTP serializada, causa/sanitización/correlación/Production, XML y revisión semántica de métodos afectados, y documentación contrastada con fuentes vigentes. Un PASS textual o build no acredita comportamiento.
+
+## Objetivo y dependencias
+
+Implementar seis operaciones: crear/editar/activar/desactivar perfiles y asignar/reactivar/revocar su relación con usuarios. Consumir los contratos, seguridad y auditoría del [primer prompt](PROMPT-01-BASE-Y-CONSULTAS-RBAC.md). No volver a construir el soporte compartido ni implementar aquí permiso–perfil, que corresponde a BE-04. Las pruebas y documentación son parte de esta entrega.
+
+### 1. Gestionar el perfil
+
+1. R12 crea un perfil vacío con código único y actor/UTC del servidor. Probar duplicado/código ambiguo, ausencia de miembros/permisos implícitos, evento atómico, fallo de auditoría y replay de creación conforme al contrato aceptado.
+2. R13 modifica únicamente nombre/descripción con comprobación de metadatos/estado esperados bajo lock. Rechazar código, activo, miembros o permisos inyectados. Probar conflicto concurrente, no-op e historia preservada.
+3. R14 activa revisando todos los enlaces que recuperarían efecto, su delegabilidad y los miembros afectados; no tratarlo como perfil vacío. R15 desactiva globalmente preservando relaciones/historia. Probar perfiles protegidos, actor afectado, vías alternativas de permisos, expectativas, no-op y rollback. No borrar físicamente ni cambiar códigos.
+
+### 2. Asignar y remover personas del perfil
+
+4. R08 asigna una relación ausente o reactiva explícitamente una inactiva, sin sustituir otras asignaciones del usuario. Validar persona y perfil existentes/habilitados para una concesión, identidad de Gestión y todos los permisos delegados dentro de la misma transacción. Registrar asignado_por/en y motivo; limpiar la revocación al reactivar conforme al contrato, conservando la historia en eventos.
+5. R09 revoca exclusivamente la relación usuario–perfil, conservando asignado_por/en y registrando revocado_por/en/motivo. No bloquear automáticamente la retirada porque la persona ya esté inactiva. Probar ausencia/inactividad con expectativa coincidente sin fabricar filas ni renovar autoría original por repetir el comando.
+6. Probar un usuario con varios perfiles: unión deduplicada, perfil retirado y permiso aún concedido por otra vía. Probar autodelegación, perfil reservado, destinatario distinto del actor y cambios concurrentes del perfil/autoridad, sin concesiones indirectas inesperadas.
+
+### 3. Aceptar y documentar esta entrega
+
+7. Probar cada transición/no-op/replay, key divergente/cruzada, concurrencia, errores de auditoría, rollback secundario y commit incierto. Verificar filas/eventos reales del fixture y el diagnóstico HTTP sanitizado; no solo status ni mocks.
+8. Reutilizar el inventario E2E y login real del proyecto para el recorrido consultar ->crear o elegir perfil ->asignar usuario ->revocar ->nuevo login. Contrastar permiso efectivo actual frente a JWT anterior; no prometer invalidación automática. Completar la integración con BE-04 cuando esté disponible.
+9. Ejecutar regresión de las ocho consultas, auditoría y soporte compartido, con contrato HTTP Production y pruebas de aislamiento. Entregar inventario/firmas, casos, cuatro vistas y secuencias por endpoint con evidencia ERR/LEG/DOC, commits por repo y estado del provisionamiento manual.
+
+**Salida:** seis operaciones aceptadas, conservando identidad, perfiles múltiples, trazabilidad y compatibilidad. Cuando se autorice publicación, aplicar ventana pública de los repositorios necesarios, verificar validación antes del merge y restaurar PRIVATE en finally, incluso ante error. Ejecutar este prompt no autoriza publicar ni modificar visibilidad por sí mismo.

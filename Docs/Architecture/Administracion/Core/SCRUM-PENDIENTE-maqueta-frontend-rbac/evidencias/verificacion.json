@@ -1,0 +1,25 @@
+{
+  "atUtc": "2026-12-06T18:03:55.514Z",
+  "status": "passed",
+  "command": "node D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Architecture\\Administracion\\Core\\SCRUM-PENDIENTE-maqueta-frontend-rbac\\verificar-maqueta.mjs",
+  "scope": "Interacciones de la maqueta local; no prueba APIs, claims, accesibilidad completa ni integración productiva.",
+  "checks": [
+    "Carga inicial con sidebar, toolbar, pestañas y tabla reales.",
+    "Filtros de perfiles y permisos funcionales.",
+    "Asignación individual con motivo y revisión de impacto obligatorios.",
+    "Revocación usuario–perfil conserva las demás asignaciones.",
+    "Unión deduplicada y procedencia del permiso; otra vía mantiene el acceso.",
+    "Crear perfil vacío, activarlo y editar metadatos con código inmutable.",
+    "Selector reutilizado y asignación individual de usuario.",
+    "Cada cambio agrega un evento consultable con motivo, responsable y referencia.",
+    "Auditoría filtrable y catálogo de permisos solo de consulta.",
+    "Estados de solo consulta, 403, 503 con reintento, vacío y carga.",
+    "Conflicto conserva el estado, informa y evita reintento ciego.",
+    "Modal mantiene foco de teclado, permite Escape y devuelve foco al origen.",
+    "Responsive 1440/1024/768/390/320 px sin overflow global; tarjetas con acciones, modal sin recorte y selector funcional en móvil.",
+    "Cero errores JavaScript/console.error y cero peticiones HTTP/HTTPS."
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "httpRequests": []
+}
