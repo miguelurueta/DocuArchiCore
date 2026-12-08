@@ -53,6 +53,8 @@ Ruta de decisión:
 
 ## Escenarios declarativos seguros
 
+SCRUM-504 reutiliza este soporte para las consultas RBAC: `npm.cmd --prefix Tools/e2e-agent run e2e:scrum504:dry` valida los tres perfiles sin red; `e2e:scrum504 -- --config config.local.json` ejecuta login real y la matriz completa. Configuración ilustrativa en `examples/scrum504-rbac.config.example.json`; contrato, fixture, pruebas y límites en [suite SCRUM-504](../../Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac/09-E2E-Consultas-RBAC.md).
+
 Los escenarios versionados viven en `scenarios/*.scenario.json`. Contienen objetivo, alias de perfil local, claims requeridos/prohibidos, pasos HTTP y expectativas; nunca contienen URL, usuario, contraseña, JWT ni connection string.
 
 Validar y planificar un escenario sin configurar ni llamar a la API:

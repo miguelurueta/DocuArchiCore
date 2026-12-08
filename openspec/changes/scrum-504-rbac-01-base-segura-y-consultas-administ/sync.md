@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-504`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | Ocho GET, políticas y frontera HTTP Production; cambios locales verificados. | pending | pendiente | pending | in_progress |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | Contratos de consultas RBAC paginadas. | pending | pendiente | pending | in_progress |
+| MiApp.Services | yes | implementation_required | Ámbito, autorización, diagnóstico, delegación y casos de consulta. | pending | pendiente | pending | in_progress |
+| MiApp.Repository | yes | implementation_required | Consultas vigentes, unidad transaccional y eventos compartidos. | pending | pendiente | pending | in_progress |
+| MiApp.Models | yes | implementation_required | Contexto, proyecciones y contratos compartidos de comandos. | pending | pendiente | pending | in_progress |
 
 ## Operating Rule
 
@@ -52,3 +52,7 @@ Source: opsxj:orchestrate:new
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+
+## Estado local observado
+
+65 pruebas locales correctas (55 nuevas y 10 de regresión), sin publicación ni merge de la implementación. Login real de Gestión y MySQL 5.1 pendientes de destino aislado autorizado. La revisión integral permanece sin aprobar; los commits de entrega y traspaso definitivo siguen pendientes.

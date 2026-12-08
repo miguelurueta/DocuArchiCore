@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "id": "scrum-504-rbac-consulta",
+  "ticket": "SCRUM-504",
+  "objective": "Verificar las ocho consultas administrativas RBAC con el perfil consulta.",
+  "tags": [
+    "rbac",
+    "scrum-504",
+    "consultas",
+    "consulta"
+  ],
+  "authProfile": "rbacConsulta",
+  "claims": {
+    "required": [
+      "uid",
+      "usuarioid",
+      "emp",
+      "mod",
+      "modName",
+      "defaulalias",
+      "ADM_RBAC_CONSULTAR"
+    ],
+    "forbidden": [
+      "pur",
+      "ADM_RBAC_AUDITORIA_CONSULTAR"
+    ]
+  },
+  "steps": [
+    {
+      "id": "perfiles",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles",
+      "headers": {
+        "X-Scrum504-Step": "perfiles"
+      },
+      "query": {
+        "Page": 1,
+        "PageSize": 1
+      },
+      "expect": {
+        "statuses": [
+          200
+        ],
+        "appResponseSuccess": true,
+        "contract": true
+      }
+    },
+    {
+      "id": "perfil",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles/{{perfilCodigo}}",
+      "headers": {
+        "X-Scrum504-Step": "perfil"
+      },
+      "query": {
+        "Page": 1,
+        "PageSize": 1
+      },
+      "expect": {
+        "statuses": [
+          200
+        ],
+        "appResponseSuccess": true,
+        "contract": true
+      }
+    },
+    {
+      "id": "permisos",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/permisos",
+      "headers": {
+        "X-Scrum504-Step": "permisos"
+      },
+      "query": {
+        "Page": 1,
+        "PageSize": 1
+      },
+      "expect": {
+        "statuses": [
+          200
+        ],
+        "appResponseSuccess": true,
+        "contract": true
+      }
+    },
+    {
+      "id": "perfil-permisos",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles/{{perfilCodigo}}/permisos",
+      "headers": {
+        "X-Scrum504-Step": "perfil-permisos"
+      },
+      "query": {
+        "Page": 1,
+        "PageSize": 1
+      },
+      "expect": {
+        "statuses": [
+          200
+        ],
+        "appResponseSuccess": true,
+        "contract": true
+      }
+    },
+    {
+      "id": "perfil-usuarios",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles/{{perfilCodigo}}/usuarios",
+      "headers": {
+        "X-Scrum504-Step": "perfil-usuarios"
+      },
+      "query": {
+        "Page": 1,
+        "PageSize": 1
+      },
+      "expect": {
+        "statuses": [
+          200
+        ],
+        "appResponseSuccess": true,
+        "contract": true
+      }
+    },
+    {
+      "id": "usuario-perfiles",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/usuarios/{{usuarioId}}/perfiles",
+      "headers": {
+        "X-Scrum504-Step": "usuario-perfiles"
+      },
+      "query": {
+        "Page": 1,
+        "PageSize": 1
+      },
+      "expect": {
+        "statuses": [
+          200
+        ],
+        "appResponseSuccess": true,
+        "contract": true
+      }
+    },
+    {
+      "id": "efectivos",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/usuarios/{{usuarioId}}/permisos-efectivos",
+      "headers": {
+        "X-Scrum504-Step": "efectivos"
+      },
+      "query": {
+        "Page": 1,
+        "PageSize": 1
+      },
+      "expect": {
+        "statuses": [
+          200
+        ],
+        "appResponseSuccess": true,
+        "contract": true
+      }
+    },
+    {
+      "id": "auditoria",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/auditoria",
+      "headers": {
+        "X-Scrum504-Step": "auditoria"
+      },
+      "query": {
+        "Page": 1,
+        "PageSize": 1
+      },
+      "expect": {
+        "statuses": [
+          403
+        ],
+        "appResponseSuccess": false,
+        "contract": true
+      }
+    },
+    {
+      "id": "menu",
+      "method": "POST",
+      "path": "/api/Menu/inicioMenu",
+      "headers": {
+        "X-Scrum504-Step": "menu"
+      },
+      "body": {},
+      "operation": {
+        "classification": "read",
+        "safe": true,
+        "reason": "Consulta el menu autenticado existente, sin modificar datos de negocio."
+      },
+      "expect": {
+        "statuses": [
+          200
+        ],
+        "appResponseSuccess": true
+      }
+    }
+  ]
+}

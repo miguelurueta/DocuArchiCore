@@ -1,0 +1,118 @@
+{
+  "issueKey": "SCRUM-504",
+  "recordedAtUtc": "2026-12-07T23:39:26.620402+00:00",
+  "status": "constructed_live_pending",
+  "sources": [
+    {
+      "path": "Tools/e2e-agent/src/scrum504RbacE2e.js",
+      "sha256": "84e18c3ef86f412d7d28e692d77e7b1a3d2b3159bd8a8d7679d5c25d0643fa7c"
+    },
+    {
+      "path": "Tools/e2e-agent/run-scrum504-rbac.cjs",
+      "sha256": "2e56657bafac7d1830e761f023a3ab78e22907e206c10b2ace683c10a764bd85"
+    },
+    {
+      "path": "Tools/e2e-agent/test/scrum504RbacConsultas.test.js",
+      "sha256": "cf6719b9d3d4feffcc295f3c22af98081edb502e8cfc56ee2b17a255b0f06f42"
+    },
+    {
+      "path": "Tools/e2e-agent/test/scrum504RbacConsultas.live.e2e.test.js",
+      "sha256": "0244d2ba61c353c58467072e2b81c8366c687b4ee9a38411926fe6b39cc78ad5"
+    },
+    {
+      "path": "Tools/e2e-agent/examples/scrum504-rbac.config.example.json",
+      "sha256": "2c0ce9e1a088dac66d98e2673ea038386b32c223c3110e171c4e132ec8525d16"
+    },
+    {
+      "path": "Tools/e2e-agent/package.json",
+      "sha256": "7678a9138ba70d98dae813889e69fb57572c3cc9c7f6a2bac1d6451f5fd81c38"
+    },
+    {
+      "path": "Tools/e2e-agent/scenarios/scrum-504-rbac-administrador.scenario.json",
+      "sha256": "f03a253833c2ac7fc00915ce931274549308df8ccdf3540dd88523b282233b25"
+    },
+    {
+      "path": "Tools/e2e-agent/scenarios/scrum-504-rbac-consulta.scenario.json",
+      "sha256": "65d0130d982de984f179f8eb0ee13efa762c2651e0bf0771f9728dcad8f8506b"
+    },
+    {
+      "path": "Tools/e2e-agent/scenarios/scrum-504-rbac-sin-capacidades.scenario.json",
+      "sha256": "c554e42366339dcb54eb5df20f4926d30a318581037a8a16becb1681c38e819b"
+    }
+  ],
+  "reused": [
+    "auth.login",
+    "config.loadConfig/configForAuthProfile",
+    "httpClient.createHttpClient",
+    "scenarioSchema.loadScenario",
+    "scenarioRunner.runScenarioWithToken/decodeJwtPayload/extractPermissions/buildScenarioDryRun",
+    "reporter.buildScenarioReport/writeScenarioReports"
+  ],
+  "verification": {
+    "localCombined": {
+      "passed": 50,
+      "failed": 0,
+      "skipped": 0,
+      "includesNewRunnerTests": 20,
+      "includesExistingSupportTests": 30
+    },
+    "runnerOnly": {
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0
+    },
+    "dryRun": {
+      "passed": true,
+      "profiles": 3,
+      "declaredSteps": 39,
+      "requiresNetwork": false
+    },
+    "liveGate": {
+      "passed": 0,
+      "skipped": 1,
+      "expectedSkip": true
+    },
+    "inventory": [
+      {
+        "type": "declared_scenario",
+        "source": "Tools/e2e-agent/scenarios/scrum-504-rbac-administrador.scenario.json",
+        "title": "Escenario declarado: scrum-504-rbac-administrador",
+        "command": "npm.cmd --prefix Tools/e2e-agent run scenario:dry -- --scenario scrum-504-rbac-administrador",
+        "detail": "Escenario versionado sin secretos; validar localmente antes de una ejecución autorizada."
+      },
+      {
+        "type": "declared_scenario",
+        "source": "Tools/e2e-agent/scenarios/scrum-504-rbac-consulta.scenario.json",
+        "title": "Escenario declarado: scrum-504-rbac-consulta",
+        "command": "npm.cmd --prefix Tools/e2e-agent run scenario:dry -- --scenario scrum-504-rbac-consulta",
+        "detail": "Escenario versionado sin secretos; validar localmente antes de una ejecución autorizada."
+      },
+      {
+        "type": "declared_scenario",
+        "source": "Tools/e2e-agent/scenarios/scrum-504-rbac-sin-capacidades.scenario.json",
+        "title": "Escenario declarado: scrum-504-rbac-sin-capacidades",
+        "command": "npm.cmd --prefix Tools/e2e-agent run scenario:dry -- --scenario scrum-504-rbac-sin-capacidades",
+        "detail": "Escenario versionado sin secretos; validar localmente antes de una ejecución autorizada."
+      },
+      {
+        "type": "live_e2e",
+        "source": "Tools/e2e-agent/test/scrum504RbacConsultas.live.e2e.test.js",
+        "title": "Runner E2E vivo: scrum504RbacConsultas.live.e2e.test.js",
+        "command": "node --test Tools/e2e-agent/test/scrum504RbacConsultas.live.e2e.test.js",
+        "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+      }
+    ],
+    "liveExecuted": false
+  },
+  "pending": [
+    "Tres identidades configuradas en config.scrum504.local.json, con provisión pendiente y guarda previa al login.",
+    "Ejecutar la matriz contra el host actualizado y el fixture real autorizado.",
+    "Revocación con JWT previo requiere fixture de transición; el runner no modifica asignaciones."
+  ],
+  "limits": [
+    "Los 49 casos locales verifican el runner y soporte; no se suman como E2E viva ni sustituyen los 65 casos backend.",
+    "El HTTP local usa servidor doble, no login de Gestión ni base real.",
+    "La versión del motor objetivo sigue por confirmar; no se fija MySQL 5.1 por los SQL históricos de OCR."
+  ],
+  "privateProfilesConfigured": true
+}

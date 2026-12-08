@@ -1,0 +1,55 @@
+{
+  "issueKey": "SCRUM-504",
+  "scope": "Commits locales; sin push ni merge remoto",
+  "repos": [
+    {
+      "repo": "DocuArchi.Api",
+      "commit": "74ea3f5960e52ca66fc9b5d81bf58bdc6c0defd0",
+      "files": [
+        "tests/DocuArchi.Api.Tests/Administracion/RbacDiagnosticoTests.cs",
+        "tests/DocuArchi.Api.Tests/Administracion/RbacHttpProductionTests.cs",
+        "tests/DocuArchi.Api.Tests/Administracion/RbacMysqlFixtureTests.cs",
+        "tests/DocuArchi.Api.Tests/Administracion/RbacSeguridadTests.cs",
+        "Infrastructure/Administracion/RbacFronteraStartupFilter.cs",
+        "Infrastructure/DependencyInjection/AdministracionServiceCollectionExtensions.cs",
+        "Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "commit": "ab402b97f5f9e2be99c20811d6ecf9ec7e904a19",
+      "files": [
+        "DTOs/Administracion/Seguridad/Rbac/RbacAdministracionConsultasDtos.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.Models",
+      "commit": "9f3cb95c979ab7df027876176290f6877630dc38",
+      "files": [
+        "Models/Administracion/Seguridad/Rbac/RbacAdministracionConsultasModels.cs",
+        "Models/Administracion/Seguridad/Rbac/RbacAdministracionContexto.cs",
+        "Models/Administracion/Seguridad/Rbac/RbacComandoCompartido.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.Repository",
+      "commit": "301601d4f64db252d897fa45927640c161c9abd0",
+      "files": [
+        "Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs",
+        "Repositorio/Administracion/Seguridad/Rbac/RbacRegistroComandoRepository.cs",
+        "Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.Services",
+      "commit": "105362a27f446f12b2b6a639b3a652aa9ba08425",
+      "files": [
+        "Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs",
+        "Service/Administracion/Seguridad/Rbac/RbacAdministracionMapping.cs",
+        "Service/Administracion/Seguridad/Rbac/RbacAdministracionSeguridad.cs",
+        "Service/Administracion/Seguridad/Rbac/RbacDelegacionGuardas.cs",
+        "Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs"
+      ]
+    }
+  ]
+}

@@ -1,61 +1,61 @@
-## 1. Discovery
+# Tareas atómicas SCRUM-504
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-504 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+No publicar/mergear ni ejecutar DML real automáticamente. Completar casillas solo con verificación observada.
 
-## 2. Validacion Arquitectonica Inicial
+- [x] 1.1 [S] Contrastar fuentes RBAC y registrar delta de commits/esquema/configuración sin secretos. Área/archivos: `Core documentación/evidencias`. Origen: D-01, D-02, RQ-01, RQ-16. Verificación: snapshot de fuentes y cambios ajenos preservados.
+- [x] 2.1 [M] Formalizar decisiones y contratos HTTP de las ocho consultas y base compartida. Área/archivos: `OpenSpec design/specs`. Origen: D-01..D-12, RQ-01..RQ-17. Verificación: openspec validate --strict y matriz sin rutas fuera de alcance.
+- [x] 3.1 [S] Preparar ramas/checkouts del ticket en repos de implementación sin sobrescribir cambios locales. Área/archivos: `API/DTOs/Models/Services/Repository`. Origen: D-12, RQ-17. Verificación: HEAD/base y estado local registrados.
+- [x] 4.1 [M] Acreditar actor y ámbito aislado desde claims/configuración servidor. Área/archivos: `Services/Rbac ámbito`. Origen: D-02, RQ-01. Verificación: pruebas de dos alias, claims incoherentes y catálogo ausente.
+- [x] 5.1 [M] Registrar capacidades y políticas reservadas en DI modular. Área/archivos: `API AddAdministracion`. Origen: D-03, RQ-02, RQ-11. Verificación: DI resuelve políticas y falta de permiso produce 403.
+- [x] 6.1 [M] Implementar unidad de conexión/transacción con conservación de causa primaria/secundaria. Área/archivos: `Repository/Rbac unidad`. Origen: D-06, RQ-12. Verificación: prueba de rollback secundario y commit incierto.
+- [x] 7.1 [M] Implementar comprobación vigente de autoridad antes de revelar recursos. Área/archivos: `Repository+Services/Rbac autorización`. Origen: D-03, RQ-02. Verificación: JWT antiguo revocado 403 y fuente caída 503.
+- [x] 8.1 [M] Fijar guardas de delegación por familia y perfiles reservados. Área/archivos: `Services/Rbac delegación`. Origen: D-04, RQ-11. Verificación: matriz permitidos/denegados incluyendo autoasignación y permisos propios.
+- [x] 9.1 [M] Entregar esquema incremental revisable para eventos compartidos y capacidades. Área/archivos: `Docs/SCRUM-504/Sql`. Origen: D-07, D-09, RQ-13, RQ-14. Verificación: fixture externo verifica columnas, índices, charset y reversión.
+- [x] 10.1 [M] Implementar registro/replay autorizado con key y huella compartidas entre familias. Área/archivos: `Repository+Services/Rbac idempotencia`. Origen: D-07, D-08, RQ-13. Verificación: misma key/huella replay y huella cruzada conflicto 409.
+- [x] 11.1 [M] Implementar catálogo/descriptor/fábrica de diagnóstico y logs correlacionados. Área/archivos: `Services/Rbac errores`. Origen: D-10, RQ-15. Verificación: pruebas serializadas de causa conocida/desconocida y ausencia de secretos.
+- [x] 12.1 [M] Implementar paginación común y filtros cerrados con límites/orden estables. Área/archivos: `DTOs+Services/Rbac consultas`. Origen: D-05, RQ-03..RQ-10. Verificación: 400 en límites inválidos y total independiente del tamaño de página.
+- [x] 13.1 [S] Definir proyección y contrato R01 de perfiles. Área/archivos: `DTOs/Models/Rbac`. Origen: D-05, RQ-03. Verificación: contrato tipado separa estados y omite campos privados.
+- [x] 14.1 [M] Implementar caso/persistencia R01 de perfiles. Área/archivos: `Services/Repository/Rbac`. Origen: D-05, RQ-03. Verificación: fixture verifica filas, estados, conteo real y destinatario.
+- [x] 15.1 [S] Conectar frontera HTTP R01 con política y respuesta compatible. Área/archivos: `API Controllers/Rbac`. Origen: D-03, D-10, RQ-03, RQ-15. Verificación: prueba HTTP Production 200/400/401/403/404/503 según contrato.
+- [x] 16.1 [S] Definir proyección y contrato R02 de detalle del perfil. Área/archivos: `DTOs/Models/Rbac`. Origen: D-05, RQ-04. Verificación: contrato tipado separa estados y omite campos privados.
+- [x] 17.1 [M] Implementar caso/persistencia R02 de detalle del perfil. Área/archivos: `Services/Repository/Rbac`. Origen: D-05, RQ-04. Verificación: fixture verifica filas, estados, conteo real y destinatario.
+- [x] 18.1 [S] Conectar frontera HTTP R02 con política y respuesta compatible. Área/archivos: `API Controllers/Rbac`. Origen: D-03, D-10, RQ-04, RQ-15. Verificación: prueba HTTP Production 200/400/401/403/404/503 según contrato.
+- [x] 19.1 [S] Definir proyección y contrato R03 de catálogo de permisos. Área/archivos: `DTOs/Models/Rbac`. Origen: D-05, RQ-05. Verificación: contrato tipado separa estados y omite campos privados.
+- [x] 20.1 [M] Implementar caso/persistencia R03 de catálogo de permisos. Área/archivos: `Services/Repository/Rbac`. Origen: D-05, RQ-05. Verificación: fixture verifica filas, estados, conteo real y destinatario.
+- [x] 21.1 [S] Conectar frontera HTTP R03 con política y respuesta compatible. Área/archivos: `API Controllers/Rbac`. Origen: D-03, D-10, RQ-05, RQ-15. Verificación: prueba HTTP Production 200/400/401/403/404/503 según contrato.
+- [x] 22.1 [S] Definir proyección y contrato R04 de permisos del perfil. Área/archivos: `DTOs/Models/Rbac`. Origen: D-05, RQ-06. Verificación: contrato tipado separa estados y omite campos privados.
+- [x] 23.1 [M] Implementar caso/persistencia R04 de permisos del perfil. Área/archivos: `Services/Repository/Rbac`. Origen: D-05, RQ-06. Verificación: fixture verifica filas, estados, conteo real y destinatario.
+- [x] 24.1 [S] Conectar frontera HTTP R04 con política y respuesta compatible. Área/archivos: `API Controllers/Rbac`. Origen: D-03, D-10, RQ-06, RQ-15. Verificación: prueba HTTP Production 200/400/401/403/404/503 según contrato.
+- [x] 25.1 [S] Definir proyección y contrato R05 de miembros del perfil. Área/archivos: `DTOs/Models/Rbac`. Origen: D-05, RQ-07. Verificación: contrato tipado separa estados y omite campos privados.
+- [x] 26.1 [M] Implementar caso/persistencia R05 de miembros del perfil. Área/archivos: `Services/Repository/Rbac`. Origen: D-05, RQ-07. Verificación: fixture verifica filas, estados, conteo real y destinatario.
+- [x] 27.1 [S] Conectar frontera HTTP R05 con política y respuesta compatible. Área/archivos: `API Controllers/Rbac`. Origen: D-03, D-10, RQ-07, RQ-15. Verificación: prueba HTTP Production 200/400/401/403/404/503 según contrato.
+- [x] 28.1 [S] Definir proyección y contrato R06 de perfiles del usuario. Área/archivos: `DTOs/Models/Rbac`. Origen: D-05, RQ-08. Verificación: contrato tipado separa estados y omite campos privados.
+- [x] 29.1 [M] Implementar caso/persistencia R06 de perfiles del usuario. Área/archivos: `Services/Repository/Rbac`. Origen: D-05, RQ-08. Verificación: fixture verifica filas, estados, conteo real y destinatario.
+- [x] 30.1 [S] Conectar frontera HTTP R06 con política y respuesta compatible. Área/archivos: `API Controllers/Rbac`. Origen: D-03, D-10, RQ-08, RQ-15. Verificación: prueba HTTP Production 200/400/401/403/404/503 según contrato.
+- [x] 31.1 [S] Definir proyección y contrato R07 de permisos efectivos con origen. Área/archivos: `DTOs/Models/Rbac`. Origen: D-11, RQ-09. Verificación: contrato tipado separa estados y omite campos privados.
+- [x] 32.1 [M] Implementar caso/persistencia R07 de permisos efectivos con origen. Área/archivos: `Services/Repository/Rbac`. Origen: D-11, RQ-09. Verificación: fixture verifica filas, estados, conteo real y destinatario.
+- [x] 33.1 [S] Conectar frontera HTTP R07 con política y respuesta compatible. Área/archivos: `API Controllers/Rbac`. Origen: D-03, D-10, RQ-09, RQ-15. Verificación: prueba HTTP Production 200/400/401/403/404/503 según contrato.
+- [x] 34.1 [S] Definir proyección y contrato R16 de auditoría con procedencia. Área/archivos: `DTOs/Models/Rbac`. Origen: D-11, RQ-10. Verificación: contrato tipado separa estados y omite campos privados.
+- [x] 35.1 [M] Implementar caso/persistencia R16 de auditoría con procedencia. Área/archivos: `Services/Repository/Rbac`. Origen: D-11, RQ-10. Verificación: fixture verifica filas, estados, conteo real y destinatario.
+- [x] 36.1 [S] Conectar frontera HTTP R16 con política y respuesta compatible. Área/archivos: `API Controllers/Rbac`. Origen: D-03, D-10, RQ-10, RQ-15. Verificación: prueba HTTP Production 200/400/401/403/404/503 según contrato.
+- [x] 37.1 [M] Verificar atomicidad/concurrencia, key cruzada y pérdida de conexión con fixture externo. Área/archivos: `tests/Rbac integración`. Origen: D-06, D-07, D-08, RQ-12, RQ-13. Verificación: resultados de proveedor/motor y rollback auditados.
+- [x] 38.1 [M] Ejecutar contrato HTTP completo y seguridad/errores con configuración Production. Área/archivos: `tests/Rbac HTTP`. Origen: D-02, D-03, D-10, RQ-01..RQ-10, RQ-15. Verificación: ocho rutas y logs correlacionados sin SQL ni PII.
+- [ ] 39.1 [M] Ejecutar regresión de login real Gestión, claims y menú mediante inventario E2E existente. Área/archivos: `Tools/e2e-agent y pruebas RBAC`. Origen: D-01, D-12, RQ-16. Verificación: token previo/nuevo y menú observados o bloqueo real registrado.
+- [x] 40.1 [M] Documentar contratos, casos, clases, secuencias y estados desde código implementado. Área/archivos: `Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac`. Origen: D-12, RQ-17. Verificación: inventario/diagramas con firmas actuales y enlaces históricos.
+- [x] 41.1 [M] Verificar LEG semántico por miembro y ERR con evidencia ejecutada. Área/archivos: `architecture-review.json`. Origen: D-10, D-12, RQ-15, RQ-17. Verificación: hashes actuales y ocho requisitos ERR con código/prueba/resultado.
+- [x] 42.1 [M] Ejecutar validación DOC local y build/tests afectados sin CI añadido. Área/archivos: `documentation-local.json y pruebas`. Origen: D-12, RQ-17. Verificación: comandos/resultados actuales con pendientes separados.
+- [ ] 43.1 [S] Registrar contratos de traspaso para SCRUM-505 y SCRUM-506 con normas y commits revisados. Área/archivos: `Docs/SCRUM-504 entrega`. Origen: D-04, D-08, D-12, RQ-11, RQ-13, RQ-17. Verificación: entregas consumen soporte sin duplicarlo ni aprobar APIs futuras.
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [ ] 44.1 [M] Confirmar y verificar la versión del motor objetivo en destino aislado autorizado. Área/archivos: `tests/Rbac y evidencias`. Origen: D-06, D-09, RQ-12, RQ-14. Verificación: identificar el motor real y ejecutar consultas, unidad y SQL manual mediante el proveedor existente; no inferir MySQL 5.1 de los scripts históricos de OCR.
 
-## 3. Especificacion
+- [x] 45.1 [M] Concretar nombres de métodos nuevos RBAC por acción, objeto y finalidad, actualizar interfaces/consumidores y renovar evidencia LEG/DOC. Área/archivos: `API/Services/Repository, pruebas y documentación SCRUM-504`. Origen: D-12, RQ-17, LEG-01..08. Verificación: nombres sin despachadores ambiguos, contrato HTTP conservado, compilación/pruebas y revisión semántica por miembro con hashes actuales.
 
-- [ ] 3.1 Completar specs/jira-scrum-504/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+- [x] 46.1 [M] Construir suite E2E de consultas SCRUM-504 reutilizando login, perfiles, escenarios, HTTP y reportes existentes. Área/archivos: `Tools/e2e-agent, documentación SCRUM-504`. Origen: D-02, D-03, D-05, D-11, D-12, RQ-01..RQ-10, RQ-16..RQ-17. Verificación: tres escenarios, ocho rutas, permisos/identidad exactos, paginación/unión/orígenes, 401, pruebas del runner y plan seco; ejecución viva separada en 39.1.
 
-## 4. Implementacion Por Repo
+- [x] 47.1 [M] Preparar tres perfiles locales con identidades existentes y enlazar su provisión al bootstrap canónico sin duplicar el administrador ni el catálogo. Área/archivos: `configuración privada E2E, Sql/04, documentación SCRUM-504`. Origen: D-02, D-03, D-09, D-12, RQ-01, RQ-02, RQ-14, RQ-16, RQ-17. Verificación: personas activas 141/140/136 y ámbito 2/12/GESTOR/DA observados por lectura, configuración ignorada y estructura válida, 50 pruebas locales, guarda antes de login; cero DDL/DML reales y ejecución viva pendiente en 39.1.
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
-- [ ] 4.8 Aplicar LEG-01..08 de Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md: nombres descriptivos en espanol (verbo y objeto/finalidad), Async y XML util en metodos publicos/privados, interfaces y constructores incluidos primarios. summary explica comportamiento, param coincide con cada parametro real y returns describe resultados. Excepciones de nombre justificadas por compatibilidad; sin renombrado general historico.
+- [x] 48.1 [S] Corregir copia SQL indicada por el usuario y aplicar bootstrap inicial autorizado en docuarchi. ?rea/archivos: `bsd_crea_admon_perfiles.txt y evidencia SCRUM-504`. Origen: D-09, RQ-14. Verificaci?n: ensayo revertido, COMMIT confirmado, dos permisos/perfil/dos enlaces/asignaci?n a 141 persistidos y comprobados desde conexi?n nueva; ampliaci?n y fixture restantes separados.
 
-## 5. Documentacion Tecnica
+- [x] 49.1 [S] Añadir consulta/auditoría a la copia SQL autorizada y aplicarlas al perfil del usuario 141. Área/archivos: `bsd_crea_admon_perfiles.txt y evidencia SCRUM-504`. Origen: D-03, D-09, RQ-02, RQ-14. Verificación: ensayo revertido y COMMIT confirmado; cuatro permisos/enlaces activos, solo dos filas de permiso y dos vínculos agregados; sin nuevas membresías, otros usuarios o capacidades futuras.
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
-- [ ] 5.5 Aplicar DOC-01..08 de Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md al cierre: contrastar documentacion existente con codigo, declarar alcance y diagramas requeridos en documentation-local.json de cada carpeta, inventario/casos de uso en diagram-contract.json y politica local-documentation.json del cambio. No reconstruir documentacion por duplicado ni modificar CI.
-
-## 6. Pruebas
-
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
-- [ ] 6.6 Ejecutar npm.cmd --prefix Tools/jira-open run opsxj:code-readability -- -RequestPath <request.json> sobre repositorios/base del cambio; inspeccionar inventario y exclusiones, corregir nombres genericos y XML ausente/vacio/inconsistente. No confundir estructura valida con significado correcto.
-
-## 7. Revision Arquitectonica Antes De Publish
-
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Declarar apiErrorReview.scope y reason; para APIs nuevas o cambios de errores aportar evidencia de codigo, pruebas ejecutadas y resultados por ERR-01..08 con SHA256. Un PASS textual no acredita implementacion.
-- [ ] 7.4 Corregir hallazgos bloqueantes antes de orchestrate:publish.
-- [ ] 7.5 Revisar significado en espanol, comportamiento, errores y efectos por miembro afectado; registrar reviewedBy, reviewedAtUtc, id, sourceHash, status y explanation en architecture-review.json.codeReadabilityReview; justificar nombres impuestos por framework/dependencia/contrato. Ejecutar validador con -Verify antes de publish. Traspasar explicitamente LEG-01..08 y AGENTS.md a repos hermanos.
-- [ ] 7.6 Ejecutar validacion documental final solo local: npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath <documentation-local.json>. Corregir diagramas/simbolos/firmas/inventario/casos y pendientes; conservar reporte vigente por hashes. La prueba estructural no demuestra fidelidad completa del comportamiento. Sin tareas nuevas en CI.
-
-## 8. Publicacion
-
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [x] 50.1 [S] Actualizar el bootstrap can?nico del repositorio a cuatro capacidades conservando par?metros portables y ROLLBACK. ?rea/archivos: `Sql/01-bootstrap-permisos-gestion-rbac.sql, runner y documentaci?n SCRUM-504`. Origen: D-03, D-09, RQ-02, RQ-14, RQ-17. Verificaci?n: versi?n original preservada, cuerpo configurado equivalente al aplicado previamente, 23 casos SQL aislados correctos y cero escrituras adicionales en docuarchi.

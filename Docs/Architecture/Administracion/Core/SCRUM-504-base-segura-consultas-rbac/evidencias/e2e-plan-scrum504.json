@@ -1,0 +1,760 @@
+{
+  "issueKey": "SCRUM-504",
+  "mode": "dry_run_local",
+  "scenarios": [
+    {
+      "schemaVersion": 1,
+      "scenario": "scrum-504-rbac-administrador",
+      "ticket": "SCRUM-504",
+      "mode": "dry_run_local",
+      "steps": [
+        {
+          "id": "perfiles",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/perfiles",
+          "operation": "read",
+          "expectedStatuses": [
+            200
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "perfil",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/perfiles/{{perfilCodigo}}",
+          "operation": "read",
+          "expectedStatuses": [
+            200
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "permisos",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/permisos",
+          "operation": "read",
+          "expectedStatuses": [
+            200
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "perfil-permisos",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/perfiles/{{perfilCodigo}}/permisos",
+          "operation": "read",
+          "expectedStatuses": [
+            200
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "perfil-usuarios",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/perfiles/{{perfilCodigo}}/usuarios",
+          "operation": "read",
+          "expectedStatuses": [
+            200
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "usuario-perfiles",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/usuarios/{{usuarioId}}/perfiles",
+          "operation": "read",
+          "expectedStatuses": [
+            200
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "efectivos",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/usuarios/{{usuarioId}}/permisos-efectivos",
+          "operation": "read",
+          "expectedStatuses": [
+            200
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "auditoria",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/auditoria",
+          "operation": "read",
+          "expectedStatuses": [
+            200
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "pagina-invalida",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/perfiles",
+          "operation": "read",
+          "expectedStatuses": [
+            400
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "tamano-invalido",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/perfiles",
+          "operation": "read",
+          "expectedStatuses": [
+            400
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "offset-invalido",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/perfiles",
+          "operation": "read",
+          "expectedStatuses": [
+            400
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "busqueda-invalida",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/perfiles",
+          "operation": "read",
+          "expectedStatuses": [
+            400
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Buscar"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "modulo-invalido",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/permisos",
+          "operation": "read",
+          "expectedStatuses": [
+            400
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Modulo"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "filtro-no-aplicable",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/perfiles/{{perfilCodigo}}",
+          "operation": "read",
+          "expectedStatuses": [
+            400
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Buscar"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "origen-invalido",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/auditoria",
+          "operation": "read",
+          "expectedStatuses": [
+            400
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Origen"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "usuario-invalido",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/usuarios/0/perfiles",
+          "operation": "read",
+          "expectedStatuses": [
+            400
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "perfil-inexistente",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/perfiles/{{perfilInexistente}}",
+          "operation": "read",
+          "expectedStatuses": [
+            404
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "usuario-inexistente",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/usuarios/{{usuarioInexistente}}/perfiles",
+          "operation": "read",
+          "expectedStatuses": [
+            404
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "menu",
+          "method": "POST",
+          "path": "/api/Menu/inicioMenu",
+          "operation": "read",
+          "expectedStatuses": [
+            200
+          ],
+          "requestTransports": {
+            "body": true,
+            "queryKeys": [],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "scenario": "scrum-504-rbac-consulta",
+      "ticket": "SCRUM-504",
+      "mode": "dry_run_local",
+      "steps": [
+        {
+          "id": "perfiles",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/perfiles",
+          "operation": "read",
+          "expectedStatuses": [
+            200
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "perfil",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/perfiles/{{perfilCodigo}}",
+          "operation": "read",
+          "expectedStatuses": [
+            200
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "permisos",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/permisos",
+          "operation": "read",
+          "expectedStatuses": [
+            200
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "perfil-permisos",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/perfiles/{{perfilCodigo}}/permisos",
+          "operation": "read",
+          "expectedStatuses": [
+            200
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "perfil-usuarios",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/perfiles/{{perfilCodigo}}/usuarios",
+          "operation": "read",
+          "expectedStatuses": [
+            200
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "usuario-perfiles",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/usuarios/{{usuarioId}}/perfiles",
+          "operation": "read",
+          "expectedStatuses": [
+            200
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "efectivos",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/usuarios/{{usuarioId}}/permisos-efectivos",
+          "operation": "read",
+          "expectedStatuses": [
+            200
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "auditoria",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/auditoria",
+          "operation": "read",
+          "expectedStatuses": [
+            403
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "menu",
+          "method": "POST",
+          "path": "/api/Menu/inicioMenu",
+          "operation": "read",
+          "expectedStatuses": [
+            200
+          ],
+          "requestTransports": {
+            "body": true,
+            "queryKeys": [],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "scenario": "scrum-504-rbac-sin-capacidades",
+      "ticket": "SCRUM-504",
+      "mode": "dry_run_local",
+      "steps": [
+        {
+          "id": "perfiles",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/perfiles",
+          "operation": "read",
+          "expectedStatuses": [
+            403
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "perfil",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/perfiles/{{perfilCodigo}}",
+          "operation": "read",
+          "expectedStatuses": [
+            403
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "permisos",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/permisos",
+          "operation": "read",
+          "expectedStatuses": [
+            403
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "perfil-permisos",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/perfiles/{{perfilCodigo}}/permisos",
+          "operation": "read",
+          "expectedStatuses": [
+            403
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "perfil-usuarios",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/perfiles/{{perfilCodigo}}/usuarios",
+          "operation": "read",
+          "expectedStatuses": [
+            403
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "usuario-perfiles",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/usuarios/{{usuarioId}}/perfiles",
+          "operation": "read",
+          "expectedStatuses": [
+            403
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "efectivos",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/usuarios/{{usuarioId}}/permisos-efectivos",
+          "operation": "read",
+          "expectedStatuses": [
+            403
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "auditoria",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/auditoria",
+          "operation": "read",
+          "expectedStatuses": [
+            403
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "Page",
+              "PageSize"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        },
+        {
+          "id": "permiso-en-query",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/perfiles",
+          "operation": "read",
+          "expectedStatuses": [
+            403
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "requestedPermission"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step",
+              "X-Client-Permissions"
+            ]
+          }
+        },
+        {
+          "id": "auditoria-en-query",
+          "method": "GET",
+          "path": "/api/administracion/seguridad/rbac/auditoria",
+          "operation": "read",
+          "expectedStatuses": [
+            403
+          ],
+          "requestTransports": {
+            "body": false,
+            "queryKeys": [
+              "requestedPermission"
+            ],
+            "headerKeys": [
+              "X-Scrum504-Step",
+              "X-Client-Permissions"
+            ]
+          }
+        },
+        {
+          "id": "menu",
+          "method": "POST",
+          "path": "/api/Menu/inicioMenu",
+          "operation": "read",
+          "expectedStatuses": [
+            200
+          ],
+          "requestTransports": {
+            "body": true,
+            "queryKeys": [],
+            "headerKeys": [
+              "X-Scrum504-Step"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "additionalLiveChecks": [
+    "401 sin token e inválido en ocho rutas",
+    "identidades y permisos ADM exactos",
+    "paginación y unión de perfiles de origen"
+  ]
+}

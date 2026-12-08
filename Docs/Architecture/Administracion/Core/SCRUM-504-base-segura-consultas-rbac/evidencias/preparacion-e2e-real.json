@@ -1,0 +1,104 @@
+﻿{
+    "issueKey":  "SCRUM-504",
+    "recordedAtUtc":  "2026-12-08T03:52:19.8721255Z",
+    "authorization":  "Continuar preparacion E2E con tres identidades existentes",
+    "status":  "applied_and_verified",
+    "ddlImplicitCommit":  true,
+    "readerCommitConfirmed":  true,
+    "destination":  {
+                        "base":  "docuarchi",
+                        "puerto":  3306,
+                        "version":  "5.1.37-community"
+                    },
+    "before":  {
+                   "totals":  {
+                                  "permisos":  12,
+                                  "perfiles":  2,
+                                  "enlaces":  12,
+                                  "membresias":  2
+                              },
+                   "profiles":  [
+
+                                ],
+                   "memberships":  [
+
+                                   ],
+                   "links":  [
+
+                             ]
+               },
+    "readerRehearsalPassed":  true,
+    "ddlSha256":  "83db981afef906b9e19cab662ecc6f48a7c8ef6d68b8700ec75b0282fbb45fd6",
+    "schema":  [
+                   {
+                       "TABLE_NAME":  "adm_rbac_eventos_consulta",
+                       "ENGINE":  null,
+                       "TABLE_TYPE":  "VIEW"
+                   },
+                   {
+                       "TABLE_NAME":  "adm_rbac_gestion_evento",
+                       "ENGINE":  "InnoDB",
+                       "TABLE_TYPE":  "BASE TABLE"
+                   },
+                   {
+                       "TABLE_NAME":  "adm_rbac_serializacion",
+                       "ENGINE":  "InnoDB",
+                       "TABLE_TYPE":  "BASE TABLE"
+                   }
+               ],
+    "readerSqlSha256":  "6e99a532f6dd81da5d2e094d5f67a281e9cd1492c1054458919c8a266a494123",
+    "readerCommitAttempted":  true,
+    "after":  {
+                  "totals":  {
+                                 "permisos":  12,
+                                 "perfiles":  4,
+                                 "enlaces":  15,
+                                 "membresias":  4
+                             },
+                  "profiles":  [
+                                   {
+                                       "id_perfil":  6,
+                                       "codigo":  "E2E_RBAC_CONSULTA_A",
+                                       "activo":  true,
+                                       "creado_por":  141
+                                   },
+                                   {
+                                       "id_perfil":  7,
+                                       "codigo":  "E2E_RBAC_CONSULTA_B",
+                                       "activo":  true,
+                                       "creado_por":  141
+                                   }
+                               ],
+                  "memberships":  [
+                                      {
+                                          "usuarioId":  140,
+                                          "id_perfil":  6,
+                                          "activo":  true,
+                                          "asignado_por":  141
+                                      },
+                                      {
+                                          "usuarioId":  140,
+                                          "id_perfil":  7,
+                                          "activo":  true,
+                                          "asignado_por":  141
+                                      }
+                                  ],
+                  "links":  [
+                                {
+                                    "perfil":  "E2E_RBAC_CONSULTA_A",
+                                    "permiso":  "ADM_MENU_VER",
+                                    "activo":  true
+                                },
+                                {
+                                    "perfil":  "E2E_RBAC_CONSULTA_A",
+                                    "permiso":  "ADM_RBAC_CONSULTAR",
+                                    "activo":  true
+                                },
+                                {
+                                    "perfil":  "E2E_RBAC_CONSULTA_B",
+                                    "permiso":  "ADM_MENU_VER",
+                                    "activo":  true
+                                }
+                            ]
+              }
+}

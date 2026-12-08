@@ -1,0 +1,34 @@
+{
+  "baseUrl": "http://localhost:5001",
+  "openApiUrl": "/swagger/v1/swagger.json",
+  "environment": "local",
+  "auth": {
+    "loginUrl": "/api/accout/ValidaUserAplicacion",
+    "method": "POST",
+    "tokenPath": "data.token",
+    "body": { "IdEmpresa": 1, "IdModulo": 7 }
+  },
+  "authProfiles": {
+    "rbacAdministrador": { "body": { "User": "${E2E_RBAC_ADMIN_USER}", "Password": "${E2E_RBAC_ADMIN_PASSWORD}" } },
+    "rbacConsulta": { "body": { "User": "${E2E_RBAC_READ_USER}", "Password": "${E2E_RBAC_READ_PASSWORD}" } },
+    "rbacSinCapacidades": { "body": { "User": "${E2E_RBAC_DENIED_USER}", "Password": "${E2E_RBAC_DENIED_PASSWORD}" } }
+  },
+  "probe": { "includeMethods": ["GET"], "timeoutMs": 30000 },
+  "scrum504Rbac": {
+    "identidad": { "empresaId": 1, "moduloId": 7, "moduloNombre": "Gestión", "alias": "gestion" },
+    "identidadesEsperadas": {
+      "rbacAdministrador": { "usuarioId": 141, "menuAdministradorVisible": true, "permisosAdministrativos": ["ADM_MENU_VER", "ADM_RBAC_CONSULTAR", "ADM_RBAC_AUDITORIA_CONSULTAR"] },
+      "rbacConsulta": { "usuarioId": 142, "menuAdministradorVisible": true, "permisosAdministrativos": ["ADM_MENU_VER", "ADM_RBAC_CONSULTAR"] },
+      "rbacSinCapacidades": { "usuarioId": 143, "menuAdministradorVisible": false, "permisosAdministrativos": [] }
+    },
+    "fixture": {
+      "perfilCodigo": "OPERADOR_E2E",
+      "usuarioId": 144,
+      "perfilInexistente": "E2E_PERFIL_INEXISTENTE",
+      "usuarioInexistente": 4294967295,
+      "perfilesActivosEsperados": ["OPERADOR_E2E", "LECTOR_E2E"],
+      "permisoConOrigenMultiple": "ADM_MENU_VER"
+    },
+    "maxPaginas": 30
+  }
+}
