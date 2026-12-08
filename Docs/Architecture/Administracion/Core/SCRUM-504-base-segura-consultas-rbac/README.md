@@ -1,8 +1,8 @@
 # SCRUM-504 — Base segura y consultas RBAC
 
-Implementación local en curso: ocho GET y soporte compartido en API/DTOs/Models/Services/Repository. No se implementan comandos de SCRUM-505/506 ni pantalla de SCRUM-507.
+Implementación y validación local completas: ocho GET y soporte compartido en API/DTOs/Models/Services/Repository. No se implementan comandos de SCRUM-505/506 ni pantalla de SCRUM-507.
 
-Consultar [resumen](01-Resumen.md), [cambios](02-Cambios-Tecnicos.md), [contratos](05-Contratos-Api.md), [pruebas y pendientes](05-Pruebas.md) y [consumo frontend](06-Documento-Tecnico-Frontend.md). Fuentes previas: [plan](../SCRUM-PENDIENTE-plan-implementacion-rbac/README.md), [referencias históricas](../Referencias-Base-RBAC/README.md) y [BE-04/SQL histórico](../SCRUM-PENDIENTE-api-permisos-perfil/README.md).
+Consultar [resumen](01-Resumen.md), [cambios](02-Cambios-Tecnicos.md), [contratos](05-Contratos-Api.md), [pruebas y límites](05-Pruebas.md) y [consumo frontend](06-Documento-Tecnico-Frontend.md). Fuentes previas: [plan](../SCRUM-PENDIENTE-plan-implementacion-rbac/README.md), [referencias históricas](../Referencias-Base-RBAC/README.md) y [BE-04/SQL histórico](../SCRUM-PENDIENTE-api-permisos-perfil/README.md).
 
 SQL manual independiente en Sql/: prevalidación, esquema, bootstrap en ensayo y reversión por manifiesto. No ejecutar DDL/DML en destinos reales como consecuencia de abrir esta documentación. El runtime falla cerrado sin ámbito acreditado/capacidades actuales.
 
@@ -16,4 +16,4 @@ Suite construida sobre ese soporte: [E2E de consultas RBAC, configuración y com
 
 Configuración local con tres identidades existentes: [perfiles preparados y estado aplicado](10-Perfiles-E2E-Preparados.md).
 
-Resultados actuales: [ejecución real y bloqueo del tercer login](11-Ejecucion-E2E-Real.md).
+Resultados actuales: [ejecución real completa con tres perfiles](11-Ejecucion-E2E-Real.md).

@@ -55,6 +55,7 @@ El `--prefix` ejecuta el script dentro de `Tools/e2e-agent`; allí se resuelve e
 
 ```powershell
 $env:RUN_SCRUM504_RBAC_LIVE_E2E='1'
+$env:E2E_CONFIG=(Resolve-Path Tools/e2e-agent/config.scrum504.local.json).Path
 node --test Tools/e2e-agent/test/scrum504RbacConsultas.live.e2e.test.js
 ```
 
@@ -67,3 +68,5 @@ La ejecución real escribe reportes con el `reporter` existente en `Tools/e2e-ag
 La propiedad `outcome=passed` acredita la matriz de lectura ejecutada, no una transición de concesiones. La revocación con JWT previo se ejecutó posteriormente mediante un control externo acotado y restaurado, con evidencia separada en [ejecución real](11-Ejecucion-E2E-Real.md): este runner no modifica asignaciones ni crea endpoints de SCRUM-505/506. La integración MySQL del backend cubre esa lógica por separado. Las pruebas locales del runner y el modo seco tampoco sustituyen login real, base real o navegación React.
 
 El estado de construcción, las pruebas ejecutadas y sus hashes se conservan en `evidencias/construccion-e2e-scrum504.json`; la aceptación E2E viva no se marca aprobada sin ejecutar el destino correspondiente.
+
+La matriz real pasó los 71 pasos y la entrada node:test pasó sin omisiones; ver [evidencia actual](11-Ejecucion-E2E-Real.md).

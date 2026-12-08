@@ -55,4 +55,4 @@ Source: opsxj:orchestrate:new
 
 ## Estado local observado
 
-65 pruebas locales correctas (55 nuevas y 10 de regresión), sin publicación ni merge de la implementación. Login real de Gestión y MySQL 5.1 pendientes de destino aislado autorizado. La revisión integral permanece sin aprobar; los commits de entrega y traspaso definitivo siguen pendientes.
+Implementación local y 51 tareas completadas. Evidencia: 65 pruebas únicas previas; doce casos de integración repetidos con éxito en MySQL 5.1.37-community mediante MySql.Data 9.5 y base aislada eliminada; matriz viva de 71 pasos con tres logins y entrada node:test sin omisiones; revocación con JWT previo/restauración verificada. Entrega local administrada y commits locales disponibles. La validación documental final y el estado arquitectónico se consultan en architecture-review.json. Sin publicación ni merge remoto de la implementación.

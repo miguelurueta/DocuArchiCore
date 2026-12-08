@@ -1,14 +1,11 @@
 {
   "issueKey": "SCRUM-504",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-12-08T18:19:50.830863+00:00",
-  "status": "in_progress",
-  "approved": false,
-  "scope": "Ocho consultas y soporte compartido implementados localmente; sin aceptación integral ni publicación automática.",
-  "pendingAcceptance": [
-    "Completar matriz viva del tercer perfil: usuario 136 con acceso vencido 2026-12-06; pendiente autorizacion de vigencia o identidad alternativa",
-    "Cerrar documentacion y entrega local con evidencia vigente; sin publicacion automatica"
-  ],
+  "reviewedAtUtc": "2026-12-08T21:51:04.986196+00:00",
+  "status": "approved",
+  "approved": true,
+  "scope": "Ocho consultas RBAC y soporte compartido aprobados localmente con evidencia; comandos futuros y publicacion remota fuera de esta aceptacion.",
+  "pendingAcceptance": [],
   "apiErrorReview": {
     "scope": "new_api",
     "reason": "R01..R07/R16 nuevos con shared support; no se aceptan APIs de escritura futuras por estas pruebas.",
@@ -508,21 +505,23 @@
   "documentationReview": {
     "reportPath": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/validacion-documental-e2e-real.json",
     "sourceDigest": "02a1d367cbca0498da8658cd436762ee83c0a2a8b7e5c8797cf80a52be4ea34a",
-    "limit": "Correspondencia estructural del alcance explicito; la matriz de tres logins sigue pendiente y la validacion runtime se acredita por evidencias separadas.",
-    "evidencePath": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/validacion-documental-e2e-real.json"
+    "limit": "Correspondencia estructural del alcance explicito; la matriz HTTP y las transacciones se acreditan mediante evidencias runtime separadas.",
+    "evidencePath": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/validacion-documental-e2e-real.json",
+    "status": "passed"
   },
   "e2eConstruction": {
     "evidencePath": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/construccion-e2e-scrum504.json",
     "localTestsPassed": 50,
-    "liveExecuted": false,
+    "liveExecuted": true,
     "privateProfilesConfigured": true,
-    "databaseProvisioningPending": true
+    "databaseProvisioningPending": false,
+    "liveEvidencePath": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/e2e-login-real-completo.json"
   },
   "bootstrapApplied": {
     "evidencePath": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/bootstrap-inicial-aplicado.json",
     "scope": "Bootstrap inicial autorizado: dos permisos, perfil y asignacion a 141",
     "verifiedFreshConnection": true,
-    "e2eRemainingProvisioningPending": true
+    "e2eRemainingProvisioningPending": false
   },
   "bootstrapConsultasApplied": {
     "evidencePath": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/bootstrap-consulta-auditoria-aplicado.json",
@@ -553,10 +552,15 @@
       "evidence": "evidencias/integracion-mysql51-real.json"
     },
     "threeProfileMatrix": {
-      "outcome": "partial",
-      "verifiedSteps": 44,
-      "blockedProfile": "rbacSinCapacidades",
-      "evidence": "evidencias/e2e-login-real-parcial.json"
+      "outcome": "passed",
+      "verifiedSteps": 71,
+      "profiles": 3,
+      "evidence": "evidencias/e2e-login-real-completo.json",
+      "nodeTest": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      }
     },
     "authentication401": {
       "passed": 16,
@@ -567,6 +571,12 @@
       "restored": true,
       "evidence": "evidencias/jwt-previo-revocacion-real.json"
     },
-    "preparationEvidence": "evidencias/preparacion-e2e-real.json"
+    "preparationEvidence": "evidencias/preparacion-e2e-real.json",
+    "negativeIdentityWindow": {
+      "usuarioId": 136,
+      "validThrough": "2026-12-09",
+      "rbacMemberships": 0,
+      "evidence": "evidencias/vigencia-identidad-negativa.json"
+    }
   }
 }
