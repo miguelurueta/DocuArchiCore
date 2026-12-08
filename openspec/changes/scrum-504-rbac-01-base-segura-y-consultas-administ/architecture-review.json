@@ -1,14 +1,13 @@
 {
   "issueKey": "SCRUM-504",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-12-07T23:09:14.678686+00:00",
+  "reviewedAtUtc": "2026-12-08T18:19:50.830863+00:00",
   "status": "in_progress",
   "approved": false,
   "scope": "Ocho consultas y soporte compartido implementados localmente; sin aceptación integral ni publicación automática.",
   "pendingAcceptance": [
-    "Login real de Gestion en destino aislado autorizado y entrega local administrada",
-    "Verificar backend MySql.Data 9.5 contra MySQL 5.1.37-community observado; helper heredado de lectura no acredita esa compatibilidad",
-    "Provisionamiento y aislamiento acreditado por destino real; no ejecutar DDL/DML reales automaticamente"
+    "Completar matriz viva del tercer perfil: usuario 136 con acceso vencido 2026-12-06; pendiente autorizacion de vigencia o identidad alternativa",
+    "Cerrar documentacion y entrega local con evidencia vigente; sin publicacion automatica"
   ],
   "apiErrorReview": {
     "scope": "new_api",
@@ -507,9 +506,10 @@
     ]
   },
   "documentationReview": {
-    "reportPath": ".tmp/scrum504-documentacion-report.json",
+    "reportPath": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/validacion-documental-e2e-real.json",
     "sourceDigest": "02a1d367cbca0498da8658cd436762ee83c0a2a8b7e5c8797cf80a52be4ea34a",
-    "limit": "Correspondencia estructural del alcance explícito, no aceptación de login real/motor 5.1."
+    "limit": "Correspondencia estructural del alcance explicito; la matriz de tres logins sigue pendiente y la validacion runtime se acredita por evidencias separadas.",
+    "evidencePath": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/validacion-documental-e2e-real.json"
   },
   "e2eConstruction": {
     "evidencePath": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/construccion-e2e-scrum504.json",
@@ -540,5 +540,33 @@
     "fixtureCasesPassed": 23,
     "configuredBodyMatchesAppliedCopy": true,
     "realDatabaseWritesThisUpdate": false
+  },
+  "runtimeValidation": {
+    "localDelivery": "development_verified",
+    "productionHost": true,
+    "mysqlVersion": "5.1.37-community",
+    "mysqlProvider": "MySql.Data 9.5",
+    "integrationTests": {
+      "passed": 12,
+      "total": 12,
+      "isolatedDatabaseRemoved": true,
+      "evidence": "evidencias/integracion-mysql51-real.json"
+    },
+    "threeProfileMatrix": {
+      "outcome": "partial",
+      "verifiedSteps": 44,
+      "blockedProfile": "rbacSinCapacidades",
+      "evidence": "evidencias/e2e-login-real-parcial.json"
+    },
+    "authentication401": {
+      "passed": 16,
+      "evidence": "evidencias/http-401-ocho-rutas-real.json"
+    },
+    "oldJwtRevocation": {
+      "passed": true,
+      "restored": true,
+      "evidence": "evidencias/jwt-previo-revocacion-real.json"
+    },
+    "preparationEvidence": "evidencias/preparacion-e2e-real.json"
   }
 }

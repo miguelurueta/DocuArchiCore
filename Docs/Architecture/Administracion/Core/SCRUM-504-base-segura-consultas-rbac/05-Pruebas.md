@@ -10,7 +10,7 @@ Comandos ejecutados: dotnet build ../DocuArchi.Api/DocuArchi.Api.csproj --no-res
 
 Inventario E2E reutilizado: npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope rbac --format json. Detecta runner/escenarios existentes, pero inventario no es ejecución. El reconstructor general compiló y detuvo el arranque/Swagger con local_delivery_pending: completar la entrega local administrada antes de una prueba viva del host principal. No se omitió esa barrera ni se atribuyó aceptación a un servidor de otra versión.
 
-Pendientes explícitos: login real de Gestión y validación del host principal tras local-delivery; confirmar y verificar la versión real del motor objetivo; instalación y acreditación de aislamiento por destino real; validación de las APIs futuras 505/506 cuando existan. Estos pendientes impiden declarar aceptación integral o publicar automáticamente. DOC verifica correspondencia del alcance propio con fuentes, no el cumplimiento runtime de esos pendientes.
+Pendiente de aceptación: completar la matriz del tercer perfil después de resolver su vigencia de acceso. La entrega local, el host Production y la compatibilidad del proveedor real con MySQL 5.1 ya se verificaron; resultados y límites actuales en [ejecución real](11-Ejecucion-E2E-Real.md). Las APIs futuras 505/506 conservan su propia validación.
 
 
 SQL manual validado externamente en una segunda base sintética: ensayo de bootstrap conserva 2 capacidades,
@@ -21,6 +21,6 @@ de funciones criptográficas nuevas de MySQL para afirmar compatibilidad 5.1 que
 
 Reutilización E2E contrastada con fuentes: [revisión de runners, escenarios y límites](08-Revision-E2E-Reutilizable.md). Los 30 casos del soporte y el plan seco no son ejecución E2E viva ni se suman a los 65 casos RBAC.
 
-Suite E2E construida: [tres perfiles, login, ocho rutas y oráculos de dominio](09-E2E-Consultas-RBAC.md). Pruebas locales del runner y sus dependencias: evidencia separada en `evidencias/construccion-e2e-scrum504.json`. La integración HTTP local del runner usa un servidor doble; la entrada viva queda deshabilitada sin su flag explícito y la configuración local actual aún no declara el fixture ni los tres perfiles nuevos.
+Suite E2E construida sobre soporte existente: [contrato del runner](09-E2E-Consultas-RBAC.md). La configuración privada de las personas 141/140/136 y el estado aplicado están en [perfiles](10-Perfiles-E2E-Preparados.md). Pasaron 50 pruebas locales del runner/soporte (20 del ticket y 30 reutilizadas); estas cifras no equivalen a una matriz viva.
 
-Preparación posterior: [configuración privada de los usuarios 141, 140 y 136](10-Perfiles-E2E-Preparados.md), con contexto real verificado por lectura y sin concesiones aplicadas. Pasaron 50 pruebas locales del soporte y runner (20 del ticket y 30 reutilizadas). `config.scrum504.local.json` resuelve las credenciales existentes y conserva una guarda previa al login mientras el bootstrap, ampliación y fixture de BD estén pendientes. La inspección observó MySQL 5.1.37-community; falta validar el backend/proveedor actual contra ese motor.
+Ejecución posterior: [resultados reales](11-Ejecucion-E2E-Real.md), 44 pasos de matriz parcial, 16 comprobaciones de autenticación y revocación con JWT previo restaurada. Las doce pruebas de integración existentes pasaron además contra MySQL 5.1.37-community con el proveedor MySql.Data 9.5 en base aislada eliminada. El tercer login está pendiente por vigencia vencida del usuario 136. La aceptación integral continúa abierta.

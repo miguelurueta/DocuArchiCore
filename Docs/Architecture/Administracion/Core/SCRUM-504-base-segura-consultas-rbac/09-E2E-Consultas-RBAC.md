@@ -48,7 +48,7 @@ npm.cmd --prefix Tools/e2e-agent run test:scrum504
 Ejecutar el recorrido con login real una vez completada la configuración local del destino:
 
 ```powershell
-npm.cmd --prefix Tools/e2e-agent run e2e:scrum504 -- --config config.local.json
+npm.cmd --prefix Tools/e2e-agent run e2e:scrum504 -- --config config.scrum504.local.json
 ```
 
 El `--prefix` ejecuta el script dentro de `Tools/e2e-agent`; allí se resuelve ese path relativo. Alternativamente, usar la entrada de test existente:
@@ -64,6 +64,6 @@ node --test Tools/e2e-agent/test/scrum504RbacConsultas.live.e2e.test.js
 
 La ejecución real escribe reportes con el `reporter` existente en `Tools/e2e-agent/reports/`, ignorado por git. Conserva estados, pasos, correlaciones, conteos, verificaciones y códigos de fallo controlados. No conserva JWT, credenciales, muestras de fichas, IDs resueltos en paths ni cuerpos de errores del proveedor. La configuración completa no se escribe al reporte.
 
-La propiedad `outcome=passed` acredita la matriz de lectura ejecutada, no una transición de concesiones. La revocación con JWT previo sigue pendiente de un fixture de transición controlado: este runner no modifica asignaciones ni crea endpoints de SCRUM-505/506. La integración MySQL del backend cubre esa lógica por separado. Las pruebas locales del runner y el modo seco tampoco sustituyen login real, base real o navegación React.
+La propiedad `outcome=passed` acredita la matriz de lectura ejecutada, no una transición de concesiones. La revocación con JWT previo se ejecutó posteriormente mediante un control externo acotado y restaurado, con evidencia separada en [ejecución real](11-Ejecucion-E2E-Real.md): este runner no modifica asignaciones ni crea endpoints de SCRUM-505/506. La integración MySQL del backend cubre esa lógica por separado. Las pruebas locales del runner y el modo seco tampoco sustituyen login real, base real o navegación React.
 
 El estado de construcción, las pruebas ejecutadas y sus hashes se conservan en `evidencias/construccion-e2e-scrum504.json`; la aceptación E2E viva no se marca aprobada sin ejecutar el destino correspondiente.

@@ -1,0 +1,33 @@
+{
+  "issueKey": "SCRUM-504",
+  "recordedAtUtc": "2026-12-08T17:41:06.262Z",
+  "runtime": "Production",
+  "actorId": 140,
+  "scope": "Un enlace del perfil E2E creado por SCRUM-504; restauracion final",
+  "steps": [
+    {
+      "id": "jwt-previo-antes",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "id": "jwt-previo-tras-revocacion",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "id": "jwt-nuevo-sin-concesion",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "id": "jwt-previo-tras-restauracion",
+      "status": 200,
+      "expected": 200
+    }
+  ],
+  "outcome": "passed",
+  "restored": true,
+  "newJwtRemovedClaim": true,
+  "restoredNewJwtHasClaim": true
+}

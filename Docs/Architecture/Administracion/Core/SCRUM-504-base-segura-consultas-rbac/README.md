@@ -14,4 +14,6 @@ Revisión quirúrgica del soporte existente: [E2E reutilizables y cobertura pend
 
 Suite construida sobre ese soporte: [E2E de consultas RBAC, configuración y comandos](09-E2E-Consultas-RBAC.md). La ejecución contra el destino real sigue separada de las pruebas locales del runner.
 
-Configuración local con tres identidades existentes: [perfiles preparados y bootstrap canónico pendiente](10-Perfiles-E2E-Preparados.md).
+Configuración local con tres identidades existentes: [perfiles preparados y estado aplicado](10-Perfiles-E2E-Preparados.md).
+
+Resultados actuales: [ejecución real y bloqueo del tercer login](11-Ejecucion-E2E-Real.md).

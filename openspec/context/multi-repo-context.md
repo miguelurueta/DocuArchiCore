@@ -1,17 +1,17 @@
 # Multi-Repo Context
 
-Generado UTC: 2026-12-08T03:52:26.505225+00:00. SCRUM-504. Fuente de alcance: `openspec/context/repo-catalog.json`.
+Generado UTC: 2026-12-08T18:21:47.701130+00:00. SCRUM-504. Fuente de alcance: `openspec/context/repo-catalog.json`.
 Se inspeccionan solo los repositorios canónicos del catálogo; se excluyen worktrees históricos, copias temporales y frontend sin impacto en este ticket.
 
 | Repo | Rol | Rama | HEAD | Proyecto |
 |---|---|---|---|---|
-| DocuArchiCore | coordinator-api-core | scrum-504-rbac-01-base-segura-y-consultas-administ | fb92b8b0e22610134b4742e5accb042072dbd678 | DocuArchiCore.csproj |
-| DocuArchi.Api | api-boundary | scrum-504-rbac-01-base-segura-y-consultas-administ | 915b43f2299e2f4da212b93b3bc9fa9c7267782e | DocuArchi.Api.csproj |
+| DocuArchiCore | coordinator-api-core | local-delivery/scrum-504 | fd455252337153d732a2ca90ce944842efe90b77 | DocuArchiCore.csproj |
+| DocuArchi.Api | api-boundary | scrum-504-rbac-01-base-segura-y-consultas-administ | 255e5d6e64a765224b336bf0340447b559bae11d | DocuArchi.Api.csproj |
 | DocuArchiCore.Abstractions | abstractions-contracts | main | d3208150e16bdebeeddbbb50b018fedd77f0fd65 | DocuArchiCore.Abstractions.csproj |
-| MiApp.DTOs | dto-contracts | scrum-504-rbac-01-base-segura-y-consultas-administ | ca5b728ac8c3785930f42c8a654136ba3a1ee1dd | MiApp.DTOs.csproj |
-| MiApp.Models | domain-data-models | scrum-504-rbac-01-base-segura-y-consultas-administ | 431b0fd27d11b764a3268fb27a72c20b98d7d829 | MiApp.Models.csproj |
-| MiApp.Repository | persistence | scrum-504-rbac-01-base-segura-y-consultas-administ | 30d5d4cff265534f6939b528fd11e99c8a0b8a77 | MiApp.Repository.csproj |
-| MiApp.Services | application-services | scrum-504-rbac-01-base-segura-y-consultas-administ | e5b862439afad83d66e3642eb05b94b6b61f6435 | MiApp.Services.csproj |
+| MiApp.DTOs | dto-contracts | local-delivery/scrum-504 | ab402b97f5f9e2be99c20811d6ecf9ec7e904a19 | MiApp.DTOs.csproj |
+| MiApp.Models | domain-data-models | local-delivery/scrum-504 | 9f3cb95c979ab7df027876176290f6877630dc38 | MiApp.Models.csproj |
+| MiApp.Repository | persistence | local-delivery/scrum-504 | 301601d4f64db252d897fa45927640c161c9abd0 | MiApp.Repository.csproj |
+| MiApp.Services | application-services | local-delivery/scrum-504 | 105362a27f446f12b2b6a639b3a652aa9ba08425 | MiApp.Services.csproj |
 | DocuArchiCore.Web | legacy-ui-shell | main | 355b35769cac8493dcea05990e6caea6487796fd | DocuArchiCore.Web.csproj |
 
 ## Contratos y límites

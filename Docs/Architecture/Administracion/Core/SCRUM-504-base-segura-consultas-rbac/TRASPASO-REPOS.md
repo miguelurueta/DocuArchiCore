@@ -18,4 +18,6 @@ Commits locales revisados de las fuentes compartidas:
 | MiApp.Repository | `301601d4f64db252d897fa45927640c161c9abd0` |
 | MiApp.Services | `105362a27f446f12b2b6a639b3a652aa9ba08425` |
 
-Contratos: [API](05-Contratos-Api.md), [funciones](04-Funciones.md), [pruebas](05-Pruebas.md). Evidencia por norma y hash en `openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/architecture-review.json`: `apiErrorReview`, `codeReadabilityReview` y revisión documental local. El login real y la compatibilidad del proveedor con MySQL 5.1 siguen en ejecución.
+Contratos: [API](05-Contratos-Api.md), [funciones](04-Funciones.md), [pruebas](05-Pruebas.md). Evidencia por norma y hash en `openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/architecture-review.json`: `apiErrorReview`, `codeReadabilityReview` y revisión documental local. La compatibilidad del proveedor con MySQL 5.1 pasó doce casos de integración. El login real pasó administrador/lector; el tercer login está bloqueado por vigencia vencida. Ver 11-Ejecucion-E2E-Real.md.
+
+Ajuste posterior del fixture de integraci?n aislado (solo pruebas): DocuArchi.Api `255e5d6e64a765224b336bf0340447b559bae11d`. Permite conexi?n privada restringida a localhost y bases `scrum504_fixture` o `scrum504_fixture_<12 hex>`; rechaza docuarchi. Se ejecutaron doce casos contra MySQL 5.1 sin omisiones.
