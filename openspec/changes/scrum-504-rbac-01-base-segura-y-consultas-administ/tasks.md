@@ -130,3 +130,7 @@ Desglose concreto de 58.1 aplicado tras la instrucción de implementación. Evid
 ## Cierre local de ampliación
 
 D-13..D-17/RQ-18..RQ-22 implementados. Evidencia vigente: ampliacion-mysql51-real.json (74/74, cero omitidas, motor 5.1.37, fixture eliminado), ampliacion-legibilidad.json (56 miembros) y ampliacion-validacion-documental.json (322 símbolos, 44 diagramas, 10 casos). React intacto y fuera de aceptación; el host abierto conserva versión cargada anterior. Sin publicación remota ni DML en docuarchi.
+
+## Cierre de integración remota
+
+- [x] 79.1 [S] Incorporar el manifiesto inmutable propio de SCRUM-504 con Core funcional y los cinco repos backend mergeados, conservando Abstractions sin cambios. Área: `build-manifest.json` y `evidencias/manifiesto-integracion-ci.json`. Origen: D-12/RQ-17 y composición final. Verificación: contrato y accesibilidad remota de los siete SHA aprobados mediante `multirepo-manifest.ps1 -Command validate -VerifyRemote`; la ejecución 48367700047 seleccionó incorrectamente SCRUM-241 porque faltaba este manifiesto. El nuevo CI queda pendiente; no se alteran workflows, React ni APIs.
