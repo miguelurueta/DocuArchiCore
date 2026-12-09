@@ -3,8 +3,8 @@
   "status": "pending",
   "approved": false,
   "reviewedAtUtc": "2026-11-23T20:53:57.864604+00:00",
-  "scope": "Previous local atomic preparation review retained as historical evidence; current complete integration review is pending after broader audit.",
-  "commitSha": "2c82c6876032ba8b0ab695a7d3e50755cc543f7a",
+  "scope": "SCRUM-248 documentary correction verified locally; complete ticket approval remains pending contract, CI and final integration.",
+  "commitSha": "4b6e345d7b486f62d6478647d2d36908f5b35fe8",
   "implementationCommits": {
     "MiApp.Repository": "0226c388ebbc5b7d3d80272278f0986de1cdb2ad"
   },
@@ -81,13 +81,13 @@
   "deploymentApproved": false,
   "publicationScope": "partial_draft_backup",
   "documentationReview": {
-    "status": "passed_for_scrum248_local_scope_only",
+    "status": "passed_for_scrum248_local_scope",
     "sourceDigest": "203582a3165fcabc5fe7c42ea13b6ed0cc8efcf94a199824c02baf709f67e593",
-    "fingerprint": "f46a58b92d0f90140a60e23a3e8bdf4ac1f51ef90391c0ab741e4e001f8321b0",
+    "fingerprint": "c8323ceff4740d5347a44119ebaa12cba0985e0123d00cbb2bc4234b3940e7a2",
     "symbols": 47,
     "diagrams": 5,
     "useCases": 4,
-    "reason": "Complete historical document integration remains failed; this result covers only declared SCRUM-248 local scope."
+    "reportSha256": "7acd595af13a4d7a9625e5e16c649b28ee22d5deccfe0482b79b9688fd52d24d"
   },
   "validationScope": {
     "localBuildAnd102FocusedTests": "passed",
@@ -95,6 +95,32 @@
     "externalCertimail": "blocked_contract_missing"
   },
   "comprehensiveAudit": {
+    "date": "2026-12-09",
+    "recordedAtUtc": "2026-12-09T22:34:11.065059+00:00",
+    "status": "passed_local_documentary_correction",
+    "report": "Docs/Email/Despacho/Core/SCRUM-248-proveedor-certimail/14-Correccion-Validadores-Documentales.md",
+    "functionalCommit": "4b6e345d7b486f62d6478647d2d36908f5b35fe8",
+    "previousDocumentaryFailuresResolved": 13,
+    "fullSuite": {
+      "total": 342,
+      "passed": 337,
+      "failed": 0,
+      "skipped": 5
+    },
+    "focusedTests": 29,
+    "newMutationCases": 7,
+    "protectedDiagramsUnchanged": 9,
+    "buildErrors": 0,
+    "ticketComplete": false,
+    "mergeApproved": false,
+    "remaining": [
+      "Contract and transport Certimail",
+      "Clean-checkout compiler reference preparation",
+      "Remote CI verification and final reconstruction",
+      "Five opt-in external/database checks not executed"
+    ]
+  },
+  "previousComprehensiveAudit": {
     "recordedAtUtc": "2026-11-23T22:22:37.426472+00:00",
     "status": "integration_validation_pending",
     "report": "Docs/Email/Despacho/Core/SCRUM-248-proveedor-certimail/12-Auditoria-Integral-Email.md",
@@ -117,5 +143,33 @@
     "scrum247LocalValidation": "blocked_missing_compiled_reference_prerequisites",
     "ticketComplete": false,
     "mergeApproved": false
+  },
+  "documentaryCorrectionReview": {
+    "reviewedBy": "Codex: direct review of Roslyn context, explicit composition and strict comparisons",
+    "reviewedAtUtc": "2026-12-09T22:34:11.067344+00:00",
+    "sourceHashes": [
+      {
+        "path": "tests/EmailRepository.Tests/EmailDocumentationComposition.cs",
+        "sha256": "b855f399f2b3561f03db8f09ce513d837974c9f3978f94946d174c10a0de6983"
+      },
+      {
+        "path": "tests/EmailRepository.Tests/EmailDocumentationCompositionTests.cs",
+        "sha256": "c7e3dae0a608e7a12a2745e36079ffd0be33934f78d309fa658fa5eef664882e"
+      },
+      {
+        "path": "tests/EmailRepository.Tests/EmailArchitectureDocumentationContractTests.cs",
+        "sha256": "826c3307891be56271b54c4d29013f6d96512950dc4aab2ef277ea3e41b38b32"
+      },
+      {
+        "path": "tests/EmailRepository.Tests/Scrum244DocumentationContractTests.cs",
+        "sha256": "f6dfc0b557c80a297ff08e0bf42e17593467240eca34cd00cc00d4d83d2e71d9"
+      },
+      {
+        "path": "tests/EmailRepository.Tests/Scrum246DocumentationContractTests.cs",
+        "sha256": "cdf8379250f453ba56714641172a750c742c2fb7345c8f0d841e73c4aec4e5d4"
+      }
+    ],
+    "result": "passed_for_current_fix",
+    "reason": "No wildcard exclusions, deletions or runtime expectation generation. Exact preimages and historical document hashes; old checks remain active. Full suite and mutations passed."
   }
 }

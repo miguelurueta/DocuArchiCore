@@ -36,27 +36,29 @@
     "compiled binaries"
   ],
   "latestComprehensiveAudit": {
-    "recordedAtUtc": "2026-11-23T22:22:37.426472+00:00",
-    "status": "integration_validation_pending",
-    "report": "Docs/Email/Despacho/Core/SCRUM-248-proveedor-certimail/12-Auditoria-Integral-Email.md",
-    "buildErrors": 0,
-    "buildWarnings": 310,
+    "date": "2026-12-09",
+    "recordedAtUtc": "2026-12-09T22:34:11.065059+00:00",
+    "status": "passed_local_documentary_correction",
+    "report": "Docs/Email/Despacho/Core/SCRUM-248-proveedor-certimail/14-Correccion-Validadores-Documentales.md",
+    "functionalCommit": "4b6e345d7b486f62d6478647d2d36908f5b35fe8",
+    "previousDocumentaryFailuresResolved": 13,
     "fullSuite": {
-      "total": 335,
-      "passed": 317,
-      "failed": 13,
+      "total": 342,
+      "passed": 337,
+      "failed": 0,
       "skipped": 5
     },
-    "failureScope": "Legacy documentary scope does not compose SCRUM-248 additions; Roslyn context and historical inventories require correction.",
-    "ci": "jobs_not_started_billing_or_spending_limit",
-    "oldCommits": {
-      "localOnly": 6,
-      "activeUnpublished": 0,
-      "review": "Historical code/documentation superseded; do not cherry-pick into current code."
-    },
-    "manualToolsPendingSeparateReview": 2,
-    "scrum247LocalValidation": "blocked_missing_compiled_reference_prerequisites",
+    "focusedTests": 29,
+    "newMutationCases": 7,
+    "protectedDiagramsUnchanged": 9,
+    "buildErrors": 0,
     "ticketComplete": false,
-    "mergeApproved": false
+    "mergeApproved": false,
+    "remaining": [
+      "Contract and transport Certimail",
+      "Clean-checkout compiler reference preparation",
+      "Remote CI verification and final reconstruction",
+      "Five opt-in external/database checks not executed"
+    ]
   }
 }
