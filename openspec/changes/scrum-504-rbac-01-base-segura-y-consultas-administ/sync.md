@@ -17,8 +17,8 @@ Use this template at the start of each Jira ticket (`SCRUM-504`) to decide exact
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | implementation_required | Contratos de consultas RBAC paginadas. | done | https://github.com/miguelurueta/MiApp.DTOs/pull/211 | pending | merged |
-| MiApp.Services | yes | implementation_required | Ámbito, autorización, diagnóstico, delegación y casos de consulta. | pending | n/a | pending | waiting_dependencies |
-| MiApp.Repository | yes | implementation_required | Consultas vigentes, unidad transaccional y eventos compartidos. | done | https://github.com/miguelurueta/MiApp.Repository/pull/236 | pending | ci_pending |
+| MiApp.Services | yes | implementation_required | Ámbito, autorización, diagnóstico, delegación y casos de consulta. | done | https://github.com/miguelurueta/MiApp.Services/pull/346 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | Consultas vigentes, unidad transaccional y eventos compartidos. | done | https://github.com/miguelurueta/MiApp.Repository/pull/236 | pending | merged |
 | MiApp.Models | yes | implementation_required | Contexto, proyecciones y contratos compartidos de comandos. | done | https://github.com/miguelurueta/MiApp.Models/pull/152 | pending | merged |
 
 ## Operating Rule
