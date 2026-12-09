@@ -6,7 +6,7 @@
     "flowRunId":  "02fc1a0d76c04e549d05cb24f7f138bb",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-12-07T15:23:08.5766096Z",
-    "updatedAtUtc":  "2026-12-09T17:41:49.8870203Z",
+    "updatedAtUtc":  "2026-12-09T17:56:00.5794368Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -23,24 +23,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/272",
                                  "number":  272,
-                                 "state":  "ci_pending"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
                                          "runId":  "48359512152",
-                                         "conclusion":  "pending",
+                                         "conclusion":  "success",
                                          "dependencySha":  "MiApp.DTOs=daddcc7ca357bcb9d43e9afdf420c5631dd01c90;MiApp.Models=bef1dac5208fcd103267be99b39c21a2324e8292;MiApp.Repository=e089614cef42a049616723db2fa9732b3c3c317a;MiApp.Services=5510036ee9a4d6da49daa469c7cb9812bcfe1f4b",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-12-09T17:55:55.9393264Z",
                                          "errorCode":  "",
-                                         "nextAction":  "CI was restarted for the newly merged dependency SHA."
+                                         "nextAction":  "PR is ready to merge."
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "d3bb3753fe26b8978d66947f2c259a20d2c3dd44",
+                                    "mergedAtUtc":  "2026-12-09T17:55:58.7779382Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "ci_pending"
+                      "status":  "merged"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -58,16 +58,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/805",
                                  "number":  805,
-                                 "state":  "waiting_dependencies"
+                                 "state":  "ci_pending"
                              },
                       "validation":  {
                                          "mode":  "not_required",
-                                         "runId":  "",
+                                         "runId":  "48364829921",
                                          "conclusion":  "pending",
-                                         "dependencySha":  "",
+                                         "dependencySha":  "DocuArchi.Api=d3bb3753fe26b8978d66947f2c259a20d2c3dd44;MiApp.DTOs=daddcc7ca357bcb9d43e9afdf420c5631dd01c90;MiApp.Models=bef1dac5208fcd103267be99b39c21a2324e8292;MiApp.Repository=e089614cef42a049616723db2fa9732b3c3c317a;MiApp.Services=5510036ee9a4d6da49daa469c7cb9812bcfe1f4b",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: DocuArchi.Api: ci_pending"
+                                         "nextAction":  "CI was restarted for the newly merged dependency SHA."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -75,7 +75,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "waiting_dependencies"
+                      "status":  "ci_pending"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
