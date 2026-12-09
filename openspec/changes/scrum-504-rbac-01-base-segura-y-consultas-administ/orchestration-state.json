@@ -13,7 +13,12 @@
       "impact": "yes",
       "impactType": "implementation_required",
       "reason": "Diez GET de consulta RBAC, políticas y frontera HTTP Production; ampliación aditiva validada.",
-      "dependsOn": [],
+      "dependsOn": [
+        "MiApp.Services",
+        "MiApp.DTOs",
+        "MiApp.Models",
+        "MiApp.Repository"
+      ],
       "branch": "scrum-504-rbac-01-base-segura-y-consultas-administ",
       "pr": {
         "url": "n/a",
@@ -42,7 +47,13 @@
       "impact": "yes",
       "impactType": "implementation_required",
       "reason": "orquestador openspec central",
-      "dependsOn": [],
+      "dependsOn": [
+        "MiApp.DTOs",
+        "MiApp.Models",
+        "MiApp.Repository",
+        "MiApp.Services",
+        "DocuArchi.Api"
+      ],
       "branch": "scrum-504-rbac-01-base-segura-y-consultas-administ",
       "pr": {
         "url": "n/a",
@@ -158,7 +169,11 @@
       "impact": "yes",
       "impactType": "implementation_required",
       "reason": "Ámbito, autorización, diagnóstico, delegación y casos de consulta.",
-      "dependsOn": [],
+      "dependsOn": [
+        "MiApp.DTOs",
+        "MiApp.Models",
+        "MiApp.Repository"
+      ],
       "branch": "scrum-504-rbac-01-base-segura-y-consultas-administ",
       "pr": {
         "url": "n/a",
@@ -187,7 +202,9 @@
       "impact": "yes",
       "impactType": "implementation_required",
       "reason": "Consultas vigentes, unidad transaccional y eventos compartidos.",
-      "dependsOn": [],
+      "dependsOn": [
+        "MiApp.Models"
+      ],
       "branch": "scrum-504-rbac-01-base-segura-y-consultas-administ",
       "pr": {
         "url": "n/a",

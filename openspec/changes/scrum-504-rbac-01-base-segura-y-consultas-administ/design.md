@@ -52,3 +52,26 @@ Solicitud de implementación posterior al análisis C01–C09. Contexto actualiz
 | D-17 | R16 conserva Id numérico y añade IdExacto decimal invariant y ClaveEvento=Origen+':'+IdExacto. Representación calculada desde ulong antes de serializar, sin redondeo. Se conserva motivo privado excluido, búsqueda por perfil, filtros/capacidad independientes, envoltorio y códigos/estados existentes. No convertir GET a POST dinámico ni cambiar naming global. |
 
 Las dos rutas nuevas son decisiones concretas para las brechas acreditadas, no comandos de SCRUM-505/506. Solo se aceptan tras contrato HTTP Production, pruebas unitarias/integración/E2E HTTP con fixture aislado y evidencia ERR/LEG/DOC actual. Ningún resultado certifica UI React. La validación documental se actualiza para diez APIs con cuatro diagramas propios cada una.
+
+## PR Composition Strategy
+
+Strategy: multi_repo_compatible_sequence
+
+Topology template: none
+
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/805
+
+Full reconstruct policy: final_pr_only
+
+PR Plan:
+
+| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
+|---|---|---|---|---|---|
+| 1 | MiApp.DTOs | implementation | repo_build | none | Contratos aditivos y build del repositorio correctos |
+| 2 | MiApp.Models | implementation | repo_build | none | Modelos internos aditivos y build del repositorio correctos |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.Models | Queries autorizadas, snapshot y fixture MySQL correctos |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository | Mapping, filtros, errores y compatibilidad correctos |
+| 5 | DocuArchi.Api | consumer | repo_build | MiApp.Services, MiApp.DTOs, MiApp.Models, MiApp.Repository | Contrato HTTP Production y políticas correctos |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api | Cinco PR backend mergeadas, reconstrucción integrada y API acreditadas, ERR/LEG/DOC vigentes |
+
+La secuencia conserva los contratos previos y añade proyecciones/rutas. Repos sin impacto (Abstractions/Web) permanecen sin PR. React no participa. El flujo publica y verifica CI según cada fila; no marcar una validación local como CI remoto ni fusionar con checks pendientes o fallidos.
