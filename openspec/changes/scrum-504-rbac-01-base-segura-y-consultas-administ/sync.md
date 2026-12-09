@@ -12,12 +12,12 @@ Use this template at the start of each Jira ticket (`SCRUM-504`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | Diez GET de consulta RBAC, políticas y frontera HTTP Production; ampliación aditiva validada. | pending | n/a | pending | waiting_dependencies |
+| DocuArchi.Api | yes | implementation_required | Diez GET de consulta RBAC, políticas y frontera HTTP Production; ampliación aditiva validada. | done | https://github.com/miguelurueta/DocuArchi.Api/pull/272 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/805 | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | implementation_required | Contratos de consultas RBAC paginadas. | done | https://github.com/miguelurueta/MiApp.DTOs/pull/211 | pending | merged |
-| MiApp.Services | yes | implementation_required | Ámbito, autorización, diagnóstico, delegación y casos de consulta. | done | https://github.com/miguelurueta/MiApp.Services/pull/346 | pending | ci_pending |
+| MiApp.Services | yes | implementation_required | Ámbito, autorización, diagnóstico, delegación y casos de consulta. | done | https://github.com/miguelurueta/MiApp.Services/pull/346 | pending | merged |
 | MiApp.Repository | yes | implementation_required | Consultas vigentes, unidad transaccional y eventos compartidos. | done | https://github.com/miguelurueta/MiApp.Repository/pull/236 | pending | merged |
 | MiApp.Models | yes | implementation_required | Contexto, proyecciones y contratos compartidos de comandos. | done | https://github.com/miguelurueta/MiApp.Models/pull/152 | pending | merged |
 
