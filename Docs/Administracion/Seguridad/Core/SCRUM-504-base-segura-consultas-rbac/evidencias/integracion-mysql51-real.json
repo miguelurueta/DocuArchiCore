@@ -1,0 +1,66 @@
+﻿{
+    "issueKey":  "SCRUM-504",
+    "recordedAtUtc":  "2026-12-08T18:17:50.6606644Z",
+    "fixtureDatabase":  "scrum504_fixture_febcccd11360",
+    "productionDatabaseWrites":  0,
+    "fixtureDeleted":  true,
+    "outcome":  "passed",
+    "serverVersion":  "5.1.37-community",
+    "tests":  {
+                  "notExecuted":  0,
+                  "failed":  0,
+                  "total":  12,
+                  "passed":  12
+              },
+    "cases":  [
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Revocar_autoridad_vigente_deniega_antes_de_revelar_recurso",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Auditoria_combina_historia_y_tres_familias_sin_permiso_ficticio",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Pagina_y_total_real_no_dependen_del_numero_de_filas_retornadas",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Union_efectiva_conserva_dos_origenes_y_sobrevive_a_revocar_una_via",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Resultado_interno_invalido_no_se_atribuye_al_body_del_cliente",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Relaciones_conservan_estados_y_destinatario_multiple",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Fallo_de_evento_revierte_mutacion_y_no_fabrica_exito",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Replay_conserva_impacto_y_necesidad_de_login_del_resultado_original",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Dos_comandos_concurrentes_con_misma_key_aplican_una_sola_vez",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Key_global_reproduce_resultado_y_detecta_otra_familia_o_actor",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Fuente_inexistente_conserva_causa_del_proveedor",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Ocho_rutas_http_usando_servicio_y_repositorio_mysql_reales",
+                      "outcome":  "Passed"
+                  }
+              ],
+    "provider":  "MySql.Data 9.5 / IDbConnectionFactory / DapperCrudEngine / RbacUnidadTrabajo"
+}

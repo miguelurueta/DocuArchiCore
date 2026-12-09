@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "scenario": "scrum-364-context-read-only",
+  "ticket": "SCRUM-364",
+  "mode": "dry_run_local",
+  "steps": [
+    {
+      "id": "menu-contexto",
+      "method": "POST",
+      "path": "/api/Menu/inicioMenu",
+      "operation": "read",
+      "expectedStatuses": [
+        200
+      ],
+      "requestTransports": {
+        "body": true,
+        "queryKeys": [],
+        "headerKeys": []
+      }
+    },
+    {
+      "id": "consulta-estado",
+      "method": "GET",
+      "path": "/api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/estado",
+      "operation": "read",
+      "expectedStatuses": [
+        200
+      ],
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "desdeIdRespuestaRadicado",
+          "hastaIdRespuestaRadicado",
+          "maxDocumentos"
+        ],
+        "headerKeys": []
+      }
+    },
+    {
+      "id": "backfill-denegado",
+      "method": "POST",
+      "path": "/api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/backfill",
+      "operation": "negative",
+      "expectedStatuses": [
+        403
+      ],
+      "requestTransports": {
+        "body": true,
+        "queryKeys": [
+          "requestedPermission"
+        ],
+        "headerKeys": [
+          "X-Client-Permissions"
+        ]
+      }
+    }
+  ]
+}

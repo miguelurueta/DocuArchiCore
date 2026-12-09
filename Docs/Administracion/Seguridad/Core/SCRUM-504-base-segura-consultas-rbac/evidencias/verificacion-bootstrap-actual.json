@@ -1,0 +1,56 @@
+{
+  "issueKey": "SCRUM-504",
+  "checkedAtUtc": "2026-12-08T02:27:08.910Z",
+  "mode": "read_only",
+  "destination": {
+    "configuredAlias": "DA",
+    "configuredHost": "localhost",
+    "base_actual": "docuarchi",
+    "puerto": 3306,
+    "version_servidor": "5.1.37-community",
+    "permisos_bootstrap": 2,
+    "perfiles_bootstrap": 1,
+    "permisos_consulta": 2
+  },
+  "permissions": [
+    {
+      "id_permiso": 12,
+      "codigo": "ADM_RBAC_ASIGNAR",
+      "activo": true
+    },
+    {
+      "id_permiso": 17,
+      "codigo": "ADM_RBAC_AUDITORIA_CONSULTAR",
+      "activo": true
+    },
+    {
+      "id_permiso": 16,
+      "codigo": "ADM_RBAC_CONSULTAR",
+      "activo": true
+    },
+    {
+      "id_permiso": 13,
+      "codigo": "ADM_RBAC_REVOCAR",
+      "activo": true
+    }
+  ],
+  "canonicalProfiles": [
+    {
+      "id_perfil": 3,
+      "codigo": "ADMIN_SEGURIDAD_RBAC",
+      "nombre": "Administracion de seguridad RBAC",
+      "activo": true
+    }
+  ],
+  "memberships": [
+    {
+      "usuarioId": 141,
+      "activo": true
+    }
+  ],
+  "totals": {
+    "total_permisos": 12,
+    "total_perfiles": 2
+  },
+  "databaseWrites": 0
+}

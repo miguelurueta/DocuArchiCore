@@ -1,0 +1,2297 @@
+{
+  "issueKey": "SCRUM-504",
+  "recordedAtUtc": "2026-12-08T21:49:44.926969+00:00",
+  "outcome": "passed",
+  "environment": "Production",
+  "executions": [
+    {
+      "entry": "cli",
+      "outcome": "passed",
+      "verifiedSteps": 71,
+      "sourceReport": "Tools/e2e-agent/reports/api-e2e-scenario-scrum-504-rbac-matriz-20261208T214708Z-scrum-504-rbac-matriz/api-e2e-scenario-scrum-504-rbac-matriz-20261208T214708Z.summary.json",
+      "sourceSha256": "dbc026cbbdf45f96fc4948b89b4e87cb4e138c52f3fc495dfa2018546c47708d"
+    },
+    {
+      "entry": "node:test",
+      "outcome": "passed",
+      "verifiedSteps": 71,
+      "sourceReport": "Tools/e2e-agent/reports/api-e2e-scenario-scrum-504-rbac-matriz-20261208T214820Z-scrum-504-rbac-matriz/api-e2e-scenario-scrum-504-rbac-matriz-20261208T214820Z.summary.json",
+      "sourceSha256": "4d216cee94e9930d469aa539b748fd8548ef9ecf84d0d3f2f444e96242fa3357"
+    }
+  ],
+  "liveNodeTest": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "verifiedSteps": 71,
+  "profiles": [
+    {
+      "perfil": "rbacAdministrador",
+      "loginStatus": 200,
+      "checks": {
+        "identidadCoincide": true,
+        "contextoCoincide": true,
+        "permisosAdministrativosExactos": true,
+        "permisosSinDuplicados": true
+      }
+    },
+    {
+      "perfil": "rbacConsulta",
+      "loginStatus": 200,
+      "checks": {
+        "identidadCoincide": true,
+        "contextoCoincide": true,
+        "permisosAdministrativosExactos": true,
+        "permisosSinDuplicados": true
+      }
+    },
+    {
+      "perfil": "rbacSinCapacidades",
+      "loginStatus": 200,
+      "checks": {
+        "identidadCoincide": true,
+        "contextoCoincide": true,
+        "permisosAdministrativosExactos": true,
+        "permisosSinDuplicados": true
+      }
+    }
+  ],
+  "claims": {
+    "rbacAdministrador": {
+      "identidadCoincide": true,
+      "contextoCoincide": true,
+      "permisosAdministrativosExactos": true,
+      "permisosSinDuplicados": true
+    },
+    "fixture": {
+      "segundaPaginaVerificada": true,
+      "perfilesActivosVerificados": 2,
+      "permisosEfectivosVerificados": 2,
+      "unionExacta": true,
+      "origenesCompletos": true
+    },
+    "rbacConsulta": {
+      "identidadCoincide": true,
+      "contextoCoincide": true,
+      "permisosAdministrativosExactos": true,
+      "permisosSinDuplicados": true
+    },
+    "rbacSinCapacidades": {
+      "identidadCoincide": true,
+      "contextoCoincide": true,
+      "permisosAdministrativosExactos": true,
+      "permisosSinDuplicados": true
+    }
+  },
+  "checks": {
+    "segundaPaginaVerificada": true,
+    "perfilesActivosVerificados": 2,
+    "permisosEfectivosVerificados": 2,
+    "unionExacta": true,
+    "origenesCompletos": true
+  },
+  "steps": [
+    {
+      "id": "rbacAdministrador-perfiles",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 200,
+      "durationMs": 5,
+      "appResponseSuccess": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000002",
+        "metaStatus": "success",
+        "errorCodes": []
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            200
+          ],
+          "actual": 200
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacAdministrador-perfil",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles/{{perfilCodigo}}",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 200,
+      "durationMs": 4,
+      "appResponseSuccess": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000003",
+        "metaStatus": "success",
+        "errorCodes": []
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            200
+          ],
+          "actual": 200
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacAdministrador-permisos",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/permisos",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 200,
+      "durationMs": 3,
+      "appResponseSuccess": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000004",
+        "metaStatus": "success",
+        "errorCodes": []
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            200
+          ],
+          "actual": 200
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacAdministrador-perfil-permisos",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles/{{perfilCodigo}}/permisos",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 200,
+      "durationMs": 4,
+      "appResponseSuccess": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000005",
+        "metaStatus": "success",
+        "errorCodes": []
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            200
+          ],
+          "actual": 200
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacAdministrador-perfil-usuarios",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles/{{perfilCodigo}}/usuarios",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 200,
+      "durationMs": 4,
+      "appResponseSuccess": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000006",
+        "metaStatus": "success",
+        "errorCodes": []
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            200
+          ],
+          "actual": 200
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacAdministrador-usuario-perfiles",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/usuarios/{{usuarioId}}/perfiles",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 200,
+      "durationMs": 4,
+      "appResponseSuccess": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000007",
+        "metaStatus": "success",
+        "errorCodes": []
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            200
+          ],
+          "actual": 200
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacAdministrador-efectivos",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/usuarios/{{usuarioId}}/permisos-efectivos",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 200,
+      "durationMs": 5,
+      "appResponseSuccess": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000008",
+        "metaStatus": "success",
+        "errorCodes": []
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            200
+          ],
+          "actual": 200
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacAdministrador-auditoria",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/auditoria",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 200,
+      "durationMs": 4,
+      "appResponseSuccess": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000009",
+        "metaStatus": "success",
+        "errorCodes": []
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            200
+          ],
+          "actual": 200
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacAdministrador-pagina-invalida",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 400,
+      "durationMs": 3,
+      "appResponseSuccess": false,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:0000000A",
+        "metaStatus": "error",
+        "errorCodes": [
+          "RBAC_SOLICITUD_INVALIDA"
+        ]
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            400
+          ],
+          "actual": 400
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacAdministrador-tamano-invalido",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 400,
+      "durationMs": 2,
+      "appResponseSuccess": false,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:0000000B",
+        "metaStatus": "error",
+        "errorCodes": [
+          "RBAC_SOLICITUD_INVALIDA"
+        ]
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            400
+          ],
+          "actual": 400
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacAdministrador-offset-invalido",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 400,
+      "durationMs": 2,
+      "appResponseSuccess": false,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:0000000C",
+        "metaStatus": "error",
+        "errorCodes": [
+          "RBAC_SOLICITUD_INVALIDA"
+        ]
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            400
+          ],
+          "actual": 400
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacAdministrador-busqueda-invalida",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Buscar"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 400,
+      "durationMs": 2,
+      "appResponseSuccess": false,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:0000000D",
+        "metaStatus": "error",
+        "errorCodes": [
+          "RBAC_SOLICITUD_INVALIDA"
+        ]
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            400
+          ],
+          "actual": 400
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacAdministrador-modulo-invalido",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/permisos",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Modulo"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 400,
+      "durationMs": 2,
+      "appResponseSuccess": false,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:0000000E",
+        "metaStatus": "error",
+        "errorCodes": [
+          "RBAC_SOLICITUD_INVALIDA"
+        ]
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            400
+          ],
+          "actual": 400
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacAdministrador-filtro-no-aplicable",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles/{{perfilCodigo}}",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Buscar"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 400,
+      "durationMs": 2,
+      "appResponseSuccess": false,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:0000000F",
+        "metaStatus": "error",
+        "errorCodes": [
+          "RBAC_SOLICITUD_INVALIDA"
+        ]
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            400
+          ],
+          "actual": 400
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacAdministrador-origen-invalido",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/auditoria",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Origen"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 400,
+      "durationMs": 3,
+      "appResponseSuccess": false,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000010",
+        "metaStatus": "error",
+        "errorCodes": [
+          "RBAC_SOLICITUD_INVALIDA"
+        ]
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            400
+          ],
+          "actual": 400
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacAdministrador-usuario-invalido",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/usuarios/0/perfiles",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 400,
+      "durationMs": 2,
+      "appResponseSuccess": false,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000011",
+        "metaStatus": "error",
+        "errorCodes": [
+          "RBAC_SOLICITUD_INVALIDA"
+        ]
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            400
+          ],
+          "actual": 400
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacAdministrador-perfil-inexistente",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles/{{perfilInexistente}}",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 404,
+      "durationMs": 3,
+      "appResponseSuccess": false,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000012",
+        "metaStatus": "error",
+        "errorCodes": [
+          "RBAC_RECURSO_NO_ENCONTRADO"
+        ]
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            404
+          ],
+          "actual": 404
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacAdministrador-usuario-inexistente",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/usuarios/{{usuarioInexistente}}/perfiles",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 404,
+      "durationMs": 4,
+      "appResponseSuccess": false,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000013",
+        "metaStatus": "error",
+        "errorCodes": [
+          "RBAC_RECURSO_NO_ENCONTRADO"
+        ]
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            404
+          ],
+          "actual": 404
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacAdministrador-menu",
+      "method": "POST",
+      "path": "/api/Menu/inicioMenu",
+      "operation": "read",
+      "requestTransports": {
+        "body": true,
+        "queryKeys": [],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 200,
+      "durationMs": 8,
+      "appResponseSuccess": true,
+      "responseContract": {
+        "requestId": "00-bc805e3922bab395be25ddf7f1cc0ec0-d750175cc6cd9134-00",
+        "metaStatus": null,
+        "errorCodes": []
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            200
+          ],
+          "actual": 200
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "fixture-perfiles-pagina-1",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[fixture]/perfiles",
+      "statusCode": 200,
+      "durationMs": 4,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000015"
+      },
+      "total": 4,
+      "filasRecibidas": 1
+    },
+    {
+      "id": "fixture-perfiles-pagina-2",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[fixture]/perfiles",
+      "statusCode": 200,
+      "durationMs": 3,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000016"
+      },
+      "total": 4,
+      "filasRecibidas": 1
+    },
+    {
+      "id": "fixture-perfiles-pagina-3",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[fixture]/perfiles",
+      "statusCode": 200,
+      "durationMs": 3,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000017"
+      },
+      "total": 4,
+      "filasRecibidas": 1
+    },
+    {
+      "id": "fixture-perfiles-pagina-4",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[fixture]/perfiles",
+      "statusCode": 200,
+      "durationMs": 4,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000018"
+      },
+      "total": 4,
+      "filasRecibidas": 1
+    },
+    {
+      "id": "fixture-perfiles-pagina-vacia",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[fixture]/perfiles",
+      "statusCode": 200,
+      "durationMs": 4,
+      "passed": true,
+      "total": 4,
+      "filasRecibidas": 0,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000019"
+      }
+    },
+    {
+      "id": "fixture-usuarioPerfiles-pagina-1",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[fixture]/usuarioPerfiles",
+      "statusCode": 200,
+      "durationMs": 4,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:0000001A"
+      },
+      "total": 2,
+      "filasRecibidas": 1
+    },
+    {
+      "id": "fixture-usuarioPerfiles-pagina-2",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[fixture]/usuarioPerfiles",
+      "statusCode": 200,
+      "durationMs": 4,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:0000001B"
+      },
+      "total": 2,
+      "filasRecibidas": 1
+    },
+    {
+      "id": "fixture-usuarioPerfiles-pagina-vacia",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[fixture]/usuarioPerfiles",
+      "statusCode": 200,
+      "durationMs": 4,
+      "passed": true,
+      "total": 2,
+      "filasRecibidas": 0,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:0000001C"
+      }
+    },
+    {
+      "id": "fixture-perfilPermisos-pagina-1",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[fixture]/perfilPermisos",
+      "statusCode": 200,
+      "durationMs": 4,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:0000001D"
+      },
+      "total": 2,
+      "filasRecibidas": 1
+    },
+    {
+      "id": "fixture-perfilPermisos-pagina-2",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[fixture]/perfilPermisos",
+      "statusCode": 200,
+      "durationMs": 5,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:0000001E"
+      },
+      "total": 2,
+      "filasRecibidas": 1
+    },
+    {
+      "id": "fixture-perfilPermisos-pagina-vacia",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[fixture]/perfilPermisos",
+      "statusCode": 200,
+      "durationMs": 4,
+      "passed": true,
+      "total": 2,
+      "filasRecibidas": 0,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:0000001F"
+      }
+    },
+    {
+      "id": "fixture-perfilPermisos-pagina-1",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[fixture]/perfilPermisos",
+      "statusCode": 200,
+      "durationMs": 4,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000020"
+      },
+      "total": 1,
+      "filasRecibidas": 1
+    },
+    {
+      "id": "fixture-perfilPermisos-pagina-vacia",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[fixture]/perfilPermisos",
+      "statusCode": 200,
+      "durationMs": 5,
+      "passed": true,
+      "total": 1,
+      "filasRecibidas": 0,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000021"
+      }
+    },
+    {
+      "id": "fixture-efectivos-pagina-1",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[fixture]/efectivos",
+      "statusCode": 200,
+      "durationMs": 4,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000022"
+      },
+      "total": 2,
+      "filasRecibidas": 1
+    },
+    {
+      "id": "fixture-efectivos-pagina-2",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[fixture]/efectivos",
+      "statusCode": 200,
+      "durationMs": 5,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000023"
+      },
+      "total": 2,
+      "filasRecibidas": 1
+    },
+    {
+      "id": "fixture-efectivos-pagina-vacia",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[fixture]/efectivos",
+      "statusCode": 200,
+      "durationMs": 4,
+      "passed": true,
+      "total": 2,
+      "filasRecibidas": 0,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000024"
+      }
+    },
+    {
+      "id": "rbacConsulta-perfiles",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 200,
+      "durationMs": 3,
+      "appResponseSuccess": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000026",
+        "metaStatus": "success",
+        "errorCodes": []
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            200
+          ],
+          "actual": 200
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacConsulta-perfil",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles/{{perfilCodigo}}",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 200,
+      "durationMs": 3,
+      "appResponseSuccess": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000027",
+        "metaStatus": "success",
+        "errorCodes": []
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            200
+          ],
+          "actual": 200
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacConsulta-permisos",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/permisos",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 200,
+      "durationMs": 3,
+      "appResponseSuccess": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000028",
+        "metaStatus": "success",
+        "errorCodes": []
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            200
+          ],
+          "actual": 200
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacConsulta-perfil-permisos",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles/{{perfilCodigo}}/permisos",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 200,
+      "durationMs": 4,
+      "appResponseSuccess": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000029",
+        "metaStatus": "success",
+        "errorCodes": []
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            200
+          ],
+          "actual": 200
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacConsulta-perfil-usuarios",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles/{{perfilCodigo}}/usuarios",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 200,
+      "durationMs": 4,
+      "appResponseSuccess": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:0000002A",
+        "metaStatus": "success",
+        "errorCodes": []
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            200
+          ],
+          "actual": 200
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacConsulta-usuario-perfiles",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/usuarios/{{usuarioId}}/perfiles",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 200,
+      "durationMs": 4,
+      "appResponseSuccess": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:0000002B",
+        "metaStatus": "success",
+        "errorCodes": []
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            200
+          ],
+          "actual": 200
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacConsulta-efectivos",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/usuarios/{{usuarioId}}/permisos-efectivos",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 200,
+      "durationMs": 4,
+      "appResponseSuccess": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:0000002C",
+        "metaStatus": "success",
+        "errorCodes": []
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            200
+          ],
+          "actual": 200
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacConsulta-auditoria",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/auditoria",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 403,
+      "durationMs": 2,
+      "appResponseSuccess": false,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:0000002D",
+        "metaStatus": "error",
+        "errorCodes": [
+          "RBAC_OPERACION_NO_AUTORIZADA"
+        ]
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            403
+          ],
+          "actual": 403
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacConsulta-menu",
+      "method": "POST",
+      "path": "/api/Menu/inicioMenu",
+      "operation": "read",
+      "requestTransports": {
+        "body": true,
+        "queryKeys": [],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 200,
+      "durationMs": 7,
+      "appResponseSuccess": true,
+      "responseContract": {
+        "requestId": "00-64952413fce7d9195e02db5841378054-a25aed2802b1ae92-00",
+        "metaStatus": null,
+        "errorCodes": []
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            200
+          ],
+          "actual": 200
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacSinCapacidades-perfiles",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 403,
+      "durationMs": 2,
+      "appResponseSuccess": false,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000030",
+        "metaStatus": "error",
+        "errorCodes": [
+          "RBAC_OPERACION_NO_AUTORIZADA"
+        ]
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            403
+          ],
+          "actual": 403
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacSinCapacidades-perfil",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles/{{perfilCodigo}}",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 403,
+      "durationMs": 2,
+      "appResponseSuccess": false,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000031",
+        "metaStatus": "error",
+        "errorCodes": [
+          "RBAC_OPERACION_NO_AUTORIZADA"
+        ]
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            403
+          ],
+          "actual": 403
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacSinCapacidades-permisos",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/permisos",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 403,
+      "durationMs": 2,
+      "appResponseSuccess": false,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000032",
+        "metaStatus": "error",
+        "errorCodes": [
+          "RBAC_OPERACION_NO_AUTORIZADA"
+        ]
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            403
+          ],
+          "actual": 403
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacSinCapacidades-perfil-permisos",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles/{{perfilCodigo}}/permisos",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 403,
+      "durationMs": 2,
+      "appResponseSuccess": false,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000033",
+        "metaStatus": "error",
+        "errorCodes": [
+          "RBAC_OPERACION_NO_AUTORIZADA"
+        ]
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            403
+          ],
+          "actual": 403
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacSinCapacidades-perfil-usuarios",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles/{{perfilCodigo}}/usuarios",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 403,
+      "durationMs": 2,
+      "appResponseSuccess": false,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000034",
+        "metaStatus": "error",
+        "errorCodes": [
+          "RBAC_OPERACION_NO_AUTORIZADA"
+        ]
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            403
+          ],
+          "actual": 403
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacSinCapacidades-usuario-perfiles",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/usuarios/{{usuarioId}}/perfiles",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 403,
+      "durationMs": 1,
+      "appResponseSuccess": false,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000035",
+        "metaStatus": "error",
+        "errorCodes": [
+          "RBAC_OPERACION_NO_AUTORIZADA"
+        ]
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            403
+          ],
+          "actual": 403
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacSinCapacidades-efectivos",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/usuarios/{{usuarioId}}/permisos-efectivos",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 403,
+      "durationMs": 2,
+      "appResponseSuccess": false,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000036",
+        "metaStatus": "error",
+        "errorCodes": [
+          "RBAC_OPERACION_NO_AUTORIZADA"
+        ]
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            403
+          ],
+          "actual": 403
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacSinCapacidades-auditoria",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/auditoria",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "Page",
+          "PageSize"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 403,
+      "durationMs": 1,
+      "appResponseSuccess": false,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000037",
+        "metaStatus": "error",
+        "errorCodes": [
+          "RBAC_OPERACION_NO_AUTORIZADA"
+        ]
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            403
+          ],
+          "actual": 403
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacSinCapacidades-permiso-en-query",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "requestedPermission"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step",
+          "X-Client-Permissions"
+        ]
+      },
+      "statusCode": 403,
+      "durationMs": 1,
+      "appResponseSuccess": false,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000038",
+        "metaStatus": "error",
+        "errorCodes": [
+          "RBAC_OPERACION_NO_AUTORIZADA"
+        ]
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            403
+          ],
+          "actual": 403
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacSinCapacidades-auditoria-en-query",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/auditoria",
+      "operation": "read",
+      "requestTransports": {
+        "body": false,
+        "queryKeys": [
+          "requestedPermission"
+        ],
+        "headerKeys": [
+          "X-Scrum504-Step",
+          "X-Client-Permissions"
+        ]
+      },
+      "statusCode": 403,
+      "durationMs": 1,
+      "appResponseSuccess": false,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000039",
+        "metaStatus": "error",
+        "errorCodes": [
+          "RBAC_OPERACION_NO_AUTORIZADA"
+        ]
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            403
+          ],
+          "actual": 403
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "name": "contract",
+          "passed": true,
+          "classification": "passed"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rbacSinCapacidades-menu",
+      "method": "POST",
+      "path": "/api/Menu/inicioMenu",
+      "operation": "read",
+      "requestTransports": {
+        "body": true,
+        "queryKeys": [],
+        "headerKeys": [
+          "X-Scrum504-Step"
+        ]
+      },
+      "statusCode": 200,
+      "durationMs": 6,
+      "appResponseSuccess": true,
+      "responseContract": {
+        "requestId": "00-cf85c78d5211bf27110ccbb943051481-5813691bb617b3bd-00",
+        "metaStatus": null,
+        "errorCodes": []
+      },
+      "assertions": [
+        {
+          "name": "status",
+          "passed": true,
+          "expected": [
+            200
+          ],
+          "actual": 200
+        },
+        {
+          "name": "appResponseSuccess",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "sin-token-perfiles",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[autenticacion]",
+      "statusCode": 401,
+      "durationMs": 2,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:0000003B"
+      }
+    },
+    {
+      "id": "sin-token-perfil",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[autenticacion]",
+      "statusCode": 401,
+      "durationMs": 1,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:0000003C"
+      }
+    },
+    {
+      "id": "sin-token-permisos",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[autenticacion]",
+      "statusCode": 401,
+      "durationMs": 1,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:0000003D"
+      }
+    },
+    {
+      "id": "sin-token-perfilPermisos",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[autenticacion]",
+      "statusCode": 401,
+      "durationMs": 1,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:0000003E"
+      }
+    },
+    {
+      "id": "sin-token-perfilUsuarios",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[autenticacion]",
+      "statusCode": 401,
+      "durationMs": 1,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:0000003F"
+      }
+    },
+    {
+      "id": "sin-token-usuarioPerfiles",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[autenticacion]",
+      "statusCode": 401,
+      "durationMs": 1,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000040"
+      }
+    },
+    {
+      "id": "sin-token-efectivos",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[autenticacion]",
+      "statusCode": 401,
+      "durationMs": 2,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000041"
+      }
+    },
+    {
+      "id": "sin-token-auditoria",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[autenticacion]",
+      "statusCode": 401,
+      "durationMs": 1,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000042"
+      }
+    },
+    {
+      "id": "token-invalido-perfiles",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[autenticacion]",
+      "statusCode": 401,
+      "durationMs": 1,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000043"
+      }
+    },
+    {
+      "id": "token-invalido-perfil",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[autenticacion]",
+      "statusCode": 401,
+      "durationMs": 1,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000044"
+      }
+    },
+    {
+      "id": "token-invalido-permisos",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[autenticacion]",
+      "statusCode": 401,
+      "durationMs": 1,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000045"
+      }
+    },
+    {
+      "id": "token-invalido-perfilPermisos",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[autenticacion]",
+      "statusCode": 401,
+      "durationMs": 1,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000046"
+      }
+    },
+    {
+      "id": "token-invalido-perfilUsuarios",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[autenticacion]",
+      "statusCode": 401,
+      "durationMs": 1,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000047"
+      }
+    },
+    {
+      "id": "token-invalido-usuarioPerfiles",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[autenticacion]",
+      "statusCode": 401,
+      "durationMs": 1,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000048"
+      }
+    },
+    {
+      "id": "token-invalido-efectivos",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[autenticacion]",
+      "statusCode": 401,
+      "durationMs": 1,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:00000049"
+      }
+    },
+    {
+      "id": "token-invalido-auditoria",
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/[autenticacion]",
+      "statusCode": 401,
+      "durationMs": 2,
+      "passed": true,
+      "responseContract": {
+        "requestId": "0HNQLBNP80DR2:0000004A"
+      }
+    }
+  ],
+  "failures": [],
+  "sourcePendingNotes": [
+    "Revocación con JWT previo mediante fixture de transición controlado; no se mutan asignaciones desde este runner."
+  ],
+  "externalTransition": {
+    "outcome": "passed",
+    "restored": true,
+    "evidence": "jwt-previo-revocacion-real.json"
+  },
+  "pendingAcceptance": [],
+  "identityWindowEvidence": "vigencia-identidad-negativa.json"
+}

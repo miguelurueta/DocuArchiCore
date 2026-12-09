@@ -1,0 +1,301 @@
+{
+    "schemaVersion":  "1.1",
+    "issueKey":  "SCRUM-504",
+    "changeName":  "scrum-504-rbac-01-base-segura-y-consultas-administ",
+    "phase":  "publishing",
+    "flowRunId":  "02fc1a0d76c04e549d05cb24f7f138bb",
+    "topologyTemplate":  "none",
+    "createdAtUtc":  "2026-12-07T15:23:08.5766096Z",
+    "updatedAtUtc":  "2026-12-09T19:50:32.7282819Z",
+    "repos":  [
+                  {
+                      "name":  "DocuArchi.Api",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Diez GET de consulta RBAC, políticas y frontera HTTP Production; ampliación aditiva validada.",
+                      "dependsOn":  [
+                                        "MiApp.Services",
+                                        "MiApp.DTOs",
+                                        "MiApp.Models",
+                                        "MiApp.Repository"
+                                    ],
+                      "branch":  "scrum-504-rbac-01-base-segura-y-consultas-administ",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/272",
+                                 "number":  272,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "48359512152",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "MiApp.DTOs=daddcc7ca357bcb9d43e9afdf420c5631dd01c90;MiApp.Models=bef1dac5208fcd103267be99b39c21a2324e8292;MiApp.Repository=e089614cef42a049616723db2fa9732b3c3c317a;MiApp.Services=5510036ee9a4d6da49daa469c7cb9812bcfe1f4b",
+                                         "lastCheckedAtUtc":  "2026-12-09T17:55:55.9393264Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "d3bb3753fe26b8978d66947f2c259a20d2c3dd44",
+                                    "mergedAtUtc":  "2026-12-09T17:55:59Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "DocuArchiCore",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "orquestador openspec central",
+                      "dependsOn":  [
+                                        "MiApp.DTOs",
+                                        "MiApp.Models",
+                                        "MiApp.Repository",
+                                        "MiApp.Services",
+                                        "DocuArchi.Api"
+                                    ],
+                      "branch":  "scrum-504-rbac-01-base-segura-y-consultas-administ",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/805",
+                                 "number":  805,
+                                 "state":  "ci_failed"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "48367700047",
+                                         "conclusion":  "failed",
+                                         "dependencySha":  "DocuArchi.Api=d3bb3753fe26b8978d66947f2c259a20d2c3dd44;MiApp.DTOs=daddcc7ca357bcb9d43e9afdf420c5631dd01c90;MiApp.Models=bef1dac5208fcd103267be99b39c21a2324e8292;MiApp.Repository=e089614cef42a049616723db2fa9732b3c3c317a;MiApp.Services=5510036ee9a4d6da49daa469c7cb9812bcfe1f4b",
+                                         "lastCheckedAtUtc":  "2026-12-09T19:50:32.7226858Z",
+                                         "errorCode":  "",
+                                         "nextAction":  "Repair or explicitly resolve failed/skipped required GitHub checks."
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "ci_failed"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Abstractions",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-504-rbac-01-base-segura-y-consultas-administ",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Web",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-504-rbac-01-base-segura-y-consultas-administ",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.DTOs",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Contratos de consultas RBAC paginadas.",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-504-rbac-01-base-segura-y-consultas-administ",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/211",
+                                 "number":  211,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "48315209015",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-12-09T16:13:07.4355700Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "daddcc7ca357bcb9d43e9afdf420c5631dd01c90",
+                                    "mergedAtUtc":  "2026-12-09T16:13:10Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Services",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Ámbito, autorización, diagnóstico, delegación y casos de consulta.",
+                      "dependsOn":  [
+                                        "MiApp.DTOs",
+                                        "MiApp.Models",
+                                        "MiApp.Repository"
+                                    ],
+                      "branch":  "scrum-504-rbac-01-base-segura-y-consultas-administ",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/346",
+                                 "number":  346,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "48349596304",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "MiApp.DTOs=daddcc7ca357bcb9d43e9afdf420c5631dd01c90;MiApp.Models=bef1dac5208fcd103267be99b39c21a2324e8292;MiApp.Repository=e089614cef42a049616723db2fa9732b3c3c317a",
+                                         "lastCheckedAtUtc":  "2026-12-09T17:15:50.8469537Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "5510036ee9a4d6da49daa469c7cb9812bcfe1f4b",
+                                    "mergedAtUtc":  "2026-12-09T17:15:54Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Repository",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Consultas vigentes, unidad transaccional y eventos compartidos.",
+                      "dependsOn":  [
+                                        "MiApp.Models"
+                                    ],
+                      "branch":  "scrum-504-rbac-01-base-segura-y-consultas-administ",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/236",
+                                 "number":  236,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "48343820833",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "MiApp.Models=bef1dac5208fcd103267be99b39c21a2324e8292",
+                                         "lastCheckedAtUtc":  "2026-12-09T16:28:50.4244571Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "e089614cef42a049616723db2fa9732b3c3c317a",
+                                    "mergedAtUtc":  "2026-12-09T16:28:54Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Models",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Contexto, proyecciones y contratos compartidos de comandos.",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-504-rbac-01-base-segura-y-consultas-administ",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Models/pull/152",
+                                 "number":  152,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "48315228226",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-12-09T16:01:44.0508871Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "bef1dac5208fcd103267be99b39c21a2324e8292",
+                                    "mergedAtUtc":  "2026-12-09T16:01:48Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  }
+              ],
+    "dependencyResolution":  {
+                                 "schemaVersion":  "1.0",
+                                 "resolvedAtUtc":  "2026-12-07T15:23:08.5128884Z",
+                                 "source":  "opsxj:orchestrate:new",
+                                 "entries":  [
+
+                                             ]
+                             },
+    "localDelivery":  {
+                          "schemaVersion":  "1.0",
+                          "policy":  "required",
+                          "destination":  "catalog_primary_checkouts",
+                          "development":  "pending",
+                          "final":  "pending"
+                      },
+    "archive":  {
+                    "state":  "not_started",
+                    "worktreePath":  "",
+                    "branch":  "",
+                    "prUrl":  "",
+                    "prNumber":  "",
+                    "commitSha":  "",
+                    "archiveCommitSha":  "",
+                    "preparedAtUtc":  "",
+                    "remoteVerifiedAtUtc":  ""
+                },
+    "localAcceptance":  {
+                            "status":  "passed",
+                            "reportPath":  "evidencias/ampliacion-resultado-final.json",
+                            "tests":  74,
+                            "reactChanged":  false
+                        }
+}

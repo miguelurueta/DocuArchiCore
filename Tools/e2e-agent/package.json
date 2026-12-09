@@ -6,6 +6,9 @@
   "type": "commonjs",
   "scripts": {
     "e2e-agent": "node src/cli.js e2e-agent",
+    "e2e:scrum504:dry": "node run-scrum504-rbac.cjs --dry-run",
+    "e2e:scrum504": "node run-scrum504-rbac.cjs --live",
+    "test:scrum504": "node --test test/scrum504RbacConsultas.test.js",
     "e2e:inventory": "node src/cli.js e2e:inventory",
     "scenario:dry": "node src/cli.js scenario:dry",
     "scenario:run": "node src/cli.js scenario:run",

@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="4a9b70e9-5950-44a2-8dc1-aad59c136d4f" name="maum_@WORKFLOW 2026-12-07 18:08:50" runUser="WORKFLOW\maum_" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-07T18:08:50.6389021-05:00" queuing="2026-12-07T18:08:50.6389025-05:00" start="2026-12-07T18:08:42.3589801-05:00" finish="2026-12-07T18:08:50.6948267-05:00" />
+  <TestSettings name="default" id="14328f8f-3be6-4029-930a-9f4afdc99f39">
+    <Deployment runDeploymentRoot="maum__WORKFLOW_2026-12-07_18_08_50" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="f2070438-e9fc-48be-9810-3fb91d1699f4" testId="c1b77d09-1fc8-6bad-9460-6e3b8b3c5f74" testName="TramiteDiasVencimiento.Tests.AdministracionMenuRbacTests.FiltraEstructuraPermisosMenuPrincipal_when_rbac_source_is_unavailable_fails_closed_for_administrative_nodes" computerName="WORKFLOW" duration="00:00:00.0039821" startTime="2026-12-07T18:08:50.6201222-05:00" endTime="2026-12-07T18:08:50.6201223-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f2070438-e9fc-48be-9810-3fb91d1699f4" />
+    <UnitTestResult executionId="b07e36a6-b0f8-42c6-b482-12d345a3948c" testId="65bc30f5-f75b-5aac-6466-4fc7cb236a87" testName="TramiteDiasVencimiento.Tests.AdministracionClaimsProviderTests.BuildAsync_emits_distinct_active_administrative_permissions_only" computerName="WORKFLOW" duration="00:00:00.0158265" startTime="2026-12-07T18:08:50.4464599-05:00" endTime="2026-12-07T18:08:50.4464602-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b07e36a6-b0f8-42c6-b482-12d345a3948c" />
+    <UnitTestResult executionId="2268e378-f77b-4da6-811a-e26d6eece87d" testId="0993e675-a467-3bdc-21bf-52626dbcec05" testName="TramiteDiasVencimiento.Tests.AdministracionClaimsProviderTests.Permission_orchestrator_preserves_legacy_claims_and_adds_administrative_claims" computerName="WORKFLOW" duration="00:00:00.0114627" startTime="2026-12-07T18:08:50.4580994-05:00" endTime="2026-12-07T18:08:50.4581000-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2268e378-f77b-4da6-811a-e26d6eece87d" />
+    <UnitTestResult executionId="ce2eef17-35a7-4008-990a-ef2c45b42341" testId="ee9453d1-2b44-06f6-f5a9-dbcd6289018c" testName="TramiteDiasVencimiento.Tests.RbacPermissionServiceTests.AddDocuArchiSecurity_registers_administracion_claims_provider" computerName="WORKFLOW" duration="00:00:00.0008443" startTime="2026-12-07T18:08:50.5303184-05:00" endTime="2026-12-07T18:08:50.5303189-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ce2eef17-35a7-4008-990a-ef2c45b42341" />
+    <UnitTestResult executionId="e49d8fc6-a58a-4c64-a21c-5de1f6f63aeb" testId="f70747fb-2659-fc78-ee17-6f775e4c6ecc" testName="TramiteDiasVencimiento.Tests.RbacPermissionServiceTests.AddAdministracion_registers_rbac_services" computerName="WORKFLOW" duration="00:00:00.0836740" startTime="2026-12-07T18:08:50.5293697-05:00" endTime="2026-12-07T18:08:50.5293703-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e49d8fc6-a58a-4c64-a21c-5de1f6f63aeb" />
+    <UnitTestResult executionId="3cf505f1-054a-42e8-b43e-711abc6905c7" testId="495d7325-83a5-17b6-a32a-757dfee22124" testName="TramiteDiasVencimiento.Tests.AdministracionMenuRbacTests.FiltraEstructuraPermisosMenuPrincipal_without_administrative_permission_hides_protected_node_and_empty_ancestor" computerName="WORKFLOW" duration="00:00:00.0019478" startTime="2026-12-07T18:08:50.6249744-05:00" endTime="2026-12-07T18:08:50.6249745-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3cf505f1-054a-42e8-b43e-711abc6905c7" />
+    <UnitTestResult executionId="dc3b964e-e527-4075-81eb-7416d37e9a8c" testId="d6d7da8d-71aa-5d97-93db-85b1c4623ffc" testName="TramiteDiasVencimiento.Tests.RbacPermissionServiceTests.GetEffectivePermissionsAsync_delegates_user_and_alias" computerName="WORKFLOW" duration="00:00:00.3241661" startTime="2026-12-07T18:08:50.4428517-05:00" endTime="2026-12-07T18:08:50.4428521-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dc3b964e-e527-4075-81eb-7416d37e9a8c" />
+    <UnitTestResult executionId="a1191601-894c-4e4d-84f1-7649c040b383" testId="6a3d3763-b3c1-d2d8-9717-5f6d500e2fb0" testName="TramiteDiasVencimiento.Tests.AdministracionClaimsProviderTests.BuildAsync_when_rbac_source_is_unavailable_fails_closed_without_legacy_impact" computerName="WORKFLOW" duration="00:00:00.3093681" startTime="2026-12-07T18:08:50.4312052-05:00" endTime="2026-12-07T18:08:50.4312446-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a1191601-894c-4e4d-84f1-7649c040b383" />
+    <UnitTestResult executionId="a960cef1-6e38-42d4-ae68-918c6d38a3fa" testId="3d5c56a3-2b61-c969-5b65-5897e8266edf" testName="TramiteDiasVencimiento.Tests.AdministracionMenuRbacTests.FiltraEstructuraPermisosMenuPrincipal_with_child_permission_preserves_administrative_ancestor" computerName="WORKFLOW" duration="00:00:00.4973590" startTime="2026-12-07T18:08:50.6159978-05:00" endTime="2026-12-07T18:08:50.6159982-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a960cef1-6e38-42d4-ae68-918c6d38a3fa" />
+    <UnitTestResult executionId="5bf15008-7220-403a-81f0-40f4050396c6" testId="6bcd5d9f-a76c-5a61-302e-1036efe90ef7" testName="TramiteDiasVencimiento.Tests.RbacPermissionServiceTests.ResolveEffectivePermissionsAsync_preserves_source_availability" computerName="WORKFLOW" duration="00:00:00.0026225" startTime="2026-12-07T18:08:50.4455615-05:00" endTime="2026-12-07T18:08:50.4455619-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5bf15008-7220-403a-81f0-40f4050396c6" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TramiteDiasVencimiento.Tests.RbacPermissionServiceTests.AddAdministracion_registers_rbac_services" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="f70747fb-2659-fc78-ee17-6f775e4c6ecc">
+      <Execution id="e49d8fc6-a58a-4c64-a21c-5de1f6f63aeb" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.RbacPermissionServiceTests" name="AddAdministracion_registers_rbac_services" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.AdministracionMenuRbacTests.FiltraEstructuraPermisosMenuPrincipal_when_rbac_source_is_unavailable_fails_closed_for_administrative_nodes" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="c1b77d09-1fc8-6bad-9460-6e3b8b3c5f74">
+      <Execution id="f2070438-e9fc-48be-9810-3fb91d1699f4" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.AdministracionMenuRbacTests" name="FiltraEstructuraPermisosMenuPrincipal_when_rbac_source_is_unavailable_fails_closed_for_administrative_nodes" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.RbacPermissionServiceTests.AddDocuArchiSecurity_registers_administracion_claims_provider" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="ee9453d1-2b44-06f6-f5a9-dbcd6289018c">
+      <Execution id="ce2eef17-35a7-4008-990a-ef2c45b42341" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.RbacPermissionServiceTests" name="AddDocuArchiSecurity_registers_administracion_claims_provider" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.RbacPermissionServiceTests.ResolveEffectivePermissionsAsync_preserves_source_availability" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="6bcd5d9f-a76c-5a61-302e-1036efe90ef7">
+      <Execution id="5bf15008-7220-403a-81f0-40f4050396c6" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.RbacPermissionServiceTests" name="ResolveEffectivePermissionsAsync_preserves_source_availability" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.AdministracionClaimsProviderTests.BuildAsync_when_rbac_source_is_unavailable_fails_closed_without_legacy_impact" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="6a3d3763-b3c1-d2d8-9717-5f6d500e2fb0">
+      <Execution id="a1191601-894c-4e4d-84f1-7649c040b383" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.AdministracionClaimsProviderTests" name="BuildAsync_when_rbac_source_is_unavailable_fails_closed_without_legacy_impact" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.AdministracionMenuRbacTests.FiltraEstructuraPermisosMenuPrincipal_with_child_permission_preserves_administrative_ancestor" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="3d5c56a3-2b61-c969-5b65-5897e8266edf">
+      <Execution id="a960cef1-6e38-42d4-ae68-918c6d38a3fa" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.AdministracionMenuRbacTests" name="FiltraEstructuraPermisosMenuPrincipal_with_child_permission_preserves_administrative_ancestor" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.AdministracionClaimsProviderTests.BuildAsync_emits_distinct_active_administrative_permissions_only" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="65bc30f5-f75b-5aac-6466-4fc7cb236a87">
+      <Execution id="b07e36a6-b0f8-42c6-b482-12d345a3948c" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.AdministracionClaimsProviderTests" name="BuildAsync_emits_distinct_active_administrative_permissions_only" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.AdministracionMenuRbacTests.FiltraEstructuraPermisosMenuPrincipal_without_administrative_permission_hides_protected_node_and_empty_ancestor" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="495d7325-83a5-17b6-a32a-757dfee22124">
+      <Execution id="3cf505f1-054a-42e8-b43e-711abc6905c7" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.AdministracionMenuRbacTests" name="FiltraEstructuraPermisosMenuPrincipal_without_administrative_permission_hides_protected_node_and_empty_ancestor" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.AdministracionClaimsProviderTests.Permission_orchestrator_preserves_legacy_claims_and_adds_administrative_claims" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="0993e675-a467-3bdc-21bf-52626dbcec05">
+      <Execution id="2268e378-f77b-4da6-811a-e26d6eece87d" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.AdministracionClaimsProviderTests" name="Permission_orchestrator_preserves_legacy_claims_and_adds_administrative_claims" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.RbacPermissionServiceTests.GetEffectivePermissionsAsync_delegates_user_and_alias" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="d6d7da8d-71aa-5d97-93db-85b1c4623ffc">
+      <Execution id="dc3b964e-e527-4075-81eb-7416d37e9a8c" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.RbacPermissionServiceTests" name="GetEffectivePermissionsAsync_delegates_user_and_alias" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="c1b77d09-1fc8-6bad-9460-6e3b8b3c5f74" executionId="f2070438-e9fc-48be-9810-3fb91d1699f4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="65bc30f5-f75b-5aac-6466-4fc7cb236a87" executionId="b07e36a6-b0f8-42c6-b482-12d345a3948c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0993e675-a467-3bdc-21bf-52626dbcec05" executionId="2268e378-f77b-4da6-811a-e26d6eece87d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ee9453d1-2b44-06f6-f5a9-dbcd6289018c" executionId="ce2eef17-35a7-4008-990a-ef2c45b42341" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f70747fb-2659-fc78-ee17-6f775e4c6ecc" executionId="e49d8fc6-a58a-4c64-a21c-5de1f6f63aeb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="495d7325-83a5-17b6-a32a-757dfee22124" executionId="3cf505f1-054a-42e8-b43e-711abc6905c7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d6d7da8d-71aa-5d97-93db-85b1c4623ffc" executionId="dc3b964e-e527-4075-81eb-7416d37e9a8c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6a3d3763-b3c1-d2d8-9717-5f6d500e2fb0" executionId="a1191601-894c-4e4d-84f1-7649c040b383" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3d5c56a3-2b61-c969-5b65-5897e8266edf" executionId="a960cef1-6e38-42d4-ae68-918c6d38a3fa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6bcd5d9f-a76c-5a61-302e-1036efe90ef7" executionId="5bf15008-7220-403a-81f0-40f4050396c6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados sin formato de lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos los resultados cargados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="10" executed="10" passed="10" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:02.12]   Discovering: TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:03.43]   Discovered:  TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:03.44]   Starting:    TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:04.54]   Finished:    TramiteDiasVencimiento.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

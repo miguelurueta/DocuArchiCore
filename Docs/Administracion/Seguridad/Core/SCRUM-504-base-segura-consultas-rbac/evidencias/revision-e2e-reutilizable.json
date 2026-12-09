@@ -1,0 +1,143 @@
+{
+  "issueKey": "SCRUM-504",
+  "reviewedAtUtc": "2026-12-07T23:23:14.692263+00:00",
+  "scope": "Revisión de reutilización E2E; sin llamadas a API ni login real, sin cambios en runners productivos.",
+  "inventory": {
+    "findings": 201,
+    "byType": {
+      "contract": 1,
+      "declared_scenario": 1,
+      "documentation": 197,
+      "live_e2e": 2
+    },
+    "specificCoverageFound": true
+  },
+  "runners": [
+    {
+      "type": "declared_scenario",
+      "source": "Tools/e2e-agent/scenarios/scrum-364-context-read-only.scenario.json",
+      "title": "Escenario declarado: scrum-364-context-read-only",
+      "command": "npm.cmd --prefix Tools/e2e-agent run scenario:dry -- --scenario scrum-364-context-read-only",
+      "detail": "Escenario versionado sin secretos; validar localmente antes de una ejecución autorizada."
+    },
+    {
+      "type": "contract",
+      "source": "Tools/e2e-agent/test/scenarioSchema.test.js",
+      "title": "Prueba de contrato o esquema: scenarioSchema.test.js",
+      "command": "node --test Tools/e2e-agent/test/scenarioSchema.test.js",
+      "detail": "Validación local de contrato, esquema u OpenAPI."
+    },
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/scrum362RbacClaims.live.e2e.test.js",
+      "title": "Runner E2E vivo: scrum362RbacClaims.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/scrum362RbacClaims.live.e2e.test.js",
+      "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+    },
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/scrum364RbacContextHistory.live.e2e.test.js",
+      "title": "Runner E2E vivo: scrum364RbacContextHistory.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/scrum364RbacContextHistory.live.e2e.test.js",
+      "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+    }
+  ],
+  "sources": [
+    {
+      "path": "Tools/e2e-agent/README.md",
+      "sha256": "cb55c8ee0e5e09edd9ff69821bde1ce7bd2f12d5da14fb49fa82bd4ba0f87cc4"
+    },
+    {
+      "path": "Tools/e2e-agent/package.json",
+      "sha256": "4b177c0aca1435929eb68df3ce2a282876e3170bd760704a7c7eb8bbdd7af3a8"
+    },
+    {
+      "path": "Tools/e2e-agent/test/scrum362RbacClaims.live.e2e.test.js",
+      "sha256": "6114f7c95324c90fae11789d515f15b8b2ccd336fadd4e0ad6af632355d45564"
+    },
+    {
+      "path": "Tools/e2e-agent/test/scrum364RbacContextHistory.live.e2e.test.js",
+      "sha256": "e0e204242141e3b78f95fe0fd061b684ef83cc4b59c327f0931cfabc509fabb9"
+    },
+    {
+      "path": "Tools/e2e-agent/scenarios/scrum-364-context-read-only.scenario.json",
+      "sha256": "e23be95fb270aa5688ad900643deef085082f408ca5a52a54069d8347da9f6aa"
+    },
+    {
+      "path": "Tools/e2e-agent/src/auth.js",
+      "sha256": "f685cbff5b0211cabf1263213e85d9d103bce16d7af96c3ecb557c2c691d7ccd"
+    },
+    {
+      "path": "Tools/e2e-agent/src/config.js",
+      "sha256": "05b5c9915d7ab957184ad4f78231899415b5764c110fb3f19ac822893eb72332"
+    },
+    {
+      "path": "Tools/e2e-agent/src/httpClient.js",
+      "sha256": "2c072e4b758aba59be34e9d2b56b71777e512ed415d70fbbb9e7f5c164c5414e"
+    },
+    {
+      "path": "Tools/e2e-agent/src/scenarioRunner.js",
+      "sha256": "43e7b2f97910516f0504c4916dea9c78670eba4a49bc8db3688becc9df415178"
+    },
+    {
+      "path": "Tools/e2e-agent/src/scenarioSchema.js",
+      "sha256": "2f89ad3b482b685c0dd4f0761a27c02e5015094c0b0d9d46f47dad99169262ab"
+    },
+    {
+      "path": "Tools/e2e-agent/src/contractValidator.js",
+      "sha256": "bcf6284c0dbc834476ffde5f92c89acf2a7f5a075ba821270f33585ee608c504"
+    },
+    {
+      "path": "Tools/e2e-agent/src/reporter.js",
+      "sha256": "de6521b9927520992c1d6af71b196ee592d422e42c30cd487b5198e232cedc85"
+    },
+    {
+      "path": "Tools/e2e-agent/src/masking.js",
+      "sha256": "11780098c9d16edf42b39c5eb6d447a2c444ee7690cdc092051e1b1196bd1184"
+    },
+    {
+      "path": "Tools/e2e-agent/src/scenarioLoadRunner.js",
+      "sha256": "a1161115e84f53c5af22525e30a65e54f8d56e34104ce125c3807e33dd93706c"
+    },
+    {
+      "path": "Tools/e2e-agent/src/e2eInventory.js",
+      "sha256": "2c843b98ada754148f0146ee506a84201406c9332fd6510951b06a31a139f498"
+    },
+    {
+      "path": "Tools/e2e-agent/src/cli.js",
+      "sha256": "c89d66abecfb61c9099883d99d3d623a8349f0d7a40842ecca68c430f2f95fe0"
+    }
+  ],
+  "verification": {
+    "offlineSupportTests": {
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0,
+      "files": [
+        "e2eInventory.test.js",
+        "scenarioRunner.test.js",
+        "scenarioSchema.test.js",
+        "config.test.js",
+        "reporter.test.js",
+        "contractValidator.test.js"
+      ]
+    },
+    "scenarioDry": {
+      "scenario": "scrum-364-context-read-only",
+      "mode": "dry_run_local",
+      "steps": 3,
+      "passed": true
+    },
+    "liveE2EExecuted": false,
+    "scrum504LiveAcceptance": "pending"
+  },
+  "decision": "Reutilizar login/config/HTTP/perfiles/reportes y regresión SCRUM-362; declarar escenarios RBAC propios y complementar aserciones de dominio/401 sin duplicar framework.",
+  "knownGaps": [
+    "Ningún runner RBAC encontrado llama a las ocho rutas nuevas.",
+    "SCRUM-362 exige inclusión, no igualdad, de permisos esperados.",
+    "Precondiciones genéricas verifican presencia, no coherencia de valores.",
+    "Validación genérica de contrato depende de configuración y acepta cuerpos no objeto.",
+    "Escenario siempre autentica: 401 exige prueba HTTP específica.",
+    "Paginación/unión/orígenes/revocación requieren aserciones y fixtures de dominio."
+  ]
+}

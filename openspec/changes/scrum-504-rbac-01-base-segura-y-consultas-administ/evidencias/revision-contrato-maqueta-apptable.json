@@ -1,0 +1,216 @@
+{
+  "issueKey": "SCRUM-504",
+  "recordedAtUtc": "2026-12-08T23:05:29.227663+00:00",
+  "reviewType": "static_source_contract_review",
+  "verdict": "partial_compatibility",
+  "appTablePresentation": "compatible_with_row_meta_query_adapters",
+  "dynamicTablePostService": "incompatible_with_existing_get_array_contract",
+  "fullMockupFidelity": "not_covered_by_current_read_projections",
+  "frontendRuntimeTested": false,
+  "backendContractsModified": false,
+  "frontendSourcesModified": false,
+  "sourceSnapshot": [
+    {
+      "area": "maqueta",
+      "repository": "DocuArchiCore.react",
+      "path": "docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-maqueta-frontend-rbac/maqueta-rbac.tsx",
+      "sha256": "d5d94e1eb24f7c69d30f00ba0ce79fa45828b929eda3a45bac4f60ed6929e92f"
+    },
+    {
+      "area": "maqueta",
+      "repository": "DocuArchiCore.react",
+      "path": "docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-maqueta-frontend-rbac/README.md",
+      "sha256": "0938e456cea58893cf8a774995e9a03628e03b89c8e63bd7470023a0bacbc61a"
+    },
+    {
+      "area": "front",
+      "repository": "DocuArchiCore.react",
+      "path": "src/app/Components/UI/AppTable/AppTable.tsx",
+      "sha256": "d33a40b8a8c2e6c2c4de763b8059f8ffa637014a611a5c108236c60b803da53c"
+    },
+    {
+      "area": "front",
+      "repository": "DocuArchiCore.react",
+      "path": "src/app/Components/UI/AppTable/AppTable.types.ts",
+      "sha256": "a9c39686a53275ef421561107dd3d5b068e3309249fd88a43acd62cbe3293f2e"
+    },
+    {
+      "area": "front",
+      "repository": "DocuArchiCore.react",
+      "path": "src/app/Components/UI/AppTable/AppTableQueryWrapper.tsx",
+      "sha256": "36b293d31fb2e62b6dab3f3524572659cd03be259d73fbb5f863b6212a186f5d"
+    },
+    {
+      "area": "front",
+      "repository": "DocuArchiCore.react",
+      "path": "src/app/Components/UI/AppTable/renderers/AppTableGridRenderer.tsx",
+      "sha256": "90aca4e08aa31e67d1f9ca7b9b7cb26d1d40b39bf42b25ec7d30890415e10975"
+    },
+    {
+      "area": "front",
+      "repository": "DocuArchiCore.react",
+      "path": "src/app/Components/UI/AppTable/renderers/AppTableCardRenderer.tsx",
+      "sha256": "70c6bf9f424098bbd070d341010cfc287f10b054bb340fc032142c32c6e47c5b"
+    },
+    {
+      "area": "front",
+      "repository": "DocuArchiCore.react",
+      "path": "src/app/Components/UI/AppTable/hooks/useAgGridBaseConfig.ts",
+      "sha256": "59e29a3e25a88c448a5bd22f31552cba2ffa297f1e91c99c0a1901a252c89b42"
+    },
+    {
+      "area": "front",
+      "repository": "DocuArchiCore.react",
+      "path": "src/app/Components/UI/AppTable/hooks/useAppTableQueryState.ts",
+      "sha256": "741a165c1677e3dc502b004efea14b156ec6262b30701ecbcc4fd8297b6a2e4f"
+    },
+    {
+      "area": "front",
+      "repository": "DocuArchiCore.react",
+      "path": "src/app/Components/UI/AppTable/utils/agGridDefaultConfig.ts",
+      "sha256": "537ff7640c7710af7e21c8b11d20064c0a10c664be2fb8d89ede75e05ced389e"
+    },
+    {
+      "area": "front",
+      "repository": "DocuArchiCore.react",
+      "path": "src/app/Components/UI/AppTable/utils/appTableQueryState.ts",
+      "sha256": "bc3a102223226fb3da12053f33bddc46e95373d954849866643b1b44bb2e023f"
+    },
+    {
+      "area": "front",
+      "repository": "DocuArchiCore.react",
+      "path": "src/app/Components/UI/AppTable/services/dynamicUiTable.service.ts",
+      "sha256": "15eb564ae93afec40444b68f9198a122403696009b02cac4191a1db748c8c0cf"
+    },
+    {
+      "area": "front",
+      "repository": "DocuArchiCore.react",
+      "path": "src/app/Components/UI/AppTable/types/dynamicUiTable.types.ts",
+      "sha256": "0052f882e0ea022a029ad2a392e2fbda6b9b6b477acd804fc14f517839261a81"
+    },
+    {
+      "area": "front",
+      "repository": "DocuArchiCore.react",
+      "path": "src/api/ApiMeta.ts",
+      "sha256": "b10cc9a7f93ecd0156c467caf7016eeab0ae61d83002dc1765a96b93db67c79c"
+    },
+    {
+      "area": "front",
+      "repository": "DocuArchiCore.react",
+      "path": "src/api/ApiResponse.ts",
+      "sha256": "d50c6f0f83a1ab79fee54fb969bb75811c475954cfbc8a0ada7ccb6e093a9b56"
+    },
+    {
+      "area": "backend",
+      "repository": "MiApp.DTOs",
+      "path": "DTOs/Administracion/Seguridad/Rbac/RbacAdministracionConsultasDtos.cs",
+      "sha256": "747364d92c95ccdeef8c968c6d828740c2fa31e9ec3bcba63f3fd9fdbfc5337f"
+    },
+    {
+      "area": "backend",
+      "repository": "MiApp.Repository",
+      "path": "Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs",
+      "sha256": "6f50495d230fddf2d175aa6137e763500551cb9f3654984c0c96f7085cd4891b"
+    },
+    {
+      "area": "backend",
+      "repository": "MiApp.Services",
+      "path": "Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs",
+      "sha256": "00d02353b7777eafbf50adc59fa52468e6bfc23785d7bbe924e2193eb9d16608"
+    }
+  ],
+  "lineReferences": [
+    {
+      "file": "maqueta-rbac.tsx",
+      "text": "paginationMode=\"client\"",
+      "lines": [
+        778
+      ]
+    },
+    {
+      "file": "maqueta-rbac.tsx",
+      "text": "getRowId={(row)",
+      "lines": [
+        782
+      ]
+    },
+    {
+      "file": "maqueta-rbac.tsx",
+      "text": "const permissionRows",
+      "lines": [
+        560
+      ]
+    },
+    {
+      "file": "maqueta-rbac.tsx",
+      "text": "field: \"otherProfiles\"",
+      "lines": [
+        649
+      ]
+    },
+    {
+      "file": "maqueta-rbac.tsx",
+      "text": "field: \"permissionsCount\"",
+      "lines": [
+        1371
+      ]
+    },
+    {
+      "file": "maqueta-rbac.tsx",
+      "text": "field: \"origins\"",
+      "lines": [
+        1460
+      ]
+    },
+    {
+      "file": "maqueta-rbac.tsx",
+      "text": "auditDetail.reason",
+      "lines": [
+        1769
+      ]
+    },
+    {
+      "file": "AppTableCardRenderer.tsx",
+      "text": "const cardKey = String(row.id ?? rowIndex)",
+      "lines": [
+        212
+      ]
+    },
+    {
+      "file": "agGridDefaultConfig.ts",
+      "text": "sortable: true",
+      "lines": [
+        66
+      ]
+    },
+    {
+      "file": "agGridDefaultConfig.ts",
+      "text": "filter: true",
+      "lines": [
+        67
+      ]
+    }
+  ],
+  "findings": [
+    "C01 conteos por perfil ausentes",
+    "C02 sin asignar no equivale a vinculo inactivo",
+    "C03 nombre y area no expuestos por R05",
+    "C04 otros perfiles activos no agregado en R05",
+    "C05 cantidad de permisos no agregada en R06",
+    "C06 R07 expone codigos y no nombres",
+    "C07 motivo privado omitido; busqueda de auditoria limitada al perfil",
+    "C08 selector global de personas sin contrato en estas ocho rutas",
+    "C09 orden y filtros locales no son orden/filtros globales del servidor"
+  ],
+  "requiredControlChanges": [
+    "RowModel.id estable tambien en cards",
+    "server pagination y wrapper con Total real",
+    "sortable=false y filter=false por columna",
+    "meta PascalCase a modelo UI",
+    "filtros cerrados y flatten de DTO anidado"
+  ],
+  "reportDocument": "Docs/Administracion/Seguridad/Core/SCRUM-504-base-segura-consultas-rbac/12-Compatibilidad-Maqueta-AppTable.md",
+  "documentationValidation": "passed",
+  "documentationReport": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/validacion-documental-contrato-apptable.json",
+  "verifiedAtUtc": "2026-12-08T23:08:09.852291+00:00"
+}

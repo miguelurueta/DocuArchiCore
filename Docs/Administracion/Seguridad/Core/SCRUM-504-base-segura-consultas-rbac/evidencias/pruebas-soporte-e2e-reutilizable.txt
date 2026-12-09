@@ -1,0 +1,38 @@
+✔ validateConfig accepts complete config and normalizes defaults (1.5489ms)
+✔ validateConfig fails on missing baseUrl (0.6544ms)
+✔ resolveEnvPlaceholders resolves environment variables (0.6684ms)
+✔ resolveEnvPlaceholders fails when required env var is missing (0.2912ms)
+✔ configForAuthProfile overlays local auth body without changing base config (0.2959ms)
+✔ validateConfig rejects a load profile alias that is not declared locally (0.2942ms)
+✔ contract validator is disabled by default (1.6242ms)
+✔ contract validator detects invalid AppResponses shape (0.3473ms)
+✔ contract validator detects missing metadata when required (0.2125ms)
+✔ contract validator detects incomplete error payload (0.1816ms)
+✔ contract validator accepts PascalCase AppError payloads (0.2686ms)
+✔ inventory discovers an existing live runner without a manual ticket catalog (2126.6472ms)
+✔ inventory reports empty specific coverage without reading local configuration (5.1881ms)
+✔ inventory output ordering is deterministic (3947.2626ms)
+✔ inventory detects a newly added compatible live runner without changing a catalog (3.4858ms)
+✔ buildReport masks arbitrary tokenPreview and provides summary (3.6167ms)
+✔ buildFlowReport includes extended flow fields (1.3876ms)
+✔ reportFolderName includes target when available (1.7043ms)
+✔ scenario recognizes value-bearing JWT claims as present (2.0122ms)
+✔ exact template placeholders preserve numeric and null JSON types (1.0466ms)
+✔ scenario dry run is local and only exposes safe plan metadata (0.887ms)
+✔ scenario checks claims and records sanitized evidence for a negative permission probe (3.4991ms)
+✔ scenario stops before business requests when required claim is absent (0.4631ms)
+✔ scenario blocks a negative mutation without explicit CLI approval (0.6695ms)
+✔ scenario load authenticates once per virtual user with isolated profiles (2.5426ms)
+✔ scenario load classifies unmet preconditions as a critical outcome (0.1793ms)
+✔ scenario schema accepts claim preconditions and explicit expectations (2.7991ms)
+✔ scenario schema blocks authorization headers supplied by a scenario (0.7167ms)
+✔ scenario schema blocks a POST without explicit safe operation metadata (0.2873ms)
+✔ scenario schema requires review metadata for DELETE (0.2557ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6240.544

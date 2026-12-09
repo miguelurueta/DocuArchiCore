@@ -12,6 +12,8 @@ const seed=fs.readFileSync(path.join(folder,'Sql/01-bootstrap-permisos-gestion-r
 const audit=fs.readFileSync(path.join(folder,'Sql/02-auditoria-permisos-perfil.sql'),'utf8');
 const base=fs.readFileSync(path.join(root,'Docs/Architecture/Administracion/Sql/01-admin-rbac-menu-base.sql'),'utf8').split('-- Seeds base idempotentes.')[0];
 const name='docuarchi-rbac-bootstrap-'+crypto.randomBytes(5).toString('hex');
+const evidencePath=path.resolve(process.env.RBAC_SQL_BOOTSTRAP_EVIDENCE_PATH||path.join(folder,'evidencias/sql-docker.json'));
+assert.ok(evidencePath.startsWith(root+path.sep),'evidence must remain inside the coordinator');
 const cases=[];let created=false;
 const hash=text=>crypto.createHash('sha256').update(text).digest('hex');
 function docker(args,input,allowError=false){
@@ -53,16 +55,21 @@ try{
   const version=sql('SELECT VERSION();',null);
   test('parametros-default-no-escriben',()=>{reset();assert.match(sql(seed),/\t0(?:\r?\n|$)/);assert.equal(counts(),'0\t0\t0\t0');});
   test('ensayo-configurado-revierte',()=>{reset();sql(configured());assert.equal(counts(),'0\t0\t0\t0');});
-  test('bootstrap-selectivo-sin-usuarios',()=>{reset();sql(configured({commit:true}));assert.equal(counts(),'2\t1\t2\t0');assert.equal(sql('SELECT COUNT(*) FROM adm_perfil_permiso WHERE asignado_por=101;'),'2');});
+  test('bootstrap-selectivo-sin-usuarios',()=>{reset();sql(configured({commit:true}));assert.equal(counts(),'4\t1\t4\t0');assert.equal(sql('SELECT COUNT(*) FROM adm_perfil_permiso WHERE asignado_por=101;'),'4');assert.deepEqual(sql('SELECT codigo FROM adm_permiso ORDER BY codigo;').split(/\r?\n/),['ADM_RBAC_ASIGNAR','ADM_RBAC_AUDITORIA_CONSULTAR','ADM_RBAC_CONSULTAR','ADM_RBAC_REVOCAR']);});
   test('replay-conserva-auditoria',()=>{const before=snapshot();sql(configured({commit:true}));assert.equal(snapshot(),before);});
-  test('primer-operador-explicito',()=>{reset();sql(configured({enable:1,user:202,commit:true}));assert.equal(counts(),'2\t1\t2\t1');assert.equal(sql('SELECT id_Remit_Dest_Int,asignado_por FROM adm_usuario_perfil;'),'202\t101');});
-  test('no-reactiva-usuario-revocado',()=>{sql('UPDATE adm_usuario_perfil SET activo=0,revocado_por=101,revocado_en=UTC_TIMESTAMP();');const before=snapshot();sql(configured({enable:1,user:202,commit:true}));assert.equal(snapshot(),before);});
+  test('primer-operador-explicito',()=>{reset();sql(configured({enable:1,user:202,commit:true}));assert.equal(counts(),'4\t1\t4\t1');assert.equal(sql('SELECT id_Remit_Dest_Int,asignado_por FROM adm_usuario_perfil;'),'202\t101');});
+  test('bandera-con-id-de-usuario-rechaza-todo',()=>{reset();sql(configured({enable:141,user:202,commit:true}));assert.equal(counts(),'0\t0\t0\t0');});
+  test('no-reactiva-usuario-revocado',()=>{reset();sql(configured({enable:1,user:202,commit:true}));sql('UPDATE adm_usuario_perfil SET activo=0,revocado_por=101,revocado_en=UTC_TIMESTAMP();');const before=snapshot();sql(configured({enable:1,user:202,commit:true}));assert.equal(snapshot(),before);});
   test('base-equivocada-no-escribe',()=>{reset();sql(configured({db:'otra_base',commit:true}));assert.equal(counts(),'0\t0\t0\t0');});
   test('operador-ausente-no-escribe',()=>{reset();sql(configured({operator:999,commit:true}));assert.equal(counts(),'0\t0\t0\t0');});
   test('destinatario-ausente-rechaza-todo',()=>{reset();sql(configured({enable:1,user:999,commit:true}));assert.equal(counts(),'0\t0\t0\t0');});
-  test('permiso-incompatible-no-se-sobrescribe',()=>{reset();sql("INSERT INTO adm_permiso(codigo,nombre,descripcion,modulo,activo,creado_en,creado_por) VALUES('ADM_RBAC_ASIGNAR','Otro significado','Otra definicion','OTRO',1,UTC_TIMESTAMP(),101);");const before=snapshot();sql(configured({commit:true}));assert.equal(snapshot(),before);assert.equal(counts(),'1\t0\t0\t0');});
+  for(const code of ['ADM_RBAC_ASIGNAR','ADM_RBAC_CONSULTAR','ADM_RBAC_AUDITORIA_CONSULTAR']){
+    test('permiso-incompatible-no-se-sobrescribe-'+code,()=>{reset();sql(`INSERT INTO adm_permiso(codigo,nombre,descripcion,modulo,activo,creado_en,creado_por) VALUES('${code}','Otro significado','Otra definicion','OTRO',1,UTC_TIMESTAMP(),101);`);const before=snapshot();sql(configured({commit:true}));assert.equal(snapshot(),before);assert.equal(counts(),'1\t0\t0\t0');});
+  }
   test('codigo-ambiguo-por-mayusculas-rechazado',()=>{reset();sql("INSERT INTO adm_permiso(codigo,nombre,modulo,activo,creado_en) VALUES('adm_rbac_asignar','Otro','ADMINISTRADOR',1,UTC_TIMESTAMP());");const before=snapshot();sql(configured({commit:true}));assert.equal(snapshot(),before);});
-  test('permiso-inactivo-no-se-reactiva',()=>{reset();sql(configured({commit:true}));sql("UPDATE adm_permiso SET activo=0 WHERE codigo='ADM_RBAC_ASIGNAR';");const before=snapshot();sql(configured({commit:true}));assert.equal(snapshot(),before);});
+  for(const code of ['ADM_RBAC_ASIGNAR','ADM_RBAC_CONSULTAR','ADM_RBAC_AUDITORIA_CONSULTAR']){
+    test('permiso-inactivo-no-se-reactiva-'+code,()=>{reset();sql(configured({commit:true}));sql(`UPDATE adm_permiso SET activo=0 WHERE codigo='${code}';`);const before=snapshot();sql(configured({commit:true}));assert.equal(snapshot(),before);});
+  }
   test('relacion-inactiva-no-se-reactiva',()=>{reset();sql(configured({commit:true}));sql('UPDATE adm_perfil_permiso SET activo=0 LIMIT 1;');const before=snapshot();sql(configured({commit:true}));assert.equal(snapshot(),before);});
   test('perfil-con-otros-permisos-bloqueado',()=>{reset();sql(configured({commit:true}));sql("INSERT INTO adm_permiso(codigo,nombre,modulo,activo,creado_en) VALUES('ADM_OTRO','Otro','ADMINISTRADOR',1,UTC_TIMESTAMP()); INSERT INTO adm_perfil_permiso SELECT p.id_perfil,pe.id_permiso,1,UTC_TIMESTAMP(),101 FROM adm_perfil p JOIN adm_permiso pe ON pe.codigo='ADM_OTRO';");const before=snapshot();sql(configured({commit:true}));assert.equal(snapshot(),before);});
   test('segundo-destino-resuelve-ids-y-actores-locales',()=>{reset();sql(configured({commit:true}));const first=sql('SELECT id_perfil FROM adm_perfil;');reset('fixture_b',1000);sql(configured({db:'fixture_b',operator:1101,enable:1,user:1202,commit:true}),'fixture_b');assert.notEqual(sql('SELECT id_perfil FROM adm_perfil;','fixture_b'),first);assert.equal(sql('SELECT id_Remit_Dest_Int,asignado_por FROM adm_usuario_perfil;','fixture_b'),'1202\t1101');});
@@ -71,9 +78,9 @@ try{
 SELECT '00000000-0000-4000-8000-000000000001',REPEAT('a',64),p.id_perfil,pe.id_permiso,p.codigo,pe.codigo,101,'ASIGNAR','ausente','activo',1,'Fixture',0,'qa-request-001',UTC_TIMESTAMP() FROM adm_perfil p JOIN adm_permiso pe ON pe.codigo='ADM_RBAC_ASIGNAR';`;
   test('auditoria-insert-y-unique-idempotencia',()=>{sql(event);assert.equal(sql('SELECT COUNT(*) FROM adm_rbac_evento;'),'1');const duplicate=sql(event,'fixture',true);assert.notEqual(duplicate.status,0);assert.match(duplicate.stderr,/1062/);assert.equal(sql('SELECT COUNT(*) FROM adm_rbac_evento;'),'1');});
   test('auditoria-y-cambio-revierten-juntos',()=>{const before=sql('SELECT SUM(activo) FROM adm_perfil_permiso;');sql(`START TRANSACTION; UPDATE adm_perfil_permiso SET activo=0; ${event.replace('000000000001','000000000002')} ROLLBACK;`);assert.equal(sql('SELECT SUM(activo) FROM adm_perfil_permiso;'),before);assert.equal(sql('SELECT COUNT(*) FROM adm_rbac_evento;'),'1');});
-  fs.mkdirSync(path.join(folder,'evidencias'),{recursive:true});
-  fs.writeFileSync(path.join(folder,'evidencias/sql-docker.json'),JSON.stringify({checkedAtUtc:new Date().toISOString(),outcome:'passed',mysql:version,cases,scope:'SQL documental en fixture aislado; no APIs, no bases reales, no certifica MySQL 5.1',command:'node Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/tests/validar-sql-bootstrap.mjs',sources:[{file:'Sql/01-bootstrap-permisos-gestion-rbac.sql',sha256:hash(seed)},{file:'Sql/02-auditoria-permisos-perfil.sql',sha256:hash(audit)},{file:'tests/validar-sql-bootstrap.mjs',sha256:hash(fs.readFileSync(fileURLToPath(import.meta.url)))}]},null,2)+'\n');
+  fs.mkdirSync(path.dirname(evidencePath),{recursive:true});
+  fs.writeFileSync(evidencePath,JSON.stringify({checkedAtUtc:new Date().toISOString(),outcome:'passed',mysql:version,cases,scope:'SQL documental en fixture aislado; no APIs, no bases reales, no certifica MySQL 5.1',command:'node Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/tests/validar-sql-bootstrap.mjs',sources:[{file:'Sql/01-bootstrap-permisos-gestion-rbac.sql',sha256:hash(seed)},{file:'Sql/02-auditoria-permisos-perfil.sql',sha256:hash(audit)},{file:'tests/validar-sql-bootstrap.mjs',sha256:hash(fs.readFileSync(fileURLToPath(import.meta.url)))}]},null,2)+'\n');
   process.stdout.write(JSON.stringify({outcome:'passed',cases:cases.length,mysql:version})+'\n');
 }finally{
-  if(created){const label=docker(['inspect','--format','{{index .Config.Labels "docuarchi.qa"}}',name]);if(label!=='rbac-bootstrap')throw new Error('Refusing cleanup of unowned container');docker(['rm','-f','-v',name]);}
+  if(created){const labels=JSON.parse(docker(['inspect','--format','{{json .Config.Labels}}',name]));if(labels['docuarchi.qa']!=='rbac-bootstrap')throw new Error('Refusing cleanup of unowned container');docker(['rm','-f','-v',name]);}
 }

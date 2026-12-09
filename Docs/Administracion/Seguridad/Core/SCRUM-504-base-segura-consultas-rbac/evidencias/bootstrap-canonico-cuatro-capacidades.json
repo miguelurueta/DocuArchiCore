@@ -1,0 +1,24 @@
+{
+  "source": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/Sql/01-bootstrap-permisos-gestion-rbac.sql",
+  "beforeSha256": "e0078b9904144cbb1e639114281f6412946b2d21e7f51ee0f8bab6df7977e9e7",
+  "afterSha256": "ee351b788122f80ec7ca53b6d410de643821dfbf792056c5ca7aec9ab4df702a",
+  "previousVersion": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/bootstrap-canonico-original-dos-capacidades.sql",
+  "capabilities": [
+    "ADM_RBAC_ASIGNAR",
+    "ADM_RBAC_REVOCAR",
+    "ADM_RBAC_CONSULTAR",
+    "ADM_RBAC_AUDITORIA_CONSULTAR"
+  ],
+  "portableDefaultsPreserved": true,
+  "defaultTerminalStatement": "ROLLBACK",
+  "configuredBodyMatchesAppliedCopy": true,
+  "appliedCopyEvidence": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/bootstrap-consulta-auditoria-aplicado.json",
+  "realDatabaseWritesThisUpdate": 0,
+  "verification": {
+    "fixtureCasesPassed": 23,
+    "fixtureMysql": "5.7.44",
+    "evidence": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/sql-bootstrap-cuatro-capacidades.json",
+    "realDatabaseWritesThisUpdate": 0,
+    "configuredBodyEquivalentToPreviouslyAppliedFile": true
+  }
+}

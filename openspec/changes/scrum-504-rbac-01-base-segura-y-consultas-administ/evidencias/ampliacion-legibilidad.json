@@ -1,0 +1,377 @@
+{
+  "status": "passed",
+  "repositories": [
+    {
+      "name": "DocuArchi.Api",
+      "baseSha": "915b43f2299e2f4da212b93b3bc9fa9c7267782e",
+      "head": "255e5d6e64a765224b336bf0340447b559bae11d"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "baseSha": "ca5b728ac8c3785930f42c8a654136ba3a1ee1dd",
+      "head": "ab402b97f5f9e2be99c20811d6ecf9ec7e904a19"
+    },
+    {
+      "name": "MiApp.Models",
+      "baseSha": "431b0fd27d11b764a3268fb27a72c20b98d7d829",
+      "head": "9f3cb95c979ab7df027876176290f6877630dc38"
+    },
+    {
+      "name": "MiApp.Repository",
+      "baseSha": "30d5d4cff265534f6939b528fd11e99c8a0b8a77",
+      "head": "301601d4f64db252d897fa45927640c161c9abd0"
+    },
+    {
+      "name": "MiApp.Services",
+      "baseSha": "e5b862439afad83d66e3642eb05b94b6b61f6435",
+      "head": "105362a27f446f12b2b6a639b3a652aa9ba08425"
+    }
+  ],
+  "members": [
+    {
+      "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.primary(:IRbacAdministracionConsultasService)",
+      "sourceHash": "4cd62771c5efd7db620caa4e9326c6f2213dbcac028bac28c970787a3c33a779",
+      "nombre": "RbacAdministracionConsultasController",
+      "line": 12
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarCatalogoPerfilesRbacAsync`0(:RbacConsultaFiltroDto,:CancellationToken)",
+      "sourceHash": "48f9be5d03840dab6c516a9ad3c0ba51d3721b716f2880ca805075e5291b2e4b",
+      "nombre": "ConsultarCatalogoPerfilesRbacAsync",
+      "line": 21
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarDetallePerfilRbacAsync`0(:string,:RbacConsultaFiltroDto,:CancellationToken)",
+      "sourceHash": "3a82d3b55d4c4ced6c16721a787d6ee11d28b5403d00b2efc58d92c759fd28ae",
+      "nombre": "ConsultarDetallePerfilRbacAsync",
+      "line": 32
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarCatalogoPermisosRbacAsync`0(:RbacConsultaFiltroDto,:CancellationToken)",
+      "sourceHash": "e51c0148f012bb6b950d880b5c9ebc25688f94c83453b21ab6de51e51b9cd20d",
+      "nombre": "ConsultarCatalogoPermisosRbacAsync",
+      "line": 42
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarPermisosAsignadosAlPerfilRbacAsync`0(:string,:RbacConsultaFiltroDto,:CancellationToken)",
+      "sourceHash": "968a7dc16a4f5e11353faf64147573a76fe26692fd0ff95434d825e64f217267",
+      "nombre": "ConsultarPermisosAsignadosAlPerfilRbacAsync",
+      "line": 53
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarUsuariosVinculadosAlPerfilRbacAsync`0(:string,:RbacConsultaFiltroDto,:CancellationToken)",
+      "sourceHash": "8c02a3fadf2032466ba2115070c076d0f8dc0821b85d82fe50174319e93a2446",
+      "nombre": "ConsultarUsuariosVinculadosAlPerfilRbacAsync",
+      "line": 64
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarPerfilesAsignadosAlUsuarioRbacAsync`0(:uint,:RbacConsultaFiltroDto,:CancellationToken)",
+      "sourceHash": "f73a6e06cd344d3fd6d17decf1ef337eb7203b80ecef745bbfce5c26d9f65853",
+      "nombre": "ConsultarPerfilesAsignadosAlUsuarioRbacAsync",
+      "line": 75
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarPermisosAdministrativosEfectivosUsuarioAsync`0(:uint,:RbacConsultaFiltroDto,:CancellationToken)",
+      "sourceHash": "393a9df8287835b587bd8862c0b213f59e1ff6bb67ad9882f7552db50e4dd463",
+      "nombre": "ConsultarPermisosAdministrativosEfectivosUsuarioAsync",
+      "line": 86
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarEventosAuditoriaRbacAsync`0(:RbacConsultaFiltroDto,:CancellationToken)",
+      "sourceHash": "abc7af91ec8ecb76aadf8f4c45a063f80672c2b5ac31fccabb3ee37ec5cf68f6",
+      "nombre": "ConsultarEventosAuditoriaRbacAsync",
+      "line": 96
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarCatalogoPermisosContextualizadoAlPerfilRbacAsync`0(:string,:RbacConsultaFiltroDto,:CancellationToken)",
+      "sourceHash": "bd0a52fa5bd3b9372e07f23114be062761d4c454283b9d2900ca1659020bbbad",
+      "nombre": "ConsultarCatalogoPermisosContextualizadoAlPerfilRbacAsync",
+      "line": 107
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.BuscarUsuariosParaSeleccionAdministrativaRbacAsync`0(:RbacConsultaFiltroDto,:CancellationToken)",
+      "sourceHash": "474e9db1e4c7de1d7cf1f9b2e72e2cc2fbc0c11be8937e36b32fdf8dc14cba51",
+      "nombre": "BuscarUsuariosParaSeleccionAdministrativaRbacAsync",
+      "line": 118
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ResponderConsultaAdministrativaRbacAsync`0(:RbacConsultaTipo,:RbacConsultaFiltroDto,:string?,:uint,:CancellationToken)",
+      "sourceHash": "05ed0c114ca7bbd205c485ea4d5fa7f76073e0c7b0fc386490f971fa535ed57f",
+      "nombre": "ResponderConsultaAdministrativaRbacAsync",
+      "line": 132
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/Administracion/RbacFronteraStartupFilter.cs:DocuArchi.Api.Infrastructure.Administracion.RbacFronteraStartupFilter.Configure`0(:Action<IApplicationBuilder>)",
+      "sourceHash": "542ed01cf7eb533c38d9fcac9e7862a90a994b86a36ea6311005b60b20c08248",
+      "nombre": "Configure",
+      "line": 18
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/Administracion/RbacFronteraStartupFilter.cs:DocuArchi.Api.Infrastructure.Administracion.RbacFronteraStartupFilter.NormalizarRespuestaErrorHttpRbacAsync`0(:HttpContext,:RequestDelegate)",
+      "sourceHash": "6cb170dbc1d853e6509c20a30b018c115bd29b0b1da78cbc6e62a3e2fcaa5698",
+      "nombre": "NormalizarRespuestaErrorHttpRbacAsync",
+      "line": 27
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/DependencyInjection/AdministracionServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.AdministracionServiceCollectionExtensions.AddAdministracion`0(this:IServiceCollection,:IConfiguration)",
+      "sourceHash": "a87272d548af5f080866ceac6d63667b429c4e6d6fa6283cdc9dc8ac91c9211f",
+      "nombre": "AddAdministracion",
+      "line": 19
+    },
+    {
+      "id": "MiApp.Models:Models/Administracion/Seguridad/Rbac/RbacAdministracionConsultasModels.cs:MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacConsultaPagina.primary(:RbacConsultaFila[],:int)",
+      "sourceHash": "01483ffd99ddd7309c16c43319c4a085daa793e89c33286fc51e1b8fc35c9ac3",
+      "nombre": "RbacConsultaPagina",
+      "line": 81
+    },
+    {
+      "id": "MiApp.Models:Models/Administracion/Seguridad/Rbac/RbacAdministracionContexto.cs:MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacAdministracionContexto.primary(:uint,:int,:int,:string)",
+      "sourceHash": "2cf3f04ce16829f8c96372a3e4ac3010042f0e3ff66e2be7fc736a229d583769",
+      "nombre": "RbacAdministracionContexto",
+      "line": 8
+    },
+    {
+      "id": "MiApp.Models:Models/Administracion/Seguridad/Rbac/RbacAdministracionContexto.cs:MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacAdministracionException.RbacAdministracionException.ctor(:string,:string,:string,:Exception?)",
+      "sourceHash": "17c65bab0e08496ae56165fb1f2c406aee31b967e9ac46873f5e96ebd9f32cbf",
+      "nombre": "RbacAdministracionException",
+      "line": 38
+    },
+    {
+      "id": "MiApp.Models:Models/Administracion/Seguridad/Rbac/RbacComandoCompartido.cs:MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacComandoConfirmado.primary(:RbacResultadoComando,:bool)",
+      "sourceHash": "b1bbd5115f0b1efe0cc48e843f0004b370e020fdb0c4c74612af57c888782509",
+      "nombre": "RbacComandoConfirmado",
+      "line": 35
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.IRbacAdministracionConsultasRepository.ConsultarProyeccionAdministrativaRbacAsync`0(:RbacAdministracionContexto,:RbacConsultaCriterios,:CancellationToken)",
+      "sourceHash": "357626e8c06f1071b898c705040cb2950a4f84db801957e062c313df2bb6d512",
+      "nombre": "ConsultarProyeccionAdministrativaRbacAsync",
+      "line": 14
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacAdministracionConsultasRepository.primary(:IRbacUnidadTrabajo)",
+      "sourceHash": "339b055b890f993af88c81b08a50ae2f8b6d0d0bd4269859acee2cfa8b008f0d",
+      "nombre": "RbacAdministracionConsultasRepository",
+      "line": 20
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacAdministracionConsultasRepository.ConsultarProyeccionAdministrativaRbacAsync`0(:RbacAdministracionContexto,:RbacConsultaCriterios,:CancellationToken)",
+      "sourceHash": "c034dfc0a9e359338a242ff26f6b054c834288d2e55920a21ce352587edf85f4",
+      "nombre": "ConsultarProyeccionAdministrativaRbacAsync",
+      "line": 39
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacAdministracionConsultasRepository.ConsultarPaginaAdministrativaRbacConTotalAsync`0(:RbacSesionRepositorio,:RbacConsultaCriterios)",
+      "sourceHash": "14f60a551a6fb6f87293727e6446c6d6e38cf93c9b86ab858cdfd6edb9ca6b53",
+      "nombre": "ConsultarPaginaAdministrativaRbacConTotalAsync",
+      "line": 48
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacAdministracionConsultasRepository.ExigirExistenciaRecursoAdministrativoRbacAsync`0(:RbacSesionRepositorio,:string,:string,:string,:object)",
+      "sourceHash": "1d1439239d09620a76bb764fb33b79786e4def4cc4baa32f5344681bbe42fbc5",
+      "nombre": "ExigirExistenciaRecursoAdministrativoRbacAsync",
+      "line": 89
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacAdministracionConsultasRepository.ConstruirOpcionesConsultaAdministrativaRbac`0(:RbacConsultaCriterios)",
+      "sourceHash": "99111808a7e47e709e9713e2ccd224d9c9443e7d5cd04a5686310fc17e68d94e",
+      "nombre": "ConstruirOpcionesConsultaAdministrativaRbac",
+      "line": 102
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacRegistroComandoRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.IRbacRegistroComandoRepository.AplicarOReproducirComandoRbacAuditadoAsync`0(:RbacAdministracionContexto,:RbacComandoCompartido,:string,:Func<RbacSesionRepositorio, Task<RbacResultadoComando>>,:CancellationToken)",
+      "sourceHash": "81437bc54f06d4b4efd58db5201c2ec4fa02f3b85186cad8194675f826e933fb",
+      "nombre": "AplicarOReproducirComandoRbacAuditadoAsync",
+      "line": 20
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacRegistroComandoRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacRegistroComandoRepository.primary(:IRbacUnidadTrabajo)",
+      "sourceHash": "c89ec2504f0bb76c1cb2bd02d21f17064ee5d46aba5bf9ed1c1c1dc593e45ebd",
+      "nombre": "RbacRegistroComandoRepository",
+      "line": 26
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacRegistroComandoRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacRegistroComandoRepository.AplicarOReproducirComandoRbacAuditadoAsync`0(:RbacAdministracionContexto,:RbacComandoCompartido,:string,:Func<RbacSesionRepositorio, Task<RbacResultadoComando>>,:CancellationToken)",
+      "sourceHash": "b5813d76d75f554d64ec4d3e965a525723e56a93268052e315bafbfe1c32068d",
+      "nombre": "AplicarOReproducirComandoRbacAuditadoAsync",
+      "line": 42
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacRegistroComandoRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacRegistroComandoRepository.ValidarContratoComandoAdministrativoRbac`0(:RbacAdministracionContexto,:RbacComandoCompartido,:string)",
+      "sourceHash": "ff69ccfb56652d21742d30b2faa5c1a8c714096cfc5a8e00cc47fc6a0962be80",
+      "nombre": "ValidarContratoComandoAdministrativoRbac",
+      "line": 93
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.IRbacUnidadTrabajo.EjecutarTrabajoRbacConAutorizacionVigenteAsync`1(:RbacAdministracionContexto,:string,:bool,:Func<RbacSesionRepositorio, Task<T>>,:CancellationToken)",
+      "sourceHash": "d821f722c8b11b6c5072f775e351097c94012f5bf3fbe7fce6c6dac8ffff3b50",
+      "nombre": "EjecutarTrabajoRbacConAutorizacionVigenteAsync",
+      "line": 20
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacUnidadTrabajo.primary(:IDbConnectionFactory,:IDapperCrudEngine)",
+      "sourceHash": "dd6b9fba243a346900d5df0cbf4ecf16637bbd71dc6dda3ca7410274feae9ad0",
+      "nombre": "RbacUnidadTrabajo",
+      "line": 27
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacUnidadTrabajo.EjecutarTrabajoRbacConAutorizacionVigenteAsync`1(:RbacAdministracionContexto,:string,:bool,:Func<RbacSesionRepositorio, Task<T>>,:CancellationToken)",
+      "sourceHash": "94994e5639a5ad55a87827098a4590fb92059d3c767aa263c79cb8bf9a39bb23",
+      "nombre": "EjecutarTrabajoRbacConAutorizacionVigenteAsync",
+      "line": 37
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacSesionRepositorio.primary(:RbacAdministracionContexto,:IDapperCrudEngine,:IDbConnection,:IDbTransaction,:CancellationToken,:bool)",
+      "sourceHash": "5250828ea43195a29d5b7e21a15cb7ad906d5e9468d45560fe3ea1135dc77c55",
+      "nombre": "RbacSesionRepositorio",
+      "line": 110
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacSesionRepositorio.RegistrarEventoAuditoriaComandoRbacAsync`0(:Dictionary<string,object?>)",
+      "sourceHash": "0552d0d7834f0f2380eb3081a365ecc59cd20e611d418c5106c829e29c855565",
+      "nombre": "RegistrarEventoAuditoriaComandoRbacAsync",
+      "line": 118
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacSesionRepositorio.ActualizarCamposRecursoRbacEnTransaccionAsync`0(:QueryOptions)",
+      "sourceHash": "7dec3e00b817d00e66c16842402ca160f907e00ab0ac4e6d3b9b13cebab4ce09",
+      "nombre": "ActualizarCamposRecursoRbacEnTransaccionAsync",
+      "line": 135
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacSesionRepositorio.ConsultarFilasRbacEnTransaccionAsync`1(:QueryOptions,:bool)",
+      "sourceHash": "87a3b606a717a9e75da2a7f19674e8a6570c04c0b1d7cf1c1399fb03e3a09973",
+      "nombre": "ConsultarFilasRbacEnTransaccionAsync",
+      "line": 153
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacSesionRepositorio.CrearExcepcionRbacDesdeResultadoMotor`1(:QueryResult<T>,:string,:string)",
+      "sourceHash": "7088c74f0e609ed7a02624fbdecb0219b5090d31cc9393b946440e51b12ffa04",
+      "nombre": "CrearExcepcionRbacDesdeResultadoMotor",
+      "line": 171
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacAdministracionConsultasService.ConsultarProyeccionAdministrativaRbacAsync`0(:ClaimsPrincipal,:RbacConsultaTipo,:RbacConsultaFiltroDto,:string?,:uint,:string,:CancellationToken)",
+      "sourceHash": "681f0a2105aa27b4de23ecc79c39ef2aff0d6999fe6982f3b10fbd41f16ffcc0",
+      "nombre": "ConsultarProyeccionAdministrativaRbacAsync",
+      "line": 24
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionConsultasService.primary(:IRbacAdministracionContextoResolver,:IRbacAdministracionConsultasRepository,:IMapper,:IRbacErrorResponseFactory)",
+      "sourceHash": "0f22c2ca67dc24573c0f3b6bc0a8506f04e964b162479e3369dd088315cad44a",
+      "nombre": "RbacAdministracionConsultasService",
+      "line": 33
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionConsultasService.ConsultarProyeccionAdministrativaRbacAsync`0(:ClaimsPrincipal,:RbacConsultaTipo,:RbacConsultaFiltroDto,:string?,:uint,:string,:CancellationToken)",
+      "sourceHash": "a26bb88baab09aaebcb1d940980645180eaf2cdce647f34136484cbc4d8dbabd",
+      "nombre": "ConsultarProyeccionAdministrativaRbacAsync",
+      "line": 45
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionConsultasService.ValidarFiltrosConsultaAdministrativaRbac`0(:RbacConsultaTipo,:RbacConsultaFiltroDto,:string?,:uint)",
+      "sourceHash": "6d43b94f2a419559b5aced33ef2c831e31153480ddbaea30cc714a675df4ac06",
+      "nombre": "ValidarFiltrosConsultaAdministrativaRbac",
+      "line": 90
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionMapping.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionMapping.RbacAdministracionMapping.ctor()",
+      "sourceHash": "665f0da22f398dd8b2569e773111aed1dfbaf1069cfc7be231a671c5a81e1127",
+      "nombre": "RbacAdministracionMapping",
+      "line": 10
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionSeguridad.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacAdministracionContextoResolver.ResolverContextoAcreditadoAdministracionRbac`0(:ClaimsPrincipal)",
+      "sourceHash": "99557d612074461dc1d629afca4ec12af94441dffd166de0dca6149fe2749082",
+      "nombre": "ResolverContextoAcreditadoAdministracionRbac",
+      "line": 15
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionSeguridad.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionContextoResolver.primary(:IOptions<RbacAdministracionOpciones>,:IDbConnectionFactory)",
+      "sourceHash": "9a4a19fde6dda2a0a7dd5d2231329dd356ec122c8439aec3e3d85a919e9b3d85",
+      "nombre": "RbacAdministracionContextoResolver",
+      "line": 21
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionSeguridad.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionContextoResolver.ResolverContextoAcreditadoAdministracionRbac`0(:ClaimsPrincipal)",
+      "sourceHash": "1c5dfc433dcfd909eca233bb91a40a129bc6f621d31322a1c7d053494205f00d",
+      "nombre": "ResolverContextoAcreditadoAdministracionRbac",
+      "line": 27
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionSeguridad.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionContextoResolver.ObtenerClaimUnicoIdentidadRbac`0(:ClaimsPrincipal,:string)",
+      "sourceHash": "57536ed3e9a84caef6c6d847b7da7dcbbf3db0e6b5ba731a367a8be9ffe6e271",
+      "nombre": "ObtenerClaimUnicoIdentidadRbac",
+      "line": 66
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacDelegacionGuardas.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacDelegacionGuardas.ValidarDelegacionCambioPerfilRbac`0(:string,:bool,:IReadOnlyCollection<string>)",
+      "sourceHash": "e5a1ab50c168d835c5ab48d969fc0294678245df8dacce7f59933b06664dbf38",
+      "nombre": "ValidarDelegacionCambioPerfilRbac",
+      "line": 12
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacDelegacionGuardas.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacDelegacionGuardas.ValidarDelegacionPerfilAUsuarioRbac`0(:uint,:uint,:string,:IReadOnlyCollection<string>)",
+      "sourceHash": "458c6932d4bef910c29b85b0885e62920879e1957457b7c1c0e586a606f17483",
+      "nombre": "ValidarDelegacionPerfilAUsuarioRbac",
+      "line": 19
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacDelegacionGuardas.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacDelegacionGuardas.ValidarDelegacionCambioPerfilRbac`0(:string,:bool,:IReadOnlyCollection<string>)",
+      "sourceHash": "b083ec99177cafdb1d8b12b5912f0fd9101e70d0f9be3f528ba0aeaf929f4ec2",
+      "nombre": "ValidarDelegacionCambioPerfilRbac",
+      "line": 29
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacDelegacionGuardas.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacDelegacionGuardas.ValidarDelegacionPerfilAUsuarioRbac`0(:uint,:uint,:string,:IReadOnlyCollection<string>)",
+      "sourceHash": "4b79c823903b3d7b3326f077e6ee561b585566190aa68fb6faa15cb1699f4771",
+      "nombre": "ValidarDelegacionPerfilAUsuarioRbac",
+      "line": 41
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacDelegacionGuardas.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacDelegacionGuardas.EsPermisoAdministrativoDelegable`0(:string)",
+      "sourceHash": "3b703f0af541cbbe9c8f99e49f591b1c5fd1306da8a30ff6cd1d5941f99db40c",
+      "nombre": "EsPermisoAdministrativoDelegable",
+      "line": 51
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacErrorResponseFactory.CrearRespuestaErrorAdministrativoRbac`0(:Exception,:string,:long,:uint?)",
+      "sourceHash": "dad44fd8957210ea4694638b074fb63989962fdb8d307b39c08dd7613dc40452",
+      "nombre": "CrearRespuestaErrorAdministrativoRbac",
+      "line": 19
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacRespuestaHttp.primary(:int,:AppResponses<object>)",
+      "sourceHash": "62b6b2b64954ca64d27812079f787412054ce76f0ddcd66ffdcc3112496551ad",
+      "nombre": "RbacRespuestaHttp",
+      "line": 25
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorDescriptor.primary(:int,:string)",
+      "sourceHash": "115158bee0fdfdc644836b907d8cf48822f5a1bc4ce61da6669db315cfd42da6",
+      "nombre": "RbacErrorDescriptor",
+      "line": 30
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorResponseFactory.primary(:ILogger<RbacErrorResponseFactory>)",
+      "sourceHash": "6310147f8e4a7f157bde8a21aa2b29c813acf26007328b56cd4ac01183ad407b",
+      "nombre": "RbacErrorResponseFactory",
+      "line": 50
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorResponseFactory.CrearRespuestaErrorAdministrativoRbac`0(:Exception,:string,:long,:uint?)",
+      "sourceHash": "194af26bf7dfdbb6ab528b9da159cfe8af701ee27748e179b4063856abf3bf3f",
+      "nombre": "CrearRespuestaErrorAdministrativoRbac",
+      "line": 58
+    }
+  ],
+  "exclusions": [
+    "DocuArchi.Api:tests/DocuArchi.Api.Tests/Administracion/RbacAmpliacionContratoTests.cs: prueba/tooling/generado",
+    "DocuArchi.Api:tests/DocuArchi.Api.Tests/Administracion/RbacAmpliacionMysqlTests.cs: prueba/tooling/generado",
+    "DocuArchi.Api:tests/DocuArchi.Api.Tests/Administracion/RbacDiagnosticoTests.cs: prueba/tooling/generado",
+    "DocuArchi.Api:tests/DocuArchi.Api.Tests/Administracion/RbacHttpProductionTests.cs: prueba/tooling/generado",
+    "DocuArchi.Api:tests/DocuArchi.Api.Tests/Administracion/RbacMysqlFixtureTests.cs: prueba/tooling/generado",
+    "DocuArchi.Api:tests/DocuArchi.Api.Tests/Administracion/RbacSeguridadTests.cs: prueba/tooling/generado"
+  ],
+  "findings": []
+}

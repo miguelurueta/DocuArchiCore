@@ -1,0 +1,105 @@
+{
+  "reason": "LEG-01/02: verbo y objeto/finalidad del dominio. Interfaces propias y consumidores se actualizan conjuntamente; rutas, verbos HTTP y envelopes se conservan.",
+  "norm": "Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md",
+  "renames": {
+    "ConsultarPerfilesAsync": "ConsultarCatalogoPerfilesRbacAsync",
+    "ConsultarPerfilAsync": "ConsultarDetallePerfilRbacAsync",
+    "ConsultarPermisosAsync": "ConsultarCatalogoPermisosRbacAsync",
+    "ConsultarPermisosPerfilAsync": "ConsultarPermisosAsignadosAlPerfilRbacAsync",
+    "ConsultarUsuariosPerfilAsync": "ConsultarUsuariosVinculadosAlPerfilRbacAsync",
+    "ConsultarPerfilesUsuarioAsync": "ConsultarPerfilesAsignadosAlUsuarioRbacAsync",
+    "ConsultarPermisosEfectivosUsuarioAsync": "ConsultarPermisosAdministrativosEfectivosUsuarioAsync",
+    "ConsultarAuditoriaAsync": "ConsultarEventosAuditoriaRbacAsync",
+    "EjecutarConsultaAsync": "ResponderConsultaAdministrativaRbacAsync",
+    "ConsultarAdministracionAsync": "ConsultarProyeccionAdministrativaRbacAsync",
+    "ResolverContexto": "ResolverContextoAcreditadoAdministracionRbac",
+    "ObtenerClaimUnico": "ObtenerClaimUnicoIdentidadRbac",
+    "ValidarFiltros": "ValidarFiltrosConsultaAdministrativaRbac",
+    "ValidarCambioPerfil": "ValidarDelegacionCambioPerfilRbac",
+    "ValidarAsignacionUsuario": "ValidarDelegacionPerfilAUsuarioRbac",
+    "EsPermisoDelegable": "EsPermisoAdministrativoDelegable",
+    "CrearRespuesta": "CrearRespuestaErrorAdministrativoRbac",
+    "ProcesarFronteraAsync": "NormalizarRespuestaErrorHttpRbacAsync",
+    "EjecutarUnidadAsync": "EjecutarTrabajoRbacConAutorizacionVigenteAsync",
+    "InsertarEventoAsync": "RegistrarEventoAuditoriaComandoRbacAsync",
+    "ActualizarFilasAsync": "ActualizarCamposRecursoRbacEnTransaccionAsync",
+    "ConsultarFilasAsync": "ConsultarFilasRbacEnTransaccionAsync",
+    "CrearFalloResultado": "CrearExcepcionRbacDesdeResultadoMotor",
+    "EjecutarComandoAsync": "AplicarOReproducirComandoRbacAuditadoAsync",
+    "ValidarComando": "ValidarContratoComandoAdministrativoRbac",
+    "ConsultarPaginaAsync": "ConsultarPaginaAdministrativaRbacConTotalAsync",
+    "ExigirExistenciaAsync": "ExigirExistenciaRecursoAdministrativoRbacAsync",
+    "ConstruirConsulta": "ConstruirOpcionesConsultaAdministrativaRbac"
+  },
+  "files": [
+    {
+      "path": "MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs",
+      "beforeSha256": "876bf295bbd76437cd7daf6256891ee4c3057afa50c4be012460ed2777eeb851",
+      "afterSha256": "00d02353b7777eafbf50adc59fa52468e6bfc23785d7bbe924e2193eb9d16608"
+    },
+    {
+      "path": "MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacAdministracionSeguridad.cs",
+      "beforeSha256": "1eb20fdc7821d92b6e84cf1f2f861a2bdd8d7068b97209cc848a53eb5de1b628",
+      "afterSha256": "23ecd3b12758a217069cd69b649b6aafefbd0d156bb043d02028f4c312abc53d"
+    },
+    {
+      "path": "MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacDelegacionGuardas.cs",
+      "beforeSha256": "b4d0c37d86956a93a61b2b1bcc6ba64230c9405b978c8338f98ed3e07dbbea0e",
+      "afterSha256": "db0d8b1b8bd2c3fb78bb4db8045c7553639e651490991a85cf9abae43aacb300"
+    },
+    {
+      "path": "MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
+      "beforeSha256": "c816d7da179500d97adb9eb9edaf74762cdf01d040ae60f3ca10726e821d9016",
+      "afterSha256": "4e0039da7344f1f9b45cedbebda3c643c52425733c4183bd82df0be8ba9dc69c"
+    },
+    {
+      "path": "MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs",
+      "beforeSha256": "b29a874d1f8373b64f5925517c2ad42bac2799cbc615fc4a3ac820f145d3f909",
+      "afterSha256": "6f50495d230fddf2d175aa6137e763500551cb9f3654984c0c96f7085cd4891b"
+    },
+    {
+      "path": "MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/RbacRegistroComandoRepository.cs",
+      "beforeSha256": "d7634d843a5fa8a56ad492689bda53829cde5cfc34cd5663d27889936227ead3",
+      "afterSha256": "043970f9a3b9fb2894c846bad51c8535dcf77c782b9d7dcfa2ec0c645c3601ae"
+    },
+    {
+      "path": "MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs",
+      "beforeSha256": "b092f7b59806e322a918834015ddac3ac35185d5609a5425f12821dd7cd69529",
+      "afterSha256": "e0f272cd2ff285b97d5193b3279a5c1f04a87e2494edd88a7930da7d05c4e037"
+    },
+    {
+      "path": "DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacDiagnosticoTests.cs",
+      "beforeSha256": "7707ed5a7c5998d17c4e83c8824029d60c0b2d86738d23969bed4811144aaba9",
+      "afterSha256": "1570ff4868fa6666b2e3ee7e97ff5ee1fd8e2549a0e077249cfa4825297755fd"
+    },
+    {
+      "path": "DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacHttpProductionTests.cs",
+      "beforeSha256": "3d50c54a3bb3730cc68ccda1993ee88efe85cdb6063c639c9d7e4cbc2e505890",
+      "afterSha256": "096173e4f42b85945e47904315e81abcd7360ced2dc57a169aeb7a770735f663"
+    },
+    {
+      "path": "DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacMysqlFixtureTests.cs",
+      "beforeSha256": "51503c56b8b930719e60a1ada739c2fdecb71050169695bc0efe7b4175bc5737",
+      "afterSha256": "3a5ec3c04615ba1e0a114546789328188ea3ff4d464e258a9a3ea0d477ac0ca3"
+    },
+    {
+      "path": "DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacSeguridadTests.cs",
+      "beforeSha256": "a2ac93638c082fae4f5cbac707424d5893cd3f9ee82d973849a52a47a655f3c2",
+      "afterSha256": "7d118e9d71ecb3ecb28efae9391461b2207be06e246f36bc3afaec7f0f9409fa"
+    },
+    {
+      "path": "DocuArchi.Api/Infrastructure/Administracion/RbacFronteraStartupFilter.cs",
+      "beforeSha256": "b883d31ab9e25f4d48403549db491fcf60e7942864fff3c608af310407043e1b",
+      "afterSha256": "3a308177d29431f387c934844ad3277e4b292e229e7f0bca1f335a725967cd5d"
+    },
+    {
+      "path": "DocuArchi.Api/Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs",
+      "beforeSha256": "1ab93a375fe5684782499e37b7b035e45aa1fd23508c6d96c2144bbe29546c9a",
+      "afterSha256": "becd79f3336ffe3d744835180b1c3ee792cfbd2900333bab21e3c044d446dacb"
+    }
+  ],
+  "frameworkOrCompatibilityExceptions": [
+    "IStartupFilter.Configure",
+    "AddAdministracion: extensión pública existente consumida por Program.cs"
+  ]
+}

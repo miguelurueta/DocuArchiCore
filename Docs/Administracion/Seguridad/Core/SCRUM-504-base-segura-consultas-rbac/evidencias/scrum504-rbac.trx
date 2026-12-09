@@ -1,0 +1,598 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="dbb6927b-7558-45bf-8fd8-38c3356d5bd9" name="maum_@WORKFLOW 2026-12-07 18:02:26" runUser="WORKFLOW\maum_" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-07T18:02:26.8266244-05:00" queuing="2026-12-07T18:02:26.8266248-05:00" start="2026-12-07T18:02:25.5306844-05:00" finish="2026-12-07T18:02:30.1977539-05:00" />
+  <TestSettings name="default" id="3cf3c283-f4ef-45c0-9166-725fca6c64f4">
+    <Deployment runDeploymentRoot="maum__WORKFLOW_2026-12-07_18_02_26" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="e81c1668-ca05-456c-93f6-e9b56fb395be" testId="94ced92b-0158-314c-5f79-894962ff9410" testName="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Rechaza_alias_ids_o_empresa_incoherentes(alias: &quot;gestion&quot;, usuario: &quot;141&quot;, uid: &quot;142&quot;, empresa: &quot;1&quot;)" computerName="WORKFLOW" duration="00:00:00.0001330" startTime="2026-12-07T18:02:26.7613785-05:00" endTime="2026-12-07T18:02:26.7614345-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e81c1668-ca05-456c-93f6-e9b56fb395be" />
+    <UnitTestResult executionId="c27eb9a5-0283-4fa8-bf0a-55fe6b6a69c6" testId="deeabada-f79c-2adc-8248-53b3483c27fa" testName="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Key_global_reproduce_resultado_y_detecta_otra_familia_o_actor" computerName="WORKFLOW" duration="00:00:00.0425383" startTime="2026-12-07T18:02:29.5280346-05:00" endTime="2026-12-07T18:02:29.5707454-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c27eb9a5-0283-4fa8-bf0a-55fe6b6a69c6" />
+    <UnitTestResult executionId="8758f28b-6844-4c19-b503-ff8c3b55f8d7" testId="45218a80-0074-96dd-e053-bf84c2b49a08" testName="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Union_efectiva_conserva_dos_origenes_y_sobrevive_a_revocar_una_via" computerName="WORKFLOW" duration="00:00:00.3480191" startTime="2026-12-07T18:02:29.0401561-05:00" endTime="2026-12-07T18:02:29.3885145-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8758f28b-6844-4c19-b503-ff8c3b55f8d7" />
+    <UnitTestResult executionId="362ec3ff-bbbc-4175-b219-0720d0fe8919" testId="58e30f6e-632a-6219-3ab2-ab72f0fa870f" testName="DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Resultado_del_engine_fallido_sin_excepcion_llega_como_503_con_etapa_real" computerName="WORKFLOW" duration="00:00:00.0021686" startTime="2026-12-07T18:02:26.8539435-05:00" endTime="2026-12-07T18:02:26.8559239-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="362ec3ff-bbbc-4175-b219-0720d0fe8919" />
+    <UnitTestResult executionId="cf0d49a7-1bd4-41ce-b684-33a4e080f117" testId="4d8765b8-e186-722f-c3f0-276a2fa39d76" testName="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Acredita_gestion_y_alias_configurados" computerName="WORKFLOW" duration="00:00:00.0038668" startTime="2026-12-07T18:02:26.7934585-05:00" endTime="2026-12-07T18:02:26.7935631-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cf0d49a7-1bd4-41ce-b684-33a4e080f117" />
+    <UnitTestResult executionId="9ad898f2-5048-44b2-a352-e3161f51ca1b" testId="7c6465da-191c-32c4-3acc-424661bb65ab" testName="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: &quot;/perfiles&quot;, permiso: null, status: 401)" computerName="WORKFLOW" duration="00:00:00.0692538" startTime="2026-12-07T18:02:27.4999865-05:00" endTime="2026-12-07T18:02:27.5693824-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9ad898f2-5048-44b2-a352-e3161f51ca1b" />
+    <UnitTestResult executionId="92ca3967-60bc-498b-99e2-f46b6485c044" testId="209a5bf6-f6c4-b373-0930-dc25fb1adb67" testName="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Politica_ausente_falla_cerrado_sin_sustituirla_por_permiso_legacy" computerName="WORKFLOW" duration="00:00:00.0691167" startTime="2026-12-07T18:02:27.8265810-05:00" endTime="2026-12-07T18:02:27.8961407-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="92ca3967-60bc-498b-99e2-f46b6485c044" />
+    <UnitTestResult executionId="67b56836-3152-4847-9811-f9ace25585f2" testId="c0aa5b39-7d9e-eb92-8d90-5435b5d7b907" testName="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Deniega_perfiles_propios_reservados_y_autoridad_delegada(perfil: &quot;OPERADOR&quot;, propio: False, permiso: &quot;gd.read&quot;)" computerName="WORKFLOW" duration="00:00:00.0008865" startTime="2026-12-07T18:02:26.7939240-05:00" endTime="2026-12-07T18:02:26.7939783-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="67b56836-3152-4847-9811-f9ace25585f2" />
+    <UnitTestResult executionId="cc840c82-cb80-4634-b5d0-b5e647e355ac" testId="88e0b8c7-e6ce-ba3b-b834-74dfd13a29b3" testName="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Rechaza_claim_duplicado_y_recovery_token" computerName="WORKFLOW" duration="00:00:00.0005888" startTime="2026-12-07T18:02:26.7630041-05:00" endTime="2026-12-07T18:02:26.7630560-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cc840c82-cb80-4634-b5d0-b5e647e355ac" />
+    <UnitTestResult executionId="7ac84140-47b5-4748-a7b4-c01951dcf6e4" testId="73a9d2eb-0fcd-b39e-1a90-22f5b559d200" testName="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: &quot;/perfiles?Page=abc&quot;, permiso: &quot;ADM_RBAC_CONSULTAR&quot;, status: 400)" computerName="WORKFLOW" duration="00:00:00.0912414" startTime="2026-12-07T18:02:27.4091238-05:00" endTime="2026-12-07T18:02:27.4998135-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7ac84140-47b5-4748-a7b4-c01951dcf6e4" />
+    <UnitTestResult executionId="af3b3015-9aaf-42e5-850b-a32fa5e63698" testId="c2e631a9-9875-a4c7-8e94-95ddcab3b4f7" testName="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: &quot;/usuarios/0/perfiles&quot;, permiso: &quot;ADM_RBAC_CONSULTAR&quot;, status: 400)" computerName="WORKFLOW" duration="00:00:00.1523850" startTime="2026-12-07T18:02:27.2552496-05:00" endTime="2026-12-07T18:02:27.4082637-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="af3b3015-9aaf-42e5-850b-a32fa5e63698" />
+    <UnitTestResult executionId="1459cd24-73df-46b2-968d-00359f98a46a" testId="178b1e22-7bb6-1b5b-825a-e6693d3a197d" testName="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Jwt_antiguo_fuente_caida_y_recurso_ausente_no_se_convierten_en_vacio(codigo: &quot;RBAC_OPERACION_NO_AUTORIZADA&quot;, status: 403)" computerName="WORKFLOW" duration="00:00:00.0874022" startTime="2026-12-07T18:02:28.0021367-05:00" endTime="2026-12-07T18:02:28.0898738-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1459cd24-73df-46b2-968d-00359f98a46a" />
+    <UnitTestResult executionId="c545743f-6d06-4e21-adb0-f81e52704a89" testId="7a38f83a-536b-30c4-5750-98e98003899b" testName="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Resultado_interno_invalido_no_se_atribuye_al_body_del_cliente" computerName="WORKFLOW" duration="00:00:00.0091538" startTime="2026-12-07T18:02:30.0877086-05:00" endTime="2026-12-07T18:02:30.0969591-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c545743f-6d06-4e21-adb0-f81e52704a89" />
+    <UnitTestResult executionId="44aeab77-c79c-4ae4-b04b-67fc5de1c2a4" testId="91549609-a331-ec42-2fb2-34bd2dcd0e54" testName="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Relaciones_conservan_estados_y_destinatario_multiple" computerName="WORKFLOW" duration="00:00:00.0389773" startTime="2026-12-07T18:02:29.9293773-05:00" endTime="2026-12-07T18:02:29.9684651-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="44aeab77-c79c-4ae4-b04b-67fc5de1c2a4" />
+    <UnitTestResult executionId="7ed8c91b-7861-4e3d-9917-95092c8dc208" testId="7db3e2e9-5b50-fee2-5d69-855cb55a85da" testName="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: &quot;/auditoria&quot;)" computerName="WORKFLOW" duration="00:00:00.1007039" startTime="2026-12-07T18:02:28.7480371-05:00" endTime="2026-12-07T18:02:28.8489181-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7ed8c91b-7861-4e3d-9917-95092c8dc208" />
+    <UnitTestResult executionId="e17b14d8-e5a6-4db0-bd41-f7221e9d1b9c" testId="42cb90d0-22bf-29c8-d855-4539c56f2192" testName="DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Rollback_secundario_no_reemplaza_causa_primaria" computerName="WORKFLOW" duration="00:00:00.0038311" startTime="2026-12-07T18:02:26.8561101-05:00" endTime="2026-12-07T18:02:26.8598782-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e17b14d8-e5a6-4db0-bd41-f7221e9d1b9c" />
+    <UnitTestResult executionId="3be13e32-1e93-4443-af86-e45472b48c60" testId="f0e3c3f1-6154-da3d-0878-84ef6208ff21" testName="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Replay_conserva_impacto_y_necesidad_de_login_del_resultado_original" computerName="WORKFLOW" duration="00:00:00.0565461" startTime="2026-12-07T18:02:29.8723306-05:00" endTime="2026-12-07T18:02:29.9290648-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3be13e32-1e93-4443-af86-e45472b48c60" />
+    <UnitTestResult executionId="6cca5963-d582-4470-8466-f5b2e300e975" testId="c3d6c705-7403-32df-5789-71912f468b44" testName="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Ocho_rutas_http_usando_servicio_y_repositorio_mysql_reales" computerName="WORKFLOW" duration="00:00:00.2524391" startTime="2026-12-07T18:02:29.5941544-05:00" endTime="2026-12-07T18:02:29.8467931-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6cca5963-d582-4470-8466-f5b2e300e975" />
+    <UnitTestResult executionId="9ab5703f-5667-4872-9ef6-8fc05075e83d" testId="d5f5fb21-93a1-02ff-d7f9-ee661255d40b" testName="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Rechaza_alias_ids_o_empresa_incoherentes(alias: &quot;gestion&quot;, usuario: &quot;0&quot;, uid: &quot;0&quot;, empresa: &quot;1&quot;)" computerName="WORKFLOW" duration="00:00:00.2047178" startTime="2026-12-07T18:02:26.5379158-05:00" endTime="2026-12-07T18:02:26.7492048-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9ab5703f-5667-4872-9ef6-8fc05075e83d" />
+    <UnitTestResult executionId="b0f8713a-ebdb-4f07-bb13-d7cf8c09209c" testId="6a7e0ea4-2156-80cb-9c83-57b0d3d17459" testName="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallo_inesperado_en_Production_no_inventa_causa_ni_publica_detalle_privado" computerName="WORKFLOW" duration="00:00:00.0695703" startTime="2026-12-07T18:02:28.1586619-05:00" endTime="2026-12-07T18:02:28.2278465-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b0f8713a-ebdb-4f07-bb13-d7cf8c09209c" />
+    <UnitTestResult executionId="148f2dfa-f050-4061-b3d4-c2fdc76360ac" testId="860ab4bb-4259-31a0-f82a-62bed5084711" testName="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Auditoria_combina_historia_y_tres_familias_sin_permiso_ficticio" computerName="WORKFLOW" duration="00:00:00.1388324" startTime="2026-12-07T18:02:29.3888576-05:00" endTime="2026-12-07T18:02:29.5278002-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="148f2dfa-f050-4061-b3d4-c2fdc76360ac" />
+    <UnitTestResult executionId="c8ba46da-4b90-4b70-8f82-e8515205b113" testId="403293a2-fb00-f54a-4550-c3e8c6343ef1" testName="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Jwt_antiguo_fuente_caida_y_recurso_ausente_no_se_convierten_en_vacio(codigo: &quot;RBAC_RECURSO_NO_ENCONTRADO&quot;, status: 404)" computerName="WORKFLOW" duration="00:00:00.0676207" startTime="2026-12-07T18:02:28.0900423-05:00" endTime="2026-12-07T18:02:28.1578303-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c8ba46da-4b90-4b70-8f82-e8515205b113" />
+    <UnitTestResult executionId="5e341c48-5eb8-4e5e-97c8-7b8185fe35dd" testId="ed8814db-d006-2cc7-1885-356be12dc3a2" testName="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Permite_delegar_negocio_sin_exigir_que_actor_lo_posea" computerName="WORKFLOW" duration="00:00:00.0001673" startTime="2026-12-07T18:02:26.8743376-05:00" endTime="2026-12-07T18:02:26.8743952-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5e341c48-5eb8-4e5e-97c8-7b8185fe35dd" />
+    <UnitTestResult executionId="12b89540-35b0-48aa-b99b-039ebb0a3a74" testId="9f4607d8-5327-3600-0813-e59fc32f47e1" testName="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: &quot;/usuarios/142/permisos-efectivos&quot;)" computerName="WORKFLOW" duration="00:00:00.0695303" startTime="2026-12-07T18:02:28.3311905-05:00" endTime="2026-12-07T18:02:28.4007009-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="12b89540-35b0-48aa-b99b-039ebb0a3a74" />
+    <UnitTestResult executionId="ce200086-a32c-4482-abec-1f8d2210a6a6" testId="52d40170-6867-1216-26d2-71e326d9d0d8" testName="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: &quot;/perfiles?PageSize=0&quot;, permiso: &quot;ADM_RBAC_CONSULTAR&quot;, status: 400)" computerName="WORKFLOW" duration="00:00:00.0951008" startTime="2026-12-07T18:02:27.7303429-05:00" endTime="2026-12-07T18:02:27.8257844-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ce200086-a32c-4482-abec-1f8d2210a6a6" />
+    <UnitTestResult executionId="d2872431-8403-4762-bde9-e7355bee1185" testId="1865333f-ca79-3868-2406-cd42226c8220" testName="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: &quot;/perfiles/OPERADOR/permisos&quot;)" computerName="WORKFLOW" duration="00:00:00.0900888" startTime="2026-12-07T18:02:28.5724265-05:00" endTime="2026-12-07T18:02:28.6627594-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d2872431-8403-4762-bde9-e7355bee1185" />
+    <UnitTestResult executionId="ef2e4e91-8cd0-4780-beee-c26120a432a8" testId="3d9f7ea7-c09e-af39-08dc-49d71cfc5883" testName="DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Causa_desconocida_no_se_inventa_y_resultado_fallido_sin_excepcion_se_distingue" computerName="WORKFLOW" duration="00:00:00.0006694" startTime="2026-12-07T18:02:26.8090033-05:00" endTime="2026-12-07T18:02:26.8090901-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ef2e4e91-8cd0-4780-beee-c26120a432a8" />
+    <UnitTestResult executionId="2df233cf-c2bc-474a-a89b-beb299d60da3" testId="6f58ec6c-57dd-e13b-719c-dc7540f4b408" testName="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Deniega_perfiles_propios_reservados_y_autoridad_delegada(perfil: &quot;ADMIN_SEGURIDAD_RBAC&quot;, propio: False, permiso: &quot;ADM_MENU_VER&quot;)" computerName="WORKFLOW" duration="00:00:00.0004801" startTime="2026-12-07T18:02:26.7937542-05:00" endTime="2026-12-07T18:02:26.7938051-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2df233cf-c2bc-474a-a89b-beb299d60da3" />
+    <UnitTestResult executionId="bbc64a2e-53ce-497d-a18b-8e1bf31203b8" testId="10fca14a-3656-64f0-84e8-7c07c1b92be9" testName="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: &quot;/usuarios/142/perfiles&quot;)" computerName="WORKFLOW" duration="00:00:00.0803900" startTime="2026-12-07T18:02:28.4917785-05:00" endTime="2026-12-07T18:02:28.5722632-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bbc64a2e-53ce-497d-a18b-8e1bf31203b8" />
+    <UnitTestResult executionId="5c1d76d9-d305-4997-8ded-6cb7a45799f8" testId="f9e54acf-5a8a-de56-1d3b-a1a354a28dd5" testName="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Deniega_autoasignacion" computerName="WORKFLOW" duration="00:00:00.0005472" startTime="2026-12-07T18:02:26.7929130-05:00" endTime="2026-12-07T18:02:26.7929990-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5c1d76d9-d305-4997-8ded-6cb7a45799f8" />
+    <UnitTestResult executionId="099a78f7-8b32-4b0c-bfac-3806914182f0" testId="1f8d2499-7fd7-7370-736a-135d16820c10" testName="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Deniega_perfiles_propios_reservados_y_autoridad_delegada(perfil: &quot;OPERADOR&quot;, propio: False, permiso: &quot;ADM_RBAC_CONSULTAR&quot;)" computerName="WORKFLOW" duration="00:00:00.0000232" startTime="2026-12-07T18:02:26.7942253-05:00" endTime="2026-12-07T18:02:26.7942915-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="099a78f7-8b32-4b0c-bfac-3806914182f0" />
+    <UnitTestResult executionId="650c8d78-006e-4e73-931c-25b7da1ade5b" testId="9ec48e93-4ad8-b2a2-d1a4-0d63647f52dc" testName="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Fuente_inexistente_conserva_causa_del_proveedor" computerName="WORKFLOW" duration="00:00:00.0192478" startTime="2026-12-07T18:02:30.0971807-05:00" endTime="2026-12-07T18:02:30.1165855-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="650c8d78-006e-4e73-931c-25b7da1ade5b" />
+    <UnitTestResult executionId="95c5acc5-42c0-4bbd-9ff4-15edb441b731" testId="267a4a70-86ba-ca8e-5614-5390dca7d4c2" testName="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Rechaza_alias_ids_o_empresa_incoherentes(alias: &quot;otra&quot;, usuario: &quot;141&quot;, uid: &quot;141&quot;, empresa: &quot;1&quot;)" computerName="WORKFLOW" duration="00:00:00.0003061" startTime="2026-12-07T18:02:26.7615533-05:00" endTime="2026-12-07T18:02:26.7616062-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="95c5acc5-42c0-4bbd-9ff4-15edb441b731" />
+    <UnitTestResult executionId="0f30aceb-fe7c-42ec-8d03-25946bd4eca7" testId="e02afff0-062d-8f19-d98f-e81a2a03916f" testName="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Rechaza_alias_ids_o_empresa_incoherentes(alias: &quot;gestion&quot;, usuario: &quot;141&quot;, uid: &quot;141&quot;, empresa: &quot;2&quot;)" computerName="WORKFLOW" duration="00:00:00.0020758" startTime="2026-12-07T18:02:26.7605869-05:00" endTime="2026-12-07T18:02:26.7606795-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0f30aceb-fe7c-42ec-8d03-25946bd4eca7" />
+    <UnitTestResult executionId="ec82b93b-7423-4e1a-8ce7-cb57b2041e98" testId="df061d4b-a866-5824-377d-a95d50109f1b" testName="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Respuesta_http_Production_y_logs_comparten_la_correlacion_observada" computerName="WORKFLOW" duration="00:00:00.1066017" startTime="2026-12-07T18:02:28.9322785-05:00" endTime="2026-12-07T18:02:29.0380833-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ec82b93b-7423-4e1a-8ce7-cb57b2041e98" />
+    <UnitTestResult executionId="923e491c-0370-4779-ac52-b128f6f66ffe" testId="94e2cc42-e3ec-c649-566f-82c44ef75f69" testName="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Pagina_y_total_real_no_dependen_del_numero_de_filas_retornadas" computerName="WORKFLOW" duration="00:00:00.0247375" startTime="2026-12-07T18:02:29.8470576-05:00" endTime="2026-12-07T18:02:29.8720411-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="923e491c-0370-4779-ac52-b128f6f66ffe" />
+    <UnitTestResult executionId="e1ec0b70-0451-41fc-b013-35e058eaef3d" testId="14a452ad-817f-5d4a-0e22-efeefa29a07a" testName="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: &quot;/perfiles/no-canonico&quot;, permiso: &quot;ADM_RBAC_CONSULTAR&quot;, status: 400)" computerName="WORKFLOW" duration="00:00:00.0760329" startTime="2026-12-07T18:02:27.6539867-05:00" endTime="2026-12-07T18:02:27.7301814-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e1ec0b70-0451-41fc-b013-35e058eaef3d" />
+    <UnitTestResult executionId="87860017-06c1-4db1-80aa-b2f70c5f7b79" testId="23b9466d-c549-d2e5-405e-86dd6f2416ac" testName="DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Correlacion_no_confiable_se_reemplaza_sin_registrarla" computerName="WORKFLOW" duration="00:00:00.0078841" startTime="2026-12-07T18:02:26.7988146-05:00" endTime="2026-12-07T18:02:26.8064850-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="87860017-06c1-4db1-80aa-b2f70c5f7b79" />
+    <UnitTestResult executionId="6e85930e-11c5-40b7-bb93-aab006bd81ea" testId="0f8f3349-a136-98ae-734f-c34fec5c75b0" testName="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Dos_comandos_concurrentes_con_misma_key_aplican_una_sola_vez" computerName="WORKFLOW" duration="00:00:00.0832845" startTime="2026-12-07T18:02:29.9701980-05:00" endTime="2026-12-07T18:02:30.0521361-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6e85930e-11c5-40b7-bb93-aab006bd81ea" />
+    <UnitTestResult executionId="9f7458db-19ca-4e65-b004-031a022a186e" testId="f5d72cce-f54f-518c-a852-d6feca3efda5" testName="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Di_registra_nueve_politicas_y_conserva_lector_interno" computerName="WORKFLOW" duration="00:00:00.1101065" startTime="2026-12-07T18:02:26.7944416-05:00" endTime="2026-12-07T18:02:26.8741326-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9f7458db-19ca-4e65-b004-031a022a186e" />
+    <UnitTestResult executionId="635b1fc0-43f9-4ad8-bd02-507dee32d42a" testId="051cb8b1-7ce1-d5bb-618e-7fed70359dac" testName="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: &quot;/perfiles&quot;)" computerName="WORKFLOW" duration="00:00:00.0818173" startTime="2026-12-07T18:02:28.8490979-05:00" endTime="2026-12-07T18:02:28.9311315-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="635b1fc0-43f9-4ad8-bd02-507dee32d42a" />
+    <UnitTestResult executionId="a7ad645b-53c1-49b4-a32c-0b19d15854f4" testId="2b2e2115-828a-6358-8247-3430918a54f1" testName="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: &quot;/perfiles/OPERADOR/usuarios&quot;)" computerName="WORKFLOW" duration="00:00:00.0846177" startTime="2026-12-07T18:02:28.6630478-05:00" endTime="2026-12-07T18:02:28.7477987-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a7ad645b-53c1-49b4-a32c-0b19d15854f4" />
+    <UnitTestResult executionId="c34d122f-e68f-4db6-9bfd-5df93e0fda21" testId="1ad65ec1-145f-1246-2a5e-2913d560ab73" testName="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Deniega_perfiles_propios_reservados_y_autoridad_delegada(perfil: &quot;OPERADOR&quot;, propio: True, permiso: &quot;ADM_MENU_VER&quot;)" computerName="WORKFLOW" duration="00:00:00.0000152" startTime="2026-12-07T18:02:26.7940684-05:00" endTime="2026-12-07T18:02:26.7941202-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c34d122f-e68f-4db6-9bfd-5df93e0fda21" />
+    <UnitTestResult executionId="e6bd4477-4a2e-44c8-9d1e-2b2d14219f99" testId="062282b8-124e-7065-cbee-e4ce554f4891" testName="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Fallo_de_evento_revierte_mutacion_y_no_fabrica_exito" computerName="WORKFLOW" duration="00:00:00.0349320" startTime="2026-12-07T18:02:30.0523979-05:00" endTime="2026-12-07T18:02:30.0874583-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e6bd4477-4a2e-44c8-9d1e-2b2d14219f99" />
+    <UnitTestResult executionId="1152ada6-fa46-4f50-9f4b-0cf985a02138" testId="e22f0ba4-c7ad-8be6-5927-76d7331020f8" testName="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Rechaza_alias_ids_o_empresa_incoherentes(alias: &quot;gestion&quot;, usuario: &quot;4294967296&quot;, uid: &quot;4294967296&quot;, empresa: &quot;1&quot;)" computerName="WORKFLOW" duration="00:00:00.0001195" startTime="2026-12-07T18:02:26.7616952-05:00" endTime="2026-12-07T18:02:26.7617413-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1152ada6-fa46-4f50-9f4b-0cf985a02138" />
+    <UnitTestResult executionId="3c2c4a31-68a7-4f31-b5a4-6d06618547c8" testId="fe4b8768-caa1-0daf-9731-00a445e93a0d" testName="DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Resultado_sin_excepcion_preserva_codigo_y_detalle_interno_sin_exponerlo" computerName="WORKFLOW" duration="00:00:00.0463968" startTime="2026-12-07T18:02:26.8092815-05:00" endTime="2026-12-07T18:02:26.8537026-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3c2c4a31-68a7-4f31-b5a4-6d06618547c8" />
+    <UnitTestResult executionId="dc509358-b6cd-4f5b-9564-ddfa70729de8" testId="0aa24589-76b4-951f-013e-afc4a21d0e83" testName="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: &quot;/permisos&quot;)" computerName="WORKFLOW" duration="00:00:00.1026237" startTime="2026-12-07T18:02:28.2280730-05:00" endTime="2026-12-07T18:02:28.3308767-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dc509358-b6cd-4f5b-9564-ddfa70729de8" />
+    <UnitTestResult executionId="751c955b-6415-4c57-842d-05b6b462d8fb" testId="bd51c921-a77f-ff6c-9c40-73911eabd1eb" testName="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: &quot;/perfiles&quot;, permiso: &quot;ADM_MENU_VER&quot;, status: 403)" computerName="WORKFLOW" duration="00:00:00.7100313" startTime="2026-12-07T18:02:26.5391610-05:00" endTime="2026-12-07T18:02:27.2546685-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="751c955b-6415-4c57-842d-05b6b462d8fb" />
+    <UnitTestResult executionId="bf155e96-c295-4bc2-b917-e395663c91d2" testId="de1a8c31-8ba8-34c1-c567-5d038bcaadd7" testName="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Ausencia_o_aislamiento_no_acreditado_no_conceden_acceso" computerName="WORKFLOW" duration="00:00:00.0045120" startTime="2026-12-07T18:02:26.7627707-05:00" endTime="2026-12-07T18:02:26.7628272-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bf155e96-c295-4bc2-b917-e395663c91d2" />
+    <UnitTestResult executionId="292bd441-1fca-41d7-9c0b-451e9c4f7eb1" testId="988ff205-f926-557d-cd4e-4f8b3d0ca9ea" testName="DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Fallo_de_commit_es_resultado_incierto_no_rollback_confirmado" computerName="WORKFLOW" duration="00:00:00.2564018" startTime="2026-12-07T18:02:26.5391953-05:00" endTime="2026-12-07T18:02:26.7984441-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="292bd441-1fca-41d7-9c0b-451e9c4f7eb1" />
+    <UnitTestResult executionId="f0a40a4d-d468-41bd-be17-9bf9d5acb1d4" testId="c465c319-d6af-4177-a6e2-adf42208c9a0" testName="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Jwt_antiguo_fuente_caida_y_recurso_ausente_no_se_convierten_en_vacio(codigo: &quot;RBAC_DEPENDENCIA_NO_DISPONIBLE&quot;, status: 503)" computerName="WORKFLOW" duration="00:00:00.1054181" startTime="2026-12-07T18:02:27.8963333-05:00" endTime="2026-12-07T18:02:28.0019624-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f0a40a4d-d468-41bd-be17-9bf9d5acb1d4" />
+    <UnitTestResult executionId="b8604015-122d-4537-a23f-2f77cc284594" testId="cad9fbbd-f04a-dc0a-03cc-8ecb77e170a2" testName="DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Respuesta_y_logs_comparten_correlacion_y_no_copian_secretos_antes_de_truncar" computerName="WORKFLOW" duration="00:00:00.0013827" startTime="2026-12-07T18:02:26.8601139-05:00" endTime="2026-12-07T18:02:26.8614091-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b8604015-122d-4537-a23f-2f77cc284594" />
+    <UnitTestResult executionId="2ec0a8f5-b51c-4c8f-bb47-3ae0f0ffe4b2" testId="6354cca1-40fa-0a54-513c-ee22ed0a3897" testName="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Revocar_autoridad_vigente_deniega_antes_de_revelar_recurso" computerName="WORKFLOW" duration="00:00:00.0226873" startTime="2026-12-07T18:02:29.5709671-05:00" endTime="2026-12-07T18:02:29.5938842-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2ec0a8f5-b51c-4c8f-bb47-3ae0f0ffe4b2" />
+    <UnitTestResult executionId="c70582f0-b664-4bd5-8067-27b22c74d55c" testId="d86b7613-9691-5b5c-da0f-6c1d7b57efd0" testName="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: &quot;/auditoria&quot;, permiso: &quot;ADM_RBAC_CONSULTAR&quot;, status: 403)" computerName="WORKFLOW" duration="00:00:00.0839783" startTime="2026-12-07T18:02:27.5695596-05:00" endTime="2026-12-07T18:02:27.6537687-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c70582f0-b664-4bd5-8067-27b22c74d55c" />
+    <UnitTestResult executionId="32c0688b-ab0d-4ee6-b9d9-4cf227795307" testId="f4b371f4-1887-d57d-089c-e070fe4320c3" testName="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: &quot;/perfiles/OPERADOR&quot;)" computerName="WORKFLOW" duration="00:00:00.0903977" startTime="2026-12-07T18:02:28.4008470-05:00" endTime="2026-12-07T18:02:28.4915140-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="32c0688b-ab0d-4ee6-b9d9-4cf227795307" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Jwt_antiguo_fuente_caida_y_recurso_ausente_no_se_convierten_en_vacio(codigo: &quot;RBAC_OPERACION_NO_AUTORIZADA&quot;, status: 403)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="178b1e22-7bb6-1b5b-825a-e6693d3a197d">
+      <Execution id="1459cd24-73df-46b2-968d-00359f98a46a" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests" name="Jwt_antiguo_fuente_caida_y_recurso_ausente_no_se_convierten_en_vacio" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Fallo_de_commit_es_resultado_incierto_no_rollback_confirmado" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="988ff205-f926-557d-cd4e-4f8b3d0ca9ea">
+      <Execution id="292bd441-1fca-41d7-9c0b-451e9c4f7eb1" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests" name="Fallo_de_commit_es_resultado_incierto_no_rollback_confirmado" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Replay_conserva_impacto_y_necesidad_de_login_del_resultado_original" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="f0e3c3f1-6154-da3d-0878-84ef6208ff21">
+      <Execution id="3be13e32-1e93-4443-af86-e45472b48c60" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests" name="Replay_conserva_impacto_y_necesidad_de_login_del_resultado_original" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Jwt_antiguo_fuente_caida_y_recurso_ausente_no_se_convierten_en_vacio(codigo: &quot;RBAC_DEPENDENCIA_NO_DISPONIBLE&quot;, status: 503)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="c465c319-d6af-4177-a6e2-adf42208c9a0">
+      <Execution id="f0a40a4d-d468-41bd-be17-9bf9d5acb1d4" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests" name="Jwt_antiguo_fuente_caida_y_recurso_ausente_no_se_convierten_en_vacio" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Fuente_inexistente_conserva_causa_del_proveedor" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="9ec48e93-4ad8-b2a2-d1a4-0d63647f52dc">
+      <Execution id="650c8d78-006e-4e73-931c-25b7da1ade5b" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests" name="Fuente_inexistente_conserva_causa_del_proveedor" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Auditoria_combina_historia_y_tres_familias_sin_permiso_ficticio" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="860ab4bb-4259-31a0-f82a-62bed5084711">
+      <Execution id="148f2dfa-f050-4061-b3d4-c2fdc76360ac" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests" name="Auditoria_combina_historia_y_tres_familias_sin_permiso_ficticio" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Acredita_gestion_y_alias_configurados" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="4d8765b8-e186-722f-c3f0-276a2fa39d76">
+      <Execution id="cf0d49a7-1bd4-41ce-b684-33a4e080f117" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests" name="Acredita_gestion_y_alias_configurados" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Politica_ausente_falla_cerrado_sin_sustituirla_por_permiso_legacy" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="209a5bf6-f6c4-b373-0930-dc25fb1adb67">
+      <Execution id="92ca3967-60bc-498b-99e2-f46b6485c044" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests" name="Politica_ausente_falla_cerrado_sin_sustituirla_por_permiso_legacy" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: &quot;/perfiles?Page=abc&quot;, permiso: &quot;ADM_RBAC_CONSULTAR&quot;, status: 400)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="73a9d2eb-0fcd-b39e-1a90-22f5b559d200">
+      <Execution id="7ac84140-47b5-4748-a7b4-c01951dcf6e4" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests" name="Fallos_autenticacion_politica_y_binding_conservan_contrato" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Di_registra_nueve_politicas_y_conserva_lector_interno" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="f5d72cce-f54f-518c-a852-d6feca3efda5">
+      <Execution id="9f7458db-19ca-4e65-b004-031a022a186e" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests" name="Di_registra_nueve_politicas_y_conserva_lector_interno" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Respuesta_http_Production_y_logs_comparten_la_correlacion_observada" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="df061d4b-a866-5824-377d-a95d50109f1b">
+      <Execution id="ec82b93b-7423-4e1a-8ce7-cb57b2041e98" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests" name="Respuesta_http_Production_y_logs_comparten_la_correlacion_observada" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: &quot;/perfiles&quot;, permiso: &quot;ADM_MENU_VER&quot;, status: 403)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="bd51c921-a77f-ff6c-9c40-73911eabd1eb">
+      <Execution id="751c955b-6415-4c57-842d-05b6b462d8fb" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests" name="Fallos_autenticacion_politica_y_binding_conservan_contrato" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Rechaza_claim_duplicado_y_recovery_token" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="88e0b8c7-e6ce-ba3b-b834-74dfd13a29b3">
+      <Execution id="cc840c82-cb80-4634-b5d0-b5e647e355ac" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests" name="Rechaza_claim_duplicado_y_recovery_token" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Rechaza_alias_ids_o_empresa_incoherentes(alias: &quot;gestion&quot;, usuario: &quot;0&quot;, uid: &quot;0&quot;, empresa: &quot;1&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="d5f5fb21-93a1-02ff-d7f9-ee661255d40b">
+      <Execution id="9ab5703f-5667-4872-9ef6-8fc05075e83d" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests" name="Rechaza_alias_ids_o_empresa_incoherentes" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: &quot;/perfiles?PageSize=0&quot;, permiso: &quot;ADM_RBAC_CONSULTAR&quot;, status: 400)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="52d40170-6867-1216-26d2-71e326d9d0d8">
+      <Execution id="ce200086-a32c-4482-abec-1f8d2210a6a6" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests" name="Fallos_autenticacion_politica_y_binding_conservan_contrato" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Dos_comandos_concurrentes_con_misma_key_aplican_una_sola_vez" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="0f8f3349-a136-98ae-734f-c34fec5c75b0">
+      <Execution id="6e85930e-11c5-40b7-bb93-aab006bd81ea" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests" name="Dos_comandos_concurrentes_con_misma_key_aplican_una_sola_vez" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: &quot;/perfiles/OPERADOR&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="f4b371f4-1887-d57d-089c-e070fe4320c3">
+      <Execution id="32c0688b-ab0d-4ee6-b9d9-4cf227795307" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests" name="Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Rechaza_alias_ids_o_empresa_incoherentes(alias: &quot;gestion&quot;, usuario: &quot;141&quot;, uid: &quot;142&quot;, empresa: &quot;1&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="94ced92b-0158-314c-5f79-894962ff9410">
+      <Execution id="e81c1668-ca05-456c-93f6-e9b56fb395be" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests" name="Rechaza_alias_ids_o_empresa_incoherentes" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: &quot;/perfiles/OPERADOR/usuarios&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="2b2e2115-828a-6358-8247-3430918a54f1">
+      <Execution id="a7ad645b-53c1-49b4-a32c-0b19d15854f4" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests" name="Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: &quot;/perfiles&quot;, permiso: null, status: 401)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="7c6465da-191c-32c4-3acc-424661bb65ab">
+      <Execution id="9ad898f2-5048-44b2-a352-e3161f51ca1b" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests" name="Fallos_autenticacion_politica_y_binding_conservan_contrato" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: &quot;/auditoria&quot;, permiso: &quot;ADM_RBAC_CONSULTAR&quot;, status: 403)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="d86b7613-9691-5b5c-da0f-6c1d7b57efd0">
+      <Execution id="c70582f0-b664-4bd5-8067-27b22c74d55c" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests" name="Fallos_autenticacion_politica_y_binding_conservan_contrato" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: &quot;/permisos&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="0aa24589-76b4-951f-013e-afc4a21d0e83">
+      <Execution id="dc509358-b6cd-4f5b-9564-ddfa70729de8" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests" name="Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Resultado_sin_excepcion_preserva_codigo_y_detalle_interno_sin_exponerlo" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="fe4b8768-caa1-0daf-9731-00a445e93a0d">
+      <Execution id="3c2c4a31-68a7-4f31-b5a4-6d06618547c8" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests" name="Resultado_sin_excepcion_preserva_codigo_y_detalle_interno_sin_exponerlo" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallo_inesperado_en_Production_no_inventa_causa_ni_publica_detalle_privado" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="6a7e0ea4-2156-80cb-9c83-57b0d3d17459">
+      <Execution id="b0f8713a-ebdb-4f07-bb13-d7cf8c09209c" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests" name="Fallo_inesperado_en_Production_no_inventa_causa_ni_publica_detalle_privado" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Fallo_de_evento_revierte_mutacion_y_no_fabrica_exito" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="062282b8-124e-7065-cbee-e4ce554f4891">
+      <Execution id="e6bd4477-4a2e-44c8-9d1e-2b2d14219f99" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests" name="Fallo_de_evento_revierte_mutacion_y_no_fabrica_exito" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Rechaza_alias_ids_o_empresa_incoherentes(alias: &quot;gestion&quot;, usuario: &quot;4294967296&quot;, uid: &quot;4294967296&quot;, empresa: &quot;1&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="e22f0ba4-c7ad-8be6-5927-76d7331020f8">
+      <Execution id="1152ada6-fa46-4f50-9f4b-0cf985a02138" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests" name="Rechaza_alias_ids_o_empresa_incoherentes" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Revocar_autoridad_vigente_deniega_antes_de_revelar_recurso" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="6354cca1-40fa-0a54-513c-ee22ed0a3897">
+      <Execution id="2ec0a8f5-b51c-4c8f-bb47-3ae0f0ffe4b2" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests" name="Revocar_autoridad_vigente_deniega_antes_de_revelar_recurso" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Correlacion_no_confiable_se_reemplaza_sin_registrarla" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="23b9466d-c549-d2e5-405e-86dd6f2416ac">
+      <Execution id="87860017-06c1-4db1-80aa-b2f70c5f7b79" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests" name="Correlacion_no_confiable_se_reemplaza_sin_registrarla" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Jwt_antiguo_fuente_caida_y_recurso_ausente_no_se_convierten_en_vacio(codigo: &quot;RBAC_RECURSO_NO_ENCONTRADO&quot;, status: 404)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="403293a2-fb00-f54a-4550-c3e8c6343ef1">
+      <Execution id="c8ba46da-4b90-4b70-8f82-e8515205b113" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests" name="Jwt_antiguo_fuente_caida_y_recurso_ausente_no_se_convierten_en_vacio" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: &quot;/perfiles/no-canonico&quot;, permiso: &quot;ADM_RBAC_CONSULTAR&quot;, status: 400)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="14a452ad-817f-5d4a-0e22-efeefa29a07a">
+      <Execution id="e1ec0b70-0451-41fc-b013-35e058eaef3d" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests" name="Fallos_autenticacion_politica_y_binding_conservan_contrato" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Resultado_interno_invalido_no_se_atribuye_al_body_del_cliente" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="7a38f83a-536b-30c4-5750-98e98003899b">
+      <Execution id="c545743f-6d06-4e21-adb0-f81e52704a89" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests" name="Resultado_interno_invalido_no_se_atribuye_al_body_del_cliente" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Rollback_secundario_no_reemplaza_causa_primaria" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="42cb90d0-22bf-29c8-d855-4539c56f2192">
+      <Execution id="e17b14d8-e5a6-4db0-bd41-f7221e9d1b9c" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests" name="Rollback_secundario_no_reemplaza_causa_primaria" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: &quot;/auditoria&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="7db3e2e9-5b50-fee2-5d69-855cb55a85da">
+      <Execution id="7ed8c91b-7861-4e3d-9917-95092c8dc208" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests" name="Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Rechaza_alias_ids_o_empresa_incoherentes(alias: &quot;otra&quot;, usuario: &quot;141&quot;, uid: &quot;141&quot;, empresa: &quot;1&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="267a4a70-86ba-ca8e-5614-5390dca7d4c2">
+      <Execution id="95c5acc5-42c0-4bbd-9ff4-15edb441b731" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests" name="Rechaza_alias_ids_o_empresa_incoherentes" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Causa_desconocida_no_se_inventa_y_resultado_fallido_sin_excepcion_se_distingue" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="3d9f7ea7-c09e-af39-08dc-49d71cfc5883">
+      <Execution id="ef2e4e91-8cd0-4780-beee-c26120a432a8" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests" name="Causa_desconocida_no_se_inventa_y_resultado_fallido_sin_excepcion_se_distingue" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Pagina_y_total_real_no_dependen_del_numero_de_filas_retornadas" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="94e2cc42-e3ec-c649-566f-82c44ef75f69">
+      <Execution id="923e491c-0370-4779-ac52-b128f6f66ffe" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests" name="Pagina_y_total_real_no_dependen_del_numero_de_filas_retornadas" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Rechaza_alias_ids_o_empresa_incoherentes(alias: &quot;gestion&quot;, usuario: &quot;141&quot;, uid: &quot;141&quot;, empresa: &quot;2&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="e02afff0-062d-8f19-d98f-e81a2a03916f">
+      <Execution id="0f30aceb-fe7c-42ec-8d03-25946bd4eca7" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests" name="Rechaza_alias_ids_o_empresa_incoherentes" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Deniega_perfiles_propios_reservados_y_autoridad_delegada(perfil: &quot;OPERADOR&quot;, propio: True, permiso: &quot;ADM_MENU_VER&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="1ad65ec1-145f-1246-2a5e-2913d560ab73">
+      <Execution id="c34d122f-e68f-4db6-9bfd-5df93e0fda21" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests" name="Deniega_perfiles_propios_reservados_y_autoridad_delegada" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Deniega_perfiles_propios_reservados_y_autoridad_delegada(perfil: &quot;ADMIN_SEGURIDAD_RBAC&quot;, propio: False, permiso: &quot;ADM_MENU_VER&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="6f58ec6c-57dd-e13b-719c-dc7540f4b408">
+      <Execution id="2df233cf-c2bc-474a-a89b-beb299d60da3" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests" name="Deniega_perfiles_propios_reservados_y_autoridad_delegada" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Resultado_del_engine_fallido_sin_excepcion_llega_como_503_con_etapa_real" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="58e30f6e-632a-6219-3ab2-ab72f0fa870f">
+      <Execution id="362ec3ff-bbbc-4175-b219-0720d0fe8919" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests" name="Resultado_del_engine_fallido_sin_excepcion_llega_como_503_con_etapa_real" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Key_global_reproduce_resultado_y_detecta_otra_familia_o_actor" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="deeabada-f79c-2adc-8248-53b3483c27fa">
+      <Execution id="c27eb9a5-0283-4fa8-bf0a-55fe6b6a69c6" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests" name="Key_global_reproduce_resultado_y_detecta_otra_familia_o_actor" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: &quot;/perfiles/OPERADOR/permisos&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="1865333f-ca79-3868-2406-cd42226c8220">
+      <Execution id="d2872431-8403-4762-bde9-e7355bee1185" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests" name="Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Permite_delegar_negocio_sin_exigir_que_actor_lo_posea" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="ed8814db-d006-2cc7-1885-356be12dc3a2">
+      <Execution id="5e341c48-5eb8-4e5e-97c8-7b8185fe35dd" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests" name="Permite_delegar_negocio_sin_exigir_que_actor_lo_posea" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Union_efectiva_conserva_dos_origenes_y_sobrevive_a_revocar_una_via" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="45218a80-0074-96dd-e053-bf84c2b49a08">
+      <Execution id="8758f28b-6844-4c19-b503-ff8c3b55f8d7" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests" name="Union_efectiva_conserva_dos_origenes_y_sobrevive_a_revocar_una_via" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: &quot;/usuarios/142/permisos-efectivos&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="9f4607d8-5327-3600-0813-e59fc32f47e1">
+      <Execution id="12b89540-35b0-48aa-b99b-039ebb0a3a74" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests" name="Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Ocho_rutas_http_usando_servicio_y_repositorio_mysql_reales" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="c3d6c705-7403-32df-5789-71912f468b44">
+      <Execution id="6cca5963-d582-4470-8466-f5b2e300e975" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests" name="Ocho_rutas_http_usando_servicio_y_repositorio_mysql_reales" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Deniega_autoasignacion" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="f9e54acf-5a8a-de56-1d3b-a1a354a28dd5">
+      <Execution id="5c1d76d9-d305-4997-8ded-6cb7a45799f8" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests" name="Deniega_autoasignacion" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: &quot;/usuarios/142/perfiles&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="10fca14a-3656-64f0-84e8-7c07c1b92be9">
+      <Execution id="bbc64a2e-53ce-497d-a18b-8e1bf31203b8" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests" name="Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: &quot;/usuarios/0/perfiles&quot;, permiso: &quot;ADM_RBAC_CONSULTAR&quot;, status: 400)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="c2e631a9-9875-a4c7-8e94-95ddcab3b4f7">
+      <Execution id="af3b3015-9aaf-42e5-850b-a32fa5e63698" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests" name="Fallos_autenticacion_politica_y_binding_conservan_contrato" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Relaciones_conservan_estados_y_destinatario_multiple" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="91549609-a331-ec42-2fb2-34bd2dcd0e54">
+      <Execution id="44aeab77-c79c-4ae4-b04b-67fc5de1c2a4" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests" name="Relaciones_conservan_estados_y_destinatario_multiple" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Deniega_perfiles_propios_reservados_y_autoridad_delegada(perfil: &quot;OPERADOR&quot;, propio: False, permiso: &quot;ADM_RBAC_CONSULTAR&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="1f8d2499-7fd7-7370-736a-135d16820c10">
+      <Execution id="099a78f7-8b32-4b0c-bfac-3806914182f0" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests" name="Deniega_perfiles_propios_reservados_y_autoridad_delegada" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Ausencia_o_aislamiento_no_acreditado_no_conceden_acceso" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="de1a8c31-8ba8-34c1-c567-5d038bcaadd7">
+      <Execution id="bf155e96-c295-4bc2-b917-e395663c91d2" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests" name="Ausencia_o_aislamiento_no_acreditado_no_conceden_acceso" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: &quot;/perfiles&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="051cb8b1-7ce1-d5bb-618e-7fed70359dac">
+      <Execution id="635b1fc0-43f9-4ad8-bd02-507dee32d42a" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests" name="Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Respuesta_y_logs_comparten_correlacion_y_no_copian_secretos_antes_de_truncar" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="cad9fbbd-f04a-dc0a-03cc-8ecb77e170a2">
+      <Execution id="b8604015-122d-4537-a23f-2f77cc284594" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests" name="Respuesta_y_logs_comparten_correlacion_y_no_copian_secretos_antes_de_truncar" />
+    </UnitTest>
+    <UnitTest name="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Deniega_perfiles_propios_reservados_y_autoridad_delegada(perfil: &quot;OPERADOR&quot;, propio: False, permiso: &quot;gd.read&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchi.api\tests\docuarchi.api.tests\bin\debug\net10.0\docuarchi.api.tests.dll" id="c0aa5b39-7d9e-eb92-8d90-5435b5d7b907">
+      <Execution id="67b56836-3152-4847-9811-f9ace25585f2" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0\DocuArchi.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DocuArchi.Api.Tests.Administracion.RbacSeguridadTests" name="Deniega_perfiles_propios_reservados_y_autoridad_delegada" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="94ced92b-0158-314c-5f79-894962ff9410" executionId="e81c1668-ca05-456c-93f6-e9b56fb395be" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="deeabada-f79c-2adc-8248-53b3483c27fa" executionId="c27eb9a5-0283-4fa8-bf0a-55fe6b6a69c6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="45218a80-0074-96dd-e053-bf84c2b49a08" executionId="8758f28b-6844-4c19-b503-ff8c3b55f8d7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="58e30f6e-632a-6219-3ab2-ab72f0fa870f" executionId="362ec3ff-bbbc-4175-b219-0720d0fe8919" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4d8765b8-e186-722f-c3f0-276a2fa39d76" executionId="cf0d49a7-1bd4-41ce-b684-33a4e080f117" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7c6465da-191c-32c4-3acc-424661bb65ab" executionId="9ad898f2-5048-44b2-a352-e3161f51ca1b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="209a5bf6-f6c4-b373-0930-dc25fb1adb67" executionId="92ca3967-60bc-498b-99e2-f46b6485c044" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c0aa5b39-7d9e-eb92-8d90-5435b5d7b907" executionId="67b56836-3152-4847-9811-f9ace25585f2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="88e0b8c7-e6ce-ba3b-b834-74dfd13a29b3" executionId="cc840c82-cb80-4634-b5d0-b5e647e355ac" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="73a9d2eb-0fcd-b39e-1a90-22f5b559d200" executionId="7ac84140-47b5-4748-a7b4-c01951dcf6e4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c2e631a9-9875-a4c7-8e94-95ddcab3b4f7" executionId="af3b3015-9aaf-42e5-850b-a32fa5e63698" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="178b1e22-7bb6-1b5b-825a-e6693d3a197d" executionId="1459cd24-73df-46b2-968d-00359f98a46a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7a38f83a-536b-30c4-5750-98e98003899b" executionId="c545743f-6d06-4e21-adb0-f81e52704a89" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="91549609-a331-ec42-2fb2-34bd2dcd0e54" executionId="44aeab77-c79c-4ae4-b04b-67fc5de1c2a4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7db3e2e9-5b50-fee2-5d69-855cb55a85da" executionId="7ed8c91b-7861-4e3d-9917-95092c8dc208" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="42cb90d0-22bf-29c8-d855-4539c56f2192" executionId="e17b14d8-e5a6-4db0-bd41-f7221e9d1b9c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f0e3c3f1-6154-da3d-0878-84ef6208ff21" executionId="3be13e32-1e93-4443-af86-e45472b48c60" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c3d6c705-7403-32df-5789-71912f468b44" executionId="6cca5963-d582-4470-8466-f5b2e300e975" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d5f5fb21-93a1-02ff-d7f9-ee661255d40b" executionId="9ab5703f-5667-4872-9ef6-8fc05075e83d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6a7e0ea4-2156-80cb-9c83-57b0d3d17459" executionId="b0f8713a-ebdb-4f07-bb13-d7cf8c09209c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="860ab4bb-4259-31a0-f82a-62bed5084711" executionId="148f2dfa-f050-4061-b3d4-c2fdc76360ac" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="403293a2-fb00-f54a-4550-c3e8c6343ef1" executionId="c8ba46da-4b90-4b70-8f82-e8515205b113" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ed8814db-d006-2cc7-1885-356be12dc3a2" executionId="5e341c48-5eb8-4e5e-97c8-7b8185fe35dd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9f4607d8-5327-3600-0813-e59fc32f47e1" executionId="12b89540-35b0-48aa-b99b-039ebb0a3a74" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="52d40170-6867-1216-26d2-71e326d9d0d8" executionId="ce200086-a32c-4482-abec-1f8d2210a6a6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1865333f-ca79-3868-2406-cd42226c8220" executionId="d2872431-8403-4762-bde9-e7355bee1185" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3d9f7ea7-c09e-af39-08dc-49d71cfc5883" executionId="ef2e4e91-8cd0-4780-beee-c26120a432a8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6f58ec6c-57dd-e13b-719c-dc7540f4b408" executionId="2df233cf-c2bc-474a-a89b-beb299d60da3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="10fca14a-3656-64f0-84e8-7c07c1b92be9" executionId="bbc64a2e-53ce-497d-a18b-8e1bf31203b8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f9e54acf-5a8a-de56-1d3b-a1a354a28dd5" executionId="5c1d76d9-d305-4997-8ded-6cb7a45799f8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1f8d2499-7fd7-7370-736a-135d16820c10" executionId="099a78f7-8b32-4b0c-bfac-3806914182f0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9ec48e93-4ad8-b2a2-d1a4-0d63647f52dc" executionId="650c8d78-006e-4e73-931c-25b7da1ade5b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="267a4a70-86ba-ca8e-5614-5390dca7d4c2" executionId="95c5acc5-42c0-4bbd-9ff4-15edb441b731" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e02afff0-062d-8f19-d98f-e81a2a03916f" executionId="0f30aceb-fe7c-42ec-8d03-25946bd4eca7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="df061d4b-a866-5824-377d-a95d50109f1b" executionId="ec82b93b-7423-4e1a-8ce7-cb57b2041e98" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="94e2cc42-e3ec-c649-566f-82c44ef75f69" executionId="923e491c-0370-4779-ac52-b128f6f66ffe" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="14a452ad-817f-5d4a-0e22-efeefa29a07a" executionId="e1ec0b70-0451-41fc-b013-35e058eaef3d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="23b9466d-c549-d2e5-405e-86dd6f2416ac" executionId="87860017-06c1-4db1-80aa-b2f70c5f7b79" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0f8f3349-a136-98ae-734f-c34fec5c75b0" executionId="6e85930e-11c5-40b7-bb93-aab006bd81ea" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f5d72cce-f54f-518c-a852-d6feca3efda5" executionId="9f7458db-19ca-4e65-b004-031a022a186e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="051cb8b1-7ce1-d5bb-618e-7fed70359dac" executionId="635b1fc0-43f9-4ad8-bd02-507dee32d42a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2b2e2115-828a-6358-8247-3430918a54f1" executionId="a7ad645b-53c1-49b4-a32c-0b19d15854f4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1ad65ec1-145f-1246-2a5e-2913d560ab73" executionId="c34d122f-e68f-4db6-9bfd-5df93e0fda21" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="062282b8-124e-7065-cbee-e4ce554f4891" executionId="e6bd4477-4a2e-44c8-9d1e-2b2d14219f99" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e22f0ba4-c7ad-8be6-5927-76d7331020f8" executionId="1152ada6-fa46-4f50-9f4b-0cf985a02138" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fe4b8768-caa1-0daf-9731-00a445e93a0d" executionId="3c2c4a31-68a7-4f31-b5a4-6d06618547c8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0aa24589-76b4-951f-013e-afc4a21d0e83" executionId="dc509358-b6cd-4f5b-9564-ddfa70729de8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bd51c921-a77f-ff6c-9c40-73911eabd1eb" executionId="751c955b-6415-4c57-842d-05b6b462d8fb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="de1a8c31-8ba8-34c1-c567-5d038bcaadd7" executionId="bf155e96-c295-4bc2-b917-e395663c91d2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="988ff205-f926-557d-cd4e-4f8b3d0ca9ea" executionId="292bd441-1fca-41d7-9c0b-451e9c4f7eb1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c465c319-d6af-4177-a6e2-adf42208c9a0" executionId="f0a40a4d-d468-41bd-be17-9bf9d5acb1d4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cad9fbbd-f04a-dc0a-03cc-8ecb77e170a2" executionId="b8604015-122d-4537-a23f-2f77cc284594" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6354cca1-40fa-0a54-513c-ee22ed0a3897" executionId="2ec0a8f5-b51c-4c8f-bb47-3ae0f0ffe4b2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d86b7613-9691-5b5c-da0f-6c1d7b57efd0" executionId="c70582f0-b664-4bd5-8067-27b22c74d55c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f4b371f4-1887-d57d-089c-e070fe4320c3" executionId="32c0688b-ab0d-4ee6-b9d9-4cf227795307" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados sin formato de lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos los resultados cargados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="55" executed="55" passed="55" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:00.35]   Discovering: DocuArchi.Api.Tests&#xD;
+[xUnit.net 00:00:00.41]   Discovered:  DocuArchi.Api.Tests&#xD;
+[xUnit.net 00:00:00.44]   Starting:    DocuArchi.Api.Tests&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:37412&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Production&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0&#xD;
+warn: MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorResponseFactory[0]&#xD;
+      RBAC requestId=0HNQKMOKS2MPT:00000001 stage=frontera operation=validar_peticion errorCode=RBAC_OPERACION_NO_AUTORIZADA metaStatus=error durationMs=78 usuarioId=(null)&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:37414&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Production&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0&#xD;
+warn: LuckyPennySoftware.AutoMapper.License[0]&#xD;
+      You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.&#xD;
+warn: MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorResponseFactory[0]&#xD;
+      RBAC requestId=0HNQKMOKS2MPU:00000001 stage=validacion operation=validar_filtros errorCode=RBAC_SOLICITUD_INVALIDA metaStatus=error durationMs=3 usuarioId=141&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:37416&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Production&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0&#xD;
+warn: LuckyPennySoftware.AutoMapper.License[0]&#xD;
+      You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.&#xD;
+warn: MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorResponseFactory[0]&#xD;
+      RBAC requestId=0HNQKMOKS2MPV:00000001 stage=frontera operation=validar_peticion errorCode=RBAC_SOLICITUD_INVALIDA metaStatus=error durationMs=31 usuarioId=(null)&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:37418&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Production&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0&#xD;
+warn: MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorResponseFactory[0]&#xD;
+      RBAC requestId=0HNQKMOKS2MQ0:00000001 stage=frontera operation=validar_peticion errorCode=RBAC_NO_AUTENTICADO metaStatus=error durationMs=7 usuarioId=(null)&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:37420&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Production&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0&#xD;
+warn: MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorResponseFactory[0]&#xD;
+      RBAC requestId=0HNQKMOKS2MQ1:00000001 stage=frontera operation=validar_peticion errorCode=RBAC_OPERACION_NO_AUTORIZADA metaStatus=error durationMs=4 usuarioId=(null)&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:37422&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Production&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0&#xD;
+warn: LuckyPennySoftware.AutoMapper.License[0]&#xD;
+      You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.&#xD;
+warn: MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorResponseFactory[0]&#xD;
+      RBAC requestId=0HNQKMOKS2MQ2:00000001 stage=validacion operation=validar_filtros errorCode=RBAC_SOLICITUD_INVALIDA metaStatus=error durationMs=0 usuarioId=141&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:37424&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Production&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0&#xD;
+warn: LuckyPennySoftware.AutoMapper.License[0]&#xD;
+      You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.&#xD;
+warn: MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorResponseFactory[0]&#xD;
+      RBAC requestId=0HNQKMOKS2MQ3:00000001 stage=frontera operation=validar_peticion errorCode=RBAC_SOLICITUD_INVALIDA metaStatus=error durationMs=15 usuarioId=(null)&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:37426&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Production&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0&#xD;
+warn: MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorResponseFactory[0]&#xD;
+      RBAC requestId=0HNQKMOKS2MQ4:00000001 stage=frontera operation=consultar_rbac errorCode=RBAC_OPERACION_FALLIDA metaStatus=error durationMs=10 usuarioId=(null)&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:37429&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Production&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0&#xD;
+warn: LuckyPennySoftware.AutoMapper.License[0]&#xD;
+      You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.&#xD;
+warn: MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorResponseFactory[0]&#xD;
+      RBAC requestId=0HNQKMOKS2MQ5:00000001 stage=persistencia operation=consultar_filas errorCode=RBAC_DEPENDENCIA_NO_DISPONIBLE metaStatus=error durationMs=1 usuarioId=141&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:37431&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Production&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0&#xD;
+warn: LuckyPennySoftware.AutoMapper.License[0]&#xD;
+      You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.&#xD;
+warn: MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorResponseFactory[0]&#xD;
+      RBAC requestId=0HNQKMOKS2MQ6:00000001 stage=persistencia operation=consultar_filas errorCode=RBAC_OPERACION_NO_AUTORIZADA metaStatus=error durationMs=1 usuarioId=141&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:37433&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Production&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0&#xD;
+warn: LuckyPennySoftware.AutoMapper.License[0]&#xD;
+      You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.&#xD;
+warn: MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorResponseFactory[0]&#xD;
+      RBAC requestId=0HNQKMOKS2MQ7:00000001 stage=persistencia operation=consultar_filas errorCode=RBAC_RECURSO_NO_ENCONTRADO metaStatus=error durationMs=0 usuarioId=141&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:37648&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Production&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0&#xD;
+warn: LuckyPennySoftware.AutoMapper.License[0]&#xD;
+      You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.&#xD;
+warn: MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorResponseFactory[0]&#xD;
+      RBAC requestId=0HNQKMOKS2MQ8:00000001 stage=frontera operation=consultar_rbac errorCode=RBAC_OPERACION_FALLIDA metaStatus=error durationMs=0 usuarioId=141&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:62567&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Production&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0&#xD;
+warn: LuckyPennySoftware.AutoMapper.License[0]&#xD;
+      You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:62569&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Production&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0&#xD;
+warn: LuckyPennySoftware.AutoMapper.License[0]&#xD;
+      You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:62571&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Production&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0&#xD;
+warn: LuckyPennySoftware.AutoMapper.License[0]&#xD;
+      You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:62573&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Production&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0&#xD;
+warn: LuckyPennySoftware.AutoMapper.License[0]&#xD;
+      You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:62575&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Production&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0&#xD;
+warn: LuckyPennySoftware.AutoMapper.License[0]&#xD;
+      You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:62577&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Production&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0&#xD;
+warn: LuckyPennySoftware.AutoMapper.License[0]&#xD;
+      You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:62579&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Production&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0&#xD;
+warn: LuckyPennySoftware.AutoMapper.License[0]&#xD;
+      You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:62581&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Production&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0&#xD;
+warn: LuckyPennySoftware.AutoMapper.License[0]&#xD;
+      You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:62583&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Production&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0&#xD;
+warn: LuckyPennySoftware.AutoMapper.License[0]&#xD;
+      You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.&#xD;
+warn: MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorResponseFactory[0]&#xD;
+      RBAC requestId=0HNQKMOKS2MQH:00000001 stage=persistencia operation=consultar_filas errorCode=RBAC_DEPENDENCIA_NO_DISPONIBLE metaStatus=error durationMs=0 usuarioId=141&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:62587&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Production&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\tests\DocuArchi.Api.Tests\bin\Debug\net10.0&#xD;
+warn: LuckyPennySoftware.AutoMapper.License[0]&#xD;
+      You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.&#xD;
+warn: MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorResponseFactory[0]&#xD;
+      RBAC requestId=0HNQKMOKS2MQI:00000009 stage=autorizacion operation=validar_capacidad errorCode=RBAC_OPERACION_NO_AUTORIZADA metaStatus=error durationMs=4 usuarioId=141&#xD;
+[xUnit.net 00:00:04.04]   Finished:    DocuArchi.Api.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

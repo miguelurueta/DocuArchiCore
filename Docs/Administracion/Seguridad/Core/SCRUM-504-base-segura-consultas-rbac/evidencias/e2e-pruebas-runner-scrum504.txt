@@ -1,0 +1,32 @@
+
+> docuarchi-e2e-agent@0.1.0 test:scrum504
+> node --test test/scrum504RbacConsultas.test.js
+
+✔ los tres escenarios se validan y cada perfil declara las ocho rutas RBAC (3.5335ms)
+✔ la matriz reutiliza login/perfiles y verifica 401, menú, paginación y unión sin mutaciones de negocio (15.101ms)
+✔ un permiso ADM adicional detiene la prueba después del login y antes del negocio (1.8398ms)
+✔ la identidad rechaza claims de identidad duplicados (1.5396ms)
+✔ la identidad rechaza uid contradictorio (0.4026ms)
+✔ la identidad rechaza módulo contradictorio (0.2281ms)
+✔ la identidad rechaza token de recovery (0.2156ms)
+✔ la identidad rechaza permiso duplicado (0.2242ms)
+✔ la identidad rechaza perm no textual (0.2242ms)
+✔ alias de perfiles con la misma identidad esperada se rechazan antes del login (0.9814ms)
+✔ una configuración pendiente de concesiones se detiene antes de enviar credenciales o negocio (0.7775ms)
+✔ la matriz detecta un cuerpo no objeto (0.9908ms)
+✔ la matriz detecta DTO de usuario ajeno (1.2608ms)
+✔ la matriz detecta total cambiante entre páginas (2.3785ms)
+✔ la matriz detecta filas repetidas entre páginas (2.7337ms)
+✔ la matriz detecta un origen efectivo omitido (3.3311ms)
+✔ la matriz detecta una clave privada expuesta (1.0488ms)
+✔ la matriz detecta un 403 en lugar de 401 (5.278ms)
+✔ un error crudo de login nunca se copia al reporte (1.0479ms)
+✔ integración local del runner con el cliente HTTP real y un servidor doble, sin acreditar E2E de backend (95.8486ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 324.6445

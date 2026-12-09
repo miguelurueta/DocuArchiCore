@@ -1,0 +1,645 @@
+{
+  "issueKey": "SCRUM-504",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-09T18:19:44.196817+00:00",
+  "status": "passed",
+  "approved": true,
+  "scope": "Diez consultas RBAC y soporte compartido, incluida ampliación D-13..D-17/RQ-18..RQ-22, aceptados localmente con evidencia actual. React, comandos futuros y publicación remota fuera de aceptación.",
+  "pendingAcceptance": [],
+  "apiErrorReview": {
+    "scope": "new_api",
+    "reason": "Dos GET nuevos y cambios aditivos sobre ocho consultas existentes, conservando fábrica/frontera y contrato de errores. ERR-07 verifica compatibilidad existente; evidencia ejecutada de la suite completa actual.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "passed",
+        "explanation": "HTTP Production conserva success/message/data/meta/errors, message de código público y errors[].Code/UserMessage con nombres reales. Reejecutado con ampliación D-13..D-17: 74 casos correctos en MySQL 5.1.37, incluidos dos GET nuevos y regresión HTTP Production.",
+        "code": {
+          "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
+          "sha256": "4e0039da7344f1f9b45cedbebda3c643c52425733c4183bd82df0be8ba9dc69c"
+        },
+        "test": {
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacHttpProductionTests.cs",
+          "sha256": "096173e4f42b85945e47904315e81abcd7360ced2dc57a169aeb7a770735f663"
+        },
+        "result": {
+          "path": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/ampliacion-mysql51-real.json",
+          "sha256": "db1aaeedafde6edc8fd99e449883e630ca80ad1eefe0e0e4ed90e790ad66674f"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum504-ampliacion-mysql51.ps1 (74 casos administrativos; fixture aleatorio marcado y eliminado)",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-02",
+        "status": "passed",
+        "explanation": "Las respuestas HTTP publican Stage/Operation/TechnicalCode/TechnicalDetail controlados. Causa no clasificada se declara como tal; el código numérico MySQL solo se toma de la propiedad Number de una causa real. Reejecutado con ampliación D-13..D-17: 74 casos correctos en MySQL 5.1.37, incluidos dos GET nuevos y regresión HTTP Production.",
+        "code": {
+          "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
+          "sha256": "4e0039da7344f1f9b45cedbebda3c643c52425733c4183bd82df0be8ba9dc69c"
+        },
+        "test": {
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacHttpProductionTests.cs",
+          "sha256": "096173e4f42b85945e47904315e81abcd7360ced2dc57a169aeb7a770735f663"
+        },
+        "result": {
+          "path": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/ampliacion-mysql51-real.json",
+          "sha256": "db1aaeedafde6edc8fd99e449883e630ca80ad1eefe0e0e4ed90e790ad66674f"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum504-ampliacion-mysql51.ps1 (74 casos administrativos; fixture aleatorio marcado y eliminado)",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-03",
+        "status": "passed",
+        "explanation": "El resultado fallido sin excepción se propaga como fuente no disponible con contexto; se conserva causa primaria, errores secundarios y banderas de commit en DatabaseOperationDiagnostics. Reejecutado con ampliación D-13..D-17: 74 casos correctos en MySQL 5.1.37, incluidos dos GET nuevos y regresión HTTP Production.",
+        "code": {
+          "path": "../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs",
+          "sha256": "e0f272cd2ff285b97d5193b3279a5c1f04a87e2494edd88a7930da7d05c4e037"
+        },
+        "test": {
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacDiagnosticoTests.cs",
+          "sha256": "1570ff4868fa6666b2e3ee7e97ff5ee1fd8e2549a0e077249cfa4825297755fd"
+        },
+        "result": {
+          "path": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/ampliacion-mysql51-real.json",
+          "sha256": "db1aaeedafde6edc8fd99e449883e630ca80ad1eefe0e0e4ed90e790ad66674f"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum504-ampliacion-mysql51.ps1 (74 casos administrativos; fixture aleatorio marcado y eliminado)",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-04",
+        "status": "passed",
+        "explanation": "La proyección usa vocabulario cerrado, nunca mensajes crudos. Pruebas con secreto/SQL/ruta después de 12000 caracteres verifican ausencia en respuesta serializada y logs, sin truncar antes de sanitizar. Reejecutado con ampliación D-13..D-17: 74 casos correctos en MySQL 5.1.37, incluidos dos GET nuevos y regresión HTTP Production.",
+        "code": {
+          "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
+          "sha256": "4e0039da7344f1f9b45cedbebda3c643c52425733c4183bd82df0be8ba9dc69c"
+        },
+        "test": {
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacDiagnosticoTests.cs",
+          "sha256": "1570ff4868fa6666b2e3ee7e97ff5ee1fd8e2549a0e077249cfa4825297755fd"
+        },
+        "result": {
+          "path": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/ampliacion-mysql51-real.json",
+          "sha256": "db1aaeedafde6edc8fd99e449883e630ca80ad1eefe0e0e4ed90e790ad66674f"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum504-ampliacion-mysql51.ps1 (74 casos administrativos; fixture aleatorio marcado y eliminado)",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-05",
+        "status": "passed",
+        "explanation": "La prueba HTTP Production observa el mismo RequestId en respuesta y registro estructurado; logs incluyen contexto controlado sin excepción ni body. Correlación no confiable se reemplaza por un identificador generado. Reejecutado con ampliación D-13..D-17: 74 casos correctos en MySQL 5.1.37, incluidos dos GET nuevos y regresión HTTP Production.",
+        "code": {
+          "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
+          "sha256": "4e0039da7344f1f9b45cedbebda3c643c52425733c4183bd82df0be8ba9dc69c"
+        },
+        "test": {
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacHttpProductionTests.cs",
+          "sha256": "096173e4f42b85945e47904315e81abcd7360ced2dc57a169aeb7a770735f663"
+        },
+        "result": {
+          "path": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/ampliacion-mysql51-real.json",
+          "sha256": "db1aaeedafde6edc8fd99e449883e630ca80ad1eefe0e0e4ed90e790ad66674f"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum504-ampliacion-mysql51.ps1 (74 casos administrativos; fixture aleatorio marcado y eliminado)",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-06",
+        "status": "passed",
+        "explanation": "Kestrel configurado EnvironmentName=Production verifica errores por HTTP sin depender de páginas Development ni stdout. Reejecutado con ampliación D-13..D-17: 74 casos correctos en MySQL 5.1.37, incluidos dos GET nuevos y regresión HTTP Production.",
+        "code": {
+          "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
+          "sha256": "4e0039da7344f1f9b45cedbebda3c643c52425733c4183bd82df0be8ba9dc69c"
+        },
+        "test": {
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacHttpProductionTests.cs",
+          "sha256": "096173e4f42b85945e47904315e81abcd7360ced2dc57a169aeb7a770735f663"
+        },
+        "result": {
+          "path": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/ampliacion-mysql51-real.json",
+          "sha256": "db1aaeedafde6edc8fd99e449883e630ca80ad1eefe0e0e4ed90e790ad66674f"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum504-ampliacion-mysql51.ps1 (74 casos administrativos; fixture aleatorio marcado y eliminado)",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-07",
+        "status": "passed",
+        "explanation": "Ocho consultas nuevas usan envelope/serialización existentes; no se cambian DTOs internos del lector/login/menú. Diez regresiones existentes de lectores, emisor de claims y menú pasaron, sin atribuirles login real. Reejecutado con ampliación D-13..D-17: 74 casos correctos en MySQL 5.1.37, incluidos dos GET nuevos y regresión HTTP Production.",
+        "code": {
+          "path": "../DocuArchi.Api/Infrastructure/DependencyInjection/AdministracionServiceCollectionExtensions.cs",
+          "sha256": "7a5ce6bd610d2098020bedef4a1010758be85ab1c65022bafbbb3fa5aeaa9da0"
+        },
+        "test": {
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacHttpProductionTests.cs",
+          "sha256": "096173e4f42b85945e47904315e81abcd7360ced2dc57a169aeb7a770735f663"
+        },
+        "result": {
+          "path": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/ampliacion-mysql51-real.json",
+          "sha256": "db1aaeedafde6edc8fd99e449883e630ca80ad1eefe0e0e4ed90e790ad66674f"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum504-ampliacion-mysql51.ps1 (74 casos administrativos; fixture aleatorio marcado y eliminado)",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-08",
+        "status": "passed",
+        "explanation": "TRX de suite nueva incluye ocho rutas, autenticación/políticas, causa conocida/desconocida, sanitización, MySQL externo, replay/concurrencia, rollback secundario y commit incierto. La aceptación viva pendiente se conserva separada. Reejecutado con ampliación D-13..D-17: 74 casos correctos en MySQL 5.1.37, incluidos dos GET nuevos y regresión HTTP Production.",
+        "code": {
+          "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
+          "sha256": "4e0039da7344f1f9b45cedbebda3c643c52425733c4183bd82df0be8ba9dc69c"
+        },
+        "test": {
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacHttpProductionTests.cs",
+          "sha256": "096173e4f42b85945e47904315e81abcd7360ced2dc57a169aeb7a770735f663"
+        },
+        "result": {
+          "path": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/ampliacion-mysql51-real.json",
+          "sha256": "db1aaeedafde6edc8fd99e449883e630ca80ad1eefe0e0e4ed90e790ad66674f"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum504-ampliacion-mysql51.ps1 (74 casos administrativos; fixture aleatorio marcado y eliminado)",
+        "testOutcome": "passed"
+      }
+    ]
+  },
+  "codeReadabilityReview": {
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-12-09T12:48:09.015817+00:00",
+    "members": [
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.primary(:IRbacAdministracionConsultasService)",
+        "sourceHash": "4cd62771c5efd7db620caa4e9326c6f2213dbcac028bac28c970787a3c33a779",
+        "status": "passed",
+        "explanation": "Revisado miembro RbacAdministracionConsultasController: conserva responsabilidad de su capa RBAC, nombre descriptivo español o nombre de tipo en constructor, XML útil y correspondencia de parámetros/retorno reales; no incorpora efectos ajenos ni renombrado general."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarCatalogoPerfilesRbacAsync`0(:RbacConsultaFiltroDto,:CancellationToken)",
+        "sourceHash": "48f9be5d03840dab6c516a9ad3c0ba51d3721b716f2880ca805075e5291b2e4b",
+        "status": "passed",
+        "explanation": "Delega GET /api/administracion/seguridad/rbac/perfiles al caso de uso administrativo; devuelve su estado y contrato sin SQL en Controller. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarDetallePerfilRbacAsync`0(:string,:RbacConsultaFiltroDto,:CancellationToken)",
+        "sourceHash": "3a82d3b55d4c4ced6c16721a787d6ee11d28b5403d00b2efc58d92c759fd28ae",
+        "status": "passed",
+        "explanation": "Delega GET /api/administracion/seguridad/rbac/perfiles/{perfilCodigo} al caso de uso administrativo; devuelve su estado y contrato sin SQL en Controller. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarCatalogoPermisosRbacAsync`0(:RbacConsultaFiltroDto,:CancellationToken)",
+        "sourceHash": "e51c0148f012bb6b950d880b5c9ebc25688f94c83453b21ab6de51e51b9cd20d",
+        "status": "passed",
+        "explanation": "Delega GET /api/administracion/seguridad/rbac/permisos al caso de uso administrativo; devuelve su estado y contrato sin SQL en Controller. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarPermisosAsignadosAlPerfilRbacAsync`0(:string,:RbacConsultaFiltroDto,:CancellationToken)",
+        "sourceHash": "968a7dc16a4f5e11353faf64147573a76fe26692fd0ff95434d825e64f217267",
+        "status": "passed",
+        "explanation": "Delega GET /api/administracion/seguridad/rbac/perfiles/{perfilCodigo}/permisos al caso de uso administrativo; devuelve su estado y contrato sin SQL en Controller. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarUsuariosVinculadosAlPerfilRbacAsync`0(:string,:RbacConsultaFiltroDto,:CancellationToken)",
+        "sourceHash": "8c02a3fadf2032466ba2115070c076d0f8dc0821b85d82fe50174319e93a2446",
+        "status": "passed",
+        "explanation": "Delega GET /api/administracion/seguridad/rbac/perfiles/{perfilCodigo}/usuarios al caso de uso administrativo; devuelve su estado y contrato sin SQL en Controller. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarPerfilesAsignadosAlUsuarioRbacAsync`0(:uint,:RbacConsultaFiltroDto,:CancellationToken)",
+        "sourceHash": "f73a6e06cd344d3fd6d17decf1ef337eb7203b80ecef745bbfce5c26d9f65853",
+        "status": "passed",
+        "explanation": "Delega GET /api/administracion/seguridad/rbac/usuarios/{usuarioId}/perfiles al caso de uso administrativo; devuelve su estado y contrato sin SQL en Controller. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarPermisosAdministrativosEfectivosUsuarioAsync`0(:uint,:RbacConsultaFiltroDto,:CancellationToken)",
+        "sourceHash": "393a9df8287835b587bd8862c0b213f59e1ff6bb67ad9882f7552db50e4dd463",
+        "status": "passed",
+        "explanation": "Delega GET /api/administracion/seguridad/rbac/usuarios/{usuarioId}/permisos-efectivos al caso de uso administrativo; devuelve su estado y contrato sin SQL en Controller. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarEventosAuditoriaRbacAsync`0(:RbacConsultaFiltroDto,:CancellationToken)",
+        "sourceHash": "abc7af91ec8ecb76aadf8f4c45a063f80672c2b5ac31fccabb3ee37ec5cf68f6",
+        "status": "passed",
+        "explanation": "Delega GET /api/administracion/seguridad/rbac/auditoria al caso de uso administrativo; devuelve su estado y contrato sin SQL en Controller. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarCatalogoPermisosContextualizadoAlPerfilRbacAsync`0(:string,:RbacConsultaFiltroDto,:CancellationToken)",
+        "sourceHash": "bd0a52fa5bd3b9372e07f23114be062761d4c454283b9d2900ca1659020bbbad",
+        "status": "passed",
+        "explanation": "La acción consulta el catálogo en contexto de perfil, incluidos vínculos ausentes; delega tipo cerrado al servicio y conserva política, parámetros reales, cancelación y retorno HTTP. XML explica ese objetivo sin prometer escrituras."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.BuscarUsuariosParaSeleccionAdministrativaRbacAsync`0(:RbacConsultaFiltroDto,:CancellationToken)",
+        "sourceHash": "474e9db1e4c7de1d7cf1f9b2e72e2cc2fbc0c11be8937e36b32fdf8dc14cba51",
+        "status": "passed",
+        "explanation": "La acción busca personas con identidad mínima y filtros cerrados en el ámbito acreditado; no crea usuarios ni revela datos personales adicionales. XML documenta filtros/cancelación y página ID/Login/estado."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ResponderConsultaAdministrativaRbacAsync`0(:RbacConsultaTipo,:RbacConsultaFiltroDto,:string?,:uint,:CancellationToken)",
+        "sourceHash": "05ed0c114ca7bbd205c485ea4d5fa7f76073e0c7b0fc386490f971fa535ed57f",
+        "status": "passed",
+        "explanation": "Delega la acción al caso de uso y conserva estado HTTP y envelope, sin SQL ni acceso directo a Repository. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "DocuArchi.Api:Infrastructure/Administracion/RbacFronteraStartupFilter.cs:DocuArchi.Api.Infrastructure.Administracion.RbacFronteraStartupFilter.Configure`0(:Action<IApplicationBuilder>)",
+        "sourceHash": "542ed01cf7eb533c38d9fcac9e7862a90a994b86a36ea6311005b60b20c08248",
+        "status": "passed",
+        "explanation": "Inserta exclusivamente la frontera de errores RBAC sin reemplazar handlers de otros módulos; nombre impuesto por IStartupFilter. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola.",
+        "nameException": {
+          "kind": "framework",
+          "reason": "Implementa Microsoft.AspNetCore.Hosting.IStartupFilter.Configure(Action<IApplicationBuilder>); el framework exige ese nombre y firma. XML y alcance RBAC revisados."
+        }
+      },
+      {
+        "id": "DocuArchi.Api:Infrastructure/Administracion/RbacFronteraStartupFilter.cs:DocuArchi.Api.Infrastructure.Administracion.RbacFronteraStartupFilter.NormalizarRespuestaErrorHttpRbacAsync`0(:HttpContext,:RequestDelegate)",
+        "sourceHash": "6cb170dbc1d853e6509c20a30b018c115bd29b0b1da78cbc6e62a3e2fcaa5698",
+        "status": "passed",
+        "explanation": "Conserva respuestas válidas y normaliza binding/challenge/forbid RBAC al envelope existente en Production. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "DocuArchi.Api:Infrastructure/DependencyInjection/AdministracionServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.AdministracionServiceCollectionExtensions.AddAdministracion`0(this:IServiceCollection,:IConfiguration)",
+        "sourceHash": "a87272d548af5f080866ceac6d63667b429c4e6d6fa6283cdc9dc8ac91c9211f",
+        "status": "passed",
+        "explanation": "Compone lectores existentes, ámbito, políticas, consultas, unidad/auditoría y mapping sin provisionamiento o emisión de claims. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Extensión pública existente invocada por DocuArchi.Api/Program.cs; se conserva su firma y la composición modular sin renombrar consumidores históricos."
+        }
+      },
+      {
+        "id": "MiApp.Models:Models/Administracion/Seguridad/Rbac/RbacAdministracionConsultasModels.cs:MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacConsultaPagina.primary(:RbacConsultaFila[],:int)",
+        "sourceHash": "01483ffd99ddd7309c16c43319c4a085daa793e89c33286fc51e1b8fc35c9ac3",
+        "status": "passed",
+        "explanation": "Constructor con dependencias explícitas; captura parámetros y no efectúa provisionamiento ni IO. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Models:Models/Administracion/Seguridad/Rbac/RbacAdministracionContexto.cs:MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacAdministracionContexto.primary(:uint,:int,:int,:string)",
+        "sourceHash": "2cf3f04ce16829f8c96372a3e4ac3010042f0e3ff66e2be7fc736a229d583769",
+        "status": "passed",
+        "explanation": "Constructor con dependencias explícitas; captura parámetros y no efectúa provisionamiento ni IO. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Models:Models/Administracion/Seguridad/Rbac/RbacAdministracionContexto.cs:MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacAdministracionException.RbacAdministracionException.ctor(:string,:string,:string,:Exception?)",
+        "sourceHash": "17c65bab0e08496ae56165fb1f2c406aee31b967e9ac46873f5e96ebd9f32cbf",
+        "status": "passed",
+        "explanation": "Constructor con dependencias explícitas; captura parámetros y no efectúa provisionamiento ni IO. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Models:Models/Administracion/Seguridad/Rbac/RbacComandoCompartido.cs:MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacComandoConfirmado.primary(:RbacResultadoComando,:bool)",
+        "sourceHash": "b1bbd5115f0b1efe0cc48e843f0004b370e020fdb0c4c74612af57c888782509",
+        "status": "passed",
+        "explanation": "Constructor con dependencias explícitas; captura parámetros y no efectúa provisionamiento ni IO. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.IRbacAdministracionConsultasRepository.ConsultarProyeccionAdministrativaRbacAsync`0(:RbacAdministracionContexto,:RbacConsultaCriterios,:CancellationToken)",
+        "sourceHash": "357626e8c06f1071b898c705040cb2950a4f84db801957e062c313df2bb6d512",
+        "status": "passed",
+        "explanation": "Consulta la proyección administrativa autorizada. En Service acredita contexto/valida filtros/mapea contrato; en Repository reautoriza en la unidad y pagina bajo snapshot. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacAdministracionConsultasRepository.primary(:IRbacUnidadTrabajo)",
+        "sourceHash": "339b055b890f993af88c81b08a50ae2f8b6d0d0bd4269859acee2cfa8b008f0d",
+        "status": "passed",
+        "explanation": "Constructor con dependencias explícitas; captura parámetros y no efectúa provisionamiento ni IO. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacAdministracionConsultasRepository.ConsultarProyeccionAdministrativaRbacAsync`0(:RbacAdministracionContexto,:RbacConsultaCriterios,:CancellationToken)",
+        "sourceHash": "c034dfc0a9e359338a242ff26f6b054c834288d2e55920a21ce352587edf85f4",
+        "status": "passed",
+        "explanation": "Consulta la proyección administrativa autorizada. En Service acredita contexto/valida filtros/mapea contrato; en Repository reautoriza en la unidad y pagina bajo snapshot. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacAdministracionConsultasRepository.ConsultarPaginaAdministrativaRbacConTotalAsync`0(:RbacSesionRepositorio,:RbacConsultaCriterios)",
+        "sourceHash": "14f60a551a6fb6f87293727e6446c6d6e38cf93c9b86ab858cdfd6edb9ca6b53",
+        "status": "passed",
+        "explanation": "Comprueba existencia después de autorizar, cuenta y pagina en snapshot y recupera orígenes completos solo de IDs paginados. Nombre/XML y parámetros sesión/criterios/retorno describen el comportamiento observado."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacAdministracionConsultasRepository.ExigirExistenciaRecursoAdministrativoRbacAsync`0(:RbacSesionRepositorio,:string,:string,:string,:object)",
+        "sourceHash": "1d1439239d09620a76bb764fb33b79786e4def4cc4baa32f5344681bbe42fbc5",
+        "status": "passed",
+        "explanation": "Distingue ausencia e incompatibilidad después de autorizar, sin confundir estado inactivo con inexistente. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacAdministracionConsultasRepository.ConstruirOpcionesConsultaAdministrativaRbac`0(:RbacConsultaCriterios)",
+        "sourceHash": "99111808a7e47e709e9713e2ccd224d9c9443e7d5cd04a5686310fc17e68d94e",
+        "status": "passed",
+        "explanation": "Construye QueryOptions internos con tablas/joins fijos, parámetros separados, filtros aplicables, conteos correlacionados y orden total. La selección no incorpora SQL del cliente; nombre/XML describen consulta y no mutación."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacRegistroComandoRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.IRbacRegistroComandoRepository.AplicarOReproducirComandoRbacAuditadoAsync`0(:RbacAdministracionContexto,:RbacComandoCompartido,:string,:Func<RbacSesionRepositorio, Task<RbacResultadoComando>>,:CancellationToken)",
+        "sourceHash": "81437bc54f06d4b4efd58db5201c2ec4fa02f3b85186cad8194675f826e933fb",
+        "status": "passed",
+        "explanation": "Serializa autoridad/key, compara SHA256, reproduce resultado autorizado o aplica callback y evento en una misma unidad. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacRegistroComandoRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacRegistroComandoRepository.primary(:IRbacUnidadTrabajo)",
+        "sourceHash": "c89ec2504f0bb76c1cb2bd02d21f17064ee5d46aba5bf9ed1c1c1dc593e45ebd",
+        "status": "passed",
+        "explanation": "Constructor con dependencias explícitas; captura parámetros y no efectúa provisionamiento ni IO. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacRegistroComandoRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacRegistroComandoRepository.AplicarOReproducirComandoRbacAuditadoAsync`0(:RbacAdministracionContexto,:RbacComandoCompartido,:string,:Func<RbacSesionRepositorio, Task<RbacResultadoComando>>,:CancellationToken)",
+        "sourceHash": "b5813d76d75f554d64ec4d3e965a525723e56a93268052e315bafbfe1c32068d",
+        "status": "passed",
+        "explanation": "Serializa autoridad/key, compara SHA256, reproduce resultado autorizado o aplica callback y evento en una misma unidad. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacRegistroComandoRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacRegistroComandoRepository.ValidarContratoComandoAdministrativoRbac`0(:RbacAdministracionContexto,:RbacComandoCompartido,:string)",
+        "sourceHash": "ff69ccfb56652d21742d30b2faa5c1a8c714096cfc5a8e00cc47fc6a0962be80",
+        "status": "passed",
+        "explanation": "Valida forma canónica, motivo latin1, familia/operación/expectativa y autoridad reservada antes de abrir unidad. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.IRbacUnidadTrabajo.EjecutarTrabajoRbacConAutorizacionVigenteAsync`1(:RbacAdministracionContexto,:string,:bool,:Func<RbacSesionRepositorio, Task<T>>,:CancellationToken)",
+        "sourceHash": "d821f722c8b11b6c5072f775e351097c94012f5bf3fbe7fce6c6dac8ffff3b50",
+        "status": "passed",
+        "explanation": "Abre conexión/transacción acreditadas, reautoriza, confirma la unidad y conserva causa primaria/secundaria y estado de commit. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacUnidadTrabajo.primary(:IDbConnectionFactory,:IDapperCrudEngine)",
+        "sourceHash": "dd6b9fba243a346900d5df0cbf4ecf16637bbd71dc6dda3ca7410274feae9ad0",
+        "status": "passed",
+        "explanation": "Constructor con dependencias explícitas; captura parámetros y no efectúa provisionamiento ni IO. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacUnidadTrabajo.EjecutarTrabajoRbacConAutorizacionVigenteAsync`1(:RbacAdministracionContexto,:string,:bool,:Func<RbacSesionRepositorio, Task<T>>,:CancellationToken)",
+        "sourceHash": "94994e5639a5ad55a87827098a4590fb92059d3c767aa263c79cb8bf9a39bb23",
+        "status": "passed",
+        "explanation": "Abre conexión/transacción acreditadas, reautoriza, confirma la unidad y conserva causa primaria/secundaria y estado de commit. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacSesionRepositorio.primary(:RbacAdministracionContexto,:IDapperCrudEngine,:IDbConnection,:IDbTransaction,:CancellationToken,:bool)",
+        "sourceHash": "5250828ea43195a29d5b7e21a15cb7ad906d5e9468d45560fe3ea1135dc77c55",
+        "status": "passed",
+        "explanation": "Constructor con dependencias explícitas; captura parámetros y no efectúa provisionamiento ni IO. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacSesionRepositorio.RegistrarEventoAuditoriaComandoRbacAsync`0(:Dictionary<string,object?>)",
+        "sourceHash": "0552d0d7834f0f2380eb3081a365ecc59cd20e611d418c5106c829e29c855565",
+        "status": "passed",
+        "explanation": "Inserta evento con engine V2 dentro de la misma transacción del cambio; falla si no hay escritura autorizada. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacSesionRepositorio.ActualizarCamposRecursoRbacEnTransaccionAsync`0(:QueryOptions)",
+        "sourceHash": "7dec3e00b817d00e66c16842402ca160f907e00ab0ac4e6d3b9b13cebab4ce09",
+        "status": "passed",
+        "explanation": "Actualiza campos de perfiles o relaciones RBAC permitidos con filtros obligatorios usando la sesión prestada, sin confirmar recursos. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacSesionRepositorio.ConsultarFilasRbacEnTransaccionAsync`1(:QueryOptions,:bool)",
+        "sourceHash": "87a3b606a717a9e75da2a7f19674e8a6570c04c0b1d7cf1c1399fb03e3a09973",
+        "status": "passed",
+        "explanation": "Lee mediante engine y recursos prestados, conserva Cause aun con Success=false y no cierra recursos. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacSesionRepositorio.CrearExcepcionRbacDesdeResultadoMotor`1(:QueryResult<T>,:string,:string)",
+        "sourceHash": "7088c74f0e609ed7a02624fbdecb0219b5090d31cc9393b946440e51b12ffa04",
+        "status": "passed",
+        "explanation": "Conserva código, clasificación y causa del resultado fallido del motor para diagnóstico interno; no expone su mensaje privado en HTTP ni logs. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacAdministracionConsultasService.ConsultarProyeccionAdministrativaRbacAsync`0(:ClaimsPrincipal,:RbacConsultaTipo,:RbacConsultaFiltroDto,:string?,:uint,:string,:CancellationToken)",
+        "sourceHash": "681f0a2105aa27b4de23ecc79c39ef2aff0d6999fe6982f3b10fbd41f16ffcc0",
+        "status": "passed",
+        "explanation": "Se mantiene orquestación de contexto/autoridad, filtros y proyección cerrada; los dos tipos nuevos no aceptan actor o conexión del request. Nombre español y XML de parámetros/retorno siguen coherentes con la capa e implementación."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionConsultasService.primary(:IRbacAdministracionContextoResolver,:IRbacAdministracionConsultasRepository,:IMapper,:IRbacErrorResponseFactory)",
+        "sourceHash": "0f22c2ca67dc24573c0f3b6bc0a8506f04e964b162479e3369dd088315cad44a",
+        "status": "passed",
+        "explanation": "Constructor con dependencias explícitas; captura parámetros y no efectúa provisionamiento ni IO. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionConsultasService.ConsultarProyeccionAdministrativaRbacAsync`0(:ClaimsPrincipal,:RbacConsultaTipo,:RbacConsultaFiltroDto,:string?,:uint,:string,:CancellationToken)",
+        "sourceHash": "a26bb88baab09aaebcb1d940980645180eaf2cdce647f34136484cbc4d8dbabd",
+        "status": "passed",
+        "explanation": "Se mantiene orquestación de contexto/autoridad, filtros y proyección cerrada; los dos tipos nuevos no aceptan actor o conexión del request. Nombre español y XML de parámetros/retorno siguen coherentes con la capa e implementación."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionConsultasService.ValidarFiltrosConsultaAdministrativaRbac`0(:RbacConsultaTipo,:RbacConsultaFiltroDto,:string?,:uint)",
+        "sourceHash": "6d43b94f2a419559b5aced33ef2c831e31153480ddbaea30cc714a675df4ac06",
+        "status": "passed",
+        "explanation": "Revisado miembro ValidarFiltrosConsultaAdministrativaRbac: conserva responsabilidad de su capa RBAC, nombre descriptivo español o nombre de tipo en constructor, XML útil y correspondencia de parámetros/retorno reales; no incorpora efectos ajenos ni renombrado general."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionMapping.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionMapping.RbacAdministracionMapping.ctor()",
+        "sourceHash": "665f0da22f398dd8b2569e773111aed1dfbaf1069cfc7be231a671c5a81e1127",
+        "status": "passed",
+        "explanation": "Revisado miembro RbacAdministracionMapping: conserva responsabilidad de su capa RBAC, nombre descriptivo español o nombre de tipo en constructor, XML útil y correspondencia de parámetros/retorno reales; no incorpora efectos ajenos ni renombrado general."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionSeguridad.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacAdministracionContextoResolver.ResolverContextoAcreditadoAdministracionRbac`0(:ClaimsPrincipal)",
+        "sourceHash": "99557d612074461dc1d629afca4ec12af94441dffd166de0dca6149fe2749082",
+        "status": "passed",
+        "explanation": "Contrasta principal único coherente con catálogo acreditado de ámbitos y alias configurados; no acepta fallback. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionSeguridad.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionContextoResolver.primary(:IOptions<RbacAdministracionOpciones>,:IDbConnectionFactory)",
+        "sourceHash": "9a4a19fde6dda2a0a7dd5d2231329dd356ec122c8439aec3e3d85a919e9b3d85",
+        "status": "passed",
+        "explanation": "Constructor con dependencias explícitas; captura parámetros y no efectúa provisionamiento ni IO. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionSeguridad.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionContextoResolver.ResolverContextoAcreditadoAdministracionRbac`0(:ClaimsPrincipal)",
+        "sourceHash": "1c5dfc433dcfd909eca233bb91a40a129bc6f621d31322a1c7d053494205f00d",
+        "status": "passed",
+        "explanation": "Contrasta principal único coherente con catálogo acreditado de ámbitos y alias configurados; no acepta fallback. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionSeguridad.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionContextoResolver.ObtenerClaimUnicoIdentidadRbac`0(:ClaimsPrincipal,:string)",
+        "sourceHash": "57536ed3e9a84caef6c6d847b7da7dcbbf3db0e6b5ba731a367a8be9ffe6e271",
+        "status": "passed",
+        "explanation": "Devuelve exclusivamente un claim del tipo fijo; duplicados/ausencia producen null para denegación. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacDelegacionGuardas.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacDelegacionGuardas.ValidarDelegacionCambioPerfilRbac`0(:string,:bool,:IReadOnlyCollection<string>)",
+        "sourceHash": "e5a1ab50c168d835c5ab48d969fc0294678245df8dacce7f59933b06664dbf38",
+        "status": "passed",
+        "explanation": "Impide alterar perfiles propios/reservados y delegar autoridad RBAC o permisos no administrativos. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacDelegacionGuardas.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacDelegacionGuardas.ValidarDelegacionPerfilAUsuarioRbac`0(:uint,:uint,:string,:IReadOnlyCollection<string>)",
+        "sourceHash": "458c6932d4bef910c29b85b0885e62920879e1957457b7c1c0e586a606f17483",
+        "status": "passed",
+        "explanation": "Rechaza autoasignación y contenido reservado, sin exigir permisos documentales personales del operador. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacDelegacionGuardas.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacDelegacionGuardas.ValidarDelegacionCambioPerfilRbac`0(:string,:bool,:IReadOnlyCollection<string>)",
+        "sourceHash": "b083ec99177cafdb1d8b12b5912f0fd9101e70d0f9be3f528ba0aeaf929f4ec2",
+        "status": "passed",
+        "explanation": "Impide alterar perfiles propios/reservados y delegar autoridad RBAC o permisos no administrativos. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacDelegacionGuardas.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacDelegacionGuardas.ValidarDelegacionPerfilAUsuarioRbac`0(:uint,:uint,:string,:IReadOnlyCollection<string>)",
+        "sourceHash": "4b79c823903b3d7b3326f077e6ee561b585566190aa68fb6faa15cb1699f4771",
+        "status": "passed",
+        "explanation": "Rechaza autoasignación y contenido reservado, sin exigir permisos documentales personales del operador. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacDelegacionGuardas.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacDelegacionGuardas.EsPermisoAdministrativoDelegable`0(:string)",
+        "sourceHash": "3b703f0af541cbbe9c8f99e49f591b1c5fd1306da8a30ff6cd1d5941f99db40c",
+        "status": "passed",
+        "explanation": "Reconoce códigos ADM de negocio canónicos y excluye ADM_RBAC_*. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacErrorResponseFactory.CrearRespuestaErrorAdministrativoRbac`0(:Exception,:string,:long,:uint?)",
+        "sourceHash": "dad44fd8957210ea4694638b074fb63989962fdb8d307b39c08dd7613dc40452",
+        "status": "passed",
+        "explanation": "Proyecta catálogo/diagnóstico controlados y logs correlacionados, sin ex.Message, SQL, cuerpos o motivo privado. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacRespuestaHttp.primary(:int,:AppResponses<object>)",
+        "sourceHash": "62b6b2b64954ca64d27812079f787412054ce76f0ddcd66ffdcc3112496551ad",
+        "status": "passed",
+        "explanation": "Constructor con dependencias explícitas; captura parámetros y no efectúa provisionamiento ni IO. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorDescriptor.primary(:int,:string)",
+        "sourceHash": "115158bee0fdfdc644836b907d8cf48822f5a1bc4ce61da6669db315cfd42da6",
+        "status": "passed",
+        "explanation": "Constructor con dependencias explícitas; captura parámetros y no efectúa provisionamiento ni IO. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorResponseFactory.primary(:ILogger<RbacErrorResponseFactory>)",
+        "sourceHash": "6310147f8e4a7f157bde8a21aa2b29c813acf26007328b56cd4ac01183ad407b",
+        "status": "passed",
+        "explanation": "Constructor con dependencias explícitas; captura parámetros y no efectúa provisionamiento ni IO. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorResponseFactory.CrearRespuestaErrorAdministrativoRbac`0(:Exception,:string,:long,:uint?)",
+        "sourceHash": "194af26bf7dfdbb6ab528b9da159cfe8af701ee27748e179b4063856abf3bf3f",
+        "status": "passed",
+        "explanation": "Proyecta catálogo/diagnóstico controlados y logs correlacionados, sin ex.Message, SQL, cuerpos o motivo privado. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      }
+    ]
+  },
+  "documentationReview": {
+    "status": "passed",
+    "reportPath": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/ampliacion-validacion-documental.json",
+    "sourceDigest": "c9a48127104ab1071bbc275829edd256e6b185de32621350193bec2b1406040b",
+    "symbols": 322,
+    "diagrams": 44,
+    "useCases": 10,
+    "explanation": "Correspondencia estructural local actual y revisión manual de rutas, DTOs, casos y cuatro diagramas por API. Comportamiento backend acreditado por 74 pruebas ejecutadas; sin aceptación React."
+  },
+  "e2eConstruction": {
+    "evidencePath": "Docs/Administracion/Seguridad/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/construccion-e2e-scrum504.json",
+    "localTestsPassed": 50,
+    "liveExecuted": true,
+    "privateProfilesConfigured": true,
+    "databaseProvisioningPending": false,
+    "liveEvidencePath": "Docs/Administracion/Seguridad/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/e2e-login-real-completo.json"
+  },
+  "bootstrapApplied": {
+    "evidencePath": "Docs/Administracion/Seguridad/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/bootstrap-inicial-aplicado.json",
+    "scope": "Bootstrap inicial autorizado: dos permisos, perfil y asignacion a 141",
+    "verifiedFreshConnection": true,
+    "e2eRemainingProvisioningPending": false
+  },
+  "bootstrapConsultasApplied": {
+    "evidencePath": "Docs/Administracion/Seguridad/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/bootstrap-consulta-auditoria-aplicado.json",
+    "addedCapabilities": [
+      "ADM_RBAC_CONSULTAR",
+      "ADM_RBAC_AUDITORIA_CONSULTAR"
+    ],
+    "operatorId": 141,
+    "totalReservedCapabilities": 4,
+    "verifiedFreshConnection": true,
+    "otherFutureCapabilitiesGranted": false
+  },
+  "canonicalBootstrapUpdate": {
+    "evidencePath": "Docs/Administracion/Seguridad/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/bootstrap-canonico-cuatro-capacidades.json",
+    "fixtureCasesPassed": 23,
+    "configuredBodyMatchesAppliedCopy": true,
+    "realDatabaseWritesThisUpdate": false
+  },
+  "runtimeValidation": {
+    "localDelivery": "development_verified",
+    "productionHost": true,
+    "mysqlVersion": "5.1.37-community",
+    "mysqlProvider": "MySql.Data 9.5",
+    "integrationTests": {
+      "passed": 12,
+      "total": 12,
+      "isolatedDatabaseRemoved": true,
+      "evidence": "evidencias/integracion-mysql51-real.json"
+    },
+    "threeProfileMatrix": {
+      "outcome": "passed",
+      "verifiedSteps": 71,
+      "profiles": 3,
+      "evidence": "evidencias/e2e-login-real-completo.json",
+      "nodeTest": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "authentication401": {
+      "passed": 16,
+      "evidence": "evidencias/http-401-ocho-rutas-real.json"
+    },
+    "oldJwtRevocation": {
+      "passed": true,
+      "restored": true,
+      "evidence": "evidencias/jwt-previo-revocacion-real.json"
+    },
+    "preparationEvidence": "evidencias/preparacion-e2e-real.json",
+    "negativeIdentityWindow": {
+      "usuarioId": 136,
+      "validThrough": "2026-12-09",
+      "rbacMemberships": 0,
+      "evidence": "evidencias/vigencia-identidad-negativa.json"
+    }
+  },
+  "documentationRelocation": {
+    "previousRoot": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac",
+    "currentRoot": "Docs/Administracion/Seguridad/Core/SCRUM-504-base-segura-consultas-rbac",
+    "manifestPath": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/reubicacion-documentacion.json",
+    "historicalEvidencePreserved": true,
+    "documentationValidation": "passed"
+  },
+  "documentationExpansion": {
+    "manifestPath": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/ampliacion-documentacion-apis-frontend.json",
+    "scope": "32 diagramas individuales (casos de uso/secuencia/estados/clases), ocho fichas, 54 objetivos y contrato React",
+    "frontendRuntimeAccepted": false,
+    "status": "passed",
+    "apis": 8,
+    "diagramsPerApi": 4,
+    "individualDiagrams": 32,
+    "totalDiagrams": 36,
+    "methodSummaries": 39,
+    "constructorSummaries": 15
+  },
+  "diagramDirectoryRename": {
+    "manifestPath": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/renombrado-carpetas-diagramas.json",
+    "folders": 8,
+    "preservedDiagramFiles": 32,
+    "status": "passed"
+  },
+  "mockupContractCompatibility": {
+    "status": "partial",
+    "scope": "Ampliaciones backend implementadas; controles y maqueta React intactos. No se certifica consumo de UI.",
+    "historicalReportPath": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/revision-contrato-maqueta-apptable.json",
+    "backendContract": "Docs/Administracion/Seguridad/Core/SCRUM-504-base-segura-consultas-rbac/13-Ampliacion-Consultas-Backend.md",
+    "backendChangesImplemented": true,
+    "frontendRuntimeAccepted": false,
+    "frontendSourcesModified": false,
+    "documentationValidation": "passed"
+  },
+  "skill": "backend-architecture-review",
+  "findings": [],
+  "requiredE2E": true,
+  "e2eEvidence": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/ampliacion-mysql51-real.json",
+  "reviewBasis": "Revisión directa de código y aserciones/resultados Production/MySQL, ERR-01..08, LEG-01..08 y DOC-01..08. El campo skill identifica el contrato de revisión del flujo; la guía local es Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md, no un SKILL.md instalado.",
+  "commitSha": "e8c08d5dface859b729cde12a87634c038b27d7f",
+  "integrationManifestReview": {
+    "status": "passed",
+    "functionalCommit": "dcf4d8a3526cddd7093e57311e73358d6121edf0",
+    "manifestDigest": "sha256:8b19467221f90dc526c53e5049eb0dbedfd328fb1963d88b56ce7568c7289ffb",
+    "repositoryCount": 7,
+    "evidence": "evidencias/manifiesto-integracion-ci.json",
+    "scope": "Solo manifiesto y evidencia operativa; código de producción, contratos y pruebas sin cambios. Los hashes ERR conservan la revisión previa. CI de la unidad correcta pendiente."
+  }
+}

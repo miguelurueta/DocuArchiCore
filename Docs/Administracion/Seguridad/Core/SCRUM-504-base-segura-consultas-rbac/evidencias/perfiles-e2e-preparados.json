@@ -1,0 +1,247 @@
+{
+  "issueKey": "SCRUM-504",
+  "recordedAtUtc": "2026-12-08T00:54:13.818318+00:00",
+  "status": "operator_read_capabilities_applied_remaining_fixture_pending",
+  "privateConfig": {
+    "path": "Tools/e2e-agent/config.scrum504.local.json",
+    "ignoredByGit": true,
+    "baseConfigPreserved": true,
+    "credentialsReused": true,
+    "credentialsPublished": false,
+    "structureValidated": true,
+    "networkRequestsDuringConfigValidation": 0
+  },
+  "observedReadOnly": {
+    "mode": "read_only",
+    "module": [
+      {
+        "ID_MODULO": 12,
+        "NOMBRE_MODULO": "GESTOR",
+        "TIPO_MODULO": "GESTOR DOCUMENTAL",
+        "defaultDbAlias": "DA",
+        "EMPRESA_GESTION_DOCUMENTAL_ID_EMPRESA": 2,
+        "ESTADO_MODULO": 1
+      }
+    ],
+    "reservedPermissions": [],
+    "candidates": [
+      {
+        "label": "principal",
+        "identity": [
+          {
+            "usuarioId": 141,
+            "activo": 1
+          }
+        ],
+        "permissions": [
+          {
+            "codigo": "ADM_CTX_HIST_AUDITORIA"
+          },
+          {
+            "codigo": "ADM_CTX_HIST_CONFIG"
+          },
+          {
+            "codigo": "ADM_CTX_HIST_CONSULTA"
+          },
+          {
+            "codigo": "ADM_CTX_HIST_OPERAR"
+          },
+          {
+            "codigo": "ADM_MENU_VER"
+          },
+          {
+            "codigo": "ADM_OCR_ALMACENAMIENTO_CONSULTA"
+          },
+          {
+            "codigo": "ADM_TERCEROS_HOMONIMIA_CONSULTA"
+          },
+          {
+            "codigo": "ADM_TERCEROS_HOMONIMIA_OPERAR"
+          }
+        ],
+        "profiles": [
+          {
+            "codigo": "ADMINISTRADOR",
+            "perfilActivo": true,
+            "relacionActiva": true
+          }
+        ]
+      },
+      {
+        "label": "restringido-existente",
+        "identity": [
+          {
+            "usuarioId": 136,
+            "activo": 1
+          }
+        ],
+        "permissions": [],
+        "profiles": []
+      },
+      {
+        "label": "perfil-alterno-existente",
+        "identity": [
+          {
+            "usuarioId": 140,
+            "activo": 1
+          }
+        ],
+        "permissions": [],
+        "profiles": []
+      }
+    ]
+  },
+  "schemaReadOnly": {
+    "tables": [
+      {
+        "TABLE_NAME": "adm_perfil",
+        "ENGINE": "InnoDB"
+      },
+      {
+        "TABLE_NAME": "adm_perfil_permiso",
+        "ENGINE": "InnoDB"
+      },
+      {
+        "TABLE_NAME": "adm_permiso",
+        "ENGINE": "InnoDB"
+      },
+      {
+        "TABLE_NAME": "adm_rbac_evento",
+        "ENGINE": "InnoDB"
+      },
+      {
+        "TABLE_NAME": "adm_usuario_perfil",
+        "ENGINE": "InnoDB"
+      },
+      {
+        "TABLE_NAME": "remit_dest_interno",
+        "ENGINE": "InnoDB"
+      }
+    ],
+    "usuarioPerfilColumns": [
+      {
+        "COLUMN_NAME": "id_Remit_Dest_Int"
+      },
+      {
+        "COLUMN_NAME": "id_perfil"
+      },
+      {
+        "COLUMN_NAME": "activo"
+      },
+      {
+        "COLUMN_NAME": "asignado_en"
+      },
+      {
+        "COLUMN_NAME": "asignado_por"
+      },
+      {
+        "COLUMN_NAME": "revocado_en"
+      },
+      {
+        "COLUMN_NAME": "revocado_por"
+      },
+      {
+        "COLUMN_NAME": "motivo"
+      }
+    ],
+    "proposedProfileCollisions": []
+  },
+  "expectedAfterApproval": {
+    "preparacionEstado": "pendiente-provisionamiento",
+    "identidad": {
+      "empresaId": 2,
+      "moduloId": 12,
+      "moduloNombre": "GESTOR",
+      "alias": "DA"
+    },
+    "identidadesEsperadas": {
+      "rbacAdministrador": {
+        "usuarioId": 141,
+        "menuAdministradorVisible": true,
+        "permisosAdministrativos": [
+          "ADM_CTX_HIST_AUDITORIA",
+          "ADM_CTX_HIST_CONFIG",
+          "ADM_CTX_HIST_CONSULTA",
+          "ADM_CTX_HIST_OPERAR",
+          "ADM_MENU_VER",
+          "ADM_OCR_ALMACENAMIENTO_CONSULTA",
+          "ADM_RBAC_ASIGNAR",
+          "ADM_RBAC_AUDITORIA_CONSULTAR",
+          "ADM_RBAC_CONSULTAR",
+          "ADM_RBAC_REVOCAR",
+          "ADM_TERCEROS_HOMONIMIA_CONSULTA",
+          "ADM_TERCEROS_HOMONIMIA_OPERAR"
+        ]
+      },
+      "rbacConsulta": {
+        "usuarioId": 140,
+        "menuAdministradorVisible": true,
+        "permisosAdministrativos": [
+          "ADM_MENU_VER",
+          "ADM_RBAC_CONSULTAR"
+        ]
+      },
+      "rbacSinCapacidades": {
+        "usuarioId": 136,
+        "menuAdministradorVisible": false,
+        "permisosAdministrativos": []
+      }
+    },
+    "fixture": {
+      "perfilCodigo": "E2E_RBAC_CONSULTA_A",
+      "usuarioId": 140,
+      "perfilInexistente": "E2E_RBAC_PERFIL_INEXISTENTE_504",
+      "usuarioInexistente": 4294967295,
+      "perfilesActivosEsperados": [
+        "E2E_RBAC_CONSULTA_A",
+        "E2E_RBAC_CONSULTA_B"
+      ],
+      "permisoConOrigenMultiple": "ADM_MENU_VER"
+    },
+    "maxPaginas": 30
+  },
+  "canonicalBootstrap": {
+    "path": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/Sql/01-bootstrap-permisos-gestion-rbac.sql",
+    "sha256": "e0078b9904144cbb1e639114281f6412946b2d21e7f51ee0f8bab6df7977e9e7",
+    "unchanged": true,
+    "initialCapabilities": 2,
+    "expandedCapabilities": 9,
+    "historicalSnapshot": true
+  },
+  "fixtureSql": {
+    "path": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac/Sql/04-fixture-perfiles-e2e-ensayo.sql",
+    "sha256": "6e99a532f6dd81da5d2e094d5f67a281e9cd1492c1054458919c8a266a494123",
+    "newProfiles": 2,
+    "newProfilePermissionLinks": 3,
+    "newUserMemberships": 2,
+    "newPermissionDefinitions": 0,
+    "parallelAdministratorCreated": false,
+    "defaultEnd": "ROLLBACK",
+    "executionValidation": "interrupted_without_result"
+  },
+  "verification": {
+    "localTestsPassed": 50,
+    "newRunnerTestsPassed": 20,
+    "existingSupportTestsPassed": 30,
+    "provisioningGuardStopsBeforeLogin": true,
+    "liveLoginExecuted": false,
+    "realDatabaseDdlDmlExecuted": false
+  },
+  "pending": [
+    "Completar esquema compartido y fixture del lector con sus autorizaciones propias.",
+    "Configurar y entregar host actualizado; ejecutar login real y matriz E2E."
+  ],
+  "updatedAtUtc": "2026-12-08T02:28:04.136949+00:00",
+  "latestAppliedUpdate": {
+    "evidencePath": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/bootstrap-consulta-auditoria-aplicado.json",
+    "appliedToUser": 141,
+    "addedPermissions": 2,
+    "otherUserAssignmentsChanged": false
+  },
+  "canonicalBootstrapCurrent": {
+    "source": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-api-permisos-perfil/Sql/01-bootstrap-permisos-gestion-rbac.sql",
+    "sha256": "ee351b788122f80ec7ca53b6d410de643821dfbf792056c5ca7aec9ab4df702a",
+    "capabilities": 4,
+    "evidence": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/bootstrap-canonico-cuatro-capacidades.json"
+  }
+}

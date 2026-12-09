@@ -1,0 +1,107 @@
+﻿{
+    "issueKey":  "SCRUM-504",
+    "authorization":  "Usuario: actualiza el archivo y actualiza las tablas",
+    "scope":  "Bootstrap inicial exclusivamente; no ejecutar ampliacion, DDL compartido o perfiles del lector.",
+    "status":  "applied_and_verified",
+    "recordedAtUtc":  "2026-12-08T02:02:11.2911271Z",
+    "fileUpdated":  true,
+    "rehearsalPassed":  true,
+    "commitAttempted":  true,
+    "commitConfirmed":  true,
+    "before":  {
+                   "destination":  {
+                                       "base":  "docuarchi",
+                                       "puerto":  3306,
+                                       "version":  "5.1.37-community"
+                                   },
+                   "totals":  {
+                                  "permisos":  8,
+                                  "perfiles":  1,
+                                  "enlaces":  8,
+                                  "membresias":  1
+                              },
+                   "permissions":  [
+
+                                   ],
+                   "profiles":  [
+
+                                ],
+                   "links":  [
+
+                             ],
+                   "memberships":  [
+
+                                   ]
+               },
+    "file":  {
+                 "path":  "D:\\imagenesda\\GestorDocumental\\Programa gestion documental\\Documentacion Casos de uso\\gestor documental\\base de datos\\bsd-base-modulo-admon-2026-08-06\\bsd_crea_admon_perfiles.txt",
+                 "beforeSha256":  "6c6eeacbc636d075c4764d0a4dc554d47b8c8b96c9f60b339c914043a1735db5",
+                 "afterSha256":  "71e4de808def79838506ed39b1364c8e061b084f9ef21ff93fda4e026ca7491a",
+                 "backup":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum504-bootstrap-archivo-original.bin"
+             },
+    "after":  {
+                  "destination":  {
+                                      "base":  "docuarchi",
+                                      "puerto":  3306,
+                                      "version":  "5.1.37-community"
+                                  },
+                  "totals":  {
+                                 "permisos":  10,
+                                 "perfiles":  2,
+                                 "enlaces":  10,
+                                 "membresias":  2
+                             },
+                  "permissions":  [
+                                      {
+                                          "id_permiso":  12,
+                                          "codigo":  "ADM_RBAC_ASIGNAR",
+                                          "nombre":  "Asignar permisos administrativos a perfiles",
+                                          "descripcion":  "Autoriza asignar o reactivar permisos delegables de perfiles por la API RBAC.",
+                                          "modulo":  "ADMINISTRADOR",
+                                          "activo":  true,
+                                          "creado_por":  141
+                                      },
+                                      {
+                                          "id_permiso":  13,
+                                          "codigo":  "ADM_RBAC_REVOCAR",
+                                          "nombre":  "Revocar permisos administrativos de perfiles",
+                                          "descripcion":  "Autoriza revocar permisos delegables de perfiles por la API RBAC.",
+                                          "modulo":  "ADMINISTRADOR",
+                                          "activo":  true,
+                                          "creado_por":  141
+                                      }
+                                  ],
+                  "profiles":  [
+                                   {
+                                       "id_perfil":  3,
+                                       "codigo":  "ADMIN_SEGURIDAD_RBAC",
+                                       "nombre":  "Administracion de seguridad RBAC",
+                                       "descripcion":  "Bootstrap restringido para gestionar permisos de perfiles; sin acceso documental implicito.",
+                                       "activo":  true,
+                                       "creado_por":  141
+                                   }
+                               ],
+                  "links":  [
+                                {
+                                    "id_perfil":  3,
+                                    "id_permiso":  12,
+                                    "activo":  true,
+                                    "asignado_por":  141
+                                },
+                                {
+                                    "id_perfil":  3,
+                                    "id_permiso":  13,
+                                    "activo":  true,
+                                    "asignado_por":  141
+                                }
+                            ],
+                  "memberships":  [
+                                      {
+                                          "usuarioId":  141,
+                                          "id_perfil":  3,
+                                          "activo":  true,
+                                          "asignado_por":  141
+                                      }
+                                  ]
+              }
+}

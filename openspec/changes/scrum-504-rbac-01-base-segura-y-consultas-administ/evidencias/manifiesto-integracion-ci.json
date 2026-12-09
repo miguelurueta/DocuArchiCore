@@ -1,0 +1,50 @@
+{
+  "issueKey": "SCRUM-504",
+  "capturedAtUtc": "2026-12-09T18:05:59.937786+00:00",
+  "failedRunId": 48367700047,
+  "observedFailure": "integration_restore_failed",
+  "selectedManifest": "openspec/changes/scrum-241-dapper-repositorio-email-service/build-manifest.json",
+  "cause": "SCRUM-504 no tenía manifiesto; el selector existente escogió el primer manifiesto activo de otro cambio. El plan remoto demuestra los siete SHA ajenos.",
+  "correction": "Manifiesto propio con Core en el commit funcional actual y cinco dependencias mergeadas; Abstractions sin cambios. No se modifican workflows ni se desactivan checks.",
+  "functionalCommit": "dcf4d8a3526cddd7093e57311e73358d6121edf0",
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "sha": "dcf4d8a3526cddd7093e57311e73358d6121edf0"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "d3bb3753fe26b8978d66947f2c259a20d2c3dd44"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sha": "daddcc7ca357bcb9d43e9afdf420c5631dd01c90"
+    },
+    {
+      "repo": "MiApp.Models",
+      "sha": "bef1dac5208fcd103267be99b39c21a2324e8292"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "e089614cef42a049616723db2fa9732b3c3c317a"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "5510036ee9a4d6da49daa469c7cb9812bcfe1f4b"
+    }
+  ],
+  "remoteValidation": {
+    "status": "PASS",
+    "repositoryCount": 7,
+    "manifestDigest": "sha256:8b19467221f90dc526c53e5049eb0dbedfd328fb1963d88b56ce7568c7289ffb",
+    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/multirepo-manifest.ps1 -Command validate -ManifestPath openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/build-manifest.json -VerifyRemote -Output json",
+    "resultSha256": "f3c837427c058ff0de2c0295037a7d32c88d9d93843cc956aaa99243d7035e0d"
+  },
+  "codeChanges": false,
+  "reactChanges": false,
+  "reviewedApiErrorEvidenceHashes": true
+}

@@ -1,0 +1,104 @@
+{
+  "issueKey": "SCRUM-504",
+  "recordedAtUtc": "2026-12-08T17:41:29.031Z",
+  "environment": "Production",
+  "outcome": "passed",
+  "steps": [
+    {
+      "mode": "sin-token",
+      "route": "/perfiles",
+      "status": 401,
+      "contractValidated": true
+    },
+    {
+      "mode": "sin-token",
+      "route": "/perfiles/E2E_RBAC_CONSULTA_A",
+      "status": 401,
+      "contractValidated": true
+    },
+    {
+      "mode": "sin-token",
+      "route": "/permisos",
+      "status": 401,
+      "contractValidated": true
+    },
+    {
+      "mode": "sin-token",
+      "route": "/perfiles/E2E_RBAC_CONSULTA_A/permisos",
+      "status": 401,
+      "contractValidated": true
+    },
+    {
+      "mode": "sin-token",
+      "route": "/perfiles/E2E_RBAC_CONSULTA_A/usuarios",
+      "status": 401,
+      "contractValidated": true
+    },
+    {
+      "mode": "sin-token",
+      "route": "/usuarios/140/perfiles",
+      "status": 401,
+      "contractValidated": true
+    },
+    {
+      "mode": "sin-token",
+      "route": "/usuarios/140/permisos-efectivos",
+      "status": 401,
+      "contractValidated": true
+    },
+    {
+      "mode": "sin-token",
+      "route": "/auditoria",
+      "status": 401,
+      "contractValidated": true
+    },
+    {
+      "mode": "token-invalido",
+      "route": "/perfiles",
+      "status": 401,
+      "contractValidated": true
+    },
+    {
+      "mode": "token-invalido",
+      "route": "/perfiles/E2E_RBAC_CONSULTA_A",
+      "status": 401,
+      "contractValidated": true
+    },
+    {
+      "mode": "token-invalido",
+      "route": "/permisos",
+      "status": 401,
+      "contractValidated": true
+    },
+    {
+      "mode": "token-invalido",
+      "route": "/perfiles/E2E_RBAC_CONSULTA_A/permisos",
+      "status": 401,
+      "contractValidated": true
+    },
+    {
+      "mode": "token-invalido",
+      "route": "/perfiles/E2E_RBAC_CONSULTA_A/usuarios",
+      "status": 401,
+      "contractValidated": true
+    },
+    {
+      "mode": "token-invalido",
+      "route": "/usuarios/140/perfiles",
+      "status": 401,
+      "contractValidated": true
+    },
+    {
+      "mode": "token-invalido",
+      "route": "/usuarios/140/permisos-efectivos",
+      "status": 401,
+      "contractValidated": true
+    },
+    {
+      "mode": "token-invalido",
+      "route": "/auditoria",
+      "status": 401,
+      "contractValidated": true
+    }
+  ]
+}
