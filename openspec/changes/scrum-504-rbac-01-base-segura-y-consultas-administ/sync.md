@@ -16,10 +16,10 @@ Use this template at the start of each Jira ticket (`SCRUM-504`) to decide exact
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | Contratos de consultas RBAC paginadas. | pending | pendiente | pending | in_progress |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/211 | pending | in_review |
 | MiApp.Services | yes | implementation_required | Ámbito, autorización, diagnóstico, delegación y casos de consulta. | pending | pendiente | pending | in_progress |
 | MiApp.Repository | yes | implementation_required | Consultas vigentes, unidad transaccional y eventos compartidos. | pending | pendiente | pending | in_progress |
-| MiApp.Models | yes | implementation_required | Contexto, proyecciones y contratos compartidos de comandos. | pending | pendiente | pending | in_progress |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/152 | pending | in_review |
 
 ## Operating Rule
 
