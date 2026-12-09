@@ -1,0 +1,648 @@
+{
+  "issueKey": "SCRUM-504",
+  "recordedAtUtc": "2026-12-08T22:46:00.567232+00:00",
+  "scope": "Cuatro diagramas por cada una de las ocho APIs, 54 objetivos y contrato tecnico React contrastado",
+  "functionalBackendChanges": false,
+  "frontendImplementationCreated": false,
+  "runtimeTestsRepeated": false,
+  "existingRuntimeEvidence": "Docs/Administracion/Seguridad/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/e2e-login-real-completo.json",
+  "apiCount": 8,
+  "diagramCount": 36,
+  "requiredApiDiagrams": 32,
+  "methodSummaries": 39,
+  "constructorSummaries": 15,
+  "apiIndex": [
+    {
+      "id": "R01",
+      "method": "ConsultarCatalogoPerfilesRbacAsync",
+      "route": "/perfiles",
+      "objective": "Encontrar perfiles y conocer su estado y metadatos antes de abrir su detalle.",
+      "apiFile": "Apis/R01-Consultar-Perfiles.md",
+      "diagramFiles": {
+        "casos": "Diagramas/ConsultarCatalogoPerfilesRbac/01-Casos-De-Uso.md",
+        "secuencia": "Diagramas/ConsultarCatalogoPerfilesRbac/02-Secuencia.md",
+        "estados": "Diagramas/ConsultarCatalogoPerfilesRbac/03-Estados.md",
+        "clases": "Diagramas/ConsultarCatalogoPerfilesRbac/04-Clases.md"
+      },
+      "dto": "RbacPerfilDto[]",
+      "capability": "ADM_RBAC_CONSULTAR"
+    },
+    {
+      "id": "R02",
+      "method": "ConsultarDetallePerfilRbacAsync",
+      "route": "/perfiles/{perfilCodigo}",
+      "objective": "Consultar un perfil concreto para mostrar su ficha y contextualizar sus pestañas de permisos y usuarios.",
+      "apiFile": "Apis/R02-Consultar-Detalle-Perfil.md",
+      "diagramFiles": {
+        "casos": "Diagramas/ConsultarDetallePerfilRbac/01-Casos-De-Uso.md",
+        "secuencia": "Diagramas/ConsultarDetallePerfilRbac/02-Secuencia.md",
+        "estados": "Diagramas/ConsultarDetallePerfilRbac/03-Estados.md",
+        "clases": "Diagramas/ConsultarDetallePerfilRbac/04-Clases.md"
+      },
+      "dto": "RbacPerfilDto",
+      "capability": "ADM_RBAC_CONSULTAR"
+    },
+    {
+      "id": "R03",
+      "method": "ConsultarCatalogoPermisosRbacAsync",
+      "route": "/permisos",
+      "objective": "Explorar el catálogo existente de permisos por módulo, estado y texto, sin crear códigos nuevos.",
+      "apiFile": "Apis/R03-Consultar-Catalogo-Permisos.md",
+      "diagramFiles": {
+        "casos": "Diagramas/ConsultarCatalogoPermisosRbac/01-Casos-De-Uso.md",
+        "secuencia": "Diagramas/ConsultarCatalogoPermisosRbac/02-Secuencia.md",
+        "estados": "Diagramas/ConsultarCatalogoPermisosRbac/03-Estados.md",
+        "clases": "Diagramas/ConsultarCatalogoPermisosRbac/04-Clases.md"
+      },
+      "dto": "RbacPermisoDto[]",
+      "capability": "ADM_RBAC_CONSULTAR"
+    },
+    {
+      "id": "R04",
+      "method": "ConsultarPermisosAsignadosAlPerfilRbacAsync",
+      "route": "/perfiles/{perfilCodigo}/permisos",
+      "objective": "Ver qué permisos están vinculados al perfil y distinguir el estado del permiso, del perfil y del vínculo.",
+      "apiFile": "Apis/R04-Consultar-Permisos-Perfil.md",
+      "diagramFiles": {
+        "casos": "Diagramas/ConsultarPermisosAsignadosAlPerfilRbac/01-Casos-De-Uso.md",
+        "secuencia": "Diagramas/ConsultarPermisosAsignadosAlPerfilRbac/02-Secuencia.md",
+        "estados": "Diagramas/ConsultarPermisosAsignadosAlPerfilRbac/03-Estados.md",
+        "clases": "Diagramas/ConsultarPermisosAsignadosAlPerfilRbac/04-Clases.md"
+      },
+      "dto": "RbacPerfilPermisoDto[]",
+      "capability": "ADM_RBAC_CONSULTAR"
+    },
+    {
+      "id": "R05",
+      "method": "ConsultarUsuariosVinculadosAlPerfilRbacAsync",
+      "route": "/perfiles/{perfilCodigo}/usuarios",
+      "objective": "Identificar las personas vinculadas al perfil, su estado de acceso y la historia de asignación o revocación.",
+      "apiFile": "Apis/R05-Consultar-Usuarios-Perfil.md",
+      "diagramFiles": {
+        "casos": "Diagramas/ConsultarUsuariosVinculadosAlPerfilRbac/01-Casos-De-Uso.md",
+        "secuencia": "Diagramas/ConsultarUsuariosVinculadosAlPerfilRbac/02-Secuencia.md",
+        "estados": "Diagramas/ConsultarUsuariosVinculadosAlPerfilRbac/03-Estados.md",
+        "clases": "Diagramas/ConsultarUsuariosVinculadosAlPerfilRbac/04-Clases.md"
+      },
+      "dto": "RbacMiembroDto[]",
+      "capability": "ADM_RBAC_CONSULTAR"
+    },
+    {
+      "id": "R06",
+      "method": "ConsultarPerfilesAsignadosAlUsuarioRbacAsync",
+      "route": "/usuarios/{usuarioId}/perfiles",
+      "objective": "Consultar todos los perfiles asociados a la persona seleccionada, conservando los estados de cada asignación.",
+      "apiFile": "Apis/R06-Consultar-Perfiles-Usuario.md",
+      "diagramFiles": {
+        "casos": "Diagramas/ConsultarPerfilesAsignadosAlUsuarioRbac/01-Casos-De-Uso.md",
+        "secuencia": "Diagramas/ConsultarPerfilesAsignadosAlUsuarioRbac/02-Secuencia.md",
+        "estados": "Diagramas/ConsultarPerfilesAsignadosAlUsuarioRbac/03-Estados.md",
+        "clases": "Diagramas/ConsultarPerfilesAsignadosAlUsuarioRbac/04-Clases.md"
+      },
+      "dto": "RbacUsuarioPerfilDto[]",
+      "capability": "ADM_RBAC_CONSULTAR"
+    },
+    {
+      "id": "R07",
+      "method": "ConsultarPermisosAdministrativosEfectivosUsuarioAsync",
+      "route": "/usuarios/{usuarioId}/permisos-efectivos",
+      "objective": "Explicar el acceso administrativo efectivo de una persona mediante la unión de todos sus perfiles activos y sus vías de concesión.",
+      "apiFile": "Apis/R07-Consultar-Permisos-Efectivos-Usuario.md",
+      "diagramFiles": {
+        "casos": "Diagramas/ConsultarPermisosAdministrativosEfectivosUsuario/01-Casos-De-Uso.md",
+        "secuencia": "Diagramas/ConsultarPermisosAdministrativosEfectivosUsuario/02-Secuencia.md",
+        "estados": "Diagramas/ConsultarPermisosAdministrativosEfectivosUsuario/03-Estados.md",
+        "clases": "Diagramas/ConsultarPermisosAdministrativosEfectivosUsuario/04-Clases.md"
+      },
+      "dto": "RbacPermisoEfectivoDto[]",
+      "capability": "ADM_RBAC_CONSULTAR"
+    },
+    {
+      "id": "R16",
+      "method": "ConsultarEventosAuditoriaRbacAsync",
+      "route": "/auditoria",
+      "objective": "Consultar trazabilidad de cambios RBAC nuevos e históricos con procedencia, actor, destinatario y correlación.",
+      "apiFile": "Apis/R16-Consultar-Auditoria.md",
+      "diagramFiles": {
+        "casos": "Diagramas/ConsultarEventosAuditoriaRbac/01-Casos-De-Uso.md",
+        "secuencia": "Diagramas/ConsultarEventosAuditoriaRbac/02-Secuencia.md",
+        "estados": "Diagramas/ConsultarEventosAuditoriaRbac/03-Estados.md",
+        "clases": "Diagramas/ConsultarEventosAuditoriaRbac/04-Clases.md"
+      },
+      "dto": "RbacEventoDto[]",
+      "capability": "ADM_RBAC_AUDITORIA_CONSULTAR"
+    }
+  ],
+  "memberObjectives": [
+    {
+      "id": "F01",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.#ctor(MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacAdministracionConsultasService)",
+      "objective": "Recibir el caso de consulta por DI y mantener la frontera HTTP sin acceso directo a persistencia.",
+      "source": "Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs",
+      "kind": "constructor"
+    },
+    {
+      "id": "F02",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarCatalogoPerfilesRbacAsync(MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacConsultaFiltroDto,System.Threading.CancellationToken)",
+      "objective": "Encontrar perfiles y conocer su estado y metadatos antes de abrir su detalle.",
+      "source": "Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F03",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarCatalogoPermisosRbacAsync(MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacConsultaFiltroDto,System.Threading.CancellationToken)",
+      "objective": "Explorar el catálogo existente de permisos por módulo, estado y texto, sin crear códigos nuevos.",
+      "source": "Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F04",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarDetallePerfilRbacAsync(System.String,MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacConsultaFiltroDto,System.Threading.CancellationToken)",
+      "objective": "Consultar un perfil concreto para mostrar su ficha y contextualizar sus pestañas de permisos y usuarios.",
+      "source": "Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F05",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarEventosAuditoriaRbacAsync(MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacConsultaFiltroDto,System.Threading.CancellationToken)",
+      "objective": "Consultar trazabilidad de cambios RBAC nuevos e históricos con procedencia, actor, destinatario y correlación.",
+      "source": "Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F06",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarPerfilesAsignadosAlUsuarioRbacAsync(System.UInt32,MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacConsultaFiltroDto,System.Threading.CancellationToken)",
+      "objective": "Consultar todos los perfiles asociados a la persona seleccionada, conservando los estados de cada asignación.",
+      "source": "Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F07",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarPermisosAdministrativosEfectivosUsuarioAsync(System.UInt32,MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacConsultaFiltroDto,System.Threading.CancellationToken)",
+      "objective": "Explicar el acceso administrativo efectivo de una persona mediante la unión de todos sus perfiles activos y sus vías de concesión.",
+      "source": "Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F08",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarPermisosAsignadosAlPerfilRbacAsync(System.String,MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacConsultaFiltroDto,System.Threading.CancellationToken)",
+      "objective": "Ver qué permisos están vinculados al perfil y distinguir el estado del permiso, del perfil y del vínculo.",
+      "source": "Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F09",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarUsuariosVinculadosAlPerfilRbacAsync(System.String,MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacConsultaFiltroDto,System.Threading.CancellationToken)",
+      "objective": "Identificar las personas vinculadas al perfil, su estado de acceso y la historia de asignación o revocación.",
+      "source": "Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F10",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ResponderConsultaAdministrativaRbacAsync(MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacConsultaTipo,MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacConsultaFiltroDto,System.String,System.UInt32,System.Threading.CancellationToken)",
+      "objective": "Invocar el caso de uso con la ruta fija, el principal y la correlación HTTP; devolver su estado y envelope sin decidir permisos ni consultar SQL.",
+      "source": "Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F11",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Administracion.RbacFronteraStartupFilter.Configure(System.Action{Microsoft.AspNetCore.Builder.IApplicationBuilder})",
+      "objective": "Insertar la frontera propia RBAC en el pipeline y delegar la configuración restante; nombre impuesto por IStartupFilter.",
+      "source": "Infrastructure/Administracion/RbacFronteraStartupFilter.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F12",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Administracion.RbacFronteraStartupFilter.NormalizarRespuestaErrorHttpRbacAsync(Microsoft.AspNetCore.Http.HttpContext,Microsoft.AspNetCore.Http.RequestDelegate)",
+      "objective": "Normalizar binding, challenge, forbid y excepciones solo bajo la ruta RBAC; conservar el contrato de otras APIs.",
+      "source": "Infrastructure/Administracion/RbacFronteraStartupFilter.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F13",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.DependencyInjection.AdministracionServiceCollectionExtensions.AddAdministracion(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)",
+      "objective": "Registrar políticas, servicios, repositorios, AutoMapper y frontera del módulo mediante la composición existente; no instala esquema ni concede permisos.",
+      "source": "Infrastructure/DependencyInjection/AdministracionServiceCollectionExtensions.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F14",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacAdministracionConsultasService.ConsultarProyeccionAdministrativaRbacAsync(System.Security.Claims.ClaimsPrincipal,MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacConsultaTipo,MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacConsultaFiltroDto,System.String,System.UInt32,System.String,System.Threading.CancellationToken)",
+      "objective": "Contrato de interfaz: acreditar el principal, validar criterios, invocar el repositorio y mapear la proyección a su DTO; en fallo devolver diagnóstico seguro y correlacionado.",
+      "source": "Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F15",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionConsultasService.#ctor(MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacAdministracionContextoResolver,MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.IRbacAdministracionConsultasRepository,AutoMapper.IMapper,MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacErrorResponseFactory)",
+      "objective": "Recibir resolver, repositorio, mapper y fábrica de errores para orquestar consultas sin SQL.",
+      "source": "Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs",
+      "kind": "constructor"
+    },
+    {
+      "id": "F16",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionConsultasService.ConsultarProyeccionAdministrativaRbacAsync(System.Security.Claims.ClaimsPrincipal,MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacConsultaTipo,MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacConsultaFiltroDto,System.String,System.UInt32,System.String,System.Threading.CancellationToken)",
+      "objective": "Acreditar el principal, validar criterios, invocar el repositorio y mapear la proyección a su DTO; en fallo devolver diagnóstico seguro y correlacionado.",
+      "source": "Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F17",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionConsultasService.ValidarFiltrosConsultaAdministrativaRbac(MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacConsultaTipo,MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacConsultaFiltroDto,System.String,System.UInt32)",
+      "objective": "Comprobar límites, offset, códigos, destinatarios, rango de fechas y aplicabilidad de los campos reconocidos por cada ruta.",
+      "source": "Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F18",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionMapping.#ctor",
+      "objective": "Configurar las proyecciones a DTO propios; mapear EventoId a Id, FechaUtc como UTC y objetos anidados de relaciones sin decidir permisos.",
+      "source": "Service/Administracion/Seguridad/Rbac/RbacAdministracionMapping.cs",
+      "kind": "constructor"
+    },
+    {
+      "id": "F19",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacAdministracionContextoResolver.ResolverContextoAcreditadoAdministracionRbac(System.Security.Claims.ClaimsPrincipal)",
+      "objective": "Contrato de interfaz: obtener actor y ámbito acreditados contrastando claims escalares coherentes con la configuración del servidor y su catálogo de alias; no acepta autoridad del request.",
+      "source": "Service/Administracion/Seguridad/Rbac/RbacAdministracionSeguridad.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F20",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionContextoResolver.#ctor(Microsoft.Extensions.Options.IOptions{MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacAdministracionOpciones},MiApp.Repository.Repositorio.DataAccess.IDbConnectionFactory)",
+      "objective": "Recibir ámbitos acreditados y catálogo de conexiones; la resolución de identidad por sí sola no abre una conexión.",
+      "source": "Service/Administracion/Seguridad/Rbac/RbacAdministracionSeguridad.cs",
+      "kind": "constructor"
+    },
+    {
+      "id": "F21",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionContextoResolver.ObtenerClaimUnicoIdentidadRbac(System.Security.Claims.ClaimsPrincipal,System.String)",
+      "objective": "Exigir exactamente un valor del claim de identidad solicitado para rechazar contextos ambiguos antes de acceder a datos.",
+      "source": "Service/Administracion/Seguridad/Rbac/RbacAdministracionSeguridad.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F22",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionContextoResolver.ResolverContextoAcreditadoAdministracionRbac(System.Security.Claims.ClaimsPrincipal)",
+      "objective": "Obtener actor y ámbito acreditados contrastando claims escalares coherentes con la configuración del servidor y su catálogo de alias; no acepta autoridad del request.",
+      "source": "Service/Administracion/Seguridad/Rbac/RbacAdministracionSeguridad.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F23",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacDelegacionGuardas.ValidarDelegacionCambioPerfilRbac(System.String,System.Boolean,System.Collections.Generic.IReadOnlyCollection{System.String})",
+      "objective": "Contrato de interfaz: impedir cambios de contenido o estado de perfiles propios/reservados y la delegación de capacidades reservadas; guarda pura para los comandos futuros.",
+      "source": "Service/Administracion/Seguridad/Rbac/RbacDelegacionGuardas.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F24",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacDelegacionGuardas.ValidarDelegacionPerfilAUsuarioRbac(System.UInt32,System.UInt32,System.String,System.Collections.Generic.IReadOnlyCollection{System.String})",
+      "objective": "Contrato de interfaz: impedir autoasignación e IDs inválidos y validar el contenido delegable del perfil que recibiría un tercero.",
+      "source": "Service/Administracion/Seguridad/Rbac/RbacDelegacionGuardas.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F25",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacDelegacionGuardas.EsPermisoAdministrativoDelegable(System.String)",
+      "objective": "Reconocer códigos administrativos canónicos ADM_ de negocio y excluir las capacidades ADM_RBAC_ reservadas.",
+      "source": "Service/Administracion/Seguridad/Rbac/RbacDelegacionGuardas.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F26",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacDelegacionGuardas.ValidarDelegacionCambioPerfilRbac(System.String,System.Boolean,System.Collections.Generic.IReadOnlyCollection{System.String})",
+      "objective": "Impedir cambios de contenido o estado de perfiles propios/reservados y la delegación de capacidades reservadas; guarda pura para los comandos futuros.",
+      "source": "Service/Administracion/Seguridad/Rbac/RbacDelegacionGuardas.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F27",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacDelegacionGuardas.ValidarDelegacionPerfilAUsuarioRbac(System.UInt32,System.UInt32,System.String,System.Collections.Generic.IReadOnlyCollection{System.String})",
+      "objective": "Impedir autoasignación e IDs inválidos y validar el contenido delegable del perfil que recibiría un tercero.",
+      "source": "Service/Administracion/Seguridad/Rbac/RbacDelegacionGuardas.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F28",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacErrorResponseFactory.CrearRespuestaErrorAdministrativoRbac(System.Exception,System.String,System.Int64,System.Nullable{System.UInt32})",
+      "objective": "Contrato de interfaz: clasificar la causa y la incertidumbre de commit, proyectar HTTP/envelope seguros y registrar una correlación común sin SQL, secretos o excepción cruda.",
+      "source": "Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F29",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorDescriptor.#ctor(System.Int32,System.String)",
+      "objective": "Asociar HTTP status y mensaje seguro del usuario dentro del catálogo cerrado de errores.",
+      "source": "Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
+      "kind": "constructor"
+    },
+    {
+      "id": "F30",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorResponseFactory.#ctor(Microsoft.Extensions.Logging.ILogger{MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorResponseFactory})",
+      "objective": "Recibir el logger estructurado usado para correlacionar fallos sin publicar la causa cruda.",
+      "source": "Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
+      "kind": "constructor"
+    },
+    {
+      "id": "F31",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorResponseFactory.CrearRespuestaErrorAdministrativoRbac(System.Exception,System.String,System.Int64,System.Nullable{System.UInt32})",
+      "objective": "Clasificar la causa y la incertidumbre de commit, proyectar HTTP/envelope seguros y registrar una correlación común sin SQL, secretos o excepción cruda.",
+      "source": "Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F32",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacRespuestaHttp.#ctor(System.Int32,MiApp.DTOs.DTOs.Utilidades.AppResponses{System.Object})",
+      "objective": "Transportar el estado HTTP efectivo y su envelope público al controlador.",
+      "source": "Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
+      "kind": "constructor"
+    },
+    {
+      "id": "F33",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.IRbacAdministracionConsultasRepository.ConsultarProyeccionAdministrativaRbacAsync(MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacAdministracionContexto,MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacConsultaCriterios,System.Threading.CancellationToken)",
+      "objective": "Contrato de interfaz: elegir la capacidad de lectura o auditoría y ejecutar la proyección bajo la autoridad vigente de la unidad, antes de revelar si existe un recurso.",
+      "source": "Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F34",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacAdministracionConsultasRepository.#ctor(MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.IRbacUnidadTrabajo)",
+      "objective": "Recibir la unidad autorizada que presta conexión y transacción para las ocho proyecciones.",
+      "source": "Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs",
+      "kind": "constructor"
+    },
+    {
+      "id": "F35",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacAdministracionConsultasRepository.ConstruirOpcionesConsultaAdministrativaRbac(MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacConsultaCriterios)",
+      "objective": "Elegir SQL e identificadores fijos para cada tipo de lectura; separar valores parametrizados, filtros y orden estable.",
+      "source": "Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F36",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacAdministracionConsultasRepository.ConsultarPaginaAdministrativaRbacConTotalAsync(MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacSesionRepositorio,MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacConsultaCriterios)",
+      "objective": "Comprobar el recurso, contar y paginar en el mismo snapshot; para R07 reconstruir todos los perfiles activos de origen de cada permiso paginado.",
+      "source": "Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F37",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacAdministracionConsultasRepository.ConsultarProyeccionAdministrativaRbacAsync(MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacAdministracionContexto,MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacConsultaCriterios,System.Threading.CancellationToken)",
+      "objective": "Elegir la capacidad de lectura o auditoría y ejecutar la proyección bajo la autoridad vigente de la unidad, antes de revelar si existe un recurso.",
+      "source": "Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F38",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacAdministracionConsultasRepository.ExigirExistenciaRecursoAdministrativoRbacAsync(MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacSesionRepositorio,System.String,System.String,System.String,System.Object)",
+      "objective": "Distinguir recurso ausente (404), existente inactivo y resultados ambiguos; se ejecuta después de la autorización vigente.",
+      "source": "Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F39",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.IRbacRegistroComandoRepository.AplicarOReproducirComandoRbacAuditadoAsync(MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacAdministracionContexto,MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacComandoCompartido,System.String,System.Func{MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacSesionRepositorio,System.Threading.Tasks.Task{MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacResultadoComando}},System.Threading.CancellationToken)",
+      "objective": "Contrato de interfaz: reautorizar un comando interno, comparar su huella global y reproducir el resultado durable o ejecutar cambio y evento en una única transacción; no es una API de escritura publicada.",
+      "source": "Repositorio/Administracion/Seguridad/Rbac/RbacRegistroComandoRepository.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F40",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacRegistroComandoRepository.#ctor(MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.IRbacUnidadTrabajo)",
+      "objective": "Recibir la unidad común para persistir o reproducir comandos internos auditados.",
+      "source": "Repositorio/Administracion/Seguridad/Rbac/RbacRegistroComandoRepository.cs",
+      "kind": "constructor"
+    },
+    {
+      "id": "F41",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacRegistroComandoRepository.AplicarOReproducirComandoRbacAuditadoAsync(MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacAdministracionContexto,MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacComandoCompartido,System.String,System.Func{MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacSesionRepositorio,System.Threading.Tasks.Task{MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacResultadoComando}},System.Threading.CancellationToken)",
+      "objective": "Reautorizar un comando interno, comparar su huella global y reproducir el resultado durable o ejecutar cambio y evento en una única transacción; no es una API de escritura publicada.",
+      "source": "Repositorio/Administracion/Seguridad/Rbac/RbacRegistroComandoRepository.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F42",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacRegistroComandoRepository.ValidarContratoComandoAdministrativoRbac(MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacAdministracionContexto,MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacComandoCompartido,System.String)",
+      "objective": "Rechazar formas, estados, motivos, metadatos y delegaciones reservadas inválidas antes de ejecutar el comando interno; no sustituye la validación de transición del futuro callback.",
+      "source": "Repositorio/Administracion/Seguridad/Rbac/RbacRegistroComandoRepository.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F43",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.IRbacUnidadTrabajo.EjecutarTrabajoRbacConAutorizacionVigenteAsync``1(MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacAdministracionContexto,System.String,System.Boolean,System.Func{MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacSesionRepositorio,System.Threading.Tasks.Task{``0}},System.Threading.CancellationToken)",
+      "objective": "Contrato de interfaz: administrar conexión y RepeatableRead, comprobar autoridad actual y ejecutar el trabajo; en escritura serializar primero y confirmar cambio/evento juntos, preservando causas primarias y secundarias.",
+      "source": "Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F44",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacSesionRepositorio.#ctor(MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacAdministracionContexto,MiApp.Repository.DataAccess.IDapperCrudEngine,System.Data.IDbConnection,System.Data.IDbTransaction,System.Threading.CancellationToken,System.Boolean)",
+      "objective": "Agrupar contexto, engine, recursos prestados, cancelación y capacidad de escritura; los colaboradores no los confirman ni cierran.",
+      "source": "Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs",
+      "kind": "constructor"
+    },
+    {
+      "id": "F45",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacSesionRepositorio.ActualizarCamposRecursoRbacEnTransaccionAsync(MiApp.Repository.DataAccess.QueryOptions)",
+      "objective": "Actualizar una fila esperada de perfil o relación permitida con el engine transaccional existente; no confirma ni cierra recursos prestados.",
+      "source": "Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F46",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacSesionRepositorio.ConsultarFilasRbacEnTransaccionAsync``1(MiApp.Repository.DataAccess.QueryOptions,System.Boolean)",
+      "objective": "Leer proyecciones con GetAllBeginTransAsync sobre la conexión compartida; propagar cancelación y resultados fallidos con su causa en lugar de fabricar un vacío.",
+      "source": "Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F47",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacSesionRepositorio.CrearExcepcionRbacDesdeResultadoMotor``1(MiApp.Repository.DataAccess.QueryResult{``0},System.String,System.String)",
+      "objective": "Conservar código, clasificación, mensaje interno y causa del resultado fallido dentro de una excepción controlada, sin publicarlos en crudo.",
+      "source": "Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F48",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacSesionRepositorio.RegistrarEventoAuditoriaComandoRbacAsync(System.Collections.Generic.Dictionary{System.String,System.Object})",
+      "objective": "Insertar el evento de gestión del comando en la misma transacción prestada mediante el engine existente; un fallo impide confirmar la unidad.",
+      "source": "Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F49",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacUnidadTrabajo.#ctor(MiApp.Repository.Repositorio.DataAccess.IDbConnectionFactory,MiApp.Repository.DataAccess.IDapperCrudEngine)",
+      "objective": "Recibir la fábrica de conexiones y el engine existentes para centralizar autoridad, transacción y diagnóstico.",
+      "source": "Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs",
+      "kind": "constructor"
+    },
+    {
+      "id": "F50",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacUnidadTrabajo.EjecutarTrabajoRbacConAutorizacionVigenteAsync``1(MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacAdministracionContexto,System.String,System.Boolean,System.Func{MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacSesionRepositorio,System.Threading.Tasks.Task{``0}},System.Threading.CancellationToken)",
+      "objective": "Administrar conexión y RepeatableRead, comprobar autoridad actual y ejecutar el trabajo; en escritura serializar primero y confirmar cambio/evento juntos, preservando causas primarias y secundarias.",
+      "source": "Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs",
+      "kind": "method"
+    },
+    {
+      "id": "F51",
+      "symbol": "MiApp.Models|M:MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacConsultaPagina.#ctor(MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacConsultaFila[],System.Int32)",
+      "objective": "Transportar filas internas y total real del mismo snapshot hacia el servicio.",
+      "source": "Models/Administracion/Seguridad/Rbac/RbacAdministracionConsultasModels.cs",
+      "kind": "constructor"
+    },
+    {
+      "id": "F52",
+      "symbol": "MiApp.Models|M:MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacAdministracionContexto.#ctor(System.UInt32,System.Int32,System.Int32,System.String)",
+      "objective": "Transportar actor, empresa, módulo y alias ya acreditados; no contiene secretos.",
+      "source": "Models/Administracion/Seguridad/Rbac/RbacAdministracionContexto.cs",
+      "kind": "constructor"
+    },
+    {
+      "id": "F53",
+      "symbol": "MiApp.Models|M:MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacAdministracionException.#ctor(System.String,System.String,System.String,System.Exception)",
+      "objective": "Conservar código funcional, etapa, operación y causa interna para la clasificación segura de errores.",
+      "source": "Models/Administracion/Seguridad/Rbac/RbacAdministracionContexto.cs",
+      "kind": "constructor"
+    },
+    {
+      "id": "F54",
+      "symbol": "MiApp.Models|M:MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacComandoConfirmado.#ctor(MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacResultadoComando,System.Boolean)",
+      "objective": "Transportar resultado durable e indicador de replay sin volver a ejecutar una intención ya confirmada.",
+      "source": "Models/Administracion/Seguridad/Rbac/RbacComandoCompartido.cs",
+      "kind": "constructor"
+    }
+  ],
+  "frontendSourceRoot": "D:\\imagenesda\\React\\DocuArchiCore.react",
+  "frontendSources": [
+    {
+      "path": "src/api/Clienteaxios.ts",
+      "sha256": "e8085462d939ce960dcad867bdbd14dd4ea09d4f252e00b12c87d2e08603cfc7"
+    },
+    {
+      "path": "src/api/ApiResponse.ts",
+      "sha256": "d50c6f0f83a1ab79fee54fb969bb75811c475954cfbc8a0ada7ccb6e093a9b56"
+    },
+    {
+      "path": "src/api/ApiMeta.ts",
+      "sha256": "b10cc9a7f93ecd0156c467caf7016eeab0ae61d83002dc1765a96b93db67c79c"
+    },
+    {
+      "path": "src/app/auth/Estado/AutenticacionContext.ts",
+      "sha256": "b7a765e29d799ac517b0d909382eaa4040ce2d1e5c512da8bbd562418df7a20f"
+    },
+    {
+      "path": "src/app/auth/Estado/authSessionLifecycle.ts",
+      "sha256": "09e3956438b121e09402134872a68a384949ca5d1236652533af8713d4ed9fd5"
+    },
+    {
+      "path": "src/app/auth/Infraestructura/ManejadorJWT.ts",
+      "sha256": "d2c6114771a7e1792ee062eae75c58fa0d769a08ce8e9aa37e6289e25c2efae1"
+    },
+    {
+      "path": "src/app/auth/Infraestructura/authClaimsAdapter.ts",
+      "sha256": "e1be6a8602639c6ef461bad94904e31d7a12f1da651e17508344ccb903540082"
+    },
+    {
+      "path": "src/app/auth/ProteccionRuta/Autorizado.tsx",
+      "sha256": "ec330a52088bccb3a804787e47705b0eedae390b0568418f3b6d14bac2ec3826"
+    },
+    {
+      "path": "src/app/auth/ProteccionRuta/RutaProtegida.tsx",
+      "sha256": "8e07595f0356436f82362305b4a055a19561e7376a5ed96698dc57ad8606fdd3"
+    },
+    {
+      "path": "src/app/Components/UI/AppTable/AppTable.types.ts",
+      "sha256": "a9c39686a53275ef421561107dd3d5b068e3309249fd88a43acd62cbe3293f2e"
+    },
+    {
+      "path": "src/app/Components/UI/AppTable/AppTableQueryWrapper.tsx",
+      "sha256": "36b293d31fb2e62b6dab3f3524572659cd03be259d73fbb5f863b6212a186f5d"
+    },
+    {
+      "path": "src/app/Components/UI/AppTable/hooks/useAppTableQueryState.ts",
+      "sha256": "741a165c1677e3dc502b004efea14b156ec6262b30701ecbcc4fd8297b6a2e4f"
+    },
+    {
+      "path": "src/app/Components/UI/AppTable/types/appTableQueryState.types.ts",
+      "sha256": "ba6251b1573328d675f627223c58e8369e87584b5ce08367c92862eeb9b1cc74"
+    },
+    {
+      "path": "src/app/Components/UI/AppTable/utils/appTableQueryState.ts",
+      "sha256": "bc3a102223226fb3da12053f33bddc46e95373d954849866643b1b44bb2e023f"
+    },
+    {
+      "path": "src/app/Components/UI/DomainGuard/DomainGuard.tsx",
+      "sha256": "2ccbe16b68cbc17214ab3f1f0d0247ec4c813844eb9be15c153fc536c12cf1ad"
+    },
+    {
+      "path": "src/shared/api/appResponseError.ts",
+      "sha256": "9962c0423ef545e82508e485d910a6f3532672d7173460785e1d3edefb32a9bc"
+    },
+    {
+      "path": "src/shared/api/appResponseDiagnostic.ts",
+      "sha256": "0c19c527e99cf2d528dc2d5d63585ee38f06f7bbe3fdc07ca38f697ade582b62"
+    },
+    {
+      "path": "src/shared/hooks/useAxiosErrorNotifier.ts",
+      "sha256": "2450700f8c3366391a4f8fd0c120e2da12636908afbf0fee4c59770c220dbf31"
+    },
+    {
+      "path": "src/shared/hooks/useAppErrorNotifier.ts",
+      "sha256": "9a08937ee22f09552c1cd6caa8e2f7c4c8ad7e747d85f5e34aeb0f59ec9aef10"
+    },
+    {
+      "path": "src/app/routes/routes.tsx",
+      "sha256": "ed5ba47bd33aa7034d0cef1e4f5a193567182656a73cb1016a58eca432b4ae3a"
+    },
+    {
+      "path": "docs/Architecture/Administracion/Core/PROMPT-FE-02-ADMINISTRACION-RBAC-PERFILES-USUARIOS-PERMISOS.md",
+      "sha256": "e3a17b75335e1f82dd13dda6d31a7c005368d31c875bc4f541c43d87828d70c9"
+    }
+  ],
+  "frontendGapsDocumented": [
+    "ApiMeta casing distinto",
+    "snapshot legacy y permisos no canonicos",
+    "modulo RBAC React inexistente",
+    "tabla generica requiere adapter de filtros",
+    "Id ulong de evento necesita rango seguro o transporte sin perdida"
+  ],
+  "frontendTestsStatus": "Criterios para SCRUM-507; no ejecutados por este cambio documental",
+  "documentationValidation": "passed",
+  "diagramsPerApi": 4,
+  "diagramKinds": [
+    "casos de uso",
+    "secuencia",
+    "estados",
+    "clases"
+  ],
+  "validatorChanges": {
+    "stateDiagramV2": "Estados planos, [*] inicial/final y AST sin nodos no declarados",
+    "useCaseEllipses": true,
+    "newStateValidationTests": {
+      "passed": 4,
+      "failed": 0,
+      "command": "node --test Tools/documentation-tests/test-state-diagrams.mjs"
+    },
+    "ciChanges": false,
+    "existingDocumentationTests": {
+      "passed": 25,
+      "failed": 0,
+      "skipped": 0,
+      "command": "npm.cmd --prefix Tools/jira-open run opsxj:test-documentation-local"
+    }
+  },
+  "localLinksVerified": 294,
+  "brokenLinks": 0,
+  "mermaidAstValidation": {
+    "passed": true,
+    "totalDiagrams": 36,
+    "individualApiDiagrams": 32,
+    "generalDiagrams": 4
+  },
+  "documentationReport": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/validacion-documental-apis-frontend.json",
+  "verifiedAtUtc": "2026-12-08T22:53:44.979360+00:00",
+  "sourceDigest": "02a1d367cbca0498da8658cd436762ee83c0a2a8b7e5c8797cf80a52be4ea34a",
+  "codeTestResultHashesUnchanged": 24,
+  "directoryNaming": "Nombre de la accion API, sin sufijo tecnico Async; Rxx se conserva solo como identificador de trazabilidad."
+}

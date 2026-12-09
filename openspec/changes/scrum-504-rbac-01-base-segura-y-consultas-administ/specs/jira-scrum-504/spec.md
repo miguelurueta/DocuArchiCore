@@ -125,3 +125,38 @@ El cambio MUST mantener SCRUM-504 y openspec/context/multi-repo-context.md como 
 #### Scenario: Revisión de entrega
 - **WHEN** se prepara publicación
 - **THEN** se inspeccionan código/pruebas/documentación y se exige evidencia vigente, sin declarar PASS de pendientes.
+
+### Requirement: RQ-18 Catálogo contextual del perfil
+El sistema MUST cumplir D-13, conservar los contratos previos y no modificar React. A activo/B revocado/C nunca vinculado produce tres estados; sin_asignar incluye B/C y el Total es del filtro antes de paginar.
+
+#### Scenario: Aceptación de RQ-18
+- **WHEN** se ejecutan las consultas ampliadas en un ámbito acreditado con datos sintéticos
+- **THEN** A activo/B revocado/C nunca vinculado produce tres estados; sin_asignar incluye B/C y el Total es del filtro antes de paginar.
+
+### Requirement: RQ-19 Conteos administrativos
+El sistema MUST cumplir D-14, conservar los contratos previos y no modificar React. Los conteos distinguen vínculos y estados, no dependen de PageSize y no cambian por la inactividad del perfil; otros perfiles excluye únicamente al perfil actual.
+
+#### Scenario: Aceptación de RQ-19
+- **WHEN** se ejecutan las consultas ampliadas en un ámbito acreditado con datos sintéticos
+- **THEN** Los conteos distinguen vínculos y estados, no dependen de PageSize y no cambian por la inactividad del perfil; otros perfiles excluye únicamente al perfil actual.
+
+### Requirement: RQ-20 Selección mínima de usuarios
+El sistema MUST cumplir D-15, conservar los contratos previos y no modificar React. La consulta incluye personas sin membresía, filtra por ID/login/estado y no expone nombre completo, área ni datos de otra base.
+
+#### Scenario: Aceptación de RQ-20
+- **WHEN** se ejecutan las consultas ampliadas en un ámbito acreditado con datos sintéticos
+- **THEN** La consulta incluye personas sin membresía, filtra por ID/login/estado y no expone nombre completo, área ni datos de otra base.
+
+### Requirement: RQ-21 Permisos efectivos descriptivos
+El sistema MUST cumplir D-16, conservar los contratos previos y no modificar React. Codigo y PerfilesOrigen conservan su forma y significado; los nombres y todos los orígenes activos se obtienen sin consultas por fila.
+
+#### Scenario: Aceptación de RQ-21
+- **WHEN** se ejecutan las consultas ampliadas en un ámbito acreditado con datos sintéticos
+- **THEN** Codigo y PerfilesOrigen conservan su forma y significado; los nombres y todos los orígenes activos se obtienen sin consultas por fila.
+
+### Requirement: RQ-22 Identidad exacta de auditoría
+El sistema MUST cumplir D-17, conservar los contratos previos y no modificar React. Id numérico se conserva y 9007199254740993 se serializa exactamente en IdExacto y ClaveEvento, con motivo privado excluido.
+
+#### Scenario: Aceptación de RQ-22
+- **WHEN** se ejecutan las consultas ampliadas en un ámbito acreditado con datos sintéticos
+- **THEN** Id numérico se conserva y 9007199254740993 se serializa exactamente en IdExacto y ClaveEvento, con motivo privado excluido.

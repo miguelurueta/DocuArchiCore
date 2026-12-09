@@ -1,19 +1,19 @@
 {
   "issueKey": "SCRUM-504",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-12-08T21:51:04.986196+00:00",
-  "status": "approved",
+  "reviewedAtUtc": "2026-12-09T12:56:17.368165+00:00",
+  "status": "passed",
   "approved": true,
-  "scope": "Ocho consultas RBAC y soporte compartido aprobados localmente con evidencia; comandos futuros y publicacion remota fuera de esta aceptacion.",
+  "scope": "Diez consultas RBAC y soporte compartido, incluida ampliación D-13..D-17/RQ-18..RQ-22, aceptados localmente con evidencia actual. React, comandos futuros y publicación remota fuera de aceptación.",
   "pendingAcceptance": [],
   "apiErrorReview": {
     "scope": "new_api",
-    "reason": "R01..R07/R16 nuevos con shared support; no se aceptan APIs de escritura futuras por estas pruebas.",
+    "reason": "Dos GET nuevos y cambios aditivos sobre ocho consultas existentes, conservando fábrica/frontera y contrato de errores. ERR-07 verifica compatibilidad existente; evidencia ejecutada de la suite completa actual.",
     "requirements": [
       {
         "id": "ERR-01",
         "status": "passed",
-        "explanation": "HTTP Production conserva success/message/data/meta/errors, message de código público y errors[].Code/UserMessage con nombres reales.",
+        "explanation": "HTTP Production conserva success/message/data/meta/errors, message de código público y errors[].Code/UserMessage con nombres reales. Reejecutado con ampliación D-13..D-17: 74 casos correctos en MySQL 5.1.37, incluidos dos GET nuevos y regresión HTTP Production.",
         "code": {
           "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
           "sha256": "4e0039da7344f1f9b45cedbebda3c643c52425733c4183bd82df0be8ba9dc69c"
@@ -23,16 +23,16 @@
           "sha256": "096173e4f42b85945e47904315e81abcd7360ced2dc57a169aeb7a770735f663"
         },
         "result": {
-          "path": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/scrum504-rbac.trx",
-          "sha256": "81630c339616df9f3c03292cee328eb275017fd0a2fa84d09e9789de3ab6d710"
+          "path": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/ampliacion-mysql51-real.json",
+          "sha256": "db1aaeedafde6edc8fd99e449883e630ca80ad1eefe0e0e4ed90e790ad66674f"
         },
-        "testCommand": "dotnet test ../DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~DocuArchi.Api.Tests.Administracion --logger trx (SCRUM504_FIXTURE_PORT del contenedor exclusivo)",
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum504-ampliacion-mysql51.ps1 (74 casos administrativos; fixture aleatorio marcado y eliminado)",
         "testOutcome": "passed"
       },
       {
         "id": "ERR-02",
         "status": "passed",
-        "explanation": "Las respuestas HTTP publican Stage/Operation/TechnicalCode/TechnicalDetail controlados. Causa no clasificada se declara como tal; el código numérico MySQL solo se toma de la propiedad Number de una causa real.",
+        "explanation": "Las respuestas HTTP publican Stage/Operation/TechnicalCode/TechnicalDetail controlados. Causa no clasificada se declara como tal; el código numérico MySQL solo se toma de la propiedad Number de una causa real. Reejecutado con ampliación D-13..D-17: 74 casos correctos en MySQL 5.1.37, incluidos dos GET nuevos y regresión HTTP Production.",
         "code": {
           "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
           "sha256": "4e0039da7344f1f9b45cedbebda3c643c52425733c4183bd82df0be8ba9dc69c"
@@ -42,16 +42,16 @@
           "sha256": "096173e4f42b85945e47904315e81abcd7360ced2dc57a169aeb7a770735f663"
         },
         "result": {
-          "path": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/scrum504-rbac.trx",
-          "sha256": "81630c339616df9f3c03292cee328eb275017fd0a2fa84d09e9789de3ab6d710"
+          "path": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/ampliacion-mysql51-real.json",
+          "sha256": "db1aaeedafde6edc8fd99e449883e630ca80ad1eefe0e0e4ed90e790ad66674f"
         },
-        "testCommand": "dotnet test ../DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~DocuArchi.Api.Tests.Administracion --logger trx (SCRUM504_FIXTURE_PORT del contenedor exclusivo)",
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum504-ampliacion-mysql51.ps1 (74 casos administrativos; fixture aleatorio marcado y eliminado)",
         "testOutcome": "passed"
       },
       {
         "id": "ERR-03",
         "status": "passed",
-        "explanation": "El resultado fallido sin excepción se propaga como fuente no disponible con contexto; se conserva causa primaria, errores secundarios y banderas de commit en DatabaseOperationDiagnostics.",
+        "explanation": "El resultado fallido sin excepción se propaga como fuente no disponible con contexto; se conserva causa primaria, errores secundarios y banderas de commit en DatabaseOperationDiagnostics. Reejecutado con ampliación D-13..D-17: 74 casos correctos en MySQL 5.1.37, incluidos dos GET nuevos y regresión HTTP Production.",
         "code": {
           "path": "../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs",
           "sha256": "e0f272cd2ff285b97d5193b3279a5c1f04a87e2494edd88a7930da7d05c4e037"
@@ -61,16 +61,16 @@
           "sha256": "1570ff4868fa6666b2e3ee7e97ff5ee1fd8e2549a0e077249cfa4825297755fd"
         },
         "result": {
-          "path": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/scrum504-rbac.trx",
-          "sha256": "81630c339616df9f3c03292cee328eb275017fd0a2fa84d09e9789de3ab6d710"
+          "path": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/ampliacion-mysql51-real.json",
+          "sha256": "db1aaeedafde6edc8fd99e449883e630ca80ad1eefe0e0e4ed90e790ad66674f"
         },
-        "testCommand": "dotnet test ../DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~DocuArchi.Api.Tests.Administracion --logger trx (SCRUM504_FIXTURE_PORT del contenedor exclusivo)",
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum504-ampliacion-mysql51.ps1 (74 casos administrativos; fixture aleatorio marcado y eliminado)",
         "testOutcome": "passed"
       },
       {
         "id": "ERR-04",
         "status": "passed",
-        "explanation": "La proyección usa vocabulario cerrado, nunca mensajes crudos. Pruebas con secreto/SQL/ruta después de 12000 caracteres verifican ausencia en respuesta serializada y logs, sin truncar antes de sanitizar.",
+        "explanation": "La proyección usa vocabulario cerrado, nunca mensajes crudos. Pruebas con secreto/SQL/ruta después de 12000 caracteres verifican ausencia en respuesta serializada y logs, sin truncar antes de sanitizar. Reejecutado con ampliación D-13..D-17: 74 casos correctos en MySQL 5.1.37, incluidos dos GET nuevos y regresión HTTP Production.",
         "code": {
           "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
           "sha256": "4e0039da7344f1f9b45cedbebda3c643c52425733c4183bd82df0be8ba9dc69c"
@@ -80,16 +80,16 @@
           "sha256": "1570ff4868fa6666b2e3ee7e97ff5ee1fd8e2549a0e077249cfa4825297755fd"
         },
         "result": {
-          "path": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/scrum504-rbac.trx",
-          "sha256": "81630c339616df9f3c03292cee328eb275017fd0a2fa84d09e9789de3ab6d710"
+          "path": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/ampliacion-mysql51-real.json",
+          "sha256": "db1aaeedafde6edc8fd99e449883e630ca80ad1eefe0e0e4ed90e790ad66674f"
         },
-        "testCommand": "dotnet test ../DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~DocuArchi.Api.Tests.Administracion --logger trx (SCRUM504_FIXTURE_PORT del contenedor exclusivo)",
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum504-ampliacion-mysql51.ps1 (74 casos administrativos; fixture aleatorio marcado y eliminado)",
         "testOutcome": "passed"
       },
       {
         "id": "ERR-05",
         "status": "passed",
-        "explanation": "La prueba HTTP Production observa el mismo RequestId en respuesta y registro estructurado; logs incluyen contexto controlado sin excepción ni body. Correlación no confiable se reemplaza por un identificador generado.",
+        "explanation": "La prueba HTTP Production observa el mismo RequestId en respuesta y registro estructurado; logs incluyen contexto controlado sin excepción ni body. Correlación no confiable se reemplaza por un identificador generado. Reejecutado con ampliación D-13..D-17: 74 casos correctos en MySQL 5.1.37, incluidos dos GET nuevos y regresión HTTP Production.",
         "code": {
           "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
           "sha256": "4e0039da7344f1f9b45cedbebda3c643c52425733c4183bd82df0be8ba9dc69c"
@@ -99,16 +99,16 @@
           "sha256": "096173e4f42b85945e47904315e81abcd7360ced2dc57a169aeb7a770735f663"
         },
         "result": {
-          "path": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/scrum504-rbac.trx",
-          "sha256": "81630c339616df9f3c03292cee328eb275017fd0a2fa84d09e9789de3ab6d710"
+          "path": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/ampliacion-mysql51-real.json",
+          "sha256": "db1aaeedafde6edc8fd99e449883e630ca80ad1eefe0e0e4ed90e790ad66674f"
         },
-        "testCommand": "dotnet test ../DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~DocuArchi.Api.Tests.Administracion --logger trx (SCRUM504_FIXTURE_PORT del contenedor exclusivo)",
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum504-ampliacion-mysql51.ps1 (74 casos administrativos; fixture aleatorio marcado y eliminado)",
         "testOutcome": "passed"
       },
       {
         "id": "ERR-06",
         "status": "passed",
-        "explanation": "Kestrel configurado EnvironmentName=Production verifica errores por HTTP sin depender de páginas Development ni stdout.",
+        "explanation": "Kestrel configurado EnvironmentName=Production verifica errores por HTTP sin depender de páginas Development ni stdout. Reejecutado con ampliación D-13..D-17: 74 casos correctos en MySQL 5.1.37, incluidos dos GET nuevos y regresión HTTP Production.",
         "code": {
           "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
           "sha256": "4e0039da7344f1f9b45cedbebda3c643c52425733c4183bd82df0be8ba9dc69c"
@@ -118,16 +118,16 @@
           "sha256": "096173e4f42b85945e47904315e81abcd7360ced2dc57a169aeb7a770735f663"
         },
         "result": {
-          "path": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/scrum504-rbac.trx",
-          "sha256": "81630c339616df9f3c03292cee328eb275017fd0a2fa84d09e9789de3ab6d710"
+          "path": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/ampliacion-mysql51-real.json",
+          "sha256": "db1aaeedafde6edc8fd99e449883e630ca80ad1eefe0e0e4ed90e790ad66674f"
         },
-        "testCommand": "dotnet test ../DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~DocuArchi.Api.Tests.Administracion --logger trx (SCRUM504_FIXTURE_PORT del contenedor exclusivo)",
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum504-ampliacion-mysql51.ps1 (74 casos administrativos; fixture aleatorio marcado y eliminado)",
         "testOutcome": "passed"
       },
       {
         "id": "ERR-07",
         "status": "passed",
-        "explanation": "Ocho consultas nuevas usan envelope/serialización existentes; no se cambian DTOs internos del lector/login/menú. Diez regresiones existentes de lectores, emisor de claims y menú pasaron, sin atribuirles login real.",
+        "explanation": "Ocho consultas nuevas usan envelope/serialización existentes; no se cambian DTOs internos del lector/login/menú. Diez regresiones existentes de lectores, emisor de claims y menú pasaron, sin atribuirles login real. Reejecutado con ampliación D-13..D-17: 74 casos correctos en MySQL 5.1.37, incluidos dos GET nuevos y regresión HTTP Production.",
         "code": {
           "path": "../DocuArchi.Api/Infrastructure/DependencyInjection/AdministracionServiceCollectionExtensions.cs",
           "sha256": "7a5ce6bd610d2098020bedef4a1010758be85ab1c65022bafbbb3fa5aeaa9da0"
@@ -137,16 +137,16 @@
           "sha256": "096173e4f42b85945e47904315e81abcd7360ced2dc57a169aeb7a770735f663"
         },
         "result": {
-          "path": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/scrum504-rbac.trx",
-          "sha256": "81630c339616df9f3c03292cee328eb275017fd0a2fa84d09e9789de3ab6d710"
+          "path": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/ampliacion-mysql51-real.json",
+          "sha256": "db1aaeedafde6edc8fd99e449883e630ca80ad1eefe0e0e4ed90e790ad66674f"
         },
-        "testCommand": "dotnet test ../DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~DocuArchi.Api.Tests.Administracion --logger trx (SCRUM504_FIXTURE_PORT del contenedor exclusivo)",
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum504-ampliacion-mysql51.ps1 (74 casos administrativos; fixture aleatorio marcado y eliminado)",
         "testOutcome": "passed"
       },
       {
         "id": "ERR-08",
         "status": "passed",
-        "explanation": "TRX de suite nueva incluye ocho rutas, autenticación/políticas, causa conocida/desconocida, sanitización, MySQL externo, replay/concurrencia, rollback secundario y commit incierto. La aceptación viva pendiente se conserva separada.",
+        "explanation": "TRX de suite nueva incluye ocho rutas, autenticación/políticas, causa conocida/desconocida, sanitización, MySQL externo, replay/concurrencia, rollback secundario y commit incierto. La aceptación viva pendiente se conserva separada. Reejecutado con ampliación D-13..D-17: 74 casos correctos en MySQL 5.1.37, incluidos dos GET nuevos y regresión HTTP Production.",
         "code": {
           "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
           "sha256": "4e0039da7344f1f9b45cedbebda3c643c52425733c4183bd82df0be8ba9dc69c"
@@ -156,23 +156,23 @@
           "sha256": "096173e4f42b85945e47904315e81abcd7360ced2dc57a169aeb7a770735f663"
         },
         "result": {
-          "path": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/scrum504-rbac.trx",
-          "sha256": "81630c339616df9f3c03292cee328eb275017fd0a2fa84d09e9789de3ab6d710"
+          "path": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/ampliacion-mysql51-real.json",
+          "sha256": "db1aaeedafde6edc8fd99e449883e630ca80ad1eefe0e0e4ed90e790ad66674f"
         },
-        "testCommand": "dotnet test ../DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~DocuArchi.Api.Tests.Administracion --logger trx (SCRUM504_FIXTURE_PORT del contenedor exclusivo)",
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum504-ampliacion-mysql51.ps1 (74 casos administrativos; fixture aleatorio marcado y eliminado)",
         "testOutcome": "passed"
       }
     ]
   },
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
-    "reviewedAtUtc": "2026-12-07T23:09:14.678686+00:00",
+    "reviewedAtUtc": "2026-12-09T12:48:09.015817+00:00",
     "members": [
       {
         "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.primary(:IRbacAdministracionConsultasService)",
-        "sourceHash": "eb8d3eb8ca53b66194ed797cc2481e87ab2cfc2a508962fd4ef5e80b4b57df38",
+        "sourceHash": "4cd62771c5efd7db620caa4e9326c6f2213dbcac028bac28c970787a3c33a779",
         "status": "passed",
-        "explanation": "Constructor con dependencias explícitas; captura parámetros y no efectúa provisionamiento ni IO. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+        "explanation": "Revisado miembro RbacAdministracionConsultasController: conserva responsabilidad de su capa RBAC, nombre descriptivo español o nombre de tipo en constructor, XML útil y correspondencia de parámetros/retorno reales; no incorpora efectos ajenos ni renombrado general."
       },
       {
         "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarCatalogoPerfilesRbacAsync`0(:RbacConsultaFiltroDto,:CancellationToken)",
@@ -221,6 +221,18 @@
         "sourceHash": "abc7af91ec8ecb76aadf8f4c45a063f80672c2b5ac31fccabb3ee37ec5cf68f6",
         "status": "passed",
         "explanation": "Delega GET /api/administracion/seguridad/rbac/auditoria al caso de uso administrativo; devuelve su estado y contrato sin SQL en Controller. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarCatalogoPermisosContextualizadoAlPerfilRbacAsync`0(:string,:RbacConsultaFiltroDto,:CancellationToken)",
+        "sourceHash": "bd0a52fa5bd3b9372e07f23114be062761d4c454283b9d2900ca1659020bbbad",
+        "status": "passed",
+        "explanation": "La acción consulta el catálogo en contexto de perfil, incluidos vínculos ausentes; delega tipo cerrado al servicio y conserva política, parámetros reales, cancelación y retorno HTTP. XML explica ese objetivo sin prometer escrituras."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.BuscarUsuariosParaSeleccionAdministrativaRbacAsync`0(:RbacConsultaFiltroDto,:CancellationToken)",
+        "sourceHash": "474e9db1e4c7de1d7cf1f9b2e72e2cc2fbc0c11be8937e36b32fdf8dc14cba51",
+        "status": "passed",
+        "explanation": "La acción busca personas con identidad mínima y filtros cerrados en el ámbito acreditado; no crea usuarios ni revela datos personales adicionales. XML documenta filtros/cancelación y página ID/Login/estado."
       },
       {
         "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ResponderConsultaAdministrativaRbacAsync`0(:RbacConsultaTipo,:RbacConsultaFiltroDto,:string?,:uint,:CancellationToken)",
@@ -298,9 +310,9 @@
       },
       {
         "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacAdministracionConsultasRepository.ConsultarPaginaAdministrativaRbacConTotalAsync`0(:RbacSesionRepositorio,:RbacConsultaCriterios)",
-        "sourceHash": "1f4c7785c9c238b50a1f075c96bbcc0d9857972949e2c284c67ca945afd407e1",
+        "sourceHash": "14f60a551a6fb6f87293727e6446c6d6e38cf93c9b86ab858cdfd6edb9ca6b53",
         "status": "passed",
-        "explanation": "Comprueba existencia tras autorización, calcula COUNT del filtro, pagina y completa orígenes efectivos. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+        "explanation": "Comprueba existencia después de autorizar, cuenta y pagina en snapshot y recupera orígenes completos solo de IDs paginados. Nombre/XML y parámetros sesión/criterios/retorno describen el comportamiento observado."
       },
       {
         "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacAdministracionConsultasRepository.ExigirExistenciaRecursoAdministrativoRbacAsync`0(:RbacSesionRepositorio,:string,:string,:string,:object)",
@@ -310,9 +322,9 @@
       },
       {
         "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacAdministracionConsultasRepository.ConstruirOpcionesConsultaAdministrativaRbac`0(:RbacConsultaCriterios)",
-        "sourceHash": "1c3df7c001113b2009ed69d6992a703f40736adff81a30829109ad865d39c096",
+        "sourceHash": "99111808a7e47e709e9713e2ccd224d9c9443e7d5cd04a5686310fc17e68d94e",
         "status": "passed",
-        "explanation": "Selecciona identificadores/joins cerrados de las ocho consultas y separa todos los valores en parámetros. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+        "explanation": "Construye QueryOptions internos con tablas/joins fijos, parámetros separados, filtros aplicables, conteos correlacionados y orden total. La selección no incorpora SQL del cliente; nombre/XML describen consulta y no mutación."
       },
       {
         "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacRegistroComandoRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.IRbacRegistroComandoRepository.AplicarOReproducirComandoRbacAuditadoAsync`0(:RbacAdministracionContexto,:RbacComandoCompartido,:string,:Func<RbacSesionRepositorio, Task<RbacResultadoComando>>,:CancellationToken)",
@@ -388,9 +400,9 @@
       },
       {
         "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacAdministracionConsultasService.ConsultarProyeccionAdministrativaRbacAsync`0(:ClaimsPrincipal,:RbacConsultaTipo,:RbacConsultaFiltroDto,:string?,:uint,:string,:CancellationToken)",
-        "sourceHash": "7d63e52f2be9fbf5f638672ce23d47e5c380911131ccf4cbe41274de305179e2",
+        "sourceHash": "681f0a2105aa27b4de23ecc79c39ef2aff0d6999fe6982f3b10fbd41f16ffcc0",
         "status": "passed",
-        "explanation": "Consulta la proyección administrativa autorizada. En Service acredita contexto/valida filtros/mapea contrato; en Repository reautoriza en la unidad y pagina bajo snapshot. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+        "explanation": "Se mantiene orquestación de contexto/autoridad, filtros y proyección cerrada; los dos tipos nuevos no aceptan actor o conexión del request. Nombre español y XML de parámetros/retorno siguen coherentes con la capa e implementación."
       },
       {
         "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionConsultasService.primary(:IRbacAdministracionContextoResolver,:IRbacAdministracionConsultasRepository,:IMapper,:IRbacErrorResponseFactory)",
@@ -400,21 +412,21 @@
       },
       {
         "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionConsultasService.ConsultarProyeccionAdministrativaRbacAsync`0(:ClaimsPrincipal,:RbacConsultaTipo,:RbacConsultaFiltroDto,:string?,:uint,:string,:CancellationToken)",
-        "sourceHash": "9e7f8f0ab4f62ded0694ea8ce379f8c75d97f685fb20e0f7d2108d8fe3e710f0",
+        "sourceHash": "a26bb88baab09aaebcb1d940980645180eaf2cdce647f34136484cbc4d8dbabd",
         "status": "passed",
-        "explanation": "Consulta la proyección administrativa autorizada. En Service acredita contexto/valida filtros/mapea contrato; en Repository reautoriza en la unidad y pagina bajo snapshot. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+        "explanation": "Se mantiene orquestación de contexto/autoridad, filtros y proyección cerrada; los dos tipos nuevos no aceptan actor o conexión del request. Nombre español y XML de parámetros/retorno siguen coherentes con la capa e implementación."
       },
       {
         "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionConsultasService.ValidarFiltrosConsultaAdministrativaRbac`0(:RbacConsultaTipo,:RbacConsultaFiltroDto,:string?,:uint)",
-        "sourceHash": "e0284fb3c234ef106bdac0ef478c7768420a9b4d4bda7b6bc2102c97bf87f328",
+        "sourceHash": "6d43b94f2a419559b5aced33ef2c831e31153480ddbaea30cc714a675df4ac06",
         "status": "passed",
-        "explanation": "Comprueba límites/offset/códigos/fechas y rechaza filtros que pertenecen a otra ruta. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+        "explanation": "Revisado miembro ValidarFiltrosConsultaAdministrativaRbac: conserva responsabilidad de su capa RBAC, nombre descriptivo español o nombre de tipo en constructor, XML útil y correspondencia de parámetros/retorno reales; no incorpora efectos ajenos ni renombrado general."
       },
       {
         "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionMapping.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionMapping.RbacAdministracionMapping.ctor()",
-        "sourceHash": "1e10738ea9d4ead4aaeeba73a0d398c98da417a58119b9876c6fc7fed7f1264e",
+        "sourceHash": "665f0da22f398dd8b2569e773111aed1dfbaf1069cfc7be231a671c5a81e1127",
         "status": "passed",
-        "explanation": "Constructor con dependencias explícitas; captura parámetros y no efectúa provisionamiento ni IO. Se contrastaron nombre, XML, parámetros, retorno y efectos con la fuente y la prueba local aplicable; no se acepta una etiqueta XML por sí sola."
+        "explanation": "Revisado miembro RbacAdministracionMapping: conserva responsabilidad de su capa RBAC, nombre descriptivo español o nombre de tipo en constructor, XML útil y correspondencia de parámetros/retorno reales; no incorpora efectos ajenos ni renombrado general."
       },
       {
         "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionSeguridad.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacAdministracionContextoResolver.ResolverContextoAcreditadoAdministracionRbac`0(:ClaimsPrincipal)",
@@ -503,28 +515,30 @@
     ]
   },
   "documentationReview": {
-    "reportPath": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/validacion-documental-e2e-real.json",
-    "sourceDigest": "02a1d367cbca0498da8658cd436762ee83c0a2a8b7e5c8797cf80a52be4ea34a",
-    "limit": "Correspondencia estructural del alcance explicito; la matriz HTTP y las transacciones se acreditan mediante evidencias runtime separadas.",
-    "evidencePath": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/validacion-documental-e2e-real.json",
-    "status": "passed"
+    "status": "passed",
+    "reportPath": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/ampliacion-validacion-documental.json",
+    "sourceDigest": "c9a48127104ab1071bbc275829edd256e6b185de32621350193bec2b1406040b",
+    "symbols": 322,
+    "diagrams": 44,
+    "useCases": 10,
+    "explanation": "Correspondencia estructural local actual y revisión manual de rutas, DTOs, casos y cuatro diagramas por API. Comportamiento backend acreditado por 74 pruebas ejecutadas; sin aceptación React."
   },
   "e2eConstruction": {
-    "evidencePath": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/construccion-e2e-scrum504.json",
+    "evidencePath": "Docs/Administracion/Seguridad/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/construccion-e2e-scrum504.json",
     "localTestsPassed": 50,
     "liveExecuted": true,
     "privateProfilesConfigured": true,
     "databaseProvisioningPending": false,
-    "liveEvidencePath": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/e2e-login-real-completo.json"
+    "liveEvidencePath": "Docs/Administracion/Seguridad/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/e2e-login-real-completo.json"
   },
   "bootstrapApplied": {
-    "evidencePath": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/bootstrap-inicial-aplicado.json",
+    "evidencePath": "Docs/Administracion/Seguridad/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/bootstrap-inicial-aplicado.json",
     "scope": "Bootstrap inicial autorizado: dos permisos, perfil y asignacion a 141",
     "verifiedFreshConnection": true,
     "e2eRemainingProvisioningPending": false
   },
   "bootstrapConsultasApplied": {
-    "evidencePath": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/bootstrap-consulta-auditoria-aplicado.json",
+    "evidencePath": "Docs/Administracion/Seguridad/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/bootstrap-consulta-auditoria-aplicado.json",
     "addedCapabilities": [
       "ADM_RBAC_CONSULTAR",
       "ADM_RBAC_AUDITORIA_CONSULTAR"
@@ -535,7 +549,7 @@
     "otherFutureCapabilitiesGranted": false
   },
   "canonicalBootstrapUpdate": {
-    "evidencePath": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/bootstrap-canonico-cuatro-capacidades.json",
+    "evidencePath": "Docs/Administracion/Seguridad/Core/SCRUM-504-base-segura-consultas-rbac/evidencias/bootstrap-canonico-cuatro-capacidades.json",
     "fixtureCasesPassed": 23,
     "configuredBodyMatchesAppliedCopy": true,
     "realDatabaseWritesThisUpdate": false
@@ -578,5 +592,45 @@
       "rbacMemberships": 0,
       "evidence": "evidencias/vigencia-identidad-negativa.json"
     }
-  }
+  },
+  "documentationRelocation": {
+    "previousRoot": "Docs/Architecture/Administracion/Core/SCRUM-504-base-segura-consultas-rbac",
+    "currentRoot": "Docs/Administracion/Seguridad/Core/SCRUM-504-base-segura-consultas-rbac",
+    "manifestPath": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/reubicacion-documentacion.json",
+    "historicalEvidencePreserved": true,
+    "documentationValidation": "passed"
+  },
+  "documentationExpansion": {
+    "manifestPath": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/ampliacion-documentacion-apis-frontend.json",
+    "scope": "32 diagramas individuales (casos de uso/secuencia/estados/clases), ocho fichas, 54 objetivos y contrato React",
+    "frontendRuntimeAccepted": false,
+    "status": "passed",
+    "apis": 8,
+    "diagramsPerApi": 4,
+    "individualDiagrams": 32,
+    "totalDiagrams": 36,
+    "methodSummaries": 39,
+    "constructorSummaries": 15
+  },
+  "diagramDirectoryRename": {
+    "manifestPath": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/renombrado-carpetas-diagramas.json",
+    "folders": 8,
+    "preservedDiagramFiles": 32,
+    "status": "passed"
+  },
+  "mockupContractCompatibility": {
+    "status": "partial",
+    "scope": "Ampliaciones backend implementadas; controles y maqueta React intactos. No se certifica consumo de UI.",
+    "historicalReportPath": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/revision-contrato-maqueta-apptable.json",
+    "backendContract": "Docs/Administracion/Seguridad/Core/SCRUM-504-base-segura-consultas-rbac/13-Ampliacion-Consultas-Backend.md",
+    "backendChangesImplemented": true,
+    "frontendRuntimeAccepted": false,
+    "frontendSourcesModified": false,
+    "documentationValidation": "passed"
+  },
+  "skill": "backend-architecture-review",
+  "findings": [],
+  "requiredE2E": true,
+  "e2eEvidence": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/ampliacion-mysql51-real.json",
+  "reviewBasis": "Revisión directa de código y aserciones/resultados Production/MySQL, ERR-01..08, LEG-01..08 y DOC-01..08. El campo skill identifica el contrato de revisión del flujo; la guía local es Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md, no un SKILL.md instalado."
 }

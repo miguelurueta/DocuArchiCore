@@ -12,7 +12,7 @@ Use this template at the start of each Jira ticket (`SCRUM-504`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | Ocho GET, políticas y frontera HTTP Production; cambios locales verificados. | pending | pendiente | pending | in_progress |
+| DocuArchi.Api | yes | implementation_required | Diez GET de consulta RBAC, políticas y frontera HTTP Production; ampliación aditiva validada. | pending | pendiente | pending | in_progress |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
@@ -56,3 +56,7 @@ Source: opsxj:orchestrate:new
 ## Estado local observado
 
 Implementación local y 51 tareas completadas. Evidencia: 65 pruebas únicas previas; doce casos de integración repetidos con éxito en MySQL 5.1.37-community mediante MySql.Data 9.5 y base aislada eliminada; matriz viva de 71 pasos con tres logins y entrada node:test sin omisiones; revocación con JWT previo/restauración verificada. Entrega local administrada y commits locales disponibles. La validación documental final y el estado arquitectónico se consultan en architecture-review.json. Sin publicación ni merge remoto de la implementación.
+
+## Entrega de ampliación
+
+66 tareas cerradas. Diez consultas y soporte compartido; 74/74 pruebas administrativas ejecutadas en MySQL 5.1.37, sin omitidas, 56 miembros LEG y DOC 322 símbolos/44 diagramas/10 casos vigentes. Evidencia en ampliacion-resultado-final.json y reportes enlazados. React intacto; esquema productivo ya verificado mediante SELECT. Sin provisión de permisos futuros. Pendientes: commits de ampliación, entrega local administrada, PR/CI/merge y archive del flujo.

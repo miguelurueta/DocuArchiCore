@@ -39,7 +39,8 @@ for (const item of manifest.diagrams) {
     // This documented subset requires every declared node/participant/class/state to be classified.
     const definitions = item.kind === 'sequence' ? [...block.matchAll(/^\s*(?:participant|actor)\s+(\w+)\s+as\s+(.+)$/gm)]
       : item.kind === 'class' ? [...block.matchAll(/^\s*class\s+(\w+)\["(.+)"\]/gm)]
-      : [...block.matchAll(/^\s*(\w+)\["(.+)"\]/gm)];
+      : item.kind === 'state' ? [...block.matchAll(/^\s*state\s+"(.+)"\s+as\s+(\w+)\s*$/gm)].map(m => [m[0], m[2], m[1]])
+      : [...block.matchAll(/^\s*(\w+)(?:\["(.+)"\]|\(\["(.+)"\]\))/gm)].map(m => [m[0], m[1], m[2] ?? m[3]]);
     const actual = new Map(definitions.map(m => [m[1], m[2]]));
     const expected = new Map(item.nodes.map(n => [n.id, n.label]));
     for (const [id, label] of actual) if (expected.get(id) !== label) errors.push(`${item.file}: ${id}: símbolo/etiqueta sin correspondencia en contrato`);
@@ -92,6 +93,17 @@ for (const item of manifest.diagrams) {
       let ids;
       if (item.kind === 'sequence') { const actors = db.getActors(); ids = actors instanceof Map ? [...actors.keys()] : Object.keys(actors); }
       else if (item.kind === 'class') { const classes = db.getClasses(); ids = classes instanceof Map ? [...classes.keys()] : Object.keys(classes); }
+      else if (item.kind === 'state') {
+        const states = db.getStates();
+        const statements = db.rootDoc ?? [];
+        if (statements.some(s => s.stmt === 'state' && s.doc?.length)) throw Error('estados compuestos no soportados; declarar estados planos');
+        // Solo omitir los pseudoestados [*] que el parser identifica como inicio/fin.
+        // Un estado ordinario sin declaración sigue siendo un hallazgo del AST.
+        const automatic = new Set(statements.filter(s => s.stmt === 'relation')
+          .flatMap(s => [s.state1, s.state2]).filter(s => typeof s?.start === 'boolean').map(s => s.id));
+        if (statements.some(s => s.stmt === 'state' && automatic.has(s.id))) throw Error('estado explícito colisiona con pseudoestado reservado');
+        ids = (states instanceof Map ? [...states.keys()] : Object.keys(states)).filter(id => !automatic.has(id));
+      }
       else { const vertices = db.getVertices(); ids = vertices instanceof Map ? [...vertices.keys()] : Object.keys(vertices); }
       for (const id of ids) if (!item.nodes.some(n => n.id === id)) errors.push(`${item.file}: ${id}: símbolo implícito/sin clasificación en AST Mermaid`);
     } catch (error) { errors.push(`${item.file}: no se pudo inspeccionar AST Mermaid: ${error.message}`); }

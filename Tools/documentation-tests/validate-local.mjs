@@ -148,7 +148,7 @@ function validarSimbolos(input, actual) {
   for (const file of required) afirmar(contract.diagrams.some(x => x.file === file), `DOC_DIAGRAM_REQUIRED: ${file}: falta en contrato aunque se haya eliminado archivo y entrada`);
   for (const item of contract.diagrams) {
     resolverRuta(docs, item.file);
-    afirmar(['sequence', 'class', 'flowchart', 'text'].includes(item.kind), `DOC_DIAGRAM_FORMAT: ${item.file}: formato no soportado; declarar Mermaid sequence/class/flowchart o text con referencias explicitas`);
+    afirmar(['sequence', 'class', 'flowchart', 'state', 'text'].includes(item.kind), `DOC_DIAGRAM_FORMAT: ${item.file}: formato no soportado; declarar Mermaid sequence/class/flowchart/state o text con referencias explicitas`);
     if (item.kind === 'text') {
       afirmar(Array.isArray(item.textSymbols) && item.textSymbols.length, `DOC_TEXT_SYMBOLS: ${item.file}: faltan referencias estructurales explicitas`);
       for (const id of item.textSymbols) afirmar(found.has(id), `DOC_TEXT_SYMBOL: ${item.file}: ${id}: simbolo inexistente`);

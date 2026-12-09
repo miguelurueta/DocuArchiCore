@@ -1,0 +1,320 @@
+{
+  "issueKey": "SCRUM-504",
+  "checkedAtUtc": "2026-12-09T13:05:22.921Z",
+  "mode": "read_only",
+  "destination": {
+    "base_actual": "docuarchi",
+    "version_motor": "5.1.37-community",
+    "puerto": 3306
+  },
+  "schema": [
+    {
+      "TABLE_NAME": "adm_rbac_eventos_consulta",
+      "TABLE_TYPE": "VIEW",
+      "ENGINE": null
+    },
+    {
+      "TABLE_NAME": "adm_rbac_gestion_evento",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_serializacion",
+      "TABLE_TYPE": "BASE TABLE",
+      "ENGINE": "InnoDB"
+    }
+  ],
+  "columns": [
+    {
+      "TABLE_NAME": "adm_rbac_eventos_consulta",
+      "COLUMN_NAME": "origen",
+      "COLUMN_TYPE": "varchar(9)",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_eventos_consulta",
+      "COLUMN_NAME": "id_evento",
+      "COLUMN_TYPE": "bigint(20) unsigned",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_eventos_consulta",
+      "COLUMN_NAME": "familia",
+      "COLUMN_TYPE": "varchar(20)",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_eventos_consulta",
+      "COLUMN_NAME": "operacion",
+      "COLUMN_TYPE": "varchar(12)",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_eventos_consulta",
+      "COLUMN_NAME": "perfil_codigo",
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_eventos_consulta",
+      "COLUMN_NAME": "permiso_codigo",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "YES"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_eventos_consulta",
+      "COLUMN_NAME": "id_destinatario",
+      "COLUMN_TYPE": "int(11) unsigned",
+      "IS_NULLABLE": "YES"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_eventos_consulta",
+      "COLUMN_NAME": "id_actor",
+      "COLUMN_TYPE": "int(11) unsigned",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_eventos_consulta",
+      "COLUMN_NAME": "estado_anterior",
+      "COLUMN_TYPE": "varchar(8)",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_eventos_consulta",
+      "COLUMN_NAME": "estado_actual",
+      "COLUMN_TYPE": "varchar(8)",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_eventos_consulta",
+      "COLUMN_NAME": "cambio_aplicado",
+      "COLUMN_TYPE": "tinyint(4)",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_eventos_consulta",
+      "COLUMN_NAME": "fecha_utc",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_eventos_consulta",
+      "COLUMN_NAME": "request_id",
+      "COLUMN_TYPE": "varchar(64)",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_gestion_evento",
+      "COLUMN_NAME": "id_evento",
+      "COLUMN_TYPE": "bigint(20) unsigned",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_gestion_evento",
+      "COLUMN_NAME": "clave_idempotencia",
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_gestion_evento",
+      "COLUMN_NAME": "huella_solicitud",
+      "COLUMN_TYPE": "char(64)",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_gestion_evento",
+      "COLUMN_NAME": "familia",
+      "COLUMN_TYPE": "varchar(20)",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_gestion_evento",
+      "COLUMN_NAME": "operacion",
+      "COLUMN_TYPE": "varchar(12)",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_gestion_evento",
+      "COLUMN_NAME": "id_perfil",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_gestion_evento",
+      "COLUMN_NAME": "perfil_codigo",
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_gestion_evento",
+      "COLUMN_NAME": "permiso_codigo",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "YES"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_gestion_evento",
+      "COLUMN_NAME": "id_destinatario",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_gestion_evento",
+      "COLUMN_NAME": "id_actor",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_gestion_evento",
+      "COLUMN_NAME": "estado_anterior",
+      "COLUMN_TYPE": "varchar(8)",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_gestion_evento",
+      "COLUMN_NAME": "estado_actual",
+      "COLUMN_TYPE": "varchar(8)",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_gestion_evento",
+      "COLUMN_NAME": "cambio_aplicado",
+      "COLUMN_TYPE": "tinyint(1)",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_gestion_evento",
+      "COLUMN_NAME": "motivo",
+      "COLUMN_TYPE": "varchar(250)",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_gestion_evento",
+      "COLUMN_NAME": "request_id",
+      "COLUMN_TYPE": "varchar(64)",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_gestion_evento",
+      "COLUMN_NAME": "fecha_utc",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_gestion_evento",
+      "COLUMN_NAME": "estado_http",
+      "COLUMN_TYPE": "smallint(5) unsigned",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_gestion_evento",
+      "COLUMN_NAME": "resultado_json",
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "adm_rbac_serializacion",
+      "COLUMN_NAME": "id",
+      "COLUMN_TYPE": "tinyint(3) unsigned",
+      "IS_NULLABLE": "NO"
+    }
+  ],
+  "serialization": {
+    "filas_bloqueo": 1
+  },
+  "permissions": [
+    {
+      "codigo": "ADM_RBAC_ASIGNAR",
+      "activo": true
+    },
+    {
+      "codigo": "ADM_RBAC_AUDITORIA_CONSULTAR",
+      "activo": true
+    },
+    {
+      "codigo": "ADM_RBAC_CONSULTAR",
+      "activo": true
+    },
+    {
+      "codigo": "ADM_RBAC_REVOCAR",
+      "activo": true
+    }
+  ],
+  "missingPermissions": [
+    "ADM_RBAC_USUARIO_ASIGNAR",
+    "ADM_RBAC_USUARIO_REVOCAR",
+    "ADM_RBAC_PERFIL_CREAR",
+    "ADM_RBAC_PERFIL_EDITAR",
+    "ADM_RBAC_PERFIL_ESTADO"
+  ],
+  "adminLinks": [
+    {
+      "perfil": "ADMIN_SEGURIDAD_RBAC",
+      "perfil_activo": true,
+      "permiso": "ADM_RBAC_ASIGNAR",
+      "permiso_activo": true,
+      "vinculo_activo": true
+    },
+    {
+      "perfil": "ADMIN_SEGURIDAD_RBAC",
+      "perfil_activo": true,
+      "permiso": "ADM_RBAC_AUDITORIA_CONSULTAR",
+      "permiso_activo": true,
+      "vinculo_activo": true
+    },
+    {
+      "perfil": "ADMIN_SEGURIDAD_RBAC",
+      "perfil_activo": true,
+      "permiso": "ADM_RBAC_CONSULTAR",
+      "permiso_activo": true,
+      "vinculo_activo": true
+    },
+    {
+      "perfil": "ADMIN_SEGURIDAD_RBAC",
+      "perfil_activo": true,
+      "permiso": "ADM_RBAC_REVOCAR",
+      "permiso_activo": true,
+      "vinculo_activo": true
+    }
+  ],
+  "memberships": [
+    {
+      "perfil": "ADMIN_SEGURIDAD_RBAC",
+      "perfil_activo": true,
+      "usuarioId": 141,
+      "membresia_activa": true
+    },
+    {
+      "perfil": "E2E_RBAC_CONSULTA_A",
+      "perfil_activo": true,
+      "usuarioId": 140,
+      "membresia_activa": true
+    },
+    {
+      "perfil": "E2E_RBAC_CONSULTA_B",
+      "perfil_activo": true,
+      "usuarioId": 140,
+      "membresia_activa": true
+    }
+  ],
+  "readerLinks": [
+    {
+      "perfil": "E2E_RBAC_CONSULTA_A",
+      "permiso": "ADM_MENU_VER",
+      "vinculo_activo": true
+    },
+    {
+      "perfil": "E2E_RBAC_CONSULTA_A",
+      "permiso": "ADM_RBAC_CONSULTAR",
+      "vinculo_activo": true
+    },
+    {
+      "perfil": "E2E_RBAC_CONSULTA_B",
+      "permiso": "ADM_MENU_VER",
+      "vinculo_activo": true
+    }
+  ],
+  "negative": {
+    "membresias_usuario_negativo": 0
+  },
+  "databaseWrites": 0
+}
