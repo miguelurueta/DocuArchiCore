@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-504`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | Diez GET de consulta RBAC, políticas y frontera HTTP Production; ampliación aditiva validada. | pending | pendiente | pending | in_progress |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/805 | pending | in_review |
+| DocuArchi.Api | yes | implementation_required | Diez GET de consulta RBAC, políticas y frontera HTTP Production; ampliación aditiva validada. | pending | n/a | pending | waiting_dependencies |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/805 | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/211 | pending | in_review |
-| MiApp.Services | yes | implementation_required | Ámbito, autorización, diagnóstico, delegación y casos de consulta. | pending | pendiente | pending | in_progress |
-| MiApp.Repository | yes | implementation_required | Consultas vigentes, unidad transaccional y eventos compartidos. | pending | pendiente | pending | in_progress |
-| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/152 | pending | in_review |
+| MiApp.DTOs | yes | implementation_required | Contratos de consultas RBAC paginadas. | done | https://github.com/miguelurueta/MiApp.DTOs/pull/211 | pending | ci_pending |
+| MiApp.Services | yes | implementation_required | Ámbito, autorización, diagnóstico, delegación y casos de consulta. | pending | n/a | pending | waiting_dependencies |
+| MiApp.Repository | yes | implementation_required | Consultas vigentes, unidad transaccional y eventos compartidos. | done | https://github.com/miguelurueta/MiApp.Repository/pull/236 | pending | in_review |
+| MiApp.Models | yes | implementation_required | Contexto, proyecciones y contratos compartidos de comandos. | done | https://github.com/miguelurueta/MiApp.Models/pull/152 | pending | merged |
 
 ## Operating Rule
 
@@ -44,6 +44,14 @@ Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
 
 - Para documentacion aplicar Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md (DOC-01..08); el coordinador valida localmente las fuentes del alcance al cierre, sin tareas nuevas en CI.
 
+## Estado local observado
+
+Implementación local y 51 tareas completadas. Evidencia: 65 pruebas únicas previas; doce casos de integración repetidos con éxito en MySQL 5.1.37-community mediante MySql.Data 9.5 y base aislada eliminada; matriz viva de 71 pasos con tres logins y entrada node:test sin omisiones; revocación con JWT previo/restauración verificada. Entrega local administrada y commits locales disponibles. La validación documental final y el estado arquitectónico se consultan en architecture-review.json. Sin publicación ni merge remoto de la implementación.
+
+## Entrega de ampliación
+
+66 tareas cerradas. Diez consultas y soporte compartido; 74/74 pruebas administrativas ejecutadas en MySQL 5.1.37, sin omitidas, 56 miembros LEG y DOC 322 símbolos/44 diagramas/10 casos vigentes. Evidencia en ampliacion-resultado-final.json y reportes enlazados. React intacto; esquema productivo ya verificado mediante SELECT. Sin provisión de permisos futuros. Pendientes: commits de ampliación, entrega local administrada, PR/CI/merge y archive del flujo.
+
 ## Dependency Resolution
 
 Schema version: 1.0
@@ -52,11 +60,3 @@ Source: opsxj:orchestrate:new
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
-
-## Estado local observado
-
-Implementación local y 51 tareas completadas. Evidencia: 65 pruebas únicas previas; doce casos de integración repetidos con éxito en MySQL 5.1.37-community mediante MySql.Data 9.5 y base aislada eliminada; matriz viva de 71 pasos con tres logins y entrada node:test sin omisiones; revocación con JWT previo/restauración verificada. Entrega local administrada y commits locales disponibles. La validación documental final y el estado arquitectónico se consultan en architecture-review.json. Sin publicación ni merge remoto de la implementación.
-
-## Entrega de ampliación
-
-66 tareas cerradas. Diez consultas y soporte compartido; 74/74 pruebas administrativas ejecutadas en MySQL 5.1.37, sin omitidas, 56 miembros LEG y DOC 322 símbolos/44 diagramas/10 casos vigentes. Evidencia en ampliacion-resultado-final.json y reportes enlazados. React intacto; esquema productivo ya verificado mediante SELECT. Sin provisión de permisos futuros. Pendientes: commits de ampliación, entrega local administrada, PR/CI/merge y archive del flujo.
