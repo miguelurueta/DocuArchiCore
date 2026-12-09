@@ -1,7 +1,7 @@
 {
   "issueKey": "SCRUM-504",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-12-09T12:56:17.368165+00:00",
+  "reviewedAtUtc": "2026-12-09T18:19:44.196817+00:00",
   "status": "passed",
   "approved": true,
   "scope": "Diez consultas RBAC y soporte compartido, incluida ampliación D-13..D-17/RQ-18..RQ-22, aceptados localmente con evidencia actual. React, comandos futuros y publicación remota fuera de aceptación.",
@@ -633,5 +633,13 @@
   "requiredE2E": true,
   "e2eEvidence": "openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/ampliacion-mysql51-real.json",
   "reviewBasis": "Revisión directa de código y aserciones/resultados Production/MySQL, ERR-01..08, LEG-01..08 y DOC-01..08. El campo skill identifica el contrato de revisión del flujo; la guía local es Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md, no un SKILL.md instalado.",
-  "commitSha": "63600caa5345e3c39dcaad07bdf6c7b180da6c5d"
+  "commitSha": "e8c08d5dface859b729cde12a87634c038b27d7f",
+  "integrationManifestReview": {
+    "status": "passed",
+    "functionalCommit": "dcf4d8a3526cddd7093e57311e73358d6121edf0",
+    "manifestDigest": "sha256:8b19467221f90dc526c53e5049eb0dbedfd328fb1963d88b56ce7568c7289ffb",
+    "repositoryCount": 7,
+    "evidence": "evidencias/manifiesto-integracion-ci.json",
+    "scope": "Solo manifiesto y evidencia operativa; código de producción, contratos y pruebas sin cambios. Los hashes ERR conservan la revisión previa. CI de la unidad correcta pendiente."
+  }
 }
