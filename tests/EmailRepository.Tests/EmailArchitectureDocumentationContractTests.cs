@@ -27,6 +27,7 @@ public sealed class EmailArchitectureDocumentationDiagramsContractTests
         ("MiApp.Repository", "Repositorio/DataAccess/DapperCrudEngine.Transactions.cs"),
         ("MiApp.Repository", "Repositorio/DataAccess/DapperCrudEngine.Despacho.cs"),
         ("MiApp.Repository", "Repositorio/DataAccess/DapperCrudEngine.Dispatch.cs"),
+        ("MiApp.Repository", "Repositorio/DataAccess/DapperCrudEngine.PreparacionCertificada.cs"),
         ("DocuArchi.Api", "Controllers/Email"),
         ("DocuArchi.Api", "Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs"),
         ("DocuArchi.Api", "Infrastructure/DependencyInjection/EmailConfigurationExtensions.cs"),
@@ -132,11 +133,14 @@ public sealed class EmailArchitectureDocumentationDiagramsContractTests
         if (Environment.GetEnvironmentVariable("EMAIL_DOCS_EXPORT") == "1")
         { Directory.CreateDirectory(Path.Combine(Root, ".tmp")); File.WriteAllText(Path.Combine(Root, ".tmp/email-source-inventory.json"), JsonSerializer.Serialize(actual, Json)); return; }
         var expected = JsonSerializer.Deserialize<Inventory>(File.ReadAllText(Path.Combine(Docs, "email-source-inventory.json")), new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
+        expected = new(
+            EmailDocumentationComposition.Componer(expected.Sources, "architectureSources").OrderBy(s => s.Repo, StringComparer.Ordinal).ThenBy(s => s.File, StringComparer.Ordinal).ToArray(),
+            EmailDocumentationComposition.Componer(expected.Symbols, "architectureSymbols").OrderBy(s => s.Repo, StringComparer.Ordinal).ThenBy(s => s.File, StringComparer.Ordinal).ThenBy(s => s.Identity, StringComparer.Ordinal).ToArray());
         var errors = Compare(expected, actual);
         Assert.True(errors.Length == 0, string.Join("\n", errors));
         // All attributes, nullability, files and positional properties are part of the reviewed snapshot.
         Assert.Equal(JsonSerializer.Serialize(actual, Json), JsonSerializer.Serialize(expected, Json));
-        var inventory = File.ReadAllText(Path.Combine(Docs, "07-Inventario-Email-Completo.md"));
+        var inventory = EmailDocumentationComposition.AgregarInventario(File.ReadAllText(Path.Combine(Docs, "07-Inventario-Email-Completo.md")));
         foreach (var symbol in actual.Symbols)
         {
             string Escape(string value) => value.Replace("|", "&#124;");
@@ -189,6 +193,25 @@ public sealed class EmailArchitectureDocumentationDiagramsContractTests
             _ => rows[i] with { File = "missing.cs" }
         };
         Assert.NotEmpty(Compare(new(current.Sources, rows), current));
+    }
+    [Theory]
+    [InlineData("signature")][InlineData("owner")][InlineData("missing")][InlineData("source")]
+    public void CertifiedPreparationCompositionStillRejectsUndocumentedDrift(string defect)
+    {
+        var current = Current.Value;
+        var rows = current.Symbols.ToArray();
+        var sources = current.Sources.ToArray();
+        var index = Array.FindIndex(rows, s => s.Kind == "method" && s.File.EndsWith("RepositorioCorreo.PreparacionCertificada.cs", StringComparison.Ordinal));
+        Assert.True(index >= 0);
+        if (defect == "signature") rows[index] = rows[index] with { Signature = rows[index].Signature + " unexpected: int" };
+        if (defect == "owner") rows[index] = rows[index] with { Owner = "Nonexistent.CertifiedOwner" };
+        if (defect == "missing") rows = rows.Where((_, i) => i != index).ToArray();
+        if (defect == "source")
+        {
+            var source = Array.FindIndex(sources, s => s.File.EndsWith("RepositorioCorreo.PreparacionCertificada.cs", StringComparison.Ordinal));
+            sources[source] = sources[source] with { Sha256 = new string('0', 64) };
+        }
+        Assert.NotEmpty(Compare(new(sources, rows), current));
     }
     [Fact]
     public void SemanticIdentitiesDistinguishNamespacesAndActualOverloads()

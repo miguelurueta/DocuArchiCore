@@ -56,6 +56,8 @@ Revision de 1.5 (2026-11-20): metadata viva de email_local y DA/docuarchi verifi
 
 - [x] 6.7 Probar el incremento local con dos procesos reales y MySQL desechable: ganador unico, replay, lote, conflicto inactivo, rollback e instantaneas/alias distintos.
 
+- [x] 6.8 Corregir los 13 fallos documentales con contexto Roslyn completo y composicion estricta del delta 248; probar mutaciones, suite completa y preservacion de los nueve diagramas 246.
+
 ## 7. Revision Arquitectonica Antes De Publish
 
 - [ ] 7.1 Ejecutar revision contra backend-architecture-review.
@@ -86,3 +88,7 @@ Se publica exclusivamente el incremento local revisado en PR borrador. MiApp.Rep
 ## Auditoria integral posterior: no confundir focales con cierre
 
 Se auditaron siete repositorios y seis SCRUM Email. Build completo: cero errores y 310 advertencias. Suite completa: 335 casos, 317 correctos, 13 fallos documentales y cinco omitidos; el alcance focal anterior no demuestra la composicion completa. Corregir los validadores historicos que no contemplan 248 y preparar referencias compiladas reproducibles. CI de #793/#231/#794 no inicia jobs por pagos/limite de gasto. architecture-review.json vuelve a pending para la integracion completa. Las tareas de cierre siguen abiertas y el progreso permanece 21/43. Ver Docs/Email/Despacho/Core/SCRUM-248-proveedor-certimail/12-Auditoria-Integral-Email.md. No se enviaron correos, no se escribio en DA ni se modifico Jira.
+
+## Correccion documental verificada 2026-12-09
+
+Tarea 6.8 completada: 29 focales documentales y suite completa de 342 casos (337 correctos, cero fallos, cinco omitidos); build con cero errores. Los 13 fallos anteriores quedan corregidos sin cambiar los inventarios ni los nueve diagramas historicos. Composicion explicita en historical-documentation-composition.json e informe propio 14-Correccion-Validadores-Documentales.md. No se completan las tareas de transporte, cierre integral o CI por este resultado. Progreso actual: 22/44.
