@@ -6,7 +6,7 @@
     "flowRunId":  "02fc1a0d76c04e549d05cb24f7f138bb",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-12-07T15:23:08.5766096Z",
-    "updatedAtUtc":  "2026-12-09T19:50:32.7282819Z",
+    "updatedAtUtc":  "2026-12-09T20:20:49.5886427Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -58,24 +58,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/805",
                                  "number":  805,
-                                 "state":  "ci_failed"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "not_required",
-                                         "runId":  "48367700047",
-                                         "conclusion":  "failed",
+                                         "runId":  "48390679082",
+                                         "conclusion":  "success",
                                          "dependencySha":  "DocuArchi.Api=d3bb3753fe26b8978d66947f2c259a20d2c3dd44;MiApp.DTOs=daddcc7ca357bcb9d43e9afdf420c5631dd01c90;MiApp.Models=bef1dac5208fcd103267be99b39c21a2324e8292;MiApp.Repository=e089614cef42a049616723db2fa9732b3c3c317a;MiApp.Services=5510036ee9a4d6da49daa469c7cb9812bcfe1f4b",
-                                         "lastCheckedAtUtc":  "2026-12-09T19:50:32.7226858Z",
+                                         "lastCheckedAtUtc":  "2026-12-09T20:20:46.5240391Z",
                                          "errorCode":  "",
-                                         "nextAction":  "Repair or explicitly resolve failed/skipped required GitHub checks."
+                                         "nextAction":  "PR is ready to merge."
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "5da2342e0b385542f8036965214a267aab878295",
+                                    "mergedAtUtc":  "2026-12-09T20:20:49.5886427Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "ci_failed"
+                      "status":  "merged"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
