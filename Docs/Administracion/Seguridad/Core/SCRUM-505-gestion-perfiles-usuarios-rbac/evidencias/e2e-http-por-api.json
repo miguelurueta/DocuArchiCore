@@ -1,12 +1,12 @@
 ﻿{
     "issueKey":  "SCRUM-505",
-    "recordedAtUtc":  "2026-12-10T16:14:33.707Z",
+    "recordedAtUtc":  "2026-12-10T21:14:42.608Z",
     "outcome":  "passed",
     "environment":  "Production",
     "transport":  "HTTP TCP",
     "authentication":  "JWT obtenido mediante login real, sin fabricar tokens",
     "mocks":  false,
-    "fixtureDatabase":  "scrum504_fixture_148d4771011f",
+    "fixtureDatabase":  "scrum504_fixture_3362554ce73a",
     "apis":  [
                  {
                      "api":  "R12",
@@ -141,7 +141,7 @@
                       "statusCode":  201,
                       "expected":  201,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000002"
+                      "requestId":  "0HNQN0AE3KC36:00000002"
                   },
                   {
                       "id":  "R12-replay",
@@ -150,7 +150,7 @@
                       "statusCode":  201,
                       "expected":  201,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000003"
+                      "requestId":  "0HNQN0AE3KC36:00000003"
                   },
                   {
                       "id":  "R12-sin-capacidad",
@@ -159,7 +159,7 @@
                       "statusCode":  403,
                       "expected":  403,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000004"
+                      "requestId":  "0HNQN0AE3KC36:00000004"
                   },
                   {
                       "id":  "R12-sin-token",
@@ -168,7 +168,7 @@
                       "statusCode":  401,
                       "expected":  401,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000005"
+                      "requestId":  "0HNQN0AE3KC36:00000005"
                   },
                   {
                       "id":  "R12-lectura-persistida",
@@ -177,7 +177,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000006"
+                      "requestId":  "0HNQN0AE3KC36:00000006"
                   },
                   {
                       "id":  "R13-cambio",
@@ -186,7 +186,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000007"
+                      "requestId":  "0HNQN0AE3KC36:00000007"
                   },
                   {
                       "id":  "R13-replay",
@@ -195,7 +195,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000008"
+                      "requestId":  "0HNQN0AE3KC36:00000008"
                   },
                   {
                       "id":  "R13-sin-capacidad",
@@ -204,7 +204,7 @@
                       "statusCode":  403,
                       "expected":  403,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000009"
+                      "requestId":  "0HNQN0AE3KC36:00000009"
                   },
                   {
                       "id":  "R13-sin-token",
@@ -213,7 +213,7 @@
                       "statusCode":  401,
                       "expected":  401,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:0000000A"
+                      "requestId":  "0HNQN0AE3KC36:0000000A"
                   },
                   {
                       "id":  "R13-lectura-persistida",
@@ -222,7 +222,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:0000000B"
+                      "requestId":  "0HNQN0AE3KC36:0000000B"
                   },
                   {
                       "id":  "revision-activar",
@@ -231,7 +231,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:0000000C"
+                      "requestId":  "0HNQN0AE3KC36:0000000C"
                   },
                   {
                       "id":  "R14-cambio",
@@ -240,7 +240,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:0000000D"
+                      "requestId":  "0HNQN0AE3KC36:0000000D"
                   },
                   {
                       "id":  "R14-replay",
@@ -249,7 +249,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:0000000E"
+                      "requestId":  "0HNQN0AE3KC36:0000000E"
                   },
                   {
                       "id":  "R14-sin-capacidad",
@@ -258,7 +258,7 @@
                       "statusCode":  403,
                       "expected":  403,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:0000000F"
+                      "requestId":  "0HNQN0AE3KC36:0000000F"
                   },
                   {
                       "id":  "R14-sin-token",
@@ -267,7 +267,7 @@
                       "statusCode":  401,
                       "expected":  401,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000010"
+                      "requestId":  "0HNQN0AE3KC36:00000010"
                   },
                   {
                       "id":  "R14-lectura-persistida",
@@ -276,7 +276,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000011"
+                      "requestId":  "0HNQN0AE3KC36:00000011"
                   },
                   {
                       "id":  "revision-asignar",
@@ -285,7 +285,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000012"
+                      "requestId":  "0HNQN0AE3KC36:00000012"
                   },
                   {
                       "id":  "R08-cambio",
@@ -294,7 +294,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000013"
+                      "requestId":  "0HNQN0AE3KC36:00000013"
                   },
                   {
                       "id":  "R08-replay",
@@ -303,7 +303,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000014"
+                      "requestId":  "0HNQN0AE3KC36:00000014"
                   },
                   {
                       "id":  "R08-sin-capacidad",
@@ -312,7 +312,7 @@
                       "statusCode":  403,
                       "expected":  403,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000015"
+                      "requestId":  "0HNQN0AE3KC36:00000015"
                   },
                   {
                       "id":  "R08-sin-token",
@@ -321,7 +321,7 @@
                       "statusCode":  401,
                       "expected":  401,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000016"
+                      "requestId":  "0HNQN0AE3KC36:00000016"
                   },
                   {
                       "id":  "R08-lectura-persistida",
@@ -330,7 +330,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000017"
+                      "requestId":  "0HNQN0AE3KC36:00000017"
                   },
                   {
                       "id":  "revision-revocar",
@@ -339,7 +339,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000018"
+                      "requestId":  "0HNQN0AE3KC36:00000018"
                   },
                   {
                       "id":  "R09-cambio",
@@ -348,7 +348,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000019"
+                      "requestId":  "0HNQN0AE3KC36:00000019"
                   },
                   {
                       "id":  "R09-replay",
@@ -357,7 +357,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:0000001A"
+                      "requestId":  "0HNQN0AE3KC36:0000001A"
                   },
                   {
                       "id":  "R09-sin-capacidad",
@@ -366,7 +366,7 @@
                       "statusCode":  403,
                       "expected":  403,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:0000001B"
+                      "requestId":  "0HNQN0AE3KC36:0000001B"
                   },
                   {
                       "id":  "R09-sin-token",
@@ -375,7 +375,7 @@
                       "statusCode":  401,
                       "expected":  401,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:0000001C"
+                      "requestId":  "0HNQN0AE3KC36:0000001C"
                   },
                   {
                       "id":  "R09-lectura-persistida",
@@ -384,7 +384,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:0000001D"
+                      "requestId":  "0HNQN0AE3KC36:0000001D"
                   },
                   {
                       "id":  "revision-desactivar",
@@ -393,7 +393,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:0000001E"
+                      "requestId":  "0HNQN0AE3KC36:0000001E"
                   },
                   {
                       "id":  "R15-cambio",
@@ -402,7 +402,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:0000001F"
+                      "requestId":  "0HNQN0AE3KC36:0000001F"
                   },
                   {
                       "id":  "R15-replay",
@@ -411,7 +411,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000020"
+                      "requestId":  "0HNQN0AE3KC36:00000020"
                   },
                   {
                       "id":  "R15-sin-capacidad",
@@ -420,7 +420,7 @@
                       "statusCode":  403,
                       "expected":  403,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000021"
+                      "requestId":  "0HNQN0AE3KC36:00000021"
                   },
                   {
                       "id":  "R15-sin-token",
@@ -429,7 +429,7 @@
                       "statusCode":  401,
                       "expected":  401,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000022"
+                      "requestId":  "0HNQN0AE3KC36:00000022"
                   },
                   {
                       "id":  "R15-lectura-persistida",
@@ -438,7 +438,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000023"
+                      "requestId":  "0HNQN0AE3KC36:00000023"
                   },
                   {
                       "id":  "R01-consulta",
@@ -447,7 +447,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000024"
+                      "requestId":  "0HNQN0AE3KC36:00000024"
                   },
                   {
                       "id":  "R01-sin-capacidad",
@@ -456,7 +456,7 @@
                       "statusCode":  403,
                       "expected":  403,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000025"
+                      "requestId":  "0HNQN0AE3KC36:00000025"
                   },
                   {
                       "id":  "R01-sin-token",
@@ -465,7 +465,7 @@
                       "statusCode":  401,
                       "expected":  401,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000026"
+                      "requestId":  "0HNQN0AE3KC36:00000026"
                   },
                   {
                       "id":  "R02-consulta",
@@ -474,7 +474,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000027"
+                      "requestId":  "0HNQN0AE3KC36:00000027"
                   },
                   {
                       "id":  "R02-sin-capacidad",
@@ -483,7 +483,7 @@
                       "statusCode":  403,
                       "expected":  403,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000028"
+                      "requestId":  "0HNQN0AE3KC36:00000028"
                   },
                   {
                       "id":  "R02-sin-token",
@@ -492,7 +492,7 @@
                       "statusCode":  401,
                       "expected":  401,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000029"
+                      "requestId":  "0HNQN0AE3KC36:00000029"
                   },
                   {
                       "id":  "R03-consulta",
@@ -501,7 +501,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:0000002A"
+                      "requestId":  "0HNQN0AE3KC36:0000002A"
                   },
                   {
                       "id":  "R03-sin-capacidad",
@@ -510,7 +510,7 @@
                       "statusCode":  403,
                       "expected":  403,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:0000002B"
+                      "requestId":  "0HNQN0AE3KC36:0000002B"
                   },
                   {
                       "id":  "R03-sin-token",
@@ -519,7 +519,7 @@
                       "statusCode":  401,
                       "expected":  401,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:0000002C"
+                      "requestId":  "0HNQN0AE3KC36:0000002C"
                   },
                   {
                       "id":  "R04-consulta",
@@ -528,7 +528,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:0000002D"
+                      "requestId":  "0HNQN0AE3KC36:0000002D"
                   },
                   {
                       "id":  "R04-sin-capacidad",
@@ -537,7 +537,7 @@
                       "statusCode":  403,
                       "expected":  403,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:0000002E"
+                      "requestId":  "0HNQN0AE3KC36:0000002E"
                   },
                   {
                       "id":  "R04-sin-token",
@@ -546,7 +546,7 @@
                       "statusCode":  401,
                       "expected":  401,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:0000002F"
+                      "requestId":  "0HNQN0AE3KC36:0000002F"
                   },
                   {
                       "id":  "R05-consulta",
@@ -555,7 +555,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000030"
+                      "requestId":  "0HNQN0AE3KC36:00000030"
                   },
                   {
                       "id":  "R05-sin-capacidad",
@@ -564,7 +564,7 @@
                       "statusCode":  403,
                       "expected":  403,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000031"
+                      "requestId":  "0HNQN0AE3KC36:00000031"
                   },
                   {
                       "id":  "R05-sin-token",
@@ -573,7 +573,7 @@
                       "statusCode":  401,
                       "expected":  401,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000032"
+                      "requestId":  "0HNQN0AE3KC36:00000032"
                   },
                   {
                       "id":  "R06-consulta",
@@ -582,7 +582,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000033"
+                      "requestId":  "0HNQN0AE3KC36:00000033"
                   },
                   {
                       "id":  "R06-sin-capacidad",
@@ -591,7 +591,7 @@
                       "statusCode":  403,
                       "expected":  403,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000034"
+                      "requestId":  "0HNQN0AE3KC36:00000034"
                   },
                   {
                       "id":  "R06-sin-token",
@@ -600,7 +600,7 @@
                       "statusCode":  401,
                       "expected":  401,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000035"
+                      "requestId":  "0HNQN0AE3KC36:00000035"
                   },
                   {
                       "id":  "R07-consulta",
@@ -609,7 +609,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000036"
+                      "requestId":  "0HNQN0AE3KC36:00000036"
                   },
                   {
                       "id":  "R07-sin-capacidad",
@@ -618,7 +618,7 @@
                       "statusCode":  403,
                       "expected":  403,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000037"
+                      "requestId":  "0HNQN0AE3KC36:00000037"
                   },
                   {
                       "id":  "R07-sin-token",
@@ -627,7 +627,7 @@
                       "statusCode":  401,
                       "expected":  401,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000038"
+                      "requestId":  "0HNQN0AE3KC36:00000038"
                   },
                   {
                       "id":  "R16-consulta",
@@ -636,7 +636,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000039"
+                      "requestId":  "0HNQN0AE3KC36:00000039"
                   },
                   {
                       "id":  "R16-sin-capacidad",
@@ -645,7 +645,7 @@
                       "statusCode":  403,
                       "expected":  403,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:0000003A"
+                      "requestId":  "0HNQN0AE3KC36:0000003A"
                   },
                   {
                       "id":  "R16-sin-token",
@@ -654,7 +654,7 @@
                       "statusCode":  401,
                       "expected":  401,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:0000003B"
+                      "requestId":  "0HNQN0AE3KC36:0000003B"
                   },
                   {
                       "id":  "R17-consulta",
@@ -663,7 +663,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:0000003C"
+                      "requestId":  "0HNQN0AE3KC36:0000003C"
                   },
                   {
                       "id":  "R17-sin-capacidad",
@@ -672,7 +672,7 @@
                       "statusCode":  403,
                       "expected":  403,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:0000003D"
+                      "requestId":  "0HNQN0AE3KC36:0000003D"
                   },
                   {
                       "id":  "R17-sin-token",
@@ -681,7 +681,7 @@
                       "statusCode":  401,
                       "expected":  401,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:0000003E"
+                      "requestId":  "0HNQN0AE3KC36:0000003E"
                   },
                   {
                       "id":  "R18-consulta",
@@ -690,7 +690,7 @@
                       "statusCode":  200,
                       "expected":  200,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:0000003F"
+                      "requestId":  "0HNQN0AE3KC36:0000003F"
                   },
                   {
                       "id":  "R18-sin-capacidad",
@@ -699,7 +699,7 @@
                       "statusCode":  403,
                       "expected":  403,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000040"
+                      "requestId":  "0HNQN0AE3KC36:00000040"
                   },
                   {
                       "id":  "R18-sin-token",
@@ -708,7 +708,7 @@
                       "statusCode":  401,
                       "expected":  401,
                       "passed":  true,
-                      "requestId":  "0HNQMR2N18MPM:00000041"
+                      "requestId":  "0HNQN0AE3KC36:00000041"
                   }
               ],
     "realDatabaseRbacWrites":  0,

@@ -7401,7 +7401,7 @@
       "endpoint": "No aplica",
       "typeKind": "No aplica",
       "baseType": "No aplica",
-      "description": "Lee el estado completo para revisar impacto, después de autorizar consulta y operación."
+      "description": "Reautoriza y resuelve replay antes del callback de intencion nueva. Lee estado completo, distingue expectativa obsoleta de huella obsoleta y conserva motivo/recurso/estados internos canonicos antes de mutar; solo confirma recurso y evento cuando las expectativas coinciden."
     },
     {
       "id": "MiApp.Repository|M:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacGestionPerfilesRepository.LeerEstadoCompletoGestionRbacAsync(MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacSesionRepositorio,MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacComandoCompartido,System.Boolean)",
@@ -8635,7 +8635,7 @@
       "endpoint": "No aplica",
       "typeKind": "No aplica",
       "baseType": "No aplica",
-      "description": "Construye el error HTTP Production con causa preservada y diagnostico controlado. En conflicto de crear_perfil por codigo existente precisa UserMessage y TechnicalCode sin cambiar HTTP/Code ni reclasificar otros conflictos."
+      "description": "Proyecta error HTTP Production compatible con diagnostico controlado y correlacion. Precisa codigo existente, estado esperado e impacto obsoletos solo con causa acreditada; expone estados canonicos conocidos, conserva contexto desconocido y prioridad de commit incierto, sin divulgar Data ni valores privados."
     },
     {
       "id": "MiApp.Services|M:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacRespuestaHttp.#ctor(System.Int32,MiApp.DTOs.DTOs.Utilidades.AppResponses{System.Object})",
@@ -14216,8 +14216,8 @@
   ],
   "review": {
     "reviewedBy": "Codex",
-    "reviewedAtUtc": "2026-12-10T16:18:56.453129+00:00",
-    "sourceDigest": "6dbd230a8f7ec97dd129faa515dfff7372c280c9c26ba039c1553b59e51f0e33",
+    "reviewedAtUtc": "2026-12-10T21:37:31.247985+00:00",
+    "sourceDigest": "ac9df7856619d01b494fd20069e1cbfb16a9298225b75fcae6153a0dff8f0cb4",
     "explanation": "Contraste de las fuentes aplicadas: seis comandos, revisión R02 en un snapshot y filtro R06; guardas, callback de intención nueva, evento atómico, replay histórico, privacidad y resultados observados por HTTP/MySQL. Las ocho rutas sin cambios se registran como antecedente con enlaces a SCRUM-504. No acredita despliegue ni React. Secuencias revisadas con salida de error alternativa y corte desde el último paso alcanzado; creación excluye no-op. Notas Mermaid sin separadores que alteren la sintaxis.",
     "pending": []
   }

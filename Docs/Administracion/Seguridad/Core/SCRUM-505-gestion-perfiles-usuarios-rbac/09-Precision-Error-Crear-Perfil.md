@@ -15,3 +15,9 @@ Pruebas: 120/120 backend y 16/16 APIs HTTP TCP en la ultima ejecucion. Tres caso
 Fuentes: MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs y pruebas de administracion en DocuArchi.Api. Traspaso normativo: [ERR](../../../../Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md), [LEG](../../../../Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md), [DOC](../../../../Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md); la referencia canonica permanece en TRASPASO-REPOS.md.
 
 Swagger conserva un pendiente separado (7.7) de declarar estados/esquema de error. Esta precision del mensaje no resuelve por si sola ese faltante documental.
+
+## Comprobacion visible posterior a la entrega local
+
+Host primario actualizado mediante local-delivery development: verified, compilacion Debug completa correcta. Release completo posterior correcto, con referencias ausentes tratadas como error. Sobre docuarchi se repitio el POST del codigo E2E existente: 409, UserMessage especifico, TechnicalCode=RBAC_PERFIL_CODIGO_EXISTENTE, misma semantica de Code/message y RequestId real. SQL confirma cero perfiles/eventos nuevos y tablas RBAC preexistentes sin cambios. [Respuesta real y aserciones](evidencias/error-crear-codigo-existente-real.json).
+
+El informe local conserva el error generico anterior como antecedente y agrega R12-conflicto-preciso.html con la version corregida. La primera comparacion local del mensaje perdio una tilde por codificacion del script auxiliar; se corrigio el comparador y la repeticion completa paso. El servidor ya devolvia la cadena correcta; no se modifico de nuevo el runtime por esa incidencia del comparador.

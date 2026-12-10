@@ -1,0 +1,85 @@
+{
+  "issueKey": "SCRUM-505",
+  "api": "R13",
+  "database": "docuarchi",
+  "recordedAtUtc": "2026-12-10T19:50:13.556Z",
+  "authorization": "Usuario: continuamos con Editar perfil",
+  "actorId": 141,
+  "id_perfil": 9,
+  "httpStatus": 200,
+  "outcome": "passed",
+  "request": {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:46838/api/administracion/seguridad/rbac/perfiles/PERFIL_REVISION_RBAC_20261210",
+    "body": {
+      "Nombre": "Perfil de revision RBAC editado",
+      "Descripcion": "Nombre y descripcion actualizados mediante la API de edicion de perfiles.",
+      "NombreEsperado": "Perfil de revision RBAC",
+      "DescripcionEsperada": "Registro creado mediante API para revision directa en adm_perfil.",
+      "Motivo": "Prueba real de editar perfil solicitada por el usuario; responsable 141.",
+      "EstadoEsperado": "inactivo"
+    }
+  },
+  "response": {
+    "success": true,
+    "message": "OK",
+    "data": {
+      "CambioAplicado": true,
+      "EstadoAnterior": "inactivo",
+      "EstadoActual": "inactivo",
+      "Reproducido": false,
+      "UsuariosAfectados": 0,
+      "RequiereNuevoLogin": false
+    },
+    "meta": {
+      "Total": 0,
+      "Page": 0,
+      "PageSize": 0,
+      "Status": "success",
+      "RequestId": "0HNQMRDGST8B2:00000002",
+      "ResponseVersion": null,
+      "RetryAfterMs": null,
+      "Metadata": null
+    },
+    "errors": null
+  },
+  "before": {
+    "id_perfil": 9,
+    "codigo": "PERFIL_REVISION_RBAC_20261210",
+    "nombre": "Perfil de revision RBAC",
+    "descripcion": "Registro creado mediante API para revision directa en adm_perfil.",
+    "activo": false,
+    "creado_por": 141,
+    "creado_en": "2026-12-10T16:50:49",
+    "actualizado_por": null,
+    "actualizado_en": null
+  },
+  "after": {
+    "id_perfil": 9,
+    "codigo": "PERFIL_REVISION_RBAC_20261210",
+    "nombre": "Perfil de revision RBAC editado",
+    "descripcion": "Nombre y descripcion actualizados mediante la API de edicion de perfiles.",
+    "activo": false,
+    "creado_por": 141,
+    "creado_en": "2026-12-10T16:50:49",
+    "actualizado_por": 141,
+    "actualizado_en": "2026-12-10T19:50:13"
+  },
+  "newAuditEventId": 7,
+  "assertions": {
+    "http200": true,
+    "changed": true,
+    "statePreserved": true,
+    "metadataPersisted": true,
+    "codeAndIdPreserved": true,
+    "creationPreserved": true,
+    "updateAuthor": true,
+    "oneNewAuditEvent": true,
+    "auditCorrelation": true,
+    "relationshipsPreserved": true,
+    "otherProfilesPreserved": true,
+    "noEffectiveAccessChange": true,
+    "readAfterMatches": true
+  },
+  "verificationSql": "SELECT id_perfil, codigo, nombre, descripcion, activo, creado_por, creado_en, actualizado_por, actualizado_en\nFROM docuarchi.adm_perfil\nWHERE id_perfil = 9;"
+}

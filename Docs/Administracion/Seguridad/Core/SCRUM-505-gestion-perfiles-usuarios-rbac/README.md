@@ -20,3 +20,5 @@ Antecedente [SCRUM-504](../SCRUM-504-base-segura-consultas-rbac/README.md), cuyo
 [Validaci?n visible con datos reales](08-Validacion-Visible-Datos-Reales.md): recorrido individual adicional sobre docuarchi, con informes locales verificables.
 
 [Precision del error de codigo existente](09-Precision-Error-Crear-Perfil.md): HTTP/Code compatibles y mensaje accionable.
+
+[Precision de conflictos de estado e impacto](10-Precision-Conflictos-Revision.md).

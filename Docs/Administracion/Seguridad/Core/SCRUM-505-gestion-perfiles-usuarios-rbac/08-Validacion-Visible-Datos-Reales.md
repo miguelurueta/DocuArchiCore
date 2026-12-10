@@ -39,3 +39,23 @@ Para completar R08/R09 con cambio real falta un destinatario distinto del actor 
 Se a?adi? una solicitud con el c?digo existente y nueva intenci?n: HTTP 409, RBAC_ESTADO_EN_CONFLICTO, errors[].UserMessage y meta.RequestId/Metadata con Stage=concurrencia, Operation=crear_perfil, TechnicalCode=NO_ADDITIONAL_CAUSE y detalle controlado. Sin perfil ni evento adicional, confirmado por SELECT antes/despu?s. El recorrido visible acumula 25 solicitudes. El detalle est? en R12-conflicto.html y R12-conflicto-real.json dentro del informe local. El JSON 201 anterior contiene errors=null por tratarse de ?xito.
 
 Hallazgo de contrato documental: las acciones del controlador de gesti?n declaran expl?citamente solo el HTTP de ?xito mediante ProducesResponseType; faltan las declaraciones de errores aplicables para que Swagger describa el envelope existente. El comportamiento HTTP real de error s? se comprob?. Se registra una tarea pendiente para completar esas declaraciones y contrastar el OpenAPI generado, sin crear otro formato de errores.
+
+## Registro nuevo conservado para revision directa
+
+El usuario solicito crear un registro nuevo para revisarlo en la tabla. POST real con actor 141 sobre docuarchi: 201; perfil id=9, codigo PERFIL_REVISION_RBAC_20261210, nombre Perfil de revision RBAC, activo=0. SQL confirmo la fila, creado_por=141, sin permisos ni usuarios vinculados y evento de creacion id=6 con la misma correlacion. El registro queda conservado para revision; no se ejecutaron edicion/activacion ni otros pasos sobre este perfil. [Evidencia y SELECT](evidencias/registro-real-revision-perfil.json).
+
+## Edicion posterior del registro 9
+
+Por solicitud del usuario se ejecuto PATCH real del perfil PERFIL_REVISION_RBAC_20261210 con actor 141: HTTP 200, CambioAplicado=true. Nombre final: Perfil de revision RBAC editado. Descripcion final: Nombre y descripcion actualizados mediante la API de edicion de perfiles. Conserva codigo, estado inactivo y autoria/fecha de creacion; actualizado_por=141. SQL y GET posterior coinciden, evento nuevo id=7 y 13/13 comprobaciones aprobadas, sin cambios en relaciones ni otros perfiles. [Entrada, salida y estado](evidencias/edicion-real-revision-perfil.json). Informe local: .tmp/scrum505-validacion-visible/PERFIL_REVISION_RBAC_20261210/editar-perfil.html.
+
+## Error real de edicion con NombreEsperado antiguo
+
+Sobre el perfil 9 se envio el nombre esperado anterior a la edicion, conservando EstadoEsperado=inactivo y descripcion esperada vigente. Respuesta real 409, Code=RBAC_ESTADO_EN_CONFLICTO, Stage=concurrencia, Operation=comparar_metadatos. El perfil conserva sus valores y los dos eventos previos; 11 comprobaciones HTTP/SQL correctas. UserMessage sigue generico y TechnicalCode=NO_ADDITIONAL_CAUSE: se registra hallazgo pendiente para precisar la causa funcional y la accion de recarga. No declarar aprobada la calidad de ese mensaje solo porque se rechazo correctamente. [Entrada, salida y comprobaciones](evidencias/error-edicion-real-metadatos-obsoletos.json).
+
+## Activacion posterior del registro 9
+
+Por solicitud del usuario se reviso el impacto y se ejecuto POST /perfiles/PERFIL_REVISION_RBAC_20261210/activar con actor 141. Respuesta 200: CambioAplicado=true, inactivo a activo, cero usuarios afectados y sin requerir nuevo login por tratarse de un perfil vacio. SQL y GET posterior confirman activo=1, actualizado_por=141, mismo codigo/nombre/descripcion y creacion original; evento de activacion id=8 con la correlacion de la peticion. 14/14 comprobaciones correctas, sin cambios de relaciones u otros perfiles. El perfil se deja activo para revision, sin ejecutar otras operaciones. [Entrada, salida y comprobaciones](evidencias/activacion-real-revision-perfil.json). Informe local: .tmp/scrum505-validacion-visible/PERFIL_REVISION_RBAC_20261210/activar-perfil.html.
+
+## Error real de activacion con revision anterior
+
+Se repitio la intencion de activar el perfil 9 con EstadoEsperado=inactivo y la huella anterior, usando clave nueva; el perfil ya estaba activo. Respuesta 409, RBAC_ESTADO_EN_CONFLICTO, Stage=concurrencia, Operation=comparar_revision. SQL verifica fila identica, activo=1 y tres eventos antes/despues. 12 comprobaciones de contrato/conservacion correctas; el UserMessage y diagnostico siguen genericos y se registran como hallazgo, no como calidad de mensaje aprobada. Este caso combina estado y huella obsoletos y no acredita sus rechazos por separado. Una repeticion con la clave original seria replay y debe conservar el exito anterior. [Entrada, salida y SQL](evidencias/error-activacion-real-revision-obsoleta.json).

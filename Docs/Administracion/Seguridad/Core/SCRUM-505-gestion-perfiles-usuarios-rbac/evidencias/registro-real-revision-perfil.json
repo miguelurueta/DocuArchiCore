@@ -1,0 +1,25 @@
+{
+  "issueKey": "SCRUM-505",
+  "recordedAtUtc": "2026-12-10T16:50:49.154Z",
+  "authorization": "Usuario: quiero un registro de verdad y poder revisarlo en la tabla",
+  "database": "docuarchi",
+  "actorId": 141,
+  "httpStatus": 201,
+  "outcome": "passed",
+  "id_perfil": 9,
+  "codigo": "PERFIL_REVISION_RBAC_20261210",
+  "activo": 0,
+  "id_evento": 6,
+  "requestId": "0HNQMRDGST8B1:00000002",
+  "retainedForUserReview": true,
+  "assertions": {
+    "http201": true,
+    "newRow": true,
+    "rowFields": true,
+    "oneAuditEvent": true,
+    "matchingRequestId": true,
+    "emptyProfile": true,
+    "existingBusinessUnchanged": true
+  },
+  "verificationSql": "SELECT id_perfil, codigo, nombre, descripcion, activo, creado_por, creado_en\nFROM docuarchi.adm_perfil\nWHERE id_perfil = 9;"
+}

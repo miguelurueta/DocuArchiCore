@@ -1,6 +1,6 @@
 # Pruebas y evidencia SCRUM-505
 
-120/120 correctas, cero fallos y cero omitidas en la ultima ejecucion (116 anteriores y cuatro casos de precision/compatibilidad del error de creacion). Runtime .NET 10, MySql.Data 9.5, DapperCrudEngine y host HTTP Production. MySQL 5.1.37-community del entorno actual, usando base sintética `scrum504_fixture_<nonce>` independiente de docuarchi, con marcador de propietario y eliminación verificada en finally. La creación del fixture es externa a la API; ninguna ruta/constructor provisiona tablas o datos. [Resultados y hashes de las fuentes aplicadas](evidencias/resultados-pruebas.json). Evidencia detallada: `openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json`.
+130/130 correctas, cero fallos y cero omitidas en la ultima ejecucion. Se conservan las ejecuciones anteriores como antecedentes. Runtime .NET 10, MySql.Data 9.5, DapperCrudEngine y host HTTP Production. MySQL 5.1.37-community del entorno actual, usando base sintética `scrum504_fixture_<nonce>` independiente de docuarchi, con marcador de propietario y eliminación verificada en finally. La creación del fixture es externa a la API; ninguna ruta/constructor provisiona tablas o datos. [Resultados y hashes de las fuentes aplicadas](evidencias/resultados-pruebas.json). Evidencia detallada: `openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json`.
 
 ## Cobertura observada
 
@@ -43,3 +43,7 @@ La nueva [matriz por API](07-Matriz-E2E-Por-Api.md) acredita 16/16 APIs mediante
 ## Precision del error al crear perfil
 
 Nueva ejecucion: 120/120 pruebas y 16/16 APIs TCP correctas, sin omisiones y con fixture eliminado. Tres casos HTTP Production distinguen codigo existente de conflicto de metadatos/idempotencia; un caso MySQL real acredita duplicado exacto/equivalente por collation, sin nuevo perfil ni evento. [Contrato y detalle](09-Precision-Error-Crear-Perfil.md). La respuesta visible del host primario debe repetirse despues de actualizar la entrega local; no se atribuye a un proceso que sigue cargando la version anterior.
+
+## Precision de conflictos de estado e impacto
+
+130/130 pruebas correctas y 16/16 APIs HTTP TCP. Nueve nuevos casos HTTP Production validan causa de estado/huella, fallback desconocido/no canonico, privacidad y commit incierto; un caso de integracion prueba separadamente ambas causas en activar, desactivar, asignar y revocar, con datos MySQL reales aislados y sin cambios/eventos de comandos rechazados. El fixture se elimino. [Contrato y limites](10-Precision-Conflictos-Revision.md). La repeticion visible sobre docuarchi requiere actualizar primero el host primario.
