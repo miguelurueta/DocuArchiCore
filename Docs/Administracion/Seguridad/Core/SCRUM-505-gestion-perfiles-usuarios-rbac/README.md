@@ -1,0 +1,16 @@
+# SCRUM-505 — Gestión de perfiles y membresías
+
+| API | Ruta | Objetivo | Función y contrato |
+|---|---|---|---|
+| R08 | POST /usuarios/{usuarioId}/perfiles/{perfilCodigo}/asignar | Asignar o reactivar explícitamente el perfil a un tercero, conservando sus otros perfiles. | [AsignarPerfilAUsuarioGestionRbacAsync](Apis/R08-AsignarPerfilAUsuarioGestionRbac.md) |
+| R09 | POST /usuarios/{usuarioId}/perfiles/{perfilCodigo}/revocar | Revocar exclusivamente el vínculo usuario-perfil elegido, conservando sus otras vías. | [RevocarPerfilDeUsuarioGestionRbacAsync](Apis/R09-RevocarPerfilDeUsuarioGestionRbac.md) |
+| R12 | POST /perfiles | Crear un perfil con código único, vacío e inactivo, con auditoría atómica. | [CrearPerfilAdministrativoRbacAsync](Apis/R12-CrearPerfilAdministrativoRbac.md) |
+| R13 | PATCH /perfiles/{perfilCodigo} | Editar únicamente nombre y descripción con comprobación del estado y de los valores anteriores. | [EditarMetadatosPerfilAdministrativoRbacAsync](Apis/R13-EditarMetadatosPerfilAdministrativoRbac.md) |
+| R14 | POST /perfiles/{perfilCodigo}/activar | Activar un perfil revisando el contenido y las relaciones que recuperarían efecto. | [ActivarPerfilAdministrativoRbacAsync](Apis/R14-ActivarPerfilAdministrativoRbac.md) |
+| R15 | POST /perfiles/{perfilCodigo}/desactivar | Desactivar globalmente el perfil preservando relaciones y trazabilidad. | [DesactivarPerfilAdministrativoRbacAsync](Apis/R15-DesactivarPerfilAdministrativoRbac.md) |
+| R02 | GET /perfiles/{perfilCodigo} | Conservar el detalle existente y añadir revisión opcional del impacto en la misma lectura autorizada. | [ConsultarDetallePerfilRbacAsync](Apis/R02-ConsultarDetallePerfilRbac.md) |
+| R06 | GET /usuarios/{usuarioId}/perfiles | Consultar un vínculo exacto usuario-perfil con su estado independiente y paginación compatible. | [ConsultarPerfilesAsignadosAlUsuarioRbacAsync](Apis/R06-ConsultarPerfilesAsignadosAlUsuarioRbac.md) |
+
+[Resumen](01-Resumen.md) · [Cambios](02-Cambios-Tecnicos.md) · [Casos](02-Modelo-De-Requerimientos.md) · [Funciones](04-Funciones.md) · [Pruebas](05-Pruebas.md) · [Contratos](05-Contratos-Api.md) · [Consumo frontend](06-Documento-Tecnico-Frontend.md) · [Diagramas](Diagramas/README.md).
+
+Antecedente [SCRUM-504](../SCRUM-504-base-segura-consultas-rbac/README.md), cuyo soporte y evidencias se conservan separados. SCRUM-506 y React quedan fuera del alcance.

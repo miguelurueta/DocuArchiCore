@@ -1,12 +1,13 @@
 ## Why
 
-Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reducir trabajo manual y mantener consistencia.
+La base SCRUM-504 ya entrega consultas, autoridad vigente y soporte durable. Faltan seis comandos administrativos para gestionar perfiles y sus membresías con revisión de impacto, concurrencia, idempotencia y auditoría.
 
 ## What Changes
 
-- Crear artefactos base del cambio a partir del issue SCRUM-505.
-- Usar summary y description de Jira como contexto inicial de propuesta.
-- Dejar el cambio listo para refinamiento en design.md, tasks.md y specs/.
+- Implementar R08/R09/R12/R13/R14/R15 reutilizando el soporte de SCRUM-504.
+- Ampliar R06 con PerfilCodigo y R02 con revisión opcional del impacto.
+- Acreditar contratos HTTP Production, MySQL aislado, documentación y reconstrucción final multi-repo.
+- Preservar React, login, menú y esquema existente; R10/R11 pertenecen a SCRUM-506.
 
 ## Capabilities
 

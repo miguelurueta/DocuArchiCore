@@ -1,0 +1,26 @@
+# R15 — Desactivar globalmente el perfil preservando relaciones y trazabilidad.
+
+`POST /api/administracion/seguridad/rbac/perfiles/{perfilCodigo}/desactivar`
+
+Capacidad: `ADM_RBAC_PERFIL_ESTADO`. Actor y ámbito se acreditan en servidor.
+
+```http
+Idempotency-Key: 40a87478-e0c2-4a8f-a0ed-e75f0de686bd
+Content-Type: application/json
+```
+Perfil reservado o propio del actor prohibido. No borra relaciones ni personas. Cuenta solo cambios efectivos considerando otros perfiles; no modifica los tokens emitidos. Estado ya inactivo con expectativas e impacto coincidentes admite no-op.
+
+Contrato de entrada: `RbacCambioEstadoDto`; claves/motivos no se registran ni se publican. Resultado: seis campos CambioAplicado, EstadoAnterior, EstadoActual, Reproducido, UsuariosAfectados y RequiereNuevoLogin. Estado HTTP 200 conservado en replay. Expectativa obsoleta o misma clave con intención diferente devuelve 409; no se transforma en no-op.
+
+400 intención/filtros inválidos; 401 no autenticado; 403 capacidad/delegación prohibida; 404 recurso ausente después de autorizar; 409 expectativa/huella/clave en conflicto; 503 dependencia o confirmación incierta; 500 causa no clasificada controlada.
+
+- [Caso de uso](../Diagramas/DesactivarPerfilAdministrativoRbac/01-Casos-De-Uso.md)
+- [Secuencia](../Diagramas/DesactivarPerfilAdministrativoRbac/02-Secuencia.md)
+- [Estados](../Diagramas/DesactivarPerfilAdministrativoRbac/03-Estados.md)
+- [Clases](../Diagramas/DesactivarPerfilAdministrativoRbac/04-Clases.md)
+
+Caso `UC-06`; origen RQ-12 y D-01..D-08.
+
+`DesactivarPerfilAdministrativoRbacAsync(perfilCodigo: string, solicitud: MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacCambioEstadoDto, clave: string?, cancellationToken: System.Threading.CancellationToken): System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult>`
+`DesactivarPerfilAdministrativoRbacAsync(principal: System.Security.Claims.ClaimsPrincipal, perfilCodigo: string, solicitud: MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacCambioEstadoDto, clave: string?, requestId: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacRespuestaHttp>`
+`EjecutarGestionPerfilOAsignacionRbacAsync(contexto: MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacAdministracionContexto, comando: MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacComandoCompartido, requestId: string, revisar: System.Func<MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacEstadoGestion, MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacImpactoGestion>, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacComandoConfirmado>`

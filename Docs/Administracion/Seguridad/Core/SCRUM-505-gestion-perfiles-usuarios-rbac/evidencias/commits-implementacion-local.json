@@ -1,0 +1,60 @@
+{
+  "issueKey": "SCRUM-505",
+  "recordedAtUtc": "2026-12-10T13:59:09.401209+00:00",
+  "scope": "Commits locales revisados; sin push ni merge remoto",
+  "repos": [
+    {
+      "repo": "MiApp.DTOs",
+      "commit": "3f5a3310a3f9d98891a1b69aaadd88f61a6fac60",
+      "previous": "daddcc7ca357bcb9d43e9afdf420c5631dd01c90",
+      "files": [
+        "DTOs/Administracion/Seguridad/Rbac/RbacGestionPerfilesDtos.cs",
+        "DTOs/Administracion/Seguridad/Rbac/RbacAdministracionConsultasDtos.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.Models",
+      "commit": "3c1ad57547c51f1fd5a31bb8d1b92e3d34a039e6",
+      "previous": "bef1dac5208fcd103267be99b39c21a2324e8292",
+      "files": [
+        "Models/Administracion/Seguridad/Rbac/RbacComandoCompartido.cs",
+        "Models/Administracion/Seguridad/Rbac/RbacGestionPerfilesModels.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.Repository",
+      "commit": "ff2111e9ca9180d6c7e603bc2fdcfe51bc1e4d7f",
+      "previous": "e089614cef42a049616723db2fa9732b3c3c317a",
+      "files": [
+        "Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs",
+        "Repositorio/Administracion/Seguridad/Rbac/RbacRegistroComandoRepository.cs",
+        "Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs",
+        "Repositorio/Administracion/Seguridad/Rbac/RbacGestionPerfilesRepository.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.Services",
+      "commit": "b3e715fb23c9c91cde4301b65869a1fcfee41d8a",
+      "previous": "5510036ee9a4d6da49daa469c7cb9812bcfe1f4b",
+      "files": [
+        "Service/Administracion/Seguridad/Rbac/RbacImpactoGestionService.cs",
+        "Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs",
+        "Service/Administracion/Seguridad/Rbac/RbacAdministracionMapping.cs",
+        "Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs"
+      ]
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "commit": "a3efd7e166023d811cbbee5c5adcc6c3dfa20cfe",
+      "previous": "d3bb3753fe26b8978d66947f2c259a20d2c3dd44",
+      "files": [
+        "Controllers/Administracion/Seguridad/Rbac/RbacGestionPerfilesController.cs",
+        "Infrastructure/DependencyInjection/AdministracionServiceCollectionExtensions.cs",
+        "tests/DocuArchi.Api.Tests/Administracion/RbacHttpProductionTests.cs",
+        "tests/DocuArchi.Api.Tests/Administracion/RbacGestionPerfilesTests.cs",
+        "tests/DocuArchi.Api.Tests/Administracion/RbacGestionPerfilesMysqlTests.cs",
+        "tests/DocuArchi.Api.Tests/Administracion/RbacGestionIdempotenciaMysqlTests.cs"
+      ]
+    }
+  ]
+}

@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-505`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchi.Api | yes | implementation_required | Seis comandos y dos GET ampliados probados por HTTP Production | pending | n/a | pending | todo |
+| DocuArchiCore | yes | implementation_required | Cinco PR backend mergeadas, manifiesto de SHA, reconstrucción integrada, pruebas y API/Swagger correctos; ERR/LEG/DOC vigentes y entrega local final verificada | done | https://github.com/miguelurueta/DocuArchiCore/pull/807 | pending | pr_created |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | Contratos aditivos cerrados y compilación correctos | pending | n/a | pending | todo |
+| MiApp.Services | yes | implementation_required | Impacto efectivo, validación, mapping y errores correctos | pending | n/a | pending | todo |
+| MiApp.Repository | yes | implementation_required | Transacciones, guardas, expectativas y fixture MySQL correctos | pending | n/a | pending | todo |
+| MiApp.Models | yes | implementation_required | Modelos internos compatibles y huellas anteriores preservadas | pending | n/a | pending | todo |
 
 ## Operating Rule
 

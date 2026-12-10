@@ -80,27 +80,51 @@ Implementar seis operaciones: crear/editar/activar/desactivar perfiles y asignar
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Topology template: none
 
-Allowed topology templates:
-- none
-- dto-service-api-core
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/807
 
-Allowed values:
-- docs_only
-- single_repo
-- multi_repo_independent
-- multi_repo_compatible_sequence
-- multi_repo_breaking_sequence
-
-Final integration PR: pending
-
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | repo_build | none | Contratos aditivos cerrados y compilación correctos |
+| 2 | MiApp.Models | implementation | repo_build | none | Modelos internos compatibles y huellas anteriores preservadas |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.Models | Transacciones, guardas, expectativas y fixture MySQL correctos |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository | Impacto efectivo, validación, mapping y errores correctos |
+| 5 | DocuArchi.Api | consumer | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository, MiApp.Services | Seis comandos y dos GET ampliados probados por HTTP Production |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api | Cinco PR backend mergeadas, manifiesto de SHA, reconstrucción integrada, pruebas y API/Swagger correctos; ERR/LEG/DOC vigentes y entrega local final verificada |
+
+## Decisiones concretas SCRUM-505
+
+Acuerdos de alcance del usuario: seis comandos de perfil/usuario-perfil, ampliación R06, impacto efectivo, expectativas y replay. Fuentes inspeccionadas: rutas de REGLAS-COMUNES-RBAC.md, soporte y consultas de SCRUM-504, fixture MySQL y host HTTP Production existentes. Contexto: `openspec/context/multi-repo-context.md`. Las rutas homólogas ya están autorizadas por el prompt original; no se solicita otra confirmación de ubicación.
+
+### D-01 Propiedad e integración
+API: `Controllers/Administracion/Seguridad/Rbac/`; DTOs: `DTOs/Administracion/Seguridad/Rbac/`; Models: `Models/Administracion/Seguridad/Rbac/`; Services: `Service/Administracion/Seguridad/Rbac/`; Repository: `Repositorio/Administracion/Seguridad/Rbac/`. Interfaces junto a implementación, AutoMapper para proyección, DI solo en AddAdministracion. Core conserva pruebas/tooling, OpenSpec y documentación propia `Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/`, enlazando SCRUM-504. Sin React, DDL nuevo, aprovisionamiento runtime, R10/R11, publicación o cambios de visibilidad automáticos. El esquema del fixture/base ya documentado se reutiliza; no hace falta solicitar otra estructura.
+
+### D-02 Contratos de seis comandos
+Base `/api/administracion/seguridad/rbac`. R08/R09 POST `/usuarios/{usuarioId}/perfiles/{perfilCodigo}/asignar|revocar`; R12 POST `/perfiles`; R13 PATCH `/perfiles/{perfilCodigo}`; R14/R15 POST `/perfiles/{perfilCodigo}/activar|desactivar`. Claims `perm` respectivos: ADM_RBAC_USUARIO_ASIGNAR, ADM_RBAC_USUARIO_REVOCAR, ADM_RBAC_PERFIL_CREAR, ADM_RBAC_PERFIL_EDITAR y ADM_RBAC_PERFIL_ESTADO. Token y autoridad vigente requeridos; actor/empresa/módulo/alias se acreditan en servidor. Header Idempotency-Key: GUID canónico D, no vacío. DTOs cerrados rechazan propiedades desconocidas. Motivo obligatorio 1..250 caracteres latin1 sin NUL. EstadoEsperado: ausente/activo/inactivo; R12 exige ausente y R13 exige NombreEsperado y DescripcionEsperada nullable explícitos. Crear exige Codigo/Nombre/Descripcion, edición Nombre/Descripcion; no acepta Activo ni identidades de servidor.
+
+### D-03 Snapshot e impacto
+R02 detalle de perfil existente admite consulta opcional `OperacionImpacto=asignar|revocar|activar|desactivar`, con `UsuarioImpactoId` positivo exclusivamente para asignar/revocar. Sin estos filtros conserva contrato. Previsualización aditiva en `meta.Metadata.Impacto`, no nueva ruta ni sustitución de data. Requiere capacidad de consulta y de operación en token y fuente vigente; aplica las mismas guardas de delegación que el comando. Devuelve Operacion, EstadoAnterior, EstadoActual previsto, HuellaImpacto, UsuariosAfectados, RequiereNuevoLogin. Lectura coherente completa, independiente de paginación: perfil, contenido y enlaces, miembros/personas y todos sus perfiles/vías alternativas relevantes, con estados y autoría/fechas. Solo IDs y estados internos para cálculo; no publicar snapshot ni listado de personas afectadas.
+
+Huella versión 1 SHA256 de JSON canónico UTF8 con actor, empresa, módulo, operación, perfil, destinatario y snapshot ordenado por claves numéricas/códigos ordinales. Diferente orden no cambia huella; reemplazo con mismo conteo, cambios de vía alternativa, estados o autoría relevantes sí. Sin nuevas columnas. UsuariosAfectados cuenta personas activas cuyo conjunto deduplicado de permisos ADM_ efectivos cambia; no equivale a cantidad de miembros. RequiereNuevoLogin se recomienda si hay cambio efectivo (UsuariosAfectados>0); no invalida JWT. El hash no autoriza y no sustituye expectativas.
+
+### D-04 Transiciones y guardas
+R12 crea vacío e inactivo; duplicado/variante de collation 409, no reactivación implícita. R13 edita exclusivamente metadatos si estado y valores esperados coinciden ordinalmente (null distinto de vacío). Ambos impiden perfil reservado; R13/R14/R15 impiden modificar perfil propio del actor. R08 requiere persona/perfil activos, tercero y todo contenido concedible; reactivación conserva historia en eventos y limpia revocado_por/en. R09 admite persona/perfil inactivos y relación ausente/inactiva como no-op si expectativa coincide, sin fabricar fila ni reescribir autoría; revocación preserva asignado_por/en. R14 revisa todo contenido que recobra efecto y R15 preserva relaciones. Perfil ADMIN_SEGURIDAD_RBAC protegido; códigos no ADM_ o ADM_RBAC_ no delegables. Mutaciones con cerrojo compartido y reautorización; cada rechazo revierte toda la unidad.
+
+### D-05 Idempotencia y resultado
+Reutilizar RbacRegistroComandoRepository y adm_rbac_gestion_evento: primero reautorizar/resolver clave, luego callback solo para comando nuevo, comprobar estado/metadata e impacto bajo transacción antes de mutar. HuellaImpactoEsperada requerida en los cuatro comandos con impacto e incluida en huella de solicitud; no exigida en crear/editar. Campo nullable omitido de serialización cuando null para conservar huellas antiguas del soporte SCRUM-504. Misma clave/intención reproduce resultado histórico y HTTP original; clave con payload/contexto distinto 409. No-op nuevo genera evento cambio falso; replay no genera evento. Exponer CambioAplicado, EstadoAnterior, EstadoActual, Reproducido, UsuariosAfectados, RequiereNuevoLogin; HTTP 201 crear, 200 demás. No publicar clave, cuerpo, motivo o huella de solicitud; RequestId actual. Resultado incierto conserva diagnóstico y permite reconciliar repitiendo la misma intención. GET posterior fallido no deshace comando confirmado. Invariantes previas del soporte para comandos sin huella siguen compatibles.
+
+### D-06 R06 compatible
+`GET /usuarios/{usuarioId}/perfiles?PerfilCodigo=X` aplica coincidencia exacta parametrizada a COUNT y filas. Sin filtros adicionales que oculten relaciones, Total=0 demuestra ausencia al instante de lectura; página vacía no la demuestra. Activo del perfil, persona y vínculo siguen separados. Mantener array/meta/paginación y los otros filtros exclusivos de auditoría rechazados.
+
+### D-07 Errores, evidencia y pruebas
+Aplican ERR-01..08 y LEG-01..08 de Docs/Architecture/Core/; conservar AppResponses y catálogo/fábrica actuales, sanitización controlada, causa primaria/secundaria, correlación y diagnóstico Production. HTTP serializado y persistencia real del fixture aislado deben probar cada transición/no-op/replay, key divergente, reautorización, concurrencia, rollback e incierto. Reutilizar inventario/login/runner E2E y explicar límites. No escribir en docuarchi durante pruebas. DOC-01..08 local con cuatro diagramas propios por API modificada/nueva, inventario, funciones y consumo frontend; sin tareas CI nuevas. Traspasos incluyen explícitamente AGENTS.md y los tres enlaces normativos absolutos del coordinador, commits/fuentes y evidencia ERR por requisito, LEG por miembro/hash y DOC vigente; no certificarlos solo por build o prompt-review.
+
+### D-08 Cierre integrado y aptitud de despliegue
+La validación final es obligatoria sobre los SHA realmente mergeados y el manifiesto de reconstrucción. Usar `opsxj:workspace:reconstruct` con el manifiesto cuando corresponda y entrega local final administrada; no duplicar resultados si el mecanismo vigente aporta evidencia equivalente y verificable. Requerir build Release integrado, pruebas aplicables y API/Swagger/smoke. CI de cada PR intermedio no sustituye validación del conjunto final. No declarar despliegue productivo validado sin comprobar artefacto/configuración/secrets/SQL y humo del ambiente destino; este ticket no crea un pipeline de despliegue. No desactivar gates ni usar ForceIncompleteTasks. Si se autoriza publicación con ventana pública temporal, cerrar siempre a PRIVATE y verificarlo, incluso ante fallo.

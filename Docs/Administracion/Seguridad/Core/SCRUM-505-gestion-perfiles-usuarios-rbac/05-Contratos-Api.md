@@ -1,0 +1,74 @@
+# Contratos de gestión RBAC
+
+Base: `/api/administracion/seguridad/rbac`. [Ocho fichas con objetivos, firmas y cuatro diagramas propios](03-Resumen-Funcional-Apis-Y-Funciones.md). Se preservan `success/message/data/meta/errors`, casing de los DTO y `meta.RequestId` del servidor. GET paginados mantienen arreglos y Total/Page/PageSize; R02 conserva objeto.
+
+## Crear
+
+```http
+POST /api/administracion/seguridad/rbac/perfiles
+Idempotency-Key: 40a87478-e0c2-4a8f-a0ed-e75f0de686bd
+Content-Type: application/json
+```
+
+```json
+{"Codigo":"OPERADOR_DOCUMENTAL","Nombre":"Operador documental","Descripcion":null,"Motivo":"Crear perfil para revision","EstadoEsperado":"ausente"}
+```
+
+HTTP 201 crea vacío/inactivo. No se acepta Activo ni se conceden relaciones implícitas. Código mayúsculo `[A-Z][A-Z0-9_]{0,79}`, nombre no vacío hasta 120, descripción nullable explícita hasta 250. Cadenas de negocio representables en latin1 sin NUL. Perfil reservado y duplicados se rechazan. Después de confirmar, R02 se consulta usando el Codigo ya conocido del request; el resultado no expone PerfilId interno.
+
+## Editar
+
+```http
+PATCH /api/administracion/seguridad/rbac/perfiles/OPERADOR_DOCUMENTAL
+Idempotency-Key: 00a87478-e0c2-4a8f-a0ed-e75f0de686bd
+```
+
+```json
+{"Nombre":"Operador documental actualizado","Descripcion":"Descripcion nueva","NombreEsperado":"Operador documental","DescripcionEsperada":null,"Motivo":"Actualizar metadatos","EstadoEsperado":"inactivo"}
+```
+
+NombreEsperado/DescripcionEsperada explícitos distinguen null y vacío. No se edita estado, código, miembros o permisos. Igualdad de valores con expectativas coincidentes admite no-op; expectativa obsoleta sigue siendo 409.
+
+## Revisar y confirmar impacto
+
+```http
+GET /api/administracion/seguridad/rbac/perfiles/OPERADOR_DOCUMENTAL?OperacionImpacto=asignar&UsuarioImpactoId=142
+```
+
+Requiere `perm=ADM_RBAC_CONSULTAR` y capacidad de la operación tanto en token como en la fuente vigente. Para asignar/revocar se exige UsuarioImpactoId; activar/desactivar lo rechazan. El detalle/conteos y `meta.Metadata.Impacto` comparten snapshot. El resumen contiene Operacion, EstadoAnterior, EstadoActual previsto, HuellaImpacto, UsuariosAfectados y RequiereNuevoLogin. No publica personas ni filas internas.
+
+```http
+POST /api/administracion/seguridad/rbac/usuarios/142/perfiles/OPERADOR_DOCUMENTAL/asignar
+Idempotency-Key: 10a87478-e0c2-4a8f-a0ed-e75f0de686bd
+```
+
+```json
+{"Motivo":"Asignacion revisada","EstadoEsperado":"ausente","HuellaImpactoEsperada":"<copiar los 64 caracteres hexadecimales de la revision>"}
+```
+
+El marcador es ilustrativo, no un valor válido. Los otros comandos de estado comparten ese DTO cerrado: `/usuarios/{usuarioId}/perfiles/{perfilCodigo}/revocar`, `/perfiles/{perfilCodigo}/activar` y `/perfiles/{perfilCodigo}/desactivar`. Huella requerida lowercase `[a-f0-9]{64}`; estado esperado ausente/activo/inactivo según operación. GUID D no vacío para Idempotency-Key y motivo 1..250 no vacío para las seis operaciones. Ningún campo de actor, empresa, alias o conexión se acepta del cliente.
+
+## Resultado de comandos
+
+```json
+{"success":true,"message":"OK","data":{"CambioAplicado":true,"EstadoAnterior":"ausente","EstadoActual":"activo","Reproducido":false,"UsuariosAfectados":1,"RequiereNuevoLogin":true},"meta":{"Status":"success","RequestId":"correlacion-actual"}}
+```
+
+Fragmento del envelope, no eliminación de los demás campos opcionales existentes. HTTP 200 para los cinco comandos restantes; creación 201. Estados e indicadores describen ejecución original, también en replay; la correlación pertenece a la petición actual. UsuariosAfectados es diferencia efectiva, no conteo de miembros. El indicador de login no invalida tokens.
+
+| CambioAplicado | Reproducido | Significado |
+|---|---|---|
+| true | false | Primera aplicación con cambio |
+| false | false | Primera intención aceptada como no-op, con evento propio |
+| true | true | Recuperación de una aplicación original con cambio |
+| false | true | Recuperación de un no-op original |
+
+Misma clave y cuerpo/contexto idénticos reproducen HTTP y resultado originales tras reautorizar. Otra intención con la misma clave devuelve 409. Resultado incierto 503 conserva diagnóstico CommitAttempted/CommitConfirmed y se reconcilia con clave/cuerpo originales, sin crear otra intención. Un GET posterior informa estado vigente por separado; si falla, el comando confirmado sigue siendo exitoso.
+
+## R06 exacto
+
+`GET /usuarios/142/perfiles?PerfilCodigo=OPERADOR_DOCUMENTAL&Page=1&PageSize=25` conserva array y estados independientes de persona, perfil y relación. Sin filtros adicionales que oculten filas, Total=0 demuestra ausencia al instante de lectura. Una página vacía o filtrada no demuestra ausencia y nunca reemplaza la expectativa transaccional. Los filtros exclusivos de auditoría siguen siendo inválidos aquí.
+
+## Errores
+
+400 solicitud/filtros inválidos; 401 no autenticado; 403 capacidad o delegación prohibida; 404 recurso ausente después de autorizar; 409 expectativa/huella/clave/código en conflicto; 503 dependencia o confirmación incierta; 500 inesperado controlado. Se conservan Code/UserMessage, RequestId y diagnóstico técnico seguro en Production; no se publican motivo, claves, huella de solicitud ni causa cruda. [Pruebas](05-Pruebas.md).

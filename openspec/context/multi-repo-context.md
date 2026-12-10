@@ -1,19 +1,20 @@
 # Multi-Repo Context
 
-Generado UTC: 2026-12-09T02:29:36.621829+00:00. Catálogo canónico; ampliación backend SCRUM-504.
+Generado UTC: 2026-12-10T00:26:26.088057+00:00. SCRUM-505. Catálogo: `openspec/context/repo-catalog.json`.
 
-| Repo | Rama | HEAD |
-|---|---|---|
-| DocuArchiCore | local-delivery/scrum-504 | 376fefd0b48851e6796651f3079a1cf43d50af9c |
-| DocuArchi.Api | local-delivery/scrum-504 | 255e5d6e64a765224b336bf0340447b559bae11d |
-| DocuArchiCore.Abstractions | main | d3208150e16bdebeeddbbb50b018fedd77f0fd65 |
-| MiApp.DTOs | local-delivery/scrum-504 | ab402b97f5f9e2be99c20811d6ecf9ec7e904a19 |
-| MiApp.Models | local-delivery/scrum-504 | 9f3cb95c979ab7df027876176290f6877630dc38 |
-| MiApp.Repository | local-delivery/scrum-504 | 301601d4f64db252d897fa45927640c161c9abd0 |
-| MiApp.Services | local-delivery/scrum-504 | 105362a27f446f12b2b6a639b3a652aa9ba08425 |
-| DocuArchiCore.Web | main | 355b35769cac8493dcea05990e6caea6487796fd |
+| Repo | Rol | Rama | HEAD | Proyecto |
+|---|---|---|---|---|
+| DocuArchiCore | coordinator-api-core | scrum-505-rbac-02-gestionar-perfiles-y-asignacione | c9107228098db8601531fae400bae7042e6b9f23 | DocuArchiCore.csproj |
+| DocuArchi.Api | api-boundary | main | d3bb3753fe26b8978d66947f2c259a20d2c3dd44 | DocuArchi.Api.csproj |
+| DocuArchiCore.Abstractions | abstractions-contracts | main | d3208150e16bdebeeddbbb50b018fedd77f0fd65 | DocuArchiCore.Abstractions.csproj |
+| MiApp.DTOs | dto-contracts | main | daddcc7ca357bcb9d43e9afdf420c5631dd01c90 | MiApp.DTOs.csproj |
+| MiApp.Models | domain-data-models | main | bef1dac5208fcd103267be99b39c21a2324e8292 | MiApp.Models.csproj |
+| MiApp.Repository | persistence | main | e089614cef42a049616723db2fa9732b3c3c317a | MiApp.Repository.csproj |
+| MiApp.Services | application-services | main | 5510036ee9a4d6da49daa469c7cb9812bcfe1f4b | MiApp.Services.csproj |
+| DocuArchiCore.Web | legacy-ui-shell | main | 355b35769cac8493dcea05990e6caea6487796fd | DocuArchiCore.Web.csproj |
 
-API/DTOs/Models/Services/Repository implementan las consultas. Core coordina especificación, pruebas y documentación. React permanece sin cambios; Abstractions/Web son contexto.
-Se preservan login/claims/menú, cambios ajenos y evidencia histórica. D-13..D-17 amplían exclusivamente lecturas; sin comandos, DDL/DML productivo, publicación ni CI.
-Normas explícitas en traspasos: Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md (ERR-01..08), REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08) y REGLA-VALIDACION-DOCUMENTAL-LOCAL.md (DOC-01..08).
-Evidencia de HEAD/estado: openspec/changes/scrum-504-rbac-01-base-segura-y-consultas-administ/evidencias/contexto-ampliacion-backend.json.
+Core coordina OpenSpec, documentación y pruebas. API/DTOs/Models/Services/Repository implementan SCRUM-505; Abstractions y Web no requieren cambios. React está expresamente excluido.
+Se preservan configuración privada API, .csproj.user y packages.lock.json ajenos. No exportar secretos.
+Rutas homólogas Administracion/Seguridad/Rbac; DI modular AddAdministracion. Soporte SCRUM-504 reutilizado, sin provisionamiento runtime.
+Normas de traspaso: AGENTS.md, openspec/context/OPSXJ_BACKEND_RULES.md, Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md (ERR-01..08), REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08), REGLA-VALIDACION-DOCUMENTAL-LOCAL.md (DOC-01..08).
+Instantánea local: Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/contexto-repos.json. No certifica runtime ni CI.
