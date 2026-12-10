@@ -37,6 +37,8 @@ foreach($entry in @($manifest.coordinator)+@($manifest.repositories)){
     $repo=Join-Path $destination $entry.repo
     Ejecutar-PasoEmail git @('-c','core.longpaths=true','init',$repo) ($entry.repo+'-init.log')
     Ejecutar-PasoEmail git @('-C',$repo,'config','core.longpaths','true') ($entry.repo+'-longpaths.log')
+    Ejecutar-PasoEmail git @('-C',$repo,'config','core.autocrlf','false') ($entry.repo+'-line-endings.log')
+    Ejecutar-PasoEmail git @('-C',$repo,'config','core.eol','lf') ($entry.repo+'-eol.log')
     Ejecutar-PasoEmail git @('-C',$repo,'remote','add','origin',$entry.remote) ($entry.repo+'-remote.log')
     Ejecutar-PasoEmail git @('-C',$repo,'fetch','--depth=1','origin',$entry.sha) ($entry.repo+'-fetch.log')
     Ejecutar-PasoEmail git @('-c','core.longpaths=true','-C',$repo,'checkout','--detach','FETCH_HEAD') ($entry.repo+'-checkout.log')

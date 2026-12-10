@@ -1241,8 +1241,8 @@
   ],
   "review": {
     "reviewedBy": "Codex: manual source and metadata comparison after deterministic build and explicit LF source digest",
-    "reviewedAtUtc": "2026-12-10T16:57:40.183557+00:00",
-    "sourceDigest": "e38be0d48bb03202e9443814aaa5494656c7b283ea8bfaebd43bb59249d43835",
+    "reviewedAtUtc": "2026-12-10T18:34:29.080625+00:00",
+    "sourceDigest": "46e1a47bf3de4dfc1775c46564a0b08a8ded18c54c70efa3f4b1abfe1a4db48b",
     "pending": [],
     "explanation": "All declared structural symbols match the previously reviewed contract. Reference assemblies now originate from the pinned SDK and deterministic Release build, with no path-dependent PDB or Git revision metadata. Explicit LF normalization affects C# line endings only; binary and cache hashes remain exact. No Certimail contract, transport or legal evidence is certified."
   },
@@ -1260,6 +1260,13 @@
       "sourceDigest": "53da19866fdea0dc7ed622f26fdb501e4565b84aabef854ceb60c260bda031ce",
       "pending": [],
       "explanation": "Sources and behavior unchanged. Deterministic Release references regenerated from the pinned SDK and projects. For 248, ILogger dependency now resolves to Microsoft.Extensions.Logging.ILogger instead of an unresolved short name. No approval of Certimail transport."
+    },
+    {
+      "reviewedBy": "Codex: manual source and metadata comparison after deterministic build and explicit LF source digest",
+      "reviewedAtUtc": "2026-12-10T16:57:40.183557+00:00",
+      "sourceDigest": "e38be0d48bb03202e9443814aaa5494656c7b283ea8bfaebd43bb59249d43835",
+      "pending": [],
+      "explanation": "All declared structural symbols match the previously reviewed contract. Reference assemblies now originate from the pinned SDK and deterministic Release build, with no path-dependent PDB or Git revision metadata. Explicit LF normalization affects C# line endings only; binary and cache hashes remain exact. No Certimail contract, transport or legal evidence is certified."
     }
   ]
 }
