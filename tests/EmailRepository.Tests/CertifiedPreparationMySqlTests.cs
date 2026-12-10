@@ -67,6 +67,23 @@ public sealed class CertifiedPreparationMySqlTests
         Assert.Equal(("PUBLICADO", 0), await State(database, conflict.IdEmailOutbox));
         Assert.Equal(1L, await Count(database, conflict.IdEmailOutbox));
 
+        // Audit boundary: legacy CRUD is not idempotent and can bypass the prepared parent.
+        // This is a characterization, not approval to use this writer in the certified flow.
+        var bypass = await CreateOutbox(repository, "legacy-writer-audit");
+        var protectedPreparation = await Prepare(repository, bypass);
+        Assert.True(protectedPreparation.success && protectedPreparation.data);
+        var repeated = CertifiedPreparationUnitTests.Evidence(bypass);
+        var legacyFirst = await repository.RegistrarEvidenciaCertificadaAsync(repeated, "fixture");
+        var legacySecond = await repository.RegistrarEvidenciaCertificadaAsync(repeated, "fixture");
+        Assert.True(legacyFirst.success && legacySecond.success);
+        Assert.Equal(3L, await Count(database, bypass.IdEmailOutbox));
+        Assert.Equal(("ENVIANDO", 1), await State(database, bypass.IdEmailOutbox));
+        repeated.IdEmailEvidenciaCertificada = legacyFirst.data;
+        repeated.EstadoEvidencia = "PENDIENTE";
+        var update = await repository.ActualizarEvidenciaCertificadaAsync(repeated, "fixture");
+        Assert.True(update.success && update.data);
+        Assert.Equal(3L, await Count(database, bypass.IdEmailOutbox));
+
         // Fail the second insert after the first succeeded inside the transaction.
         var rollback = await CreateOutbox(repository, "rollback");
         await Execute(database, "ALTER TABLE ra_email_evidencia_certificada MODIFY destinatario_certificado VARCHAR(40) NOT NULL");

@@ -992,9 +992,9 @@
         "MiApp.Repository.Repositorio.Email.IRepositorioCorreo"
       ],
       "dependencies": [
-        "ILogger<MiApp.Repository.Repositorio.Email.RepositorioCorreo>",
         "MiApp.Repository.DataAccess.IDapperCrudEngine",
-        "MiApp.Repository.Repositorio.Email.RepositorioCorreo"
+        "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+        "Microsoft.Extensions.Logging.ILogger<MiApp.Repository.Repositorio.Email.RepositorioCorreo>"
       ],
       "endpoint": "No aplica",
       "typeKind": "Class",
@@ -1240,10 +1240,26 @@
     }
   ],
   "review": {
-    "reviewedBy": "Codex: contraste directo del incremento de persistencia",
-    "reviewedAtUtc": "2026-11-23T15:49:29.656534+00:00",
-    "sourceDigest": "203582a3165fcabc5fe7c42ea13b6ed0cc8efcf94a199824c02baf709f67e593",
+    "reviewedBy": "Codex: manual source and metadata comparison after deterministic build and explicit LF source digest",
+    "reviewedAtUtc": "2026-12-10T16:57:40.183557+00:00",
+    "sourceDigest": "e38be0d48bb03202e9443814aaa5494656c7b283ea8bfaebd43bb59249d43835",
     "pending": [],
-    "explanation": "Alcance limitado a los tres archivos inventariados y al incremento local probado. No acredita integracion Certimail, normalizacion de destinatarios, unicidad frente a escritores genericos, resultado remoto, acuse ni escrituras en MySQL 5.1. Los miembros historicos de IRepositorioCorreo solo aportan contexto contractual."
-  }
+    "explanation": "All declared structural symbols match the previously reviewed contract. Reference assemblies now originate from the pinned SDK and deterministic Release build, with no path-dependent PDB or Git revision metadata. Explicit LF normalization affects C# line endings only; binary and cache hashes remain exact. No Certimail contract, transport or legal evidence is certified."
+  },
+  "previousReviews": [
+    {
+      "reviewedBy": "Codex: contraste directo del incremento de persistencia",
+      "reviewedAtUtc": "2026-11-23T15:49:29.656534+00:00",
+      "sourceDigest": "203582a3165fcabc5fe7c42ea13b6ed0cc8efcf94a199824c02baf709f67e593",
+      "pending": [],
+      "explanation": "Alcance limitado a los tres archivos inventariados y al incremento local probado. No acredita integracion Certimail, normalizacion de destinatarios, unicidad frente a escritores genericos, resultado remoto, acuse ni escrituras en MySQL 5.1. Los miembros historicos de IRepositorioCorreo solo aportan contexto contractual."
+    },
+    {
+      "reviewedBy": "Codex: explicit source and metadata review after deterministic reference preparation",
+      "reviewedAtUtc": "2026-12-10T16:52:31.141754+00:00",
+      "sourceDigest": "53da19866fdea0dc7ed622f26fdb501e4565b84aabef854ceb60c260bda031ce",
+      "pending": [],
+      "explanation": "Sources and behavior unchanged. Deterministic Release references regenerated from the pinned SDK and projects. For 248, ILogger dependency now resolves to Microsoft.Extensions.Logging.ILogger instead of an unresolved short name. No approval of Certimail transport."
+    }
+  ]
 }

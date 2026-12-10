@@ -1,0 +1,29 @@
+# Referencias compiladas y copia limpia
+
+Fecha: 2026-12-10. La preparacion es una accion explicita, separada del validador DOC. No inicia la API o Worker y no lee appsettings privados.
+
+## Preparacion
+
+En el coordinador, ejecutar:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File Tools/documentation-tests/prepare-email-references.ps1
+```
+
+Requiere el SDK exacto de global.json, Git, PowerShell, Node/npm y los siete repositorios hermanos. Restaura con --locked-mode usando NuGet.config; compila Release con PathMap estable, sin SourceLink, consultas Git de version ni PDB dependientes de ruta. Obtiene las referencias ASP.NET del targeting pack resuelto por MSBuild y las DLL de la API compilada. Solo copia los nombres declarados en los perfiles 247/248 bajo .local/documentation-email de cada repositorio. No usa DLL descargadas de otra maquina ni sube binarios a Git.
+
+Los perfiles optan por sourceDigestLineEndings=lf: el digest de revision normaliza solamente CRLF de fuentes .cs para soportar checkouts Windows/Linux; no elimina espacios ni normaliza DLL. El modo predeterminado de los demas perfiles sigue siendo exact. Los fingerprints de cache conservan bytes exactos y se invalidan ante cualquier cambio. Los nuevos digests se contrastan manualmente con simbolos y comportamientos existentes; el preparador nunca reescribe review.sourceDigest.
+
+## Descarga limpia
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File Tools/documentation-tests/test-email-clean-checkout.ps1 -ManifestPath openspec/changes/scrum-248-comunicacion-certicamara-email-service/build-manifest.json
+```
+
+El destino predeterminado es una carpeta nueva en TEMP, destinada solo a verificar. Se rechaza una carpeta existente o dentro del workspace de desarrollo. Se valida el manifiesto contra el catalogo y se descargan los siete SHA exactos mediante fetch superficial desde sus remotos autorizados. Antes de compilar, se exige ausencia de bin, obj, .local y node_modules. El acceso a repositorios privados utiliza el mecanismo Git del operador; no se incluyen tokens en argumentos, logs o manifiestos.
+
+La copia nueva genera sus referencias, instala dependencias documentales desde package-lock, restaura y compila, ejecuta la suite Email y valida los documentos 247/248. No se copian perfiles, credenciales, artefactos ni node_modules de la carpeta principal. Puede reutilizarse la cache global de paquetes de NuGet/npm, con versiones y hashes fijados; eso no es una copia de binarios de aplicacion.
+
+El parametro opcional ExpectedPreparationReportPath permite comparar todos los SHA256 de las referencias entre dos ubicaciones. Los resultados se conservan bajo validation-logs del destino. Las pruebas HTTP/DA optativas se deshabilitan; sus omisiones deben aparecer en el reporte. Docker/MySQL no se usan para esta comprobacion de copia limpia; el ensayo de escritores tiene su propio MySQL desechable.
+
+Este proceso no modifica main, proyectos o referencias de produccion ni CI. Es una prueba de reproducibilidad, no una activacion ni un despliegue. El resultado ejecutado se registra en la evidencia del incremento al completarse.

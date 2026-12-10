@@ -2,7 +2,7 @@
 
 - [x] 1.1 Revisar el issue Jira SCRUM-248 y confirmar alcance.
 - [x] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+- [x] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo. Justificacion: No aplica al alcance aprobado: se reutilizan los modelos y el DDL real ya inspeccionado; si el contrato exige otra estructura, reabrir esta tarea antes de implementarla.
 
 - [ ] 1.4 Obtener contrato oficial verificable del servicio Certimail contratado: transporte, autenticacion/TLS, sufijo, limites, identificadores y resultados. BLOQUEA transporte.
 - [x] 1.5 Contrastar DDL real, indices, motor/collation y aislamiento de Outbox/evidencia; definir reserva atomica por operacion/destinatario. Diseno documentado; implementacion y pruebas de garantia siguen en 4 y 6.
@@ -26,22 +26,24 @@ Revision de 1.5 (2026-11-20): metadata viva de email_local y DA/docuarchi verifi
 
 ## 4. Implementacion Por Repo
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
+- [x] 4.1 Controller solo en DocuArchi.Api si aplica. Justificacion: No aplica: no se crean ni modifican endpoints; se reutiliza ControladorCorreo y el flujo existente.
+- [x] 4.2 DTOs solo en MiApp.DTOs si aplica. Justificacion: No aplica: se conservan DTO y contratos HTTP/cola publicados; no hay DTO paralelo para Certimail.
+- [x] 4.3 Models solo en MiApp.Models si aplica. Justificacion: No aplica al alcance aprobado: se reutiliza RaEmailEvidenciaCertificada y Outbox; cambios futuros de esquema/modelo requieren reabrir esta tarea con contrato verificado.
 - [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
 - [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
 - [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
+- [x] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend. Justificacion: No aplica: no se modifica API ni su contrato de errores. apiErrorReview conserva scope=not_applicable y motivo; no se declara conformidad de APIs nuevas.
 - [x] 4.8 Aplicar LEG-01..08 de Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md: nombres descriptivos en espanol (verbo y objeto/finalidad), Async y XML util en metodos publicos/privados, interfaces y constructores incluidos primarios. summary explica comportamiento, param coincide con cada parametro real y returns describe resultados. Excepciones de nombre justificadas por compatibilidad; sin renombrado general historico.
 
 - [x] 4.9 Incremento independiente del contrato: primitiva local de reclamacion y lote inicial atomico con DapperCrudEngine + QueryOptions, sin conexion al Worker. No completa 4.5 ni garantiza unicidad global por destinatario.
 
+- [x] 4.10 Revisar todos los escritores de evidencia y callers actuales, probar sus limites en MySQL desechable y bloquear regresiones de uso de CRUD sin diseno concurrente; no afirmar unicidad global.
+
 ## 5. Documentacion Tecnica
 
 - [x] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
+- [x] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva. Justificacion: No aplica como FIX productivo: se desarrolla una capacidad interna sobre el componente existente. Su documentacion previa fue contrastada y enlazada; las correcciones documentales quedan en la carpeta propia 248.
+- [x] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas. Justificacion: No aplica la parte API/frontend: backend sin endpoints nuevos. Requerimientos, casos de uso y diagramas internos existentes siguen obligatorios; el cierre documental final permanece en 5.5.
 - [x] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
 - [ ] 5.5 Aplicar DOC-01..08 de Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md al cierre: contrastar documentacion existente con codigo, declarar alcance y diagramas requeridos en documentation-local.json de cada carpeta, inventario/casos de uso en diagram-contract.json y politica local-documentation.json del cambio. No reconstruir documentacion por duplicado ni modificar CI.
 
@@ -49,7 +51,7 @@ Revision de 1.5 (2026-11-20): metadata viva de email_local y DA/docuarchi verifi
 
 - [x] 6.1 Ejecutar build.
 - [x] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
+- [x] 6.3 Ejecutar contract tests si toca API/DTO/JSON. Justificacion: No aplica la condicion HTTP/DTO/JSON: no cambia ese contrato. Las pruebas del contrato externo Certimail y del transporte siguen pendientes; no se dan por ejecutadas.
 - [ ] 6.4 Ejecutar DI tests si toca composicion.
 - [x] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
 - [x] 6.6 Ejecutar npm.cmd --prefix Tools/jira-open run opsxj:code-readability -- -RequestPath <request.json> sobre repositorios/base del cambio; inspeccionar inventario y exclusiones, corregir nombres genericos y XML ausente/vacio/inconsistente. No confundir estructura valida con significado correcto.
@@ -58,11 +60,13 @@ Revision de 1.5 (2026-11-20): metadata viva de email_local y DA/docuarchi verifi
 
 - [x] 6.8 Corregir los 13 fallos documentales con contexto Roslyn completo y composicion estricta del delta 248; probar mutaciones, suite completa y preservacion de los nueve diagramas 246.
 
+- [ ] 6.9 Preparar referencias compiladas reproducibles y verificar build, suite Email y documentos 247/248 desde una descarga Git limpia, sin bin/obj/.local previos ni perfiles privados.
+
 ## 7. Revision Arquitectonica Antes De Publish
 
 - [ ] 7.1 Ejecutar revision contra backend-architecture-review.
 - [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Declarar apiErrorReview.scope y reason; para APIs nuevas o cambios de errores aportar evidencia de codigo, pruebas ejecutadas y resultados por ERR-01..08 con SHA256. Un PASS textual no acredita implementacion.
+- [x] 7.3 Declarar apiErrorReview.scope y reason; para APIs nuevas o cambios de errores aportar evidencia de codigo, pruebas ejecutadas y resultados por ERR-01..08 con SHA256. Un PASS textual no acredita implementacion. Justificacion: Declaracion verificada: apiErrorReview.scope=not_applicable, sin cambio de API/errores HTTP. La aprobacion arquitectonica global sigue pendiente.
 - [ ] 7.4 Corregir hallazgos bloqueantes antes de orchestrate:publish.
 - [ ] 7.5 Revisar significado en espanol, comportamiento, errores y efectos por miembro afectado; registrar reviewedBy, reviewedAtUtc, id, sourceHash, status y explanation en architecture-review.json.codeReadabilityReview; justificar nombres impuestos por framework/dependencia/contrato. Ejecutar validador con -Verify antes de publish. Traspasar explicitamente LEG-01..08 y AGENTS.md a repos hermanos.
 - [ ] 7.6 Ejecutar validacion documental final solo local: npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath <documentation-local.json>. Corregir diagramas/simbolos/firmas/inventario/casos y pendientes; conservar reporte vigente por hashes. La prueba estructural no demuestra fidelidad completa del comportamiento. Sin tareas nuevas en CI.
@@ -92,3 +96,9 @@ Se auditaron siete repositorios y seis SCRUM Email. Build completo: cero errores
 ## Correccion documental verificada 2026-12-09
 
 Tarea 6.8 completada: 29 focales documentales y suite completa de 342 casos (337 correctos, cero fallos, cinco omitidos); build con cero errores. Los 13 fallos anteriores quedan corregidos sin cambiar los inventarios ni los nueve diagramas historicos. Composicion explicita en historical-documentation-composition.json e informe propio 14-Correccion-Validadores-Documentales.md. No se completan las tareas de transporte, cierre integral o CI por este resultado. Progreso actual: 22/44.
+
+## Aplicabilidad revisada 2026-12-10
+
+Matriz en 17-Aplicabilidad-De-Tareas.md. Se cierran condiciones que no aplican al alcance aprobado, no actividades tecnicas ficticias. 4.6 y 6.4 permanecen abiertas: la composicion del transporte se decide con el contrato oficial. Nuevos requisitos de esquema reabren 1.3/4.3. La revision de escritores no completa 4.5 ni garantiza entrega unica.
+
+Revision de escritores ejecutada en MySQL desechable: carrera y rollback conservados; bypass CRUD demostrado con tres registros identicos asociados al mismo padre preparado. UPDATE no elimina duplicados. La guarda arquitectonica impide incorporar nuevos callers Services/API sin revisar el diseno. No se reclama unicidad global ni se completa 4.5.
