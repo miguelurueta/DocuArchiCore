@@ -20,7 +20,7 @@ Los perfiles optan por sourceDigestLineEndings=lf: el digest de revision normali
 powershell -NoProfile -ExecutionPolicy Bypass -File Tools/documentation-tests/test-email-clean-checkout.ps1 -ManifestPath openspec/changes/scrum-248-comunicacion-certicamara-email-service/build-manifest.json
 ```
 
-El destino predeterminado es una carpeta nueva en TEMP, destinada solo a verificar. Se rechaza una carpeta existente o dentro del workspace de desarrollo. Se valida el manifiesto contra el catalogo y se descargan los siete SHA exactos mediante fetch superficial desde sus remotos autorizados. Antes de compilar, se exige ausencia de bin, obj, .local y node_modules. El acceso a repositorios privados utiliza el mecanismo Git del operador; no se incluyen tokens en argumentos, logs o manifiestos.
+El destino predeterminado es una carpeta nueva y corta en la raiz de la unidad temporal (por ejemplo C:/ev/xxxxxxxx), destinada solo a verificar; evita limites de copia de documentos de MSBuild en Windows. Puede elegirse otra ruta corta autorizada con WorkspaceRoot. Se rechaza una carpeta existente o dentro del workspace de desarrollo. Se valida el manifiesto contra el catalogo y se descargan los siete SHA exactos mediante fetch superficial desde sus remotos autorizados. Antes de compilar, se exige ausencia de bin, obj, .local y node_modules. El acceso a repositorios privados utiliza el mecanismo Git del operador; no se incluyen tokens en argumentos, logs o manifiestos.
 
 La copia nueva genera sus referencias, instala dependencias documentales desde package-lock, restaura y compila, ejecuta la suite Email y valida los documentos 247/248. No se copian perfiles, credenciales, artefactos ni node_modules de la carpeta principal. Puede reutilizarse la cache global de paquetes de NuGet/npm, con versiones y hashes fijados; eso no es una copia de binarios de aplicacion.
 
@@ -29,3 +29,5 @@ El parametro opcional ExpectedPreparationReportPath permite comparar todos los S
 Este proceso no modifica main, proyectos o referencias de produccion ni CI. Es una prueba de reproducibilidad, no una activacion ni un despliegue. El resultado ejecutado se registra en la evidencia del incremento al completarse.
 
 La prueba real detecto dos diferencias de entorno antes de pasar: el recorrido de rutas largas de PowerShell y los literales multilinea compilados con CRLF/LF diferentes. Se usa Git para inspeccionar el arbol y materializar fuentes canonicas, manteniendo la comparacion exacta de DLL; no se ignoran hashes que no coinciden. Los intentos y sus resultados se conservan en los logs privados.
+
+El build completo tambien requiere una ruta base corta: MSBuild no pudo copiar ocho documentos de arquitectura bajo la ruta larga de TEMP. Se conserva el contenido de la solucion y se usa una carpeta corta nueva; no se excluyen documentos ni se mueve la carpeta principal.

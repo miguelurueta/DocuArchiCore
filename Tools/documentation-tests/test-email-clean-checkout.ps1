@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory=$true)][string]$ManifestPath,
-    [string]$WorkspaceRoot = (Join-Path ([IO.Path]::GetTempPath()) ('email-clean-'+[Guid]::NewGuid().ToString('N').Substring(0,8))),
+    [string]$WorkspaceRoot = (Join-Path ([IO.Path]::GetPathRoot([IO.Path]::GetTempPath())) ('ev\'+[Guid]::NewGuid().ToString('N').Substring(0,8))),
     [string]$ExpectedPreparationReportPath = ''
 )
 $ErrorActionPreference='Stop'
