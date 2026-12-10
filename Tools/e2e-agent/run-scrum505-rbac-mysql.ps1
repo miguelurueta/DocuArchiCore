@@ -1,7 +1,7 @@
 param(
  [Parameter(Mandatory=$true)][string]$PrivateConfigPath,
  [switch]$NoBuild,
- [ValidateRange(130,2147483647)][int]$MinimumTests=130,
+ [ValidateRange(198,2147483647)][int]$MinimumTests=198,
  [string]$RealLoginConfigPath,
  [string]$HostPrivateConfigPath
 )

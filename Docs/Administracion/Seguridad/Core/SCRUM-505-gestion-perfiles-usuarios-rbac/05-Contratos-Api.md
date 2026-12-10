@@ -72,3 +72,7 @@ Misma clave y cuerpo/contexto idénticos reproducen HTTP y resultado originales 
 ## Errores
 
 400 solicitud/filtros inválidos; 401 no autenticado; 403 capacidad o delegación prohibida; 404 recurso ausente después de autorizar; 409 expectativa/huella/clave/código en conflicto; 503 dependencia o confirmación incierta; 500 inesperado controlado. Se conservan Code/UserMessage, RequestId y diagnóstico técnico seguro en Production; no se publican motivo, claves, huella de solicitud ni causa cruda. [Pruebas](05-Pruebas.md).
+
+### Precision de validacion de comandos
+
+Conservar HTTP 400 y message/errors[].Code=RBAC_SOLICITUD_INVALIDA. Clave ausente/invalida y motivo vacio/largo/no representable tienen UserMessage especifico y TechnicalCode/Detail controlados; Stage=validacion y Operation=validar_clave|validar_intencion permanecen. No cambia el DTO ni se publican valores recibidos. Otras validaciones desconocidas conservan fallback. [Cinco causas y compatibilidad](11-Precision-Validaciones-Comandos.md).

@@ -117,3 +117,14 @@ El cierre MUST cumplir D-08 sobre el manifiesto de SHA mergeados; build/pruebas/
 #### Scenario: PR individuales correctos sin validación del conjunto
 - **WHEN** falta reconstrucción y comprobación del conjunto final
 - **THEN** mantener pendiente el cierre y no declarar listo para despliegue
+
+### Requirement: Precision controlada de validaciones de comandos
+Los seis comandos MUST conservar HTTP 400 y RBAC_SOLICITUD_INVALIDA y explicar una clave de idempotencia ausente/invalida o un motivo ausente/largo/no representable cuando la causa este acreditada. MUST mantener contexto, correlacion, privacidad, fallback y prioridad de commit incierto sin inferir causas desconocidas.
+
+#### Scenario: Clave de idempotencia ausente
+- **WHEN** un actor autorizado omite Idempotency-Key en un comando
+- **THEN** devolver 400, RBAC_CLAVE_IDEMPOTENCIA_AUSENTE como codigo tecnico y una instruccion para enviar UUID valido, sin persistir ni publicar valores recibidos
+
+#### Scenario: Motivo invalido
+- **WHEN** el motivo falta, supera 250 caracteres o contiene caracteres no admitidos
+- **THEN** devolver 400 con causa controlada y accion correctiva especificas, sin cambios/eventos ni valores privados en respuesta o logs

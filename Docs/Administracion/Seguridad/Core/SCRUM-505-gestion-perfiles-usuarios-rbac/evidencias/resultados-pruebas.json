@@ -1,11 +1,11 @@
 {
   "issueKey": "SCRUM-505",
-  "recordedAtUtc": "2026-12-10T21:37:31.247985+00:00",
+  "recordedAtUtc": "2026-12-10T22:46:50.296600+00:00",
   "tests": {
     "notExecuted": 0,
     "failed": 0,
-    "total": 130,
-    "passed": 130
+    "total": 198,
+    "passed": 198
   },
   "serverVersion": "5.1.37-community",
   "fixtureDeleted": true,
@@ -60,7 +60,7 @@
     {
       "repo": "MiApp.Services",
       "path": "Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs",
-      "sha256": "dec7cce8b4a1e533ac0e2b8b192517196165a7e82ffb34bd190c0278b9d870c8"
+      "sha256": "c6400572e0390a6ee60a12e59036f905fddfb788dc8fde961ff1b7bc2718bf39"
     },
     {
       "repo": "MiApp.Services",
@@ -105,7 +105,12 @@
     {
       "repo": "MiApp.Services",
       "path": "Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
-      "sha256": "0ea2ed63da96676f270754b0c93a4c734cc8b3ffb289c3c0bb1646453c05dfd6"
+      "sha256": "ead4531c763c0e9c208bda8084135497239f0423c6c0344450dfd17a8831b575"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "tests/DocuArchi.Api.Tests/Administracion/RbacValidacionGestionPerfilesTests.cs",
+      "sha256": "706733a0edfa19c07f32dfdf9a2a4a8b992ab8b2573ab1e4f20e54d4474fad99"
     }
   ],
   "commands": [

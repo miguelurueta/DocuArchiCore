@@ -47,3 +47,7 @@ Nueva ejecucion: 120/120 pruebas y 16/16 APIs TCP correctas, sin omisiones y con
 ## Precision de conflictos de estado e impacto
 
 130/130 pruebas correctas y 16/16 APIs HTTP TCP. Nueve nuevos casos HTTP Production validan causa de estado/huella, fallback desconocido/no canonico, privacidad y commit incierto; un caso de integracion prueba separadamente ambas causas en activar, desactivar, asignar y revocar, con datos MySQL reales aislados y sin cambios/eventos de comandos rechazados. El fixture se elimino. [Contrato y limites](10-Precision-Conflictos-Revision.md). La repeticion visible sobre docuarchi requiere actualizar primero el host primario.
+
+## Precision de validaciones de clave y motivo (7.11)
+
+Ultima ejecucion: 198/198, cero fallos/omitidas y 16/16 APIs HTTP TCP (64 solicitudes), fixture eliminado. Se agregaron 68 casos HTTP Production: diez entradas invalidas por cada uno de los seis comandos y ocho variantes de contexto desconocido/incorrecto, dependencia y confirmacion incierta. Se acreditan respuesta serializada, causa controlada, accion correctiva, ausencia de llamadas al repositorio y privacidad/correlacion en logs. El recorrido visible sobre docuarchi se registra despues de actualizar el host, no se infiere del fixture. [Detalle](11-Precision-Validaciones-Comandos.md).

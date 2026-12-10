@@ -22,3 +22,5 @@ Antecedente [SCRUM-504](../SCRUM-504-base-segura-consultas-rbac/README.md), cuyo
 [Precision del error de codigo existente](09-Precision-Error-Crear-Perfil.md): HTTP/Code compatibles y mensaje accionable.
 
 [Precision de conflictos de estado e impacto](10-Precision-Conflictos-Revision.md).
+
+[Precision de validacion de clave y motivo](11-Precision-Validaciones-Comandos.md).
