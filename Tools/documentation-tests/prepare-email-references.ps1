@@ -41,7 +41,7 @@ try {
     $api=Join-Path $buildWorkspace 'DocuArchi.Api/DocuArchi.Api.csproj'
     $properties=@('-p:Configuration=Release','-p:Deterministic=true','-p:DebugType=none','-p:DebugSymbols=false','-p:EnableSourceControlManagerQueries=false',
         '-p:EnableSourceLink=false','-p:IncludeSourceRevisionInInformationalVersion=false',
-        ('-p:PathMap='+$buildWorkspace.Replace('\','/')+'=/_/docuarchi'))
+        ('-p:PathMap='+$buildWorkspace+'=/_/docuarchi'))
     $ErrorActionPreference='Continue'
     & dotnet restore $api --locked-mode --configfile (Join-Path $core 'NuGet.config') -p:NuGetAudit=false *> (Join-Path $privateFolder 'restore.log')
     $restoreExit=$LASTEXITCODE

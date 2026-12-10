@@ -2401,8 +2401,8 @@
   ],
   "review": {
     "reviewedBy": "Codex: manual source and metadata comparison after deterministic build and explicit LF source digest",
-    "reviewedAtUtc": "2026-12-10T18:34:29.045172+00:00",
-    "sourceDigest": "3c54b8892c73527a4df607b372b16eb72917a23bccf34ff4b92e630ac5bfbda4",
+    "reviewedAtUtc": "2026-12-10T18:48:03.526133+00:00",
+    "sourceDigest": "b278af273b2d0f80139e383eb38c22ab0cb739a7f5037d1480438d173e4895e4",
     "pending": [],
     "explanation": "All declared structural symbols match the previously reviewed contract. Reference assemblies now originate from the pinned SDK and deterministic Release build, with no path-dependent PDB or Git revision metadata. Explicit LF normalization affects C# line endings only; binary and cache hashes remain exact. No Certimail contract, transport or legal evidence is certified."
   },
@@ -2425,6 +2425,13 @@
       "reviewedBy": "Codex: manual source and metadata comparison after deterministic build and explicit LF source digest",
       "reviewedAtUtc": "2026-12-10T16:57:40.152821+00:00",
       "sourceDigest": "ad317246c144b71bfa7276b51dda02946aeed731c37bb8b4599566dcd853c413",
+      "pending": [],
+      "explanation": "All declared structural symbols match the previously reviewed contract. Reference assemblies now originate from the pinned SDK and deterministic Release build, with no path-dependent PDB or Git revision metadata. Explicit LF normalization affects C# line endings only; binary and cache hashes remain exact. No Certimail contract, transport or legal evidence is certified."
+    },
+    {
+      "reviewedBy": "Codex: manual source and metadata comparison after deterministic build and explicit LF source digest",
+      "reviewedAtUtc": "2026-12-10T18:34:29.045172+00:00",
+      "sourceDigest": "3c54b8892c73527a4df607b372b16eb72917a23bccf34ff4b92e630ac5bfbda4",
       "pending": [],
       "explanation": "All declared structural symbols match the previously reviewed contract. Reference assemblies now originate from the pinned SDK and deterministic Release build, with no path-dependent PDB or Git revision metadata. Explicit LF normalization affects C# line endings only; binary and cache hashes remain exact. No Certimail contract, transport or legal evidence is certified."
     }
