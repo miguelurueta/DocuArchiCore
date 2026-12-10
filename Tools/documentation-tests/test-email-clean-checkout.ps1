@@ -36,13 +36,17 @@ $heads=@()
 foreach($entry in @($manifest.coordinator)+@($manifest.repositories)){
     $repo=Join-Path $destination $entry.repo
     Ejecutar-PasoEmail git @('-c','core.longpaths=true','init',$repo) ($entry.repo+'-init.log')
+    Ejecutar-PasoEmail git @('-C',$repo,'config','core.longpaths','true') ($entry.repo+'-longpaths.log')
     Ejecutar-PasoEmail git @('-C',$repo,'remote','add','origin',$entry.remote) ($entry.repo+'-remote.log')
     Ejecutar-PasoEmail git @('-C',$repo,'fetch','--depth=1','origin',$entry.sha) ($entry.repo+'-fetch.log')
     Ejecutar-PasoEmail git @('-c','core.longpaths=true','-C',$repo,'checkout','--detach','FETCH_HEAD') ($entry.repo+'-checkout.log')
     $head=(& git -C $repo rev-parse HEAD).Trim()
     if($head -ne $entry.sha){throw 'EMAIL_CLEAN_HEAD_MISMATCH'}
-    $forbidden=@(Get-ChildItem -LiteralPath $repo -Directory -Recurse -Force | Where-Object {$_.Name -in @('bin','obj','.local','node_modules')})
+    # Git handles long Windows paths that Windows PowerShell 5's recursive walker cannot traverse.
+    $tracked=@(& git -C $repo ls-files)
+    $forbidden=@($tracked | Where-Object {($_ -split '/') | Where-Object {$_ -in @('bin','obj','.local','node_modules')}})
     if($forbidden.Count){throw 'EMAIL_CLEAN_PREEXISTING_BUILD_OR_PRIVATE_ARTIFACTS'}
+    if((& git -C $repo status --porcelain --untracked-files=all)){throw 'EMAIL_CLEAN_UNTRACKED_OR_CHANGED_ARTIFACTS'}
     $heads+=@{repo=$entry.repo;sha=$head}
 }
 $core=Join-Path $destination 'DocuArchiCore'
