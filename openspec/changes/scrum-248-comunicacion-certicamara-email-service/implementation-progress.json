@@ -9,8 +9,9 @@
   "wroteToDA": false,
   "databaseMigrationApplied": false,
   "tasks": {
-    "complete": 22,
-    "total": 44
+    "complete": 33,
+    "total": 46,
+    "remaining": 13
   },
   "tests": {
     "unitAndRegression": {
@@ -131,6 +132,28 @@
       "Clean-checkout compiler reference preparation",
       "Remote CI verification and final reconstruction",
       "Five opt-in external/database checks not executed"
+    ]
+  },
+  "readinessReview": {
+    "status": "passed_for_three_requested_readiness_points",
+    "reviewedAtUtc": "2026-12-10T19:13:29.726603+00:00",
+    "testedRemoteSnapshot": "a658c3257ec912c80326020970fc0d337a91407d",
+    "sourceEquivalentFunctionalSnapshot": "21da4b72c752f078768324b89757edeeac39edb8",
+    "fullSuite": {
+      "failed": 0,
+      "skipped": 5,
+      "total": 343,
+      "passed": 338
+    },
+    "cleanReferenceHashesCompared": true,
+    "conditionalDecisions": 9,
+    "globalRecipientUniquenessGuaranteed": false,
+    "providerStillBlocked": true,
+    "remaining": [
+      "Official Certimail contract and transport",
+      "Recipient identity/roles and definitive uniqueness/migration",
+      "Worker integration and safe result persistence/recovery",
+      "Final architecture/remote CI/merge/closure; opt-in live checks not executed"
     ]
   }
 }

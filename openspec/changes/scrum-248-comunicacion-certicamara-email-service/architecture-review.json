@@ -3,8 +3,8 @@
   "status": "pending",
   "approved": false,
   "reviewedAtUtc": "2026-11-23T20:53:57.864604+00:00",
-  "scope": "SCRUM-248 documentary correction verified locally; complete ticket approval remains pending contract, CI and final integration.",
-  "commitSha": "4b6e345d7b486f62d6478647d2d36908f5b35fe8",
+  "scope": "Readiness verified in clean remote checkout. Ticket remains pending official contract, recipient identity/uniqueness, transport, Worker/result integration and final CI approval.",
+  "commitSha": "21da4b72c752f078768324b89757edeeac39edb8",
   "implementationCommits": {
     "MiApp.Repository": "0226c388ebbc5b7d3d80272278f0986de1cdb2ad"
   },
@@ -81,13 +81,13 @@
   "deploymentApproved": false,
   "publicationScope": "partial_draft_backup",
   "documentationReview": {
-    "status": "passed_for_scrum248_local_scope",
-    "sourceDigest": "203582a3165fcabc5fe7c42ea13b6ed0cc8efcf94a199824c02baf709f67e593",
-    "fingerprint": "c8323ceff4740d5347a44119ebaa12cba0985e0123d00cbb2bc4234b3940e7a2",
+    "status": "passed_for_local_247_and_248_scopes",
+    "sourceDigest": "988340aa8d39fa3652435575cd037f1038ddc4da7f10dda23b0496d47dbb639b",
+    "fingerprint": "d1bda3717a49ef489deee31d488b1c2737131dd400670ac111c353dd0e214508",
     "symbols": 47,
     "diagrams": 5,
     "useCases": 4,
-    "reportSha256": "7acd595af13a4d7a9625e5e16c649b28ee22d5deccfe0482b79b9688fd52d24d"
+    "cleanCheckoutProof": "Docs/Email/Despacho/Core/SCRUM-248-proveedor-certimail/Evidencias/20261210-preparacion-revision-y-aplicabilidad.json"
   },
   "validationScope": {
     "localBuildAnd102FocusedTests": "passed",
@@ -171,5 +171,27 @@
     ],
     "result": "passed_for_current_fix",
     "reason": "No wildcard exclusions, deletions or runtime expectation generation. Exact preimages and historical document hashes; old checks remain active. Full suite and mutations passed."
+  },
+  "readinessReview": {
+    "status": "passed_for_three_requested_readiness_points",
+    "reviewedAtUtc": "2026-12-10T19:13:29.726603+00:00",
+    "testedRemoteSnapshot": "a658c3257ec912c80326020970fc0d337a91407d",
+    "sourceEquivalentFunctionalSnapshot": "21da4b72c752f078768324b89757edeeac39edb8",
+    "fullSuite": {
+      "failed": 0,
+      "skipped": 5,
+      "total": 343,
+      "passed": 338
+    },
+    "cleanReferenceHashesCompared": true,
+    "conditionalDecisions": 9,
+    "globalRecipientUniquenessGuaranteed": false,
+    "providerStillBlocked": true,
+    "remaining": [
+      "Official Certimail contract and transport",
+      "Recipient identity/roles and definitive uniqueness/migration",
+      "Worker integration and safe result persistence/recovery",
+      "Final architecture/remote CI/merge/closure; opt-in live checks not executed"
+    ]
   }
 }
