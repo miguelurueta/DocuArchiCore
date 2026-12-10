@@ -60,7 +60,7 @@ Revision de 1.5 (2026-11-20): metadata viva de email_local y DA/docuarchi verifi
 
 - [x] 6.8 Corregir los 13 fallos documentales con contexto Roslyn completo y composicion estricta del delta 248; probar mutaciones, suite completa y preservacion de los nueve diagramas 246.
 
-- [ ] 6.9 Preparar referencias compiladas reproducibles y verificar build, suite Email y documentos 247/248 desde una descarga Git limpia, sin bin/obj/.local previos ni perfiles privados.
+- [x] 6.9 Preparar referencias compiladas reproducibles y verificar build, suite Email y documentos 247/248 desde una descarga Git limpia, sin bin/obj/.local previos ni perfiles privados.
 
 ## 7. Revision Arquitectonica Antes De Publish
 
@@ -102,3 +102,7 @@ Tarea 6.8 completada: 29 focales documentales y suite completa de 342 casos (337
 Matriz en 17-Aplicabilidad-De-Tareas.md. Se cierran condiciones que no aplican al alcance aprobado, no actividades tecnicas ficticias. 4.6 y 6.4 permanecen abiertas: la composicion del transporte se decide con el contrato oficial. Nuevos requisitos de esquema reabren 1.3/4.3. La revision de escritores no completa 4.5 ni garantiza entrega unica.
 
 Revision de escritores ejecutada en MySQL desechable: carrera y rollback conservados; bypass CRUD demostrado con tres registros identicos asociados al mismo padre preparado. UPDATE no elimina duplicados. La guarda arquitectonica impide incorporar nuevos callers Services/API sin revisar el diseno. No se reclama unicidad global ni se completa 4.5.
+
+## Tres puntos aplicados y verificados 2026-12-10
+
+Validacion limpia desde siete fetch remotos con SHA exacto: referencias binarias reproducidas sin ignorar diferencias, build y suite Email aprobados, documentos 247/248 aprobados. Sin perfiles privados ni bin/obj/.local previos. Revision de escritores probada con MySQL desechable y guarda de arquitectura; CRUD historicos siguen sin unicidad global y no tienen callers productivos. Nueve condiciones cerradas con justificacion, DI/transporte pendientes. Progreso actual: 33/46. Evidencia propia en 18-Resultado-De-Preparacion-Y-Revision.md. No se habilita Certimail ni se cierra el SCRUM.
