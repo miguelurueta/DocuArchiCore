@@ -1,0 +1,345 @@
+{
+  "issueKey": "SCRUM-505",
+  "recordedAtUtc": "2026-12-10T14:59:50.848Z",
+  "environment": "Production",
+  "baseUrl": "http://127.0.0.1:14623",
+  "outcome": "passed",
+  "reusedRunner": "Tools/e2e-agent/src/scrum504RbacE2e.js",
+  "matrixSteps": 71,
+  "realLoginProfiles": 3,
+  "checks": {
+    "segundaPaginaVerificada": true,
+    "perfilesActivosVerificados": 2,
+    "permisosEfectivosVerificados": 2,
+    "unionExacta": true,
+    "origenesCompletos": true
+  },
+  "steps": [
+    {
+      "id": "rbacAdministrador-perfiles",
+      "statusCode": 200
+    },
+    {
+      "id": "rbacAdministrador-perfil",
+      "statusCode": 200
+    },
+    {
+      "id": "rbacAdministrador-permisos",
+      "statusCode": 200
+    },
+    {
+      "id": "rbacAdministrador-perfil-permisos",
+      "statusCode": 200
+    },
+    {
+      "id": "rbacAdministrador-perfil-usuarios",
+      "statusCode": 200
+    },
+    {
+      "id": "rbacAdministrador-usuario-perfiles",
+      "statusCode": 200
+    },
+    {
+      "id": "rbacAdministrador-efectivos",
+      "statusCode": 200
+    },
+    {
+      "id": "rbacAdministrador-auditoria",
+      "statusCode": 200
+    },
+    {
+      "id": "rbacAdministrador-pagina-invalida",
+      "statusCode": 400
+    },
+    {
+      "id": "rbacAdministrador-tamano-invalido",
+      "statusCode": 400
+    },
+    {
+      "id": "rbacAdministrador-offset-invalido",
+      "statusCode": 400
+    },
+    {
+      "id": "rbacAdministrador-busqueda-invalida",
+      "statusCode": 400
+    },
+    {
+      "id": "rbacAdministrador-modulo-invalido",
+      "statusCode": 400
+    },
+    {
+      "id": "rbacAdministrador-filtro-no-aplicable",
+      "statusCode": 400
+    },
+    {
+      "id": "rbacAdministrador-origen-invalido",
+      "statusCode": 400
+    },
+    {
+      "id": "rbacAdministrador-usuario-invalido",
+      "statusCode": 400
+    },
+    {
+      "id": "rbacAdministrador-perfil-inexistente",
+      "statusCode": 404
+    },
+    {
+      "id": "rbacAdministrador-usuario-inexistente",
+      "statusCode": 404
+    },
+    {
+      "id": "rbacAdministrador-menu",
+      "statusCode": 200
+    },
+    {
+      "id": "fixture-perfiles-pagina-1",
+      "statusCode": 200
+    },
+    {
+      "id": "fixture-perfiles-pagina-2",
+      "statusCode": 200
+    },
+    {
+      "id": "fixture-perfiles-pagina-3",
+      "statusCode": 200
+    },
+    {
+      "id": "fixture-perfiles-pagina-4",
+      "statusCode": 200
+    },
+    {
+      "id": "fixture-perfiles-pagina-vacia",
+      "statusCode": 200
+    },
+    {
+      "id": "fixture-usuarioPerfiles-pagina-1",
+      "statusCode": 200
+    },
+    {
+      "id": "fixture-usuarioPerfiles-pagina-2",
+      "statusCode": 200
+    },
+    {
+      "id": "fixture-usuarioPerfiles-pagina-vacia",
+      "statusCode": 200
+    },
+    {
+      "id": "fixture-perfilPermisos-pagina-1",
+      "statusCode": 200
+    },
+    {
+      "id": "fixture-perfilPermisos-pagina-2",
+      "statusCode": 200
+    },
+    {
+      "id": "fixture-perfilPermisos-pagina-vacia",
+      "statusCode": 200
+    },
+    {
+      "id": "fixture-perfilPermisos-pagina-1",
+      "statusCode": 200
+    },
+    {
+      "id": "fixture-perfilPermisos-pagina-vacia",
+      "statusCode": 200
+    },
+    {
+      "id": "fixture-efectivos-pagina-1",
+      "statusCode": 200
+    },
+    {
+      "id": "fixture-efectivos-pagina-2",
+      "statusCode": 200
+    },
+    {
+      "id": "fixture-efectivos-pagina-vacia",
+      "statusCode": 200
+    },
+    {
+      "id": "rbacConsulta-perfiles",
+      "statusCode": 200
+    },
+    {
+      "id": "rbacConsulta-perfil",
+      "statusCode": 200
+    },
+    {
+      "id": "rbacConsulta-permisos",
+      "statusCode": 200
+    },
+    {
+      "id": "rbacConsulta-perfil-permisos",
+      "statusCode": 200
+    },
+    {
+      "id": "rbacConsulta-perfil-usuarios",
+      "statusCode": 200
+    },
+    {
+      "id": "rbacConsulta-usuario-perfiles",
+      "statusCode": 200
+    },
+    {
+      "id": "rbacConsulta-efectivos",
+      "statusCode": 200
+    },
+    {
+      "id": "rbacConsulta-auditoria",
+      "statusCode": 403
+    },
+    {
+      "id": "rbacConsulta-menu",
+      "statusCode": 200
+    },
+    {
+      "id": "rbacSinCapacidades-perfiles",
+      "statusCode": 403
+    },
+    {
+      "id": "rbacSinCapacidades-perfil",
+      "statusCode": 403
+    },
+    {
+      "id": "rbacSinCapacidades-permisos",
+      "statusCode": 403
+    },
+    {
+      "id": "rbacSinCapacidades-perfil-permisos",
+      "statusCode": 403
+    },
+    {
+      "id": "rbacSinCapacidades-perfil-usuarios",
+      "statusCode": 403
+    },
+    {
+      "id": "rbacSinCapacidades-usuario-perfiles",
+      "statusCode": 403
+    },
+    {
+      "id": "rbacSinCapacidades-efectivos",
+      "statusCode": 403
+    },
+    {
+      "id": "rbacSinCapacidades-auditoria",
+      "statusCode": 403
+    },
+    {
+      "id": "rbacSinCapacidades-permiso-en-query",
+      "statusCode": 403
+    },
+    {
+      "id": "rbacSinCapacidades-auditoria-en-query",
+      "statusCode": 403
+    },
+    {
+      "id": "rbacSinCapacidades-menu",
+      "statusCode": 200
+    },
+    {
+      "id": "sin-token-perfiles",
+      "statusCode": 401
+    },
+    {
+      "id": "sin-token-perfil",
+      "statusCode": 401
+    },
+    {
+      "id": "sin-token-permisos",
+      "statusCode": 401
+    },
+    {
+      "id": "sin-token-perfilPermisos",
+      "statusCode": 401
+    },
+    {
+      "id": "sin-token-perfilUsuarios",
+      "statusCode": 401
+    },
+    {
+      "id": "sin-token-usuarioPerfiles",
+      "statusCode": 401
+    },
+    {
+      "id": "sin-token-efectivos",
+      "statusCode": 401
+    },
+    {
+      "id": "sin-token-auditoria",
+      "statusCode": 401
+    },
+    {
+      "id": "token-invalido-perfiles",
+      "statusCode": 401
+    },
+    {
+      "id": "token-invalido-perfil",
+      "statusCode": 401
+    },
+    {
+      "id": "token-invalido-permisos",
+      "statusCode": 401
+    },
+    {
+      "id": "token-invalido-perfilPermisos",
+      "statusCode": 401
+    },
+    {
+      "id": "token-invalido-perfilUsuarios",
+      "statusCode": 401
+    },
+    {
+      "id": "token-invalido-usuarioPerfiles",
+      "statusCode": 401
+    },
+    {
+      "id": "token-invalido-efectivos",
+      "statusCode": 401
+    },
+    {
+      "id": "token-invalido-auditoria",
+      "statusCode": 401
+    }
+  ],
+  "failures": [],
+  "extra": [
+    {
+      "profile": "rbacAdministrador",
+      "check": "consulta-exacta-o-denegacion",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQMPNK25D3Q:0000004C"
+    },
+    {
+      "profile": "rbacAdministrador",
+      "check": "revision-impacto",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQMPNK25D3Q:0000004D"
+    },
+    {
+      "profile": "rbacConsulta",
+      "check": "consulta-exacta-o-denegacion",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQMPNK25D3Q:0000004F"
+    },
+    {
+      "profile": "rbacConsulta",
+      "check": "consulta-exacta-o-denegacion",
+      "status": 403,
+      "expected": 403,
+      "passed": true,
+      "requestId": "0HNQMPNK25D3Q:00000050"
+    }
+  ],
+  "rbacMutationRequests": 0,
+  "sqlProvisioningWrites": 0,
+  "reactChanged": false,
+  "limits": [
+    "Regresion con login real y consultas/preview; los comandos mutantes se prueban con MySQL aislado y JWT de fixture, sin cambiar la base real.",
+    "No acredita navegador React ni despliegue productivo."
+  ]
+}

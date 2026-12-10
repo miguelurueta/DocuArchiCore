@@ -8635,7 +8635,7 @@
       "endpoint": "No aplica",
       "typeKind": "No aplica",
       "baseType": "No aplica",
-      "description": "Conserva la causa internamente y proyecta únicamente código/mensaje/diagnóstico seguros."
+      "description": "Construye el error HTTP Production con causa preservada y diagnostico controlado. En conflicto de crear_perfil por codigo existente precisa UserMessage y TechnicalCode sin cambiar HTTP/Code ni reclasificar otros conflictos."
     },
     {
       "id": "MiApp.Services|M:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacRespuestaHttp.#ctor(System.Int32,MiApp.DTOs.DTOs.Utilidades.AppResponses{System.Object})",
@@ -14008,7 +14008,7 @@
       "preconditions": "Ámbito aislado acreditado en servidor, fuente disponible y capacidades actuales comprobadas antes del recurso.",
       "mainFlow": "GET /api/administracion/seguridad/rbac/usuarios/{usuarioId}/perfiles: Consultar un vínculo exacto usuario-perfil con su estado independiente y paginación compatible.",
       "alternatives": "PerfilCodigo opcional exacto y parametrizado se aplica a filas y Total. Sin filtros excluyentes, Total=0 demuestra ausencia al instante de lectura; una página vacía no. Activo del perfil, UsuarioActivo y RelacionActiva son independientes. No admite filtros exclusivos de auditoría y no sustituye expectativa transaccional.",
-      "errors": "400 intención/filtros inválidos; 401 no autenticado; 403 capacidad/delegación prohibida; 404 recurso ausente después de autorizar; 409 expectativa/huella/clave en conflicto; 503 dependencia o confirmación incierta; 500 causa no clasificada controlada.",
+      "errors": "400 filtros inválidos; 401 no autenticado; 403 capacidad o autoridad vigente insuficiente; 404 usuario inexistente después de autorizar; 503 dependencia no disponible; 500 causa no clasificada controlada. Un vínculo ausente devuelve 200 con array vacío y Total=0 al consultar exactamente sin filtros excluyentes.",
       "results": "Envelope compatible success/message/data/meta/errors y RequestId actual; no publicar claves, motivo privado, huella de solicitud ni snapshot. Lectura sin DML ni eventos; los arreglos paginados conservan Total/Page/PageSize.",
       "symbols": [
         "DocuArchi.Api|M:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarPerfilesAsignadosAlUsuarioRbacAsync(System.UInt32,MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacConsultaFiltroDto,System.Threading.CancellationToken)",
@@ -14216,8 +14216,8 @@
   ],
   "review": {
     "reviewedBy": "Codex",
-    "reviewedAtUtc": "2026-12-10T13:45:31.971703+00:00",
-    "sourceDigest": "15f0567020d7c575058b52d1d5e29d764bea876c74ad2d79caaec1df819dea80",
+    "reviewedAtUtc": "2026-12-10T16:18:56.453129+00:00",
+    "sourceDigest": "6dbd230a8f7ec97dd129faa515dfff7372c280c9c26ba039c1553b59e51f0e33",
     "explanation": "Contraste de las fuentes aplicadas: seis comandos, revisión R02 en un snapshot y filtro R06; guardas, callback de intención nueva, evento atómico, replay histórico, privacidad y resultados observados por HTTP/MySQL. Las ocho rutas sin cambios se registran como antecedente con enlaces a SCRUM-504. No acredita despliegue ni React. Secuencias revisadas con salida de error alternativa y corte desde el último paso alcanzado; creación excluye no-op. Notas Mermaid sin separadores que alteren la sintaxis.",
     "pending": []
   }

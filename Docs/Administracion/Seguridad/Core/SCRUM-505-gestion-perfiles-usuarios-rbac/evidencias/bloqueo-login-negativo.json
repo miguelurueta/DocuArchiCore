@@ -1,0 +1,18 @@
+{
+  "issueKey": "SCRUM-505",
+  "recordedAtUtc": "2026-12-10T14:38:55.714310+00:00",
+  "outcome": "resolved",
+  "usuarioPrueba": 136,
+  "fechaLimiteAcceso": "2026-12-09",
+  "fechaServidor": "2026-12-10",
+  "activo": true,
+  "vinculosRbac": 0,
+  "loginHttpStatus": 400,
+  "cause": "Vigencia de acceso vencida confirmada mediante consulta de solo lectura y mensaje del login.",
+  "databaseWrites": 0,
+  "pending": null,
+  "previousOutcome": "blocked",
+  "resolvedAtUtc": "2026-12-10T15:29:30.561294+00:00",
+  "resolvedBy": "Usuario corrigio la fecha de acceso; verificacion mediante login real posterior",
+  "verification": "regresion-login-real.json: passed, tres identidades y 71 pasos"
+}

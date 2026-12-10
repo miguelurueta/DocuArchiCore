@@ -8,7 +8,7 @@ PerfilCodigo opcional exacto y parametrizado se aplica a filas y Total. Sin filt
 
 La ampliación es opcional y preserva envelope/casing y el contrato sin parámetros nuevos. La consulta no produce eventos ni DML.
 
-400 intención/filtros inválidos; 401 no autenticado; 403 capacidad/delegación prohibida; 404 recurso ausente después de autorizar; 409 expectativa/huella/clave en conflicto; 503 dependencia o confirmación incierta; 500 causa no clasificada controlada.
+400 filtros inválidos; 401 no autenticado; 403 capacidad o autoridad vigente insuficiente; 404 usuario inexistente después de autorizar; 503 dependencia no disponible; 500 causa no clasificada controlada. Un vínculo ausente devuelve 200 con array vacío y Total=0 al consultar exactamente sin filtros excluyentes.
 
 - [Caso de uso](../Diagramas/ConsultarPerfilesAsignadosAlUsuarioRbac/01-Casos-De-Uso.md)
 - [Secuencia](../Diagramas/ConsultarPerfilesAsignadosAlUsuarioRbac/02-Secuencia.md)

@@ -14,3 +14,9 @@
 [Resumen](01-Resumen.md) · [Cambios](02-Cambios-Tecnicos.md) · [Casos](02-Modelo-De-Requerimientos.md) · [Funciones](04-Funciones.md) · [Pruebas](05-Pruebas.md) · [Contratos](05-Contratos-Api.md) · [Consumo frontend](06-Documento-Tecnico-Frontend.md) · [Diagramas](Diagramas/README.md).
 
 Antecedente [SCRUM-504](../SCRUM-504-base-segura-consultas-rbac/README.md), cuyo soporte y evidencias se conservan separados. SCRUM-506 y React quedan fuera del alcance.
+
+[Matriz E2E real por cada API](07-Matriz-E2E-Por-Api.md): 16/16 APIs y 64 solicitudes TCP; login real, persistencia y limpieza verificadas.
+
+[Validaci?n visible con datos reales](08-Validacion-Visible-Datos-Reales.md): recorrido individual adicional sobre docuarchi, con informes locales verificables.
+
+[Precision del error de codigo existente](09-Precision-Error-Crear-Perfil.md): HTTP/Code compatibles y mensaje accionable.

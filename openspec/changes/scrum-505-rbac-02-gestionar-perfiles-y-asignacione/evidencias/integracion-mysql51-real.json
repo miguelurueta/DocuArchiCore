@@ -1,7 +1,7 @@
 ﻿{
     "issueKey":  "SCRUM-505",
-    "recordedAtUtc":  "2026-12-10T13:51:49.1510838Z",
-    "fixtureDatabase":  "scrum504_fixture_c02679298fc1",
+    "recordedAtUtc":  "2026-12-10T16:13:46.1669258Z",
+    "fixtureDatabase":  "scrum504_fixture_148d4771011f",
     "productionDatabaseWrites":  0,
     "fixtureDeleted":  true,
     "outcome":  "passed",
@@ -9,28 +9,12 @@
     "tests":  {
                   "notExecuted":  0,
                   "failed":  0,
-                  "total":  116,
-                  "passed":  116
+                  "total":  120,
+                  "passed":  120
               },
     "cases":  [
                   {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Filtros_ajenos_o_invalidos_producen_400_controlado(ruta: \"/permisos?PerfilCodigo=OPERADOR\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionIdempotenciaMysqlTests.Activar_concurrente_reproduce_aunque_cambie_impacto_y_reautoriza",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Pagina_y_total_real_no_dependen_del_numero_de_filas_retornadas",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: \"/usuarios/142/permisos-efectivos\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Previsualizacion_exige_capacidad_de_operacion_antes_de_revelar_recurso(perfil: \"NO_EXISTE\")",
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.R06_admite_solo_codigo_exacto_y_conserva_rechazo_de_filtros_de_auditoria(extra: \"\u0026Familia=perfil\")",
                       "outcome":  "Passed"
                   },
                   {
@@ -38,335 +22,11 @@
                       "outcome":  "Passed"
                   },
                   {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Seis_acciones_usan_capacidad_especifica_y_envelope_historico(verbo: \"POST\", ruta: \"/perfiles/OPERADOR/activar\", permiso: \"ADM_RBAC_PERFIL_ESTADO\", cuerpo: { EstadoEsperado = \"inactivo\", HuellaImpactoEsperada = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"···, Motivo = \"Prueba\" }, http: 200)",
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: \"/usuarios/142/permisos-efectivos\")",
                       "outcome":  "Passed"
                   },
                   {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Nuevas_consultas_preservan_envelope_y_politica(ruta: \"/perfiles/OPERADOR/catalogo-permisos?EstadoAsignac\"···)",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Fallo_de_comando_conserva_causa_correlacion_y_sanitizacion_Production(verbo: \"POST\", ruta: \"/perfiles/OPERADOR/desactivar\", permiso: \"ADM_RBAC_PERFIL_ESTADO\", cuerpo: { EstadoEsperado = \"activo\", HuellaImpactoEsperada = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"···, Motivo = \"Prueba\" }, _: 200)",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Rechaza_claim_duplicado_y_recovery_token",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.R06_admite_solo_codigo_exacto_y_conserva_rechazo_de_filtros_de_auditoria(extra: \"\u0026DestinatarioId=142\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallo_inesperado_en_Production_no_inventa_causa_ni_publica_detalle_privado",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Seis_acciones_usan_capacidad_especifica_y_envelope_historico(verbo: \"POST\", ruta: \"/perfiles\", permiso: \"ADM_RBAC_PERFIL_CREAR\", cuerpo: { Codigo = \"NUEVO\", Descripcion = null, EstadoEsperado = \"ausente\", Motivo = \"Prueba\", Nombre = \"Nuevo\" }, http: 201)",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Relaciones_conservan_estados_y_destinatario_multiple",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Fallo_de_comando_conserva_causa_correlacion_y_sanitizacion_Production(verbo: \"POST\", ruta: \"/perfiles\", permiso: \"ADM_RBAC_PERFIL_CREAR\", cuerpo: { Codigo = \"NUEVO\", Descripcion = null, EstadoEsperado = \"ausente\", Motivo = \"Prueba\", Nombre = \"Nuevo\" }, _: 201)",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: \"/permisos\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionMysqlTests.Conteos_no_confunden_perfil_inactivo_persona_inactiva_y_membresias",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Catalogo_contextual_admite_los_cuatro_filtros(estado: \"sin_asignar\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Fallo_de_comando_conserva_causa_correlacion_y_sanitizacion_Production(verbo: \"POST\", ruta: \"/usuarios/142/perfiles/OPERADOR/asignar\", permiso: \"ADM_RBAC_USUARIO_ASIGNAR\", cuerpo: { EstadoEsperado = \"ausente\", HuellaImpactoEsperada = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"···, Motivo = \"Prueba\" }, _: 200)",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: \"/perfiles\", permiso: null, status: 401)",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Deniega_perfiles_propios_reservados_y_autoridad_delegada(perfil: \"ADMIN_SEGURIDAD_RBAC\", propio: False, permiso: \"ADM_MENU_VER\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionIdempotenciaMysqlTests.Revocar_concurrente_preserva_autoria_y_reautoriza",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Propiedades_inyectadas_rechazadas_por_binding_cerrado(campo: \"Alias\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Jwt_antiguo_fuente_caida_y_recurso_ausente_no_se_convierten_en_vacio(codigo: \"RBAC_RECURSO_NO_ENCONTRADO\", status: 404)",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: \"/perfiles?PageSize=0\", permiso: \"ADM_RBAC_CONSULTAR\", status: 400)",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Deniega_perfiles_propios_reservados_y_autoridad_delegada(perfil: \"OPERADOR\", propio: False, permiso: \"gd.read\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Fallo_de_commit_es_resultado_incierto_no_rollback_confirmado",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.R06_admite_solo_codigo_exacto_y_conserva_rechazo_de_filtros_de_auditoria(extra: \"\u0026ActorId=141\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Seis_acciones_usan_capacidad_especifica_y_envelope_historico(verbo: \"POST\", ruta: \"/usuarios/142/perfiles/OPERADOR/revocar\", permiso: \"ADM_RBAC_USUARIO_REVOCAR\", cuerpo: { EstadoEsperado = \"activo\", HuellaImpactoEsperada = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"···, Motivo = \"Prueba\" }, http: 200)",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Key_global_reproduce_resultado_y_detecta_otra_familia_o_actor",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Di_registra_nueve_politicas_y_conserva_lector_interno",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Clave_ausente_o_invalida_es_400_sin_repositorio(clave: \"incorrecta\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Catalogo_contextual_admite_los_cuatro_filtros(estado: \"ausente\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Catalogo_contextual_admite_los_cuatro_filtros(estado: \"inactivo\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Impacto_cuenta_diferencia_efectiva_y_huella_distingue_vias_con_igual_cantidad",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Rechaza_alias_ids_o_empresa_incoherentes(alias: \"gestion\", usuario: \"0\", uid: \"0\", empresa: \"1\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Permite_delegar_negocio_sin_exigir_que_actor_lo_posea",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: \"/perfiles/no-canonico\", permiso: \"ADM_RBAC_CONSULTAR\", status: 400)",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Seis_acciones_usan_capacidad_especifica_y_envelope_historico(verbo: \"POST\", ruta: \"/perfiles/OPERADOR/desactivar\", permiso: \"ADM_RBAC_PERFIL_ESTADO\", cuerpo: { EstadoEsperado = \"activo\", HuellaImpactoEsperada = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"···, Motivo = \"Prueba\" }, http: 200)",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionIdempotenciaMysqlTests.Desactivar_concurrente_reproduce_aunque_cambie_impacto_y_reautoriza",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesMysqlTests.Revocacion_ausente_no_fabrica_filas_y_permite_persona_inactiva",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.R06_admite_solo_codigo_exacto_y_conserva_rechazo_de_filtros_de_auditoria(extra: \"\u0026Origen=gestion\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Deniega_perfiles_propios_reservados_y_autoridad_delegada(perfil: \"OPERADOR\", propio: True, permiso: \"ADM_MENU_VER\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Impacto_completo_supera_PageSize_y_distingue_estados_de_persona_permiso_y_vinculo",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Jwt_antiguo_fuente_caida_y_recurso_ausente_no_se_convierten_en_vacio(codigo: \"RBAC_DEPENDENCIA_NO_DISPONIBLE\", status: 503)",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Rechaza_alias_ids_o_empresa_incoherentes(alias: \"gestion\", usuario: \"141\", uid: \"141\", empresa: \"2\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Causa_desconocida_no_se_inventa_y_resultado_fallido_sin_excepcion_se_distingue",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Seis_acciones_usan_capacidad_especifica_y_envelope_historico(verbo: \"POST\", ruta: \"/usuarios/142/perfiles/OPERADOR/asignar\", permiso: \"ADM_RBAC_USUARIO_ASIGNAR\", cuerpo: { EstadoEsperado = \"ausente\", HuellaImpactoEsperada = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"···, Motivo = \"Prueba\" }, http: 200)",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Fallo_de_comando_conserva_causa_correlacion_y_sanitizacion_Production(verbo: \"PATCH\", ruta: \"/perfiles/OPERADOR\", permiso: \"ADM_RBAC_PERFIL_EDITAR\", cuerpo: { Descripcion = null, DescripcionEsperada = null, EstadoEsperado = \"activo\", Motivo = \"Prueba\", Nombre = \"Operador\", ··· }, _: 200)",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionIdempotenciaMysqlTests.Confirmacion_perdida_tras_commit_real_se_reconcilia_con_misma_clave_y_un_solo_evento",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Mapping_preserva_nulos_contextuales_y_origenes_descriptivos",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionIdempotenciaMysqlTests.Fallo_real_FK_de_auditoria_revierte_perfil_creado_y_preserva_causa_HTTP",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Rechaza_alias_ids_o_empresa_incoherentes(alias: \"gestion\", usuario: \"141\", uid: \"142\", empresa: \"1\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Clave_ausente_o_invalida_es_400_sin_repositorio(clave: \"\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Jwt_antiguo_fuente_caida_y_recurso_ausente_no_se_convierten_en_vacio(codigo: \"RBAC_OPERACION_NO_AUTORIZADA\", status: 403)",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Auditoria_conserva_Id_numerico_y_agrega_representacion_decimal_exacta",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Rechaza_alias_ids_o_empresa_incoherentes(alias: \"gestion\", usuario: \"4294967296\", uid: \"4294967296\", empresa: \"1\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Seis_acciones_usan_capacidad_especifica_y_envelope_historico(verbo: \"PATCH\", ruta: \"/perfiles/OPERADOR\", permiso: \"ADM_RBAC_PERFIL_EDITAR\", cuerpo: { Descripcion = null, DescripcionEsperada = null, EstadoEsperado = \"activo\", Motivo = \"Prueba\", Nombre = \"Operador\", ··· }, http: 200)",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionIdempotenciaMysqlTests.Crear_concurrente_reproduce_201_y_reautoriza",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Previsualizacion_exige_capacidad_de_operacion_antes_de_revelar_recurso(perfil: \"OPERADOR\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionMysqlTests.Catalogo_contextual_distingue_ausente_revocado_activo_y_pagina_sin_asignar",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Propiedades_inyectadas_rechazadas_por_binding_cerrado(campo: \"Permisos\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Filtros_ajenos_o_invalidos_producen_400_controlado(ruta: \"/usuarios?PageSize=101\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.R06_admite_solo_codigo_exacto_y_conserva_rechazo_de_filtros_de_auditoria(extra: \"\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.R06_admite_solo_codigo_exacto_y_conserva_rechazo_de_filtros_de_auditoria(extra: \"\u0026DesdeUtc=2026-01-01\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Politica_ausente_falla_cerrado_sin_sustituirla_por_permiso_legacy",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionMysqlTests.E2e_http_production_ampliado_con_repo_mysql_real_y_revocacion",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Resultado_del_engine_fallido_sin_excepcion_llega_como_503_con_etapa_real",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Revocar_autoridad_vigente_deniega_antes_de_revelar_recurso",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Filtros_ajenos_o_invalidos_producen_400_controlado(ruta: \"/usuarios?Modulo=ADMINISTRADOR\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionIdempotenciaMysqlTests.Editar_concurrente_conserva_resultado_historico_y_reautoriza",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Propiedades_inyectadas_rechazadas_por_binding_cerrado(campo: \"ActorId\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Catalogo_contextual_admite_los_cuatro_filtros(estado: \"activo\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionMysqlTests.Selector_incluye_persona_sin_perfil_y_efectivos_conserva_todos_los_origenes",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Clave_ausente_o_invalida_es_400_sin_repositorio(clave: null)",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Respuesta_http_Production_y_logs_comparten_la_correlacion_observada",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Dos_comandos_concurrentes_con_misma_key_aplican_una_sola_vez",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: \"/perfiles\", permiso: \"ADM_MENU_VER\", status: 403)",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Filtros_ajenos_o_invalidos_producen_400_controlado(ruta: \"/perfiles/OPERADOR/catalogo-permisos?EstadoAsignac\"···)",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: \"/auditoria\", permiso: \"ADM_RBAC_CONSULTAR\", status: 403)",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Fallo_de_evento_revierte_mutacion_y_no_fabrica_exito",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Propiedades_inyectadas_rechazadas_por_binding_cerrado(campo: \"Activo\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: \"/perfiles?Page=abc\", permiso: \"ADM_RBAC_CONSULTAR\", status: 400)",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesMysqlTests.Seis_comandos_reales_transiciones_noop_replay_impacto_y_R06_paginado",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Fallo_de_comando_conserva_causa_correlacion_y_sanitizacion_Production(verbo: \"POST\", ruta: \"/perfiles/OPERADOR/activar\", permiso: \"ADM_RBAC_PERFIL_ESTADO\", cuerpo: { EstadoEsperado = \"inactivo\", HuellaImpactoEsperada = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"···, Motivo = \"Prueba\" }, _: 200)",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Clave_ausente_o_invalida_es_400_sin_repositorio(clave: \"00000000-0000-0000-0000-000000000000\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Nuevas_consultas_preservan_envelope_y_politica(ruta: \"/usuarios\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Propiedades_inyectadas_rechazadas_por_binding_cerrado(campo: \"Usuarios\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Union_efectiva_conserva_dos_origenes_y_sobrevive_a_revocar_una_via",
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Conflicto_de_creacion_explica_codigo_existente_sin_reclasificar_otros_conflictos(etapa: \"concurrencia\", operacion: \"comparar_metadatos\", duplicado: False)",
                       "outcome":  "Passed"
                   },
                   {
@@ -374,55 +34,11 @@
                       "outcome":  "Passed"
                   },
                   {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionIdempotenciaMysqlTests.Asignar_concurrente_no_duplica_membresia_y_reautoriza",
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Causa_desconocida_no_se_inventa_y_resultado_fallido_sin_excepcion_se_distingue",
                       "outcome":  "Passed"
                   },
                   {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Ocho_rutas_http_usando_servicio_y_repositorio_mysql_reales",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Rollback_secundario_no_reemplaza_causa_primaria",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Deniega_perfiles_propios_reservados_y_autoridad_delegada(perfil: \"OPERADOR\", propio: False, permiso: \"ADM_RBAC_CONSULTAR\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Correlacion_no_confiable_se_reemplaza_sin_registrarla",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Resultado_interno_invalido_no_se_atribuye_al_body_del_cliente",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Resultado_sin_excepcion_preserva_codigo_y_detalle_interno_sin_exponerlo",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: \"/usuarios/142/perfiles\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: \"/perfiles\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.R06_admite_solo_codigo_exacto_y_conserva_rechazo_de_filtros_de_auditoria(extra: \"\u0026Familia=perfil\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: \"/usuarios/0/perfiles\", permiso: \"ADM_RBAC_CONSULTAR\", status: 400)",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: \"/perfiles/OPERADOR/usuarios\")",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Respuesta_y_logs_comparten_correlacion_y_no_copian_secretos_antes_de_truncar",
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Filtros_ajenos_o_invalidos_producen_400_controlado(ruta: \"/perfiles/OPERADOR/catalogo-permisos?EstadoAsignac\"···)",
                       "outcome":  "Passed"
                   },
                   {
@@ -430,11 +46,35 @@
                       "outcome":  "Passed"
                   },
                   {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Filtros_ajenos_o_invalidos_producen_400_controlado(ruta: \"/usuarios?ActorId=141\")",
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionIdempotenciaMysqlTests.Confirmacion_perdida_tras_commit_real_se_reconcilia_con_misma_clave_y_un_solo_evento",
                       "outcome":  "Passed"
                   },
                   {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Auditoria_combina_historia_y_tres_familias_sin_permiso_ficticio",
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Fallo_de_evento_revierte_mutacion_y_no_fabrica_exito",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: \"/usuarios/0/perfiles\", permiso: \"ADM_RBAC_CONSULTAR\", status: 400)",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesMysqlTests.Seis_comandos_reales_transiciones_noop_replay_impacto_y_R06_paginado",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesMysqlTests.Revocacion_ausente_no_fabrica_filas_y_permite_persona_inactiva",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Conflicto_de_creacion_explica_codigo_existente_sin_reclasificar_otros_conflictos(etapa: \"idempotencia\", operacion: \"comparar_huella\", duplicado: False)",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: \"/perfiles?PageSize=0\", permiso: \"ADM_RBAC_CONSULTAR\", status: 400)",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Fallo_de_comando_conserva_causa_correlacion_y_sanitizacion_Production(verbo: \"POST\", ruta: \"/perfiles/OPERADOR/activar\", permiso: \"ADM_RBAC_PERFIL_ESTADO\", cuerpo: { EstadoEsperado = \"inactivo\", HuellaImpactoEsperada = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"···, Motivo = \"Prueba\" }, _: 200)",
                       "outcome":  "Passed"
                   },
                   {
@@ -442,11 +82,35 @@
                       "outcome":  "Passed"
                   },
                   {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Replay_conserva_impacto_y_necesidad_de_login_del_resultado_original",
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Catalogo_contextual_admite_los_cuatro_filtros(estado: \"inactivo\")",
                       "outcome":  "Passed"
                   },
                   {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Fallo_de_comando_conserva_causa_correlacion_y_sanitizacion_Production(verbo: \"POST\", ruta: \"/usuarios/142/perfiles/OPERADOR/revocar\", permiso: \"ADM_RBAC_USUARIO_REVOCAR\", cuerpo: { EstadoEsperado = \"activo\", HuellaImpactoEsperada = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"···, Motivo = \"Prueba\" }, _: 200)",
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Dos_comandos_concurrentes_con_misma_key_aplican_una_sola_vez",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionIdempotenciaMysqlTests.Fallo_real_FK_de_auditoria_revierte_perfil_creado_y_preserva_causa_HTTP",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: \"/perfiles/no-canonico\", permiso: \"ADM_RBAC_CONSULTAR\", status: 400)",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Catalogo_contextual_admite_los_cuatro_filtros(estado: \"sin_asignar\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: \"/auditoria\", permiso: \"ADM_RBAC_CONSULTAR\", status: 403)",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesMysqlTests.Crear_codigo_existente_y_equivalente_por_collation_devuelve_causa_precisa_sin_nuevos_registros",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Seis_acciones_usan_capacidad_especifica_y_envelope_historico(verbo: \"POST\", ruta: \"/perfiles/OPERADOR/activar\", permiso: \"ADM_RBAC_PERFIL_ESTADO\", cuerpo: { EstadoEsperado = \"inactivo\", HuellaImpactoEsperada = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"···, Motivo = \"Prueba\" }, http: 200)",
                       "outcome":  "Passed"
                   },
                   {
@@ -454,19 +118,67 @@
                       "outcome":  "Passed"
                   },
                   {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Relaciones_conservan_estados_y_destinatario_multiple",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Seis_acciones_usan_capacidad_especifica_y_envelope_historico(verbo: \"POST\", ruta: \"/perfiles\", permiso: \"ADM_RBAC_PERFIL_CREAR\", cuerpo: { Codigo = \"NUEVO\", Descripcion = null, EstadoEsperado = \"ausente\", Motivo = \"Prueba\", Nombre = \"Nuevo\" }, http: 201)",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Seis_acciones_usan_capacidad_especifica_y_envelope_historico(verbo: \"PATCH\", ruta: \"/perfiles/OPERADOR\", permiso: \"ADM_RBAC_PERFIL_EDITAR\", cuerpo: { Descripcion = null, DescripcionEsperada = null, EstadoEsperado = \"activo\", Motivo = \"Prueba\", Nombre = \"Operador\", ··· }, http: 200)",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionMysqlTests.E2e_http_production_ampliado_con_repo_mysql_real_y_revocacion",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Impacto_cuenta_diferencia_efectiva_y_huella_distingue_vias_con_igual_cantidad",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionIdempotenciaMysqlTests.Activar_concurrente_reproduce_aunque_cambie_impacto_y_reautoriza",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Fallo_de_commit_es_resultado_incierto_no_rollback_confirmado",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionMysqlTests.Catalogo_contextual_distingue_ausente_revocado_activo_y_pagina_sin_asignar",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Auditoria_conserva_Id_numerico_y_agrega_representacion_decimal_exacta",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Nuevas_consultas_preservan_envelope_y_politica(ruta: \"/perfiles/OPERADOR/catalogo-permisos?EstadoAsignac\"···)",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Replay_conserva_impacto_y_necesidad_de_login_del_resultado_original",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Clave_ausente_o_invalida_es_400_sin_repositorio(clave: \"incorrecta\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.R06_admite_solo_codigo_exacto_y_conserva_rechazo_de_filtros_de_auditoria(extra: \"\")",
+                      "outcome":  "Passed"
+                  },
+                  {
                       "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Deniega_autoasignacion",
                       "outcome":  "Passed"
                   },
                   {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Ausencia_o_aislamiento_no_acreditado_no_conceden_acceso",
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Filtros_ajenos_o_invalidos_producen_400_controlado(ruta: \"/usuarios?Modulo=ADMINISTRADOR\")",
                       "outcome":  "Passed"
                   },
                   {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Fuente_inexistente_conserva_causa_del_proveedor",
-                      "outcome":  "Passed"
-                  },
-                  {
-                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionIdempotenciaMysqlTests.Comando_confirmado_permanece_exitoso_si_falla_GET_posterior",
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Propiedades_inyectadas_rechazadas_por_binding_cerrado(campo: \"Usuarios\")",
                       "outcome":  "Passed"
                   },
                   {
@@ -474,9 +186,322 @@
                       "outcome":  "Passed"
                   },
                   {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: \"/permisos\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionIdempotenciaMysqlTests.Desactivar_concurrente_reproduce_aunque_cambie_impacto_y_reautoriza",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Propiedades_inyectadas_rechazadas_por_binding_cerrado(campo: \"Alias\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.R06_admite_solo_codigo_exacto_y_conserva_rechazo_de_filtros_de_auditoria(extra: \"\u0026DesdeUtc=2026-01-01\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Auditoria_combina_historia_y_tres_familias_sin_permiso_ficticio",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Nuevas_consultas_preservan_envelope_y_politica(ruta: \"/usuarios\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Catalogo_contextual_admite_los_cuatro_filtros(estado: \"activo\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Clave_ausente_o_invalida_es_400_sin_repositorio(clave: null)",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionIdempotenciaMysqlTests.Editar_concurrente_conserva_resultado_historico_y_reautoriza",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Pagina_y_total_real_no_dependen_del_numero_de_filas_retornadas",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Politica_ausente_falla_cerrado_sin_sustituirla_por_permiso_legacy",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionIdempotenciaMysqlTests.Comando_confirmado_permanece_exitoso_si_falla_GET_posterior",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Ocho_rutas_http_usando_servicio_y_repositorio_mysql_reales",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Jwt_antiguo_fuente_caida_y_recurso_ausente_no_se_convierten_en_vacio(codigo: \"RBAC_DEPENDENCIA_NO_DISPONIBLE\", status: 503)",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.R06_admite_solo_codigo_exacto_y_conserva_rechazo_de_filtros_de_auditoria(extra: \"\u0026ActorId=141\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Correlacion_no_confiable_se_reemplaza_sin_registrarla",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Catalogo_contextual_admite_los_cuatro_filtros(estado: \"ausente\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: \"/perfiles?Page=abc\", permiso: \"ADM_RBAC_CONSULTAR\", status: 400)",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Propiedades_inyectadas_rechazadas_por_binding_cerrado(campo: \"Permisos\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Seis_acciones_usan_capacidad_especifica_y_envelope_historico(verbo: \"POST\", ruta: \"/usuarios/142/perfiles/OPERADOR/asignar\", permiso: \"ADM_RBAC_USUARIO_ASIGNAR\", cuerpo: { EstadoEsperado = \"ausente\", HuellaImpactoEsperada = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"···, Motivo = \"Prueba\" }, http: 200)",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Respuesta_http_Production_y_logs_comparten_la_correlacion_observada",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Ausencia_o_aislamiento_no_acreditado_no_conceden_acceso",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Deniega_perfiles_propios_reservados_y_autoridad_delegada(perfil: \"ADMIN_SEGURIDAD_RBAC\", propio: False, permiso: \"ADM_MENU_VER\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Di_registra_nueve_politicas_y_conserva_lector_interno",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Fallo_de_comando_conserva_causa_correlacion_y_sanitizacion_Production(verbo: \"POST\", ruta: \"/usuarios/142/perfiles/OPERADOR/revocar\", permiso: \"ADM_RBAC_USUARIO_REVOCAR\", cuerpo: { EstadoEsperado = \"activo\", HuellaImpactoEsperada = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"···, Motivo = \"Prueba\" }, _: 200)",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Fallo_de_comando_conserva_causa_correlacion_y_sanitizacion_Production(verbo: \"POST\", ruta: \"/perfiles\", permiso: \"ADM_RBAC_PERFIL_CREAR\", cuerpo: { Codigo = \"NUEVO\", Descripcion = null, EstadoEsperado = \"ausente\", Motivo = \"Prueba\", Nombre = \"Nuevo\" }, _: 201)",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Filtros_ajenos_o_invalidos_producen_400_controlado(ruta: \"/permisos?PerfilCodigo=OPERADOR\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Resultado_del_engine_fallido_sin_excepcion_llega_como_503_con_etapa_real",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionMysqlTests.Selector_incluye_persona_sin_perfil_y_efectivos_conserva_todos_los_origenes",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Rechaza_alias_ids_o_empresa_incoherentes(alias: \"gestion\", usuario: \"141\", uid: \"141\", empresa: \"2\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Previsualizacion_exige_capacidad_de_operacion_antes_de_revelar_recurso(perfil: \"NO_EXISTE\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.R06_admite_solo_codigo_exacto_y_conserva_rechazo_de_filtros_de_auditoria(extra: \"\u0026Origen=gestion\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Respuesta_y_logs_comparten_correlacion_y_no_copian_secretos_antes_de_truncar",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: \"/perfiles\", permiso: null, status: 401)",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Resultado_interno_invalido_no_se_atribuye_al_body_del_cliente",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: \"/perfiles/OPERADOR/usuarios\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionIdempotenciaMysqlTests.Asignar_concurrente_no_duplica_membresia_y_reautoriza",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: \"/usuarios/142/perfiles\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Conflicto_de_creacion_explica_codigo_existente_sin_reclasificar_otros_conflictos(etapa: \"concurrencia\", operacion: \"crear_perfil\", duplicado: True)",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Clave_ausente_o_invalida_es_400_sin_repositorio(clave: \"\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallo_inesperado_en_Production_no_inventa_causa_ni_publica_detalle_privado",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Deniega_perfiles_propios_reservados_y_autoridad_delegada(perfil: \"OPERADOR\", propio: True, permiso: \"ADM_MENU_VER\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Rechaza_claim_duplicado_y_recovery_token",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Fallo_de_comando_conserva_causa_correlacion_y_sanitizacion_Production(verbo: \"PATCH\", ruta: \"/perfiles/OPERADOR\", permiso: \"ADM_RBAC_PERFIL_EDITAR\", cuerpo: { Descripcion = null, DescripcionEsperada = null, EstadoEsperado = \"activo\", Motivo = \"Prueba\", Nombre = \"Operador\", ··· }, _: 200)",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Seis_acciones_usan_capacidad_especifica_y_envelope_historico(verbo: \"POST\", ruta: \"/perfiles/OPERADOR/desactivar\", permiso: \"ADM_RBAC_PERFIL_ESTADO\", cuerpo: { EstadoEsperado = \"activo\", HuellaImpactoEsperada = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"···, Motivo = \"Prueba\" }, http: 200)",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Jwt_antiguo_fuente_caida_y_recurso_ausente_no_se_convierten_en_vacio(codigo: \"RBAC_RECURSO_NO_ENCONTRADO\", status: 404)",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Propiedades_inyectadas_rechazadas_por_binding_cerrado(campo: \"Activo\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Filtros_ajenos_o_invalidos_producen_400_controlado(ruta: \"/usuarios?PageSize=101\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Rechaza_alias_ids_o_empresa_incoherentes(alias: \"gestion\", usuario: \"141\", uid: \"142\", empresa: \"1\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Mapping_preserva_nulos_contextuales_y_origenes_descriptivos",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionIdempotenciaMysqlTests.Revocar_concurrente_preserva_autoria_y_reautoriza",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Deniega_perfiles_propios_reservados_y_autoridad_delegada(perfil: \"OPERADOR\", propio: False, permiso: \"gd.read\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Clave_ausente_o_invalida_es_400_sin_repositorio(clave: \"00000000-0000-0000-0000-000000000000\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Impacto_completo_supera_PageSize_y_distingue_estados_de_persona_permiso_y_vinculo",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Rechaza_alias_ids_o_empresa_incoherentes(alias: \"gestion\", usuario: \"0\", uid: \"0\", empresa: \"1\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Fallo_de_comando_conserva_causa_correlacion_y_sanitizacion_Production(verbo: \"POST\", ruta: \"/usuarios/142/perfiles/OPERADOR/asignar\", permiso: \"ADM_RBAC_USUARIO_ASIGNAR\", cuerpo: { EstadoEsperado = \"ausente\", HuellaImpactoEsperada = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"···, Motivo = \"Prueba\" }, _: 200)",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Union_efectiva_conserva_dos_origenes_y_sobrevive_a_revocar_una_via",
+                      "outcome":  "Passed"
+                  },
+                  {
                       "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Acredita_gestion_y_alias_configurados",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Fallos_autenticacion_politica_y_binding_conservan_contrato(ruta: \"/perfiles\", permiso: \"ADM_MENU_VER\", status: 403)",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Fallo_de_comando_conserva_causa_correlacion_y_sanitizacion_Production(verbo: \"POST\", ruta: \"/perfiles/OPERADOR/desactivar\", permiso: \"ADM_RBAC_PERFIL_ESTADO\", cuerpo: { EstadoEsperado = \"activo\", HuellaImpactoEsperada = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"···, Motivo = \"Prueba\" }, _: 200)",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Revocar_autoridad_vigente_deniega_antes_de_revelar_recurso",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Seis_acciones_usan_capacidad_especifica_y_envelope_historico(verbo: \"POST\", ruta: \"/usuarios/142/perfiles/OPERADOR/revocar\", permiso: \"ADM_RBAC_USUARIO_REVOCAR\", cuerpo: { EstadoEsperado = \"activo\", HuellaImpactoEsperada = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"···, Motivo = \"Prueba\" }, http: 200)",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Rollback_secundario_no_reemplaza_causa_primaria",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Key_global_reproduce_resultado_y_detecta_otra_familia_o_actor",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionContratoTests.Filtros_ajenos_o_invalidos_producen_400_controlado(ruta: \"/usuarios?ActorId=141\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Previsualizacion_exige_capacidad_de_operacion_antes_de_revelar_recurso(perfil: \"OPERADOR\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacDiagnosticoTests.Resultado_sin_excepcion_preserva_codigo_y_detalle_interno_sin_exponerlo",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Rechaza_alias_ids_o_empresa_incoherentes(alias: \"gestion\", usuario: \"4294967296\", uid: \"4294967296\", empresa: \"1\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionIdempotenciaMysqlTests.Crear_concurrente_reproduce_201_y_reautoriza",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacAmpliacionMysqlTests.Conteos_no_confunden_perfil_inactivo_persona_inactiva_y_membresias",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.Propiedades_inyectadas_rechazadas_por_binding_cerrado(campo: \"ActorId\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacGestionPerfilesTests.R06_admite_solo_codigo_exacto_y_conserva_rechazo_de_filtros_de_auditoria(extra: \"\u0026DestinatarioId=142\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Jwt_antiguo_fuente_caida_y_recurso_ausente_no_se_convierten_en_vacio(codigo: \"RBAC_OPERACION_NO_AUTORIZADA\", status: 403)",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacHttpProductionTests.Ocho_rutas_serializan_envelope_con_proyeccion_y_correlacion(ruta: \"/perfiles\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Permite_delegar_negocio_sin_exigir_que_actor_lo_posea",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacSeguridadTests.Deniega_perfiles_propios_reservados_y_autoridad_delegada(perfil: \"OPERADOR\", propio: False, permiso: \"ADM_RBAC_CONSULTAR\")",
+                      "outcome":  "Passed"
+                  },
+                  {
+                      "name":  "DocuArchi.Api.Tests.Administracion.RbacMysqlFixtureTests.Fuente_inexistente_conserva_causa_del_proveedor",
                       "outcome":  "Passed"
                   }
               ],
+    "httpReal":  {
+                     "queries":  10,
+                     "outcome":  "passed",
+                     "mocks":  false,
+                     "authentication":  "login-real",
+                     "apis":  16,
+                     "requests":  64,
+                     "commands":  6
+                 },
     "provider":  "MySql.Data 9.5 / IDbConnectionFactory / DapperCrudEngine / RbacUnidadTrabajo"
 }

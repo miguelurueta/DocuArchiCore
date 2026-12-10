@@ -1,11 +1,11 @@
 {
   "issueKey": "SCRUM-505",
-  "recordedAtUtc": "2026-12-10T13:51:49.1510838Z",
+  "recordedAtUtc": "2026-12-10T16:18:56.453129+00:00",
   "tests": {
     "notExecuted": 0,
     "failed": 0,
-    "total": 116,
-    "passed": 116
+    "total": 120,
+    "passed": 120
   },
   "serverVersion": "5.1.37-community",
   "fixtureDeleted": true,
@@ -90,17 +90,22 @@
     {
       "repo": "DocuArchi.Api",
       "path": "tests/DocuArchi.Api.Tests/Administracion/RbacGestionPerfilesTests.cs",
-      "sha256": "e3681e4b96f2ef8d3e8180c4707a6bd42d1673ada9eda53c0e1c7b6a668ec9e8"
+      "sha256": "53858222fddc2bcf035c0523b776b7f0a10da3113fd3cb6a084ba162f8c9eb75"
     },
     {
       "repo": "DocuArchi.Api",
       "path": "tests/DocuArchi.Api.Tests/Administracion/RbacGestionPerfilesMysqlTests.cs",
-      "sha256": "77d7079cd6185f348f160ca844ed9ce6d99b0259abe255a7d2cddd44acd0d481"
+      "sha256": "1f8c6f50a39c66e1f1b13854310e465e12936b82242451918db658956278af0e"
     },
     {
       "repo": "DocuArchi.Api",
       "path": "tests/DocuArchi.Api.Tests/Administracion/RbacGestionIdempotenciaMysqlTests.cs",
       "sha256": "d45ddabca18a88dceae295799ba43f9935a33173cbe834c0f2540729b564e517"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
+      "sha256": "e9eb248e371fd618a5058bcd96ecc7ef55ab406c6a0e70f02f6b2815b90ccbda"
     }
   ],
   "commands": [
@@ -111,5 +116,16 @@
     "El fallo de confirmacion se inyecta en el limite de la unidad despues de commit real; no simula averia fisica del servidor.",
     "No acredita interfaz React ni despliegue productivo.",
     "Build integrado final, CI y entrega final conservan validacion propia."
-  ]
+  ],
+  "httpReal": {
+    "queries": 10,
+    "outcome": "passed",
+    "mocks": false,
+    "authentication": "login-real",
+    "apis": 16,
+    "requests": 64,
+    "commands": 6
+  },
+  "httpEvidence": "e2e-http-por-api.json",
+  "realLoginEvidence": "regresion-login-real.json"
 }

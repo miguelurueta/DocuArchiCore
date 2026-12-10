@@ -1,0 +1,129 @@
+{
+  "issueKey": "SCRUM-505",
+  "recordedAtUtc": "2026-12-10T15:53:17.887Z",
+  "database": "docuarchi",
+  "actorId": 141,
+  "recipientId": 141,
+  "authorization": "Usuario: 141 autorizado muestrame los resultados",
+  "outcome": "passed_with_scope_limits",
+  "profileCode": "E2E_VISIBLE_505_347ECE7DED33",
+  "requests": 25,
+  "apisExecuted": 16,
+  "reads": {
+    "apis": 10,
+    "statusCode": 200,
+    "sqlTotalAndPageKeysVerified": true
+  },
+  "commands": [
+    {
+      "api": "R12",
+      "statusCode": 201,
+      "expectedStatusCode": 201,
+      "outcome": "passed",
+      "scenario": "cambio_perfil_exclusivo",
+      "result": {
+        "CambioAplicado": true,
+        "EstadoAnterior": "ausente",
+        "EstadoActual": "inactivo",
+        "Reproducido": false,
+        "UsuariosAfectados": 0,
+        "RequiereNuevoLogin": false
+      }
+    },
+    {
+      "api": "R13",
+      "statusCode": 200,
+      "expectedStatusCode": 200,
+      "outcome": "passed",
+      "scenario": "cambio_perfil_exclusivo",
+      "result": {
+        "CambioAplicado": true,
+        "EstadoAnterior": "inactivo",
+        "EstadoActual": "inactivo",
+        "Reproducido": false,
+        "UsuariosAfectados": 0,
+        "RequiereNuevoLogin": false
+      }
+    },
+    {
+      "api": "R14",
+      "statusCode": 200,
+      "expectedStatusCode": 200,
+      "outcome": "passed",
+      "scenario": "cambio_perfil_exclusivo",
+      "result": {
+        "CambioAplicado": true,
+        "EstadoAnterior": "inactivo",
+        "EstadoActual": "activo",
+        "Reproducido": false,
+        "UsuariosAfectados": 0,
+        "RequiereNuevoLogin": false
+      }
+    },
+    {
+      "api": "R08",
+      "statusCode": 403,
+      "expectedStatusCode": 403,
+      "outcome": "passed",
+      "scenario": "rechazo_autoasignacion",
+      "result": {
+        "Code": "RBAC_DELEGACION_NO_PERMITIDA"
+      }
+    },
+    {
+      "api": "R09",
+      "statusCode": 200,
+      "expectedStatusCode": 200,
+      "outcome": "passed",
+      "scenario": "no_op_vinculo_ausente",
+      "result": {
+        "CambioAplicado": false,
+        "EstadoAnterior": "ausente",
+        "EstadoActual": "ausente",
+        "Reproducido": false,
+        "UsuariosAfectados": 0,
+        "RequiereNuevoLogin": false
+      }
+    },
+    {
+      "api": "R15",
+      "statusCode": 200,
+      "expectedStatusCode": 200,
+      "outcome": "passed",
+      "scenario": "cambio_perfil_exclusivo",
+      "result": {
+        "CambioAplicado": true,
+        "EstadoAnterior": "activo",
+        "EstadoActual": "inactivo",
+        "Reproducido": false,
+        "UsuariosAfectados": 0,
+        "RequiereNuevoLogin": false
+      }
+    }
+  ],
+  "finalState": {
+    "profileInactive": true,
+    "profilePermissions": 0,
+    "memberships": 0,
+    "auditEventsRetained": 5,
+    "existingRbacTablesUnchanged": true
+  },
+  "limits": [
+    "R08 solo prueba el rechazo de autoasignacion; R09 prueba no-op sobre vinculo ausente. Para probar asignacion/revocacion con cambio se necesita otro destinatario o actor autorizado.",
+    "Datos y resultados del entorno local real; no acreditan un despliegue productivo remoto."
+  ],
+  "localReport": ".tmp/scrum505-validacion-visible/E2E_VISIBLE_505_347ECE7DED33/index.html",
+  "localEvidenceSha256": "93aa8a1f7dd8ffc4f5157a4ab177715aec57384f1985525f503805eb2fbe5455",
+  "pending": [
+    "Asignacion a un tercero con cambio real (R08) y revocacion posterior de vinculo activo (R09): falta otro destinatario o administrador autorizado."
+  ],
+  "realCreateConflict": {
+    "httpStatus": 409,
+    "outcome": "passed",
+    "Code": "RBAC_ESTADO_EN_CONFLICTO",
+    "Stage": "concurrencia",
+    "Operation": "crear_perfil",
+    "newProfile": false,
+    "newAuditEvent": false
+  }
+}

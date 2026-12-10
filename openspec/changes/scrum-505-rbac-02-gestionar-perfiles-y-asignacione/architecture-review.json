@@ -6,9 +6,8 @@
   "approved": false,
   "scope": "Seis comandos y dos ampliaciones de lectura implementados/probados localmente; el cierre integral mantiene sus validaciones propias.",
   "pendingAcceptance": [
-    "Build Release de solución completa y entrega local de desarrollo",
-    "Regresión del agente con login real contra host actualizado",
-    "Reconstrucción de SHA mergeados, CI y entrega local final antes de cerrar"
+    "Reconstrucción de SHA mergeados, CI y entrega local final antes de cerrar",
+    "Build Release integrado posterior a la precision del error de creacion"
   ],
   "apiErrorReview": {
     "scope": "new_api",
@@ -24,22 +23,22 @@
         },
         "test": {
           "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacGestionPerfilesTests.cs",
-          "sha256": "e3681e4b96f2ef8d3e8180c4707a6bd42d1673ada9eda53c0e1c7b6a668ec9e8"
+          "sha256": "53858222fddc2bcf035c0523b776b7f0a10da3113fd3cb6a084ba162f8c9eb75"
         },
         "result": {
           "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
-          "sha256": "6f2aef3d0b778a486dcb1872d9cc47c884c5965e9edcab895fa4e6c40dcaa258"
+          "sha256": "bfc1b7269d7f0bccd9ac1b531198e639013f6d7d6ba5215d6b7212c9b7970444"
         },
-        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath <perfil-privado> -NoBuild (perfil privado local; 116/116, fixture marcado y eliminado)",
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath <perfil-privado> -MinimumTests 120 -RealLoginConfigPath <login-privado> -HostPrivateConfigPath <host-privado> (120/120 y 16/16 APIs; fixture eliminado)",
         "testOutcome": "passed"
       },
       {
         "id": "ERR-02",
         "status": "passed",
-        "explanation": "FK real de evento llega como 503 con Stage auditoria y MYSQL_1452; confirmación incierta expone banderas/operación controladas sin inventar la causa.",
+        "explanation": "FK real de evento llega como 503 con Stage auditoria y MYSQL_1452; confirmación incierta expone banderas/operación controladas sin inventar la causa. Crear codigo existente conserva 409 y Code; precisa UserMessage y TechnicalCode=RBAC_PERFIL_CODIGO_EXISTENTE solo para causa acreditada; se cubren equivalencia por collation y compatibilidad de otros conflictos. Crear codigo existente conserva 409 y Code; precisa UserMessage y TechnicalCode=RBAC_PERFIL_CODIGO_EXISTENTE solo para causa acreditada; se cubren equivalencia por collation y compatibilidad de otros conflictos.",
         "code": {
           "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
-          "sha256": "4e0039da7344f1f9b45cedbebda3c643c52425733c4183bd82df0be8ba9dc69c"
+          "sha256": "e9eb248e371fd618a5058bcd96ecc7ef55ab406c6a0e70f02f6b2815b90ccbda"
         },
         "test": {
           "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacGestionIdempotenciaMysqlTests.cs",
@@ -47,9 +46,9 @@
         },
         "result": {
           "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
-          "sha256": "6f2aef3d0b778a486dcb1872d9cc47c884c5965e9edcab895fa4e6c40dcaa258"
+          "sha256": "bfc1b7269d7f0bccd9ac1b531198e639013f6d7d6ba5215d6b7212c9b7970444"
         },
-        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath <perfil-privado> -NoBuild (perfil privado local; 116/116, fixture marcado y eliminado)",
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath <perfil-privado> -MinimumTests 120 -RealLoginConfigPath <login-privado> -HostPrivateConfigPath <host-privado> (120/120 y 16/16 APIs; fixture eliminado)",
         "testOutcome": "passed"
       },
       {
@@ -66,9 +65,9 @@
         },
         "result": {
           "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
-          "sha256": "6f2aef3d0b778a486dcb1872d9cc47c884c5965e9edcab895fa4e6c40dcaa258"
+          "sha256": "bfc1b7269d7f0bccd9ac1b531198e639013f6d7d6ba5215d6b7212c9b7970444"
         },
-        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath <perfil-privado> -NoBuild (perfil privado local; 116/116, fixture marcado y eliminado)",
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath <perfil-privado> -MinimumTests 120 -RealLoginConfigPath <login-privado> -HostPrivateConfigPath <host-privado> (120/120 y 16/16 APIs; fixture eliminado)",
         "testOutcome": "passed"
       },
       {
@@ -77,17 +76,17 @@
         "explanation": "Se inyectan SELECT/password/ruta privada en cada comando; las respuestas no los copian. La fábrica usa vocabulario controlado antes de cualquier límite, sin ex.Message ni snapshots.",
         "code": {
           "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
-          "sha256": "4e0039da7344f1f9b45cedbebda3c643c52425733c4183bd82df0be8ba9dc69c"
+          "sha256": "e9eb248e371fd618a5058bcd96ecc7ef55ab406c6a0e70f02f6b2815b90ccbda"
         },
         "test": {
           "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacGestionPerfilesTests.cs",
-          "sha256": "e3681e4b96f2ef8d3e8180c4707a6bd42d1673ada9eda53c0e1c7b6a668ec9e8"
+          "sha256": "53858222fddc2bcf035c0523b776b7f0a10da3113fd3cb6a084ba162f8c9eb75"
         },
         "result": {
           "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
-          "sha256": "6f2aef3d0b778a486dcb1872d9cc47c884c5965e9edcab895fa4e6c40dcaa258"
+          "sha256": "bfc1b7269d7f0bccd9ac1b531198e639013f6d7d6ba5215d6b7212c9b7970444"
         },
-        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath <perfil-privado> -NoBuild (perfil privado local; 116/116, fixture marcado y eliminado)",
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath <perfil-privado> -MinimumTests 120 -RealLoginConfigPath <login-privado> -HostPrivateConfigPath <host-privado> (120/120 y 16/16 APIs; fixture eliminado)",
         "testOutcome": "passed"
       },
       {
@@ -96,7 +95,7 @@
         "explanation": "La respuesta y logs del proveedor comparten RequestId actual y campos de etapa/operación/código/estado/duración/actor resuelto sin mensajes crudos. Replay de cada comando conserva resultado original y usa correlación nueva.",
         "code": {
           "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
-          "sha256": "4e0039da7344f1f9b45cedbebda3c643c52425733c4183bd82df0be8ba9dc69c"
+          "sha256": "e9eb248e371fd618a5058bcd96ecc7ef55ab406c6a0e70f02f6b2815b90ccbda"
         },
         "test": {
           "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacHttpProductionTests.cs",
@@ -104,9 +103,9 @@
         },
         "result": {
           "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
-          "sha256": "6f2aef3d0b778a486dcb1872d9cc47c884c5965e9edcab895fa4e6c40dcaa258"
+          "sha256": "bfc1b7269d7f0bccd9ac1b531198e639013f6d7d6ba5215d6b7212c9b7970444"
         },
-        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath <perfil-privado> -NoBuild (perfil privado local; 116/116, fixture marcado y eliminado)",
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath <perfil-privado> -MinimumTests 120 -RealLoginConfigPath <login-privado> -HostPrivateConfigPath <host-privado> (120/120 y 16/16 APIs; fixture eliminado)",
         "testOutcome": "passed"
       },
       {
@@ -119,13 +118,13 @@
         },
         "test": {
           "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacGestionPerfilesTests.cs",
-          "sha256": "e3681e4b96f2ef8d3e8180c4707a6bd42d1673ada9eda53c0e1c7b6a668ec9e8"
+          "sha256": "53858222fddc2bcf035c0523b776b7f0a10da3113fd3cb6a084ba162f8c9eb75"
         },
         "result": {
           "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
-          "sha256": "6f2aef3d0b778a486dcb1872d9cc47c884c5965e9edcab895fa4e6c40dcaa258"
+          "sha256": "bfc1b7269d7f0bccd9ac1b531198e639013f6d7d6ba5215d6b7212c9b7970444"
         },
-        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath <perfil-privado> -NoBuild (perfil privado local; 116/116, fixture marcado y eliminado)",
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath <perfil-privado> -MinimumTests 120 -RealLoginConfigPath <login-privado> -HostPrivateConfigPath <host-privado> (120/120 y 16/16 APIs; fixture eliminado)",
         "testOutcome": "passed"
       },
       {
@@ -138,19 +137,19 @@
         },
         "test": {
           "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacGestionPerfilesMysqlTests.cs",
-          "sha256": "77d7079cd6185f348f160ca844ed9ce6d99b0259abe255a7d2cddd44acd0d481"
+          "sha256": "1f8c6f50a39c66e1f1b13854310e465e12936b82242451918db658956278af0e"
         },
         "result": {
           "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
-          "sha256": "6f2aef3d0b778a486dcb1872d9cc47c884c5965e9edcab895fa4e6c40dcaa258"
+          "sha256": "bfc1b7269d7f0bccd9ac1b531198e639013f6d7d6ba5215d6b7212c9b7970444"
         },
-        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath <perfil-privado> -NoBuild (perfil privado local; 116/116, fixture marcado y eliminado)",
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath <perfil-privado> -MinimumTests 120 -RealLoginConfigPath <login-privado> -HostPrivateConfigPath <host-privado> (120/120 y 16/16 APIs; fixture eliminado)",
         "testOutcome": "passed"
       },
       {
         "id": "ERR-08",
         "status": "passed",
-        "explanation": "116/116 casos ejecutados con JWT validado, HTTP Production, MySQL aislado, concurrencia por comando, autoridad retirada, no-op/replay, FK real con rollback, GET posterior fallido y confirmación perdida controlada tras commit real. No acredita React ni despliegue.",
+        "explanation": "120/120 casos ejecutados con JWT validado, HTTP Production, MySQL aislado, concurrencia por comando, autoridad retirada, no-op/replay, FK real con rollback, GET posterior fallido y confirmación perdida controlada tras commit real. No acredita React ni despliegue.",
         "code": {
           "path": "../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/RbacGestionPerfilesRepository.cs",
           "sha256": "8105f8ce14497a4a3fee9da0272e0dad527839877f6435345d4c8b3b306188e4"
@@ -161,16 +160,16 @@
         },
         "result": {
           "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
-          "sha256": "6f2aef3d0b778a486dcb1872d9cc47c884c5965e9edcab895fa4e6c40dcaa258"
+          "sha256": "bfc1b7269d7f0bccd9ac1b531198e639013f6d7d6ba5215d6b7212c9b7970444"
         },
-        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath <perfil-privado> -NoBuild (perfil privado local; 116/116, fixture marcado y eliminado)",
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath <perfil-privado> -MinimumTests 120 -RealLoginConfigPath <login-privado> -HostPrivateConfigPath <host-privado> (120/120 y 16/16 APIs; fixture eliminado)",
         "testOutcome": "passed"
       }
     ]
   },
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
-    "reviewedAtUtc": "2026-12-10T13:55:41.506220+00:00",
+    "reviewedAtUtc": "2026-12-10T16:18:56.453129+00:00",
     "members": [
       {
         "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacAdministracionConsultasRepository.ConstruirOpcionesConsultaAdministrativaRbac`0(:RbacConsultaCriterios)",
@@ -261,6 +260,12 @@
         "sourceHash": "69291b563d9c6a4fdf23467e0702b51e5bdfdd839a58070df13121aa0243424c",
         "status": "passed",
         "explanation": "Configura únicamente contratos propios de las consultas RBAC. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorResponseFactory.CrearRespuestaErrorAdministrativoRbac`0(:Exception,:string,:long,:uint?)",
+        "sourceHash": "dfc66e8cd92c8f7ea008a5ed221ebfa3d304aad85e6c0e12a1501a7df57e4385",
+        "status": "passed",
+        "explanation": "Se inspeccionaron nombre descriptivo en espanol, XML y parametros/retonos vigentes. Mantiene codigo/HTTP/envelope y causas conocidas del proveedor; solo identifica el prechequeo acreditado de codigo existente mediante codigo/etapa/operacion y ausencia de causa interna, sin reclasificar idempotencia/metadatos ni commit incierto. Mensaje y diagnostico usan literales controlados sin incluir datos de entrada. Pruebas HTTP Production y MySQL real aislado acreditan duplicado exacto/equivalente y compatibilidad."
       },
       {
         "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacGestionPerfilesService.AsignarPerfilAUsuarioGestionRbacAsync`0(:ClaimsPrincipal,:string,:uint,:RbacCambioEstadoDto,:string?,:string,:CancellationToken)",
@@ -454,7 +459,16 @@
       }
     ]
   },
-  "findings": [],
+  "findings": [
+    {
+      "id": "RBAC-SWAGGER-ERRORS-505",
+      "status": "open",
+      "severity": "major",
+      "area": "Contrato OpenAPI de seis comandos",
+      "explanation": "El controlador solo declara ProducesResponseType de exito; faltan estados/esquema de error aplicables en Swagger. Runtime 409 observado con Code/UserMessage, RequestId y diagnostico controlado. No confundir respuesta 201 con un error faltante.",
+      "task": "7.7"
+    }
+  ],
   "reviewedSourceCommits": [
     {
       "repo": "MiApp.DTOs",
@@ -470,11 +484,48 @@
     },
     {
       "repo": "MiApp.Services",
-      "sha": "b3e715fb23c9c91cde4301b65869a1fcfee41d8a"
+      "sha": "e3de1911cbaeaa8d2c6d0d3db65964206fea196a"
     },
     {
       "repo": "DocuArchi.Api",
-      "sha": "a3efd7e166023d811cbbee5c5adcc6c3dfa20cfe"
+      "sha": "9081726e38a60c00f1e7ab9f38fa47a61e4940c6"
     }
-  ]
+  ],
+  "localBuildReview": {
+    "recordedAtUtc": "2026-12-10T14:38:55.714310+00:00",
+    "debug": {
+      "outcome": "passed",
+      "evidence": ".git/opsxj/local-delivery/SCRUM-505/development.receipt.json"
+    },
+    "release": {
+      "outcome": "passed",
+      "exitCode": 0,
+      "missingProjectReferencesAreErrors": true,
+      "logSha256": "c39a585478303e90773d5ee40043a34b8a2854c019856c2ecaa609f5182aa876"
+    },
+    "limits": [
+      "Compilacion local del conjunto de desarrollo; no sustituye CI ni reconstruccion de SHA mergeados."
+    ],
+    "currentAfterErrorCorrection": false
+  },
+  "realHttpReview": {
+    "recordedAtUtc": "2026-12-10T16:18:56.453129+00:00",
+    "outcome": "passed",
+    "apis": 16,
+    "commands": 6,
+    "queries": 10,
+    "tcpRequests": 64,
+    "mocks": false,
+    "fixtureDeleted": true,
+    "httpEvidence": {
+      "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/e2e-http-por-api.json",
+      "sha256": "6305dd41d26e642b10eef55040e9c2abf432986a4c5de31181ef3ce379dc937c"
+    },
+    "realLoginMatrix": {
+      "steps": 71,
+      "profiles": 3,
+      "additionalChecks": 4,
+      "outcome": "passed"
+    }
+  }
 }

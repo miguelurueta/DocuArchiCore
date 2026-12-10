@@ -1,0 +1,18 @@
+{
+  "issueKey": "SCRUM-505",
+  "recordedAtUtc": "2026-12-10T15:29:30.561294+00:00",
+  "status": "WARN",
+  "runId": "977ff4ee5c6f4bc1bc4b70b886034248",
+  "durationMs": 1221177,
+  "build": "PASS",
+  "apiValidation": "PASS",
+  "swagger": true,
+  "warnings": [
+    "hygiene_warning",
+    "guard_advisory",
+    "doctor_warning"
+  ],
+  "errors": [],
+  "finalMergedShas": false,
+  "command": "npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- -NonInteractive -SyncMode none -Output json"
+}
