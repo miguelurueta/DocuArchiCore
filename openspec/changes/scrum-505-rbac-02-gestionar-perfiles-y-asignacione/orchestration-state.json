@@ -6,7 +6,7 @@
     "flowRunId":  "47bb89c27f7a40d793a7c3641ab20e62",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-12-09T21:19:11.3549775Z",
-    "updatedAtUtc":  "2026-12-11T00:40:25.7967095Z",
+    "updatedAtUtc":  "2026-12-11T00:44:52.9200580Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -32,7 +32,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.DTOs: ci_pending; MiApp.Models: ci_pending; MiApp.Repository: waiting_dependencies; MiApp.Services: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.DTOs: ci_pending; MiApp.Repository: pr_created; MiApp.Services: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -67,7 +67,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.DTOs: ci_pending; MiApp.Models: ci_pending; MiApp.Repository: waiting_dependencies; MiApp.Services: waiting_dependencies; DocuArchi.Api: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.DTOs: ci_pending; MiApp.Repository: pr_created; MiApp.Services: waiting_dependencies; DocuArchi.Api: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -158,7 +158,7 @@
                                          "runId":  "48682927258",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "2026-12-11T00:40:23.4785650Z",
+                                         "lastCheckedAtUtc":  "2026-12-11T00:44:42.9158277Z",
                                          "errorCode":  "",
                                          "nextAction":  "Wait for required GitHub checks to complete."
                                      },
@@ -193,7 +193,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.DTOs: ci_pending; MiApp.Models: ci_pending; MiApp.Repository: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.DTOs: ci_pending; MiApp.Repository: pr_created"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -213,9 +213,9 @@
                                     ],
                       "branch":  "scrum-505-rbac-02-gestionar-perfiles-y-asignacione",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "waiting_dependencies"
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/237",
+                                 "number":  237,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -230,9 +230,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "waiting_dependencies"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "MiApp.Models",
@@ -246,24 +246,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Models/pull/153",
                                  "number":  153,
-                                 "state":  "ci_pending"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
                                          "runId":  "48682938730",
-                                         "conclusion":  "pending",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "2026-12-11T00:40:24.4706285Z",
+                                         "lastCheckedAtUtc":  "2026-12-11T00:44:43.7898133Z",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for required GitHub checks to complete."
+                                         "nextAction":  "PR is ready to merge."
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "4f388c04bb117c6dd1cd2451fc6440203e90c247",
+                                    "mergedAtUtc":  "2026-12-11T00:44:46.7784363Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "ci_pending"
+                      "status":  "merged"
                   }
               ],
     "dependencyResolution":  {
