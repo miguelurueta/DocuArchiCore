@@ -1,286 +1,268 @@
 {
-    "schemaVersion":  "1.1",
-    "issueKey":  "SCRUM-506",
-    "changeName":  "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
-    "phase":  "planning",
-    "flowRunId":  "68b1cbe71ec5456cb45ab490273c0fd4",
-    "topologyTemplate":  "none",
-    "createdAtUtc":  "2026-12-11T22:22:01.3372692Z",
-    "updatedAtUtc":  "2026-12-11T22:22:01.3372692Z",
-    "repos":  [
-                  {
-                      "name":  "DocuArchi.Api",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
-                  },
-                  {
-                      "name":  "DocuArchiCore",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "orquestador openspec central",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "todo"
-                  },
-                  {
-                      "name":  "DocuArchiCore.Abstractions",
-                      "impact":  "no",
-                      "impactType":  "no_code_change",
-                      "reason":  "solo consulta (sin cambios)",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "n/a",
-                      "opsArchive":  "n/a",
-                      "status":  "n_a"
-                  },
-                  {
-                      "name":  "DocuArchiCore.Web",
-                      "impact":  "no",
-                      "impactType":  "no_code_change",
-                      "reason":  "solo consulta (sin cambios)",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "n/a",
-                      "opsArchive":  "n/a",
-                      "status":  "n_a"
-                  },
-                  {
-                      "name":  "MiApp.DTOs",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
-                  },
-                  {
-                      "name":  "MiApp.Services",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
-                  },
-                  {
-                      "name":  "MiApp.Repository",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
-                  },
-                  {
-                      "name":  "MiApp.Models",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
-                  }
-              ],
-    "dependencyResolution":  {
-                                 "schemaVersion":  "1.0",
-                                 "resolvedAtUtc":  "2026-12-11T22:22:01.2570023Z",
-                                 "source":  "opsxj:orchestrate:new",
-                                 "entries":  [
-
-                                             ]
-                             },
-    "localDelivery":  {
-                          "schemaVersion":  "1.0",
-                          "policy":  "required",
-                          "destination":  "catalog_primary_checkouts",
-                          "development":  "pending",
-                          "final":  "pending"
-                      },
-    "archive":  {
-                    "state":  "not_started",
-                    "worktreePath":  "",
-                    "branch":  "",
-                    "prUrl":  "",
-                    "prNumber":  "",
-                    "commitSha":  "",
-                    "archiveCommitSha":  "",
-                    "preparedAtUtc":  "",
-                    "remoteVerifiedAtUtc":  ""
-                }
+  "schemaVersion": "1.1",
+  "issueKey": "SCRUM-506",
+  "changeName": "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
+  "phase": "planning",
+  "flowRunId": "68b1cbe71ec5456cb45ab490273c0fd4",
+  "topologyTemplate": "none",
+  "createdAtUtc": "2026-12-11T22:22:01.3372692Z",
+  "updatedAtUtc": "2026-12-11T23:56:58.438536+00:00",
+  "repos": [
+    {
+      "name": "DocuArchi.Api",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Dos POST R10/R11, DI modular y pruebas HTTP/MySQL",
+      "dependsOn": [],
+      "branch": "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "planned"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "todo"
+    },
+    {
+      "name": "DocuArchiCore",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "orquestador openspec central",
+      "dependsOn": [],
+      "branch": "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
+      "pr": {
+        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/809",
+        "number": 809,
+        "state": "open"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "done",
+      "opsArchive": "pending",
+      "status": "todo"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "impact": "no",
+      "impactType": "no_code_change",
+      "reason": "solo consulta (sin cambios)",
+      "dependsOn": [],
+      "branch": "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "n/a",
+      "opsArchive": "n/a",
+      "status": "n_a"
+    },
+    {
+      "name": "DocuArchiCore.Web",
+      "impact": "no",
+      "impactType": "no_code_change",
+      "reason": "solo consulta (sin cambios)",
+      "dependsOn": [],
+      "branch": "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "n/a",
+      "opsArchive": "n/a",
+      "status": "n_a"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Contrato cerrado y resultado publico R10/R11",
+      "dependsOn": [],
+      "branch": "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "planned"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "todo"
+    },
+    {
+      "name": "MiApp.Services",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Casos de uso de concesiones y mapping publico",
+      "dependsOn": [],
+      "branch": "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "planned"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "todo"
+    },
+    {
+      "name": "MiApp.Repository",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Repositorio de concesiones y lista cerrada de insercion",
+      "dependsOn": [],
+      "branch": "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "planned"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "todo"
+    },
+    {
+      "name": "MiApp.Models",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Estado interno transaccional de concesion",
+      "dependsOn": [],
+      "branch": "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "planned"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "todo"
+    }
+  ],
+  "dependencyResolution": {
+    "schemaVersion": "1.0",
+    "resolvedAtUtc": "2026-12-11T22:22:01.2570023Z",
+    "source": "opsxj:orchestrate:new",
+    "entries": []
+  },
+  "localDelivery": {
+    "schemaVersion": "1.0",
+    "policy": "required",
+    "destination": "catalog_primary_checkouts",
+    "development": "pending",
+    "final": "pending"
+  },
+  "archive": {
+    "state": "not_started",
+    "worktreePath": "",
+    "branch": "",
+    "prUrl": "",
+    "prNumber": "",
+    "commitSha": "",
+    "archiveCommitSha": "",
+    "preparedAtUtc": "",
+    "remoteVerifiedAtUtc": ""
+  }
 }

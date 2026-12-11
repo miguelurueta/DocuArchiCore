@@ -1,20 +1,19 @@
 # Multi-Repo Context
 
-Generado UTC: 2026-12-10T00:26:26.088057+00:00. SCRUM-505. Catálogo: `openspec/context/repo-catalog.json`.
+Generado UTC: 2026-12-11T22:28:11.782345+00:00. SCRUM-506. Instantanea local; no certifica runtime ni CI.
 
-| Repo | Rol | Rama | HEAD | Proyecto |
-|---|---|---|---|---|
-| DocuArchiCore | coordinator-api-core | scrum-505-rbac-02-gestionar-perfiles-y-asignacione | c9107228098db8601531fae400bae7042e6b9f23 | DocuArchiCore.csproj |
-| DocuArchi.Api | api-boundary | main | d3bb3753fe26b8978d66947f2c259a20d2c3dd44 | DocuArchi.Api.csproj |
-| DocuArchiCore.Abstractions | abstractions-contracts | main | d3208150e16bdebeeddbbb50b018fedd77f0fd65 | DocuArchiCore.Abstractions.csproj |
-| MiApp.DTOs | dto-contracts | main | daddcc7ca357bcb9d43e9afdf420c5631dd01c90 | MiApp.DTOs.csproj |
-| MiApp.Models | domain-data-models | main | bef1dac5208fcd103267be99b39c21a2324e8292 | MiApp.Models.csproj |
-| MiApp.Repository | persistence | main | e089614cef42a049616723db2fa9732b3c3c317a | MiApp.Repository.csproj |
-| MiApp.Services | application-services | main | 5510036ee9a4d6da49daa469c7cb9812bcfe1f4b | MiApp.Services.csproj |
-| DocuArchiCore.Web | legacy-ui-shell | main | 355b35769cac8493dcea05990e6caea6487796fd | DocuArchiCore.Web.csproj |
+| Repositorio | Responsabilidad | Rama | HEAD |
+| --- | --- | --- | --- |
+| DocuArchiCore | coordinador | scrum-506-rbac-be-04-asignar-y-revocar-permisos-de | 538d96647fade4f8db785bbd06deb84aedcaa7d8 |
+| DocuArchi.Api | frontera HTTP | main | 9a01001b7bccd77e5161bb71f2cb5c1a7265c0a2 |
+| MiApp.DTOs | contratos | main | 64152dd99483d8a7721444a4d0e096e2646f5817 |
+| MiApp.Models | modelos internos | main | 4f388c04bb117c6dd1cd2451fc6440203e90c247 |
+| MiApp.Repository | persistencia | main | f7e7a56b75bf7567767c148bb1beaba1b4d1f01e |
+| MiApp.Services | casos de uso | main | 1ff5daad5e4b0c993a3c883afcc7a6ed8a2f9803 |
+| DocuArchiCore.Abstractions | consulta, sin cambios | main | d3208150e16bdebeeddbbb50b018fedd77f0fd65 |
+| DocuArchiCore.Web | fuera de alcance | main | 355b35769cac8493dcea05990e6caea6487796fd |
 
-Core coordina OpenSpec, documentación y pruebas. API/DTOs/Models/Services/Repository implementan SCRUM-505; Abstractions y Web no requieren cambios. React está expresamente excluido.
-Se preservan configuración privada API, .csproj.user y packages.lock.json ajenos. No exportar secretos.
-Rutas homólogas Administracion/Seguridad/Rbac; DI modular AddAdministracion. Soporte SCRUM-504 reutilizado, sin provisionamiento runtime.
-Normas de traspaso: AGENTS.md, openspec/context/OPSXJ_BACKEND_RULES.md, Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md (ERR-01..08), REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08), REGLA-VALIDACION-DOCUMENTAL-LOCAL.md (DOC-01..08).
-Instantánea local: Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/contexto-repos.json. No certifica runtime ni CI.
+Core coordina OpenSpec, pruebas y documentacion propia de SCRUM-506. API, DTOs, Models, Repository y Services incorporan R10/R11 en sus rutas homólogas Administracion/Seguridad/Rbac. Abstractions y Web no requieren cambios; React queda fuera del alcance.
+Se conservan configuracion privada API, .csproj.user y packages.lock.json ajenos. Los hashes, sin valores sensibles, figuran en Docs/Architecture/Administracion/Core/SCRUM-506-api-permisos-perfil/evidencias/contexto-repos-inicial.json.
+Reutilizar SCRUM-504/505: unidad autorizada, registro de comandos, fabrica de errores, politicas, mapping y DI modular AddAdministracion. Familia perfil_permiso en adm_rbac_gestion_evento; adm_rbac_evento conserva historia anterior.
+Normas de traspaso desde Core: AGENTS.md; openspec/context/OPSXJ_BACKEND_RULES.md; Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md (ERR-01..08); Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08); Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md (DOC-01..08). No se heredan automaticamente en repos hermanos.

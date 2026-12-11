@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-506`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchi.Api | yes | implementation_required | Dos POST R10/R11, DI modular y pruebas HTTP/MySQL | pending | n/a | pending | todo |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/809 | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | Contrato cerrado y resultado publico R10/R11 | pending | n/a | pending | todo |
+| MiApp.Services | yes | implementation_required | Casos de uso de concesiones y mapping publico | pending | n/a | pending | todo |
+| MiApp.Repository | yes | implementation_required | Repositorio de concesiones y lista cerrada de insercion | pending | n/a | pending | todo |
+| MiApp.Models | yes | implementation_required | Estado interno transaccional de concesion | pending | n/a | pending | todo |
 
 ## Operating Rule
 

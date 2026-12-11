@@ -230,3 +230,15 @@ PR Plan:
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
 | 1 | pending | pending | pending | pending | pending |
+## Decisiones de implementacion SCRUM-506
+
+- Contexto regenerado: openspec/context/multi-repo-context.md; cinco repos satelite con diff funcional y Core coordinador.
+- Rutas homólogas confirmadas en el ticket y los checkouts: Controllers/DTOs/Models/Repositorio/Service bajo Administracion/Seguridad/Rbac. No se crean tablas ni políticas ni se modifican menús, login o Program.cs.
+- Contrato POST R10/R11 con Idempotency-Key UUID D; cuerpo cerrado motivo/estadoEsperado, motivo Trim 1..250 latin1. Respuesta con siete campos PascalCase conforme al serializador inspeccionado, AppResponses y correlación actual. No se añade huella de impacto del contrato distinto de SCRUM-505.
+- Base aceptada de SCRUM-504: IRbacRegistroComandoRepository admite perfil_permiso y guarda los comandos nuevos en adm_rbac_gestion_evento. Esta decisión vigente concilia la mención inicial de adm_rbac_evento del prompt BE-04: esa tabla conserva únicamente historia anterior y la vista consulta ambos orígenes. No se duplica auditoría ni DDL.
+- La sesión existente amplía únicamente su lista cerrada de inserción para adm_perfil_permiso. El repositorio específico usa QueryOptions y la misma conexión/transacción prestada. Revocar solo cambia activo; no-op conserva asignado_en/por. La exclusión serializa autoridad, recurso, key y evento bajo el cerrojo común.
+- Delegabilidad se decide sobre el estado leído dentro de la unidad: perfiles propios/reservados y permisos no ADM_/ADM_RBAC_ quedan excluidos. La autoridad actual se valida antes de replay; mismo actor/key/cuerpo normalizado conserva resultado, otra huella da 409. No hay versión ABA ni invalidación general de JWT.
+- ERR-01..08 se aplica como new_api con fábrica existente; tests observan HTTP Production, causa, sanitización y logs. LEG-01..08 se aplica a métodos afectados y XML; DOC-01..08 al cierre local, sin cambios CI. Handoff: TRASPASO-REPOS.md de la carpeta propia.
+- Documentación propia: Docs/Architecture/Administracion/Core/SCRUM-506-api-permisos-perfil, con enlaces a SCRUM-504/505 y evidencia propia. Las modificaciones privadas API y lockfile ajeno se preservan por hash.
+- Validación primaria: suite administrativa completa sobre MySQL 5.1.37 físicamente aislado en 14351, dos bases sintéticas, HTTP Production y E2E con login real y host temporal separado. Los JWT del contrato unitario no sustituyen el E2E. El recorrido no incluye React ni certifica despliegue productivo.
+- Antes de pruebas administradas se registra entrega local development del orquestador, con commits por repo y configuración ajena preservada. No se publica/mergea ni cambia visibilidad automáticamente.
