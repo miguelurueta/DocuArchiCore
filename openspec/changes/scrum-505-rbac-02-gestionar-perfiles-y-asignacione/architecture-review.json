@@ -1,7 +1,7 @@
 {
   "issueKey": "SCRUM-505",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-12-11T00:30:49.840842+00:00",
+  "reviewedAtUtc": "2026-12-11T00:31:55.671514+00:00",
   "status": "passed",
   "approved": true,
   "scope": "Seis comandos y dos ampliaciones de lectura implementados/probados localmente; el cierre integral mantiene sus validaciones propias.",
@@ -668,7 +668,6 @@
     }
   },
   "skill": "backend-architecture-review",
-  "requiresE2E": true,
   "e2eEvidence": {
     "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/e2e-http-por-api.json",
     "sha256": "d755331f7716c98465b1ed362e8514dfd6c7568a09eaf59926eb17b953ffcc1a"
@@ -688,5 +687,7 @@
       "No certifica CI ni despliegue: quedan tareas 8.1-8.3.",
       "SQL operativo previo se reutiliza; no se aplicaron cambios de eliminacion ni se altero React."
     ]
-  }
+  },
+  "commitSha": "90d571078b9d60e178bf8af4be61c8d085438488",
+  "requiredE2E": true
 }
