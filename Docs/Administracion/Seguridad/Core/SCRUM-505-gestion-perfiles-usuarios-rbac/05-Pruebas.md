@@ -1,6 +1,6 @@
 # Pruebas y evidencia SCRUM-505
 
-206/206 correctas, cero fallos y cero omitidas en la última ejecución registrada. El [índice canónico](07-Pruebas.md) y el cierre R13/OpenAPI identifican el resultado vigente; los conteos intermedios son antecedentes. Se conservan las ejecuciones anteriores como antecedentes. Runtime .NET 10, MySql.Data 9.5, DapperCrudEngine y host HTTP Production. MySQL 5.1.37-community del entorno actual, usando base sintética `scrum504_fixture_<nonce>` independiente de docuarchi, con marcador de propietario y eliminación verificada en finally. La creación del fixture es externa a la API; ninguna ruta/constructor provisiona tablas o datos. [Resultados y hashes de las fuentes aplicadas](evidencias/resultados-pruebas.json). Evidencia detallada: `openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json`.
+206/206 correctas, cero fallos y cero omitidas en la última ejecución registrada. El [índice canónico](07-Pruebas.md) y el cierre R13/OpenAPI identifican el resultado vigente; los conteos intermedios son antecedentes. Se conservan las ejecuciones anteriores como antecedentes. Runtime .NET 10, MySql.Data 9.5, DapperCrudEngine y host HTTP Production. MySQL 5.1.37-community del entorno actual, usando base sintética `scrum504_fixture_<nonce>` independiente de docuarchi, con marcador de propietario y eliminación verificada en finally. La creación del fixture es externa a la API; ninguna ruta/constructor provisiona tablas o datos. [Resultados y hashes de las fuentes aplicadas](evidencias/resultados-pruebas.json). Evidencia detallada: `openspec/changes/archive/2026-12-11-scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json`.
 
 ## Cobertura observada
 
@@ -54,4 +54,6 @@ Ultima ejecucion: 198/198, cero fallos/omitidas y 16/16 APIs HTTP TCP (64 solici
 
 [Cierre del diagnostico de edicion y contrato OpenAPI](12-Cierre-Diagnostico-Edicion-Y-OpenApi.md): 206 pruebas y 16 APIs TCP; mensajes precisos de R13 y declaraciones de error en seis acciones, con compatibilidad y limites documentados.
 
-[Integración candidata de Core con los cinco backends fusionados](13-Integracion-Candidata-Core.md): manifiesto de siete SHA, reconstrucción Release PASS, 206 pruebas, 16 APIs TCP y Swagger Production. Core mergeado y entrega local final permanecen pendientes.
+[Integración candidata de Core con los cinco backends fusionados](13-Integracion-Candidata-Core.md): manifiesto de siete SHA, reconstrucción Release PASS, 206 pruebas, 16 APIs TCP y Swagger Production. Fotografía previa al merge; el cierre posterior se acredita en el informe 14.
+
+[Entrega local final del conjunto mergeado](14-Entrega-Local-Final.md): siete checkouts en main, receipt verified, Debug/Release, Swagger Production y configuración preservada.

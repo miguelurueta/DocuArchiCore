@@ -4,10 +4,8 @@
   "reviewedAtUtc": "2026-12-11T16:35:44.204101+00:00",
   "status": "passed",
   "approved": true,
-  "scope": "Seis comandos y R02/R06: fuentes equivalentes al manifiesto, Release, 206 pruebas, 16 APIs TCP, Swagger Production y unidad remota Core validada. Pendiente Core mergeado y receipt final.",
-  "pendingAcceptance": [
-    "Merge de Core y receipt de entrega local final vigente sobre el conjunto mergeado"
-  ],
+  "scope": "Seis comandos y R02/R06 mergeados; Release, 206 pruebas, 16 APIs, Swagger Production y unidad remota Core validados. Entrega local final verificada para los siete checkouts; archivo y despliegue conservan limites propios.",
+  "pendingAcceptance": [],
   "apiErrorReview": {
     "scope": "new_api",
     "reason": "Seis comandos nuevos y ampliación compatible de R02/R06; se comprueba ERR-07 en los contratos existentes en vez de dispensarlo.",
@@ -25,8 +23,9 @@
           "sha256": "664020fdadad3c29da6c0faa23e06dbdce0d31615930e9aa470f5700f68f8b20"
         },
         "result": {
-          "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
-          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef"
+          "path": "openspec/changes/archive/2026-12-11-scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
+          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef",
+          "historicalPath": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json"
         },
         "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 206 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
         "testOutcome": "passed"
@@ -44,8 +43,9 @@
           "sha256": "1e26156d027049d79b5949b0f02fb7e1abe7d6a13e88d2cab13a48ba04b5062b"
         },
         "result": {
-          "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
-          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef"
+          "path": "openspec/changes/archive/2026-12-11-scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
+          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef",
+          "historicalPath": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json"
         },
         "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 206 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
         "testOutcome": "passed"
@@ -56,15 +56,18 @@
         "explanation": "Regresión del engine fallido sin excepción preserva código/cause interna y distingue rollback secundario; la FK real revierte recurso/evento y la confirmación perdida se reconcilia contra filas reales. Cierre 7.7/7.9: 206/206 y 16/16 APIs. Documento OpenAPI generado verifica esquemas/estados de seis comandos; seis pruebas HTTP de metadatos conservan contexto, privacidad y correlacion, y la integracion real del fixture distingue NULL/vacio y ordinalidad.",
         "code": {
           "path": "../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs",
-          "sha256": "87ee442ee2254098214467fc5bad71f3e0d00d090d340caea94dae2b7d6d8e14"
+          "sha256": "d7f9bcb082b879fbc0c88560a92236d34ed6c891b7d655cb6980ff21e3987b3e",
+          "previousSha256": "87ee442ee2254098214467fc5bad71f3e0d00d090d340caea94dae2b7d6d8e14",
+          "checkoutNormalization": "El checkout final de main materializa CRLF; la normalizacion LF conserva exactamente el hash revisado anterior. No cambia codigo ni prueba."
         },
         "test": {
           "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacDiagnosticoTests.cs",
           "sha256": "1570ff4868fa6666b2e3ee7e97ff5ee1fd8e2549a0e077249cfa4825297755fd"
         },
         "result": {
-          "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
-          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef"
+          "path": "openspec/changes/archive/2026-12-11-scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
+          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef",
+          "historicalPath": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json"
         },
         "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 206 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
         "testOutcome": "passed"
@@ -82,8 +85,9 @@
           "sha256": "1e26156d027049d79b5949b0f02fb7e1abe7d6a13e88d2cab13a48ba04b5062b"
         },
         "result": {
-          "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
-          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef"
+          "path": "openspec/changes/archive/2026-12-11-scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
+          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef",
+          "historicalPath": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json"
         },
         "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 206 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
         "testOutcome": "passed"
@@ -101,8 +105,9 @@
           "sha256": "1e26156d027049d79b5949b0f02fb7e1abe7d6a13e88d2cab13a48ba04b5062b"
         },
         "result": {
-          "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
-          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef"
+          "path": "openspec/changes/archive/2026-12-11-scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
+          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef",
+          "historicalPath": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json"
         },
         "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 206 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
         "testOutcome": "passed"
@@ -120,8 +125,9 @@
           "sha256": "1e26156d027049d79b5949b0f02fb7e1abe7d6a13e88d2cab13a48ba04b5062b"
         },
         "result": {
-          "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
-          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef"
+          "path": "openspec/changes/archive/2026-12-11-scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
+          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef",
+          "historicalPath": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json"
         },
         "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 206 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
         "testOutcome": "passed"
@@ -132,15 +138,18 @@
         "explanation": "R02 sin revisión conserva objeto y R06 conserva array/meta/casing y filtros anteriores; ampliaciones exactas y revisión se prueban junto a las 74 regresiones de SCRUM-504. Login/menú se mantienen sin cambios de código, con recorrido real pendiente por separado. Precision 7.11: 198/198 y 16/16 APIs. Sesenta casos Production para las seis acciones observan HTTP 400/Code/envelope, causa y accion correctiva, sin persistir; respuesta/logs correlacionados sin clave ni motivo. Ocho casos adicionales preservan fallback y commit incierto. Cierre 7.7/7.9: 206/206 y 16/16 APIs. Documento OpenAPI generado verifica esquemas/estados de seis comandos; seis pruebas HTTP de metadatos conservan contexto, privacidad y correlacion, y la integracion real del fixture distingue NULL/vacio y ordinalidad.",
         "code": {
           "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs",
-          "sha256": "287db007fbffe3b140b972f8f2a2fad94f02cf5d4a8918f912de1e94daf9d304"
+          "sha256": "d75663b511113169778cc8abbf74f4cf548cbd916ad429ce9103c3c049f1b2f2",
+          "previousSha256": "287db007fbffe3b140b972f8f2a2fad94f02cf5d4a8918f912de1e94daf9d304",
+          "checkoutNormalization": "El checkout final de main materializa CRLF; la normalizacion LF conserva exactamente el hash revisado anterior. No cambia codigo ni prueba."
         },
         "test": {
           "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacMetadatosYOpenApiTests.cs",
           "sha256": "1e26156d027049d79b5949b0f02fb7e1abe7d6a13e88d2cab13a48ba04b5062b"
         },
         "result": {
-          "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
-          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef"
+          "path": "openspec/changes/archive/2026-12-11-scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
+          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef",
+          "historicalPath": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json"
         },
         "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 206 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
         "testOutcome": "passed"
@@ -155,11 +164,14 @@
         },
         "test": {
           "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacGestionIdempotenciaMysqlTests.cs",
-          "sha256": "d45ddabca18a88dceae295799ba43f9935a33173cbe834c0f2540729b564e517"
+          "sha256": "b03055ceee62781bdcbe374d85b1fc2b989563912e88e767a70cc3a659028ec5",
+          "previousSha256": "d45ddabca18a88dceae295799ba43f9935a33173cbe834c0f2540729b564e517",
+          "checkoutNormalization": "El checkout final de main materializa CRLF; la normalizacion LF conserva exactamente el hash revisado anterior. No cambia codigo ni prueba."
         },
         "result": {
-          "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
-          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef"
+          "path": "openspec/changes/archive/2026-12-11-scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
+          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef",
+          "historicalPath": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json"
         },
         "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 206 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
         "testOutcome": "passed"
@@ -688,7 +700,7 @@
       "206 pruebas sin omitidas, 16 APIs TCP, errores Production/correlacion/sanitizacion y datos reales contrastados; LEG/DOC actuales."
     ],
     "limits": [
-      "Core mergeado y receipt de entrega local final pendientes.",
+      "Archivo OpenSpec y cierre Jira pendientes de su flujo propio.",
       "Sin certificacion de despliegue productivo o aceptacion React."
     ]
   },
@@ -715,7 +727,7 @@
       "sha256": "ac8adc5acea411efdc3d4d690c72c1cc803290bb3924dc74e19ade4e5af02818"
     },
     "limits": [
-      "Core mergeado y entrega local final pendientes",
+      "Ejecucion historica del candidato, conservada por equivalencia de fuentes con la entrega final",
       "Sin despliegue productivo certificado"
     ],
     "reviewedCommitSha": "ca2ef740e4c073ed2fa619f2287ae59433abcc03"
@@ -760,6 +772,241 @@
       "node-e2e"
     ],
     "attestationSha256": "e0742da7ad50255f84f9d54d1dedb87470e0d250f1ad372beb01f8859809a014",
-    "explanation": "Atestacion descargada del artifact GitHub Actions, contrastada con el run terminado correctamente, sus comprobaciones requeridas y las siete cabezas del manifiesto. Conserva el limite de Core mergeado/entrega final pendientes."
+    "explanation": "Atestacion descargada y contrastada con su run y siete SHA. Core y dependencias posteriormente fusionados; la entrega final se acredita en finalDeliveryReview."
+  },
+  "finalDeliveryReview": {
+    "status": "passed",
+    "reviewedAtUtc": "2026-12-11T17:14:59.118215+00:00",
+    "mergedCoreSha": "55b0e27cae33216190e41cf753c43540505a0de7",
+    "result": {
+      "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/entrega-local-final/validacion.json",
+      "sha256": "bf3886c529c0606fb5ff8c48c364c2186dd7cbc2eef064612d6516f0a39faea9"
+    },
+    "receiptSha256": "1ddea682ad43fbeac7b667712e3e39ec713959a0210ec45987923cc374c44fbb",
+    "sourceEquivalence": {
+      "functionalSha": "5ade0171968850dc664db15b5536a3acc139bf30",
+      "mergedSha": "55b0e27cae33216190e41cf753c43540505a0de7",
+      "metadataPaths": [
+        "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/05-Pruebas.md",
+        "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/07-Pruebas.md",
+        "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/13-Integracion-Candidata-Core.md",
+        "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/README.md",
+        "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/diagram-contract.json",
+        "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/documentation-local.json",
+        "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/integracion-candidata-core/e2e-http-por-api.json",
+        "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/integracion-candidata-core/pruebas-mysql-http.json",
+        "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/integracion-candidata-core/validacion.json",
+        "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/architecture-review.json",
+        "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/build-manifest.json",
+        "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/orchestration-state.json",
+        "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/sync.md",
+        "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/tasks.md"
+      ],
+      "functionalPathsChanged": 0
+    },
+    "limits": [
+      "Archivo OpenSpec y cierre Jira pendientes de su flujo propio",
+      "Sin certificacion de despliegue productivo ni aceptacion visual React"
+    ],
+    "checkoutHashReconciliation": {
+      "status": "passed",
+      "updatedRawHashes": [
+        {
+          "requirement": "ERR-03",
+          "kind": "code",
+          "path": "../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs"
+        },
+        {
+          "requirement": "ERR-07",
+          "kind": "code",
+          "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs"
+        },
+        {
+          "requirement": "ERR-08",
+          "kind": "test",
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacGestionIdempotenciaMysqlTests.cs"
+        }
+      ],
+      "behavioralChanges": 0
+    },
+    "documentationSourceReconciliation": {
+      "path": "evidencias/entrega-local-final/reconciliacion-documental.json",
+      "sha256": "cbd296dccb89d5c34dc1b464a6b6916b1deded1813d1e163426b26c0b8b3ea26"
+    },
+    "documentationValidation": {
+      "status": "passed",
+      "reviewedAtUtc": "2026-12-11T17:24:10.139Z",
+      "sourceDigest": "465773b9aece8620eefce2c4e6285490bba38d445998cfadb99e5bd9df0d4a70",
+      "fingerprint": "384c7d3fb618d34a48297875a4d17440534fbb6a0d6b5280c4f0fbad442fc96d",
+      "symbols": 445,
+      "diagrams": 36,
+      "useCases": 9,
+      "findings": [],
+      "pending": [],
+      "currentHeads": [
+        {
+          "repo": "MiApp.DTOs",
+          "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs",
+          "head": "64152dd99483d8a7721444a4d0e096e2646f5817"
+        },
+        {
+          "repo": "MiApp.Models",
+          "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+          "head": "4f388c04bb117c6dd1cd2451fc6440203e90c247"
+        },
+        {
+          "repo": "MiApp.Repository",
+          "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+          "head": "f7e7a56b75bf7567767c148bb1beaba1b4d1f01e"
+        },
+        {
+          "repo": "MiApp.Services",
+          "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+          "head": "1ff5daad5e4b0c993a3c883afcc7a6ed8a2f9803"
+        },
+        {
+          "repo": "DocuArchi.Api",
+          "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+          "head": "9a01001b7bccd77e5161bb71f2cb5c1a7265c0a2"
+        }
+      ],
+      "command": "opsxj:docs-validate-local -RepoMapPath .tmp/scrum505-docs-mapa-entregado.json -Refresh",
+      "enterprise": {
+        "status": "passed",
+        "reviewedAtUtc": "2026-12-11T17:24:25.5297121Z",
+        "command": "Test-DocsReview sobre carpeta SCRUM-505 y opsxj:docs-validate-local con mapa explicito de fuentes entregadas",
+        "findings": [],
+        "scope": "checkouts primarios main contra los SHA mergeados",
+        "wrapperLimit": "docs-review SCRUM-505 conserva selector de ramas de trabajo; su intento fallido queda en scrum505-docs-entrega-final.log",
+        "localReport": "Tools/jira-open/.opsxj/local-documentation/c1e70dce717da4e84850.json"
+      }
+    },
+    "codeReadabilityValidation": {
+      "status": "passed",
+      "members": 47,
+      "findings": [],
+      "repositories": [
+        {
+          "name": "MiApp.DTOs",
+          "baseSha": "daddcc7ca357bcb9d43e9afdf420c5631dd01c90",
+          "head": "64152dd99483d8a7721444a4d0e096e2646f5817"
+        },
+        {
+          "name": "MiApp.Models",
+          "baseSha": "bef1dac5208fcd103267be99b39c21a2324e8292",
+          "head": "4f388c04bb117c6dd1cd2451fc6440203e90c247"
+        },
+        {
+          "name": "MiApp.Repository",
+          "baseSha": "e089614cef42a049616723db2fa9732b3c3c317a",
+          "head": "f7e7a56b75bf7567767c148bb1beaba1b4d1f01e"
+        },
+        {
+          "name": "MiApp.Services",
+          "baseSha": "5510036ee9a4d6da49daa469c7cb9812bcfe1f4b",
+          "head": "1ff5daad5e4b0c993a3c883afcc7a6ed8a2f9803"
+        },
+        {
+          "name": "DocuArchi.Api",
+          "baseSha": "d3bb3753fe26b8978d66947f2c259a20d2c3dd44",
+          "head": "9a01001b7bccd77e5161bb71f2cb5c1a7265c0a2"
+        }
+      ],
+      "explanation": "Verify con las cinco bases anteriores al cambio, fijadas por SHA desde el reporte previo aprobado; las ramas main actuales no reducen el alcance a un diff vacio."
+    }
+  },
+  "archivePreparationReview": {
+    "issueKey": "SCRUM-505",
+    "archivePath": "openspec/changes/archive/2026-12-11-scrum-505-rbac-02-gestionar-perfiles-y-asignacione",
+    "sourceBaseSha": "55b0e27cae33216190e41cf753c43540505a0de7",
+    "specSync": {
+      "requirements": 18,
+      "scenarios": 19,
+      "kind": "new_spec",
+      "modifiedExistingSpecs": 0
+    },
+    "rewrittenEvidenceReferences": [
+      {
+        "from": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
+        "to": "openspec/changes/archive/2026-12-11-scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json"
+      },
+      {
+        "from": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
+        "to": "openspec/changes/archive/2026-12-11-scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json"
+      },
+      {
+        "from": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
+        "to": "openspec/changes/archive/2026-12-11-scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json"
+      },
+      {
+        "from": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
+        "to": "openspec/changes/archive/2026-12-11-scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json"
+      },
+      {
+        "from": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
+        "to": "openspec/changes/archive/2026-12-11-scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json"
+      },
+      {
+        "from": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
+        "to": "openspec/changes/archive/2026-12-11-scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json"
+      },
+      {
+        "from": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
+        "to": "openspec/changes/archive/2026-12-11-scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json"
+      },
+      {
+        "from": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
+        "to": "openspec/changes/archive/2026-12-11-scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json"
+      }
+    ],
+    "artifactBytesPreserved": [],
+    "errReferencesVerified": 24,
+    "primaryCheckoutPreserved": true,
+    "limits": [
+      "Preparacion local del PR; no acredita merge remoto ni cierre Jira"
+    ]
+  },
+  "archiveDocumentationReview": {
+    "status": "passed",
+    "reviewedAtUtc": "2026-12-11T17:44:50.165Z",
+    "fingerprint": "95be7b4d41ccea7960d816371be400a0469d2eb89426d19158b5443ebd0c41ae",
+    "sourceDigest": "465773b9aece8620eefce2c4e6285490bba38d445998cfadb99e5bd9df0d4a70",
+    "symbols": 445,
+    "diagrams": 36,
+    "useCases": 9,
+    "findings": [],
+    "pending": [],
+    "currentHeads": [
+      {
+        "repo": "MiApp.DTOs",
+        "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs",
+        "head": "64152dd99483d8a7721444a4d0e096e2646f5817"
+      },
+      {
+        "repo": "MiApp.Models",
+        "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+        "head": "4f388c04bb117c6dd1cd2451fc6440203e90c247"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+        "head": "f7e7a56b75bf7567767c148bb1beaba1b4d1f01e"
+      },
+      {
+        "repo": "MiApp.Services",
+        "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+        "head": "1ff5daad5e4b0c993a3c883afcc7a6ed8a2f9803"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+        "head": "9a01001b7bccd77e5161bb71f2cb5c1a7265c0a2"
+      }
+    ],
+    "enterprise": "Test-DocsReview sin hallazgos",
+    "command": "validate-local.mjs con config del worktree y repo-map explicito de SHA entregados; sin modificaciones al validador",
+    "limits": [
+      "Correspondencia documental local; no certifica fidelidad completa del comportamiento ni despliegue"
+    ]
   }
 }

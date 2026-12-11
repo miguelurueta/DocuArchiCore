@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "flowRunId":  "47bb89c27f7a40d793a7c3641ab20e62",
+    "issueKey":  "SCRUM-505",
+    "changeName":  "scrum-505-rbac-02-gestionar-perfiles-y-asignacione",
+    "capturedAtUtc":  "2026-12-11T17:43:08.9795763Z",
+    "phases":  {
+                   "planning":  {
+                                    "state":  "observed",
+                                    "startedAtUtc":  "2026-12-09T21:19:11.3549775Z",
+                                    "completedAtUtc":  "2026-12-11T17:43:08.9795763Z",
+                                    "durationMs":  0,
+                                    "source":  "orchestration-state"
+                                },
+                   "publication":  {
+                                       "state":  "observed",
+                                       "startedAtUtc":  "2026-12-09T21:19:11.3549775Z",
+                                       "completedAtUtc":  "2026-12-11T17:43:08.9795763Z",
+                                       "durationMs":  0,
+                                       "source":  "orchestration-state"
+                                   },
+                   "dependencyWait":  {
+                                          "state":  "not_measured",
+                                          "startedAtUtc":  "",
+                                          "completedAtUtc":  "",
+                                          "durationMs":  0,
+                                          "source":  "not_available"
+                                      },
+                   "ci":  {
+                              "state":  "pending",
+                              "startedAtUtc":  "2026-12-11T17:43:08.9795763Z",
+                              "completedAtUtc":  "",
+                              "durationMs":  0,
+                              "source":  "github_checks"
+                          },
+                   "merge":  {
+                                 "state":  "pending",
+                                 "startedAtUtc":  "",
+                                 "completedAtUtc":  "",
+                                 "durationMs":  0,
+                                 "source":  "github_pull_request"
+                             },
+                   "evidence":  {
+                                    "state":  "completed",
+                                    "startedAtUtc":  "2026-12-11T17:43:08.9795763Z",
+                                    "completedAtUtc":  "2026-12-11T17:43:08.9795763Z",
+                                    "durationMs":  0,
+                                    "source":  "validation-evidence.json"
+                                },
+                   "archive":  {
+                                   "state":  "prepared",
+                                   "startedAtUtc":  "2026-12-11T17:39:12.8787255Z",
+                                   "completedAtUtc":  "2026-12-11T17:43:08.9795763Z",
+                                   "durationMs":  236101,
+                                   "source":  "opsxj"
+                               },
+                   "jira":  {
+                                "state":  "pending_remote_verification",
+                                "startedAtUtc":  "",
+                                "completedAtUtc":  "",
+                                "durationMs":  0,
+                                "source":  "jira"
+                            }
+               }
+}

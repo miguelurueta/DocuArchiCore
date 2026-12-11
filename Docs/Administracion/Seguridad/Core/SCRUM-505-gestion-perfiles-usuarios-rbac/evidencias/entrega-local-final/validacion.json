@@ -1,0 +1,178 @@
+{
+  "issueKey": "SCRUM-505",
+  "recordedAtUtc": "2026-12-11T17:13:02.195Z",
+  "outcome": "passed",
+  "environment": "Production",
+  "hostStopped": true,
+  "localDelivery": {
+    "state": "verified",
+    "stage": "final",
+    "issueKey": "SCRUM-505",
+    "repos": [
+      {
+        "name": "DocuArchiCore",
+        "sha": "55b0e27cae33216190e41cf753c43540505a0de7",
+        "digest": "bf46d567d72c0566c2dfe375919a51bc6d4574cd58911d07257cf03f2fa3d98d"
+      },
+      {
+        "name": "DocuArchi.Api",
+        "sha": "9a01001b7bccd77e5161bb71f2cb5c1a7265c0a2",
+        "digest": "9f91d1cf50a2a73700d222b3e2d4ee8cdabe64ab995c2f336d3a110ecb023cb7"
+      },
+      {
+        "name": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+      },
+      {
+        "name": "MiApp.DTOs",
+        "sha": "64152dd99483d8a7721444a4d0e096e2646f5817",
+        "digest": "f0e19a836e51e3e703ddcfee989c294b08c4229a96f0ee173f7df5d0103732d8"
+      },
+      {
+        "name": "MiApp.Models",
+        "sha": "4f388c04bb117c6dd1cd2451fc6440203e90c247",
+        "digest": "3fd1624f76c0b27574a08022d7905ba7a9173c69ff432257e06146ec290535a3"
+      },
+      {
+        "name": "MiApp.Repository",
+        "sha": "f7e7a56b75bf7567767c148bb1beaba1b4d1f01e",
+        "digest": "39c28d855b2d9a4df18ff9216ec27cd13a56bdce5ca31043f395ad4e255c6440"
+      },
+      {
+        "name": "MiApp.Services",
+        "sha": "1ff5daad5e4b0c993a3c883afcc7a6ed8a2f9803",
+        "digest": "a0264882a0cde56c068f2307f8b81d06c94d5f7492c2495245dd17eab44bbe98"
+      }
+    ],
+    "build": {
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+      "exitCode": 0
+    }
+  },
+  "heads": [
+    {
+      "repo": "DocuArchiCore",
+      "sha": "55b0e27cae33216190e41cf753c43540505a0de7"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "9a01001b7bccd77e5161bb71f2cb5c1a7265c0a2"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sha": "64152dd99483d8a7721444a4d0e096e2646f5817"
+    },
+    {
+      "repo": "MiApp.Models",
+      "sha": "4f388c04bb117c6dd1cd2451fc6440203e90c247"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "f7e7a56b75bf7567767c148bb1beaba1b4d1f01e"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "1ff5daad5e4b0c993a3c883afcc7a6ed8a2f9803"
+    }
+  ],
+  "coordinatorSourceEquivalence": {
+    "functionalSha": "5ade0171968850dc664db15b5536a3acc139bf30",
+    "mergedSha": "55b0e27cae33216190e41cf753c43540505a0de7",
+    "metadataPaths": [
+      "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/05-Pruebas.md",
+      "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/07-Pruebas.md",
+      "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/13-Integracion-Candidata-Core.md",
+      "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/README.md",
+      "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/diagram-contract.json",
+      "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/documentation-local.json",
+      "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/integracion-candidata-core/e2e-http-por-api.json",
+      "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/integracion-candidata-core/pruebas-mysql-http.json",
+      "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/integracion-candidata-core/validacion.json",
+      "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/architecture-review.json",
+      "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/build-manifest.json",
+      "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/orchestration-state.json",
+      "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/sync.md",
+      "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/tasks.md"
+    ],
+    "functionalPathsChanged": 0
+  },
+  "configurationsPreserved": [
+    {
+      "path": "../DocuArchi.Api/DocuArchi.Api.csproj.user",
+      "unchanged": true
+    },
+    {
+      "path": "../DocuArchi.Api/appsettings.Development.json",
+      "unchanged": true
+    },
+    {
+      "path": ".tmp/scrum495-host-bases.local.json",
+      "unchanged": true
+    },
+    {
+      "path": ".tmp/scrum505-host.local.json",
+      "unchanged": true
+    },
+    {
+      "path": ".tmp/scrum505-e2e.local.json",
+      "unchanged": true
+    }
+  ],
+  "releaseBuild": {
+    "command": "dotnet build DocuArchiCore.sln --configuration Release -property:SatelliteRoot=.. --no-restore",
+    "exitCode": 0
+  },
+  "releaseAssemblySha256": "7531ac9188c1142b0fba00877fd21e5423c766c550744ac5078c2a0708a69c2a",
+  "swagger": {
+    "status": 200,
+    "commands": 6,
+    "responsesVerified": true,
+    "paths": 177,
+    "unauthenticatedRbacStatus": 401
+  },
+  "reusedBehavioralEvidence": {
+    "reason": "Mismos seis commits de dependencias; Core solo incorpora documentacion y evidencia respecto del snapshot funcional probado.",
+    "path": "evidencias/integracion-candidata-core/validacion.json",
+    "tests": {
+      "notExecuted": 0,
+      "failed": 0,
+      "total": 206,
+      "passed": 206
+    },
+    "http": {
+      "queries": 10,
+      "outcome": "passed",
+      "mocks": false,
+      "authentication": "login-real",
+      "apis": 16,
+      "requests": 64,
+      "commands": 6
+    },
+    "fixtureDeleted": true
+  },
+  "completedAtUtc": "2026-12-11T17:13:32.178Z",
+  "receipt": {
+    "path": ".git/opsxj/local-delivery/SCRUM-505/final.receipt.json",
+    "sha256": "1ddea682ad43fbeac7b667712e3e39ec713959a0210ec45987923cc374c44fbb",
+    "result": "PASS"
+  },
+  "recovery": {
+    "repositoriesWithBackup": 7,
+    "privateJournal": ".git/opsxj/local-delivery/SCRUM-505/final.journal.json",
+    "privateContentsExported": false
+  },
+  "remoteCI": {
+    "prRun": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/48832311928",
+    "mergedRun": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/48832930762",
+    "conclusion": "success"
+  },
+  "limits": [
+    "Archivo OpenSpec y cierre Jira pendientes de su flujo propio",
+    "Sin certificacion de despliegue productivo ni aceptacion visual React"
+  ]
+}
