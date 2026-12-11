@@ -2,7 +2,10 @@ param(
     [Parameter(Mandatory = $true)]
     [string] $MySqlBin,
     [switch] $AzureRecoveryProbe,
-    [switch] $RecoveryLocalOnly
+    [switch] $RecoveryLocalOnly,
+    [ValidatePattern('^[a-z][a-z0-9_]{0,50}$')]
+    [string] $DatabaseName = 'email_idempotency_test',
+    [string] $TestFilter = ''
 )
 $ErrorActionPreference = 'Stop'
 $MySqlBin = (Resolve-Path -LiteralPath $MySqlBin).Path
@@ -29,6 +32,7 @@ mysqlx=OFF
 innodb_buffer_pool_size=64M
 "@ | Set-Content -LiteralPath $configPath -Encoding ASCII
 $oldConnection = $env:EMAIL_TEST_MYSQL_CONNECTION
+$oldCertifiedIsolation = $env:SCRUM248_MYSQL_DISPOSABLE
 $oldIsolation = $env:SCRUM245_MYSQL_ISOLATED
 $oldReport = $env:SCRUM245_AZURE_REPORT
 $serverProcess = $null
@@ -46,10 +50,11 @@ try {
         Start-Sleep -Seconds 1
     }
     if (!$ready) { throw "MySQL did not become ready; see $runDirectory" }
-    & $clientExe @clientArguments --execute='CREATE DATABASE email_idempotency_test;'
+    & $clientExe @clientArguments "--execute=CREATE DATABASE $DatabaseName;"
     if ($LASTEXITCODE -ne 0) { throw 'Cannot create disposable test database.' }
     & $clientExe @clientArguments --execute='SELECT VERSION();'
-    $env:EMAIL_TEST_MYSQL_CONNECTION = "Server=127.0.0.1;Port=$port;User ID=root;Database=email_idempotency_test;SslMode=Disabled;AllowPublicKeyRetrieval=True"
+    $env:EMAIL_TEST_MYSQL_CONNECTION = "Server=127.0.0.1;Port=$port;User ID=root;Database=$DatabaseName;SslMode=Disabled;AllowPublicKeyRetrieval=True"
+    if ($DatabaseName.StartsWith('email_s248_')) { $env:SCRUM248_MYSQL_DISPOSABLE = '1' }
     if ($AzureRecoveryProbe) {
         $env:SCRUM245_MYSQL_ISOLATED = '1'
         $taskRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
@@ -60,12 +65,15 @@ try {
             & (Join-Path $taskRoot 'Tools/e2e-agent/run-scrum245-azure-probe.ps1') -Mode recovery
         }
     } else {
-        & dotnet test (Join-Path $PSScriptRoot 'EmailRepository.Tests.csproj') --no-restore --verbosity minimal --logger 'trx;LogFileName=email-mysql.trx' --results-directory (Join-Path $runDirectory 'results')
+        $testArguments = @('test', (Join-Path $PSScriptRoot 'EmailRepository.Tests.csproj'), '--no-restore', '--verbosity', 'minimal', '--logger', 'trx;LogFileName=email-mysql.trx', '--results-directory', (Join-Path $runDirectory 'results'))
+        if ($TestFilter) { $testArguments += @('--filter', $TestFilter) }
+        & dotnet @testArguments
     }
     $testExitCode = $LASTEXITCODE
 }
 finally {
     $env:EMAIL_TEST_MYSQL_CONNECTION = $oldConnection
+    $env:SCRUM248_MYSQL_DISPOSABLE = $oldCertifiedIsolation
     $env:SCRUM245_MYSQL_ISOLATED = $oldIsolation
     $env:SCRUM245_AZURE_REPORT = $oldReport
     if ($null -ne $serverProcess -and !$serverProcess.HasExited) {

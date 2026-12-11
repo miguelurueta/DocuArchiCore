@@ -1,0 +1,2088 @@
+{
+  "queriedUtc": "2026-11-20T21:16:12.062306+00:00",
+  "alias": "email_local",
+  "scope": "Owned local test instance only; does not verify DA/docuarchi schema",
+  "readOnlyStatementsOnly": true,
+  "businessRowsReturned": false,
+  "tablesAltered": false,
+  "emailSent": false,
+  "results": {
+    "environment": [
+      [
+        "character_set_server",
+        "utf8mb4"
+      ],
+      [
+        "collation_server",
+        "utf8mb4_0900_ai_ci"
+      ],
+      [
+        "lower_case_table_names",
+        "1"
+      ],
+      [
+        "sql_mode",
+        "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION"
+      ],
+      [
+        "transaction_isolation",
+        "REPEATABLE-READ"
+      ],
+      [
+        "version",
+        "8.0.45"
+      ],
+      [
+        "version_comment",
+        "MySQL Community Server - GPL"
+      ]
+    ],
+    "tables": [
+      [
+        "ra_email_estado",
+        "InnoDB",
+        "utf8mb3_general_ci"
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "InnoDB",
+        "utf8mb3_general_ci"
+      ],
+      [
+        "ra_email_idempotencia",
+        "InnoDB",
+        "utf8mb3_general_ci"
+      ],
+      [
+        "ra_email_outbox",
+        "InnoDB",
+        "utf8mb3_general_ci"
+      ]
+    ],
+    "columns": [
+      [
+        "ra_email_estado",
+        "id_email_estado",
+        "int unsigned",
+        "NO",
+        "<NULL>",
+        "",
+        "",
+        "auto_increment"
+      ],
+      [
+        "ra_email_estado",
+        "id_email_outbox",
+        "int unsigned",
+        "YES",
+        "<NULL>",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_estado",
+        "message_id",
+        "varchar(80)",
+        "NO",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_estado",
+        "correlation_id",
+        "varchar(120)",
+        "NO",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_estado",
+        "codigo_proceso",
+        "varchar(80)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_estado",
+        "entidad_negocio",
+        "varchar(100)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_estado",
+        "id_entidad_negocio",
+        "varchar(100)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_estado",
+        "numero_radicado",
+        "varchar(80)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_estado",
+        "referencia_funcional",
+        "varchar(150)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_estado",
+        "estado_envio",
+        "varchar(50)",
+        "NO",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_estado",
+        "proveedor_envio",
+        "varchar(50)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_estado",
+        "tipo_envio",
+        "varchar(50)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_estado",
+        "provider_message_id",
+        "varchar(150)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_estado",
+        "intento",
+        "int",
+        "YES",
+        "<NULL>",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_estado",
+        "error_code",
+        "varchar(120)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_estado",
+        "error_message",
+        "text",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_estado",
+        "observacion",
+        "varchar(500)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_estado",
+        "estado",
+        "int",
+        "NO",
+        "1",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_estado",
+        "created_at",
+        "timestamp",
+        "NO",
+        "CURRENT_TIMESTAMP",
+        "",
+        "",
+        "DEFAULT_GENERATED"
+      ],
+      [
+        "ra_email_estado",
+        "updated_at",
+        "datetime",
+        "YES",
+        "<NULL>",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_estado",
+        "created_by",
+        "varchar(50)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "id_email_evidencia_certificada",
+        "int unsigned",
+        "NO",
+        "<NULL>",
+        "",
+        "",
+        "auto_increment"
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "id_email_outbox",
+        "int unsigned",
+        "YES",
+        "<NULL>",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "message_id",
+        "varchar(80)",
+        "NO",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "correlation_id",
+        "varchar(120)",
+        "NO",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "codigo_proceso",
+        "varchar(80)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "entidad_negocio",
+        "varchar(100)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "id_entidad_negocio",
+        "varchar(100)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "numero_radicado",
+        "varchar(80)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "referencia_funcional",
+        "varchar(150)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "certimail_message_id",
+        "varchar(150)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "destinatario_original",
+        "varchar(255)",
+        "NO",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "destinatario_certificado",
+        "varchar(300)",
+        "NO",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "ruta_acuse_pdf",
+        "varchar(500)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "ruta_cadena_custodia_xml",
+        "varchar(500)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "hash_acuse_pdf",
+        "varchar(128)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "hash_cadena_custodia_xml",
+        "varchar(128)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "fecha_envio",
+        "datetime",
+        "YES",
+        "<NULL>",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "fecha_entrega",
+        "datetime",
+        "YES",
+        "<NULL>",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "fecha_apertura",
+        "datetime",
+        "YES",
+        "<NULL>",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "fecha_estampado_legal",
+        "datetime",
+        "YES",
+        "<NULL>",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "estado_traza_smtp",
+        "varchar(120)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "estado_evidencia",
+        "varchar(50)",
+        "NO",
+        "PENDIENTE",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "observacion",
+        "varchar(500)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "estado",
+        "int",
+        "NO",
+        "1",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "created_at",
+        "timestamp",
+        "NO",
+        "CURRENT_TIMESTAMP",
+        "",
+        "",
+        "DEFAULT_GENERATED"
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "updated_at",
+        "datetime",
+        "YES",
+        "<NULL>",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "created_by",
+        "varchar(50)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_idempotencia",
+        "id_email_idempotencia",
+        "int unsigned",
+        "NO",
+        "<NULL>",
+        "",
+        "",
+        "auto_increment"
+      ],
+      [
+        "ra_email_idempotencia",
+        "id_email_outbox",
+        "int unsigned",
+        "YES",
+        "<NULL>",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_idempotencia",
+        "idempotency_key",
+        "varchar(180)",
+        "NO",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_idempotencia",
+        "message_id",
+        "varchar(80)",
+        "NO",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_idempotencia",
+        "correlation_id",
+        "varchar(120)",
+        "NO",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_idempotencia",
+        "codigo_proceso",
+        "varchar(80)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_idempotencia",
+        "entidad_negocio",
+        "varchar(100)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_idempotencia",
+        "id_entidad_negocio",
+        "varchar(100)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_idempotencia",
+        "numero_radicado",
+        "varchar(80)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_idempotencia",
+        "referencia_funcional",
+        "varchar(150)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_idempotencia",
+        "estado",
+        "int",
+        "NO",
+        "1",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_idempotencia",
+        "created_at",
+        "timestamp",
+        "NO",
+        "CURRENT_TIMESTAMP",
+        "",
+        "",
+        "DEFAULT_GENERATED"
+      ],
+      [
+        "ra_email_idempotencia",
+        "updated_at",
+        "datetime",
+        "YES",
+        "<NULL>",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_idempotencia",
+        "created_by",
+        "varchar(50)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "id_email_outbox",
+        "int unsigned",
+        "NO",
+        "<NULL>",
+        "",
+        "",
+        "auto_increment"
+      ],
+      [
+        "ra_email_outbox",
+        "id_email_proceso",
+        "int unsigned",
+        "YES",
+        "<NULL>",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "codigo_proceso",
+        "varchar(80)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "entidad_negocio",
+        "varchar(100)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "id_entidad_negocio",
+        "varchar(100)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "numero_radicado",
+        "varchar(80)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "referencia_funcional",
+        "varchar(150)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "message_id",
+        "varchar(80)",
+        "NO",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "correlation_id",
+        "varchar(120)",
+        "NO",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "idempotency_key",
+        "varchar(180)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "proveedor_envio",
+        "varchar(50)",
+        "NO",
+        "AZURE_ACS",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "tipo_envio",
+        "varchar(50)",
+        "NO",
+        "NORMAL",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "requiere_certificado",
+        "int",
+        "NO",
+        "0",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "from_email",
+        "varchar(255)",
+        "NO",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "from_name",
+        "varchar(255)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "to_emails",
+        "text",
+        "NO",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "cc_emails",
+        "text",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "bcc_emails",
+        "text",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "subject",
+        "varchar(500)",
+        "NO",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "html_body",
+        "longtext",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "text_body",
+        "longtext",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "estado_envio",
+        "varchar(50)",
+        "NO",
+        "EN_COLA",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "intento",
+        "int",
+        "NO",
+        "0",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "provider_message_id",
+        "varchar(150)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "queued_at",
+        "datetime",
+        "YES",
+        "<NULL>",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "last_attempt_at",
+        "datetime",
+        "YES",
+        "<NULL>",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "sent_at",
+        "datetime",
+        "YES",
+        "<NULL>",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "delivered_at",
+        "datetime",
+        "YES",
+        "<NULL>",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "failed_at",
+        "datetime",
+        "YES",
+        "<NULL>",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "error_code",
+        "varchar(120)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "error_message",
+        "text",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "id_email_outbox_origen",
+        "int unsigned",
+        "YES",
+        "<NULL>",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "message_id_origen",
+        "varchar(80)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "tipo_operacion",
+        "varchar(30)",
+        "NO",
+        "ENVIO",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "estado",
+        "int",
+        "NO",
+        "1",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "created_at",
+        "timestamp",
+        "NO",
+        "CURRENT_TIMESTAMP",
+        "",
+        "",
+        "DEFAULT_GENERATED"
+      ],
+      [
+        "ra_email_outbox",
+        "updated_at",
+        "datetime",
+        "YES",
+        "<NULL>",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "created_by",
+        "varchar(50)",
+        "YES",
+        "<NULL>",
+        "utf8mb3",
+        "utf8mb3_general_ci",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "cantidad_adjuntos",
+        "int unsigned",
+        "NO",
+        "0",
+        "",
+        "",
+        ""
+      ],
+      [
+        "ra_email_outbox",
+        "hash_manifiesto_adjuntos",
+        "char(64)",
+        "YES",
+        "<NULL>",
+        "ascii",
+        "ascii_bin",
+        ""
+      ]
+    ],
+    "indexes": [
+      [
+        "ra_email_estado",
+        "fk_email_estado_proveedor",
+        "1",
+        "1",
+        "proveedor_envio",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_estado",
+        "fk_email_estado_tipo_envio",
+        "1",
+        "1",
+        "tipo_envio",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_estado",
+        "idx_email_estado_correlation_id",
+        "1",
+        "1",
+        "correlation_id",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_estado",
+        "idx_email_estado_entidad",
+        "1",
+        "1",
+        "entidad_negocio",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_estado",
+        "idx_email_estado_entidad",
+        "1",
+        "2",
+        "id_entidad_negocio",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_estado",
+        "idx_email_estado_estado_envio",
+        "1",
+        "1",
+        "estado_envio",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_estado",
+        "idx_email_estado_message_id",
+        "1",
+        "1",
+        "message_id",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_estado",
+        "idx_email_estado_numero_radicado",
+        "1",
+        "1",
+        "numero_radicado",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_estado",
+        "idx_email_estado_outbox",
+        "1",
+        "1",
+        "id_email_outbox",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_estado",
+        "idx_email_estado_referencia_funcional",
+        "1",
+        "1",
+        "referencia_funcional",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_estado",
+        "PRIMARY",
+        "0",
+        "1",
+        "id_email_estado",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "idx_email_evidencia_certimail",
+        "1",
+        "1",
+        "certimail_message_id",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "idx_email_evidencia_correlation_id",
+        "1",
+        "1",
+        "correlation_id",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "idx_email_evidencia_entidad",
+        "1",
+        "1",
+        "entidad_negocio",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "idx_email_evidencia_entidad",
+        "1",
+        "2",
+        "id_entidad_negocio",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "idx_email_evidencia_estado",
+        "1",
+        "1",
+        "estado_evidencia",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "idx_email_evidencia_message_id",
+        "1",
+        "1",
+        "message_id",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "idx_email_evidencia_numero_radicado",
+        "1",
+        "1",
+        "numero_radicado",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "idx_email_evidencia_outbox",
+        "1",
+        "1",
+        "id_email_outbox",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "PRIMARY",
+        "0",
+        "1",
+        "id_email_evidencia_certificada",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_idempotencia",
+        "idx_email_idempotencia_correlation_id",
+        "1",
+        "1",
+        "correlation_id",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_idempotencia",
+        "idx_email_idempotencia_entidad",
+        "1",
+        "1",
+        "entidad_negocio",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_idempotencia",
+        "idx_email_idempotencia_entidad",
+        "1",
+        "2",
+        "id_entidad_negocio",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_idempotencia",
+        "idx_email_idempotencia_message_id",
+        "1",
+        "1",
+        "message_id",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_idempotencia",
+        "idx_email_idempotencia_numero_radicado",
+        "1",
+        "1",
+        "numero_radicado",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_idempotencia",
+        "idx_email_idempotencia_outbox",
+        "1",
+        "1",
+        "id_email_outbox",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_idempotencia",
+        "PRIMARY",
+        "0",
+        "1",
+        "id_email_idempotencia",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_idempotencia",
+        "uq_email_idempotencia_key",
+        "0",
+        "1",
+        "idempotency_key",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_outbox",
+        "fk_email_outbox_proveedor",
+        "1",
+        "1",
+        "proveedor_envio",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_outbox",
+        "fk_email_outbox_tipo_envio",
+        "1",
+        "1",
+        "tipo_envio",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_outbox",
+        "idx_email_outbox_codigo_proceso",
+        "1",
+        "1",
+        "codigo_proceso",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_outbox",
+        "idx_email_outbox_correlation_id",
+        "1",
+        "1",
+        "correlation_id",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_outbox",
+        "idx_email_outbox_entidad",
+        "1",
+        "1",
+        "entidad_negocio",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_outbox",
+        "idx_email_outbox_entidad",
+        "1",
+        "2",
+        "id_entidad_negocio",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_outbox",
+        "idx_email_outbox_estado_envio",
+        "1",
+        "1",
+        "estado_envio",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_outbox",
+        "idx_email_outbox_idempotency_key",
+        "1",
+        "1",
+        "idempotency_key",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_outbox",
+        "idx_email_outbox_message_origen",
+        "1",
+        "1",
+        "message_id_origen",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_outbox",
+        "idx_email_outbox_numero_radicado",
+        "1",
+        "1",
+        "numero_radicado",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_outbox",
+        "idx_email_outbox_origen",
+        "1",
+        "1",
+        "id_email_outbox_origen",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_outbox",
+        "idx_email_outbox_proceso",
+        "1",
+        "1",
+        "id_email_proceso",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_outbox",
+        "idx_email_outbox_referencia_funcional",
+        "1",
+        "1",
+        "referencia_funcional",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_outbox",
+        "idx_email_outbox_tipo_operacion",
+        "1",
+        "1",
+        "tipo_operacion",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_outbox",
+        "PRIMARY",
+        "0",
+        "1",
+        "id_email_outbox",
+        "0",
+        "BTREE"
+      ],
+      [
+        "ra_email_outbox",
+        "uq_email_outbox_message_id",
+        "0",
+        "1",
+        "message_id",
+        "0",
+        "BTREE"
+      ]
+    ],
+    "foreign_keys": [
+      [
+        "ra_email_estado",
+        "id_email_outbox",
+        "fk_email_estado_outbox",
+        "ra_email_outbox",
+        "id_email_outbox"
+      ],
+      [
+        "ra_email_estado",
+        "proveedor_envio",
+        "fk_email_estado_proveedor",
+        "ra_email_proveedor",
+        "codigo"
+      ],
+      [
+        "ra_email_estado",
+        "tipo_envio",
+        "fk_email_estado_tipo_envio",
+        "ra_email_tipo_envio",
+        "codigo"
+      ],
+      [
+        "ra_email_evidencia_certificada",
+        "id_email_outbox",
+        "fk_email_evidencia_outbox",
+        "ra_email_outbox",
+        "id_email_outbox"
+      ],
+      [
+        "ra_email_idempotencia",
+        "id_email_outbox",
+        "fk_email_idempotencia_outbox",
+        "ra_email_outbox",
+        "id_email_outbox"
+      ],
+      [
+        "ra_email_outbox",
+        "id_email_outbox_origen",
+        "fk_email_outbox_origen",
+        "ra_email_outbox",
+        "id_email_outbox"
+      ],
+      [
+        "ra_email_outbox",
+        "id_email_proceso",
+        "fk_email_outbox_proceso",
+        "ra_email_proceso",
+        "id_email_proceso"
+      ],
+      [
+        "ra_email_outbox",
+        "proveedor_envio",
+        "fk_email_outbox_proveedor",
+        "ra_email_proveedor",
+        "codigo"
+      ],
+      [
+        "ra_email_outbox",
+        "tipo_envio",
+        "fk_email_outbox_tipo_envio",
+        "ra_email_tipo_envio",
+        "codigo"
+      ]
+    ],
+    "ddl_ra_email_estado": [
+      [
+        "ra_email_estado",
+        "CREATE TABLE `ra_email_estado` ("
+      ],
+      [
+        "  `id_email_estado` int unsigned NOT NULL AUTO_INCREMENT,"
+      ],
+      [
+        "  `id_email_outbox` int unsigned DEFAULT NULL,"
+      ],
+      [
+        "  `message_id` varchar(80) NOT NULL,"
+      ],
+      [
+        "  `correlation_id` varchar(120) NOT NULL,"
+      ],
+      [
+        "  `codigo_proceso` varchar(80) DEFAULT NULL,"
+      ],
+      [
+        "  `entidad_negocio` varchar(100) DEFAULT NULL,"
+      ],
+      [
+        "  `id_entidad_negocio` varchar(100) DEFAULT NULL,"
+      ],
+      [
+        "  `numero_radicado` varchar(80) DEFAULT NULL,"
+      ],
+      [
+        "  `referencia_funcional` varchar(150) DEFAULT NULL,"
+      ],
+      [
+        "  `estado_envio` varchar(50) NOT NULL,"
+      ],
+      [
+        "  `proveedor_envio` varchar(50) DEFAULT NULL,"
+      ],
+      [
+        "  `tipo_envio` varchar(50) DEFAULT NULL,"
+      ],
+      [
+        "  `provider_message_id` varchar(150) DEFAULT NULL,"
+      ],
+      [
+        "  `intento` int DEFAULT NULL,"
+      ],
+      [
+        "  `error_code` varchar(120) DEFAULT NULL,"
+      ],
+      [
+        "  `error_message` text,"
+      ],
+      [
+        "  `observacion` varchar(500) DEFAULT NULL,"
+      ],
+      [
+        "  `estado` int NOT NULL DEFAULT '1',"
+      ],
+      [
+        "  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,"
+      ],
+      [
+        "  `updated_at` datetime DEFAULT NULL,"
+      ],
+      [
+        "  `created_by` varchar(50) DEFAULT NULL,"
+      ],
+      [
+        "  PRIMARY KEY (`id_email_estado`),"
+      ],
+      [
+        "  KEY `idx_email_estado_outbox` (`id_email_outbox`),"
+      ],
+      [
+        "  KEY `idx_email_estado_message_id` (`message_id`),"
+      ],
+      [
+        "  KEY `idx_email_estado_correlation_id` (`correlation_id`),"
+      ],
+      [
+        "  KEY `idx_email_estado_numero_radicado` (`numero_radicado`),"
+      ],
+      [
+        "  KEY `idx_email_estado_entidad` (`entidad_negocio`,`id_entidad_negocio`),"
+      ],
+      [
+        "  KEY `idx_email_estado_referencia_funcional` (`referencia_funcional`),"
+      ],
+      [
+        "  KEY `idx_email_estado_estado_envio` (`estado_envio`),"
+      ],
+      [
+        "  KEY `fk_email_estado_proveedor` (`proveedor_envio`),"
+      ],
+      [
+        "  KEY `fk_email_estado_tipo_envio` (`tipo_envio`),"
+      ],
+      [
+        "  CONSTRAINT `fk_email_estado_outbox` FOREIGN KEY (`id_email_outbox`) REFERENCES `ra_email_outbox` (`id_email_outbox`),"
+      ],
+      [
+        "  CONSTRAINT `fk_email_estado_proveedor` FOREIGN KEY (`proveedor_envio`) REFERENCES `ra_email_proveedor` (`codigo`) ON DELETE RESTRICT ON UPDATE CASCADE,"
+      ],
+      [
+        "  CONSTRAINT `fk_email_estado_tipo_envio` FOREIGN KEY (`tipo_envio`) REFERENCES `ra_email_tipo_envio` (`codigo`) ON DELETE RESTRICT ON UPDATE CASCADE"
+      ],
+      [
+        ") ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb3"
+      ]
+    ],
+    "ddl_ra_email_evidencia_certificada": [
+      [
+        "ra_email_evidencia_certificada",
+        "CREATE TABLE `ra_email_evidencia_certificada` ("
+      ],
+      [
+        "  `id_email_evidencia_certificada` int unsigned NOT NULL AUTO_INCREMENT,"
+      ],
+      [
+        "  `id_email_outbox` int unsigned DEFAULT NULL,"
+      ],
+      [
+        "  `message_id` varchar(80) NOT NULL,"
+      ],
+      [
+        "  `correlation_id` varchar(120) NOT NULL,"
+      ],
+      [
+        "  `codigo_proceso` varchar(80) DEFAULT NULL,"
+      ],
+      [
+        "  `entidad_negocio` varchar(100) DEFAULT NULL,"
+      ],
+      [
+        "  `id_entidad_negocio` varchar(100) DEFAULT NULL,"
+      ],
+      [
+        "  `numero_radicado` varchar(80) DEFAULT NULL,"
+      ],
+      [
+        "  `referencia_funcional` varchar(150) DEFAULT NULL,"
+      ],
+      [
+        "  `certimail_message_id` varchar(150) DEFAULT NULL,"
+      ],
+      [
+        "  `destinatario_original` varchar(255) NOT NULL,"
+      ],
+      [
+        "  `destinatario_certificado` varchar(300) NOT NULL,"
+      ],
+      [
+        "  `ruta_acuse_pdf` varchar(500) DEFAULT NULL,"
+      ],
+      [
+        "  `ruta_cadena_custodia_xml` varchar(500) DEFAULT NULL,"
+      ],
+      [
+        "  `hash_acuse_pdf` varchar(128) DEFAULT NULL,"
+      ],
+      [
+        "  `hash_cadena_custodia_xml` varchar(128) DEFAULT NULL,"
+      ],
+      [
+        "  `fecha_envio` datetime DEFAULT NULL,"
+      ],
+      [
+        "  `fecha_entrega` datetime DEFAULT NULL,"
+      ],
+      [
+        "  `fecha_apertura` datetime DEFAULT NULL,"
+      ],
+      [
+        "  `fecha_estampado_legal` datetime DEFAULT NULL,"
+      ],
+      [
+        "  `estado_traza_smtp` varchar(120) DEFAULT NULL,"
+      ],
+      [
+        "  `estado_evidencia` varchar(50) NOT NULL DEFAULT 'PENDIENTE',"
+      ],
+      [
+        "  `observacion` varchar(500) DEFAULT NULL,"
+      ],
+      [
+        "  `estado` int NOT NULL DEFAULT '1',"
+      ],
+      [
+        "  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,"
+      ],
+      [
+        "  `updated_at` datetime DEFAULT NULL,"
+      ],
+      [
+        "  `created_by` varchar(50) DEFAULT NULL,"
+      ],
+      [
+        "  PRIMARY KEY (`id_email_evidencia_certificada`),"
+      ],
+      [
+        "  KEY `idx_email_evidencia_outbox` (`id_email_outbox`),"
+      ],
+      [
+        "  KEY `idx_email_evidencia_message_id` (`message_id`),"
+      ],
+      [
+        "  KEY `idx_email_evidencia_correlation_id` (`correlation_id`),"
+      ],
+      [
+        "  KEY `idx_email_evidencia_numero_radicado` (`numero_radicado`),"
+      ],
+      [
+        "  KEY `idx_email_evidencia_entidad` (`entidad_negocio`,`id_entidad_negocio`),"
+      ],
+      [
+        "  KEY `idx_email_evidencia_certimail` (`certimail_message_id`),"
+      ],
+      [
+        "  KEY `idx_email_evidencia_estado` (`estado_evidencia`),"
+      ],
+      [
+        "  CONSTRAINT `fk_email_evidencia_outbox` FOREIGN KEY (`id_email_outbox`) REFERENCES `ra_email_outbox` (`id_email_outbox`)"
+      ],
+      [
+        ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb3"
+      ]
+    ],
+    "ddl_ra_email_idempotencia": [
+      [
+        "ra_email_idempotencia",
+        "CREATE TABLE `ra_email_idempotencia` ("
+      ],
+      [
+        "  `id_email_idempotencia` int unsigned NOT NULL AUTO_INCREMENT,"
+      ],
+      [
+        "  `id_email_outbox` int unsigned DEFAULT NULL,"
+      ],
+      [
+        "  `idempotency_key` varchar(180) NOT NULL,"
+      ],
+      [
+        "  `message_id` varchar(80) NOT NULL,"
+      ],
+      [
+        "  `correlation_id` varchar(120) NOT NULL,"
+      ],
+      [
+        "  `codigo_proceso` varchar(80) DEFAULT NULL,"
+      ],
+      [
+        "  `entidad_negocio` varchar(100) DEFAULT NULL,"
+      ],
+      [
+        "  `id_entidad_negocio` varchar(100) DEFAULT NULL,"
+      ],
+      [
+        "  `numero_radicado` varchar(80) DEFAULT NULL,"
+      ],
+      [
+        "  `referencia_funcional` varchar(150) DEFAULT NULL,"
+      ],
+      [
+        "  `estado` int NOT NULL DEFAULT '1',"
+      ],
+      [
+        "  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,"
+      ],
+      [
+        "  `updated_at` datetime DEFAULT NULL,"
+      ],
+      [
+        "  `created_by` varchar(50) DEFAULT NULL,"
+      ],
+      [
+        "  PRIMARY KEY (`id_email_idempotencia`),"
+      ],
+      [
+        "  UNIQUE KEY `uq_email_idempotencia_key` (`idempotency_key`),"
+      ],
+      [
+        "  KEY `idx_email_idempotencia_outbox` (`id_email_outbox`),"
+      ],
+      [
+        "  KEY `idx_email_idempotencia_message_id` (`message_id`),"
+      ],
+      [
+        "  KEY `idx_email_idempotencia_correlation_id` (`correlation_id`),"
+      ],
+      [
+        "  KEY `idx_email_idempotencia_numero_radicado` (`numero_radicado`),"
+      ],
+      [
+        "  KEY `idx_email_idempotencia_entidad` (`entidad_negocio`,`id_entidad_negocio`),"
+      ],
+      [
+        "  CONSTRAINT `fk_email_idempotencia_outbox` FOREIGN KEY (`id_email_outbox`) REFERENCES `ra_email_outbox` (`id_email_outbox`)"
+      ],
+      [
+        ") ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb3"
+      ]
+    ],
+    "ddl_ra_email_outbox": [
+      [
+        "ra_email_outbox",
+        "CREATE TABLE `ra_email_outbox` ("
+      ],
+      [
+        "  `id_email_outbox` int unsigned NOT NULL AUTO_INCREMENT,"
+      ],
+      [
+        "  `id_email_proceso` int unsigned DEFAULT NULL,"
+      ],
+      [
+        "  `codigo_proceso` varchar(80) DEFAULT NULL,"
+      ],
+      [
+        "  `entidad_negocio` varchar(100) DEFAULT NULL,"
+      ],
+      [
+        "  `id_entidad_negocio` varchar(100) DEFAULT NULL,"
+      ],
+      [
+        "  `numero_radicado` varchar(80) DEFAULT NULL,"
+      ],
+      [
+        "  `referencia_funcional` varchar(150) DEFAULT NULL,"
+      ],
+      [
+        "  `message_id` varchar(80) NOT NULL,"
+      ],
+      [
+        "  `correlation_id` varchar(120) NOT NULL,"
+      ],
+      [
+        "  `idempotency_key` varchar(180) DEFAULT NULL,"
+      ],
+      [
+        "  `proveedor_envio` varchar(50) NOT NULL DEFAULT 'AZURE_ACS',"
+      ],
+      [
+        "  `tipo_envio` varchar(50) NOT NULL DEFAULT 'NORMAL',"
+      ],
+      [
+        "  `requiere_certificado` int NOT NULL DEFAULT '0',"
+      ],
+      [
+        "  `from_email` varchar(255) NOT NULL,"
+      ],
+      [
+        "  `from_name` varchar(255) DEFAULT NULL,"
+      ],
+      [
+        "  `to_emails` text NOT NULL,"
+      ],
+      [
+        "  `cc_emails` text,"
+      ],
+      [
+        "  `bcc_emails` text,"
+      ],
+      [
+        "  `subject` varchar(500) NOT NULL,"
+      ],
+      [
+        "  `html_body` longtext,"
+      ],
+      [
+        "  `text_body` longtext,"
+      ],
+      [
+        "  `estado_envio` varchar(50) NOT NULL DEFAULT 'EN_COLA',"
+      ],
+      [
+        "  `intento` int NOT NULL DEFAULT '0',"
+      ],
+      [
+        "  `provider_message_id` varchar(150) DEFAULT NULL,"
+      ],
+      [
+        "  `queued_at` datetime DEFAULT NULL,"
+      ],
+      [
+        "  `last_attempt_at` datetime DEFAULT NULL,"
+      ],
+      [
+        "  `sent_at` datetime DEFAULT NULL,"
+      ],
+      [
+        "  `delivered_at` datetime DEFAULT NULL,"
+      ],
+      [
+        "  `failed_at` datetime DEFAULT NULL,"
+      ],
+      [
+        "  `error_code` varchar(120) DEFAULT NULL,"
+      ],
+      [
+        "  `error_message` text,"
+      ],
+      [
+        "  `id_email_outbox_origen` int unsigned DEFAULT NULL,"
+      ],
+      [
+        "  `message_id_origen` varchar(80) DEFAULT NULL,"
+      ],
+      [
+        "  `tipo_operacion` varchar(30) NOT NULL DEFAULT 'ENVIO',"
+      ],
+      [
+        "  `estado` int NOT NULL DEFAULT '1',"
+      ],
+      [
+        "  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,"
+      ],
+      [
+        "  `updated_at` datetime DEFAULT NULL,"
+      ],
+      [
+        "  `created_by` varchar(50) DEFAULT NULL,"
+      ],
+      [
+        "  `cantidad_adjuntos` int unsigned NOT NULL DEFAULT '0',"
+      ],
+      [
+        "  `hash_manifiesto_adjuntos` char(64) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,"
+      ],
+      [
+        "  PRIMARY KEY (`id_email_outbox`),"
+      ],
+      [
+        "  UNIQUE KEY `uq_email_outbox_message_id` (`message_id`),"
+      ],
+      [
+        "  KEY `idx_email_outbox_correlation_id` (`correlation_id`),"
+      ],
+      [
+        "  KEY `idx_email_outbox_numero_radicado` (`numero_radicado`),"
+      ],
+      [
+        "  KEY `idx_email_outbox_entidad` (`entidad_negocio`,`id_entidad_negocio`),"
+      ],
+      [
+        "  KEY `idx_email_outbox_referencia_funcional` (`referencia_funcional`),"
+      ],
+      [
+        "  KEY `idx_email_outbox_codigo_proceso` (`codigo_proceso`),"
+      ],
+      [
+        "  KEY `idx_email_outbox_estado_envio` (`estado_envio`),"
+      ],
+      [
+        "  KEY `idx_email_outbox_idempotency_key` (`idempotency_key`),"
+      ],
+      [
+        "  KEY `idx_email_outbox_proceso` (`id_email_proceso`),"
+      ],
+      [
+        "  KEY `idx_email_outbox_origen` (`id_email_outbox_origen`),"
+      ],
+      [
+        "  KEY `idx_email_outbox_message_origen` (`message_id_origen`),"
+      ],
+      [
+        "  KEY `idx_email_outbox_tipo_operacion` (`tipo_operacion`),"
+      ],
+      [
+        "  KEY `fk_email_outbox_proveedor` (`proveedor_envio`),"
+      ],
+      [
+        "  KEY `fk_email_outbox_tipo_envio` (`tipo_envio`),"
+      ],
+      [
+        "  CONSTRAINT `fk_email_outbox_origen` FOREIGN KEY (`id_email_outbox_origen`) REFERENCES `ra_email_outbox` (`id_email_outbox`),"
+      ],
+      [
+        "  CONSTRAINT `fk_email_outbox_proceso` FOREIGN KEY (`id_email_proceso`) REFERENCES `ra_email_proceso` (`id_email_proceso`),"
+      ],
+      [
+        "  CONSTRAINT `fk_email_outbox_proveedor` FOREIGN KEY (`proveedor_envio`) REFERENCES `ra_email_proveedor` (`codigo`) ON DELETE RESTRICT ON UPDATE CASCADE,"
+      ],
+      [
+        "  CONSTRAINT `fk_email_outbox_tipo_envio` FOREIGN KEY (`tipo_envio`) REFERENCES `ra_email_tipo_envio` (`codigo`) ON DELETE RESTRICT ON UPDATE CASCADE,"
+      ],
+      [
+        "  CONSTRAINT `chk_email_outbox_manifiesto` CHECK ((((`cantidad_adjuntos` = 0) and (`hash_manifiesto_adjuntos` is null)) or ((`cantidad_adjuntos` between 1 and 100) and (`hash_manifiesto_adjuntos` is not null) and (char_length(`hash_manifiesto_adjuntos`) = 64) and (not(regexp_like(`hash_manifiesto_adjuntos`,_utf8mb4'[^0-9a-f]'))))))"
+      ],
+      [
+        ") ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb3"
+      ]
+    ],
+    "counts": [
+      [
+        "7",
+        "0"
+      ]
+    ],
+    "evidence_missing_parent": [
+      [
+        "0"
+      ]
+    ],
+    "evidence_duplicate_recipient_groups": [
+      [
+        "0"
+      ]
+    ],
+    "outbox_duplicate_message_groups": [
+      [
+        "0"
+      ]
+    ]
+  },
+  "digests": {
+    "columns.tsv": "40c6f3f464d9821f72794cfaf6f06a275ff148a0e556740216e23645c8b78cb2",
+    "counts.tsv": "4a5576975e109d75c688994a4df22bc4c6fab9210d2f53a807beb010348008ac",
+    "ddl_ra_email_estado.tsv": "319f3b68c5f76e80dfe1d4faec799c394376f56ce55acebbb37a0c422fd789bd",
+    "ddl_ra_email_evidencia_certificada.tsv": "d0c43e3bc62873294b4e49dc093a3dbbd77baa8ba43bc17e3a0d08904ba14b03",
+    "ddl_ra_email_idempotencia.tsv": "8d89e737e665b7cf73e1c888bb6739bd578659ad80f2a169fd32b1279f1551f4",
+    "ddl_ra_email_outbox.tsv": "8e7a1813d076bec34deeb7ae38f6499d0fc413282b3e1164b6d8077e897b2bb9",
+    "environment.tsv": "fbbfabbd5feffb34327746128a7c226458d20e406f25e99e274e3378771fe7f2",
+    "evidence_duplicate_recipient_groups.tsv": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "evidence_missing_parent.tsv": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "foreign_keys.tsv": "cb8189efc2e74bb4ce458c4cd0c6a5457e6a1b12b09fe786687c119c69a3bcca",
+    "indexes.tsv": "84a1fe9e03de3c61b6b21a249216ef16a675c7912d30762273708cc1914a9bd8",
+    "outbox_duplicate_message_groups.tsv": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "tables.tsv": "4e3dd4931bf0b7369b07686c78a11676b95ceac74015bb6b344857f41ffc4edf"
+  },
+  "environmentLimitations": {
+    "DA": {
+      "schemaVerified": false,
+      "failureCode": "MYSQL_1045",
+      "credentialValuesIncluded": false
+    },
+    "localServerStartedFromExistingData": true,
+    "localServerStoppedAfterRead": true,
+    "fixtureReseeded": false,
+    "concurrencyTestExecuted": false
+  },
+  "sourceValidation": "Live metadata, DDL and aggregates checked against source hashes; does not validate DA or external delivery"
+}

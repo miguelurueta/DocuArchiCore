@@ -48,6 +48,11 @@ function descubrirFuentes(root, include, exclude = []) {
 
 function leerJson(file) { return JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '')); }
 function hash(bytes) { return crypto.createHash('sha256').update(bytes).digest('hex'); }
+/** Normaliza solo CRLF de fuentes C# cuando el alcance lo declara; DLL y cache conservan hashes exactos. */
+export function hashFuente(bytes, file, lineEndings = 'exact') {
+  afirmar(['exact', 'lf'].includes(lineEndings), 'DOC_SOURCE_LINE_ENDINGS: usar exact o lf');
+  return hash(lineEndings === 'lf' && file.endsWith('.cs') ? bytes.toString('utf8').replaceAll('\r\n', '\n') : bytes);
+}
 function hashArchivos(files) { return files.map(file => ({ path: file, sha256: hash(fs.readFileSync(file)) })).sort((a, b) => a.path.localeCompare(b.path)); }
 function ejecutar(program, args, timeout = 120000) {
   const result = spawnSync(program, args, { cwd: coordinator, encoding: 'utf8', timeout, windowsHide: true, maxBuffer: 32 * 1024 * 1024 });
@@ -73,6 +78,7 @@ export function filaInventario(symbol) {
 /** Obtiene referencias semánticas, documentos y archivos del alcance para validar y calcular vigencia. */
 function prepararEntradas(configPath, repoMap) {
   const docs = path.dirname(configPath), config = leerJson(configPath);
+  afirmar(['exact', 'lf'].includes(config.sourceDigestLineEndings ?? 'exact'), 'DOC_SOURCE_LINE_ENDINGS: usar exact o lf');
   afirmar(config.schemaVersion === 1, 'DOC_CONFIG: schemaVersion debe ser 1');
   afirmar(Array.isArray(config.repositories) && config.repositories.length, 'DOC_SCOPE: faltan repositorios');
   unico(config.repositories, 'name', 'repositories');
@@ -231,7 +237,7 @@ export function validarDocumentacionLocal({ configPath, repoMap = {}, reportPath
     const hashes = hashArchivos(input.files);
     fingerprint = hash(JSON.stringify({ sdk, node: process.version, hashes }));
     const sourceDigest = hash(JSON.stringify(input.repositories.flatMap(r => [...new Set([...r.sources, ...r.contextSources, ...r.references])].sort().map(file => ({
-      repo: r.name, file, sha256: hash(fs.readFileSync(resolverRuta(r.root, file)))
+      repo: r.name, file, sha256: hashFuente(fs.readFileSync(resolverRuta(r.root, file)), file, input.config.sourceDigestLineEndings ?? 'exact')
     }))).sort((a, b) => (a.repo + '/' + a.file).localeCompare(b.repo + '/' + b.file))));
     afirmar(!path.resolve(reportPath).startsWith(input.docs + path.sep), 'DOC_REPORT_PATH: el reporte/cache debe estar fuera de la documentación revisada');
     if (!exportPath && !refresh && fs.existsSync(reportPath)) {

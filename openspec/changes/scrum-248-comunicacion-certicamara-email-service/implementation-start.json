@@ -1,0 +1,64 @@
+{
+    "applicationCodeModified":  false,
+    "issueKey":  "SCRUM-248",
+    "blockers":  [
+                     "Official contracted Certimail integration specification missing",
+                     "Real database DDL and concurrency constraints not verified"
+                 ],
+    "phase":  "discovery_and_specification",
+    "baseline":  {
+                     "total":  80,
+                     "warnings":  "Existing compiler/package warnings were reported; no dependency changes in this phase",
+                     "resultPath":  "TestResults/scrum248-baseline/scrum248-baseline.trx",
+                     "scope":  "Existing focused tests only; not complete solution build or new Certimail integration",
+                     "passed":  80,
+                     "command":  "dotnet test tests/EmailRepository.Tests/EmailRepository.Tests.csproj --no-restore --filter \u0027FullyQualifiedName~Scrum246WorkerHardeningTests|FullyQualifiedName~EmailConsumerSafetyTests|FullyQualifiedName~Scrum247AzureProviderTests|FullyQualifiedName~EmailUncertainOutcomeTests\u0027 --logger \u0027trx;LogFileName=scrum248-baseline.trx\u0027 --results-directory TestResults/scrum248-baseline -v minimal",
+                     "sha256":  "1D0FE4637B3CF3BCAF8D9CCCEDA14C151F303CAFFFB8394C14376F34EAFB0187",
+                     "exitCode":  0,
+                     "failed":  0
+                 },
+    "e2eInventory":  {
+                         "exitCode":  0,
+                         "findings":  3,
+                         "command":  "npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope SCRUM-248 --format json",
+                         "decision":  "No live test until contract, credentials and authorized test sender/recipients are verified",
+                         "mode":  "local_read_only",
+                         "specificCoverageFound":  false
+                     },
+    "inspectedSourceHashes":  [
+                                  {
+                                      "sha256":  "9F5FC851C0CD5A4C224BC35CA2BC96B07620A045FC3D4203C450BF57BB3F34A6",
+                                      "path":  "../MiApp.Services/Service/Email/CertimailEmailProvider.cs"
+                                  },
+                                  {
+                                      "sha256":  "5ED63E14B901CD5418D330C24C2D04D70ED2CE2173D572B902BAB31DE77A1D54",
+                                      "path":  "../MiApp.Services/Service/Email/IEmailProvider.cs"
+                                  },
+                                  {
+                                      "sha256":  "608C6B71F2DA9B5E77E00DB962080D2C8F09F7E2F9DEE87BD159B17923A65E8D",
+                                      "path":  "../MiApp.Services/Service/Email/Queue/ProcesadorMensajeCorreo.cs"
+                                  },
+                                  {
+                                      "sha256":  "3450AFA1C2BBE029EE802CC0BD89D0121D7488C5BA41F43EF5ED0697685B7A5F",
+                                      "path":  "../MiApp.Repository/Repositorio/Email/IRepositorioCorreo.cs"
+                                  },
+                                  {
+                                      "sha256":  "E7A6E812E65D756BD8EA8D2FC59E3FD0A2DD8B497FBECC9F27F72C61920D4EF6",
+                                      "path":  "../MiApp.Repository/Repositorio/Email/RepositorioCorreo.cs"
+                                  },
+                                  {
+                                      "sha256":  "E4095C85E7D19FF4683530BA8D8D3D487606FF05CA04FC04B4A4BC855716D168",
+                                      "path":  "../MiApp.Models/Models/Email/RaEmailEvidenciaCertificada.cs"
+                                  },
+                                  {
+                                      "sha256":  "C2AC6E8CE4BB8AE0F7864828D6F73592955418E22AA47188BC72D273D836D51C",
+                                      "path":  "../DocuArchi.Api/Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs"
+                                  },
+                                  {
+                                      "sha256":  "24C543A26C687C3D6C4F1500FC24B8FF2721FA3C0BEB344865C40CCDFC7AF70A",
+                                      "path":  "tests/EmailRepository.Tests/Database/schema.sql"
+                                  }
+                              ],
+    "emailSent":  false,
+    "generatedAtUtc":  "2026-11-20T15:18:29.8982895Z"
+}

@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-09",
+  "recordedAtUtc": "2026-12-09T22:29:22.934464+00:00",
+  "issue": "SCRUM-248",
+  "scope": "Correction of the 13 documentary validator failures only. No production code, contracts, application DI, SQL, worker or CI changes.",
+  "result": "passed_local",
+  "previousAudit": {
+    "total": 335,
+    "passed": 317,
+    "failed": 13,
+    "skipped": 5
+  },
+  "fullSuite": {
+    "total": 342,
+    "passed": 337,
+    "failed": 0,
+    "skipped": 5,
+    "sha256": "530ae6b8e7238af4a47557bde9e5cc305c148a4e19168d312b8c859dd57aabd6",
+    "skippedCases": [
+      "EmailRepository.Tests.Scrum244ApiE2eTests.EnviarCorreo_EndpointReal_PropagaTrazabilidad",
+      "EmailRepository.Tests.EmailErrorProductionHttpTests.Production_real_mysql_failed_result_preserves_numeric_provider_cause",
+      "IdempotenciaMySqlTests.UniqueConstraintRejectsConcurrentAndInactiveKeys",
+      "CertifiedPreparationMySqlTests.PreparationIsAtomicAcrossProcessesAndFailures",
+      "Scrum245LiveDatabaseTests.VerifyPersistedSenderAndNoDuplicateOutbox"
+    ]
+  },
+  "focusedDocumentation": {
+    "total": 29,
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "sha256": "b35f4edcaa5530fa96053023f8ff99e45d1750ef8e6ef4e5befca2074f02ea0a",
+    "skippedCases": []
+  },
+  "newMutationCases": 7,
+  "build": {
+    "errors": 0,
+    "warnings": 18,
+    "sha256": "9522d4a76abc837eab0b23c27240d816ed7fa77ded0d919983dea34d5c62eefb"
+  },
+  "sourceHashes": [
+    {
+      "path": "tests/EmailRepository.Tests/EmailDocumentationComposition.cs",
+      "sha256": "b855f399f2b3561f03db8f09ce513d837974c9f3978f94946d174c10a0de6983"
+    },
+    {
+      "path": "tests/EmailRepository.Tests/EmailDocumentationCompositionTests.cs",
+      "sha256": "c7e3dae0a608e7a12a2745e36079ffd0be33934f78d309fa658fa5eef664882e"
+    },
+    {
+      "path": "tests/EmailRepository.Tests/EmailArchitectureDocumentationContractTests.cs",
+      "sha256": "826c3307891be56271b54c4d29013f6d96512950dc4aab2ef277ea3e41b38b32"
+    },
+    {
+      "path": "tests/EmailRepository.Tests/Scrum244DocumentationContractTests.cs",
+      "sha256": "f6dfc0b557c80a297ff08e0bf42e17593467240eca34cd00cc00d4d83d2e71d9"
+    },
+    {
+      "path": "tests/EmailRepository.Tests/Scrum246DocumentationContractTests.cs",
+      "sha256": "cdf8379250f453ba56714641172a750c742c2fb7345c8f0d841e73c4aec4e5d4"
+    }
+  ],
+  "compositionSha256": "e2497227db02f8343bef07f848f4129a89e3844a11ecca4ef24f2f77f4a6f028",
+  "compositionSections": {
+    "architectureSources": {
+      "additions": 2,
+      "replacements": 1
+    },
+    "architectureSymbols": {
+      "additions": 10,
+      "replacements": 4
+    },
+    "compiled244": {
+      "additions": 3,
+      "replacements": 0
+    },
+    "compiled245": {
+      "additions": 3,
+      "replacements": 0
+    },
+    "worker246": {
+      "additions": 1,
+      "replacements": 0
+    }
+  },
+  "historicalBaselineFiles": [
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/diagram-contract.json",
+      "sha256": "1907e74e1fd20b84c741e4b7fc3404ff455c8f0709bec940bad500c7c4127e94"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/07-Inventario-Tecnico.md",
+      "sha256": "0e692b84f76482c7e50dbbaa22a8cc96df4a281e7822ea8ec0047f7591503955"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/diagram-contract.json",
+      "sha256": "aa429ffd03e364a7d15a7a3da6f0cde1be7a895f25dceddbb9658e3a51b44d8f"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/07-Inventario-Tecnico.md",
+      "sha256": "953f5e1180978135773ca4ed0d4b000b7551d8adfcc4d97f466bea0021d86ebe"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/worker-symbols.json",
+      "sha256": "b2bcedc8f4631a0edb9d9800ddbe26dd98e20c8d0e0764067b9f2fac4f5f1752"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/07-Inventario-Tecnico.md",
+      "sha256": "d9d7df89f1f43b24a47180511cc1d9d3b2ec21c7a102566f46bf8264b6d3a748"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/email-source-inventory.json",
+      "sha256": "580f2ac5768fb5b7af86bdf765f84769f127067b14c508aab9cc44ab5de28d98"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/07-Inventario-Email-Completo.md",
+      "sha256": "6d07840f46d3c308e1563dbb6cc34715840403258b879922f1620f2026bb5e9c"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/01-Casos-De-Uso.md",
+      "sha256": "4e073c7b9481ca1be7251ca6ae7a0adeeed51314085b77764ee5c79ce666a5b6"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/02-Secuencia.md",
+      "sha256": "113fd7951bae2307c872eafd7cda42a2f63cf38430d20117769fa1d61a7b8181"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/03-Estados.md",
+      "sha256": "5753da8a66e43ff8e18515bc0e2fb26ebfdc74c76445a530d23e6094422786c5"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/04-Clases.md",
+      "sha256": "5062c17afaa5408a07f7fcadd9b15b779d7b21f45ad27037b8164dc30ca80f87"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/05-Flujo-Tecnico.txt",
+      "sha256": "e1a32f63a2dbab26acc4ed3a09c4e4df6208f6beb598590518ef802835bf74fa"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/06-Secuencia-HTTP.md",
+      "sha256": "947454ecdb71238753d6500813cda2b6967a2c8b25c216681ca9f43233b2ea0d"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/07-Secuencia-Adjuntos.md",
+      "sha256": "ff6e3ecc396cb66c3fa3a07ad16450de6a8e207eed978abc71db0e7e0aa54bd1"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/08-Secuencia-Recuperacion.md",
+      "sha256": "422d96c741656469b96185af4aa48b423cbaf5060cb3fbc05f2855c9ce98ecdc"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/09-Componentes.md",
+      "sha256": "ead67077ae34f333d209f22ceb89f5877c2eb84650095c51c80ab4d750f5eccb"
+    }
+  ],
+  "protectedDiagramsVerifiedUnchanged": 9,
+  "exportCandidateNotCountedAsTestPass": true,
+  "apiErrorReview": {
+    "scope": "not_applicable",
+    "reason": "Only documentation and tests; no HTTP/API or production error contract changes."
+  },
+  "limits": [
+    "Five MySQL/live HTTP/database checks skipped; not claimed as passed.",
+    "Fresh-checkout preparation of local 247/248 compiler references is a separate pending task.",
+    "Remote CI and full reconstruct remain pending verification.",
+    "Certimail contract and integration remain pending; provider stays blocked."
+  ],
+  "sentEmail": false,
+  "wroteToDA": false,
+  "migratedSchema": false
+}

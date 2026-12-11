@@ -1,0 +1,86 @@
+{
+  "recordedAtUtc": "2026-11-23T20:53:57.870692+00:00",
+  "scope": "partial_draft_backup",
+  "ticketComplete": false,
+  "merged": false,
+  "deployed": false,
+  "draftPullRequests": {
+    "DocuArchiCore": "https://github.com/miguelurueta/DocuArchiCore/pull/793",
+    "MiApp.Repository": "https://github.com/miguelurueta/MiApp.Repository/pull/231"
+  },
+  "functionalCoordinatorSha": "2c82c6876032ba8b0ab695a7d3e50755cc543f7a",
+  "repositorySha": "0226c388ebbc5b7d3d80272278f0986de1cdb2ad",
+  "manifestValidation": "PASS",
+  "manifestPlan": "PASS",
+  "fullReconstruct": "pending_final_integration",
+  "previousScrums": {
+    "recoveryPr": "https://github.com/miguelurueta/DocuArchiCore/pull/794",
+    "recoverySha": "b02c2bf2a391dbf12d78893b35e96b1167fd4211",
+    "recoveryPublished": true,
+    "recoveryMerged": false,
+    "otherRepositoriesCleanAndEqualRemoteMain": true
+  },
+  "unchangedMainHeads": {
+    "DocuArchiCore": "542ac80dba13691103186bcc7449e69fa57580cb",
+    "DocuArchi.Api": "c51c35f1150f73f97d57d55f43302f8b52701392",
+    "DocuArchiCore.Abstractions": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+    "MiApp.DTOs": "7db250c3b093b08c340d863a7a2db25ac60ec5f1",
+    "MiApp.Models": "ede0679275325b07ac94b05639323bfd1fb7166f",
+    "MiApp.Repository": "c67b7f15dbaaea4d948a38465c511a97ad83aa4f",
+    "MiApp.Services": "a34517ad3b5513878ddd06713b5a597e8de62465"
+  },
+  "privateArtifactsExcluded": [
+    "credentials",
+    "local backup folders",
+    "test logs and raw TRX",
+    "compiled binaries"
+  ],
+  "latestComprehensiveAudit": {
+    "date": "2026-12-09",
+    "recordedAtUtc": "2026-12-09T22:34:11.065059+00:00",
+    "status": "passed_local_documentary_correction",
+    "report": "Docs/Email/Despacho/Core/SCRUM-248-proveedor-certimail/14-Correccion-Validadores-Documentales.md",
+    "functionalCommit": "4b6e345d7b486f62d6478647d2d36908f5b35fe8",
+    "previousDocumentaryFailuresResolved": 13,
+    "fullSuite": {
+      "total": 342,
+      "passed": 337,
+      "failed": 0,
+      "skipped": 5
+    },
+    "focusedTests": 29,
+    "newMutationCases": 7,
+    "protectedDiagramsUnchanged": 9,
+    "buildErrors": 0,
+    "ticketComplete": false,
+    "mergeApproved": false,
+    "remaining": [
+      "Contract and transport Certimail",
+      "Clean-checkout compiler reference preparation",
+      "Remote CI verification and final reconstruction",
+      "Five opt-in external/database checks not executed"
+    ]
+  },
+  "readinessReview": {
+    "status": "passed_for_three_requested_readiness_points",
+    "reviewedAtUtc": "2026-12-10T19:13:29.726603+00:00",
+    "testedRemoteSnapshot": "a658c3257ec912c80326020970fc0d337a91407d",
+    "sourceEquivalentFunctionalSnapshot": "21da4b72c752f078768324b89757edeeac39edb8",
+    "fullSuite": {
+      "failed": 0,
+      "skipped": 5,
+      "total": 343,
+      "passed": 338
+    },
+    "cleanReferenceHashesCompared": true,
+    "conditionalDecisions": 9,
+    "globalRecipientUniquenessGuaranteed": false,
+    "providerStillBlocked": true,
+    "remaining": [
+      "Official Certimail contract and transport",
+      "Recipient identity/roles and definitive uniqueness/migration",
+      "Worker integration and safe result persistence/recovery",
+      "Final architecture/remote CI/merge/closure; opt-in live checks not executed"
+    ]
+  }
+}

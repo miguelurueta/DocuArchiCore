@@ -18,6 +18,7 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" PrivateAssets="all" />
     <ProjectReference Include="$(SatelliteRoot)/MiApp.Repository/MiApp.Repository.csproj" />
     <ProjectReference Include="$(SatelliteRoot)/MiApp.Services/MiApp.Services.csproj" />
+    <ProjectReference Include="../EmailCertifiedPreparation.Probe/EmailCertifiedPreparation.Probe.csproj" ReferenceOutputAssembly="false" />
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
   <ItemGroup>
