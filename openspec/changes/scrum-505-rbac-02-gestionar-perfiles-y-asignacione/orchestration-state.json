@@ -6,7 +6,7 @@
     "flowRunId":  "47bb89c27f7a40d793a7c3641ab20e62",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-12-09T21:19:11.3549775Z",
-    "updatedAtUtc":  "2026-12-11T15:12:45.7296179Z",
+    "updatedAtUtc":  "2026-12-11T15:18:20.5536938Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -184,16 +184,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Services/pull/347",
                                  "number":  347,
-                                 "state":  "pr_created"
+                                 "state":  "ci_failed"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "48810942101",
+                                         "conclusion":  "failure",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Repository: ci_pending"
+                                         "lastCheckedAtUtc":  "2026-12-11T15:18:20.5379871Z",
+                                         "errorCode":  "OPSXJ_CI_SHARED_ACTION_UNAVAILABLE",
+                                         "nextAction":  "CI detenido antes de compilar: Unable to resolve action miguelurueta/docuarchicore, repository not found. Pendiente autorizacion de ventana publica temporal para reintentar y restaurar PRIVATE."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -201,7 +201,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "ci_failed"
                   },
                   {
                       "name":  "MiApp.Repository",

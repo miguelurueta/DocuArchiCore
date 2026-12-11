@@ -17,7 +17,7 @@ Use this template at the start of each Jira ticket (`SCRUM-505`) to decide exact
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | implementation_required | Contratos aditivos cerrados y compilación correctos | done | https://github.com/miguelurueta/MiApp.DTOs/pull/212 | pending | merged |
-| MiApp.Services | yes | implementation_required | Impacto efectivo, validación, mapping y errores correctos | done | https://github.com/miguelurueta/MiApp.Services/pull/347 | pending | in_review |
+| MiApp.Services | yes | implementation_required | Impacto efectivo, validación, mapping y errores correctos | done | https://github.com/miguelurueta/MiApp.Services/pull/347 | pending | ci_failed |
 | MiApp.Repository | yes | implementation_required | Transacciones, guardas, expectativas y fixture MySQL correctos | done | https://github.com/miguelurueta/MiApp.Repository/pull/237 | pending | merged |
 | MiApp.Models | yes | implementation_required | Modelos internos compatibles y huellas anteriores preservadas | done | https://github.com/miguelurueta/MiApp.Models/pull/153 | pending | merged |
 
