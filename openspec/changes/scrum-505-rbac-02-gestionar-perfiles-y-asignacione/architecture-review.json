@@ -1,12 +1,13 @@
 {
   "issueKey": "SCRUM-505",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-12-11T15:01:42.150076+00:00",
+  "reviewedAtUtc": "2026-12-11T16:35:44.204101+00:00",
   "status": "passed",
   "approved": true,
-  "scope": "Seis comandos y dos ampliaciones de lectura implementados/probados localmente; el cierre integral mantiene sus validaciones propias.",
+  "scope": "Seis comandos y ampliaciones R02/R06, con fuentes revisadas equivalentes al manifiesto integrado: Release, 206 pruebas, 16 APIs TCP y Swagger Production. Pendientes CI Core y cierre del conjunto mergeado.",
   "pendingAcceptance": [
-    "Reconstrucción de SHA mergeados, CI y entrega local final antes de cerrar"
+    "CI del coordinador sobre manifiesto integrado",
+    "Merge de Core y receipt de entrega local final sobre el conjunto mergeado"
   ],
   "apiErrorReview": {
     "scope": "new_api",
@@ -164,7 +165,11 @@
         "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 206 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
         "testOutcome": "passed"
       }
-    ]
+    ],
+    "integrationCandidateEvidence": {
+      "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/integracion-candidata-core/pruebas-mysql-http.json",
+      "sha256": "ac8adc5acea411efdc3d4d690c72c1cc803290bb3924dc74e19ade4e5af02818"
+    }
   },
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
@@ -669,8 +674,8 @@
   },
   "skill": "backend-architecture-review",
   "e2eEvidence": {
-    "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/e2e-http-por-api.json",
-    "sha256": "d755331f7716c98465b1ed362e8514dfd6c7568a09eaf59926eb17b953ffcc1a"
+    "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/integracion-candidata-core/e2e-http-por-api.json",
+    "sha256": "f963b4993c24ce0570eed48aa70c632869c1778a59c83ea1a1b147744ef3cb1c"
   },
   "architectureAssessment": {
     "reviewedAtUtc": "2026-12-11T00:30:49.840842+00:00",
@@ -684,11 +689,11 @@
       "206 pruebas sin omitidas, 16 APIs TCP, errores Production/correlacion/sanitizacion y datos reales contrastados; LEG/DOC actuales."
     ],
     "limits": [
-      "No certifica CI ni despliegue: quedan tareas 8.1-8.3.",
-      "SQL operativo previo se reutiliza; no se aplicaron cambios de eliminacion ni se altero React."
+      "CI de Core sobre el manifiesto integrado pendiente; los cinco PR backend están mergeados.",
+      "Merge de Core y receipt de entrega local final pendientes; sin certificación de despliegue productivo o aceptación React."
     ]
   },
-  "commitSha": "5ade0171968850dc664db15b5536a3acc139bf30",
+  "commitSha": "ca2ef740e4c073ed2fa619f2287ae59433abcc03",
   "requiredE2E": true,
   "documentationContinuationReview": {
     "status": "passed",
@@ -696,5 +701,46 @@
     "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/revision-documental-continuacion.json",
     "sha256": "f47788c6dff119a8bf61956d1c78528d36dc8d3e743e0ac0fca4228fefc0fdcd",
     "explanation": "Se revisaron únicamente correcciones documentales e inventario de diez consultas contra fuentes vigentes. DOC: 445 símbolos, 36 diagramas y cero hallazgos; LEG: 47 miembros. Los 24 hashes ERR no cambian; no se presenta como una nueva ejecución runtime ni como reconstrucción final."
+  },
+  "integrationCandidateReview": {
+    "status": "passed",
+    "reviewedAtUtc": "2026-12-11T16:28:09.046142+00:00",
+    "coordinatorFunctionalSha": "5ade0171968850dc664db15b5536a3acc139bf30",
+    "manifestDigest": "sha256:00423f710adfdb7f6cf3455d0b6f44e3fadbb3d28a9e279b1d56f46844c40b64",
+    "result": {
+      "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/integracion-candidata-core/validacion.json",
+      "sha256": "1adc2c2c3ee422ecc7bd0275d650d236b13de5ca81574de00eae30f08d055e85"
+    },
+    "tests": {
+      "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/integracion-candidata-core/pruebas-mysql-http.json",
+      "sha256": "ac8adc5acea411efdc3d4d690c72c1cc803290bb3924dc74e19ade4e5af02818"
+    },
+    "limits": [
+      "CI Core pendiente",
+      "Core mergeado y entrega local final pendientes",
+      "Sin despliegue productivo certificado"
+    ],
+    "reviewedCommitSha": "ca2ef740e4c073ed2fa619f2287ae59433abcc03"
+  },
+  "documentationIntegrationReview": {
+    "status": "passed",
+    "reviewedAtUtc": "2026-12-11T16:31:43.043Z",
+    "sourceDigest": "1a4b7ccca0da608d4201100d8f735ea11d5a65a909095c0acd68ecc1aae48cae",
+    "fingerprint": "74d132dc140536e977cf06c43063cf2f333f2d11b7d16508c7c7dd452adeab05",
+    "symbols": 445,
+    "diagrams": 36,
+    "useCases": 9,
+    "findings": [],
+    "pending": [],
+    "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-review -- SCRUM-505",
+    "reviewedCommitSha": "ca2ef740e4c073ed2fa619f2287ae59433abcc03",
+    "explanation": "Se contrastaron los cinco alcances de fuentes con los siete SHA materializados, las firmas/casos/36 diagramas y el informe 13. Sin cambios de fuentes de aplicación; la correspondencia documental y las pruebas tienen límites separados."
+  },
+  "codeReadabilityIntegrationCheck": {
+    "status": "passed",
+    "members": 47,
+    "findings": [],
+    "reviewedCommitSha": "ca2ef740e4c073ed2fa619f2287ae59433abcc03",
+    "explanation": "El validador -Verify conserva las 47 revisiones semánticas por miembro/hash; los cinco alcances materializados no difieren de los checkouts revisados. No se deduce semántica solo de XML."
   }
 }
