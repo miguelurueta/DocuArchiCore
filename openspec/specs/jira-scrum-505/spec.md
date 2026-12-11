@@ -132,4 +132,3 @@ Los seis comandos MUST conservar HTTP 400 y RBAC_SOLICITUD_INVALIDA y explicar u
 #### Scenario: Motivo invalido
 - **WHEN** el motivo falta, supera 250 caracteres o contiene caracteres no admitidos
 - **THEN** devolver 400 con causa controlada y accion correctiva especificas, sin cambios/eventos ni valores privados en respuesta o logs
-
