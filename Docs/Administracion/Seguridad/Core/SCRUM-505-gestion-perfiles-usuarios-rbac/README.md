@@ -29,4 +29,6 @@ Antecedente [SCRUM-504](../SCRUM-504-base-segura-consultas-rbac/README.md), cuyo
 
 [Cierre del diagnostico de edicion y contrato OpenAPI](12-Cierre-Diagnostico-Edicion-Y-OpenApi.md): 206 pruebas y 16 APIs TCP; mensajes precisos de R13 y declaraciones de error en seis acciones, con compatibilidad y limites documentados.
 
-[Integración candidata de Core con los cinco backends fusionados](13-Integracion-Candidata-Core.md): manifiesto de siete SHA, reconstrucción Release PASS, 206 pruebas, 16 APIs TCP y Swagger Production. Core mergeado y entrega local final permanecen pendientes.
+[Integración candidata de Core con los cinco backends fusionados](13-Integracion-Candidata-Core.md): manifiesto de siete SHA, reconstrucción Release PASS, 206 pruebas, 16 APIs TCP y Swagger Production. Fotografía previa al merge; el cierre posterior se acredita en el informe 14.
+
+[Entrega local final del conjunto mergeado](14-Entrega-Local-Final.md): siete checkouts en main, receipt verified, Debug/Release, Swagger Production y configuración preservada.

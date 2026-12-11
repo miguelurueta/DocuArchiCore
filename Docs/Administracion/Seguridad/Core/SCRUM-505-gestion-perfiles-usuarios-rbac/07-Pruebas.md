@@ -16,4 +16,6 @@ La regresión de login real y menú conserva 71 pasos y comprobaciones adicional
 
 CI intermedio `repo_build` valida compilación y puede omitir el paso de pruebas del conjunto; se contrasta con la suite local, sin atribuirle esa cobertura. Quedan la publicación de toda la cadena, reconstrucción de SHA mergeados, entrega local final y aceptación visual de SCRUM-507. No hay evidencia de despliegue productivo en este ticket.
 
-[Integración candidata de Core con los cinco backends fusionados](13-Integracion-Candidata-Core.md): manifiesto de siete SHA, reconstrucción Release PASS, 206 pruebas, 16 APIs TCP y Swagger Production. Core mergeado y entrega local final permanecen pendientes.
+[Integración candidata de Core con los cinco backends fusionados](13-Integracion-Candidata-Core.md): manifiesto de siete SHA, reconstrucción Release PASS, 206 pruebas, 16 APIs TCP y Swagger Production. Fotografía previa al merge; el cierre posterior se acredita en el informe 14.
+
+[Entrega local final del conjunto mergeado](14-Entrega-Local-Final.md): siete checkouts en main, receipt verified, Debug/Release, Swagger Production y configuración preservada.
