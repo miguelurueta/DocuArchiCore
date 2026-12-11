@@ -1,7 +1,7 @@
 {
   "issueKey": "SCRUM-505",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-12-11T00:31:55.671514+00:00",
+  "reviewedAtUtc": "2026-12-11T15:01:42.150076+00:00",
   "status": "passed",
   "approved": true,
   "scope": "Seis comandos y dos ampliaciones de lectura implementados/probados localmente; el cierre integral mantiene sus validaciones propias.",
@@ -688,6 +688,13 @@
       "SQL operativo previo se reutiliza; no se aplicaron cambios de eliminacion ni se altero React."
     ]
   },
-  "commitSha": "90d571078b9d60e178bf8af4be61c8d085438488",
-  "requiredE2E": true
+  "commitSha": "5ade0171968850dc664db15b5536a3acc139bf30",
+  "requiredE2E": true,
+  "documentationContinuationReview": {
+    "status": "passed",
+    "reviewedCommitSha": "5ade0171968850dc664db15b5536a3acc139bf30",
+    "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/revision-documental-continuacion.json",
+    "sha256": "f47788c6dff119a8bf61956d1c78528d36dc8d3e743e0ac0fca4228fefc0fdcd",
+    "explanation": "Se revisaron únicamente correcciones documentales e inventario de diez consultas contra fuentes vigentes. DOC: 445 símbolos, 36 diagramas y cero hallazgos; LEG: 47 miembros. Los 24 hashes ERR no cambian; no se presenta como una nueva ejecución runtime ni como reconstrucción final."
+  }
 }
