@@ -1,9 +1,9 @@
 {
   "issueKey": "SCRUM-505",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-12-10T22:46:50.296600+00:00",
-  "status": "pending",
-  "approved": false,
+  "reviewedAtUtc": "2026-12-11T00:30:49.840842+00:00",
+  "status": "passed",
+  "approved": true,
   "scope": "Seis comandos y dos ampliaciones de lectura implementados/probados localmente; el cierre integral mantiene sus validaciones propias.",
   "pendingAcceptance": [
     "Reconstrucción de SHA mergeados, CI y entrega local final antes de cerrar"
@@ -33,8 +33,8 @@
       },
       {
         "id": "ERR-02",
-        "status": "pending",
-        "explanation": "Conflictos de codigo, revision, metadatos y validaciones tienen causa controlada/mensaje correctivo en el contexto acreditado. Se conservan fallback, dependencia y prioridad de confirmacion incierta. Seis casos HTTP Production nuevos observan metadatos y logs; MySQL independiente prueba nombre, descripcion null/vacia y ordinalidad, con cero cambios/eventos de rechazos. Falta registrar la repeticion visible del host primario actualizado para cerrar 7.9.",
+        "status": "passed",
+        "explanation": "Se inspecciono la fabrica con codigo/etapa/operacion cerrados, causa de dependencia y prioridad de commit incierto. Seis pruebas HTTP Production distinguen metadatos/contexto desconocido/dependencia/503, con respuesta y logs sanitizados/correlacionados. Fixture MySQL prueba NULL/vacio y ordinalidad sin cambios tras rechazo. Tres 409 del host real docuarchi mantienen ocho eventos y explican la discrepancia esperada y recarga, sin exponer valores privados. Evidencia visible en errores-edicion-metadatos-precisos-reales.json; regresion 206/206, 16 APIs.",
         "code": {
           "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
           "sha256": "564de8baa99ca492f6ec5026d5e95c4d13b078166e03eea40d2c21b2be57c531"
@@ -461,19 +461,21 @@
   "findings": [
     {
       "id": "RBAC-SWAGGER-ERRORS-505",
-      "status": "open",
+      "status": "resolved",
       "severity": "major",
       "area": "Contrato OpenAPI de seis comandos",
       "explanation": "El controlador solo declara ProducesResponseType de exito; faltan estados/esquema de error aplicables en Swagger. Runtime 409 observado con Code/UserMessage, RequestId y diagnostico controlado. No confundir respuesta 201 con un error faltante.",
-      "task": "7.7"
+      "task": "7.7",
+      "resolution": "206/206 pruebas y 16/16 APIs; OpenAPI generado con esquemas y estados aplicables de seis acciones. Tres conflictos R13 reales, mensaje correctivo y diagnostico cerrado, 36 comprobaciones sin modificar perfil/vinculos/ocho eventos."
     },
     {
       "id": "RBAC-METADATA-CONFLICT-MESSAGE-505",
-      "status": "open",
+      "status": "resolved",
       "severity": "major",
       "task": "7.9",
       "area": "Mensaje funcional de R13",
-      "explanation": "HTTP 409 real con comparar_metadatos conserva datos/auditoria, pero UserMessage y TechnicalDetail no explican la desactualizacion ni la accion de recarga. La presencia de campos no acredita por si sola diagnostico util."
+      "explanation": "HTTP 409 real con comparar_metadatos conserva datos/auditoria, pero UserMessage y TechnicalDetail no explican la desactualizacion ni la accion de recarga. La presencia de campos no acredita por si sola diagnostico util.",
+      "resolution": "206/206 pruebas y 16/16 APIs; OpenAPI generado con esquemas y estados aplicables de seis acciones. Tres conflictos R13 reales, mensaje correctivo y diagnostico cerrado, 36 comprobaciones sin modificar perfil/vinculos/ocho eventos."
     },
     {
       "id": "RBAC-REVISION-CONFLICT-MESSAGE-505",
@@ -520,25 +522,26 @@
     "recordedAtUtc": "2026-12-10T23:00:40.780524+00:00",
     "debug": {
       "outcome": "passed",
-      "verifiedAtUtc": "2026-12-10T22:55:19.805Z",
+      "verifiedAtUtc": "2026-12-11T00:28:13.045Z",
       "evidence": ".git/opsxj/local-delivery/SCRUM-505/development.receipt.json"
     },
     "release": {
       "outcome": "passed",
       "exitCode": 0,
-      "recordedAtUtc": "2026-12-10T23:00:40.780524+00:00",
+      "recordedAtUtc": "2026-12-11T00:30:49.840842+00:00",
       "missingProjectReferencesAreErrors": true,
-      "logSha256": "30af694062bf1690fc2b5c1a9b895930bd2b409396350d478d4fba55217fac53"
+      "logSha256": "9eec8604576426aa41f3c113474d4b783b058c0a0a789b975380b4e9516a604b"
     },
     "limits": [
       "Compilacion local del conjunto de desarrollo; no sustituye CI ni reconstruccion de SHA mergeados."
     ],
     "currentAfterErrorCorrection": true,
     "currentAfterRevisionCorrection": true,
-    "currentAfterValidationCorrection": true
+    "currentAfterValidationCorrection": true,
+    "currentAfterMetadataCorrection": true
   },
   "realHttpReview": {
-    "recordedAtUtc": "2026-12-10T23:00:40.780524+00:00",
+    "recordedAtUtc": "2026-12-11T00:08:39.248Z",
     "outcome": "passed",
     "apis": 16,
     "commands": 6,
@@ -548,7 +551,7 @@
     "fixtureDeleted": true,
     "httpEvidence": {
       "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/e2e-http-por-api.json",
-      "sha256": "24d4ce6ebe1a2fe44569623f60b31bee5d38df670b0bac91666d822a62507452"
+      "sha256": "d755331f7716c98465b1ed362e8514dfd6c7568a09eaf59926eb17b953ffcc1a"
     },
     "realLoginMatrix": {
       "steps": 71,
@@ -634,7 +637,7 @@
     ]
   },
   "metadataAndOpenApiReview": {
-    "status": "pending_real_host",
+    "status": "passed",
     "tests": 206,
     "apis": 16,
     "newTests": 8,
@@ -648,6 +651,42 @@
         "commit": "5d65c8144dc432132f887e459705ddb722ad204d"
       }
     ],
-    "realDatabaseWrites": 0
+    "realDatabaseWrites": 0,
+    "realCases": 3,
+    "realChecks": 36,
+    "realEvidence": {
+      "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/errores-edicion-metadatos-precisos-reales.json",
+      "sha256": "c5aae1870d212f118a2fae2eac6d55f8db782ea2cd6db13768271c13cf194d46"
+    },
+    "realHost": {
+      "issueKey": "SCRUM-505",
+      "pid": 28380,
+      "port": 59400,
+      "baseUrl": "http://127.0.0.1:59400",
+      "environment": "Production",
+      "startedAtUtc": "2026-12-11T00:28:27.146Z"
+    }
+  },
+  "skill": "backend-architecture-review",
+  "requiresE2E": true,
+  "e2eEvidence": {
+    "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/e2e-http-por-api.json",
+    "sha256": "d755331f7716c98465b1ed362e8514dfd6c7568a09eaf59926eb17b953ffcc1a"
+  },
+  "architectureAssessment": {
+    "reviewedAtUtc": "2026-12-11T00:30:49.840842+00:00",
+    "result": "passed",
+    "scope": "Seis comandos y ampliaciones R02/R06; diez consultas y compatibilidad con SCRUM-504. Sin eliminacion fisica ni React.",
+    "checks": [
+      "Controllers conservan binding, politicas y envelope; no SQL ni reglas de persistencia.",
+      "Services acreditan identidad/ambito, guardas de delegacion y protegidos, calculo de acceso efectivo, mapping y causas cerradas.",
+      "Repository reutiliza DapperCrud/unidad, bloqueo y registro durable; expectativa e impacto se comparan solo en intencion nueva, reautoriza replay y confirma mutacion/evento atomicamente.",
+      "DTOs cerrados y modelos internos separados; NULL/vacio y comparacion ordinal probados. SQL parametrizado y sin DDL runtime.",
+      "206 pruebas sin omitidas, 16 APIs TCP, errores Production/correlacion/sanitizacion y datos reales contrastados; LEG/DOC actuales."
+    ],
+    "limits": [
+      "No certifica CI ni despliegue: quedan tareas 8.1-8.3.",
+      "SQL operativo previo se reutiliza; no se aplicaron cambios de eliminacion ni se altero React."
+    ]
   }
 }

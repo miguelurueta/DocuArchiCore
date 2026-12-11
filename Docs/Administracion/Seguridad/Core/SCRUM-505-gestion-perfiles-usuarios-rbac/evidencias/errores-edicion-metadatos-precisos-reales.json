@@ -1,0 +1,173 @@
+{
+  "issueKey": "SCRUM-505",
+  "api": "R13",
+  "recordedAtUtc": "2026-12-11T00:29:54.682Z",
+  "database": "docuarchi",
+  "actorId": 141,
+  "profileId": 9,
+  "environment": "Production",
+  "assertions": 36,
+  "outcome": "passed",
+  "cases": [
+    {
+      "scenario": "nombre_obsoleto",
+      "actualStatus": 409,
+      "response": {
+        "success": false,
+        "message": "RBAC_ESTADO_EN_CONFLICTO",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "0HNQN3MMK0OPC:00000002",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "concurrencia",
+            "Operation": "comparar_metadatos",
+            "TechnicalCode": "RBAC_METADATOS_ESPERADOS_DESACTUALIZADOS",
+            "TechnicalDetail": "NombreEsperado o DescripcionEsperada no coincide con el valor vigente. No se modificó el perfil ni se registró el comando.",
+            "CommitAttempted": false,
+            "CommitConfirmed": false,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Type": "Rbac",
+            "Code": "RBAC_ESTADO_EN_CONFLICTO",
+            "Message": "RBAC_ESTADO_EN_CONFLICTO",
+            "UserMessage": "Los datos esperados de nombre o descripción no coinciden con el perfil actual. Vuelva a cargarlo y revise los cambios antes de guardar.",
+            "Field": null
+          }
+        ]
+      },
+      "assertions": {
+        "http409": true,
+        "failedEnvelope": true,
+        "conflictCode": true,
+        "preciseMessage": true,
+        "requestId": true,
+        "exactOperation": true,
+        "preciseDiagnostic": true,
+        "controlledDetail": true,
+        "profileUnchanged": true,
+        "auditUnchanged": true,
+        "relationshipsUnchanged": true,
+        "otherBusinessUnchanged": true
+      },
+      "auditBefore": 8,
+      "auditAfter": 8
+    },
+    {
+      "scenario": "descripcion_obsoleta",
+      "actualStatus": 409,
+      "response": {
+        "success": false,
+        "message": "RBAC_ESTADO_EN_CONFLICTO",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "0HNQN3MMK0OPC:00000003",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "concurrencia",
+            "Operation": "comparar_metadatos",
+            "TechnicalCode": "RBAC_METADATOS_ESPERADOS_DESACTUALIZADOS",
+            "TechnicalDetail": "NombreEsperado o DescripcionEsperada no coincide con el valor vigente. No se modificó el perfil ni se registró el comando.",
+            "CommitAttempted": false,
+            "CommitConfirmed": false,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Type": "Rbac",
+            "Code": "RBAC_ESTADO_EN_CONFLICTO",
+            "Message": "RBAC_ESTADO_EN_CONFLICTO",
+            "UserMessage": "Los datos esperados de nombre o descripción no coinciden con el perfil actual. Vuelva a cargarlo y revise los cambios antes de guardar.",
+            "Field": null
+          }
+        ]
+      },
+      "assertions": {
+        "http409": true,
+        "failedEnvelope": true,
+        "conflictCode": true,
+        "preciseMessage": true,
+        "requestId": true,
+        "exactOperation": true,
+        "preciseDiagnostic": true,
+        "controlledDetail": true,
+        "profileUnchanged": true,
+        "auditUnchanged": true,
+        "relationshipsUnchanged": true,
+        "otherBusinessUnchanged": true
+      },
+      "auditBefore": 8,
+      "auditAfter": 8
+    },
+    {
+      "scenario": "nombre_mayusculas",
+      "actualStatus": 409,
+      "response": {
+        "success": false,
+        "message": "RBAC_ESTADO_EN_CONFLICTO",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "0HNQN3MMK0OPC:00000004",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "concurrencia",
+            "Operation": "comparar_metadatos",
+            "TechnicalCode": "RBAC_METADATOS_ESPERADOS_DESACTUALIZADOS",
+            "TechnicalDetail": "NombreEsperado o DescripcionEsperada no coincide con el valor vigente. No se modificó el perfil ni se registró el comando.",
+            "CommitAttempted": false,
+            "CommitConfirmed": false,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Type": "Rbac",
+            "Code": "RBAC_ESTADO_EN_CONFLICTO",
+            "Message": "RBAC_ESTADO_EN_CONFLICTO",
+            "UserMessage": "Los datos esperados de nombre o descripción no coinciden con el perfil actual. Vuelva a cargarlo y revise los cambios antes de guardar.",
+            "Field": null
+          }
+        ]
+      },
+      "assertions": {
+        "http409": true,
+        "failedEnvelope": true,
+        "conflictCode": true,
+        "preciseMessage": true,
+        "requestId": true,
+        "exactOperation": true,
+        "preciseDiagnostic": true,
+        "controlledDetail": true,
+        "profileUnchanged": true,
+        "auditUnchanged": true,
+        "relationshipsUnchanged": true,
+        "otherBusinessUnchanged": true
+      },
+      "auditBefore": 8,
+      "auditAfter": 8
+    }
+  ],
+  "limits": [
+    "Tres rechazos reales sin mutaciones ni eventos; no sustituyen el recorrido positivo ni todas las variantes de la API.",
+    "No se publican tokens, claves, login, motivos ni valores recibidos."
+  ]
+}
