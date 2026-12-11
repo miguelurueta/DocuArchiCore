@@ -1,5 +1,15 @@
 # Casos de uso SCRUM-505
 
+## Objetivo, actores y reglas comunes
+
+Objetivo: gestionar perfiles y vínculos usuario-perfil con autoridad vigente, revisión de impacto, expectativas, idempotencia durable y evento atómico. Actores: operador autenticado de Gestión con la capacidad específica, persona destinataria y servicios internos de autorización/persistencia. Las precondiciones y alternativas de cada caso se conservan debajo en sus campos `preconditions` y `alternatives`.
+
+Flujo común: acreditar identidad/ámbito y capacidades; revisar el recurso cuando corresponda; enviar una intención con motivo, expectativas y clave; reautorizar en la unidad; resolver replay antes de ejecutar una intención nueva; confirmar recurso y evento juntos; consultar el estado vigente por separado. Reglas: no aceptar identidad del cliente, no delegar contenido reservado y no sustituir expectativas obsoletas silenciosamente.
+
+Postcondiciones: un comando aceptado conserva un resultado durable; un replay no agrega mutación/evento; un rechazo previo al commit no confirma cambios propios. Un resultado incierto debe reconciliarse con la misma intención. Los criterios de aceptación y resultados específicos se desarrollan por caso y se contrastan con [pruebas](07-Pruebas.md).
+
+Fuera de alcance: eliminación física, comandos permiso-perfil R10/R11 de SCRUM-506, implementación React de SCRUM-507, invalidación automática de JWT y despliegue productivo. El soporte previo sigue documentado en [SCRUM-504](../SCRUM-504-base-segura-consultas-rbac/README.md).
+
 Se documentan ocho rutas nuevas/modificadas y se enlaza el antecedente de las ocho consultas intactas de SCRUM-504. Las firmas proceden del compilador; cada caso distingue autoridad, precondiciones, alternativas y resultados.
 
 ## UC-01 — R08

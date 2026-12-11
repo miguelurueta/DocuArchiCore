@@ -41,7 +41,7 @@
       "endpoint": "GET /api/administracion/seguridad/rbac/usuarios | Auth: Microsoft.AspNetCore.Authorization.AuthorizeAttribute; Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_CONSULTAR\")",
       "typeKind": "No aplica",
       "baseType": "No aplica",
-      "description": "Consulta todos los permisos contextualizados por perfil, incluidos los nunca vinculados."
+      "description": "Busca personas del ámbito acreditado con identidad mínima para selección administrativa."
     },
     {
       "id": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarCatalogoPerfilesRbacAsync(MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacConsultaFiltroDto,System.Threading.CancellationToken)",
@@ -83,7 +83,7 @@
       "endpoint": "GET /api/administracion/seguridad/rbac/perfiles/{perfilCodigo}/catalogo-permisos | Auth: Microsoft.AspNetCore.Authorization.AuthorizeAttribute; Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_CONSULTAR\")",
       "typeKind": "No aplica",
       "baseType": "No aplica",
-      "description": "Consulta eventos de auditoría RBAC nuevos e históricos con procedencia, filtros y paginación."
+      "description": "Consulta todos los permisos contextualizados por perfil, incluidos los nunca vinculados."
     },
     {
       "id": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarCatalogoPermisosRbacAsync(MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacConsultaFiltroDto,System.Threading.CancellationToken)",
@@ -104,7 +104,7 @@
       "endpoint": "GET /api/administracion/seguridad/rbac/permisos | Auth: Microsoft.AspNetCore.Authorization.AuthorizeAttribute; Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_CONSULTAR\")",
       "typeKind": "No aplica",
       "baseType": "No aplica",
-      "description": "Consulta el detalle del perfil RBAC identificado por su código, después de autorizar al actor."
+      "description": "Consulta el catálogo paginado de permisos administrativos con filtros de módulo y estado."
     },
     {
       "id": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarDetallePerfilRbacAsync(System.String,MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacConsultaFiltroDto,System.Threading.CancellationToken)",
@@ -125,7 +125,7 @@
       "endpoint": "GET /api/administracion/seguridad/rbac/perfiles/{perfilCodigo} | Auth: Microsoft.AspNetCore.Authorization.AuthorizeAttribute; Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_CONSULTAR\")",
       "typeKind": "No aplica",
       "baseType": "No aplica",
-      "description": "Consulta el catálogo paginado de perfiles RBAC con sus metadatos y estado propio."
+      "description": "Consulta el detalle del perfil por código; con OperacionImpacto añade una revisión autorizada del mismo snapshot."
     },
     {
       "id": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarEventosAuditoriaRbacAsync(MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacConsultaFiltroDto,System.Threading.CancellationToken)",
@@ -146,7 +146,7 @@
       "endpoint": "GET /api/administracion/seguridad/rbac/auditoria | Auth: Microsoft.AspNetCore.Authorization.AuthorizeAttribute; Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_AUDITORIA_CONSULTAR\")",
       "typeKind": "No aplica",
       "baseType": "No aplica",
-      "description": "Consulta los permisos administrativos efectivos del usuario y los perfiles activos que los conceden."
+      "description": "Consulta eventos RBAC nuevos e históricos con procedencia, filtros y paginación."
     },
     {
       "id": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarPerfilesAsignadosAlUsuarioRbacAsync(System.UInt32,MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacConsultaFiltroDto,System.Threading.CancellationToken)",
@@ -167,7 +167,7 @@
       "endpoint": "GET /api/administracion/seguridad/rbac/usuarios/{usuarioId}/perfiles | Auth: Microsoft.AspNetCore.Authorization.AuthorizeAttribute; Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_CONSULTAR\")",
       "typeKind": "No aplica",
       "baseType": "No aplica",
-      "description": "Consulta los usuarios vinculados al perfil RBAC con sus estados y datos históricos de asignación."
+      "description": "Consulta los perfiles del usuario y el estado de cada vínculo; aplica PerfilCodigo exacto a filas y total cuando se indica."
     },
     {
       "id": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarPermisosAdministrativosEfectivosUsuarioAsync(System.UInt32,MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacConsultaFiltroDto,System.Threading.CancellationToken)",
@@ -188,7 +188,7 @@
       "endpoint": "GET /api/administracion/seguridad/rbac/usuarios/{usuarioId}/permisos-efectivos | Auth: Microsoft.AspNetCore.Authorization.AuthorizeAttribute; Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_CONSULTAR\")",
       "typeKind": "No aplica",
       "baseType": "No aplica",
-      "description": "Consulta los perfiles asignados al usuario de Gestión y distingue cada estado de relación."
+      "description": "Consulta los permisos efectivos del usuario y los perfiles activos que los conceden."
     },
     {
       "id": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarPermisosAsignadosAlPerfilRbacAsync(System.String,MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacConsultaFiltroDto,System.Threading.CancellationToken)",
@@ -209,7 +209,7 @@
       "endpoint": "GET /api/administracion/seguridad/rbac/perfiles/{perfilCodigo}/permisos | Auth: Microsoft.AspNetCore.Authorization.AuthorizeAttribute; Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_CONSULTAR\")",
       "typeKind": "No aplica",
       "baseType": "No aplica",
-      "description": "Consulta el catálogo paginado de permisos administrativos con filtros de módulo y estado."
+      "description": "Consulta los permisos del perfil y distingue el estado del permiso del estado de su asignación."
     },
     {
       "id": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ConsultarUsuariosVinculadosAlPerfilRbacAsync(System.String,MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacConsultaFiltroDto,System.Threading.CancellationToken)",
@@ -230,7 +230,7 @@
       "endpoint": "GET /api/administracion/seguridad/rbac/perfiles/{perfilCodigo}/usuarios | Auth: Microsoft.AspNetCore.Authorization.AuthorizeAttribute; Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_CONSULTAR\")",
       "typeKind": "No aplica",
       "baseType": "No aplica",
-      "description": "Consulta los permisos del perfil RBAC y distingue el estado del permiso del estado de su asignación."
+      "description": "Consulta los usuarios vinculados al perfil con sus estados e historia de asignación."
     },
     {
       "id": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacAdministracionConsultasController.ResponderConsultaAdministrativaRbacAsync(MiApp.Models.Models.Administracion.Seguridad.Rbac.RbacConsultaTipo,MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacConsultaFiltroDto,System.String,System.UInt32,System.Threading.CancellationToken)",
@@ -14218,7 +14218,7 @@
     "reviewedBy": "Codex",
     "reviewedAtUtc": "2026-12-11T00:26:17.735292+00:00",
     "sourceDigest": "1a4b7ccca0da608d4201100d8f735ea11d5a65a909095c0acd68ecc1aae48cae",
-    "explanation": "Contraste de las fuentes aplicadas: seis comandos, revisión R02 en un snapshot y filtro R06; guardas, callback de intención nueva, evento atómico, replay histórico, privacidad y resultados observados por HTTP/MySQL. Las ocho rutas sin cambios se registran como antecedente con enlaces a SCRUM-504. No acredita despliegue ni React. Secuencias revisadas con salida de error alternativa y corte desde el último paso alcanzado; creación excluye no-op. Notas Mermaid sin separadores que alteren la sintaxis. Revision incremental 7.11: tres metodos Services, causa cerrada de clave/motivo antes de persistencia, firmas y autorizacion intactas; casos/diagramas e inventario contrastados. HTTP 198 y 16 APIs no certifican por si solos el comportamiento completo. Revision 7.7/7.9: atributos de respuestas Swagger contrastados con seis acciones, sin DELETE; diagnostico controlado de metadatos mantiene firmas y contrato. Inventario exportado de fuentes actuales y descripciones funcionales conservadas.",
+    "explanation": "Contraste de las fuentes aplicadas: seis comandos, revisión R02 en un snapshot y filtro R06; guardas, callback de intención nueva, evento atómico, replay histórico, privacidad y resultados observados por HTTP/MySQL. Las ocho rutas sin cambios se registran como antecedente con enlaces a SCRUM-504. No acredita despliegue ni React. Secuencias revisadas con salida de error alternativa y corte desde el último paso alcanzado; creación excluye no-op. Notas Mermaid sin separadores que alteren la sintaxis. Revision incremental 7.11: tres metodos Services, causa cerrada de clave/motivo antes de persistencia, firmas y autorizacion intactas; casos/diagramas e inventario contrastados. HTTP 198 y 16 APIs no certifican por si solos el comportamiento completo. Revision 7.7/7.9: atributos de respuestas Swagger contrastados con seis acciones, sin DELETE; diagnostico controlado de metadatos mantiene firmas y contrato. Inventario exportado de fuentes actuales y descripciones funcionales conservadas. Revisión documental de continuación: descripciones de las diez consultas contrastadas con el cuerpo del controlador y RbacConsultaTipo; se completan estructura enterprise, observabilidad y límites de integración sin alterar firmas ni fuentes productivas.",
     "pending": []
   }
 }

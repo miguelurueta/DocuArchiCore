@@ -1,5 +1,7 @@
 # SCRUM-505 — Gestión de perfiles y membresías
 
+[Cambios por repositorio](03-Cambios-Tecnicos.md) · [Pruebas vigentes](07-Pruebas.md) · [Observabilidad](08-Observabilidad.md) · [Riesgos y compatibilidad](09-Riesgos-Y-Compatibilidad.md). Se conservan los documentos y evidencias anteriores en sus rutas históricas.
+
 | API | Ruta | Objetivo | Función y contrato |
 |---|---|---|---|
 | R08 | POST /usuarios/{usuarioId}/perfiles/{perfilCodigo}/asignar | Asignar o reactivar explícitamente el perfil a un tercero, conservando sus otros perfiles. | [AsignarPerfilAUsuarioGestionRbacAsync](Apis/R08-AsignarPerfilAUsuarioGestionRbac.md) |
