@@ -53,3 +53,5 @@ Nueva ejecucion: 120/120 pruebas y 16/16 APIs TCP correctas, sin omisiones y con
 Ultima ejecucion: 198/198, cero fallos/omitidas y 16/16 APIs HTTP TCP (64 solicitudes), fixture eliminado. Se agregaron 68 casos HTTP Production: diez entradas invalidas por cada uno de los seis comandos y ocho variantes de contexto desconocido/incorrecto, dependencia y confirmacion incierta. Se acreditan respuesta serializada, causa controlada, accion correctiva, ausencia de llamadas al repositorio y privacidad/correlacion en logs. El recorrido visible sobre docuarchi se registra despues de actualizar el host, no se infiere del fixture. [Detalle](11-Precision-Validaciones-Comandos.md).
 
 [Cierre del diagnostico de edicion y contrato OpenAPI](12-Cierre-Diagnostico-Edicion-Y-OpenApi.md): 206 pruebas y 16 APIs TCP; mensajes precisos de R13 y declaraciones de error en seis acciones, con compatibilidad y limites documentados.
+
+[Integración candidata de Core con los cinco backends fusionados](13-Integracion-Candidata-Core.md): manifiesto de siete SHA, reconstrucción Release PASS, 206 pruebas, 16 APIs TCP y Swagger Production. Core mergeado y entrega local final permanecen pendientes.

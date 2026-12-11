@@ -1,0 +1,170 @@
+{
+  "issueKey": "SCRUM-505",
+  "recordedAtUtc": "2026-12-11T16:23:45.293Z",
+  "outcome": "passed",
+  "coordinatorSha": "5ade0171968850dc664db15b5536a3acc139bf30",
+  "environment": "Production",
+  "hostStopped": true,
+  "heads": [
+    {
+      "repo": "DocuArchiCore",
+      "sha": "5ade0171968850dc664db15b5536a3acc139bf30"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "9a01001b7bccd77e5161bb71f2cb5c1a7265c0a2"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sha": "64152dd99483d8a7721444a4d0e096e2646f5817"
+    },
+    {
+      "repo": "MiApp.Models",
+      "sha": "4f388c04bb117c6dd1cd2451fc6440203e90c247"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "f7e7a56b75bf7567767c148bb1beaba1b4d1f01e"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "1ff5daad5e4b0c993a3c883afcc7a6ed8a2f9803"
+    }
+  ],
+  "releaseAssemblySha256": "ec10673896fd7474bf98d801f26e683008ed96023964967942d48d24036e741c",
+  "swagger": {
+    "status": 200,
+    "commands": 6,
+    "responsesVerified": true,
+    "paths": 177,
+    "unauthenticatedRbacStatus": 401
+  },
+  "tests": {
+    "notExecuted": 0,
+    "failed": 0,
+    "total": 206,
+    "passed": 206
+  },
+  "http": {
+    "queries": 10,
+    "outcome": "passed",
+    "mocks": false,
+    "authentication": "login-real",
+    "apis": 16,
+    "requests": 64,
+    "commands": 6
+  },
+  "fixtureDeleted": true,
+  "completedAtUtc": "2026-12-11T16:24:38.031Z",
+  "sourceEquivalence": [
+    {
+      "repo": "MiApp.DTOs",
+      "reviewedCheckoutSha": "3f5a3310a3f9d98891a1b69aaadd88f61a6fac60",
+      "materializedSha": "64152dd99483d8a7721444a4d0e096e2646f5817",
+      "declaredSourcePaths": [
+        "DTOs/Administracion/Seguridad/Rbac/RbacAdministracionConsultasDtos.cs",
+        "DTOs/Administracion/Seguridad/Rbac/RbacGestionPerfilesDtos.cs"
+      ],
+      "sourceDifference": []
+    },
+    {
+      "repo": "MiApp.Models",
+      "reviewedCheckoutSha": "3c1ad57547c51f1fd5a31bb8d1b92e3d34a039e6",
+      "materializedSha": "4f388c04bb117c6dd1cd2451fc6440203e90c247",
+      "declaredSourcePaths": [
+        "Models/Administracion/Seguridad/Rbac/RbacAdministracionConsultasModels.cs",
+        "Models/Administracion/Seguridad/Rbac/RbacAdministracionContexto.cs",
+        "Models/Administracion/Seguridad/Rbac/RbacComandoCompartido.cs",
+        "Models/Administracion/Seguridad/Rbac/RbacGestionPerfilesModels.cs"
+      ],
+      "sourceDifference": []
+    },
+    {
+      "repo": "MiApp.Repository",
+      "reviewedCheckoutSha": "3c9c8ee4e87486cf91a3f21734fbf065bc0352e8",
+      "materializedSha": "f7e7a56b75bf7567767c148bb1beaba1b4d1f01e",
+      "declaredSourcePaths": [
+        "Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs",
+        "Repositorio/Administracion/Seguridad/Rbac/RbacGestionPerfilesRepository.cs",
+        "Repositorio/Administracion/Seguridad/Rbac/RbacRegistroComandoRepository.cs",
+        "Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs",
+        "Repositorio/DataAccess"
+      ],
+      "sourceDifference": []
+    },
+    {
+      "repo": "MiApp.Services",
+      "reviewedCheckoutSha": "15b17da935cb5384dde9ad463a406dd030c53b2b",
+      "materializedSha": "1ff5daad5e4b0c993a3c883afcc7a6ed8a2f9803",
+      "declaredSourcePaths": [
+        "Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs",
+        "Service/Administracion/Seguridad/Rbac/RbacAdministracionMapping.cs",
+        "Service/Administracion/Seguridad/Rbac/RbacAdministracionSeguridad.cs",
+        "Service/Administracion/Seguridad/Rbac/RbacDelegacionGuardas.cs",
+        "Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
+        "Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs",
+        "Service/Administracion/Seguridad/Rbac/RbacImpactoGestionService.cs"
+      ],
+      "sourceDifference": []
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "reviewedCheckoutSha": "5d65c8144dc432132f887e459705ddb722ad204d",
+      "materializedSha": "9a01001b7bccd77e5161bb71f2cb5c1a7265c0a2",
+      "declaredSourcePaths": [
+        "Controllers/Administracion/Seguridad/Rbac/RbacAdministracionConsultasController.cs",
+        "Controllers/Administracion/Seguridad/Rbac/RbacGestionPerfilesController.cs",
+        "Infrastructure/DependencyInjection/AdministracionServiceCollectionExtensions.cs"
+      ],
+      "sourceDifference": []
+    }
+  ],
+  "reconstruction": {
+    "status": "PASS",
+    "runId": "ca51bcd98c33405fa781f2344f1329d1",
+    "manifestDigest": "sha256:00423f710adfdb7f6cf3455d0b6f44e3fadbb3d28a9e279b1d56f46844c40b64",
+    "materializedHeads": [
+      {
+        "repo": "DocuArchiCore",
+        "sha": "5ade0171968850dc664db15b5536a3acc139bf30"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "sha": "9a01001b7bccd77e5161bb71f2cb5c1a7265c0a2"
+      },
+      {
+        "repo": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "sha": "64152dd99483d8a7721444a4d0e096e2646f5817"
+      },
+      {
+        "repo": "MiApp.Models",
+        "sha": "4f388c04bb117c6dd1cd2451fc6440203e90c247"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "sha": "f7e7a56b75bf7567767c148bb1beaba1b4d1f01e"
+      },
+      {
+        "repo": "MiApp.Services",
+        "sha": "1ff5daad5e4b0c993a3c883afcc7a6ed8a2f9803"
+      }
+    ],
+    "restore": "PASS",
+    "build": "PASS",
+    "sdkVersion": "10.0.401",
+    "originalLocalReportSha256": "9aca8cf274484b8f908da028f2e8f16494388072ec66919033eafc25a32e4aec"
+  },
+  "limits": [
+    "Core permanece en su snapshot funcional de la rama aprobada; sus metadatos posteriores no cambian las fuentes de aplicación.",
+    "Pendientes CI del coordinador, merge de Core y receipt de entrega local final sobre SHA mergeados.",
+    "No acredita despliegue productivo ni aceptación visual React."
+  ]
+}

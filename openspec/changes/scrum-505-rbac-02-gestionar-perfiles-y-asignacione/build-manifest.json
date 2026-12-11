@@ -1,0 +1,76 @@
+{
+    "schemaVersion":  1,
+    "catalogVersion":  "2026.06.07",
+    "solution":  "DocuArchiCore.sln",
+    "coordinator":  {
+                        "repo":  "DocuArchiCore",
+                        "remote":  "https://github.com/miguelurueta/DocuArchiCore.git",
+                        "sha":  "5ade0171968850dc664db15b5536a3acc139bf30",
+                        "source":  {
+                                       "selection":  "approved_integration_branch",
+                                       "branch":  "scrum-505-rbac-02-gestionar-perfiles-y-asignacione"
+                                   },
+                        "snapshotKind":  "functional_commit"
+                    },
+    "repositories":  [
+                         {
+                             "repo":  "DocuArchi.Api",
+                             "remote":  "https://github.com/miguelurueta/DocuArchi.Api.git",
+                             "sha":  "9a01001b7bccd77e5161bb71f2cb5c1a7265c0a2",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         },
+                         {
+                             "repo":  "DocuArchiCore.Abstractions",
+                             "remote":  "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+                             "sha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         },
+                         {
+                             "repo":  "MiApp.DTOs",
+                             "remote":  "https://github.com/miguelurueta/MiApp.DTOs.git",
+                             "sha":  "64152dd99483d8a7721444a4d0e096e2646f5817",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         },
+                         {
+                             "repo":  "MiApp.Models",
+                             "remote":  "https://github.com/miguelurueta/MiApp.Models.git",
+                             "sha":  "4f388c04bb117c6dd1cd2451fc6440203e90c247",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         },
+                         {
+                             "repo":  "MiApp.Repository",
+                             "remote":  "https://github.com/miguelurueta/MiApp.Repository.git",
+                             "sha":  "f7e7a56b75bf7567767c148bb1beaba1b4d1f01e",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         },
+                         {
+                             "repo":  "MiApp.Services",
+                             "remote":  "https://github.com/miguelurueta/MiApp.Services.git",
+                             "sha":  "1ff5daad5e4b0c993a3c883afcc7a6ed8a2f9803",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         }
+                     ],
+    "validationProfiles":  [
+                               "backend",
+                               "docs",
+                               "e2e-node"
+                           ]
+}

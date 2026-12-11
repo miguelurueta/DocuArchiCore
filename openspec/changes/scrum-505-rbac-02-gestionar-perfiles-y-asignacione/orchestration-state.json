@@ -6,7 +6,7 @@
     "flowRunId":  "47bb89c27f7a40d793a7c3641ab20e62",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-12-09T21:19:11.3549775Z",
-    "updatedAtUtc":  "2026-12-11T16:06:33.8682762Z",
+    "updatedAtUtc":  "2026-12-11T16:19:15.4122453Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -23,7 +23,7 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/273",
                                  "number":  273,
-                                 "state":  "ready_to_merge"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -32,7 +32,7 @@
                                          "dependencySha":  "MiApp.DTOs=64152dd99483d8a7721444a4d0e096e2646f5817;MiApp.Models=4f388c04bb117c6dd1cd2451fc6440203e90c247;MiApp.Repository=f7e7a56b75bf7567767c148bb1beaba1b4d1f01e;MiApp.Services=1ff5daad5e4b0c993a3c883afcc7a6ed8a2f9803",
                                          "lastCheckedAtUtc":  "2026-12-11T16:06:33.8682762Z",
                                          "errorCode":  "",
-                                         "nextAction":  "PR API listo para fusion autorizada. Build Release de solucion correcto; suite no ejecutada por el CI de PR. Seis repos verificados PRIVATE y configuracion local preservada.",
+                                         "nextAction":  "",
                                          "ciEvidence":  {
                                                             "headSha":  "5d65c8144dc432132f887e459705ddb722ad204d",
                                                             "runAttempt":  1,
@@ -57,12 +57,12 @@
                                                         }
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "9a01001b7bccd77e5161bb71f2cb5c1a7265c0a2",
+                                    "mergedAtUtc":  "2026-12-11T16:14:59Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "ready_to_merge"
+                      "status":  "merged"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -80,7 +80,7 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/807",
                                  "number":  807,
-                                 "state":  "waiting_dependencies"
+                                 "state":  "ci_pending"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
@@ -89,7 +89,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: DocuArchi.Api: ready_to_merge"
+                                         "nextAction":  "Validar candidato integrado con manifiesto de los cinco SHA backend fusionados; entrega final requiere tambien Core mergeado."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -97,7 +97,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "waiting_dependencies"
+                      "status":  "ci_pending"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
