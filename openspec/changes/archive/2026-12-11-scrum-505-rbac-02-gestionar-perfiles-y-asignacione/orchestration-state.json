@@ -1,4 +1,4 @@
-{
+﻿{
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-505",
     "changeName":  "scrum-505-rbac-02-gestionar-perfiles-y-asignacione",
@@ -6,7 +6,7 @@
     "flowRunId":  "47bb89c27f7a40d793a7c3641ab20e62",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-12-09T21:19:11.3549775Z",
-    "updatedAtUtc":  "2026-12-11T17:04:31.6279005Z",
+    "updatedAtUtc":  "2026-12-11T17:14:59.118215+00:00",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -80,7 +80,7 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/807",
                                  "number":  807,
-                                 "state":  "ready_to_merge"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
@@ -89,7 +89,7 @@
                                          "dependencySha":  "DocuArchi.Api=9a01001b7bccd77e5161bb71f2cb5c1a7265c0a2;MiApp.DTOs=64152dd99483d8a7721444a4d0e096e2646f5817;MiApp.Models=4f388c04bb117c6dd1cd2451fc6440203e90c247;MiApp.Repository=f7e7a56b75bf7567767c148bb1beaba1b4d1f01e;MiApp.Services=1ff5daad5e4b0c993a3c883afcc7a6ed8a2f9803",
                                          "lastCheckedAtUtc":  "2026-12-11T17:04:31.6279005Z",
                                          "errorCode":  "",
-                                         "nextAction":  "Core #807 listo para fusion autorizada: atestacion remota compatible y QA local integrada PASS. Tras el merge, acreditar receipt de entrega local final.",
+                                         "nextAction":  "Implementacion mergeada y entrega local final verificada; continuar con archivo OpenSpec/Jira cuando corresponda.",
                                          "ciEvidence":  {
                                                             "headSha":  "86bbcd23d33ff9598a78833ffa9746516ac2b128",
                                                             "runAttempt":  1,
@@ -219,19 +219,19 @@
                                                                                                    ]
                                                                                   },
                                                             "limits":  [
-                                                                           "Core mergeado y receipt final pendientes",
-                                                                           "La suite local 206/16 APIs conserva evidencia separada de los perfiles remotos",
+                                                                           "Evidencia de CI separada del receipt final de entrega local",
+                                                                           "La suite 206/16 APIs conserva su evidencia propia del mismo codigo",
                                                                            "Sin despliegue productivo certificado"
                                                                        ]
                                                         }
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "55b0e27cae33216190e41cf753c43540505a0de7",
+                                    "mergedAtUtc":  "2026-12-11T17:08:40Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "ready_to_merge"
+                      "status":  "merged"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -454,17 +454,23 @@
                           "policy":  "required",
                           "destination":  "catalog_primary_checkouts",
                           "development":  "pending",
-                          "final":  "pending"
+                          "final":  "verified",
+                          "finalEvidence":  {
+                                                "path":  "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/entrega-local-final/validacion.json",
+                                                "sha256":  "bf3886c529c0606fb5ff8c48c364c2186dd7cbc2eef064612d6516f0a39faea9",
+                                                "verifiedAtUtc":  "2026-12-11T17:13:32.178Z",
+                                                "receiptSha256":  "1ddea682ad43fbeac7b667712e3e39ec713959a0210ec45987923cc374c44fbb"
+                                            }
                       },
     "archive":  {
-                    "state":  "not_started",
-                    "worktreePath":  "",
-                    "branch":  "",
-                    "prUrl":  "",
-                    "prNumber":  "",
-                    "commitSha":  "",
+                    "branch":  "archive/scrum-505-rbac-02-gestionar-perfiles-y-asignacione",
                     "archiveCommitSha":  "",
-                    "preparedAtUtc":  "",
-                    "remoteVerifiedAtUtc":  ""
+                    "commitSha":  "",
+                    "state":  "prepared",
+                    "prNumber":  "",
+                    "remoteVerifiedAtUtc":  "",
+                    "prUrl":  "",
+                    "worktreePath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj-archive\\scrum-505",
+                    "preparedAtUtc":  "2026-12-11T17:43:08.9374409Z"
                 }
 }
