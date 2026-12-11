@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-505`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | Seis comandos y dos GET ampliados probados por HTTP Production | pending | n/a | pending | todo |
-| DocuArchiCore | yes | implementation_required | Cinco PR backend mergeadas, manifiesto de SHA, reconstrucción integrada, pruebas y API/Swagger correctos; ERR/LEG/DOC vigentes y entrega local final verificada | done | https://github.com/miguelurueta/DocuArchiCore/pull/807 | pending | pr_created |
+| DocuArchi.Api | yes | implementation_required | Seis comandos y dos GET ampliados probados por HTTP Production | pending | n/a | pending | waiting_dependencies |
+| DocuArchiCore | yes | implementation_required | Cinco PR backend mergeadas, manifiesto de SHA, reconstrucción integrada, pruebas y API/Swagger correctos; ERR/LEG/DOC vigentes y entrega local final verificada | done | https://github.com/miguelurueta/DocuArchiCore/pull/807 | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/212 | pending | in_review |
-| MiApp.Services | yes | implementation_required | Impacto efectivo, validación, mapping y errores correctos | pending | n/a | pending | todo |
-| MiApp.Repository | yes | implementation_required | Transacciones, guardas, expectativas y fixture MySQL correctos | pending | n/a | pending | todo |
-| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/153 | pending | in_review |
+| MiApp.DTOs | yes | implementation_required | Contratos aditivos cerrados y compilación correctos | done | https://github.com/miguelurueta/MiApp.DTOs/pull/212 | pending | ci_pending |
+| MiApp.Services | yes | implementation_required | Impacto efectivo, validación, mapping y errores correctos | pending | n/a | pending | waiting_dependencies |
+| MiApp.Repository | yes | implementation_required | Transacciones, guardas, expectativas y fixture MySQL correctos | pending | n/a | pending | waiting_dependencies |
+| MiApp.Models | yes | implementation_required | Modelos internos compatibles y huellas anteriores preservadas | done | https://github.com/miguelurueta/MiApp.Models/pull/153 | pending | ci_pending |
 
 ## Operating Rule
 
