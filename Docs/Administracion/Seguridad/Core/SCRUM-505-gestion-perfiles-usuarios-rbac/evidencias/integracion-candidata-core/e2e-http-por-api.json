@@ -1,0 +1,772 @@
+{
+  "issueKey": "SCRUM-505",
+  "recordedAtUtc": "2026-12-11T16:24:26.664Z",
+  "outcome": "passed",
+  "environment": "Production",
+  "transport": "HTTP TCP",
+  "authentication": "JWT obtenido mediante login real, sin fabricar tokens",
+  "mocks": false,
+  "fixtureDatabase": "scrum504_fixture_c7e9eb8f2790",
+  "apis": [
+    {
+      "api": "R12",
+      "method": "POST",
+      "route": "/perfiles",
+      "outcome": "passed",
+      "transitionVerified": true,
+      "replayVerified": true,
+      "denialVerified": true
+    },
+    {
+      "api": "R13",
+      "method": "PATCH",
+      "route": "/perfiles/{perfilCodigo}",
+      "outcome": "passed",
+      "transitionVerified": true,
+      "replayVerified": true,
+      "denialVerified": true
+    },
+    {
+      "api": "R14",
+      "method": "POST",
+      "route": "/perfiles/{perfilCodigo}/activar",
+      "outcome": "passed",
+      "transitionVerified": true,
+      "replayVerified": true,
+      "denialVerified": true
+    },
+    {
+      "api": "R08",
+      "method": "POST",
+      "route": "/usuarios/142/perfiles/{perfilCodigo}/asignar",
+      "outcome": "passed",
+      "transitionVerified": true,
+      "replayVerified": true,
+      "denialVerified": true
+    },
+    {
+      "api": "R09",
+      "method": "POST",
+      "route": "/usuarios/142/perfiles/{perfilCodigo}/revocar",
+      "outcome": "passed",
+      "transitionVerified": true,
+      "replayVerified": true,
+      "denialVerified": true
+    },
+    {
+      "api": "R15",
+      "method": "POST",
+      "route": "/perfiles/{perfilCodigo}/desactivar",
+      "outcome": "passed",
+      "transitionVerified": true,
+      "replayVerified": true,
+      "denialVerified": true
+    },
+    {
+      "api": "R01",
+      "method": "GET",
+      "route": "/perfiles",
+      "outcome": "passed",
+      "denialVerified": true
+    },
+    {
+      "api": "R02",
+      "method": "GET",
+      "route": "/perfiles/{perfilCodigo}",
+      "outcome": "passed",
+      "denialVerified": true
+    },
+    {
+      "api": "R03",
+      "method": "GET",
+      "route": "/permisos",
+      "outcome": "passed",
+      "denialVerified": true
+    },
+    {
+      "api": "R04",
+      "method": "GET",
+      "route": "/perfiles/{perfilCodigo}/permisos",
+      "outcome": "passed",
+      "denialVerified": true
+    },
+    {
+      "api": "R05",
+      "method": "GET",
+      "route": "/perfiles/{perfilCodigo}/usuarios",
+      "outcome": "passed",
+      "denialVerified": true
+    },
+    {
+      "api": "R06",
+      "method": "GET",
+      "route": "/usuarios/142/perfiles?PerfilCodigo={perfilCodigo}",
+      "outcome": "passed",
+      "denialVerified": true
+    },
+    {
+      "api": "R07",
+      "method": "GET",
+      "route": "/usuarios/142/permisos-efectivos",
+      "outcome": "passed",
+      "denialVerified": true
+    },
+    {
+      "api": "R16",
+      "method": "GET",
+      "route": "/auditoria?PerfilCodigo={perfilCodigo}",
+      "outcome": "passed",
+      "denialVerified": true
+    },
+    {
+      "api": "R17",
+      "method": "GET",
+      "route": "/perfiles/{perfilCodigo}/catalogo-permisos",
+      "outcome": "passed",
+      "denialVerified": true
+    },
+    {
+      "api": "R18",
+      "method": "GET",
+      "route": "/usuarios",
+      "outcome": "passed",
+      "denialVerified": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "R12-cambio",
+      "api": "R12",
+      "method": "POST",
+      "statusCode": 201,
+      "expected": 201,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000002"
+    },
+    {
+      "id": "R12-replay",
+      "api": "R12",
+      "method": "POST",
+      "statusCode": 201,
+      "expected": 201,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000003"
+    },
+    {
+      "id": "R12-sin-capacidad",
+      "api": "R12",
+      "method": "POST",
+      "statusCode": 403,
+      "expected": 403,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000004"
+    },
+    {
+      "id": "R12-sin-token",
+      "api": "R12",
+      "method": "POST",
+      "statusCode": 401,
+      "expected": 401,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000005"
+    },
+    {
+      "id": "R12-lectura-persistida",
+      "api": "R02",
+      "method": "GET",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000006"
+    },
+    {
+      "id": "R13-cambio",
+      "api": "R13",
+      "method": "PATCH",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000007"
+    },
+    {
+      "id": "R13-replay",
+      "api": "R13",
+      "method": "PATCH",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000008"
+    },
+    {
+      "id": "R13-sin-capacidad",
+      "api": "R13",
+      "method": "PATCH",
+      "statusCode": 403,
+      "expected": 403,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000009"
+    },
+    {
+      "id": "R13-sin-token",
+      "api": "R13",
+      "method": "PATCH",
+      "statusCode": 401,
+      "expected": 401,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:0000000A"
+    },
+    {
+      "id": "R13-lectura-persistida",
+      "api": "R02",
+      "method": "GET",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:0000000B"
+    },
+    {
+      "id": "revision-activar",
+      "api": "R02",
+      "method": "GET",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:0000000C"
+    },
+    {
+      "id": "R14-cambio",
+      "api": "R14",
+      "method": "POST",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:0000000D"
+    },
+    {
+      "id": "R14-replay",
+      "api": "R14",
+      "method": "POST",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:0000000E"
+    },
+    {
+      "id": "R14-sin-capacidad",
+      "api": "R14",
+      "method": "POST",
+      "statusCode": 403,
+      "expected": 403,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:0000000F"
+    },
+    {
+      "id": "R14-sin-token",
+      "api": "R14",
+      "method": "POST",
+      "statusCode": 401,
+      "expected": 401,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000010"
+    },
+    {
+      "id": "R14-lectura-persistida",
+      "api": "R02",
+      "method": "GET",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000011"
+    },
+    {
+      "id": "revision-asignar",
+      "api": "R02",
+      "method": "GET",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000012"
+    },
+    {
+      "id": "R08-cambio",
+      "api": "R08",
+      "method": "POST",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000013"
+    },
+    {
+      "id": "R08-replay",
+      "api": "R08",
+      "method": "POST",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000014"
+    },
+    {
+      "id": "R08-sin-capacidad",
+      "api": "R08",
+      "method": "POST",
+      "statusCode": 403,
+      "expected": 403,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000015"
+    },
+    {
+      "id": "R08-sin-token",
+      "api": "R08",
+      "method": "POST",
+      "statusCode": 401,
+      "expected": 401,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000016"
+    },
+    {
+      "id": "R08-lectura-persistida",
+      "api": "R06",
+      "method": "GET",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000017"
+    },
+    {
+      "id": "revision-revocar",
+      "api": "R02",
+      "method": "GET",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000018"
+    },
+    {
+      "id": "R09-cambio",
+      "api": "R09",
+      "method": "POST",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000019"
+    },
+    {
+      "id": "R09-replay",
+      "api": "R09",
+      "method": "POST",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:0000001A"
+    },
+    {
+      "id": "R09-sin-capacidad",
+      "api": "R09",
+      "method": "POST",
+      "statusCode": 403,
+      "expected": 403,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:0000001B"
+    },
+    {
+      "id": "R09-sin-token",
+      "api": "R09",
+      "method": "POST",
+      "statusCode": 401,
+      "expected": 401,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:0000001C"
+    },
+    {
+      "id": "R09-lectura-persistida",
+      "api": "R06",
+      "method": "GET",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:0000001D"
+    },
+    {
+      "id": "revision-desactivar",
+      "api": "R02",
+      "method": "GET",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:0000001E"
+    },
+    {
+      "id": "R15-cambio",
+      "api": "R15",
+      "method": "POST",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:0000001F"
+    },
+    {
+      "id": "R15-replay",
+      "api": "R15",
+      "method": "POST",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000020"
+    },
+    {
+      "id": "R15-sin-capacidad",
+      "api": "R15",
+      "method": "POST",
+      "statusCode": 403,
+      "expected": 403,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000021"
+    },
+    {
+      "id": "R15-sin-token",
+      "api": "R15",
+      "method": "POST",
+      "statusCode": 401,
+      "expected": 401,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000022"
+    },
+    {
+      "id": "R15-lectura-persistida",
+      "api": "R02",
+      "method": "GET",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000023"
+    },
+    {
+      "id": "R01-consulta",
+      "api": "R01",
+      "method": "GET",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000024"
+    },
+    {
+      "id": "R01-sin-capacidad",
+      "api": "R01",
+      "method": "GET",
+      "statusCode": 403,
+      "expected": 403,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000025"
+    },
+    {
+      "id": "R01-sin-token",
+      "api": "R01",
+      "method": "GET",
+      "statusCode": 401,
+      "expected": 401,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000026"
+    },
+    {
+      "id": "R02-consulta",
+      "api": "R02",
+      "method": "GET",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000027"
+    },
+    {
+      "id": "R02-sin-capacidad",
+      "api": "R02",
+      "method": "GET",
+      "statusCode": 403,
+      "expected": 403,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000028"
+    },
+    {
+      "id": "R02-sin-token",
+      "api": "R02",
+      "method": "GET",
+      "statusCode": 401,
+      "expected": 401,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000029"
+    },
+    {
+      "id": "R03-consulta",
+      "api": "R03",
+      "method": "GET",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:0000002A"
+    },
+    {
+      "id": "R03-sin-capacidad",
+      "api": "R03",
+      "method": "GET",
+      "statusCode": 403,
+      "expected": 403,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:0000002B"
+    },
+    {
+      "id": "R03-sin-token",
+      "api": "R03",
+      "method": "GET",
+      "statusCode": 401,
+      "expected": 401,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:0000002C"
+    },
+    {
+      "id": "R04-consulta",
+      "api": "R04",
+      "method": "GET",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:0000002D"
+    },
+    {
+      "id": "R04-sin-capacidad",
+      "api": "R04",
+      "method": "GET",
+      "statusCode": 403,
+      "expected": 403,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:0000002E"
+    },
+    {
+      "id": "R04-sin-token",
+      "api": "R04",
+      "method": "GET",
+      "statusCode": 401,
+      "expected": 401,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:0000002F"
+    },
+    {
+      "id": "R05-consulta",
+      "api": "R05",
+      "method": "GET",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000030"
+    },
+    {
+      "id": "R05-sin-capacidad",
+      "api": "R05",
+      "method": "GET",
+      "statusCode": 403,
+      "expected": 403,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000031"
+    },
+    {
+      "id": "R05-sin-token",
+      "api": "R05",
+      "method": "GET",
+      "statusCode": 401,
+      "expected": 401,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000032"
+    },
+    {
+      "id": "R06-consulta",
+      "api": "R06",
+      "method": "GET",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000033"
+    },
+    {
+      "id": "R06-sin-capacidad",
+      "api": "R06",
+      "method": "GET",
+      "statusCode": 403,
+      "expected": 403,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000034"
+    },
+    {
+      "id": "R06-sin-token",
+      "api": "R06",
+      "method": "GET",
+      "statusCode": 401,
+      "expected": 401,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000035"
+    },
+    {
+      "id": "R07-consulta",
+      "api": "R07",
+      "method": "GET",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000036"
+    },
+    {
+      "id": "R07-sin-capacidad",
+      "api": "R07",
+      "method": "GET",
+      "statusCode": 403,
+      "expected": 403,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000037"
+    },
+    {
+      "id": "R07-sin-token",
+      "api": "R07",
+      "method": "GET",
+      "statusCode": 401,
+      "expected": 401,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000038"
+    },
+    {
+      "id": "R16-consulta",
+      "api": "R16",
+      "method": "GET",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000039"
+    },
+    {
+      "id": "R16-sin-capacidad",
+      "api": "R16",
+      "method": "GET",
+      "statusCode": 403,
+      "expected": 403,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:0000003A"
+    },
+    {
+      "id": "R16-sin-token",
+      "api": "R16",
+      "method": "GET",
+      "statusCode": 401,
+      "expected": 401,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:0000003B"
+    },
+    {
+      "id": "R17-consulta",
+      "api": "R17",
+      "method": "GET",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:0000003C"
+    },
+    {
+      "id": "R17-sin-capacidad",
+      "api": "R17",
+      "method": "GET",
+      "statusCode": 403,
+      "expected": 403,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:0000003D"
+    },
+    {
+      "id": "R17-sin-token",
+      "api": "R17",
+      "method": "GET",
+      "statusCode": 401,
+      "expected": 401,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:0000003E"
+    },
+    {
+      "id": "R18-consulta",
+      "api": "R18",
+      "method": "GET",
+      "statusCode": 200,
+      "expected": 200,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:0000003F"
+    },
+    {
+      "id": "R18-sin-capacidad",
+      "api": "R18",
+      "method": "GET",
+      "statusCode": 403,
+      "expected": 403,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000040"
+    },
+    {
+      "id": "R18-sin-token",
+      "api": "R18",
+      "method": "GET",
+      "statusCode": 401,
+      "expected": 401,
+      "passed": true,
+      "requestId": "0HNQNKCSUU5TH:00000041"
+    }
+  ],
+  "realDatabaseRbacWrites": 0,
+  "limits": [
+    "Login contra el host configurado y ejecución RBAC contra fixture independiente; no ejecuta React ni acredita despliegue productivo."
+  ],
+  "hostStopped": true,
+  "databaseAssertions": [
+    {
+      "api": "R12",
+      "eventCount": 1,
+      "actorVerified": 141,
+      "statesVerified": true,
+      "originalHttpVerified": true,
+      "effectiveImpactVerified": 0
+    },
+    {
+      "api": "R13",
+      "eventCount": 1,
+      "actorVerified": 141,
+      "statesVerified": true,
+      "originalHttpVerified": true,
+      "effectiveImpactVerified": 0
+    },
+    {
+      "api": "R14",
+      "eventCount": 1,
+      "actorVerified": 141,
+      "statesVerified": true,
+      "originalHttpVerified": true,
+      "effectiveImpactVerified": 0
+    },
+    {
+      "api": "R08",
+      "eventCount": 1,
+      "actorVerified": 141,
+      "statesVerified": true,
+      "originalHttpVerified": true,
+      "effectiveImpactVerified": 0
+    },
+    {
+      "api": "R09",
+      "eventCount": 1,
+      "actorVerified": 141,
+      "statesVerified": true,
+      "originalHttpVerified": true,
+      "effectiveImpactVerified": 0
+    },
+    {
+      "api": "R15",
+      "eventCount": 1,
+      "actorVerified": 141,
+      "statesVerified": true,
+      "originalHttpVerified": true,
+      "effectiveImpactVerified": 0
+    }
+  ],
+  "finalProfileAndMembershipVerified": true,
+  "otherProfilesPreserved": true,
+  "fixtureDeleted": true
+}

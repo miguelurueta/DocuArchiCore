@@ -1,0 +1,155 @@
+{
+  "api": "R09",
+  "scenario": "revocar_vinculo_ausente",
+  "recordedAtUtc": "2026-12-10T22:06:44.545Z",
+  "database": "docuarchi",
+  "actorId": 141,
+  "recipientId": 141,
+  "profileId": 9,
+  "outcome": "passed",
+  "readBefore": {
+    "statusCode": 200,
+    "body": {
+      "success": true,
+      "message": "OK",
+      "data": [],
+      "meta": {
+        "Total": 0,
+        "Page": 1,
+        "PageSize": 25,
+        "Status": "success",
+        "RequestId": "0HNQN0PDVSOA4:00000002",
+        "ResponseVersion": null,
+        "RetryAfterMs": null,
+        "Metadata": null
+      },
+      "errors": null
+    }
+  },
+  "review": {
+    "statusCode": 200,
+    "impact": {
+      "Operacion": "revocar",
+      "EstadoAnterior": "ausente",
+      "EstadoActual": "ausente",
+      "HuellaImpacto": "74fc45bb615f742dd9018bf14b5dceea8b4e3666209d30eb968046cd5119d612",
+      "UsuariosAfectados": 0,
+      "RequiereNuevoLogin": false
+    }
+  },
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:3966/api/administracion/seguridad/rbac/usuarios/141/perfiles/PERFIL_REVISION_RBAC_20261210/revocar",
+    "body": {
+      "Motivo": "Prueba real de revocar vinculo ausente solicitada por el usuario; responsable 141.",
+      "EstadoEsperado": "ausente",
+      "HuellaImpactoEsperada": "74fc45bb615f742dd9018bf14b5dceea8b4e3666209d30eb968046cd5119d612"
+    }
+  },
+  "actualStatus": 200,
+  "response": {
+    "success": true,
+    "message": "OK",
+    "data": {
+      "CambioAplicado": false,
+      "EstadoAnterior": "ausente",
+      "EstadoActual": "ausente",
+      "Reproducido": false,
+      "UsuariosAfectados": 0,
+      "RequiereNuevoLogin": false
+    },
+    "meta": {
+      "Total": 0,
+      "Page": 0,
+      "PageSize": 0,
+      "Status": "success",
+      "RequestId": "0HNQN0PDVSOA4:00000004",
+      "ResponseVersion": null,
+      "RetryAfterMs": null,
+      "Metadata": null
+    },
+    "errors": null
+  },
+  "before": {
+    "profile": {
+      "id_perfil": 9,
+      "codigo": "PERFIL_REVISION_RBAC_20261210",
+      "nombre": "Perfil de revision RBAC editado",
+      "descripcion": "Nombre y descripcion actualizados mediante la API de edicion de perfiles.",
+      "activo": true,
+      "creado_por": 141,
+      "creado_en": "2026-12-10T16:50:49",
+      "actualizado_por": 141,
+      "actualizado_en": "2026-12-10T20:51:46"
+    },
+    "linkRows": 0,
+    "auditEvents": 4
+  },
+  "after": {
+    "profile": {
+      "id_perfil": 9,
+      "codigo": "PERFIL_REVISION_RBAC_20261210",
+      "nombre": "Perfil de revision RBAC editado",
+      "descripcion": "Nombre y descripcion actualizados mediante la API de edicion de perfiles.",
+      "activo": true,
+      "creado_por": 141,
+      "creado_en": "2026-12-10T16:50:49",
+      "actualizado_por": 141,
+      "actualizado_en": "2026-12-10T20:51:46"
+    },
+    "linkRows": 0,
+    "auditEvents": 5,
+    "lastEvent": {
+      "id_evento": 10,
+      "familia": "usuario_perfil",
+      "operacion": "revocar",
+      "id_actor": 141,
+      "id_destinatario": 141,
+      "estado_anterior": "ausente",
+      "estado_actual": "ausente",
+      "cambio_aplicado": false,
+      "estado_http": 200,
+      "request_id": "0HNQN0PDVSOA4:00000004",
+      "fecha_utc": "2026-12-10T22:06:44"
+    }
+  },
+  "readAfter": {
+    "statusCode": 200,
+    "body": {
+      "success": true,
+      "message": "OK",
+      "data": [],
+      "meta": {
+        "Total": 0,
+        "Page": 1,
+        "PageSize": 25,
+        "Status": "success",
+        "RequestId": "0HNQN0PDVSOA4:00000005",
+        "ResponseVersion": null,
+        "RetryAfterMs": null,
+        "Metadata": null
+      },
+      "errors": null
+    }
+  },
+  "assertions": {
+    "http200": true,
+    "noChange": true,
+    "statesRemainAbsent": true,
+    "sqlLinkRemainsAbsent": true,
+    "profileUnchanged": true,
+    "profileStillActive": true,
+    "oneNoopEvent": true,
+    "auditStates": true,
+    "auditPeople": true,
+    "auditCorrelation": true,
+    "permissionsUnchanged": true,
+    "otherProfilesAndAssignmentsPreserved": true,
+    "noEffectiveAccessChange": true,
+    "readAfterConfirmsAbsence": true
+  },
+  "verificationSql": "SELECT *\nFROM docuarchi.adm_usuario_perfil\nWHERE id_Remit_Dest_Int = 141 AND id_perfil = 9;",
+  "auditSql": "SELECT id_evento, operacion, id_actor, id_destinatario, estado_anterior, estado_actual, cambio_aplicado, fecha_utc\nFROM docuarchi.adm_rbac_gestion_evento\nWHERE id_perfil = 9\nORDER BY id_evento;",
+  "authorization": "Usuario: continua con Revocar al 141, 200 sin cambios porque no existia vinculo",
+  "localReport": ".tmp/scrum505-validacion-visible/PERFIL_REVISION_RBAC_20261210/revocar-ausente.html"
+}

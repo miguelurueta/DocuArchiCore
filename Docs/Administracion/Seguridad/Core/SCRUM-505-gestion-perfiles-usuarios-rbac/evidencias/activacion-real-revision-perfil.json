@@ -1,0 +1,168 @@
+{
+  "api": "R14",
+  "recordedAtUtc": "2026-12-10T20:51:46.469Z",
+  "database": "docuarchi",
+  "actorId": 141,
+  "id": 9,
+  "review": {
+    "statusCode": 200,
+    "impact": {
+      "Operacion": "activar",
+      "EstadoAnterior": "inactivo",
+      "EstadoActual": "activo",
+      "HuellaImpacto": "8777834f4959c73b32fa5a3215105b38ed510f57d445b3f5577abfe48d1779bc",
+      "UsuariosAfectados": 0,
+      "RequiereNuevoLogin": false
+    }
+  },
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:46838/api/administracion/seguridad/rbac/perfiles/PERFIL_REVISION_RBAC_20261210/activar",
+    "body": {
+      "Motivo": "Prueba real de activar perfil solicitada por el usuario; responsable 141.",
+      "EstadoEsperado": "inactivo",
+      "HuellaImpactoEsperada": "8777834f4959c73b32fa5a3215105b38ed510f57d445b3f5577abfe48d1779bc"
+    }
+  },
+  "actualStatus": 200,
+  "response": {
+    "success": true,
+    "message": "OK",
+    "data": {
+      "CambioAplicado": true,
+      "EstadoAnterior": "inactivo",
+      "EstadoActual": "activo",
+      "Reproducido": false,
+      "UsuariosAfectados": 0,
+      "RequiereNuevoLogin": false
+    },
+    "meta": {
+      "Total": 0,
+      "Page": 0,
+      "PageSize": 0,
+      "Status": "success",
+      "RequestId": "0HNQMRDGST8B4:00000003",
+      "ResponseVersion": null,
+      "RetryAfterMs": null,
+      "Metadata": null
+    },
+    "errors": null
+  },
+  "outcome": "passed",
+  "before": {
+    "id_perfil": 9,
+    "codigo": "PERFIL_REVISION_RBAC_20261210",
+    "nombre": "Perfil de revision RBAC editado",
+    "descripcion": "Nombre y descripcion actualizados mediante la API de edicion de perfiles.",
+    "activo": false,
+    "creado_por": 141,
+    "creado_en": "2026-12-10T16:50:49",
+    "actualizado_por": 141,
+    "actualizado_en": "2026-12-10T19:50:13"
+  },
+  "after": {
+    "id_perfil": 9,
+    "codigo": "PERFIL_REVISION_RBAC_20261210",
+    "nombre": "Perfil de revision RBAC editado",
+    "descripcion": "Nombre y descripcion actualizados mediante la API de edicion de perfiles.",
+    "activo": true,
+    "creado_por": 141,
+    "creado_en": "2026-12-10T16:50:49",
+    "actualizado_por": 141,
+    "actualizado_en": "2026-12-10T20:51:46"
+  },
+  "audit": [
+    {
+      "id_evento": 6,
+      "familia": "perfil",
+      "operacion": "crear",
+      "id_actor": 141,
+      "id_destinatario": null,
+      "estado_anterior": "ausente",
+      "estado_actual": "inactivo",
+      "cambio_aplicado": true,
+      "estado_http": 201,
+      "request_id": "0HNQMRDGST8B1:00000002",
+      "fecha_utc": "2026-12-10T16:50:49"
+    },
+    {
+      "id_evento": 7,
+      "familia": "perfil",
+      "operacion": "editar",
+      "id_actor": 141,
+      "id_destinatario": null,
+      "estado_anterior": "inactivo",
+      "estado_actual": "inactivo",
+      "cambio_aplicado": true,
+      "estado_http": 200,
+      "request_id": "0HNQMRDGST8B2:00000002",
+      "fecha_utc": "2026-12-10T19:50:13"
+    },
+    {
+      "id_evento": 8,
+      "familia": "perfil",
+      "operacion": "activar",
+      "id_actor": 141,
+      "id_destinatario": null,
+      "estado_anterior": "inactivo",
+      "estado_actual": "activo",
+      "cambio_aplicado": true,
+      "estado_http": 200,
+      "request_id": "0HNQMRDGST8B4:00000003",
+      "fecha_utc": "2026-12-10T20:51:46"
+    }
+  ],
+  "readAfter": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "message": "OK",
+      "data": {
+        "Id": 9,
+        "Codigo": "PERFIL_REVISION_RBAC_20261210",
+        "Nombre": "Perfil de revision RBAC editado",
+        "Descripcion": "Nombre y descripcion actualizados mediante la API de edicion de perfiles.",
+        "Activo": true,
+        "PermisosVinculados": 0,
+        "PermisosActivos": 0,
+        "UsuariosVinculados": 0,
+        "UsuariosActivos": 0,
+        "CreadoEn": "2026-12-10T16:50:49",
+        "CreadoPor": 141,
+        "ActualizadoEn": "2026-12-10T20:51:46",
+        "ActualizadoPor": 141
+      },
+      "meta": {
+        "Total": 1,
+        "Page": 1,
+        "PageSize": 25,
+        "Status": "success",
+        "RequestId": "0HNQMRDGST8B4:00000004",
+        "ResponseVersion": null,
+        "RetryAfterMs": null,
+        "Metadata": null
+      },
+      "errors": null
+    }
+  },
+  "assertions": {
+    "http200": true,
+    "changed": true,
+    "transition": true,
+    "activePersisted": true,
+    "metadataPreserved": true,
+    "creationPreserved": true,
+    "updateAuthor": true,
+    "oneNewAuditEvent": true,
+    "auditStates": true,
+    "auditCorrelation": true,
+    "relationshipsPreserved": true,
+    "otherProfilesPreserved": true,
+    "noEffectiveAccessChange": true,
+    "readAfterMatches": true
+  },
+  "verificationSql": "SELECT id_perfil, codigo, nombre, activo, actualizado_por, actualizado_en\nFROM docuarchi.adm_perfil\nWHERE id_perfil = 9;",
+  "authorization": "Usuario: Activar perfil 200 Activado continua",
+  "retainedActiveForUserReview": true,
+  "newAuditEventId": 8
+}

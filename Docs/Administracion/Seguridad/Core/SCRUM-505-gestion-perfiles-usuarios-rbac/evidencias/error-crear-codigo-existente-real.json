@@ -1,0 +1,68 @@
+{
+  "issueKey": "SCRUM-505",
+  "recordedAtUtc": "2026-12-10T16:37:09.994Z",
+  "outcome": "passed",
+  "database": "docuarchi",
+  "httpStatus": 409,
+  "body": {
+    "success": false,
+    "message": "RBAC_ESTADO_EN_CONFLICTO",
+    "data": null,
+    "meta": {
+      "Total": 0,
+      "Page": 0,
+      "PageSize": 0,
+      "Status": "error",
+      "RequestId": "0HNQMRDGST8AV:00000002",
+      "ResponseVersion": null,
+      "RetryAfterMs": null,
+      "Metadata": {
+        "Stage": "concurrencia",
+        "Operation": "crear_perfil",
+        "TechnicalCode": "RBAC_PERFIL_CODIGO_EXISTENTE",
+        "TechnicalDetail": "La comprobación previa encontró un perfil con un código equivalente en la base de datos. No se creó otro perfil.",
+        "CommitAttempted": false,
+        "CommitConfirmed": false,
+        "SecondaryFailure": false
+      }
+    },
+    "errors": [
+      {
+        "Type": "Rbac",
+        "Code": "RBAC_ESTADO_EN_CONFLICTO",
+        "Message": "RBAC_ESTADO_EN_CONFLICTO",
+        "UserMessage": "Ya existe un perfil con ese código. Use un código diferente para crear el perfil.",
+        "Field": null
+      }
+    ]
+  },
+  "assertions": {
+    "http409": true,
+    "successFalse": true,
+    "code": true,
+    "userMessage": true,
+    "requestId": true,
+    "mensajeEspecifico": true,
+    "codigoCausaEspecifico": true,
+    "technicalDiagnostic": true,
+    "noNewProfile": true,
+    "noNewAuditEvent": true,
+    "existingBusinessUnchanged": true
+  },
+  "source": {
+    "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
+    "sha256": "e9eb248e371fd618a5058bcd96ecc7ef55ab406c6a0e70f02f6b2815b90ccbda"
+  },
+  "runtime": {
+    "issueKey": "SCRUM-505",
+    "pid": 20664,
+    "port": 46838,
+    "baseUrl": "http://127.0.0.1:46838",
+    "environment": "Production",
+    "startedAtUtc": "2026-12-10T16:33:52.753Z"
+  },
+  "limits": [
+    "Prueba negativa real sobre codigo E2E ya existente; no se crearon filas ni eventos.",
+    "No acredita un despliegue productivo remoto."
+  ]
+}

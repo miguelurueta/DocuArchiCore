@@ -1,0 +1,146 @@
+{
+  "issueKey": "SCRUM-505",
+  "recordedAtUtc": "2026-12-11T00:21:57.561279+00:00",
+  "tests": {
+    "notExecuted": 0,
+    "failed": 0,
+    "total": 206,
+    "passed": 206
+  },
+  "serverVersion": "5.1.37-community",
+  "fixtureDeleted": true,
+  "productionDatabaseWrites": 0,
+  "mode": "Production HTTP real y MySQL aislado; JWT de fixture validado criptograficamente",
+  "sources": [
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Administracion/Seguridad/Rbac/RbacComandoCompartido.cs",
+      "sha256": "9b9edff5bb400d6f83f3b2c8ce15ef2d06c6161410f4bee54503dd540906d5b1"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Administracion/Seguridad/Rbac/RbacGestionPerfilesModels.cs",
+      "sha256": "22be06833788b74ba8792eab1c613d840805d82a7d942bdc2357be550d6c5d01"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Administracion/Seguridad/Rbac/RbacGestionPerfilesDtos.cs",
+      "sha256": "d55f2837f96a853d34d23412f80342a6f282d228a9d1581fbf73ca37889c4662"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Administracion/Seguridad/Rbac/RbacAdministracionConsultasDtos.cs",
+      "sha256": "8fac7b93c503a56244647e16fa7092effaeaf82dd467e46d5200bcdeabc99f08"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Administracion/Seguridad/Rbac/RbacImpactoGestionService.cs",
+      "sha256": "ae6d17b92d8fa814188bfaaab6afaa54db7e002c448b20f29a1d95a6305c4fab"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs",
+      "sha256": "87ee442ee2254098214467fc5bad71f3e0d00d090d340caea94dae2b7d6d8e14"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Administracion/Seguridad/Rbac/RbacRegistroComandoRepository.cs",
+      "sha256": "3dff9bd05a257cefff0cab75f4286b9b1993d8db7bdab7e93a5ab0b4ce6caf3c"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs",
+      "sha256": "95b37119245cd79efeb4a7e8e3d57f4b5be63730d6f02b0069b5138ac3f7294c"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Administracion/Seguridad/Rbac/RbacGestionPerfilesRepository.cs",
+      "sha256": "8e24cdd77550f9d3ec2eb18c3fdfbb146354ee8fe3edf73f3f2dbbe213d0d388"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs",
+      "sha256": "c6400572e0390a6ee60a12e59036f905fddfb788dc8fde961ff1b7bc2718bf39"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Administracion/Seguridad/Rbac/RbacAdministracionMapping.cs",
+      "sha256": "20b707c1d5517f5cd0f75ff45ee0996c3c5c165fa729793b80ae89d4d544f6b1"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs",
+      "sha256": "287db007fbffe3b140b972f8f2a2fad94f02cf5d4a8918f912de1e94daf9d304"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Controllers/Administracion/Seguridad/Rbac/RbacGestionPerfilesController.cs",
+      "sha256": "fc09324a04968831640f80c5d7ada1e9e59a3b3efafedab7e6dce6fe235a522a"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Infrastructure/DependencyInjection/AdministracionServiceCollectionExtensions.cs",
+      "sha256": "62b7164d962aa205514490132e7df5ac6fda58babffd41b4b03143ada2604553"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "tests/DocuArchi.Api.Tests/Administracion/RbacHttpProductionTests.cs",
+      "sha256": "f51219602d2d96b12f44da2142451881b73767c608e54a8ea6a32920d3eea012"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "tests/DocuArchi.Api.Tests/Administracion/RbacGestionPerfilesTests.cs",
+      "sha256": "664020fdadad3c29da6c0faa23e06dbdce0d31615930e9aa470f5700f68f8b20"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "tests/DocuArchi.Api.Tests/Administracion/RbacGestionPerfilesMysqlTests.cs",
+      "sha256": "da538d47f1af2bbad387611a9da54b9af86dead6b05ac6614990198ec20f6cd0"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "tests/DocuArchi.Api.Tests/Administracion/RbacGestionIdempotenciaMysqlTests.cs",
+      "sha256": "d45ddabca18a88dceae295799ba43f9935a33173cbe834c0f2540729b564e517"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
+      "sha256": "564de8baa99ca492f6ec5026d5e95c4d13b078166e03eea40d2c21b2be57c531"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "tests/DocuArchi.Api.Tests/Administracion/RbacValidacionGestionPerfilesTests.cs",
+      "sha256": "706733a0edfa19c07f32dfdf9a2a4a8b992ab8b2573ab1e4f20e54d4474fad99"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "tests/DocuArchi.Api.Tests/Administracion/RbacMetadatosYOpenApiTests.cs",
+      "sha256": "1e26156d027049d79b5949b0f02fb7e1abe7d6a13e88d2cab13a48ba04b5062b"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "tests/DocuArchi.Api.Tests/Administracion/RbacMetadatosMysqlTests.cs",
+      "sha256": "5ea4212e0c517b49214f345cf83a04a81c9a2b13a6c117cc78180a1801c47eb5"
+    }
+  ],
+  "commands": [
+    "dotnet test ../DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore -p:OutDir=<Core>/.tmp/scrum505-build/ --filter FullyQualifiedName~DocuArchi.Api.Tests.Administracion",
+    "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath <perfil-privado> -NoBuild"
+  ],
+  "limits": [
+    "El fallo de confirmacion se inyecta en el limite de la unidad despues de commit real; no simula averia fisica del servidor.",
+    "No acredita interfaz React ni despliegue productivo.",
+    "Build integrado final, CI y entrega final conservan validacion propia."
+  ],
+  "httpReal": {
+    "queries": 10,
+    "outcome": "passed",
+    "mocks": false,
+    "authentication": "login-real",
+    "apis": 16,
+    "requests": 64,
+    "commands": 6
+  },
+  "httpEvidence": "e2e-http-por-api.json",
+  "realLoginEvidence": "regresion-login-real.json"
+}

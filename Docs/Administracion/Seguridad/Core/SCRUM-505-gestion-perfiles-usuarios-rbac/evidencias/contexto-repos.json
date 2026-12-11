@@ -1,0 +1,88 @@
+{
+  "issue": "SCRUM-505",
+  "atUtc": "2026-12-10T00:26:26.088057+00:00",
+  "repos": [
+    {
+      "name": "DocuArchiCore",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+      "head": "c9107228098db8601531fae400bae7042e6b9f23",
+      "branch": "scrum-505-rbac-02-gestionar-perfiles-y-asignacione",
+      "role": "coordinator-api-core",
+      "project": "DocuArchiCore.csproj",
+      "status": [
+        "M openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/tasks.md",
+        "?? Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/",
+        "?? openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/"
+      ]
+    },
+    {
+      "name": "DocuArchi.Api",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+      "head": "d3bb3753fe26b8978d66947f2c259a20d2c3dd44",
+      "branch": "main",
+      "role": "api-boundary",
+      "project": "DocuArchi.Api.csproj",
+      "status": [
+        "M DocuArchi.Api.csproj.user",
+        " M appsettings.Development.json"
+      ]
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore.Abstractions",
+      "head": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "branch": "main",
+      "role": "abstractions-contracts",
+      "project": "DocuArchiCore.Abstractions.csproj",
+      "status": [
+        "?? packages.lock.json"
+      ]
+    },
+    {
+      "name": "MiApp.DTOs",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs",
+      "head": "daddcc7ca357bcb9d43e9afdf420c5631dd01c90",
+      "branch": "main",
+      "role": "dto-contracts",
+      "project": "MiApp.DTOs.csproj",
+      "status": []
+    },
+    {
+      "name": "MiApp.Models",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+      "head": "bef1dac5208fcd103267be99b39c21a2324e8292",
+      "branch": "main",
+      "role": "domain-data-models",
+      "project": "MiApp.Models.csproj",
+      "status": []
+    },
+    {
+      "name": "MiApp.Repository",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+      "head": "e089614cef42a049616723db2fa9732b3c3c317a",
+      "branch": "main",
+      "role": "persistence",
+      "project": "MiApp.Repository.csproj",
+      "status": []
+    },
+    {
+      "name": "MiApp.Services",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "head": "5510036ee9a4d6da49daa469c7cb9812bcfe1f4b",
+      "branch": "main",
+      "role": "application-services",
+      "project": "MiApp.Services.csproj",
+      "status": []
+    },
+    {
+      "name": "DocuArchiCore.Web",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore.Web",
+      "head": "355b35769cac8493dcea05990e6caea6487796fd",
+      "branch": "main",
+      "role": "legacy-ui-shell",
+      "project": "DocuArchiCore.Web.csproj",
+      "statusCount": 432,
+      "statusOmittedReason": "Área sin impacto; no publicar inventario de cambios ajenos del repositorio contenedor."
+    }
+  ]
+}

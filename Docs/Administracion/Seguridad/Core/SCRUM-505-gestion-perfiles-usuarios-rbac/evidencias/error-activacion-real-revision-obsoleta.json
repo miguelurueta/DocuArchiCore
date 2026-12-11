@@ -1,0 +1,96 @@
+{
+  "api": "R14",
+  "scenario": "activar_con_estado_y_huella_anteriores",
+  "recordedAtUtc": "2026-12-10T20:54:31.447Z",
+  "database": "docuarchi",
+  "actorId": 141,
+  "id": 9,
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:46838/api/administracion/seguridad/rbac/perfiles/PERFIL_REVISION_RBAC_20261210/activar",
+    "body": {
+      "Motivo": "Prueba E2E de error al activar con revision anterior; usuario 141.",
+      "EstadoEsperado": "inactivo",
+      "HuellaImpactoEsperada": "8777834f4959c73b32fa5a3215105b38ed510f57d445b3f5577abfe48d1779bc"
+    },
+    "idempotency": "Nueva clave; no es replay de la activacion anterior"
+  },
+  "actualStatus": 409,
+  "response": {
+    "success": false,
+    "message": "RBAC_ESTADO_EN_CONFLICTO",
+    "data": null,
+    "meta": {
+      "Total": 0,
+      "Page": 0,
+      "PageSize": 0,
+      "Status": "error",
+      "RequestId": "0HNQMRDGST8B5:00000002",
+      "ResponseVersion": null,
+      "RetryAfterMs": null,
+      "Metadata": {
+        "Stage": "concurrencia",
+        "Operation": "comparar_revision",
+        "TechnicalCode": "NO_ADDITIONAL_CAUSE",
+        "TechnicalDetail": "No hay una causa técnica adicional disponible para exposición.",
+        "CommitAttempted": false,
+        "CommitConfirmed": false,
+        "SecondaryFailure": false
+      }
+    },
+    "errors": [
+      {
+        "Type": "Rbac",
+        "Code": "RBAC_ESTADO_EN_CONFLICTO",
+        "Message": "RBAC_ESTADO_EN_CONFLICTO",
+        "UserMessage": "La operación no coincide con el estado o la clave registrados.",
+        "Field": null
+      }
+    ]
+  },
+  "outcome": "passed",
+  "before": {
+    "id_perfil": 9,
+    "codigo": "PERFIL_REVISION_RBAC_20261210",
+    "nombre": "Perfil de revision RBAC editado",
+    "descripcion": "Nombre y descripcion actualizados mediante la API de edicion de perfiles.",
+    "activo": true,
+    "creado_por": 141,
+    "creado_en": "2026-12-10T16:50:49",
+    "actualizado_por": 141,
+    "actualizado_en": "2026-12-10T20:51:46"
+  },
+  "after": {
+    "id_perfil": 9,
+    "codigo": "PERFIL_REVISION_RBAC_20261210",
+    "nombre": "Perfil de revision RBAC editado",
+    "descripcion": "Nombre y descripcion actualizados mediante la API de edicion de perfiles.",
+    "activo": true,
+    "creado_por": 141,
+    "creado_en": "2026-12-10T16:50:49",
+    "actualizado_por": 141,
+    "actualizado_en": "2026-12-10T20:51:46"
+  },
+  "auditBefore": 3,
+  "auditAfter": 3,
+  "assertions": {
+    "http409": true,
+    "failedEnvelope": true,
+    "conflictCode": true,
+    "userMessage": true,
+    "requestId": true,
+    "exactOperation": true,
+    "diagnosticPresent": true,
+    "remainsActive": true,
+    "profileUnchanged": true,
+    "auditUnchanged": true,
+    "relationshipsUnchanged": true,
+    "otherProfilesUnchanged": true
+  },
+  "messageAssessment": {
+    "generic": true,
+    "reason": "El rechazo protege frente a la revision obsoleta. El mensaje funcional no explica que debe recargarse el estado y revisar el impacto; no inferir que activar un perfil ya activo siempre es error."
+  },
+  "messageQualityOutcome": "pending_specific_revision_conflict_message",
+  "localReport": ".tmp/scrum505-validacion-visible/PERFIL_REVISION_RBAC_20261210/activar-error.html"
+}

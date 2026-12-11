@@ -1,0 +1,97 @@
+{
+  "api": "R13",
+  "scenario": "edicion_con_nombre_esperado_obsoleto",
+  "recordedAtUtc": "2026-12-10T19:56:25.610Z",
+  "database": "docuarchi",
+  "actorId": 141,
+  "id": 9,
+  "request": {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:46838/api/administracion/seguridad/rbac/perfiles/PERFIL_REVISION_RBAC_20261210",
+    "body": {
+      "Nombre": "Nombre que no debe persistirse",
+      "Descripcion": "Descripcion que no debe guardarse por conflicto de concurrencia.",
+      "NombreEsperado": "Perfil de revision RBAC",
+      "DescripcionEsperada": "Nombre y descripcion actualizados mediante la API de edicion de perfiles.",
+      "Motivo": "Prueba E2E de error por metadatos desactualizados; usuario 141.",
+      "EstadoEsperado": "inactivo"
+    }
+  },
+  "actualStatus": 409,
+  "response": {
+    "success": false,
+    "message": "RBAC_ESTADO_EN_CONFLICTO",
+    "data": null,
+    "meta": {
+      "Total": 0,
+      "Page": 0,
+      "PageSize": 0,
+      "Status": "error",
+      "RequestId": "0HNQMRDGST8B3:00000002",
+      "ResponseVersion": null,
+      "RetryAfterMs": null,
+      "Metadata": {
+        "Stage": "concurrencia",
+        "Operation": "comparar_metadatos",
+        "TechnicalCode": "NO_ADDITIONAL_CAUSE",
+        "TechnicalDetail": "No hay una causa técnica adicional disponible para exposición.",
+        "CommitAttempted": false,
+        "CommitConfirmed": false,
+        "SecondaryFailure": false
+      }
+    },
+    "errors": [
+      {
+        "Type": "Rbac",
+        "Code": "RBAC_ESTADO_EN_CONFLICTO",
+        "Message": "RBAC_ESTADO_EN_CONFLICTO",
+        "UserMessage": "La operación no coincide con el estado o la clave registrados.",
+        "Field": null
+      }
+    ]
+  },
+  "outcome": "passed",
+  "before": {
+    "id_perfil": 9,
+    "codigo": "PERFIL_REVISION_RBAC_20261210",
+    "nombre": "Perfil de revision RBAC editado",
+    "descripcion": "Nombre y descripcion actualizados mediante la API de edicion de perfiles.",
+    "activo": false,
+    "creado_por": 141,
+    "creado_en": "2026-12-10T16:50:49",
+    "actualizado_por": 141,
+    "actualizado_en": "2026-12-10T19:50:13"
+  },
+  "after": {
+    "id_perfil": 9,
+    "codigo": "PERFIL_REVISION_RBAC_20261210",
+    "nombre": "Perfil de revision RBAC editado",
+    "descripcion": "Nombre y descripcion actualizados mediante la API de edicion de perfiles.",
+    "activo": false,
+    "creado_por": 141,
+    "creado_en": "2026-12-10T16:50:49",
+    "actualizado_por": 141,
+    "actualizado_en": "2026-12-10T19:50:13"
+  },
+  "auditBefore": 2,
+  "auditAfter": 2,
+  "assertions": {
+    "http409": true,
+    "failedEnvelope": true,
+    "conflictCode": true,
+    "userMessage": true,
+    "requestId": true,
+    "exactOperation": true,
+    "diagnosticPresent": true,
+    "profileUnchanged": true,
+    "auditUnchanged": true,
+    "relationshipsUnchanged": true,
+    "otherProfilesUnchanged": true
+  },
+  "messageAssessment": {
+    "generic": true,
+    "reason": "El contexto tecnico identifica comparar_metadatos; revisar si el mensaje funcional explica que el perfil cambio desde su lectura y debe recargarse."
+  },
+  "messageQualityOutcome": "pending_specific_functional_message",
+  "localReport": ".tmp/scrum505-validacion-visible/PERFIL_REVISION_RBAC_20261210/editar-error.html"
+}

@@ -1,0 +1,67 @@
+{
+  "issueKey": "SCRUM-505",
+  "reviewedBy": "Codex",
+  "recordedAtUtc": "2026-12-11T14:46:24.274108+00:00",
+  "scope": "Corrección documental incremental; no se modificó código productivo ni se repitieron pruebas de runtime.",
+  "documentationReview": {
+    "status": "passed",
+    "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-review -- SCRUM-505",
+    "reviewedAtUtc": "2026-12-11T14:45:10.1747681Z",
+    "findings": [],
+    "localReport": "Tools/jira-open/.opsxj/local-documentation/c1e70dce717da4e84850.json",
+    "sourceDigest": "1a4b7ccca0da608d4201100d8f735ea11d5a65a909095c0acd68ecc1aae48cae",
+    "fingerprint": "ee98e66bbcbda2e74ffb343c00754b03390547328dbb501b85aba33a2348170a",
+    "cached": false,
+    "symbols": 445,
+    "diagrams": 36,
+    "useCases": 9,
+    "pending": [],
+    "heads": [
+      {
+        "repo": "MiApp.DTOs",
+        "head": "3f5a3310a3f9d98891a1b69aaadd88f61a6fac60"
+      },
+      {
+        "repo": "MiApp.Models",
+        "head": "3c1ad57547c51f1fd5a31bb8d1b92e3d34a039e6"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "head": "3c9c8ee4e87486cf91a3f21734fbf065bc0352e8"
+      },
+      {
+        "repo": "MiApp.Services",
+        "head": "15b17da935cb5384dde9ad463a406dd030c53b2b"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "head": "5d65c8144dc432132f887e459705ddb722ad204d"
+      }
+    ]
+  },
+  "readabilityReview": {
+    "status": "passed",
+    "members": 47,
+    "findings": [],
+    "command": "npm.cmd --prefix Tools/jira-open run opsxj:code-readability -- -RequestPath <ruta absoluta de scrum505-leg-cierre-verify.json> -Verify"
+  },
+  "apiErrorEvidenceIntegrity": {
+    "status": "passed",
+    "requirements": 8,
+    "filesChecked": 24,
+    "note": "Se conservaron los 24 hashes code/test/result del registro aprobado; este control no es una nueva ejecución de sus pruebas."
+  },
+  "repositoryPullRequest": {
+    "url": "https://github.com/miguelurueta/MiApp.Repository/pull/237",
+    "headSha": "3c9c8ee4e87486cf91a3f21734fbf065bc0352e8",
+    "workflowRunId": 48684282070,
+    "conclusion": "success",
+    "mergeAuthorization": "pending",
+    "limits": "El trabajo repo_build compila; su paso Test backend solution se omitió. No se le atribuyen las 206 pruebas locales."
+  },
+  "limits": [
+    "Publicación de Services/API pendiente de la fusión autorizada de dependencias.",
+    "Reconstrucción de SHA mergeados, entrega local final y despliegue productivo no acreditados por esta revisión documental.",
+    "La evidencia global de validación corresponde a SCRUM-504; no se renombró ni se presentó como válida para SCRUM-505."
+  ]
+}

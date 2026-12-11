@@ -1,0 +1,211 @@
+{
+  "issueKey": "SCRUM-505",
+  "checkedAtUtc": "2026-12-10T00:05:38.219Z",
+  "mode": "read_only",
+  "destination": {
+    "host": "localhost",
+    "base_actual": "docuarchi",
+    "version_motor": "5.1.37-community",
+    "puerto": 3306
+  },
+  "profile": [
+    {
+      "id_perfil": 3,
+      "codigo": "ADMIN_SEGURIDAD_RBAC",
+      "activo": true
+    }
+  ],
+  "checks": [
+    {
+      "code": "ADM_RBAC_ASIGNAR",
+      "group": "original",
+      "exists": true,
+      "permissionActive": true,
+      "moduleCorrect": true,
+      "profileLinkActive": true,
+      "unique": true
+    },
+    {
+      "code": "ADM_RBAC_REVOCAR",
+      "group": "original",
+      "exists": true,
+      "permissionActive": true,
+      "moduleCorrect": true,
+      "profileLinkActive": true,
+      "unique": true
+    },
+    {
+      "code": "ADM_RBAC_CONSULTAR",
+      "group": "original",
+      "exists": true,
+      "permissionActive": true,
+      "moduleCorrect": true,
+      "profileLinkActive": true,
+      "unique": true
+    },
+    {
+      "code": "ADM_RBAC_AUDITORIA_CONSULTAR",
+      "group": "original",
+      "exists": true,
+      "permissionActive": true,
+      "moduleCorrect": true,
+      "profileLinkActive": true,
+      "unique": true
+    },
+    {
+      "code": "ADM_RBAC_USUARIO_ASIGNAR",
+      "group": "scrum505",
+      "exists": true,
+      "permissionActive": true,
+      "moduleCorrect": true,
+      "profileLinkActive": true,
+      "unique": true
+    },
+    {
+      "code": "ADM_RBAC_USUARIO_REVOCAR",
+      "group": "scrum505",
+      "exists": true,
+      "permissionActive": true,
+      "moduleCorrect": true,
+      "profileLinkActive": true,
+      "unique": true
+    },
+    {
+      "code": "ADM_RBAC_PERFIL_CREAR",
+      "group": "scrum505",
+      "exists": true,
+      "permissionActive": true,
+      "moduleCorrect": true,
+      "profileLinkActive": true,
+      "unique": true
+    },
+    {
+      "code": "ADM_RBAC_PERFIL_EDITAR",
+      "group": "scrum505",
+      "exists": true,
+      "permissionActive": true,
+      "moduleCorrect": true,
+      "profileLinkActive": true,
+      "unique": true
+    },
+    {
+      "code": "ADM_RBAC_PERFIL_ESTADO",
+      "group": "scrum505",
+      "exists": true,
+      "permissionActive": true,
+      "moduleCorrect": true,
+      "profileLinkActive": true,
+      "unique": true
+    }
+  ],
+  "rows": [
+    {
+      "id_permiso": 12,
+      "codigo": "ADM_RBAC_ASIGNAR",
+      "modulo": "ADMINISTRADOR",
+      "permiso_activo": true,
+      "creado_por": 141,
+      "creado_en": "2026-12-08 02:02:09.000000",
+      "vinculo_activo": true,
+      "asignado_por": 141,
+      "asignado_en": "2026-12-08 02:02:09.000000"
+    },
+    {
+      "id_permiso": 17,
+      "codigo": "ADM_RBAC_AUDITORIA_CONSULTAR",
+      "modulo": "ADMINISTRADOR",
+      "permiso_activo": true,
+      "creado_por": 141,
+      "creado_en": "2026-12-08 02:26:09.000000",
+      "vinculo_activo": true,
+      "asignado_por": 141,
+      "asignado_en": "2026-12-08 02:26:09.000000"
+    },
+    {
+      "id_permiso": 16,
+      "codigo": "ADM_RBAC_CONSULTAR",
+      "modulo": "ADMINISTRADOR",
+      "permiso_activo": true,
+      "creado_por": 141,
+      "creado_en": "2026-12-08 02:26:09.000000",
+      "vinculo_activo": true,
+      "asignado_por": 141,
+      "asignado_en": "2026-12-08 02:26:09.000000"
+    },
+    {
+      "id_permiso": 20,
+      "codigo": "ADM_RBAC_PERFIL_CREAR",
+      "modulo": "ADMINISTRADOR",
+      "permiso_activo": true,
+      "creado_por": 141,
+      "creado_en": "2026-12-10 00:02:18.000000",
+      "vinculo_activo": true,
+      "asignado_por": 141,
+      "asignado_en": "2026-12-10 00:02:18.000000"
+    },
+    {
+      "id_permiso": 21,
+      "codigo": "ADM_RBAC_PERFIL_EDITAR",
+      "modulo": "ADMINISTRADOR",
+      "permiso_activo": true,
+      "creado_por": 141,
+      "creado_en": "2026-12-10 00:02:18.000000",
+      "vinculo_activo": true,
+      "asignado_por": 141,
+      "asignado_en": "2026-12-10 00:02:18.000000"
+    },
+    {
+      "id_permiso": 22,
+      "codigo": "ADM_RBAC_PERFIL_ESTADO",
+      "modulo": "ADMINISTRADOR",
+      "permiso_activo": true,
+      "creado_por": 141,
+      "creado_en": "2026-12-10 00:02:18.000000",
+      "vinculo_activo": true,
+      "asignado_por": 141,
+      "asignado_en": "2026-12-10 00:02:18.000000"
+    },
+    {
+      "id_permiso": 13,
+      "codigo": "ADM_RBAC_REVOCAR",
+      "modulo": "ADMINISTRADOR",
+      "permiso_activo": true,
+      "creado_por": 141,
+      "creado_en": "2026-12-08 02:02:09.000000",
+      "vinculo_activo": true,
+      "asignado_por": 141,
+      "asignado_en": "2026-12-08 02:02:09.000000"
+    },
+    {
+      "id_permiso": 18,
+      "codigo": "ADM_RBAC_USUARIO_ASIGNAR",
+      "modulo": "ADMINISTRADOR",
+      "permiso_activo": true,
+      "creado_por": 141,
+      "creado_en": "2026-12-10 00:02:18.000000",
+      "vinculo_activo": true,
+      "asignado_por": 141,
+      "asignado_en": "2026-12-10 00:02:18.000000"
+    },
+    {
+      "id_permiso": 19,
+      "codigo": "ADM_RBAC_USUARIO_REVOCAR",
+      "modulo": "ADMINISTRADOR",
+      "permiso_activo": true,
+      "creado_por": 141,
+      "creado_en": "2026-12-10 00:02:18.000000",
+      "vinculo_activo": true,
+      "asignado_por": 141,
+      "asignado_en": "2026-12-10 00:02:18.000000"
+    }
+  ],
+  "activeMemberships": {
+    "membresias_activas": 1
+  },
+  "responsible141Membership": {
+    "membresias_activas_141": 1
+  },
+  "outcome": "passed",
+  "databaseWrites": 0,
+  "apiRuntimeVerified": false
+}

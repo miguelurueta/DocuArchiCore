@@ -1,0 +1,364 @@
+{
+  "issueKey": "SCRUM-505",
+  "scenario": "diez_consultas_http_con_contraste_sql_completo",
+  "recordedAtUtc": "2026-12-10T23:11:46.987Z",
+  "completedAtUtc": "2026-12-10T23:12:15.896Z",
+  "database": "docuarchi",
+  "actorId": 141,
+  "outcome": "passed",
+  "queries": 10,
+  "checksPassed": 102,
+  "scope": "Contraste de todos los campos y orden de la pagina solicitada mas total y metadatos; no solo IDs. Respuestas con logins/identidades minimas permanecen en informe local fuera de Git.",
+  "steps": [
+    {
+      "api": "R01",
+      "consulta": "Perfiles",
+      "method": "GET",
+      "path": "administracion/seguridad/rbac/perfiles?Page=1&PageSize=5",
+      "http": 200,
+      "returnedRows": 5,
+      "total": 6,
+      "sqlTotal": 6,
+      "requestId": "0HNQN22V63GBN:00000002",
+      "assertions": {
+        "http200": true,
+        "successEnvelope": true,
+        "requestIdPresent": true,
+        "distinctRequestId": true,
+        "expectedShape": true,
+        "totalMatchesSql": true,
+        "pageMetadata": true,
+        "rowCountMatchesSql": true,
+        "fullRowsAndOrderMatchSql": true,
+        "noPrivateAuditPayload": true
+      },
+      "outcome": "passed",
+      "sqlFiles": [
+        "R01-total.sql",
+        "R01-pagina.sql"
+      ]
+    },
+    {
+      "api": "R02",
+      "consulta": "Detalle del perfil 9",
+      "method": "GET",
+      "path": "administracion/seguridad/rbac/perfiles/PERFIL_REVISION_RBAC_20261210?Page=1&PageSize=5",
+      "http": 200,
+      "returnedRows": 1,
+      "total": 1,
+      "sqlTotal": 1,
+      "requestId": "0HNQN22V63GBN:00000003",
+      "assertions": {
+        "http200": true,
+        "successEnvelope": true,
+        "requestIdPresent": true,
+        "distinctRequestId": true,
+        "expectedShape": true,
+        "totalMatchesSql": true,
+        "pageMetadata": true,
+        "rowCountMatchesSql": true,
+        "fullRowsAndOrderMatchSql": true,
+        "noPrivateAuditPayload": true
+      },
+      "outcome": "passed",
+      "sqlFiles": [
+        "R02-total.sql",
+        "R02-pagina.sql"
+      ]
+    },
+    {
+      "api": "R03",
+      "consulta": "Catalogo de permisos",
+      "method": "GET",
+      "path": "administracion/seguridad/rbac/permisos?Page=1&PageSize=5",
+      "http": 200,
+      "returnedRows": 5,
+      "total": 17,
+      "sqlTotal": 17,
+      "requestId": "0HNQN22V63GBN:00000004",
+      "assertions": {
+        "http200": true,
+        "successEnvelope": true,
+        "requestIdPresent": true,
+        "distinctRequestId": true,
+        "expectedShape": true,
+        "totalMatchesSql": true,
+        "pageMetadata": true,
+        "rowCountMatchesSql": true,
+        "fullRowsAndOrderMatchSql": true,
+        "noPrivateAuditPayload": true
+      },
+      "outcome": "passed",
+      "sqlFiles": [
+        "R03-total.sql",
+        "R03-pagina.sql"
+      ]
+    },
+    {
+      "api": "R04",
+      "consulta": "Permisos del perfil ADMINISTRADOR",
+      "method": "GET",
+      "path": "administracion/seguridad/rbac/perfiles/ADMINISTRADOR/permisos?Page=1&PageSize=5",
+      "http": 200,
+      "returnedRows": 5,
+      "total": 8,
+      "sqlTotal": 8,
+      "requestId": "0HNQN22V63GBN:00000005",
+      "assertions": {
+        "http200": true,
+        "successEnvelope": true,
+        "requestIdPresent": true,
+        "distinctRequestId": true,
+        "expectedShape": true,
+        "totalMatchesSql": true,
+        "pageMetadata": true,
+        "rowCountMatchesSql": true,
+        "fullRowsAndOrderMatchSql": true,
+        "noPrivateAuditPayload": true
+      },
+      "outcome": "passed",
+      "sqlFiles": [
+        "R04-total.sql",
+        "R04-pagina.sql"
+      ]
+    },
+    {
+      "api": "R05",
+      "consulta": "Usuarios del perfil 9",
+      "method": "GET",
+      "path": "administracion/seguridad/rbac/perfiles/PERFIL_REVISION_RBAC_20261210/usuarios?Page=1&PageSize=5",
+      "http": 200,
+      "returnedRows": 1,
+      "total": 1,
+      "sqlTotal": 1,
+      "requestId": "0HNQN22V63GBN:00000006",
+      "assertions": {
+        "http200": true,
+        "successEnvelope": true,
+        "requestIdPresent": true,
+        "distinctRequestId": true,
+        "expectedShape": true,
+        "totalMatchesSql": true,
+        "pageMetadata": true,
+        "rowCountMatchesSql": true,
+        "fullRowsAndOrderMatchSql": true,
+        "noPrivateAuditPayload": true
+      },
+      "outcome": "passed",
+      "sqlFiles": [
+        "R05-total.sql",
+        "R05-pagina.sql"
+      ]
+    },
+    {
+      "api": "R06",
+      "consulta": "Perfil 9 del usuario 136",
+      "method": "GET",
+      "path": "administracion/seguridad/rbac/usuarios/136/perfiles?PerfilCodigo=PERFIL_REVISION_RBAC_20261210&Page=1&PageSize=5",
+      "http": 200,
+      "returnedRows": 1,
+      "total": 1,
+      "sqlTotal": 1,
+      "requestId": "0HNQN22V63GBN:00000007",
+      "assertions": {
+        "http200": true,
+        "successEnvelope": true,
+        "requestIdPresent": true,
+        "distinctRequestId": true,
+        "expectedShape": true,
+        "totalMatchesSql": true,
+        "pageMetadata": true,
+        "rowCountMatchesSql": true,
+        "fullRowsAndOrderMatchSql": true,
+        "noPrivateAuditPayload": true
+      },
+      "outcome": "passed",
+      "sqlFiles": [
+        "R06-total.sql",
+        "R06-pagina.sql"
+      ]
+    },
+    {
+      "api": "R07",
+      "consulta": "Permisos efectivos del 141",
+      "method": "GET",
+      "path": "administracion/seguridad/rbac/usuarios/141/permisos-efectivos?Page=1&PageSize=5",
+      "http": 200,
+      "returnedRows": 5,
+      "total": 17,
+      "sqlTotal": 17,
+      "requestId": "0HNQN22V63GBN:00000008",
+      "assertions": {
+        "http200": true,
+        "successEnvelope": true,
+        "requestIdPresent": true,
+        "distinctRequestId": true,
+        "expectedShape": true,
+        "totalMatchesSql": true,
+        "pageMetadata": true,
+        "rowCountMatchesSql": true,
+        "fullRowsAndOrderMatchSql": true,
+        "noPrivateAuditPayload": true
+      },
+      "outcome": "passed",
+      "sqlFiles": [
+        "R07-total.sql",
+        "R07-pagina.sql",
+        "R07-origenes.sql"
+      ]
+    },
+    {
+      "api": "R16",
+      "consulta": "Auditoria de gestion del perfil 9",
+      "method": "GET",
+      "path": "administracion/seguridad/rbac/auditoria?PerfilCodigo=PERFIL_REVISION_RBAC_20261210&Origen=gestion&Page=1&PageSize=25",
+      "http": 200,
+      "returnedRows": 8,
+      "total": 8,
+      "sqlTotal": 8,
+      "requestId": "0HNQN22V63GBN:00000009",
+      "assertions": {
+        "http200": true,
+        "successEnvelope": true,
+        "requestIdPresent": true,
+        "distinctRequestId": true,
+        "expectedShape": true,
+        "totalMatchesSql": true,
+        "pageMetadata": true,
+        "rowCountMatchesSql": true,
+        "fullRowsAndOrderMatchSql": true,
+        "noPrivateAuditPayload": true
+      },
+      "outcome": "passed",
+      "sqlFiles": [
+        "R16-total.sql",
+        "R16-pagina.sql"
+      ]
+    },
+    {
+      "api": "R17",
+      "consulta": "Catalogo contextual del perfil 9",
+      "method": "GET",
+      "path": "administracion/seguridad/rbac/perfiles/PERFIL_REVISION_RBAC_20261210/catalogo-permisos?Page=1&PageSize=5",
+      "http": 200,
+      "returnedRows": 5,
+      "total": 17,
+      "sqlTotal": 17,
+      "requestId": "0HNQN22V63GBN:0000000A",
+      "assertions": {
+        "http200": true,
+        "successEnvelope": true,
+        "requestIdPresent": true,
+        "distinctRequestId": true,
+        "expectedShape": true,
+        "totalMatchesSql": true,
+        "pageMetadata": true,
+        "rowCountMatchesSql": true,
+        "fullRowsAndOrderMatchSql": true,
+        "noPrivateAuditPayload": true
+      },
+      "outcome": "passed",
+      "sqlFiles": [
+        "R17-total.sql",
+        "R17-pagina.sql"
+      ]
+    },
+    {
+      "api": "R18",
+      "consulta": "Selector de usuarios: buscar 136",
+      "method": "GET",
+      "path": "administracion/seguridad/rbac/usuarios?Buscar=136&Page=1&PageSize=5",
+      "http": 200,
+      "returnedRows": 1,
+      "total": 1,
+      "sqlTotal": 1,
+      "requestId": "0HNQN22V63GBN:0000000B",
+      "assertions": {
+        "http200": true,
+        "successEnvelope": true,
+        "requestIdPresent": true,
+        "distinctRequestId": true,
+        "expectedShape": true,
+        "totalMatchesSql": true,
+        "pageMetadata": true,
+        "rowCountMatchesSql": true,
+        "fullRowsAndOrderMatchSql": true,
+        "noPrivateAuditPayload": true
+      },
+      "outcome": "passed",
+      "sqlFiles": [
+        "R18-total.sql",
+        "R18-pagina.sql"
+      ]
+    }
+  ],
+  "beforeTables": {
+    "adm_perfil": {
+      "count": 6,
+      "sha256": "0215044aa1b9b1c083634a9b0a92d335d48fc74ff72c674fe058a911303ffbe5"
+    },
+    "adm_permiso": {
+      "count": 17,
+      "sha256": "6fca5fa17165a756bb0b5249001dee29d1cfedc34d42e66959c5f0d058614ba0"
+    },
+    "adm_perfil_permiso": {
+      "count": 20,
+      "sha256": "7d6bc7434318eb15f2ebb730d341242eea27ff50ec9293de546e4eea9efc0681"
+    },
+    "adm_usuario_perfil": {
+      "count": 5,
+      "sha256": "04cf34b667d8be9a60d2f1c9c5569ebf908272af325e3374bd03198198c6f037"
+    },
+    "adm_menu_permiso": {
+      "count": 6,
+      "sha256": "96d7f32309015c072260cd35f3255efc0c0f2c1801c30c07bc00eb7739ab21b0"
+    },
+    "adm_rbac_gestion_evento": {
+      "count": 13,
+      "sha256": "ea510c0804847dacf471a6ca9214e8515f1d782bc59d0c8bb6265a83a7d3d2ab"
+    },
+    "adm_rbac_evento": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "afterTables": {
+    "adm_perfil": {
+      "count": 6,
+      "sha256": "0215044aa1b9b1c083634a9b0a92d335d48fc74ff72c674fe058a911303ffbe5"
+    },
+    "adm_permiso": {
+      "count": 17,
+      "sha256": "6fca5fa17165a756bb0b5249001dee29d1cfedc34d42e66959c5f0d058614ba0"
+    },
+    "adm_perfil_permiso": {
+      "count": 20,
+      "sha256": "7d6bc7434318eb15f2ebb730d341242eea27ff50ec9293de546e4eea9efc0681"
+    },
+    "adm_usuario_perfil": {
+      "count": 5,
+      "sha256": "04cf34b667d8be9a60d2f1c9c5569ebf908272af325e3374bd03198198c6f037"
+    },
+    "adm_menu_permiso": {
+      "count": 6,
+      "sha256": "96d7f32309015c072260cd35f3255efc0c0f2c1801c30c07bc00eb7739ab21b0"
+    },
+    "adm_rbac_gestion_evento": {
+      "count": 13,
+      "sha256": "ea510c0804847dacf471a6ca9214e8515f1d782bc59d0c8bb6265a83a7d3d2ab"
+    },
+    "adm_rbac_evento": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "finalAssertions": {
+    "tenQueries": true,
+    "sevenRbacTablesUnchanged": true
+  },
+  "localReport": ".tmp/scrum505-validacion-visible/PERFIL_REVISION_RBAC_20261210/consultas-actuales/index.html",
+  "limits": [
+    "HTTP y SQL independiente se observan en instantes proximos; no comparten una transaccion. Los hashes antes/despues comprueban las siete tablas RBAC observadas.",
+    "Contraste de la pagina solicitada, su total y todos sus campos; no acredita todas las combinaciones de filtros ni un despliegue remoto."
+  ]
+}

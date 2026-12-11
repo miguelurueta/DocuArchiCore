@@ -1,0 +1,765 @@
+{
+  "issueKey": "SCRUM-505",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-11T16:35:44.204101+00:00",
+  "status": "passed",
+  "approved": true,
+  "scope": "Seis comandos y R02/R06: fuentes equivalentes al manifiesto, Release, 206 pruebas, 16 APIs TCP, Swagger Production y unidad remota Core validada. Pendiente Core mergeado y receipt final.",
+  "pendingAcceptance": [
+    "Merge de Core y receipt de entrega local final vigente sobre el conjunto mergeado"
+  ],
+  "apiErrorReview": {
+    "scope": "new_api",
+    "reason": "Seis comandos nuevos y ampliación compatible de R02/R06; se comprueba ERR-07 en los contratos existentes en vez de dispensarlo.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "passed",
+        "explanation": "Seis acciones Production conservan success/message/data/meta/errors, HTTP original y Code/UserMessage en fallos; resultado público con seis campos sin registro durable. Precision 7.11: 198/198 y 16/16 APIs. Sesenta casos Production para las seis acciones observan HTTP 400/Code/envelope, causa y accion correctiva, sin persistir; respuesta/logs correlacionados sin clave ni motivo. Ocho casos adicionales preservan fallback y commit incierto. Cierre 7.7/7.9: 206/206 y 16/16 APIs. Documento OpenAPI generado verifica esquemas/estados de seis comandos; seis pruebas HTTP de metadatos conservan contexto, privacidad y correlacion, y la integracion real del fixture distingue NULL/vacio y ordinalidad.",
+        "code": {
+          "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs",
+          "sha256": "c6400572e0390a6ee60a12e59036f905fddfb788dc8fde961ff1b7bc2718bf39"
+        },
+        "test": {
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacGestionPerfilesTests.cs",
+          "sha256": "664020fdadad3c29da6c0faa23e06dbdce0d31615930e9aa470f5700f68f8b20"
+        },
+        "result": {
+          "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
+          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 206 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-02",
+        "status": "passed",
+        "explanation": "Se inspecciono la fabrica con codigo/etapa/operacion cerrados, causa de dependencia y prioridad de commit incierto. Seis pruebas HTTP Production distinguen metadatos/contexto desconocido/dependencia/503, con respuesta y logs sanitizados/correlacionados. Fixture MySQL prueba NULL/vacio y ordinalidad sin cambios tras rechazo. Tres 409 del host real docuarchi mantienen ocho eventos y explican la discrepancia esperada y recarga, sin exponer valores privados. Evidencia visible en errores-edicion-metadatos-precisos-reales.json; regresion 206/206, 16 APIs.",
+        "code": {
+          "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
+          "sha256": "564de8baa99ca492f6ec5026d5e95c4d13b078166e03eea40d2c21b2be57c531"
+        },
+        "test": {
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacMetadatosYOpenApiTests.cs",
+          "sha256": "1e26156d027049d79b5949b0f02fb7e1abe7d6a13e88d2cab13a48ba04b5062b"
+        },
+        "result": {
+          "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
+          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 206 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-03",
+        "status": "passed",
+        "explanation": "Regresión del engine fallido sin excepción preserva código/cause interna y distingue rollback secundario; la FK real revierte recurso/evento y la confirmación perdida se reconcilia contra filas reales. Cierre 7.7/7.9: 206/206 y 16/16 APIs. Documento OpenAPI generado verifica esquemas/estados de seis comandos; seis pruebas HTTP de metadatos conservan contexto, privacidad y correlacion, y la integracion real del fixture distingue NULL/vacio y ordinalidad.",
+        "code": {
+          "path": "../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs",
+          "sha256": "87ee442ee2254098214467fc5bad71f3e0d00d090d340caea94dae2b7d6d8e14"
+        },
+        "test": {
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacDiagnosticoTests.cs",
+          "sha256": "1570ff4868fa6666b2e3ee7e97ff5ee1fd8e2549a0e077249cfa4825297755fd"
+        },
+        "result": {
+          "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
+          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 206 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-04",
+        "status": "passed",
+        "explanation": "Se inyectan SELECT/password/ruta privada en cada comando; las respuestas no los copian. La fábrica usa vocabulario controlado antes de cualquier límite, sin ex.Message ni snapshots. Precision 7.11: 198/198 y 16/16 APIs. Sesenta casos Production para las seis acciones observan HTTP 400/Code/envelope, causa y accion correctiva, sin persistir; respuesta/logs correlacionados sin clave ni motivo. Ocho casos adicionales preservan fallback y commit incierto. Cierre 7.7/7.9: 206/206 y 16/16 APIs. Documento OpenAPI generado verifica esquemas/estados de seis comandos; seis pruebas HTTP de metadatos conservan contexto, privacidad y correlacion, y la integracion real del fixture distingue NULL/vacio y ordinalidad.",
+        "code": {
+          "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
+          "sha256": "564de8baa99ca492f6ec5026d5e95c4d13b078166e03eea40d2c21b2be57c531"
+        },
+        "test": {
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacMetadatosYOpenApiTests.cs",
+          "sha256": "1e26156d027049d79b5949b0f02fb7e1abe7d6a13e88d2cab13a48ba04b5062b"
+        },
+        "result": {
+          "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
+          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 206 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-05",
+        "status": "passed",
+        "explanation": "La respuesta y logs del proveedor comparten RequestId actual y campos de etapa/operación/código/estado/duración/actor resuelto sin mensajes crudos. Replay de cada comando conserva resultado original y usa correlación nueva. Precision 7.11: 198/198 y 16/16 APIs. Sesenta casos Production para las seis acciones observan HTTP 400/Code/envelope, causa y accion correctiva, sin persistir; respuesta/logs correlacionados sin clave ni motivo. Ocho casos adicionales preservan fallback y commit incierto. Cierre 7.7/7.9: 206/206 y 16/16 APIs. Documento OpenAPI generado verifica esquemas/estados de seis comandos; seis pruebas HTTP de metadatos conservan contexto, privacidad y correlacion, y la integracion real del fixture distingue NULL/vacio y ordinalidad.",
+        "code": {
+          "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
+          "sha256": "564de8baa99ca492f6ec5026d5e95c4d13b078166e03eea40d2c21b2be57c531"
+        },
+        "test": {
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacMetadatosYOpenApiTests.cs",
+          "sha256": "1e26156d027049d79b5949b0f02fb7e1abe7d6a13e88d2cab13a48ba04b5062b"
+        },
+        "result": {
+          "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
+          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 206 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-06",
+        "status": "passed",
+        "explanation": "Kestrel en Production serializa error seguro de las seis acciones; el diagnóstico se observa en HTTP sin depender de Development o stdout. Precision 7.11: 198/198 y 16/16 APIs. Sesenta casos Production para las seis acciones observan HTTP 400/Code/envelope, causa y accion correctiva, sin persistir; respuesta/logs correlacionados sin clave ni motivo. Ocho casos adicionales preservan fallback y commit incierto. Cierre 7.7/7.9: 206/206 y 16/16 APIs. Documento OpenAPI generado verifica esquemas/estados de seis comandos; seis pruebas HTTP de metadatos conservan contexto, privacidad y correlacion, y la integracion real del fixture distingue NULL/vacio y ordinalidad.",
+        "code": {
+          "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs",
+          "sha256": "c6400572e0390a6ee60a12e59036f905fddfb788dc8fde961ff1b7bc2718bf39"
+        },
+        "test": {
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacMetadatosYOpenApiTests.cs",
+          "sha256": "1e26156d027049d79b5949b0f02fb7e1abe7d6a13e88d2cab13a48ba04b5062b"
+        },
+        "result": {
+          "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
+          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 206 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-07",
+        "status": "passed",
+        "explanation": "R02 sin revisión conserva objeto y R06 conserva array/meta/casing y filtros anteriores; ampliaciones exactas y revisión se prueban junto a las 74 regresiones de SCRUM-504. Login/menú se mantienen sin cambios de código, con recorrido real pendiente por separado. Precision 7.11: 198/198 y 16/16 APIs. Sesenta casos Production para las seis acciones observan HTTP 400/Code/envelope, causa y accion correctiva, sin persistir; respuesta/logs correlacionados sin clave ni motivo. Ocho casos adicionales preservan fallback y commit incierto. Cierre 7.7/7.9: 206/206 y 16/16 APIs. Documento OpenAPI generado verifica esquemas/estados de seis comandos; seis pruebas HTTP de metadatos conservan contexto, privacidad y correlacion, y la integracion real del fixture distingue NULL/vacio y ordinalidad.",
+        "code": {
+          "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs",
+          "sha256": "287db007fbffe3b140b972f8f2a2fad94f02cf5d4a8918f912de1e94daf9d304"
+        },
+        "test": {
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacMetadatosYOpenApiTests.cs",
+          "sha256": "1e26156d027049d79b5949b0f02fb7e1abe7d6a13e88d2cab13a48ba04b5062b"
+        },
+        "result": {
+          "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
+          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 206 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-08",
+        "status": "passed",
+        "explanation": "130/130 casos ejecutados con JWT validado, HTTP Production, MySQL aislado, concurrencia por comando, autoridad retirada, no-op/replay, FK real con rollback, GET posterior fallido y confirmación perdida controlada tras commit real. No acredita React ni despliegue. Precision 7.11: 198/198 y 16/16 APIs. Sesenta casos Production para las seis acciones observan HTTP 400/Code/envelope, causa y accion correctiva, sin persistir; respuesta/logs correlacionados sin clave ni motivo. Ocho casos adicionales preservan fallback y commit incierto. Cierre 7.7/7.9: 206/206 y 16/16 APIs. Documento OpenAPI generado verifica esquemas/estados de seis comandos; seis pruebas HTTP de metadatos conservan contexto, privacidad y correlacion, y la integracion real del fixture distingue NULL/vacio y ordinalidad.",
+        "code": {
+          "path": "../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/RbacGestionPerfilesRepository.cs",
+          "sha256": "8e24cdd77550f9d3ec2eb18c3fdfbb146354ee8fe3edf73f3f2dbbe213d0d388"
+        },
+        "test": {
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacGestionIdempotenciaMysqlTests.cs",
+          "sha256": "d45ddabca18a88dceae295799ba43f9935a33173cbe834c0f2540729b564e517"
+        },
+        "result": {
+          "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
+          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 206 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
+        "testOutcome": "passed"
+      }
+    ],
+    "integrationCandidateEvidence": {
+      "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/integracion-candidata-core/pruebas-mysql-http.json",
+      "sha256": "ac8adc5acea411efdc3d4d690c72c1cc803290bb3924dc74e19ade4e5af02818"
+    }
+  },
+  "codeReadabilityReview": {
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-12-11T00:21:57.561279+00:00",
+    "members": [
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacAdministracionConsultasRepository.ConstruirOpcionesConsultaAdministrativaRbac`0(:RbacConsultaCriterios)",
+        "sourceHash": "95d05b40bc8c18250e670b381f7da00c376e46c83bdffd0f7c3f72e985cb51a5",
+        "status": "passed",
+        "explanation": "Selecciona una consulta cerrada de las rutas administrativas, con filtros parametrizados y orden total estable. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacGestionPerfilesRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.IRbacGestionPerfilesRepository.ConsultarRevisionImpactoGestionRbacAsync`0(:RbacAdministracionContexto,:RbacComandoCompartido,:string,:Func<RbacEstadoGestion,RbacImpactoGestion>,:CancellationToken)",
+        "sourceHash": "ce2f81be711c523e274da3847bd8e7d8439c739013b163859d23dfcb84d352c8",
+        "status": "passed",
+        "explanation": "Lee el estado completo para revisar impacto, después de autorizar consulta y operación. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacGestionPerfilesRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.IRbacGestionPerfilesRepository.EjecutarGestionPerfilOAsignacionRbacAsync`0(:RbacAdministracionContexto,:RbacComandoCompartido,:string,:Func<RbacEstadoGestion,RbacImpactoGestion>,:CancellationToken)",
+        "sourceHash": "02074513d338d5fc54c51a79412211e36d53e42cb10047c2a62a4201f90f0f28",
+        "status": "passed",
+        "explanation": "Lee el estado completo para revisar impacto, después de autorizar consulta y operación. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacGestionPerfilesRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacGestionPerfilesRepository.primary(:IRbacUnidadTrabajo,:IRbacRegistroComandoRepository)",
+        "sourceHash": "ebcc362bb0b0fab7de1fcd4373c1e9359650a06adf5bd8f09afd12b2b98bb9ef",
+        "status": "passed",
+        "explanation": "Lee el estado completo para revisar impacto, después de autorizar consulta y operación. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacGestionPerfilesRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacGestionPerfilesRepository.ConsultarRevisionImpactoGestionRbacAsync`0(:RbacAdministracionContexto,:RbacComandoCompartido,:string,:Func<RbacEstadoGestion,RbacImpactoGestion>,:CancellationToken)",
+        "sourceHash": "4a8572509602d4520cc2f07a6fb9ce6f69b36220cec8f6bfc363f6c8c9011053",
+        "status": "passed",
+        "explanation": "Lee el estado completo para revisar impacto, después de autorizar consulta y operación. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacGestionPerfilesRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacGestionPerfilesRepository.EjecutarGestionPerfilOAsignacionRbacAsync`0(:RbacAdministracionContexto,:RbacComandoCompartido,:string,:Func<RbacEstadoGestion,RbacImpactoGestion>,:CancellationToken)",
+        "sourceHash": "1b977d1bffa828aa7a3edb36c7bda9e2f8489e79d9e9df0a03b02d27ffb697bd",
+        "status": "passed",
+        "explanation": "Nombre/XML/parametros/retorno contrastados con el callback real. Reautoriza y resuelve replay en el registro existente antes de leer recurso; compara estado antes de huella para preservar la causa exacta. Adjunta solo motivo/recurso/estados internos canonicos a la excepcion y rechaza antes del DML/evento. Pruebas MySQL distinguen ambas causas en activar/desactivar/asignar/revocar sin mutacion; la suite conserva no-op/replay e idempotencia."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacGestionPerfilesRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacGestionPerfilesRepository.CrearPerfilVacioInactivoRbacAsync`0(:RbacSesionRepositorio,:RbacComandoCompartido)",
+        "sourceHash": "9c2d821ba57a5ff0790b2156a271f90a4a9ed50145d2386e957e780215fd95cf",
+        "status": "passed",
+        "explanation": "Inserta un código ausente, comprobando también equivalencias de la collation única antes del DML. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacGestionPerfilesRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacGestionPerfilesRepository.AplicarTransicionRecursoGestionRbacAsync`0(:RbacSesionRepositorio,:RbacComandoCompartido,:uint,:string)",
+        "sourceHash": "053e0ec770f266324cb8862d674f41476dd61214faa9f63c929d5cdf638b6c5f",
+        "status": "passed",
+        "explanation": "Escribe solo si el estado o los metadatos cambian; conserva autoría original al revocar y no fabrica ausencias. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacGestionPerfilesRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacGestionPerfilesRepository.LeerEstadoCompletoGestionRbacAsync`0(:RbacSesionRepositorio,:RbacComandoCompartido,:bool)",
+        "sourceHash": "9c400c5e54133c4b05b40d0a0aed5c01e080e9b007543c56267f59c5d3de749a",
+        "status": "passed",
+        "explanation": "Lee datos relevantes completos con filtros fijos, sin N+1 ni límites derivados de la página HTTP. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacRegistroComandoRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacRegistroComandoRepository.AplicarOReproducirComandoRbacAuditadoAsync`0(:RbacAdministracionContexto,:RbacComandoCompartido,:string,:Func<RbacSesionRepositorio, Task<RbacResultadoComando>>,:CancellationToken)",
+        "sourceHash": "d09dd9349876e0eb57d9b323426faa11d84c03d8a947a7ee99f050c8f679c3fc",
+        "status": "passed",
+        "explanation": "Reautoriza bajo exclusión, detecta replay/conflicto y confirma cambio y evento como una unidad. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacSesionRepositorio.InsertarRecursoGestionRbacEnTransaccionAsync`0(:string,:Dictionary<string,object?>)",
+        "sourceHash": "96b2948c827d29fe2800d2cd72df39f4009473e3cf840c1b649539c497beceb9",
+        "status": "passed",
+        "explanation": "Inserta un perfil o una membresía con el motor transaccional existente, sin confirmar recursos prestados. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionConsultasService.primary(:IRbacAdministracionContextoResolver,:IRbacAdministracionConsultasRepository,:IMapper,:IRbacErrorResponseFactory,:IRbacGestionPerfilesService?)",
+        "sourceHash": "f62aca92b50cf5d281923dbb70a708ac4fb274e820a567bc1613de415862d58f",
+        "status": "passed",
+        "explanation": "Autoriza el principal y consulta la proyección propia de una de las rutas de lectura. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionConsultasService.ConsultarProyeccionAdministrativaRbacAsync`0(:ClaimsPrincipal,:RbacConsultaTipo,:RbacConsultaFiltroDto,:string?,:uint,:string,:CancellationToken)",
+        "sourceHash": "6ae40b854b2ad1c6a72e69e3fa309ed91ec3e1d1db516af294d131933569c0f1",
+        "status": "passed",
+        "explanation": "Autoriza el principal y consulta la proyección propia de una de las rutas de lectura. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionConsultasService.ValidarFiltrosConsultaAdministrativaRbac`0(:RbacConsultaTipo,:RbacConsultaFiltroDto,:string?,:uint)",
+        "sourceHash": "0577a08ee2c6f16aeaa0979537c10f40654cf9cdbf1ec5e7af24860ba5636820",
+        "status": "passed",
+        "explanation": "Valida límites, códigos, fechas y aplicabilidad de filtros; no ignora criterios de otra ruta. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacAdministracionMapping.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacAdministracionMapping.RbacAdministracionMapping.ctor()",
+        "sourceHash": "69291b563d9c6a4fdf23467e0702b51e5bdfdd839a58070df13121aa0243424c",
+        "status": "passed",
+        "explanation": "Configura únicamente contratos propios de las consultas RBAC. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorResponseFactory.CrearRespuestaErrorAdministrativoRbac`0(:Exception,:string,:long,:uint?)",
+        "sourceHash": "2b94710292670ff9aed2fd0d343f10adad2971ad10c3e6d2882b0af2ff646860",
+        "status": "passed",
+        "explanation": "Se inspecciono la fabrica y XML/parametros/retorno: nombre espanol descriptivo y vocabulario cerrado. El conflicto comparar_metadatos solo se precisa con codigo/etapa/operacion exactos, sin inner ni commit incierto. Explica discrepancia y accion de recarga sin afirmar quien cambio el perfil ni copiar valores. Se conservan cause desconocida/dependencia, prioridad 503, idempotencia y HTTP/Code; seis casos Production observan respuesta, privacidad y logs."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacGestionPerfilesService.AsignarPerfilAUsuarioGestionRbacAsync`0(:ClaimsPrincipal,:string,:uint,:RbacCambioEstadoDto,:string?,:string,:CancellationToken)",
+        "sourceHash": "d9a099edf8298f7aea09ca96bc8a5d2ca9e17eb7700538094cd7447e226387f4",
+        "status": "passed",
+        "explanation": "Asigna o reactiva explícitamente el perfil a un tercero, conservando sus demás perfiles. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacGestionPerfilesService.RevocarPerfilDeUsuarioGestionRbacAsync`0(:ClaimsPrincipal,:string,:uint,:RbacCambioEstadoDto,:string?,:string,:CancellationToken)",
+        "sourceHash": "34b88d5de99519d7cb0ec6ac92d04cb505efad9e72527372a9f379af7ebf46db",
+        "status": "passed",
+        "explanation": "Asigna o reactiva explícitamente el perfil a un tercero, conservando sus demás perfiles. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacGestionPerfilesService.CrearPerfilAdministrativoRbacAsync`0(:ClaimsPrincipal,:RbacCrearPerfilDto,:string?,:string,:CancellationToken)",
+        "sourceHash": "8ce134c0a0cb82f28a09795f2a1125977b22043d975e5b76345502cd5e605327",
+        "status": "passed",
+        "explanation": "Revoca solo la relación indicada o registra no-op sin alterar su autoría original. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacGestionPerfilesService.EditarMetadatosPerfilAdministrativoRbacAsync`0(:ClaimsPrincipal,:string,:RbacEditarPerfilDto,:string?,:string,:CancellationToken)",
+        "sourceHash": "2d253852d6621c959dace39e59bb97b80a5e685757feaad9113e8d0ce38b01c2",
+        "status": "passed",
+        "explanation": "Crea un perfil vacío e inactivo con código único y evento atómico. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacGestionPerfilesService.ActivarPerfilAdministrativoRbacAsync`0(:ClaimsPrincipal,:string,:RbacCambioEstadoDto,:string?,:string,:CancellationToken)",
+        "sourceHash": "3c90f437b9fd4ec3eeceddbcec63d7c14d603ef936cff91eeae3ad4c4907e1cd",
+        "status": "passed",
+        "explanation": "Edita únicamente nombre y descripción con metadatos y estado esperados. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacGestionPerfilesService.DesactivarPerfilAdministrativoRbacAsync`0(:ClaimsPrincipal,:string,:RbacCambioEstadoDto,:string?,:string,:CancellationToken)",
+        "sourceHash": "c4eeb300a8633d969a4f5770e43f283b496936d08d196b2032a39b1f85d89fc2",
+        "status": "passed",
+        "explanation": "Activa un perfil tras revisar todas las concesiones que recuperarían efecto. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacGestionPerfilesService.ConsultarRevisionImpactoPerfilRbacAsync`0(:ClaimsPrincipal,:string,:string,:uint?,:CancellationToken)",
+        "sourceHash": "f18b06138de28db0351184465134bd50f88fc73913f52d0697be589cdbc2ce0b",
+        "status": "passed",
+        "explanation": "Desactiva globalmente el perfil preservando relaciones e historia. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacGestionPerfilesService.primary(:IRbacAdministracionContextoResolver,:IRbacGestionPerfilesRepository,:IRbacImpactoGestionService,:IMapper,:IRbacErrorResponseFactory)",
+        "sourceHash": "b4beaddae9311deb28fc223d61efbdf56e352e69f5181858448868a364670280",
+        "status": "passed",
+        "explanation": "Desactiva globalmente el perfil preservando relaciones e historia. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacGestionPerfilesService.AsignarPerfilAUsuarioGestionRbacAsync`0(:ClaimsPrincipal,:string,:uint,:RbacCambioEstadoDto,:string?,:string,:CancellationToken)",
+        "sourceHash": "60cfb86ecb06effe82a845149815a09ea4ba8ca4cd75cd0ca73ebd18803f84e4",
+        "status": "passed",
+        "explanation": "Asigna o reactiva explícitamente el perfil a un tercero, conservando sus demás perfiles. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacGestionPerfilesService.RevocarPerfilDeUsuarioGestionRbacAsync`0(:ClaimsPrincipal,:string,:uint,:RbacCambioEstadoDto,:string?,:string,:CancellationToken)",
+        "sourceHash": "2c2f61ffd7654ff53fc0365196d2afcdc6358d66e5800a871014eb62a4b03f20",
+        "status": "passed",
+        "explanation": "Asigna o reactiva explícitamente el perfil a un tercero, conservando sus demás perfiles. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacGestionPerfilesService.CrearPerfilAdministrativoRbacAsync`0(:ClaimsPrincipal,:RbacCrearPerfilDto,:string?,:string,:CancellationToken)",
+        "sourceHash": "3ffac0090f7e639433dd8e8a8a146de2d44ad546540164c95ca8b279d3e0b14e",
+        "status": "passed",
+        "explanation": "Revoca solo la relación indicada o registra no-op sin alterar su autoría original. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacGestionPerfilesService.EditarMetadatosPerfilAdministrativoRbacAsync`0(:ClaimsPrincipal,:string,:RbacEditarPerfilDto,:string?,:string,:CancellationToken)",
+        "sourceHash": "2f2b73843cdb02899a0472caf81dcda0ab15ecdaa4661c0ee7f016ae702060bd",
+        "status": "passed",
+        "explanation": "Crea un perfil vacío e inactivo con código único y evento atómico. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacGestionPerfilesService.ActivarPerfilAdministrativoRbacAsync`0(:ClaimsPrincipal,:string,:RbacCambioEstadoDto,:string?,:string,:CancellationToken)",
+        "sourceHash": "139b9ba4e31abb76c44e28a9ad5c8ea68e679d7bce2f5f754ba724f4c77a94d0",
+        "status": "passed",
+        "explanation": "Edita únicamente nombre y descripción con metadatos y estado esperados. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacGestionPerfilesService.DesactivarPerfilAdministrativoRbacAsync`0(:ClaimsPrincipal,:string,:RbacCambioEstadoDto,:string?,:string,:CancellationToken)",
+        "sourceHash": "bce74ab2f58281c242f89ff643f4fa634317605317932f19ece03ade86e0291a",
+        "status": "passed",
+        "explanation": "Activa un perfil tras revisar todas las concesiones que recuperarían efecto. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacGestionPerfilesService.ConsultarRevisionImpactoPerfilRbacAsync`0(:ClaimsPrincipal,:string,:string,:uint?,:CancellationToken)",
+        "sourceHash": "5f618e8e13ac854c07d207b9fb32384f6a2f519b828c5bf1b07c192034170a8a",
+        "status": "passed",
+        "explanation": "Desactiva globalmente el perfil preservando relaciones e historia. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacGestionPerfilesService.EjecutarIntencionGestionRbacAsync`0(:ClaimsPrincipal,:string,:string?,:string,:Func<Guid,RbacComandoCompartido>,:CancellationToken)",
+        "sourceHash": "6c4f8b12d0e23f9b6840fb09daa8a3ca49b3c5c655578b936aec044f9e345127",
+        "status": "passed",
+        "explanation": "Se inspecciono el caso de uso: nombre espanol con accion/objeto y Async, XML de los siete parametros y retorno compatibles. Acredita actor antes de validar; distingue clave ausente/invalida con dato interno cerrado sin copiar la clave. Mantiene el error HTTP compatible y la delegacion sin SQL. Sesenta casos HTTP observan rechazo antes del repositorio y correlacion de logs; no se reconsulta despues del commit."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacGestionPerfilesService.AcreditarActorConCapacidadGestionRbac`0(:ClaimsPrincipal,:string)",
+        "sourceHash": "0d9bd08f8d1dcf7bdde8df219d2bd9d578e6bc2e59e9d029612db4af63d00fff",
+        "status": "passed",
+        "explanation": "Exige capacidad exacta del token y deriva actor/ámbito del principal acreditado. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacGestionPerfilesService.ValidarIntencionGestionPerfilRbac`0(:RbacComandoCompartido)",
+        "sourceHash": "50a5a61838e331b73581bc6e619a46e8619c1c608730205863543dea960e8aa5",
+        "status": "passed",
+        "explanation": "Se inspecciono la validacion privada void: nombre espanol y XML con parametro real sin retorno ficticio. Conserva el predicado completo de rechazo y no normaliza valores; al rechazar identifica el motivo vacio, largo o no representable/NUL mediante categoria interna cerrada. No copia el contenido. Los otros parametros invalidos conservan su fallback."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacImpactoGestionService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacImpactoGestionService.CalcularImpactoEfectivoGestionRbac`0(:RbacAdministracionContexto,:RbacComandoCompartido,:RbacEstadoGestion)",
+        "sourceHash": "8fbae2b5b074edd96482866d9a911295d5d587220eff05f83db079098ef1de67",
+        "status": "passed",
+        "explanation": "Valida delegación y compara conjuntos efectivos antes/después sin depender de una página. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacImpactoGestionService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacImpactoGestionService.primary(:IRbacDelegacionGuardas)",
+        "sourceHash": "7f861b2fce776f97ff72efe523f9ceea45a1ecf4af3de32502107e2856909049",
+        "status": "passed",
+        "explanation": "Valida delegación y compara conjuntos efectivos antes/después sin depender de una página. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacImpactoGestionService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacImpactoGestionService.CalcularImpactoEfectivoGestionRbac`0(:RbacAdministracionContexto,:RbacComandoCompartido,:RbacEstadoGestion)",
+        "sourceHash": "03909092526feed7914a16e23f2cbcf48b62190b293b24ef6c97c55797c4fe11",
+        "status": "passed",
+        "explanation": "Valida delegación y compara conjuntos efectivos antes/después sin depender de una página. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacImpactoGestionService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacImpactoGestionService.ObtenerPermisosEfectivosPersonaRbac`0(:uint,:uint,:RbacComandoCompartido,:RbacEstadoGestion,:bool)",
+        "sourceHash": "7c092d3fdfef32aa1c47933f2aa421f905f5c9340a7c63439f6b8085453174b7",
+        "status": "passed",
+        "explanation": "Obtiene la unión administrativa efectiva y simula exclusivamente el cambio objetivo sin alterar el snapshot. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacGestionPerfilesController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacGestionPerfilesController.primary(:IRbacGestionPerfilesService)",
+        "sourceHash": "7e7f8d5559db17b3c67d8066c646a9d4e6e60f951a7bc4a13fcc6eef98a89077",
+        "status": "passed",
+        "explanation": "Frontera HTTP de seis comandos; la identidad, guardas y persistencia permanecen en sus capas. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacGestionPerfilesController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacGestionPerfilesController.AsignarPerfilAUsuarioGestionRbacAsync`0(:string,:uint,:RbacCambioEstadoDto,:string?,:CancellationToken)",
+        "sourceHash": "d3ab586f9eec063e1157ae2cfa02a74e5f74a370338ee393661080a3539ebe81",
+        "status": "passed",
+        "explanation": "Se inspecciono la accion y su XML completo: nombre espanol especifico y Async, parametros reales y retorno HTTP original. Solo se agregan ProducesResponseType para errores aplicables con AppResponses<object>; crear conserva 201 y no declara 404 que su flujo no produce. Politica, binding cerrado, ruta y delegacion siguen iguales. OpenAPI generado prueba las seis acciones y sus schemas; las regresiones HTTP observan contrato/estado real sin borrado."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacGestionPerfilesController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacGestionPerfilesController.RevocarPerfilDeUsuarioGestionRbacAsync`0(:string,:uint,:RbacCambioEstadoDto,:string?,:CancellationToken)",
+        "sourceHash": "500e3804635ab46891356aa14c1f02cdd5c20ae24797ccb2741f836860ec5e81",
+        "status": "passed",
+        "explanation": "Se inspecciono la accion y su XML completo: nombre espanol especifico y Async, parametros reales y retorno HTTP original. Solo se agregan ProducesResponseType para errores aplicables con AppResponses<object>; crear conserva 201 y no declara 404 que su flujo no produce. Politica, binding cerrado, ruta y delegacion siguen iguales. OpenAPI generado prueba las seis acciones y sus schemas; las regresiones HTTP observan contrato/estado real sin borrado."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacGestionPerfilesController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacGestionPerfilesController.CrearPerfilAdministrativoRbacAsync`0(:RbacCrearPerfilDto,:string?,:CancellationToken)",
+        "sourceHash": "e257a921f1d1075d038aaa8675391b630ae7f5bd5986b9ce96f523d388153663",
+        "status": "passed",
+        "explanation": "Se inspecciono la accion y su XML completo: nombre espanol especifico y Async, parametros reales y retorno HTTP original. Solo se agregan ProducesResponseType para errores aplicables con AppResponses<object>; crear conserva 201 y no declara 404 que su flujo no produce. Politica, binding cerrado, ruta y delegacion siguen iguales. OpenAPI generado prueba las seis acciones y sus schemas; las regresiones HTTP observan contrato/estado real sin borrado."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacGestionPerfilesController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacGestionPerfilesController.EditarMetadatosPerfilAdministrativoRbacAsync`0(:string,:RbacEditarPerfilDto,:string?,:CancellationToken)",
+        "sourceHash": "c6951469d923dac22cc1a80552f3ac78cd00f2af8058a75ff80d9f9e45e45974",
+        "status": "passed",
+        "explanation": "Se inspecciono la accion y su XML completo: nombre espanol especifico y Async, parametros reales y retorno HTTP original. Solo se agregan ProducesResponseType para errores aplicables con AppResponses<object>; crear conserva 201 y no declara 404 que su flujo no produce. Politica, binding cerrado, ruta y delegacion siguen iguales. OpenAPI generado prueba las seis acciones y sus schemas; las regresiones HTTP observan contrato/estado real sin borrado."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacGestionPerfilesController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacGestionPerfilesController.ActivarPerfilAdministrativoRbacAsync`0(:string,:RbacCambioEstadoDto,:string?,:CancellationToken)",
+        "sourceHash": "0695c30c9b41e99be211b26478c42e353869ba1e32f6fafff0143ed157ec3ead",
+        "status": "passed",
+        "explanation": "Se inspecciono la accion y su XML completo: nombre espanol especifico y Async, parametros reales y retorno HTTP original. Solo se agregan ProducesResponseType para errores aplicables con AppResponses<object>; crear conserva 201 y no declara 404 que su flujo no produce. Politica, binding cerrado, ruta y delegacion siguen iguales. OpenAPI generado prueba las seis acciones y sus schemas; las regresiones HTTP observan contrato/estado real sin borrado."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacGestionPerfilesController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacGestionPerfilesController.DesactivarPerfilAdministrativoRbacAsync`0(:string,:RbacCambioEstadoDto,:string?,:CancellationToken)",
+        "sourceHash": "ea390a72c547a8e1a947a8eacfc639425614779d6b0335feba81eac12c04e58c",
+        "status": "passed",
+        "explanation": "Se inspecciono la accion y su XML completo: nombre espanol especifico y Async, parametros reales y retorno HTTP original. Solo se agregan ProducesResponseType para errores aplicables con AppResponses<object>; crear conserva 201 y no declara 404 que su flujo no produce. Politica, binding cerrado, ruta y delegacion siguen iguales. OpenAPI generado prueba las seis acciones y sus schemas; las regresiones HTTP observan contrato/estado real sin borrado."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacGestionPerfilesController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacGestionPerfilesController.ResponderResultadoGestionRbacAsync`0(:Task<RbacRespuestaHttp>)",
+        "sourceHash": "9d61f42145358d401607bcadf45fa7029bb66b2649d6e485533831a3de87c7c5",
+        "status": "passed",
+        "explanation": "Asigna o reactiva el perfil a una persona con revisión del impacto efectivo. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+      },
+      {
+        "id": "DocuArchi.Api:Infrastructure/DependencyInjection/AdministracionServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.AdministracionServiceCollectionExtensions.AddAdministracion`0(this:IServiceCollection,:IConfiguration)",
+        "sourceHash": "efa22feeecedff7ade0474810bc0a06616535a50bea3478638ed1e68c44dc7c8",
+        "status": "passed",
+        "explanation": "Registra políticas, contexto, unidad, consultas y diagnóstico sin provisionar bases ni emitir claims. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Extensión pública existente llamada por Program.cs. Se conserva AddAdministracion y su composición modular; los nuevos registros no cambian el contrato del consumidor."
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "RBAC-SWAGGER-ERRORS-505",
+      "status": "resolved",
+      "severity": "major",
+      "area": "Contrato OpenAPI de seis comandos",
+      "explanation": "El controlador solo declara ProducesResponseType de exito; faltan estados/esquema de error aplicables en Swagger. Runtime 409 observado con Code/UserMessage, RequestId y diagnostico controlado. No confundir respuesta 201 con un error faltante.",
+      "task": "7.7",
+      "resolution": "206/206 pruebas y 16/16 APIs; OpenAPI generado con esquemas y estados aplicables de seis acciones. Tres conflictos R13 reales, mensaje correctivo y diagnostico cerrado, 36 comprobaciones sin modificar perfil/vinculos/ocho eventos."
+    },
+    {
+      "id": "RBAC-METADATA-CONFLICT-MESSAGE-505",
+      "status": "resolved",
+      "severity": "major",
+      "task": "7.9",
+      "area": "Mensaje funcional de R13",
+      "explanation": "HTTP 409 real con comparar_metadatos conserva datos/auditoria, pero UserMessage y TechnicalDetail no explican la desactualizacion ni la accion de recarga. La presencia de campos no acredita por si sola diagnostico util.",
+      "resolution": "206/206 pruebas y 16/16 APIs; OpenAPI generado con esquemas y estados aplicables de seis acciones. Tres conflictos R13 reales, mensaje correctivo y diagnostico cerrado, 36 comprobaciones sin modificar perfil/vinculos/ocho eventos."
+    },
+    {
+      "id": "RBAC-REVISION-CONFLICT-MESSAGE-505",
+      "status": "resolved",
+      "severity": "major",
+      "task": "7.10",
+      "area": "Conflicto de estado e impacto de R14",
+      "explanation": "409 real con comparar_revision conserva perfil activo y tres eventos; el mensaje sigue generico. La condicion combina estado/huella y debe preservar la causa exacta antes de precisarla; probar separadamente, sin afectar replay.",
+      "resolution": "Causas de estado e impacto separadas y comprobadas con 130 pruebas, cuatro operaciones MySQL y dos errores reales independientes sobre docuarchi, sin cambios de perfil/eventos."
+    },
+    {
+      "id": "RBAC-VALIDATION-MESSAGES-505",
+      "status": "resolved",
+      "severity": "major",
+      "task": "7.11",
+      "area": "Mensajes de clave de idempotencia y motivo",
+      "explanation": "Los 400 reales anteriores no identificaban el dato faltante/invalido. Services preserva cinco causas internas cerradas y la fabrica precisa mensaje/codigo/detalle con contexto conocido sin valores recibidos.",
+      "resolution": "198/198, 16/16 APIs TCP, 68 nuevos casos Production y siete errores reales/129 comprobaciones; fila y siete eventos conservados."
+    }
+  ],
+  "reviewedSourceCommits": [
+    {
+      "repo": "MiApp.DTOs",
+      "sha": "3f5a3310a3f9d98891a1b69aaadd88f61a6fac60"
+    },
+    {
+      "repo": "MiApp.Models",
+      "sha": "3c1ad57547c51f1fd5a31bb8d1b92e3d34a039e6"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "3c9c8ee4e87486cf91a3f21734fbf065bc0352e8"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "15b17da935cb5384dde9ad463a406dd030c53b2b"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "5d65c8144dc432132f887e459705ddb722ad204d"
+    }
+  ],
+  "localBuildReview": {
+    "recordedAtUtc": "2026-12-10T23:00:40.780524+00:00",
+    "debug": {
+      "outcome": "passed",
+      "verifiedAtUtc": "2026-12-11T00:28:13.045Z",
+      "evidence": ".git/opsxj/local-delivery/SCRUM-505/development.receipt.json"
+    },
+    "release": {
+      "outcome": "passed",
+      "exitCode": 0,
+      "recordedAtUtc": "2026-12-11T00:30:49.840842+00:00",
+      "missingProjectReferencesAreErrors": true,
+      "logSha256": "9eec8604576426aa41f3c113474d4b783b058c0a0a789b975380b4e9516a604b"
+    },
+    "limits": [
+      "Compilacion local del conjunto de desarrollo; no sustituye CI ni reconstruccion de SHA mergeados."
+    ],
+    "currentAfterErrorCorrection": true,
+    "currentAfterRevisionCorrection": true,
+    "currentAfterValidationCorrection": true,
+    "currentAfterMetadataCorrection": true
+  },
+  "realHttpReview": {
+    "recordedAtUtc": "2026-12-11T00:08:39.248Z",
+    "outcome": "passed",
+    "apis": 16,
+    "commands": 6,
+    "queries": 10,
+    "tcpRequests": 64,
+    "mocks": false,
+    "fixtureDeleted": true,
+    "httpEvidence": {
+      "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/e2e-http-por-api.json",
+      "sha256": "d755331f7716c98465b1ed362e8514dfd6c7568a09eaf59926eb17b953ffcc1a"
+    },
+    "realLoginMatrix": {
+      "steps": 71,
+      "profiles": 3,
+      "additionalChecks": 4,
+      "outcome": "passed"
+    }
+  },
+  "preciseCreateErrorReview": {
+    "outcome": "passed",
+    "testCount": 120,
+    "httpApis": 16,
+    "realHttpStatus": 409,
+    "evidence": {
+      "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/error-crear-codigo-existente-real.json",
+      "sha256": "2a57e6d808d661f6a1e7392b71ba654d18d7a949e6bc4f176b694c7bee5980b5"
+    },
+    "compatibility": "Conserva HTTP/Code/message y envelope; UserMessage/TechnicalCode/TechnicalDetail contextualizados solo para la causa acreditada de codigo existente. Otros conflictos mantienen la respuesta previa."
+  },
+  "preciseRevisionErrorReview": {
+    "outcome": "passed",
+    "testCount": 130,
+    "httpApis": 16,
+    "realCases": 2,
+    "realStatus": 409,
+    "evidence": {
+      "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/errores-activacion-revision-precisos-reales.json",
+      "sha256": "4fdbd219ccabfdf070295246b63e042b7bcf46ba5aff2f0870ed8739271f83c3"
+    },
+    "compatibility": "Conserva HTTP/Code/message/Stage/Operation; causas internas cerradas, estados canonicos conocidos, fallback para contexto ausente/desconocido, replay previo al callback y prioridad de commit incierto."
+  },
+  "preciseValidationErrorReview": {
+    "task": "7.11",
+    "status": "passed",
+    "tests": 198,
+    "newHttpProductionCases": 68,
+    "apis": 16,
+    "sourcePaths": [
+      "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs",
+      "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs"
+    ],
+    "testPath": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacValidacionGestionPerfilesTests.cs",
+    "commits": [
+      {
+        "repo": "MiApp.Services",
+        "commit": "95e59cc9a2b46a2080e745c751c4909d6e9f7262"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "commit": "ddb6ee9be68d350f1bd27ac3b89ea32ec7afe0bd"
+      }
+    ],
+    "realCases": 7,
+    "realChecks": 129,
+    "realEvidence": {
+      "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/errores-revocacion-real-136-precisos.json",
+      "sha256": "1c1b43fd37c10978e697070ba095f2ceda8bce09ee31fb7b463d84db5a6faa4e"
+    },
+    "profileAndAuditUnchanged": true,
+    "realHost": {
+      "issueKey": "SCRUM-505",
+      "pid": 39860,
+      "port": 24892,
+      "baseUrl": "http://127.0.0.1:24892",
+      "environment": "Production",
+      "startedAtUtc": "2026-12-10T22:55:52.437Z"
+    }
+  },
+  "visibleRealQueriesReview": {
+    "status": "passed",
+    "recordedAtUtc": "2026-12-10T23:12:15.896Z",
+    "queries": 10,
+    "checks": 102,
+    "fullPageValuesAndTotals": true,
+    "rbacTablesUnchanged": 7,
+    "evidence": {
+      "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/diez-consultas-reales-contraste-sql.json",
+      "sha256": "a9f69c48c37531999d26e7d36c505b8daac1a62bfa9280662eb2120f58492b7d"
+    },
+    "limits": [
+      "HTTP y SQL independiente se observan en instantes proximos; no comparten una transaccion. Los hashes antes/despues comprueban las siete tablas RBAC observadas.",
+      "Contraste de la pagina solicitada, su total y todos sus campos; no acredita todas las combinaciones de filtros ni un despliegue remoto."
+    ]
+  },
+  "metadataAndOpenApiReview": {
+    "status": "passed",
+    "tests": 206,
+    "apis": 16,
+    "newTests": 8,
+    "commits": [
+      {
+        "repo": "MiApp.Services",
+        "commit": "15b17da935cb5384dde9ad463a406dd030c53b2b"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "commit": "5d65c8144dc432132f887e459705ddb722ad204d"
+      }
+    ],
+    "realDatabaseWrites": 0,
+    "realCases": 3,
+    "realChecks": 36,
+    "realEvidence": {
+      "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/errores-edicion-metadatos-precisos-reales.json",
+      "sha256": "c5aae1870d212f118a2fae2eac6d55f8db782ea2cd6db13768271c13cf194d46"
+    },
+    "realHost": {
+      "issueKey": "SCRUM-505",
+      "pid": 28380,
+      "port": 59400,
+      "baseUrl": "http://127.0.0.1:59400",
+      "environment": "Production",
+      "startedAtUtc": "2026-12-11T00:28:27.146Z"
+    }
+  },
+  "skill": "backend-architecture-review",
+  "e2eEvidence": {
+    "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/integracion-candidata-core/e2e-http-por-api.json",
+    "sha256": "f963b4993c24ce0570eed48aa70c632869c1778a59c83ea1a1b147744ef3cb1c"
+  },
+  "architectureAssessment": {
+    "reviewedAtUtc": "2026-12-11T00:30:49.840842+00:00",
+    "result": "passed",
+    "scope": "Seis comandos y ampliaciones R02/R06; diez consultas y compatibilidad con SCRUM-504. Sin eliminacion fisica ni React.",
+    "checks": [
+      "Controllers conservan binding, politicas y envelope; no SQL ni reglas de persistencia.",
+      "Services acreditan identidad/ambito, guardas de delegacion y protegidos, calculo de acceso efectivo, mapping y causas cerradas.",
+      "Repository reutiliza DapperCrud/unidad, bloqueo y registro durable; expectativa e impacto se comparan solo en intencion nueva, reautoriza replay y confirma mutacion/evento atomicamente.",
+      "DTOs cerrados y modelos internos separados; NULL/vacio y comparacion ordinal probados. SQL parametrizado y sin DDL runtime.",
+      "206 pruebas sin omitidas, 16 APIs TCP, errores Production/correlacion/sanitizacion y datos reales contrastados; LEG/DOC actuales."
+    ],
+    "limits": [
+      "Core mergeado y receipt de entrega local final pendientes.",
+      "Sin certificacion de despliegue productivo o aceptacion React."
+    ]
+  },
+  "commitSha": "ca2ef740e4c073ed2fa619f2287ae59433abcc03",
+  "requiredE2E": true,
+  "documentationContinuationReview": {
+    "status": "passed",
+    "reviewedCommitSha": "5ade0171968850dc664db15b5536a3acc139bf30",
+    "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/revision-documental-continuacion.json",
+    "sha256": "f47788c6dff119a8bf61956d1c78528d36dc8d3e743e0ac0fca4228fefc0fdcd",
+    "explanation": "Se revisaron únicamente correcciones documentales e inventario de diez consultas contra fuentes vigentes. DOC: 445 símbolos, 36 diagramas y cero hallazgos; LEG: 47 miembros. Los 24 hashes ERR no cambian; no se presenta como una nueva ejecución runtime ni como reconstrucción final."
+  },
+  "integrationCandidateReview": {
+    "status": "passed",
+    "reviewedAtUtc": "2026-12-11T16:28:09.046142+00:00",
+    "coordinatorFunctionalSha": "5ade0171968850dc664db15b5536a3acc139bf30",
+    "manifestDigest": "sha256:00423f710adfdb7f6cf3455d0b6f44e3fadbb3d28a9e279b1d56f46844c40b64",
+    "result": {
+      "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/integracion-candidata-core/validacion.json",
+      "sha256": "1adc2c2c3ee422ecc7bd0275d650d236b13de5ca81574de00eae30f08d055e85"
+    },
+    "tests": {
+      "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/integracion-candidata-core/pruebas-mysql-http.json",
+      "sha256": "ac8adc5acea411efdc3d4d690c72c1cc803290bb3924dc74e19ade4e5af02818"
+    },
+    "limits": [
+      "Core mergeado y entrega local final pendientes",
+      "Sin despliegue productivo certificado"
+    ],
+    "reviewedCommitSha": "ca2ef740e4c073ed2fa619f2287ae59433abcc03"
+  },
+  "documentationIntegrationReview": {
+    "status": "passed",
+    "reviewedAtUtc": "2026-12-11T16:31:43.043Z",
+    "sourceDigest": "1a4b7ccca0da608d4201100d8f735ea11d5a65a909095c0acd68ecc1aae48cae",
+    "fingerprint": "74d132dc140536e977cf06c43063cf2f333f2d11b7d16508c7c7dd452adeab05",
+    "symbols": 445,
+    "diagrams": 36,
+    "useCases": 9,
+    "findings": [],
+    "pending": [],
+    "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-review -- SCRUM-505",
+    "reviewedCommitSha": "ca2ef740e4c073ed2fa619f2287ae59433abcc03",
+    "explanation": "Se contrastaron los cinco alcances de fuentes con los siete SHA materializados, las firmas/casos/36 diagramas y el informe 13. Sin cambios de fuentes de aplicación; la correspondencia documental y las pruebas tienen límites separados."
+  },
+  "codeReadabilityIntegrationCheck": {
+    "status": "passed",
+    "members": 47,
+    "findings": [],
+    "reviewedCommitSha": "ca2ef740e4c073ed2fa619f2287ae59433abcc03",
+    "explanation": "El validador -Verify conserva las 47 revisiones semánticas por miembro/hash; los cinco alcances materializados no difieren de los checkouts revisados. No se deduce semántica solo de XML."
+  },
+  "integrationRemoteReview": {
+    "status": "passed",
+    "recordedAtUtc": "2026-12-11T17:04:31.6279005Z",
+    "runUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/48828065842",
+    "snapshotHeadSha": "86bbcd23d33ff9598a78833ffa9746516ac2b128",
+    "functionalSha": "5ade0171968850dc664db15b5536a3acc139bf30",
+    "validationUnitId": "sha256:60d16063a08c19f9bf939bc9c0ea2a4e1fafca91e13a709c2ea74b736a78277e",
+    "manifestDigest": "sha256:00423f710adfdb7f6cf3455d0b6f44e3fadbb3d28a9e279b1d56f46844c40b64",
+    "profiles": [
+      "backend",
+      "docs",
+      "e2e-node"
+    ],
+    "requiredChecks": [
+      "backend-build",
+      "docs-structure",
+      "node-e2e"
+    ],
+    "attestationSha256": "e0742da7ad50255f84f9d54d1dedb87470e0d250f1ad372beb01f8859809a014",
+    "explanation": "Atestacion descargada del artifact GitHub Actions, contrastada con el run terminado correctamente, sus comprobaciones requeridas y las siete cabezas del manifiesto. Conserva el limite de Core mergeado/entrega final pendientes."
+  }
+}

@@ -1,0 +1,1878 @@
+{
+  "api": "R09",
+  "scenario": "errores_revocacion_usuario136",
+  "recordedAtUtc": "2026-12-10T22:58:21.529Z",
+  "database": "docuarchi",
+  "environment": "Production",
+  "actorId": 141,
+  "recipientId": 136,
+  "profileId": 9,
+  "outcome": "passed",
+  "review": {
+    "statusCode": 200,
+    "impact": {
+      "Operacion": "revocar",
+      "EstadoAnterior": "inactivo",
+      "EstadoActual": "inactivo",
+      "HuellaImpacto": "1457c35dfb3122fa1c564521d1caf8316e709ba0d03ba3362e756ee76f693443",
+      "UsuariosAfectados": 0,
+      "RequiereNuevoLogin": false
+    }
+  },
+  "before": {
+    "recordedAtUtc": "2026-12-10T22:58:21.2879735Z",
+    "database": "docuarchi",
+    "version": "5.1.37-community",
+    "readOnly": true,
+    "step": "revocar136-preciso-verificado-antes",
+    "profileCode": "PERFIL_REVISION_RBAC_20261210",
+    "observed": {
+      "perfil": [
+        {
+          "id_perfil": 9,
+          "codigo": "PERFIL_REVISION_RBAC_20261210",
+          "nombre": "Perfil de revision RBAC editado",
+          "descripcion": "Nombre y descripcion actualizados mediante la API de edicion de perfiles.",
+          "activo": true,
+          "creado_por": 141,
+          "creado_en": "2026-12-10T16:50:49",
+          "actualizado_por": 141,
+          "actualizado_en": "2026-12-10T20:51:46"
+        }
+      ],
+      "vinculo": [
+        {
+          "id_Remit_Dest_Int": 136,
+          "id_perfil": 9,
+          "activo": false,
+          "asignado_por": 141,
+          "asignado_en": "2026-12-10T22:18:15",
+          "revocado_por": 141,
+          "revocado_en": "2026-12-10T22:18:17"
+        }
+      ],
+      "eventos": [
+        {
+          "id_evento": 6,
+          "familia": "perfil",
+          "operacion": "crear",
+          "id_actor": 141,
+          "id_destinatario": null,
+          "estado_anterior": "ausente",
+          "estado_actual": "inactivo",
+          "cambio_aplicado": true,
+          "estado_http": 201,
+          "request_id": "0HNQMRDGST8B1:00000002",
+          "fecha_utc": "2026-12-10T16:50:49"
+        },
+        {
+          "id_evento": 7,
+          "familia": "perfil",
+          "operacion": "editar",
+          "id_actor": 141,
+          "id_destinatario": null,
+          "estado_anterior": "inactivo",
+          "estado_actual": "inactivo",
+          "cambio_aplicado": true,
+          "estado_http": 200,
+          "request_id": "0HNQMRDGST8B2:00000002",
+          "fecha_utc": "2026-12-10T19:50:13"
+        },
+        {
+          "id_evento": 8,
+          "familia": "perfil",
+          "operacion": "activar",
+          "id_actor": 141,
+          "id_destinatario": null,
+          "estado_anterior": "inactivo",
+          "estado_actual": "activo",
+          "cambio_aplicado": true,
+          "estado_http": 200,
+          "request_id": "0HNQMRDGST8B4:00000003",
+          "fecha_utc": "2026-12-10T20:51:46"
+        },
+        {
+          "id_evento": 9,
+          "familia": "perfil",
+          "operacion": "activar",
+          "id_actor": 141,
+          "id_destinatario": null,
+          "estado_anterior": "activo",
+          "estado_actual": "activo",
+          "cambio_aplicado": false,
+          "estado_http": 200,
+          "request_id": "0HNQN0PDVSOA3:00000003",
+          "fecha_utc": "2026-12-10T22:02:22"
+        },
+        {
+          "id_evento": 10,
+          "familia": "usuario_perfil",
+          "operacion": "revocar",
+          "id_actor": 141,
+          "id_destinatario": 141,
+          "estado_anterior": "ausente",
+          "estado_actual": "ausente",
+          "cambio_aplicado": false,
+          "estado_http": 200,
+          "request_id": "0HNQN0PDVSOA4:00000004",
+          "fecha_utc": "2026-12-10T22:06:44"
+        },
+        {
+          "id_evento": 11,
+          "familia": "usuario_perfil",
+          "operacion": "asignar",
+          "id_actor": 141,
+          "id_destinatario": 136,
+          "estado_anterior": "ausente",
+          "estado_actual": "activo",
+          "cambio_aplicado": true,
+          "estado_http": 200,
+          "request_id": "0HNQN0PDVSOA5:00000003",
+          "fecha_utc": "2026-12-10T22:18:15"
+        },
+        {
+          "id_evento": 12,
+          "familia": "usuario_perfil",
+          "operacion": "revocar",
+          "id_actor": 141,
+          "id_destinatario": 136,
+          "estado_anterior": "activo",
+          "estado_actual": "inactivo",
+          "cambio_aplicado": true,
+          "estado_http": 200,
+          "request_id": "0HNQN0PDVSOA5:00000006",
+          "fecha_utc": "2026-12-10T22:18:17"
+        }
+      ],
+      "destinatario": [
+        {
+          "id_Remit_Dest_Int": 136,
+          "Estado_Usuario": 1
+        }
+      ],
+      "permisos": []
+    },
+    "existingBusiness": {
+      "perfiles": {
+        "count": 5,
+        "sha256": "86c77b829d9519d77fdee971f5180ecc86fa6c571791ade0a555de1a11d82ea3"
+      },
+      "permisos": {
+        "count": 17,
+        "sha256": "6fca5fa17165a756bb0b5249001dee29d1cfedc34d42e66959c5f0d058614ba0"
+      },
+      "concesiones": {
+        "count": 20,
+        "sha256": "7d6bc7434318eb15f2ebb730d341242eea27ff50ec9293de546e4eea9efc0681"
+      },
+      "otrosMiembrosDelPerfil": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "membresias": {
+        "count": 4,
+        "sha256": "d01b1a70ad014efff380850f7c0c89270d69c502c2485d4912b1561883c02e07"
+      }
+    },
+    "queries": {
+      "perfil": "SELECT id_perfil,codigo,nombre,descripcion,activo,creado_por,creado_en,actualizado_por,actualizado_en FROM adm_perfil WHERE BINARY codigo=BINARY 'PERFIL_REVISION_RBAC_20261210';",
+      "vinculo": "SELECT up.id_Remit_Dest_Int,up.id_perfil,up.activo,up.asignado_por,up.asignado_en,up.revocado_por,up.revocado_en FROM adm_usuario_perfil up JOIN adm_perfil p ON p.id_perfil=up.id_perfil WHERE BINARY p.codigo=BINARY 'PERFIL_REVISION_RBAC_20261210' AND up.id_Remit_Dest_Int=136;",
+      "eventos": "SELECT id_evento,familia,operacion,id_actor,id_destinatario,estado_anterior,estado_actual,cambio_aplicado,estado_http,request_id,fecha_utc FROM adm_rbac_gestion_evento WHERE BINARY perfil_codigo=BINARY 'PERFIL_REVISION_RBAC_20261210' ORDER BY id_evento;",
+      "destinatario": "SELECT id_Remit_Dest_Int,Estado_Usuario FROM remit_dest_interno WHERE id_Remit_Dest_Int=136;",
+      "permisos": "SELECT pp.id_perfil,pp.id_permiso,pp.activo FROM adm_perfil_permiso pp JOIN adm_perfil p ON p.id_perfil=pp.id_perfil WHERE BINARY p.codigo=BINARY 'PERFIL_REVISION_RBAC_20261210';"
+    }
+  },
+  "cases": [
+    {
+      "id": "estado-obsoleto",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:24892/api/administracion/seguridad/rbac/usuarios/136/perfiles/PERFIL_REVISION_RBAC_20261210/revocar",
+        "idempotencyHeader": "presente, valor privado omitido",
+        "body": {
+          "Motivo": "Prueba real de rechazo de revocacion del 136; responsable 141.",
+          "EstadoEsperado": "activo",
+          "HuellaImpactoEsperada": "1457c35dfb3122fa1c564521d1caf8316e709ba0d03ba3362e756ee76f693443"
+        }
+      },
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "response": {
+        "success": false,
+        "message": "RBAC_ESTADO_EN_CONFLICTO",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "0HNQN22V63GBL:00000003",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "concurrencia",
+            "Operation": "comparar_revision",
+            "TechnicalCode": "RBAC_ESTADO_ESPERADO_DESACTUALIZADO",
+            "TechnicalDetail": "El estado esperado 'activo' no coincide con el estado vigente 'inactivo'. No se aplicaron cambios.",
+            "CommitAttempted": false,
+            "CommitConfirmed": false,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Type": "Rbac",
+            "Code": "RBAC_ESTADO_EN_CONFLICTO",
+            "Message": "RBAC_ESTADO_EN_CONFLICTO",
+            "UserMessage": "La asignación está inactiva, pero se esperaba activa. Vuelva a consultar el vínculo y revise el impacto antes de confirmar.",
+            "Field": null
+          }
+        ]
+      },
+      "recordedAtUtc": "2026-12-10T22:58:21.547Z",
+      "sqlAfter": {
+        "recordedAtUtc": "2026-12-10T22:58:24.1662864Z",
+        "database": "docuarchi",
+        "version": "5.1.37-community",
+        "readOnly": true,
+        "step": "revocar136-preciso-verificado-estado-obsoleto",
+        "profileCode": "PERFIL_REVISION_RBAC_20261210",
+        "observed": {
+          "perfil": [
+            {
+              "id_perfil": 9,
+              "codigo": "PERFIL_REVISION_RBAC_20261210",
+              "nombre": "Perfil de revision RBAC editado",
+              "descripcion": "Nombre y descripcion actualizados mediante la API de edicion de perfiles.",
+              "activo": true,
+              "creado_por": 141,
+              "creado_en": "2026-12-10T16:50:49",
+              "actualizado_por": 141,
+              "actualizado_en": "2026-12-10T20:51:46"
+            }
+          ],
+          "vinculo": [
+            {
+              "id_Remit_Dest_Int": 136,
+              "id_perfil": 9,
+              "activo": false,
+              "asignado_por": 141,
+              "asignado_en": "2026-12-10T22:18:15",
+              "revocado_por": 141,
+              "revocado_en": "2026-12-10T22:18:17"
+            }
+          ],
+          "eventos": [
+            {
+              "id_evento": 6,
+              "familia": "perfil",
+              "operacion": "crear",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "ausente",
+              "estado_actual": "inactivo",
+              "cambio_aplicado": true,
+              "estado_http": 201,
+              "request_id": "0HNQMRDGST8B1:00000002",
+              "fecha_utc": "2026-12-10T16:50:49"
+            },
+            {
+              "id_evento": 7,
+              "familia": "perfil",
+              "operacion": "editar",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "inactivo",
+              "estado_actual": "inactivo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQMRDGST8B2:00000002",
+              "fecha_utc": "2026-12-10T19:50:13"
+            },
+            {
+              "id_evento": 8,
+              "familia": "perfil",
+              "operacion": "activar",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "inactivo",
+              "estado_actual": "activo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQMRDGST8B4:00000003",
+              "fecha_utc": "2026-12-10T20:51:46"
+            },
+            {
+              "id_evento": 9,
+              "familia": "perfil",
+              "operacion": "activar",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "activo",
+              "estado_actual": "activo",
+              "cambio_aplicado": false,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA3:00000003",
+              "fecha_utc": "2026-12-10T22:02:22"
+            },
+            {
+              "id_evento": 10,
+              "familia": "usuario_perfil",
+              "operacion": "revocar",
+              "id_actor": 141,
+              "id_destinatario": 141,
+              "estado_anterior": "ausente",
+              "estado_actual": "ausente",
+              "cambio_aplicado": false,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA4:00000004",
+              "fecha_utc": "2026-12-10T22:06:44"
+            },
+            {
+              "id_evento": 11,
+              "familia": "usuario_perfil",
+              "operacion": "asignar",
+              "id_actor": 141,
+              "id_destinatario": 136,
+              "estado_anterior": "ausente",
+              "estado_actual": "activo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA5:00000003",
+              "fecha_utc": "2026-12-10T22:18:15"
+            },
+            {
+              "id_evento": 12,
+              "familia": "usuario_perfil",
+              "operacion": "revocar",
+              "id_actor": 141,
+              "id_destinatario": 136,
+              "estado_anterior": "activo",
+              "estado_actual": "inactivo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA5:00000006",
+              "fecha_utc": "2026-12-10T22:18:17"
+            }
+          ],
+          "destinatario": [
+            {
+              "id_Remit_Dest_Int": 136,
+              "Estado_Usuario": 1
+            }
+          ],
+          "permisos": []
+        },
+        "existingBusiness": {
+          "perfiles": {
+            "count": 5,
+            "sha256": "86c77b829d9519d77fdee971f5180ecc86fa6c571791ade0a555de1a11d82ea3"
+          },
+          "permisos": {
+            "count": 17,
+            "sha256": "6fca5fa17165a756bb0b5249001dee29d1cfedc34d42e66959c5f0d058614ba0"
+          },
+          "concesiones": {
+            "count": 20,
+            "sha256": "7d6bc7434318eb15f2ebb730d341242eea27ff50ec9293de546e4eea9efc0681"
+          },
+          "otrosMiembrosDelPerfil": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "membresias": {
+            "count": 4,
+            "sha256": "d01b1a70ad014efff380850f7c0c89270d69c502c2485d4912b1561883c02e07"
+          }
+        },
+        "queries": {
+          "perfil": "SELECT id_perfil,codigo,nombre,descripcion,activo,creado_por,creado_en,actualizado_por,actualizado_en FROM adm_perfil WHERE BINARY codigo=BINARY 'PERFIL_REVISION_RBAC_20261210';",
+          "vinculo": "SELECT up.id_Remit_Dest_Int,up.id_perfil,up.activo,up.asignado_por,up.asignado_en,up.revocado_por,up.revocado_en FROM adm_usuario_perfil up JOIN adm_perfil p ON p.id_perfil=up.id_perfil WHERE BINARY p.codigo=BINARY 'PERFIL_REVISION_RBAC_20261210' AND up.id_Remit_Dest_Int=136;",
+          "eventos": "SELECT id_evento,familia,operacion,id_actor,id_destinatario,estado_anterior,estado_actual,cambio_aplicado,estado_http,request_id,fecha_utc FROM adm_rbac_gestion_evento WHERE BINARY perfil_codigo=BINARY 'PERFIL_REVISION_RBAC_20261210' ORDER BY id_evento;",
+          "destinatario": "SELECT id_Remit_Dest_Int,Estado_Usuario FROM remit_dest_interno WHERE id_Remit_Dest_Int=136;",
+          "permisos": "SELECT pp.id_perfil,pp.id_permiso,pp.activo FROM adm_perfil_permiso pp JOIN adm_perfil p ON p.id_perfil=pp.id_perfil WHERE BINARY p.codigo=BINARY 'PERFIL_REVISION_RBAC_20261210';"
+        }
+      },
+      "assertions": {
+        "expectedHttp": true,
+        "errorEnvelope": true,
+        "stablePublicCode": true,
+        "userMessagePresent": true,
+        "contextAvailable": true,
+        "requestIdPresent": true,
+        "distinctCorrelation": true,
+        "noCredentialsExposed": true,
+        "noExpectedHashExposed": true,
+        "linkAndDatesUnchanged": true,
+        "linkRemainsInactive": true,
+        "profileUnchanged": true,
+        "auditUnchanged": true,
+        "permissionsUnchanged": true,
+        "recipientUnchanged": true,
+        "otherBusinessUnchanged": true,
+        "preciseTechnicalCause": true,
+        "preciseUserMessage": true,
+        "noCommit": true
+      },
+      "messageQuality": "specific_expected",
+      "outcome": "passed"
+    },
+    {
+      "id": "impacto-obsoleto",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:24892/api/administracion/seguridad/rbac/usuarios/136/perfiles/PERFIL_REVISION_RBAC_20261210/revocar",
+        "idempotencyHeader": "presente, valor privado omitido",
+        "body": {
+          "Motivo": "Prueba real de rechazo de revocacion del 136; responsable 141.",
+          "EstadoEsperado": "inactivo",
+          "HuellaImpactoEsperada": "a5944e293dc0fec4801283ffa0563c8a67a7286938d26d44791a10010c6bec21"
+        }
+      },
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "response": {
+        "success": false,
+        "message": "RBAC_ESTADO_EN_CONFLICTO",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "0HNQN22V63GBL:00000004",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "concurrencia",
+            "Operation": "comparar_revision",
+            "TechnicalCode": "RBAC_REVISION_IMPACTO_DESACTUALIZADA",
+            "TechnicalDetail": "El estado esperado coincide, pero la huella de impacto recibida no coincide con la revisión vigente. No se aplicaron cambios.",
+            "CommitAttempted": false,
+            "CommitConfirmed": false,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Type": "Rbac",
+            "Code": "RBAC_ESTADO_EN_CONFLICTO",
+            "Message": "RBAC_ESTADO_EN_CONFLICTO",
+            "UserMessage": "La información usada para revisar el impacto cambió. Vuelva a consultar el perfil y revise el impacto antes de confirmar.",
+            "Field": null
+          }
+        ]
+      },
+      "recordedAtUtc": "2026-12-10T22:58:24.233Z",
+      "sqlAfter": {
+        "recordedAtUtc": "2026-12-10T22:58:27.3656916Z",
+        "database": "docuarchi",
+        "version": "5.1.37-community",
+        "readOnly": true,
+        "step": "revocar136-preciso-verificado-impacto-obsoleto",
+        "profileCode": "PERFIL_REVISION_RBAC_20261210",
+        "observed": {
+          "perfil": [
+            {
+              "id_perfil": 9,
+              "codigo": "PERFIL_REVISION_RBAC_20261210",
+              "nombre": "Perfil de revision RBAC editado",
+              "descripcion": "Nombre y descripcion actualizados mediante la API de edicion de perfiles.",
+              "activo": true,
+              "creado_por": 141,
+              "creado_en": "2026-12-10T16:50:49",
+              "actualizado_por": 141,
+              "actualizado_en": "2026-12-10T20:51:46"
+            }
+          ],
+          "vinculo": [
+            {
+              "id_Remit_Dest_Int": 136,
+              "id_perfil": 9,
+              "activo": false,
+              "asignado_por": 141,
+              "asignado_en": "2026-12-10T22:18:15",
+              "revocado_por": 141,
+              "revocado_en": "2026-12-10T22:18:17"
+            }
+          ],
+          "eventos": [
+            {
+              "id_evento": 6,
+              "familia": "perfil",
+              "operacion": "crear",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "ausente",
+              "estado_actual": "inactivo",
+              "cambio_aplicado": true,
+              "estado_http": 201,
+              "request_id": "0HNQMRDGST8B1:00000002",
+              "fecha_utc": "2026-12-10T16:50:49"
+            },
+            {
+              "id_evento": 7,
+              "familia": "perfil",
+              "operacion": "editar",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "inactivo",
+              "estado_actual": "inactivo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQMRDGST8B2:00000002",
+              "fecha_utc": "2026-12-10T19:50:13"
+            },
+            {
+              "id_evento": 8,
+              "familia": "perfil",
+              "operacion": "activar",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "inactivo",
+              "estado_actual": "activo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQMRDGST8B4:00000003",
+              "fecha_utc": "2026-12-10T20:51:46"
+            },
+            {
+              "id_evento": 9,
+              "familia": "perfil",
+              "operacion": "activar",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "activo",
+              "estado_actual": "activo",
+              "cambio_aplicado": false,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA3:00000003",
+              "fecha_utc": "2026-12-10T22:02:22"
+            },
+            {
+              "id_evento": 10,
+              "familia": "usuario_perfil",
+              "operacion": "revocar",
+              "id_actor": 141,
+              "id_destinatario": 141,
+              "estado_anterior": "ausente",
+              "estado_actual": "ausente",
+              "cambio_aplicado": false,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA4:00000004",
+              "fecha_utc": "2026-12-10T22:06:44"
+            },
+            {
+              "id_evento": 11,
+              "familia": "usuario_perfil",
+              "operacion": "asignar",
+              "id_actor": 141,
+              "id_destinatario": 136,
+              "estado_anterior": "ausente",
+              "estado_actual": "activo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA5:00000003",
+              "fecha_utc": "2026-12-10T22:18:15"
+            },
+            {
+              "id_evento": 12,
+              "familia": "usuario_perfil",
+              "operacion": "revocar",
+              "id_actor": 141,
+              "id_destinatario": 136,
+              "estado_anterior": "activo",
+              "estado_actual": "inactivo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA5:00000006",
+              "fecha_utc": "2026-12-10T22:18:17"
+            }
+          ],
+          "destinatario": [
+            {
+              "id_Remit_Dest_Int": 136,
+              "Estado_Usuario": 1
+            }
+          ],
+          "permisos": []
+        },
+        "existingBusiness": {
+          "perfiles": {
+            "count": 5,
+            "sha256": "86c77b829d9519d77fdee971f5180ecc86fa6c571791ade0a555de1a11d82ea3"
+          },
+          "permisos": {
+            "count": 17,
+            "sha256": "6fca5fa17165a756bb0b5249001dee29d1cfedc34d42e66959c5f0d058614ba0"
+          },
+          "concesiones": {
+            "count": 20,
+            "sha256": "7d6bc7434318eb15f2ebb730d341242eea27ff50ec9293de546e4eea9efc0681"
+          },
+          "otrosMiembrosDelPerfil": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "membresias": {
+            "count": 4,
+            "sha256": "d01b1a70ad014efff380850f7c0c89270d69c502c2485d4912b1561883c02e07"
+          }
+        },
+        "queries": {
+          "perfil": "SELECT id_perfil,codigo,nombre,descripcion,activo,creado_por,creado_en,actualizado_por,actualizado_en FROM adm_perfil WHERE BINARY codigo=BINARY 'PERFIL_REVISION_RBAC_20261210';",
+          "vinculo": "SELECT up.id_Remit_Dest_Int,up.id_perfil,up.activo,up.asignado_por,up.asignado_en,up.revocado_por,up.revocado_en FROM adm_usuario_perfil up JOIN adm_perfil p ON p.id_perfil=up.id_perfil WHERE BINARY p.codigo=BINARY 'PERFIL_REVISION_RBAC_20261210' AND up.id_Remit_Dest_Int=136;",
+          "eventos": "SELECT id_evento,familia,operacion,id_actor,id_destinatario,estado_anterior,estado_actual,cambio_aplicado,estado_http,request_id,fecha_utc FROM adm_rbac_gestion_evento WHERE BINARY perfil_codigo=BINARY 'PERFIL_REVISION_RBAC_20261210' ORDER BY id_evento;",
+          "destinatario": "SELECT id_Remit_Dest_Int,Estado_Usuario FROM remit_dest_interno WHERE id_Remit_Dest_Int=136;",
+          "permisos": "SELECT pp.id_perfil,pp.id_permiso,pp.activo FROM adm_perfil_permiso pp JOIN adm_perfil p ON p.id_perfil=pp.id_perfil WHERE BINARY p.codigo=BINARY 'PERFIL_REVISION_RBAC_20261210';"
+        }
+      },
+      "assertions": {
+        "expectedHttp": true,
+        "errorEnvelope": true,
+        "stablePublicCode": true,
+        "userMessagePresent": true,
+        "contextAvailable": true,
+        "requestIdPresent": true,
+        "distinctCorrelation": true,
+        "noCredentialsExposed": true,
+        "noExpectedHashExposed": true,
+        "linkAndDatesUnchanged": true,
+        "linkRemainsInactive": true,
+        "profileUnchanged": true,
+        "auditUnchanged": true,
+        "permissionsUnchanged": true,
+        "recipientUnchanged": true,
+        "otherBusinessUnchanged": true,
+        "preciseTechnicalCause": true,
+        "preciseUserMessage": true,
+        "noCommit": true
+      },
+      "messageQuality": "specific_expected",
+      "outcome": "passed"
+    },
+    {
+      "id": "sin-clave-idempotencia",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:24892/api/administracion/seguridad/rbac/usuarios/136/perfiles/PERFIL_REVISION_RBAC_20261210/revocar",
+        "idempotencyHeader": "ausente",
+        "body": {
+          "Motivo": "Prueba real de rechazo de revocacion del 136; responsable 141.",
+          "EstadoEsperado": "inactivo",
+          "HuellaImpactoEsperada": "1457c35dfb3122fa1c564521d1caf8316e709ba0d03ba3362e756ee76f693443"
+        }
+      },
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "response": {
+        "success": false,
+        "message": "RBAC_SOLICITUD_INVALIDA",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "0HNQN22V63GBL:00000005",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validacion",
+            "Operation": "validar_clave",
+            "TechnicalCode": "RBAC_CLAVE_IDEMPOTENCIA_AUSENTE",
+            "TechnicalDetail": "El encabezado Idempotency-Key está ausente o vacío. La solicitud se rechazó antes de acceder a persistencia."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Rbac",
+            "Code": "RBAC_SOLICITUD_INVALIDA",
+            "Message": "RBAC_SOLICITUD_INVALIDA",
+            "UserMessage": "Falta la clave de idempotencia. Envíe el encabezado Idempotency-Key con un UUID válido para esta operación.",
+            "Field": null
+          }
+        ]
+      },
+      "recordedAtUtc": "2026-12-10T22:58:27.526Z",
+      "sqlAfter": {
+        "recordedAtUtc": "2026-12-10T22:58:30.3526955Z",
+        "database": "docuarchi",
+        "version": "5.1.37-community",
+        "readOnly": true,
+        "step": "revocar136-preciso-verificado-sin-clave-idempotencia",
+        "profileCode": "PERFIL_REVISION_RBAC_20261210",
+        "observed": {
+          "perfil": [
+            {
+              "id_perfil": 9,
+              "codigo": "PERFIL_REVISION_RBAC_20261210",
+              "nombre": "Perfil de revision RBAC editado",
+              "descripcion": "Nombre y descripcion actualizados mediante la API de edicion de perfiles.",
+              "activo": true,
+              "creado_por": 141,
+              "creado_en": "2026-12-10T16:50:49",
+              "actualizado_por": 141,
+              "actualizado_en": "2026-12-10T20:51:46"
+            }
+          ],
+          "vinculo": [
+            {
+              "id_Remit_Dest_Int": 136,
+              "id_perfil": 9,
+              "activo": false,
+              "asignado_por": 141,
+              "asignado_en": "2026-12-10T22:18:15",
+              "revocado_por": 141,
+              "revocado_en": "2026-12-10T22:18:17"
+            }
+          ],
+          "eventos": [
+            {
+              "id_evento": 6,
+              "familia": "perfil",
+              "operacion": "crear",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "ausente",
+              "estado_actual": "inactivo",
+              "cambio_aplicado": true,
+              "estado_http": 201,
+              "request_id": "0HNQMRDGST8B1:00000002",
+              "fecha_utc": "2026-12-10T16:50:49"
+            },
+            {
+              "id_evento": 7,
+              "familia": "perfil",
+              "operacion": "editar",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "inactivo",
+              "estado_actual": "inactivo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQMRDGST8B2:00000002",
+              "fecha_utc": "2026-12-10T19:50:13"
+            },
+            {
+              "id_evento": 8,
+              "familia": "perfil",
+              "operacion": "activar",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "inactivo",
+              "estado_actual": "activo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQMRDGST8B4:00000003",
+              "fecha_utc": "2026-12-10T20:51:46"
+            },
+            {
+              "id_evento": 9,
+              "familia": "perfil",
+              "operacion": "activar",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "activo",
+              "estado_actual": "activo",
+              "cambio_aplicado": false,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA3:00000003",
+              "fecha_utc": "2026-12-10T22:02:22"
+            },
+            {
+              "id_evento": 10,
+              "familia": "usuario_perfil",
+              "operacion": "revocar",
+              "id_actor": 141,
+              "id_destinatario": 141,
+              "estado_anterior": "ausente",
+              "estado_actual": "ausente",
+              "cambio_aplicado": false,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA4:00000004",
+              "fecha_utc": "2026-12-10T22:06:44"
+            },
+            {
+              "id_evento": 11,
+              "familia": "usuario_perfil",
+              "operacion": "asignar",
+              "id_actor": 141,
+              "id_destinatario": 136,
+              "estado_anterior": "ausente",
+              "estado_actual": "activo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA5:00000003",
+              "fecha_utc": "2026-12-10T22:18:15"
+            },
+            {
+              "id_evento": 12,
+              "familia": "usuario_perfil",
+              "operacion": "revocar",
+              "id_actor": 141,
+              "id_destinatario": 136,
+              "estado_anterior": "activo",
+              "estado_actual": "inactivo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA5:00000006",
+              "fecha_utc": "2026-12-10T22:18:17"
+            }
+          ],
+          "destinatario": [
+            {
+              "id_Remit_Dest_Int": 136,
+              "Estado_Usuario": 1
+            }
+          ],
+          "permisos": []
+        },
+        "existingBusiness": {
+          "perfiles": {
+            "count": 5,
+            "sha256": "86c77b829d9519d77fdee971f5180ecc86fa6c571791ade0a555de1a11d82ea3"
+          },
+          "permisos": {
+            "count": 17,
+            "sha256": "6fca5fa17165a756bb0b5249001dee29d1cfedc34d42e66959c5f0d058614ba0"
+          },
+          "concesiones": {
+            "count": 20,
+            "sha256": "7d6bc7434318eb15f2ebb730d341242eea27ff50ec9293de546e4eea9efc0681"
+          },
+          "otrosMiembrosDelPerfil": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "membresias": {
+            "count": 4,
+            "sha256": "d01b1a70ad014efff380850f7c0c89270d69c502c2485d4912b1561883c02e07"
+          }
+        },
+        "queries": {
+          "perfil": "SELECT id_perfil,codigo,nombre,descripcion,activo,creado_por,creado_en,actualizado_por,actualizado_en FROM adm_perfil WHERE BINARY codigo=BINARY 'PERFIL_REVISION_RBAC_20261210';",
+          "vinculo": "SELECT up.id_Remit_Dest_Int,up.id_perfil,up.activo,up.asignado_por,up.asignado_en,up.revocado_por,up.revocado_en FROM adm_usuario_perfil up JOIN adm_perfil p ON p.id_perfil=up.id_perfil WHERE BINARY p.codigo=BINARY 'PERFIL_REVISION_RBAC_20261210' AND up.id_Remit_Dest_Int=136;",
+          "eventos": "SELECT id_evento,familia,operacion,id_actor,id_destinatario,estado_anterior,estado_actual,cambio_aplicado,estado_http,request_id,fecha_utc FROM adm_rbac_gestion_evento WHERE BINARY perfil_codigo=BINARY 'PERFIL_REVISION_RBAC_20261210' ORDER BY id_evento;",
+          "destinatario": "SELECT id_Remit_Dest_Int,Estado_Usuario FROM remit_dest_interno WHERE id_Remit_Dest_Int=136;",
+          "permisos": "SELECT pp.id_perfil,pp.id_permiso,pp.activo FROM adm_perfil_permiso pp JOIN adm_perfil p ON p.id_perfil=pp.id_perfil WHERE BINARY p.codigo=BINARY 'PERFIL_REVISION_RBAC_20261210';"
+        }
+      },
+      "assertions": {
+        "expectedHttp": true,
+        "errorEnvelope": true,
+        "stablePublicCode": true,
+        "userMessagePresent": true,
+        "contextAvailable": true,
+        "requestIdPresent": true,
+        "distinctCorrelation": true,
+        "noCredentialsExposed": true,
+        "noExpectedHashExposed": true,
+        "linkAndDatesUnchanged": true,
+        "linkRemainsInactive": true,
+        "profileUnchanged": true,
+        "auditUnchanged": true,
+        "permissionsUnchanged": true,
+        "recipientUnchanged": true,
+        "otherBusinessUnchanged": true,
+        "preciseTechnicalCause": true,
+        "preciseUserMessage": true
+      },
+      "messageQuality": "specific_expected",
+      "outcome": "passed"
+    },
+    {
+      "id": "motivo-vacio",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:24892/api/administracion/seguridad/rbac/usuarios/136/perfiles/PERFIL_REVISION_RBAC_20261210/revocar",
+        "idempotencyHeader": "presente, valor privado omitido",
+        "body": {
+          "Motivo": "",
+          "EstadoEsperado": "inactivo",
+          "HuellaImpactoEsperada": "1457c35dfb3122fa1c564521d1caf8316e709ba0d03ba3362e756ee76f693443"
+        }
+      },
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "response": {
+        "success": false,
+        "message": "RBAC_SOLICITUD_INVALIDA",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "0HNQN22V63GBL:00000006",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validacion",
+            "Operation": "validar_intencion",
+            "TechnicalCode": "RBAC_MOTIVO_OBLIGATORIO",
+            "TechnicalDetail": "Motivo está vacío, es nulo o solo contiene espacios. La solicitud se rechazó antes de acceder a persistencia."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Rbac",
+            "Code": "RBAC_SOLICITUD_INVALIDA",
+            "Message": "RBAC_SOLICITUD_INVALIDA",
+            "UserMessage": "El motivo es obligatorio. Escriba una explicación de la operación antes de confirmar.",
+            "Field": null
+          }
+        ]
+      },
+      "recordedAtUtc": "2026-12-10T22:58:30.398Z",
+      "sqlAfter": {
+        "recordedAtUtc": "2026-12-10T22:58:33.0039244Z",
+        "database": "docuarchi",
+        "version": "5.1.37-community",
+        "readOnly": true,
+        "step": "revocar136-preciso-verificado-motivo-vacio",
+        "profileCode": "PERFIL_REVISION_RBAC_20261210",
+        "observed": {
+          "perfil": [
+            {
+              "id_perfil": 9,
+              "codigo": "PERFIL_REVISION_RBAC_20261210",
+              "nombre": "Perfil de revision RBAC editado",
+              "descripcion": "Nombre y descripcion actualizados mediante la API de edicion de perfiles.",
+              "activo": true,
+              "creado_por": 141,
+              "creado_en": "2026-12-10T16:50:49",
+              "actualizado_por": 141,
+              "actualizado_en": "2026-12-10T20:51:46"
+            }
+          ],
+          "vinculo": [
+            {
+              "id_Remit_Dest_Int": 136,
+              "id_perfil": 9,
+              "activo": false,
+              "asignado_por": 141,
+              "asignado_en": "2026-12-10T22:18:15",
+              "revocado_por": 141,
+              "revocado_en": "2026-12-10T22:18:17"
+            }
+          ],
+          "eventos": [
+            {
+              "id_evento": 6,
+              "familia": "perfil",
+              "operacion": "crear",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "ausente",
+              "estado_actual": "inactivo",
+              "cambio_aplicado": true,
+              "estado_http": 201,
+              "request_id": "0HNQMRDGST8B1:00000002",
+              "fecha_utc": "2026-12-10T16:50:49"
+            },
+            {
+              "id_evento": 7,
+              "familia": "perfil",
+              "operacion": "editar",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "inactivo",
+              "estado_actual": "inactivo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQMRDGST8B2:00000002",
+              "fecha_utc": "2026-12-10T19:50:13"
+            },
+            {
+              "id_evento": 8,
+              "familia": "perfil",
+              "operacion": "activar",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "inactivo",
+              "estado_actual": "activo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQMRDGST8B4:00000003",
+              "fecha_utc": "2026-12-10T20:51:46"
+            },
+            {
+              "id_evento": 9,
+              "familia": "perfil",
+              "operacion": "activar",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "activo",
+              "estado_actual": "activo",
+              "cambio_aplicado": false,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA3:00000003",
+              "fecha_utc": "2026-12-10T22:02:22"
+            },
+            {
+              "id_evento": 10,
+              "familia": "usuario_perfil",
+              "operacion": "revocar",
+              "id_actor": 141,
+              "id_destinatario": 141,
+              "estado_anterior": "ausente",
+              "estado_actual": "ausente",
+              "cambio_aplicado": false,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA4:00000004",
+              "fecha_utc": "2026-12-10T22:06:44"
+            },
+            {
+              "id_evento": 11,
+              "familia": "usuario_perfil",
+              "operacion": "asignar",
+              "id_actor": 141,
+              "id_destinatario": 136,
+              "estado_anterior": "ausente",
+              "estado_actual": "activo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA5:00000003",
+              "fecha_utc": "2026-12-10T22:18:15"
+            },
+            {
+              "id_evento": 12,
+              "familia": "usuario_perfil",
+              "operacion": "revocar",
+              "id_actor": 141,
+              "id_destinatario": 136,
+              "estado_anterior": "activo",
+              "estado_actual": "inactivo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA5:00000006",
+              "fecha_utc": "2026-12-10T22:18:17"
+            }
+          ],
+          "destinatario": [
+            {
+              "id_Remit_Dest_Int": 136,
+              "Estado_Usuario": 1
+            }
+          ],
+          "permisos": []
+        },
+        "existingBusiness": {
+          "perfiles": {
+            "count": 5,
+            "sha256": "86c77b829d9519d77fdee971f5180ecc86fa6c571791ade0a555de1a11d82ea3"
+          },
+          "permisos": {
+            "count": 17,
+            "sha256": "6fca5fa17165a756bb0b5249001dee29d1cfedc34d42e66959c5f0d058614ba0"
+          },
+          "concesiones": {
+            "count": 20,
+            "sha256": "7d6bc7434318eb15f2ebb730d341242eea27ff50ec9293de546e4eea9efc0681"
+          },
+          "otrosMiembrosDelPerfil": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "membresias": {
+            "count": 4,
+            "sha256": "d01b1a70ad014efff380850f7c0c89270d69c502c2485d4912b1561883c02e07"
+          }
+        },
+        "queries": {
+          "perfil": "SELECT id_perfil,codigo,nombre,descripcion,activo,creado_por,creado_en,actualizado_por,actualizado_en FROM adm_perfil WHERE BINARY codigo=BINARY 'PERFIL_REVISION_RBAC_20261210';",
+          "vinculo": "SELECT up.id_Remit_Dest_Int,up.id_perfil,up.activo,up.asignado_por,up.asignado_en,up.revocado_por,up.revocado_en FROM adm_usuario_perfil up JOIN adm_perfil p ON p.id_perfil=up.id_perfil WHERE BINARY p.codigo=BINARY 'PERFIL_REVISION_RBAC_20261210' AND up.id_Remit_Dest_Int=136;",
+          "eventos": "SELECT id_evento,familia,operacion,id_actor,id_destinatario,estado_anterior,estado_actual,cambio_aplicado,estado_http,request_id,fecha_utc FROM adm_rbac_gestion_evento WHERE BINARY perfil_codigo=BINARY 'PERFIL_REVISION_RBAC_20261210' ORDER BY id_evento;",
+          "destinatario": "SELECT id_Remit_Dest_Int,Estado_Usuario FROM remit_dest_interno WHERE id_Remit_Dest_Int=136;",
+          "permisos": "SELECT pp.id_perfil,pp.id_permiso,pp.activo FROM adm_perfil_permiso pp JOIN adm_perfil p ON p.id_perfil=pp.id_perfil WHERE BINARY p.codigo=BINARY 'PERFIL_REVISION_RBAC_20261210';"
+        }
+      },
+      "assertions": {
+        "expectedHttp": true,
+        "errorEnvelope": true,
+        "stablePublicCode": true,
+        "userMessagePresent": true,
+        "contextAvailable": true,
+        "requestIdPresent": true,
+        "distinctCorrelation": true,
+        "noCredentialsExposed": true,
+        "noExpectedHashExposed": true,
+        "linkAndDatesUnchanged": true,
+        "linkRemainsInactive": true,
+        "profileUnchanged": true,
+        "auditUnchanged": true,
+        "permissionsUnchanged": true,
+        "recipientUnchanged": true,
+        "otherBusinessUnchanged": true,
+        "preciseTechnicalCause": true,
+        "preciseUserMessage": true
+      },
+      "messageQuality": "specific_expected",
+      "outcome": "passed"
+    },
+    {
+      "id": "clave-invalida",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:24892/api/administracion/seguridad/rbac/usuarios/136/perfiles/PERFIL_REVISION_RBAC_20261210/revocar",
+        "idempotencyHeader": "presente, valor privado omitido",
+        "body": {
+          "Motivo": "Prueba real de rechazo de revocacion del 136; responsable 141.",
+          "EstadoEsperado": "inactivo",
+          "HuellaImpactoEsperada": "1457c35dfb3122fa1c564521d1caf8316e709ba0d03ba3362e756ee76f693443"
+        }
+      },
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "response": {
+        "success": false,
+        "message": "RBAC_SOLICITUD_INVALIDA",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "0HNQN22V63GBL:00000007",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validacion",
+            "Operation": "validar_clave",
+            "TechnicalCode": "RBAC_CLAVE_IDEMPOTENCIA_INVALIDA",
+            "TechnicalDetail": "Idempotency-Key debe tener formato UUID D y ser distinto del UUID cero. No se publica el valor recibido."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Rbac",
+            "Code": "RBAC_SOLICITUD_INVALIDA",
+            "Message": "RBAC_SOLICITUD_INVALIDA",
+            "UserMessage": "La clave de idempotencia no es válida. Envíe Idempotency-Key como UUID con guiones, distinto de cero.",
+            "Field": null
+          }
+        ]
+      },
+      "recordedAtUtc": "2026-12-10T22:58:33.055Z",
+      "sqlAfter": {
+        "recordedAtUtc": "2026-12-10T22:58:35.6525432Z",
+        "database": "docuarchi",
+        "version": "5.1.37-community",
+        "readOnly": true,
+        "step": "revocar136-preciso-verificado-clave-invalida",
+        "profileCode": "PERFIL_REVISION_RBAC_20261210",
+        "observed": {
+          "perfil": [
+            {
+              "id_perfil": 9,
+              "codigo": "PERFIL_REVISION_RBAC_20261210",
+              "nombre": "Perfil de revision RBAC editado",
+              "descripcion": "Nombre y descripcion actualizados mediante la API de edicion de perfiles.",
+              "activo": true,
+              "creado_por": 141,
+              "creado_en": "2026-12-10T16:50:49",
+              "actualizado_por": 141,
+              "actualizado_en": "2026-12-10T20:51:46"
+            }
+          ],
+          "vinculo": [
+            {
+              "id_Remit_Dest_Int": 136,
+              "id_perfil": 9,
+              "activo": false,
+              "asignado_por": 141,
+              "asignado_en": "2026-12-10T22:18:15",
+              "revocado_por": 141,
+              "revocado_en": "2026-12-10T22:18:17"
+            }
+          ],
+          "eventos": [
+            {
+              "id_evento": 6,
+              "familia": "perfil",
+              "operacion": "crear",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "ausente",
+              "estado_actual": "inactivo",
+              "cambio_aplicado": true,
+              "estado_http": 201,
+              "request_id": "0HNQMRDGST8B1:00000002",
+              "fecha_utc": "2026-12-10T16:50:49"
+            },
+            {
+              "id_evento": 7,
+              "familia": "perfil",
+              "operacion": "editar",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "inactivo",
+              "estado_actual": "inactivo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQMRDGST8B2:00000002",
+              "fecha_utc": "2026-12-10T19:50:13"
+            },
+            {
+              "id_evento": 8,
+              "familia": "perfil",
+              "operacion": "activar",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "inactivo",
+              "estado_actual": "activo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQMRDGST8B4:00000003",
+              "fecha_utc": "2026-12-10T20:51:46"
+            },
+            {
+              "id_evento": 9,
+              "familia": "perfil",
+              "operacion": "activar",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "activo",
+              "estado_actual": "activo",
+              "cambio_aplicado": false,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA3:00000003",
+              "fecha_utc": "2026-12-10T22:02:22"
+            },
+            {
+              "id_evento": 10,
+              "familia": "usuario_perfil",
+              "operacion": "revocar",
+              "id_actor": 141,
+              "id_destinatario": 141,
+              "estado_anterior": "ausente",
+              "estado_actual": "ausente",
+              "cambio_aplicado": false,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA4:00000004",
+              "fecha_utc": "2026-12-10T22:06:44"
+            },
+            {
+              "id_evento": 11,
+              "familia": "usuario_perfil",
+              "operacion": "asignar",
+              "id_actor": 141,
+              "id_destinatario": 136,
+              "estado_anterior": "ausente",
+              "estado_actual": "activo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA5:00000003",
+              "fecha_utc": "2026-12-10T22:18:15"
+            },
+            {
+              "id_evento": 12,
+              "familia": "usuario_perfil",
+              "operacion": "revocar",
+              "id_actor": 141,
+              "id_destinatario": 136,
+              "estado_anterior": "activo",
+              "estado_actual": "inactivo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA5:00000006",
+              "fecha_utc": "2026-12-10T22:18:17"
+            }
+          ],
+          "destinatario": [
+            {
+              "id_Remit_Dest_Int": 136,
+              "Estado_Usuario": 1
+            }
+          ],
+          "permisos": []
+        },
+        "existingBusiness": {
+          "perfiles": {
+            "count": 5,
+            "sha256": "86c77b829d9519d77fdee971f5180ecc86fa6c571791ade0a555de1a11d82ea3"
+          },
+          "permisos": {
+            "count": 17,
+            "sha256": "6fca5fa17165a756bb0b5249001dee29d1cfedc34d42e66959c5f0d058614ba0"
+          },
+          "concesiones": {
+            "count": 20,
+            "sha256": "7d6bc7434318eb15f2ebb730d341242eea27ff50ec9293de546e4eea9efc0681"
+          },
+          "otrosMiembrosDelPerfil": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "membresias": {
+            "count": 4,
+            "sha256": "d01b1a70ad014efff380850f7c0c89270d69c502c2485d4912b1561883c02e07"
+          }
+        },
+        "queries": {
+          "perfil": "SELECT id_perfil,codigo,nombre,descripcion,activo,creado_por,creado_en,actualizado_por,actualizado_en FROM adm_perfil WHERE BINARY codigo=BINARY 'PERFIL_REVISION_RBAC_20261210';",
+          "vinculo": "SELECT up.id_Remit_Dest_Int,up.id_perfil,up.activo,up.asignado_por,up.asignado_en,up.revocado_por,up.revocado_en FROM adm_usuario_perfil up JOIN adm_perfil p ON p.id_perfil=up.id_perfil WHERE BINARY p.codigo=BINARY 'PERFIL_REVISION_RBAC_20261210' AND up.id_Remit_Dest_Int=136;",
+          "eventos": "SELECT id_evento,familia,operacion,id_actor,id_destinatario,estado_anterior,estado_actual,cambio_aplicado,estado_http,request_id,fecha_utc FROM adm_rbac_gestion_evento WHERE BINARY perfil_codigo=BINARY 'PERFIL_REVISION_RBAC_20261210' ORDER BY id_evento;",
+          "destinatario": "SELECT id_Remit_Dest_Int,Estado_Usuario FROM remit_dest_interno WHERE id_Remit_Dest_Int=136;",
+          "permisos": "SELECT pp.id_perfil,pp.id_permiso,pp.activo FROM adm_perfil_permiso pp JOIN adm_perfil p ON p.id_perfil=pp.id_perfil WHERE BINARY p.codigo=BINARY 'PERFIL_REVISION_RBAC_20261210';"
+        }
+      },
+      "assertions": {
+        "expectedHttp": true,
+        "errorEnvelope": true,
+        "stablePublicCode": true,
+        "userMessagePresent": true,
+        "contextAvailable": true,
+        "requestIdPresent": true,
+        "distinctCorrelation": true,
+        "noCredentialsExposed": true,
+        "noExpectedHashExposed": true,
+        "linkAndDatesUnchanged": true,
+        "linkRemainsInactive": true,
+        "profileUnchanged": true,
+        "auditUnchanged": true,
+        "permissionsUnchanged": true,
+        "recipientUnchanged": true,
+        "otherBusinessUnchanged": true,
+        "preciseTechnicalCause": true,
+        "preciseUserMessage": true
+      },
+      "messageQuality": "specific_expected",
+      "outcome": "passed"
+    },
+    {
+      "id": "motivo-largo",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:24892/api/administracion/seguridad/rbac/usuarios/136/perfiles/PERFIL_REVISION_RBAC_20261210/revocar",
+        "idempotencyHeader": "presente, valor privado omitido",
+        "body": {
+          "Motivo": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "EstadoEsperado": "inactivo",
+          "HuellaImpactoEsperada": "1457c35dfb3122fa1c564521d1caf8316e709ba0d03ba3362e756ee76f693443"
+        }
+      },
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "response": {
+        "success": false,
+        "message": "RBAC_SOLICITUD_INVALIDA",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "0HNQN22V63GBL:00000008",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validacion",
+            "Operation": "validar_intencion",
+            "TechnicalCode": "RBAC_MOTIVO_DEMASIADO_LARGO",
+            "TechnicalDetail": "Motivo excede el máximo permitido de 250 caracteres. No se publica su contenido."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Rbac",
+            "Code": "RBAC_SOLICITUD_INVALIDA",
+            "Message": "RBAC_SOLICITUD_INVALIDA",
+            "UserMessage": "El motivo supera los 250 caracteres. Reduzca la explicación y vuelva a confirmar.",
+            "Field": null
+          }
+        ]
+      },
+      "recordedAtUtc": "2026-12-10T22:58:35.701Z",
+      "sqlAfter": {
+        "recordedAtUtc": "2026-12-10T22:58:38.3613186Z",
+        "database": "docuarchi",
+        "version": "5.1.37-community",
+        "readOnly": true,
+        "step": "revocar136-preciso-verificado-motivo-largo",
+        "profileCode": "PERFIL_REVISION_RBAC_20261210",
+        "observed": {
+          "perfil": [
+            {
+              "id_perfil": 9,
+              "codigo": "PERFIL_REVISION_RBAC_20261210",
+              "nombre": "Perfil de revision RBAC editado",
+              "descripcion": "Nombre y descripcion actualizados mediante la API de edicion de perfiles.",
+              "activo": true,
+              "creado_por": 141,
+              "creado_en": "2026-12-10T16:50:49",
+              "actualizado_por": 141,
+              "actualizado_en": "2026-12-10T20:51:46"
+            }
+          ],
+          "vinculo": [
+            {
+              "id_Remit_Dest_Int": 136,
+              "id_perfil": 9,
+              "activo": false,
+              "asignado_por": 141,
+              "asignado_en": "2026-12-10T22:18:15",
+              "revocado_por": 141,
+              "revocado_en": "2026-12-10T22:18:17"
+            }
+          ],
+          "eventos": [
+            {
+              "id_evento": 6,
+              "familia": "perfil",
+              "operacion": "crear",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "ausente",
+              "estado_actual": "inactivo",
+              "cambio_aplicado": true,
+              "estado_http": 201,
+              "request_id": "0HNQMRDGST8B1:00000002",
+              "fecha_utc": "2026-12-10T16:50:49"
+            },
+            {
+              "id_evento": 7,
+              "familia": "perfil",
+              "operacion": "editar",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "inactivo",
+              "estado_actual": "inactivo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQMRDGST8B2:00000002",
+              "fecha_utc": "2026-12-10T19:50:13"
+            },
+            {
+              "id_evento": 8,
+              "familia": "perfil",
+              "operacion": "activar",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "inactivo",
+              "estado_actual": "activo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQMRDGST8B4:00000003",
+              "fecha_utc": "2026-12-10T20:51:46"
+            },
+            {
+              "id_evento": 9,
+              "familia": "perfil",
+              "operacion": "activar",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "activo",
+              "estado_actual": "activo",
+              "cambio_aplicado": false,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA3:00000003",
+              "fecha_utc": "2026-12-10T22:02:22"
+            },
+            {
+              "id_evento": 10,
+              "familia": "usuario_perfil",
+              "operacion": "revocar",
+              "id_actor": 141,
+              "id_destinatario": 141,
+              "estado_anterior": "ausente",
+              "estado_actual": "ausente",
+              "cambio_aplicado": false,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA4:00000004",
+              "fecha_utc": "2026-12-10T22:06:44"
+            },
+            {
+              "id_evento": 11,
+              "familia": "usuario_perfil",
+              "operacion": "asignar",
+              "id_actor": 141,
+              "id_destinatario": 136,
+              "estado_anterior": "ausente",
+              "estado_actual": "activo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA5:00000003",
+              "fecha_utc": "2026-12-10T22:18:15"
+            },
+            {
+              "id_evento": 12,
+              "familia": "usuario_perfil",
+              "operacion": "revocar",
+              "id_actor": 141,
+              "id_destinatario": 136,
+              "estado_anterior": "activo",
+              "estado_actual": "inactivo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA5:00000006",
+              "fecha_utc": "2026-12-10T22:18:17"
+            }
+          ],
+          "destinatario": [
+            {
+              "id_Remit_Dest_Int": 136,
+              "Estado_Usuario": 1
+            }
+          ],
+          "permisos": []
+        },
+        "existingBusiness": {
+          "perfiles": {
+            "count": 5,
+            "sha256": "86c77b829d9519d77fdee971f5180ecc86fa6c571791ade0a555de1a11d82ea3"
+          },
+          "permisos": {
+            "count": 17,
+            "sha256": "6fca5fa17165a756bb0b5249001dee29d1cfedc34d42e66959c5f0d058614ba0"
+          },
+          "concesiones": {
+            "count": 20,
+            "sha256": "7d6bc7434318eb15f2ebb730d341242eea27ff50ec9293de546e4eea9efc0681"
+          },
+          "otrosMiembrosDelPerfil": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "membresias": {
+            "count": 4,
+            "sha256": "d01b1a70ad014efff380850f7c0c89270d69c502c2485d4912b1561883c02e07"
+          }
+        },
+        "queries": {
+          "perfil": "SELECT id_perfil,codigo,nombre,descripcion,activo,creado_por,creado_en,actualizado_por,actualizado_en FROM adm_perfil WHERE BINARY codigo=BINARY 'PERFIL_REVISION_RBAC_20261210';",
+          "vinculo": "SELECT up.id_Remit_Dest_Int,up.id_perfil,up.activo,up.asignado_por,up.asignado_en,up.revocado_por,up.revocado_en FROM adm_usuario_perfil up JOIN adm_perfil p ON p.id_perfil=up.id_perfil WHERE BINARY p.codigo=BINARY 'PERFIL_REVISION_RBAC_20261210' AND up.id_Remit_Dest_Int=136;",
+          "eventos": "SELECT id_evento,familia,operacion,id_actor,id_destinatario,estado_anterior,estado_actual,cambio_aplicado,estado_http,request_id,fecha_utc FROM adm_rbac_gestion_evento WHERE BINARY perfil_codigo=BINARY 'PERFIL_REVISION_RBAC_20261210' ORDER BY id_evento;",
+          "destinatario": "SELECT id_Remit_Dest_Int,Estado_Usuario FROM remit_dest_interno WHERE id_Remit_Dest_Int=136;",
+          "permisos": "SELECT pp.id_perfil,pp.id_permiso,pp.activo FROM adm_perfil_permiso pp JOIN adm_perfil p ON p.id_perfil=pp.id_perfil WHERE BINARY p.codigo=BINARY 'PERFIL_REVISION_RBAC_20261210';"
+        }
+      },
+      "assertions": {
+        "expectedHttp": true,
+        "errorEnvelope": true,
+        "stablePublicCode": true,
+        "userMessagePresent": true,
+        "contextAvailable": true,
+        "requestIdPresent": true,
+        "distinctCorrelation": true,
+        "noCredentialsExposed": true,
+        "noExpectedHashExposed": true,
+        "linkAndDatesUnchanged": true,
+        "linkRemainsInactive": true,
+        "profileUnchanged": true,
+        "auditUnchanged": true,
+        "permissionsUnchanged": true,
+        "recipientUnchanged": true,
+        "otherBusinessUnchanged": true,
+        "preciseTechnicalCause": true,
+        "preciseUserMessage": true
+      },
+      "messageQuality": "specific_expected",
+      "outcome": "passed"
+    },
+    {
+      "id": "motivo-caracteres",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:24892/api/administracion/seguridad/rbac/usuarios/136/perfiles/PERFIL_REVISION_RBAC_20261210/revocar",
+        "idempotencyHeader": "presente, valor privado omitido",
+        "body": {
+          "Motivo": "Explicacion de prueba 😀",
+          "EstadoEsperado": "inactivo",
+          "HuellaImpactoEsperada": "1457c35dfb3122fa1c564521d1caf8316e709ba0d03ba3362e756ee76f693443"
+        }
+      },
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "response": {
+        "success": false,
+        "message": "RBAC_SOLICITUD_INVALIDA",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "0HNQN22V63GBL:00000009",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validacion",
+            "Operation": "validar_intencion",
+            "TechnicalCode": "RBAC_MOTIVO_CARACTERES_INVALIDOS",
+            "TechnicalDetail": "Motivo debe ser representable en latin1 y no contener caracteres nulos. No se publica su contenido."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Rbac",
+            "Code": "RBAC_SOLICITUD_INVALIDA",
+            "Message": "RBAC_SOLICITUD_INVALIDA",
+            "UserMessage": "El motivo contiene caracteres que el sistema no admite. Quite símbolos no compatibles, como emojis, y caracteres nulos.",
+            "Field": null
+          }
+        ]
+      },
+      "recordedAtUtc": "2026-12-10T22:58:38.423Z",
+      "sqlAfter": {
+        "recordedAtUtc": "2026-12-10T22:58:41.0385656Z",
+        "database": "docuarchi",
+        "version": "5.1.37-community",
+        "readOnly": true,
+        "step": "revocar136-preciso-verificado-motivo-caracteres",
+        "profileCode": "PERFIL_REVISION_RBAC_20261210",
+        "observed": {
+          "perfil": [
+            {
+              "id_perfil": 9,
+              "codigo": "PERFIL_REVISION_RBAC_20261210",
+              "nombre": "Perfil de revision RBAC editado",
+              "descripcion": "Nombre y descripcion actualizados mediante la API de edicion de perfiles.",
+              "activo": true,
+              "creado_por": 141,
+              "creado_en": "2026-12-10T16:50:49",
+              "actualizado_por": 141,
+              "actualizado_en": "2026-12-10T20:51:46"
+            }
+          ],
+          "vinculo": [
+            {
+              "id_Remit_Dest_Int": 136,
+              "id_perfil": 9,
+              "activo": false,
+              "asignado_por": 141,
+              "asignado_en": "2026-12-10T22:18:15",
+              "revocado_por": 141,
+              "revocado_en": "2026-12-10T22:18:17"
+            }
+          ],
+          "eventos": [
+            {
+              "id_evento": 6,
+              "familia": "perfil",
+              "operacion": "crear",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "ausente",
+              "estado_actual": "inactivo",
+              "cambio_aplicado": true,
+              "estado_http": 201,
+              "request_id": "0HNQMRDGST8B1:00000002",
+              "fecha_utc": "2026-12-10T16:50:49"
+            },
+            {
+              "id_evento": 7,
+              "familia": "perfil",
+              "operacion": "editar",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "inactivo",
+              "estado_actual": "inactivo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQMRDGST8B2:00000002",
+              "fecha_utc": "2026-12-10T19:50:13"
+            },
+            {
+              "id_evento": 8,
+              "familia": "perfil",
+              "operacion": "activar",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "inactivo",
+              "estado_actual": "activo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQMRDGST8B4:00000003",
+              "fecha_utc": "2026-12-10T20:51:46"
+            },
+            {
+              "id_evento": 9,
+              "familia": "perfil",
+              "operacion": "activar",
+              "id_actor": 141,
+              "id_destinatario": null,
+              "estado_anterior": "activo",
+              "estado_actual": "activo",
+              "cambio_aplicado": false,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA3:00000003",
+              "fecha_utc": "2026-12-10T22:02:22"
+            },
+            {
+              "id_evento": 10,
+              "familia": "usuario_perfil",
+              "operacion": "revocar",
+              "id_actor": 141,
+              "id_destinatario": 141,
+              "estado_anterior": "ausente",
+              "estado_actual": "ausente",
+              "cambio_aplicado": false,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA4:00000004",
+              "fecha_utc": "2026-12-10T22:06:44"
+            },
+            {
+              "id_evento": 11,
+              "familia": "usuario_perfil",
+              "operacion": "asignar",
+              "id_actor": 141,
+              "id_destinatario": 136,
+              "estado_anterior": "ausente",
+              "estado_actual": "activo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA5:00000003",
+              "fecha_utc": "2026-12-10T22:18:15"
+            },
+            {
+              "id_evento": 12,
+              "familia": "usuario_perfil",
+              "operacion": "revocar",
+              "id_actor": 141,
+              "id_destinatario": 136,
+              "estado_anterior": "activo",
+              "estado_actual": "inactivo",
+              "cambio_aplicado": true,
+              "estado_http": 200,
+              "request_id": "0HNQN0PDVSOA5:00000006",
+              "fecha_utc": "2026-12-10T22:18:17"
+            }
+          ],
+          "destinatario": [
+            {
+              "id_Remit_Dest_Int": 136,
+              "Estado_Usuario": 1
+            }
+          ],
+          "permisos": []
+        },
+        "existingBusiness": {
+          "perfiles": {
+            "count": 5,
+            "sha256": "86c77b829d9519d77fdee971f5180ecc86fa6c571791ade0a555de1a11d82ea3"
+          },
+          "permisos": {
+            "count": 17,
+            "sha256": "6fca5fa17165a756bb0b5249001dee29d1cfedc34d42e66959c5f0d058614ba0"
+          },
+          "concesiones": {
+            "count": 20,
+            "sha256": "7d6bc7434318eb15f2ebb730d341242eea27ff50ec9293de546e4eea9efc0681"
+          },
+          "otrosMiembrosDelPerfil": {
+            "count": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "membresias": {
+            "count": 4,
+            "sha256": "d01b1a70ad014efff380850f7c0c89270d69c502c2485d4912b1561883c02e07"
+          }
+        },
+        "queries": {
+          "perfil": "SELECT id_perfil,codigo,nombre,descripcion,activo,creado_por,creado_en,actualizado_por,actualizado_en FROM adm_perfil WHERE BINARY codigo=BINARY 'PERFIL_REVISION_RBAC_20261210';",
+          "vinculo": "SELECT up.id_Remit_Dest_Int,up.id_perfil,up.activo,up.asignado_por,up.asignado_en,up.revocado_por,up.revocado_en FROM adm_usuario_perfil up JOIN adm_perfil p ON p.id_perfil=up.id_perfil WHERE BINARY p.codigo=BINARY 'PERFIL_REVISION_RBAC_20261210' AND up.id_Remit_Dest_Int=136;",
+          "eventos": "SELECT id_evento,familia,operacion,id_actor,id_destinatario,estado_anterior,estado_actual,cambio_aplicado,estado_http,request_id,fecha_utc FROM adm_rbac_gestion_evento WHERE BINARY perfil_codigo=BINARY 'PERFIL_REVISION_RBAC_20261210' ORDER BY id_evento;",
+          "destinatario": "SELECT id_Remit_Dest_Int,Estado_Usuario FROM remit_dest_interno WHERE id_Remit_Dest_Int=136;",
+          "permisos": "SELECT pp.id_perfil,pp.id_permiso,pp.activo FROM adm_perfil_permiso pp JOIN adm_perfil p ON p.id_perfil=pp.id_perfil WHERE BINARY p.codigo=BINARY 'PERFIL_REVISION_RBAC_20261210';"
+        }
+      },
+      "assertions": {
+        "expectedHttp": true,
+        "errorEnvelope": true,
+        "stablePublicCode": true,
+        "userMessagePresent": true,
+        "contextAvailable": true,
+        "requestIdPresent": true,
+        "distinctCorrelation": true,
+        "noCredentialsExposed": true,
+        "noExpectedHashExposed": true,
+        "linkAndDatesUnchanged": true,
+        "linkRemainsInactive": true,
+        "profileUnchanged": true,
+        "auditUnchanged": true,
+        "permissionsUnchanged": true,
+        "recipientUnchanged": true,
+        "otherBusinessUnchanged": true,
+        "preciseTechnicalCause": true,
+        "preciseUserMessage": true
+      },
+      "messageQuality": "specific_expected",
+      "outcome": "passed"
+    }
+  ],
+  "readAfter": {
+    "statusCode": 200,
+    "body": {
+      "success": true,
+      "message": "OK",
+      "data": [
+        {
+          "UsuarioId": 136,
+          "UsuarioActivo": true,
+          "Perfil": {
+            "Id": 9,
+            "Codigo": "PERFIL_REVISION_RBAC_20261210",
+            "Nombre": "Perfil de revision RBAC editado",
+            "Descripcion": "Nombre y descripcion actualizados mediante la API de edicion de perfiles.",
+            "Activo": true,
+            "PermisosVinculados": 0,
+            "PermisosActivos": 0,
+            "UsuariosVinculados": 1,
+            "UsuariosActivos": 0,
+            "CreadoEn": "2026-12-10T16:50:49",
+            "CreadoPor": 141,
+            "ActualizadoEn": "2026-12-10T20:51:46",
+            "ActualizadoPor": 141
+          },
+          "RelacionActiva": false,
+          "AsignadoEn": "2026-12-10T22:18:15",
+          "AsignadoPor": 141,
+          "RevocadoEn": "2026-12-10T22:18:17",
+          "RevocadoPor": 141
+        }
+      ],
+      "meta": {
+        "Total": 1,
+        "Page": 1,
+        "PageSize": 25,
+        "Status": "success",
+        "RequestId": "0HNQN22V63GBL:0000000A",
+        "ResponseVersion": null,
+        "RetryAfterMs": null,
+        "Metadata": null
+      },
+      "errors": null
+    }
+  },
+  "finalAssertions": {
+    "exactReadConfirmsInactive": true
+  },
+  "completedAtUtc": "2026-12-10T22:58:41.122Z",
+  "checksPassed": 129,
+  "qualityFindings": [],
+  "runnerCorrection": {
+    "originalEvidence": "revocar-136-errores-precisos-respuesta.json",
+    "issue": "El script original tenia tildes alteradas en mensajes esperados. La respuesta HTTP correcta se conservo con la prueba fallida; se corrigieron solo literales del script usando escapes Unicode y se repitieron siete solicitudes. El cuerpo negativo de caracteres usa un emoji Unicode real, no interrogaciones ASCII.",
+    "productionCodeChangedDuringCorrection": false
+  },
+  "host": {
+    "issueKey": "SCRUM-505",
+    "pid": 39860,
+    "port": 24892,
+    "baseUrl": "http://127.0.0.1:24892",
+    "environment": "Production",
+    "startedAtUtc": "2026-12-10T22:55:52.437Z"
+  },
+  "sourceCommits": [
+    {
+      "repo": "MiApp.Services",
+      "commit": "95e59cc9a2b46a2080e745c751c4909d6e9f7262"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "commit": "ddb6ee9be68d350f1bd27ac3b89ea32ec7afe0bd"
+    }
+  ]
+}

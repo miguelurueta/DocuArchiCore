@@ -1,0 +1,157 @@
+{
+  "api": "R14",
+  "recordedAtUtc": "2026-12-10T22:02:22.758Z",
+  "database": "docuarchi",
+  "actorId": 141,
+  "id": 9,
+  "outcome": "passed",
+  "review": {
+    "statusCode": 200,
+    "impact": {
+      "Operacion": "activar",
+      "EstadoAnterior": "activo",
+      "EstadoActual": "activo",
+      "HuellaImpacto": "93eaf3bd853c56f02468fb2560b0789ee70f0a1e022350411974262542ad6d94",
+      "UsuariosAfectados": 0,
+      "RequiereNuevoLogin": false
+    }
+  },
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:3966/api/administracion/seguridad/rbac/perfiles/PERFIL_REVISION_RBAC_20261210/activar",
+    "body": {
+      "Motivo": "Prueba real de activacion sin cambio y replay solicitada por el usuario; responsable 141.",
+      "EstadoEsperado": "activo",
+      "HuellaImpactoEsperada": "93eaf3bd853c56f02468fb2560b0789ee70f0a1e022350411974262542ad6d94"
+    },
+    "idempotency": "Misma clave y cuerpo en ambas solicitudes; clave no publicada"
+  },
+  "before": {
+    "profile": {
+      "id_perfil": 9,
+      "codigo": "PERFIL_REVISION_RBAC_20261210",
+      "nombre": "Perfil de revision RBAC editado",
+      "descripcion": "Nombre y descripcion actualizados mediante la API de edicion de perfiles.",
+      "activo": true,
+      "creado_por": 141,
+      "creado_en": "2026-12-10T16:50:49",
+      "actualizado_por": 141,
+      "actualizado_en": "2026-12-10T20:51:46"
+    },
+    "auditEvents": 3
+  },
+  "first": {
+    "statusCode": 200,
+    "body": {
+      "success": true,
+      "message": "OK",
+      "data": {
+        "CambioAplicado": false,
+        "EstadoAnterior": "activo",
+        "EstadoActual": "activo",
+        "Reproducido": false,
+        "UsuariosAfectados": 0,
+        "RequiereNuevoLogin": false
+      },
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "success",
+        "RequestId": "0HNQN0PDVSOA3:00000003",
+        "ResponseVersion": null,
+        "RetryAfterMs": null,
+        "Metadata": null
+      },
+      "errors": null
+    }
+  },
+  "afterFirst": {
+    "profile": {
+      "id_perfil": 9,
+      "codigo": "PERFIL_REVISION_RBAC_20261210",
+      "nombre": "Perfil de revision RBAC editado",
+      "descripcion": "Nombre y descripcion actualizados mediante la API de edicion de perfiles.",
+      "activo": true,
+      "creado_por": 141,
+      "creado_en": "2026-12-10T16:50:49",
+      "actualizado_por": 141,
+      "actualizado_en": "2026-12-10T20:51:46"
+    },
+    "auditEvents": 4,
+    "lastEvent": {
+      "id_evento": 9,
+      "familia": "perfil",
+      "operacion": "activar",
+      "id_actor": 141,
+      "id_destinatario": null,
+      "estado_anterior": "activo",
+      "estado_actual": "activo",
+      "cambio_aplicado": false,
+      "estado_http": 200,
+      "request_id": "0HNQN0PDVSOA3:00000003",
+      "fecha_utc": "2026-12-10T22:02:22"
+    }
+  },
+  "replay": {
+    "statusCode": 200,
+    "body": {
+      "success": true,
+      "message": "OK",
+      "data": {
+        "CambioAplicado": false,
+        "EstadoAnterior": "activo",
+        "EstadoActual": "activo",
+        "Reproducido": true,
+        "UsuariosAfectados": 0,
+        "RequiereNuevoLogin": false
+      },
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "success",
+        "RequestId": "0HNQN0PDVSOA3:00000004",
+        "ResponseVersion": null,
+        "RetryAfterMs": null,
+        "Metadata": null
+      },
+      "errors": null
+    }
+  },
+  "afterReplay": {
+    "profile": {
+      "id_perfil": 9,
+      "codigo": "PERFIL_REVISION_RBAC_20261210",
+      "nombre": "Perfil de revision RBAC editado",
+      "descripcion": "Nombre y descripcion actualizados mediante la API de edicion de perfiles.",
+      "activo": true,
+      "creado_por": 141,
+      "creado_en": "2026-12-10T16:50:49",
+      "actualizado_por": 141,
+      "actualizado_en": "2026-12-10T20:51:46"
+    },
+    "auditEvents": 4
+  },
+  "assertions": {
+    "firstHttp200": true,
+    "firstNoChange": true,
+    "firstStates": true,
+    "firstProfileUnchanged": true,
+    "oneNoopEvent": true,
+    "eventStates": true,
+    "eventCorrelation": true,
+    "replayHttp200": true,
+    "replayHistoricalResult": true,
+    "replayRequestId": true,
+    "replayNoNewEvent": true,
+    "replayProfileUnchanged": true,
+    "relationshipsUnchanged": true,
+    "businessUnchanged": true,
+    "noEffectiveAccessChange": true
+  },
+  "verificationSql": "SELECT id_perfil, codigo, nombre, activo, actualizado_por, actualizado_en\nFROM docuarchi.adm_perfil\nWHERE id_perfil = 9;",
+  "auditSql": "SELECT id_evento, operacion, estado_anterior, estado_actual, cambio_aplicado, id_actor, fecha_utc\nFROM docuarchi.adm_rbac_gestion_evento\nWHERE id_perfil = 9\nORDER BY id_evento;",
+  "authorization": "Usuario: continua, tras acordar activacion sin cambio y replay",
+  "localReport": ".tmp/scrum505-validacion-visible/PERFIL_REVISION_RBAC_20261210/activar-noop-replay.html"
+}
