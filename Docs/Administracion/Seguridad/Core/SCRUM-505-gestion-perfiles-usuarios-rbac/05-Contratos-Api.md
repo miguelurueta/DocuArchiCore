@@ -76,3 +76,5 @@ Misma clave y cuerpo/contexto idénticos reproducen HTTP y resultado originales 
 ### Precision de validacion de comandos
 
 Conservar HTTP 400 y message/errors[].Code=RBAC_SOLICITUD_INVALIDA. Clave ausente/invalida y motivo vacio/largo/no representable tienen UserMessage especifico y TechnicalCode/Detail controlados; Stage=validacion y Operation=validar_clave|validar_intencion permanecen. No cambia el DTO ni se publican valores recibidos. Otras validaciones desconocidas conservan fallback. [Cinco causas y compatibilidad](11-Precision-Validaciones-Comandos.md).
+
+[Cierre del diagnostico de edicion y contrato OpenAPI](12-Cierre-Diagnostico-Edicion-Y-OpenApi.md): 206 pruebas y 16 APIs TCP; mensajes precisos de R13 y declaraciones de error en seis acciones, con compatibilidad y limites documentados.

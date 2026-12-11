@@ -1,7 +1,7 @@
 param(
  [Parameter(Mandatory=$true)][string]$PrivateConfigPath,
  [switch]$NoBuild,
- [ValidateRange(198,2147483647)][int]$MinimumTests=198,
+ [ValidateRange(206,2147483647)][int]$MinimumTests=206,
  [string]$RealLoginConfigPath,
  [string]$HostPrivateConfigPath
 )
@@ -38,8 +38,13 @@ try{
  $results=Join-Path $root '.tmp/scrum505-mysql51-tests';[void][IO.Directory]::CreateDirectory($results)
  $testArgs=@('test','../DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj','--no-restore',('-p:OutDir='+(Join-Path $root '.tmp/scrum505-build/')),'--filter','FullyQualifiedName~DocuArchi.Api.Tests.Administracion','--logger','trx;LogFileName=mysql51.trx','--results-directory',$results)
  if($NoBuild){$testArgs+='--no-build'}
- & dotnet @testArgs *> (Join-Path $results 'test-private.log')
- $testExit=$LASTEXITCODE
+ $previousNativePreference=$ErrorActionPreference
+ try {
+  # stderr de xUnit no debe abortar antes de recoger el TRX y el exit code.
+  $ErrorActionPreference='Continue'
+  & dotnet @testArgs *> (Join-Path $results 'test-private.log')
+  $testExit=$LASTEXITCODE
+ } finally { $ErrorActionPreference=$previousNativePreference }
  if(Test-Path -LiteralPath (Join-Path $results 'mysql51.trx')){
   [xml]$trx=Get-Content -LiteralPath (Join-Path $results 'mysql51.trx') -Raw
   $c=$trx.TestRun.ResultSummary.Counters

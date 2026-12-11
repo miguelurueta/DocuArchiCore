@@ -136,3 +136,11 @@ Conservar HTTP/Code/Stage/Operation y distinguir estado esperado de huella obsol
 ### Precision de validaciones aprobada por el usuario (7.11)
 
 Los seis comandos conservan HTTP 400, message/errors[].Code=RBAC_SOLICITUD_INVALIDA y Stage/Operation. La causa se transporta mediante Exception.Data interna y cerrada: clave ausente/invalida, motivo ausente/largo/con caracteres no admitidos. Services proyecta UserMessage y TechnicalCode/Detail solo para contexto de validacion conocido y sin causa de dependencia; no publica valores recibidos y mantiene el fallback desconocido y prioridad del resultado incierto. Reutilizar la fabrica existente, sin DTO nuevo, SQL, DDL o React. Acreditar HTTP Production serializado, correlacion con logs, privacidad, ausencia de llamadas a persistencia y regresion de las seis acciones; repetir los errores reales de R09 contra perfil 9/destinatario 136 con responsable 141, verificando fila y eventos sin cambios.
+
+## Decision de alcance vigente: conservar desactivacion
+
+El usuario retiro expresamente la eliminacion fisica. Se conserva el alcance de seis comandos y dieciseis APIs implementadas, con desactivacion de perfiles y preservacion de relaciones/auditoria. La propuesta de borrado, sus diez tareas, la capacidad adicional y la migracion asociada quedan retiradas; no se aplicaron al backend ni a docuarchi. No modificar claves foraneas ni crear un registro historico adicional para esa propuesta.
+
+### Cierre compatible de errores y OpenAPI (7.7/7.9)
+
+Mantener HTTP/Code/Stage/Operation y precisar comparar_metadatos solo con contexto acreditado sin inner ni commit incierto. Explicar discrepancia del nombre/descripcion esperados y accion de recarga, sin valores privados. Swagger declara estados y envelope existentes de las seis acciones; generar/inspeccionar el documento y probar respuesta runtime con regresion. No hay cambios de SQL/DTO, React ni eliminacion fisica.

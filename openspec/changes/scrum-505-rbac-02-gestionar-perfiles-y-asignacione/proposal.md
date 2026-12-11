@@ -24,3 +24,7 @@ La base SCRUM-504 ya entrega consultas, autoridad vigente y soporte durable. Fal
 - Backend rules reference: openspec/context/OPSXJ_BACKEND_RULES.md
 - Legibilidad de metodos: Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08).
 - Backend architecture review standard: Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+
+## Decision de alcance vigente: conservar desactivacion
+
+El usuario retiro expresamente la eliminacion fisica. Se conserva el alcance de seis comandos y dieciseis APIs implementadas, con desactivacion de perfiles y preservacion de relaciones/auditoria. La propuesta de borrado, sus diez tareas, la capacidad adicional y la migracion asociada quedan retiradas; no se aplicaron al backend ni a docuarchi. No modificar claves foraneas ni crear un registro historico adicional para esa propuesta.

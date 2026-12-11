@@ -1,11 +1,11 @@
 {
   "issueKey": "SCRUM-505",
-  "recordedAtUtc": "2026-12-10T22:46:50.296600+00:00",
+  "recordedAtUtc": "2026-12-11T00:21:57.561279+00:00",
   "tests": {
     "notExecuted": 0,
     "failed": 0,
-    "total": 198,
-    "passed": 198
+    "total": 206,
+    "passed": 206
   },
   "serverVersion": "5.1.37-community",
   "fixtureDeleted": true,
@@ -75,7 +75,7 @@
     {
       "repo": "DocuArchi.Api",
       "path": "Controllers/Administracion/Seguridad/Rbac/RbacGestionPerfilesController.cs",
-      "sha256": "1aa3216be8cdd2c59c6d2c9fe7444066a5c90baa0965b4b7e4b2aee4bc2dc72e"
+      "sha256": "fc09324a04968831640f80c5d7ada1e9e59a3b3efafedab7e6dce6fe235a522a"
     },
     {
       "repo": "DocuArchi.Api",
@@ -90,7 +90,7 @@
     {
       "repo": "DocuArchi.Api",
       "path": "tests/DocuArchi.Api.Tests/Administracion/RbacGestionPerfilesTests.cs",
-      "sha256": "f8a6ca35afed0097025448d49602bd75ce2076bd47fec1f1a6e7b2df4591ba94"
+      "sha256": "664020fdadad3c29da6c0faa23e06dbdce0d31615930e9aa470f5700f68f8b20"
     },
     {
       "repo": "DocuArchi.Api",
@@ -105,12 +105,22 @@
     {
       "repo": "MiApp.Services",
       "path": "Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
-      "sha256": "ead4531c763c0e9c208bda8084135497239f0423c6c0344450dfd17a8831b575"
+      "sha256": "564de8baa99ca492f6ec5026d5e95c4d13b078166e03eea40d2c21b2be57c531"
     },
     {
       "repo": "DocuArchi.Api",
       "path": "tests/DocuArchi.Api.Tests/Administracion/RbacValidacionGestionPerfilesTests.cs",
       "sha256": "706733a0edfa19c07f32dfdf9a2a4a8b992ab8b2573ab1e4f20e54d4474fad99"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "tests/DocuArchi.Api.Tests/Administracion/RbacMetadatosYOpenApiTests.cs",
+      "sha256": "1e26156d027049d79b5949b0f02fb7e1abe7d6a13e88d2cab13a48ba04b5062b"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "tests/DocuArchi.Api.Tests/Administracion/RbacMetadatosMysqlTests.cs",
+      "sha256": "5ea4212e0c517b49214f345cf83a04a81c9a2b13a6c117cc78180a1801c47eb5"
     }
   ],
   "commands": [

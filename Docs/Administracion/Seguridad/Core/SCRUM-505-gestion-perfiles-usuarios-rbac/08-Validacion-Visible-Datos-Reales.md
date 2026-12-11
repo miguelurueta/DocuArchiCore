@@ -83,3 +83,32 @@ Esto completa los casos positivos que faltaban de R08/R09 en el recorrido real; 
 Se enviaron cuatro solicitudes reales al POST de revocacion del perfil 9/usuario 136 con actor 141 sobre docuarchi, host Production: 409 por EstadoEsperado=activo cuando el vinculo ya estaba inactivo, 409 por huella anterior con EstadoEsperado=inactivo vigente, 400 por omitir Idempotency-Key y 400 por Motivo vacio. Los dos conflictos tienen mensaje y causa tecnica especificos. Los dos 400 conservan el mensaje generico "Revise los parametros de la consulta." y TechnicalCode=NO_ADDITIONAL_CAUSE: se registra hallazgo de calidad pendiente, no aprobacion de precision.
 
 71/71 comprobaciones de rechazo/contrato/conservacion correctas en la segunda ejecucion. Los siete eventos del perfil, la fila inactiva, fechas/autores, destinatario, permisos y otros perfiles/asignaciones permanecen iguales. Los RequestId finales son 0HNQN0PDVSOA7:00000003 a 00000006; el GET posterior confirma Total=1 y RelacionActiva=false. La primera ejecucion detecto una expectativa erronea del test (validar_comando frente a validar_intencion, confirmado en fuente); se conserva con su fallo y se repitieron los cuatro casos tras corregir solo el test, sin cambios de produccion. [Entradas, salidas y aserciones](evidencias/errores-revocacion-real-136.json), [primera ejecucion conservada](evidencias/errores-revocacion-real-136-primera-ejecucion.json). Informe local: .tmp/scrum505-validacion-visible/PERFIL_REVISION_RBAC_20261210/revocar-136-errores.html. Estos cuatro casos no agotan los errores posibles de R09 ni reemplazan las pruebas previas del fixture.
+
+## Precision aplicada a clave y motivo de R09 (7.11)
+
+Se actualizo la entrega local administrada, con compilacion Debug completa y host Production. Se repitieron siete errores sobre perfil 9/destinatario 136, responsable 141: dos conflictos 409 conservados y cinco validaciones 400 con mensaje/causa tecnica especificos (clave ausente/invalida y motivo vacio/largo/no representable). 129/129 comprobaciones correctas, siete eventos antes/despues y misma fila inactiva con fechas/autores originales. RequestId: 0HNQN22V63GBL:00000003 a 00000009. Las respuestas genericas anteriores siguen como antecedentes. No hay datos sensibles en respuestas ni valores privados de clave en evidencia publica.
+
+La primera repeticion recibio el mensaje nuevo correcto, pero fallo una comparacion del script por tildes alteradas al generarlo; se conserva con su resultado fallido y se repitieron los siete casos tras corregir los literales/entrada Unicode del script, sin cambios de produccion durante esa correccion. [Respuestas nuevas y comprobaciones](evidencias/errores-revocacion-real-136-precisos.json), [primera repeticion conservada](evidencias/errores-revocacion-real-136-precision-primera-ejecucion.json). Informe local: .tmp/scrum505-validacion-visible/PERFIL_REVISION_RBAC_20261210/revocar-136-errores-precisos.html.
+
+## Desactivacion real del perfil 9
+
+Por instruccion del usuario se consulto R02 con OperacionImpacto=desactivar y se envio R15 para PERFIL_REVISION_RBAC_20261210 con responsable 141 sobre docuarchi. Respuesta real 200: CambioAplicado=true, EstadoAnterior=activo, EstadoActual=inactivo, Reproducido=false, UsuariosAfectados=0 y RequiereNuevoLogin=false. El perfil no tiene permisos, por lo que el resultado no acredita perdida de permisos efectivos. SQL y GET confirman activo=0; conserva nombre, descripcion, codigo y creacion, actualizado_por=141 y actualizado_en=2026-12-10T23:04:44 UTC. Evento nuevo 13, operacion desactivar y RequestId=0HNQN22V63GBM:00000003; ocho eventos finales del perfil con los siete anteriores intactos. 19/19 comprobaciones correctas. El vinculo del 136 queda inactivo sin reescribir fechas/autores; permisos y otros perfiles/asignaciones permanecen iguales. No se ejecuto replay ni nuevos errores en este paso. [Entrada, salida y comprobaciones](evidencias/desactivacion-real-revision-perfil.json). Informe local: .tmp/scrum505-validacion-visible/PERFIL_REVISION_RBAC_20261210/desactivar-perfil.html.
+
+## Nueva ejecucion de las diez consultas tras desactivar el perfil 9
+
+Se ejecutaron diez GET reales con login del 141 sobre docuarchi: R01/R02/R03/R04/R05/R06/R07/R16/R17/R18, todos HTTP 200. 102/102 comprobaciones correctas. Cada pagina coincide con SELECT independiente en todos sus campos, total y orden; incluye contadores, estados, fechas/autores, DTOs anidados, origenes efectivos y claves exactas de eventos. R02 confirma perfil 9 inactivo; R05/R06 muestran el vinculo revocado del 136 y R16 sus ocho eventos de gestion. Las siete tablas RBAC observadas conservan conteo/hash antes/despues. Los SQL se guardan separados, una sentencia por archivo.
+
+| API | Filas devueltas | Total HTTP y SQL |
+|---|---:|---:|
+| R01 | 5 | 6 |
+| R02 | 1 | 1 |
+| R03 | 5 | 17 |
+| R04 | 5 | 8 |
+| R05 | 1 | 1 |
+| R06 | 1 | 1 |
+| R07 | 5 | 17 |
+| R16 | 8 | 8 |
+| R17 | 5 | 17 |
+| R18 | 1 | 1 |
+
+[Resumen sin valores de login](evidencias/diez-consultas-reales-contraste-sql.json). Informe local con peticiones, respuestas completas, SQL y comparacion: .tmp/scrum505-validacion-visible/PERFIL_REVISION_RBAC_20261210/consultas-actuales/index.html. No se infiere ausencia de una pagina ni se confunde Total con filas devueltas. HTTP y SQL no comparten transaccion; la comprobacion refleja estos instantes y los filtros/paginas indicados. No equivale a todas las variantes de filtros ni a un despliegue remoto.

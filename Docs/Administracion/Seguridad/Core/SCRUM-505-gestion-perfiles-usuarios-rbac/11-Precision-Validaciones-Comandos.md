@@ -17,3 +17,7 @@ Los valores de motivo/clave no aparecen en respuesta ni logs. Se usan descripcio
 Validacion ejecutada: 198/198 pruebas y 16/16 APIs HTTP TCP contra fixture MySQL aislado (64 solicitudes); fixture eliminado. Sesenta casos recorren las seis acciones con cinco variantes de clave y cinco de motivo. Ocho prueban fallback, contexto incorrecto, dependencia y commit incierto. El historial anterior y sus mensajes genericos se conserva. La comprobacion visible del host primario actualizado y las filas/eventos del 136 se documenta al ejecutarse, sin atribuirla al fixture.
 
 Aplican ERR-01..08, LEG-01..08 y DOC-01..08 enlazados en [traspaso](TRASPASO-REPOS.md). Evidencia por requisito, tres metodos modificados y hashes/commits en architecture-review.json; la aprobacion integral de SCRUM-505 permanece pendiente.
+
+## Verificacion visible posterior al build
+
+La entrega local de desarrollo quedo verificada el 2026-12-10T22:55:19.805Z con Debug completo; tambien paso Release con referencias faltantes como error. El host propio se actualizo y los siete errores reales pasaron (129 comprobaciones), sin cambios en vinculo ni auditoria del 136. [Evidencia real](evidencias/errores-revocacion-real-136-precisos.json). Se conservaron las primeras ejecuciones, incluida una expectativa afectada por codificacion del script. La tarea 7.11 queda completa; no cierra R13/7.9, Swagger/7.7 ni publicacion/reconstruccion final.

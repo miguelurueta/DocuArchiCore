@@ -21,3 +21,11 @@ DOC-01..08 se valida localmente con `documentation-local.json`, inventario y `di
 ### Traspaso incremental 7.11: precision de clave y motivo
 
 Aplicar en MiApp.Services los dos metodos de validacion/caso de uso existentes y la fabrica de errores; en DocuArchi.Api agregar pruebas HTTP Production reutilizando RbacHttpProductionTests. AGENTS del coordinador no se hereda: son obligaciones explicitas [ERR-01..08](D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md), [LEG-01..08](D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md) y [DOC-01..08](D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md). Conservar nombres descriptivos y XML de los tres metodos afectados; registrar revision semantica por miembro y hash. Mantener contrato HTTP/codigos/serializacion; transportar causa cerrada, sin registrar ni serializar valores de clave/motivo. Verificar respuesta HTTP, causa, privacidad, correlacion/logs y Production, ademas del fixture y regresion. Actualizar `architecture-review.json.apiErrorReview`, evidencia propia y commits revisados; no aprobar por build o prompt-review. No modificar configuraciones privadas, React ni CI.
+
+### Alcance vigente: desactivar perfiles
+
+El usuario retiro la propuesta de eliminacion fisica. Mantener las seis operaciones actuales y sus consultas, sin endpoints de borrado, capacidad adicional de eliminacion ni cambios de FK/registro historico derivados de esa propuesta. La preparacion se descarto antes de aplicarse a los repos hermanos o a docuarchi.
+
+### Cierre 7.7 y 7.9
+
+Services precisa comparar_metadatos sin valores privados, preservando fallback/commit; API declara estados/schema de errores en las seis acciones. Aplicar las obligaciones ERR/LEG/DOC enlazadas arriba en los dos repos hermanos: revisar consumidores, respuesta HTTP serializada, causa/sanitizacion/correlacion/Production, compatibilidad, XML util y semantica por miembro/hash. Ocho pruebas nuevas y regresion 206/16 APIs; evidencia/commits en architecture-review.json. No implementar borrado fisico ni cambiar React.

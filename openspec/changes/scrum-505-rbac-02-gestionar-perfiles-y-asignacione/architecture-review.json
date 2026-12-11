@@ -15,45 +15,45 @@
       {
         "id": "ERR-01",
         "status": "passed",
-        "explanation": "Seis acciones Production conservan success/message/data/meta/errors, HTTP original y Code/UserMessage en fallos; resultado público con seis campos sin registro durable. Precision 7.11: 198/198 y 16/16 APIs. Sesenta casos Production para las seis acciones observan HTTP 400/Code/envelope, causa y accion correctiva, sin persistir; respuesta/logs correlacionados sin clave ni motivo. Ocho casos adicionales preservan fallback y commit incierto.",
+        "explanation": "Seis acciones Production conservan success/message/data/meta/errors, HTTP original y Code/UserMessage en fallos; resultado público con seis campos sin registro durable. Precision 7.11: 198/198 y 16/16 APIs. Sesenta casos Production para las seis acciones observan HTTP 400/Code/envelope, causa y accion correctiva, sin persistir; respuesta/logs correlacionados sin clave ni motivo. Ocho casos adicionales preservan fallback y commit incierto. Cierre 7.7/7.9: 206/206 y 16/16 APIs. Documento OpenAPI generado verifica esquemas/estados de seis comandos; seis pruebas HTTP de metadatos conservan contexto, privacidad y correlacion, y la integracion real del fixture distingue NULL/vacio y ordinalidad.",
         "code": {
           "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs",
           "sha256": "c6400572e0390a6ee60a12e59036f905fddfb788dc8fde961ff1b7bc2718bf39"
         },
         "test": {
           "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacGestionPerfilesTests.cs",
-          "sha256": "f8a6ca35afed0097025448d49602bd75ce2076bd47fec1f1a6e7b2df4591ba94"
+          "sha256": "664020fdadad3c29da6c0faa23e06dbdce0d31615930e9aa470f5700f68f8b20"
         },
         "result": {
           "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
-          "sha256": "436e19bb2be5c80df352d3070913a10a67e817ad69773d30fa57d628f4631ee2"
+          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef"
         },
-        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 198 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 206 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
         "testOutcome": "passed"
       },
       {
         "id": "ERR-02",
         "status": "pending",
-        "explanation": "Causa preservada y diagnostico controlado: estado esperado e impacto obsoletos probados por separado en cuatro operaciones MySQL reales aisladas. HTTP 409/Code/Operation conservados; se exponen estados canonicos conocidos y una instruccion de recarga. Nueve casos HTTP verifican estados/relaciones, huella, contexto desconocido o no canonico, sanitizacion y prioridad de commit incierto. Queda pendiente el mensaje del conflicto de metadatos de R13 (7.9); no aprobar globalmente ERR-02 hasta resolverlo. La repeticion visible R14 del nuevo host se registra por separado. Clave ausente/invalida y motivo vacio/largo/caracteres se precisan con contexto acreditado (7.11); las pruebas HTTP pasaron. La comprobacion visible del host actualizado se registra separada. Sigue pendiente R13/7.9; no aprobar globalmente ERR-02.",
+        "explanation": "Conflictos de codigo, revision, metadatos y validaciones tienen causa controlada/mensaje correctivo en el contexto acreditado. Se conservan fallback, dependencia y prioridad de confirmacion incierta. Seis casos HTTP Production nuevos observan metadatos y logs; MySQL independiente prueba nombre, descripcion null/vacia y ordinalidad, con cero cambios/eventos de rechazos. Falta registrar la repeticion visible del host primario actualizado para cerrar 7.9.",
         "code": {
           "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
-          "sha256": "ead4531c763c0e9c208bda8084135497239f0423c6c0344450dfd17a8831b575"
+          "sha256": "564de8baa99ca492f6ec5026d5e95c4d13b078166e03eea40d2c21b2be57c531"
         },
         "test": {
-          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacGestionPerfilesMysqlTests.cs",
-          "sha256": "da538d47f1af2bbad387611a9da54b9af86dead6b05ac6614990198ec20f6cd0"
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacMetadatosYOpenApiTests.cs",
+          "sha256": "1e26156d027049d79b5949b0f02fb7e1abe7d6a13e88d2cab13a48ba04b5062b"
         },
         "result": {
           "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
-          "sha256": "436e19bb2be5c80df352d3070913a10a67e817ad69773d30fa57d628f4631ee2"
+          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef"
         },
-        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 198 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 206 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
         "testOutcome": "passed"
       },
       {
         "id": "ERR-03",
         "status": "passed",
-        "explanation": "Regresión del engine fallido sin excepción preserva código/cause interna y distingue rollback secundario; la FK real revierte recurso/evento y la confirmación perdida se reconcilia contra filas reales.",
+        "explanation": "Regresión del engine fallido sin excepción preserva código/cause interna y distingue rollback secundario; la FK real revierte recurso/evento y la confirmación perdida se reconcilia contra filas reales. Cierre 7.7/7.9: 206/206 y 16/16 APIs. Documento OpenAPI generado verifica esquemas/estados de seis comandos; seis pruebas HTTP de metadatos conservan contexto, privacidad y correlacion, y la integracion real del fixture distingue NULL/vacio y ordinalidad.",
         "code": {
           "path": "../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs",
           "sha256": "87ee442ee2254098214467fc5bad71f3e0d00d090d340caea94dae2b7d6d8e14"
@@ -64,91 +64,91 @@
         },
         "result": {
           "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
-          "sha256": "436e19bb2be5c80df352d3070913a10a67e817ad69773d30fa57d628f4631ee2"
+          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef"
         },
-        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 198 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 206 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
         "testOutcome": "passed"
       },
       {
         "id": "ERR-04",
         "status": "passed",
-        "explanation": "Se inyectan SELECT/password/ruta privada en cada comando; las respuestas no los copian. La fábrica usa vocabulario controlado antes de cualquier límite, sin ex.Message ni snapshots. Precision 7.11: 198/198 y 16/16 APIs. Sesenta casos Production para las seis acciones observan HTTP 400/Code/envelope, causa y accion correctiva, sin persistir; respuesta/logs correlacionados sin clave ni motivo. Ocho casos adicionales preservan fallback y commit incierto.",
+        "explanation": "Se inyectan SELECT/password/ruta privada en cada comando; las respuestas no los copian. La fábrica usa vocabulario controlado antes de cualquier límite, sin ex.Message ni snapshots. Precision 7.11: 198/198 y 16/16 APIs. Sesenta casos Production para las seis acciones observan HTTP 400/Code/envelope, causa y accion correctiva, sin persistir; respuesta/logs correlacionados sin clave ni motivo. Ocho casos adicionales preservan fallback y commit incierto. Cierre 7.7/7.9: 206/206 y 16/16 APIs. Documento OpenAPI generado verifica esquemas/estados de seis comandos; seis pruebas HTTP de metadatos conservan contexto, privacidad y correlacion, y la integracion real del fixture distingue NULL/vacio y ordinalidad.",
         "code": {
           "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
-          "sha256": "ead4531c763c0e9c208bda8084135497239f0423c6c0344450dfd17a8831b575"
+          "sha256": "564de8baa99ca492f6ec5026d5e95c4d13b078166e03eea40d2c21b2be57c531"
         },
         "test": {
-          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacGestionPerfilesTests.cs",
-          "sha256": "f8a6ca35afed0097025448d49602bd75ce2076bd47fec1f1a6e7b2df4591ba94"
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacMetadatosYOpenApiTests.cs",
+          "sha256": "1e26156d027049d79b5949b0f02fb7e1abe7d6a13e88d2cab13a48ba04b5062b"
         },
         "result": {
           "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
-          "sha256": "436e19bb2be5c80df352d3070913a10a67e817ad69773d30fa57d628f4631ee2"
+          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef"
         },
-        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 198 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 206 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
         "testOutcome": "passed"
       },
       {
         "id": "ERR-05",
         "status": "passed",
-        "explanation": "La respuesta y logs del proveedor comparten RequestId actual y campos de etapa/operación/código/estado/duración/actor resuelto sin mensajes crudos. Replay de cada comando conserva resultado original y usa correlación nueva. Precision 7.11: 198/198 y 16/16 APIs. Sesenta casos Production para las seis acciones observan HTTP 400/Code/envelope, causa y accion correctiva, sin persistir; respuesta/logs correlacionados sin clave ni motivo. Ocho casos adicionales preservan fallback y commit incierto.",
+        "explanation": "La respuesta y logs del proveedor comparten RequestId actual y campos de etapa/operación/código/estado/duración/actor resuelto sin mensajes crudos. Replay de cada comando conserva resultado original y usa correlación nueva. Precision 7.11: 198/198 y 16/16 APIs. Sesenta casos Production para las seis acciones observan HTTP 400/Code/envelope, causa y accion correctiva, sin persistir; respuesta/logs correlacionados sin clave ni motivo. Ocho casos adicionales preservan fallback y commit incierto. Cierre 7.7/7.9: 206/206 y 16/16 APIs. Documento OpenAPI generado verifica esquemas/estados de seis comandos; seis pruebas HTTP de metadatos conservan contexto, privacidad y correlacion, y la integracion real del fixture distingue NULL/vacio y ordinalidad.",
         "code": {
           "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
-          "sha256": "ead4531c763c0e9c208bda8084135497239f0423c6c0344450dfd17a8831b575"
+          "sha256": "564de8baa99ca492f6ec5026d5e95c4d13b078166e03eea40d2c21b2be57c531"
         },
         "test": {
-          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacHttpProductionTests.cs",
-          "sha256": "f51219602d2d96b12f44da2142451881b73767c608e54a8ea6a32920d3eea012"
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacMetadatosYOpenApiTests.cs",
+          "sha256": "1e26156d027049d79b5949b0f02fb7e1abe7d6a13e88d2cab13a48ba04b5062b"
         },
         "result": {
           "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
-          "sha256": "436e19bb2be5c80df352d3070913a10a67e817ad69773d30fa57d628f4631ee2"
+          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef"
         },
-        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 198 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 206 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
         "testOutcome": "passed"
       },
       {
         "id": "ERR-06",
         "status": "passed",
-        "explanation": "Kestrel en Production serializa error seguro de las seis acciones; el diagnóstico se observa en HTTP sin depender de Development o stdout. Precision 7.11: 198/198 y 16/16 APIs. Sesenta casos Production para las seis acciones observan HTTP 400/Code/envelope, causa y accion correctiva, sin persistir; respuesta/logs correlacionados sin clave ni motivo. Ocho casos adicionales preservan fallback y commit incierto.",
+        "explanation": "Kestrel en Production serializa error seguro de las seis acciones; el diagnóstico se observa en HTTP sin depender de Development o stdout. Precision 7.11: 198/198 y 16/16 APIs. Sesenta casos Production para las seis acciones observan HTTP 400/Code/envelope, causa y accion correctiva, sin persistir; respuesta/logs correlacionados sin clave ni motivo. Ocho casos adicionales preservan fallback y commit incierto. Cierre 7.7/7.9: 206/206 y 16/16 APIs. Documento OpenAPI generado verifica esquemas/estados de seis comandos; seis pruebas HTTP de metadatos conservan contexto, privacidad y correlacion, y la integracion real del fixture distingue NULL/vacio y ordinalidad.",
         "code": {
           "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs",
           "sha256": "c6400572e0390a6ee60a12e59036f905fddfb788dc8fde961ff1b7bc2718bf39"
         },
         "test": {
-          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacGestionPerfilesTests.cs",
-          "sha256": "f8a6ca35afed0097025448d49602bd75ce2076bd47fec1f1a6e7b2df4591ba94"
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacMetadatosYOpenApiTests.cs",
+          "sha256": "1e26156d027049d79b5949b0f02fb7e1abe7d6a13e88d2cab13a48ba04b5062b"
         },
         "result": {
           "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
-          "sha256": "436e19bb2be5c80df352d3070913a10a67e817ad69773d30fa57d628f4631ee2"
+          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef"
         },
-        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 198 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 206 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
         "testOutcome": "passed"
       },
       {
         "id": "ERR-07",
         "status": "passed",
-        "explanation": "R02 sin revisión conserva objeto y R06 conserva array/meta/casing y filtros anteriores; ampliaciones exactas y revisión se prueban junto a las 74 regresiones de SCRUM-504. Login/menú se mantienen sin cambios de código, con recorrido real pendiente por separado. Precision 7.11: 198/198 y 16/16 APIs. Sesenta casos Production para las seis acciones observan HTTP 400/Code/envelope, causa y accion correctiva, sin persistir; respuesta/logs correlacionados sin clave ni motivo. Ocho casos adicionales preservan fallback y commit incierto.",
+        "explanation": "R02 sin revisión conserva objeto y R06 conserva array/meta/casing y filtros anteriores; ampliaciones exactas y revisión se prueban junto a las 74 regresiones de SCRUM-504. Login/menú se mantienen sin cambios de código, con recorrido real pendiente por separado. Precision 7.11: 198/198 y 16/16 APIs. Sesenta casos Production para las seis acciones observan HTTP 400/Code/envelope, causa y accion correctiva, sin persistir; respuesta/logs correlacionados sin clave ni motivo. Ocho casos adicionales preservan fallback y commit incierto. Cierre 7.7/7.9: 206/206 y 16/16 APIs. Documento OpenAPI generado verifica esquemas/estados de seis comandos; seis pruebas HTTP de metadatos conservan contexto, privacidad y correlacion, y la integracion real del fixture distingue NULL/vacio y ordinalidad.",
         "code": {
           "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacAdministracionConsultasService.cs",
           "sha256": "287db007fbffe3b140b972f8f2a2fad94f02cf5d4a8918f912de1e94daf9d304"
         },
         "test": {
-          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacGestionPerfilesMysqlTests.cs",
-          "sha256": "da538d47f1af2bbad387611a9da54b9af86dead6b05ac6614990198ec20f6cd0"
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacMetadatosYOpenApiTests.cs",
+          "sha256": "1e26156d027049d79b5949b0f02fb7e1abe7d6a13e88d2cab13a48ba04b5062b"
         },
         "result": {
           "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
-          "sha256": "436e19bb2be5c80df352d3070913a10a67e817ad69773d30fa57d628f4631ee2"
+          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef"
         },
-        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 198 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 206 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
         "testOutcome": "passed"
       },
       {
         "id": "ERR-08",
         "status": "passed",
-        "explanation": "130/130 casos ejecutados con JWT validado, HTTP Production, MySQL aislado, concurrencia por comando, autoridad retirada, no-op/replay, FK real con rollback, GET posterior fallido y confirmación perdida controlada tras commit real. No acredita React ni despliegue. Precision 7.11: 198/198 y 16/16 APIs. Sesenta casos Production para las seis acciones observan HTTP 400/Code/envelope, causa y accion correctiva, sin persistir; respuesta/logs correlacionados sin clave ni motivo. Ocho casos adicionales preservan fallback y commit incierto.",
+        "explanation": "130/130 casos ejecutados con JWT validado, HTTP Production, MySQL aislado, concurrencia por comando, autoridad retirada, no-op/replay, FK real con rollback, GET posterior fallido y confirmación perdida controlada tras commit real. No acredita React ni despliegue. Precision 7.11: 198/198 y 16/16 APIs. Sesenta casos Production para las seis acciones observan HTTP 400/Code/envelope, causa y accion correctiva, sin persistir; respuesta/logs correlacionados sin clave ni motivo. Ocho casos adicionales preservan fallback y commit incierto. Cierre 7.7/7.9: 206/206 y 16/16 APIs. Documento OpenAPI generado verifica esquemas/estados de seis comandos; seis pruebas HTTP de metadatos conservan contexto, privacidad y correlacion, y la integracion real del fixture distingue NULL/vacio y ordinalidad.",
         "code": {
           "path": "../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/RbacGestionPerfilesRepository.cs",
           "sha256": "8e24cdd77550f9d3ec2eb18c3fdfbb146354ee8fe3edf73f3f2dbbe213d0d388"
@@ -159,16 +159,16 @@
         },
         "result": {
           "path": "openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/evidencias/integracion-mysql51-real.json",
-          "sha256": "436e19bb2be5c80df352d3070913a10a67e817ad69773d30fa57d628f4631ee2"
+          "sha256": "e2f22226bbd923814a236d777e97c898d9e8e4db44f51b0d627b5a9ef398b3ef"
         },
-        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 198 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum505-rbac-mysql.ps1 -PrivateConfigPath .tmp/scrum495-host-bases.local.json -MinimumTests 206 -RealLoginConfigPath .tmp/scrum505-e2e.local.json -HostPrivateConfigPath .tmp/scrum505-host.local.json",
         "testOutcome": "passed"
       }
     ]
   },
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
-    "reviewedAtUtc": "2026-12-10T22:46:50.296600+00:00",
+    "reviewedAtUtc": "2026-12-11T00:21:57.561279+00:00",
     "members": [
       {
         "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacAdministracionConsultasRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacAdministracionConsultasRepository.ConstruirOpcionesConsultaAdministrativaRbac`0(:RbacConsultaCriterios)",
@@ -262,9 +262,9 @@
       },
       {
         "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacErrorResponseFactory.CrearRespuestaErrorAdministrativoRbac`0(:Exception,:string,:long,:uint?)",
-        "sourceHash": "7a1d2a2e8d7e59a5a39f9fe79d0fdcfe9d98292c2c0a988fd18f0d4bfa9465ed",
+        "sourceHash": "2b94710292670ff9aed2fd0d343f10adad2971ad10c3e6d2882b0af2ff646860",
         "status": "passed",
-        "explanation": "Se inspecciono la fabrica y su XML/parametros/retorno: nombre espanol preciso, contrato HTTP preservado. Solo proyecta cinco causas de clave/motivo con codigo, etapa y operacion exactos y sin inner; copia un vocabulario cerrado, nunca Data completa ni valores recibidos. Conserva estados/revision/duplicado, contexto desconocido y prioridad del commit incierto; 68 nuevos casos HTTP prueban mensajes, logs y fallback."
+        "explanation": "Se inspecciono la fabrica y XML/parametros/retorno: nombre espanol descriptivo y vocabulario cerrado. El conflicto comparar_metadatos solo se precisa con codigo/etapa/operacion exactos, sin inner ni commit incierto. Explica discrepancia y accion de recarga sin afirmar quien cambio el perfil ni copiar valores. Se conservan cause desconocida/dependencia, prioridad 503, idempotencia y HTTP/Code; seis casos Production observan respuesta, privacidad y logs."
       },
       {
         "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacGestionPerfilesService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacGestionPerfilesService.AsignarPerfilAUsuarioGestionRbacAsync`0(:ClaimsPrincipal,:string,:uint,:RbacCambioEstadoDto,:string?,:string,:CancellationToken)",
@@ -406,39 +406,39 @@
       },
       {
         "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacGestionPerfilesController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacGestionPerfilesController.AsignarPerfilAUsuarioGestionRbacAsync`0(:string,:uint,:RbacCambioEstadoDto,:string?,:CancellationToken)",
-        "sourceHash": "8e06aca0cb5e4d0914ab32c72ec7897ed426e3f5e819282886f18b411efa646d",
+        "sourceHash": "d3ab586f9eec063e1157ae2cfa02a74e5f74a370338ee393661080a3539ebe81",
         "status": "passed",
-        "explanation": "Asigna o reactiva el perfil a una persona con revisión del impacto efectivo. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+        "explanation": "Se inspecciono la accion y su XML completo: nombre espanol especifico y Async, parametros reales y retorno HTTP original. Solo se agregan ProducesResponseType para errores aplicables con AppResponses<object>; crear conserva 201 y no declara 404 que su flujo no produce. Politica, binding cerrado, ruta y delegacion siguen iguales. OpenAPI generado prueba las seis acciones y sus schemas; las regresiones HTTP observan contrato/estado real sin borrado."
       },
       {
         "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacGestionPerfilesController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacGestionPerfilesController.RevocarPerfilDeUsuarioGestionRbacAsync`0(:string,:uint,:RbacCambioEstadoDto,:string?,:CancellationToken)",
-        "sourceHash": "efc2f4300832d195fd2f437255fc79f41f4f2b98ed02715e335bb6626a73f18c",
+        "sourceHash": "500e3804635ab46891356aa14c1f02cdd5c20ae24797ccb2741f836860ec5e81",
         "status": "passed",
-        "explanation": "Asigna o reactiva el perfil a una persona con revisión del impacto efectivo. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+        "explanation": "Se inspecciono la accion y su XML completo: nombre espanol especifico y Async, parametros reales y retorno HTTP original. Solo se agregan ProducesResponseType para errores aplicables con AppResponses<object>; crear conserva 201 y no declara 404 que su flujo no produce. Politica, binding cerrado, ruta y delegacion siguen iguales. OpenAPI generado prueba las seis acciones y sus schemas; las regresiones HTTP observan contrato/estado real sin borrado."
       },
       {
         "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacGestionPerfilesController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacGestionPerfilesController.CrearPerfilAdministrativoRbacAsync`0(:RbacCrearPerfilDto,:string?,:CancellationToken)",
-        "sourceHash": "ab2815486f14577bb04a8907b9a41b90628c19543525c22c53c71e6c37983202",
+        "sourceHash": "e257a921f1d1075d038aaa8675391b630ae7f5bd5986b9ce96f523d388153663",
         "status": "passed",
-        "explanation": "Revoca exclusivamente la membresía indicada y conserva las demás asignaciones. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+        "explanation": "Se inspecciono la accion y su XML completo: nombre espanol especifico y Async, parametros reales y retorno HTTP original. Solo se agregan ProducesResponseType para errores aplicables con AppResponses<object>; crear conserva 201 y no declara 404 que su flujo no produce. Politica, binding cerrado, ruta y delegacion siguen iguales. OpenAPI generado prueba las seis acciones y sus schemas; las regresiones HTTP observan contrato/estado real sin borrado."
       },
       {
         "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacGestionPerfilesController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacGestionPerfilesController.EditarMetadatosPerfilAdministrativoRbacAsync`0(:string,:RbacEditarPerfilDto,:string?,:CancellationToken)",
-        "sourceHash": "0163707c8b2b9a40f41f096030d0a02416b8195d43239ba81ee2fab4fea2d351",
+        "sourceHash": "c6951469d923dac22cc1a80552f3ac78cd00f2af8058a75ff80d9f9e45e45974",
         "status": "passed",
-        "explanation": "Crea un perfil vacío e inactivo con código único. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+        "explanation": "Se inspecciono la accion y su XML completo: nombre espanol especifico y Async, parametros reales y retorno HTTP original. Solo se agregan ProducesResponseType para errores aplicables con AppResponses<object>; crear conserva 201 y no declara 404 que su flujo no produce. Politica, binding cerrado, ruta y delegacion siguen iguales. OpenAPI generado prueba las seis acciones y sus schemas; las regresiones HTTP observan contrato/estado real sin borrado."
       },
       {
         "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacGestionPerfilesController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacGestionPerfilesController.ActivarPerfilAdministrativoRbacAsync`0(:string,:RbacCambioEstadoDto,:string?,:CancellationToken)",
-        "sourceHash": "ef423182414d7e8a1ce6f3fe460415bdaa15f73453b2ade9061faca06693c36c",
+        "sourceHash": "0695c30c9b41e99be211b26478c42e353869ba1e32f6fafff0143ed157ec3ead",
         "status": "passed",
-        "explanation": "Reemplaza nombre y descripción comprobando los valores esperados. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+        "explanation": "Se inspecciono la accion y su XML completo: nombre espanol especifico y Async, parametros reales y retorno HTTP original. Solo se agregan ProducesResponseType para errores aplicables con AppResponses<object>; crear conserva 201 y no declara 404 que su flujo no produce. Politica, binding cerrado, ruta y delegacion siguen iguales. OpenAPI generado prueba las seis acciones y sus schemas; las regresiones HTTP observan contrato/estado real sin borrado."
       },
       {
         "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacGestionPerfilesController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacGestionPerfilesController.DesactivarPerfilAdministrativoRbacAsync`0(:string,:RbacCambioEstadoDto,:string?,:CancellationToken)",
-        "sourceHash": "f5e6cba6f6d610768b4349612a2f36152800a447a92776a5537712d80a35d709",
+        "sourceHash": "ea390a72c547a8e1a947a8eacfc639425614779d6b0335feba81eac12c04e58c",
         "status": "passed",
-        "explanation": "Activa el perfil con revisión del contenido recuperado y de sus miembros. Se inspeccionaron la implementación y el XML de este miembro: acción/objeto en español, parámetros reales, retorno y efectos, con delegación y transacción según su capa. La evidencia de 116 casos observa contratos y persistencia; no se aprueba solo por etiquetas XML."
+        "explanation": "Se inspecciono la accion y su XML completo: nombre espanol especifico y Async, parametros reales y retorno HTTP original. Solo se agregan ProducesResponseType para errores aplicables con AppResponses<object>; crear conserva 201 y no declara 404 que su flujo no produce. Politica, binding cerrado, ruta y delegacion siguen iguales. OpenAPI generado prueba las seis acciones y sus schemas; las regresiones HTTP observan contrato/estado real sin borrado."
       },
       {
         "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacGestionPerfilesController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacGestionPerfilesController.ResponderResultadoGestionRbacAsync`0(:Task<RbacRespuestaHttp>)",
@@ -483,6 +483,15 @@
       "area": "Conflicto de estado e impacto de R14",
       "explanation": "409 real con comparar_revision conserva perfil activo y tres eventos; el mensaje sigue generico. La condicion combina estado/huella y debe preservar la causa exacta antes de precisarla; probar separadamente, sin afectar replay.",
       "resolution": "Causas de estado e impacto separadas y comprobadas con 130 pruebas, cuatro operaciones MySQL y dos errores reales independientes sobre docuarchi, sin cambios de perfil/eventos."
+    },
+    {
+      "id": "RBAC-VALIDATION-MESSAGES-505",
+      "status": "resolved",
+      "severity": "major",
+      "task": "7.11",
+      "area": "Mensajes de clave de idempotencia y motivo",
+      "explanation": "Los 400 reales anteriores no identificaban el dato faltante/invalido. Services preserva cinco causas internas cerradas y la fabrica precisa mensaje/codigo/detalle con contexto conocido sin valores recibidos.",
+      "resolution": "198/198, 16/16 APIs TCP, 68 nuevos casos Production y siete errores reales/129 comprobaciones; fila y siete eventos conservados."
     }
   ],
   "reviewedSourceCommits": [
@@ -500,35 +509,36 @@
     },
     {
       "repo": "MiApp.Services",
-      "sha": "95e59cc9a2b46a2080e745c751c4909d6e9f7262"
+      "sha": "15b17da935cb5384dde9ad463a406dd030c53b2b"
     },
     {
       "repo": "DocuArchi.Api",
-      "sha": "ddb6ee9be68d350f1bd27ac3b89ea32ec7afe0bd"
+      "sha": "5d65c8144dc432132f887e459705ddb722ad204d"
     }
   ],
   "localBuildReview": {
-    "recordedAtUtc": "2026-12-10T14:38:55.714310+00:00",
+    "recordedAtUtc": "2026-12-10T23:00:40.780524+00:00",
     "debug": {
       "outcome": "passed",
-      "verifiedAtUtc": "2026-12-10T21:41:16.988Z",
+      "verifiedAtUtc": "2026-12-10T22:55:19.805Z",
       "evidence": ".git/opsxj/local-delivery/SCRUM-505/development.receipt.json"
     },
     "release": {
       "outcome": "passed",
       "exitCode": 0,
-      "recordedAtUtc": "2026-12-10T21:46:54.261309+00:00",
+      "recordedAtUtc": "2026-12-10T23:00:40.780524+00:00",
       "missingProjectReferencesAreErrors": true,
-      "logSha256": "be7d5fdf6c30fde9dcd1b02a39ed1c29a85bef556e7b370e1ab77f43f35d2bf4"
+      "logSha256": "30af694062bf1690fc2b5c1a9b895930bd2b409396350d478d4fba55217fac53"
     },
     "limits": [
       "Compilacion local del conjunto de desarrollo; no sustituye CI ni reconstruccion de SHA mergeados."
     ],
     "currentAfterErrorCorrection": true,
-    "currentAfterRevisionCorrection": true
+    "currentAfterRevisionCorrection": true,
+    "currentAfterValidationCorrection": true
   },
   "realHttpReview": {
-    "recordedAtUtc": "2026-12-10T21:37:31.247985+00:00",
+    "recordedAtUtc": "2026-12-10T23:00:40.780524+00:00",
     "outcome": "passed",
     "apis": 16,
     "commands": 6,
@@ -538,7 +548,7 @@
     "fixtureDeleted": true,
     "httpEvidence": {
       "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/e2e-http-por-api.json",
-      "sha256": "8fa6bdc5cce511acc816f7167d09dc635140ab4cc3a6fca9ea17cff4dd66d5b1"
+      "sha256": "24d4ce6ebe1a2fe44569623f60b31bee5d38df670b0bac91666d822a62507452"
     },
     "realLoginMatrix": {
       "steps": 71,
@@ -572,7 +582,7 @@
   },
   "preciseValidationErrorReview": {
     "task": "7.11",
-    "status": "pending_real_host",
+    "status": "passed",
     "tests": 198,
     "newHttpProductionCases": 68,
     "apis": 16,
@@ -590,6 +600,54 @@
         "repo": "DocuArchi.Api",
         "commit": "ddb6ee9be68d350f1bd27ac3b89ea32ec7afe0bd"
       }
+    ],
+    "realCases": 7,
+    "realChecks": 129,
+    "realEvidence": {
+      "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/errores-revocacion-real-136-precisos.json",
+      "sha256": "1c1b43fd37c10978e697070ba095f2ceda8bce09ee31fb7b463d84db5a6faa4e"
+    },
+    "profileAndAuditUnchanged": true,
+    "realHost": {
+      "issueKey": "SCRUM-505",
+      "pid": 39860,
+      "port": 24892,
+      "baseUrl": "http://127.0.0.1:24892",
+      "environment": "Production",
+      "startedAtUtc": "2026-12-10T22:55:52.437Z"
+    }
+  },
+  "visibleRealQueriesReview": {
+    "status": "passed",
+    "recordedAtUtc": "2026-12-10T23:12:15.896Z",
+    "queries": 10,
+    "checks": 102,
+    "fullPageValuesAndTotals": true,
+    "rbacTablesUnchanged": 7,
+    "evidence": {
+      "path": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/diez-consultas-reales-contraste-sql.json",
+      "sha256": "a9f69c48c37531999d26e7d36c505b8daac1a62bfa9280662eb2120f58492b7d"
+    },
+    "limits": [
+      "HTTP y SQL independiente se observan en instantes proximos; no comparten una transaccion. Los hashes antes/despues comprueban las siete tablas RBAC observadas.",
+      "Contraste de la pagina solicitada, su total y todos sus campos; no acredita todas las combinaciones de filtros ni un despliegue remoto."
     ]
+  },
+  "metadataAndOpenApiReview": {
+    "status": "pending_real_host",
+    "tests": 206,
+    "apis": 16,
+    "newTests": 8,
+    "commits": [
+      {
+        "repo": "MiApp.Services",
+        "commit": "15b17da935cb5384dde9ad463a406dd030c53b2b"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "commit": "5d65c8144dc432132f887e459705ddb722ad204d"
+      }
+    ],
+    "realDatabaseWrites": 0
   }
 }

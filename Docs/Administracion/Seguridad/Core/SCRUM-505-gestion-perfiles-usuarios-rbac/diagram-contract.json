@@ -310,7 +310,7 @@
       "access": "Public",
       "required": false,
       "jsonName": "No aplica",
-      "attributes": "Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_PERFIL_ESTADO\"); Microsoft.AspNetCore.Mvc.HttpPostAttribute(\"perfiles/{perfilCodigo}/activar\"); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacResultadoGestionDto>), 200)",
+      "attributes": "Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_PERFIL_ESTADO\"); Microsoft.AspNetCore.Mvc.HttpPostAttribute(\"perfiles/{perfilCodigo}/activar\"); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacResultadoGestionDto>), 200); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 400); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 401); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 403); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 404); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 409); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 500); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 503)",
       "interfaces": [],
       "dependencies": [],
       "endpoint": "POST /api/administracion/seguridad/rbac/perfiles/{perfilCodigo}/activar | Auth: Microsoft.AspNetCore.Authorization.AuthorizeAttribute; Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_PERFIL_ESTADO\")",
@@ -331,7 +331,7 @@
       "access": "Public",
       "required": false,
       "jsonName": "No aplica",
-      "attributes": "Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_USUARIO_ASIGNAR\"); Microsoft.AspNetCore.Mvc.HttpPostAttribute(\"usuarios/{usuarioId}/perfiles/{perfilCodigo}/asignar\"); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacResultadoGestionDto>), 200)",
+      "attributes": "Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_USUARIO_ASIGNAR\"); Microsoft.AspNetCore.Mvc.HttpPostAttribute(\"usuarios/{usuarioId}/perfiles/{perfilCodigo}/asignar\"); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacResultadoGestionDto>), 200); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 400); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 401); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 403); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 404); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 409); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 500); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 503)",
       "interfaces": [],
       "dependencies": [],
       "endpoint": "POST /api/administracion/seguridad/rbac/usuarios/{usuarioId}/perfiles/{perfilCodigo}/asignar | Auth: Microsoft.AspNetCore.Authorization.AuthorizeAttribute; Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_USUARIO_ASIGNAR\")",
@@ -352,7 +352,7 @@
       "access": "Public",
       "required": false,
       "jsonName": "No aplica",
-      "attributes": "Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_PERFIL_CREAR\"); Microsoft.AspNetCore.Mvc.HttpPostAttribute(\"perfiles\"); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacResultadoGestionDto>), 201)",
+      "attributes": "Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_PERFIL_CREAR\"); Microsoft.AspNetCore.Mvc.HttpPostAttribute(\"perfiles\"); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacResultadoGestionDto>), 201); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 400); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 401); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 403); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 409); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 500); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 503)",
       "interfaces": [],
       "dependencies": [],
       "endpoint": "POST /api/administracion/seguridad/rbac/perfiles | Auth: Microsoft.AspNetCore.Authorization.AuthorizeAttribute; Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_PERFIL_CREAR\")",
@@ -373,7 +373,7 @@
       "access": "Public",
       "required": false,
       "jsonName": "No aplica",
-      "attributes": "Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_PERFIL_ESTADO\"); Microsoft.AspNetCore.Mvc.HttpPostAttribute(\"perfiles/{perfilCodigo}/desactivar\"); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacResultadoGestionDto>), 200)",
+      "attributes": "Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_PERFIL_ESTADO\"); Microsoft.AspNetCore.Mvc.HttpPostAttribute(\"perfiles/{perfilCodigo}/desactivar\"); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacResultadoGestionDto>), 200); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 400); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 401); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 403); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 404); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 409); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 500); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 503)",
       "interfaces": [],
       "dependencies": [],
       "endpoint": "POST /api/administracion/seguridad/rbac/perfiles/{perfilCodigo}/desactivar | Auth: Microsoft.AspNetCore.Authorization.AuthorizeAttribute; Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_PERFIL_ESTADO\")",
@@ -394,7 +394,7 @@
       "access": "Public",
       "required": false,
       "jsonName": "No aplica",
-      "attributes": "Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_PERFIL_EDITAR\"); Microsoft.AspNetCore.Mvc.HttpPatchAttribute(\"perfiles/{perfilCodigo}\"); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacResultadoGestionDto>), 200)",
+      "attributes": "Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_PERFIL_EDITAR\"); Microsoft.AspNetCore.Mvc.HttpPatchAttribute(\"perfiles/{perfilCodigo}\"); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacResultadoGestionDto>), 200); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 400); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 401); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 403); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 404); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 409); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 500); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 503)",
       "interfaces": [],
       "dependencies": [],
       "endpoint": "PATCH /api/administracion/seguridad/rbac/perfiles/{perfilCodigo} | Auth: Microsoft.AspNetCore.Authorization.AuthorizeAttribute; Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_PERFIL_EDITAR\")",
@@ -436,7 +436,7 @@
       "access": "Public",
       "required": false,
       "jsonName": "No aplica",
-      "attributes": "Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_USUARIO_REVOCAR\"); Microsoft.AspNetCore.Mvc.HttpPostAttribute(\"usuarios/{usuarioId}/perfiles/{perfilCodigo}/revocar\"); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacResultadoGestionDto>), 200)",
+      "attributes": "Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_USUARIO_REVOCAR\"); Microsoft.AspNetCore.Mvc.HttpPostAttribute(\"usuarios/{usuarioId}/perfiles/{perfilCodigo}/revocar\"); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac.RbacResultadoGestionDto>), 200); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 400); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 401); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 403); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 404); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 409); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 500); Microsoft.AspNetCore.Mvc.ProducesResponseTypeAttribute(typeof(MiApp.DTOs.DTOs.Utilidades.AppResponses<object>), 503)",
       "interfaces": [],
       "dependencies": [],
       "endpoint": "POST /api/administracion/seguridad/rbac/usuarios/{usuarioId}/perfiles/{perfilCodigo}/revocar | Auth: Microsoft.AspNetCore.Authorization.AuthorizeAttribute; Microsoft.AspNetCore.Authorization.AuthorizeAttribute(Policy = \"ADM_RBAC_USUARIO_REVOCAR\")",
@@ -8635,7 +8635,7 @@
       "endpoint": "No aplica",
       "typeKind": "No aplica",
       "baseType": "No aplica",
-      "description": "Proyecta error HTTP Production y correlacion; precisa duplicado, revision y validaciones de clave/motivo solo con contexto y causa acreditados. Conserva fallback y prioridad de commit incierto sin publicar valores privados."
+      "description": "Proyecta errores Production y correlacion con causas de duplicado, metadatos, revision y validacion acreditadas. Preserva fallback/dependencia/commit incierto y contrato HTTP sin valores privados."
     },
     {
       "id": "MiApp.Services|M:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacRespuestaHttp.#ctor(System.Int32,MiApp.DTOs.DTOs.Utilidades.AppResponses{System.Object})",
@@ -14216,9 +14216,9 @@
   ],
   "review": {
     "reviewedBy": "Codex",
-    "reviewedAtUtc": "2026-12-10T22:51:48.917672+00:00",
-    "sourceDigest": "c8b1ca1935bf708e9a747e1d4b862332fbe19f876b3a072c8fc0f862c200defe",
-    "explanation": "Contraste de las fuentes aplicadas: seis comandos, revisión R02 en un snapshot y filtro R06; guardas, callback de intención nueva, evento atómico, replay histórico, privacidad y resultados observados por HTTP/MySQL. Las ocho rutas sin cambios se registran como antecedente con enlaces a SCRUM-504. No acredita despliegue ni React. Secuencias revisadas con salida de error alternativa y corte desde el último paso alcanzado; creación excluye no-op. Notas Mermaid sin separadores que alteren la sintaxis. Revision incremental 7.11: tres metodos Services, causa cerrada de clave/motivo antes de persistencia, firmas y autorizacion intactas; casos/diagramas e inventario contrastados. HTTP 198 y 16 APIs no certifican por si solos el comportamiento completo.",
+    "reviewedAtUtc": "2026-12-11T00:26:17.735292+00:00",
+    "sourceDigest": "1a4b7ccca0da608d4201100d8f735ea11d5a65a909095c0acd68ecc1aae48cae",
+    "explanation": "Contraste de las fuentes aplicadas: seis comandos, revisión R02 en un snapshot y filtro R06; guardas, callback de intención nueva, evento atómico, replay histórico, privacidad y resultados observados por HTTP/MySQL. Las ocho rutas sin cambios se registran como antecedente con enlaces a SCRUM-504. No acredita despliegue ni React. Secuencias revisadas con salida de error alternativa y corte desde el último paso alcanzado; creación excluye no-op. Notas Mermaid sin separadores que alteren la sintaxis. Revision incremental 7.11: tres metodos Services, causa cerrada de clave/motivo antes de persistencia, firmas y autorizacion intactas; casos/diagramas e inventario contrastados. HTTP 198 y 16 APIs no certifican por si solos el comportamiento completo. Revision 7.7/7.9: atributos de respuestas Swagger contrastados con seis acciones, sin DELETE; diagnostico controlado de metadatos mantiene firmas y contrato. Inventario exportado de fuentes actuales y descripciones funcionales conservadas.",
     "pending": []
   }
 }

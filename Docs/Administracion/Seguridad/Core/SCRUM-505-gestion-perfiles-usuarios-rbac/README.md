@@ -24,3 +24,5 @@ Antecedente [SCRUM-504](../SCRUM-504-base-segura-consultas-rbac/README.md), cuyo
 [Precision de conflictos de estado e impacto](10-Precision-Conflictos-Revision.md).
 
 [Precision de validacion de clave y motivo](11-Precision-Validaciones-Comandos.md).
+
+[Cierre del diagnostico de edicion y contrato OpenAPI](12-Cierre-Diagnostico-Edicion-Y-OpenApi.md): 206 pruebas y 16 APIs TCP; mensajes precisos de R13 y declaraciones de error en seis acciones, con compatibilidad y limites documentados.
