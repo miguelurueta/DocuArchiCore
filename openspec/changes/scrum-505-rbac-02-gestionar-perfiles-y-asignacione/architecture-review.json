@@ -4,10 +4,9 @@
   "reviewedAtUtc": "2026-12-11T16:35:44.204101+00:00",
   "status": "passed",
   "approved": true,
-  "scope": "Seis comandos y ampliaciones R02/R06, con fuentes revisadas equivalentes al manifiesto integrado: Release, 206 pruebas, 16 APIs TCP y Swagger Production. Pendientes CI Core y cierre del conjunto mergeado.",
+  "scope": "Seis comandos y R02/R06: fuentes equivalentes al manifiesto, Release, 206 pruebas, 16 APIs TCP, Swagger Production y unidad remota Core validada. Pendiente Core mergeado y receipt final.",
   "pendingAcceptance": [
-    "CI del coordinador sobre manifiesto integrado",
-    "Merge de Core y receipt de entrega local final sobre el conjunto mergeado"
+    "Merge de Core y receipt de entrega local final vigente sobre el conjunto mergeado"
   ],
   "apiErrorReview": {
     "scope": "new_api",
@@ -689,8 +688,8 @@
       "206 pruebas sin omitidas, 16 APIs TCP, errores Production/correlacion/sanitizacion y datos reales contrastados; LEG/DOC actuales."
     ],
     "limits": [
-      "CI de Core sobre el manifiesto integrado pendiente; los cinco PR backend están mergeados.",
-      "Merge de Core y receipt de entrega local final pendientes; sin certificación de despliegue productivo o aceptación React."
+      "Core mergeado y receipt de entrega local final pendientes.",
+      "Sin certificacion de despliegue productivo o aceptacion React."
     ]
   },
   "commitSha": "ca2ef740e4c073ed2fa619f2287ae59433abcc03",
@@ -716,7 +715,6 @@
       "sha256": "ac8adc5acea411efdc3d4d690c72c1cc803290bb3924dc74e19ade4e5af02818"
     },
     "limits": [
-      "CI Core pendiente",
       "Core mergeado y entrega local final pendientes",
       "Sin despliegue productivo certificado"
     ],
@@ -742,5 +740,26 @@
     "findings": [],
     "reviewedCommitSha": "ca2ef740e4c073ed2fa619f2287ae59433abcc03",
     "explanation": "El validador -Verify conserva las 47 revisiones semánticas por miembro/hash; los cinco alcances materializados no difieren de los checkouts revisados. No se deduce semántica solo de XML."
+  },
+  "integrationRemoteReview": {
+    "status": "passed",
+    "recordedAtUtc": "2026-12-11T17:04:31.6279005Z",
+    "runUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/48828065842",
+    "snapshotHeadSha": "86bbcd23d33ff9598a78833ffa9746516ac2b128",
+    "functionalSha": "5ade0171968850dc664db15b5536a3acc139bf30",
+    "validationUnitId": "sha256:60d16063a08c19f9bf939bc9c0ea2a4e1fafca91e13a709c2ea74b736a78277e",
+    "manifestDigest": "sha256:00423f710adfdb7f6cf3455d0b6f44e3fadbb3d28a9e279b1d56f46844c40b64",
+    "profiles": [
+      "backend",
+      "docs",
+      "e2e-node"
+    ],
+    "requiredChecks": [
+      "backend-build",
+      "docs-structure",
+      "node-e2e"
+    ],
+    "attestationSha256": "e0742da7ad50255f84f9d54d1dedb87470e0d250f1ad372beb01f8859809a014",
+    "explanation": "Atestacion descargada del artifact GitHub Actions, contrastada con el run terminado correctamente, sus comprobaciones requeridas y las siete cabezas del manifiesto. Conserva el limite de Core mergeado/entrega final pendientes."
   }
 }

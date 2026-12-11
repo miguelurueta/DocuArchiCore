@@ -13,7 +13,7 @@ Use this template at the start of each Jira ticket (`SCRUM-505`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | implementation_required | Seis comandos y dos GET ampliados probados por HTTP Production | done | https://github.com/miguelurueta/DocuArchi.Api/pull/273 | pending | merged |
-| DocuArchiCore | yes | implementation_required | Cinco PR backend mergeadas, manifiesto de SHA, reconstrucción integrada, pruebas y API/Swagger correctos; ERR/LEG/DOC vigentes y entrega local final verificada | done | https://github.com/miguelurueta/DocuArchiCore/pull/807 | pending | ci_pending |
+| DocuArchiCore | yes | implementation_required | Cinco PR backend mergeadas, manifiesto de SHA, reconstrucción integrada, pruebas y API/Swagger correctos; ERR/LEG/DOC vigentes y entrega local final verificada | done | https://github.com/miguelurueta/DocuArchiCore/pull/807 | pending | ready_to_merge |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | implementation_required | Contratos aditivos cerrados y compilación correctos | done | https://github.com/miguelurueta/MiApp.DTOs/pull/212 | pending | merged |

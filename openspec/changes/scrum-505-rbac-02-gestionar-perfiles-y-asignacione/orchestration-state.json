@@ -6,7 +6,7 @@
     "flowRunId":  "47bb89c27f7a40d793a7c3641ab20e62",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-12-09T21:19:11.3549775Z",
-    "updatedAtUtc":  "2026-12-11T16:19:15.4122453Z",
+    "updatedAtUtc":  "2026-12-11T17:04:31.6279005Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -80,16 +80,150 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/807",
                                  "number":  807,
-                                 "state":  "ci_pending"
+                                 "state":  "ready_to_merge"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "runId":  "48828065842",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "DocuArchi.Api=9a01001b7bccd77e5161bb71f2cb5c1a7265c0a2;MiApp.DTOs=64152dd99483d8a7721444a4d0e096e2646f5817;MiApp.Models=4f388c04bb117c6dd1cd2451fc6440203e90c247;MiApp.Repository=f7e7a56b75bf7567767c148bb1beaba1b4d1f01e;MiApp.Services=1ff5daad5e4b0c993a3c883afcc7a6ed8a2f9803",
+                                         "lastCheckedAtUtc":  "2026-12-11T17:04:31.6279005Z",
                                          "errorCode":  "",
-                                         "nextAction":  "Validar candidato integrado con manifiesto de los cinco SHA backend fusionados; entrega final requiere tambien Core mergeado."
+                                         "nextAction":  "Core #807 listo para fusion autorizada: atestacion remota compatible y QA local integrada PASS. Tras el merge, acreditar receipt de entrega local final.",
+                                         "ciEvidence":  {
+                                                            "headSha":  "86bbcd23d33ff9598a78833ffa9746516ac2b128",
+                                                            "runAttempt":  1,
+                                                            "runUrl":  "https://github.com/miguelurueta/DocuArchiCore/actions/runs/48828065842",
+                                                            "validationUnitId":  "sha256:60d16063a08c19f9bf939bc9c0ea2a4e1fafca91e13a709c2ea74b736a78277e",
+                                                            "manifestDigest":  "sha256:00423f710adfdb7f6cf3455d0b6f44e3fadbb3d28a9e279b1d56f46844c40b64",
+                                                            "functionalSha":  "5ade0171968850dc664db15b5536a3acc139bf30",
+                                                            "profiles":  [
+                                                                             "backend",
+                                                                             "docs",
+                                                                             "e2e-node"
+                                                                         ],
+                                                            "requiredChecks":  [
+                                                                                   "backend-build",
+                                                                                   "docs-structure",
+                                                                                   "node-e2e"
+                                                                               ],
+                                                            "materializedHeads":  [
+                                                                                      {
+                                                                                          "repo":  "DocuArchiCore",
+                                                                                          "sha":  "5ade0171968850dc664db15b5536a3acc139bf30"
+                                                                                      },
+                                                                                      {
+                                                                                          "repo":  "DocuArchi.Api",
+                                                                                          "sha":  "9a01001b7bccd77e5161bb71f2cb5c1a7265c0a2"
+                                                                                      },
+                                                                                      {
+                                                                                          "repo":  "DocuArchiCore.Abstractions",
+                                                                                          "sha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+                                                                                      },
+                                                                                      {
+                                                                                          "repo":  "MiApp.DTOs",
+                                                                                          "sha":  "64152dd99483d8a7721444a4d0e096e2646f5817"
+                                                                                      },
+                                                                                      {
+                                                                                          "repo":  "MiApp.Models",
+                                                                                          "sha":  "4f388c04bb117c6dd1cd2451fc6440203e90c247"
+                                                                                      },
+                                                                                      {
+                                                                                          "repo":  "MiApp.Repository",
+                                                                                          "sha":  "f7e7a56b75bf7567767c148bb1beaba1b4d1f01e"
+                                                                                      },
+                                                                                      {
+                                                                                          "repo":  "MiApp.Services",
+                                                                                          "sha":  "1ff5daad5e4b0c993a3c883afcc7a6ed8a2f9803"
+                                                                                      }
+                                                                                  ],
+                                                            "privateVerifiedAtUtc":  "2026-12-11T17:04:31.6279005Z",
+                                                            "privateRepositories":  [
+                                                                                        "miguelurueta/DocuArchiCore",
+                                                                                        "miguelurueta/DocuArchi.Api",
+                                                                                        "miguelurueta/MiApp.DTOs",
+                                                                                        "miguelurueta/MiApp.Models",
+                                                                                        "miguelurueta/MiApp.Repository",
+                                                                                        "miguelurueta/MiApp.Services"
+                                                                                    ],
+                                                            "remoteAttestation":  {
+                                                                                      "schemaVersion":  2,
+                                                                                      "origin":  "remote",
+                                                                                      "validationUnitId":  "sha256:60d16063a08c19f9bf939bc9c0ea2a4e1fafca91e13a709c2ea74b736a78277e",
+                                                                                      "functionalSha":  "5ade0171968850dc664db15b5536a3acc139bf30",
+                                                                                      "manifestDigest":  "sha256:00423f710adfdb7f6cf3455d0b6f44e3fadbb3d28a9e279b1d56f46844c40b64",
+                                                                                      "profiles":  [
+                                                                                                       "backend",
+                                                                                                       "docs",
+                                                                                                       "e2e-node"
+                                                                                                   ],
+                                                                                      "requiredChecks":  [
+                                                                                                             "backend-build",
+                                                                                                             "docs-structure",
+                                                                                                             "node-e2e"
+                                                                                                         ],
+                                                                                      "checkResults":  [
+                                                                                                           {
+                                                                                                               "name":  "backend-build",
+                                                                                                               "conclusion":  "success",
+                                                                                                               "applicable":  true
+                                                                                                           },
+                                                                                                           {
+                                                                                                               "name":  "docs-structure",
+                                                                                                               "conclusion":  "success",
+                                                                                                               "applicable":  true
+                                                                                                           },
+                                                                                                           {
+                                                                                                               "name":  "node-e2e",
+                                                                                                               "conclusion":  "success",
+                                                                                                               "applicable":  true
+                                                                                                           }
+                                                                                                       ],
+                                                                                      "runId":  "48828065842",
+                                                                                      "conclusion":  "success",
+                                                                                      "snapshotHeadSha":  "86bbcd23d33ff9598a78833ffa9746516ac2b128",
+                                                                                      "materializedHeads":  [
+                                                                                                                {
+                                                                                                                    "repo":  "DocuArchiCore",
+                                                                                                                    "sha":  "5ade0171968850dc664db15b5536a3acc139bf30"
+                                                                                                                },
+                                                                                                                {
+                                                                                                                    "repo":  "DocuArchi.Api",
+                                                                                                                    "sha":  "9a01001b7bccd77e5161bb71f2cb5c1a7265c0a2"
+                                                                                                                },
+                                                                                                                {
+                                                                                                                    "repo":  "DocuArchiCore.Abstractions",
+                                                                                                                    "sha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+                                                                                                                },
+                                                                                                                {
+                                                                                                                    "repo":  "MiApp.DTOs",
+                                                                                                                    "sha":  "64152dd99483d8a7721444a4d0e096e2646f5817"
+                                                                                                                },
+                                                                                                                {
+                                                                                                                    "repo":  "MiApp.Models",
+                                                                                                                    "sha":  "4f388c04bb117c6dd1cd2451fc6440203e90c247"
+                                                                                                                },
+                                                                                                                {
+                                                                                                                    "repo":  "MiApp.Repository",
+                                                                                                                    "sha":  "f7e7a56b75bf7567767c148bb1beaba1b4d1f01e"
+                                                                                                                },
+                                                                                                                {
+                                                                                                                    "repo":  "MiApp.Services",
+                                                                                                                    "sha":  "1ff5daad5e4b0c993a3c883afcc7a6ed8a2f9803"
+                                                                                                                }
+                                                                                                            ],
+                                                                                      "commands":  [
+                                                                                                       "opsxj:ci:validate",
+                                                                                                       "workspace:reconstruct when backend profile applies",
+                                                                                                       "profile checks selected by validation plan"
+                                                                                                   ]
+                                                                                  },
+                                                            "limits":  [
+                                                                           "Core mergeado y receipt final pendientes",
+                                                                           "La suite local 206/16 APIs conserva evidencia separada de los perfiles remotos",
+                                                                           "Sin despliegue productivo certificado"
+                                                                       ]
+                                                        }
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -97,7 +231,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "ci_pending"
+                      "status":  "ready_to_merge"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
