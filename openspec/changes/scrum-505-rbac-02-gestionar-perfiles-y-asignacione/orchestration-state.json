@@ -6,7 +6,7 @@
     "flowRunId":  "47bb89c27f7a40d793a7c3641ab20e62",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-12-09T21:19:11.3549775Z",
-    "updatedAtUtc":  "2026-12-11T15:54:14.9965347Z",
+    "updatedAtUtc":  "2026-12-11T16:06:33.8682762Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -21,26 +21,48 @@
                                     ],
                       "branch":  "scrum-505-rbac-02-gestionar-perfiles-y-asignacione",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "waiting_dependencies"
+                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/273",
+                                 "number":  273,
+                                 "state":  "ready_to_merge"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "runId":  "48819102221",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "MiApp.DTOs=64152dd99483d8a7721444a4d0e096e2646f5817;MiApp.Models=4f388c04bb117c6dd1cd2451fc6440203e90c247;MiApp.Repository=f7e7a56b75bf7567767c148bb1beaba1b4d1f01e;MiApp.Services=1ff5daad5e4b0c993a3c883afcc7a6ed8a2f9803",
+                                         "lastCheckedAtUtc":  "2026-12-11T16:06:33.8682762Z",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Services: pr_created"
+                                         "nextAction":  "PR API listo para fusion autorizada. Build Release de solucion correcto; suite no ejecutada por el CI de PR. Seis repos verificados PRIVATE y configuracion local preservada.",
+                                         "ciEvidence":  {
+                                                            "headSha":  "5d65c8144dc432132f887e459705ddb722ad204d",
+                                                            "runAttempt":  1,
+                                                            "runUrl":  "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/48819102221",
+                                                            "jobId":  "150102863578",
+                                                            "target":  "DocuArchiCore/DocuArchiCore.sln",
+                                                            "configuration":  "Release",
+                                                            "errors":  0,
+                                                            "warnings":  575,
+                                                            "solutionTests":  "skipped",
+                                                            "privateVerifiedAtUtc":  "2026-12-11T16:06:33.8682762Z",
+                                                            "privateRepositories":  [
+                                                                                        "miguelurueta/DocuArchiCore",
+                                                                                        "miguelurueta/DocuArchi.Api",
+                                                                                        "miguelurueta/MiApp.DTOs",
+                                                                                        "miguelurueta/MiApp.Models",
+                                                                                        "miguelurueta/MiApp.Repository",
+                                                                                        "miguelurueta/MiApp.Services"
+                                                                                    ],
+                                                            "localConfigurationPreserved":  true,
+                                                            "explanation":  "CI acredita compilacion Release de la solucion backend, cero errores y 575 advertencias, con API 5d65c81 y las dependencias fusionadas DTOs 64152dd, Models 4f388c0, Repository f7e7a56 y Services 1ff5daa observadas en logs. Las 206 pruebas locales y 16 APIs TCP conservan evidencia separada; no se atribuyen a este CI ni se acredita reconstruccion final de SHA mergeados o despliegue."
+                                                        }
                                      },
                       "merge":  {
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "waiting_dependencies"
+                      "status":  "ready_to_merge"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -67,7 +89,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Services: pr_created; DocuArchi.Api: waiting_dependencies"
+                                         "nextAction":  "Wait for: DocuArchi.Api: ready_to_merge"
                                      },
                       "merge":  {
                                     "sha":  "",
