@@ -1,6 +1,6 @@
 # Integración candidata de Core — SCRUM-505
 
-El 11 de diciembre de 2026 se reconstruyó un workspace temporal administrado con siete SHA fijados por el [manifiesto del cambio](../../../../../openspec/changes/scrum-505-rbac-02-gestionar-perfiles-y-asignacione/build-manifest.json). La materialización obtuvo cada commit desde su remoto autorizado y comprobó su HEAD. El coordinador usa el snapshot funcional `5ade0171968850dc664db15b5536a3acc139bf30` de la rama aprobada; los cambios posteriores del coordinador hasta preparar la integración eran únicamente evidencia y estado.
+El 11 de diciembre de 2026 se reconstruyó un workspace temporal administrado con siete SHA fijados por el [manifiesto del cambio](../../../../../openspec/changes/archive/2026-12-11-scrum-505-rbac-02-gestionar-perfiles-y-asignacione/build-manifest.json). La materialización obtuvo cada commit desde su remoto autorizado y comprobó su HEAD. El coordinador usa el snapshot funcional `5ade0171968850dc664db15b5536a3acc139bf30` de la rama aprobada; los cambios posteriores del coordinador hasta preparar la integración eran únicamente evidencia y estado.
 
 ## SHA revisados
 

@@ -1,29 +1,29 @@
 {
-    "schemaVersion":  1,
-    "createdAtUtc":  "2026-10-15T13:03:20Z",
-    "generatedAtUtc":  "2026-12-11T17:26:44Z",
-    "updatedAtUtc":  "2026-12-11T17:26:44Z",
-    "issueKey":  "SCRUM-505",
-    "changeName":  "scrum-505-rbac-02-gestionar-perfiles-y-asignacione",
-    "commitSha":  "55b0e27cae33216190e41cf753c43540505a0de7",
-    "source":  "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/entrega-local-final/validacion.json; host propio Release Production sobre SHA entregados; Swagger 200/seis comandos/errores declarados y RBAC 401 sin token; host detenido",
-    "result":  "PASS",
-    "checks":  [
-                   {
-                       "type":  "dotnet_build",
-                       "scope":  "full_reconstruct",
-                       "status":  "PASS",
-                       "source":  "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/entrega-local-final/validacion.json; reconstruccion aislada del informe 13 + mismas fuentes backend/funcionales + entrega local final de siete SHA y build Release posterior al merge",
-                       "generatedAtUtc":  "2026-12-11T17:26:42Z",
-                       "commitSha":  "55b0e27cae33216190e41cf753c43540505a0de7"
-                   },
-                   {
-                       "type":  "api_run",
-                       "scope":  "swagger_validate",
-                       "status":  "PASS",
-                       "source":  "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/entrega-local-final/validacion.json; host propio Release Production sobre SHA entregados; Swagger 200/seis comandos/errores declarados y RBAC 401 sin token; host detenido",
-                       "generatedAtUtc":  "2026-12-11T17:26:44Z",
-                       "commitSha":  "55b0e27cae33216190e41cf753c43540505a0de7"
-                   }
-               ]
+  "schemaVersion": 1,
+  "createdAtUtc": "2026-12-11T17:26:42Z",
+  "generatedAtUtc": "2026-12-11T17:26:44Z",
+  "updatedAtUtc": "2026-12-11T17:26:44Z",
+  "issueKey": "SCRUM-505",
+  "changeName": "scrum-505-rbac-02-gestionar-perfiles-y-asignacione",
+  "commitSha": "55b0e27cae33216190e41cf753c43540505a0de7",
+  "source": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/entrega-local-final/validacion.json; host propio Release Production sobre SHA entregados; Swagger 200/seis comandos/errores declarados y RBAC 401 sin token; host detenido",
+  "result": "PASS",
+  "checks": [
+    {
+      "type": "dotnet_build",
+      "scope": "full_reconstruct",
+      "status": "PASS",
+      "source": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/entrega-local-final/validacion.json; reconstruccion aislada del informe 13 + mismas fuentes backend/funcionales + entrega local final de siete SHA y build Release posterior al merge",
+      "generatedAtUtc": "2026-12-11T17:26:42Z",
+      "commitSha": "55b0e27cae33216190e41cf753c43540505a0de7"
+    },
+    {
+      "type": "api_run",
+      "scope": "swagger_validate",
+      "status": "PASS",
+      "source": "Docs/Administracion/Seguridad/Core/SCRUM-505-gestion-perfiles-usuarios-rbac/evidencias/entrega-local-final/validacion.json; host propio Release Production sobre SHA entregados; Swagger 200/seis comandos/errores declarados y RBAC 401 sin token; host detenido",
+      "generatedAtUtc": "2026-12-11T17:26:44Z",
+      "commitSha": "55b0e27cae33216190e41cf753c43540505a0de7"
+    }
+  ]
 }
