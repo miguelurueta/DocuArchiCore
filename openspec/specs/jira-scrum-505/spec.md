@@ -1,7 +1,7 @@
 # jira-scrum-505 Specification
 
 ## Purpose
-TBD - created by archiving change scrum-505-rbac-02-gestionar-perfiles-y-asignacione. Update Purpose after archive.
+Definir la gestion administrativa de perfiles y asignaciones RBAC de SCRUM-505: seis comandos autorizados R08/R09/R12/R13/R14/R15, revision de impacto y ampliaciones compatibles R02/R06. Preservar identidad y ambito acreditados, idempotencia durable, eventos atomicos y diagnostico sanitizado. Los detalles D-01 a D-08 y sus limites se conservan en el [diseno archivado](../../changes/archive/2026-12-11-scrum-505-rbac-02-gestionar-perfiles-y-asignacione/design.md).
 ## Requirements
 ### Requirement: Traceability to Jira issue
 The system MUST keep traceability between this OpenSpec change and Jira issue SCRUM-505.
