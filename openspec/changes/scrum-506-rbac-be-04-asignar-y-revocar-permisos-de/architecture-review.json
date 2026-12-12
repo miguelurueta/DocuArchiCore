@@ -2,13 +2,13 @@
   "issueKey": "SCRUM-506",
   "skill": "backend-architecture-review",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-12-12T02:53:59.253841+00:00",
+  "reviewedAtUtc": "2026-12-12T03:26:09.543533+00:00",
   "status": "passed",
   "approved": true,
-  "scope": "Implementación local R10/R11 en cinco repos hermanos y coordinador; revisión de código, contratos, unidad compartida, DOC/LEG/ERR y pruebas aisladas. Aceptación técnica local; publicación, merge y despliegue no ejecutados.",
-  "commitSha": "8128d40f00f68cea611acbc25fe0b13bf2db77ed",
+  "scope": "Implementación local R10/R11; 258 pruebas, 22 solicitudes aisladas y recorrido adicional autorizado en docuarchi con siete solicitudes RBAC, 24 comprobaciones y dos eventos reales. Revisión de código, DOC/LEG/ERR; sin publicación ni merge.",
+  "commitSha": "26150c4649740f05a1e922e37bac03ec62f0c78f",
   "requiredE2E": true,
-  "e2eEvidence": "Docs/Architecture/Administracion/Core/SCRUM-506-api-permisos-perfil/evidencias/e2e-http-produccion.json",
+  "e2eEvidence": "Docs/Architecture/Administracion/Core/SCRUM-506-api-permisos-perfil/evidencias/e2e-base-real-autorizada.json",
   "findings": [],
   "pendingAcceptance": [],
   "codeReadabilityReview": {
@@ -300,7 +300,7 @@
     "status": "passed",
     "evidence": {
       "path": "openspec/changes/scrum-506-rbac-be-04-asignar-y-revocar-permisos-de/evidencias/documentacion-local-final.json",
-      "sha256": "617b888a374a1206781860be946f0b7c763f7183ba46aac1af5c6a4b5f4abf90"
+      "sha256": "192b77a66053fa71c63e5804dfa5a40f751270cf81fc657cf20be69e8a0fb038"
     },
     "sourceDigest": "af43a866b8d615906125cdc2826caa79a34269ae44da84c19f4ea07165761af0",
     "limits": "Correspondencia semántica estructural del alcance explícito; no acredita fidelidad de todo el producto."
@@ -348,13 +348,41 @@
     },
     {
       "repo": "DocuArchiCore",
-      "commit": "8128d40f00f68cea611acbc25fe0b13bf2db77ed"
+      "commit": "26150c4649740f05a1e922e37bac03ec62f0c78f"
     }
   ],
   "limits": [
     "No publica ni fusiona PRs.",
-    "Sin certificación React ni despliegue productivo.",
-    "El login real conserva sus efectos normales de sesión; cero mutaciones RBAC de las pruebas en docuarchi.",
-    "MySQL 5.1.37 de fixture 14351 físicamente separado; hosts y motor detenidos."
+    "Sin certificación de navegador, React ni despliegue remoto.",
+    "El recorrido en docuarchi usa registros E2E preexistentes y sí modifica el vínculo autorizado 6/1, con renovación de autoría y dos eventos persistentes.",
+    "Los 22 requests previos y 258 pruebas usan fixtures separados; no se mezclan conteos ni alcances.",
+    "El login conserva sus efectos normales; la preservación adicional se afirma solo para las tablas RBAC contrastadas.",
+    "Host de prueba real detenido; tres archivos locales ajenos preservados."
+  ],
+  "additionalEvidence": [
+    {
+      "scope": "Recorrido autorizado de base local real con registros E2E preexistentes; 24 comprobaciones, cuatro POST 200 y tres GET 200; cierre activo, eventos 14/15, resto RBAC preservado por hash. Incluye la pausa del verificador SHA1 binario y su reanudación con las mismas claves.",
+      "result": {
+        "path": "Docs/Architecture/Administracion/Core/SCRUM-506-api-permisos-perfil/evidencias/e2e-base-real-autorizada.json",
+        "sha256": "d9324ed1ce7261344012e3ffd8280e63e9f9d021e452a3d3624cbe78afdb7766"
+      },
+      "test": {
+        "path": "Docs/Architecture/Administracion/Core/SCRUM-506-api-permisos-perfil/evidencias/recorrido-base-real-autorizado/scrum506-real-e2e.cjs",
+        "sha256": "0190a1a25795604215e6a60a507afd3fc5b1a9ef683b26e9440ffb5ecfc7e10c"
+      },
+      "sqlReadVerifier": {
+        "path": "Docs/Architecture/Administracion/Core/SCRUM-506-api-permisos-perfil/evidencias/recorrido-base-real-autorizado/scrum506-real-snapshot.ps1",
+        "sha256": "7420f014a2da60d12fdec664970fdf4a23b9adaf21e766054a538b73be21cd93"
+      },
+      "testCommand": "node .tmp/scrum506-real-e2e.cjs SCRUM-506:perfil-6:permiso-1:autorizado; continuación: mismo comando con --resume",
+      "testOutcome": "passed"
+    },
+    {
+      "scope": "E2E previo aislado: 22 solicitudes con login real.",
+      "result": {
+        "path": "Docs/Architecture/Administracion/Core/SCRUM-506-api-permisos-perfil/evidencias/e2e-http-produccion.json",
+        "sha256": "86b50e84e9de459006fb4f34ff83b2adebcd2937bec001309de4651431e78376"
+      }
+    }
   ]
 }
