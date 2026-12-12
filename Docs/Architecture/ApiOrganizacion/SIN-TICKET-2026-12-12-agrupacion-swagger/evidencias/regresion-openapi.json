@@ -1,0 +1,535 @@
+{
+  "result": "PASS",
+  "recordedAtUtc": "2026-12-12T11:08:45.261Z",
+  "ticket": null,
+  "purpose": "Organización visual de operaciones Swagger autorizada por usuario sin ticket",
+  "comparison": "Comparación profunda de OpenAPI completo omitiendo exclusivamente paths.<ruta>.<verbo>.tags y el catálogo raíz tags. El catálogo se valida por separado: solo nombres y coincidencia exacta con las etiquetas de operaciones; ningún otro campo se omite",
+  "documents": [
+    {
+      "name": "v1",
+      "before": {
+        "paths": 179,
+        "operations": 185,
+        "groups": {
+          "CrossCutting": 47,
+          "GestionCorrespondencia": 17,
+          "GestorDocumental": 50,
+          "GestorDocumental.Editor.Documento": 10,
+          "GestorDocumental.Editor.Imagenes": 5,
+          "Radicacion": 46,
+          "Workflow": 10
+        }
+      },
+      "after": {
+        "paths": 179,
+        "operations": 185,
+        "groups": {
+          "Administracion.Seguridad.Rbac": 18,
+          "Correo": 1,
+          "Cuenta.Acceso": 7,
+          "Cuenta.Menu": 1,
+          "GestionCorrespondencia": 17,
+          "GestorDocumental": 50,
+          "GestorDocumental.Editor.Documento": 10,
+          "GestorDocumental.Editor.Imagenes": 5,
+          "ProcesamientoDocumental.Almacenamiento": 11,
+          "ProcesamientoDocumental.Trabajos": 2,
+          "Radicacion": 46,
+          "Seguridad": 1,
+          "TablasDinamicas": 4,
+          "Utilidades": 1,
+          "Workflow": 10,
+          "Workflow.Exportacion": 1
+        }
+      },
+      "identicalExceptOperationTags": true,
+      "beforeSha256": "ddd7d6a1ad9899dc24c519ffb92ab8dc5a7bd4e85d67035b0c25e2e23ad305d4",
+      "afterSha256": "ccb88a3da7d29ee2669a245e2af188b9d33bbd9ee80ee431a8f08e7bc18a6ecb"
+    },
+    {
+      "name": "radicacion",
+      "before": {
+        "paths": 44,
+        "operations": 46,
+        "groups": {
+          "Radicacion": 46
+        }
+      },
+      "after": {
+        "paths": 44,
+        "operations": 46,
+        "groups": {
+          "Radicacion": 46
+        }
+      },
+      "identicalExceptOperationTags": true,
+      "beforeSha256": "1da52ca6e851169837b2a67e4d9897b6d66c82b6ef80cd17c3ed14968a9a7e6d",
+      "afterSha256": "1da52ca6e851169837b2a67e4d9897b6d66c82b6ef80cd17c3ed14968a9a7e6d"
+    },
+    {
+      "name": "workflow",
+      "before": {
+        "paths": 10,
+        "operations": 10,
+        "groups": {
+          "Workflow": 10
+        }
+      },
+      "after": {
+        "paths": 10,
+        "operations": 10,
+        "groups": {
+          "Workflow": 10
+        }
+      },
+      "identicalExceptOperationTags": true,
+      "beforeSha256": "712b4bc543dabe32ddd9b0810fe1444345c0c248848115fb8ffefab4f9db33e9",
+      "afterSha256": "712b4bc543dabe32ddd9b0810fe1444345c0c248848115fb8ffefab4f9db33e9"
+    },
+    {
+      "name": "gestor-documental",
+      "before": {
+        "paths": 64,
+        "operations": 65,
+        "groups": {
+          "GestorDocumental": 50,
+          "GestorDocumental.Editor.Documento": 10,
+          "GestorDocumental.Editor.Imagenes": 5
+        }
+      },
+      "after": {
+        "paths": 64,
+        "operations": 65,
+        "groups": {
+          "GestorDocumental": 50,
+          "GestorDocumental.Editor.Documento": 10,
+          "GestorDocumental.Editor.Imagenes": 5
+        }
+      },
+      "identicalExceptOperationTags": true,
+      "beforeSha256": "df47df084a72961c4300095023aa32a59f6e2b4ca4afd05e3edb665e7ae400ca",
+      "afterSha256": "df47df084a72961c4300095023aa32a59f6e2b4ca4afd05e3edb665e7ae400ca"
+    },
+    {
+      "name": "gestion-correspondencia",
+      "before": {
+        "paths": 17,
+        "operations": 17,
+        "groups": {
+          "GestionCorrespondencia": 17
+        }
+      },
+      "after": {
+        "paths": 17,
+        "operations": 17,
+        "groups": {
+          "GestionCorrespondencia": 17
+        }
+      },
+      "identicalExceptOperationTags": true,
+      "beforeSha256": "f3ef9de756f308cd6573f1949063abc7c10356e7609256144bca6df616ce1ec0",
+      "afterSha256": "f3ef9de756f308cd6573f1949063abc7c10356e7609256144bca6df616ce1ec0"
+    },
+    {
+      "name": "cross-cutting",
+      "before": {
+        "paths": 44,
+        "operations": 47,
+        "groups": {
+          "CrossCutting": 47
+        }
+      },
+      "after": {
+        "paths": 44,
+        "operations": 47,
+        "groups": {
+          "Administracion.Seguridad.Rbac": 18,
+          "Correo": 1,
+          "Cuenta.Acceso": 7,
+          "Cuenta.Menu": 1,
+          "ProcesamientoDocumental.Almacenamiento": 11,
+          "ProcesamientoDocumental.Trabajos": 2,
+          "Seguridad": 1,
+          "TablasDinamicas": 4,
+          "Utilidades": 1,
+          "Workflow.Exportacion": 1
+        }
+      },
+      "identicalExceptOperationTags": true,
+      "beforeSha256": "b00984eaffa46ddec50d7281ab3d06363fb491e50bfe1c424defba0a993c8b56",
+      "afterSha256": "ee2f74a567181a6b533a80d4f579479760103fb0deef781196658e3dace5ba59"
+    }
+  ],
+  "changedOperations": [
+    {
+      "method": "GET",
+      "path": "/WeatherForecast",
+      "before": "CrossCutting",
+      "after": "Utilidades"
+    },
+    {
+      "method": "POST",
+      "path": "/api/AppTable/export",
+      "before": "CrossCutting",
+      "after": "Workflow.Exportacion"
+    },
+    {
+      "method": "POST",
+      "path": "/api/ui/dynamic-table/query",
+      "before": "CrossCutting",
+      "after": "TablasDinamicas"
+    },
+    {
+      "method": "POST",
+      "path": "/api/ui/dynamic-table/action",
+      "before": "CrossCutting",
+      "after": "TablasDinamicas"
+    },
+    {
+      "method": "POST",
+      "path": "/api/{modulo}/ui/table/query",
+      "before": "CrossCutting",
+      "after": "TablasDinamicas"
+    },
+    {
+      "method": "POST",
+      "path": "/api/{modulo}/ui/table/action",
+      "before": "CrossCutting",
+      "after": "TablasDinamicas"
+    },
+    {
+      "method": "POST",
+      "path": "/api/correo/enviar",
+      "before": "CrossCutting",
+      "after": "Correo"
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/policy",
+      "before": "CrossCutting",
+      "after": "ProcesamientoDocumental.Almacenamiento"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/document-processing/storage/policy",
+      "before": "CrossCutting",
+      "after": "ProcesamientoDocumental.Almacenamiento"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/document-processing/storage/pause",
+      "before": "CrossCutting",
+      "after": "ProcesamientoDocumental.Almacenamiento"
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/intents",
+      "before": "CrossCutting",
+      "after": "ProcesamientoDocumental.Almacenamiento"
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/intents/{intentId}",
+      "before": "CrossCutting",
+      "after": "ProcesamientoDocumental.Almacenamiento"
+    },
+    {
+      "method": "POST",
+      "path": "/api/document-processing/storage/intents/{intentId}/retry",
+      "before": "CrossCutting",
+      "after": "ProcesamientoDocumental.Almacenamiento"
+    },
+    {
+      "method": "POST",
+      "path": "/api/document-processing/storage/backfills",
+      "before": "CrossCutting",
+      "after": "ProcesamientoDocumental.Almacenamiento"
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/operations/{operationId}",
+      "before": "CrossCutting",
+      "after": "ProcesamientoDocumental.Almacenamiento"
+    },
+    {
+      "method": "POST",
+      "path": "/api/document-processing/storage/operations/{operationId}/resume",
+      "before": "CrossCutting",
+      "after": "ProcesamientoDocumental.Almacenamiento"
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/documents/{documentId}/text",
+      "before": "CrossCutting",
+      "after": "ProcesamientoDocumental.Almacenamiento"
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/storage/search",
+      "before": "CrossCutting",
+      "after": "ProcesamientoDocumental.Almacenamiento"
+    },
+    {
+      "method": "POST",
+      "path": "/api/document-processing/jobs",
+      "before": "CrossCutting",
+      "after": "ProcesamientoDocumental.Trabajos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/jobs/{jobId}",
+      "before": "CrossCutting",
+      "after": "ProcesamientoDocumental.Trabajos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles",
+      "before": "CrossCutting",
+      "after": "Administracion.Seguridad.Rbac"
+    },
+    {
+      "method": "POST",
+      "path": "/api/administracion/seguridad/rbac/perfiles",
+      "before": "CrossCutting",
+      "after": "Administracion.Seguridad.Rbac"
+    },
+    {
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles/{perfilCodigo}",
+      "before": "CrossCutting",
+      "after": "Administracion.Seguridad.Rbac"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/administracion/seguridad/rbac/perfiles/{perfilCodigo}",
+      "before": "CrossCutting",
+      "after": "Administracion.Seguridad.Rbac"
+    },
+    {
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/permisos",
+      "before": "CrossCutting",
+      "after": "Administracion.Seguridad.Rbac"
+    },
+    {
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles/{perfilCodigo}/permisos",
+      "before": "CrossCutting",
+      "after": "Administracion.Seguridad.Rbac"
+    },
+    {
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles/{perfilCodigo}/usuarios",
+      "before": "CrossCutting",
+      "after": "Administracion.Seguridad.Rbac"
+    },
+    {
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/usuarios/{usuarioId}/perfiles",
+      "before": "CrossCutting",
+      "after": "Administracion.Seguridad.Rbac"
+    },
+    {
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/usuarios/{usuarioId}/permisos-efectivos",
+      "before": "CrossCutting",
+      "after": "Administracion.Seguridad.Rbac"
+    },
+    {
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/auditoria",
+      "before": "CrossCutting",
+      "after": "Administracion.Seguridad.Rbac"
+    },
+    {
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/perfiles/{perfilCodigo}/catalogo-permisos",
+      "before": "CrossCutting",
+      "after": "Administracion.Seguridad.Rbac"
+    },
+    {
+      "method": "GET",
+      "path": "/api/administracion/seguridad/rbac/usuarios",
+      "before": "CrossCutting",
+      "after": "Administracion.Seguridad.Rbac"
+    },
+    {
+      "method": "POST",
+      "path": "/api/administracion/seguridad/rbac/usuarios/{usuarioId}/perfiles/{perfilCodigo}/asignar",
+      "before": "CrossCutting",
+      "after": "Administracion.Seguridad.Rbac"
+    },
+    {
+      "method": "POST",
+      "path": "/api/administracion/seguridad/rbac/usuarios/{usuarioId}/perfiles/{perfilCodigo}/revocar",
+      "before": "CrossCutting",
+      "after": "Administracion.Seguridad.Rbac"
+    },
+    {
+      "method": "POST",
+      "path": "/api/administracion/seguridad/rbac/perfiles/{perfilCodigo}/activar",
+      "before": "CrossCutting",
+      "after": "Administracion.Seguridad.Rbac"
+    },
+    {
+      "method": "POST",
+      "path": "/api/administracion/seguridad/rbac/perfiles/{perfilCodigo}/desactivar",
+      "before": "CrossCutting",
+      "after": "Administracion.Seguridad.Rbac"
+    },
+    {
+      "method": "POST",
+      "path": "/api/administracion/seguridad/rbac/perfiles/{perfilCodigo}/permisos/{permisoCodigo}/asignar",
+      "before": "CrossCutting",
+      "after": "Administracion.Seguridad.Rbac"
+    },
+    {
+      "method": "POST",
+      "path": "/api/administracion/seguridad/rbac/perfiles/{perfilCodigo}/permisos/{permisoCodigo}/revocar",
+      "before": "CrossCutting",
+      "after": "Administracion.Seguridad.Rbac"
+    },
+    {
+      "method": "GET",
+      "path": "/api/accout/SolicitaEstructuraEmpresa",
+      "before": "CrossCutting",
+      "after": "Cuenta.Acceso"
+    },
+    {
+      "method": "POST",
+      "path": "/api/accout/ValidaUserAplicacion",
+      "before": "CrossCutting",
+      "after": "Cuenta.Acceso"
+    },
+    {
+      "method": "POST",
+      "path": "/api/accout/SolicitaModulosEmpresa",
+      "before": "CrossCutting",
+      "after": "Cuenta.Acceso"
+    },
+    {
+      "method": "POST",
+      "path": "/api/accout/VerificarSegundoFactor",
+      "before": "CrossCutting",
+      "after": "Cuenta.Acceso"
+    },
+    {
+      "method": "POST",
+      "path": "/api/accout/recovery/start",
+      "before": "CrossCutting",
+      "after": "Cuenta.Acceso"
+    },
+    {
+      "method": "POST",
+      "path": "/api/accout/recovery/verify-otp",
+      "before": "CrossCutting",
+      "after": "Cuenta.Acceso"
+    },
+    {
+      "method": "POST",
+      "path": "/api/accout/recovery/reset-password",
+      "before": "CrossCutting",
+      "after": "Cuenta.Acceso"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Menu/inicioMenu",
+      "before": "CrossCutting",
+      "after": "Cuenta.Menu"
+    },
+    {
+      "method": "POST",
+      "path": "/api/seguridad/TestUserClaim",
+      "before": "CrossCutting",
+      "after": "Seguridad"
+    }
+  ],
+  "code": {
+    "beforeSha256": "87587c6460d034c949426bfd0beb538a82edfe862fa3cc819d741f1a7d8ab1b5",
+    "afterSha256": "563f542e6ae5293043a87a7306614899db57bd997e595790989daa191ecc198a",
+    "baseCommit": "e72b8a7db63cda3efd2bd136f83a7be4e97f8277",
+    "baselineAssemblySha256": "a31dcd5351f662072b339d95df54065a106abc84ae422af159d02160bf47055e",
+    "currentAssemblySha256": "6272e8016924ced9ad31d7c07ef781857ee5f910f1dcf3234cb814adc5618e5e",
+    "actualProgramSha256": "563f542e6ae5293043a87a7306614899db57bd997e595790989daa191ecc198a"
+  },
+  "scope": {
+    "changedProductionFiles": [
+      "DocuArchi.Api/Program.cs"
+    ],
+    "controllerAssembly": "DocuArchi.Api.dll",
+    "configuration": "Dos callbacks AddSwaggerGen extraídos literalmente de Program.cs antes y propuesto, con filtros adicionales de AddGestionCorrespondenciaRespuesta; generación por ApiExplorer en Production sin arrancar el host ni invocar endpoints de negocio",
+    "databaseWrites": 0,
+    "apiContractsOrErrorHandlingChanged": false
+  },
+  "limits": [
+    "No se ejecutó navegador ni se certificó el comportamiento de generadores externos de SDK basados en etiquetas.",
+    "La comparación cubre los seis documentos generados con controladores compilados y configuración Swagger real; no ejecuta toda la inicialización del host."
+  ],
+  "applied": true,
+  "reviewedBy": "Codex",
+  "build": {
+    "command": "dotnet build ../DocuArchi.Api/DocuArchi.Api.csproj --configuration Debug --no-restore --nologo --verbosity quiet",
+    "result": "PASS",
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 564,
+    "warningsScope": "Advertencias de paquetes, referencias y compilación fuera de las reglas de agrupación modificadas; no se corrigen en este ajuste."
+  },
+  "verificationCommands": [
+    "dotnet build .tmp/swagger-grupos-sin-ticket/harness/ComparacionSwagger.csproj --nologo --verbosity quiet --no-restore",
+    "dotnet .tmp/swagger-grupos-sin-ticket/harness/bin/Debug/net10.0/ComparacionSwagger.dll ../DocuArchi.Api/bin/Debug/net10.0 .tmp/swagger-grupos-sin-ticket/documentos despues",
+    "node .tmp/swagger-grupos-sin-ticket/comparar.cjs"
+  ],
+  "captureOrder": "Antes: ensamblado original y configuración original, capturados antes de aplicar. Después: ensamblado recompilado y configuración aplicada. La captura anterior se preserva durante la generación final.",
+  "protectedLocalFiles": [
+    {
+      "path": "DocuArchi.Api/appsettings.Development.json",
+      "sha256": "6c5369519d95ef8650c3b997d764f56c73bdb195cf1b2b543a95e003c968780b",
+      "preserved": true
+    },
+    {
+      "path": "DocuArchi.Api/DocuArchi.Api.csproj.user",
+      "sha256": "7e8e8b9ed737465091f51058e256c51e1ae9b40a366eea4d6b60e186a6ca7788",
+      "preserved": true
+    }
+  ],
+  "apiErrorReview": {
+    "scope": "not_applicable",
+    "reason": "Solo etiquetas documentales; no hay APIs nuevas ni cambios del contrato funcional o del diagnóstico HTTP. La comparación conserva íntegra la seguridad y los contratos fuera de etiquetas."
+  },
+  "codeReadabilityReview": {
+    "reviewedBy": "Codex",
+    "sourceSha256": "563f542e6ae5293043a87a7306614899db57bd997e595790989daa191ecc198a",
+    "scope": "Rama de una lambda existente dentro de TagActionsBy; no se introducen ni modifican firmas de métodos, interfaces o constructores.",
+    "explanation": "Se contrastaron prefijos de rutas reales, normalización existente a minúsculas, precedencia de grupos, asignación única por operación y rama de reserva. Se conservan clasificación por documentos y nombres/rutas de documentos."
+  },
+  "localArtifacts": {
+    "before": ".tmp/swagger-grupos-sin-ticket/documentos/antes",
+    "after": ".tmp/swagger-grupos-sin-ticket/documentos/despues",
+    "generator": ".tmp/swagger-grupos-sin-ticket/harness",
+    "comparator": ".tmp/swagger-grupos-sin-ticket/comparar.cjs",
+    "originalProgram": ".tmp/swagger-grupos-sin-ticket/Program.antes.cs.txt"
+  },
+  "publication": {
+    "apiRepository": "miguelurueta/DocuArchi.Api",
+    "apiCommit": "23479ba0b1965055fb5714ef44a8cbce1cb75132",
+    "apiPr": "https://github.com/miguelurueta/DocuArchi.Api/pull/275",
+    "authorization": "Publicación y merge autorizados expresamente por el usuario, sin crear ticket",
+    "remoteValidation": "Consultar los controles del PR; no se atribuye la prueba local a GitHub Actions",
+    "apiMergeCommit": "d91993e76f9ce940cf92753b3bf0744cfeff6248",
+    "apiCi": {
+      "runId": "48967458014",
+      "conclusion": "success",
+      "url": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/48967458014",
+      "remoteTestStep": "skipped; la comparación OpenAPI es evidencia local independiente"
+    },
+    "immutableManifest": "openspec/changes/sin-ticket-2026-12-12-agrupacion-swagger/build-manifest.json",
+    "coreCiInitialFailure": {
+      "runId": "48967574269",
+      "manifestSelected": "openspec/changes/scrum-241-dapper-repositorio-email-service/build-manifest.json",
+      "step": "Reconstruct manifest workspace",
+      "diagnostic": "integration_restore_failed",
+      "resolution": "Declarar un manifiesto propio con siete SHA actuales; no cambiar workflows, perfiles de validación ni el manifiesto histórico."
+    }
+  }
+}

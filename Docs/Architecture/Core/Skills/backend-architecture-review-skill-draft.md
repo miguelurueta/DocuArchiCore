@@ -1300,7 +1300,8 @@ Regla actual:
 
 - `GestorDocumental.Editor.Imagenes` para rutas editor con imagenes.
 - `GestorDocumental.Editor.Documento` para otras rutas editor.
-- Dominio general para el resto: `Radicacion`, `Workflow`, `GestorDocumental`, `GestionCorrespondencia`, `CrossCutting`.
+- Dominio general para `Radicacion`, `Workflow`, `GestorDocumental` y `GestionCorrespondencia`.
+- Operaciones transversales con etiquetas específicas para RBAC, almacenamiento, trabajos documentales, cuentas, menús, seguridad, tablas dinámicas, correo, exportación Workflow y utilidades. El [ajuste de agrupación de 2026-12-12](../../ApiOrganizacion/SIN-TICKET-2026-12-12-agrupacion-swagger/README.md) conserva los documentos y las rutas existentes; `CrossCutting` queda como reserva para rutas sin clasificación específica.
 
 Regla para APIs nuevas:
 
