@@ -2,11 +2,11 @@
   "schemaVersion": "1.1",
   "issueKey": "SCRUM-506",
   "changeName": "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
-  "phase": "planning",
+  "phase": "publishing",
   "flowRunId": "68b1cbe71ec5456cb45ab490273c0fd4",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-11T22:22:01.3372692Z",
-  "updatedAtUtc": "2026-12-12T03:32:25.193867+00:00",
+  "updatedAtUtc": "2026-12-12T03:41:48.695927+00:00",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -143,26 +143,46 @@
       "dependsOn": [],
       "branch": "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/213",
+        "number": 213,
+        "state": "ci_failed"
       },
       "validation": {
         "mode": "repo_build",
-        "runId": "",
-        "conclusion": "pending",
+        "runId": "48925939009",
+        "conclusion": "failure",
         "dependencySha": "",
-        "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": ""
+        "lastCheckedAtUtc": "2026-12-12T03:39:39.3992170Z",
+        "errorCode": "CI_PRIVATE_ACTION_SOURCE_UNAVAILABLE",
+        "nextAction": "Autorizar acceso a checkout-core privado para repos del mismo usuario; reintentar CI y comprobar el resultado antes de merge.",
+        "ciEvidence": {
+          "runUrl": "https://github.com/miguelurueta/MiApp.DTOs/actions/runs/48925939009",
+          "jobId": "150476387420",
+          "phase": "Set up job",
+          "annotations": [
+            {
+              "annotation_level": "failure",
+              "message": "Unable to resolve action `miguelurueta/docuarchicore`, repository not found",
+              "title": ""
+            }
+          ],
+          "codeCompilationStarted": false,
+          "actionSourceRepository": "miguelurueta/DocuArchiCore",
+          "actionSourcePath": ".github/actions/checkout-core",
+          "actionSourceRef": "3e670f636a909b3b8d4bd28e87669dc5eca387aa",
+          "actionSourceVisibility": "private",
+          "actionSourceAccessLevelObserved": "none",
+          "settingsChanged": false,
+          "merged": false
+        }
       },
       "merge": {
         "sha": "",
         "mergedAtUtc": ""
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "ci_failed"
     },
     {
       "name": "MiApp.Services",
@@ -236,26 +256,46 @@
       "dependsOn": [],
       "branch": "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/154",
+        "number": 154,
+        "state": "ci_failed"
       },
       "validation": {
         "mode": "repo_build",
-        "runId": "",
-        "conclusion": "pending",
+        "runId": "48925930825",
+        "conclusion": "failure",
         "dependencySha": "",
-        "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": ""
+        "lastCheckedAtUtc": "2026-12-12T03:39:38.0964387Z",
+        "errorCode": "CI_PRIVATE_ACTION_SOURCE_UNAVAILABLE",
+        "nextAction": "Autorizar acceso a checkout-core privado para repos del mismo usuario; reintentar CI y comprobar el resultado antes de merge.",
+        "ciEvidence": {
+          "runUrl": "https://github.com/miguelurueta/MiApp.Models/actions/runs/48925930825",
+          "jobId": "150476328880",
+          "phase": "Set up job",
+          "annotations": [
+            {
+              "annotation_level": "failure",
+              "message": "Unable to resolve action `miguelurueta/docuarchicore`, repository not found",
+              "title": ""
+            }
+          ],
+          "codeCompilationStarted": false,
+          "actionSourceRepository": "miguelurueta/DocuArchiCore",
+          "actionSourcePath": ".github/actions/checkout-core",
+          "actionSourceRef": "3e670f636a909b3b8d4bd28e87669dc5eca387aa",
+          "actionSourceVisibility": "private",
+          "actionSourceAccessLevelObserved": "none",
+          "settingsChanged": false,
+          "merged": false
+        }
       },
       "merge": {
         "sha": "",
         "mergedAtUtc": ""
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "ci_failed"
     }
   ],
   "dependencyResolution": {
