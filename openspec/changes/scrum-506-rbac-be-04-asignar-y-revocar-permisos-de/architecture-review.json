@@ -2,14 +2,20 @@
   "issueKey": "SCRUM-506",
   "skill": "backend-architecture-review",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-12-12T03:26:09.543533+00:00",
+  "reviewedAtUtc": "2026-12-12T05:09:07.698337+00:00",
   "status": "passed",
   "approved": true,
-  "scope": "Implementación local R10/R11; 258 pruebas, 22 solicitudes aisladas y recorrido adicional autorizado en docuarchi con siete solicitudes RBAC, 24 comprobaciones y dos eventos reales. Revisión de código, DOC/LEG/ERR; sin publicación ni merge.",
-  "commitSha": "26150c4649740f05a1e922e37bac03ec62f0c78f",
+  "scope": "Integración local de siete SHA: cinco satélites fusionados con CI success, árboles Git idénticos a fuentes probadas, reconstrucción Release y smoke Production 17/17 sin CUD; DOC/LEG/ERR vigentes. Core espera CI inmutable remota y merge; archivo no ejecutado.",
+  "commitSha": "cfa853d6999d2ff44c5c9d335ed00885233c88f8",
   "requiredE2E": true,
   "e2eEvidence": "Docs/Architecture/Administracion/Core/SCRUM-506-api-permisos-perfil/evidencias/e2e-base-real-autorizada.json",
-  "findings": [],
+  "findings": [
+    {
+      "severity": "warning",
+      "code": "EXISTING_COMPILATION_PACKAGE_WARNINGS",
+      "explanation": "Las advertencias existentes de paquetes/referencias se conservan y están registradas por job. SCRUM-506 no las presenta como corregidas."
+    }
+  ],
   "pendingAcceptance": [],
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
@@ -300,7 +306,7 @@
     "status": "passed",
     "evidence": {
       "path": "openspec/changes/scrum-506-rbac-be-04-asignar-y-revocar-permisos-de/evidencias/documentacion-local-final.json",
-      "sha256": "192b77a66053fa71c63e5804dfa5a40f751270cf81fc657cf20be69e8a0fb038"
+      "sha256": "e210b40724c2006b69802a6c10565c915a2f39b9c3be0d6df5b988ef96427085"
     },
     "sourceDigest": "af43a866b8d615906125cdc2826caa79a34269ae44da84c19f4ea07165761af0",
     "limits": "Correspondencia semántica estructural del alcance explícito; no acredita fidelidad de todo el producto."
@@ -308,47 +314,39 @@
   "repositories": [
     {
       "repo": "MiApp.Models",
-      "commit": "8c889cdc50a9b632ecb5a3dba65c83a1eae19c29",
-      "archivos": [
-        "Models/Administracion/Seguridad/Rbac/RbacEstadoPermisoPerfil.cs"
-      ]
+      "commit": "b70aa224a1fde396d353fef5a6f92fc04d1f55f3",
+      "reviewedSourceCommit": "8c889cdc50a9b632ecb5a3dba65c83a1eae19c29",
+      "fullGitTreeIdenticalToTestedSource": true
     },
     {
       "repo": "MiApp.DTOs",
-      "commit": "91986e014d85f2fcd8024fb8f483210d4d914299",
-      "archivos": [
-        "DTOs/Administracion/Seguridad/Rbac/RbacPermisosPerfilDtos.cs"
-      ]
+      "commit": "afb0e0942f75dd24fe21c86056278bfdea377c3a",
+      "reviewedSourceCommit": "91986e014d85f2fcd8024fb8f483210d4d914299",
+      "fullGitTreeIdenticalToTestedSource": true
     },
     {
       "repo": "MiApp.Repository",
-      "commit": "688b7b6f6d9cbc4f1bf35c43d6c704837cbedb78",
-      "archivos": [
-        "Repositorio/Administracion/Seguridad/Rbac/RbacPermisosPerfilRepository.cs",
-        "Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs"
-      ]
+      "commit": "58fa487a3edc1a12194a9eda84d4885ad931cc1d",
+      "reviewedSourceCommit": "688b7b6f6d9cbc4f1bf35c43d6c704837cbedb78",
+      "fullGitTreeIdenticalToTestedSource": true
     },
     {
       "repo": "MiApp.Services",
-      "commit": "8fbfd8e3f850a5093d2bb52db3194f384f7957fd",
-      "archivos": [
-        "Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilMapping.cs",
-        "Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilService.cs"
-      ]
+      "commit": "ba921b0f4ca50227eb589360bb0f4ccaaa731790",
+      "reviewedSourceCommit": "8fbfd8e3f850a5093d2bb52db3194f384f7957fd",
+      "fullGitTreeIdenticalToTestedSource": true
     },
     {
       "repo": "DocuArchi.Api",
-      "commit": "089aa348c26caac1ee024e8639c5b43e34906444",
-      "archivos": [
-        "Controllers/Administracion/Seguridad/Rbac/RbacPermisosPerfilController.cs",
-        "Infrastructure/DependencyInjection/AdministracionServiceCollectionExtensions.cs",
-        "tests/DocuArchi.Api.Tests/Administracion/RbacPermisosPerfilMysqlTests.cs",
-        "tests/DocuArchi.Api.Tests/Administracion/RbacPermisosPerfilTests.cs"
-      ]
+      "commit": "e72b8a7db63cda3efd2bd136f83a7be4e97f8277",
+      "reviewedSourceCommit": "089aa348c26caac1ee024e8639c5b43e34906444",
+      "fullGitTreeIdenticalToTestedSource": true
     },
     {
       "repo": "DocuArchiCore",
-      "commit": "26150c4649740f05a1e922e37bac03ec62f0c78f"
+      "commit": "cfa853d6999d2ff44c5c9d335ed00885233c88f8",
+      "reviewedSourceCommit": "8b174e03c263180a5ab71c957e699dea43bab3f0",
+      "functionalSnapshot": "8b174e03c263180a5ab71c957e699dea43bab3f0"
     }
   ],
   "limits": [
@@ -357,7 +355,8 @@
     "El recorrido en docuarchi usa registros E2E preexistentes y sí modifica el vínculo autorizado 6/1, con renovación de autoría y dos eventos persistentes.",
     "Los 22 requests previos y 258 pruebas usan fixtures separados; no se mezclan conteos ni alcances.",
     "El login conserva sus efectos normales; la preservación adicional se afirma solo para las tablas RBAC contrastadas.",
-    "Host de prueba real detenido; tres archivos locales ajenos preservados."
+    "Host de prueba real detenido; tres archivos locales ajenos preservados.",
+    "Las 258 pruebas y ambos E2E conservan ejecuciones previas; se vinculan a los merges por igualdad completa de cinco árboles Git, sin afirmar repetición."
   ],
   "additionalEvidence": [
     {
@@ -383,6 +382,21 @@
         "path": "Docs/Architecture/Administracion/Core/SCRUM-506-api-permisos-perfil/evidencias/e2e-http-produccion.json",
         "sha256": "86b50e84e9de459006fb4f34ff83b2adebcd2937bec001309de4651431e78376"
       }
+    },
+    {
+      "scope": "Integración local aislada de siete SHA: Release PASS, 17 comprobaciones Production, dos POST sin token 401, cero CUD y host detenido. No se atribuyen pruebas adicionales a este smoke.",
+      "result": {
+        "path": "openspec/changes/scrum-506-rbac-be-04-asignar-y-revocar-permisos-de/evidencias/smoke-integracion-production.json",
+        "sha256": "5dbbcec09781dcd49c2d927f0ab7c37c8c3ce352759d9b3cdf613641b3514b68"
+      },
+      "reconstruction": {
+        "path": "openspec/changes/scrum-506-rbac-be-04-asignar-y-revocar-permisos-de/evidencias/reconstruccion-integrada.json",
+        "sha256": "278f9bc2e33d2ae4e53dd0cb0e94c25acad7f90b455060aae3cabbf71091b5bb"
+      }
     }
-  ]
+  ],
+  "sourceEquivalenceEvidence": {
+    "path": "openspec/changes/scrum-506-rbac-be-04-asignar-y-revocar-permisos-de/evidencias/arboles-fusionados-identicos.json",
+    "sha256": "d0ac17e15dcf4a96fcbf6753d9a02296c033fa8fa689e523ee3cbbe13bf50d67"
+  }
 }
