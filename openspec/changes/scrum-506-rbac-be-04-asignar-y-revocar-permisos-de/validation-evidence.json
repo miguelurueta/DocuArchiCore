@@ -1,0 +1,29 @@
+{
+    "schemaVersion":  1,
+    "createdAtUtc":  "2026-10-15T13:03:20Z",
+    "generatedAtUtc":  "2026-12-12T05:12:32Z",
+    "updatedAtUtc":  "2026-12-12T05:12:32Z",
+    "issueKey":  "SCRUM-506",
+    "changeName":  "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
+    "commitSha":  "083cfcd558b0f6651a765ecbcadb6e779faec8ba",
+    "source":  "openspec/changes/scrum-506-rbac-be-04-asignar-y-revocar-permisos-de/evidencias/smoke-integracion-production.json; Swagger 200, dos POST 401, siete campos, host detenido, cero CUD",
+    "result":  "PASS",
+    "checks":  [
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "full_reconstruct",
+                       "status":  "PASS",
+                       "source":  "openspec/changes/scrum-506-rbac-be-04-asignar-y-revocar-permisos-de/evidencias/reconstruccion-integrada.json; Release aislado con siete SHA y árboles backend idénticos a las fuentes probadas",
+                       "generatedAtUtc":  "2026-12-12T05:12:31Z",
+                       "commitSha":  "083cfcd558b0f6651a765ecbcadb6e779faec8ba"
+                   },
+                   {
+                       "type":  "api_run",
+                       "scope":  "swagger_validate",
+                       "status":  "PASS",
+                       "source":  "openspec/changes/scrum-506-rbac-be-04-asignar-y-revocar-permisos-de/evidencias/smoke-integracion-production.json; Swagger 200, dos POST 401, siete campos, host detenido, cero CUD",
+                       "generatedAtUtc":  "2026-12-12T05:12:32Z",
+                       "commitSha":  "083cfcd558b0f6651a765ecbcadb6e779faec8ba"
+                   }
+               ]
+}

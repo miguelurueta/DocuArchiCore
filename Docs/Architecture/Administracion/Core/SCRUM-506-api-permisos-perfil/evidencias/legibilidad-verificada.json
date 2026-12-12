@@ -1,0 +1,157 @@
+{
+  "status": "passed",
+  "repositories": [
+    {
+      "name": "DocuArchi.Api",
+      "baseSha": "9a01001b7bccd77e5161bb71f2cb5c1a7265c0a2",
+      "head": "089aa348c26caac1ee024e8639c5b43e34906444"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "baseSha": "64152dd99483d8a7721444a4d0e096e2646f5817",
+      "head": "91986e014d85f2fcd8024fb8f483210d4d914299"
+    },
+    {
+      "name": "MiApp.Models",
+      "baseSha": "4f388c04bb117c6dd1cd2451fc6440203e90c247",
+      "head": "8c889cdc50a9b632ecb5a3dba65c83a1eae19c29"
+    },
+    {
+      "name": "MiApp.Repository",
+      "baseSha": "f7e7a56b75bf7567767c148bb1beaba1b4d1f01e",
+      "head": "688b7b6f6d9cbc4f1bf35c43d6c704837cbedb78"
+    },
+    {
+      "name": "MiApp.Services",
+      "baseSha": "1ff5daad5e4b0c993a3c883afcc7a6ed8a2f9803",
+      "head": "8fbfd8e3f850a5093d2bb52db3194f384f7957fd"
+    }
+  ],
+  "members": [
+    {
+      "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacPermisosPerfilController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacPermisosPerfilController.primary(:IRbacPermisosPerfilService)",
+      "sourceHash": "790a50c466410cb75ab81ad6bd46130e374a5d85f86798911008df195b24f6c5",
+      "nombre": "RbacPermisosPerfilController",
+      "line": 12
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacPermisosPerfilController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacPermisosPerfilController.AsignarPermisoAPerfilRbacAsync`0(:string,:string,:RbacCambioPermisoPerfilDto,:string?,:CancellationToken)",
+      "sourceHash": "8ffff5feccc098b54182ee50afd6c7c750321243f45275cc602100bdd35e1705",
+      "nombre": "AsignarPermisoAPerfilRbacAsync",
+      "line": 29
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacPermisosPerfilController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacPermisosPerfilController.RevocarPermisoDePerfilRbacAsync`0(:string,:string,:RbacCambioPermisoPerfilDto,:string?,:CancellationToken)",
+      "sourceHash": "0dcf8e6dcb9e2f9fd188d710130e5b6573031a5abe9e3a99ae3568d58b0cdfd4",
+      "nombre": "RevocarPermisoDePerfilRbacAsync",
+      "line": 52
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacPermisosPerfilController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacPermisosPerfilController.ResponderCambioPermisoPerfilRbacAsync`0(:Func<Task<RbacRespuestaHttp>>)",
+      "sourceHash": "05727aa598915d9a55f858dd7710e56dd6734e091d04c6c3ccda181e2846a82e",
+      "nombre": "ResponderCambioPermisoPerfilRbacAsync",
+      "line": 71
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/DependencyInjection/AdministracionServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.AdministracionServiceCollectionExtensions.AddAdministracion`0(this:IServiceCollection,:IConfiguration)",
+      "sourceHash": "192210e683667db0a492b5b76b4edf31bd69065638cf3814319623e87bbc0808",
+      "nombre": "AddAdministracion",
+      "line": 19
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacPermisosPerfilRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.IRbacPermisosPerfilRepository.EjecutarCambioPermisoPerfilRbacAsync`0(:RbacAdministracionContexto,:RbacComandoCompartido,:string,:Func<RbacEstadoPermisoPerfil, RbacResultadoComando>,:CancellationToken)",
+      "sourceHash": "0b3399e941dc77c1f237ee9ed0ae5dfb4bd4b90a3b7e6467acf024c81c9ee3a4",
+      "nombre": "EjecutarCambioPermisoPerfilRbacAsync",
+      "line": 16
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacPermisosPerfilRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacPermisosPerfilRepository.primary(:IRbacRegistroComandoRepository)",
+      "sourceHash": "90e65974532ad49db1ca51fbd44800fe24676a7a2e38f16f59399506dbdce429",
+      "nombre": "RbacPermisosPerfilRepository",
+      "line": 23
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacPermisosPerfilRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacPermisosPerfilRepository.EjecutarCambioPermisoPerfilRbacAsync`0(:RbacAdministracionContexto,:RbacComandoCompartido,:string,:Func<RbacEstadoPermisoPerfil, RbacResultadoComando>,:CancellationToken)",
+      "sourceHash": "14e57585524d51903bd04df6d204bc75094ba3e07a7ce55bdb7ded1d293a2397",
+      "nombre": "EjecutarCambioPermisoPerfilRbacAsync",
+      "line": 32
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacPermisosPerfilRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacPermisosPerfilRepository.LeerRelacionPermisoPerfilBloqueadaRbacAsync`0(:RbacSesionRepositorio,:RbacComandoCompartido)",
+      "sourceHash": "d01ad46432266631afdec91014a044d38d5c179a6b60606f6872b3871faa2105",
+      "nombre": "LeerRelacionPermisoPerfilBloqueadaRbacAsync",
+      "line": 48
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacPermisosPerfilRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacPermisosPerfilRepository.AplicarTransicionPermisoPerfilRbacAsync`0(:RbacSesionRepositorio,:RbacComandoCompartido,:RbacEstadoPermisoPerfil)",
+      "sourceHash": "257ac0d0f3d73507d1d60b009ffa2fbbe911327d3f7c6f11b2686fb01cd3bf10",
+      "nombre": "AplicarTransicionPermisoPerfilRbacAsync",
+      "line": 91
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacSesionRepositorio.InsertarRecursoGestionRbacEnTransaccionAsync`0(:string,:Dictionary<string,object?>)",
+      "sourceHash": "f1a641211b961f3a04f8d39469977424f3d47d5fc10202a434cfefa04c51b4c3",
+      "nombre": "InsertarRecursoGestionRbacEnTransaccionAsync",
+      "line": 152
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilMapping.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacPermisosPerfilMapping.RbacPermisosPerfilMapping.ctor()",
+      "sourceHash": "3e14d147903a70ec79536a1649c1ccfb5af5e56c4102d0fd7565bfddc02c7690",
+      "nombre": "RbacPermisosPerfilMapping",
+      "line": 11
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacPermisosPerfilService.AsignarPermisoAPerfilRbacAsync`0(:ClaimsPrincipal,:string,:string,:RbacCambioPermisoPerfilDto,:string?,:string,:CancellationToken)",
+      "sourceHash": "be9fdf049d1b36f4e63392db420db21c5dc343df97b7f60d59ff63105dfabf63",
+      "nombre": "AsignarPermisoAPerfilRbacAsync",
+      "line": 24
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacPermisosPerfilService.RevocarPermisoDePerfilRbacAsync`0(:ClaimsPrincipal,:string,:string,:RbacCambioPermisoPerfilDto,:string?,:string,:CancellationToken)",
+      "sourceHash": "bb9aecb917e4260978a68dad420538256ae12a9d475285c9815509a55f1eff2f",
+      "nombre": "RevocarPermisoDePerfilRbacAsync",
+      "line": 37
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacPermisosPerfilService.primary(:IRbacAdministracionContextoResolver,:IRbacPermisosPerfilRepository,:IRbacDelegacionGuardas,:IMapper,:IRbacErrorResponseFactory)",
+      "sourceHash": "58b7b4d004ba52d1a8a334ded0307bfa05f16adc9f387433d71b320be04d3395",
+      "nombre": "RbacPermisosPerfilService",
+      "line": 48
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacPermisosPerfilService.AsignarPermisoAPerfilRbacAsync`0(:ClaimsPrincipal,:string,:string,:RbacCambioPermisoPerfilDto,:string?,:string,:CancellationToken)",
+      "sourceHash": "e7880573bb0a1f2d52a8aa4ef2fbcd01f2a84cc665cf34367292c07cce549f4e",
+      "nombre": "AsignarPermisoAPerfilRbacAsync",
+      "line": 61
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacPermisosPerfilService.RevocarPermisoDePerfilRbacAsync`0(:ClaimsPrincipal,:string,:string,:RbacCambioPermisoPerfilDto,:string?,:string,:CancellationToken)",
+      "sourceHash": "bcdd93661c4df737f08fd5165164da1e431bde0994cfdaffbd608cf186bc299b",
+      "nombre": "RevocarPermisoDePerfilRbacAsync",
+      "line": 76
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacPermisosPerfilService.EjecutarCambioPermisoPerfilRbacAsync`0(:ClaimsPrincipal,:string,:string,:RbacCambioPermisoPerfilDto,:string?,:string,:string,:string,:CancellationToken)",
+      "sourceHash": "8af862080e5d6d9b27c99e9868460b470312817317cd7d500a1746df912d3ada",
+      "nombre": "EjecutarCambioPermisoPerfilRbacAsync",
+      "line": 93
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacPermisosPerfilService.ValidarIntencionPermisoPerfilRbac`0(:string,:string,:RbacCambioPermisoPerfilDto,:string?,:string)",
+      "sourceHash": "40f5cc77ed7db7c9be067cffd8d3cf322248eb24a57593cfe2aa46ac286a2c8c",
+      "nombre": "ValidarIntencionPermisoPerfilRbac",
+      "line": 131
+    },
+    {
+      "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacPermisosPerfilService.DecidirTransicionPermisoPerfilRbac`0(:RbacComandoCompartido,:RbacEstadoPermisoPerfil)",
+      "sourceHash": "2a84c23c9406678479141297e159e4c2ee954007a8b05fa9b4e60e317d71fd46",
+      "nombre": "DecidirTransicionPermisoPerfilRbac",
+      "line": 154
+    }
+  ],
+  "exclusions": [
+    "DocuArchi.Api:tests/DocuArchi.Api.Tests/Administracion/RbacPermisosPerfilMysqlTests.cs: prueba/tooling/generado",
+    "DocuArchi.Api:tests/DocuArchi.Api.Tests/Administracion/RbacPermisosPerfilTests.cs: prueba/tooling/generado"
+  ],
+  "findings": []
+}

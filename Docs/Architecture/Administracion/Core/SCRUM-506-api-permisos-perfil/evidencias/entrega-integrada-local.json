@@ -1,0 +1,355 @@
+{
+  "issue": "SCRUM-506",
+  "recordedAtUtc": "2026-12-12T05:07:15.375236+00:00",
+  "status": "passed",
+  "scope": "Integración local aislada de siete SHA: build Release y smoke Production; CI final Core y archivo se verifican separadamente.",
+  "manifest": {
+    "schemaVersion": 1,
+    "catalogVersion": "2026.06.07",
+    "solution": "DocuArchiCore.sln",
+    "coordinator": {
+      "repo": "DocuArchiCore",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+      "sha": "8b174e03c263180a5ab71c957e699dea43bab3f0",
+      "snapshotKind": "functional_commit",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de"
+      }
+    },
+    "repositories": [
+      {
+        "repo": "DocuArchi.Api",
+        "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+        "sha": "e72b8a7db63cda3efd2bd136f83a7be4e97f8277",
+        "source": {
+          "selection": "merged_base",
+          "branch": "main"
+        }
+      },
+      {
+        "repo": "DocuArchiCore.Abstractions",
+        "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "source": {
+          "selection": "merged_base",
+          "branch": "main"
+        }
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+        "sha": "afb0e0942f75dd24fe21c86056278bfdea377c3a",
+        "source": {
+          "selection": "merged_base",
+          "branch": "main"
+        }
+      },
+      {
+        "repo": "MiApp.Models",
+        "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+        "sha": "b70aa224a1fde396d353fef5a6f92fc04d1f55f3",
+        "source": {
+          "selection": "merged_base",
+          "branch": "main"
+        }
+      },
+      {
+        "repo": "MiApp.Repository",
+        "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+        "sha": "58fa487a3edc1a12194a9eda84d4885ad931cc1d",
+        "source": {
+          "selection": "merged_base",
+          "branch": "main"
+        }
+      },
+      {
+        "repo": "MiApp.Services",
+        "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+        "sha": "ba921b0f4ca50227eb589360bb0f4ccaaa731790",
+        "source": {
+          "selection": "merged_base",
+          "branch": "main"
+        }
+      }
+    ],
+    "validationProfiles": [
+      "backend",
+      "docs",
+      "e2e-node"
+    ]
+  },
+  "ciSatellites": [
+    {
+      "repo": "DocuArchi.Api",
+      "pr": "https://github.com/miguelurueta/DocuArchi.Api/pull/274",
+      "mergeSha": "e72b8a7db63cda3efd2bd136f83a7be4e97f8277",
+      "ciRun": "48933118157",
+      "conclusion": "success",
+      "errors": 0,
+      "warnings": 576
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "pr": "https://github.com/miguelurueta/MiApp.DTOs/pull/213",
+      "mergeSha": "afb0e0942f75dd24fe21c86056278bfdea377c3a",
+      "ciRun": "48925939009",
+      "conclusion": "success",
+      "errors": 0,
+      "warnings": 575
+    },
+    {
+      "repo": "MiApp.Services",
+      "pr": "https://github.com/miguelurueta/MiApp.Services/pull/348",
+      "mergeSha": "ba921b0f4ca50227eb589360bb0f4ccaaa731790",
+      "ciRun": "48932351294",
+      "conclusion": "success",
+      "errors": 0,
+      "warnings": 541
+    },
+    {
+      "repo": "MiApp.Repository",
+      "pr": "https://github.com/miguelurueta/MiApp.Repository/pull/238",
+      "mergeSha": "58fa487a3edc1a12194a9eda84d4885ad931cc1d",
+      "ciRun": "48930727347",
+      "conclusion": "success",
+      "errors": 0,
+      "warnings": 343
+    },
+    {
+      "repo": "MiApp.Models",
+      "pr": "https://github.com/miguelurueta/MiApp.Models/pull/154",
+      "mergeSha": "b70aa224a1fde396d353fef5a6f92fc04d1f55f3",
+      "ciRun": "48925930825",
+      "conclusion": "success",
+      "errors": 0,
+      "warnings": 255
+    }
+  ],
+  "sourceTreeEquivalence": [
+    {
+      "repo": "MiApp.Models",
+      "sourceSha": "8c889cdc50a9b632ecb5a3dba65c83a1eae19c29",
+      "mergedSha": "b70aa224a1fde396d353fef5a6f92fc04d1f55f3",
+      "fullGitTreeIdentical": true,
+      "pr": "https://github.com/miguelurueta/MiApp.Models/pull/154",
+      "ci": "48925930825"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sourceSha": "91986e014d85f2fcd8024fb8f483210d4d914299",
+      "mergedSha": "afb0e0942f75dd24fe21c86056278bfdea377c3a",
+      "fullGitTreeIdentical": true,
+      "pr": "https://github.com/miguelurueta/MiApp.DTOs/pull/213",
+      "ci": "48925939009"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sourceSha": "688b7b6f6d9cbc4f1bf35c43d6c704837cbedb78",
+      "mergedSha": "58fa487a3edc1a12194a9eda84d4885ad931cc1d",
+      "fullGitTreeIdentical": true,
+      "pr": "https://github.com/miguelurueta/MiApp.Repository/pull/238",
+      "ci": "48930727347"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sourceSha": "8fbfd8e3f850a5093d2bb52db3194f384f7957fd",
+      "mergedSha": "ba921b0f4ca50227eb589360bb0f4ccaaa731790",
+      "fullGitTreeIdentical": true,
+      "pr": "https://github.com/miguelurueta/MiApp.Services/pull/348",
+      "ci": "48932351294"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sourceSha": "089aa348c26caac1ee024e8639c5b43e34906444",
+      "mergedSha": "e72b8a7db63cda3efd2bd136f83a7be4e97f8277",
+      "fullGitTreeIdentical": true,
+      "pr": "https://github.com/miguelurueta/DocuArchi.Api/pull/274",
+      "ci": "48933118157"
+    }
+  ],
+  "build": {
+    "status": "PASS",
+    "profile": {
+      "profileId": "backend-integration-release-v1",
+      "schemaVersion": 1,
+      "sdkVersion": "10.0.401",
+      "restore": "dotnet restore DocuArchiCore.sln --locked-mode --configfile NuGet.config",
+      "build": "dotnet build DocuArchiCore.sln --configuration Release --no-restore",
+      "testPlan": "deferred-to-prompt-13"
+    },
+    "heads": [
+      {
+        "repo": "DocuArchiCore",
+        "sha": "8b174e03c263180a5ab71c957e699dea43bab3f0"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "sha": "e72b8a7db63cda3efd2bd136f83a7be4e97f8277"
+      },
+      {
+        "repo": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "sha": "afb0e0942f75dd24fe21c86056278bfdea377c3a"
+      },
+      {
+        "repo": "MiApp.Models",
+        "sha": "b70aa224a1fde396d353fef5a6f92fc04d1f55f3"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "sha": "58fa487a3edc1a12194a9eda84d4885ad931cc1d"
+      },
+      {
+        "repo": "MiApp.Services",
+        "sha": "ba921b0f4ca50227eb589360bb0f4ccaaa731790"
+      }
+    ]
+  },
+  "smoke": {
+    "issue": "SCRUM-506",
+    "outcome": "passed",
+    "environment": "Production",
+    "recordedAtUtc": "2026-12-12T05:05:07.838Z",
+    "assertions": [
+      {
+        "id": "SHA_DocuArchiCore",
+        "passed": true
+      },
+      {
+        "id": "SHA_DocuArchi_Api",
+        "passed": true
+      },
+      {
+        "id": "SHA_DocuArchiCore_Abstractions",
+        "passed": true
+      },
+      {
+        "id": "SHA_MiApp_DTOs",
+        "passed": true
+      },
+      {
+        "id": "SHA_MiApp_Models",
+        "passed": true
+      },
+      {
+        "id": "SHA_MiApp_Repository",
+        "passed": true
+      },
+      {
+        "id": "SHA_MiApp_Services",
+        "passed": true
+      },
+      {
+        "id": "RELEASE_ASSEMBLY",
+        "passed": true
+      },
+      {
+        "id": "HOST_READY",
+        "passed": true
+      },
+      {
+        "id": "SWAGGER_200",
+        "passed": true
+      },
+      {
+        "id": "OPENAPI_ASIGNAR",
+        "passed": true
+      },
+      {
+        "id": "RESPONSES_ASIGNAR",
+        "passed": true
+      },
+      {
+        "id": "HTTP401_ASIGNAR",
+        "passed": true
+      },
+      {
+        "id": "OPENAPI_REVOCAR",
+        "passed": true
+      },
+      {
+        "id": "RESPONSES_REVOCAR",
+        "passed": true
+      },
+      {
+        "id": "HTTP401_REVOCAR",
+        "passed": true
+      },
+      {
+        "id": "SEVEN_RESULT_FIELDS",
+        "passed": true
+      }
+    ],
+    "rbacMutations": 0,
+    "hostStopped": true,
+    "assemblySha256": "bdf890dd646a937924a59f776e00ac999dac8e7e0521f496703b91a35eca1ebd",
+    "materializedHeads": [
+      {
+        "repo": "DocuArchiCore",
+        "sha": "8b174e03c263180a5ab71c957e699dea43bab3f0"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "sha": "e72b8a7db63cda3efd2bd136f83a7be4e97f8277"
+      },
+      {
+        "repo": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "sha": "afb0e0942f75dd24fe21c86056278bfdea377c3a"
+      },
+      {
+        "repo": "MiApp.Models",
+        "sha": "b70aa224a1fde396d353fef5a6f92fc04d1f55f3"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "sha": "58fa487a3edc1a12194a9eda84d4885ad931cc1d"
+      },
+      {
+        "repo": "MiApp.Services",
+        "sha": "ba921b0f4ca50227eb589360bb0f4ccaaa731790"
+      }
+    ],
+    "operations": [
+      {
+        "action": "asignar",
+        "method": "POST",
+        "status": 401,
+        "code": "RBAC_NO_AUTENTICADO",
+        "requestId": "0HNQO1LV6NMFF:00000002"
+      },
+      {
+        "action": "revocar",
+        "method": "POST",
+        "status": 401,
+        "code": "RBAC_NO_AUTENTICADO",
+        "requestId": "0HNQO1LV6NMFG:00000002"
+      }
+    ],
+    "swagger": {
+      "status": 200,
+      "commands": 2,
+      "responsesVerified": true
+    }
+  },
+  "functionalTestsReuse": {
+    "administrativeTests": 258,
+    "isolatedHttpRequests": 22,
+    "authorizedRealDatabaseRequests": 7,
+    "authorizedRealDatabaseChecks": 24,
+    "basis": "Los cinco árboles Git fusionados coinciden completamente con los commits fuente usados en las pruebas ejecutadas. No se afirma una nueva ejecución de esas suites ni se repite el ciclo sobre datos reales."
+  },
+  "privateLocalFilesPreserved": 3,
+  "limits": [
+    "No certifica navegador, React ni despliegue remoto.",
+    "Advertencias de compilación se conservan; no se presentan como corregidas.",
+    "El smoke no inicia sesión ni modifica RBAC; host detenido."
+  ]
+}

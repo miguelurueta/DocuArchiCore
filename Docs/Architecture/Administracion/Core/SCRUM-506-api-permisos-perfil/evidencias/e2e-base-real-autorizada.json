@@ -1,0 +1,1329 @@
+{
+  "issue": "SCRUM-506",
+  "recordedAtUtc": "2026-12-12T03:14:29.828Z",
+  "outcome": "passed",
+  "database": "docuarchi",
+  "mysqlPort": 3306,
+  "profileId": 6,
+  "profileCode": "E2E_RBAC_CONSULTA_A",
+  "permissionId": 1,
+  "permissionCode": "ADM_MENU_VER",
+  "actorId": 141,
+  "authorization": "Usuario autorizó revocar/repetir/reactivar/repetir este vínculo existente, tras revisar el plan concreto.",
+  "dataScope": "Base local real y registros E2E preexistentes; no son perfiles de negocio.",
+  "environment": "Production",
+  "transport": "HTTP TCP",
+  "authentication": "Login real existente; JWT solo en memoria",
+  "mocks": false,
+  "steps": [
+    {
+      "id": "GET-antes",
+      "recordedAtUtc": "2026-12-12T03:14:46.958Z",
+      "request": {
+        "method": "GET",
+        "route": "/api/administracion/seguridad/rbac/perfiles/E2E_RBAC_CONSULTA_A/permisos?Page=1&PageSize=100",
+        "body": null,
+        "idempotency": null
+      },
+      "statusCode": 200,
+      "durationMs": 130,
+      "transportOk": true,
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": [
+          {
+            "PerfilCodigo": "E2E_RBAC_CONSULTA_A",
+            "PerfilActivo": true,
+            "Permiso": {
+              "Id": 1,
+              "Codigo": "ADM_MENU_VER",
+              "Nombre": "Ver modulo administrador",
+              "Descripcion": "Permite visualizar el modulo Administrador",
+              "Modulo": "ADMINISTRADOR",
+              "Activo": true
+            },
+            "RelacionActiva": true,
+            "AsignadoEn": "2026-12-08T03:52:22",
+            "AsignadoPor": 141
+          },
+          {
+            "PerfilCodigo": "E2E_RBAC_CONSULTA_A",
+            "PerfilActivo": true,
+            "Permiso": {
+              "Id": 16,
+              "Codigo": "ADM_RBAC_CONSULTAR",
+              "Nombre": "Consultar administracion RBAC",
+              "Descripcion": "Capacidad reservada de gestion RBAC",
+              "Modulo": "ADMINISTRADOR",
+              "Activo": true
+            },
+            "RelacionActiva": true,
+            "AsignadoEn": "2026-12-08T03:52:22",
+            "AsignadoPor": 141
+          }
+        ],
+        "meta": {
+          "Total": 2,
+          "Page": 1,
+          "PageSize": 100,
+          "Status": "success",
+          "RequestId": "0HNQNVO933CDI:00000001",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": null
+      }
+    },
+    {
+      "id": "R11-revocar",
+      "recordedAtUtc": "2026-12-12T03:14:49.806Z",
+      "request": {
+        "method": "POST",
+        "route": "/api/administracion/seguridad/rbac/perfiles/E2E_RBAC_CONSULTA_A/permisos/ADM_MENU_VER/revocar",
+        "body": {
+          "motivo": "SCRUM-506: recorrido real autorizado; revocar temporalmente ADM_MENU_VER en E2E_RBAC_CONSULTA_A.",
+          "estadoEsperado": "activo"
+        },
+        "idempotency": "Clave durable privada; se reutiliza sin cambiar cuerpo."
+      },
+      "statusCode": 200,
+      "durationMs": 84,
+      "transportOk": true,
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "PerfilCodigo": "E2E_RBAC_CONSULTA_A",
+          "PermisoCodigo": "ADM_MENU_VER",
+          "EstadoAnterior": "activo",
+          "EstadoActual": "inactivo",
+          "CambioAplicado": true,
+          "UsuariosAfectados": 1,
+          "RequiereNuevoLogin": true
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "success",
+          "RequestId": "0HNQNVO933CDJ:00000001",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": null
+      }
+    },
+    {
+      "id": "R11-replay",
+      "recordedAtUtc": "2026-12-12T03:17:11.735Z",
+      "request": {
+        "method": "POST",
+        "route": "/api/administracion/seguridad/rbac/perfiles/E2E_RBAC_CONSULTA_A/permisos/ADM_MENU_VER/revocar",
+        "body": {
+          "motivo": "SCRUM-506: recorrido real autorizado; revocar temporalmente ADM_MENU_VER en E2E_RBAC_CONSULTA_A.",
+          "estadoEsperado": "activo"
+        },
+        "idempotency": "Clave durable privada; se reutiliza sin cambiar cuerpo."
+      },
+      "statusCode": 200,
+      "durationMs": 106,
+      "transportOk": true,
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "PerfilCodigo": "E2E_RBAC_CONSULTA_A",
+          "PermisoCodigo": "ADM_MENU_VER",
+          "EstadoAnterior": "activo",
+          "EstadoActual": "inactivo",
+          "CambioAplicado": true,
+          "UsuariosAfectados": 1,
+          "RequiereNuevoLogin": true
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "success",
+          "RequestId": "0HNQNVPJOD4PC:00000001",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": null
+      }
+    },
+    {
+      "id": "R10-reactivar",
+      "recordedAtUtc": "2026-12-12T03:17:11.804Z",
+      "request": {
+        "method": "POST",
+        "route": "/api/administracion/seguridad/rbac/perfiles/E2E_RBAC_CONSULTA_A/permisos/ADM_MENU_VER/asignar",
+        "body": {
+          "motivo": "SCRUM-506: recorrido real autorizado; reactivar ADM_MENU_VER y recuperar el acceso en E2E_RBAC_CONSULTA_A.",
+          "estadoEsperado": "inactivo"
+        },
+        "idempotency": "Clave durable privada; se reutiliza sin cambiar cuerpo."
+      },
+      "statusCode": 200,
+      "durationMs": 67,
+      "transportOk": true,
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "PerfilCodigo": "E2E_RBAC_CONSULTA_A",
+          "PermisoCodigo": "ADM_MENU_VER",
+          "EstadoAnterior": "inactivo",
+          "EstadoActual": "activo",
+          "CambioAplicado": true,
+          "UsuariosAfectados": 1,
+          "RequiereNuevoLogin": true
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "success",
+          "RequestId": "0HNQNVPJOD4PD:00000001",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": null
+      }
+    },
+    {
+      "id": "R10-replay",
+      "recordedAtUtc": "2026-12-12T03:17:14.586Z",
+      "request": {
+        "method": "POST",
+        "route": "/api/administracion/seguridad/rbac/perfiles/E2E_RBAC_CONSULTA_A/permisos/ADM_MENU_VER/asignar",
+        "body": {
+          "motivo": "SCRUM-506: recorrido real autorizado; reactivar ADM_MENU_VER y recuperar el acceso en E2E_RBAC_CONSULTA_A.",
+          "estadoEsperado": "inactivo"
+        },
+        "idempotency": "Clave durable privada; se reutiliza sin cambiar cuerpo."
+      },
+      "statusCode": 200,
+      "durationMs": 23,
+      "transportOk": true,
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "PerfilCodigo": "E2E_RBAC_CONSULTA_A",
+          "PermisoCodigo": "ADM_MENU_VER",
+          "EstadoAnterior": "inactivo",
+          "EstadoActual": "activo",
+          "CambioAplicado": true,
+          "UsuariosAfectados": 1,
+          "RequiereNuevoLogin": true
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "success",
+          "RequestId": "0HNQNVPJOD4PE:00000001",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": null
+      }
+    },
+    {
+      "id": "GET-cierre",
+      "recordedAtUtc": "2026-12-12T03:17:17.560Z",
+      "request": {
+        "method": "GET",
+        "route": "/api/administracion/seguridad/rbac/perfiles/E2E_RBAC_CONSULTA_A/permisos?Page=1&PageSize=100",
+        "body": null,
+        "idempotency": null
+      },
+      "statusCode": 200,
+      "durationMs": 80,
+      "transportOk": true,
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": [
+          {
+            "PerfilCodigo": "E2E_RBAC_CONSULTA_A",
+            "PerfilActivo": true,
+            "Permiso": {
+              "Id": 1,
+              "Codigo": "ADM_MENU_VER",
+              "Nombre": "Ver modulo administrador",
+              "Descripcion": "Permite visualizar el modulo Administrador",
+              "Modulo": "ADMINISTRADOR",
+              "Activo": true
+            },
+            "RelacionActiva": true,
+            "AsignadoEn": "2026-12-12T03:17:11",
+            "AsignadoPor": 141
+          },
+          {
+            "PerfilCodigo": "E2E_RBAC_CONSULTA_A",
+            "PerfilActivo": true,
+            "Permiso": {
+              "Id": 16,
+              "Codigo": "ADM_RBAC_CONSULTAR",
+              "Nombre": "Consultar administracion RBAC",
+              "Descripcion": "Capacidad reservada de gestion RBAC",
+              "Modulo": "ADMINISTRADOR",
+              "Activo": true
+            },
+            "RelacionActiva": true,
+            "AsignadoEn": "2026-12-08T03:52:22",
+            "AsignadoPor": 141
+          }
+        ],
+        "meta": {
+          "Total": 2,
+          "Page": 1,
+          "PageSize": 100,
+          "Status": "success",
+          "RequestId": "0HNQNVPJOD4PF:00000001",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": null
+      }
+    },
+    {
+      "id": "GET-auditoria",
+      "recordedAtUtc": "2026-12-12T03:17:17.616Z",
+      "request": {
+        "method": "GET",
+        "route": "/api/administracion/seguridad/rbac/auditoria?PerfilCodigo=E2E_RBAC_CONSULTA_A&Page=1&PageSize=100",
+        "body": null,
+        "idempotency": null
+      },
+      "statusCode": 200,
+      "durationMs": 52,
+      "transportOk": true,
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": [
+          {
+            "Origen": "gestion",
+            "Id": 15,
+            "IdExacto": "15",
+            "ClaveEvento": "gestion:15",
+            "Familia": "perfil_permiso",
+            "Operacion": "asignar",
+            "PerfilCodigo": "E2E_RBAC_CONSULTA_A",
+            "PermisoCodigo": "ADM_MENU_VER",
+            "DestinatarioId": null,
+            "ActorId": 141,
+            "EstadoAnterior": "inactivo",
+            "EstadoActual": "activo",
+            "CambioAplicado": true,
+            "FechaUtc": "2026-12-12T03:17:11Z",
+            "CorrelacionEvento": "0HNQNVPJOD4PD:00000001"
+          },
+          {
+            "Origen": "gestion",
+            "Id": 14,
+            "IdExacto": "14",
+            "ClaveEvento": "gestion:14",
+            "Familia": "perfil_permiso",
+            "Operacion": "revocar",
+            "PerfilCodigo": "E2E_RBAC_CONSULTA_A",
+            "PermisoCodigo": "ADM_MENU_VER",
+            "DestinatarioId": null,
+            "ActorId": 141,
+            "EstadoAnterior": "activo",
+            "EstadoActual": "inactivo",
+            "CambioAplicado": true,
+            "FechaUtc": "2026-12-12T03:14:49Z",
+            "CorrelacionEvento": "0HNQNVO933CDJ:00000001"
+          }
+        ],
+        "meta": {
+          "Total": 2,
+          "Page": 1,
+          "PageSize": 100,
+          "Status": "success",
+          "RequestId": "0HNQNVPJOD4PG:00000001",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": null
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "id": "LOGIN_ACTOR_141",
+      "passed": true
+    },
+    {
+      "id": "LOGIN_CAPACIDADES",
+      "passed": true
+    },
+    {
+      "id": "GET-antes",
+      "passed": true
+    },
+    {
+      "id": "SIN_CAMBIOS_CONCURRENTES_ANTES",
+      "passed": true
+    },
+    {
+      "id": "LOGIN_ACTOR_141",
+      "passed": true
+    },
+    {
+      "id": "LOGIN_CAPACIDADES",
+      "passed": true
+    },
+    {
+      "id": "R11_HTTP200",
+      "passed": true
+    },
+    {
+      "id": "R11_CONTRATO",
+      "passed": true
+    },
+    {
+      "id": "R11_SIETE_CAMPOS",
+      "passed": true
+    },
+    {
+      "id": "R10_HTTP200",
+      "passed": true
+    },
+    {
+      "id": "R10_CONTRATO",
+      "passed": true
+    },
+    {
+      "id": "R10_SIETE_CAMPOS",
+      "passed": true
+    },
+    {
+      "id": "R11_REPLAY_RESULTADO_ORIGINAL",
+      "passed": true
+    },
+    {
+      "id": "R11_REPLAY_CORRELACION_ACTUAL",
+      "passed": true
+    },
+    {
+      "id": "R10_REPLAY_RESULTADO_ORIGINAL",
+      "passed": true
+    },
+    {
+      "id": "R10_REPLAY_CORRELACION_ACTUAL",
+      "passed": true
+    },
+    {
+      "id": "R11_CONSERVA_AUTORIA",
+      "passed": true
+    },
+    {
+      "id": "R10_RENUEVA_AUTORIA",
+      "passed": true
+    },
+    {
+      "id": "R10_REPLAY_SIN_DML_EVENTO",
+      "passed": true
+    },
+    {
+      "id": "OTRAS_TABLAS_RBAC_SIN_CAMBIOS",
+      "passed": true
+    },
+    {
+      "id": "DOS_EVENTOS_SIN_DUPLICADOS",
+      "passed": true
+    },
+    {
+      "id": "EVENTOS_ACTOR_OPERACION_CORRELACION",
+      "passed": true
+    },
+    {
+      "id": "GET-cierre",
+      "passed": true
+    },
+    {
+      "id": "AUDITORIA_HTTP_CONTRASTA_SQL",
+      "passed": true
+    }
+  ],
+  "snapshots": [
+    {
+      "issue": "SCRUM-506",
+      "recordedAtUtc": "2026-12-12T03:14:32.7678143Z",
+      "readOnly": true,
+      "identity": {
+        "base": "docuarchi",
+        "version": "5.1.37-community",
+        "puerto": 3306
+      },
+      "step": "antes",
+      "observed": {
+        "perfil": [
+          {
+            "id_perfil": 6,
+            "codigo": "E2E_RBAC_CONSULTA_A",
+            "activo": true
+          }
+        ],
+        "permiso": [
+          {
+            "id_permiso": 1,
+            "codigo": "ADM_MENU_VER",
+            "activo": true
+          }
+        ],
+        "relacion": [
+          {
+            "id_perfil": 6,
+            "id_permiso": 1,
+            "activo": true,
+            "asignado_por": 141,
+            "asignado_en": "2026-12-08T03:52:22"
+          }
+        ],
+        "impacto": [
+          {
+            "miembros_activos": 1,
+            "pertenece_actor": 0
+          }
+        ],
+        "autoridad": [
+          {
+            "codigo": "ADM_RBAC_ASIGNAR",
+            "vias_activas": 1
+          },
+          {
+            "codigo": "ADM_RBAC_CONSULTAR",
+            "vias_activas": 1
+          },
+          {
+            "codigo": "ADM_RBAC_REVOCAR",
+            "vias_activas": 1
+          }
+        ],
+        "eventos": []
+      },
+      "protected": {
+        "perfiles": {
+          "count": 6,
+          "sha256": "0215044aa1b9b1c083634a9b0a92d335d48fc74ff72c674fe058a911303ffbe5"
+        },
+        "permisos": {
+          "count": 17,
+          "sha256": "6fca5fa17165a756bb0b5249001dee29d1cfedc34d42e66959c5f0d058614ba0"
+        },
+        "membresias": {
+          "count": 5,
+          "sha256": "04cf34b667d8be9a60d2f1c9c5569ebf908272af325e3374bd03198198c6f037"
+        },
+        "otras_concesiones": {
+          "count": 19,
+          "sha256": "557e15a9c36e2352f7fafde5ce8400f7227c3141b8093e93139c92271d54d0e5"
+        },
+        "otros_eventos": {
+          "count": 13,
+          "sha256": "ea510c0804847dacf471a6ca9214e8515f1d782bc59d0c8bb6265a83a7d3d2ab"
+        },
+        "auditoria_historica": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "queries": {
+        "perfil": "SELECT id_perfil,codigo,activo FROM adm_perfil WHERE id_perfil=6 AND BINARY codigo=BINARY 'E2E_RBAC_CONSULTA_A'",
+        "permiso": "SELECT id_permiso,codigo,activo FROM adm_permiso WHERE id_permiso=1 AND BINARY codigo=BINARY 'ADM_MENU_VER'",
+        "relacion": "SELECT id_perfil,id_permiso,activo,asignado_por,asignado_en FROM adm_perfil_permiso WHERE id_perfil=6 AND id_permiso=1",
+        "impacto": "SELECT COUNT(*) AS miembros_activos,SUM(CASE WHEN id_Remit_Dest_Int=141 THEN 1 ELSE 0 END) AS pertenece_actor FROM adm_usuario_perfil WHERE id_perfil=6 AND activo=1",
+        "autoridad": "SELECT pe.codigo,COUNT(*) AS vias_activas FROM adm_usuario_perfil up JOIN adm_perfil p ON p.id_perfil=up.id_perfil AND p.activo=1 JOIN adm_perfil_permiso pp ON pp.id_perfil=p.id_perfil AND pp.activo=1 JOIN adm_permiso pe ON pe.id_permiso=pp.id_permiso AND pe.activo=1 WHERE up.id_Remit_Dest_Int=141 AND up.activo=1 AND pe.codigo IN ('ADM_RBAC_CONSULTAR','ADM_RBAC_ASIGNAR','ADM_RBAC_REVOCAR') GROUP BY pe.codigo ORDER BY pe.codigo",
+        "eventos": "SELECT id_evento,SHA1(clave_idempotencia) AS huella_clave,familia,operacion,perfil_codigo,permiso_codigo,id_actor,estado_anterior,estado_actual,cambio_aplicado,estado_http,request_id,fecha_utc FROM adm_rbac_gestion_evento WHERE id_perfil=6 AND BINARY permiso_codigo=BINARY 'ADM_MENU_VER' ORDER BY id_evento"
+      }
+    },
+    {
+      "issue": "SCRUM-506",
+      "recordedAtUtc": "2026-12-12T03:14:49.6648325Z",
+      "readOnly": true,
+      "identity": {
+        "base": "docuarchi",
+        "version": "5.1.37-community",
+        "puerto": 3306
+      },
+      "step": "precomando",
+      "observed": {
+        "perfil": [
+          {
+            "id_perfil": 6,
+            "codigo": "E2E_RBAC_CONSULTA_A",
+            "activo": true
+          }
+        ],
+        "permiso": [
+          {
+            "id_permiso": 1,
+            "codigo": "ADM_MENU_VER",
+            "activo": true
+          }
+        ],
+        "relacion": [
+          {
+            "id_perfil": 6,
+            "id_permiso": 1,
+            "activo": true,
+            "asignado_por": 141,
+            "asignado_en": "2026-12-08T03:52:22"
+          }
+        ],
+        "impacto": [
+          {
+            "miembros_activos": 1,
+            "pertenece_actor": 0
+          }
+        ],
+        "autoridad": [
+          {
+            "codigo": "ADM_RBAC_ASIGNAR",
+            "vias_activas": 1
+          },
+          {
+            "codigo": "ADM_RBAC_CONSULTAR",
+            "vias_activas": 1
+          },
+          {
+            "codigo": "ADM_RBAC_REVOCAR",
+            "vias_activas": 1
+          }
+        ],
+        "eventos": []
+      },
+      "protected": {
+        "perfiles": {
+          "count": 6,
+          "sha256": "0215044aa1b9b1c083634a9b0a92d335d48fc74ff72c674fe058a911303ffbe5"
+        },
+        "permisos": {
+          "count": 17,
+          "sha256": "6fca5fa17165a756bb0b5249001dee29d1cfedc34d42e66959c5f0d058614ba0"
+        },
+        "membresias": {
+          "count": 5,
+          "sha256": "04cf34b667d8be9a60d2f1c9c5569ebf908272af325e3374bd03198198c6f037"
+        },
+        "otras_concesiones": {
+          "count": 19,
+          "sha256": "557e15a9c36e2352f7fafde5ce8400f7227c3141b8093e93139c92271d54d0e5"
+        },
+        "otros_eventos": {
+          "count": 13,
+          "sha256": "ea510c0804847dacf471a6ca9214e8515f1d782bc59d0c8bb6265a83a7d3d2ab"
+        },
+        "auditoria_historica": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "queries": {
+        "perfil": "SELECT id_perfil,codigo,activo FROM adm_perfil WHERE id_perfil=6 AND BINARY codigo=BINARY 'E2E_RBAC_CONSULTA_A'",
+        "permiso": "SELECT id_permiso,codigo,activo FROM adm_permiso WHERE id_permiso=1 AND BINARY codigo=BINARY 'ADM_MENU_VER'",
+        "relacion": "SELECT id_perfil,id_permiso,activo,asignado_por,asignado_en FROM adm_perfil_permiso WHERE id_perfil=6 AND id_permiso=1",
+        "impacto": "SELECT COUNT(*) AS miembros_activos,SUM(CASE WHEN id_Remit_Dest_Int=141 THEN 1 ELSE 0 END) AS pertenece_actor FROM adm_usuario_perfil WHERE id_perfil=6 AND activo=1",
+        "autoridad": "SELECT pe.codigo,COUNT(*) AS vias_activas FROM adm_usuario_perfil up JOIN adm_perfil p ON p.id_perfil=up.id_perfil AND p.activo=1 JOIN adm_perfil_permiso pp ON pp.id_perfil=p.id_perfil AND pp.activo=1 JOIN adm_permiso pe ON pe.id_permiso=pp.id_permiso AND pe.activo=1 WHERE up.id_Remit_Dest_Int=141 AND up.activo=1 AND pe.codigo IN ('ADM_RBAC_CONSULTAR','ADM_RBAC_ASIGNAR','ADM_RBAC_REVOCAR') GROUP BY pe.codigo ORDER BY pe.codigo",
+        "eventos": "SELECT id_evento,SHA1(clave_idempotencia) AS huella_clave,familia,operacion,perfil_codigo,permiso_codigo,id_actor,estado_anterior,estado_actual,cambio_aplicado,estado_http,request_id,fecha_utc FROM adm_rbac_gestion_evento WHERE id_perfil=6 AND BINARY permiso_codigo=BINARY 'ADM_MENU_VER' ORDER BY id_evento"
+      }
+    },
+    {
+      "issue": "SCRUM-506",
+      "recordedAtUtc": "2026-12-12T03:14:52.5276782Z",
+      "readOnly": true,
+      "identity": {
+        "base": "docuarchi",
+        "version": "5.1.37-community",
+        "puerto": 3306
+      },
+      "step": "revocado",
+      "observed": {
+        "perfil": [
+          {
+            "id_perfil": 6,
+            "codigo": "E2E_RBAC_CONSULTA_A",
+            "activo": true
+          }
+        ],
+        "permiso": [
+          {
+            "id_permiso": 1,
+            "codigo": "ADM_MENU_VER",
+            "activo": true
+          }
+        ],
+        "relacion": [
+          {
+            "id_perfil": 6,
+            "id_permiso": 1,
+            "activo": false,
+            "asignado_por": 141,
+            "asignado_en": "2026-12-08T03:52:22"
+          }
+        ],
+        "impacto": [
+          {
+            "miembros_activos": 1,
+            "pertenece_actor": 0
+          }
+        ],
+        "autoridad": [
+          {
+            "codigo": "ADM_RBAC_ASIGNAR",
+            "vias_activas": 1
+          },
+          {
+            "codigo": "ADM_RBAC_CONSULTAR",
+            "vias_activas": 1
+          },
+          {
+            "codigo": "ADM_RBAC_REVOCAR",
+            "vias_activas": 1
+          }
+        ],
+        "eventos": [
+          {
+            "id_evento": 14,
+            "huella_clave": "f011bdf8bb24ff7157a024ec5d4f9efae5b21935",
+            "familia": "perfil_permiso",
+            "operacion": "revocar",
+            "perfil_codigo": "E2E_RBAC_CONSULTA_A",
+            "permiso_codigo": "ADM_MENU_VER",
+            "id_actor": 141,
+            "estado_anterior": "activo",
+            "estado_actual": "inactivo",
+            "cambio_aplicado": true,
+            "estado_http": 200,
+            "request_id": "0HNQNVO933CDJ:00000001",
+            "fecha_utc": "2026-12-12T03:14:49"
+          }
+        ]
+      },
+      "protected": {
+        "perfiles": {
+          "count": 6,
+          "sha256": "0215044aa1b9b1c083634a9b0a92d335d48fc74ff72c674fe058a911303ffbe5"
+        },
+        "permisos": {
+          "count": 17,
+          "sha256": "6fca5fa17165a756bb0b5249001dee29d1cfedc34d42e66959c5f0d058614ba0"
+        },
+        "membresias": {
+          "count": 5,
+          "sha256": "04cf34b667d8be9a60d2f1c9c5569ebf908272af325e3374bd03198198c6f037"
+        },
+        "otras_concesiones": {
+          "count": 19,
+          "sha256": "557e15a9c36e2352f7fafde5ce8400f7227c3141b8093e93139c92271d54d0e5"
+        },
+        "otros_eventos": {
+          "count": 13,
+          "sha256": "ea510c0804847dacf471a6ca9214e8515f1d782bc59d0c8bb6265a83a7d3d2ab"
+        },
+        "auditoria_historica": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "queries": {
+        "perfil": "SELECT id_perfil,codigo,activo FROM adm_perfil WHERE id_perfil=6 AND BINARY codigo=BINARY 'E2E_RBAC_CONSULTA_A'",
+        "permiso": "SELECT id_permiso,codigo,activo FROM adm_permiso WHERE id_permiso=1 AND BINARY codigo=BINARY 'ADM_MENU_VER'",
+        "relacion": "SELECT id_perfil,id_permiso,activo,asignado_por,asignado_en FROM adm_perfil_permiso WHERE id_perfil=6 AND id_permiso=1",
+        "impacto": "SELECT COUNT(*) AS miembros_activos,SUM(CASE WHEN id_Remit_Dest_Int=141 THEN 1 ELSE 0 END) AS pertenece_actor FROM adm_usuario_perfil WHERE id_perfil=6 AND activo=1",
+        "autoridad": "SELECT pe.codigo,COUNT(*) AS vias_activas FROM adm_usuario_perfil up JOIN adm_perfil p ON p.id_perfil=up.id_perfil AND p.activo=1 JOIN adm_perfil_permiso pp ON pp.id_perfil=p.id_perfil AND pp.activo=1 JOIN adm_permiso pe ON pe.id_permiso=pp.id_permiso AND pe.activo=1 WHERE up.id_Remit_Dest_Int=141 AND up.activo=1 AND pe.codigo IN ('ADM_RBAC_CONSULTAR','ADM_RBAC_ASIGNAR','ADM_RBAC_REVOCAR') GROUP BY pe.codigo ORDER BY pe.codigo",
+        "eventos": "SELECT id_evento,SHA1(clave_idempotencia) AS huella_clave,familia,operacion,perfil_codigo,permiso_codigo,id_actor,estado_anterior,estado_actual,cambio_aplicado,estado_http,request_id,fecha_utc FROM adm_rbac_gestion_evento WHERE id_perfil=6 AND BINARY permiso_codigo=BINARY 'ADM_MENU_VER' ORDER BY id_evento"
+      }
+    },
+    {
+      "issue": "SCRUM-506",
+      "recordedAtUtc": "2026-12-12T03:14:55.2960679Z",
+      "readOnly": true,
+      "identity": {
+        "base": "docuarchi",
+        "version": "5.1.37-community",
+        "puerto": 3306
+      },
+      "step": "cierre-ante-fallo",
+      "observed": {
+        "perfil": [
+          {
+            "id_perfil": 6,
+            "codigo": "E2E_RBAC_CONSULTA_A",
+            "activo": true
+          }
+        ],
+        "permiso": [
+          {
+            "id_permiso": 1,
+            "codigo": "ADM_MENU_VER",
+            "activo": true
+          }
+        ],
+        "relacion": [
+          {
+            "id_perfil": 6,
+            "id_permiso": 1,
+            "activo": false,
+            "asignado_por": 141,
+            "asignado_en": "2026-12-08T03:52:22"
+          }
+        ],
+        "impacto": [
+          {
+            "miembros_activos": 1,
+            "pertenece_actor": 0
+          }
+        ],
+        "autoridad": [
+          {
+            "codigo": "ADM_RBAC_ASIGNAR",
+            "vias_activas": 1
+          },
+          {
+            "codigo": "ADM_RBAC_CONSULTAR",
+            "vias_activas": 1
+          },
+          {
+            "codigo": "ADM_RBAC_REVOCAR",
+            "vias_activas": 1
+          }
+        ],
+        "eventos": [
+          {
+            "id_evento": 14,
+            "huella_clave": "f011bdf8bb24ff7157a024ec5d4f9efae5b21935",
+            "familia": "perfil_permiso",
+            "operacion": "revocar",
+            "perfil_codigo": "E2E_RBAC_CONSULTA_A",
+            "permiso_codigo": "ADM_MENU_VER",
+            "id_actor": 141,
+            "estado_anterior": "activo",
+            "estado_actual": "inactivo",
+            "cambio_aplicado": true,
+            "estado_http": 200,
+            "request_id": "0HNQNVO933CDJ:00000001",
+            "fecha_utc": "2026-12-12T03:14:49"
+          }
+        ]
+      },
+      "protected": {
+        "perfiles": {
+          "count": 6,
+          "sha256": "0215044aa1b9b1c083634a9b0a92d335d48fc74ff72c674fe058a911303ffbe5"
+        },
+        "permisos": {
+          "count": 17,
+          "sha256": "6fca5fa17165a756bb0b5249001dee29d1cfedc34d42e66959c5f0d058614ba0"
+        },
+        "membresias": {
+          "count": 5,
+          "sha256": "04cf34b667d8be9a60d2f1c9c5569ebf908272af325e3374bd03198198c6f037"
+        },
+        "otras_concesiones": {
+          "count": 19,
+          "sha256": "557e15a9c36e2352f7fafde5ce8400f7227c3141b8093e93139c92271d54d0e5"
+        },
+        "otros_eventos": {
+          "count": 13,
+          "sha256": "ea510c0804847dacf471a6ca9214e8515f1d782bc59d0c8bb6265a83a7d3d2ab"
+        },
+        "auditoria_historica": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "queries": {
+        "perfil": "SELECT id_perfil,codigo,activo FROM adm_perfil WHERE id_perfil=6 AND BINARY codigo=BINARY 'E2E_RBAC_CONSULTA_A'",
+        "permiso": "SELECT id_permiso,codigo,activo FROM adm_permiso WHERE id_permiso=1 AND BINARY codigo=BINARY 'ADM_MENU_VER'",
+        "relacion": "SELECT id_perfil,id_permiso,activo,asignado_por,asignado_en FROM adm_perfil_permiso WHERE id_perfil=6 AND id_permiso=1",
+        "impacto": "SELECT COUNT(*) AS miembros_activos,SUM(CASE WHEN id_Remit_Dest_Int=141 THEN 1 ELSE 0 END) AS pertenece_actor FROM adm_usuario_perfil WHERE id_perfil=6 AND activo=1",
+        "autoridad": "SELECT pe.codigo,COUNT(*) AS vias_activas FROM adm_usuario_perfil up JOIN adm_perfil p ON p.id_perfil=up.id_perfil AND p.activo=1 JOIN adm_perfil_permiso pp ON pp.id_perfil=p.id_perfil AND pp.activo=1 JOIN adm_permiso pe ON pe.id_permiso=pp.id_permiso AND pe.activo=1 WHERE up.id_Remit_Dest_Int=141 AND up.activo=1 AND pe.codigo IN ('ADM_RBAC_CONSULTAR','ADM_RBAC_ASIGNAR','ADM_RBAC_REVOCAR') GROUP BY pe.codigo ORDER BY pe.codigo",
+        "eventos": "SELECT id_evento,SHA1(clave_idempotencia) AS huella_clave,familia,operacion,perfil_codigo,permiso_codigo,id_actor,estado_anterior,estado_actual,cambio_aplicado,estado_http,request_id,fecha_utc FROM adm_rbac_gestion_evento WHERE id_perfil=6 AND BINARY permiso_codigo=BINARY 'ADM_MENU_VER' ORDER BY id_evento"
+      }
+    },
+    {
+      "issue": "SCRUM-506",
+      "recordedAtUtc": "2026-12-12T03:17:11.5650598Z",
+      "readOnly": true,
+      "identity": {
+        "base": "docuarchi",
+        "version": "5.1.37-community",
+        "puerto": 3306
+      },
+      "step": "revocado-reanudacion",
+      "observed": {
+        "perfil": [
+          {
+            "id_perfil": 6,
+            "codigo": "E2E_RBAC_CONSULTA_A",
+            "activo": true
+          }
+        ],
+        "permiso": [
+          {
+            "id_permiso": 1,
+            "codigo": "ADM_MENU_VER",
+            "activo": true
+          }
+        ],
+        "relacion": [
+          {
+            "id_perfil": 6,
+            "id_permiso": 1,
+            "activo": false,
+            "asignado_por": 141,
+            "asignado_en": "2026-12-08T03:52:22"
+          }
+        ],
+        "impacto": [
+          {
+            "miembros_activos": 1,
+            "pertenece_actor": 0
+          }
+        ],
+        "autoridad": [
+          {
+            "codigo": "ADM_RBAC_ASIGNAR",
+            "vias_activas": 1
+          },
+          {
+            "codigo": "ADM_RBAC_CONSULTAR",
+            "vias_activas": 1
+          },
+          {
+            "codigo": "ADM_RBAC_REVOCAR",
+            "vias_activas": 1
+          }
+        ],
+        "eventos": [
+          {
+            "id_evento": 14,
+            "huella_clave": "f011bdf8bb24ff7157a024ec5d4f9efae5b21935",
+            "familia": "perfil_permiso",
+            "operacion": "revocar",
+            "perfil_codigo": "E2E_RBAC_CONSULTA_A",
+            "permiso_codigo": "ADM_MENU_VER",
+            "id_actor": 141,
+            "estado_anterior": "activo",
+            "estado_actual": "inactivo",
+            "cambio_aplicado": true,
+            "estado_http": 200,
+            "request_id": "0HNQNVO933CDJ:00000001",
+            "fecha_utc": "2026-12-12T03:14:49"
+          }
+        ]
+      },
+      "protected": {
+        "perfiles": {
+          "count": 6,
+          "sha256": "0215044aa1b9b1c083634a9b0a92d335d48fc74ff72c674fe058a911303ffbe5"
+        },
+        "permisos": {
+          "count": 17,
+          "sha256": "6fca5fa17165a756bb0b5249001dee29d1cfedc34d42e66959c5f0d058614ba0"
+        },
+        "membresias": {
+          "count": 5,
+          "sha256": "04cf34b667d8be9a60d2f1c9c5569ebf908272af325e3374bd03198198c6f037"
+        },
+        "otras_concesiones": {
+          "count": 19,
+          "sha256": "557e15a9c36e2352f7fafde5ce8400f7227c3141b8093e93139c92271d54d0e5"
+        },
+        "otros_eventos": {
+          "count": 13,
+          "sha256": "ea510c0804847dacf471a6ca9214e8515f1d782bc59d0c8bb6265a83a7d3d2ab"
+        },
+        "auditoria_historica": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "queries": {
+        "perfil": "SELECT id_perfil,codigo,activo FROM adm_perfil WHERE id_perfil=6 AND BINARY codigo=BINARY 'E2E_RBAC_CONSULTA_A'",
+        "permiso": "SELECT id_permiso,codigo,activo FROM adm_permiso WHERE id_permiso=1 AND BINARY codigo=BINARY 'ADM_MENU_VER'",
+        "relacion": "SELECT id_perfil,id_permiso,activo,asignado_por,asignado_en FROM adm_perfil_permiso WHERE id_perfil=6 AND id_permiso=1",
+        "impacto": "SELECT COUNT(*) AS miembros_activos,SUM(CASE WHEN id_Remit_Dest_Int=141 THEN 1 ELSE 0 END) AS pertenece_actor FROM adm_usuario_perfil WHERE id_perfil=6 AND activo=1",
+        "autoridad": "SELECT pe.codigo,COUNT(*) AS vias_activas FROM adm_usuario_perfil up JOIN adm_perfil p ON p.id_perfil=up.id_perfil AND p.activo=1 JOIN adm_perfil_permiso pp ON pp.id_perfil=p.id_perfil AND pp.activo=1 JOIN adm_permiso pe ON pe.id_permiso=pp.id_permiso AND pe.activo=1 WHERE up.id_Remit_Dest_Int=141 AND up.activo=1 AND pe.codigo IN ('ADM_RBAC_CONSULTAR','ADM_RBAC_ASIGNAR','ADM_RBAC_REVOCAR') GROUP BY pe.codigo ORDER BY pe.codigo",
+        "eventos": "SELECT id_evento,SHA1(clave_idempotencia) AS huella_clave,familia,operacion,perfil_codigo,permiso_codigo,id_actor,estado_anterior,estado_actual,cambio_aplicado,estado_http,request_id,fecha_utc FROM adm_rbac_gestion_evento WHERE id_perfil=6 AND BINARY permiso_codigo=BINARY 'ADM_MENU_VER' ORDER BY id_evento"
+      }
+    },
+    {
+      "issue": "SCRUM-506",
+      "recordedAtUtc": "2026-12-12T03:17:14.5049015Z",
+      "readOnly": true,
+      "identity": {
+        "base": "docuarchi",
+        "version": "5.1.37-community",
+        "puerto": 3306
+      },
+      "step": "reactivado",
+      "observed": {
+        "perfil": [
+          {
+            "id_perfil": 6,
+            "codigo": "E2E_RBAC_CONSULTA_A",
+            "activo": true
+          }
+        ],
+        "permiso": [
+          {
+            "id_permiso": 1,
+            "codigo": "ADM_MENU_VER",
+            "activo": true
+          }
+        ],
+        "relacion": [
+          {
+            "id_perfil": 6,
+            "id_permiso": 1,
+            "activo": true,
+            "asignado_por": 141,
+            "asignado_en": "2026-12-12T03:17:11"
+          }
+        ],
+        "impacto": [
+          {
+            "miembros_activos": 1,
+            "pertenece_actor": 0
+          }
+        ],
+        "autoridad": [
+          {
+            "codigo": "ADM_RBAC_ASIGNAR",
+            "vias_activas": 1
+          },
+          {
+            "codigo": "ADM_RBAC_CONSULTAR",
+            "vias_activas": 1
+          },
+          {
+            "codigo": "ADM_RBAC_REVOCAR",
+            "vias_activas": 1
+          }
+        ],
+        "eventos": [
+          {
+            "id_evento": 14,
+            "huella_clave": "f011bdf8bb24ff7157a024ec5d4f9efae5b21935",
+            "familia": "perfil_permiso",
+            "operacion": "revocar",
+            "perfil_codigo": "E2E_RBAC_CONSULTA_A",
+            "permiso_codigo": "ADM_MENU_VER",
+            "id_actor": 141,
+            "estado_anterior": "activo",
+            "estado_actual": "inactivo",
+            "cambio_aplicado": true,
+            "estado_http": 200,
+            "request_id": "0HNQNVO933CDJ:00000001",
+            "fecha_utc": "2026-12-12T03:14:49"
+          },
+          {
+            "id_evento": 15,
+            "huella_clave": "d417266f91c53b675bf69fb7c90ac6dd6830c223",
+            "familia": "perfil_permiso",
+            "operacion": "asignar",
+            "perfil_codigo": "E2E_RBAC_CONSULTA_A",
+            "permiso_codigo": "ADM_MENU_VER",
+            "id_actor": 141,
+            "estado_anterior": "inactivo",
+            "estado_actual": "activo",
+            "cambio_aplicado": true,
+            "estado_http": 200,
+            "request_id": "0HNQNVPJOD4PD:00000001",
+            "fecha_utc": "2026-12-12T03:17:11"
+          }
+        ]
+      },
+      "protected": {
+        "perfiles": {
+          "count": 6,
+          "sha256": "0215044aa1b9b1c083634a9b0a92d335d48fc74ff72c674fe058a911303ffbe5"
+        },
+        "permisos": {
+          "count": 17,
+          "sha256": "6fca5fa17165a756bb0b5249001dee29d1cfedc34d42e66959c5f0d058614ba0"
+        },
+        "membresias": {
+          "count": 5,
+          "sha256": "04cf34b667d8be9a60d2f1c9c5569ebf908272af325e3374bd03198198c6f037"
+        },
+        "otras_concesiones": {
+          "count": 19,
+          "sha256": "557e15a9c36e2352f7fafde5ce8400f7227c3141b8093e93139c92271d54d0e5"
+        },
+        "otros_eventos": {
+          "count": 13,
+          "sha256": "ea510c0804847dacf471a6ca9214e8515f1d782bc59d0c8bb6265a83a7d3d2ab"
+        },
+        "auditoria_historica": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "queries": {
+        "perfil": "SELECT id_perfil,codigo,activo FROM adm_perfil WHERE id_perfil=6 AND BINARY codigo=BINARY 'E2E_RBAC_CONSULTA_A'",
+        "permiso": "SELECT id_permiso,codigo,activo FROM adm_permiso WHERE id_permiso=1 AND BINARY codigo=BINARY 'ADM_MENU_VER'",
+        "relacion": "SELECT id_perfil,id_permiso,activo,asignado_por,asignado_en FROM adm_perfil_permiso WHERE id_perfil=6 AND id_permiso=1",
+        "impacto": "SELECT COUNT(*) AS miembros_activos,SUM(CASE WHEN id_Remit_Dest_Int=141 THEN 1 ELSE 0 END) AS pertenece_actor FROM adm_usuario_perfil WHERE id_perfil=6 AND activo=1",
+        "autoridad": "SELECT pe.codigo,COUNT(*) AS vias_activas FROM adm_usuario_perfil up JOIN adm_perfil p ON p.id_perfil=up.id_perfil AND p.activo=1 JOIN adm_perfil_permiso pp ON pp.id_perfil=p.id_perfil AND pp.activo=1 JOIN adm_permiso pe ON pe.id_permiso=pp.id_permiso AND pe.activo=1 WHERE up.id_Remit_Dest_Int=141 AND up.activo=1 AND pe.codigo IN ('ADM_RBAC_CONSULTAR','ADM_RBAC_ASIGNAR','ADM_RBAC_REVOCAR') GROUP BY pe.codigo ORDER BY pe.codigo",
+        "eventos": "SELECT id_evento,SHA1(clave_idempotencia) AS huella_clave,familia,operacion,perfil_codigo,permiso_codigo,id_actor,estado_anterior,estado_actual,cambio_aplicado,estado_http,request_id,fecha_utc FROM adm_rbac_gestion_evento WHERE id_perfil=6 AND BINARY permiso_codigo=BINARY 'ADM_MENU_VER' ORDER BY id_evento"
+      }
+    },
+    {
+      "issue": "SCRUM-506",
+      "recordedAtUtc": "2026-12-12T03:17:17.4223949Z",
+      "readOnly": true,
+      "identity": {
+        "base": "docuarchi",
+        "version": "5.1.37-community",
+        "puerto": 3306
+      },
+      "step": "cierre",
+      "observed": {
+        "perfil": [
+          {
+            "id_perfil": 6,
+            "codigo": "E2E_RBAC_CONSULTA_A",
+            "activo": true
+          }
+        ],
+        "permiso": [
+          {
+            "id_permiso": 1,
+            "codigo": "ADM_MENU_VER",
+            "activo": true
+          }
+        ],
+        "relacion": [
+          {
+            "id_perfil": 6,
+            "id_permiso": 1,
+            "activo": true,
+            "asignado_por": 141,
+            "asignado_en": "2026-12-12T03:17:11"
+          }
+        ],
+        "impacto": [
+          {
+            "miembros_activos": 1,
+            "pertenece_actor": 0
+          }
+        ],
+        "autoridad": [
+          {
+            "codigo": "ADM_RBAC_ASIGNAR",
+            "vias_activas": 1
+          },
+          {
+            "codigo": "ADM_RBAC_CONSULTAR",
+            "vias_activas": 1
+          },
+          {
+            "codigo": "ADM_RBAC_REVOCAR",
+            "vias_activas": 1
+          }
+        ],
+        "eventos": [
+          {
+            "id_evento": 14,
+            "huella_clave": "f011bdf8bb24ff7157a024ec5d4f9efae5b21935",
+            "familia": "perfil_permiso",
+            "operacion": "revocar",
+            "perfil_codigo": "E2E_RBAC_CONSULTA_A",
+            "permiso_codigo": "ADM_MENU_VER",
+            "id_actor": 141,
+            "estado_anterior": "activo",
+            "estado_actual": "inactivo",
+            "cambio_aplicado": true,
+            "estado_http": 200,
+            "request_id": "0HNQNVO933CDJ:00000001",
+            "fecha_utc": "2026-12-12T03:14:49"
+          },
+          {
+            "id_evento": 15,
+            "huella_clave": "d417266f91c53b675bf69fb7c90ac6dd6830c223",
+            "familia": "perfil_permiso",
+            "operacion": "asignar",
+            "perfil_codigo": "E2E_RBAC_CONSULTA_A",
+            "permiso_codigo": "ADM_MENU_VER",
+            "id_actor": 141,
+            "estado_anterior": "inactivo",
+            "estado_actual": "activo",
+            "cambio_aplicado": true,
+            "estado_http": 200,
+            "request_id": "0HNQNVPJOD4PD:00000001",
+            "fecha_utc": "2026-12-12T03:17:11"
+          }
+        ]
+      },
+      "protected": {
+        "perfiles": {
+          "count": 6,
+          "sha256": "0215044aa1b9b1c083634a9b0a92d335d48fc74ff72c674fe058a911303ffbe5"
+        },
+        "permisos": {
+          "count": 17,
+          "sha256": "6fca5fa17165a756bb0b5249001dee29d1cfedc34d42e66959c5f0d058614ba0"
+        },
+        "membresias": {
+          "count": 5,
+          "sha256": "04cf34b667d8be9a60d2f1c9c5569ebf908272af325e3374bd03198198c6f037"
+        },
+        "otras_concesiones": {
+          "count": 19,
+          "sha256": "557e15a9c36e2352f7fafde5ce8400f7227c3141b8093e93139c92271d54d0e5"
+        },
+        "otros_eventos": {
+          "count": 13,
+          "sha256": "ea510c0804847dacf471a6ca9214e8515f1d782bc59d0c8bb6265a83a7d3d2ab"
+        },
+        "auditoria_historica": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "queries": {
+        "perfil": "SELECT id_perfil,codigo,activo FROM adm_perfil WHERE id_perfil=6 AND BINARY codigo=BINARY 'E2E_RBAC_CONSULTA_A'",
+        "permiso": "SELECT id_permiso,codigo,activo FROM adm_permiso WHERE id_permiso=1 AND BINARY codigo=BINARY 'ADM_MENU_VER'",
+        "relacion": "SELECT id_perfil,id_permiso,activo,asignado_por,asignado_en FROM adm_perfil_permiso WHERE id_perfil=6 AND id_permiso=1",
+        "impacto": "SELECT COUNT(*) AS miembros_activos,SUM(CASE WHEN id_Remit_Dest_Int=141 THEN 1 ELSE 0 END) AS pertenece_actor FROM adm_usuario_perfil WHERE id_perfil=6 AND activo=1",
+        "autoridad": "SELECT pe.codigo,COUNT(*) AS vias_activas FROM adm_usuario_perfil up JOIN adm_perfil p ON p.id_perfil=up.id_perfil AND p.activo=1 JOIN adm_perfil_permiso pp ON pp.id_perfil=p.id_perfil AND pp.activo=1 JOIN adm_permiso pe ON pe.id_permiso=pp.id_permiso AND pe.activo=1 WHERE up.id_Remit_Dest_Int=141 AND up.activo=1 AND pe.codigo IN ('ADM_RBAC_CONSULTAR','ADM_RBAC_ASIGNAR','ADM_RBAC_REVOCAR') GROUP BY pe.codigo ORDER BY pe.codigo",
+        "eventos": "SELECT id_evento,SHA1(clave_idempotencia) AS huella_clave,familia,operacion,perfil_codigo,permiso_codigo,id_actor,estado_anterior,estado_actual,cambio_aplicado,estado_http,request_id,fecha_utc FROM adm_rbac_gestion_evento WHERE id_perfil=6 AND BINARY permiso_codigo=BINARY 'ADM_MENU_VER' ORDER BY id_evento"
+      }
+    }
+  ],
+  "intents": [
+    {
+      "operation": "revocar",
+      "route": "/perfiles/E2E_RBAC_CONSULTA_A/permisos/ADM_MENU_VER/revocar",
+      "body": {
+        "motivo": "SCRUM-506: recorrido real autorizado; revocar temporalmente ADM_MENU_VER en E2E_RBAC_CONSULTA_A.",
+        "estadoEsperado": "activo"
+      }
+    },
+    {
+      "operation": "asignar",
+      "route": "/perfiles/E2E_RBAC_CONSULTA_A/permisos/ADM_MENU_VER/asignar",
+      "body": {
+        "motivo": "SCRUM-506: recorrido real autorizado; reactivar ADM_MENU_VER y recuperar el acceso en E2E_RBAC_CONSULTA_A.",
+        "estadoEsperado": "inactivo"
+      }
+    }
+  ],
+  "hostStopped": true,
+  "limits": [
+    "No ejecuta navegador ni certifica React o despliegue remoto.",
+    "La reactivación renueva la autoría/fecha de asignación y conserva auditoría real.",
+    "El login conserva sus efectos normales; la verificación de ausencia de otros cambios se limita a las tablas RBAC indicadas."
+  ],
+  "sources": [
+    {
+      "repo": "DocuArchiCore",
+      "sha": "d3b36999d4677a5d4b59b1fe31bba4d2ff1ce2b8"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "089aa348c26caac1ee024e8639c5b43e34906444"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sha": "91986e014d85f2fcd8024fb8f483210d4d914299"
+    },
+    {
+      "repo": "MiApp.Models",
+      "sha": "8c889cdc50a9b632ecb5a3dba65c83a1eae19c29"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "688b7b6f6d9cbc4f1bf35c43d6c704837cbedb78"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "8fbfd8e3f850a5093d2bb52db3194f384f7957fd"
+    }
+  ],
+  "before": {
+    "relation": {
+      "id_perfil": 6,
+      "id_permiso": 1,
+      "activo": true,
+      "asignado_por": 141,
+      "asignado_en": "2026-12-08T03:52:22"
+    },
+    "auditEvents": 0,
+    "activeMembers": 1
+  },
+  "host": {
+    "baseUrl": "http://127.0.0.1:6674",
+    "pid": 25948,
+    "startedAtUtc": "2026-12-12T03:17:07.465Z",
+    "localDeliveryVerified": true
+  },
+  "recovery": {
+    "reason": "El proveedor retornó SHA1 como byte[]; se normaliza a ASCII sin cambiar las intenciones.",
+    "resumedAtUtc": "2026-12-12T03:16:57.617Z",
+    "originalHostStopped": true,
+    "interruptionObservedActive": 0
+  },
+  "after": {
+    "relation": {
+      "id_perfil": 6,
+      "id_permiso": 1,
+      "activo": true,
+      "asignado_por": 141,
+      "asignado_en": "2026-12-12T03:17:11"
+    },
+    "auditEvents": 2,
+    "newEvents": [
+      {
+        "id_evento": 14,
+        "huella_clave": "f011bdf8bb24ff7157a024ec5d4f9efae5b21935",
+        "familia": "perfil_permiso",
+        "operacion": "revocar",
+        "perfil_codigo": "E2E_RBAC_CONSULTA_A",
+        "permiso_codigo": "ADM_MENU_VER",
+        "id_actor": 141,
+        "estado_anterior": "activo",
+        "estado_actual": "inactivo",
+        "cambio_aplicado": true,
+        "estado_http": 200,
+        "request_id": "0HNQNVO933CDJ:00000001",
+        "fecha_utc": "2026-12-12T03:14:49"
+      },
+      {
+        "id_evento": 15,
+        "huella_clave": "d417266f91c53b675bf69fb7c90ac6dd6830c223",
+        "familia": "perfil_permiso",
+        "operacion": "asignar",
+        "perfil_codigo": "E2E_RBAC_CONSULTA_A",
+        "permiso_codigo": "ADM_MENU_VER",
+        "id_actor": 141,
+        "estado_anterior": "inactivo",
+        "estado_actual": "activo",
+        "cambio_aplicado": true,
+        "estado_http": 200,
+        "request_id": "0HNQNVPJOD4PD:00000001",
+        "fecha_utc": "2026-12-12T03:17:11"
+      }
+    ],
+    "activeMembers": 1,
+    "otherRbacRowsUnchanged": true
+  },
+  "completedAtUtc": "2026-12-12T03:17:17.618Z"
+}

@@ -1,0 +1,67 @@
+{
+  "issue": "SCRUM-506",
+  "status": "passed",
+  "recordedAtUtc": "2026-12-12T03:24:39.955334+00:00",
+  "realE2E": {
+    "requests": 7,
+    "assertions": 24,
+    "events": [
+      14,
+      15
+    ],
+    "finalActive": true,
+    "hostStopped": true,
+    "resultPath": "Docs/Architecture/Administracion/Core/SCRUM-506-api-permisos-perfil/evidencias/e2e-base-real-autorizada.json",
+    "resultSha256": "d9324ed1ce7261344012e3ffd8280e63e9f9d021e452a3d3624cbe78afdb7766",
+    "sourcesTested": [
+      {
+        "repo": "DocuArchiCore",
+        "sha": "d3b36999d4677a5d4b59b1fe31bba4d2ff1ce2b8"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "sha": "089aa348c26caac1ee024e8639c5b43e34906444"
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "sha": "91986e014d85f2fcd8024fb8f483210d4d914299"
+      },
+      {
+        "repo": "MiApp.Models",
+        "sha": "8c889cdc50a9b632ecb5a3dba65c83a1eae19c29"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "sha": "688b7b6f6d9cbc4f1bf35c43d6c704837cbedb78"
+      },
+      {
+        "repo": "MiApp.Services",
+        "sha": "8fbfd8e3f850a5093d2bb52db3194f384f7957fd"
+      }
+    ]
+  },
+  "protectedLocalFiles": [
+    {
+      "path": "../DocuArchi.Api/appsettings.Development.json",
+      "sha256": "6c5369519d95ef8650c3b997d764f56c73bdb195cf1b2b543a95e003c968780b",
+      "preservado": true
+    },
+    {
+      "path": "../DocuArchi.Api/DocuArchi.Api.csproj.user",
+      "sha256": "7e8e8b9ed737465091f51058e256c51e1ae9b40a366eea4d6b60e186a6ca7788",
+      "preservado": true
+    },
+    {
+      "path": "../DocuArchiCore.Abstractions/packages.lock.json",
+      "sha256": "a4364d81a6de2707d66fbced18fbbc926c882ab96e1d1aebbb17e871285b9d75",
+      "preservado": true
+    }
+  ],
+  "generatedReferences": "1628 DLL preservadas en cuatro carpetas .tmp/scrum506-doc-references; exclusión solo en .git/info/exclude de esos cuatro repos. No cambia fuente ni CI.",
+  "limits": [
+    "Base real con registros E2E preexistentes, no perfiles de negocio.",
+    "Recorrido de API; sin navegador ni certificación React/despliegue remoto.",
+    "El verificador se reanudó por SHA1 como bytes; conserva las mismas claves/intenciones.",
+    "Login conserva efectos normales; ausencia de otros cambios limitada a tablas RBAC contrastadas."
+  ]
+}

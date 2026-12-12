@@ -1,0 +1,239 @@
+{
+    "issue":  "SCRUM-506",
+    "estado":  "passed",
+    "fecha_utc":  "2026-12-12T00:19:44.6383354Z",
+    "autenticacion":  "login real existente; JWT solo en memoria",
+    "entorno":  "Production",
+    "transporte":  "HTTP TCP",
+    "mocks":  false,
+    "apis":  [
+                 {
+                     "api":  "R10",
+                     "method":  "POST",
+                     "route":  "/perfiles/{perfilCodigo}/permisos/{permisoCodigo}/asignar",
+                     "outcome":  "passed",
+                     "transitionVerified":  true,
+                     "replayVerified":  true,
+                     "denialVerified":  true
+                 },
+                 {
+                     "api":  "R11",
+                     "method":  "POST",
+                     "route":  "/perfiles/{perfilCodigo}/permisos/{permisoCodigo}/revocar",
+                     "outcome":  "passed",
+                     "transitionVerified":  true,
+                     "replayVerified":  true,
+                     "denialVerified":  true
+                 }
+             ],
+    "solicitudes":  22,
+    "pasos":  [
+                  {
+                      "id":  "R10-cambio",
+                      "api":  "R10",
+                      "method":  "POST",
+                      "statusCode":  200,
+                      "expected":  200,
+                      "passed":  true,
+                      "requestId":  "0HNQNSMD3HV10:00000002"
+                  },
+                  {
+                      "id":  "R10-replay",
+                      "api":  "R10",
+                      "method":  "POST",
+                      "statusCode":  200,
+                      "expected":  200,
+                      "passed":  true,
+                      "requestId":  "0HNQNSMD3HV10:00000003"
+                  },
+                  {
+                      "id":  "R10-sin-capacidad",
+                      "api":  "R10",
+                      "method":  "POST",
+                      "statusCode":  403,
+                      "expected":  403,
+                      "passed":  true,
+                      "requestId":  "0HNQNSMD3HV10:00000004"
+                  },
+                  {
+                      "id":  "R10-sin-token",
+                      "api":  "R10",
+                      "method":  "POST",
+                      "statusCode":  401,
+                      "expected":  401,
+                      "passed":  true,
+                      "requestId":  "0HNQNSMD3HV10:00000005"
+                  },
+                  {
+                      "id":  "R10-noop",
+                      "api":  "R10",
+                      "method":  "POST",
+                      "statusCode":  200,
+                      "expected":  200,
+                      "passed":  true,
+                      "requestId":  "0HNQNSMD3HV10:00000006"
+                  },
+                  {
+                      "id":  "R10-expectativa-divergente",
+                      "api":  "R10",
+                      "method":  "POST",
+                      "statusCode":  409,
+                      "expected":  409,
+                      "passed":  true,
+                      "requestId":  "0HNQNSMD3HV10:00000007"
+                  },
+                  {
+                      "id":  "R10-key-divergente",
+                      "api":  "R10",
+                      "method":  "POST",
+                      "statusCode":  409,
+                      "expected":  409,
+                      "passed":  true,
+                      "requestId":  "0HNQNSMD3HV10:00000008"
+                  },
+                  {
+                      "id":  "R11-cambio",
+                      "api":  "R11",
+                      "method":  "POST",
+                      "statusCode":  200,
+                      "expected":  200,
+                      "passed":  true,
+                      "requestId":  "0HNQNSMD3HV10:00000009"
+                  },
+                  {
+                      "id":  "R11-replay",
+                      "api":  "R11",
+                      "method":  "POST",
+                      "statusCode":  200,
+                      "expected":  200,
+                      "passed":  true,
+                      "requestId":  "0HNQNSMD3HV10:0000000A"
+                  },
+                  {
+                      "id":  "R11-sin-capacidad",
+                      "api":  "R11",
+                      "method":  "POST",
+                      "statusCode":  403,
+                      "expected":  403,
+                      "passed":  true,
+                      "requestId":  "0HNQNSMD3HV10:0000000B"
+                  },
+                  {
+                      "id":  "R11-sin-token",
+                      "api":  "R11",
+                      "method":  "POST",
+                      "statusCode":  401,
+                      "expected":  401,
+                      "passed":  true,
+                      "requestId":  "0HNQNSMD3HV10:0000000C"
+                  },
+                  {
+                      "id":  "R11-noop",
+                      "api":  "R11",
+                      "method":  "POST",
+                      "statusCode":  200,
+                      "expected":  200,
+                      "passed":  true,
+                      "requestId":  "0HNQNSMD3HV10:0000000D"
+                  },
+                  {
+                      "id":  "R10-reactivar",
+                      "api":  "R10",
+                      "method":  "POST",
+                      "statusCode":  200,
+                      "expected":  200,
+                      "passed":  true,
+                      "requestId":  "0HNQNSMD3HV10:0000000E"
+                  },
+                  {
+                      "id":  "R11-revocar-reactivado",
+                      "api":  "R11",
+                      "method":  "POST",
+                      "statusCode":  200,
+                      "expected":  200,
+                      "passed":  true,
+                      "requestId":  "0HNQNSMD3HV10:0000000F"
+                  },
+                  {
+                      "id":  "R11-ausente",
+                      "api":  "R11",
+                      "method":  "POST",
+                      "statusCode":  200,
+                      "expected":  200,
+                      "passed":  true,
+                      "requestId":  "0HNQNSMD3HV10:00000010"
+                  },
+                  {
+                      "id":  "R10-body-actor",
+                      "api":  "R10",
+                      "method":  "POST",
+                      "statusCode":  400,
+                      "expected":  400,
+                      "passed":  true,
+                      "requestId":  "0HNQNSMD3HV10:00000011"
+                  },
+                  {
+                      "id":  "R10-query-alias",
+                      "api":  "R10",
+                      "method":  "POST",
+                      "statusCode":  400,
+                      "expected":  400,
+                      "passed":  true,
+                      "requestId":  "0HNQNSMD3HV10:00000012"
+                  },
+                  {
+                      "id":  "R10-key-invalida",
+                      "api":  "R10",
+                      "method":  "POST",
+                      "statusCode":  400,
+                      "expected":  400,
+                      "passed":  true,
+                      "requestId":  "0HNQNSMD3HV10:00000013"
+                  },
+                  {
+                      "id":  "R10-permiso-reservado",
+                      "api":  "R10",
+                      "method":  "POST",
+                      "statusCode":  403,
+                      "expected":  403,
+                      "passed":  true,
+                      "requestId":  "0HNQNSMD3HV10:00000014"
+                  },
+                  {
+                      "id":  "R16-eventos",
+                      "api":  "R16",
+                      "method":  "GET",
+                      "statusCode":  200,
+                      "expected":  200,
+                      "passed":  true,
+                      "requestId":  "0HNQNSMD3HV10:00000015"
+                  },
+                  {
+                      "id":  "R10-jwt-anterior-replay",
+                      "api":  "R10",
+                      "method":  "POST",
+                      "statusCode":  403,
+                      "expected":  403,
+                      "passed":  true,
+                      "requestId":  "0HNQNSMD3HV10:00000016"
+                  },
+                  {
+                      "id":  "R11-jwt-anterior-replay",
+                      "api":  "R11",
+                      "method":  "POST",
+                      "statusCode":  403,
+                      "expected":  403,
+                      "passed":  true,
+                      "requestId":  "0HNQNSMD3HV10:00000017"
+                  }
+              ],
+    "eventos_perfil":  6,
+    "eventos_ausencia":  1,
+    "escrituras_rbac_docuarchi":  0,
+    "host_detenido":  true,
+    "fixture":  "scrum504_fixture_4237330cad9e",
+    "limites":  [
+                    "El login usa el host autorizado configurado; todas las mutaciones R10/R11 usan el fixture independiente",
+                    "No acredita React ni despliegue productivo"
+                ]
+}

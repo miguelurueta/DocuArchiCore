@@ -1,0 +1,88 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SCRUM-506 E2E real</title><style>body{font:16px system-ui;max-width:1100px;margin:40px auto;padding:0 24px;color:#182433;background:#f4f7fa}article{background:white;border-radius:12px;padding:28px}table{border-collapse:collapse;width:100%;margin:20px 0}th,td{text-align:left;padding:10px;border-bottom:1px solid #dce3eb}pre{overflow:auto;background:#edf3f8;padding:16px}.pass{color:#147345}li{margin:6px 0}</style><article><h1>SCRUM-506 · E2E sobre docuarchi</h1>
+<h2 class="pass">24 comprobaciones aprobadas</h2>
+<p>Login real del actor 141, API Production por HTTP TCP, MySQL 5.1.37 puerto 3306, sin mocks. Perfil existente <b>E2E_RBAC_CONSULTA_A</b>, permiso <b>ADM_MENU_VER</b>. Son registros E2E preexistentes en la base real.</p>
+<p>Vínculo activo → inactivo → activo; un miembro afectado. Dos cambios confirmados y sus dos reintentos, sin eventos duplicados. La reactivación renueva la fecha de asignación; la auditoría permanece. Host temporal detenido.</p>
+<table><tr><th>Solicitud</th><th>Método</th><th>HTTP</th><th>RequestId</th></tr>
+<tr><td>GET-antes</td><td>GET</td><td>200</td><td>0HNQNVO933CDI:00000001</td></tr>
+<tr><td>R11-revocar</td><td>POST</td><td>200</td><td>0HNQNVO933CDJ:00000001</td></tr>
+<tr><td>R11-replay</td><td>POST</td><td>200</td><td>0HNQNVPJOD4PC:00000001</td></tr>
+<tr><td>R10-reactivar</td><td>POST</td><td>200</td><td>0HNQNVPJOD4PD:00000001</td></tr>
+<tr><td>R10-replay</td><td>POST</td><td>200</td><td>0HNQNVPJOD4PE:00000001</td></tr>
+<tr><td>GET-cierre</td><td>GET</td><td>200</td><td>0HNQNVPJOD4PF:00000001</td></tr>
+<tr><td>GET-auditoria</td><td>GET</td><td>200</td><td>0HNQNVPJOD4PG:00000001</td></tr>
+</table><h2>Antes y después</h2><pre>
+{
+  &quot;antes&quot;: {
+    &quot;id_perfil&quot;: 6,
+    &quot;id_permiso&quot;: 1,
+    &quot;activo&quot;: true,
+    &quot;asignado_por&quot;: 141,
+    &quot;asignado_en&quot;: &quot;2026-12-08T03:52:22&quot;
+  },
+  &quot;despues&quot;: {
+    &quot;id_perfil&quot;: 6,
+    &quot;id_permiso&quot;: 1,
+    &quot;activo&quot;: true,
+    &quot;asignado_por&quot;: 141,
+    &quot;asignado_en&quot;: &quot;2026-12-12T03:17:11&quot;
+  },
+  &quot;eventos_nuevos&quot;: [
+    {
+      &quot;id_evento&quot;: 14,
+      &quot;huella_clave&quot;: &quot;f011bdf8bb24ff7157a024ec5d4f9efae5b21935&quot;,
+      &quot;familia&quot;: &quot;perfil_permiso&quot;,
+      &quot;operacion&quot;: &quot;revocar&quot;,
+      &quot;perfil_codigo&quot;: &quot;E2E_RBAC_CONSULTA_A&quot;,
+      &quot;permiso_codigo&quot;: &quot;ADM_MENU_VER&quot;,
+      &quot;id_actor&quot;: 141,
+      &quot;estado_anterior&quot;: &quot;activo&quot;,
+      &quot;estado_actual&quot;: &quot;inactivo&quot;,
+      &quot;cambio_aplicado&quot;: true,
+      &quot;estado_http&quot;: 200,
+      &quot;request_id&quot;: &quot;0HNQNVO933CDJ:00000001&quot;,
+      &quot;fecha_utc&quot;: &quot;2026-12-12T03:14:49&quot;
+    },
+    {
+      &quot;id_evento&quot;: 15,
+      &quot;huella_clave&quot;: &quot;d417266f91c53b675bf69fb7c90ac6dd6830c223&quot;,
+      &quot;familia&quot;: &quot;perfil_permiso&quot;,
+      &quot;operacion&quot;: &quot;asignar&quot;,
+      &quot;perfil_codigo&quot;: &quot;E2E_RBAC_CONSULTA_A&quot;,
+      &quot;permiso_codigo&quot;: &quot;ADM_MENU_VER&quot;,
+      &quot;id_actor&quot;: 141,
+      &quot;estado_anterior&quot;: &quot;inactivo&quot;,
+      &quot;estado_actual&quot;: &quot;activo&quot;,
+      &quot;cambio_aplicado&quot;: true,
+      &quot;estado_http&quot;: 200,
+      &quot;request_id&quot;: &quot;0HNQNVPJOD4PD:00000001&quot;,
+      &quot;fecha_utc&quot;: &quot;2026-12-12T03:17:11&quot;
+    }
+  ]
+}
+</pre><h2>Comprobaciones</h2><ul>
+<li>PASS · LOGIN_ACTOR_141</li>
+<li>PASS · LOGIN_CAPACIDADES</li>
+<li>PASS · GET-antes</li>
+<li>PASS · SIN_CAMBIOS_CONCURRENTES_ANTES</li>
+<li>PASS · LOGIN_ACTOR_141</li>
+<li>PASS · LOGIN_CAPACIDADES</li>
+<li>PASS · R11_HTTP200</li>
+<li>PASS · R11_CONTRATO</li>
+<li>PASS · R11_SIETE_CAMPOS</li>
+<li>PASS · R10_HTTP200</li>
+<li>PASS · R10_CONTRATO</li>
+<li>PASS · R10_SIETE_CAMPOS</li>
+<li>PASS · R11_REPLAY_RESULTADO_ORIGINAL</li>
+<li>PASS · R11_REPLAY_CORRELACION_ACTUAL</li>
+<li>PASS · R10_REPLAY_RESULTADO_ORIGINAL</li>
+<li>PASS · R10_REPLAY_CORRELACION_ACTUAL</li>
+<li>PASS · R11_CONSERVA_AUTORIA</li>
+<li>PASS · R10_RENUEVA_AUTORIA</li>
+<li>PASS · R10_REPLAY_SIN_DML_EVENTO</li>
+<li>PASS · OTRAS_TABLAS_RBAC_SIN_CAMBIOS</li>
+<li>PASS · DOS_EVENTOS_SIN_DUPLICADOS</li>
+<li>PASS · EVENTOS_ACTOR_OPERACION_CORRELACION</li>
+<li>PASS · GET-cierre</li>
+<li>PASS · AUDITORIA_HTTP_CONTRASTA_SQL</li>
+<p>El verificador se interrumpió tras la revocación porque MySQL retornó SHA1 como bytes. Se corrigió su lectura y se reanudó con las mismas intenciones y claves, sin repetir el cambio. La API respondió correctamente. El permiso permaneció inactivo entre 2026-12-12T03:14:49 y 2026-12-12T03:17:11 UTC.</p>
+</ul><p>No acredita navegador, React ni despliegue remoto. El login conserva sus efectos normales; los hashes comparan únicamente las tablas RBAC indicadas.</p><p>Ejecución: 2026-12-12T03:14:29.828Z · <a href="e2e-base-real-autorizada.json">Evidencia JSON</a></p></article></html>

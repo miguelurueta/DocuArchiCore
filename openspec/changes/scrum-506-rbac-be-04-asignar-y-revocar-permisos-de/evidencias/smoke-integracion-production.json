@@ -1,0 +1,130 @@
+{
+  "issue": "SCRUM-506",
+  "outcome": "passed",
+  "environment": "Production",
+  "recordedAtUtc": "2026-12-12T05:05:07.838Z",
+  "assertions": [
+    {
+      "id": "SHA_DocuArchiCore",
+      "passed": true
+    },
+    {
+      "id": "SHA_DocuArchi_Api",
+      "passed": true
+    },
+    {
+      "id": "SHA_DocuArchiCore_Abstractions",
+      "passed": true
+    },
+    {
+      "id": "SHA_MiApp_DTOs",
+      "passed": true
+    },
+    {
+      "id": "SHA_MiApp_Models",
+      "passed": true
+    },
+    {
+      "id": "SHA_MiApp_Repository",
+      "passed": true
+    },
+    {
+      "id": "SHA_MiApp_Services",
+      "passed": true
+    },
+    {
+      "id": "RELEASE_ASSEMBLY",
+      "passed": true
+    },
+    {
+      "id": "HOST_READY",
+      "passed": true
+    },
+    {
+      "id": "SWAGGER_200",
+      "passed": true
+    },
+    {
+      "id": "OPENAPI_ASIGNAR",
+      "passed": true
+    },
+    {
+      "id": "RESPONSES_ASIGNAR",
+      "passed": true
+    },
+    {
+      "id": "HTTP401_ASIGNAR",
+      "passed": true
+    },
+    {
+      "id": "OPENAPI_REVOCAR",
+      "passed": true
+    },
+    {
+      "id": "RESPONSES_REVOCAR",
+      "passed": true
+    },
+    {
+      "id": "HTTP401_REVOCAR",
+      "passed": true
+    },
+    {
+      "id": "SEVEN_RESULT_FIELDS",
+      "passed": true
+    }
+  ],
+  "rbacMutations": 0,
+  "hostStopped": true,
+  "assemblySha256": "bdf890dd646a937924a59f776e00ac999dac8e7e0521f496703b91a35eca1ebd",
+  "materializedHeads": [
+    {
+      "repo": "DocuArchiCore",
+      "sha": "8b174e03c263180a5ab71c957e699dea43bab3f0"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "e72b8a7db63cda3efd2bd136f83a7be4e97f8277"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sha": "afb0e0942f75dd24fe21c86056278bfdea377c3a"
+    },
+    {
+      "repo": "MiApp.Models",
+      "sha": "b70aa224a1fde396d353fef5a6f92fc04d1f55f3"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "58fa487a3edc1a12194a9eda84d4885ad931cc1d"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "ba921b0f4ca50227eb589360bb0f4ccaaa731790"
+    }
+  ],
+  "operations": [
+    {
+      "action": "asignar",
+      "method": "POST",
+      "status": 401,
+      "code": "RBAC_NO_AUTENTICADO",
+      "requestId": "0HNQO1LV6NMFF:00000002"
+    },
+    {
+      "action": "revocar",
+      "method": "POST",
+      "status": 401,
+      "code": "RBAC_NO_AUTENTICADO",
+      "requestId": "0HNQO1LV6NMFG:00000002"
+    }
+  ],
+  "swagger": {
+    "status": 200,
+    "commands": 2,
+    "responsesVerified": true
+  }
+}

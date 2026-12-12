@@ -1,0 +1,46 @@
+﻿[
+    {
+        "repo":  "MiApp.Models",
+        "commit":  "8c889cdc50a9b632ecb5a3dba65c83a1eae19c29",
+        "archivos":  [
+                         "Models/Administracion/Seguridad/Rbac/RbacEstadoPermisoPerfil.cs"
+                     ]
+    },
+    {
+        "repo":  "MiApp.DTOs",
+        "commit":  "91986e014d85f2fcd8024fb8f483210d4d914299",
+        "archivos":  [
+                         "DTOs/Administracion/Seguridad/Rbac/RbacPermisosPerfilDtos.cs"
+                     ]
+    },
+    {
+        "repo":  "MiApp.Repository",
+        "commit":  "688b7b6f6d9cbc4f1bf35c43d6c704837cbedb78",
+        "archivos":  [
+                         "Repositorio/Administracion/Seguridad/Rbac/RbacPermisosPerfilRepository.cs",
+                         "Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs"
+                     ]
+    },
+    {
+        "repo":  "MiApp.Services",
+        "commit":  "8fbfd8e3f850a5093d2bb52db3194f384f7957fd",
+        "archivos":  [
+                         "Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilMapping.cs",
+                         "Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilService.cs"
+                     ]
+    },
+    {
+        "repo":  "DocuArchi.Api",
+        "commit":  "089aa348c26caac1ee024e8639c5b43e34906444",
+        "archivos":  [
+                         "Controllers/Administracion/Seguridad/Rbac/RbacPermisosPerfilController.cs",
+                         "Infrastructure/DependencyInjection/AdministracionServiceCollectionExtensions.cs",
+                         "tests/DocuArchi.Api.Tests/Administracion/RbacPermisosPerfilMysqlTests.cs",
+                         "tests/DocuArchi.Api.Tests/Administracion/RbacPermisosPerfilTests.cs"
+                     ]
+    },
+    {
+        "repo":  "DocuArchiCore",
+        "commit":  "5e8c2cc2e0cff04516b2aa0a82ccffffbd82286f"
+    }
+]
