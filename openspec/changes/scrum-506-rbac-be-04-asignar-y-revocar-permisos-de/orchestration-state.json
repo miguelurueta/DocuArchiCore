@@ -27,12 +27,46 @@
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "runId":  "48933118157",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "MiApp.DTOs=afb0e0942f75dd24fe21c86056278bfdea377c3a;MiApp.Models=b70aa224a1fde396d353fef5a6f92fc04d1f55f3;MiApp.Repository=58fa487a3edc1a12194a9eda84d4885ad931cc1d;MiApp.Services=ba921b0f4ca50227eb589360bb0f4ccaaa731790",
+                                         "lastCheckedAtUtc":  "2026-12-12T04:59:04.5957156Z",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Services: pr_created"
+                                         "nextAction":  "Revalidar checks remotos y fusionar por orquestador.",
+                                         "ciEvidence":  {
+                                                            "headSha":  "089aa348c26caac1ee024e8639c5b43e34906444",
+                                                            "runAttempt":  1,
+                                                            "runUrl":  "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/48933118157",
+                                                            "errors":  0,
+                                                            "warnings":  576,
+                                                            "dependencies":  [
+                                                                                 {
+                                                                                     "repo":  "MiApp.DTOs",
+                                                                                     "sha":  "afb0e0942f75dd24fe21c86056278bfdea377c3a",
+                                                                                     "abbreviation":  "afb0e09",
+                                                                                     "proof":  "SHA completo confirmado en el PR mergeado; SHA completo o abreviación Git observados en el log CI."
+                                                                                 },
+                                                                                 {
+                                                                                     "repo":  "MiApp.Models",
+                                                                                     "sha":  "b70aa224a1fde396d353fef5a6f92fc04d1f55f3",
+                                                                                     "abbreviation":  "b70aa22",
+                                                                                     "proof":  "SHA completo confirmado en el PR mergeado; SHA completo o abreviación Git observados en el log CI."
+                                                                                 },
+                                                                                 {
+                                                                                     "repo":  "MiApp.Repository",
+                                                                                     "sha":  "58fa487a3edc1a12194a9eda84d4885ad931cc1d",
+                                                                                     "abbreviation":  "58fa487",
+                                                                                     "proof":  "SHA completo confirmado en el PR mergeado; SHA completo o abreviación Git observados en el log CI."
+                                                                                 },
+                                                                                 {
+                                                                                     "repo":  "MiApp.Services",
+                                                                                     "sha":  "ba921b0f4ca50227eb589360bb0f4ccaaa731790",
+                                                                                     "abbreviation":  "ba921b0",
+                                                                                     "proof":  "SHA completo confirmado en el PR mergeado; SHA completo o abreviación Git observados en el log CI."
+                                                                                 }
+                                                                             ],
+                                                            "remoteTests":  "La suite MySQL local y sus 258 casos tienen evidencia separada; no se atribuyen a este job."
+                                                        }
                                      },
                       "merge":  {
                                     "sha":  "",
