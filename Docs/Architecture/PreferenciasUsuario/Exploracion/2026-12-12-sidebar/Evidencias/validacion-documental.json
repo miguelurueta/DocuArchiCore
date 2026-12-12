@@ -1,0 +1,124 @@
+{
+    "kind":  "exploration-documentation-validation",
+    "status":  "passed_with_documented_limitations",
+    "checkedAtUtc":  "2026-12-12T16:53:52.363Z",
+    "scope":  "Enlaces locales, JSON, ejemplos JSON propuestos, copias integras, hashes de 28 fuentes de contexto y cambios limitados a la carpeta documental.",
+    "checks":  {
+                   "markdownDocuments":  8,
+                   "localLinks":  44,
+                   "jsonDocuments":  7,
+                   "jsonExamples":  4,
+                   "contextHashes":  28,
+                   "preservedCopies":  2
+               },
+    "problems":  [
+
+                 ],
+    "warnings":  [
+                     "Missing attachment referenced by preserved original: ./diagramas/backend-casos-de-uso.svg",
+                     "Missing attachment referenced by preserved original: ./diagramas/backend-acceso.svg",
+                     "Missing attachment referenced by preserved original: ./diagramas/backend-consulta.svg",
+                     "Missing attachment referenced by preserved original: ./diagramas/backend-guardado.svg"
+                 ],
+    "trackedChanges":  [
+                           "Docs/Architecture/PreferenciasUsuario/.gitattributes",
+                           "Docs/Architecture/PreferenciasUsuario/Exploracion/2026-12-12-sidebar/Evidencias/trazabilidad-fuentes.json",
+                           "Docs/Architecture/PreferenciasUsuario/Exploracion/2026-12-12-sidebar/Evidencias/validacion-documental.json",
+                           "Docs/Architecture/PreferenciasUsuario/Prompts/Evidencias/BE-01-prompt-review.json",
+                           "Docs/Architecture/PreferenciasUsuario/Prompts/Evidencias/BE-01-revision.json",
+                           "Docs/Architecture/PreferenciasUsuario/Prompts/Evidencias/BE-01-test-prompt-review.json",
+                           "Docs/Architecture/PreferenciasUsuario/README.md"
+                       ],
+    "stagedChanges":  [
+                          "Docs/Architecture/PreferenciasUsuario/.gitattributes",
+                          "Docs/Architecture/PreferenciasUsuario/Exploracion/2026-12-12-sidebar/01-Alcance-Y-Decisiones.md",
+                          "Docs/Architecture/PreferenciasUsuario/Exploracion/2026-12-12-sidebar/02-Identidad-Y-Persistencia.md",
+                          "Docs/Architecture/PreferenciasUsuario/Exploracion/2026-12-12-sidebar/03-Contrato-Api.md",
+                          "Docs/Architecture/PreferenciasUsuario/Exploracion/2026-12-12-sidebar/04-Evidencia-Y-Validacion.md",
+                          "Docs/Architecture/PreferenciasUsuario/Exploracion/2026-12-12-sidebar/Evidencias/exploracion-bd-sanitizada.json",
+                          "Docs/Architecture/PreferenciasUsuario/Exploracion/2026-12-12-sidebar/Evidencias/trazabilidad-fuentes.json",
+                          "Docs/Architecture/PreferenciasUsuario/Exploracion/2026-12-12-sidebar/Evidencias/validacion-documental.json",
+                          "Docs/Architecture/PreferenciasUsuario/Exploracion/2026-12-12-sidebar/Fuentes/03-Contrato-Propuesto-Backend.md",
+                          "Docs/Architecture/PreferenciasUsuario/Exploracion/2026-12-12-sidebar/README.md",
+                          "Docs/Architecture/PreferenciasUsuario/Prompts/Evidencias/BE-01-prompt-review.json",
+                          "Docs/Architecture/PreferenciasUsuario/Prompts/Evidencias/BE-01-publicacion-jira.json",
+                          "Docs/Architecture/PreferenciasUsuario/Prompts/Evidencias/BE-01-revision.json",
+                          "Docs/Architecture/PreferenciasUsuario/Prompts/Evidencias/BE-01-test-prompt-review.json",
+                          "Docs/Architecture/PreferenciasUsuario/Prompts/PROMPT-BE-01-PREFERENCIAS-USUARIO-SIDEBAR.md",
+                          "Docs/Architecture/PreferenciasUsuario/README.md"
+                      ],
+    "untrackedFiles":  [
+
+                       ],
+    "checkedFiles":  [
+                         {
+                             "pathFromCoordinator":  "Docs/Architecture/PreferenciasUsuario/.gitattributes",
+                             "sha256":  "60233e57ca318572d7405bcc3567aaf70f1d58351961c7c845d5fa0af287171d"
+                         },
+                         {
+                             "pathFromCoordinator":  "Docs/Architecture/PreferenciasUsuario/Exploracion/2026-12-12-sidebar/01-Alcance-Y-Decisiones.md",
+                             "sha256":  "1edcf6a8dbfa259e6347ce4fe791b632b506ae1ba0bf831b6db011db977ada1a"
+                         },
+                         {
+                             "pathFromCoordinator":  "Docs/Architecture/PreferenciasUsuario/Exploracion/2026-12-12-sidebar/02-Identidad-Y-Persistencia.md",
+                             "sha256":  "12aa5b6b60927ec0e4d5b8a1c82aeb90bb98fb5cf5d7f11973bc222d5832726b"
+                         },
+                         {
+                             "pathFromCoordinator":  "Docs/Architecture/PreferenciasUsuario/Exploracion/2026-12-12-sidebar/03-Contrato-Api.md",
+                             "sha256":  "9fbb95b90d3eee5407c76cf9bb0fa781678afafd353f01f4edbeb05b9db8f71a"
+                         },
+                         {
+                             "pathFromCoordinator":  "Docs/Architecture/PreferenciasUsuario/Exploracion/2026-12-12-sidebar/04-Evidencia-Y-Validacion.md",
+                             "sha256":  "27acd2ed739fbb709561eb1874eca85feea8692133b69f92d5a0d8743071b683"
+                         },
+                         {
+                             "pathFromCoordinator":  "Docs/Architecture/PreferenciasUsuario/Exploracion/2026-12-12-sidebar/Evidencias/exploracion-bd-sanitizada.json",
+                             "sha256":  "ce7a70f61b5ba9d67a0fc0dc53fa26e4153f6de5a87151bb702e0825c41188c2"
+                         },
+                         {
+                             "pathFromCoordinator":  "Docs/Architecture/PreferenciasUsuario/Exploracion/2026-12-12-sidebar/Evidencias/trazabilidad-fuentes.json",
+                             "sha256":  "2f0eaa2c4eda307f2e20b2ea01ddbd05060c5009c9eb81be142ec9b16bab4318"
+                         },
+                         {
+                             "pathFromCoordinator":  "Docs/Architecture/PreferenciasUsuario/Exploracion/2026-12-12-sidebar/Fuentes/03-Contrato-Propuesto-Backend.md",
+                             "sha256":  "45b7fd220bcd2adb158d8a4fb18267ad5aa0f79c4b8eb58db86e5a7c77590320"
+                         },
+                         {
+                             "pathFromCoordinator":  "Docs/Architecture/PreferenciasUsuario/Exploracion/2026-12-12-sidebar/README.md",
+                             "sha256":  "8306b04f673f7d3007c71270f5b5c5a189c30f5e20e0f52fbe0a6bdd1029dbff"
+                         },
+                         {
+                             "pathFromCoordinator":  "Docs/Architecture/PreferenciasUsuario/Prompts/Evidencias/BE-01-prompt-review.json",
+                             "sha256":  "cfbcd40049cd43a16c712152f7ba2e3917e19783dda3e49dcd994cd39667e546"
+                         },
+                         {
+                             "pathFromCoordinator":  "Docs/Architecture/PreferenciasUsuario/Prompts/Evidencias/BE-01-publicacion-jira.json",
+                             "sha256":  "5e7341d89feab1550005164625c7f7a2b3f943e8bd8b8716d155a05a509bbba2"
+                         },
+                         {
+                             "pathFromCoordinator":  "Docs/Architecture/PreferenciasUsuario/Prompts/Evidencias/BE-01-revision.json",
+                             "sha256":  "bde30a968e7ad1ee2351a6ad952f6ab8a4cd2ceb0d88cd7fdfd9d716b67a5b1f"
+                         },
+                         {
+                             "pathFromCoordinator":  "Docs/Architecture/PreferenciasUsuario/Prompts/Evidencias/BE-01-test-prompt-review.json",
+                             "sha256":  "2244e31cf56ab0ec9f0d5b57fc484fee0f9197edf8c2bc2be5bb00991c26be30"
+                         },
+                         {
+                             "pathFromCoordinator":  "Docs/Architecture/PreferenciasUsuario/Prompts/PROMPT-BE-01-PREFERENCIAS-USUARIO-SIDEBAR.md",
+                             "sha256":  "75e84bb44f805fb478e7581b44784e540aac08a0d1cae90d42393d7b1c9b4222"
+                         },
+                         {
+                             "pathFromCoordinator":  "Docs/Architecture/PreferenciasUsuario/README.md",
+                             "sha256":  "dbfe9ec5a7010c0e36d2418dd990e641a79c2cef013ed74a3db5d26d38430afc"
+                         }
+                     ],
+    "limits":  [
+                   "No valida inventario Roslyn, firmas ni renderizado Mermaid.",
+                   "No ejecuta el backend, migraciones ni pruebas funcionales o de concurrencia.",
+                   "No vuelve a consultar la base; conserva evidencia historica local.",
+                   "No acredita cumplimiento runtime ERR-01 a ERR-08 ni PASS de documentation-local-policy v1."
+               ],
+    "verificationCommand":  "PowerShell: $scriptValidacionExploracion | node -",
+    "verificationScript":  "const fs=require(\u0027fs\u0027),path=require(\u0027path\u0027),crypto=require(\u0027crypto\u0027),cp=require(\u0027child_process\u0027);\nconst root=process.cwd(), area=path.join(root,\u0027Docs/Architecture/PreferenciasUsuario\u0027);\nconst scope=path.join(area,\u0027Exploracion/2026-12-12-sidebar\u0027);\nconst reportPath=path.join(scope,\u0027Evidencias/validacion-documental.json\u0027);\nconst sha=p=\u003ecrypto.createHash(\u0027sha256\u0027).update(fs.readFileSync(p)).digest(\u0027hex\u0027);\nconst files=p=\u003efs.readdirSync(p,{withFileTypes:true}).flatMap(e=\u003ee.isDirectory()?files(path.join(p,e.name)):[path.join(p,e.name)]);\nconst warnings=[],problems=[],checks={markdownDocuments:0,localLinks:0,jsonDocuments:0,jsonExamples:0,contextHashes:0,preservedCopies:0};\nconst report={kind:\u0027exploration-documentation-validation\u0027,status:\u0027running\u0027};\nfs.writeFileSync(reportPath,JSON.stringify(report,null,2)+\u0027\\n\u0027);\nconst manifest=JSON.parse(fs.readFileSync(path.join(scope,\u0027Evidencias/trazabilidad-fuentes.json\u0027),\u0027utf8\u0027));\nfor(const s of manifest.contextSources){const p=path.resolve(root,s.pathFromCoordinator);if(!fs.existsSync(p)||sha(p)!==s.sha256)problems.push(\u0027Source hash mismatch: \u0027+s.pathFromCoordinator);else checks.contextHashes++;}\nfor(const s of manifest.preservedCopies){const p=path.join(scope,s.path);if(!fs.existsSync(p)||sha(p)!==s.sha256)problems.push(\u0027Copy hash mismatch: \u0027+s.path);else checks.preservedCopies++;}\nconst original=\u0027C:/Users/maum_/Downloads/03-Contrato-Propuesto-Backend.md\u0027;\nif(sha(original)!==sha(path.join(scope,\u0027Fuentes/03-Contrato-Propuesto-Backend.md\u0027)))problems.push(\u0027Original input copy differs\u0027);\nif(sha(path.join(root,\u0027.tmp/sidebar-preferencias-exploracion-2026-12-12/evidencia-sanitizada.json\u0027))!==sha(path.join(scope,\u0027Evidencias/exploracion-bd-sanitizada.json\u0027)))problems.push(\u0027Original DB evidence copy differs\u0027);\nfor(const p of files(area)){\n const rel=path.relative(root,p).replaceAll(\u0027\\\\\u0027,\u0027/\u0027);\n if(p.endsWith(\u0027.json\u0027)){try{JSON.parse(fs.readFileSync(p,\u0027utf8\u0027));checks.jsonDocuments++;}catch{problems.push(\u0027Invalid JSON: \u0027+rel);}}\n if(!p.endsWith(\u0027.md\u0027))continue;\n checks.markdownDocuments++;\n const content=fs.readFileSync(p,\u0027utf8\u0027);\n for(const m of content.matchAll(/\\[[^\\]\\n]+\\]\\(([^)\\n]+)\\)/g)){\n  let target=m[1].trim().replace(/^\u003c|\u003e$/g,\u0027\u0027);if(/^(https?:|mailto:|#)/i.test(target))continue;\n  target=decodeURIComponent(target.split(\u0027#\u0027)[0]);checks.localLinks++;\n  if(!fs.existsSync(path.resolve(path.dirname(p),target))){\n const originalDiagram=rel.endsWith(\u0027/Fuentes/03-Contrato-Propuesto-Backend.md\u0027)\u0026\u0026/^\\.\\/diagramas\\/backend-(casos-de-uso|acceso|consulta|guardado)\\.svg$/.test(target);\n if(originalDiagram)warnings.push(\u0027Missing attachment referenced by preserved original: \u0027+target);\n else problems.push(\u0027Broken link in \u0027+rel+\u0027: \u0027+target);\n }\n }\n if(!rel.includes(\u0027/Fuentes/\u0027)){\n  if(/[ \\t]+$/m.test(content))problems.push(\u0027Trailing whitespace: \u0027+rel);\n  for(const m of content.matchAll(/~~~json\\r?\\n([\\s\\S]*?)\\r?\\n~~~/g)){try{JSON.parse(m[1]);checks.jsonExamples++;}catch{problems.push(\u0027Invalid proposed JSON example: \u0027+rel);}}\n  const fences=(content.match(/^~~~/gm)||[]).length;if(fences%2!==0)problems.push(\u0027Unclosed fence: \u0027+rel);\n }\n}\nconst db=JSON.parse(fs.readFileSync(path.join(scope,\u0027Evidencias/exploracion-bd-sanitizada.json\u0027),\u0027utf8\u0027));\nif(db.proposedDesign.proposedTable!==\u0027ra_usuario_preferencia_sidebar\u0027)problems.push(\u0027Unexpected proposed table\u0027);\nif(db.database.ownerPrimaryKey!==\u0027id_Remit_Dest_Int\u0027)problems.push(\u0027Unexpected canonical key\u0027);\nconst tracked=cp.execFileSync(\u0027git\u0027,[\u0027diff\u0027,\u0027--name-only\u0027],{encoding:\u0027utf8\u0027}).trim().split(/\\r?\\n/).filter(Boolean);\nconst staged=cp.execFileSync(\u0027git\u0027,[\u0027diff\u0027,\u0027--cached\u0027,\u0027--name-only\u0027],{encoding:\u0027utf8\u0027}).trim().split(/\\r?\\n/).filter(Boolean);\nconst untracked=cp.execFileSync(\u0027git\u0027,[\u0027ls-files\u0027,\u0027--others\u0027,\u0027--exclude-standard\u0027],{encoding:\u0027utf8\u0027}).trim().split(/\\r?\\n/).filter(Boolean);\nfor(const f of [...tracked,...staged,...untracked])if(!f.startsWith(\u0027Docs/Architecture/PreferenciasUsuario/\u0027))problems.push(\u0027Change outside requested documentation: \u0027+f);\nconst checkedFiles=files(area).filter(p=\u003ep!==reportPath).map(p=\u003e({pathFromCoordinator:path.relative(root,p).replaceAll(\u0027\\\\\u0027,\u0027/\u0027),sha256:sha(p)}));\nObject.assign(report,{\n checkedAtUtc:new Date().toISOString(),\n status:problems.length?\u0027failed\u0027:warnings.length?\u0027passed_with_documented_limitations\u0027:\u0027passed\u0027,\n scope:\u0027Enlaces locales, JSON, ejemplos JSON propuestos, copias integras, hashes de 28 fuentes de contexto y cambios limitados a la carpeta documental.\u0027,\n checks,problems,warnings,trackedChanges:tracked,stagedChanges:staged,untrackedFiles:untracked,checkedFiles,\n limits:[\u0027No valida inventario Roslyn, firmas ni renderizado Mermaid.\u0027,\u0027No ejecuta el backend, migraciones ni pruebas funcionales o de concurrencia.\u0027,\u0027No vuelve a consultar la base; conserva evidencia historica local.\u0027,\u0027No acredita cumplimiento runtime ERR-01 a ERR-08 ni PASS de documentation-local-policy v1.\u0027]\n});\nfs.writeFileSync(reportPath,JSON.stringify(report,null,2)+\u0027\\n\u0027);\nprocess.stdout.write(JSON.stringify({status:report.status,checks,problems,warnings,files:checkedFiles.length})+\u0027\\n\u0027);\nif(problems.length)process.exitCode=1;",
+    "verificationExitCode":  0
+}

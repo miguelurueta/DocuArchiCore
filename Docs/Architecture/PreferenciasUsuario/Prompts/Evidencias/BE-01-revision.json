@@ -1,0 +1,70 @@
+{
+    "schemaVersion":  1,
+    "reviewedAtUtc":  "2026-12-12T15:25:56.4477627Z",
+    "reviewedBy":  "Codex",
+    "scope":  "Un solo prompt de implementacion backend; sin ejecutar la implementacion",
+    "prompt":  {
+                   "pathFromCoordinator":  "Docs/Architecture/PreferenciasUsuario/Prompts/PROMPT-BE-01-PREFERENCIAS-USUARIO-SIDEBAR.md",
+                   "sha256":  "75e84bb44f805fb478e7581b44784e540aac08a0d1cae90d42393d7b1c9b4222"
+               },
+    "command":  "npm.cmd --prefix Tools/jira-open run opsxj:prompt-review -- Docs/Architecture/PreferenciasUsuario/Prompts/PROMPT-BE-01-PREFERENCIAS-USUARIO-SIDEBAR.md -NonInteractive",
+    "exitCode":  0,
+    "report":  "BE-01-prompt-review.json",
+    "originalReport":  {
+                           "pathFromCoordinator":  "Tools/jira-open/.opsxj/reports/prompt-review-report.json",
+                           "sha256":  "5d6f0c5cd76b9cb75c8f49f2f3f4c325a116c980c0ba83763b6d6684200ce83e",
+                           "copyEncoding":  "JSON normalizado a UTF-8 sin BOM; valores conservados"
+                       },
+    "references":  [
+                       {
+                           "pathFromCoordinator":  "Docs/Architecture/Radicacion/TercerosRemitentes/PROMPT-BE-12-REGLAS-DUPLICIDAD-TERCERO.md",
+                           "sha256":  "272f505d84dd1b01799176af56c9f611f743e7936c12f20bc0147cd519cccd89"
+                       },
+                       {
+                           "pathFromCoordinator":  "Docs/Architecture/Core/Prompts/PROMPT-AddStorageEngine-DI-Governance.md",
+                           "sha256":  "828e38e7e32ac267521a7ae233b2060f9ad3b25af16a0019b054591c910d49ef"
+                       },
+                       {
+                           "pathFromCoordinator":  "Docs/Architecture/Core/Prompts/PROMPT-Opsxj-Prompt-Review-Before-Jira.md",
+                           "sha256":  "7f3284c5c70f5dbda34e8d8be28f453b62fafdc4217821f495aaf1ec94dcdb7f"
+                       },
+                       {
+                           "pathFromCoordinator":  "Docs/Architecture/Core/Prompts/PLANTILLA-Contrato-Errores-Api.md",
+                           "sha256":  "08b6a99ea4791f5c154a91ac7743b97dce87f982667d58a97c9178fd139cb80d"
+                       },
+                       {
+                           "pathFromCoordinator":  "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+                           "sha256":  "af5ca4f04027d33127db539207466bc21c69e6a6846aa4dca444950fe92a6d91"
+                       },
+                       {
+                           "pathFromCoordinator":  "Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md",
+                           "sha256":  "e15be5f533c4a439a1f001138fbd9dbc1fe1d548dfb095c1439d9607d6030514"
+                       },
+                       {
+                           "pathFromCoordinator":  "Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md",
+                           "sha256":  "61eb3e82e4f0469120a2e3c390021d6e931ff049f951f34c071af5210033d2ed"
+                       },
+                       {
+                           "pathFromCoordinator":  "Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md",
+                           "sha256":  "53c0605dbd2b84ae857a1183efa9fb2d16be93cd1e570848272aebd4458f0d9e"
+                       },
+                       {
+                           "pathFromCoordinator":  "Tools/jira-open/opsxj.ps1",
+                           "sha256":  "3d36fe8c3461717cc82bb2b852a05aeb8cc7a4df9b0a959531b3b3c07154ec6c"
+                       }
+                   ],
+    "semanticReview":  [
+                           "Un unico encargo con fases internas; no ocho prompts ni creacion de tickets.",
+                           "Conserva una tabla y dos operaciones HTTP; otros grupos de preferencias permanecen como ejemplos futuros.",
+                           "Incluye identidad canonica, aislamiento, DTO estricto, UTC, transacciones, carreras, revision maxima y reconciliacion.",
+                           "Sigue estructura de prompts existentes: Controller-Service-Repository, DapperCrudEngine/QueryOptions, DI modular, Swagger, pruebas y documentacion por SCRUM.",
+                           "ERR/LEG/DOC se enlazan y sus obligaciones se transportan expresamente a los repos hermanos.",
+                           "No presenta consultas historicas, diagramas conceptuales ni PASS textual como evidencia de implementacion.",
+                           "Limites de revision y convenciones 401/403 se cierran como decisiones tecnicas antes de implementar las transiciones dependientes."
+                       ],
+    "limitations":  [
+                        "La revision automatica verifica texto; no acredita runtime, arquitectura implementada ni fidelidad funcional.",
+                        "No se creo Jira, cambio OpenSpec, DDL ejecutado, codigo productivo, PR, merge ni despliegue.",
+                        "El SCRUM real y el entorno de pruebas autorizado se determinan al ejecutar el encargo."
+                    ]
+}

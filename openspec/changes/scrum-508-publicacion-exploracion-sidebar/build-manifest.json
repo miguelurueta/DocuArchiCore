@@ -1,0 +1,75 @@
+{
+    "schemaVersion":  1,
+    "catalogVersion":  "2026.06.07",
+    "solution":  "DocuArchiCore.sln",
+    "coordinator":  {
+                        "repo":  "DocuArchiCore",
+                        "remote":  "https://github.com/miguelurueta/DocuArchiCore.git",
+                        "sha":  "4dfe0e878f747b609163d59f9a224423a595eb46",
+                        "snapshotKind":  "functional_commit",
+                        "source":  {
+                                       "selection":  "approved_integration_branch",
+                                       "branch":  "docs/scrum-508-sidebar-exploracion-prompt"
+                                   }
+                    },
+    "repositories":  [
+                         {
+                             "repo":  "DocuArchi.Api",
+                             "remote":  "https://github.com/miguelurueta/DocuArchi.Api.git",
+                             "sha":  "d91993e76f9ce940cf92753b3bf0744cfeff6248",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         },
+                         {
+                             "repo":  "DocuArchiCore.Abstractions",
+                             "remote":  "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+                             "sha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         },
+                         {
+                             "repo":  "MiApp.DTOs",
+                             "remote":  "https://github.com/miguelurueta/MiApp.DTOs.git",
+                             "sha":  "afb0e0942f75dd24fe21c86056278bfdea377c3a",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         },
+                         {
+                             "repo":  "MiApp.Models",
+                             "remote":  "https://github.com/miguelurueta/MiApp.Models.git",
+                             "sha":  "b70aa224a1fde396d353fef5a6f92fc04d1f55f3",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         },
+                         {
+                             "repo":  "MiApp.Repository",
+                             "remote":  "https://github.com/miguelurueta/MiApp.Repository.git",
+                             "sha":  "58fa487a3edc1a12194a9eda84d4885ad931cc1d",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         },
+                         {
+                             "repo":  "MiApp.Services",
+                             "remote":  "https://github.com/miguelurueta/MiApp.Services.git",
+                             "sha":  "ba921b0f4ca50227eb589360bb0f4ccaaa731790",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         }
+                     ],
+    "validationProfiles":  [
+                               "backend",
+                               "docs"
+                           ]
+}
