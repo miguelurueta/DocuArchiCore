@@ -31,6 +31,8 @@
 - [x] 4.5 E2E con login real existente y HTTP Production sobre fixture aislado; cero mutaciones RBAC en la base operativa.
 - [x] 4.6 Regresión administrativa 504/505 y pruebas ERR: causa/resultado fallido/rollback secundario/sanitización/logs/correlación.
 
+- [x] 4.7 Recorrido adicional autorizado en docuarchi: revocar/replay/reactivar/replay del vínculo 6/1, estado final activo y dos eventos reales; siete solicitudes RBAC y 24 comprobaciones.
+
 ## 5. Documentación y revisión
 
 - [x] 5.1 Documentar SCRUM-506 con antecedentes enlazados, contratos, funciones, pruebas, matriz E2E y cuatro diagramas.

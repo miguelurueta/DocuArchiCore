@@ -53,3 +53,7 @@ Las 22 solicitudes incluyen 21 POST de R10/R11 y una lectura GET R16 existente p
 | R16-eventos | GET | 200 |
 | R10-jwt-anterior-replay | POST | 403 |
 | R11-jwt-anterior-replay | POST | 403 |
+
+## Recorrido adicional autorizado en docuarchi
+
+Se ejecutó después el ciclo autorizado revocar/reintentar/reactivar/reintentar sobre el vínculo existente E2E_RBAC_CONSULTA_A–ADM_MENU_VER de la base local real (3306). [Alcance, resultados y límites](07-E2E-Base-Real-Autorizada.md). Este recorrido se distingue de las 22 solicitudes previas en fixture aislado.
