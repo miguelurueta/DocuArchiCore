@@ -23,6 +23,8 @@ La rama de reserva conserva `CrossCutting` para rutas transversales sin clasific
 
 Implementación publicada: [DocuArchi.Api PR 275](https://github.com/miguelurueta/DocuArchi.Api/pull/275), commit revisado `23479ba0b1965055fb5714ef44a8cbce1cb75132`. La evidencia local siguiente conserva los hashes de las fuentes y ensamblados comparados; la validación remota de GitHub tiene su propio resultado en el PR.
 
+El PR 275 se fusionó como `d91993e76f9ce940cf92753b3bf0744cfeff6248`, con CI aprobada y árbol Git idéntico al commit revisado. La validación de la documentación fija sus siete SHA en `openspec/changes/sin-ticket-2026-12-12-agrupacion-swagger/build-manifest.json`. Este manifiesto propio evita la selección automática de un snapshot histórico de SCRUM-241 observada en el primer intento de CI. Conserva los perfiles backend/documentación y los workflows existentes; no crea un ticket ni modifica el manifiesto histórico.
+
 ## Validación
 
 La herramienta local genera antes/después a partir de los dos bloques reales de `AddSwaggerGen`, extraídos literalmente del archivo original y del archivo aplicado. La captura anterior se obtuvo antes de aplicar y se conserva; la captura final usa el ensamblado recompilado. Usa ApiExplorer, todos los controladores compilados de la API y los filtros Swagger existentes, incluidos los de preparación de respuesta registrados por `AddGestionCorrespondenciaRespuesta`. Se configura el entorno como `Production` y se genera la documentación sin arrancar el host ni invocar operaciones de negocio.
