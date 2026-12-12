@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "flowRunId":  "68b1cbe71ec5456cb45ab490273c0fd4",
+    "issueKey":  "SCRUM-506",
+    "changeName":  "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
+    "capturedAtUtc":  "2026-12-12T05:28:53.4137202Z",
+    "phases":  {
+                   "planning":  {
+                                    "state":  "observed",
+                                    "startedAtUtc":  "2026-12-11T22:22:01.3372692Z",
+                                    "completedAtUtc":  "2026-12-12T05:28:53.4137202Z",
+                                    "durationMs":  0,
+                                    "source":  "orchestration-state"
+                                },
+                   "publication":  {
+                                       "state":  "observed",
+                                       "startedAtUtc":  "2026-12-11T22:22:01.3372692Z",
+                                       "completedAtUtc":  "2026-12-12T05:28:53.4137202Z",
+                                       "durationMs":  0,
+                                       "source":  "orchestration-state"
+                                   },
+                   "dependencyWait":  {
+                                          "state":  "not_measured",
+                                          "startedAtUtc":  "",
+                                          "completedAtUtc":  "",
+                                          "durationMs":  0,
+                                          "source":  "not_available"
+                                      },
+                   "ci":  {
+                              "state":  "pending",
+                              "startedAtUtc":  "2026-12-12T05:28:53.4137202Z",
+                              "completedAtUtc":  "",
+                              "durationMs":  0,
+                              "source":  "github_checks"
+                          },
+                   "merge":  {
+                                 "state":  "pending",
+                                 "startedAtUtc":  "",
+                                 "completedAtUtc":  "",
+                                 "durationMs":  0,
+                                 "source":  "github_pull_request"
+                             },
+                   "evidence":  {
+                                    "state":  "completed",
+                                    "startedAtUtc":  "2026-12-12T05:28:53.4137202Z",
+                                    "completedAtUtc":  "2026-12-12T05:28:53.4137202Z",
+                                    "durationMs":  0,
+                                    "source":  "validation-evidence.json"
+                                },
+                   "archive":  {
+                                   "state":  "prepared",
+                                   "startedAtUtc":  "2026-12-12T05:25:03.3224467Z",
+                                   "completedAtUtc":  "2026-12-12T05:28:53.4137202Z",
+                                   "durationMs":  230091,
+                                   "source":  "opsxj"
+                               },
+                   "jira":  {
+                                "state":  "pending_remote_verification",
+                                "startedAtUtc":  "",
+                                "completedAtUtc":  "",
+                                "durationMs":  0,
+                                "source":  "jira"
+                            }
+               }
+}
