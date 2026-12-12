@@ -17,8 +17,8 @@ Use this template at the start of each Jira ticket (`SCRUM-506`) to decide exact
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | implementation_required | Contrato cerrado y resultado publico R10/R11 | done | https://github.com/miguelurueta/MiApp.DTOs/pull/213 | pending | merged |
-| MiApp.Services | yes | implementation_required | Casos de uso de concesiones y mapping publico | pending | n/a | pending | waiting_dependencies |
-| MiApp.Repository | yes | implementation_required | Repositorio de concesiones y lista cerrada de insercion | done | https://github.com/miguelurueta/MiApp.Repository/pull/238 | pending | in_review |
+| MiApp.Services | yes | implementation_required | Casos de uso de concesiones y mapping publico | done | https://github.com/miguelurueta/MiApp.Services/pull/348 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | Repositorio de concesiones y lista cerrada de insercion | done | https://github.com/miguelurueta/MiApp.Repository/pull/238 | pending | merged |
 | MiApp.Models | yes | implementation_required | Estado interno transaccional de concesion | done | https://github.com/miguelurueta/MiApp.Models/pull/154 | pending | merged |
 
 ## Operating Rule
