@@ -1,0 +1,179 @@
+{
+  "observedAtUtc": "2026-12-12T13:03:23Z",
+  "scope": "Exploración arquitectónica; bases locales docuarchi, workflowtconta y workflowdocument; solo SELECT; sin cambios de código ni de base de datos.",
+  "coordinatorCommit": "7b7c6ed5d189d8771e3e3d3ff32cac66dbe944f1",
+  "inputDocument": {
+    "path": "C:/Users/maum_/Downloads/03-Contrato-Propuesto-Backend.md",
+    "sha256": "45b7fd220bcd2adb158d8a4fb18267ad5aa0f79c4b8eb58db86e5a7c77590320"
+  },
+  "database": {
+    "engine": "MySQL",
+    "observedVersion": "5.1.37-community",
+    "tableEngine": "InnoDB",
+    "ownerTable": "docuarchi.remit_dest_interno",
+    "ownerPrimaryKey": "id_Remit_Dest_Int",
+    "ownerPrimaryKeyType": "int unsigned",
+    "owners": 78,
+    "ownersMarkedActive": 75,
+    "companyCount": 1,
+    "sessionTime": [
+      {
+        "session_time_zone": "SYSTEM",
+        "local_offset_seconds": -18000
+      }
+    ]
+  },
+  "method": {
+    "databaseStatements": "SELECT de metadatos y agregados; sin datos personales ni valores de credenciales.",
+    "inspectionConnector": "MySql.Data 6.9.12, .NET Framework",
+    "applicationConnector": "MySql.Data 9.5.0",
+    "applicationConnectorAgainstObservedServer": "No probado en esta exploración; no se declara incompatibilidad ni compatibilidad."
+  },
+  "observed": {
+    "primaryWorkflow": {
+      "total": 65,
+      "markedActive": 62,
+      "activeMissingParent": 2,
+      "activeExistingParentInactive": 0,
+      "activeExistingParentReverseMismatch": 0,
+      "activeDirectOwnerMultiplicityGroups": 0
+    },
+    "docuarchi": [
+      {
+        "total": 69,
+        "activos_segun_login": 69,
+        "sin_relacion": 0,
+        "referencias_inexistentes": 0,
+        "activos_sin_reciprocidad": 0
+      }
+    ],
+    "docuarchiDirectMultiplicity": [
+      {
+        "grupos": 0
+      }
+    ],
+    "docuarchiStateColumns": [
+      {
+        "EstadoUsuario": 1,
+        "Estado_Usuario": 0,
+        "cuentas": 69
+      }
+    ],
+    "extendedWorkflow": [
+      {
+        "activos": 96,
+        "activos_sin_vinculo": 79,
+        "activos_huerfanos": 0,
+        "activos_con_propietario": 17,
+        "propietario_inactivo": 3,
+        "vinculos_no_reciprocos": 7
+      }
+    ],
+    "extendedWorkflowDirectMultiplicity": [
+      {
+        "grupos": 1
+      }
+    ],
+    "radicacion": {
+      "radicacion": [
+        {
+          "total": 68,
+          "sin_vinculo": 0,
+          "huerfanos": 0,
+          "propietario_inactivo": 3,
+          "empresa_inconsistente": 0,
+          "vinculo_no_reciproco": 0
+        }
+      ],
+      "radicacionMultiplicity": [
+        {
+          "grupos": 0
+        }
+      ]
+    },
+    "existingParentDeleteRules": [
+      {
+        "TABLE_NAME": "adm_usuario_perfil",
+        "CONSTRAINT_NAME": "fk_adm_usuario_perfil_revocado_por",
+        "REFERENCED_TABLE_NAME": "remit_dest_interno",
+        "UPDATE_RULE": "RESTRICT",
+        "DELETE_RULE": "RESTRICT"
+      },
+      {
+        "TABLE_NAME": "adm_usuario_perfil",
+        "CONSTRAINT_NAME": "fk_adm_usuario_perfil_asignado_por",
+        "REFERENCED_TABLE_NAME": "remit_dest_interno",
+        "UPDATE_RULE": "RESTRICT",
+        "DELETE_RULE": "RESTRICT"
+      },
+      {
+        "TABLE_NAME": "adm_usuario_perfil",
+        "CONSTRAINT_NAME": "fk_adm_usuario_perfil_usuario",
+        "REFERENCED_TABLE_NAME": "remit_dest_interno",
+        "UPDATE_RULE": "RESTRICT",
+        "DELETE_RULE": "RESTRICT"
+      },
+      {
+        "TABLE_NAME": "ra_config_digitalizacion_user_gestion",
+        "CONSTRAINT_NAME": "ra_config_digitalizacion_user_gestion_ibfk_1",
+        "REFERENCED_TABLE_NAME": "remit_dest_interno",
+        "UPDATE_RULE": "CASCADE",
+        "DELETE_RULE": "CASCADE"
+      },
+      {
+        "TABLE_NAME": "ra_config_itex_stamp",
+        "CONSTRAINT_NAME": "ra_config_itex_stamp_ibfk_1",
+        "REFERENCED_TABLE_NAME": "remit_dest_interno",
+        "UPDATE_RULE": "CASCADE",
+        "DELETE_RULE": "CASCADE"
+      },
+      {
+        "TABLE_NAME": "ra_menu_ace_directo_user",
+        "CONSTRAINT_NAME": "ra_menu_ace_directo_user_ibfk_1",
+        "REFERENCED_TABLE_NAME": "remit_dest_interno",
+        "UPDATE_RULE": "NO ACTION",
+        "DELETE_RULE": "NO ACTION"
+      }
+    ]
+  },
+  "proposedDesign": {
+    "routes": [
+      "GET /api/account/me/preferencias/sidebar",
+      "PUT /api/account/me/preferencias/sidebar"
+    ],
+    "swaggerTag": "Cuenta.Preferencias",
+    "scope": "Una preferencia por propietario canónico en la base de Gestión validada por el servidor, compartida entre módulos que resuelvan ese propietario. No es identidad global entre instalaciones.",
+    "ownerResolution": "Gestión: uid directo. Workflow, Workflow extendido, DocuArchi y Radicación: PK del usuario del módulo -> Relacion_Gestion -> PK de remit_dest_interno. Validar empresa, módulo y conexión autorizada, existencia y estado/vigencia aplicables. No usar relaciones inversas con LIMIT 1.",
+    "proposedTable": "ra_usuario_preferencia_sidebar",
+    "proposedColumns": {
+      "usuario_gestion_id": "INT UNSIGNED PK y FK al propietario",
+      "sidebar_color": "VARCHAR(16), comparación binaria",
+      "sidebar_pattern": "VARCHAR(16), comparación binaria",
+      "revision": "INT positivo; cero solo como ausencia lógica",
+      "created_at": "DATETIME UTC",
+      "updated_at": "DATETIME UTC"
+    },
+    "deletion": "Propuesta RESTRICT para borrado físico; desactivar usuario conserva la preferencia. Existen precedentes locales tanto CASCADE como RESTRICT, no se declara una única política heredada.",
+    "strictCatalogValidation": "Validar en aplicación con comparación ordinal. No confiar en collation general ni en CHECK en el servidor observado.",
+    "putConcurrency": "Propuesta no ejecutada: misma conexión/transacción InnoDB; bloqueo FOR UPDATE de la fila del propietario; lectura de preferencia; comprobación expectedRevision incluso sin cambio; insertar o actualizar el par; revisar resultado/filas; commit. Mantener transacción corta.",
+    "get": "Ausencia de preferencia: blue/none, revision 0, updatedAt null; no INSERT. Propietario no resuelto o fallo de infraestructura no se convierten en valores predeterminados.",
+    "timestamps": "UTC explícito y precisión compatible con persistencia; no asumir NOW() UTC. Evitar diferencias entre PUT y GET por fracciones no persistidas."
+  },
+  "limitations": [
+    "Datos observados únicamente en bases locales; no certifican otras instalaciones ni una instantánea consistente entre consultas.",
+    "Una relación directa compartida por varias cuentas del mismo módulo requiere interpretar el contexto; por sí sola no prueba un error. Los duplicados inversos impiden usar búsquedas inversas con primera coincidencia.",
+    "La existencia de estructura y relación no garantiza propietario válido para toda cuenta.",
+    "Endpoints, migración y resolver nuevos no están implementados; no hay pruebas runtime nuevas de contrato, concurrencia, rollback, commit incierto ni Production.",
+    "La decisión de rechazar contradicciones y el diagnóstico público deben quedar explícitos en el contrato de errores antes de implementar; no se repararon datos."
+  ],
+  "sourceReferences": [
+    "../MiApp.Services/Service/Autenticacion/TokenService.cs:42",
+    "../MiApp.Services/Service/Workflow/Inicio/IncioModuloWorkflowL.cs:424",
+    "../MiApp.Services/Service/Docuarchi/Usuario/UsuariosDAL.cs:115",
+    "../MiApp.Repository/Repositorio/GestorDocumental/usuario/RemitDestInternoR.cs:209",
+    "../MiApp.Repository/Repositorio/DataAccess/DbConnectionFactory.cs:35",
+    "../MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.cs:405",
+    "../MiApp.Repository/MiApp.Repository.csproj:13",
+    "Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md"
+  ]
+}
