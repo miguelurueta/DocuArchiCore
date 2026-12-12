@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-506`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | Dos POST R10/R11, DI modular y pruebas HTTP/MySQL | pending | n/a | pending | todo |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/809 | pending | todo |
+| DocuArchi.Api | yes | implementation_required | Dos POST R10/R11, DI modular y pruebas HTTP/MySQL | pending | n/a | pending | waiting_dependencies |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/809 | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/213 | pending | in_review |
-| MiApp.Services | yes | implementation_required | Casos de uso de concesiones y mapping publico | pending | n/a | pending | todo |
-| MiApp.Repository | yes | implementation_required | Repositorio de concesiones y lista cerrada de insercion | pending | n/a | pending | todo |
-| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/154 | pending | in_review |
+| MiApp.DTOs | yes | implementation_required | Contrato cerrado y resultado publico R10/R11 | done | https://github.com/miguelurueta/MiApp.DTOs/pull/213 | pending | merged |
+| MiApp.Services | yes | implementation_required | Casos de uso de concesiones y mapping publico | pending | n/a | pending | waiting_dependencies |
+| MiApp.Repository | yes | implementation_required | Repositorio de concesiones y lista cerrada de insercion | done | https://github.com/miguelurueta/MiApp.Repository/pull/238 | pending | in_review |
+| MiApp.Models | yes | implementation_required | Estado interno transaccional de concesion | done | https://github.com/miguelurueta/MiApp.Models/pull/154 | pending | merged |
 
 ## Operating Rule
 
@@ -44,15 +44,6 @@ Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
 
 - Para documentacion aplicar Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md (DOC-01..08); el coordinador valida localmente las fuentes del alcance al cierre, sin tareas nuevas en CI.
 
-## Dependency Resolution
-
-Schema version: 1.0
-Source: opsxj:orchestrate:new
-
-| Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
-
 ## Implementación local revisada
 
 Las ramas oficiales del ticket contienen los commits locales registrados en `Docs/Architecture/Administracion/Core/SCRUM-506-api-permisos-perfil/evidencias/commits-implementacion.json`. Los estados `pending/todo` de arriba describen publicación/archivo; no sustituyen evidencia de implementación ni significan que se hayan creado PRs satélite.
@@ -64,3 +55,12 @@ Validación: build API sin errores; 258/258 pruebas administrativas con dos fixt
 ## Recorrido real autorizado posterior
 
 Login real 141, docuarchi:3306, perfil E2E_RBAC_CONSULTA_A (6), permiso ADM_MENU_VER (1), un miembro. R11/replay y R10/replay: cuatro POST 200; tres GET 200, 24 comprobaciones aprobadas, eventos 14/15, cierre activo con fecha de asignación renovada y otras tablas RBAC sin cambios por hash. El verificador se reanudó por SHA1 binario, conservando claves; la pausa y recuperación constan en el informe. Host temporal detenido. Evidencia propia: Docs/Architecture/Administracion/Core/SCRUM-506-api-permisos-perfil/07-E2E-Base-Real-Autorizada.md y evidencias/recorrido-real-final.json. No acredita React ni despliegue remoto; publicación continúa pendiente.
+
+## Dependency Resolution
+
+Schema version: 1.0
+Source: opsxj:orchestrate:new
+
+| Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |

@@ -1,331 +1,341 @@
 {
-  "schemaVersion": "1.1",
-  "issueKey": "SCRUM-506",
-  "changeName": "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
-  "phase": "publishing",
-  "flowRunId": "68b1cbe71ec5456cb45ab490273c0fd4",
-  "topologyTemplate": "none",
-  "createdAtUtc": "2026-12-11T22:22:01.3372692Z",
-  "updatedAtUtc": "2026-12-12T03:45:31.090183+00:00",
-  "repos": [
-    {
-      "name": "DocuArchi.Api",
-      "impact": "yes",
-      "impactType": "implementation_required",
-      "reason": "Dos POST R10/R11, DI modular y pruebas HTTP/MySQL",
-      "dependsOn": [
-        "MiApp.DTOs",
-        "MiApp.Models",
-        "MiApp.Repository",
-        "MiApp.Services"
-      ],
-      "branch": "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
-      "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
-      },
-      "validation": {
-        "mode": "repo_build",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": ""
-      },
-      "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
-      },
-      "opsNew": "pending",
-      "opsArchive": "pending",
-      "status": "todo"
-    },
-    {
-      "name": "DocuArchiCore",
-      "impact": "yes",
-      "impactType": "implementation_required",
-      "reason": "orquestador openspec central",
-      "dependsOn": [
-        "MiApp.DTOs",
-        "MiApp.Models",
-        "MiApp.Repository",
-        "MiApp.Services",
-        "DocuArchi.Api"
-      ],
-      "branch": "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
-      "pr": {
-        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/809",
-        "number": 809,
-        "state": "pr_created"
-      },
-      "validation": {
-        "mode": "full_reconstruct",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": ""
-      },
-      "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
-      },
-      "opsNew": "done",
-      "opsArchive": "pending",
-      "status": "todo"
-    },
-    {
-      "name": "DocuArchiCore.Abstractions",
-      "impact": "no",
-      "impactType": "no_code_change",
-      "reason": "solo consulta (sin cambios)",
-      "dependsOn": [],
-      "branch": "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
-      "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "not_required"
-      },
-      "validation": {
-        "mode": "not_required",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": ""
-      },
-      "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
-      },
-      "opsNew": "n/a",
-      "opsArchive": "n/a",
-      "status": "n_a"
-    },
-    {
-      "name": "DocuArchiCore.Web",
-      "impact": "no",
-      "impactType": "no_code_change",
-      "reason": "solo consulta (sin cambios)",
-      "dependsOn": [],
-      "branch": "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
-      "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "not_required"
-      },
-      "validation": {
-        "mode": "not_required",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": ""
-      },
-      "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
-      },
-      "opsNew": "n/a",
-      "opsArchive": "n/a",
-      "status": "n_a"
-    },
-    {
-      "name": "MiApp.DTOs",
-      "impact": "yes",
-      "impactType": "implementation_required",
-      "reason": "Contrato cerrado y resultado publico R10/R11",
-      "dependsOn": [],
-      "branch": "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
-      "pr": {
-        "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/213",
-        "number": 213,
-        "state": "ci_failed"
-      },
-      "validation": {
-        "mode": "repo_build",
-        "runId": "48925939009",
-        "conclusion": "failure",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "2026-12-12T03:39:39.3992170Z",
-        "errorCode": "CI_PRIVATE_ACTION_SOURCE_UNAVAILABLE",
-        "nextAction": "Autorizar ventana pública temporal de los seis repos implementation_required; reintentar CI y restaurar PRIVATE en finally. Merge requiere autorización explícita y checks PASS.",
-        "ciEvidence": {
-          "runUrl": "https://github.com/miguelurueta/MiApp.DTOs/actions/runs/48925939009",
-          "jobId": "150476387420",
-          "phase": "Set up job",
-          "annotations": [
-            {
-              "annotation_level": "failure",
-              "message": "Unable to resolve action `miguelurueta/docuarchicore`, repository not found",
-              "title": ""
-            }
-          ],
-          "codeCompilationStarted": false,
-          "actionSourceRepository": "miguelurueta/DocuArchiCore",
-          "actionSourcePath": ".github/actions/checkout-core",
-          "actionSourceRef": "3e670f636a909b3b8d4bd28e87669dc5eca387aa",
-          "actionSourceVisibility": "private",
-          "actionSourceAccessLevelObserved": "none",
-          "settingsChanged": false,
-          "merged": false,
-          "privateActionAccessAloneSufficient": false,
-          "checkoutCredential": "github.token del consumidor; alcance limitado a su propio repositorio",
-          "proposedResolution": "Procedimiento existente de ventana pública temporal, sujeto a opt-in explícito."
-        }
-      },
-      "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
-      },
-      "opsNew": "done",
-      "opsArchive": "pending",
-      "status": "ci_failed"
-    },
-    {
-      "name": "MiApp.Services",
-      "impact": "yes",
-      "impactType": "implementation_required",
-      "reason": "Casos de uso de concesiones y mapping publico",
-      "dependsOn": [
-        "MiApp.DTOs",
-        "MiApp.Models",
-        "MiApp.Repository"
-      ],
-      "branch": "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
-      "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
-      },
-      "validation": {
-        "mode": "repo_build",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": ""
-      },
-      "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
-      },
-      "opsNew": "pending",
-      "opsArchive": "pending",
-      "status": "todo"
-    },
-    {
-      "name": "MiApp.Repository",
-      "impact": "yes",
-      "impactType": "implementation_required",
-      "reason": "Repositorio de concesiones y lista cerrada de insercion",
-      "dependsOn": [
-        "MiApp.Models"
-      ],
-      "branch": "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
-      "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
-      },
-      "validation": {
-        "mode": "repo_build",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": ""
-      },
-      "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
-      },
-      "opsNew": "pending",
-      "opsArchive": "pending",
-      "status": "todo"
-    },
-    {
-      "name": "MiApp.Models",
-      "impact": "yes",
-      "impactType": "implementation_required",
-      "reason": "Estado interno transaccional de concesion",
-      "dependsOn": [],
-      "branch": "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
-      "pr": {
-        "url": "https://github.com/miguelurueta/MiApp.Models/pull/154",
-        "number": 154,
-        "state": "ci_failed"
-      },
-      "validation": {
-        "mode": "repo_build",
-        "runId": "48925930825",
-        "conclusion": "failure",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "2026-12-12T03:39:38.0964387Z",
-        "errorCode": "CI_PRIVATE_ACTION_SOURCE_UNAVAILABLE",
-        "nextAction": "Autorizar ventana pública temporal de los seis repos implementation_required; reintentar CI y restaurar PRIVATE en finally. Merge requiere autorización explícita y checks PASS.",
-        "ciEvidence": {
-          "runUrl": "https://github.com/miguelurueta/MiApp.Models/actions/runs/48925930825",
-          "jobId": "150476328880",
-          "phase": "Set up job",
-          "annotations": [
-            {
-              "annotation_level": "failure",
-              "message": "Unable to resolve action `miguelurueta/docuarchicore`, repository not found",
-              "title": ""
-            }
-          ],
-          "codeCompilationStarted": false,
-          "actionSourceRepository": "miguelurueta/DocuArchiCore",
-          "actionSourcePath": ".github/actions/checkout-core",
-          "actionSourceRef": "3e670f636a909b3b8d4bd28e87669dc5eca387aa",
-          "actionSourceVisibility": "private",
-          "actionSourceAccessLevelObserved": "none",
-          "settingsChanged": false,
-          "merged": false,
-          "privateActionAccessAloneSufficient": false,
-          "checkoutCredential": "github.token del consumidor; alcance limitado a su propio repositorio",
-          "proposedResolution": "Procedimiento existente de ventana pública temporal, sujeto a opt-in explícito."
-        }
-      },
-      "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
-      },
-      "opsNew": "done",
-      "opsArchive": "pending",
-      "status": "ci_failed"
-    }
-  ],
-  "dependencyResolution": {
-    "schemaVersion": "1.0",
-    "resolvedAtUtc": "2026-12-11T22:22:01.2570023Z",
-    "source": "opsxj:orchestrate:new",
-    "entries": []
-  },
-  "localDelivery": {
-    "schemaVersion": "1.0",
-    "policy": "required",
-    "destination": "catalog_primary_checkouts",
-    "development": "pending",
-    "final": "pending"
-  },
-  "archive": {
-    "state": "not_started",
-    "worktreePath": "",
-    "branch": "",
-    "prUrl": "",
-    "prNumber": "",
-    "commitSha": "",
-    "archiveCommitSha": "",
-    "preparedAtUtc": "",
-    "remoteVerifiedAtUtc": ""
-  }
+    "schemaVersion":  "1.1",
+    "issueKey":  "SCRUM-506",
+    "changeName":  "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
+    "phase":  "publishing",
+    "flowRunId":  "68b1cbe71ec5456cb45ab490273c0fd4",
+    "topologyTemplate":  "none",
+    "createdAtUtc":  "2026-12-11T22:22:01.3372692Z",
+    "updatedAtUtc":  "2026-12-12T04:26:27.5025200Z",
+    "repos":  [
+                  {
+                      "name":  "DocuArchi.Api",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Dos POST R10/R11, DI modular y pruebas HTTP/MySQL",
+                      "dependsOn":  [
+                                        "MiApp.DTOs",
+                                        "MiApp.Models",
+                                        "MiApp.Repository",
+                                        "MiApp.Services"
+                                    ],
+                      "branch":  "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "waiting_dependencies"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  "Wait for: MiApp.Repository: pr_created; MiApp.Services: waiting_dependencies"
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "waiting_dependencies"
+                  },
+                  {
+                      "name":  "DocuArchiCore",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "orquestador openspec central",
+                      "dependsOn":  [
+                                        "MiApp.DTOs",
+                                        "MiApp.Models",
+                                        "MiApp.Repository",
+                                        "MiApp.Services",
+                                        "DocuArchi.Api"
+                                    ],
+                      "branch":  "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/809",
+                                 "number":  809,
+                                 "state":  "waiting_dependencies"
+                             },
+                      "validation":  {
+                                         "mode":  "full_reconstruct",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  "Wait for: MiApp.Repository: pr_created; MiApp.Services: waiting_dependencies; DocuArchi.Api: waiting_dependencies"
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "waiting_dependencies"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Abstractions",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Web",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.DTOs",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Contrato cerrado y resultado publico R10/R11",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/213",
+                                 "number":  213,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "48925939009",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-12-12T04:26:14.6140717Z",
+                                         "errorCode":  "",
+                                         "nextAction":  "PR is ready to merge.",
+                                         "ciEvidence":  {
+                                                            "runUrl":  "https://github.com/miguelurueta/MiApp.DTOs/actions/runs/48925939009",
+                                                            "jobId":  "150476387420",
+                                                            "phase":  "Set up job",
+                                                            "annotations":  [
+                                                                                {
+                                                                                    "annotation_level":  "failure",
+                                                                                    "message":  "Unable to resolve action `miguelurueta/docuarchicore`, repository not found",
+                                                                                    "title":  ""
+                                                                                }
+                                                                            ],
+                                                            "codeCompilationStarted":  false,
+                                                            "actionSourceRepository":  "miguelurueta/DocuArchiCore",
+                                                            "actionSourcePath":  ".github/actions/checkout-core",
+                                                            "actionSourceRef":  "3e670f636a909b3b8d4bd28e87669dc5eca387aa",
+                                                            "actionSourceVisibility":  "private",
+                                                            "actionSourceAccessLevelObserved":  "none",
+                                                            "settingsChanged":  false,
+                                                            "merged":  false,
+                                                            "privateActionAccessAloneSufficient":  false,
+                                                            "checkoutCredential":  "github.token del consumidor; alcance limitado a su propio repositorio",
+                                                            "proposedResolution":  "Procedimiento existente de ventana pública temporal, sujeto a opt-in explícito."
+                                                        }
+                                     },
+                      "merge":  {
+                                    "sha":  "afb0e0942f75dd24fe21c86056278bfdea377c3a",
+                                    "mergedAtUtc":  "2026-12-12T04:26:17.3609494Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Services",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Casos de uso de concesiones y mapping publico",
+                      "dependsOn":  [
+                                        "MiApp.DTOs",
+                                        "MiApp.Models",
+                                        "MiApp.Repository"
+                                    ],
+                      "branch":  "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "waiting_dependencies"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  "Wait for: MiApp.Repository: pr_created"
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "waiting_dependencies"
+                  },
+                  {
+                      "name":  "MiApp.Repository",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Repositorio de concesiones y lista cerrada de insercion",
+                      "dependsOn":  [
+                                        "MiApp.Models"
+                                    ],
+                      "branch":  "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/238",
+                                 "number":  238,
+                                 "state":  "pr_created"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "in_review"
+                  },
+                  {
+                      "name":  "MiApp.Models",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Estado interno transaccional de concesion",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-506-rbac-be-04-asignar-y-revocar-permisos-de",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Models/pull/154",
+                                 "number":  154,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "48925930825",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-12-12T04:26:18.2390398Z",
+                                         "errorCode":  "",
+                                         "nextAction":  "PR is ready to merge.",
+                                         "ciEvidence":  {
+                                                            "runUrl":  "https://github.com/miguelurueta/MiApp.Models/actions/runs/48925930825",
+                                                            "jobId":  "150476328880",
+                                                            "phase":  "Set up job",
+                                                            "annotations":  [
+                                                                                {
+                                                                                    "annotation_level":  "failure",
+                                                                                    "message":  "Unable to resolve action `miguelurueta/docuarchicore`, repository not found",
+                                                                                    "title":  ""
+                                                                                }
+                                                                            ],
+                                                            "codeCompilationStarted":  false,
+                                                            "actionSourceRepository":  "miguelurueta/DocuArchiCore",
+                                                            "actionSourcePath":  ".github/actions/checkout-core",
+                                                            "actionSourceRef":  "3e670f636a909b3b8d4bd28e87669dc5eca387aa",
+                                                            "actionSourceVisibility":  "private",
+                                                            "actionSourceAccessLevelObserved":  "none",
+                                                            "settingsChanged":  false,
+                                                            "merged":  false,
+                                                            "privateActionAccessAloneSufficient":  false,
+                                                            "checkoutCredential":  "github.token del consumidor; alcance limitado a su propio repositorio",
+                                                            "proposedResolution":  "Procedimiento existente de ventana pública temporal, sujeto a opt-in explícito."
+                                                        }
+                                     },
+                      "merge":  {
+                                    "sha":  "b70aa224a1fde396d353fef5a6f92fc04d1f55f3",
+                                    "mergedAtUtc":  "2026-12-12T04:26:21.0789120Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  }
+              ],
+    "dependencyResolution":  {
+                                 "schemaVersion":  "1.0",
+                                 "resolvedAtUtc":  "2026-12-11T22:22:01.2570023Z",
+                                 "source":  "opsxj:orchestrate:new",
+                                 "entries":  [
+
+                                             ]
+                             },
+    "localDelivery":  {
+                          "schemaVersion":  "1.0",
+                          "policy":  "required",
+                          "destination":  "catalog_primary_checkouts",
+                          "development":  "pending",
+                          "final":  "pending"
+                      },
+    "archive":  {
+                    "state":  "not_started",
+                    "worktreePath":  "",
+                    "branch":  "",
+                    "prUrl":  "",
+                    "prNumber":  "",
+                    "commitSha":  "",
+                    "archiveCommitSha":  "",
+                    "preparedAtUtc":  "",
+                    "remoteVerifiedAtUtc":  ""
+                }
 }
