@@ -6,7 +6,7 @@
     "flowRunId":  "68b1cbe71ec5456cb45ab490273c0fd4",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-12-11T22:22:01.3372692Z",
-    "updatedAtUtc":  "2026-12-12T04:52:24.6629122Z",
+    "updatedAtUtc":  "2026-12-12T05:00:59.3936146Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -23,16 +23,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/274",
                                  "number":  274,
-                                 "state":  "pr_created"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
                                          "runId":  "48933118157",
                                          "conclusion":  "success",
                                          "dependencySha":  "MiApp.DTOs=afb0e0942f75dd24fe21c86056278bfdea377c3a;MiApp.Models=b70aa224a1fde396d353fef5a6f92fc04d1f55f3;MiApp.Repository=58fa487a3edc1a12194a9eda84d4885ad931cc1d;MiApp.Services=ba921b0f4ca50227eb589360bb0f4ccaaa731790",
-                                         "lastCheckedAtUtc":  "2026-12-12T04:59:04.5957156Z",
+                                         "lastCheckedAtUtc":  "2026-12-12T05:00:54.6010504Z",
                                          "errorCode":  "",
-                                         "nextAction":  "Revalidar checks remotos y fusionar por orquestador.",
+                                         "nextAction":  "PR is ready to merge.",
                                          "ciEvidence":  {
                                                             "headSha":  "089aa348c26caac1ee024e8639c5b43e34906444",
                                                             "runAttempt":  1,
@@ -69,12 +69,12 @@
                                                         }
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "e72b8a7db63cda3efd2bd136f83a7be4e97f8277",
+                                    "mergedAtUtc":  "2026-12-12T05:00:57.5278475Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "merged"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -92,16 +92,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/809",
                                  "number":  809,
-                                 "state":  "waiting_dependencies"
+                                 "state":  "ci_pending"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
-                                         "runId":  "",
+                                         "runId":  "48933127173",
                                          "conclusion":  "pending",
-                                         "dependencySha":  "",
+                                         "dependencySha":  "DocuArchi.Api=e72b8a7db63cda3efd2bd136f83a7be4e97f8277;MiApp.DTOs=afb0e0942f75dd24fe21c86056278bfdea377c3a;MiApp.Models=b70aa224a1fde396d353fef5a6f92fc04d1f55f3;MiApp.Repository=58fa487a3edc1a12194a9eda84d4885ad931cc1d;MiApp.Services=ba921b0f4ca50227eb589360bb0f4ccaaa731790",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: DocuArchi.Api: pr_created"
+                                         "nextAction":  "CI was restarted for the newly merged dependency SHA."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -109,7 +109,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "waiting_dependencies"
+                      "status":  "ci_pending"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -250,7 +250,7 @@
                                          "dependencySha":  "MiApp.DTOs=afb0e0942f75dd24fe21c86056278bfdea377c3a;MiApp.Models=b70aa224a1fde396d353fef5a6f92fc04d1f55f3;MiApp.Repository=58fa487a3edc1a12194a9eda84d4885ad931cc1d",
                                          "lastCheckedAtUtc":  "2026-12-12T04:52:16.5179222Z",
                                          "errorCode":  "",
-                                         "nextAction":  "PR is ready to merge.",
+                                         "nextAction":  "",
                                          "ciEvidence":  {
                                                             "headSha":  "8fbfd8e3f850a5093d2bb52db3194f384f7957fd",
                                                             "runAttempt":  1,
@@ -282,7 +282,7 @@
                                      },
                       "merge":  {
                                     "sha":  "ba921b0f4ca50227eb589360bb0f4ccaaa731790",
-                                    "mergedAtUtc":  "2026-12-12T04:52:18.9760430Z"
+                                    "mergedAtUtc":  "2026-12-12T04:52:18Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
