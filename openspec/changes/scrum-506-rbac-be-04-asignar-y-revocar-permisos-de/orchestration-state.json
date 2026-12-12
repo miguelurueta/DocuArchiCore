@@ -6,7 +6,7 @@
   "flowRunId": "68b1cbe71ec5456cb45ab490273c0fd4",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-11T22:22:01.3372692Z",
-  "updatedAtUtc": "2026-12-12T03:41:48.695927+00:00",
+  "updatedAtUtc": "2026-12-12T03:45:31.090183+00:00",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -154,7 +154,7 @@
         "dependencySha": "",
         "lastCheckedAtUtc": "2026-12-12T03:39:39.3992170Z",
         "errorCode": "CI_PRIVATE_ACTION_SOURCE_UNAVAILABLE",
-        "nextAction": "Autorizar acceso a checkout-core privado para repos del mismo usuario; reintentar CI y comprobar el resultado antes de merge.",
+        "nextAction": "Autorizar ventana pública temporal de los seis repos implementation_required; reintentar CI y restaurar PRIVATE en finally. Merge requiere autorización explícita y checks PASS.",
         "ciEvidence": {
           "runUrl": "https://github.com/miguelurueta/MiApp.DTOs/actions/runs/48925939009",
           "jobId": "150476387420",
@@ -173,7 +173,10 @@
           "actionSourceVisibility": "private",
           "actionSourceAccessLevelObserved": "none",
           "settingsChanged": false,
-          "merged": false
+          "merged": false,
+          "privateActionAccessAloneSufficient": false,
+          "checkoutCredential": "github.token del consumidor; alcance limitado a su propio repositorio",
+          "proposedResolution": "Procedimiento existente de ventana pública temporal, sujeto a opt-in explícito."
         }
       },
       "merge": {
@@ -267,7 +270,7 @@
         "dependencySha": "",
         "lastCheckedAtUtc": "2026-12-12T03:39:38.0964387Z",
         "errorCode": "CI_PRIVATE_ACTION_SOURCE_UNAVAILABLE",
-        "nextAction": "Autorizar acceso a checkout-core privado para repos del mismo usuario; reintentar CI y comprobar el resultado antes de merge.",
+        "nextAction": "Autorizar ventana pública temporal de los seis repos implementation_required; reintentar CI y restaurar PRIVATE en finally. Merge requiere autorización explícita y checks PASS.",
         "ciEvidence": {
           "runUrl": "https://github.com/miguelurueta/MiApp.Models/actions/runs/48925930825",
           "jobId": "150476328880",
@@ -286,7 +289,10 @@
           "actionSourceVisibility": "private",
           "actionSourceAccessLevelObserved": "none",
           "settingsChanged": false,
-          "merged": false
+          "merged": false,
+          "privateActionAccessAloneSufficient": false,
+          "checkoutCredential": "github.token del consumidor; alcance limitado a su propio repositorio",
+          "proposedResolution": "Procedimiento existente de ventana pública temporal, sujeto a opt-in explícito."
         }
       },
       "merge": {
