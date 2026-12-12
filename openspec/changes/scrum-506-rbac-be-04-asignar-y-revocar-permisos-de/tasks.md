@@ -44,5 +44,5 @@
 ## 6. Entrega
 
 - [x] 6.1 Preparar commits y evidencia por repo para revisión.
-- [ ] 6.2 Publicar por orquestador tras aprobación/revisión vigente. <!-- opsxj:post-publish -->
+- [x] 6.2 Publicar por orquestador tras aprobación/revisión vigente. <!-- opsxj:post-publish -->
 - [x] 6.3 Entregar resultados y límites reales sin certificar frontend ni merge.
