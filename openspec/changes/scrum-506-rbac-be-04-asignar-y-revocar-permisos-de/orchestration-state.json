@@ -211,12 +211,40 @@
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "runId":  "48932351294",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "MiApp.DTOs=afb0e0942f75dd24fe21c86056278bfdea377c3a;MiApp.Models=b70aa224a1fde396d353fef5a6f92fc04d1f55f3;MiApp.Repository=58fa487a3edc1a12194a9eda84d4885ad931cc1d",
+                                         "lastCheckedAtUtc":  "2026-12-12T04:51:12.0087649Z",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Repository: pr_created"
+                                         "nextAction":  "Revalidar checks remotos y fusionar por orquestador.",
+                                         "ciEvidence":  {
+                                                            "headSha":  "8fbfd8e3f850a5093d2bb52db3194f384f7957fd",
+                                                            "runAttempt":  1,
+                                                            "runUrl":  "https://github.com/miguelurueta/MiApp.Services/actions/runs/48932351294",
+                                                            "errors":  0,
+                                                            "warnings":  541,
+                                                            "dependencies":  [
+                                                                                 {
+                                                                                     "repo":  "MiApp.DTOs",
+                                                                                     "sha":  "afb0e0942f75dd24fe21c86056278bfdea377c3a",
+                                                                                     "abbreviation":  "afb0e09",
+                                                                                     "proof":  "SHA completo confirmado en el PR mergeado; SHA completo o abreviación Git observados en el log CI."
+                                                                                 },
+                                                                                 {
+                                                                                     "repo":  "MiApp.Models",
+                                                                                     "sha":  "b70aa224a1fde396d353fef5a6f92fc04d1f55f3",
+                                                                                     "abbreviation":  "b70aa22",
+                                                                                     "proof":  "SHA completo confirmado en el PR mergeado; SHA completo o abreviación Git observados en el log CI."
+                                                                                 },
+                                                                                 {
+                                                                                     "repo":  "MiApp.Repository",
+                                                                                     "sha":  "58fa487a3edc1a12194a9eda84d4885ad931cc1d",
+                                                                                     "abbreviation":  "58fa487",
+                                                                                     "proof":  "SHA completo confirmado en el PR mergeado; SHA completo o abreviación Git observados en el log CI."
+                                                                                 }
+                                                                             ],
+                                                            "remoteTests":  "La suite MySQL local y sus 258 casos tienen evidencia separada; no se atribuyen a este job."
+                                                        }
                                      },
                       "merge":  {
                                     "sha":  "",
