@@ -1,0 +1,360 @@
+{
+  "issueKey": "SCRUM-506",
+  "skill": "backend-architecture-review",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-12T02:53:59.253841+00:00",
+  "status": "passed",
+  "approved": true,
+  "scope": "Implementación local R10/R11 en cinco repos hermanos y coordinador; revisión de código, contratos, unidad compartida, DOC/LEG/ERR y pruebas aisladas. Aceptación técnica local; publicación, merge y despliegue no ejecutados.",
+  "commitSha": "8128d40f00f68cea611acbc25fe0b13bf2db77ed",
+  "requiredE2E": true,
+  "e2eEvidence": "Docs/Architecture/Administracion/Core/SCRUM-506-api-permisos-perfil/evidencias/e2e-http-produccion.json",
+  "findings": [],
+  "pendingAcceptance": [],
+  "codeReadabilityReview": {
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-12-12T00:38:47.533247+00:00",
+    "members": [
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacPermisosPerfilController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacPermisosPerfilController.primary(:IRbacPermisosPerfilService)",
+        "sourceHash": "790a50c466410cb75ab81ad6bd46130e374a5d85f86798911008df195b24f6c5",
+        "status": "passed",
+        "explanation": "Constructor conserva el identificador obligatorio del tipo (LEG-07). XML explica colaboración y cada dependencia real; no agrega efectos de red/DDL. El perfil de mapeo conserva exactamente los siete campos del resultado."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacPermisosPerfilController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacPermisosPerfilController.AsignarPermisoAPerfilRbacAsync`0(:string,:string,:RbacCambioPermisoPerfilDto,:string?,:CancellationToken)",
+        "sourceHash": "8ffff5feccc098b54182ee50afd6c7c750321243f45275cc602100bdd35e1705",
+        "status": "passed",
+        "explanation": "Nombre distingue asignar/reactivar y su retorno asíncrono. XML identifica códigos, cuerpo, UUID y cancelación reales; valida/delega sin perder el envelope ni el diagnóstico. Revisión de no-op, replay y retorno de siete campos."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacPermisosPerfilController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacPermisosPerfilController.RevocarPermisoDePerfilRbacAsync`0(:string,:string,:RbacCambioPermisoPerfilDto,:string?,:CancellationToken)",
+        "sourceHash": "0dcf8e6dcb9e2f9fd188d710130e5b6573031a5abe9e3a99ae3568d58b0cdfd4",
+        "status": "passed",
+        "explanation": "Nombre expresa revocación del vínculo sin borrar ni renovar autoría. XML describe parámetros y respuesta; capacidad separada, ausencia/inactividad como no-op y rollback compartido observados."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Administracion/Seguridad/Rbac/RbacPermisosPerfilController.cs:DocuArchi.Api.Controllers.Administracion.Seguridad.Rbac.RbacPermisosPerfilController.ResponderCambioPermisoPerfilRbacAsync`0(:Func<Task<RbacRespuestaHttp>>)",
+        "sourceHash": "05727aa598915d9a55f858dd7710e56dd6734e091d04c6c3ccda181e2846a82e",
+        "status": "passed",
+        "explanation": "Nombre expresa la frontera que devuelve IActionResult. El XML explica la ejecución diferida Func<Task<RbacRespuestaHttp>>; query/cabeceras prohibidas se rechazan antes de invocarla y el StatusCode conserva el estado del servicio. No captura ni elimina la causa."
+      },
+      {
+        "id": "DocuArchi.Api:Infrastructure/DependencyInjection/AdministracionServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.AdministracionServiceCollectionExtensions.AddAdministracion`0(this:IServiceCollection,:IConfiguration)",
+        "sourceHash": "192210e683667db0a492b5b76b4edf31bd69065638cf3814319623e87bbc0808",
+        "status": "passed",
+        "explanation": "Registro modular de puertos e implementación de permisos y mapeo; XML declara servicios/retorno y dependencias. Se mantiene nombre público preexistente AddAdministracion (LEG-07), consumido por Program.cs; no se renombra código histórico."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacPermisosPerfilRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.IRbacPermisosPerfilRepository.EjecutarCambioPermisoPerfilRbacAsync`0(:RbacAdministracionContexto,:RbacComandoCompartido,:string,:Func<RbacEstadoPermisoPerfil, RbacResultadoComando>,:CancellationToken)",
+        "sourceHash": "0b3399e941dc77c1f237ee9ed0ae5dfb4bd4b90a3b7e6467acf024c81c9ee3a4",
+        "status": "passed",
+        "explanation": "Nombre y XML reflejan unidad/lectura/decisión/DML autorizados, callback y cancelación; parámetros de contexto e intención coinciden con la firma. El registro compartido preserva causa y evento atómico."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacPermisosPerfilRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacPermisosPerfilRepository.primary(:IRbacRegistroComandoRepository)",
+        "sourceHash": "90e65974532ad49db1ca51fbd44800fe24676a7a2e38f16f59399506dbdce429",
+        "status": "passed",
+        "explanation": "Constructor conserva el identificador obligatorio del tipo (LEG-07). XML explica colaboración y cada dependencia real; no agrega efectos de red/DDL. El perfil de mapeo conserva exactamente los siete campos del resultado."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacPermisosPerfilRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacPermisosPerfilRepository.EjecutarCambioPermisoPerfilRbacAsync`0(:RbacAdministracionContexto,:RbacComandoCompartido,:string,:Func<RbacEstadoPermisoPerfil, RbacResultadoComando>,:CancellationToken)",
+        "sourceHash": "14e57585524d51903bd04df6d204bc75094ba3e07a7ce55bdb7ded1d293a2397",
+        "status": "passed",
+        "explanation": "Nombre y XML reflejan unidad/lectura/decisión/DML autorizados, callback y cancelación; parámetros de contexto e intención coinciden con la firma. El registro compartido preserva causa y evento atómico."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacPermisosPerfilRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacPermisosPerfilRepository.LeerRelacionPermisoPerfilBloqueadaRbacAsync`0(:RbacSesionRepositorio,:RbacComandoCompartido)",
+        "sourceHash": "d01ad46432266631afdec91014a044d38d5c179a6b60606f6872b3871faa2105",
+        "status": "passed",
+        "explanation": "Nombre describe lectura bajo locks de la sesión recibida. XML identifica sesión/comando y resultado interno; incluye perfiles propios aun sin permiso destino, relación, catálogo y conteo completo sin paginación."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacPermisosPerfilRepository.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacPermisosPerfilRepository.AplicarTransicionPermisoPerfilRbacAsync`0(:RbacSesionRepositorio,:RbacComandoCompartido,:RbacEstadoPermisoPerfil)",
+        "sourceHash": "257ac0d0f3d73507d1d60b009ffa2fbbe911327d3f7c6f11b2686fb01cd3bf10",
+        "status": "passed",
+        "explanation": "Nombre declara el efecto sobre el vínculo. XML documenta sesión, comando y estado; inserta/reactiva con autor/UTC y revoca cambiando solo Activo. Se invoca exclusivamente cuando CambioAplicado, antes del evento/commit compartido."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs:MiApp.Repository.Repositorio.Administracion.Seguridad.Rbac.RbacSesionRepositorio.InsertarRecursoGestionRbacEnTransaccionAsync`0(:string,:Dictionary<string,object?>)",
+        "sourceHash": "f1a641211b961f3a04f8d39469977424f3d47d5fc10202a434cfefa04c51b4c3",
+        "status": "passed",
+        "explanation": "Método preexistente ampliado solo con adm_perfil_permiso en lista cerrada; nombre/XML expresan inserción y transacción, parámetros y retorno reales. No acepta tablas arbitrarias ni cambia commit/rollback."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilMapping.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacPermisosPerfilMapping.RbacPermisosPerfilMapping.ctor()",
+        "sourceHash": "3e14d147903a70ec79536a1649c1ccfb5af5e56c4102d0fd7565bfddc02c7690",
+        "status": "passed",
+        "explanation": "Constructor conserva el identificador obligatorio del tipo (LEG-07). XML explica colaboración y cada dependencia real; no agrega efectos de red/DDL. El perfil de mapeo conserva exactamente los siete campos del resultado."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacPermisosPerfilService.AsignarPermisoAPerfilRbacAsync`0(:ClaimsPrincipal,:string,:string,:RbacCambioPermisoPerfilDto,:string?,:string,:CancellationToken)",
+        "sourceHash": "be9fdf049d1b36f4e63392db420db21c5dc343df97b7f60d59ff63105dfabf63",
+        "status": "passed",
+        "explanation": "Nombre distingue asignar/reactivar y su retorno asíncrono. XML identifica códigos, cuerpo, UUID y cancelación reales; valida/delega sin perder el envelope ni el diagnóstico. Revisión de no-op, replay y retorno de siete campos."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.IRbacPermisosPerfilService.RevocarPermisoDePerfilRbacAsync`0(:ClaimsPrincipal,:string,:string,:RbacCambioPermisoPerfilDto,:string?,:string,:CancellationToken)",
+        "sourceHash": "bb9aecb917e4260978a68dad420538256ae12a9d475285c9815509a55f1eff2f",
+        "status": "passed",
+        "explanation": "Nombre expresa revocación del vínculo sin borrar ni renovar autoría. XML describe parámetros y respuesta; capacidad separada, ausencia/inactividad como no-op y rollback compartido observados."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacPermisosPerfilService.primary(:IRbacAdministracionContextoResolver,:IRbacPermisosPerfilRepository,:IRbacDelegacionGuardas,:IMapper,:IRbacErrorResponseFactory)",
+        "sourceHash": "58b7b4d004ba52d1a8a334ded0307bfa05f16adc9f387433d71b320be04d3395",
+        "status": "passed",
+        "explanation": "Constructor conserva el identificador obligatorio del tipo (LEG-07). XML explica colaboración y cada dependencia real; no agrega efectos de red/DDL. El perfil de mapeo conserva exactamente los siete campos del resultado."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacPermisosPerfilService.AsignarPermisoAPerfilRbacAsync`0(:ClaimsPrincipal,:string,:string,:RbacCambioPermisoPerfilDto,:string?,:string,:CancellationToken)",
+        "sourceHash": "e7880573bb0a1f2d52a8aa4ef2fbcd01f2a84cc665cf34367292c07cce549f4e",
+        "status": "passed",
+        "explanation": "Nombre distingue asignar/reactivar y su retorno asíncrono. XML identifica códigos, cuerpo, UUID y cancelación reales; valida/delega sin perder el envelope ni el diagnóstico. Revisión de no-op, replay y retorno de siete campos."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacPermisosPerfilService.RevocarPermisoDePerfilRbacAsync`0(:ClaimsPrincipal,:string,:string,:RbacCambioPermisoPerfilDto,:string?,:string,:CancellationToken)",
+        "sourceHash": "bcdd93661c4df737f08fd5165164da1e431bde0994cfdaffbd608cf186bc299b",
+        "status": "passed",
+        "explanation": "Nombre expresa revocación del vínculo sin borrar ni renovar autoría. XML describe parámetros y respuesta; capacidad separada, ausencia/inactividad como no-op y rollback compartido observados."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacPermisosPerfilService.EjecutarCambioPermisoPerfilRbacAsync`0(:ClaimsPrincipal,:string,:string,:RbacCambioPermisoPerfilDto,:string?,:string,:string,:string,:CancellationToken)",
+        "sourceHash": "8af862080e5d6d9b27c99e9868460b470312817317cd7d500a1746df912d3ada",
+        "status": "passed",
+        "explanation": "Nombre representa la orquestación del cambio, no la transacción SQL. XML enumera principal, códigos, intención, UUID, correlación, operación/capacidad fijadas y cancelación; comprueba autenticación/claim, resuelve ámbito, valida, delega y mapea. Conserva causa para fábrica y permite propagar cancelación."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacPermisosPerfilService.ValidarIntencionPermisoPerfilRbac`0(:string,:string,:RbacCambioPermisoPerfilDto,:string?,:string)",
+        "sourceHash": "40f5cc77ed7db7c9be067cffd8d3cf322248eb24a57593cfe2aa46ac286a2c8c",
+        "status": "passed",
+        "explanation": "Nombre indica validación pura. XML precisa límites, UUID D y motivo Trim; devuelve comando canónico sin actor cliente, no normaliza códigos históricos y lanza error funcional controlado ante intención inválida."
+      },
+      {
+        "id": "MiApp.Services:Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilService.cs:MiApp.Services.Service.Administracion.Seguridad.Rbac.RbacPermisosPerfilService.DecidirTransicionPermisoPerfilRbac`0(:RbacComandoCompartido,:RbacEstadoPermisoPerfil)",
+        "sourceHash": "2a84c23c9406678479141297e159e4c2ee954007a8b05fa9b4e60e317d71fd46",
+        "status": "passed",
+        "explanation": "Nombre expresa decisión sin SQL. XML describe comando/estado y resultado; guardas de delegación preceden ausencia/actividad/expectativa, calcula transición/no-op y afectados sin prometer invalidación de JWT."
+      }
+    ]
+  },
+  "apiErrorReview": {
+    "scope": "new_api",
+    "reason": "Dos POST R10/R11 nuevos que reutilizan AppResponses, catálogo/fábrica de errores y unidad compartida. ERR-07 se verifica por regresión e inspección de serializadores/lectores.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "passed",
+        "explanation": "Dos POST conservan AppResponses y HTTP del catálogo. Las 36 pruebas nuevas verifican éxito con siete campos sin Reproducido, errores Code/UserMessage y RequestId; no se cambia el significado de message.",
+        "code": {
+          "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilService.cs",
+          "sha256": "907437b8631732a246b92e5a34c132b9f17a4f3a0d0c484dfab6ece2967fa49d"
+        },
+        "test": {
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacPermisosPerfilTests.cs",
+          "sha256": "879fb554e606dd0a7c484e475bde9c2af2bec73b29c99aa512fcb985ce9016ee"
+        },
+        "result": {
+          "path": "Docs/Architecture/Administracion/Core/SCRUM-506-api-permisos-perfil/evidencias/mysql51-resultados.json",
+          "sha256": "4418626fc96837f84eff6fc08409057fcafe9b17789c48d0fa26a128d08412bb"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum506-ejecutar-mysql.ps1",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-02",
+        "status": "passed",
+        "explanation": "Production_conserva_diagnostico_seguro_y_correlacion_en_respuesta_y_logs distingue causa conocida, desconocida y ausente; Stage/Operation/TechnicalCode/TechnicalDetail visibles y controlados, sin inventar causa adicional. El E2E observa el diagnóstico serializado de 400/401/403/409.",
+        "code": {
+          "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
+          "sha256": "564de8baa99ca492f6ec5026d5e95c4d13b078166e03eea40d2c21b2be57c531"
+        },
+        "test": {
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacPermisosPerfilTests.cs",
+          "sha256": "879fb554e606dd0a7c484e475bde9c2af2bec73b29c99aa512fcb985ce9016ee"
+        },
+        "result": {
+          "path": "Docs/Architecture/Administracion/Core/SCRUM-506-api-permisos-perfil/evidencias/mysql51-resultados.json",
+          "sha256": "4418626fc96837f84eff6fc08409057fcafe9b17789c48d0fa26a128d08412bb"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum506-ejecutar-mysql.ps1",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-03",
+        "status": "passed",
+        "explanation": "La unidad compartida conserva causa principal/cadena y fallo secundario de rollback. Regresión ejecutada incluye resultado fallido sin excepción y commit incierto; la prueba MySQL R10/R11 provoca FK real tras el DML y observa rollback de relación/evento. El servicio entrega la excepción completa a la fábrica.",
+        "code": {
+          "path": "../MiApp.Repository/Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs",
+          "sha256": "2bfd99e6b5314f29cffc4ceff54df3e488164da75f6a5e65cff800c3e9ecce6f"
+        },
+        "test": {
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacDiagnosticoTests.cs",
+          "sha256": "1570ff4868fa6666b2e3ee7e97ff5ee1fd8e2549a0e077249cfa4825297755fd"
+        },
+        "result": {
+          "path": "Docs/Architecture/Administracion/Core/SCRUM-506-api-permisos-perfil/evidencias/mysql51-resultados.json",
+          "sha256": "4418626fc96837f84eff6fc08409057fcafe9b17789c48d0fa26a128d08412bb"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum506-ejecutar-mysql.ps1",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-04",
+        "status": "passed",
+        "explanation": "Se inyectan SELECT, password/token, ruta y 12000 caracteres antes del secreto. La prueba examina JSON HTTP y logs sin esos valores; vocabulario controlado se elige antes del truncado. No se publica ex.Message/ex.ToString ni SQL/stack trace.",
+        "code": {
+          "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
+          "sha256": "564de8baa99ca492f6ec5026d5e95c4d13b078166e03eea40d2c21b2be57c531"
+        },
+        "test": {
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacPermisosPerfilTests.cs",
+          "sha256": "879fb554e606dd0a7c484e475bde9c2af2bec73b29c99aa512fcb985ce9016ee"
+        },
+        "result": {
+          "path": "Docs/Architecture/Administracion/Core/SCRUM-506-api-permisos-perfil/evidencias/mysql51-resultados.json",
+          "sha256": "4418626fc96837f84eff6fc08409057fcafe9b17789c48d0fa26a128d08412bb"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum506-ejecutar-mysql.ps1",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-05",
+        "status": "passed",
+        "explanation": "Respuesta y logs comparten RequestId y actor resuelto 141; se inspeccionaron los campos stage, operation, errorCode, metaStatus, durationMs, usuarioId en el logger compartido y sus regresiones. Nuevos casos comprueban correlación y ausencia de secretos en ambos canales; replay conserva correlación HTTP actual.",
+        "code": {
+          "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
+          "sha256": "564de8baa99ca492f6ec5026d5e95c4d13b078166e03eea40d2c21b2be57c531"
+        },
+        "test": {
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacPermisosPerfilTests.cs",
+          "sha256": "879fb554e606dd0a7c484e475bde9c2af2bec73b29c99aa512fcb985ce9016ee"
+        },
+        "result": {
+          "path": "Docs/Architecture/Administracion/Core/SCRUM-506-api-permisos-perfil/evidencias/mysql51-resultados.json",
+          "sha256": "4418626fc96837f84eff6fc08409057fcafe9b17789c48d0fa26a128d08412bb"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum506-ejecutar-mysql.ps1",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-06",
+        "status": "passed",
+        "explanation": "Tres casos de error ejecutan host con configuración Production y examinan respuesta HTTP serializada, no stdout. E2E TCP usa Production y diagnóstico de errores; no se afirma comportamiento Console de React.",
+        "code": {
+          "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacErrorResponseFactory.cs",
+          "sha256": "564de8baa99ca492f6ec5026d5e95c4d13b078166e03eea40d2c21b2be57c531"
+        },
+        "test": {
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacPermisosPerfilTests.cs",
+          "sha256": "879fb554e606dd0a7c484e475bde9c2af2bec73b29c99aa512fcb985ce9016ee"
+        },
+        "result": {
+          "path": "Docs/Architecture/Administracion/Core/SCRUM-506-api-permisos-perfil/evidencias/mysql51-resultados.json",
+          "sha256": "4418626fc96837f84eff6fc08409057fcafe9b17789c48d0fa26a128d08412bb"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum506-ejecutar-mysql.ps1",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-07",
+        "status": "passed",
+        "explanation": "Se inspeccionaron DTO, mapper, serializador AppResponses, filtro administrativo y los lectores R02/R06/R16. Contrato nuevo conserva siete nombres PascalCase reales; 206 regresiones previas incluidas en 258 y lectura R16 real estable. No hay cambio a contratos consumidores existentes ni a React.",
+        "code": {
+          "path": "../MiApp.Services/Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilMapping.cs",
+          "sha256": "e1e9cceda980a18ed7c7907c44e225953f3f895f86cdaf53d8294876ebcc89cc"
+        },
+        "test": {
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacPermisosPerfilTests.cs",
+          "sha256": "879fb554e606dd0a7c484e475bde9c2af2bec73b29c99aa512fcb985ce9016ee"
+        },
+        "result": {
+          "path": "Docs/Architecture/Administracion/Core/SCRUM-506-api-permisos-perfil/evidencias/mysql51-resultados.json",
+          "sha256": "4418626fc96837f84eff6fc08409057fcafe9b17789c48d0fa26a128d08412bb"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum506-ejecutar-mysql.ps1",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-08",
+        "status": "passed",
+        "explanation": "258 pruebas ejecutadas, cero fallidas/omitidas: 36 HTTP nuevas, 16 MySQL nuevas y 206 regresiones. Aserciones sobre transiciones, no-op, auditoría atómica, autorización viva, idempotencia/concurrencia, cancelación, dos bases y 126 miembros. Además 22 solicitudes con login real y 5 controles del runner, con alcance y límites explícitos.",
+        "code": {
+          "path": "../DocuArchi.Api/Controllers/Administracion/Seguridad/Rbac/RbacPermisosPerfilController.cs",
+          "sha256": "6cf9eedd042e68112e45e967fee19a3339318da93e4d65658ae11dd7c2c37290"
+        },
+        "test": {
+          "path": "../DocuArchi.Api/tests/DocuArchi.Api.Tests/Administracion/RbacPermisosPerfilMysqlTests.cs",
+          "sha256": "1b0efcfd6ab6575a8588ed60f23c3d220fa3b5cbdda2c45204d2eaa7e7829d3a"
+        },
+        "result": {
+          "path": "Docs/Architecture/Administracion/Core/SCRUM-506-api-permisos-perfil/evidencias/mysql51-resultados.json",
+          "sha256": "4418626fc96837f84eff6fc08409057fcafe9b17789c48d0fa26a128d08412bb"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum506-ejecutar-mysql.ps1",
+        "testOutcome": "passed"
+      }
+    ]
+  },
+  "documentationReview": {
+    "policy": "DOC-01..08",
+    "status": "passed",
+    "evidence": {
+      "path": "openspec/changes/scrum-506-rbac-be-04-asignar-y-revocar-permisos-de/evidencias/documentacion-local-final.json",
+      "sha256": "617b888a374a1206781860be946f0b7c763f7183ba46aac1af5c6a4b5f4abf90"
+    },
+    "sourceDigest": "af43a866b8d615906125cdc2826caa79a34269ae44da84c19f4ea07165761af0",
+    "limits": "Correspondencia semántica estructural del alcance explícito; no acredita fidelidad de todo el producto."
+  },
+  "repositories": [
+    {
+      "repo": "MiApp.Models",
+      "commit": "8c889cdc50a9b632ecb5a3dba65c83a1eae19c29",
+      "archivos": [
+        "Models/Administracion/Seguridad/Rbac/RbacEstadoPermisoPerfil.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "commit": "91986e014d85f2fcd8024fb8f483210d4d914299",
+      "archivos": [
+        "DTOs/Administracion/Seguridad/Rbac/RbacPermisosPerfilDtos.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.Repository",
+      "commit": "688b7b6f6d9cbc4f1bf35c43d6c704837cbedb78",
+      "archivos": [
+        "Repositorio/Administracion/Seguridad/Rbac/RbacPermisosPerfilRepository.cs",
+        "Repositorio/Administracion/Seguridad/Rbac/RbacUnidadTrabajo.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.Services",
+      "commit": "8fbfd8e3f850a5093d2bb52db3194f384f7957fd",
+      "archivos": [
+        "Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilMapping.cs",
+        "Service/Administracion/Seguridad/Rbac/RbacPermisosPerfilService.cs"
+      ]
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "commit": "089aa348c26caac1ee024e8639c5b43e34906444",
+      "archivos": [
+        "Controllers/Administracion/Seguridad/Rbac/RbacPermisosPerfilController.cs",
+        "Infrastructure/DependencyInjection/AdministracionServiceCollectionExtensions.cs",
+        "tests/DocuArchi.Api.Tests/Administracion/RbacPermisosPerfilMysqlTests.cs",
+        "tests/DocuArchi.Api.Tests/Administracion/RbacPermisosPerfilTests.cs"
+      ]
+    },
+    {
+      "repo": "DocuArchiCore",
+      "commit": "8128d40f00f68cea611acbc25fe0b13bf2db77ed"
+    }
+  ],
+  "limits": [
+    "No publica ni fusiona PRs.",
+    "Sin certificación React ni despliegue productivo.",
+    "El login real conserva sus efectos normales de sesión; cero mutaciones RBAC de las pruebas en docuarchi.",
+    "MySQL 5.1.37 de fixture 14351 físicamente separado; hosts y motor detenidos."
+  ]
+}
