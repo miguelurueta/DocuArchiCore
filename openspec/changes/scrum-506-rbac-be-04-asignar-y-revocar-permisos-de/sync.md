@@ -52,3 +52,11 @@ Source: opsxj:orchestrate:new
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+
+## Implementación local revisada
+
+Las ramas oficiales del ticket contienen los commits locales registrados en `Docs/Architecture/Administracion/Core/SCRUM-506-api-permisos-perfil/evidencias/commits-implementacion.json`. Los estados `pending/todo` de arriba describen publicación/archivo; no sustituyen evidencia de implementación ni significan que se hayan creado PRs satélite.
+
+Contrato y dependencias reales: Models y DTOs aditivos; Repository consume Models; Services consume DTOs/Models/Repository; API consume los cuatro; Core integra. La secuencia compatible y los gates previstos constan en PR Plan del diseño; todavía no se ha ejecutado publicación remota de estos commits.
+
+Validación: build API sin errores; 258/258 pruebas administrativas con dos fixtures MySQL 5.1.37 independientes, 22 solicitudes TCP Production con login real y cinco controles del runner. DOC local: 59 símbolos, cuatro diagramas, dos casos; LEG: 20 miembros por hash. Revisión final ERR/DOC/LEG y commits en `architecture-review.json`; evidencia DOC final en `evidencias/documentacion-local-final.json`, fuera del árbol Docs revisado. Se preservaron tres archivos locales ajenos y se cerraron los recursos temporales.

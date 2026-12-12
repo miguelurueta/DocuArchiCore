@@ -21,6 +21,27 @@ function rutaLocal(value) {
   return url.origin;
 }
 
+function validarErrorComandoRbac(response, expected) {
+  const allowed = {
+    400: ['RBAC_SOLICITUD_INVALIDA'], 401: ['RBAC_NO_AUTENTICADO'],
+    403: ['RBAC_OPERACION_NO_AUTORIZADA', 'RBAC_DELEGACION_NO_PERMITIDA'],
+    404: ['RBAC_RECURSO_NO_ENCONTRADO'], 409: ['RBAC_ESTADO_EN_CONFLICTO'],
+    500: ['RBAC_OPERACION_FALLIDA'], 503: ['RBAC_DEPENDENCIA_NO_DISPONIBLE', 'RBAC_RESULTADO_INCIERTO']
+  };
+  const value = response.data;
+  exigir(value?.success === false && value.data === null && value.meta?.Status === 'error'
+    && allowed[expected]?.includes(value.message), 'SCRUM506_HTTP_ERROR_CONTRATO_INVALIDO');
+  exigir(typeof value.meta.RequestId === 'string' && /^[A-Za-z0-9_:.\-]{1,64}$/.test(value.meta.RequestId),
+    'SCRUM506_HTTP_CORRELACION_INVALIDA');
+  exigir(Array.isArray(value.errors) && value.errors.length > 0 && value.errors.every(e =>
+    e.Code === value.message && typeof e.UserMessage === 'string' && e.UserMessage.length > 0),
+    'SCRUM506_HTTP_ERROR_CODIGO_INVALIDO');
+  const diagnostic = value.meta.Metadata;
+  exigir(diagnostic && ['Stage', 'Operation', 'TechnicalCode', 'TechnicalDetail'].every(k =>
+    typeof diagnostic[k] === 'string' && diagnostic[k].length > 0), 'SCRUM506_HTTP_DIAGNOSTICO_INVALIDO');
+  return value;
+}
+
 async function ejecutarRecorridoHttpRbac(fixturePath, authConfigPath, privateHostPath) {
   const fixture = JSON.parse(fs.readFileSync(fixturePath, 'utf8').replace(/^\uFEFF/, ''));
   exigir(/^scrum504_fixture_[a-f0-9]{12}$/.test(fixture.database) && /^[a-f0-9]{32}$/.test(fixture.owner), 'SCRUM506_HTTP_FIXTURE_INVALIDO');
@@ -74,12 +95,24 @@ async function ejecutarRecorridoHttpRbac(fixturePath, authConfigPath, privateHos
     const response = await client.request({ method, url: baseUrl + BASE + route,
       headers: { ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(key ? { 'Idempotency-Key': key } : {}) }, data: body });
     exigir(response.ok, 'SCRUM506_HTTP_TRANSPORTE_FALLIDO');
-    exigir(response.statusCode === expected, 'SCRUM506_HTTP_ESTADO_INESPERADO');
+    if (response.statusCode !== expected) {
+      const code = response.data?.errors?.[0]?.Code;
+      const stage = response.data?.meta?.Metadata?.Stage;
+      const technical = response.data?.meta?.Metadata?.TechnicalCode;
+      report.unexpected = {
+        expected, actual: response.statusCode,
+        code: /^RBAC_[A-Z_]+$/.test(code || '') ? code : undefined,
+        stage: /^[a-z_]+$/.test(stage || '') ? stage : undefined,
+        technical: /^[A-Z_0-9]+$/.test(technical || '') ? technical : undefined
+      };
+      throw new Error('SCRUM506_HTTP_ESTADO_INESPERADO');
+    }
     let data;
     if (expected === 200 || expected === 201) {
       data = response.data;
       exigir(data?.success === true && typeof data.meta?.RequestId === 'string' && data.meta.RequestId.length > 0, 'SCRUM506_HTTP_ENVELOPE_INVALIDO');
-    } else data = validarEnvelopeRbac(response, expected);
+      if (method === 'GET') data = validarEnvelopeRbac(response, expected);
+    } else data = validarErrorComandoRbac(response, expected);
     report.steps.push({ id, api, method, statusCode: response.statusCode, expected, passed: true, requestId: data.meta.RequestId });
     return data;
   }
@@ -187,7 +220,7 @@ async function ejecutarRecorridoHttpRbac(fixturePath, authConfigPath, privateHos
     fs.writeFileSync(path.join(runtime, 'http-result-private.json'), JSON.stringify(report, null, 2));
     fs.rmSync(hostFile, { force: true });
   }
-  console.log(JSON.stringify({ outcome: report.outcome, apis: report.apis.length, requests: report.steps.length, failure: report.failure, hostStopped: report.hostStopped }));
+  console.log(JSON.stringify({ outcome: report.outcome, apis: report.apis.length, requests: report.steps.length, failure: report.failure, unexpected: report.unexpected, hostStopped: report.hostStopped }));
   return report;
 }
 

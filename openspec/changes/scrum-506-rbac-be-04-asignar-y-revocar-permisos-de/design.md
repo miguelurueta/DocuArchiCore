@@ -206,7 +206,7 @@ La entrega autorizada aplica el procedimiento del proyecto ante límites de Acti
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Topology template: none
 
@@ -221,15 +221,20 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Models | implementation | repo_build | none | validación y revisión vigente |
+| 2 | MiApp.DTOs | implementation | repo_build | none | validación y revisión vigente |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.Models | dependencias publicadas y validación |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository | dependencias publicadas y validación |
+| 5 | DocuArchi.Api | consumer | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository, MiApp.Services | dependencias publicadas, pruebas HTTP/MySQL y revisión |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api | integración final y revisión vigente |
 ## Decisiones de implementacion SCRUM-506
 
 - Contexto regenerado: openspec/context/multi-repo-context.md; cinco repos satelite con diff funcional y Core coordinador.

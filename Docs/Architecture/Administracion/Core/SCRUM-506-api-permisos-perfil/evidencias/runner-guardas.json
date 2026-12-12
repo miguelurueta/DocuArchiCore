@@ -1,0 +1,16 @@
+{
+  "issue": "SCRUM-506",
+  "status": "passed",
+  "command": "node --test Tools/e2e-agent/test/scrum506RbacHttp.test.js",
+  "tests": 5,
+  "passed": 5,
+  "failed": 0,
+  "controls": [
+    "base operativa",
+    "propietario ausente",
+    "puerto productivo",
+    "servidor remoto",
+    "código inyectado"
+  ],
+  "reviewedAtUtc": "2026-12-12T00:40:20.386702+00:00"
+}
