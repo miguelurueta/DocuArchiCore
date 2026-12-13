@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "kind": "planning_refinement",
+  "reviewedBy": "Codex",
+  "reviewedSourceCommit": "e7b3004d639bb7b3b0a0f585d35d75fa3f7a5d1d",
+  "implementationComplete": false,
+  "reason": "Refinamiento OpenSpec, contexto, documentación y unidad de CI. Las APIs y tabla del sidebar aún no están implementadas.",
+  "apiErrorReview": {
+    "scope": "not_applicable",
+    "reason": "Este commit publica solo artefactos de planificación. La implementación futura de las APIs requiere scope new_api y evidencia real ERR-01..08 según tasks.md; esta revisión no acredita runtime."
+  },
+  "evidence": [
+    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/refinamiento-validacion.json"
+  ],
+  "pending": [
+    "Verificar conector efectivo y entorno de integración autorizado.",
+    "Implementar y probar las 40 tareas pendientes.",
+    "Completar revisión OpenSpec, ERR/LEG/DOC y entrega local antes de publicar implementación."
+  ]
+}
