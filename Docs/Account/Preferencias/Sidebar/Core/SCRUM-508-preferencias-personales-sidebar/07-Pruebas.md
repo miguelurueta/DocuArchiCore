@@ -35,3 +35,7 @@ Inventario ejecutado: npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --sc
 ## Comandos y resultado
 
 Los comandos dotnet test y resultados están registrados por suite en Evidencias/resumen-pruebas.json. Las compilaciones dotnet build de los proyectos satélite precedieron esas ejecuciones; la reconstrucción final de siete commits se registra separadamente al ejecutarla. No se equipara un build aislado a validación de integración.
+
+## Intento de entrega local de desarrollo
+
+El checkpoint aplicó los siete snapshots a los checkouts primarios y conservó respaldos/configuración; su compilación falló por MSB3027/MSB3021: DocuArchi.Api PID 30292 mantiene abiertas las DLL. [Resultado propio](Evidencias/entrega-local-desarrollo.json). Este resultado no es PASS ni full_reconstruct. El proceso preexistente no se detuvo sin autorización.

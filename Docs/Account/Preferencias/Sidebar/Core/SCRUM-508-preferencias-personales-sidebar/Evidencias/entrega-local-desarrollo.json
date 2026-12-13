@@ -1,0 +1,56 @@
+{
+  "issueKey": "SCRUM-508",
+  "recordedAtUtc": "2026-12-13T22:06:57.112Z",
+  "command": "npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:local-delivery -- SCRUM-508 -Stage development -NonInteractive",
+  "outcome": "failed",
+  "errorCode": "OPSXJ_LOCAL_DELIVERY_BUILD_FAILED",
+  "buildErrors": [
+    "MSB3027",
+    "MSB3021"
+  ],
+  "blockingProcess": {
+    "id": 30292,
+    "name": "DocuArchi.Api",
+    "reason": "Las DLL DTOs, Models, Repository y Services del directorio bin de la API primaria están abiertas por el proceso preexistente."
+  },
+  "repos": [
+    {
+      "name": "DocuArchiCore",
+      "target": "0c98e5b308753aad8e16d0a5e52931e15b9bf823",
+      "phase": "restored"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "target": "52d9f508a530a396bedc8e9844a10426a4366f8d",
+      "phase": "restored"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "target": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "phase": "restored"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "target": "016f8a6716058b293f6e4e4379f1f818f3a4d3ee",
+      "phase": "restored"
+    },
+    {
+      "name": "MiApp.Models",
+      "target": "cc00ae8b5580b8c8e281e2a51f13b50758519827",
+      "phase": "restored"
+    },
+    {
+      "name": "MiApp.Repository",
+      "target": "66a44ee498b9eaaafea9172ff0bb450b6e868503",
+      "phase": "restored"
+    },
+    {
+      "name": "MiApp.Services",
+      "target": "97a38fb3b1c6b6edba12eb582e9041e332ecc30a",
+      "phase": "restored"
+    }
+  ],
+  "backupsPreserved": true,
+  "localConfigurationPreserved": true,
+  "nextAction": "Detener el proceso solo con autorización del usuario y reejecutar el checkpoint. No se ha registrado PASS de entrega ni se ha cerrado SCRUM-508."
+}
