@@ -18,6 +18,7 @@ La exploración y el prompt de SCRUM-508 fueron publicados como antecedente en P
 ### New Capabilities
 
 - account-sidebar-preferences: preferencias personales persistidas por usuario canónico, compartidas entre módulos autorizados.
+- jira-scrum-508: trazabilidad de la entrega integrada y de sus precondiciones; conserva RQ-01..RQ-18 sin añadir superficie HTTP.
 
 ### Modified Capabilities
 

@@ -1,0 +1,194 @@
+{
+  "issueKey": "SCRUM-508",
+  "recordedAtUtc": "2026-12-13T21:55:07.911Z",
+  "repositories": [
+    {
+      "repo": "MiApp.DTOs",
+      "root": ".tmp/scrum508-workspace/MiApp.DTOs",
+      "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso",
+      "baseCommit": "016f8a6716058b293f6e4e4379f1f818f3a4d3ee",
+      "implementationCommitted": true,
+      "files": [
+        {
+          "path": ".tmp/scrum508-workspace/MiApp.DTOs/DTOs/Account/Preferencias/Sidebar/GuardarPreferenciaSidebarSolicitud.cs",
+          "sha256": "61defa9e5344dac4f3a32d6920623f9d110b1507237529061c7ea6244b2fc93c"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/MiApp.DTOs/DTOs/Account/Preferencias/Sidebar/PreferenciaSidebarRespuesta.cs",
+          "sha256": "d1da7937aa63a70a5be890439a68507e057547863f2350232e3994d8dac8517c"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/MiApp.DTOs/tests/MiApp.DTOs.Tests/PreferenciaSidebarContratoTests.cs",
+          "sha256": "19406bffe5690eb0d4fd0d68cac2d9f04371b29ec39cde879dcf285baf63797e"
+        }
+      ],
+      "implementationCommit": "016f8a6716058b293f6e4e4379f1f818f3a4d3ee",
+      "reviewCheckout": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-50-miapp-dt-scrum-508-pr"
+    },
+    {
+      "repo": "MiApp.Models",
+      "root": ".tmp/scrum508-workspace/MiApp.Models",
+      "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso",
+      "baseCommit": "cc00ae8b5580b8c8e281e2a51f13b50758519827",
+      "implementationCommitted": true,
+      "files": [
+        {
+          "path": ".tmp/scrum508-workspace/MiApp.Models/Models/Account/Preferencias/Sidebar/IdentidadSidebar.cs",
+          "sha256": "14a1da281469f82e30658d7356b70c54ac6039409dbf9c21ef488f613531ab46"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/MiApp.Models/Models/Account/Preferencias/Sidebar/PreferenciaSidebar.cs",
+          "sha256": "92f032049130fcc41628ee246aee5851caa7c486543f7fbeaf3ad8c832ee0ece"
+        }
+      ],
+      "implementationCommit": "cc00ae8b5580b8c8e281e2a51f13b50758519827",
+      "reviewCheckout": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-50-miapp-mo-scrum-508-pr"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "root": ".tmp/scrum508-workspace/MiApp.Repository",
+      "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso",
+      "baseCommit": "66a44ee498b9eaaafea9172ff0bb450b6e868503",
+      "implementationCommitted": true,
+      "files": [
+        {
+          "path": ".tmp/scrum508-workspace/MiApp.Repository/tests/MiApp.Repository.Tests/MiApp.Repository.Tests.csproj",
+          "sha256": "f3738cdaf13cb512c72319a18cf69eba595aef735bf12c2cf4727c69cefefe85"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/MiApp.Repository/Repositorio/Account/Preferencias/Sidebar/FalloResultadoSidebarException.cs",
+          "sha256": "1881987f27d534bc2f875febad3e0f2a661073bfbb631119acc839bc9892e9ae"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/MiApp.Repository/Repositorio/Account/Preferencias/Sidebar/IdentidadSidebarRepository.cs",
+          "sha256": "1a2480019227f28c65b12103966cea26481c101a78a7dbe088a9e5403036a7c9"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/MiApp.Repository/Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs",
+          "sha256": "623cfb79b875a55dca06ec9c25c0bcb6099a052d1b192c15cf4aa984cd96e5d3"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/MiApp.Repository/tests/MiApp.Repository.Tests/Database/Sidebar/contexto.sql",
+          "sha256": "409c5c86c3a314ca42cb639206f9f31a27e1645bbdfd1321601899459285ebe3"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/MiApp.Repository/tests/MiApp.Repository.Tests/Database/Sidebar/schema.sql",
+          "sha256": "5e4dfec1014a7cd94d3f93598c145e4cbbb78b0f84e40402bc143463efa153cd"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/MiApp.Repository/tests/MiApp.Repository.Tests/Database/Sidebar/seed.sql",
+          "sha256": "3dc338395ad98356157a75432476cbdc36b8be9894def3ca19419cd0197bcf73"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/MiApp.Repository/tests/MiApp.Repository.Tests/PreferenciaSidebarFallosTests.cs",
+          "sha256": "625d2c53d93e30d05df882e3ffc258c8bb698fc673d25e904787032e9ea3488e"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/MiApp.Repository/tests/MiApp.Repository.Tests/PreferenciaSidebarMySqlTests.cs",
+          "sha256": "0975f7702e1655d5b1021951468c3c0b3350687163ff53aadeb84a3f85991290"
+        }
+      ],
+      "implementationCommit": "66a44ee498b9eaaafea9172ff0bb450b6e868503",
+      "reviewCheckout": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-50-miapp-re-scrum-508-pr"
+    },
+    {
+      "repo": "MiApp.Services",
+      "root": ".tmp/scrum508-workspace/MiApp.Services",
+      "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso",
+      "baseCommit": "97a38fb3b1c6b6edba12eb582e9041e332ecc30a",
+      "implementationCommitted": true,
+      "files": [
+        {
+          "path": ".tmp/scrum508-workspace/MiApp.Services/Service/Mapping/AutoMapperProfile.cs",
+          "sha256": "01b07c6f9f5c8dd6ead5f344ce38d2f7b86f5442389c1262e328c30c91f6f042"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/MiApp.Services/Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs",
+          "sha256": "e5e52b4a2a7615002b2cbb728d0492c8f48968bed96a8f62b50375565f87306a"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/MiApp.Services/Service/Account/Preferencias/Sidebar/PreferenciaSidebarService.cs",
+          "sha256": "ee571a72bd4dd3dc3339515fd40e1a7afdefd9468e2221126f396e080d34765a"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/MiApp.Services/Service/Account/Preferencias/Sidebar/PropietarioSidebarService.cs",
+          "sha256": "bfc487ec66b7f9e21cb6ad03d86480ad838fef031dd793171218b1850e8e2f0e"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/MiApp.Services/Service/Mapping/Account/PreferenciaSidebarMapping.cs",
+          "sha256": "edd75b6fb22dc10d21eff851fd5bc012a6281cbc4de95a91605daae365ac32e2"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/MiApp.Services/tests/MiApp.Services.Tests/PreferenciaSidebarServiceTests.cs",
+          "sha256": "689c62f4bfcccce787465bc139faef61e4f967200b67cb3b6eba3b7179be58ba"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/MiApp.Services/tests/MiApp.Services.Tests/PropietarioSidebarServiceTests.cs",
+          "sha256": "35a47b33c1de9dc84f20c8a5a8baec16137a9aa7882e997fd26a5feebfcde21b"
+        }
+      ],
+      "implementationCommit": "97a38fb3b1c6b6edba12eb582e9041e332ecc30a",
+      "reviewCheckout": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-50-miapp-se-scrum-508-pr"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "root": ".tmp/scrum508-workspace/DocuArchi.Api",
+      "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso",
+      "baseCommit": "52d9f508a530a396bedc8e9844a10426a4366f8d",
+      "implementationCommitted": true,
+      "files": [
+        {
+          "path": ".tmp/scrum508-workspace/DocuArchi.Api/Program.cs",
+          "sha256": "0e24e0322ae2bf73f31ed7ce25ed14fa65f342cbef59b3ca36cbd3dc28ed03aa"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj",
+          "sha256": "b45aa635060986e019f820dc4d20ac2fd8e34d6a26fc5531f3a6e107d49805b2"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/DocuArchi.Api/Controllers/Account/Preferencias/Sidebar/PreferenciaSidebarController.cs",
+          "sha256": "01757d8a4cd2c9423608cb7b1adb7619f3dc690950e0496914ef53571b07e27d"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/DocuArchi.Api/Infrastructure/Account/Preferencias/Sidebar/FronteraHttpPreferenciaSidebar.cs",
+          "sha256": "59cf9c41d95f05eeab210e73d90bad965bd40abc954bab5872e407ce231555d1"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/DocuArchi.Api/Infrastructure/Account/Preferencias/Sidebar/ResultadoAutorizacionPreferenciaSidebar.cs",
+          "sha256": "210a5d208460342f7bf28a74a6caaa4c783d643c6ee690cffd42a8499c243be7"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/DocuArchi.Api/Infrastructure/DependencyInjection/PreferenciasUsuarioSidebarServiceCollectionExtensions.cs",
+          "sha256": "4614aa9a9d84b047c362a22509fccbdf179deeb7ec8d9bfbb341190c6a0203f3"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/DocuArchi.Api/Infrastructure/Swagger/PreferenciaSidebarOperationFilter.cs",
+          "sha256": "4f7f233d1e66f280dfc313d93dac7d296c01adf7b8dc56e51771f1c20f3a8775"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/DocuArchi.Api/Infrastructure/Swagger/PreferenciaSidebarSchemaFilter.cs",
+          "sha256": "2790b3c059a3a34ec35bbb5782ee4542088505394a9e013e53dbeadd02b69586"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/Database/schema.sql",
+          "sha256": "5e4dfec1014a7cd94d3f93598c145e4cbbb78b0f84e40402bc143463efa153cd"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarComposicionTests.cs",
+          "sha256": "c42fb3b487314976bbdea30eac08ae3e265b21dee3d52203fac32374e328b40c"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarHttpProductionTests.cs",
+          "sha256": "d2160a3565c42a1497312d1598b9c7f7fd8197df9a428978d54b647aec07c68e"
+        },
+        {
+          "path": ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarPersistenciaHttpTests.cs",
+          "sha256": "31cc82a76448bb31a81b250d5a27c12cf87f6a7c7d43a617388786dbab05d8f1"
+        }
+      ],
+      "implementationCommit": "52d9f508a530a396bedc8e9844a10426a4366f8d",
+      "reviewCheckout": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-50-docuarch-scrum-508-pr"
+    }
+  ],
+  "limits": "Cinco commits satélite inmutables probados y revisados. La unidad final incorpora además Abstractions y el snapshot funcional Core; publicación/merge y entrega local final aún pendientes."
+}

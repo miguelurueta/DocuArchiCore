@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="99107b8e-cfb7-486a-91b0-12f47ab10557" name="maum_@WORKFLOW 2026-12-13 15:03:34" runUser="workflow\CodexSandboxOffline" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-13T15:03:34.4528267-05:00" queuing="2026-12-13T15:03:34.4528268-05:00" start="2026-12-13T15:03:33.4895934-05:00" finish="2026-12-13T15:03:34.4580913-05:00" />
+  <TestSettings name="default" id="6c02f703-5226-40eb-82ab-3035a61bd594">
+    <Deployment runDeploymentRoot="maum__WORKFLOW_2026-12-13_15_03_34" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="5788f57c-46d5-49f9-9428-0cacde4b5216" testId="2200354d-357b-9652-1d59-6b731b66c9f6" testName="MiApp.Repository.Tests.PreferenciaSidebarFallosTests.LecturaFallidaSinExcepcionNoEsAusenciaYConservaCodigoYCausa" computerName="WORKFLOW" duration="00:00:00.2749485" startTime="2026-12-13T15:03:34.3317388-05:00" endTime="2026-12-13T15:03:34.3317694-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5788f57c-46d5-49f9-9428-0cacde4b5216" />
+    <UnitTestResult executionId="add7dbae-b35f-4f76-a218-a4e229ce71ac" testId="e4d0653a-138d-a3fa-a494-c61c69120a6b" testName="MiApp.Repository.Tests.PreferenciaSidebarFallosTests.ResultadoFallidoConservaCausaPrincipalAunqueRollbackYLiberacionFallen(conCausa: True)" computerName="WORKFLOW" duration="00:00:00.0220896" startTime="2026-12-13T15:03:34.3535230-05:00" endTime="2026-12-13T15:03:34.3535233-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="add7dbae-b35f-4f76-a218-a4e229ce71ac" />
+    <UnitTestResult executionId="42aeb382-10b5-44e0-892c-34e6e9ea36b5" testId="5629bb53-302d-f98d-6c72-d59da53bfbc5" testName="MiApp.Repository.Tests.PreferenciaSidebarFallosTests.ResultadoFallidoConservaCausaPrincipalAunqueRollbackYLiberacionFallen(conCausa: False)" computerName="WORKFLOW" duration="00:00:00.0016322" startTime="2026-12-13T15:03:34.3551443-05:00" endTime="2026-12-13T15:03:34.3551445-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="42aeb382-10b5-44e0-892c-34e6e9ea36b5" />
+    <UnitTestResult executionId="9c1264d9-c301-4c65-b23b-11c1626dd19e" testId="9196b438-3238-c73d-1122-0b4bacdd09ef" testName="MiApp.Repository.Tests.PreferenciaSidebarFallosTests.FalloAlLiberarTrasCommitMantieneConfirmacionSinIntentarRollback" computerName="WORKFLOW" duration="00:00:00.0066581" startTime="2026-12-13T15:03:34.3619197-05:00" endTime="2026-12-13T15:03:34.3619199-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9c1264d9-c301-4c65-b23b-11c1626dd19e" />
+    <UnitTestResult executionId="4575469d-f6fc-402e-a4f8-58fb6b7eecf3" testId="2e495c9f-e720-dfb1-6bb3-929cf9a8ca92" testName="MiApp.Repository.Tests.PreferenciaSidebarFallosTests.CommitInciertoNoDevuelveExitoNiSustituyeCausaPorRollbackFallido" computerName="WORKFLOW" duration="00:00:00.0037721" startTime="2026-12-13T15:03:34.3657382-05:00" endTime="2026-12-13T15:03:34.3657384-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4575469d-f6fc-402e-a4f8-58fb6b7eecf3" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="MiApp.Repository.Tests.PreferenciaSidebarFallosTests.CommitInciertoNoDevuelveExitoNiSustituyeCausaPorRollbackFallido" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\.tmp\scrum508-workspace\miapp.repository\tests\miapp.repository.tests\bin\debug\net10.0\miapp.repository.tests.dll" id="2e495c9f-e720-dfb1-6bb3-929cf9a8ca92">
+      <Execution id="4575469d-f6fc-402e-a4f8-58fb6b7eecf3" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\scrum508-workspace\MiApp.Repository\tests\MiApp.Repository.Tests\bin\Debug\net10.0\MiApp.Repository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="MiApp.Repository.Tests.PreferenciaSidebarFallosTests" name="CommitInciertoNoDevuelveExitoNiSustituyeCausaPorRollbackFallido" />
+    </UnitTest>
+    <UnitTest name="MiApp.Repository.Tests.PreferenciaSidebarFallosTests.ResultadoFallidoConservaCausaPrincipalAunqueRollbackYLiberacionFallen(conCausa: False)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\.tmp\scrum508-workspace\miapp.repository\tests\miapp.repository.tests\bin\debug\net10.0\miapp.repository.tests.dll" id="5629bb53-302d-f98d-6c72-d59da53bfbc5">
+      <Execution id="42aeb382-10b5-44e0-892c-34e6e9ea36b5" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\scrum508-workspace\MiApp.Repository\tests\MiApp.Repository.Tests\bin\Debug\net10.0\MiApp.Repository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="MiApp.Repository.Tests.PreferenciaSidebarFallosTests" name="ResultadoFallidoConservaCausaPrincipalAunqueRollbackYLiberacionFallen" />
+    </UnitTest>
+    <UnitTest name="MiApp.Repository.Tests.PreferenciaSidebarFallosTests.ResultadoFallidoConservaCausaPrincipalAunqueRollbackYLiberacionFallen(conCausa: True)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\.tmp\scrum508-workspace\miapp.repository\tests\miapp.repository.tests\bin\debug\net10.0\miapp.repository.tests.dll" id="e4d0653a-138d-a3fa-a494-c61c69120a6b">
+      <Execution id="add7dbae-b35f-4f76-a218-a4e229ce71ac" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\scrum508-workspace\MiApp.Repository\tests\MiApp.Repository.Tests\bin\Debug\net10.0\MiApp.Repository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="MiApp.Repository.Tests.PreferenciaSidebarFallosTests" name="ResultadoFallidoConservaCausaPrincipalAunqueRollbackYLiberacionFallen" />
+    </UnitTest>
+    <UnitTest name="MiApp.Repository.Tests.PreferenciaSidebarFallosTests.FalloAlLiberarTrasCommitMantieneConfirmacionSinIntentarRollback" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\.tmp\scrum508-workspace\miapp.repository\tests\miapp.repository.tests\bin\debug\net10.0\miapp.repository.tests.dll" id="9196b438-3238-c73d-1122-0b4bacdd09ef">
+      <Execution id="9c1264d9-c301-4c65-b23b-11c1626dd19e" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\scrum508-workspace\MiApp.Repository\tests\MiApp.Repository.Tests\bin\Debug\net10.0\MiApp.Repository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="MiApp.Repository.Tests.PreferenciaSidebarFallosTests" name="FalloAlLiberarTrasCommitMantieneConfirmacionSinIntentarRollback" />
+    </UnitTest>
+    <UnitTest name="MiApp.Repository.Tests.PreferenciaSidebarFallosTests.LecturaFallidaSinExcepcionNoEsAusenciaYConservaCodigoYCausa" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\.tmp\scrum508-workspace\miapp.repository\tests\miapp.repository.tests\bin\debug\net10.0\miapp.repository.tests.dll" id="2200354d-357b-9652-1d59-6b731b66c9f6">
+      <Execution id="5788f57c-46d5-49f9-9428-0cacde4b5216" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\scrum508-workspace\MiApp.Repository\tests\MiApp.Repository.Tests\bin\Debug\net10.0\MiApp.Repository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="MiApp.Repository.Tests.PreferenciaSidebarFallosTests" name="LecturaFallidaSinExcepcionNoEsAusenciaYConservaCodigoYCausa" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="2200354d-357b-9652-1d59-6b731b66c9f6" executionId="5788f57c-46d5-49f9-9428-0cacde4b5216" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e4d0653a-138d-a3fa-a494-c61c69120a6b" executionId="add7dbae-b35f-4f76-a218-a4e229ce71ac" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5629bb53-302d-f98d-6c72-d59da53bfbc5" executionId="42aeb382-10b5-44e0-892c-34e6e9ea36b5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9196b438-3238-c73d-1122-0b4bacdd09ef" executionId="9c1264d9-c301-4c65-b23b-11c1626dd19e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2e495c9f-e720-dfb1-6bb3-929cf9a8ca92" executionId="4575469d-f6fc-402e-a4f8-58fb6b7eecf3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados sin formato de lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos los resultados cargados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="5" executed="5" passed="5" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:00.06]   Discovering: MiApp.Repository.Tests&#xD;
+[xUnit.net 00:00:00.11]   Discovered:  MiApp.Repository.Tests&#xD;
+[xUnit.net 00:00:00.11]   Starting:    MiApp.Repository.Tests&#xD;
+[xUnit.net 00:00:00.46]   Finished:    MiApp.Repository.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
