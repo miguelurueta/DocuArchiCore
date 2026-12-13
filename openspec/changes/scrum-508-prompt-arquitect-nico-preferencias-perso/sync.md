@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-508`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | <definir alcance> | pending | n/a | pending | todo |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchi.Api | yes | implementation_required | endpoints autenticados, frontera de errores, DI y OpenAPI | pending | n/a | pending | todo |
+| DocuArchiCore | yes | implementation_required | coordinacion, pruebas integradas y documentacion SCRUM-508 | pending | https://github.com/miguelurueta/DocuArchiCore/pull/813 | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | <definir alcance> | pending | n/a | pending | todo |
-| MiApp.Services | yes | implementation_required | <definir alcance> | pending | n/a | pending | todo |
-| MiApp.Repository | yes | implementation_required | <definir alcance> | pending | n/a | pending | todo |
-| MiApp.Models | yes | implementation_required | <definir alcance> | pending | n/a | pending | todo |
+| MiApp.DTOs | yes | implementation_required | contratos JSON estrictos de consulta y guardado | pending | n/a | pending | todo |
+| MiApp.Services | yes | implementation_required | propietario acreditado, validacion y caso de uso de preferencias | pending | n/a | pending | todo |
+| MiApp.Repository | yes | implementation_required | vinculos de identidad y persistencia transaccional de revision | pending | n/a | pending | todo |
+| MiApp.Models | yes | implementation_required | modelo interno de preferencia vinculada al usuario de Gestion | pending | n/a | pending | todo |
 
 ## Operating Rule
 
@@ -47,8 +47,12 @@ Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
 ## Dependency Resolution
 
 Schema version: 1.0
-Source: opsxj:orchestrate:new
+Source: scrum-508-refinement
 
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+| DocuArchi.Api | development_dependency | merged_base | https://github.com/miguelurueta/DocuArchi.Api.git | d91993e76f9ce940cf92753b3bf0744cfeff6248 | n/a | merged | MERGED_BASELINE |
+| MiApp.DTOs | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.DTOs.git | afb0e0942f75dd24fe21c86056278bfdea377c3a | n/a | merged | MERGED_BASELINE |
+| MiApp.Models | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Models.git | b70aa224a1fde396d353fef5a6f92fc04d1f55f3 | n/a | merged | MERGED_BASELINE |
+| MiApp.Repository | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Repository.git | 58fa487a3edc1a12194a9eda84d4885ad931cc1d | n/a | merged | MERGED_BASELINE |
+| MiApp.Services | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Services.git | ba921b0f4ca50227eb589360bb0f4ccaaa731790 | n/a | merged | MERGED_BASELINE |

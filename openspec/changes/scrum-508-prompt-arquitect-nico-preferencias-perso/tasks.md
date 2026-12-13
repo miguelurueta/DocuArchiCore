@@ -1,61 +1,75 @@
-## 1. Discovery
+# Plan de implementación — SCRUM-508
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-508 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+Un único encargo backend; cada tarea tiene un resultado y una verificación principal. Los puntos marcados corresponden solo al refinamiento ya ejecutado. Ningún código de producción, migración ejecutada ni prueba runtime se declara terminado. Los 38 pendientes genéricos del generador se sustituyen por este mapa; no había tareas completadas que preservar.
 
-## 2. Validacion Arquitectonica Inicial
+## 1. Contexto y precondiciones
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [x] 1.1 [S] Consolidar el alcance aprobado, fuentes y contexto local de ocho repositorios. Área/archivos: proposal.md, design.md, openspec/context/multi-repo-context.md y Evidencias/contexto-inicial-repos.json. Origen: D-01, D-03, D-09; RQ-02, RQ-17. Verificación: prompt original conserva su SHA y los ProjectReference justifican DTOs → Models → Repository → Services → API → Core.
+- [x] 1.2 [S] Definir contrato observable, errores y transiciones de revisión. Área/archivos: design.md y specs/account-sidebar-preferences/spec.md. Origen: D-01, D-02, D-05, D-07; RQ-01..RQ-18. Verificación: OpenSpec estricto valida requisitos con escenarios y la revisión máxima tiene resultado explícito.
+- [ ] 1.3 [M] Comprobar acceso de lectura con el conector y fábrica efectivos contra el motor objetivo. Área/archivos: MiApp.Repository/Repositorio/DataAccess y tests/MiApp.Repository.Tests. Origen: D-04, D-05; RQ-06, RQ-11. Verificación: consulta real de versión/metadatos funciona con la dependencia actual o registra incompatibilidad concreta sin degradación global.
+- [ ] 1.4 [S] Acreditar un entorno aislado y autorizado para los fixtures de integración. Área/archivos: MiApp.Repository/tests/MiApp.Repository.Tests y documentación SCRUM-508/Evidencias. Origen: D-04, D-10; RQ-18. Verificación: destino/versión/limpieza de fixtures quedan documentados sin credenciales ni uso de cuentas operativas.
 
-## 3. Especificacion
+## 2. Contratos y modelo
 
-- [ ] 3.1 Completar specs/jira-scrum-508/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+- [ ] 2.1 [M] Crear la solicitud PUT con binding estricto. Área/archivos: MiApp.DTOs/DTOs/Account/Preferencias/Sidebar y tests/MiApp.DTOs.Tests. Origen: D-02; RQ-04, RQ-05. Verificación: pruebas rechazan omisiones, null, tipos, revisión inválida y campos extra/duplicados.
+- [ ] 2.2 [M] Crear la respuesta con nombres JSON y nulabilidad acordados. Área/archivos: MiApp.DTOs/DTOs/Account/Preferencias/Sidebar y tests/MiApp.DTOs.Tests. Origen: D-01, D-02, D-06; RQ-06, RQ-07. Verificación: serialización efectiva contiene sidebarColor/sidebarPattern/revision/updatedAt, incluida fecha null por ausencia.
+- [ ] 2.3 [M] Representar preferencia y resultados internos de persistencia. Área/archivos: MiApp.Models/Models/Account/Preferencias/Sidebar. Origen: D-04, D-05; RQ-08, RQ-09, RQ-12. Verificación: compila con clave compatible INT UNSIGNED, revisión y fechas, sin depender del resultado HTTP como contrato de persistencia.
 
-## 4. Implementacion Por Repo
+## 3. Migración compatible
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
-- [ ] 4.8 Aplicar LEG-01..08 de Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md: nombres descriptivos en espanol (verbo y objeto/finalidad), Async y XML util en metodos publicos/privados, interfaces y constructores incluidos primarios. summary explica comportamiento, param coincide con cada parametro real y returns describe resultados. Excepciones de nombre justificadas por compatibilidad; sin renombrado general historico.
+- [ ] 3.1 [M] Versionar la creación de la única tabla nueva. Área/archivos: Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Sql. Origen: D-04; RQ-08, RQ-15. Verificación: script del motor objetivo crea PK/FK, tipos, nulabilidad y códigos binarios sin backfill ni tablas adicionales.
+- [ ] 3.2 [M] Verificar integridad y efecto de RESTRICT en fixtures. Área/archivos: MiApp.Repository/tests/MiApp.Repository.Tests. Origen: D-04; RQ-02, RQ-15. Verificación: una segunda fila por propietario y una FK inexistente fallan; desactivación conserva el dato y borrado físico queda controlado.
+- [ ] 3.3 [S] Documentar instalación y reversión que conserva preferencias. Área/archivos: documentación SCRUM-508/Sql y 02-Cambios-Tecnicos.md. Origen: D-04, D-10; RQ-15, RQ-18. Verificación: la reversión de aplicación preserva filas y cualquier DROP queda separado como operación destructiva autorizada.
 
-## 5. Documentacion Tecnica
+## 4. Resolución de propietario
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
-- [ ] 5.5 Aplicar DOC-01..08 de Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md al cierre: contrastar documentacion existente con codigo, declarar alcance y diagramas requeridos en documentation-local.json de cada carpeta, inventario/casos de uso en diagram-contract.json y politica local-documentation.json del cambio. No reconstruir documentacion por duplicado ni modificar CI.
+- [ ] 4.1 [M] Consultar proyecciones mínimas de identidad y relación directa por módulo. Área/archivos: MiApp.Repository/Repositorio/Account/Preferencias/Sidebar. Origen: D-03; RQ-02, RQ-03. Verificación: consultas parametrizadas encuentran el origen y Relacion_Gestion sin credenciales, búsquedas inversas LIMIT 1 ni campos de estado inventados.
+- [ ] 4.2 [M] Acreditar principal, ámbito y propietario con mecanismos existentes. Área/archivos: MiApp.Services/Service/Account/Preferencias/Sidebar. Origen: D-03, D-07; RQ-01, RQ-02, RQ-03. Verificación: claims/contexto se validan, RECOVERY se deniega y no existe fallback silencioso de alias.
+- [ ] 4.3 [M] Probar aislamiento y excepciones históricas del vínculo. Área/archivos: MiApp.Services/tests/MiApp.Services.Tests. Origen: D-03; RQ-01, RQ-02, RQ-03. Verificación: mismos propietarios comparten estado, ids iguales de módulos no se confunden y vínculos 0/inexistentes/contradictorios o cuentas sin vigencia fallan controladamente.
 
-## 6. Pruebas
+## 5. Persistencia y concurrencia
 
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
-- [ ] 6.6 Ejecutar npm.cmd --prefix Tools/jira-open run opsxj:code-readability -- -RequestPath <request.json> sobre repositorios/base del cambio; inspeccionar inventario y exclusiones, corregir nombres genericos y XML ausente/vacio/inconsistente. No confundir estructura valida con significado correcto.
+- [ ] 5.1 [M] Implementar lectura que distingue ausencia y fallo. Área/archivos: MiApp.Repository/Repositorio/Account/Preferencias/Sidebar y tests/MiApp.Repository.Tests. Origen: D-04, D-05; RQ-06, RQ-07. Verificación: GET de persistencia no inserta y QueryResult fallido nunca se transforma en ausencia.
+- [ ] 5.2 [M] Implementar protocolo transaccional de guardado por propietario. Área/archivos: MiApp.Repository/Repositorio/Account/Preferencias/Sidebar. Origen: D-05, D-06; RQ-08, RQ-09, RQ-10, RQ-12, RQ-14. Verificación: misma conexión/transacción protege propietario y revisión, verifica filas y confirma el par antes de éxito.
+- [ ] 5.3 [M] Verificar las dos carreras de creación y modificación. Área/archivos: MiApp.Repository/tests/MiApp.Repository.Tests. Origen: D-05; RQ-11. Verificación: dos conexiones coordinadas producen un ganador y un 409 equivalente sin duplicados ni mezcla de valores.
+- [ ] 5.4 [M] Verificar fallos de resultado, rollback y confirmación incierta. Área/archivos: MiApp.Repository/tests/MiApp.Repository.Tests y DatabaseOperationDiagnostics. Origen: D-05, D-06, D-07; RQ-14, RQ-16. Verificación: cero filas no acredita éxito, Cause se conserva y fallos secundarios no sustituyen la causa principal.
 
-## 7. Revision Arquitectonica Antes De Publish
+## 6. Caso de uso y errores
 
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Declarar apiErrorReview.scope y reason; para APIs nuevas o cambios de errores aportar evidencia de codigo, pruebas ejecutadas y resultados por ERR-01..08 con SHA256. Un PASS textual no acredita implementacion.
-- [ ] 7.4 Corregir hallazgos bloqueantes antes de orchestrate:publish.
-- [ ] 7.5 Revisar significado en espanol, comportamiento, errores y efectos por miembro afectado; registrar reviewedBy, reviewedAtUtc, id, sourceHash, status y explanation en architecture-review.json.codeReadabilityReview; justificar nombres impuestos por framework/dependencia/contrato. Ejecutar validador con -Verify antes de publish. Traspasar explicitamente LEG-01..08 y AGENTS.md a repos hermanos.
-- [ ] 7.6 Ejecutar validacion documental final solo local: npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath <documentation-local.json>. Corregir diagramas/simbolos/firmas/inventario/casos y pendientes; conservar reporte vigente por hashes. La prueba estructural no demuestra fidelidad completa del comportamiento. Sin tareas nuevas en CI.
+- [ ] 6.1 [M] Implementar consulta con defaults solo por ausencia real. Área/archivos: MiApp.Services/Service/Account/Preferencias/Sidebar y tests/MiApp.Services.Tests. Origen: D-02, D-03, D-06; RQ-05, RQ-06, RQ-07. Verificación: usuario válido sin fila recibe blue/none/0/null y la dependencia fallida mantiene un error.
+- [ ] 6.2 [M] Implementar guardado y restablecimiento del par. Área/archivos: MiApp.Services/Service/Account/Preferencias/Sidebar y tests/MiApp.Services.Tests. Origen: D-02, D-05, D-06; RQ-05, RQ-08, RQ-09, RQ-10, RQ-12, RQ-13, RQ-15. Verificación: se verifican 36 pares, cambio/no cambio, revisión obsoleta idéntica, máximo y reset con fechas coherentes.
+- [ ] 6.3 [M] Definir catálogo y proyección de errores de preferencias. Área/archivos: MiApp.Services/Service/Account/Preferencias/Sidebar. Origen: D-07; RQ-01, RQ-03, RQ-16. Verificación: los seis códigos/status del diseño producen mensajes funcionales y diagnóstico seguro con requestId.
+- [ ] 6.4 [M] Integrar mapping entre resultado interno y DTO público. Área/archivos: MiApp.Services/Service/Mapping y Account/Preferencias/Sidebar. Origen: D-01, D-06, D-08; RQ-07, RQ-13. Verificación: response refleja valores persistidos y UTC sin filtrar identidad, configuración privada ni causa cruda.
 
-## 8. Publicacion
+## 7. Frontera HTTP y composición
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [ ] 7.1 [M] Exponer GET y PUT con el contrato público. Área/archivos: DocuArchi.Api/Controllers/Account/Preferencias/Sidebar. Origen: D-01, D-02, D-07; RQ-01, RQ-04, RQ-07. Verificación: acciones autenticadas devuelven AppResponses/status efectivo/no-store y delegan exclusivamente al caso de uso.
+- [ ] 7.2 [M] Componer challenge/forbid y binding de la capacidad sin alterar otras rutas. Área/archivos: DocuArchi.Api/Infrastructure y tests/DocuArchi.Api.Tests. Origen: D-07, D-08; RQ-01, RQ-04, RQ-07, RQ-17. Verificación: host real conserva 401/403 de tipologías y entrega el sobre propio para sidebar y JSON inválido.
+- [ ] 7.3 [M] Registrar el componente en una extensión DI modular. Área/archivos: DocuArchi.Api/Infrastructure/DependencyInjection/PreferenciasUsuarioSidebarServiceCollectionExtensions.cs y Program.cs. Origen: D-08; RQ-17, RQ-18. Verificación: descriptores/lifetimes resuelven servicios, preservan la cadena de autorización y Program.cs solo agrega llamada de alto nivel.
+- [ ] 7.4 [M] Documentar las dos operaciones nuevas en Swagger. Área/archivos: DocuArchi.Api/Program.cs y Controllers/Account/Preferencias/Sidebar. Origen: D-01, D-08; RQ-07, RQ-17. Verificación: v1/transversal incluyen Cuenta.Preferencias con enums, nulabilidad y status acordados sin modificar contratos previos.
+- [ ] 7.5 [M] Completar entrega local de desarrollo antes de API gestionada. Área/archivos: estado OpenSpec SCRUM-508 y opsxj:orchestrate:local-delivery -Stage development. Origen: D-09; RQ-18. Verificación: entrega local queda confirmada para los commits de desarrollo y conserva respaldos/configuración ajena.
+
+## 8. Validación integrada
+
+- [ ] 8.1 [M] Ejecutar contrato HTTP serializado en Production. Área/archivos: DocuArchi.Api/tests/DocuArchi.Api.Tests. Origen: D-01, D-02, D-07, D-08; RQ-01, RQ-04, RQ-07, RQ-17. Verificación: peticiones reales observan binding, nombres JSON, 200/400/401/403/409/500/503 y no-store.
+- [ ] 8.2 [M] Verificar aislamiento entre módulos y cuentas por HTTP. Área/archivos: DocuArchi.Api/tests/DocuArchi.Api.Tests con fixtures propios. Origen: D-03; RQ-02, RQ-03. Verificación: identidades autorizadas comparten solo su propietario; intentos ajenos y cuentas no vigentes no leen ni escriben.
+- [ ] 8.3 [M] Verificar carreras y T1–T5 desde la frontera HTTP. Área/archivos: DocuArchi.Api/tests/DocuArchi.Api.Tests y MiApp.Repository/tests/MiApp.Repository.Tests. Origen: D-05; RQ-08, RQ-09, RQ-10, RQ-11, RQ-12. Verificación: respuestas de dos solicitudes independientes concuerdan con una sola fila y revisión resultante, incluido límite.
+- [ ] 8.4 [M] Verificar UTC y durabilidad con reinicio de host/sesión. Área/archivos: DocuArchi.Api/tests/DocuArchi.Api.Tests y fixtures persistentes aislados. Origen: D-06; RQ-13, RQ-15. Verificación: otra sesión/host recupera el dato y PUT/GET muestran la misma fecha UTC persistida; logout conserva la fila.
+- [ ] 8.5 [M] Verificar propagación y sanitización de fallos en Production. Área/archivos: DocuArchi.Api/tests/DocuArchi.Api.Tests y MiApp.Services/tests/MiApp.Services.Tests. Origen: D-07, D-08; RQ-14, RQ-16. Verificación: causas conocidas/desconocidas, resultado fallido y rollback secundario se correlacionan sin SQL, secretos ni PII, sanitizando antes de truncar.
+- [ ] 8.6 [M] Comparar OpenAPI y autorización histórica antes/después. Área/archivos: DocuArchi.Api/tests/DocuArchi.Api.Tests y snapshots por commit. Origen: D-01, D-08; RQ-17. Verificación: aparecen solo dos operaciones nuevas y los contratos existentes, incluida tipología, conservan comportamiento.
+- [ ] 8.7 [S] Registrar inventario E2E y ejecutar únicamente el recorrido autorizado. Área/archivos: Tools/e2e-agent e informe SCRUM-508/05-Pruebas.md. Origen: D-10; RQ-18. Verificación: inventario local fundamenta escenario/runner o limitación; pruebas no ejecutadas quedan pendientes sin PASS ficticio.
+
+## 9. Documentación y revisiones del código
+
+- [ ] 9.1 [M] Documentar la implementación real con contratos y cuatro diagramas. Área/archivos: Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar. Origen: D-10; RQ-18. Verificación: resumen, cambios, funciones, contratos API/frontend, pruebas y diagramas representan símbolos/casos reales y enlazan antecedentes.
+- [ ] 9.2 [M] Revisar legibilidad semántica de todos los miembros productivos afectados. Área/archivos: repositorios afectados y architecture-review.json.codeReadabilityReview. Origen: D-10; RQ-18. Verificación: LEG-01..08 verifica español, Async, XML, parámetros/retorno y excepciones impuestas con hashes actuales.
+- [ ] 9.3 [M] Registrar la evidencia HTTP por ERR-01..ERR-08. Área/archivos: architecture-review.json.apiErrorReview y documentación SCRUM-508/Evidencias. Origen: D-07, D-10; RQ-16, RQ-18. Verificación: ocho entradas justificadas apuntan a código/prueba/resultado/comando/hash efectivos en Production.
+- [ ] 9.4 [M] Validar documentación local de la implementación. Área/archivos: documentation-local.json, diagram-contract.json y local-documentation.json del cambio. Origen: D-10; RQ-18. Verificación: DOC-01..08 pasa localmente con inventario Roslyn, firmas/diagramas/casos vigentes y sin tareas nuevas en CI.
+
+## 10. Integración y cierre
+
+- [ ] 10.1 [M] Fijar la unidad final de siete commits autorizados. Área/archivos: build-manifest.json, dependencyResolution y sync.md de SCRUM-508. Origen: D-09; RQ-18. Verificación: los SHA corresponden a las fuentes revisadas y a las dependencias publicadas, sin reutilizar unidad documental ajena.
+- [ ] 10.2 [M] Validar la reconstrucción completa de integración. Área/archivos: PR Core #813, manifiesto final y evidencia de full_reconstruct. Origen: D-09; RQ-17, RQ-18. Verificación: build y pruebas de los siete repositorios pasan para la misma unidad inmutable.
+- [ ] 10.3 [S] Confirmar revisión OpenSpec y arquitectura sobre fuentes finales. Área/archivos: design.md, specs/account-sidebar-preferences/spec.md, tasks.md y architecture-review.json. Origen: D-09, D-10; RQ-18. Verificación: la confirmación está ligada al contenido revisado, sin flags ficticios ni incumplimientos pendientes.
+- [ ] 10.4 [M] Publicar satélites e integración en orden del PR Plan cuando estén autorizados. Área/archivos: opsxj:orchestrate:publish y PRs DTOs/Models/Repository/Services/API/Core. Origen: D-09; RQ-18. Verificación: cada consumidor verifica dependencias y el PR final exige full_reconstruct antes de merge <!-- opsxj:post-publish -->.
+- [ ] 10.5 [M] Confirmar entrega local final y cierre trazable de SCRUM-508. Área/archivos: opsxj:orchestrate:local-delivery -Stage final y evidencias de archive. Origen: D-09, D-10; RQ-15, RQ-18. Verificación: entrega final confirmada, PRs autorizados fusionados y evidencia vigente antes de cerrar Jira <!-- opsxj:post-publish -->.

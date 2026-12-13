@@ -1,0 +1,104 @@
+{
+  "capturedAtUtc": "2026-12-13T16:04:23.7116733Z",
+  "scope": "Contexto local de refinamiento, no evidencia runtime",
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "pathFromCoordinator": ".",
+      "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso",
+      "sha": "6faa23ff8d472e26a26711258851063dce34da83",
+      "localChanges": [],
+      "projectReferences": [
+        "$(SatelliteRoot)\\DocuArchiCore.Abstractions\\DocuArchiCore.Abstractions.csproj",
+        "$(SatelliteRoot)\\MiApp.DTOs\\MiApp.DTOs.csproj",
+        "$(SatelliteRoot)\\MiApp.Models\\MiApp.Models.csproj",
+        "$(SatelliteRoot)\\MiApp.Repository\\MiApp.Repository.csproj",
+        "$(SatelliteRoot)\\MiApp.Services\\MiApp.Services.csproj"
+      ],
+      "localChangeCount": 0
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "pathFromCoordinator": "../DocuArchi.Api",
+      "branch": "main",
+      "sha": "d91993e76f9ce940cf92753b3bf0744cfeff6248",
+      "localChanges": [
+        " M DocuArchi.Api.csproj.user",
+        " M appsettings.Development.json"
+      ],
+      "projectReferences": [
+        "..\\DocuArchiCore.Abstractions\\DocuArchiCore.Abstractions.csproj",
+        "..\\MiApp.DTOs\\MiApp.DTOs.csproj",
+        "..\\MiApp.Models\\MiApp.Models.csproj",
+        "..\\MiApp.Repository\\MiApp.Repository.csproj",
+        "..\\MiApp.Services\\MiApp.Services.csproj"
+      ],
+      "localChangeCount": 2
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "pathFromCoordinator": "../DocuArchiCore.Abstractions",
+      "branch": "main",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "projectReferences": [],
+      "localChangeCount": 1,
+      "note": "Fuera de implementacion; se conserva solo el contador de cambios locales."
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "pathFromCoordinator": "../MiApp.DTOs",
+      "branch": "main",
+      "sha": "afb0e0942f75dd24fe21c86056278bfdea377c3a",
+      "localChanges": [],
+      "projectReferences": [],
+      "localChangeCount": 0
+    },
+    {
+      "repo": "MiApp.Models",
+      "pathFromCoordinator": "../MiApp.Models",
+      "branch": "main",
+      "sha": "b70aa224a1fde396d353fef5a6f92fc04d1f55f3",
+      "localChanges": [],
+      "projectReferences": [
+        "..\\MiApp.DTOs\\MiApp.DTOs.csproj"
+      ],
+      "localChangeCount": 0
+    },
+    {
+      "repo": "MiApp.Repository",
+      "pathFromCoordinator": "../MiApp.Repository",
+      "branch": "main",
+      "sha": "58fa487a3edc1a12194a9eda84d4885ad931cc1d",
+      "localChanges": [],
+      "projectReferences": [
+        "..\\DocuArchiCore.Abstractions\\DocuArchiCore.Abstractions.csproj",
+        "..\\MiApp.Models\\MiApp.Models.csproj",
+        "..\\MiApp.DTOs\\MiApp.DTOs.csproj"
+      ],
+      "localChangeCount": 0
+    },
+    {
+      "repo": "MiApp.Services",
+      "pathFromCoordinator": "../MiApp.Services",
+      "branch": "main",
+      "sha": "ba921b0f4ca50227eb589360bb0f4ccaaa731790",
+      "localChanges": [],
+      "projectReferences": [
+        "..\\DocuArchiCore.Abstractions\\DocuArchiCore.Abstractions.csproj",
+        "..\\MiApp.DTOs\\MiApp.DTOs.csproj",
+        "..\\MiApp.Models\\MiApp.Models.csproj",
+        "..\\MiApp.Repository\\MiApp.Repository.csproj"
+      ],
+      "localChangeCount": 0
+    },
+    {
+      "repo": "DocuArchiCore.Web",
+      "pathFromCoordinator": "../DocuArchiCore.Web",
+      "branch": "main",
+      "sha": "355b35769cac8493dcea05990e6caea6487796fd",
+      "projectReferences": [],
+      "localChangeCount": 432,
+      "note": "Fuera de implementacion; se conserva solo el contador de cambios locales."
+    }
+  ]
+}
