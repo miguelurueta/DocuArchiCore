@@ -3,7 +3,7 @@
     "kind":  "publication_candidate_review",
     "reviewedBy":  "Codex",
     "implementationComplete":  true,
-    "reason":  "Revisión de candidata: cinco commits productivos, siete snapshots backend, build Release y 153 pruebas focales; entrega development y arranque real Production con Swagger/401 aprobados. Las obligaciones de integración remota y cierre permanecen en 10.4/10.5.",
+    "reason":  "Candidata revisada: 153 pruebas focales y E2E backend real 15/15 con login de dos cuentas, Production, MySQL 5.1.37, concurrencia, aislamiento, reinicio y limpieza. DOC local/enterprise pasan; la reconstrucci?n remota e integraci?n final siguen pendientes en 10.4/10.5.",
     "apiErrorReview":  {
                            "scope":  "new_api",
                            "reason":  "GET/PUT de preferencias revisados sobre commits satélite identificados. HTTP serializado Production, causa real MySQL 5.1, logs/sanitización y compatibilidad comprobados. Se añade arranque real Program.cs Production y prueba anónima; el merge final requiere su validación remota propia.",
@@ -697,14 +697,16 @@
                               },
     "skill":  "backend-architecture-review",
     "reviewedAtUtc":  "2026-12-14T12:03:02.7031175Z",
-    "requiredE2E":  false,
+    "requiredE2E":  true,
     "repositories":  [
                          {
                              "branch":  "scrum-508-prompt-arquitect-nico-preferencias-perso",
                              "repo":  "MiApp.DTOs",
                              "sha":  "016f8a6716058b293f6e4e4379f1f818f3a4d3ee",
                              "testedCheckout":  ".tmp/scrum508-workspace/MiApp.DTOs",
-                             "reviewCheckout":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-50-miapp-dt-scrum-508-pr"
+                             "reviewCheckout":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-50-miapp-dt-scrum-508-pr",
+                             "publicationHead":  "d9c06b2488158e3014b86ccf7cc7a9c3c894168a",
+                             "publicationHeadEvidence":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/publicacion-dto-cache-corregida.json"
                          },
                          {
                              "branch":  "scrum-508-prompt-arquitect-nico-preferencias-perso",
@@ -738,7 +740,7 @@
     "findings":  [
 
                  ],
-    "status":  "passed",
+    "status":  "pending",
     "integrationPending":  [
                                "Fijar los siete SHA resultantes de integrar dependencias y aprobar full_reconstruct remoto antes del merge Core.",
                                "Confirmar entrega local final y archive/Jira después de la integración autorizada."
@@ -746,5 +748,29 @@
     "planningAntecedentCommit":  "e7b3004d639bb7b3b0a0f585d35d75fa3f7a5d1d",
     "commitSha":  "d976e20429aad015cbe47ec302a75f457fed1680",
     "reviewedSourceCommit":  "d976e20429aad015cbe47ec302a75f457fed1680",
-    "functionalSnapshot":  "b8ae72c954460cdd95562dfcc99cd63178e2d3ce"
+    "functionalSnapshot":  "b8ae72c954460cdd95562dfcc99cd63178e2d3ce",
+    "e2eEvidence":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/E2E/resultado.json",
+    "e2eReview":  {
+                      "status":  "passed",
+                      "scope":  "backend API real; UI fuera del alcance original",
+                      "command":  "npm.cmd --prefix Tools/e2e-agent run e2e:scrum508",
+                      "executedAtUtc":  "2026-12-14T12:41:00.970Z",
+                      "passedSteps":  15,
+                      "totalSteps":  15,
+                      "result":  {
+                                     "path":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/E2E/resultado.json",
+                                     "sha256":  "b051d123562541fe99e2f3094fed26c7768a7cf11cdbb76a460807578b185bc5"
+                                 },
+                      "cleanup":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/E2E/cleanup.json",
+                      "authenticatedWithRealLogin":  true,
+                      "mocks":  false,
+                      "sourceHeads":  {
+                                          "DocuArchi.Api":  "52d9f508a530a396bedc8e9844a10426a4366f8d",
+                                          "MiApp.Services":  "97a38fb3b1c6b6edba12eb582e9041e332ecc30a",
+                                          "MiApp.Repository":  "66a44ee498b9eaaafea9172ff0bb450b6e868503",
+                                          "MiApp.DTOs":  "016f8a6716058b293f6e4e4379f1f818f3a4d3ee",
+                                          "MiApp.Models":  "cc00ae8b5580b8c8e281e2a51f13b50758519827",
+                                          "DocuArchiCore.Abstractions":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+                                      }
+                  }
 }

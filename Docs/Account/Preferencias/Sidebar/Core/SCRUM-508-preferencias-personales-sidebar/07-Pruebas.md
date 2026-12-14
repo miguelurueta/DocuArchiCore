@@ -30,7 +30,25 @@ La comparación OpenAPI verifica igualdad de todas las operaciones/esquemas hist
 
 Las pruebas HTTP contractuales verifican código/mensaje, estados, no-store, requestId, causas conocidas/desconocidas, resultado fallido, rollback, commit incierto y sanitización de HTTP/logs antes de truncar. Las pruebas de repositorio distinguen principal/secundarios y confirmación. Revisiones ERR/LEG en architecture-review.json y validación DOC local de 157 símbolos/cuatro diagramas.
 
-Inventario ejecutado: npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope "preferencias sidebar SCRUM-508" --format json. [Resultado](Evidencias/inventario-e2e.json): cero runners específicos. No se ejecutó E2E contra cuentas operativas. UI, siete SHA integrados, reconstrucción remota final y publicación/cierre siguen pendientes. La validación documental acredita correspondencia del alcance, no fidelidad completa del comportamiento.
+Inventario inicial: npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope "preferencias sidebar SCRUM-508" --format json. El [resultado histórico](Evidencias/inventario-e2e.json) encontró cero runners específicos; ese inventario no constituye una prueba E2E. A petición del usuario se incorporó y ejecutó el recorrido backend real descrito a continuación. UI, siete SHA integrados, reconstrucción remota final y publicación/cierre siguen pendientes.
+
+## E2E backend real con login — 14-12-2026
+
+[Informe HTML](Evidencias/E2E/resultado.html), [resultado JSON con pasos y hashes](Evidencias/E2E/resultado.json), [filas SQL finales](Evidencias/E2E/db-final.json) y [limpieza](Evidencias/E2E/cleanup.json). Pasaron los 15 pasos del runner: arranque del ejecutable real en Production, GET anónimo 401, contraseña incorrecta rechazada, login real de dos cuentas, defaults sin fila, creación y consulta confirmada, aislamiento, rechazo de selector de propietario/catálogo inválido, actualización, revisión obsoleta 409, dos PUT concurrentes con un 200 y un 409, guardado independiente de B, reinicio completo/nuevo login y verificación SQL independiente. Las revisiones finales son A=3 y B=1, con exactamente dos filas.
+
+El proceso ejecuta `DocuArchi.Api.dll` y su `Program.cs`, controladores, DI, autenticación, servicios, motores y repositories reales. Los JWT se obtienen de `POST /api/accout/ValidaUserAplicacion`; no se fabrican tokens ni se sustituyen componentes de la API. El helper crea dos cuentas sintéticas y sus perfiles legacy mínimos, deshabilita segundo factor únicamente en sus módulos sintéticos y ejecuta el DDL productivo de preferencias sin modificarlo. Todas las conexiones MySQL del proceso apuntan al esquema propio `scrum508_fixture_<UUID>`; los workers opcionales y el broker externo quedan deshabilitados y el almacenamiento se aísla bajo `.tmp/scrum508-e2e`.
+
+Se cierran los procesos propios y se elimina el esquema en `finally`. Los informes no contienen contraseñas, tokens ni cadenas de conexión. La primera ejecución falló en la detección del cierre por señal del proceso de prueba: [intento conservado](Evidencias/E2E/Intento-01/resultado.json). Se corrigió el runner y se repitió el recorrido completo. Esto acredita E2E de backend; el navegador y React no forman parte de este alcance.
+
+Reproducción desde la raíz, con la misma autorización local de esquemas temporales y los binarios de la candidata entregada:
+
+```powershell
+$apiRuntime = (Resolve-Path ../DocuArchi.Api/bin/Debug/net10.0).Path
+dotnet build Tools/e2e-agent/helpers/Scrum508Fixture/Scrum508Fixture.csproj "-p:ApiRuntimeDir=$apiRuntime" -p:NuGetAudit=false -v quiet
+npm.cmd --prefix Tools/e2e-agent run e2e:scrum508
+```
+
+Requiere .NET 10, Node con `fetch`, MySQL local 5.1.37-community y el archivo privado `../DocuArchi.Api/appsettings.Production.json` con la conexión autorizada. El helper rechaza otro host, puerto o versión y nunca escribe en la base operativa. Los hashes del ejecutable, dependencias, runner y migración, y los SHA de los checkouts fuente, quedan en el resultado. No se añadieron trabajos a CI.
 
 ## Comandos y resultado
 

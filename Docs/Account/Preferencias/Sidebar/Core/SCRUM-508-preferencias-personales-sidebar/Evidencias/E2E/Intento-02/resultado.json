@@ -1,0 +1,153 @@
+{
+  "issueKey": "SCRUM-508",
+  "kind": "live_backend_e2e",
+  "status": "passed",
+  "startedAtUtc": "2026-12-14T12:34:37.006Z",
+  "hostingEnvironment": "Production",
+  "apiEntryPoint": "DocuArchi.Api.dll (Program.cs)",
+  "authentication": "POST real de credenciales; token emitido por TokenService de producción",
+  "persistence": "MySQL 5.1.37-community; tabla creada con DDL productivo exacto",
+  "mocks": false,
+  "syntheticAccounts": true,
+  "operationalDatabaseWrites": false,
+  "steps": [
+    {
+      "name": "Preparación exclusiva de esquema y dos cuentas sintéticas",
+      "status": "passed",
+      "durationMs": 603
+    },
+    {
+      "name": "Arranque del Program.cs real en Production",
+      "status": "passed",
+      "durationMs": 1045,
+      "processId": 30660
+    },
+    {
+      "name": "GET anónimo devuelve 401 correlacionado y no-store",
+      "status": "passed",
+      "durationMs": 112,
+      "httpStatus": 401
+    },
+    {
+      "name": "Contraseña incorrecta rechazada por login real",
+      "status": "passed",
+      "durationMs": 443,
+      "httpStatus": 400
+    },
+    {
+      "name": "Login real de A y B emite identidades diferentes",
+      "status": "passed",
+      "durationMs": 574,
+      "httpStatuses": [
+        200,
+        200
+      ],
+      "userIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "GET inicial devuelve defaults sin persistir fila",
+      "status": "passed",
+      "durationMs": 469,
+      "httpStatus": 200,
+      "revision": 0,
+      "persistedRows": 0
+    },
+    {
+      "name": "PUT crea preferencia y GET confirma el commit",
+      "status": "passed",
+      "durationMs": 93,
+      "httpStatuses": [
+        200,
+        200
+      ],
+      "revision": 1
+    },
+    {
+      "name": "Usuario B conserva defaults y no observa la fila de A",
+      "status": "passed",
+      "durationMs": 28,
+      "httpStatus": 200,
+      "revision": 0
+    },
+    {
+      "name": "PUT rechaza selector de propietario y catálogo inválido sin alterar estado",
+      "status": "passed",
+      "durationMs": 30,
+      "httpStatuses": [
+        400,
+        400
+      ],
+      "revisionUnchanged": 1
+    },
+    {
+      "name": "PUT actualiza el par completo a revisión 2",
+      "status": "passed",
+      "durationMs": 27,
+      "httpStatus": 200,
+      "revision": 2
+    },
+    {
+      "name": "Revisión obsoleta devuelve 409 y conserva el estado",
+      "status": "passed",
+      "durationMs": 44,
+      "httpStatus": 409,
+      "revisionUnchanged": 2
+    },
+    {
+      "name": "Dos escrituras concurrentes: una confirma y otra recibe 409",
+      "status": "passed",
+      "durationMs": 50,
+      "httpStatuses": [
+        200,
+        409
+      ],
+      "revision": 3
+    },
+    {
+      "name": "B guarda su propio par sin modificar A",
+      "status": "passed",
+      "durationMs": 39,
+      "httpStatus": 200,
+      "revisions": {
+        "A": 3,
+        "B": 1
+      }
+    },
+    {
+      "name": "Reinicio real y nuevo login conservan ambas preferencias",
+      "status": "passed",
+      "durationMs": 1895,
+      "stoppedProcessId": 30660,
+      "newProcessId": 41420,
+      "realLoginsAfterRestart": 2,
+      "persistedRevisions": {
+        "A": 3,
+        "B": 1
+      }
+    },
+    {
+      "name": "Observación SQL independiente acredita exactamente dos filas confirmadas",
+      "status": "passed",
+      "durationMs": 393,
+      "persistedRows": 2,
+      "revisions": [
+        3,
+        1
+      ]
+    }
+  ],
+  "runtimeAssemblies": {
+    "DocuArchi.Api.dll": "8e86e2501a6f75c5770a1eddfbb01ebd7c0a425802cd7bcab08465fe0ea4fded",
+    "MiApp.Services.dll": "50776b66cea497e2353ecf43f07ed539efa258df7f873141c52bb90a8c68defa",
+    "MiApp.Repository.dll": "e666c07b974af05e0b5d0099276c40d2bdff525120a272e18b3ff24408901942",
+    "MiApp.DTOs.dll": "7ade8137edadd513f8af952c26ecfa66cfc1665d5bb5908b553490329a92d0d1",
+    "MiApp.Models.dll": "986d0327b0848516ddd9f0639fc063ee440f587fb1c3cc9aa3580dbf00e36806",
+    "DocuArchiCore.Abstractions.dll": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3",
+    "MySql.Data.dll": "a7b0535f75f1230d9e755f5915a33b3cfa3418687c468850385bce8fe7013016"
+  },
+  "fixtureCleanup": "passed",
+  "completedAtUtc": "2026-12-14T12:34:43.460Z"
+}

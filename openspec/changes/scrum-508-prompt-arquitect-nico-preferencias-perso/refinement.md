@@ -44,3 +44,7 @@ El manifiesto de esta fase fija un snapshot de planificación y las seis depende
 ## Secuencia verificable del 14-12-2026
 
 La estrategia aprobada sigue siendo multi_repo_compatible_sequence y full_reconstruct final_pr_only. Se aclaran 10.1–10.3 como preparación de la candidata local: exigir dependencias ya publicadas antes de poder publicarlas producía una dependencia circular. 10.4 conserva expresamente la fijación de los siete SHA integrados y la reconstrucción remota final antes del merge de Core. No se marcan ejecutados publicación, merge, reconstrucción remota ni cierre; no se usan ForceIncompleteTasks ni dispensas de revisión.
+
+## Correcci?n de evidencia E2E ? 14-12-2026
+
+El usuario se?al? la ausencia de un recorrido E2E real. Se reabri? 8.7 y la revisi?n 10.3: el inventario vac?o y las pruebas HTTP focales no acreditaban login real. Se incorpor? un runner reproducible que arranca Program.cs en Production, autentica dos cuentas sint?ticas contra MySQL 5.1.37 y verifica 15 pasos, incluyendo concurrencia, aislamiento, reinicio y consulta SQL independiente. La ejecuci?n completa y su limpieza aprobaron; se conserva el primer intento fallido por detecci?n de cierre del proceso. Evidencia: Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/E2E/resultado.json. No se ampl?a el alcance a React/navegador ni se a?aden trabajos de CI.
