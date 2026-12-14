@@ -1,0 +1,43 @@
+{
+  "source": "../MiApp.Services/Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs",
+  "sourceSha256": "e4c8438335ad50daf3c292eada2bdeab3c8fb93f423017f7284ccebf507a848c",
+  "errors": [
+    {
+      "code": "SIDEBAR_PREFERENCE_INVALID",
+      "message": "La solicitud de preferencias no es válida.",
+      "http": 400,
+      "scenarios": "JSON mal formado, cuerpo vac?o/null/array; campos omitidos, repetidos o adicionales; tipos incorrectos; revisi?n negativa/fuera de Int32; color/patr?n fuera del cat?logo; query o cuerpo GET no permitidos."
+    },
+    {
+      "code": "SIDEBAR_PREFERENCE_UNAUTHORIZED",
+      "message": "Debe autenticarse para consultar o guardar sus preferencias.",
+      "http": 401,
+      "scenarios": "Token ausente, inv?lido o expirado."
+    },
+    {
+      "code": "SIDEBAR_PREFERENCE_FORBIDDEN",
+      "message": "No se pudo acreditar acceso vigente a sus preferencias.",
+      "http": 403,
+      "scenarios": "Identidad o claims inconsistentes; token de recuperaci?n; empresa/m?dulo/alias no acreditados; v?nculo inexistente; usuario inactivo o con acceso vencido."
+    },
+    {
+      "code": "SIDEBAR_PREFERENCE_CONFLICT",
+      "message": "La preferencia cambió. Consulte su estado antes de guardar de nuevo.",
+      "http": 409,
+      "scenarios": "Revisi?n obsoleta, colisi?n de guardados o m?ximo de revisiones alcanzado."
+    },
+    {
+      "code": "SIDEBAR_PREFERENCE_ERROR",
+      "message": "No se pudo completar la operación. Consulte el estado antes de repetir un guardado.",
+      "http": 500,
+      "scenarios": "Objeto SQL ausente, acceso SQL denegado, resultado de persistencia no acreditado o fallo interno/confirmaci?n incierta seg?n su causa."
+    },
+    {
+      "code": "SIDEBAR_PREFERENCE_UNAVAILABLE",
+      "message": "La dependencia no está disponible. Consulte el estado antes de repetir un guardado.",
+      "http": 503,
+      "scenarios": "Timeout, conexi?n no disponible o fallo de bloqueo transaccional."
+    }
+  ],
+  "specialRevisionLimitMessage": "Se alcanz? el m?ximo de versiones de esta preferencia; no repita el guardado autom?ticamente."
+}

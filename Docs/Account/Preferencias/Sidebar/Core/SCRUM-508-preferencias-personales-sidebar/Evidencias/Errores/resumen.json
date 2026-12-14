@@ -1,0 +1,39 @@
+{
+    "issueKey":  "SCRUM-508",
+    "status":  "passed",
+    "recordedAtUtc":  "2026-12-14T14:07:07.1659877Z",
+    "scope":  "controlled_error_validation",
+    "total":  35,
+    "passed":  35,
+    "failed":  0,
+    "http":  {
+                 "path":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Errores/errores-http-production.trx",
+                 "sha256":  "0e44f5a0eda2518add52a0391db29f4df2119b7299105d787ecc253ee2325ec0",
+                 "total":  30,
+                 "passed":  30
+             },
+    "repository":  {
+                       "path":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Errores/errores-persistencia-candidata.trx",
+                       "sha256":  "4adedd8522d39d9b31e8c4f5a70844131d8dbba1536d14e78ded5b57a590618e",
+                       "total":  5,
+                       "passed":  5
+                   },
+    "mysql":  {
+                  "ownedSchemaDropped":  true,
+                  "scope":  "owned_synthetic_fixture",
+                  "server":  "5.1.37-community",
+                  "operationalDatabaseWrites":  false,
+                  "remainingFixtureSchemas":  0,
+                  "test":  "FalloRealDelMotorConservaCausaHastaHttpSinConfundirAusencia"
+              },
+    "testedCommits":  {
+                          "repository":  "66a44ee498b9eaaafea9172ff0bb450b6e868503",
+                          "api":  "52d9f508a530a396bedc8e9844a10426a4366f8d"
+                      },
+    "limitations":  [
+                        "HTTP de Production con repositorios controlados, salvo el caso MySQL real sobre un esquema temporal propio.",
+                        "No equivale a un nuevo E2E sobre cuentas existentes. El E2E previo acredita 400 y 409 en docuarchi.",
+                        "Se cancelaron dos intentos de arranque de pruebas dentro del sandbox; no se cuentan como PASS.",
+                        "errores-persistencia.trx corresponde al intento auxiliar sobre el checkout local; solo se cuentan los cinco casos de la candidata Release."
+                    ]
+}

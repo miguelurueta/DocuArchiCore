@@ -1,0 +1,83 @@
+{
+  "issueKey": "SCRUM-508",
+  "recordedAtUtc": "2026-12-14T19:11:12.900Z",
+  "publication": {
+    "command": "npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:publish -- SCRUM-508 -NonInteractive",
+    "exitCode": 0,
+    "result": "Revisiones locales aprobadas; el PR DTOs #214 ya existe. La secuencia espera su fusión.",
+    "output": {
+      "path": "publicacion-continuacion.log",
+      "sha256": "0c554c967bd9071c6280de65a4bfa68bb554316386bf6d016d6aace57bb25bab"
+    }
+  },
+  "satelliteBranches": {
+    "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso",
+    "status": "published_without_merge",
+    "commits": {
+      "MiApp.Models": "cc00ae8b5580b8c8e281e2a51f13b50758519827",
+      "MiApp.Repository": "66a44ee498b9eaaafea9172ff0bb450b6e868503",
+      "MiApp.Services": "97a38fb3b1c6b6edba12eb582e9041e332ecc30a",
+      "DocuArchi.Api": "52d9f508a530a396bedc8e9844a10426a4366f8d"
+    }
+  },
+  "remoteChecks": {
+    "reviewedCoreHead": "52f9634f7a4b8a0ea6452222e601b4488aac54e9",
+    "tooling": {
+      "runId": 49340543331,
+      "conclusion": "success"
+    },
+    "build": {
+      "runId": 49340543284,
+      "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/49340543284",
+      "conclusion": "failure",
+      "firstFailure": "SHA_UNREACHABLE: el commit API todavía no estaba publicado. Se publicaron los cuatro commits satélite exactos y el segundo intento reconstruyó y compiló la candidata.",
+      "secondFailure": {
+        "jobId": 151927332776,
+        "step": "Validate SCRUM-472 documentation against immutable sources",
+        "cause": "CS0260/CS0102/CS0111: el proyecto Core incluyó los Program.cs de los dos ejecutables auxiliares E2E."
+      }
+    }
+  },
+  "correction": {
+    "path": "DocuArchiCore.csproj",
+    "sha256": "e36961faf928f875049a03d869a6ad9b55417cd5dc215e60efa978139c49645b",
+    "behavior": "Dos Compile Remove exclusivos para Scrum508ExistingData y Scrum508Fixture. Sin métodos C# productivos modificados ni cambios de API.",
+    "compileItems": 14,
+    "sidebarHelperSources": 0
+  },
+  "localCheck": {
+    "status": "passed",
+    "counters": {
+      "total": 9,
+      "executed": 9,
+      "passed": 9,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-restore -p:SatelliteRoot=<candidata-inmutable-local> --filter FullyQualifiedName~Scrum472DocumentationContractTests",
+    "result": {
+      "path": "scrum472-documentation-continuacion.trx",
+      "sha256": "44e598e492efd43351811037d045ea876ac3f941d0bd84a3dc8d9439ba90af40"
+    },
+    "output": {
+      "path": "scrum472-test-continuacion.log",
+      "sha256": "0477c6051c857579b5c1ed98520255b77d56ee3c74d5fd60414d67a5d0a86678"
+    }
+  },
+  "pending": [
+    "Comprobar CI remoto del commit corregido.",
+    "Autorizar fusión de DTOs #214 para continuar PRs dependientes.",
+    "Siete SHA finales, full_reconstruct de la unidad final y entrega/cierre 10.4/10.5."
+  ]
+}

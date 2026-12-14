@@ -1,0 +1,128 @@
+{
+  "kind": "scrum-508-operational-readonly-inspection",
+  "startedAtUtc": "2026-12-14T13:06:36.7913347Z",
+  "explicitSqlScope": "SELECT de m\u00F3dulos empresa 2, metadatos de tablas y proyecci\u00F3n sin credenciales de dos cuentas locales configuradas; sin DDL ni DML.",
+  "databaseWrites": false,
+  "factorySourceSha256": "f4f59cd65d0b553425165d61cff51bad84610268a8dd2a7ee1488b5c452f8feb",
+  "driverVersion": "9.5.0.0",
+  "driverAssemblySha256": "a7b0535f75f1230d9e755f5915a33b3cfa3418687c468850385bce8fe7013016",
+  "serverVersion": "5.1.37-community",
+  "database": "docuarchi",
+  "port": 3306,
+  "ownerPrimaryKeyType": "int(10) unsigned",
+  "ownerTableEngine": "InnoDB",
+  "innodbForceRecovery": 0,
+  "innodbFilePerTable": 0,
+  "lowerCaseTableNames": 1,
+  "lastForeignKeyErrorRefersToOwnedFixture": true,
+  "lastForeignKeyErrorLengthLimit": true,
+  "lastForeignKeyErrorHasConstraint": true,
+  "lastForeignKeyErrorHasDictionary": false,
+  "lastForeignKeyErrorHasParent": false,
+  "operationalModules": [
+    {
+      "ID_MODULO": 8,
+      "EMPRESA_GESTION_DOCUMENTAL_ID_EMPRESA": 2,
+      "TIPO_MODULO": "WORKFLOW DOCUMENTAL",
+      "defaultDbAlias": "WF",
+      "ESTADO_MODULO": 1
+    },
+    {
+      "ID_MODULO": 9,
+      "EMPRESA_GESTION_DOCUMENTAL_ID_EMPRESA": 2,
+      "TIPO_MODULO": "RADICACION DOCUMENTAL",
+      "defaultDbAlias": "DA",
+      "ESTADO_MODULO": 1
+    },
+    {
+      "ID_MODULO": 11,
+      "EMPRESA_GESTION_DOCUMENTAL_ID_EMPRESA": 2,
+      "TIPO_MODULO": "DOCUARCHI CONTENEDOR",
+      "defaultDbAlias": "DA",
+      "ESTADO_MODULO": 1
+    },
+    {
+      "ID_MODULO": 12,
+      "EMPRESA_GESTION_DOCUMENTAL_ID_EMPRESA": 2,
+      "TIPO_MODULO": "GESTOR DOCUMENTAL",
+      "defaultDbAlias": "DA",
+      "ESTADO_MODULO": 1
+    },
+    {
+      "ID_MODULO": 13,
+      "EMPRESA_GESTION_DOCUMENTAL_ID_EMPRESA": 2,
+      "TIPO_MODULO": "ADMINISTRADOR WORFLOW",
+      "defaultDbAlias": "DA",
+      "ESTADO_MODULO": 0
+    },
+    {
+      "ID_MODULO": 14,
+      "EMPRESA_GESTION_DOCUMENTAL_ID_EMPRESA": 2,
+      "TIPO_MODULO": "WORKFLOW DOCUMENTAL",
+      "defaultDbAlias": "WFR",
+      "ESTADO_MODULO": 1
+    }
+  ],
+  "operationalTargets": [
+    {
+      "alias": "WF",
+      "database": "workflowtconta",
+      "tables": [
+        {
+          "table": "usuario_workflow",
+          "engine": "InnoDB",
+          "estimatedRows": 438
+        }
+      ],
+      "candidateUsers": []
+    },
+    {
+      "alias": "DA",
+      "database": "docuarchi",
+      "tables": [
+        {
+          "table": "remit_dest_interno",
+          "engine": "InnoDB",
+          "estimatedRows": 67
+        },
+        {
+          "table": "usuarios_da",
+          "engine": "InnoDB",
+          "estimatedRows": 89
+        }
+      ],
+      "candidateUsers": [
+        {
+          "id_Remit_Dest_Int": 136,
+          "Login_Usuario": "carolina.cruz",
+          "Estado_Usuario": 1,
+          "EMPRESA_GESTION_DOCUMENTAL_ID_EMPRESA": 2,
+          "Relacion_Workflow": 139,
+          "Relacion_Da": 8
+        },
+        {
+          "id_Remit_Dest_Int": 141,
+          "Login_Usuario": "LUZ.AGUILERA",
+          "Estado_Usuario": 1,
+          "EMPRESA_GESTION_DOCUMENTAL_ID_EMPRESA": 2,
+          "Relacion_Workflow": 137,
+          "Relacion_Da": 4
+        }
+      ]
+    },
+    {
+      "alias": "WFR",
+      "database": "workflowdocument",
+      "tables": [
+        {
+          "table": "usuario_workflow",
+          "engine": "InnoDB",
+          "estimatedRows": 534
+        }
+      ],
+      "candidateUsers": []
+    }
+  ],
+  "status": "passed",
+  "completedAtUtc": "2026-12-14T13:06:37.3873869Z"
+}

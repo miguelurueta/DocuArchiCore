@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.06.07",
+  "solution": "DocuArchiCore.sln",
+  "coordinator": {
+    "repo": "DocuArchiCore",
+    "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+    "sha": "f89ca0fa9aedc98b9659332465a93bb5d4426a69",
+    "snapshotKind": "functional_commit",
+    "source": {
+      "selection": "reviewed_local_candidate",
+      "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso"
+    }
+  },
+  "repositories": [
+    {
+      "repo": "DocuArchi.Api",
+      "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+      "sha": "20bc26338af01d62f86a56b35430f0f7b23abf2e",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+      "sha": "458ab02046eaf03faeda10389dcf634045275950",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.Models",
+      "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+      "sha": "e67109e42d421554c197775cc8c4fa557b548064",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.Repository",
+      "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+      "sha": "6c2a018bc057efcb6397faa5e412d5367785ff40",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.Services",
+      "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+      "sha": "45a32a4111aaad6cb56e200549100e3d12186a4b",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    }
+  ],
+  "validationProfiles": [
+    "backend",
+    "docs"
+  ]
+}

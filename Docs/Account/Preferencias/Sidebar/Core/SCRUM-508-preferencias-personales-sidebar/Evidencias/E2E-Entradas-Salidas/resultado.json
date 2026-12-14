@@ -1,0 +1,167 @@
+{
+  "issueKey": "SCRUM-508",
+  "kind": "live_backend_e2e",
+  "status": "passed",
+  "startedAtUtc": "2026-12-14T12:54:15.848Z",
+  "hostingEnvironment": "Production",
+  "apiEntryPoint": "DocuArchi.Api.dll (Program.cs)",
+  "authentication": "POST real de credenciales; token emitido por TokenService de producción",
+  "persistence": "MySQL 5.1.37-community; tabla creada con DDL productivo exacto",
+  "mocks": false,
+  "syntheticAccounts": true,
+  "operationalDatabaseWrites": false,
+  "steps": [
+    {
+      "name": "Preparación exclusiva de esquema y dos cuentas sintéticas",
+      "status": "passed",
+      "durationMs": 624
+    },
+    {
+      "name": "Arranque del Program.cs real en Production",
+      "status": "passed",
+      "durationMs": 1007,
+      "processId": 2832
+    },
+    {
+      "name": "GET anónimo devuelve 401 correlacionado y no-store",
+      "status": "passed",
+      "durationMs": 90,
+      "httpStatus": 401
+    },
+    {
+      "name": "Contraseña incorrecta rechazada por login real",
+      "status": "passed",
+      "durationMs": 347,
+      "httpStatus": 400
+    },
+    {
+      "name": "Login real de A y B emite identidades diferentes",
+      "status": "passed",
+      "durationMs": 599,
+      "httpStatuses": [
+        200,
+        200
+      ],
+      "userIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "GET inicial devuelve defaults sin persistir fila",
+      "status": "passed",
+      "durationMs": 419,
+      "httpStatus": 200,
+      "revision": 0,
+      "persistedRows": 0
+    },
+    {
+      "name": "PUT crea preferencia y GET confirma el commit",
+      "status": "passed",
+      "durationMs": 78,
+      "httpStatuses": [
+        200,
+        200
+      ],
+      "revision": 1
+    },
+    {
+      "name": "Usuario B conserva defaults y no observa la fila de A",
+      "status": "passed",
+      "durationMs": 19,
+      "httpStatus": 200,
+      "revision": 0
+    },
+    {
+      "name": "PUT rechaza selector de propietario y catálogo inválido sin alterar estado",
+      "status": "passed",
+      "durationMs": 26,
+      "httpStatuses": [
+        400,
+        400
+      ],
+      "revisionUnchanged": 1
+    },
+    {
+      "name": "PUT actualiza el par completo a revisión 2",
+      "status": "passed",
+      "durationMs": 28,
+      "httpStatus": 200,
+      "revision": 2
+    },
+    {
+      "name": "Revisión obsoleta devuelve 409 y conserva el estado",
+      "status": "passed",
+      "durationMs": 50,
+      "httpStatus": 409,
+      "revisionUnchanged": 2
+    },
+    {
+      "name": "Dos escrituras concurrentes: una confirma y otra recibe 409",
+      "status": "passed",
+      "durationMs": 64,
+      "httpStatuses": [
+        200,
+        409
+      ],
+      "revision": 3
+    },
+    {
+      "name": "B guarda su propio par sin modificar A",
+      "status": "passed",
+      "durationMs": 45,
+      "httpStatus": 200,
+      "revisions": {
+        "A": 3,
+        "B": 1
+      }
+    },
+    {
+      "name": "Reinicio real y nuevo login conservan ambas preferencias",
+      "status": "passed",
+      "durationMs": 1913,
+      "stoppedProcessId": 2832,
+      "newProcessId": 34548,
+      "realLoginsAfterRestart": 2,
+      "persistedRevisions": {
+        "A": 3,
+        "B": 1
+      }
+    },
+    {
+      "name": "Observación SQL independiente acredita exactamente dos filas confirmadas",
+      "status": "passed",
+      "durationMs": 365,
+      "persistedRows": 2,
+      "revisions": [
+        3,
+        1
+      ]
+    }
+  ],
+  "runtimeAssemblies": {
+    "DocuArchi.Api.dll": "8e86e2501a6f75c5770a1eddfbb01ebd7c0a425802cd7bcab08465fe0ea4fded",
+    "MiApp.Services.dll": "50776b66cea497e2353ecf43f07ed539efa258df7f873141c52bb90a8c68defa",
+    "MiApp.Repository.dll": "e666c07b974af05e0b5d0099276c40d2bdff525120a272e18b3ff24408901942",
+    "MiApp.DTOs.dll": "7ade8137edadd513f8af952c26ecfa66cfc1665d5bb5908b553490329a92d0d1",
+    "MiApp.Models.dll": "986d0327b0848516ddd9f0639fc063ee440f587fb1c3cc9aa3580dbf00e36806",
+    "DocuArchiCore.Abstractions.dll": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3",
+    "MySql.Data.dll": "a7b0535f75f1230d9e755f5915a33b3cfa3418687c468850385bce8fe7013016"
+  },
+  "sourceHeads": {
+    "DocuArchi.Api": "52d9f508a530a396bedc8e9844a10426a4366f8d",
+    "MiApp.Services": "97a38fb3b1c6b6edba12eb582e9041e332ecc30a",
+    "MiApp.Repository": "66a44ee498b9eaaafea9172ff0bb450b6e868503",
+    "MiApp.DTOs": "016f8a6716058b293f6e4e4379f1f818f3a4d3ee",
+    "MiApp.Models": "cc00ae8b5580b8c8e281e2a51f13b50758519827",
+    "DocuArchiCore.Abstractions": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+  },
+  "runnerSources": {
+    "Tools/e2e-agent/run-scrum508-sidebar.cjs": "6bb96096cbd7fd100ef304fcf885f8b10bda014d3b24c52d28d0147f6020096b",
+    "Tools/e2e-agent/helpers/Scrum508Fixture/Program.cs": "ef4f02d2b9afef8e51fde931eabcc00361279cb196bf03cbe1cccac64a72a441",
+    "Tools/e2e-agent/helpers/Scrum508Fixture/Scrum508Fixture.csproj": "3af755a5870d78bab8fba3f1547a4009ace0e3a75d55be91aea0d80cae0f4c3c",
+    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Sql/001-crear-preferencia-sidebar.sql": "bebb891a12f50e81135d159e0d44b7402f41cdb2f8c07dfddccffacf17d4c989"
+  },
+  "fixtureCleanup": "passed",
+  "completedAtUtc": "2026-12-14T12:54:22.373Z"
+}

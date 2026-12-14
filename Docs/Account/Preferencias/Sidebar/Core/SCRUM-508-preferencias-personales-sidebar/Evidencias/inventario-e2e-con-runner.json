@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "scope": "preferencias sidebar SCRUM-508",
+  "mode": "local_read_only",
+  "summary": {
+    "findings": 2,
+    "byType": {
+      "documentation": 1,
+      "live_e2e": 1
+    },
+    "specificCoverageFound": true
+  },
+  "findings": [
+    {
+      "type": "documentation",
+      "source": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/07-Pruebas.md",
+      "title": "Documentación relacionada: 07-Pruebas.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/scrum508PreferenciasSidebar.live.e2e.test.js",
+      "title": "Runner E2E vivo: scrum508PreferenciasSidebar.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/scrum508PreferenciasSidebar.live.e2e.test.js",
+      "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+    }
+  ],
+  "recommendations": [
+    "Reutilizar o extender el runner E2E vivo encontrado antes de crear otro."
+  ]
+}

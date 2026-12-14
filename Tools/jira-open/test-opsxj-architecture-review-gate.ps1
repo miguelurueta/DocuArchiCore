@@ -54,6 +54,7 @@ function Set-PrCompositionStrategy {
     $designText = Get-Content -Path $designPath -Raw
     # Esta fixture cubre revisiones historicas LEG/ERR; la politica documental tiene pruebas locales dedicadas.
     $designText = $designText.Replace('<!-- documentation-local-policy: v1 -->', '')
+    $designText = $designText.Replace('<!-- documentation-radiography-policy: v1 -->', '')
     $replacement = @"
 ## PR Composition Strategy
 

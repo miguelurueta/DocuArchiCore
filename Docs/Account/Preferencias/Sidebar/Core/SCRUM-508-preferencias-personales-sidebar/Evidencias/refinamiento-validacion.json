@@ -1,0 +1,137 @@
+{
+  "kind": "scrum-508-refinement-validation",
+  "checkedAtUtc": "2026-12-13T16:46:58.461Z",
+  "status": "passed",
+  "counts": {
+    "links": 29,
+    "json": 5,
+    "requirements": 18,
+    "scenarios": 40,
+    "tasks": 42,
+    "completed": 2
+  },
+  "errors": [],
+  "commands": [
+    {
+      "command": "openspec.cmd validate scrum-508-prompt-arquitect-nico-preferencias-perso --strict",
+      "exitCode": 0,
+      "output": "Change 'scrum-508-prompt-arquitect-nico-preferencias-perso' is valid"
+    },
+    {
+      "command": "npm.cmd --silent --prefix Tools/jira-open run opsxj:orchestrate:status -- SCRUM-508 -Output json",
+      "exitCode": 0
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "opsxj": {
+    "status": "BLOCKED",
+    "nextAction": "Completar tasks.md.",
+    "composition": {
+      "id": "pr_composition_strategy",
+      "status": "PASS",
+      "message": "Strategy: multi_repo_compatible_sequence",
+      "blocking": false
+    },
+    "pendingChecks": [
+      {
+        "id": "tasks",
+        "status": "FAIL"
+      },
+      {
+        "id": "openspec_review",
+        "status": "FAIL"
+      },
+      {
+        "id": "pr_dependency_graph",
+        "status": "PENDING"
+      },
+      {
+        "id": "local_delivery",
+        "status": "PENDING"
+      }
+    ]
+  },
+  "documents": [
+    {
+      "pathFromCoordinator": "openspec/changes/scrum-508-prompt-arquitect-nico-preferencias-perso/.openspec.yaml",
+      "sha256Utf8Lf": "d14b5f304bfce8201796b884ba0ed61779c9fa050643abda1c7e750b7122092c"
+    },
+    {
+      "pathFromCoordinator": "openspec/changes/scrum-508-prompt-arquitect-nico-preferencias-perso/design.md",
+      "sha256Utf8Lf": "0a2b5266e0dc37273ab2a6b0df8dd9210d94b4561d8f08c1e73da3ac0e769615"
+    },
+    {
+      "pathFromCoordinator": "openspec/changes/scrum-508-prompt-arquitect-nico-preferencias-perso/orchestration-state.json",
+      "sha256Utf8Lf": "979c81e21e368bfc10edb11901ad11dddc6f2f51783bb7982f5c4a2d5c308f88"
+    },
+    {
+      "pathFromCoordinator": "openspec/changes/scrum-508-prompt-arquitect-nico-preferencias-perso/proposal.md",
+      "sha256Utf8Lf": "73c165b827e5fe922caaf145c958515a5de1ad4d9fedb2fd5ed41ed17c63ed97"
+    },
+    {
+      "pathFromCoordinator": "openspec/changes/scrum-508-prompt-arquitect-nico-preferencias-perso/refinement.md",
+      "sha256Utf8Lf": "efe4610d908ae1ac0ba79fdadf8dada7d8a5402f11ca318e1ca7aba00087e3bc"
+    },
+    {
+      "pathFromCoordinator": "openspec/changes/scrum-508-prompt-arquitect-nico-preferencias-perso/specs/account-sidebar-preferences/spec.md",
+      "sha256Utf8Lf": "d1a5aa2ba11d19d65f82109c092add6ea61b69be35e5019795e589be656286c5"
+    },
+    {
+      "pathFromCoordinator": "openspec/changes/scrum-508-prompt-arquitect-nico-preferencias-perso/sync.md",
+      "sha256Utf8Lf": "809ce08c1e2b5957884ce8203947e01352e6b3f9c66cd776a92c27fee7455ab1"
+    },
+    {
+      "pathFromCoordinator": "openspec/changes/scrum-508-prompt-arquitect-nico-preferencias-perso/tasks.md",
+      "sha256Utf8Lf": "bc40c614ca6ef94362c5f130d6904e7b62d22edb7104d34a71c21c01b5c1f460"
+    },
+    {
+      "pathFromCoordinator": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/contexto-inicial-repos.json",
+      "sha256Utf8Lf": "fc5be02b327da257caa0cdc5aef911832cf74f6fa3149a72612f785fc0c5201c"
+    },
+    {
+      "pathFromCoordinator": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/refinamiento-validacion.json",
+      "sha256Utf8Lf": "1edaaca7ddc7ae268d560874cadc5fdf619cc9c604c0031a92c62d23507b44d4"
+    },
+    {
+      "pathFromCoordinator": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/README.md",
+      "sha256Utf8Lf": "1693c6d1df6cad1c6fb9394f13d1cc1a1e62449f3c3edf1b2ac748d3359c1d26"
+    },
+    {
+      "pathFromCoordinator": "Docs/Architecture/PreferenciasUsuario/README.md",
+      "sha256Utf8Lf": "b7bbad07c3d16cb9a613ed94e824f97d9816f780325a7e3e89067821722bb843"
+    },
+    {
+      "pathFromCoordinator": "Docs/Architecture/PreferenciasUsuario/Publicaciones/2026-12-12-prompt-sidebar/architecture-review.json",
+      "sha256Utf8Lf": "d4752570c3a820c13d8c94c3d257ab50097957cf59cac47642ce13263bb06b49"
+    },
+    {
+      "pathFromCoordinator": "Docs/Architecture/PreferenciasUsuario/Publicaciones/2026-12-12-prompt-sidebar/build-manifest.json",
+      "sha256Utf8Lf": "5d8c18758b9dd5001aeae9be7ee8f01c3970e7ef539d7fc757fea9c81809fcee"
+    },
+    {
+      "pathFromCoordinator": "Docs/Architecture/PreferenciasUsuario/Publicaciones/2026-12-12-prompt-sidebar/README.md",
+      "sha256Utf8Lf": "4543c360412737bb8ca96b74031b424bdff31c128d15bbd9dca98465bb29db8e"
+    },
+    {
+      "pathFromCoordinator": "openspec/context/multi-repo-context.md",
+      "sha256Utf8Lf": "83842c0264d6df2a330e2f7871c31b011c233c2f4118001835096cea1d93c21c"
+    }
+  ],
+  "initialCIFailure": {
+    "runId": 49127252615,
+    "reason": "functional_change_after_attestation_snapshot",
+    "code": "OPSXJ_PLAN_POST_SNAPSHOT_NOT_ALLOWLISTED"
+  },
+  "verificationCommand": "node .tmp/scrum508-refinamiento/validar-refinamiento.cjs",
+  "verificationScript": "'use strict';\nconst fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),crypto=require('node:crypto');\nconst change='openspec/changes/scrum-508-prompt-arquitect-nico-preferencias-perso';\nconst docs='Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar';\nconst area='Docs/Architecture/PreferenciasUsuario';\nconst reportPath=docs+'/Evidencias/refinamiento-validacion.json';\nconst read=p=>fs.readFileSync(p,'utf8').replace(/^\\uFEFF/,'');\nconst hash=b=>crypto.createHash('sha256').update(b).digest('hex');\nconst walk=p=>fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(p,e.name)):[path.join(p,e.name)]);\nconst errors=[],counts={links:0,json:0,requirements:0,scenarios:0,tasks:0,completed:0};\nconst files=[...walk(change),...walk(docs),area+'/README.md',...walk(area+'/Publicaciones/2026-12-12-prompt-sidebar'),'openspec/context/multi-repo-context.md'].filter(p=>p!==reportPath);\nfor(const p of files){\n const s=read(p);\n if(p.endsWith('.json')){try{JSON.parse(s);counts.json++;}catch{errors.push('Invalid JSON: '+p);}}\n if(!p.endsWith('.md'))continue;\n if(/[ \\t]+$/m.test(s))errors.push('Trailing whitespace: '+p);\n for(const m of s.matchAll(/\\[[^\\]\\n]+\\]\\(([^)\\n]+)\\)/g)){\n  let target=m[1].trim().replace(/^<|>$/g,'');if(/^(https?:|mailto:|#)/i.test(target))continue;\n  target=decodeURIComponent(target.split('#')[0]);counts.links++;\n  if(!fs.existsSync(path.resolve(path.dirname(p),target)))errors.push('Broken link: '+p+' -> '+target);\n }\n}\nconst design=read(change+'/design.md'),spec=read(change+'/specs/account-sidebar-preferences/spec.md'),tasks=read(change+'/tasks.md');\nconst decisions=[...design.matchAll(/^### (D-\\d\\d) /gm)].map(m=>m[1]);\nconst requirements=[...spec.matchAll(/^### Requirement: (RQ-\\d\\d) /gm)];\ncounts.requirements=requirements.length;counts.scenarios=[...spec.matchAll(/^#### Scenario:/gm)].length;\nif(decisions.length!==10||requirements.length!==18)errors.push('Expected 10 decisions and 18 requirements');\nfor(let i=0;i<requirements.length;i++){const part=spec.slice(requirements[i].index,requirements[i+1]?.index||spec.length);if(!/\\bMUST\\b/.test(part)||!/^#### Scenario:/m.test(part)||!/\\*\\*WHEN\\*\\*/.test(part)||!/\\*\\*THEN\\*\\*/.test(part))errors.push('Requirement without normative scenario: '+requirements[i][1]);}\nconst taskLines=tasks.split(/\\r?\\n/).filter(l=>/^- \\[[ x]\\] /.test(l));\ncounts.tasks=taskLines.length;counts.completed=taskLines.filter(l=>l.startsWith('- [x]')).length;\nif(counts.tasks!==42||counts.completed!==2)errors.push('Expected 42 tasks and 2 completed planning tasks');\nfor(const l of taskLines){if(!/^- \\[[ x]\\] \\d+\\.\\d+ \\[[SM]\\] /.test(l)||!l.includes('Área/archivos:')||!l.includes('Origen:')||!l.includes('Verificación:'))errors.push('Non-atomic task: '+l.slice(0,50));}\nfor(const id of [...decisions,...requirements.map(m=>m[1])])if(!tasks.includes(id))errors.push('No task traceability: '+id);\nfor(const [label,s]of [['design',design],['proposal',read(change+'/proposal.md')],['tasks',tasks]])if(s.includes('?')||s.includes('\\uFFFD'))errors.push('Encoding defect: '+label);\nconst state=JSON.parse(read(change+'/orchestration-state.json')),byRepo=new Map(state.repos.map(r=>[r.name,r]));\nconst rows=design.split(/\\r?\\n/).filter(l=>/^\\| [1-6] \\|/.test(l)).map(l=>l.split('|').slice(1,-1).map(x=>x.trim()));\nif(rows.length!==6||!design.includes('Strategy: multi_repo_compatible_sequence')||!design.includes('Full reconstruct policy: final_pr_only'))errors.push('Invalid composition');\nfor(const row of rows){const d=row[4]==='none'?[]:row[4].split(',').map(x=>x.trim());const r=byRepo.get(row[1]);if(!r||r.validation.mode!==row[3]||JSON.stringify([...r.dependsOn].sort())!==JSON.stringify(d.sort()))errors.push('Topology mismatch: '+row[1]);}\nconst visiting=new Set(),done=new Set();function visit(n){if(visiting.has(n))throw Error('Cycle');if(done.has(n))return;visiting.add(n);for(const d of byRepo.get(n)?.dependsOn||[])visit(d);visiting.delete(n);done.add(n);}try{for(const r of rows)visit(r[1]);}catch{errors.push('Dependency cycle');}\nif(state.phase!=='planning'||byRepo.get('DocuArchiCore')?.pr.url!=='https://github.com/miguelurueta/DocuArchiCore/pull/813'||state.dependencyResolution.entries.length!==5)errors.push('State reference/baseline mismatch');\nconst prompt=area+'/Prompts/PROMPT-BE-01-PREFERENCIAS-USUARIO-SIDEBAR.md';\nif(hash(fs.readFileSync(prompt))!=='75e84bb44f805fb478e7581b44784e540aac08a0d1cae90d42393d7b1c9b4222')errors.push('Published prompt modified');\nconst original=area+'/Exploracion/2026-12-12-sidebar/Fuentes/03-Contrato-Propuesto-Backend.md';\nif(hash(fs.readFileSync(original))!=='45b7fd220bcd2adb158d8a4fb18267ad5aa0f79c4b8eb58db86e5a7c77590320')errors.push('Input contract modified');\nconst historical=cp.execFileSync('git',['show','19419a3190415d73f3dc8a9dd98f8479c702c7ba:openspec/changes/scrum-508-publicacion-exploracion-sidebar/build-manifest.json']);\nif(hash(historical)!==hash(fs.readFileSync(area+'/Publicaciones/2026-12-12-prompt-sidebar/build-manifest.json')))errors.push('Historical manifest changed');\nconst run=s=>cp.spawnSync('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-Command',s],{encoding:'utf8',windowsHide:true});\nconst validateCommand='openspec.cmd validate scrum-508-prompt-arquitect-nico-preferencias-perso --strict';\nconst validation=run(validateCommand+'; exit $LASTEXITCODE');if(validation.status!==0)errors.push('OpenSpec strict failed');\nconst statusCommand='npm.cmd --silent --prefix Tools/jira-open run opsxj:orchestrate:status -- SCRUM-508 -Output json';\nconst statusRun=run(statusCommand);let status=null;try{status=JSON.parse(statusRun.stdout.trim());if(statusRun.status!==0||status.checks.find(c=>c.id==='pr_composition_strategy')?.status!=='PASS')errors.push('Composition status not PASS');}catch{errors.push('Invalid status result');}\nconst diff=cp.spawnSync('git',['diff','--check'],{encoding:'utf8',windowsHide:true});if(diff.status!==0)errors.push('git diff --check failed');\nconst changed=[...cp.execFileSync('git',['diff','--name-only','HEAD'],{encoding:'utf8'}).trim().split(/\\r?\\n/),...cp.execFileSync('git',['ls-files','--others','--exclude-standard'],{encoding:'utf8'}).trim().split(/\\r?\\n/)].filter(Boolean);\nfor(const p of changed)if(!p.startsWith(change+'/')&&!p.startsWith(docs+'/')&&!p.startsWith(area+'/')&&!p.startsWith('openspec/changes/publicacion-exploracion-sidebar-20261212/')&&p!=='openspec/context/multi-repo-context.md')errors.push('Outside scope: '+p);\nconst report={kind:'scrum-508-refinement-validation',checkedAtUtc:new Date().toISOString(),status:errors.length?'failed':'passed',counts,errors,\ncommands:[{command:validateCommand,exitCode:validation.status,output:validation.stdout.trim()},{command:statusCommand,exitCode:statusRun.status},{command:'git diff --check',exitCode:diff.status}],\nopsxj:{status:status?.status,nextAction:status?.nextAction,composition:status?.checks.find(c=>c.id==='pr_composition_strategy'),pendingChecks:status?.checks.filter(c=>c.blocking&&c.status!=='PASS').map(c=>({id:c.id,status:c.status}))},\ndocuments:files.map(p=>({pathFromCoordinator:p.replaceAll('\\\\','/'),sha256Utf8Lf:hash(Buffer.from(read(p).replaceAll('\\r\\n','\\n')))})),\ninitialCIFailure:{runId:49127252615,reason:'functional_change_after_attestation_snapshot',code:'OPSXJ_PLAN_POST_SNAPSHOT_NOT_ALLOWLISTED'},\nverificationCommand:'node .tmp/scrum508-refinamiento/validar-refinamiento.cjs',verificationScript:read(__filename),\nlimits:['Checks planning artifacts and composition, not backend implementation or runtime.','Document hashes normalize UTF-8 line endings to LF.','Does not confirm OpenSpec approval, ERR/LEG/DOC runtime or tests from another SCRUM.','Connector compatibility, authorized fixtures and implementation tasks remain pending.','Historical missing SVG references remain documented in the exploration.']};\nfs.writeFileSync(reportPath,JSON.stringify(report,null,2)+'\\n');\nconsole.log(JSON.stringify({status:report.status,counts,errors,composition:report.opsxj.composition?.status}));\nif(errors.length)process.exitCode=1;\n",
+  "limits": [
+    "Checks planning artifacts and composition, not backend implementation or runtime.",
+    "Document hashes normalize UTF-8 line endings to LF.",
+    "Does not confirm OpenSpec approval, ERR/LEG/DOC runtime or tests from another SCRUM.",
+    "Connector compatibility, authorized fixtures and implementation tasks remain pending.",
+    "Historical missing SVG references remain documented in the exploration."
+  ]
+}

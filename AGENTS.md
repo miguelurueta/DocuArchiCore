@@ -1,5 +1,7 @@
 # Instrucciones del coordinador
 
+Los cambios nuevos de `opsxj:orchestrate:new` deben aplicar [la política documental radiografia-v1](Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md#calidad-obligatoria-para-cambios-nuevos-radiografia-v1): resumen con rutas, clases con miembros reales, secuencia por API con filtros/helpers, visor con SVG/PNG y revisión semántica/visual vigente. Declarar evidencia real de E2E y SQL cuando corresponda; el gate local de publicación exige la política en cada scope.
+
 Al cerrar cambios que adoptan la política documental local, aplicar [DOC-01 a DOC-08](Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md): contrastar documentación existente con código, validar diagramas/inventario/firmas/casos y conservar evidencia local vigente antes de publicar. Esta validación no añade tareas a CI ni certifica por sí sola fidelidad de comportamiento.
 
 Para métodos C# de producción nuevos o modificados, aplicar [LEG-01 a LEG-08](Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md): nombres descriptivos en español, XML útil sobre métodos/interfaces/constructores, parámetros reales y retornos, excepciones de compatibilidad justificadas y revisión semántica con evidencia vigente. Incluir el enlace explícitamente en traspasos a repos hermanos; no ordenar un renombrado general del código histórico.

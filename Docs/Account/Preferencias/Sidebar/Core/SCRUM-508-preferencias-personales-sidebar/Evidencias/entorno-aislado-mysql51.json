@@ -1,0 +1,28 @@
+{
+  "issueKey": "SCRUM-508",
+  "authorization": {
+    "source": "Respuesta explícita del usuario: AUTORIZADO, a solicitud de esquemas temporales MySQL local 5.1.37.",
+    "scope": "localhost:3306; CREATE/DROP scrum508_fixture_<UUID> con datos sintéticos; sin DDL/DML sobre docuarchi."
+  },
+  "serverVersion": "5.1.37-community",
+  "driverVersion": "9.5.0.0",
+  "fixtureSchemaPattern": "^scrum508_fixture_[a-f0-9]{32}$",
+  "operationalDatabaseWrites": false,
+  "ddlExecution": "Sentencias CREATE separadas para compatibilidad del motor antiguo; mismo SQL versionado.",
+  "results": [
+    {
+      "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/persistencia-mysql51-autorizada.trx",
+      "sha256": "252b0c753fa7d6b4bbf4997968f56c5c183e987d5e003ba61e49ff3e68380358"
+    },
+    {
+      "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-mysql51-autorizada.trx",
+      "sha256": "e90a78ef3ac049d12c9dd3b00160f1beae8893718f37e4428d37578e13e84bbb"
+    }
+  ],
+  "cleanup": {
+    "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/limpieza-fixtures-mysql51.json",
+    "sha256": "874425467d3035834446073d4eefbd417faa03ffc15aaf8fd36427af332ff671"
+  },
+  "historicalFailureReference": "https://bugs.mysql.com/bug.php?id=41635",
+  "status": "passed"
+}

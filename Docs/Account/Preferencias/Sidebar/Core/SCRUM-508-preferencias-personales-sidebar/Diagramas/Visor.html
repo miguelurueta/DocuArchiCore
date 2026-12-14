@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diagramas de preferencias del sidebar · SCRUM-508</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #172334; background: #f2f5f8; font: 15px/1.5 system-ui, sans-serif; }
+    main { max-width: 1720px; margin: auto; padding: 24px; }
+    h1 { font-size: 24px; margin: 0 0 4px; }
+    p { margin: 0 0 16px; color: #4c5b6d; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 14px; background: white; border: 1px solid #d6dee8; border-radius: 10px 10px 0 0; }
+    select, button, .link { font: inherit; padding: 7px 10px; border: 1px solid #b5c3d3; border-radius: 5px; background: white; color: #172334; }
+    select { max-width: 100%; min-width: 230px; }
+    button, .link { cursor: pointer; text-decoration: none; }
+    button:hover, .link:hover { background: #eaf0f8; }
+    :focus-visible { outline: 3px solid #1f66d1; outline-offset: 2px; }
+    input { width: 120px; accent-color: #1f66d1; }
+    output { min-width: 46px; font-variant-numeric: tabular-nums; }
+    .spacer { flex: 1; }
+    #stage { overflow: auto; height: calc(100vh - 230px); min-height: 360px; padding: 16px; background: white; border: 1px solid #d6dee8; border-top: 0; }
+    #stage:fullscreen { height: 100vh; width: 100vw; }
+    #diagram { display: block; max-width: none; height: auto; }
+    footer { padding: 10px 0; color: #4c5b6d; font-size: 13px; }
+    @media (max-width: 700px) { main { padding: 12px; } h1 { font-size: 21px; } #stage { height: 65vh; } .spacer { display: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Preferencias del sidebar · Diagramas</h1>
+    <p>Seleccione una vista. Puede ampliar el texto y desplazarse dentro del diagrama sin reducirlo al ancho de la página.</p>
+    <div class="toolbar" role="group" aria-label="Controles del diagrama">
+      <label for="selection">Vista</label>
+      <select id="selection">
+        <option value="02-Secuencia">PUT: recorrido con frontera HTTP</option>
+        <option value="10-Secuencia-PUT-Frontera-Errores">PUT: helpers de frontera y errores</option>
+        <option value="02-Secuencia-GET">GET: recorrido con frontera HTTP</option>
+        <option value="09-Secuencia-GET-Frontera-Errores">GET: helpers de frontera y errores</option>
+        <option value="04-Clases">Clases: controlador y servicio</option>
+        <option value="05-Clases-Identidad">Clases: identidad y propietario</option>
+        <option value="06-Clases-Persistencia">Clases: persistencia</option>
+        <option value="07-Clases-Datos">Clases: solicitud, respuesta y datos</option>
+        <option value="01-Casos-De-Uso">Casos de uso</option>
+        <option value="03-Estados">Estados</option>
+      </select>
+      <button id="minus" aria-label="Reducir zoom">−</button>
+      <label for="zoom">Zoom</label>
+      <input id="zoom" type="range" min="25" max="250" step="5" value="100">
+      <output id="percentage" for="zoom" aria-live="polite">100 %</output>
+      <button id="plus" aria-label="Ampliar zoom">+</button>
+      <button id="actual">100 %</button>
+      <button id="fit">Ajustar al ancho</button>
+      <button id="fullscreen">Pantalla completa</button>
+      <span class="spacer"></span>
+      <a class="link" id="svg" href="Exportados/02-Secuencia.svg" target="_blank">Abrir SVG</a>
+      <a class="link" id="png" href="Exportados/02-Secuencia.png" target="_blank">Abrir PNG</a>
+    </div>
+    <div id="stage" tabindex="0" aria-label="Diagrama ampliable con desplazamiento">
+      <img id="diagram" src="Exportados/02-Secuencia.svg" alt="Secuencia PUT: guardar preferencias">
+    </div>
+    <footer id="description">Las llamadas conservan sus firmas completas. El ajuste de texto evita que los espacios de nombres extiendan el diagrama horizontalmente.</footer>
+  </main>
+  <script>
+    const selection = document.getElementById('selection');
+    const image = document.getElementById('diagram');
+    const range = document.getElementById('zoom');
+    const stage = document.getElementById('stage');
+    let originalWidth = 1451;
+    function setZoom(value) {
+      const zoom = Math.max(25, Math.min(250, Number(value)));
+      range.value = zoom;
+      document.getElementById('percentage').value = zoom + ' %';
+      image.style.width = Math.round(originalWidth * zoom / 100) + 'px';
+    }
+    image.addEventListener('load', () => { originalWidth = image.naturalWidth; setZoom(range.value); });
+    if (image.complete && image.naturalWidth) originalWidth = image.naturalWidth;
+    setZoom(100);
+    selection.addEventListener('change', () => {
+      const name = selection.value;
+      image.alt = selection.options[selection.selectedIndex].text;
+      image.src = 'Exportados/' + name + '.svg';
+      document.getElementById('svg').href = image.src;
+      document.getElementById('png').href = 'Exportados/' + name + '.png';
+      document.getElementById('description').textContent = name.includes('Clases')
+        ? 'Las cajas muestran miembros reales: + público, − privado y ~ interno. Los nombres de parámetros se conservan; las firmas completas están en 04-Funciones.md.'
+        : name.includes('Frontera-Errores')
+          ? 'Detalle del endpoint seleccionado: correlación, composición condicional del error y estado HTTP. Un rechazo de transporte o modelo no continúa al controlador.'
+        : name === '02-Secuencia-GET'
+          ? 'GET: filtros de recurso y acción, llamadas del controlador a FronteraHttpPreferenciaSidebar, servicio, lectura y excepciones condicionales.'
+          : name === '02-Secuencia'
+          ? 'PUT: frontera HTTP, binding y convertidor, llamadas del controlador, servicio, guardado y excepciones condicionales.'
+          : 'Use zoom y desplazamiento para leer cada elemento. También puede abrir la imagen SVG o PNG en otra ventana.';
+      stage.scrollTo(0, 0);
+    });
+    range.addEventListener('input', () => setZoom(range.value));
+    document.getElementById('minus').addEventListener('click', () => setZoom(Number(range.value) - 10));
+    document.getElementById('plus').addEventListener('click', () => setZoom(Number(range.value) + 10));
+    document.getElementById('actual').addEventListener('click', () => setZoom(100));
+    document.getElementById('fit').addEventListener('click', () => setZoom(Math.floor((stage.clientWidth - 32) / originalWidth * 100)));
+    document.getElementById('fullscreen').addEventListener('click', async () => {
+      if (document.fullscreenElement) await document.exitFullscreen(); else await stage.requestFullscreen();
+    });
+  </script>
+</body>
+</html>

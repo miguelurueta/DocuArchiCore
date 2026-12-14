@@ -1,5 +1,7 @@
 # jira-open Commands
 
+`opsxj:orchestrate:new` incorpora `documentation-radiography-policy: v1` para cambios nuevos. Cada scope documental declara `qualityPolicy: radiografia-v1`: resumen de funciones con rutas, atributos/operaciones reales, secuencia propia por API con filtros/helpers, visor con zoom y SVG/PNG, revisión vigente y evidencia real de E2E/SQL cuando corresponda. El gate local de publicación bloquea omisiones. La revisión de inicio sigue siendo informativa y los cambios históricos pueden adoptar la política explícitamente. [Formato y límites](../../Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md#calidad-obligatoria-para-cambios-nuevos-radiografia-v1).
+
 This folder exposes PowerShell-based integration commands for OpenSpec + Jira.
 
 Validación documental final **solo local**: `npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath Docs/<ruta>/documentation-local.json`.

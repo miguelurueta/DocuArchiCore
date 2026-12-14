@@ -1,0 +1,387 @@
+{
+    "status":  "passed",
+    "repositories":  [
+                         {
+                             "name":  "MiApp.DTOs",
+                             "baseSha":  "afb0e0942f75dd24fe21c86056278bfdea377c3a",
+                             "head":  "016f8a6716058b293f6e4e4379f1f818f3a4d3ee"
+                         },
+                         {
+                             "name":  "MiApp.Models",
+                             "baseSha":  "b70aa224a1fde396d353fef5a6f92fc04d1f55f3",
+                             "head":  "cc00ae8b5580b8c8e281e2a51f13b50758519827"
+                         },
+                         {
+                             "name":  "MiApp.Repository",
+                             "baseSha":  "58fa487a3edc1a12194a9eda84d4885ad931cc1d",
+                             "head":  "66a44ee498b9eaaafea9172ff0bb450b6e868503"
+                         },
+                         {
+                             "name":  "MiApp.Services",
+                             "baseSha":  "ba921b0f4ca50227eb589360bb0f4ccaaa731790",
+                             "head":  "97a38fb3b1c6b6edba12eb582e9041e332ecc30a"
+                         },
+                         {
+                             "name":  "DocuArchi.Api",
+                             "baseSha":  "d91993e76f9ce940cf92753b3bf0744cfeff6248",
+                             "head":  "52d9f508a530a396bedc8e9844a10426a4366f8d"
+                         }
+                     ],
+    "members":  [
+                    {
+                        "id":  "MiApp.DTOs:DTOs/Account/Preferencias/Sidebar/GuardarPreferenciaSidebarSolicitud.cs:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitudConvertidor.Read`0(ref:Utf8JsonReader,:Type,:JsonSerializerOptions)",
+                        "sourceHash":  "366dec5fad37636bcd3aa8af9a012c293ca1d969e2bb0e117ed027420f70799a",
+                        "nombre":  "Read",
+                        "line":  28
+                    },
+                    {
+                        "id":  "MiApp.DTOs:DTOs/Account/Preferencias/Sidebar/GuardarPreferenciaSidebarSolicitud.cs:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitudConvertidor.Write`0(:Utf8JsonWriter,:GuardarPreferenciaSidebarSolicitud,:JsonSerializerOptions)",
+                        "sourceHash":  "467f95e2d86a3c761a9eff6a3a59a2c1277f0a2a6516fb0fc70c3f0920089ddc",
+                        "nombre":  "Write",
+                        "line":  69
+                    },
+                    {
+                        "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/FalloResultadoSidebarException.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.FalloResultadoSidebarException.FalloResultadoSidebarException.ctor(:int,:int?,:Exception?)",
+                        "sourceHash":  "d58cf3c7c4f727b20cf838364c01a359cc933f03019bffa768c6ff2a245151da",
+                        "nombre":  "FalloResultadoSidebarException",
+                        "line":  13
+                    },
+                    {
+                        "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/IdentidadSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IIdentidadSidebarRepository.ConsultarModulosSidebarAsync`0(:int,:CancellationToken)",
+                        "sourceHash":  "b8618485feaa5b4c8963465c010802b4c0515e63099c3e31a727292fad6f5426",
+                        "nombre":  "ConsultarModulosSidebarAsync",
+                        "line":  14
+                    },
+                    {
+                        "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/IdentidadSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IIdentidadSidebarRepository.ConsultarIdentidadSidebarAsync`0(:OrigenUsuarioSidebar,:uint,:string,:CancellationToken)",
+                        "sourceHash":  "e9cd10de44878d019656be910aa2d36686947a5494a63201b68f0ed312337a32",
+                        "nombre":  "ConsultarIdentidadSidebarAsync",
+                        "line":  22
+                    },
+                    {
+                        "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/IdentidadSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IdentidadSidebarRepository.IdentidadSidebarRepository.ctor(:IDapperCrudEngine,:IDbConnectionFactory)",
+                        "sourceHash":  "e1a46b5217c560a51036389c33a130cf181b4fc146a9c157f409800db9c72e04",
+                        "nombre":  "IdentidadSidebarRepository",
+                        "line":  34
+                    },
+                    {
+                        "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/IdentidadSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IdentidadSidebarRepository.ConsultarModulosSidebarAsync`0(:int,:CancellationToken)",
+                        "sourceHash":  "3f08bef95ba2b1abe5143950b3ff2eac7fe052273c45a0c6e1b133bb15104f68",
+                        "nombre":  "ConsultarModulosSidebarAsync",
+                        "line":  43
+                    },
+                    {
+                        "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/IdentidadSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IdentidadSidebarRepository.ConsultarIdentidadSidebarAsync`0(:OrigenUsuarioSidebar,:uint,:string,:CancellationToken)",
+                        "sourceHash":  "bfe639d1870f57b36fa044f1c632c45ac7ab848296276fa55bf518c67881b140",
+                        "nombre":  "ConsultarIdentidadSidebarAsync",
+                        "line":  77
+                    },
+                    {
+                        "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IPreferenciaSidebarRepository.ConsultarPreferenciaSidebarAsync`0(:uint,:string,:CancellationToken)",
+                        "sourceHash":  "6446c201ef5f5551a4f88c181ee6a2d21fc7564b1015b5e21f264a50b59dcf10",
+                        "nombre":  "ConsultarPreferenciaSidebarAsync",
+                        "line":  16
+                    },
+                    {
+                        "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IPreferenciaSidebarRepository.GuardarPreferenciaSidebarAsync`0(:uint,:int,:string,:string,:string,:int,:CancellationToken)",
+                        "sourceHash":  "6b0950ec3e555a5c115baf950c14ac155b1bbde721eb3ada8944791060eb99be",
+                        "nombre":  "GuardarPreferenciaSidebarAsync",
+                        "line":  27
+                    },
+                    {
+                        "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.PreferenciaSidebarRepository.ctor(:IDapperCrudEngine,:IDapperCrudTransactionalEngine,:IDbConnectionFactory,:TimeProvider)",
+                        "sourceHash":  "7cc0b2d38e7129b205a5113f955ca28273f3a93bea564d037d2eaec7e0eaab5a",
+                        "nombre":  "PreferenciaSidebarRepository",
+                        "line":  45
+                    },
+                    {
+                        "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.ConsultarPreferenciaSidebarAsync`0(:uint,:string,:CancellationToken)",
+                        "sourceHash":  "b9ee0f32e6da8f7fb936187b28e8e0a90173a4d32b95ebb484436d6163ccccbe",
+                        "nombre":  "ConsultarPreferenciaSidebarAsync",
+                        "line":  56
+                    },
+                    {
+                        "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.GuardarPreferenciaSidebarAsync`0(:uint,:int,:string,:string,:string,:int,:CancellationToken)",
+                        "sourceHash":  "047b12b9236c0d18159b8075b66abd49558be70d2217da37c72c6d18d76606ef",
+                        "nombre":  "GuardarPreferenciaSidebarAsync",
+                        "line":  85
+                    },
+                    {
+                        "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.GuardarParProtegidoAsync`0(:uint,:int,:string,:string,:string,:int,:IDbConnection,:IDbTransaction,:CancellationToken)",
+                        "sourceHash":  "9fa06dc0ae34c1883131c6011da08c799ad0a85fe03c64533d8f2206edad637f",
+                        "nombre":  "GuardarParProtegidoAsync",
+                        "line":  139
+                    },
+                    {
+                        "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.CrearConsultaPreferencia`0(:uint,:string)",
+                        "sourceHash":  "28beecc8641fead7427e7b0384f04ebad488b680039b20d4ad659d13a71726ad",
+                        "nombre":  "CrearConsultaPreferencia",
+                        "line":  196
+                    },
+                    {
+                        "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.ValidarDestinoPersistencia`0(:uint,:string)",
+                        "sourceHash":  "b663d5c33e1ea9389c7ffe7f37efe8fb3d1720082cfbf17137a223afa19a0aa1",
+                        "nombre":  "ValidarDestinoPersistencia",
+                        "line":  206
+                    },
+                    {
+                        "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.ObtenerFilaUnica`1(:QueryResult\u003cT\u003e,:string)",
+                        "sourceHash":  "f9d030a1a23d3075bd84c44e644eea88fb2344f673ea6586a8b50aa5be159b6c",
+                        "nombre":  "ObtenerFilaUnica",
+                        "line":  217
+                    },
+                    {
+                        "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.ExigirFilaAfectada`1(:QueryResult\u003cT\u003e,:string)",
+                        "sourceHash":  "62ca644805b64bc07b3066c32bbad08db3b06e2c7145c7387a16f86616da4e6c",
+                        "nombre":  "ExigirFilaAfectada",
+                        "line":  236
+                    },
+                    {
+                        "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.LiberarRecursoPersistencia`0(:IDisposable?,:string,:DatabaseOperationDiagnostics)",
+                        "sourceHash":  "0e96a5d55a81f6e5ebeb4a6b1e4884b2d743c5d974724306d38f5aae6d06eeff",
+                        "nombre":  "LiberarRecursoPersistencia",
+                        "line":  251
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorDescriptor.primary(:string,:string,:int)",
+                        "sourceHash":  "504ffd64ad5e6939ac1c18a6c049fd84d53b37244a7f0eb7d33f9f29ea456c16",
+                        "nombre":  "PreferenciaSidebarErrorDescriptor",
+                        "line":  22
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorCatalog.ResolverErrorSidebar`0(:string)",
+                        "sourceHash":  "7480fa0cadb9f1f37f8b2c22177c6f69a16b0a66da2c834ae6ef1b83706f5dc5",
+                        "nombre":  "ResolverErrorSidebar",
+                        "line":  30
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.PreferenciaSidebarErrorResponseFactory.ctor(:ILogger\u003cPreferenciaSidebarErrorResponseFactory\u003e)",
+                        "sourceHash":  "313a47dd954b6b60bbe1d8924399f914fa2fdeaa8849c82d0ef8634b257d4dd7",
+                        "nombre":  "PreferenciaSidebarErrorResponseFactory",
+                        "line":  48
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.CrearRespuestaErrorSidebar`0(:string?,:string,:OperacionSidebar,:long,:Exception?,:uint?,:bool)",
+                        "sourceHash":  "60ad7ca29ec24ed1361af598cf2c82fcdc7345dd2c44a33e90c17e20787b34e5",
+                        "nombre":  "CrearRespuestaErrorSidebar",
+                        "line":  59
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerEstadoHttpSidebar`0(:AppResponses\u003cPreferenciaSidebarRespuesta?\u003e)",
+                        "sourceHash":  "7d6633638f3cb9ea8625603228d8948a5027b3f6c07aa91b7a9a1c978a2d1ea6",
+                        "nombre":  "ObtenerEstadoHttpSidebar",
+                        "line":  136
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerCorrelacionSidebarSegura`0(:string?)",
+                        "sourceHash":  "c1d2bfbf775ca85cf8746a8ac599192fc3b50a5aad9f482b478e10a381c052b2",
+                        "nombre":  "ObtenerCorrelacionSidebarSegura",
+                        "line":  142
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerDiagnosticoPersistenciaSidebar`0(:Exception?)",
+                        "sourceHash":  "a745f275461be2aa7f870e2cf36a1bbe341548d3a4e1c9a615610d46d463cdd5",
+                        "nombre":  "ObtenerDiagnosticoPersistenciaSidebar",
+                        "line":  148
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.IPreferenciaSidebarService.ConsultarPreferenciaSidebarAsync`0(:ClaimsPrincipal,:string,:CancellationToken)",
+                        "sourceHash":  "6ed4de5c690742a67efcedc91b6b7d63a5cfa325b79e48fe99b3134779ec1b5e",
+                        "nombre":  "ConsultarPreferenciaSidebarAsync",
+                        "line":  19
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.IPreferenciaSidebarService.GuardarPreferenciaSidebarAsync`0(:ClaimsPrincipal,:GuardarPreferenciaSidebarSolicitud,:string,:CancellationToken)",
+                        "sourceHash":  "1175092ddb5a50f7a3769d84c7fbe7deaba6f415289fdaeba3a8e07ad78a9553",
+                        "nombre":  "GuardarPreferenciaSidebarAsync",
+                        "line":  27
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.PreferenciaSidebarService.ctor(:IPropietarioSidebarService,:IPreferenciaSidebarRepository,:IMapper,:PreferenciaSidebarErrorResponseFactory)",
+                        "sourceHash":  "e5934c6e73a11d9022d0a391b4503175baf72f1f4cca8ed25b4db4fc90d89be6",
+                        "nombre":  "PreferenciaSidebarService",
+                        "line":  46
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.ConsultarPreferenciaSidebarAsync`0(:ClaimsPrincipal,:string,:CancellationToken)",
+                        "sourceHash":  "66617619059eae420637737ee0597470d366bedda0ca4f704562f72c55555efd",
+                        "nombre":  "ConsultarPreferenciaSidebarAsync",
+                        "line":  57
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.GuardarPreferenciaSidebarAsync`0(:ClaimsPrincipal,:GuardarPreferenciaSidebarSolicitud,:string,:CancellationToken)",
+                        "sourceHash":  "fdce3411c0d4f522bae4b3b7719756c3c5688e948af9b03ef53eadcb8af56041",
+                        "nombre":  "GuardarPreferenciaSidebarAsync",
+                        "line":  67
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.EjecutarOperacionSidebarAsync`0(:ClaimsPrincipal,:string,:OperacionSidebar,:Func\u003cPropietarioSidebar, Task\u003cPreferenciaSidebar?\u003e\u003e,:bool,:CancellationToken)",
+                        "sourceHash":  "59c5c7e0b5548ebd5b5e53cfc3dce968165b699efe138433a67519bf94cc1e8c",
+                        "nombre":  "EjecutarOperacionSidebarAsync",
+                        "line":  82
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.GuardarParSidebarAcreditadoAsync`0(:PropietarioSidebar,:GuardarPreferenciaSidebarSolicitud,:CancellationToken)",
+                        "sourceHash":  "2a8bc067e3aa3876f55774a9df5c1e20e62d2decc97df1d6e1b072e463a4abe4",
+                        "nombre":  "GuardarParSidebarAcreditadoAsync",
+                        "line":  122
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.RechazoPreferenciaSidebarException.RechazoPreferenciaSidebarException.ctor(:string,:bool)",
+                        "sourceHash":  "0beaeefe2994fd1678b92fcaa4ebec1da6a5e948b10e2ec014f42e0fec1de6e0",
+                        "nombre":  "RechazoPreferenciaSidebarException",
+                        "line":  147
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PropietarioSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.IPropietarioSidebarService.ResolverPropietarioSidebarAsync`0(:ClaimsPrincipal,:CancellationToken)",
+                        "sourceHash":  "596b6128d0a81b1e305b0ae32e8565a94b421e5187d21e8bfb1e4baaf4d523e3",
+                        "nombre":  "ResolverPropietarioSidebarAsync",
+                        "line":  24
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PropietarioSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService.PropietarioSidebarService.ctor(:IIdentidadSidebarRepository,:IDbConnectionFactory)",
+                        "sourceHash":  "452b3d5de71020a015937f66f2789b1e20297a970d82e50e35d7f01a929a6b40",
+                        "nombre":  "PropietarioSidebarService",
+                        "line":  36
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PropietarioSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService.ResolverPropietarioSidebarAsync`0(:ClaimsPrincipal,:CancellationToken)",
+                        "sourceHash":  "9382b0182fa3a0b5f649c2f58279cd733df1f9818fba31d50a2710eacb9c186f",
+                        "nombre":  "ResolverPropietarioSidebarAsync",
+                        "line":  45
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PropietarioSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService.ObtenerClaimUnicoSidebar`0(:ClaimsPrincipal,:string)",
+                        "sourceHash":  "ed0cbffe917c0d2953bafae70cb0702d93e1789a3decc145b4f03849dd2cae64",
+                        "nombre":  "ObtenerClaimUnicoSidebar",
+                        "line":  100
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/Mapping/Account/PreferenciaSidebarMapping.cs:MiApp.Services.Service.Mapping.Account.PreferenciaSidebarMapping.RegistrarMapeoPreferenciaSidebar`0(:Profile)",
+                        "sourceHash":  "68f58ce0ce6c6bc57b902c217be0a636582710398c6b7098198421ccc0de8444",
+                        "nombre":  "RegistrarMapeoPreferenciaSidebar",
+                        "line":  12
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/Mapping/AutoMapperProfile.cs:MiApp.Services.Service.Mapping.AutoMapperProfile.AutoMapperProfile.ctor()",
+                        "sourceHash":  "4757f2270880f3d331a9811d9028c04a11e256d404b5bd4e7bc7414e259c75fe",
+                        "nombre":  "AutoMapperProfile",
+                        "line":  17
+                    },
+                    {
+                        "id":  "DocuArchi.Api:Controllers/Account/Preferencias/Sidebar/PreferenciaSidebarController.cs:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController.PreferenciaSidebarController.ctor(:IPreferenciaSidebarService)",
+                        "sourceHash":  "b3fef5c501fd370d997c5788348069845222bd70f4f8da894d4847cd6ab3b77e",
+                        "nombre":  "PreferenciaSidebarController",
+                        "line":  21
+                    },
+                    {
+                        "id":  "DocuArchi.Api:Controllers/Account/Preferencias/Sidebar/PreferenciaSidebarController.cs:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController.ConsultarPreferenciaSidebarAsync`0(:CancellationToken)",
+                        "sourceHash":  "575a534f2e6cc8e1a1447d2de18d41c945807c7f20665217e73604b45f5a9a78",
+                        "nombre":  "ConsultarPreferenciaSidebarAsync",
+                        "line":  26
+                    },
+                    {
+                        "id":  "DocuArchi.Api:Controllers/Account/Preferencias/Sidebar/PreferenciaSidebarController.cs:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController.GuardarPreferenciaSidebarAsync`0(:GuardarPreferenciaSidebarSolicitud,:CancellationToken)",
+                        "sourceHash":  "b344f7a58c64f644f731ce5f6721d0daad9b17315963ea365ba49678051c4efc",
+                        "nombre":  "GuardarPreferenciaSidebarAsync",
+                        "line":  44
+                    },
+                    {
+                        "id":  "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/FronteraHttpPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.FronteraHttpPreferenciaSidebar.ctor(:PreferenciaSidebarErrorResponseFactory)",
+                        "sourceHash":  "f0e44cb782cb1d493596ff96dcab1e8bd6e6b97d6ee0faa3811753faedb0d257",
+                        "nombre":  "FronteraHttpPreferenciaSidebar",
+                        "line":  19
+                    },
+                    {
+                        "id":  "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/FronteraHttpPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.OnResourceExecutionAsync`0(:ResourceExecutingContext,:ResourceExecutionDelegate)",
+                        "sourceHash":  "9490a9f023e1664a1490d5f1b2086d0e7878491b0bf5bbe36a4f123d2ef8d297",
+                        "nombre":  "OnResourceExecutionAsync",
+                        "line":  26
+                    },
+                    {
+                        "id":  "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/FronteraHttpPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.OnActionExecutionAsync`0(:ActionExecutingContext,:ActionExecutionDelegate)",
+                        "sourceHash":  "1eba9529911fab0504a0b4c477faec3374176dbd376806e664b1dec1036be9a1",
+                        "nombre":  "OnActionExecutionAsync",
+                        "line":  44
+                    },
+                    {
+                        "id":  "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/FronteraHttpPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.OnExceptionAsync`0(:ExceptionContext)",
+                        "sourceHash":  "1d57bd14af65aa5661aa43713e1fd99e776351959014e555c42b4619fe872d23",
+                        "nombre":  "OnExceptionAsync",
+                        "line":  60
+                    },
+                    {
+                        "id":  "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/FronteraHttpPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.PrepararRespuestaHttpSidebar`0(:HttpContext)",
+                        "sourceHash":  "4016f72ff2d08d494d8d3cfb0095e01da78a2ac9fe3b6d593813237f34c36356",
+                        "nombre":  "PrepararRespuestaHttpSidebar",
+                        "line":  72
+                    },
+                    {
+                        "id":  "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/FronteraHttpPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.ObtenerCorrelacionHttpSidebar`0(:HttpContext)",
+                        "sourceHash":  "f435a6d52707269441bb40db27bdbb38ce684a8cfd321d97c771df3b41f52c4a",
+                        "nombre":  "ObtenerCorrelacionHttpSidebar",
+                        "line":  82
+                    },
+                    {
+                        "id":  "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/FronteraHttpPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.CrearResultadoJsonSidebar`0(:AppResponses\u003cPreferenciaSidebarRespuesta?\u003e)",
+                        "sourceHash":  "642095c34dc8a670e528e247a24839627cc70e51f1cc6dd7a50d714a9726e69e",
+                        "nombre":  "CrearResultadoJsonSidebar",
+                        "line":  91
+                    },
+                    {
+                        "id":  "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/FronteraHttpPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.CrearErrorFronteraSidebar`0(:HttpContext,:string?,:OperacionSidebar,:Exception?)",
+                        "sourceHash":  "a83283334f9ef30c40b33039fa88b1104713614cff18e317eba097004bbba50c",
+                        "nombre":  "CrearErrorFronteraSidebar",
+                        "line":  100
+                    },
+                    {
+                        "id":  "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/ResultadoAutorizacionPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.ResultadoAutorizacionPreferenciaSidebar.ResultadoAutorizacionPreferenciaSidebar.ctor(:IAuthorizationMiddlewareResultHandler)",
+                        "sourceHash":  "7c6dcb9fea9d8c0ee9f2eb95404a6364674f644ae3559e0750c634f81e3a7f0b",
+                        "nombre":  "ResultadoAutorizacionPreferenciaSidebar",
+                        "line":  17
+                    },
+                    {
+                        "id":  "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/ResultadoAutorizacionPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.ResultadoAutorizacionPreferenciaSidebar.HandleAsync`0(:RequestDelegate,:HttpContext,:AuthorizationPolicy,:PolicyAuthorizationResult)",
+                        "sourceHash":  "e9708d4eaad10947ff0a216fd89492d56a0a66f9d3b3125c3618801f7dfc65c7",
+                        "nombre":  "HandleAsync",
+                        "line":  26
+                    },
+                    {
+                        "id":  "DocuArchi.Api:Infrastructure/DependencyInjection/PreferenciasUsuarioSidebarServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.PreferenciasUsuarioSidebarServiceCollectionExtensions.AgregarPreferenciasUsuarioSidebar`0(this:IServiceCollection)",
+                        "sourceHash":  "c0dfe5814ba5650593a9b623c32223c662ba7616e64aa4831bdfdcfa51808937",
+                        "nombre":  "AgregarPreferenciasUsuarioSidebar",
+                        "line":  18
+                    },
+                    {
+                        "id":  "DocuArchi.Api:Infrastructure/DependencyInjection/PreferenciasUsuarioSidebarServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.PreferenciasUsuarioSidebarServiceCollectionExtensions.CrearHandlerAnteriorSidebar`0(:IServiceProvider,:ServiceDescriptor?)",
+                        "sourceHash":  "698d447a8dc57703ea0ee32f7c0d3487f5136b164c1ad7c7586590921d77511b",
+                        "nombre":  "CrearHandlerAnteriorSidebar",
+                        "line":  46
+                    },
+                    {
+                        "id":  "DocuArchi.Api:Infrastructure/Swagger/PreferenciaSidebarOperationFilter.cs:DocuArchi.Api.Infrastructure.Swagger.PreferenciaSidebarOperationFilter.Apply`0(:OpenApiOperation,:OperationFilterContext)",
+                        "sourceHash":  "c76ff9863222dfc09ac5f2b34591d7d332e4b202b306310d6d2ba5c5e96464f8",
+                        "nombre":  "Apply",
+                        "line":  13
+                    },
+                    {
+                        "id":  "DocuArchi.Api:Infrastructure/Swagger/PreferenciaSidebarSchemaFilter.cs:DocuArchi.Api.Infrastructure.Swagger.PreferenciaSidebarSchemaFilter.Apply`0(:IOpenApiSchema,:SchemaFilterContext)",
+                        "sourceHash":  "1143894712d5c44536703fbb996e33ec504d0815bf42103272eb1b5a542b189d",
+                        "nombre":  "Apply",
+                        "line":  15
+                    }
+                ],
+    "exclusions":  [
+                       "MiApp.DTOs:tests/MiApp.DTOs.Tests/PreferenciaSidebarContratoTests.cs: prueba/tooling/generado",
+                       "MiApp.Repository:tests/MiApp.Repository.Tests/PreferenciaSidebarFallosTests.cs: prueba/tooling/generado",
+                       "MiApp.Repository:tests/MiApp.Repository.Tests/PreferenciaSidebarMySqlTests.cs: prueba/tooling/generado",
+                       "MiApp.Services:tests/MiApp.Services.Tests/PreferenciaSidebarServiceTests.cs: prueba/tooling/generado",
+                       "MiApp.Services:tests/MiApp.Services.Tests/PropietarioSidebarServiceTests.cs: prueba/tooling/generado",
+                       "DocuArchi.Api:tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarComposicionTests.cs: prueba/tooling/generado",
+                       "DocuArchi.Api:tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarHttpProductionTests.cs: prueba/tooling/generado",
+                       "DocuArchi.Api:tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarPersistenciaHttpTests.cs: prueba/tooling/generado"
+                   ],
+    "findings":  [
+
+                 ]
+}

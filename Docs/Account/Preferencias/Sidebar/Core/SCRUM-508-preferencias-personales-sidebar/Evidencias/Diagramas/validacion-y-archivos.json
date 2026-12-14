@@ -1,0 +1,289 @@
+{
+  "status": "passed",
+  "verifiedAtUtc": "2026-12-14T19:18:37.588Z",
+  "sourceDigest": "c61f60cc52a519b0f51922993c8df09cb370d5eeeb5c75ce7121ba37db75593b",
+  "diagrams": 10,
+  "classViews": 4,
+  "verifiedClassMembers": 61,
+  "apiCoverage": [
+    {
+      "endpoint": "GET /api/account/me/preferencias/sidebar",
+      "file": "Diagramas/02-Secuencia-GET.md",
+      "detail": "Diagramas/09-Secuencia-GET-Frontera-Errores.md",
+      "exactCalls": 30,
+      "fronteraMethods": [
+        {
+          "name": "CrearErrorFronteraSidebar",
+          "signature": "CrearErrorFronteraSidebar(contexto: Microsoft.AspNetCore.Http.HttpContext, codigo: string?, operacion: MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar, causa: System.Exception? = null): Microsoft.AspNetCore.Mvc.JsonResult",
+          "calls": 4
+        },
+        {
+          "name": "CrearResultadoJsonSidebar",
+          "signature": "CrearResultadoJsonSidebar(respuesta: MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta?>): Microsoft.AspNetCore.Mvc.JsonResult",
+          "calls": 3
+        },
+        {
+          "name": "ObtenerCorrelacionHttpSidebar",
+          "signature": "ObtenerCorrelacionHttpSidebar(contexto: Microsoft.AspNetCore.Http.HttpContext): string",
+          "calls": 4
+        },
+        {
+          "name": "OnActionExecutionAsync",
+          "signature": "OnActionExecutionAsync(context: Microsoft.AspNetCore.Mvc.Filters.ActionExecutingContext, next: Microsoft.AspNetCore.Mvc.Filters.ActionExecutionDelegate): System.Threading.Tasks.Task",
+          "calls": 1
+        },
+        {
+          "name": "OnExceptionAsync",
+          "signature": "OnExceptionAsync(context: Microsoft.AspNetCore.Mvc.Filters.ExceptionContext): System.Threading.Tasks.Task",
+          "calls": 1
+        },
+        {
+          "name": "OnResourceExecutionAsync",
+          "signature": "OnResourceExecutionAsync(context: Microsoft.AspNetCore.Mvc.Filters.ResourceExecutingContext, next: Microsoft.AspNetCore.Mvc.Filters.ResourceExecutionDelegate): System.Threading.Tasks.Task",
+          "calls": 1
+        },
+        {
+          "name": "PrepararRespuestaHttpSidebar",
+          "signature": "PrepararRespuestaHttpSidebar(contexto: Microsoft.AspNetCore.Http.HttpContext): void",
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/account/me/preferencias/sidebar",
+      "file": "Diagramas/02-Secuencia.md",
+      "detail": "Diagramas/10-Secuencia-PUT-Frontera-Errores.md",
+      "exactCalls": 32,
+      "fronteraMethods": [
+        {
+          "name": "CrearErrorFronteraSidebar",
+          "signature": "CrearErrorFronteraSidebar(contexto: Microsoft.AspNetCore.Http.HttpContext, codigo: string?, operacion: MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar, causa: System.Exception? = null): Microsoft.AspNetCore.Mvc.JsonResult",
+          "calls": 4
+        },
+        {
+          "name": "CrearResultadoJsonSidebar",
+          "signature": "CrearResultadoJsonSidebar(respuesta: MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta?>): Microsoft.AspNetCore.Mvc.JsonResult",
+          "calls": 3
+        },
+        {
+          "name": "ObtenerCorrelacionHttpSidebar",
+          "signature": "ObtenerCorrelacionHttpSidebar(contexto: Microsoft.AspNetCore.Http.HttpContext): string",
+          "calls": 4
+        },
+        {
+          "name": "OnActionExecutionAsync",
+          "signature": "OnActionExecutionAsync(context: Microsoft.AspNetCore.Mvc.Filters.ActionExecutingContext, next: Microsoft.AspNetCore.Mvc.Filters.ActionExecutionDelegate): System.Threading.Tasks.Task",
+          "calls": 1
+        },
+        {
+          "name": "OnExceptionAsync",
+          "signature": "OnExceptionAsync(context: Microsoft.AspNetCore.Mvc.Filters.ExceptionContext): System.Threading.Tasks.Task",
+          "calls": 1
+        },
+        {
+          "name": "OnResourceExecutionAsync",
+          "signature": "OnResourceExecutionAsync(context: Microsoft.AspNetCore.Mvc.Filters.ResourceExecutingContext, next: Microsoft.AspNetCore.Mvc.Filters.ResourceExecutionDelegate): System.Threading.Tasks.Task",
+          "calls": 1
+        },
+        {
+          "name": "PrepararRespuestaHttpSidebar",
+          "signature": "PrepararRespuestaHttpSidebar(contexto: Microsoft.AspNetCore.Http.HttpContext): void",
+          "calls": 1
+        }
+      ]
+    }
+  ],
+  "sourceComparison": {
+    "actualSource": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\Infrastructure\\Account\\Preferencias\\Sidebar\\FronteraHttpPreferenciaSidebar.cs",
+    "documentedSource": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-50-docuarch-scrum-508-pr\\Infrastructure\\Account\\Preferencias\\Sidebar\\FronteraHttpPreferenciaSidebar.cs",
+    "sha256": "7c2fb1bfec82a015fe92d6ec236a61791e9d169aa112c663d63adf49df8145fe",
+    "identical": true
+  },
+  "checkedLinks": 61,
+  "visualReview": [
+    "02-Secuencia.png",
+    "09-Secuencia-GET-Frontera-Errores.png"
+  ],
+  "viewer": {
+    "status": "passed",
+    "zoom": true,
+    "selection": true,
+    "fitToWidth": true,
+    "selected": "04-Clases",
+    "imageWidth": 1416,
+    "zoomPercent": 115
+  },
+  "commands": [
+    "node Tools/documentation-tests/validate-diagrams.mjs Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar",
+    "node .tmp/scrum508-preflight/render-diagramas.cjs",
+    "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/documentation-local-command.ps1 -ConfigPath Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/documentation-local.json -RepoMapPath .tmp/scrum508-preflight/repo-map-orquestado.json",
+    "node .tmp/scrum508-preflight/verificar-radiografia.cjs"
+  ],
+  "documentationReport": {
+    "path": "Tools/jira-open/.opsxj/local-documentation/f004b852e8f256427d05.json",
+    "sha256": "97a62d56077ecc3ea441ec935baa6c8ada084158cfa5d82b9fb157cd7ed58778"
+  },
+  "scope": "Callbacks MVC y llamadas del controlador a FronteraHttpPreferenciaSidebar, con detalle de helpers y composicion de errores por API. Identidad, persistencia y librerias mantienen el alcance resumido declarado en 00-Radiografia-Por-Api.md. Validacion estructural y revision documental, sin nueva ejecucion E2E.",
+  "files": [
+    {
+      "path": "diagram-contract.json",
+      "sha256": "385aca7a99b6da21c5f0f3c99ec0adce511c3cb37f686c75539d62aeeb3b1130"
+    },
+    {
+      "path": "documentation-local.json",
+      "sha256": "71f02b1afd03daebc8f859d6eba7cd211a2cd0be0d97d0a9b4fb2951d0c3b49f"
+    },
+    {
+      "path": "README.md",
+      "sha256": "e3799ab2233f0da7970c60e0fd927d5833e365427c3f41dfd870883268a8c205"
+    },
+    {
+      "path": "05-Contratos-Api.md",
+      "sha256": "50e80b9aad2512e289ee2522b45b0f4ffca48793a25a59019410c9205bb90dc6"
+    },
+    {
+      "path": "Diagramas/00-Radiografia-Por-Api.md",
+      "sha256": "037a097968c3e9cb1d77b36d6c8ef0b097db3353776ee788cd76fb76d831f995"
+    },
+    {
+      "path": "Diagramas/02-Secuencia-GET.md",
+      "sha256": "e8f107a792229e1763d1895e515156d64e84aa5c6157b3bd4dda918c436af3af"
+    },
+    {
+      "path": "Diagramas/02-Secuencia.md",
+      "sha256": "d1029b293a833f0df4677ca2efc3bb953ae81b7b76b3cd57923b782687ea042e"
+    },
+    {
+      "path": "Diagramas/09-Secuencia-GET-Frontera-Errores.md",
+      "sha256": "0649403c70ae6dfe05e4be13d65bd00a68a3fd132519a1af26c45abba4efeca0"
+    },
+    {
+      "path": "Diagramas/10-Secuencia-PUT-Frontera-Errores.md",
+      "sha256": "bde831840f80f1a625ad9e5c76cd68f25be77abb88255817d8175bca9cfca6eb"
+    },
+    {
+      "path": "04-Funciones-Resumen.md",
+      "sha256": "a0819c030c01e417e1efd092f8671b1f1b301689818e555249cbe9d79ed23f6b"
+    },
+    {
+      "path": "Diagramas/Visor.html",
+      "sha256": "2169d2ab8862a8f030784999bf77d024f522a8fa907debc513952b33d44a390e"
+    },
+    {
+      "path": "Evidencias/Diagramas/renderizado.json",
+      "sha256": "e0852955a4c1bbb463dcfa1c5f057618dbc509b1c581f2337ee432d480f7edea"
+    },
+    {
+      "path": "Evidencias/Diagramas/miembros-revisados.json",
+      "sha256": "94fa2f9e9253363e382699c72750178086a53fdba503408350ae825bc2e20255"
+    },
+    {
+      "path": "Diagramas/01-Casos-De-Uso.md",
+      "sha256": "5e8d044563d154f4c8f3ebb895fae02939566f70373b235e8d88711e1e19dd6e"
+    },
+    {
+      "path": "Diagramas/Exportados/01-Casos-De-Uso.svg",
+      "sha256": "0e02e6475e82a7c31f93177bc3e1441e88650cd2464330d9092e8fa6cfc1e20c"
+    },
+    {
+      "path": "Diagramas/Exportados/01-Casos-De-Uso.png",
+      "sha256": "dbe80fdcf7b32f7621050596cf69324a52e62f96a3fffcab28a94e493e69c78a"
+    },
+    {
+      "path": "Diagramas/Exportados/02-Secuencia-GET.svg",
+      "sha256": "a5367552307d2e919cac46492571381d97ebe1666ad5faf691f588f38c04140e"
+    },
+    {
+      "path": "Diagramas/Exportados/02-Secuencia-GET.png",
+      "sha256": "96a4dc2c754d951db7afc606f314421ada473806be08b055c4b563fb81393b67"
+    },
+    {
+      "path": "Diagramas/Exportados/02-Secuencia.svg",
+      "sha256": "6372438c6fd6464a31ff45c73ca46b3a7951c36b1ce952714328528a2bc0047e"
+    },
+    {
+      "path": "Diagramas/Exportados/02-Secuencia.png",
+      "sha256": "deb60311a2933fbc5e97f65bb51bf47125a9f72078b29fda60790cbaf4f60907"
+    },
+    {
+      "path": "Diagramas/03-Estados.md",
+      "sha256": "4a8dda732bb1a8cefda9ed53cd222f3ea61f45deb5ef7a4a552bea23137aaeb0"
+    },
+    {
+      "path": "Diagramas/Exportados/03-Estados.svg",
+      "sha256": "4d90387c1acd33b7f3e171fac54cfe343156e2712d7efbc6e557399ede3ee3a2"
+    },
+    {
+      "path": "Diagramas/Exportados/03-Estados.png",
+      "sha256": "9b30c1ef9a99af8d85b23b5ebc6beb9783996aed97a73cab39e9af89d7d9738e"
+    },
+    {
+      "path": "Diagramas/04-Clases.md",
+      "sha256": "2c7b092fb05c585213c2ac8d5b4c996e7746be27f76999eae61b63582a4882ee"
+    },
+    {
+      "path": "Diagramas/Exportados/04-Clases.svg",
+      "sha256": "e4d8b00b5fcad14e7fb83c70923f046ca0d865db452694137394e305be11d28a"
+    },
+    {
+      "path": "Diagramas/Exportados/04-Clases.png",
+      "sha256": "c23318083f12c5fca11481faea70f7e064c20030a28adf5af1c4601240225491"
+    },
+    {
+      "path": "Diagramas/05-Clases-Identidad.md",
+      "sha256": "1f7d13ab55958a29811fea790d3a92b2de6bf735da67a4bde020b2fefb47c7a5"
+    },
+    {
+      "path": "Diagramas/Exportados/05-Clases-Identidad.svg",
+      "sha256": "863d71f6fa8fa4bce552efd98004031fcf4f271c19ac09fe2b343be5c44680dd"
+    },
+    {
+      "path": "Diagramas/Exportados/05-Clases-Identidad.png",
+      "sha256": "b0539f646fe080cc974055945e002a42f626426f93b51b5d21027acb80cc4184"
+    },
+    {
+      "path": "Diagramas/06-Clases-Persistencia.md",
+      "sha256": "98872b12bef3bbf979af32774c211c9806e5d65279acafe670ff41268c0f1ae3"
+    },
+    {
+      "path": "Diagramas/Exportados/06-Clases-Persistencia.svg",
+      "sha256": "3562f5a7a2a3da0b8e86b02ec055f036063a2ebd4a0fd9e3bf28f494402978ca"
+    },
+    {
+      "path": "Diagramas/Exportados/06-Clases-Persistencia.png",
+      "sha256": "da814f2be487073f00d3bc09dfe5d1ef9bfc126a24dc5c27837a1a08277387c1"
+    },
+    {
+      "path": "Diagramas/07-Clases-Datos.md",
+      "sha256": "43628bf542d1837da66c7b34c1ddf0bf1e82ce7eeadd22d1f447f9d1db5f887e"
+    },
+    {
+      "path": "Diagramas/Exportados/07-Clases-Datos.svg",
+      "sha256": "1e435204ff3531bd0a87bce7179fe9e53cea62e26461106aaa74bfa1e1163cbe"
+    },
+    {
+      "path": "Diagramas/Exportados/07-Clases-Datos.png",
+      "sha256": "6aafe4ab9b3e21084dbcf078cecff0542b3a885986319fec5b3e0dae431e07f2"
+    },
+    {
+      "path": "Diagramas/Exportados/09-Secuencia-GET-Frontera-Errores.svg",
+      "sha256": "649ded024be19893be663fa862a2132b3e4957b17e3cc2c2290f4e660917f029"
+    },
+    {
+      "path": "Diagramas/Exportados/09-Secuencia-GET-Frontera-Errores.png",
+      "sha256": "34134d8b7a8cf9ba5b5f20de0aa5fa373af04624d100f85833bff370ded88846"
+    },
+    {
+      "path": "Diagramas/Exportados/10-Secuencia-PUT-Frontera-Errores.svg",
+      "sha256": "0569827840c17d41b35eed2327d32473a8dd3affec0394ea09040433cbcca478"
+    },
+    {
+      "path": "Diagramas/Exportados/10-Secuencia-PUT-Frontera-Errores.png",
+      "sha256": "c6d4d2f8c8fa0772bf6139b36c3482982f4748a4f0259d3c2cf718cebeab5c3c"
+    },
+    {
+      "path": "Diagramas/Exportados/Visor-Previsualizacion.png",
+      "sha256": "46e3db08ab7ed797eed0b276877d2815a03ebed18e2be431a192c58ea53b7b84"
+    }
+  ]
+}

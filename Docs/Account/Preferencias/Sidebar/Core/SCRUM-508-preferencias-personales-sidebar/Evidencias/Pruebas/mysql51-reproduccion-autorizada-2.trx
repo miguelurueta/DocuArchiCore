@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="72f8ad4f-e4a8-4e14-8b22-de95b6f12ae5" name="maum_@WORKFLOW 2026-12-13 16:04:28" runUser="WORKFLOW\maum_" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-13T16:04:28.1403025-05:00" queuing="2026-12-13T16:04:28.1403028-05:00" start="2026-12-13T16:04:27.2306910-05:00" finish="2026-12-13T16:04:28.1448206-05:00" />
+  <TestSettings name="default" id="1b071950-3ee4-4532-bbfb-3bc31fdfbb26">
+    <Deployment runDeploymentRoot="maum__WORKFLOW_2026-12-13_16_04_28" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="ef67adfc-1716-497e-8aca-5ff054dec266" testId="2eed3372-6b85-c63b-4bd8-3283a7ea14b7" testName="MiApp.Repository.Tests.PreferenciaSidebarMySqlTests.AusenciaNoInsertaYNuevaSesionRecuperaParYFechasUtc" computerName="WORKFLOW" duration="00:00:00.0010000" startTime="2026-12-13T16:04:28.0496312-05:00" endTime="2026-12-13T16:04:28.0496575-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ef67adfc-1716-497e-8aca-5ff054dec266">
+      <Output>
+        <StdOut>ServerVersion=5.1.37-community&#xD;
+DataScope=owned-synthetic-fixture; OperationalDatabaseWrites=false</StdOut>
+        <ErrorInfo>
+          <Message>MySql.Data.MySqlClient.MySqlException : Can't create table 'scrum508_fixture_f3d7ba3981b1499ca5010a682dc0bd6c.empresa_gestion_documental' (errno: 150)</Message>
+          <StackTrace>   at MySql.Data.MySqlClient.MySqlStream.ReadPacketAsync(Boolean execAsync)&#xD;
+   at MySql.Data.MySqlClient.NativeDriver.GetResultAsync(Int32 affectedRow, Int64 insertedId, Boolean execAsync)&#xD;
+   at MySql.Data.MySqlClient.Driver.GetResultAsync(Int32 statementId, Int32 affectedRows, Int64 insertedId, Boolean execAsync)&#xD;
+   at MySql.Data.MySqlClient.Driver.NextResultAsync(Int32 statementId, Boolean force, Boolean execAsync)&#xD;
+   at MySql.Data.MySqlClient.MySqlDataReader.NextResultAsync(Boolean execAsync, CancellationToken cancellationToken)&#xD;
+   at MySql.Data.MySqlClient.MySqlDataReader.NextResultAsync(Boolean execAsync, CancellationToken cancellationToken)&#xD;
+   at MySql.Data.MySqlClient.MySqlCommand.ExecuteReaderAsync(CommandBehavior behavior, Boolean execAsync, CancellationToken cancellationToken)&#xD;
+   at MySql.Data.MySqlClient.MySqlCommand.ExecuteReaderAsync(CommandBehavior behavior, Boolean execAsync, CancellationToken cancellationToken)&#xD;
+   at MySql.Data.MySqlClient.MySqlCommand.ExecuteReaderAsync(CommandBehavior behavior, Boolean execAsync, CancellationToken cancellationToken)&#xD;
+   at MySql.Data.MySqlClient.MySqlCommand.ExecuteNonQueryAsync(Boolean execAsync, CancellationToken cancellationToken)&#xD;
+   at Dapper.SqlMapper.ExecuteImplAsync(IDbConnection cnn, CommandDefinition command, Object param) in /_/Dapper/SqlMapper.Async.cs:line 662&#xD;
+   at MiApp.Repository.Tests.PreferenciaSidebarMySqlTests.InitializeAsync() in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\scrum508-workspace\MiApp.Repository\tests\MiApp.Repository.Tests\PreferenciaSidebarMySqlTests.cs:line 67</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="MiApp.Repository.Tests.PreferenciaSidebarMySqlTests.AusenciaNoInsertaYNuevaSesionRecuperaParYFechasUtc" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\.tmp\scrum508-workspace\miapp.repository\tests\miapp.repository.tests\bin\debug\net10.0\miapp.repository.tests.dll" id="2eed3372-6b85-c63b-4bd8-3283a7ea14b7">
+      <Execution id="ef67adfc-1716-497e-8aca-5ff054dec266" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\scrum508-workspace\MiApp.Repository\tests\MiApp.Repository.Tests\bin\Debug\net10.0\MiApp.Repository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="MiApp.Repository.Tests.PreferenciaSidebarMySqlTests" name="AusenciaNoInsertaYNuevaSesionRecuperaParYFechasUtc" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="2eed3372-6b85-c63b-4bd8-3283a7ea14b7" executionId="ef67adfc-1716-497e-8aca-5ff054dec266" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados sin formato de lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos los resultados cargados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="1" executed="1" passed="0" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:00.07]   Discovering: MiApp.Repository.Tests&#xD;
+[xUnit.net 00:00:00.12]   Discovered:  MiApp.Repository.Tests&#xD;
+[xUnit.net 00:00:00.12]   Starting:    MiApp.Repository.Tests&#xD;
+[xUnit.net 00:00:00.43]       MySql.Data.MySqlClient.MySqlException : Can't create table 'scrum508_fixture_f3d7ba3981b1499ca5010a682dc0bd6c.empresa_gestion_documental' (errno: 150)&#xD;
+[xUnit.net 00:00:00.43]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.43]            at MySql.Data.MySqlClient.MySqlStream.ReadPacketAsync(Boolean execAsync)&#xD;
+[xUnit.net 00:00:00.43]            at MySql.Data.MySqlClient.NativeDriver.GetResultAsync(Int32 affectedRow, Int64 insertedId, Boolean execAsync)&#xD;
+[xUnit.net 00:00:00.43]            at MySql.Data.MySqlClient.Driver.GetResultAsync(Int32 statementId, Int32 affectedRows, Int64 insertedId, Boolean execAsync)&#xD;
+[xUnit.net 00:00:00.43]            at MySql.Data.MySqlClient.Driver.NextResultAsync(Int32 statementId, Boolean force, Boolean execAsync)&#xD;
+[xUnit.net 00:00:00.43]            at MySql.Data.MySqlClient.MySqlDataReader.NextResultAsync(Boolean execAsync, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]            at MySql.Data.MySqlClient.MySqlDataReader.NextResultAsync(Boolean execAsync, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]            at MySql.Data.MySqlClient.MySqlCommand.ExecuteReaderAsync(CommandBehavior behavior, Boolean execAsync, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]            at MySql.Data.MySqlClient.MySqlCommand.ExecuteReaderAsync(CommandBehavior behavior, Boolean execAsync, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]            at MySql.Data.MySqlClient.MySqlCommand.ExecuteReaderAsync(CommandBehavior behavior, Boolean execAsync, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]            at MySql.Data.MySqlClient.MySqlCommand.ExecuteNonQueryAsync(Boolean execAsync, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]         /_/Dapper/SqlMapper.Async.cs(662,0): at Dapper.SqlMapper.ExecuteImplAsync(IDbConnection cnn, CommandDefinition command, Object param)&#xD;
+[xUnit.net 00:00:00.43]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\scrum508-workspace\MiApp.Repository\tests\MiApp.Repository.Tests\PreferenciaSidebarMySqlTests.cs(67,0): at MiApp.Repository.Tests.PreferenciaSidebarMySqlTests.InitializeAsync()&#xD;
+[xUnit.net 00:00:00.43]       Output:&#xD;
+[xUnit.net 00:00:00.43]         ServerVersion=5.1.37-community&#xD;
+[xUnit.net 00:00:00.43]         DataScope=owned-synthetic-fixture; OperationalDatabaseWrites=false&#xD;
+[xUnit.net 00:00:00.44]   Finished:    MiApp.Repository.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="WORKFLOW" outcome="Error" timestamp="2026-12-13T16:04:28.0463370-05:00">
+        <Text>[xUnit.net 00:00:00.43]     MiApp.Repository.Tests.PreferenciaSidebarMySqlTests.AusenciaNoInsertaYNuevaSesionRecuperaParYFechasUtc [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

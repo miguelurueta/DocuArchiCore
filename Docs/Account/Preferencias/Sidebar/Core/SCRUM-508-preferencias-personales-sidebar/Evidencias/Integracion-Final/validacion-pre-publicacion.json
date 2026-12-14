@@ -1,0 +1,47 @@
+{
+  "issueKey": "SCRUM-508",
+  "recordedAtUtc": "2026-12-14T22:50:19.213Z",
+  "docs": {
+    "status": "passed",
+    "fingerprint": "c8fb2a7853d062494c4a12b37fd5e64fd17841cdc218d7aa174309bdf5731655",
+    "sourceDigest": "c61f60cc52a519b0f51922993c8df09cb370d5eeeb5c75ce7121ba37db75593b",
+    "enterprise": "passed"
+  },
+  "openspec": {
+    "command": "openspec validate scrum-508-prompt-arquitect-nico-preferencias-perso --strict",
+    "exitCode": 0,
+    "output": "Change 'scrum-508-prompt-arquitect-nico-preferencias-perso' is valid"
+  },
+  "manifest": {
+    "status": "PASS",
+    "command": "validate",
+    "manifestPath": "openspec/changes/scrum-508-prompt-arquitect-nico-preferencias-perso/build-manifest.json",
+    "repositoryCount": 7,
+    "coordinatorSha": "f89ca0fa9aedc98b9659332465a93bb5d4426a69",
+    "manifestDigest": "sha256:8cbde025fc208f1cb52913a5ad7d9a17553e902cdc7f3ed88890e3e7b47617aa",
+    "remoteVerification": true
+  },
+  "artifacts": [
+    {
+      "file": "build-manifest.json",
+      "sha256": "88ad08fd4c39a15f5606930bad77b256e9b4944e5ce2d682bd413f327f09e0cf"
+    },
+    {
+      "file": "fusiones-satelites.json",
+      "sha256": "5890a66ea6badbf582031aea15aa7d4db58129a9234557fb5a750e79d56d7671"
+    },
+    {
+      "file": "manifest-validado.json",
+      "sha256": "f32f9b05df8caefac20d7414aa7e568dca7c1ca2803241abb572a72deed89790"
+    },
+    {
+      "file": "ci-services-extracto.json",
+      "sha256": "13e7a1bae8ec095e127af31962535a8a25019e4ee440bc9a574d74710fb72ee6"
+    },
+    {
+      "file": "ci-api-extracto.json",
+      "sha256": "1848ad489fb47b98fef15b972c9f7532122ce17dd9f02788ab91475560f05adf"
+    }
+  ],
+  "next": "CI remoto de la unidad final, merge Core y entrega final pendientes."
+}

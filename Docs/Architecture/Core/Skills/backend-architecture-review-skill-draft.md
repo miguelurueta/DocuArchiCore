@@ -496,6 +496,8 @@ Diagramas/
 
 Los diagramas deben tener representacion grafica en Mermaid cuando aplique. No basta describirlos en texto.
 
+Los cambios nuevos de `opsxj:orchestrate:new` deben aplicar la política obligatoria `radiografia-v1` de [la norma documental local](../REGLA-VALIDACION-DOCUMENTAL-LOCAL.md#calidad-obligatoria-para-cambios-nuevos-radiografia-v1). Exigir resumen con rutas, clases con miembros reales y secuencia principal por API; incluir filtros, middleware y helpers consumidos, callbacks y llamadas directas, errores y cortocircuitos en el orden del código. Entregar visor con zoom, SVG/PNG y revisión semántica/visual vigente. Documentar contratos JSON, entradas/salidas/tablas reales si se declara E2E ejecutado y SQL cuando corresponda. El gate local de publicación comprueba la política y sus artefactos; el PASS estructural no certifica fidelidad completa ni ejecución E2E.
+
 Para cambios que adoptan la política documental local, aplicar [DOC-01 a DOC-08](../REGLA-VALIDACION-DOCUMENTAL-LOCAL.md) al cierre: revisión del código, alcance explícito, inventario independiente, diagramas requeridos y validación local de firmas/casos. Exigir evidencia vigente antes de publicar; conservar CI sin tareas nuevas. Un PASS de docs-review textual no acredita correspondencia estructural ni fidelidad completa del comportamiento.
 
 #### Modelo De Requerimientos

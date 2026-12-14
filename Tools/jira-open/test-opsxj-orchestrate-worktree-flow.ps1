@@ -51,6 +51,8 @@ function Complete-PrCompositionStrategyForChange {
 
     $designPath = Join-Path $RepoRoot ("openspec/changes/{0}/design.md" -f $ChangeName)
     $designText = Get-Content -Path $designPath -Raw
+    # Fixture historica de worktrees; radiografia obligatoria tiene pruebas de gate dedicadas.
+    $designText = $designText.Replace('<!-- documentation-radiography-policy: v1 -->', '')
     $replacement = @'
 ## PR Composition Strategy
 

@@ -1,0 +1,89 @@
+{
+  "issueKey": "SCRUM-508",
+  "status": "passed",
+  "scope": "existing_local_accounts_and_database",
+  "createdTableBy": "user",
+  "table": "docuarchi.ra_usuario_preferencia_sidebar",
+  "databaseDDLExecutedByRunner": false,
+  "directDMLExecutedByHelper": false,
+  "existingUsers": [
+    {
+      "user": "LUZ.AGUILERA",
+      "id": 141
+    },
+    {
+      "user": "carolina.cruz",
+      "id": 136
+    }
+  ],
+  "start": "2026-12-14T13:39:15.484Z",
+  "end": "2026-12-14T13:39:24.473Z",
+  "passedSteps": 9,
+  "totalSteps": 9,
+  "httpExchanges": 21,
+  "httpStatuses": {
+    "200": 18,
+    "400": 1,
+    "409": 2
+  },
+  "rowsBefore": [],
+  "rowsAfter": [
+    {
+      "usuario_gestion_id": 136,
+      "sidebar_color": "blue",
+      "sidebar_pattern": "none",
+      "revision": 2,
+      "created_at": "2026-12-14T13:39:20",
+      "updated_at": "2026-12-14T13:39:23"
+    },
+    {
+      "usuario_gestion_id": 141,
+      "sidebar_color": "blue",
+      "sidebar_pattern": "none",
+      "revision": 4,
+      "created_at": "2026-12-14T13:39:18",
+      "updated_at": "2026-12-14T13:39:23"
+    }
+  ],
+  "restoration": [
+    {
+      "userId": 141,
+      "status": "passed",
+      "data": {
+        "sidebarColor": "blue",
+        "sidebarPattern": "none",
+        "revision": 4,
+        "updatedAt": "2026-12-14T13:39:23Z"
+      },
+      "originalRowExisted": false
+    },
+    {
+      "userId": 136,
+      "status": "passed",
+      "data": {
+        "sidebarColor": "blue",
+        "sidebarPattern": "none",
+        "revision": 2,
+        "updatedAt": "2026-12-14T13:39:23Z"
+      },
+      "originalRowExisted": false
+    }
+  ],
+  "ownedProcessStopped": true,
+  "runtimeMatchesPreviouslyValidatedCandidate": true,
+  "sourceHeads": {
+    "DocuArchi.Api": "52d9f508a530a396bedc8e9844a10426a4366f8d",
+    "MiApp.Services": "97a38fb3b1c6b6edba12eb582e9041e332ecc30a",
+    "MiApp.Repository": "66a44ee498b9eaaafea9172ff0bb450b6e868503",
+    "MiApp.DTOs": "016f8a6716058b293f6e4e4379f1f818f3a4d3ee",
+    "MiApp.Models": "cc00ae8b5580b8c8e281e2a51f13b50758519827",
+    "DocuArchiCore.Abstractions": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+  },
+  "result": {
+    "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/E2E-Datos-Existentes/Ejecuciones/2026-12-14T13-39-15.480Z/resultado.json",
+    "sha256": "6ab4822b36de8907feb8ef30783db26ea087f8c6b4a4f2d72432556a71f91dd4"
+  },
+  "inputOutputReport": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/E2E-Datos-Existentes/Ejecuciones/2026-12-14T13-39-15.480Z/entradas-salidas-y-tablas.md",
+  "beforeSql": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/E2E-Datos-Existentes/Ejecuciones/2026-12-14T13-39-15.480Z/00-antes.sql.json",
+  "afterSql": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/E2E-Datos-Existentes/Ejecuciones/2026-12-14T13-39-15.480Z/10-estado-final.sql.json"
+}

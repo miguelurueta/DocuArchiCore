@@ -68,6 +68,7 @@ function Test-DocumentacionLocalCambio {
         $changeRoot = Join-Path $RepoRoot "openspec/changes/$ChangeName"
         $designPath = Join-Path $changeRoot 'design.md'
         if (-not (Test-Path -LiteralPath $designPath) -or (Get-Content -LiteralPath $designPath -Raw) -notmatch 'documentation-local-policy:\s*v1') { return }
+        $requiresRadiography = (Get-Content -LiteralPath $designPath -Raw) -match 'documentation-radiography-policy:\s*v1'
         $policyPath = Join-Path $changeRoot 'local-documentation.json'
         if (-not (Test-Path -LiteralPath $policyPath)) { throw 'DOC_LOCAL_POLICY_REQUIRED: crear local-documentation.json del cambio con scopes documentales o notApplicable de tooling/contexto justificado.' }
         $policy = Get-Content -LiteralPath $policyPath -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -104,6 +105,7 @@ function Test-DocumentacionLocalCambio {
             $configPath = [IO.Path]::GetFullPath((Join-Path $RepoRoot ([string]$relative)))
             if (-not $configPath.StartsWith([IO.Path]::GetFullPath($RepoRoot).TrimEnd('\') + '\', [StringComparison]::OrdinalIgnoreCase) -or -not (Test-Path -LiteralPath $configPath)) { throw "DOC_LOCAL_SCOPE: contrato ausente/fuera del coordinador: $relative" }
             $local = Get-Content -LiteralPath $configPath -Raw -Encoding UTF8 | ConvertFrom-Json
+            if ($requiresRadiography -and $local.qualityPolicy -ne 'radiografia-v1') { throw "DOC_QUALITY_POLICY_REQUIRED: ${relative}: declarar qualityPolicy radiografia-v1; corregir secuencias por API, miembros, frontera HTTP y evidencia visual antes de publicar." }
             foreach ($repo in @($local.repositories)) {
                 if (-not $repoMap.ContainsKey([string]$repo.name)) { throw "DOC_LOCAL_SCOPE: $($repo.name): repositorio fuera del impacto declarado." }
                 if (-not $coverage.ContainsKey([string]$repo.name)) { $coverage[[string]$repo.name] = @() }

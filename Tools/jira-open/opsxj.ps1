@@ -6116,8 +6116,10 @@ function Write-ChangeArtifacts {
         "",
         "<!-- code-readability-policy: v1 -->",
         "<!-- documentation-local-policy: v1 -->",
+        "<!-- documentation-radiography-policy: v1 -->",
         "- Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08)",
         "- Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md (DOC-01..08): validacion local al cierre, sin tareas nuevas en CI.",
+        "- Calidad documental obligatoria radiografia-v1 de esa norma: secuencia propia por API, clases con atributos/operaciones reales, filtros/helpers HTTP y visor con SVG/PNG. Declarar qualityPolicy en cada documentation-local.json y qualityReview en diagram-contract.json; publish bloquea omisiones.",
         "- openspec/context/multi-repo-context.md",
         "- openspec/context/OPSXJ_BACKEND_RULES.md",
         "- Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
@@ -6179,6 +6181,10 @@ function Write-ChangeArtifacts {
         "- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.",
         "- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.",
         "- [ ] 5.5 Aplicar DOC-01..08 de Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md al cierre: contrastar documentacion existente con codigo, declarar alcance y diagramas requeridos en documentation-local.json de cada carpeta, inventario/casos de uso en diagram-contract.json y politica local-documentation.json del cambio. No reconstruir documentacion por duplicado ni modificar CI.",
+        "- [ ] 5.6 Obligatorio radiografia-v1: crear 04-Funciones-Resumen.md con Repo, Ruta, Funcion y Responsabilidad. Mostrar atributos/propiedades y operaciones reales en clases, con members ligados a simbolos y propietario. Una secuencia principal por verbo/ruta, con endpoint y viewRole endpoint, accion real y diagramas adicionales registrados en requiredDiagrams.",
+        "- [ ] 5.7 Contrastar orden, parametros, retornos y errores con codigo: incluir filtros, middleware y helpers consumidos, distinguir callbacks MVC de llamadas del controlador, excepciones condicionales, cortocircuitos sin continuar la accion y serializacion posterior. Revisar colaboradores en qualityReview.endpoints; no esconder codigo como concepto ni afirmar radiografia completa con llamadas agrupadas sin justificar alcance.",
+        "- [ ] 5.8 Entregar Diagramas/Visor.html con zoom y todas las vistas SVG/PNG legibles. Registrar revision semantica/visual vigente en Evidencias/Revision-Calidad-Documental.md y qualityReview.visualReview con SHA256. Declarar qualityPolicy radiografia-v1 en cada documentation-local.json; el gate local bloquea omisiones antes de publish.",
+        "- [ ] 5.9 Documentar JSON entrante/saliente, errores y su identificacion en codigo. Si se declara E2E ejecutado, aportar comandos, entradas/salidas reales y tablas antes/despues cuando aplique, con hashes en qualityReview.e2e: un ejemplo, mock o supuesto no es E2E real. Si no se ejecuto, declararlo con motivo. Incluir SQL de creacion/migracion cuando corresponda en qualityReview.sql, o justificar no aplicabilidad.",
         "",
         "## 6. Pruebas",
         "",
@@ -6855,6 +6861,18 @@ function Assert-ArchitectureReviewGate {
         [string]$FlowName
     )
 
+    $changeRoot = Join-Path $RepoRoot ("openspec\changes\{0}" -f $ChangeName)
+    $localDocDesign = Join-Path $changeRoot 'design.md'
+    $designText = if (Test-Path -LiteralPath $localDocDesign) { Get-Content -LiteralPath $localDocDesign -Raw } else { '' }
+    $requiresRadiography = $designText -match 'documentation-radiography-policy:\s*v1'
+    if ($requiresRadiography) {
+        if ($designText -notmatch 'documentation-local-policy:\s*v1') { throw 'DOC_QUALITY_POLICY_REQUIRED: radiografia-v1 requiere documentation-local-policy: v1.' }
+        $module = Join-Path $RepoRoot 'Tools/jira-open/documentation-local.ps1'
+        if (-not (Test-Path -LiteralPath $module)) { throw 'DOC_LOCAL_RUNNER: falta documentation-local.ps1.' }
+        . $module
+        $qualityErrors = @(Test-DocumentacionLocalCambio -RepoRoot $RepoRoot -ChangeName $ChangeName -IssueKey $IssueKey)
+        if ($qualityErrors.Count -gt 0) { throw ('DOC_QUALITY_GATE: documentacion obligatoria antes de publicar. ' + ($qualityErrors -join ' ')) }
+    }
     $gateMode = Get-ArchitectureReviewGateMode
     if ($gateMode -eq "off") {
         Write-Output "Warning: backend architecture review gate is off by OPSXJ_ARCHITECTURE_REVIEW_GATE_MODE."
@@ -6866,7 +6884,7 @@ function Assert-ArchitectureReviewGate {
     $reviewPath = Join-Path $changeRoot "architecture-review.json"
     $errors = New-Object System.Collections.Generic.List[string]
     $localDocDesign = Join-Path $changeRoot 'design.md'
-    if ((Test-Path -LiteralPath $localDocDesign) -and (Get-Content -LiteralPath $localDocDesign -Raw) -match 'documentation-local-policy:\s*v1') {
+    if (-not $requiresRadiography -and $designText -match 'documentation-local-policy:\s*v1') {
         $module = Join-Path $RepoRoot 'Tools/jira-open/documentation-local.ps1'
         if (-not (Test-Path -LiteralPath $module)) { [void]$errors.Add('DOC_LOCAL_RUNNER: falta documentation-local.ps1.') }
         else {

@@ -4,6 +4,7 @@ import os from 'node:os';
 import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { validarRadiografia } from './validate-radiography.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const coordinator = path.resolve(here, '../..');
@@ -76,7 +77,7 @@ function prepararEntradas(configPath, repoMap) {
   afirmar(config.schemaVersion === 1, 'DOC_CONFIG: schemaVersion debe ser 1');
   afirmar(Array.isArray(config.repositories) && config.repositories.length, 'DOC_SCOPE: faltan repositorios');
   unico(config.repositories, 'name', 'repositories');
-  const files = new Set([configPath, path.join(here, 'validate-local.mjs'), path.join(here, 'validate-diagrams.mjs'),
+  const files = new Set([configPath, path.join(here, 'validate-local.mjs'), path.join(here, 'validate-diagrams.mjs'), path.join(here, 'validate-radiography.mjs'),
     project, path.join(here, 'source-contract/Program.cs'), path.join(here, 'package-lock.json')]);
   const sourceFiles = new Set();
   const repositories = config.repositories.map(repo => {
@@ -97,6 +98,11 @@ function prepararEntradas(configPath, repoMap) {
   for (const file of requiredFiles) files.add(resolverRuta(docs, file));
   const declared = leerJson(resolverRuta(docs, config.contract));
   for (const diagram of declared.diagrams ?? []) files.add(resolverRuta(docs, diagram.file));
+  if (config.qualityPolicy !== undefined) {
+    for (const file of ['04-Funciones-Resumen.md', 'Diagramas/Visor.html', 'Evidencias/Revision-Calidad-Documental.md']) files.add(resolverRuta(docs, file));
+    for (const entry of [...(declared.qualityReview?.visualReview ?? []), ...(declared.qualityReview?.e2e?.artifacts ?? [])]) files.add(resolverRuta(docs, entry.file));
+    for (const file of declared.qualityReview?.sql?.files ?? []) files.add(resolverRuta(docs, file));
+  }
   // Documentación adicional también invalida evidencia; nunca recorrer evidencias ni enlaces inadvertidamente.
   function documentos(dir) {
     for (const item of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -247,6 +253,7 @@ export function validarDocumentacionLocal({ configPath, repoMap = {}, reportPath
     }
     const contract = validarSimbolos(input, actual.symbols);
     validarCasosUso(input, contract, actual.symbols, sourceDigest);
+    validarRadiografia({ ...input, contract, symbols: actual.symbols, resolve: resolverRuta });
     afirmar(fs.existsSync(path.join(here, 'node_modules/mermaid/package.json')), 'DOC_DEPENDENCY: instalar dependencias locales con npm.cmd --prefix Tools/documentation-tests ci; no se instala automáticamente');
     // Reutilizar el parser y las convenciones existentes sin añadir tareas a CI.
     afirmar(input.config.contract === 'diagram-contract.json', 'DOC_CONFIG: contract debe ser diagram-contract.json para reutilizar el validador existente');

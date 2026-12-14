@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { validarDocumentacionLocal, filaInventario, canonicalDiagrams } from './validate-local.mjs';
@@ -94,6 +95,13 @@ test('validación local real: alcance, símbolos, diagramas, inventario, casos y
       assert.equal(checked.status, 'passed', JSON.stringify(checked)); assert.equal(checked.cached, false);
       assert.notEqual(checked.fingerprint, passed.fingerprint);
     });
+    await t.test('radiografia se integra al runner y rechaza omitir resumen aunque exista PASS anterior', () => {
+      write(f.configPath, { ...f.config, qualityPolicy: 'radiografia-v1' });
+      const checked = validarDocumentacionLocal(f);
+      assert.equal(checked.status, 'failed');
+      assert.match(checked.findings.join(' '), /04-Funciones-Resumen/);
+      write(f.configPath, f.config);
+    });
     const mutations = [
       ['diagrama requerido y entrada eliminados', () => { fs.unlinkSync(path.join(f.docs, canonicalDiagrams[3])); contract.diagrams.pop(); }, /ausente|DOC_DIAGRAM_REQUIRED/],
       ['firma inconsistente del método', () => { contract.symbols.find(s => s.id === api.id).return = 'string'; }, /DOC_SIGNATURE.*return/],
@@ -164,6 +172,45 @@ test('validación local real: alcance, símbolos, diagramas, inventario, casos y
         populated.contract.endpoints = [boundary]; write(path.join(endpoint.docs, endpoint.config.contract), populated.contract);
         fs.appendFileSync(path.join(endpoint.docs, endpoint.config.useCaseDocument), '\n' + action.signature + '\n' + boundary.authorizationReview + '\n' + boundary.validationReview);
         result = validarDocumentacionLocal(endpoint); assert.equal(result.status, 'passed', JSON.stringify(result));
+        // Inventario Roslyn y parser Mermaid reales, sin ejecutar la aplicación.
+        endpoint.config.qualityPolicy = 'radiografia-v1';
+        const sequenceFile = 'Diagramas/05-Secuencia-GET.md';
+        endpoint.config.requiredDiagrams = [...endpoint.config.requiredDiagrams, sequenceFile];
+        write(endpoint.configPath, endpoint.config);
+        const controller = populated.contract.symbols.find(s => s.kind === 'type' && s.type === action.type);
+        const call = 'external_Usuario->>code_Controller: ' + action.signature;
+        fs.writeFileSync(path.join(endpoint.docs, sequenceFile), '```mermaid\nsequenceDiagram\nactor external_Usuario as Usuario [external]\nparticipant code_Controller as ConsultaController [code]\n' + call + '\n```\n');
+        populated.contract.diagrams.push({ file: sequenceFile, kind: 'sequence', endpoint: action.endpoint.split(' | ')[0], viewRole: 'endpoint', nodes: [
+          { id: 'external_Usuario', category: 'external', label: 'Usuario [external]', reason: 'Cliente de la fixture.' },
+          { id: 'code_Controller', category: 'code', label: 'ConsultaController [code]', symbol: controller.id }
+        ], calls: [{ symbol: action.id, owner: 'code_Controller', line: call }] });
+        const classes = populated.contract.diagrams.find(d => d.kind === 'class');
+        classes.members = populated.contract.symbols.filter(s => s.type === populated.service.type && ['field', 'property', 'constructor', 'method'].includes(s.kind)).map(s => {
+          const name = s.kind === 'constructor' ? populated.service.name : s.name;
+          const parameters = [...s.parameters.matchAll(/(?:^|,\s*)([\w]+):/g)].map(m => m[1]).join(', ');
+          return { owner: 'code_Servicio', symbol: s.id, line: 'code_Servicio : +' + name + (['constructor', 'method'].includes(s.kind) ? '(' + parameters + ')' : ' int') };
+        });
+        fs.writeFileSync(path.join(endpoint.docs, classes.file), '```mermaid\nclassDiagram\nclass code_Servicio["Servicio [code]"]\n' + classes.members.map(m => m.line).join('\n') + '\n```\n');
+        fs.writeFileSync(path.join(endpoint.docs, '04-Funciones-Resumen.md'), '| Repo | Ruta | Funcion | Responsabilidad |\n|---|---|---|---|\n| Prueba | Servicio.cs | Consultar | Leer |');
+        fs.mkdirSync(path.join(endpoint.docs, 'Evidencias'));
+        fs.mkdirSync(path.join(endpoint.docs, 'Diagramas/Exportados'));
+        const quality = { explanation: 'Revisión de código de prueba, retornos y legibilidad declarada de fixture.', endpoints: [{ symbol: action.id, explanation: 'MVC ejecuta la consulta primitiva de fixture, sin filtros propios.', collaborators: [] }],
+          visualReview: [], e2e: { status: 'not-run', reason: 'Esta prueba valida documentación y no ejecuta APIs.' }, sql: { status: 'not-applicable', reason: 'No hay base de datos en la fixture.' } };
+        fs.writeFileSync(path.join(endpoint.docs, 'Evidencias/Revision-Calidad-Documental.md'), quality.explanation + '\n' + quality.endpoints[0].explanation);
+        fs.writeFileSync(path.join(endpoint.docs, 'Diagramas/Visor.html'), '<html>zoom ' + populated.contract.diagrams.map(d => path.basename(d.file, '.md')).join(' ') + '</html>');
+        const exported = ['Diagramas/Visor.html'];
+        for (const diagram of populated.contract.diagrams) {
+          const stem = 'Diagramas/Exportados/' + path.basename(diagram.file, '.md');
+          fs.writeFileSync(path.join(endpoint.docs, stem + '.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>');
+          fs.writeFileSync(path.join(endpoint.docs, stem + '.png'), Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=', 'base64'));
+          exported.push(stem + '.svg', stem + '.png');
+        }
+        quality.visualReview = exported.map(file => ({ file, sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(endpoint.docs, file))).digest('hex') }));
+        populated.contract.qualityReview = quality;
+        write(path.join(endpoint.docs, endpoint.config.contract), populated.contract);
+        result = validarDocumentacionLocal(endpoint); assert.equal(result.status, 'passed', JSON.stringify(result));
+        fs.appendFileSync(path.join(endpoint.docs, 'Diagramas/Exportados/05-Secuencia-GET.svg'), '<!-- alterado -->');
+        result = validarDocumentacionLocal(endpoint); assert.equal(result.status, 'failed'); assert.match(result.findings.join(' '), /DOC_QUALITY_HASH/);
       } finally { fs.rmSync(endpoint.root, { recursive: true, force: true }); }
     });
   } finally { fs.rmSync(f.root, { recursive: true, force: true }); }
