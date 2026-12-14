@@ -3,7 +3,7 @@
   "kind": "publication_candidate_review",
   "reviewedBy": "Codex",
   "implementationComplete": true,
-  "reason": "Candidata funcional sin métodos C# modificados desde la revisión previa: 153 pruebas focales y E2E real 9/9 con 21 intercambios HTTP conservados y 24 hashes ERR comprobados. Radiografia-v1 aprobada (157 símbolos, 10 diagramas, 61 miembros) y política OPSXJ con 51 pruebas documentales y seis suites focales aprobadas. La continuación publicó los cuatro commits satélite que faltaban al manifiesto. Se revisaron dos Compile Remove exclusivos para los helpers E2E en DocuArchiCore.csproj, confirmando cero fuentes de esos helpers en Core y 9/9 Scrum472DocumentationContractTests. CI del commit corregido, integración de dependencias, siete SHA finales, full_reconstruct y entrega/cierre permanecen pendientes.",
+  "reason": "Cinco PR satélite fusionados en orden con CI aprobado, heads/bases comprobados y cinco comparaciones head→merge sin archivos distintos. Se fija la unidad final de siete SHA, con Core funcional f89ca0f (dos Compile Remove de helpers E2E, verificación 9/9) y seis dependencias main exactas. Los cambios posteriores de Core solo son Docs/openspec. Se conservan 153 pruebas focales y E2E real histórico 9/9 con 21 intercambios HTTP, sin afirmar nueva ejecución sobre binarios de merge. ERR-01..08 conserva sus 24 hashes verificados; revisión LEG y radiografia-v1 de 157 símbolos, 10 diagramas y 61 miembros vigente. La candidata Core corregida 4a5472c aprobó previamente CI remoto (49379089025 y 49379089109); la unidad final exige su propio full_reconstruct antes del merge Core.",
   "apiErrorReview": {
     "scope": "new_api",
     "reason": "GET/PUT de preferencias revisados sobre commits satélite identificados. HTTP serializado Production, causa real MySQL 5.1, logs/sanitización y compatibilidad comprobados. Se añade arranque real Program.cs Production y prueba anónima; el merge final requiere su validación remota propia.",
@@ -200,7 +200,9 @@
     "Docs/Architecture/Core/Opsxj/SCRUM-PENDIENTE-calidad-documentacion/Evidencias/validacion.json",
     "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Revision-Calidad-Documental.md",
     "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Diagramas/validacion-y-archivos.json",
-    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Publicacion/2026-12-14-continuacion.json"
+    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Publicacion/2026-12-14-continuacion.json",
+    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/build-manifest.json",
+    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/fusiones-satelites.json"
   ],
   "pending": [],
   "codeReadabilityReview": {
@@ -698,7 +700,7 @@
     ]
   },
   "skill": "backend-architecture-review",
-  "reviewedAtUtc": "2026-12-14T19:57:49.391Z",
+  "reviewedAtUtc": "2026-12-14T22:17:22.193Z",
   "requiredE2E": true,
   "repositories": [
     {
@@ -742,13 +744,13 @@
   "findings": [],
   "status": "passed",
   "integrationPending": [
-    "Fijar los siete SHA resultantes de integrar dependencias y aprobar full_reconstruct remoto antes del merge Core.",
-    "Confirmar entrega local final y archive/Jira después de la integración autorizada."
+    "Aprobar full_reconstruct remoto de los siete SHA finales y fusionar Core #813.",
+    "Completar entrega local final y cierre archive/Jira con evidencia real."
   ],
   "planningAntecedentCommit": "e7b3004d639bb7b3b0a0f585d35d75fa3f7a5d1d",
-  "commitSha": "b35ffaac5a4d3c9266cbb7869b4f72742a0d19d6",
-  "reviewedSourceCommit": "b35ffaac5a4d3c9266cbb7869b4f72742a0d19d6",
-  "functionalSnapshot": "b8ae72c954460cdd95562dfcc99cd63178e2d3ce",
+  "commitSha": "edf401333822dd7737d92e3398366dd127c1c800",
+  "reviewedSourceCommit": "edf401333822dd7737d92e3398366dd127c1c800",
+  "functionalSnapshot": "f89ca0fa9aedc98b9659332465a93bb5d4426a69",
   "e2eEvidence": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/E2E-Datos-Existentes/Ejecuciones/2026-12-14T13-39-15.480Z/resultado.json",
   "e2eReview": {
     "status": "passed",
@@ -816,5 +818,74 @@
     "realMySqlFailure": "MySQL 5.1.37; tabla ausente en esquema temporal propio; esquema eliminado; cero escrituras operativas",
     "existingDataEvidence": "El E2E previo sobre docuarchi comprob? 400 y 409; no se provocaron errores 403/500/503 sobre sus cuentas.",
     "genericValidationMessage": true
+  },
+  "finalIntegration": {
+    "manifestPath": "openspec/changes/scrum-508-prompt-arquitect-nico-preferencias-perso/build-manifest.json",
+    "manifestFileSha256": "88ad08fd4c39a15f5606930bad77b256e9b4944e5ce2d682bd413f327f09e0cf",
+    "materializedHeads": [
+      {
+        "repo": "DocuArchiCore",
+        "sha": "f89ca0fa9aedc98b9659332465a93bb5d4426a69"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "sha": "20bc26338af01d62f86a56b35430f0f7b23abf2e"
+      },
+      {
+        "repo": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "sha": "458ab02046eaf03faeda10389dcf634045275950"
+      },
+      {
+        "repo": "MiApp.Models",
+        "sha": "e67109e42d421554c197775cc8c4fa557b548064"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "sha": "6c2a018bc057efcb6397faa5e412d5367785ff40"
+      },
+      {
+        "repo": "MiApp.Services",
+        "sha": "45a32a4111aaad6cb56e200549100e3d12186a4b"
+      }
+    ],
+    "satelliteMerges": [
+      {
+        "repo": "MiApp.DTOs",
+        "pr": 214,
+        "sha": "458ab02046eaf03faeda10389dcf634045275950",
+        "ciRunId": "49287581521"
+      },
+      {
+        "repo": "MiApp.Models",
+        "pr": 155,
+        "sha": "e67109e42d421554c197775cc8c4fa557b548064",
+        "ciRunId": "49396860143"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "pr": 239,
+        "sha": "6c2a018bc057efcb6397faa5e412d5367785ff40",
+        "ciRunId": "49399449282"
+      },
+      {
+        "repo": "MiApp.Services",
+        "pr": 349,
+        "sha": "45a32a4111aaad6cb56e200549100e3d12186a4b",
+        "ciRunId": "49402380864"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "pr": 276,
+        "sha": "20bc26338af01d62f86a56b35430f0f7b23abf2e",
+        "ciRunId": "49404094705"
+      }
+    ],
+    "coreMerge": "pending",
+    "finalRemoteReconstruction": "pending",
+    "historicalE2ERerun": false
   }
 }
