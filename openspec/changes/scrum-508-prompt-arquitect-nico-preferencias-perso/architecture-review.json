@@ -799,5 +799,22 @@
                                                       "sha256":  "67a69c49e387d01285f340c045dc3576f40691888b9ab5aaf720c363e64664bc"
                                                   },
                       "cleanupReason":  "Los pares se restablecieron a blue/none mediante PUT y lectura SQL; se conservaron las filas, y el proceso propio se detuvo."
-                  }
+                  },
+    "errorMessageReview":  {
+                               "status":  "passed",
+                               "scope":  "controlled_error_validation",
+                               "passed":  35,
+                               "total":  35,
+                               "http":  30,
+                               "repository":  5,
+                               "result":  {
+                                              "path":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Errores/resumen.json",
+                                              "sha256":  "0163a827c235eb2ae42821133c113bb25d11d590b2caa345ff377d8b3ed863ad"
+                                          },
+                               "matrix":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Errores/matriz-mensajes.md",
+                               "catalog":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Errores/catalogo-verificado.json",
+                               "realMySqlFailure":  "MySQL 5.1.37; tabla ausente en esquema temporal propio; esquema eliminado; cero escrituras operativas",
+                               "existingDataEvidence":  "El E2E previo sobre docuarchi comprob? 400 y 409; no se provocaron errores 403/500/503 sobre sus cuentas.",
+                               "genericValidationMessage":  true
+                           }
 }
