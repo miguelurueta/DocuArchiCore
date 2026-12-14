@@ -3,7 +3,7 @@
     "kind":  "publication_candidate_review",
     "reviewedBy":  "Codex",
     "implementationComplete":  true,
-    "reason":  "Pendiente E2E solicitado sobre cuentas y tablas existentes. Los recorridos previos probaron HTTP y MySQL reales sobre datos sint?ticos; no acreditan cambios en docuarchi.",
+    "reason":  "Candidata revisada: 153 pruebas focales y E2E sobre cuentas y tablas existentes aprobado 9/9, con 21 intercambios HTTP y snapshots SQL de docuarchi. Login real, concurrencia, aislamiento, reinicio y restablecimiento verificados; DOC local pasa. Integraci?n remota y cierre siguen en 10.4/10.5.",
     "apiErrorReview":  {
                            "scope":  "new_api",
                            "reason":  "GET/PUT de preferencias revisados sobre commits satélite identificados. HTTP serializado Production, causa real MySQL 5.1, logs/sanitización y compatibilidad comprobados. Se añade arranque real Program.cs Production y prueba anónima; el merge final requiere su validación remota propia.",
@@ -749,19 +749,19 @@
     "commitSha":  "c2ec5f5d49d0d139e4d3c6d646c89a4aa8d304ba",
     "reviewedSourceCommit":  "c2ec5f5d49d0d139e4d3c6d646c89a4aa8d304ba",
     "functionalSnapshot":  "b8ae72c954460cdd95562dfcc99cd63178e2d3ce",
-    "e2eEvidence":  "",
+    "e2eEvidence":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/E2E-Datos-Existentes/Ejecuciones/2026-12-14T13-39-15.480Z/resultado.json",
     "e2eReview":  {
-                      "status":  "pending",
-                      "scope":  "backend API real; UI fuera del alcance original",
-                      "command":  "npm.cmd --prefix Tools/e2e-agent run e2e:scrum508",
-                      "executedAtUtc":  "2026-12-14T12:41:00.970Z",
-                      "passedSteps":  15,
-                      "totalSteps":  15,
+                      "status":  "passed",
+                      "scope":  "Program.cs Production con cuentas y bases existentes; 21 intercambios HTTP, SQL antes/despu?s, concurrencia, aislamiento, reinicio y restablecimiento a blue/none",
+                      "command":  "node Tools/e2e-agent/run-scrum508-existing-data.cjs --live --existing-data-authorized",
+                      "executedAtUtc":  "2026-12-14T13:39:24.473Z",
+                      "passedSteps":  9,
+                      "totalSteps":  9,
                       "result":  {
-                                     "path":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/E2E/resultado.json",
-                                     "sha256":  "b051d123562541fe99e2f3094fed26c7768a7cf11cdbb76a460807578b185bc5"
+                                     "path":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/E2E-Datos-Existentes/Ejecuciones/2026-12-14T13-39-15.480Z/resultado.json",
+                                     "sha256":  "6ab4822b36de8907feb8ef30783db26ea087f8c6b4a4f2d72432556a71f91dd4"
                                  },
-                      "cleanup":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/E2E/cleanup.json",
+                      "cleanup":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/E2E-Datos-Existentes/Ejecuciones/2026-12-14T13-39-15.480Z/10-estado-final.sql.json",
                       "authenticatedWithRealLogin":  true,
                       "mocks":  false,
                       "sourceHeads":  {
@@ -790,9 +790,14 @@
                                         "cleanup":  0
                                     },
                       "operationalDataRequired":  true,
-                      "operationalDataStatus":  "pending",
+                      "operationalDataStatus":  "passed",
                       "priorEvidenceScope":  "isolated_synthetic_accounts_and_tables",
                       "previousSyntheticEvidence":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/E2E/resultado.json",
-                      "previousSyntheticOutcome":  "passed"
+                      "previousSyntheticOutcome":  "passed",
+                      "operationalDataEvidence":  {
+                                                      "path":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/E2E-Datos-Existentes/resultado.json",
+                                                      "sha256":  "67a69c49e387d01285f340c045dc3576f40691888b9ab5aaf720c363e64664bc"
+                                                  },
+                      "cleanupReason":  "Los pares se restablecieron a blue/none mediante PUT y lectura SQL; se conservaron las filas, y el proceso propio se detuvo."
                   }
 }

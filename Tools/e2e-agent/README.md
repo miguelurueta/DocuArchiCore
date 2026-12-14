@@ -55,6 +55,8 @@ Ruta de decisión:
 
 SCRUM-504 reutiliza este soporte para las consultas RBAC: `npm.cmd --prefix Tools/e2e-agent run e2e:scrum504:dry` valida los tres perfiles sin red; `e2e:scrum504 -- --config config.local.json` ejecuta login real y la matriz completa. Configuración ilustrativa en `examples/scrum504-rbac.config.example.json`; contrato, fixture, pruebas y límites en [suite SCRUM-504](../../Docs/Administracion/Seguridad/Core/SCRUM-504-base-segura-consultas-rbac/09-E2E-Consultas-RBAC.md).
 
+SCRUM-508 ejecuta el recorrido sobre las cuentas y tablas locales existentes con `npm.cmd --prefix Tools/e2e-agent run e2e:scrum508 -- --live --existing-data-authorized`. Requiere la tabla de preferencias instalada y la autorización de cambios en esas cuentas. Registra HTTP y filas SQL antes/después y restablece los pares visibles, conservando filas y revisiones. El comando `e2e:scrum508:isolated` conserva por separado las pruebas con cuentas/tablas sintéticas. [Resultados, instalación y reproducción](../../Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/07-Pruebas.md).
+
 Los escenarios versionados viven en `scenarios/*.scenario.json`. Contienen objetivo, alias de perfil local, claims requeridos/prohibidos, pasos HTTP y expectativas; nunca contienen URL, usuario, contraseña, JWT ni connection string.
 
 Validar y planificar un escenario sin configurar ni llamar a la API:

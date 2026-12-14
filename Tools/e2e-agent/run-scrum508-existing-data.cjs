@@ -73,10 +73,15 @@ async function main() {
     const start = Date.now();
     try {
       const response = await fetch(origin + route, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), signal: AbortSignal.timeout(20000) });
-      const data = await response.json();
+      const raw = await response.text();
+      entry.response = { status: response.status, headers: Object.fromEntries(['content-type', 'cache-control', 'x-request-id', 'location'].map(k => [k, response.headers.get(k)])), body: null };
+      const data = raw ? JSON.parse(raw) : null;
       entry.response = { status: response.status, headers: Object.fromEntries(['content-type', 'cache-control', 'x-request-id'].map(k => [k, response.headers.get(k)])), body: sanitize(data) };
       if (route === endpoint) { assert.equal(response.headers.get('cache-control'), 'no-store'); assert.equal(data.meta.RequestId, response.headers.get('x-request-id')); }
       return { status: response.status, body: data };
+    } catch (error) {
+      entry.failure = { type: error.name, code: error.cause?.code, message: sanitize(error.message) };
+      throw error;
     } finally { entry.durationMs = Date.now() - start; }
   };
   const step = async (name, action) => {

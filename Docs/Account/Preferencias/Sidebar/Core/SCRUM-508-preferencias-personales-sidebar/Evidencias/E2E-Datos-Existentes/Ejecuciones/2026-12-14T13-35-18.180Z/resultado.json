@@ -1,0 +1,82 @@
+{
+  "issueKey": "SCRUM-508",
+  "kind": "existing_data_backend_e2e",
+  "status": "failed",
+  "startedAtUtc": "2026-12-14T13:35:18.184Z",
+  "database": "docuarchi",
+  "tableModified": "docuarchi.ra_usuario_preferencia_sidebar",
+  "syntheticAccounts": false,
+  "clonedDatabase": false,
+  "mocks": false,
+  "hostingEnvironment": "Production",
+  "users": [
+    {
+      "user": "LUZ.AGUILERA",
+      "id": 141
+    },
+    {
+      "user": "carolina.cruz",
+      "id": 136
+    }
+  ],
+  "artifacts": {
+    "before": "00-antes.sql.json",
+    "estado-final": "01-estado-final.sql.json"
+  },
+  "steps": [
+    {
+      "name": "Lectura de cuentas, módulo y estado previo de la tabla existente",
+      "status": "passed",
+      "durationMs": 504
+    },
+    {
+      "name": "Program.cs Production y login de las cuentas existentes",
+      "status": "failed",
+      "durationMs": 1301
+    }
+  ],
+  "httpExchanges": [
+    {
+      "id": 1,
+      "startedAtUtc": "2026-12-14T13:35:19.982Z",
+      "userId": null,
+      "request": {
+        "method": "POST",
+        "path": "/api/accout/ValidaUserAplicacion",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "IdEmpresa": 2,
+          "IdModulo": 12,
+          "User": "LUZ.AGUILERA",
+          "Password": "[OCULTO]"
+        }
+      },
+      "failure": {
+        "type": "TypeError",
+        "code": "UND_ERR_SOCKET",
+        "message": "fetch failed"
+      },
+      "durationMs": 31
+    }
+  ],
+  "sourceHashes": {
+    "runner": "b2b2a8c4834a0f4faa8095fb2e382c868d4a1e2f950d931867e29e300919ff20",
+    "migration": "bebb891a12f50e81135d159e0d44b7402f41cdb2f8c07dfddccffacf17d4c989",
+    "sqlHelper": "5faf5a594c67934a0213ec70db7b311823fc4c1610efb051864cd231ae6916e7",
+    "sqlHelperBinary": "b11841fca10b34354ed8e0a8fe3cb309d9616eb9d613e48acdbd85f1709bd0f9"
+  },
+  "runtimeHashes": {
+    "DocuArchi.Api.dll": "8e86e2501a6f75c5770a1eddfbb01ebd7c0a425802cd7bcab08465fe0ea4fded",
+    "MiApp.Services.dll": "50776b66cea497e2353ecf43f07ed539efa258df7f873141c52bb90a8c68defa",
+    "MiApp.Repository.dll": "e666c07b974af05e0b5d0099276c40d2bdff525120a272e18b3ff24408901942",
+    "MiApp.Models.dll": "986d0327b0848516ddd9f0639fc063ee440f587fb1c3cc9aa3580dbf00e36806",
+    "MiApp.DTOs.dll": "7ade8137edadd513f8af952c26ecfa66cfc1665d5bb5908b553490329a92d0d1",
+    "MySql.Data.dll": "a7b0535f75f1230d9e755f5915a33b3cfa3418687c468850385bce8fe7013016"
+  },
+  "failure": "FAILED_STEP: Program.cs Production y login de las cuentas existentes",
+  "restoration": [],
+  "ownedProcessStopped": true,
+  "completedAtUtc": "2026-12-14T13:35:20.587Z"
+}
