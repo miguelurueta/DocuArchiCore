@@ -8,6 +8,7 @@
 | MiApp.Services | Service/Account/Preferencias/Sidebar y Service/Mapping | Service/caso de uso | Propietario, catálogos, errores y mapping | Principal/solicitud | AppResponses | Aditivo |
 | DocuArchi.Api | Controllers e Infrastructure/Account/Preferencias/Sidebar | Controller, frontera y DI | GET/PUT, binding, autorización y Swagger | HTTP/JWT | JSON/estado/no-store | Dos operaciones |
 | DocuArchiCore | Docs/Account/Preferencias/Sidebar y openspec/changes | Coordinación | SQL, documentación y revisión integrada | Fuentes/evidencias | Unidad verificable | SCRUM-508 |
+| DocuArchiCore | DocuArchiCore.csproj | Compilación | Excluir los dos ejecutables auxiliares E2E del glob de Core | Helpers Scrum508ExistingData/Scrum508Fixture | Core sin colisiones de Program/Main | Solo composición del proyecto |
 
 
 DTOs incorpora solicitud con JsonConverter propio y respuesta de cuatro nombres JSON explícitos. Models separa identidad mínima, fila y resultado interno. Services acredita al propietario, valida 36 combinaciones y traduce resultados con AutoMapper y catálogo de errores cerrado. Repository reutiliza DbConnectionFactoryImpl, IDapperCrudEngine, QueryOptions e IDapperCrudTransactionalEngine.
@@ -23,3 +24,5 @@ API conserva [ApiController]/[Authorize], agrega filtro exclusivo para transport
 Observabilidad: cada error registra requestId, stage, operation, errorCode, metaStatus, durationMs y propietario cuando fue acreditado. Solo se publican clasificaciones y textos permitidos, sin ex.Message o SQL. Resultados fallidos conservan Cause en memoria; rollback y liberación conservan fallos secundarios y el estado de confirmación. Production mantiene el diagnóstico seguro en meta.Metadata.
 
 Fixtures MySQL 5.1 acreditados con autorización explícita y limpieza confirmada. Entrega development y reconstrucción candidata aprobadas. Límites: pendientes entrega final, siete SHA integrados, reconstrucción remota final, publicación y cierre. Las referencias DLL del contrato documental son locales y deben regenerarse en el checkout que publique.
+
+Durante la continuación de publicación, CI detectó que Core incluía los `Program.cs` de los helpers E2E independientes. Dos exclusiones `Compile Remove` en el proyecto principal eliminan las colisiones sin cambiar fuentes de los helpers ni métodos productivos. MSBuild confirmó cero fuentes de esos helpers en Core y las nueve pruebas `Scrum472DocumentationContractTests` aprobaron compilando el HEAD actual contra los satélites de la candidata. [Evidencia de publicación y corrección](Evidencias/Publicacion/2026-12-14-continuacion.json). El resultado local no sustituye la comprobación remota final.
