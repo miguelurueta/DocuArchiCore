@@ -22,4 +22,4 @@ API conserva [ApiController]/[Authorize], agrega filtro exclusivo para transport
 
 Observabilidad: cada error registra requestId, stage, operation, errorCode, metaStatus, durationMs y propietario cuando fue acreditado. Solo se publican clasificaciones y textos permitidos, sin ex.Message o SQL. Resultados fallidos conservan Cause en memoria; rollback y liberación conservan fallos secundarios y el estado de confirmación. Production mantiene el diagnóstico seguro en meta.Metadata.
 
-Fixtures MySQL 5.1 acreditados con autorización explícita y limpieza confirmada. Límites: pendiente entrega local development/final, siete SHA finales, reconstrucción, publicación y cierre. Las referencias DLL del contrato documental son locales y deben regenerarse en el checkout que publique.
+Fixtures MySQL 5.1 acreditados con autorización explícita y limpieza confirmada. Entrega development y reconstrucción candidata aprobadas. Límites: pendientes entrega final, siete SHA integrados, reconstrucción remota final, publicación y cierre. Las referencias DLL del contrato documental son locales y deben regenerarse en el checkout que publique.

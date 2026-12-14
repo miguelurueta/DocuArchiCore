@@ -1,0 +1,50 @@
+{
+  "issueKey": "SCRUM-508",
+  "stage": "development",
+  "result": "PASS",
+  "verifiedAtUtc": "2026-12-14T11:24:31.697Z",
+  "build": {
+    "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+    "exitCode": 0
+  },
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "sha": "b8ae72c954460cdd95562dfcc99cd63178e2d3ce",
+      "branch": "local-delivery/scrum-508"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "52d9f508a530a396bedc8e9844a10426a4366f8d",
+      "branch": "local-delivery/scrum-508"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "branch": "main"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sha": "016f8a6716058b293f6e4e4379f1f818f3a4d3ee",
+      "branch": "local-delivery/scrum-508"
+    },
+    {
+      "repo": "MiApp.Models",
+      "sha": "cc00ae8b5580b8c8e281e2a51f13b50758519827",
+      "branch": "local-delivery/scrum-508"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "66a44ee498b9eaaafea9172ff0bb450b6e868503",
+      "branch": "local-delivery/scrum-508"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "97a38fb3b1c6b6edba12eb582e9041e332ecc30a",
+      "branch": "local-delivery/scrum-508"
+    }
+  ],
+  "configurationPreserved": true,
+  "backupsPreserved": true,
+  "supersedes": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/entrega-local-desarrollo.json"
+}

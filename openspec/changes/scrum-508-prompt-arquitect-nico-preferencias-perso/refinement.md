@@ -40,3 +40,7 @@ La revisión y prueba de código productivo, entrega local, manifiesto final y a
 La primera ejecución del PR #813, run `49127252615`, quedó bloqueada por `OPSXJ_PLAN_POST_SNAPSHOT_NOT_ALLOWLISTED` (`functional_change_after_attestation_snapshot`): intentaba reutilizar evidencia de la publicación documental después de cambiar artefactos OpenSpec. Se conserva el manifiesto histórico de PR #812 en `Docs/Architecture/PreferenciasUsuario/Publicaciones/2026-12-12-prompt-sidebar/` y se fija una unidad nueva para el refinamiento. No se cambian workflows ni allowlists.
 
 El manifiesto de esta fase fija un snapshot de planificación y las seis dependencias backend existentes. La validación de esa unidad acredita su reconstrucción y los documentos presentes; no prueba los endpoints aún no implementados. El manifiesto final funcional debe regenerarse con los commits de implementación según la tarea 10.1.
+
+## Secuencia verificable del 14-12-2026
+
+La estrategia aprobada sigue siendo multi_repo_compatible_sequence y full_reconstruct final_pr_only. Se aclaran 10.1–10.3 como preparación de la candidata local: exigir dependencias ya publicadas antes de poder publicarlas producía una dependencia circular. 10.4 conserva expresamente la fijación de los siete SHA integrados y la reconstrucción remota final antes del merge de Core. No se marcan ejecutados publicación, merge, reconstrucción remota ni cierre; no se usan ForceIncompleteTasks ni dispensas de revisión.

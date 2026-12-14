@@ -1,13 +1,12 @@
 {
   "schemaVersion": 1,
-  "kind": "implementation_in_progress",
+  "kind": "publication_candidate_review",
   "reviewedBy": "Codex",
-  "reviewedSourceCommit": "e7b3004d639bb7b3b0a0f585d35d75fa3f7a5d1d",
-  "implementationComplete": false,
-  "reason": "Implementación y documentación revisadas; MySQL 5.1.37 autorizado aprobó nueve pruebas Repository y cinco HTTP Production. Commits satélite identificados. La integración/cierre conserva tareas pendientes.",
+  "implementationComplete": true,
+  "reason": "Revisión de candidata: cinco commits productivos, siete snapshots backend, build Release y 153 pruebas focales; entrega development y arranque real Production con Swagger/401 aprobados. Las obligaciones de integración remota y cierre permanecen en 10.4/10.5.",
   "apiErrorReview": {
     "scope": "new_api",
-    "reason": "GET y PUT /api/account/me/preferencias/sidebar; autenticación, binding, error público, correlación y composición preservando tipologías. Revisión focal de fuentes sin commit final; no sustituye la integración final requerida.",
+    "reason": "GET/PUT de preferencias revisados sobre commits satélite identificados. HTTP serializado Production, causa real MySQL 5.1, logs/sanitización y compatibilidad comprobados. Se añade arranque real Program.cs Production y prueba anónima; el merge final requiere su validación remota propia.",
     "requirements": [
       {
         "id": "ERR-01",
@@ -192,15 +191,17 @@
     "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/estado-fuentes.json",
     "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/entorno-aislado-mysql51.json",
     "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/limpieza-fixtures-mysql51.json",
-    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/entrega-local-desarrollo.json"
+    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/entrega-local-desarrollo.json",
+    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/entrega-local-desarrollo-aprobada.json",
+    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/api-gestionada-validacion.json",
+    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/limpieza-fixture-api-gestionada.json",
+    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Reconstruccion-Local/resultado.json",
+    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Reconstruccion-Local/resumen.json"
   ],
-  "pending": [
-    "Entrega local development bloqueada por DocuArchi.Api PID 30292, que mantiene DLL abiertas. Espera autorización para detener ese proceso.",
-    "Completar unidad final de siete commits, reconstrucción, publicación y entrega local final."
-  ],
+  "pending": [],
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
-    "reviewedAtUtc": "2026-12-13T20:39:50.555Z",
+    "reviewedAtUtc": "2026-12-14T11:47:47.957Z",
     "members": [
       {
         "id": "MiApp.DTOs:DTOs/Account/Preferencias/Sidebar/GuardarPreferenciaSidebarSolicitud.cs:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitudConvertidor.Read`0(ref:Utf8JsonReader,:Type,:JsonSerializerOptions)",
@@ -693,7 +694,7 @@
     ]
   },
   "skill": "backend-architecture-review",
-  "reviewedAtUtc": "2026-12-13T21:55:07.914Z",
+  "reviewedAtUtc": "2026-12-14T11:45:54.331Z",
   "requiredE2E": false,
   "repositories": [
     {
@@ -732,5 +733,11 @@
       "reviewCheckout": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-50-docuarch-scrum-508-pr"
     }
   ],
-  "findings": []
+  "findings": [],
+  "status": "passed",
+  "integrationPending": [
+    "Fijar los siete SHA resultantes de integrar dependencias y aprobar full_reconstruct remoto antes del merge Core.",
+    "Confirmar entrega local final y archive/Jira después de la integración autorizada."
+  ],
+  "planningAntecedentCommit": "e7b3004d639bb7b3b0a0f585d35d75fa3f7a5d1d"
 }

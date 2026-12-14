@@ -30,7 +30,7 @@ La comparación OpenAPI verifica igualdad de todas las operaciones/esquemas hist
 
 Las pruebas HTTP contractuales verifican código/mensaje, estados, no-store, requestId, causas conocidas/desconocidas, resultado fallido, rollback, commit incierto y sanitización de HTTP/logs antes de truncar. Las pruebas de repositorio distinguen principal/secundarios y confirmación. Revisiones ERR/LEG en architecture-review.json y validación DOC local de 157 símbolos/cuatro diagramas.
 
-Inventario ejecutado: npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope "preferencias sidebar SCRUM-508" --format json. [Resultado](Evidencias/inventario-e2e.json): cero runners específicos. No se ejecutó E2E contra cuentas operativas. UI, API gestionada, siete commits finales, reconstrucción y entrega local/publicación siguen pendientes. La validación documental acredita correspondencia del alcance, no fidelidad completa del comportamiento.
+Inventario ejecutado: npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope "preferencias sidebar SCRUM-508" --format json. [Resultado](Evidencias/inventario-e2e.json): cero runners específicos. No se ejecutó E2E contra cuentas operativas. UI, siete SHA integrados, reconstrucción remota final y publicación/cierre siguen pendientes. La validación documental acredita correspondencia del alcance, no fidelidad completa del comportamiento.
 
 ## Comandos y resultado
 
@@ -39,3 +39,11 @@ Los comandos dotnet test y resultados están registrados por suite en Evidencias
 ## Intento de entrega local de desarrollo
 
 El checkpoint aplicó los siete snapshots a los checkouts primarios y conservó respaldos/configuración; su compilación falló por MSB3027/MSB3021: DocuArchi.Api PID 30292 mantiene abiertas las DLL. [Resultado propio](Evidencias/entrega-local-desarrollo.json). Este resultado no es PASS ni full_reconstruct. El proceso preexistente no se detuvo sin autorización.
+
+## Entrega y arranque reales del 14-12-2026
+
+La entrega development aprobó la compilación de los siete checkouts con la API previa detenida: [PASS](Evidencias/entrega-local-desarrollo-aprobada.json). Se conservó configuración y respaldos. El arranque real Program.cs aprobó Swagger v1/cross-cutting y GET anónimo 401/no-store/correlación en Production usando únicamente un esquema temporal autorizado: [resultado](Evidencias/api-gestionada-validacion.json). El proceso de prueba se cerró y el esquema se eliminó: [limpieza](Evidencias/limpieza-fixture-api-gestionada.json). El diagnóstico general opcional fue omitido en esta prueba; las comprobaciones de proyecto, referencias, entrega y Swagger de api-run se ejecutaron.
+
+## Reconstrucción de la candidata local
+
+Se materializaron siete commits Git exactos en un directorio temporal separado, sin configuración privada ni archivos no versionados. Restore de solución con locked-mode y NuGet.config, build Release de los siete proyectos y 153 pruebas focales aprobadas: dto 28/28, services 74/74, repository 14/14, api 37/37. [Informe](Evidencias/Reconstruccion-Local/resultado.json) y [contadores/hash](Evidencias/Reconstruccion-Local/resumen.json). Los cuatro proyectos de prueba cubren DTOs, servicios, persistencia, modelos consumidos y API; Core/Abstractions participan en build. Esta evidencia es local y no sustituye el full_reconstruct remoto de los siete SHA integrados antes del merge de Core.

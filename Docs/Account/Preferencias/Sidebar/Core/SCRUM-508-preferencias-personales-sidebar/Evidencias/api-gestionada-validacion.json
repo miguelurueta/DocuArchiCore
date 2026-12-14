@@ -1,0 +1,58 @@
+{
+    "apiRun":  {
+                   "status":  "PASS",
+                   "command":  "api:run",
+                   "workspaceMode":  "FULL",
+                   "catalogVersion":  "2026.06.07",
+                   "apiRepo":  "DocuArchi.Api",
+                   "apiProject":  "DocuArchi.Api/DocuArchi.Api.csproj",
+                   "launchProfile":  "http",
+                   "port":  33481,
+                   "urls":  "http://127.0.0.1:33481",
+                   "swaggerUrl":  "http://127.0.0.1:33481/swagger/v1/swagger.json",
+                   "swaggerValidated":  true,
+                   "swagger":  {
+                                   "ok":  true,
+                                   "durationMs":  6501,
+                                   "message":  "Swagger OK."
+                               },
+                   "health":  {
+                                  "status":  "SKIPPED",
+                                  "message":  "Not executed."
+                              },
+                   "doctor":  {
+                                  "status":  "SKIPPED",
+                                  "exitCode":  null,
+                                  "message":  "Skipped by parameter."
+                              },
+                   "processId":  33200,
+                   "keepRunning":  true,
+                   "validateOnly":  false,
+                   "noBrowser":  true,
+                   "warnings":  [
+
+                                ],
+                   "errors":  [
+
+                              ],
+                   "durationMs":  14141
+               },
+    "issueKey":  "SCRUM-508",
+    "fixtureSchema":  "scrum508_fixture_0346cbc90eb24d668b09a22c8ab1d150",
+    "swaggerDocuments":  [
+                             "v1",
+                             "cross-cutting"
+                         ],
+    "completedAtUtc":  "2026-12-14T11:34:53.7376452Z",
+    "command":  "api-run.ps1 -IssueKey SCRUM-508 -Urls \u003cloopback\u003e -NoBrowser -KeepRunning; Swagger v1/cross-cutting y GET anónimo",
+    "startedAtUtc":  "2026-12-14T11:34:36.5552162Z",
+    "hostingEnvironment":  "Production",
+    "operationalDatabaseWrites":  false,
+    "status":  "passed",
+    "anonymousGet":  {
+                         "status":  401,
+                         "code":  "SIDEBAR_PREFERENCE_UNAUTHORIZED",
+                         "requestIdCorrelated":  true,
+                         "cacheControl":  "no-store"
+                     }
+}

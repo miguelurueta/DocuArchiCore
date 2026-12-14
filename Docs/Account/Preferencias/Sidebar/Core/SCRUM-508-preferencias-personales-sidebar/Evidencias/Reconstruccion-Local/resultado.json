@@ -1,0 +1,98 @@
+{
+    "failure":  null,
+    "origin":  "local_immutable_candidate",
+    "issueKey":  "SCRUM-508",
+    "limits":  [
+                   "Reconstrucción local desde objetos Git inmutables; no acredita disponibilidad remota ni sustituye el full_reconstruct final de CI.",
+                   "Build de siete proyectos; pruebas focales en los cuatro repositorios con contratos/servicios/persistencia/API afectados. Models y Abstractions se comprueban por compilación y consumo de sus contratos.",
+                   "MySQL 5.1.37 en esquemas sintéticos autorizados; no se modifica docuarchi."
+               ],
+    "remotePublicationVerified":  false,
+    "completedAtUtc":  "2026-12-14T11:41:24.6221826Z",
+    "startedAtUtc":  "2026-12-14T11:38:51.5979785Z",
+    "commands":  [
+                     {
+                         "exitCode":  0,
+                         "command":  "dotnet restore DocuArchiCore.sln --locked-mode --configfile NuGet.config -v quiet",
+                         "name":  "restore-solution"
+                     },
+                     {
+                         "exitCode":  0,
+                         "command":  "dotnet build DocuArchiCore.sln --configuration Release --no-restore -v quiet -p:UseSharedCompilation=false",
+                         "name":  "build-solution-release"
+                     },
+                     {
+                         "exitCode":  0,
+                         "command":  "dotnet restore C:\\Users\\maum_\\AppData\\Local\\Temp\\scrum508-candidate-8332d25e2da24404ac7fded89f9d79c2\\MiApp.DTOs\\tests\\MiApp.DTOs.Tests\\MiApp.DTOs.Tests.csproj --configfile C:\\Users\\maum_\\AppData\\Local\\Temp\\scrum508-candidate-8332d25e2da24404ac7fded89f9d79c2\\DocuArchiCore\\NuGet.config -v quiet",
+                         "name":  "restore-tests-dto"
+                     },
+                     {
+                         "exitCode":  0,
+                         "command":  "dotnet test C:\\Users\\maum_\\AppData\\Local\\Temp\\scrum508-candidate-8332d25e2da24404ac7fded89f9d79c2\\MiApp.DTOs\\tests\\MiApp.DTOs.Tests\\MiApp.DTOs.Tests.csproj --configuration Release --no-restore --filter FullyQualifiedName~PreferenciaSidebarContratoTests --logger trx;LogFileName=dto.trx --results-directory D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Evidencias\\Reconstruccion-Local -v quiet -p:UseSharedCompilation=false",
+                         "name":  "test-dto"
+                     },
+                     {
+                         "exitCode":  0,
+                         "command":  "dotnet restore C:\\Users\\maum_\\AppData\\Local\\Temp\\scrum508-candidate-8332d25e2da24404ac7fded89f9d79c2\\MiApp.Services\\tests\\MiApp.Services.Tests\\MiApp.Services.Tests.csproj --configfile C:\\Users\\maum_\\AppData\\Local\\Temp\\scrum508-candidate-8332d25e2da24404ac7fded89f9d79c2\\DocuArchiCore\\NuGet.config -v quiet",
+                         "name":  "restore-tests-services"
+                     },
+                     {
+                         "exitCode":  0,
+                         "command":  "dotnet test C:\\Users\\maum_\\AppData\\Local\\Temp\\scrum508-candidate-8332d25e2da24404ac7fded89f9d79c2\\MiApp.Services\\tests\\MiApp.Services.Tests\\MiApp.Services.Tests.csproj --configuration Release --no-restore --filter FullyQualifiedName~PreferenciaSidebarServiceTests|FullyQualifiedName~PropietarioSidebarServiceTests --logger trx;LogFileName=services.trx --results-directory D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Evidencias\\Reconstruccion-Local -v quiet -p:UseSharedCompilation=false",
+                         "name":  "test-services"
+                     },
+                     {
+                         "exitCode":  0,
+                         "command":  "dotnet restore C:\\Users\\maum_\\AppData\\Local\\Temp\\scrum508-candidate-8332d25e2da24404ac7fded89f9d79c2\\MiApp.Repository\\tests\\MiApp.Repository.Tests\\MiApp.Repository.Tests.csproj --configfile C:\\Users\\maum_\\AppData\\Local\\Temp\\scrum508-candidate-8332d25e2da24404ac7fded89f9d79c2\\DocuArchiCore\\NuGet.config -v quiet",
+                         "name":  "restore-tests-repository"
+                     },
+                     {
+                         "exitCode":  0,
+                         "command":  "dotnet test C:\\Users\\maum_\\AppData\\Local\\Temp\\scrum508-candidate-8332d25e2da24404ac7fded89f9d79c2\\MiApp.Repository\\tests\\MiApp.Repository.Tests\\MiApp.Repository.Tests.csproj --configuration Release --no-restore --filter FullyQualifiedName~PreferenciaSidebarMySqlTests|FullyQualifiedName~PreferenciaSidebarFallosTests --logger trx;LogFileName=repository.trx --results-directory D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Evidencias\\Reconstruccion-Local -v quiet -p:UseSharedCompilation=false",
+                         "name":  "test-repository"
+                     },
+                     {
+                         "exitCode":  0,
+                         "command":  "dotnet restore C:\\Users\\maum_\\AppData\\Local\\Temp\\scrum508-candidate-8332d25e2da24404ac7fded89f9d79c2\\DocuArchi.Api\\tests\\DocuArchi.Api.Tests\\DocuArchi.Api.Tests.csproj --configfile C:\\Users\\maum_\\AppData\\Local\\Temp\\scrum508-candidate-8332d25e2da24404ac7fded89f9d79c2\\DocuArchiCore\\NuGet.config -v quiet",
+                         "name":  "restore-tests-api"
+                     },
+                     {
+                         "exitCode":  0,
+                         "command":  "dotnet test C:\\Users\\maum_\\AppData\\Local\\Temp\\scrum508-candidate-8332d25e2da24404ac7fded89f9d79c2\\DocuArchi.Api\\tests\\DocuArchi.Api.Tests\\DocuArchi.Api.Tests.csproj --configuration Release --no-restore --filter FullyQualifiedName~PreferenciaSidebar --logger trx;LogFileName=api.trx --results-directory D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Evidencias\\Reconstruccion-Local -v quiet -p:UseSharedCompilation=false",
+                         "name":  "test-api"
+                     }
+                 ],
+    "nugetAudit":  "disabled for local reproducible preflight; dependency versions pinned by production locks",
+    "workspace":  "C:\\Users\\maum_\\AppData\\Local\\Temp\\scrum508-candidate-8332d25e2da24404ac7fded89f9d79c2",
+    "status":  "passed",
+    "materializedHeads":  [
+                              {
+                                  "sha":  "b8ae72c954460cdd95562dfcc99cd63178e2d3ce",
+                                  "repo":  "DocuArchiCore"
+                              },
+                              {
+                                  "sha":  "52d9f508a530a396bedc8e9844a10426a4366f8d",
+                                  "repo":  "DocuArchi.Api"
+                              },
+                              {
+                                  "sha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+                                  "repo":  "DocuArchiCore.Abstractions"
+                              },
+                              {
+                                  "sha":  "016f8a6716058b293f6e4e4379f1f818f3a4d3ee",
+                                  "repo":  "MiApp.DTOs"
+                              },
+                              {
+                                  "sha":  "cc00ae8b5580b8c8e281e2a51f13b50758519827",
+                                  "repo":  "MiApp.Models"
+                              },
+                              {
+                                  "sha":  "66a44ee498b9eaaafea9172ff0bb450b6e868503",
+                                  "repo":  "MiApp.Repository"
+                              },
+                              {
+                                  "sha":  "97a38fb3b1c6b6edba12eb582e9041e332ecc30a",
+                                  "repo":  "MiApp.Services"
+                              }
+                          ]
+}
