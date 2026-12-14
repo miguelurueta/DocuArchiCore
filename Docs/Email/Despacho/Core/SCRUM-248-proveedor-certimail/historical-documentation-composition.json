@@ -1,0 +1,528 @@
+{
+  "schemaVersion": 1,
+  "scope": "SCRUM-248 additive Repository preparation; historical contracts remain immutable. No removals or wildcard exclusions.",
+  "baselines": [
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/diagram-contract.json",
+      "sha256": "1907e74e1fd20b84c741e4b7fc3404ff455c8f0709bec940bad500c7c4127e94"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/07-Inventario-Tecnico.md",
+      "sha256": "0e692b84f76482c7e50dbbaa22a8cc96df4a281e7822ea8ec0047f7591503955"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/diagram-contract.json",
+      "sha256": "aa429ffd03e364a7d15a7a3da6f0cde1be7a895f25dceddbb9658e3a51b44d8f"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/07-Inventario-Tecnico.md",
+      "sha256": "953f5e1180978135773ca4ed0d4b000b7551d8adfcc4d97f466bea0021d86ebe"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/worker-symbols.json",
+      "sha256": "b2bcedc8f4631a0edb9d9800ddbe26dd98e20c8d0e0764067b9f2fac4f5f1752"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/07-Inventario-Tecnico.md",
+      "sha256": "d9d7df89f1f43b24a47180511cc1d9d3b2ec21c7a102566f46bf8264b6d3a748"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/email-source-inventory.json",
+      "sha256": "580f2ac5768fb5b7af86bdf765f84769f127067b14c508aab9cc44ab5de28d98"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/07-Inventario-Email-Completo.md",
+      "sha256": "6d07840f46d3c308e1563dbb6cc34715840403258b879922f1620f2026bb5e9c"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/01-Casos-De-Uso.md",
+      "sha256": "4e073c7b9481ca1be7251ca6ae7a0adeeed51314085b77764ee5c79ce666a5b6"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/02-Secuencia.md",
+      "sha256": "113fd7951bae2307c872eafd7cda42a2f63cf38430d20117769fa1d61a7b8181"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/03-Estados.md",
+      "sha256": "5753da8a66e43ff8e18515bc0e2fb26ebfdc74c76445a530d23e6094422786c5"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/04-Clases.md",
+      "sha256": "5062c17afaa5408a07f7fcadd9b15b779d7b21f45ad27037b8164dc30ca80f87"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/05-Flujo-Tecnico.txt",
+      "sha256": "e1a32f63a2dbab26acc4ed3a09c4e4df6208f6beb598590518ef802835bf74fa"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/06-Secuencia-HTTP.md",
+      "sha256": "947454ecdb71238753d6500813cda2b6967a2c8b25c216681ca9f43233b2ea0d"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/07-Secuencia-Adjuntos.md",
+      "sha256": "ff6e3ecc396cb66c3fa3a07ad16450de6a8e207eed978abc71db0e7e0aa54bd1"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/08-Secuencia-Recuperacion.md",
+      "sha256": "422d96c741656469b96185af4aa48b423cbaf5060cb3fbc05f2855c9ce98ecdc"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/09-Componentes.md",
+      "sha256": "ead67077ae34f333d209f22ceb89f5877c2eb84650095c51c80ab4d750f5eccb"
+    }
+  ],
+  "sections": {
+    "architectureSources": {
+      "additions": [
+        {
+          "repo": "MiApp.Repository",
+          "file": "Repositorio/DataAccess/DapperCrudEngine.PreparacionCertificada.cs",
+          "sha256": "a80fe7ddd95dc84728a7066bb08cea31581a193e775d832bcceea8e55e389169"
+        },
+        {
+          "repo": "MiApp.Repository",
+          "file": "Repositorio/Email/RepositorioCorreo.PreparacionCertificada.cs",
+          "sha256": "8cb2bf84caca42b6e802e3f09401e05509daa079c21bb0bdfc70b71314878a0c"
+        }
+      ],
+      "replacements": [
+        {
+          "before": {
+            "repo": "MiApp.Repository",
+            "file": "Repositorio/Email/IRepositorioCorreo.cs",
+            "sha256": "3450afa1c2bbe029ee802cc0bd89d0121d7488c5ba41f43ef5ed0697685b7a5f"
+          },
+          "after": {
+            "repo": "MiApp.Repository",
+            "file": "Repositorio/Email/IRepositorioCorreo.cs",
+            "sha256": "e45ec7864bceb82cb402e3cf5bba54651fee7e723fc850fa2541e5fff26d52bf"
+          }
+        }
+      ]
+    },
+    "architectureSymbols": {
+      "additions": [
+        {
+          "repo": "MiApp.Repository",
+          "file": "Repositorio/DataAccess/DapperCrudEngine.PreparacionCertificada.cs",
+          "owner": "MiApp.Repository.DataAccess.DapperCrudEngine",
+          "kind": "method",
+          "name": "CrearFalloPreparacionCertificada",
+          "signature": "CrearFalloPreparacionCertificada(codigo: int, causa: System.Exception? = default): MiApp.Repository.DataAccess.QueryResult<int>",
+          "identity": "M:MiApp.Repository.DataAccess.DapperCrudEngine.CrearFalloPreparacionCertificada(System.Int32,System.Exception)",
+          "parameters": "codigo: int, causa: System.Exception? = default",
+          "returns": "MiApp.Repository.DataAccess.QueryResult<int>",
+          "dependencies": [],
+          "attributes": [],
+          "required": false,
+          "description": "Conserva la causa interna y publica solo un diagnostico fijo sin informacion de SQL o conexion. Codigo interno de conflicto, esquema no soportado o fallo transaccional. Causa interna opcional que no se serializa en la respuesta publica. Fallo controlado de preparacion, sin afirmar resultado de transporte."
+        },
+        {
+          "repo": "MiApp.Repository",
+          "file": "Repositorio/DataAccess/DapperCrudEngine.PreparacionCertificada.cs",
+          "owner": "MiApp.Repository.DataAccess.DapperCrudEngine",
+          "kind": "method",
+          "name": "CrearInsercionEvidenciaPreparada",
+          "signature": "CrearInsercionEvidenciaPreparada(evidencia: MiApp.Repository.DataAccess.QueryOptions): string",
+          "identity": "M:MiApp.Repository.DataAccess.DapperCrudEngine.CrearInsercionEvidenciaPreparada(MiApp.Repository.DataAccess.QueryOptions)",
+          "parameters": "evidencia: MiApp.Repository.DataAccess.QueryOptions",
+          "returns": "string",
+          "dependencies": [],
+          "attributes": [],
+          "required": false,
+          "description": "Construye exclusivamente una insercion parametrizada en la tabla de evidencias existente. Columnas y valores preparados mediante QueryOptions. SQL con nombres de columna validados; ningun valor se concatena en el texto."
+        },
+        {
+          "repo": "MiApp.Repository",
+          "file": "Repositorio/DataAccess/DapperCrudEngine.PreparacionCertificada.cs",
+          "owner": "MiApp.Repository.DataAccess.DapperCrudEngine",
+          "kind": "method",
+          "name": "PrepararEvidenciasCertificadasAtomicoAsync",
+          "signature": "PrepararEvidenciasCertificadasAtomicoAsync(reserva: MiApp.Repository.DataAccess.QueryOptions, evidencias: System.Collections.Generic.IReadOnlyList<MiApp.Repository.DataAccess.QueryOptions>, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.Repository.DataAccess.QueryResult<int>>",
+          "identity": "M:MiApp.Repository.DataAccess.DapperCrudEngine.PrepararEvidenciasCertificadasAtomicoAsync(MiApp.Repository.DataAccess.QueryOptions,System.Collections.Generic.IReadOnlyList{MiApp.Repository.DataAccess.QueryOptions},System.Threading.CancellationToken)",
+          "parameters": "reserva: MiApp.Repository.DataAccess.QueryOptions, evidencias: System.Collections.Generic.IReadOnlyList<MiApp.Repository.DataAccess.QueryOptions>, cancellationToken: System.Threading.CancellationToken = default",
+          "returns": "System.Threading.Tasks.Task<MiApp.Repository.DataAccess.QueryResult<int>>",
+          "dependencies": [],
+          "attributes": [],
+          "required": false,
+          "description": "Serializa la preparacion con el estado/intento del Outbox y confirma sus evidencias en InnoDB. Filtros de la instantanea persistida y valores de reclamacion. Registros iniciales del mismo alias; no incluye resultados remotos. Cancelacion del llamador, propagada a SQL y commit. Resultado con uno para ganador y cero para reserva perdida; fallo 409, 412 o 500 controlado."
+        },
+        {
+          "repo": "MiApp.Repository",
+          "file": "Repositorio/DataAccess/DapperCrudEngine.PreparacionCertificada.cs",
+          "owner": "MiApp.Repository.DataAccess.IDapperPreparacionCertificada",
+          "kind": "method",
+          "name": "PrepararEvidenciasCertificadasAtomicoAsync",
+          "signature": "PrepararEvidenciasCertificadasAtomicoAsync(reserva: MiApp.Repository.DataAccess.QueryOptions, evidencias: System.Collections.Generic.IReadOnlyList<MiApp.Repository.DataAccess.QueryOptions>, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.Repository.DataAccess.QueryResult<int>>",
+          "identity": "M:MiApp.Repository.DataAccess.IDapperPreparacionCertificada.PrepararEvidenciasCertificadasAtomicoAsync(MiApp.Repository.DataAccess.QueryOptions,System.Collections.Generic.IReadOnlyList{MiApp.Repository.DataAccess.QueryOptions},System.Threading.CancellationToken)",
+          "parameters": "reserva: MiApp.Repository.DataAccess.QueryOptions, evidencias: System.Collections.Generic.IReadOnlyList<MiApp.Repository.DataAccess.QueryOptions>, cancellationToken: System.Threading.CancellationToken = default",
+          "returns": "System.Threading.Tasks.Task<MiApp.Repository.DataAccess.QueryResult<int>>",
+          "dependencies": [],
+          "attributes": [],
+          "required": false,
+          "description": "Reclama un Outbox y registra todas las evidencias o revierte el conjunto. Instantanea y alias del Outbox autorizado, sin auditoria SQL generica. Filas iniciales preparadas por el llamador en el mismo alias. Cancelacion que impide confirmar una preparacion incompleta. Uno si se confirma, cero si otro proceso gano, o un fallo controlado sin envio."
+        },
+        {
+          "repo": "MiApp.Repository",
+          "file": "Repositorio/DataAccess/DapperCrudEngine.PreparacionCertificada.cs",
+          "owner": "MiApp.Repository.DataAccess.DapperCrudEngine",
+          "kind": "class",
+          "name": "DapperCrudEngine",
+          "signature": "MiApp.Repository.DataAccess.DapperCrudEngine",
+          "identity": "T:MiApp.Repository.DataAccess.DapperCrudEngine",
+          "parameters": "No aplica",
+          "returns": "No aplica",
+          "dependencies": [
+            "MiApp.Repository.DataAccess.IDapperCrudDispatchTransactionEngine",
+            "MiApp.Repository.DataAccess.IDapperCrudEngine",
+            "MiApp.Repository.DataAccess.IDapperCrudTransactionalEngine",
+            "MiApp.Repository.DataAccess.IDapperPreparacionCertificada",
+            "object"
+          ],
+          "attributes": [],
+          "required": false,
+          "description": "Declaración implementada; consultar el archivo fuente."
+        },
+        {
+          "repo": "MiApp.Repository",
+          "file": "Repositorio/DataAccess/DapperCrudEngine.PreparacionCertificada.cs",
+          "owner": "MiApp.Repository.DataAccess.IDapperPreparacionCertificada",
+          "kind": "interface",
+          "name": "IDapperPreparacionCertificada",
+          "signature": "MiApp.Repository.DataAccess.IDapperPreparacionCertificada",
+          "identity": "T:MiApp.Repository.DataAccess.IDapperPreparacionCertificada",
+          "parameters": "No aplica",
+          "returns": "No aplica",
+          "dependencies": [],
+          "attributes": [],
+          "required": false,
+          "description": "Expone la reclamacion y persistencia local conjunta de evidencias ya preparadas, sin transporte."
+        },
+        {
+          "repo": "MiApp.Repository",
+          "file": "Repositorio/Email/IRepositorioCorreo.cs",
+          "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "kind": "method",
+          "name": "PrepararEnvioCertificadoAtomicoAsync",
+          "signature": "PrepararEnvioCertificadoAtomicoAsync(outbox: MiApp.Models.Models.Email.RaEmailOutbox, evidencias: System.Collections.Generic.IReadOnlyList<MiApp.Models.Models.Email.RaEmailEvidenciaCertificada>, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<bool>>",
+          "identity": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.PrepararEnvioCertificadoAtomicoAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList{MiApp.Models.Models.Email.RaEmailEvidenciaCertificada},System.String,System.Int32,System.String,System.Threading.CancellationToken)",
+          "parameters": "outbox: MiApp.Models.Models.Email.RaEmailOutbox, evidencias: System.Collections.Generic.IReadOnlyList<MiApp.Models.Models.Email.RaEmailEvidenciaCertificada>, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default",
+          "returns": "System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<bool>>",
+          "dependencies": [],
+          "attributes": [],
+          "required": false,
+          "description": "Reclama el Outbox y guarda evidencias iniciales en una transaccion local, sin transporte. Instantanea persistida previa, con remitente y clave de empresa confiables. Filas iniciales ya preparadas, sin identificadores remotos ni documentos legales. Estado enviable observado. Version observada de la reclamacion. Alias comun de la transaccion. Cancelacion del llamador. True para ganador, false para reserva perdida o fallo controlado si no esta soportado."
+        },
+        {
+          "repo": "MiApp.Repository",
+          "file": "Repositorio/Email/RepositorioCorreo.PreparacionCertificada.cs",
+          "owner": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+          "kind": "method",
+          "name": "PrepararEnvioCertificadoAtomicoAsync",
+          "signature": "PrepararEnvioCertificadoAtomicoAsync(outbox: MiApp.Models.Models.Email.RaEmailOutbox, evidencias: System.Collections.Generic.IReadOnlyList<MiApp.Models.Models.Email.RaEmailEvidenciaCertificada>, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<bool>>",
+          "identity": "M:MiApp.Repository.Repositorio.Email.RepositorioCorreo.PrepararEnvioCertificadoAtomicoAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList{MiApp.Models.Models.Email.RaEmailEvidenciaCertificada},System.String,System.Int32,System.String,System.Threading.CancellationToken)",
+          "parameters": "outbox: MiApp.Models.Models.Email.RaEmailOutbox, evidencias: System.Collections.Generic.IReadOnlyList<MiApp.Models.Models.Email.RaEmailEvidenciaCertificada>, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default",
+          "returns": "System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<bool>>",
+          "dependencies": [],
+          "attributes": [],
+          "required": false,
+          "description": "Reclama un Outbox certificado y guarda un conjunto inicial ya preparado sin invocar al proveedor. Instantanea persistida previa a la reclamacion, con remitente y clave de empresa autorizados. Conjunto proporcionado por el preparador; no define normalizacion ni roles Certimail. Estado enviable observado; impide recuperar automaticamente ENVIANDO o ENVIO_INCIERTO. Version observada del Outbox, incrementada una vez si se obtiene la reserva. Alias confiable compartido por las dos tablas en la misma transaccion. Cancelacion previa o durante la transaccion local. Exito con true al preparar; exito con false si se pierde la reserva; fallo controlado para entradas, conflictos o SQL."
+        },
+        {
+          "repo": "MiApp.Repository",
+          "file": "Repositorio/Email/RepositorioCorreo.PreparacionCertificada.cs",
+          "owner": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+          "kind": "method",
+          "name": "ValidarPreparacionCertificada",
+          "signature": "ValidarPreparacionCertificada(outbox: MiApp.Models.Models.Email.RaEmailOutbox, evidencias: System.Collections.Generic.IReadOnlyList<MiApp.Models.Models.Email.RaEmailEvidenciaCertificada>, estadoEsperado: string, intentoEsperado: int, alias: string): bool",
+          "identity": "M:MiApp.Repository.Repositorio.Email.RepositorioCorreo.ValidarPreparacionCertificada(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList{MiApp.Models.Models.Email.RaEmailEvidenciaCertificada},System.String,System.Int32,System.String)",
+          "parameters": "outbox: MiApp.Models.Models.Email.RaEmailOutbox, evidencias: System.Collections.Generic.IReadOnlyList<MiApp.Models.Models.Email.RaEmailEvidenciaCertificada>, estadoEsperado: string, intentoEsperado: int, alias: string",
+          "returns": "bool",
+          "dependencies": [],
+          "attributes": [],
+          "required": false,
+          "description": "Valida coherencia local y ausencia de resultados/documentos ficticios antes de abrir una transaccion. Instantanea que debe corresponder al estado/intento observados. Filas iniciales del mismo mensaje y contexto funcional. Estado previo enviable. Version previa no negativa y que admite incremento. Alias requerido, sin decidir permisos de empresa desde datos libres. True para un conjunto coherente; no acredita contrato, normalizacion o autorizacion externa Certimail."
+        },
+        {
+          "repo": "MiApp.Repository",
+          "file": "Repositorio/Email/RepositorioCorreo.PreparacionCertificada.cs",
+          "owner": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+          "kind": "class",
+          "name": "RepositorioCorreo",
+          "signature": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+          "identity": "T:MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+          "parameters": "No aplica",
+          "returns": "No aplica",
+          "dependencies": [
+            "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+            "object"
+          ],
+          "attributes": [],
+          "required": false,
+          "description": "Declaración implementada; consultar el archivo fuente."
+        }
+      ],
+      "replacements": [
+        {
+          "before": {
+            "repo": "MiApp.Repository",
+            "file": "Repositorio/DataAccess/DapperCrudEngine.Despacho.cs",
+            "owner": "MiApp.Repository.DataAccess.DapperCrudEngine",
+            "kind": "class",
+            "name": "DapperCrudEngine",
+            "signature": "MiApp.Repository.DataAccess.DapperCrudEngine",
+            "identity": "T:MiApp.Repository.DataAccess.DapperCrudEngine",
+            "parameters": "No aplica",
+            "returns": "No aplica",
+            "dependencies": [
+              "MiApp.Repository.DataAccess.IDapperCrudDispatchTransactionEngine",
+              "MiApp.Repository.DataAccess.IDapperCrudEngine",
+              "MiApp.Repository.DataAccess.IDapperCrudTransactionalEngine",
+              "object"
+            ],
+            "attributes": [],
+            "required": false,
+            "description": "Declaración implementada; consultar el archivo fuente."
+          },
+          "after": {
+            "repo": "MiApp.Repository",
+            "file": "Repositorio/DataAccess/DapperCrudEngine.Despacho.cs",
+            "owner": "MiApp.Repository.DataAccess.DapperCrudEngine",
+            "kind": "class",
+            "name": "DapperCrudEngine",
+            "signature": "MiApp.Repository.DataAccess.DapperCrudEngine",
+            "identity": "T:MiApp.Repository.DataAccess.DapperCrudEngine",
+            "parameters": "No aplica",
+            "returns": "No aplica",
+            "dependencies": [
+              "MiApp.Repository.DataAccess.IDapperCrudDispatchTransactionEngine",
+              "MiApp.Repository.DataAccess.IDapperCrudEngine",
+              "MiApp.Repository.DataAccess.IDapperCrudTransactionalEngine",
+              "MiApp.Repository.DataAccess.IDapperPreparacionCertificada",
+              "object"
+            ],
+            "attributes": [],
+            "required": false,
+            "description": "Declaración implementada; consultar el archivo fuente."
+          }
+        },
+        {
+          "before": {
+            "repo": "MiApp.Repository",
+            "file": "Repositorio/DataAccess/DapperCrudEngine.Dispatch.cs",
+            "owner": "MiApp.Repository.DataAccess.DapperCrudEngine",
+            "kind": "class",
+            "name": "DapperCrudEngine",
+            "signature": "MiApp.Repository.DataAccess.DapperCrudEngine",
+            "identity": "T:MiApp.Repository.DataAccess.DapperCrudEngine",
+            "parameters": "No aplica",
+            "returns": "No aplica",
+            "dependencies": [
+              "MiApp.Repository.DataAccess.IDapperCrudDispatchTransactionEngine",
+              "MiApp.Repository.DataAccess.IDapperCrudEngine",
+              "MiApp.Repository.DataAccess.IDapperCrudTransactionalEngine",
+              "object"
+            ],
+            "attributes": [],
+            "required": false,
+            "description": "Declaración implementada; consultar el archivo fuente."
+          },
+          "after": {
+            "repo": "MiApp.Repository",
+            "file": "Repositorio/DataAccess/DapperCrudEngine.Dispatch.cs",
+            "owner": "MiApp.Repository.DataAccess.DapperCrudEngine",
+            "kind": "class",
+            "name": "DapperCrudEngine",
+            "signature": "MiApp.Repository.DataAccess.DapperCrudEngine",
+            "identity": "T:MiApp.Repository.DataAccess.DapperCrudEngine",
+            "parameters": "No aplica",
+            "returns": "No aplica",
+            "dependencies": [
+              "MiApp.Repository.DataAccess.IDapperCrudDispatchTransactionEngine",
+              "MiApp.Repository.DataAccess.IDapperCrudEngine",
+              "MiApp.Repository.DataAccess.IDapperCrudTransactionalEngine",
+              "MiApp.Repository.DataAccess.IDapperPreparacionCertificada",
+              "object"
+            ],
+            "attributes": [],
+            "required": false,
+            "description": "Declaración implementada; consultar el archivo fuente."
+          }
+        },
+        {
+          "before": {
+            "repo": "MiApp.Repository",
+            "file": "Repositorio/DataAccess/DapperCrudEngine.Transactions.cs",
+            "owner": "MiApp.Repository.DataAccess.DapperCrudEngine",
+            "kind": "class",
+            "name": "DapperCrudEngine",
+            "signature": "MiApp.Repository.DataAccess.DapperCrudEngine",
+            "identity": "T:MiApp.Repository.DataAccess.DapperCrudEngine",
+            "parameters": "No aplica",
+            "returns": "No aplica",
+            "dependencies": [
+              "MiApp.Repository.DataAccess.IDapperCrudDispatchTransactionEngine",
+              "MiApp.Repository.DataAccess.IDapperCrudEngine",
+              "MiApp.Repository.DataAccess.IDapperCrudTransactionalEngine",
+              "object"
+            ],
+            "attributes": [],
+            "required": false,
+            "description": "Declaración implementada; consultar el archivo fuente."
+          },
+          "after": {
+            "repo": "MiApp.Repository",
+            "file": "Repositorio/DataAccess/DapperCrudEngine.Transactions.cs",
+            "owner": "MiApp.Repository.DataAccess.DapperCrudEngine",
+            "kind": "class",
+            "name": "DapperCrudEngine",
+            "signature": "MiApp.Repository.DataAccess.DapperCrudEngine",
+            "identity": "T:MiApp.Repository.DataAccess.DapperCrudEngine",
+            "parameters": "No aplica",
+            "returns": "No aplica",
+            "dependencies": [
+              "MiApp.Repository.DataAccess.IDapperCrudDispatchTransactionEngine",
+              "MiApp.Repository.DataAccess.IDapperCrudEngine",
+              "MiApp.Repository.DataAccess.IDapperCrudTransactionalEngine",
+              "MiApp.Repository.DataAccess.IDapperPreparacionCertificada",
+              "object"
+            ],
+            "attributes": [],
+            "required": false,
+            "description": "Declaración implementada; consultar el archivo fuente."
+          }
+        },
+        {
+          "before": {
+            "repo": "MiApp.Repository",
+            "file": "Repositorio/DataAccess/DapperCrudEngine.cs",
+            "owner": "MiApp.Repository.DataAccess.DapperCrudEngine",
+            "kind": "class",
+            "name": "DapperCrudEngine",
+            "signature": "MiApp.Repository.DataAccess.DapperCrudEngine",
+            "identity": "T:MiApp.Repository.DataAccess.DapperCrudEngine",
+            "parameters": "No aplica",
+            "returns": "No aplica",
+            "dependencies": [
+              "MiApp.Repository.DataAccess.IDapperCrudDispatchTransactionEngine",
+              "MiApp.Repository.DataAccess.IDapperCrudEngine",
+              "MiApp.Repository.DataAccess.IDapperCrudTransactionalEngine",
+              "object"
+            ],
+            "attributes": [],
+            "required": false,
+            "description": "Declaración implementada; consultar el archivo fuente."
+          },
+          "after": {
+            "repo": "MiApp.Repository",
+            "file": "Repositorio/DataAccess/DapperCrudEngine.cs",
+            "owner": "MiApp.Repository.DataAccess.DapperCrudEngine",
+            "kind": "class",
+            "name": "DapperCrudEngine",
+            "signature": "MiApp.Repository.DataAccess.DapperCrudEngine",
+            "identity": "T:MiApp.Repository.DataAccess.DapperCrudEngine",
+            "parameters": "No aplica",
+            "returns": "No aplica",
+            "dependencies": [
+              "MiApp.Repository.DataAccess.IDapperCrudDispatchTransactionEngine",
+              "MiApp.Repository.DataAccess.IDapperCrudEngine",
+              "MiApp.Repository.DataAccess.IDapperCrudTransactionalEngine",
+              "MiApp.Repository.DataAccess.IDapperPreparacionCertificada",
+              "object"
+            ],
+            "attributes": [],
+            "required": false,
+            "description": "Declaración implementada; consultar el archivo fuente."
+          }
+        }
+      ]
+    },
+    "compiled244": {
+      "additions": [
+        {
+          "id": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo|PrepararEnvioCertificadoAtomicoAsync(outbox: RaEmailOutbox, evidencias: IReadOnlyList<RaEmailEvidenciaCertificada>, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>>",
+          "repo": "MiApp.Repository",
+          "file": "Repositorio/Email/IRepositorioCorreo.cs",
+          "type": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "kind": "method",
+          "name": "PrepararEnvioCertificadoAtomicoAsync",
+          "signature": "PrepararEnvioCertificadoAtomicoAsync(outbox: RaEmailOutbox, evidencias: IReadOnlyList<RaEmailEvidenciaCertificada>, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>>",
+          "structuralIdentity": null
+        },
+        {
+          "id": "MiApp.Repository.Repositorio.Email.RepositorioCorreo|PrepararEnvioCertificadoAtomicoAsync(outbox: RaEmailOutbox, evidencias: IReadOnlyList<RaEmailEvidenciaCertificada>, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>>",
+          "repo": "MiApp.Repository",
+          "file": "Repositorio/Email/RepositorioCorreo.PreparacionCertificada.cs",
+          "type": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+          "kind": "method",
+          "name": "PrepararEnvioCertificadoAtomicoAsync",
+          "signature": "PrepararEnvioCertificadoAtomicoAsync(outbox: RaEmailOutbox, evidencias: IReadOnlyList<RaEmailEvidenciaCertificada>, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>>",
+          "structuralIdentity": null
+        },
+        {
+          "id": "MiApp.Repository.Repositorio.Email.RepositorioCorreo|ValidarPreparacionCertificada(outbox: RaEmailOutbox, evidencias: IReadOnlyList<RaEmailEvidenciaCertificada>, estadoEsperado: string, intentoEsperado: int, alias: string): bool",
+          "repo": "MiApp.Repository",
+          "file": "Repositorio/Email/RepositorioCorreo.PreparacionCertificada.cs",
+          "type": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+          "kind": "method",
+          "name": "ValidarPreparacionCertificada",
+          "signature": "ValidarPreparacionCertificada(outbox: RaEmailOutbox, evidencias: IReadOnlyList<RaEmailEvidenciaCertificada>, estadoEsperado: string, intentoEsperado: int, alias: string): bool",
+          "structuralIdentity": null
+        }
+      ],
+      "replacements": []
+    },
+    "compiled245": {
+      "additions": [
+        {
+          "id": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo|PrepararEnvioCertificadoAtomicoAsync(outbox: RaEmailOutbox, evidencias: IReadOnlyList<RaEmailEvidenciaCertificada>, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>>",
+          "repo": "MiApp.Repository",
+          "file": "Repositorio/Email/IRepositorioCorreo.cs",
+          "type": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "kind": "method",
+          "name": "PrepararEnvioCertificadoAtomicoAsync",
+          "signature": "PrepararEnvioCertificadoAtomicoAsync(outbox: RaEmailOutbox, evidencias: IReadOnlyList<RaEmailEvidenciaCertificada>, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>>",
+          "structuralIdentity": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo::PrepararEnvioCertificadoAtomicoAsync`0(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList`1<MiApp.Models.Models.Email.RaEmailEvidenciaCertificada>,System.String,System.Int32,System.String,System.Threading.CancellationToken):System.Threading.Tasks.Task`1<MiApp.DTOs.DTOs.Utilidades.AppResponses`1<System.Boolean>>"
+        },
+        {
+          "id": "MiApp.Repository.Repositorio.Email.RepositorioCorreo|PrepararEnvioCertificadoAtomicoAsync(outbox: RaEmailOutbox, evidencias: IReadOnlyList<RaEmailEvidenciaCertificada>, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>>",
+          "repo": "MiApp.Repository",
+          "file": "Repositorio/Email/RepositorioCorreo.PreparacionCertificada.cs",
+          "type": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+          "kind": "method",
+          "name": "PrepararEnvioCertificadoAtomicoAsync",
+          "signature": "PrepararEnvioCertificadoAtomicoAsync(outbox: RaEmailOutbox, evidencias: IReadOnlyList<RaEmailEvidenciaCertificada>, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>>",
+          "structuralIdentity": "MiApp.Repository.Repositorio.Email.RepositorioCorreo::PrepararEnvioCertificadoAtomicoAsync`0(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList`1<MiApp.Models.Models.Email.RaEmailEvidenciaCertificada>,System.String,System.Int32,System.String,System.Threading.CancellationToken):System.Threading.Tasks.Task`1<MiApp.DTOs.DTOs.Utilidades.AppResponses`1<System.Boolean>>"
+        },
+        {
+          "id": "MiApp.Repository.Repositorio.Email.RepositorioCorreo|ValidarPreparacionCertificada(outbox: RaEmailOutbox, evidencias: IReadOnlyList<RaEmailEvidenciaCertificada>, estadoEsperado: string, intentoEsperado: int, alias: string): bool",
+          "repo": "MiApp.Repository",
+          "file": "Repositorio/Email/RepositorioCorreo.PreparacionCertificada.cs",
+          "type": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+          "kind": "method",
+          "name": "ValidarPreparacionCertificada",
+          "signature": "ValidarPreparacionCertificada(outbox: RaEmailOutbox, evidencias: IReadOnlyList<RaEmailEvidenciaCertificada>, estadoEsperado: string, intentoEsperado: int, alias: string): bool",
+          "structuralIdentity": "MiApp.Repository.Repositorio.Email.RepositorioCorreo::ValidarPreparacionCertificada`0(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList`1<MiApp.Models.Models.Email.RaEmailEvidenciaCertificada>,System.String,System.Int32,System.String):System.Boolean"
+        }
+      ],
+      "replacements": []
+    },
+    "worker246": {
+      "additions": [
+        {
+          "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "repo": "MiApp.Repository",
+          "file": "Repositorio/Email/IRepositorioCorreo.cs",
+          "kind": "method",
+          "signature": "PrepararEnvioCertificadoAtomicoAsync(outbox: RaEmailOutbox, evidencias: IReadOnlyList<RaEmailEvidenciaCertificada>, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>>"
+        }
+      ],
+      "replacements": []
+    }
+  },
+  "review": {
+    "reviewedBy": "Codex: inspected known Repository additions and current compiler output",
+    "reviewedAtUtc": "2026-12-09T22:21:03.318925+00:00",
+    "explanation": "New methods/types have separate SCRUM-248 documentation. Existing engine type entries add only IDapperPreparacionCertificada; IRepositorioCorreo source hash changes because of its additive default method. Historical symbols are neither removed nor rewritten."
+  }
+}

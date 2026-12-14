@@ -1,0 +1,12 @@
+SCRUM-248 - INCREMENTO LOCAL
+SIN TRANSPORTE - SIN ACUSE
+
+PrepararEnvioCertificadoAtomicoAsync(outbox: MiApp.Models.Models.Email.RaEmailOutbox, evidencias: System.Collections.Generic.IReadOnlyList<MiApp.Models.Models.Email.RaEmailEvidenciaCertificada>, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<bool>>
+PrepararEvidenciasCertificadasAtomicoAsync(reserva: MiApp.Repository.DataAccess.QueryOptions, evidencias: System.Collections.Generic.IReadOnlyList<MiApp.Repository.DataAccess.QueryOptions>, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.Repository.DataAccess.QueryResult<int>>
+
+VALIDACION: instantanea, alias confiable, remitente persistido, clave de empresa, estado/intento, evidencia inicial.
+RESERVA: tres tablas InnoDB; UPDATE condicional con EXISTS de idempotencia previa.
+LOTE: rechaza cualquier evidencia previa, tambien inactiva; inserta todas las filas proporcionadas.
+COMMIT: confirma ENVIANDO e intento mas uno junto con las evidencias PENDIENTE.
+ROLLBACK: revierte el lote completo y la reclamacion ante conflicto o error.
+Sin normalizacion ni unicidad global por destinatario: dependen de preparador/contrato y migracion futura.

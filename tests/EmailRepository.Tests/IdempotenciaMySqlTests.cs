@@ -15,6 +15,11 @@ public sealed class DockerFactAttribute : FactAttribute
 {
     public DockerFactAttribute()
     {
+        if (Environment.GetEnvironmentVariable("EMAIL_TEST_DISABLE_DOCKER") == "1")
+        {
+            Skip = "MySQL/Docker deshabilitado explicitamente para validar la copia limpia sin acceso a bases.";
+            return;
+        }
         if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("EMAIL_TEST_MYSQL_CONNECTION")))
             return;
         try

@@ -13,7 +13,7 @@ Se completa la tarea 8.3 con versiones inmutables de los siete repositorios, des
 
 El primer intento tuvo seis fallos por faltar `jsdom` y las dependencias del validador en la copia limpia. Se corrigió el orden del ensayo instalando desde package-lock antes de las pruebas; el resultado inicial se conserva en los logs privados. PowerShell también requirió capturar avisos nativos de npm sin tratarlos como fallos: el éxito se decide por su código de salida.
 
-[Manifiesto](../../../../../openspec/changes/scrum-246-envio-correo-decide-llama-proveedor-emai/build-manifest.json), [plan](../../../../../openspec/changes/scrum-246-envio-correo-decide-llama-proveedor-emai/validation-plan.json), [resumen y SHA](Evidencias/reconstruction-remote/summary.json), [materialización real](Evidencias/reconstruction-remote/materialization.json).
+[Manifiesto](../../../../../openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/build-manifest.json), [plan](../../../../../openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/validation-plan.json), [resumen y SHA](Evidencias/reconstruction-remote/summary.json), [materialización real](Evidencias/reconstruction-remote/materialization.json).
 
 ## Pendientes reales: 58 completas y 5 pendientes
 

@@ -84,8 +84,9 @@ public sealed class Scrum246DocumentationDiagramsContractTests
         if (Environment.GetEnvironmentVariable("SCRUM246_EXPORT_SYMBOLS") == "1")
         { File.WriteAllText(Path.Combine(Root, ".tmp/scrum246-compiled-symbols.json"), JsonSerializer.Serialize(Current(), Json)); return; }
         var symbols = JsonSerializer.Deserialize<Symbol[]>(File.ReadAllText(path), Json)!;
+        symbols = EmailDocumentationComposition.Componer(symbols, "worker246");
         var errors = Validate(symbols);
-        var inventory = File.ReadAllText(Path.Combine(Docs, "07-Inventario-Tecnico.md"));
+        var inventory = EmailDocumentationComposition.AgregarInventario(File.ReadAllText(Path.Combine(Docs, "07-Inventario-Tecnico.md")));
         foreach (var symbol in symbols)
             if (!inventory.Split('\n').Any(l => l.Contains(symbol.Owner) && l.Contains(symbol.File) && l.Contains(symbol.Signature.Replace("|", "&#124;")))) errors.Add($"07-Inventario-Tecnico.md: {symbol.Owner}: firma omitida");
         Assert.True(errors.Count == 0, string.Join('\n', errors));

@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-10",
+  "recordedAtUtc": "2026-12-10T19:05:50.401612+00:00",
+  "issue": "SCRUM-248",
+  "status": "three_readiness_points_applied",
+  "testedRemoteSnapshot": "a658c3257ec912c80326020970fc0d337a91407d",
+  "tasks": {
+    "complete": 33,
+    "total": 46,
+    "remaining": 13
+  },
+  "cleanValidation": {
+    "source": "fresh_shallow_fetches_from_manifest_remotes",
+    "heads": [
+      {
+        "sha": "a658c3257ec912c80326020970fc0d337a91407d",
+        "repo": "DocuArchiCore"
+      },
+      {
+        "sha": "c51c35f1150f73f97d57d55f43302f8b52701392",
+        "repo": "DocuArchi.Api"
+      },
+      {
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "repo": "DocuArchiCore.Abstractions"
+      },
+      {
+        "sha": "7db250c3b093b08c340d863a7a2db25ac60ec5f1",
+        "repo": "MiApp.DTOs"
+      },
+      {
+        "sha": "ede0679275325b07ac94b05639323bfd1fb7166f",
+        "repo": "MiApp.Models"
+      },
+      {
+        "sha": "0226c388ebbc5b7d3d80272278f0986de1cdb2ad",
+        "repo": "MiApp.Repository"
+      },
+      {
+        "sha": "a34517ad3b5513878ddd06713b5a597e8de62465",
+        "repo": "MiApp.Services"
+      }
+    ],
+    "tests": {
+      "failed": 0,
+      "skipped": 5,
+      "total": 343,
+      "passed": 338
+    },
+    "emailsSent": false,
+    "applicationStarted": false,
+    "workspace": "C:\\ev\\23353622",
+    "referenceHashesCompared": true,
+    "preparedReferenceBindings": 378,
+    "status": "passed",
+    "preexistingBuildOrPrivateArtifacts": 0,
+    "databaseAccessed": false
+  },
+  "documentation": {
+    "SCRUM-247-proveedor-azure-acs": {
+      "status": "passed",
+      "sourceDigest": "b278af273b2d0f80139e383eb38c22ab0cb739a7f5037d1480438d173e4895e4",
+      "symbols": 97,
+      "diagrams": 5,
+      "useCases": 4
+    },
+    "SCRUM-248-proveedor-certimail": {
+      "status": "passed",
+      "sourceDigest": "988340aa8d39fa3652435575cd037f1038ddc4da7f10dda23b0496d47dbb639b",
+      "symbols": 47,
+      "diagrams": 5,
+      "useCases": 4
+    }
+  },
+  "writerAudit": {
+    "pathsReviewed": 3,
+    "productionServicesAndApiLegacyCallers": 0,
+    "mysqlCasesExecuted": 1,
+    "mysqlFailed": 0,
+    "trxSha256": "6b0db2362764032fa4d13568826f87fb6e6ce3c923f2edc7c65808b3735b46a0",
+    "legacyBypassObservedRows": 3,
+    "globalRecipientUniquenessGuaranteed": false,
+    "newCallerGuard": "ProductionCallersDoNotBypassCertifiedPreparationWithLegacyCrud",
+    "providerStillBlocked": true
+  },
+  "toolTests": {
+    "total": 35,
+    "passed": 35,
+    "failed": 0,
+    "logSha256": "ec65c79d70636e3509df80e2ac7d5855400117895184d83f47d8f20752d8d99e"
+  },
+  "protectedDiagramsUnchanged": 9,
+  "conditionalDecisionsClosed": [
+    "1.3",
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.7",
+    "5.2",
+    "5.3",
+    "6.3",
+    "7.3"
+  ],
+  "conditionalDecisionsDeferred": [
+    "4.6",
+    "6.4"
+  ],
+  "hashes": [
+    {
+      "path": "Tools/documentation-tests/prepare-email-references.ps1",
+      "sha256": "6d8c4efabdbe448b4422a2e9ae72a396fb0c293a45a45e10d2006e360ed25d56"
+    },
+    {
+      "path": "Tools/documentation-tests/test-email-clean-checkout.ps1",
+      "sha256": "2729cade7b7f28b2eecf003541243e83cd9b0054b152137bc6f3bbbfe04132b8"
+    },
+    {
+      "path": "Tools/documentation-tests/validate-local.mjs",
+      "sha256": "84caf690238a3466b615ccd5767d13ad9b108994b8dcb5748537c317ac09f55a"
+    },
+    {
+      "path": "Tools/documentation-tests/email-reference-portability.test.mjs",
+      "sha256": "33876d3c18dd6f776bd41b1ab9cdca9605ac94afda31fb9066a742d6fe2a6c28"
+    },
+    {
+      "path": "tests/EmailRepository.Tests/CertifiedEvidenceWriterArchitectureTests.cs",
+      "sha256": "15e4886bb94d2b285ea54eb3ced7952b762ab2d5a643bf84630d5a4e888306a6"
+    },
+    {
+      "path": "tests/EmailRepository.Tests/CertifiedPreparationMySqlTests.cs",
+      "sha256": "554272d2ce00055e57314b5228ae4ca1fd2c4672f0f40145bacb5efa53ec078b"
+    },
+    {
+      "path": "tests/EmailRepository.Tests/IdempotenciaMySqlTests.cs",
+      "sha256": "c39b81b242c46e50b7480803b9b02302a957aeca8de6e4d50f711feb48fb9ed8"
+    }
+  ],
+  "earlierAttempts": [
+    "Long Windows paths rejected by PowerShell directory walker; corrected to Git inspection.",
+    "Different checkout line endings changed multiline literals in DLL; corrected to canonical tracked Git build inputs.",
+    "Generated file-local Regex names still varied until native Windows PathMap was used; two independent rebuilds then matched byte-for-byte.",
+    "MSBuild could not copy eight long-path documentation files under TEMP; switching to a new short validation path preserved all content and passed."
+  ],
+  "productionSourceChanges": false,
+  "daWrites": false,
+  "emailSent": false,
+  "newCiJobs": false,
+  "remaining": [
+    "Official Certimail contract and transport",
+    "Recipient identity/roles and definitive uniqueness/migration",
+    "Worker integration and safe result persistence/recovery",
+    "Final architecture/remote CI/merge/closure; opt-in live checks not executed"
+  ]
+}

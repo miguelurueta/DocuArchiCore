@@ -1,0 +1,1615 @@
+{
+  "connector": "MySql.Data 9.5.0",
+  "alias": "DA",
+  "readOnly": true,
+  "schemaModified": false,
+  "businessRowsReturned": false,
+  "emailSent": false,
+  "queriedUtc": "2026-11-20T22:07:37.8368664Z",
+  "clientTranslationComparison": {
+    "sameServer": true,
+    "samePort": true,
+    "sameDatabase": true,
+    "sameUser": true,
+    "samePassword": true,
+    "sourceConnector": "MySql.Data 9.5.0",
+    "failedClient": "mysql.exe 8.0.45",
+    "credentialValuesIncluded": false
+  },
+  "connectionVerified": true,
+  "database": "docuarchi",
+  "serverVersion": "5.1.37-community",
+  "environment": [
+    {
+      "Variable_name": "character_set_server",
+      "Value": "latin1"
+    },
+    {
+      "Variable_name": "collation_server",
+      "Value": "latin1_swedish_ci"
+    },
+    {
+      "Variable_name": "lower_case_table_names",
+      "Value": "1"
+    },
+    {
+      "Variable_name": "sql_mode",
+      "Value": "STRICT_TRANS_TABLES,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION"
+    },
+    {
+      "Variable_name": "tx_isolation",
+      "Value": "REPEATABLE-READ"
+    },
+    {
+      "Variable_name": "version",
+      "Value": "5.1.37-community"
+    },
+    {
+      "Variable_name": "version_comment",
+      "Value": "MySQL Community Server (GPL)"
+    }
+  ],
+  "tables": [
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "ENGINE": "InnoDB",
+      "TABLE_COLLATION": "utf8_general_ci"
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "ENGINE": "InnoDB",
+      "TABLE_COLLATION": "utf8_general_ci"
+    },
+    {
+      "TABLE_NAME": "ra_email_idempotencia",
+      "ENGINE": "InnoDB",
+      "TABLE_COLLATION": "utf8_general_ci"
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "ENGINE": "InnoDB",
+      "TABLE_COLLATION": "utf8_general_ci"
+    }
+  ],
+  "columns": [
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "COLUMN_NAME": "id_email_estado",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": "auto_increment"
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "COLUMN_NAME": "id_email_outbox",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "COLUMN_NAME": "message_id",
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "COLUMN_NAME": "correlation_id",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "COLUMN_NAME": "codigo_proceso",
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "COLUMN_NAME": "entidad_negocio",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "COLUMN_NAME": "id_entidad_negocio",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "COLUMN_NAME": "numero_radicado",
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "COLUMN_NAME": "referencia_funcional",
+      "COLUMN_TYPE": "varchar(150)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "COLUMN_NAME": "estado_envio",
+      "COLUMN_TYPE": "varchar(50)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "COLUMN_NAME": "proveedor_envio",
+      "COLUMN_TYPE": "varchar(50)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "COLUMN_NAME": "tipo_envio",
+      "COLUMN_TYPE": "varchar(50)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "COLUMN_NAME": "provider_message_id",
+      "COLUMN_TYPE": "varchar(150)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "COLUMN_NAME": "intento",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "COLUMN_NAME": "error_code",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "COLUMN_NAME": "error_message",
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "COLUMN_NAME": "observacion",
+      "COLUMN_TYPE": "varchar(500)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "COLUMN_NAME": "estado",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "1",
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "COLUMN_NAME": "created_at",
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "COLUMN_NAME": "updated_at",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "COLUMN_NAME": "created_by",
+      "COLUMN_TYPE": "varchar(50)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "id_email_evidencia_certificada",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": "auto_increment"
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "id_email_outbox",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "message_id",
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "correlation_id",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "codigo_proceso",
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "entidad_negocio",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "id_entidad_negocio",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "numero_radicado",
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "referencia_funcional",
+      "COLUMN_TYPE": "varchar(150)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "certimail_message_id",
+      "COLUMN_TYPE": "varchar(150)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "destinatario_original",
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "destinatario_certificado",
+      "COLUMN_TYPE": "varchar(300)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "ruta_acuse_pdf",
+      "COLUMN_TYPE": "varchar(500)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "ruta_cadena_custodia_xml",
+      "COLUMN_TYPE": "varchar(500)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "hash_acuse_pdf",
+      "COLUMN_TYPE": "varchar(128)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "hash_cadena_custodia_xml",
+      "COLUMN_TYPE": "varchar(128)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "fecha_envio",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "fecha_entrega",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "fecha_apertura",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "fecha_estampado_legal",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "estado_traza_smtp",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "estado_evidencia",
+      "COLUMN_TYPE": "varchar(50)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "PENDIENTE",
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "observacion",
+      "COLUMN_TYPE": "varchar(500)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "estado",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "1",
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "created_at",
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "updated_at",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "created_by",
+      "COLUMN_TYPE": "varchar(50)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_idempotencia",
+      "COLUMN_NAME": "id_email_idempotencia",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": "auto_increment"
+    },
+    {
+      "TABLE_NAME": "ra_email_idempotencia",
+      "COLUMN_NAME": "id_email_outbox",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_idempotencia",
+      "COLUMN_NAME": "idempotency_key",
+      "COLUMN_TYPE": "varchar(180)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_idempotencia",
+      "COLUMN_NAME": "message_id",
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_idempotencia",
+      "COLUMN_NAME": "correlation_id",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_idempotencia",
+      "COLUMN_NAME": "codigo_proceso",
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_idempotencia",
+      "COLUMN_NAME": "entidad_negocio",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_idempotencia",
+      "COLUMN_NAME": "id_entidad_negocio",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_idempotencia",
+      "COLUMN_NAME": "numero_radicado",
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_idempotencia",
+      "COLUMN_NAME": "referencia_funcional",
+      "COLUMN_TYPE": "varchar(150)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_idempotencia",
+      "COLUMN_NAME": "estado",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "1",
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_idempotencia",
+      "COLUMN_NAME": "created_at",
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_idempotencia",
+      "COLUMN_NAME": "updated_at",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_idempotencia",
+      "COLUMN_NAME": "created_by",
+      "COLUMN_TYPE": "varchar(50)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "id_email_outbox",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": "auto_increment"
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "id_email_proceso",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "codigo_proceso",
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "entidad_negocio",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "id_entidad_negocio",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "numero_radicado",
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "referencia_funcional",
+      "COLUMN_TYPE": "varchar(150)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "message_id",
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "correlation_id",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "idempotency_key",
+      "COLUMN_TYPE": "varchar(180)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "proveedor_envio",
+      "COLUMN_TYPE": "varchar(50)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "AZURE_ACS",
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "tipo_envio",
+      "COLUMN_TYPE": "varchar(50)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "NORMAL",
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "requiere_certificado",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "from_email",
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "from_name",
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "to_emails",
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "cc_emails",
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "bcc_emails",
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "subject",
+      "COLUMN_TYPE": "varchar(500)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "html_body",
+      "COLUMN_TYPE": "longtext",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "text_body",
+      "COLUMN_TYPE": "longtext",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "estado_envio",
+      "COLUMN_TYPE": "varchar(50)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "EN_COLA",
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "intento",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "provider_message_id",
+      "COLUMN_TYPE": "varchar(150)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "queued_at",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "last_attempt_at",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "sent_at",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "delivered_at",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "failed_at",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "error_code",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "error_message",
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "id_email_outbox_origen",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "message_id_origen",
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "tipo_operacion",
+      "COLUMN_TYPE": "varchar(30)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "ENVIO",
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "estado",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "1",
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "created_at",
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "updated_at",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "created_by",
+      "COLUMN_TYPE": "varchar(50)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "utf8",
+      "COLLATION_NAME": "utf8_general_ci",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "cantidad_adjuntos",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "CHARACTER_SET_NAME": null,
+      "COLLATION_NAME": null,
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "hash_manifiesto_adjuntos",
+      "COLUMN_TYPE": "char(64)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "CHARACTER_SET_NAME": "ascii",
+      "COLLATION_NAME": "ascii_bin",
+      "EXTRA": ""
+    }
+  ],
+  "indexes": [
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "INDEX_NAME": "fk_email_estado_proveedor",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "proveedor_envio",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "INDEX_NAME": "fk_email_estado_tipo_envio",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "tipo_envio",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "INDEX_NAME": "idx_email_estado_correlation_id",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "correlation_id",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "INDEX_NAME": "idx_email_estado_entidad",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "entidad_negocio",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "INDEX_NAME": "idx_email_estado_entidad",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "id_entidad_negocio",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "INDEX_NAME": "idx_email_estado_estado_envio",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "estado_envio",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "INDEX_NAME": "idx_email_estado_message_id",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "message_id",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "INDEX_NAME": "idx_email_estado_numero_radicado",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "numero_radicado",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "INDEX_NAME": "idx_email_estado_outbox",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_email_outbox",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "INDEX_NAME": "idx_email_estado_referencia_funcional",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "referencia_funcional",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_email_estado",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "INDEX_NAME": "idx_email_evidencia_certimail",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "certimail_message_id",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "INDEX_NAME": "idx_email_evidencia_correlation_id",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "correlation_id",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "INDEX_NAME": "idx_email_evidencia_entidad",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "entidad_negocio",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "INDEX_NAME": "idx_email_evidencia_entidad",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "id_entidad_negocio",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "INDEX_NAME": "idx_email_evidencia_estado",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "estado_evidencia",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "INDEX_NAME": "idx_email_evidencia_message_id",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "message_id",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "INDEX_NAME": "idx_email_evidencia_numero_radicado",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "numero_radicado",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "INDEX_NAME": "idx_email_evidencia_outbox",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_email_outbox",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_email_evidencia_certificada",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_idempotencia",
+      "INDEX_NAME": "idx_email_idempotencia_correlation_id",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "correlation_id",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_idempotencia",
+      "INDEX_NAME": "idx_email_idempotencia_entidad",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "entidad_negocio",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_idempotencia",
+      "INDEX_NAME": "idx_email_idempotencia_entidad",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "id_entidad_negocio",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_idempotencia",
+      "INDEX_NAME": "idx_email_idempotencia_message_id",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "message_id",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_idempotencia",
+      "INDEX_NAME": "idx_email_idempotencia_numero_radicado",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "numero_radicado",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_idempotencia",
+      "INDEX_NAME": "idx_email_idempotencia_outbox",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_email_outbox",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_idempotencia",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_email_idempotencia",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_idempotencia",
+      "INDEX_NAME": "uq_email_idempotencia_key",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "idempotency_key",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "INDEX_NAME": "fk_email_outbox_proveedor",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "proveedor_envio",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "INDEX_NAME": "fk_email_outbox_tipo_envio",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "tipo_envio",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "INDEX_NAME": "idx_email_outbox_codigo_proceso",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "codigo_proceso",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "INDEX_NAME": "idx_email_outbox_correlation_id",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "correlation_id",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "INDEX_NAME": "idx_email_outbox_entidad",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "entidad_negocio",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "INDEX_NAME": "idx_email_outbox_entidad",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "id_entidad_negocio",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "INDEX_NAME": "idx_email_outbox_estado_envio",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "estado_envio",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "INDEX_NAME": "idx_email_outbox_idempotency_key",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "idempotency_key",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "INDEX_NAME": "idx_email_outbox_message_origen",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "message_id_origen",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "INDEX_NAME": "idx_email_outbox_numero_radicado",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "numero_radicado",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "INDEX_NAME": "idx_email_outbox_origen",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_email_outbox_origen",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "INDEX_NAME": "idx_email_outbox_proceso",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_email_proceso",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "INDEX_NAME": "idx_email_outbox_referencia_funcional",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "referencia_funcional",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "INDEX_NAME": "idx_email_outbox_tipo_operacion",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "tipo_operacion",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_email_outbox",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "INDEX_NAME": "uq_email_outbox_message_id",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "message_id",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    }
+  ],
+  "foreignKeys": [
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "COLUMN_NAME": "id_email_outbox",
+      "CONSTRAINT_NAME": "fk_email_estado_outbox",
+      "REFERENCED_TABLE_NAME": "ra_email_outbox",
+      "REFERENCED_COLUMN_NAME": "id_email_outbox"
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "COLUMN_NAME": "proveedor_envio",
+      "CONSTRAINT_NAME": "fk_email_estado_proveedor",
+      "REFERENCED_TABLE_NAME": "ra_email_proveedor",
+      "REFERENCED_COLUMN_NAME": "codigo"
+    },
+    {
+      "TABLE_NAME": "ra_email_estado",
+      "COLUMN_NAME": "tipo_envio",
+      "CONSTRAINT_NAME": "fk_email_estado_tipo_envio",
+      "REFERENCED_TABLE_NAME": "ra_email_tipo_envio",
+      "REFERENCED_COLUMN_NAME": "codigo"
+    },
+    {
+      "TABLE_NAME": "ra_email_evidencia_certificada",
+      "COLUMN_NAME": "id_email_outbox",
+      "CONSTRAINT_NAME": "fk_email_evidencia_outbox",
+      "REFERENCED_TABLE_NAME": "ra_email_outbox",
+      "REFERENCED_COLUMN_NAME": "id_email_outbox"
+    },
+    {
+      "TABLE_NAME": "ra_email_idempotencia",
+      "COLUMN_NAME": "id_email_outbox",
+      "CONSTRAINT_NAME": "fk_email_idempotencia_outbox",
+      "REFERENCED_TABLE_NAME": "ra_email_outbox",
+      "REFERENCED_COLUMN_NAME": "id_email_outbox"
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "id_email_outbox_origen",
+      "CONSTRAINT_NAME": "fk_email_outbox_origen",
+      "REFERENCED_TABLE_NAME": "ra_email_outbox",
+      "REFERENCED_COLUMN_NAME": "id_email_outbox"
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "id_email_proceso",
+      "CONSTRAINT_NAME": "fk_email_outbox_proceso",
+      "REFERENCED_TABLE_NAME": "ra_email_proceso",
+      "REFERENCED_COLUMN_NAME": "id_email_proceso"
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "proveedor_envio",
+      "CONSTRAINT_NAME": "fk_email_outbox_proveedor",
+      "REFERENCED_TABLE_NAME": "ra_email_proveedor",
+      "REFERENCED_COLUMN_NAME": "codigo"
+    },
+    {
+      "TABLE_NAME": "ra_email_outbox",
+      "COLUMN_NAME": "tipo_envio",
+      "CONSTRAINT_NAME": "fk_email_outbox_tipo_envio",
+      "REFERENCED_TABLE_NAME": "ra_email_tipo_envio",
+      "REFERENCED_COLUMN_NAME": "codigo"
+    }
+  ],
+  "counts": [
+    {
+      "outboxCount": 4,
+      "evidenceCount": 0
+    }
+  ],
+  "evidenceMissingParent": [
+    {
+      "rowCount": 0
+    }
+  ],
+  "evidenceDuplicateGroups": [
+    {
+      "groupCount": 0
+    }
+  ],
+  "ddl_ra_email_outbox": [
+    {
+      "Table": "ra_email_outbox",
+      "Create Table": "CREATE TABLE `ra_email_outbox` (\n  `id_email_outbox` int(10) unsigned NOT NULL AUTO_INCREMENT,\n  `id_email_proceso` int(10) unsigned DEFAULT NULL,\n  `codigo_proceso` varchar(80) DEFAULT NULL,\n  `entidad_negocio` varchar(100) DEFAULT NULL,\n  `id_entidad_negocio` varchar(100) DEFAULT NULL,\n  `numero_radicado` varchar(80) DEFAULT NULL,\n  `referencia_funcional` varchar(150) DEFAULT NULL,\n  `message_id` varchar(80) NOT NULL,\n  `correlation_id` varchar(120) NOT NULL,\n  `idempotency_key` varchar(180) DEFAULT NULL,\n  `proveedor_envio` varchar(50) NOT NULL DEFAULT 'AZURE_ACS',\n  `tipo_envio` varchar(50) NOT NULL DEFAULT 'NORMAL',\n  `requiere_certificado` int(11) NOT NULL DEFAULT '0',\n  `from_email` varchar(255) NOT NULL,\n  `from_name` varchar(255) DEFAULT NULL,\n  `to_emails` text NOT NULL,\n  `cc_emails` text,\n  `bcc_emails` text,\n  `subject` varchar(500) NOT NULL,\n  `html_body` longtext,\n  `text_body` longtext,\n  `estado_envio` varchar(50) NOT NULL DEFAULT 'EN_COLA',\n  `intento` int(11) NOT NULL DEFAULT '0',\n  `provider_message_id` varchar(150) DEFAULT NULL,\n  `queued_at` datetime DEFAULT NULL,\n  `last_attempt_at` datetime DEFAULT NULL,\n  `sent_at` datetime DEFAULT NULL,\n  `delivered_at` datetime DEFAULT NULL,\n  `failed_at` datetime DEFAULT NULL,\n  `error_code` varchar(120) DEFAULT NULL,\n  `error_message` text,\n  `id_email_outbox_origen` int(10) unsigned DEFAULT NULL,\n  `message_id_origen` varchar(80) DEFAULT NULL,\n  `tipo_operacion` varchar(30) NOT NULL DEFAULT 'ENVIO',\n  `estado` int(11) NOT NULL DEFAULT '1',\n  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `updated_at` datetime DEFAULT NULL,\n  `created_by` varchar(50) DEFAULT NULL,\n  `cantidad_adjuntos` int(10) unsigned NOT NULL DEFAULT '0',\n  `hash_manifiesto_adjuntos` char(64) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,\n  PRIMARY KEY (`id_email_outbox`),\n  UNIQUE KEY `uq_email_outbox_message_id` (`message_id`),\n  KEY `idx_email_outbox_correlation_id` (`correlation_id`),\n  KEY `idx_email_outbox_numero_radicado` (`numero_radicado`),\n  KEY `idx_email_outbox_entidad` (`entidad_negocio`,`id_entidad_negocio`),\n  KEY `idx_email_outbox_referencia_funcional` (`referencia_funcional`),\n  KEY `idx_email_outbox_codigo_proceso` (`codigo_proceso`),\n  KEY `idx_email_outbox_estado_envio` (`estado_envio`),\n  KEY `idx_email_outbox_idempotency_key` (`idempotency_key`),\n  KEY `idx_email_outbox_proceso` (`id_email_proceso`),\n  KEY `idx_email_outbox_origen` (`id_email_outbox_origen`),\n  KEY `idx_email_outbox_message_origen` (`message_id_origen`),\n  KEY `idx_email_outbox_tipo_operacion` (`tipo_operacion`),\n  KEY `fk_email_outbox_proveedor` (`proveedor_envio`),\n  KEY `fk_email_outbox_tipo_envio` (`tipo_envio`),\n  CONSTRAINT `fk_email_outbox_origen` FOREIGN KEY (`id_email_outbox_origen`) REFERENCES `ra_email_outbox` (`id_email_outbox`),\n  CONSTRAINT `fk_email_outbox_proceso` FOREIGN KEY (`id_email_proceso`) REFERENCES `ra_email_proceso` (`id_email_proceso`),\n  CONSTRAINT `fk_email_outbox_proveedor` FOREIGN KEY (`proveedor_envio`) REFERENCES `ra_email_proveedor` (`codigo`) ON UPDATE CASCADE,\n  CONSTRAINT `fk_email_outbox_tipo_envio` FOREIGN KEY (`tipo_envio`) REFERENCES `ra_email_tipo_envio` (`codigo`) ON UPDATE CASCADE\n) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8"
+    }
+  ],
+  "ddl_ra_email_evidencia_certificada": [
+    {
+      "Table": "ra_email_evidencia_certificada",
+      "Create Table": "CREATE TABLE `ra_email_evidencia_certificada` (\n  `id_email_evidencia_certificada` int(10) unsigned NOT NULL AUTO_INCREMENT,\n  `id_email_outbox` int(10) unsigned DEFAULT NULL,\n  `message_id` varchar(80) NOT NULL,\n  `correlation_id` varchar(120) NOT NULL,\n  `codigo_proceso` varchar(80) DEFAULT NULL,\n  `entidad_negocio` varchar(100) DEFAULT NULL,\n  `id_entidad_negocio` varchar(100) DEFAULT NULL,\n  `numero_radicado` varchar(80) DEFAULT NULL,\n  `referencia_funcional` varchar(150) DEFAULT NULL,\n  `certimail_message_id` varchar(150) DEFAULT NULL,\n  `destinatario_original` varchar(255) NOT NULL,\n  `destinatario_certificado` varchar(300) NOT NULL,\n  `ruta_acuse_pdf` varchar(500) DEFAULT NULL,\n  `ruta_cadena_custodia_xml` varchar(500) DEFAULT NULL,\n  `hash_acuse_pdf` varchar(128) DEFAULT NULL,\n  `hash_cadena_custodia_xml` varchar(128) DEFAULT NULL,\n  `fecha_envio` datetime DEFAULT NULL,\n  `fecha_entrega` datetime DEFAULT NULL,\n  `fecha_apertura` datetime DEFAULT NULL,\n  `fecha_estampado_legal` datetime DEFAULT NULL,\n  `estado_traza_smtp` varchar(120) DEFAULT NULL,\n  `estado_evidencia` varchar(50) NOT NULL DEFAULT 'PENDIENTE',\n  `observacion` varchar(500) DEFAULT NULL,\n  `estado` int(11) NOT NULL DEFAULT '1',\n  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `updated_at` datetime DEFAULT NULL,\n  `created_by` varchar(50) DEFAULT NULL,\n  PRIMARY KEY (`id_email_evidencia_certificada`),\n  KEY `idx_email_evidencia_outbox` (`id_email_outbox`),\n  KEY `idx_email_evidencia_message_id` (`message_id`),\n  KEY `idx_email_evidencia_correlation_id` (`correlation_id`),\n  KEY `idx_email_evidencia_numero_radicado` (`numero_radicado`),\n  KEY `idx_email_evidencia_entidad` (`entidad_negocio`,`id_entidad_negocio`),\n  KEY `idx_email_evidencia_certimail` (`certimail_message_id`),\n  KEY `idx_email_evidencia_estado` (`estado_evidencia`),\n  CONSTRAINT `fk_email_evidencia_outbox` FOREIGN KEY (`id_email_outbox`) REFERENCES `ra_email_outbox` (`id_email_outbox`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8"
+    }
+  ],
+  "ddl_ra_email_idempotencia": [
+    {
+      "Table": "ra_email_idempotencia",
+      "Create Table": "CREATE TABLE `ra_email_idempotencia` (\n  `id_email_idempotencia` int(10) unsigned NOT NULL AUTO_INCREMENT,\n  `id_email_outbox` int(10) unsigned DEFAULT NULL,\n  `idempotency_key` varchar(180) NOT NULL,\n  `message_id` varchar(80) NOT NULL,\n  `correlation_id` varchar(120) NOT NULL,\n  `codigo_proceso` varchar(80) DEFAULT NULL,\n  `entidad_negocio` varchar(100) DEFAULT NULL,\n  `id_entidad_negocio` varchar(100) DEFAULT NULL,\n  `numero_radicado` varchar(80) DEFAULT NULL,\n  `referencia_funcional` varchar(150) DEFAULT NULL,\n  `estado` int(11) NOT NULL DEFAULT '1',\n  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `updated_at` datetime DEFAULT NULL,\n  `created_by` varchar(50) DEFAULT NULL,\n  PRIMARY KEY (`id_email_idempotencia`),\n  UNIQUE KEY `uq_email_idempotencia_key` (`idempotency_key`),\n  KEY `idx_email_idempotencia_outbox` (`id_email_outbox`),\n  KEY `idx_email_idempotencia_message_id` (`message_id`),\n  KEY `idx_email_idempotencia_correlation_id` (`correlation_id`),\n  KEY `idx_email_idempotencia_numero_radicado` (`numero_radicado`),\n  KEY `idx_email_idempotencia_entidad` (`entidad_negocio`,`id_entidad_negocio`),\n  CONSTRAINT `fk_email_idempotencia_outbox` FOREIGN KEY (`id_email_outbox`) REFERENCES `ra_email_outbox` (`id_email_outbox`)\n) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8"
+    }
+  ],
+  "ddl_ra_email_estado": [
+    {
+      "Table": "ra_email_estado",
+      "Create Table": "CREATE TABLE `ra_email_estado` (\n  `id_email_estado` int(10) unsigned NOT NULL AUTO_INCREMENT,\n  `id_email_outbox` int(10) unsigned DEFAULT NULL,\n  `message_id` varchar(80) NOT NULL,\n  `correlation_id` varchar(120) NOT NULL,\n  `codigo_proceso` varchar(80) DEFAULT NULL,\n  `entidad_negocio` varchar(100) DEFAULT NULL,\n  `id_entidad_negocio` varchar(100) DEFAULT NULL,\n  `numero_radicado` varchar(80) DEFAULT NULL,\n  `referencia_funcional` varchar(150) DEFAULT NULL,\n  `estado_envio` varchar(50) NOT NULL,\n  `proveedor_envio` varchar(50) DEFAULT NULL,\n  `tipo_envio` varchar(50) DEFAULT NULL,\n  `provider_message_id` varchar(150) DEFAULT NULL,\n  `intento` int(11) DEFAULT NULL,\n  `error_code` varchar(120) DEFAULT NULL,\n  `error_message` text,\n  `observacion` varchar(500) DEFAULT NULL,\n  `estado` int(11) NOT NULL DEFAULT '1',\n  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `updated_at` datetime DEFAULT NULL,\n  `created_by` varchar(50) DEFAULT NULL,\n  PRIMARY KEY (`id_email_estado`),\n  KEY `idx_email_estado_outbox` (`id_email_outbox`),\n  KEY `idx_email_estado_message_id` (`message_id`),\n  KEY `idx_email_estado_correlation_id` (`correlation_id`),\n  KEY `idx_email_estado_numero_radicado` (`numero_radicado`),\n  KEY `idx_email_estado_entidad` (`entidad_negocio`,`id_entidad_negocio`),\n  KEY `idx_email_estado_referencia_funcional` (`referencia_funcional`),\n  KEY `idx_email_estado_estado_envio` (`estado_envio`),\n  KEY `fk_email_estado_proveedor` (`proveedor_envio`),\n  KEY `fk_email_estado_tipo_envio` (`tipo_envio`),\n  CONSTRAINT `fk_email_estado_outbox` FOREIGN KEY (`id_email_outbox`) REFERENCES `ra_email_outbox` (`id_email_outbox`),\n  CONSTRAINT `fk_email_estado_proveedor` FOREIGN KEY (`proveedor_envio`) REFERENCES `ra_email_proveedor` (`codigo`) ON UPDATE CASCADE,\n  CONSTRAINT `fk_email_estado_tipo_envio` FOREIGN KEY (`tipo_envio`) REFERENCES `ra_email_tipo_envio` (`codigo`) ON UPDATE CASCADE\n) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8"
+    }
+  ],
+  "passed": true,
+  "audit": {
+    "previousDAAccessMethodVerifiedFrom": [
+      ".local/email-tests/da-wf-readiness/runner/Program.cs",
+      ".local/email-tests/da-wf-readiness/runner/OperationalReadiness.cs",
+      ".local/email-tests/worker-da/runtime-verification.json"
+    ],
+    "previousDAConnectionVerified": true,
+    "previousWorkerVerificationFinishedUtc": "2026-11-18T19:44:45Z",
+    "newCredentialsRequired": false,
+    "cliFailureExactCauseIsolated": false,
+    "cliUtf8RetryError": 1045,
+    "nativeReaderSha256": "68422fc77e2c91d6d1431f7d27279f2aeeaa7a6669fd80eb38f95ca929dd9597",
+    "credentialValuesPublished": false,
+    "queriesLimitedTo": "SELECT/SHOW metadata and aggregates"
+  }
+}

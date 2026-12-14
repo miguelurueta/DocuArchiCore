@@ -182,6 +182,7 @@ public sealed class Scrum244DocumentationDiagramsContractTests
             return; // Generation only; subsequently run without this environment variable to validate.
         }
         var contract = JsonSerializer.Deserialize<Contract>(File.ReadAllText(path), Json)!;
+        contract = contract with { Symbols = EmailDocumentationComposition.Componer(contract.Symbols, scope.StartsWith("SCRUM-245") ? "compiled245" : "compiled244") };
         var errors = new List<string>();
         foreach (var relation in contract.Relations)
         {
@@ -220,7 +221,7 @@ public sealed class Scrum244DocumentationDiagramsContractTests
             if (!contract.Diagrams.Any(d => d.File == "Diagramas/" + file) || !File.Exists(Path.Combine(Docs, "Diagramas", file))) errors.Add($"Diagramas/{file}: diagrama requerido ausente del disco o inventario");
         // Check the actual owner/overload, not a textual method-name match. Signature includes parameter names,
         // order, nullable annotations, generic arguments, ref/out, optionality and return type.
-        var inventory = File.ReadAllText(Path.Combine(Docs, "07-Inventario-Tecnico.md"));
+        var inventory = EmailDocumentationComposition.AgregarInventario(File.ReadAllText(Path.Combine(Docs, "07-Inventario-Tecnico.md")));
         foreach (var symbol in contract.Symbols)
             if (!inventory.Contains(symbol.Signature.Replace("|", "&#124;"), StringComparison.Ordinal)) errors.Add($"07-Inventario-Tecnico.md: {symbol.Id}: firma omitida del inventario");
         if (scope.StartsWith("SCRUM-245"))
