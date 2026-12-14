@@ -1,7 +1,7 @@
 {
   "status": "passed",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-12-14T16:43:38.558Z",
+  "reviewedAtUtc": "2026-12-14T19:19:09.194Z",
   "scope": "Tooling e instrucciones documentales de OPSXJ. Sin API, SQL productivo, repos hermanos ni CI modificados.",
   "review": "Se revisaron plantilla y marcadores de nuevos cambios, exigencia por scope, bloqueo obligatorio incluso en advisory/off, llamadas por endpoint y filtros por atributos, miembros en Mermaid, evidencia legible y hashes de artefactos. Las fixtures heredadas de publicación/composición/worktrees declaran explícitamente su carácter histórico; la nueva política tiene pruebas propias de bloqueo en los tres modos. Se conserva la no aplicabilidad de tooling/contexto comprobada contra el diff real.",
   "tests": {
@@ -57,10 +57,11 @@
     "status": "passed",
     "diagrams": 10,
     "sourceDigest": "c61f60cc52a519b0f51922993c8df09cb370d5eeeb5c75ce7121ba37db75593b",
-    "reportPath": "Tools/jira-open/.opsxj/local-documentation/f004b852e8f256427d05.json",
-    "reportSha256": "d1793e617cdbe833b36bd2317c14b9701864709205808006074f78145bf4614e",
+    "reportPath": "Docs/Architecture/Core/Opsxj/SCRUM-PENDIENTE-calidad-documentacion/Evidencias/scrum508-documentacion-local.json",
+    "reportSha256": "97a62d56077ecc3ea441ec935baa6c8ada084158cfa5d82b9fb157cd7ed58778",
+    "originalCachePath": "Tools/jira-open/.opsxj/local-documentation/f004b852e8f256427d05.json",
     "output": "Evidencias/scrum508-documentacion.log",
-    "outputSha256": "ca26206012f3fe1806387466143523f7cc92265fb9a2b253a443ceb433382997"
+    "outputSha256": "685a68912a35a8710c266e1d3b6b5e4581a14fb59fdb78b625e3a4179c345f8a"
   },
   "applicability": {
     "DOC": "Revisión de tooling, reglas y evidencias. No inventar un scope Roslyn vacío.",

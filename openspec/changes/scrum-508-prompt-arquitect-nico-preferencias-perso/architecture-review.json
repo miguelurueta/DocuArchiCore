@@ -3,7 +3,7 @@
   "kind": "publication_candidate_review",
   "reviewedBy": "Codex",
   "implementationComplete": true,
-  "reason": "Candidata funcional sin cambios C# desde la revisión previa: 153 pruebas focales y E2E real 9/9 con 21 intercambios HTTP conservados y hashes ERR comprobados. Se incorporan correcciones documentales contrastadas y radiografia-v1 aprobada (157 símbolos, 10 diagramas, 61 miembros), más política OPSXJ con 51 pruebas documentales y seis suites focales aprobadas. La integración de dependencias, siete SHA finales, full_reconstruct remoto y entrega/cierre permanecen pendientes en 10.4/10.5.",
+  "reason": "Candidata funcional sin métodos C# modificados desde la revisión previa: 153 pruebas focales y E2E real 9/9 con 21 intercambios HTTP conservados y 24 hashes ERR comprobados. Radiografia-v1 aprobada (157 símbolos, 10 diagramas, 61 miembros) y política OPSXJ con 51 pruebas documentales y seis suites focales aprobadas. La continuación publicó los cuatro commits satélite que faltaban al manifiesto. Se revisaron dos Compile Remove exclusivos para los helpers E2E en DocuArchiCore.csproj, confirmando cero fuentes de esos helpers en Core y 9/9 Scrum472DocumentationContractTests. CI del commit corregido, integración de dependencias, siete SHA finales, full_reconstruct y entrega/cierre permanecen pendientes.",
   "apiErrorReview": {
     "scope": "new_api",
     "reason": "GET/PUT de preferencias revisados sobre commits satélite identificados. HTTP serializado Production, causa real MySQL 5.1, logs/sanitización y compatibilidad comprobados. Se añade arranque real Program.cs Production y prueba anónima; el merge final requiere su validación remota propia.",
@@ -199,7 +199,8 @@
     "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Reconstruccion-Local/resumen.json",
     "Docs/Architecture/Core/Opsxj/SCRUM-PENDIENTE-calidad-documentacion/Evidencias/validacion.json",
     "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Revision-Calidad-Documental.md",
-    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Diagramas/validacion-y-archivos.json"
+    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Diagramas/validacion-y-archivos.json",
+    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Publicacion/2026-12-14-continuacion.json"
   ],
   "pending": [],
   "codeReadabilityReview": {
@@ -697,7 +698,7 @@
     ]
   },
   "skill": "backend-architecture-review",
-  "reviewedAtUtc": "2026-12-14T16:50:22.539Z",
+  "reviewedAtUtc": "2026-12-14T19:18:37.889Z",
   "requiredE2E": true,
   "repositories": [
     {
@@ -745,8 +746,8 @@
     "Confirmar entrega local final y archive/Jira después de la integración autorizada."
   ],
   "planningAntecedentCommit": "e7b3004d639bb7b3b0a0f585d35d75fa3f7a5d1d",
-  "commitSha": "a8fe53586878772ac85315e790d76aeef2eea553",
-  "reviewedSourceCommit": "a8fe53586878772ac85315e790d76aeef2eea553",
+  "commitSha": "f89ca0fa9aedc98b9659332465a93bb5d4426a69",
+  "reviewedSourceCommit": "f89ca0fa9aedc98b9659332465a93bb5d4426a69",
   "functionalSnapshot": "b8ae72c954460cdd95562dfcc99cd63178e2d3ce",
   "e2eEvidence": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/E2E-Datos-Existentes/Ejecuciones/2026-12-14T13-39-15.480Z/resultado.json",
   "e2eReview": {
