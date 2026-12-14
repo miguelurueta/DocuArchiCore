@@ -1,6 +1,6 @@
 # SCRUM-508 — Preferencias personales del sidebar
 
-Implementación backend presente en cinco worktrees dedicados bajo .tmp/scrum508-workspace. Las pruebas de persistencia/HTTP en MySQL local 5.1.37 fueron autorizadas y aprobaron; la entrega development y el arranque real Production aprobaron. La candidata local de siete commits compila y aprueba 153 pruebas; quedan integración remota de dependencias, siete SHA finales, publicación y cierre.
+Implementación backend presente en cinco worktrees dedicados bajo .tmp/scrum508-workspace. Las pruebas de persistencia/HTTP en MySQL local 5.1.37 fueron autorizadas y aprobaron; la entrega development y el arranque real Production aprobaron. La candidata local de siete commits compila y aprueba 153 pruebas; los cinco satélites ya están fusionados con CI aprobado y los siete SHA finales están fijados. Quedan full_reconstruct remoto de esta unidad, merge Core, entrega final y cierre.
 
 - [Resumen y antecedentes](01-Resumen.md).
 - [Cambios técnicos y observabilidad](02-Cambios-Tecnicos.md).
@@ -19,3 +19,5 @@ Los cuatro diagramas canónicos y diagram-contract.json representan símbolos y 
 El cierre adopta `radiografia-v1`: diez diagramas, 61 miembros representados en clases, secuencias GET/PUT con los siete métodos de la frontera HTTP y detalle de helpers/errores. [Revisión vigente](Evidencias/Revision-Calidad-Documental.md). La [mejora general del flujo OPSXJ](../../../../../Architecture/Core/Opsxj/SCRUM-PENDIENTE-calidad-documentacion/README.md), solicitada durante esta revisión, conserva documentación y pruebas propias.
 
 [OpenSpec](../../../../../../openspec/changes/scrum-508-prompt-arquitect-nico-preferencias-perso/proposal.md), [diseño](../../../../../../openspec/changes/scrum-508-prompt-arquitect-nico-preferencias-perso/design.md), [tareas](../../../../../../openspec/changes/scrum-508-prompt-arquitect-nico-preferencias-perso/tasks.md) y [evidencia inicial](Evidencias/contexto-inicial-repos.json). Las evidencias históricas de refinamiento y del fallo MySQL 5.1 se conservan con su resultado original.
+
+[Integración final de los siete repositorios](10-Integracion.md): SHA, PR, CI y trazabilidad del cierre.

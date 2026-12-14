@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-508`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | endpoints autenticados, frontera de errores, DI y OpenAPI | pending | n/a | pending | todo |
-| DocuArchiCore | yes | implementation_required | coordinacion, pruebas integradas y documentacion SCRUM-508 | pending | https://github.com/miguelurueta/DocuArchiCore/pull/813 | pending | todo |
+| DocuArchi.Api | yes | implementation_required | endpoints autenticados, frontera de errores, DI y OpenAPI | done | https://github.com/miguelurueta/DocuArchi.Api/pull/276 | pending | merged |
+| DocuArchiCore | yes | implementation_required | coordinacion, pruebas integradas y documentacion SCRUM-508 | done | https://github.com/miguelurueta/DocuArchiCore/pull/813 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | implementation_required | contratos aditivos fusionados y verificados | done | https://github.com/miguelurueta/MiApp.DTOs/pull/214 | pending | merged |
-| MiApp.Services | yes | implementation_required | propietario acreditado, validacion y caso de uso de preferencias | pending | n/a | pending | todo |
-| MiApp.Repository | yes | implementation_required | vinculos de identidad y persistencia transaccional de revision | pending | n/a | pending | todo |
-| MiApp.Models | yes | implementation_required | modelo interno de preferencia vinculado al usuario de Gestion | done | https://github.com/miguelurueta/MiApp.Models/pull/155 | pending | ready_to_merge |
+| MiApp.Services | yes | implementation_required | propietario acreditado, validacion y caso de uso de preferencias | done | https://github.com/miguelurueta/MiApp.Services/pull/349 | pending | merged |
+| MiApp.Repository | yes | implementation_required | vinculos de identidad y persistencia transaccional de revision | done | https://github.com/miguelurueta/MiApp.Repository/pull/239 | pending | merged |
+| MiApp.Models | yes | implementation_required | modelo interno de preferencia vinculado al usuario de Gestion | done | https://github.com/miguelurueta/MiApp.Models/pull/155 | pending | merged |
 
 ## Operating Rule
 
@@ -52,7 +52,10 @@ Source: scrum-508-refinement
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | DocuArchi.Api | development_dependency | merged_base | https://github.com/miguelurueta/DocuArchi.Api.git | d91993e76f9ce940cf92753b3bf0744cfeff6248 | n/a | merged | MERGED_BASELINE |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/214 | pending | in_review |
+| MiApp.DTOs | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.DTOs.git | afb0e0942f75dd24fe21c86056278bfdea377c3a | n/a | merged | MERGED_BASELINE |
 | MiApp.Models | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Models.git | b70aa224a1fde396d353fef5a6f92fc04d1f55f3 | n/a | merged | MERGED_BASELINE |
 | MiApp.Repository | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Repository.git | 58fa487a3edc1a12194a9eda84d4885ad931cc1d | n/a | merged | MERGED_BASELINE |
 | MiApp.Services | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Services.git | ba921b0f4ca50227eb589360bb0f4ccaaa731790 | n/a | merged | MERGED_BASELINE |
+## Unidad final integrada
+
+Las filas de Dependency Resolution conservan la selección histórica congelada del plan. El manifiesto final fija los merges reales de las dependencias; Core usa el último commit funcional y permite únicamente documentación/metadata posterior. Véase [integración final](../../../Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/10-Integracion.md). Full_reconstruct de esta unidad y merge Core permanecen pendientes hasta evidencia remota.

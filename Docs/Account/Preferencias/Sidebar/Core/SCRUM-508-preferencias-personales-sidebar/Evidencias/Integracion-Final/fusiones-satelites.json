@@ -1,0 +1,131 @@
+{
+  "issueKey": "SCRUM-508",
+  "recordedAtUtc": "2026-12-14T22:13:36.439Z",
+  "repos": {
+    "MiApp.DTOs": {
+      "repo": "MiApp.DTOs",
+      "number": 214,
+      "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/214",
+      "headSha": "d9c06b2488158e3014b86ccf7cc7a9c3c894168a",
+      "runId": "49287581521",
+      "ci": "success",
+      "merged": true,
+      "mergeSha": "458ab02046eaf03faeda10389dcf634045275950",
+      "mergedAtUtc": "2026-12-14T21:19:50Z",
+      "checkedAtUtc": "2026-12-14T21:41:17.554Z"
+    },
+    "MiApp.Models": {
+      "repo": "MiApp.Models",
+      "number": 155,
+      "url": "https://github.com/miguelurueta/MiApp.Models/pull/155",
+      "headSha": "cc00ae8b5580b8c8e281e2a51f13b50758519827",
+      "runId": "49396860143",
+      "ci": "success",
+      "merged": true,
+      "mergeSha": "e67109e42d421554c197775cc8c4fa557b548064",
+      "mergedAtUtc": "2026-12-14T21:37:48Z",
+      "checkedAtUtc": "2026-12-14T21:41:17.636Z"
+    },
+    "MiApp.Repository": {
+      "repo": "MiApp.Repository",
+      "number": 239,
+      "url": "https://github.com/miguelurueta/MiApp.Repository/pull/239",
+      "headSha": "66a44ee498b9eaaafea9172ff0bb450b6e868503",
+      "runId": "49399449282",
+      "ci": "success",
+      "merged": true,
+      "mergeSha": "6c2a018bc057efcb6397faa5e412d5367785ff40",
+      "mergedAtUtc": "2026-12-14T21:51:17Z",
+      "checkedAtUtc": "2026-12-14T21:51:20.380Z"
+    },
+    "MiApp.Services": {
+      "repo": "MiApp.Services",
+      "number": 349,
+      "url": "https://github.com/miguelurueta/MiApp.Services/pull/349",
+      "headSha": "97a38fb3b1c6b6edba12eb582e9041e332ecc30a",
+      "runId": "49402380864",
+      "ci": "success",
+      "merged": true,
+      "mergeSha": "45a32a4111aaad6cb56e200549100e3d12186a4b",
+      "mergedAtUtc": "2026-12-14T22:03:03Z",
+      "checkedAtUtc": "2026-12-14T22:03:07.238Z"
+    },
+    "DocuArchi.Api": {
+      "repo": "DocuArchi.Api",
+      "number": 276,
+      "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/276",
+      "headSha": "52d9f508a530a396bedc8e9844a10426a4366f8d",
+      "runId": "49404094705",
+      "ci": "success",
+      "merged": true,
+      "mergeSha": "20bc26338af01d62f86a56b35430f0f7b23abf2e",
+      "mergedAtUtc": "2026-12-14T22:13:11Z",
+      "checkedAtUtc": "2026-12-14T22:13:15.204Z"
+    }
+  },
+  "comparisons": [
+    {
+      "repo": "MiApp.DTOs",
+      "base": "d9c06b2488158e3014b86ccf7cc7a9c3c894168a",
+      "head": "458ab02046eaf03faeda10389dcf634045275950",
+      "changedFiles": 0,
+      "mergeBaseSha": "d9c06b2488158e3014b86ccf7cc7a9c3c894168a",
+      "checkedAtUtc": "2026-12-14T22:06:49.928Z"
+    },
+    {
+      "repo": "MiApp.Models",
+      "base": "cc00ae8b5580b8c8e281e2a51f13b50758519827",
+      "head": "e67109e42d421554c197775cc8c4fa557b548064",
+      "changedFiles": 0,
+      "mergeBaseSha": "cc00ae8b5580b8c8e281e2a51f13b50758519827",
+      "checkedAtUtc": "2026-12-14T22:06:49.296Z"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "base": "66a44ee498b9eaaafea9172ff0bb450b6e868503",
+      "head": "6c2a018bc057efcb6397faa5e412d5367785ff40",
+      "changedFiles": 0,
+      "mergeBaseSha": "66a44ee498b9eaaafea9172ff0bb450b6e868503",
+      "checkedAtUtc": "2026-12-14T22:06:49.283Z"
+    },
+    {
+      "repo": "MiApp.Services",
+      "base": "97a38fb3b1c6b6edba12eb582e9041e332ecc30a",
+      "head": "45a32a4111aaad6cb56e200549100e3d12186a4b",
+      "changedFiles": 0,
+      "mergeBaseSha": "97a38fb3b1c6b6edba12eb582e9041e332ecc30a",
+      "checkedAtUtc": "2026-12-14T22:06:49.253Z"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "base": "52d9f508a530a396bedc8e9844a10426a4366f8d",
+      "head": "20bc26338af01d62f86a56b35430f0f7b23abf2e",
+      "changedFiles": 0,
+      "mergeBaseSha": "52d9f508a530a396bedc8e9844a10426a4366f8d",
+      "checkedAtUtc": "2026-12-14T22:13:33.713Z"
+    }
+  ],
+  "historicalE2E": {
+    "execution": "2026-12-14T13-39-15.480Z",
+    "passed": 9,
+    "httpExchanges": 21,
+    "newExecution": false,
+    "reason": "Se conservan las entradas/salidas y tablas reales. Los merges mantienen los árboles revisados; esta integración no repite escrituras en cuentas existentes."
+  },
+  "core": {
+    "functionalSha": "f89ca0fa9aedc98b9659332465a93bb5d4426a69",
+    "headBeforeManifestUpdate": "bb579a7f2bd63ced5f1885233c11717753921514",
+    "metadataOnlySinceFunctionalPin": [
+      "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Diagramas/validacion-y-archivos.json",
+      "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/validacion-documental-local.json",
+      "Docs/Architecture/Core/Opsxj/SCRUM-PENDIENTE-calidad-documentacion/Evidencias/scrum508-documentacion-local.json",
+      "Docs/Architecture/Core/Opsxj/SCRUM-PENDIENTE-calidad-documentacion/Evidencias/scrum508-documentacion.log",
+      "Docs/Architecture/Core/Opsxj/SCRUM-PENDIENTE-calidad-documentacion/Evidencias/validacion.json",
+      "openspec/changes/scrum-508-prompt-arquitect-nico-preferencias-perso/architecture-review.json",
+      "openspec/changes/scrum-508-prompt-arquitect-nico-preferencias-perso/orchestration-state.json",
+      "openspec/changes/scrum-508-prompt-arquitect-nico-preferencias-perso/sync.md"
+    ],
+    "finalRemoteReconstruction": "pending",
+    "merge": "pending"
+  }
+}

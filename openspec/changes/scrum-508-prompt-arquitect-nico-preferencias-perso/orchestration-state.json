@@ -6,7 +6,7 @@
   "flowRunId": "679ea271e24c41509d4b5de00573522f",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-13T15:22:10.2336953Z",
-  "updatedAtUtc": "2026-12-14T21:32:51.134Z",
+  "updatedAtUtc": "2026-12-14T22:13:35.392Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -21,26 +21,26 @@
       ],
       "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/276",
+        "number": 276,
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
+        "runId": "49404094705",
+        "conclusion": "success",
+        "dependencySha": "MiApp.DTOs=458ab02046eaf03faeda10389dcf634045275950;MiApp.Models=e67109e42d421554c197775cc8c4fa557b548064;MiApp.Repository=6c2a018bc057efcb6397faa5e412d5367785ff40;MiApp.Services=45a32a4111aaad6cb56e200549100e3d12186a4b",
+        "lastCheckedAtUtc": "2026-12-14T22:13:15.204Z",
         "errorCode": "",
         "nextAction": ""
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "20bc26338af01d62f86a56b35430f0f7b23abf2e",
+        "mergedAtUtc": "2026-12-14T22:13:11Z"
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "merged"
     },
     {
       "name": "DocuArchiCore",
@@ -64,18 +64,18 @@
         "mode": "full_reconstruct",
         "runId": "",
         "conclusion": "pending",
-        "dependencySha": "",
+        "dependencySha": "DocuArchi.Api=20bc26338af01d62f86a56b35430f0f7b23abf2e;MiApp.DTOs=458ab02046eaf03faeda10389dcf634045275950;MiApp.Models=e67109e42d421554c197775cc8c4fa557b548064;MiApp.Repository=6c2a018bc057efcb6397faa5e412d5367785ff40;MiApp.Services=45a32a4111aaad6cb56e200549100e3d12186a4b",
         "lastCheckedAtUtc": "",
         "errorCode": "",
-        "nextAction": ""
+        "nextAction": "Aprobar full_reconstruct remoto de los siete SHA finales antes de fusionar Core #813."
       },
       "merge": {
         "sha": "",
         "mergedAtUtc": ""
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "in_review"
     },
     {
       "name": "DocuArchiCore.Abstractions",
@@ -152,7 +152,7 @@
         "runId": "49287581521",
         "conclusion": "success",
         "dependencySha": "",
-        "lastCheckedAtUtc": "2026-12-14T21:27:46.907Z",
+        "lastCheckedAtUtc": "2026-12-14T21:41:17.554Z",
         "errorCode": "",
         "nextAction": ""
       },
@@ -176,26 +176,26 @@
       ],
       "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/349",
+        "number": 349,
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
+        "runId": "49402380864",
+        "conclusion": "success",
+        "dependencySha": "MiApp.DTOs=458ab02046eaf03faeda10389dcf634045275950;MiApp.Models=e67109e42d421554c197775cc8c4fa557b548064;MiApp.Repository=6c2a018bc057efcb6397faa5e412d5367785ff40",
+        "lastCheckedAtUtc": "2026-12-14T22:03:07.238Z",
         "errorCode": "",
         "nextAction": ""
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "45a32a4111aaad6cb56e200549100e3d12186a4b",
+        "mergedAtUtc": "2026-12-14T22:03:03Z"
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "merged"
     },
     {
       "name": "MiApp.Repository",
@@ -208,26 +208,26 @@
       ],
       "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/239",
+        "number": 239,
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
+        "runId": "49399449282",
+        "conclusion": "success",
+        "dependencySha": "MiApp.DTOs=458ab02046eaf03faeda10389dcf634045275950;MiApp.Models=e67109e42d421554c197775cc8c4fa557b548064",
+        "lastCheckedAtUtc": "2026-12-14T21:51:20.380Z",
         "errorCode": "",
         "nextAction": ""
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "6c2a018bc057efcb6397faa5e412d5367785ff40",
+        "mergedAtUtc": "2026-12-14T21:51:17Z"
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "merged"
     },
     {
       "name": "MiApp.Models",
@@ -241,24 +241,24 @@
       "pr": {
         "url": "https://github.com/miguelurueta/MiApp.Models/pull/155",
         "number": 155,
-        "state": "ready_to_merge"
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
         "runId": "49396860143",
         "conclusion": "success",
         "dependencySha": "MiApp.DTOs=458ab02046eaf03faeda10389dcf634045275950",
-        "lastCheckedAtUtc": "2026-12-14T21:32:51.133Z",
+        "lastCheckedAtUtc": "2026-12-14T21:41:17.636Z",
         "errorCode": "",
-        "nextAction": "Fusionar Models #155 cuando esté autorizado; CI aprobado contra DTOs main 458ab02 y Models cc00ae8."
+        "nextAction": ""
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "e67109e42d421554c197775cc8c4fa557b548064",
+        "mergedAtUtc": "2026-12-14T21:37:48Z"
       },
       "opsNew": "done",
       "opsArchive": "pending",
-      "status": "ready_to_merge"
+      "status": "merged"
     }
   ],
   "dependencyResolution": {
