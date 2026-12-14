@@ -1,743 +1,750 @@
 {
-  "schemaVersion": 1,
-  "kind": "publication_candidate_review",
-  "reviewedBy": "Codex",
-  "implementationComplete": true,
-  "reason": "Revisión de candidata: cinco commits productivos, siete snapshots backend, build Release y 153 pruebas focales; entrega development y arranque real Production con Swagger/401 aprobados. Las obligaciones de integración remota y cierre permanecen en 10.4/10.5.",
-  "apiErrorReview": {
-    "scope": "new_api",
-    "reason": "GET/PUT de preferencias revisados sobre commits satélite identificados. HTTP serializado Production, causa real MySQL 5.1, logs/sanitización y compatibilidad comprobados. Se añade arranque real Program.cs Production y prueba anónima; el merge final requiere su validación remota propia.",
-    "requirements": [
-      {
-        "id": "ERR-01",
-        "status": "passed",
-        "explanation": "VerificarErrorAsync observa message y errors[].Code estables, UserMessage funcional, data null y meta.RequestId idéntico a X-Request-Id; el éxito conserva OK y los cinco campos del sobre.",
-        "code": {
-          "path": ".tmp/scrum508-workspace/MiApp.Services/Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs",
-          "sha256": "e5e52b4a2a7615002b2cbb728d0492c8f48968bed96a8f62b50375565f87306a"
-        },
-        "test": {
-          "path": ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarHttpProductionTests.cs",
-          "sha256": "d2160a3565c42a1497312d1598b9c7f7fd8197df9a428978d54b647aec07c68e"
-        },
-        "result": {
-          "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-sidebar-continuacion.trx",
-          "sha256": "54fbf8d008343fe3a0bf80ca12f9deb65b617445e5910ff705b7c5d022b341ac"
-        },
-        "testCommand": "dotnet test .tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~PreferenciaSidebarHttpProductionTests --logger \"trx;LogFileName=http-production-sidebar-continuacion.trx\" --results-directory Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas -v minimal -p:UseSharedCompilation=false",
-        "testOutcome": "passed"
-      },
-      {
-        "id": "ERR-02",
-        "status": "passed",
-        "explanation": "FallosProductionPublicanDiagnosticoSeguroYCausaCorrelacionada observa Stage/Operation/TechnicalDetail, DEPENDENCY_TIMEOUT para causa conocida y ausencia de TechnicalCode inventado para causa desconocida; resultado fallido conserva EngineErrorCode.",
-        "code": {
-          "path": ".tmp/scrum508-workspace/MiApp.Services/Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs",
-          "sha256": "e5e52b4a2a7615002b2cbb728d0492c8f48968bed96a8f62b50375565f87306a"
-        },
-        "test": {
-          "path": ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarHttpProductionTests.cs",
-          "sha256": "d2160a3565c42a1497312d1598b9c7f7fd8197df9a428978d54b647aec07c68e"
-        },
-        "result": {
-          "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-sidebar-continuacion.trx",
-          "sha256": "54fbf8d008343fe3a0bf80ca12f9deb65b617445e5910ff705b7c5d022b341ac"
-        },
-        "testCommand": "dotnet test .tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~PreferenciaSidebarHttpProductionTests --logger \"trx;LogFileName=http-production-sidebar-continuacion.trx\" --results-directory Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas -v minimal -p:UseSharedCompilation=false",
-        "testOutcome": "passed"
-      },
-      {
-        "id": "ERR-03",
-        "status": "passed",
-        "explanation": "La cadena principal conserva DatabaseOperationDiagnosticException/FalloResultadoSidebarException/Cause. PreferenciaSidebarFallosTests acredita causa principal, resultado sin excepción y secundarios; FalloRealDelMotorConservaCausaHastaHttpSinConfundirAusencia observa SCHEMA_UNAVAILABLE del MySqlException real en HTTP. Las pruebas HTTP distinguen rollback y commit incierto. La propagación real también se verificó por HTTP sobre MySQL 5.1.37 autorizado (5/5).",
-        "code": {
-          "path": ".tmp/scrum508-workspace/MiApp.Repository/Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs",
-          "sha256": "623cfb79b875a55dca06ec9c25c0bcb6099a052d1b192c15cf4aa984cd96e5d3"
-        },
-        "test": {
-          "path": ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarPersistenciaHttpTests.cs",
-          "sha256": "31cc82a76448bb31a81b250d5a27c12cf87f6a7c7d43a617388786dbab05d8f1"
-        },
-        "result": {
-          "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-mysql51-autorizada.trx",
-          "sha256": "e90a78ef3ac049d12c9dd3b00160f1beae8893718f37e4428d37578e13e84bbb"
-        },
-        "testCommand": "$env:SCRUM508_MYSQL_FIXTURE_CONFIG=(Resolve-Path ../DocuArchi.Api/appsettings.Production.json).Path; dotnet test .tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~PreferenciaSidebarPersistenciaHttpTests --logger \"trx;LogFileName=http-production-mysql51-autorizada.trx\" --results-directory Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas -v quiet -p:UseSharedCompilation=false",
-        "testOutcome": "passed",
-        "supportingEvidence": [
-          {
-            "path": ".tmp/scrum508-workspace/MiApp.Repository/tests/MiApp.Repository.Tests/PreferenciaSidebarFallosTests.cs",
-            "sha256": "625d2c53d93e30d05df882e3ffc258c8bb698fc673d25e904787032e9ea3488e"
-          },
-          {
-            "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/persistencia-fallos.trx",
-            "sha256": "fa57ff2bfd2ed657967432a18011cebd851cd9ec8d5e86b43680d18814a3ab32"
-          }
-        ]
-      },
-      {
-        "id": "ERR-04",
-        "status": "passed",
-        "explanation": "La fábrica admite solo clasificaciones y mensajes controlados antes de cualquier truncado. Las causas de prueba contienen un prefijo de 900 caracteres seguido de password, SQL, ruta y correo; las aserciones prohíben esos contenidos en HTTP y logs.",
-        "code": {
-          "path": ".tmp/scrum508-workspace/MiApp.Services/Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs",
-          "sha256": "e5e52b4a2a7615002b2cbb728d0492c8f48968bed96a8f62b50375565f87306a"
-        },
-        "test": {
-          "path": ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarHttpProductionTests.cs",
-          "sha256": "d2160a3565c42a1497312d1598b9c7f7fd8197df9a428978d54b647aec07c68e"
-        },
-        "result": {
-          "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-sidebar-continuacion.trx",
-          "sha256": "54fbf8d008343fe3a0bf80ca12f9deb65b617445e5910ff705b7c5d022b341ac"
-        },
-        "testCommand": "dotnet test .tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~PreferenciaSidebarHttpProductionTests --logger \"trx;LogFileName=http-production-sidebar-continuacion.trx\" --results-directory Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas -v minimal -p:UseSharedCompilation=false",
-        "testOutcome": "passed"
-      },
-      {
-        "id": "ERR-05",
-        "status": "passed",
-        "explanation": "Las aserciones relacionan X-Request-Id/meta.RequestId y el evento de fábrica con stage, usuarioId, durationMs y metaStatus. La plantilla productiva incluye operation/errorCode. No se pasa la excepción al logger.",
-        "code": {
-          "path": ".tmp/scrum508-workspace/MiApp.Services/Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs",
-          "sha256": "e5e52b4a2a7615002b2cbb728d0492c8f48968bed96a8f62b50375565f87306a"
-        },
-        "test": {
-          "path": ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarHttpProductionTests.cs",
-          "sha256": "d2160a3565c42a1497312d1598b9c7f7fd8197df9a428978d54b647aec07c68e"
-        },
-        "result": {
-          "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-sidebar-continuacion.trx",
-          "sha256": "54fbf8d008343fe3a0bf80ca12f9deb65b617445e5910ff705b7c5d022b341ac"
-        },
-        "testCommand": "dotnet test .tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~PreferenciaSidebarHttpProductionTests --logger \"trx;LogFileName=http-production-sidebar-continuacion.trx\" --results-directory Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas -v minimal -p:UseSharedCompilation=false",
-        "testOutcome": "passed"
-      },
-      {
-        "id": "ERR-06",
-        "status": "passed",
-        "explanation": "El host de prueba usa EnvironmentName Production, Kestrel y JWT real; los errores serializados publican diagnóstico permitido y no-store sin páginas Development ni stdout.",
-        "code": {
-          "path": ".tmp/scrum508-workspace/MiApp.Services/Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs",
-          "sha256": "e5e52b4a2a7615002b2cbb728d0492c8f48968bed96a8f62b50375565f87306a"
-        },
-        "test": {
-          "path": ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarHttpProductionTests.cs",
-          "sha256": "d2160a3565c42a1497312d1598b9c7f7fd8197df9a428978d54b647aec07c68e"
-        },
-        "result": {
-          "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-sidebar-continuacion.trx",
-          "sha256": "54fbf8d008343fe3a0bf80ca12f9deb65b617445e5910ff705b7c5d022b341ac"
-        },
-        "testCommand": "dotnet test .tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~PreferenciaSidebarHttpProductionTests --logger \"trx;LogFileName=http-production-sidebar-continuacion.trx\" --results-directory Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas -v minimal -p:UseSharedCompilation=false",
-        "testOutcome": "passed"
-      },
-      {
-        "id": "ERR-07",
-        "status": "passed",
-        "explanation": "API nueva. Se inspeccionaron AppResponses, JsonSerializerOptions con PropertyNamingPolicy null y la resolución de HTTP status del nuevo componente. DecoradorPreserva401Y403HistoricosDeTipologias prueba 401/403 históricos; PreferenciaSidebarComposicionTests conserva todas las operaciones y esquemas existentes en v1/cross-cutting.",
-        "code": {
-          "path": ".tmp/scrum508-workspace/MiApp.Services/Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs",
-          "sha256": "e5e52b4a2a7615002b2cbb728d0492c8f48968bed96a8f62b50375565f87306a"
-        },
-        "test": {
-          "path": ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarHttpProductionTests.cs",
-          "sha256": "d2160a3565c42a1497312d1598b9c7f7fd8197df9a428978d54b647aec07c68e"
-        },
-        "result": {
-          "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-sidebar-continuacion.trx",
-          "sha256": "54fbf8d008343fe3a0bf80ca12f9deb65b617445e5910ff705b7c5d022b341ac"
-        },
-        "testCommand": "dotnet test .tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~PreferenciaSidebarHttpProductionTests --logger \"trx;LogFileName=http-production-sidebar-continuacion.trx\" --results-directory Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas -v minimal -p:UseSharedCompilation=false",
-        "testOutcome": "passed",
-        "supportingEvidence": [
-          {
-            "path": ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarComposicionTests.cs",
-            "sha256": "c42fb3b487314976bbdea30eac08ae3e265b21dee3d52203fac32374e328b40c"
-          },
-          {
-            "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/composicion-openapi-sidebar.trx",
-            "sha256": "5403c5ec7a457a445e550de69ea0e51f499974441f789fe2ceb2371701fb343f"
-          }
-        ]
-      },
-      {
-        "id": "ERR-08",
-        "status": "passed",
-        "explanation": "Se ejecutaron contrato HTTP 29/29, comparación OpenAPI/DI 3/3, fallos de repositorio 5/5 y propagación real MySQL→HTTP 1/1. Se inspeccionaron aserciones y resultados. UI y API gestionada permanecen fuera de esta aprobación focal. Motor objetivo autorizado: persistencia 9/9 y HTTP Production 5/5.",
-        "code": {
-          "path": ".tmp/scrum508-workspace/MiApp.Services/Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs",
-          "sha256": "e5e52b4a2a7615002b2cbb728d0492c8f48968bed96a8f62b50375565f87306a"
-        },
-        "test": {
-          "path": ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarHttpProductionTests.cs",
-          "sha256": "d2160a3565c42a1497312d1598b9c7f7fd8197df9a428978d54b647aec07c68e"
-        },
-        "result": {
-          "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-sidebar-continuacion.trx",
-          "sha256": "54fbf8d008343fe3a0bf80ca12f9deb65b617445e5910ff705b7c5d022b341ac"
-        },
-        "testCommand": "dotnet test .tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~PreferenciaSidebarHttpProductionTests --logger \"trx;LogFileName=http-production-sidebar-continuacion.trx\" --results-directory Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas -v minimal -p:UseSharedCompilation=false",
-        "testOutcome": "passed"
-      }
-    ]
-  },
-  "evidence": [
-    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/resumen-pruebas.json",
-    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/inventario-e2e.json",
-    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/precondicion-conector.json",
-    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/legibilidad-verificada.json",
-    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/validacion-documental-local.json",
-    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/estado-fuentes.json",
-    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/entorno-aislado-mysql51.json",
-    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/limpieza-fixtures-mysql51.json",
-    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/entrega-local-desarrollo.json",
-    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/entrega-local-desarrollo-aprobada.json",
-    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/api-gestionada-validacion.json",
-    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/limpieza-fixture-api-gestionada.json",
-    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Reconstruccion-Local/resultado.json",
-    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Reconstruccion-Local/resumen.json"
-  ],
-  "pending": [],
-  "codeReadabilityReview": {
-    "reviewedBy": "Codex",
-    "reviewedAtUtc": "2026-12-14T11:47:47.957Z",
-    "members": [
-      {
-        "id": "MiApp.DTOs:DTOs/Account/Preferencias/Sidebar/GuardarPreferenciaSidebarSolicitud.cs:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitudConvertidor.Read`0(ref:Utf8JsonReader,:Type,:JsonSerializerOptions)",
-        "sourceHash": "366dec5fad37636bcd3aa8af9a012c293ca1d969e2bb0e117ed027420f70799a",
-        "nombre": "Read",
-        "line": 28,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Exige objeto JSON con tres nombres únicos, tipos exactos y revisión entera no negativa; omisión, null o campo adicional lanza JsonException controlada. El nombre se conserva por contrato externo.",
-        "nameException": {
-          "kind": "framework",
-          "reason": "Contrato impuesto por System.Text.Json.Serialization.JsonConverter<GuardarPreferenciaSidebarSolicitud>.Read. Renombrarlo rompe la implementación/override; conserva XML y semántica revisados."
-        }
-      },
-      {
-        "id": "MiApp.DTOs:DTOs/Account/Preferencias/Sidebar/GuardarPreferenciaSidebarSolicitud.cs:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitudConvertidor.Write`0(:Utf8JsonWriter,:GuardarPreferenciaSidebarSolicitud,:JsonSerializerOptions)",
-        "sourceHash": "467f95e2d86a3c761a9eff6a3a59a2c1277f0a2a6516fb0fc70c3f0920089ddc",
-        "nombre": "Write",
-        "line": 69,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Serializa los tres nombres públicos fijos sin cambiar la política JSON global. El nombre se conserva por contrato externo.",
-        "nameException": {
-          "kind": "framework",
-          "reason": "Contrato impuesto por System.Text.Json.Serialization.JsonConverter<GuardarPreferenciaSidebarSolicitud>.Write. Renombrarlo rompe la implementación/override; conserva XML y semántica revisados."
-        }
-      },
-      {
-        "id": "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/FalloResultadoSidebarException.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.FalloResultadoSidebarException.FalloResultadoSidebarException.ctor(:int,:int?,:Exception?)",
-        "sourceHash": "d58cf3c7c4f727b20cf838364c01a359cc933f03019bffa768c6ff2a245151da",
-        "nombre": "FalloResultadoSidebarException",
-        "line": 13,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Recibe y conserva las dependencias o datos del tipo FalloResultadoSidebarException para el recorrido de preferencias. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/IdentidadSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IIdentidadSidebarRepository.ConsultarModulosSidebarAsync`0(:int,:CancellationToken)",
-        "sourceHash": "b8618485feaa5b4c8963465c010802b4c0515e63099c3e31a727292fad6f5426",
-        "nombre": "ConsultarModulosSidebarAsync",
-        "line": 14,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Lee empresa y módulos del catálogo servidor; conserva los fallos y no selecciona credenciales. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/IdentidadSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IIdentidadSidebarRepository.ConsultarIdentidadSidebarAsync`0(:OrigenUsuarioSidebar,:uint,:string,:CancellationToken)",
-        "sourceHash": "e9cd10de44878d019656be910aa2d36686947a5494a63201b68f0ed312337a32",
-        "nombre": "ConsultarIdentidadSidebarAsync",
-        "line": 22,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Proyecta el vínculo directo y vigencia del origen acreditado con alias explícito; distingue ausencia de fallo técnico. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/IdentidadSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IdentidadSidebarRepository.IdentidadSidebarRepository.ctor(:IDapperCrudEngine,:IDbConnectionFactory)",
-        "sourceHash": "e1a46b5217c560a51036389c33a130cf181b4fc146a9c157f409800db9c72e04",
-        "nombre": "IdentidadSidebarRepository",
-        "line": 34,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Recibe y conserva las dependencias o datos del tipo IdentidadSidebarRepository para el recorrido de preferencias. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/IdentidadSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IdentidadSidebarRepository.ConsultarModulosSidebarAsync`0(:int,:CancellationToken)",
-        "sourceHash": "3f08bef95ba2b1abe5143950b3ff2eac7fe052273c45a0c6e1b133bb15104f68",
-        "nombre": "ConsultarModulosSidebarAsync",
-        "line": 43,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Lee empresa y módulos del catálogo servidor; conserva los fallos y no selecciona credenciales. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/IdentidadSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IdentidadSidebarRepository.ConsultarIdentidadSidebarAsync`0(:OrigenUsuarioSidebar,:uint,:string,:CancellationToken)",
-        "sourceHash": "bfe639d1870f57b36fa044f1c632c45ac7ab848296276fa55bf518c67881b140",
-        "nombre": "ConsultarIdentidadSidebarAsync",
-        "line": 77,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Proyecta el vínculo directo y vigencia del origen acreditado con alias explícito; distingue ausencia de fallo técnico. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IPreferenciaSidebarRepository.ConsultarPreferenciaSidebarAsync`0(:uint,:string,:CancellationToken)",
-        "sourceHash": "6446c201ef5f5551a4f88c181ee6a2d21fc7564b1015b5e21f264a50b59dcf10",
-        "nombre": "ConsultarPreferenciaSidebarAsync",
-        "line": 16,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Consulta el par del propietario acreditado sin insertar; defaults solo corresponden a ausencia real y los fallos mantienen su causa. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IPreferenciaSidebarRepository.GuardarPreferenciaSidebarAsync`0(:uint,:int,:string,:string,:string,:int,:CancellationToken)",
-        "sourceHash": "6b0950ec3e555a5c115baf950c14ac155b1bbde721eb3ada8944791060eb99be",
-        "nombre": "GuardarPreferenciaSidebarAsync",
-        "line": 27,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Guarda el par completo con revisión optimista y devuelve estado confirmado o rechazo; el servicio acredita al propietario antes de persistir. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.PreferenciaSidebarRepository.ctor(:IDapperCrudEngine,:IDapperCrudTransactionalEngine,:IDbConnectionFactory,:TimeProvider)",
-        "sourceHash": "7cc0b2d38e7129b205a5113f955ca28273f3a93bea564d037d2eaec7e0eaab5a",
-        "nombre": "PreferenciaSidebarRepository",
-        "line": 45,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Recibe y conserva las dependencias o datos del tipo PreferenciaSidebarRepository para el recorrido de preferencias. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.ConsultarPreferenciaSidebarAsync`0(:uint,:string,:CancellationToken)",
-        "sourceHash": "b9ee0f32e6da8f7fb936187b28e8e0a90173a4d32b95ebb484436d6163ccccbe",
-        "nombre": "ConsultarPreferenciaSidebarAsync",
-        "line": 56,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Consulta el par del propietario acreditado sin insertar; defaults solo corresponden a ausencia real y los fallos mantienen su causa. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.GuardarPreferenciaSidebarAsync`0(:uint,:int,:string,:string,:string,:int,:CancellationToken)",
-        "sourceHash": "047b12b9236c0d18159b8075b66abd49558be70d2217da37c72c6d18d76606ef",
-        "nombre": "GuardarPreferenciaSidebarAsync",
-        "line": 85,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Guarda el par completo con revisión optimista y devuelve estado confirmado o rechazo; el servicio acredita al propietario antes de persistir. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.GuardarParProtegidoAsync`0(:uint,:int,:string,:string,:string,:int,:IDbConnection,:IDbTransaction,:CancellationToken)",
-        "sourceHash": "9fa06dc0ae34c1883131c6011da08c799ad0a85fe03c64533d8f2206edad637f",
-        "nombre": "GuardarParProtegidoAsync",
-        "line": 139,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Bloquea propietario en la misma transacción, revalida empresa y vigencia, compara revisión antes del par y exige escritura/relectura exactas. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.CrearConsultaPreferencia`0(:uint,:string)",
-        "sourceHash": "28beecc8641fead7427e7b0384f04ebad488b680039b20d4ad659d13a71726ad",
-        "nombre": "CrearConsultaPreferencia",
-        "line": 196,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Construye consulta parametrizada de las seis columnas persistidas por clave canónica, sin datos de identidad externos. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.ValidarDestinoPersistencia`0(:uint,:string)",
-        "sourceHash": "b663d5c33e1ea9389c7ffe7f37efe8fb3d1720082cfbf17137a223afa19a0aa1",
-        "nombre": "ValidarDestinoPersistencia",
-        "line": 206,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Rechaza propietario cero y alias ausente o no registrado antes de abrir conexión; no permite fallback. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.ObtenerFilaUnica`1(:QueryResult<T>,:string)",
-        "sourceHash": "f9d030a1a23d3075bd84c44e644eea88fb2344f673ea6586a8b50aa5be159b6c",
-        "nombre": "ObtenerFilaUnica",
-        "line": 217,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Distingue fila única, ausencia y resultado fallido; conserva Cause y rechaza multiplicidad inesperada. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.ExigirFilaAfectada`1(:QueryResult<T>,:string)",
-        "sourceHash": "62ca644805b64bc07b3066c32bbad08db3b06e2c7145c7387a16f86616da4e6c",
-        "nombre": "ExigirFilaAfectada",
-        "line": 236,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Solo acredita Success con exactamente una fila afectada; preserva código, conteo y causa ante cualquier otro resultado. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.LiberarRecursoPersistencia`0(:IDisposable?,:string,:DatabaseOperationDiagnostics)",
-        "sourceHash": "0e96a5d55a81f6e5ebeb4a6b1e4884b2d743c5d974724306d38f5aae6d06eeff",
-        "nombre": "LiberarRecursoPersistencia",
-        "line": 251,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Libera el recurso y registra el fallo como secundario cuando ya existe una causa principal; no sustituye la confirmación del commit. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorDescriptor.primary(:string,:string,:int)",
-        "sourceHash": "504ffd64ad5e6939ac1c18a6c049fd84d53b37244a7f0eb7d33f9f29ea456c16",
-        "nombre": "PreferenciaSidebarErrorDescriptor",
-        "line": 22,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Recibe y conserva las dependencias o datos del tipo PreferenciaSidebarErrorDescriptor para el recorrido de preferencias. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorCatalog.ResolverErrorSidebar`0(:string)",
-        "sourceHash": "7480fa0cadb9f1f37f8b2c22177c6f69a16b0a66da2c834ae6ef1b83706f5dc5",
-        "nombre": "ResolverErrorSidebar",
-        "line": 30,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Traduce el catálogo cerrado de seis códigos a mensaje funcional y estado HTTP; códigos desconocidos producen error interno. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.PreferenciaSidebarErrorResponseFactory.ctor(:ILogger<PreferenciaSidebarErrorResponseFactory>)",
-        "sourceHash": "313a47dd954b6b60bbe1d8924399f914fa2fdeaa8849c82d0ef8634b257d4dd7",
-        "nombre": "PreferenciaSidebarErrorResponseFactory",
-        "line": 48,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Recibe y conserva las dependencias o datos del tipo PreferenciaSidebarErrorResponseFactory para el recorrido de preferencias. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.CrearRespuestaErrorSidebar`0(:string?,:string,:OperacionSidebar,:long,:Exception?,:uint?,:bool)",
-        "sourceHash": "60ad7ca29ec24ed1361af598cf2c82fcdc7345dd2c44a33e90c17e20787b34e5",
-        "nombre": "CrearRespuestaErrorSidebar",
-        "line": 59,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Proyecta únicamente textos permitidos y clasificaciones disponibles; conserva correlación, commit y rollback sin copiar mensajes privados. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerEstadoHttpSidebar`0(:AppResponses<PreferenciaSidebarRespuesta?>)",
-        "sourceHash": "7d6633638f3cb9ea8625603228d8948a5027b3f6c07aa91b7a9a1c978a2d1ea6",
-        "nombre": "ObtenerEstadoHttpSidebar",
-        "line": 136,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Obtiene 200 por éxito o el estado efectivo del catálogo cerrado para errores. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerCorrelacionSidebarSegura`0(:string?)",
-        "sourceHash": "c1d2bfbf775ca85cf8746a8ac599192fc3b50a5aad9f482b478e10a381c052b2",
-        "nombre": "ObtenerCorrelacionSidebarSegura",
-        "line": 142,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Valida longitud y alfabeto del identificador servidor; genera uno nuevo ante texto no admisible. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerDiagnosticoPersistenciaSidebar`0(:Exception?)",
-        "sourceHash": "a745f275461be2aa7f870e2cf36a1bbe341548d3a4e1c9a615610d46d463cdd5",
-        "nombre": "ObtenerDiagnosticoPersistenciaSidebar",
-        "line": 148,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Recorre la cadena principal hasta encontrar DatabaseOperationDiagnosticException; las causas secundarias no sustituyen la principal. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.IPreferenciaSidebarService.ConsultarPreferenciaSidebarAsync`0(:ClaimsPrincipal,:string,:CancellationToken)",
-        "sourceHash": "6ed4de5c690742a67efcedc91b6b7d63a5cfa325b79e48fe99b3134779ec1b5e",
-        "nombre": "ConsultarPreferenciaSidebarAsync",
-        "line": 19,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Consulta el par del propietario acreditado sin insertar; defaults solo corresponden a ausencia real y los fallos mantienen su causa. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.IPreferenciaSidebarService.GuardarPreferenciaSidebarAsync`0(:ClaimsPrincipal,:GuardarPreferenciaSidebarSolicitud,:string,:CancellationToken)",
-        "sourceHash": "1175092ddb5a50f7a3769d84c7fbe7deaba6f415289fdaeba3a8e07ad78a9553",
-        "nombre": "GuardarPreferenciaSidebarAsync",
-        "line": 27,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Guarda el par completo con revisión optimista y devuelve estado confirmado o rechazo; el servicio acredita al propietario antes de persistir. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.PreferenciaSidebarService.ctor(:IPropietarioSidebarService,:IPreferenciaSidebarRepository,:IMapper,:PreferenciaSidebarErrorResponseFactory)",
-        "sourceHash": "e5934c6e73a11d9022d0a391b4503175baf72f1f4cca8ed25b4db4fc90d89be6",
-        "nombre": "PreferenciaSidebarService",
-        "line": 46,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Recibe y conserva las dependencias o datos del tipo PreferenciaSidebarService para el recorrido de preferencias. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.ConsultarPreferenciaSidebarAsync`0(:ClaimsPrincipal,:string,:CancellationToken)",
-        "sourceHash": "66617619059eae420637737ee0597470d366bedda0ca4f704562f72c55555efd",
-        "nombre": "ConsultarPreferenciaSidebarAsync",
-        "line": 57,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Consulta el par del propietario acreditado sin insertar; defaults solo corresponden a ausencia real y los fallos mantienen su causa. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.GuardarPreferenciaSidebarAsync`0(:ClaimsPrincipal,:GuardarPreferenciaSidebarSolicitud,:string,:CancellationToken)",
-        "sourceHash": "fdce3411c0d4f522bae4b3b7719756c3c5688e948af9b03ef53eadcb8af56041",
-        "nombre": "GuardarPreferenciaSidebarAsync",
-        "line": 67,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Guarda el par completo con revisión optimista y devuelve estado confirmado o rechazo; el servicio acredita al propietario antes de persistir. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.EjecutarOperacionSidebarAsync`0(:ClaimsPrincipal,:string,:OperacionSidebar,:Func<PropietarioSidebar, Task<PreferenciaSidebar?>>,:bool,:CancellationToken)",
-        "sourceHash": "59c5c7e0b5548ebd5b5e53cfc3dce968165b699efe138433a67519bf94cc1e8c",
-        "nombre": "EjecutarOperacionSidebarAsync",
-        "line": 82,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Acredita principal y propietario, ejecuta el caso de uso y proyecta respuesta; conserva errores técnicos y propaga cancelación del llamador. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.GuardarParSidebarAcreditadoAsync`0(:PropietarioSidebar,:GuardarPreferenciaSidebarSolicitud,:CancellationToken)",
-        "sourceHash": "2a8bc067e3aa3876f55774a9df5c1e20e62d2decc97df1d6e1b072e463a4abe4",
-        "nombre": "GuardarParSidebarAcreditadoAsync",
-        "line": 122,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Traduce estados internos de persistencia a conflicto o prohibición y exige fila positiva antes de aceptar un guardado. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.RechazoPreferenciaSidebarException.RechazoPreferenciaSidebarException.ctor(:string,:bool)",
-        "sourceHash": "0beaeefe2994fd1678b92fcaa4ebec1da6a5e948b10e2ec014f42e0fec1de6e0",
-        "nombre": "RechazoPreferenciaSidebarException",
-        "line": 147,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Recibe y conserva las dependencias o datos del tipo RechazoPreferenciaSidebarException para el recorrido de preferencias. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Services:Service/Account/Preferencias/Sidebar/PropietarioSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.IPropietarioSidebarService.ResolverPropietarioSidebarAsync`0(:ClaimsPrincipal,:CancellationToken)",
-        "sourceHash": "596b6128d0a81b1e305b0ae32e8565a94b421e5187d21e8bfb1e4baaf4d523e3",
-        "nombre": "ResolverPropietarioSidebarAsync",
-        "line": 24,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Valida claims únicos y coherentes, catálogo, alias, vínculo directo y vigencia; rechaza propósito incompatible sin elegir relaciones inversas. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Services:Service/Account/Preferencias/Sidebar/PropietarioSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService.PropietarioSidebarService.ctor(:IIdentidadSidebarRepository,:IDbConnectionFactory)",
-        "sourceHash": "452b3d5de71020a015937f66f2789b1e20297a970d82e50e35d7f01a929a6b40",
-        "nombre": "PropietarioSidebarService",
-        "line": 36,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Recibe y conserva las dependencias o datos del tipo PropietarioSidebarService para el recorrido de preferencias. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Services:Service/Account/Preferencias/Sidebar/PropietarioSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService.ResolverPropietarioSidebarAsync`0(:ClaimsPrincipal,:CancellationToken)",
-        "sourceHash": "9382b0182fa3a0b5f649c2f58279cd733df1f9818fba31d50a2710eacb9c186f",
-        "nombre": "ResolverPropietarioSidebarAsync",
-        "line": 45,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Valida claims únicos y coherentes, catálogo, alias, vínculo directo y vigencia; rechaza propósito incompatible sin elegir relaciones inversas. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Services:Service/Account/Preferencias/Sidebar/PropietarioSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService.ObtenerClaimUnicoSidebar`0(:ClaimsPrincipal,:string)",
-        "sourceHash": "ed0cbffe917c0d2953bafae70cb0702d93e1789a3decc145b4f03849dd2cae64",
-        "nombre": "ObtenerClaimUnicoSidebar",
-        "line": 100,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Exige una única ocurrencia no vacía del claim; dos valores iguales también se rechazan. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Services:Service/Mapping/Account/PreferenciaSidebarMapping.cs:MiApp.Services.Service.Mapping.Account.PreferenciaSidebarMapping.RegistrarMapeoPreferenciaSidebar`0(:Profile)",
-        "sourceHash": "68f58ce0ce6c6bc57b902c217be0a636582710398c6b7098198421ccc0de8444",
-        "nombre": "RegistrarMapeoPreferenciaSidebar",
-        "line": 12,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Registra los cuatro campos públicos con AutoMapper; interpreta el DATETIME persistido como UTC sin exponer propietario ni creación. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "MiApp.Services:Service/Mapping/AutoMapperProfile.cs:MiApp.Services.Service.Mapping.AutoMapperProfile.AutoMapperProfile.ctor()",
-        "sourceHash": "4757f2270880f3d331a9811d9028c04a11e256d404b5bd4e7bc7414e259c75fe",
-        "nombre": "AutoMapperProfile",
-        "line": 17,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Registra mapas históricos y añade PreferenciaSidebarMapping sin reemplazar mapas existentes. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "DocuArchi.Api:Controllers/Account/Preferencias/Sidebar/PreferenciaSidebarController.cs:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController.PreferenciaSidebarController.ctor(:IPreferenciaSidebarService)",
-        "sourceHash": "b3fef5c501fd370d997c5788348069845222bd70f4f8da894d4847cd6ab3b77e",
-        "nombre": "PreferenciaSidebarController",
-        "line": 21,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Recibe y conserva las dependencias o datos del tipo PreferenciaSidebarController para el recorrido de preferencias. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "DocuArchi.Api:Controllers/Account/Preferencias/Sidebar/PreferenciaSidebarController.cs:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController.ConsultarPreferenciaSidebarAsync`0(:CancellationToken)",
-        "sourceHash": "575a534f2e6cc8e1a1447d2de18d41c945807c7f20665217e73604b45f5a9a78",
-        "nombre": "ConsultarPreferenciaSidebarAsync",
-        "line": 26,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Consulta el par del propietario acreditado sin insertar; defaults solo corresponden a ausencia real y los fallos mantienen su causa. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "DocuArchi.Api:Controllers/Account/Preferencias/Sidebar/PreferenciaSidebarController.cs:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController.GuardarPreferenciaSidebarAsync`0(:GuardarPreferenciaSidebarSolicitud,:CancellationToken)",
-        "sourceHash": "b344f7a58c64f644f731ce5f6721d0daad9b17315963ea365ba49678051c4efc",
-        "nombre": "GuardarPreferenciaSidebarAsync",
-        "line": 44,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Guarda el par completo con revisión optimista y devuelve estado confirmado o rechazo; el servicio acredita al propietario antes de persistir. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/FronteraHttpPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.FronteraHttpPreferenciaSidebar.ctor(:PreferenciaSidebarErrorResponseFactory)",
-        "sourceHash": "f0e44cb782cb1d493596ff96dcab1e8bd6e6b97d6ee0faa3811753faedb0d257",
-        "nombre": "FronteraHttpPreferenciaSidebar",
-        "line": 19,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Recibe y conserva las dependencias o datos del tipo FronteraHttpPreferenciaSidebar para el recorrido de preferencias. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/FronteraHttpPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.OnResourceExecutionAsync`0(:ResourceExecutingContext,:ResourceExecutionDelegate)",
-        "sourceHash": "9490a9f023e1664a1490d5f1b2086d0e7878491b0bf5bbe36a4f123d2ef8d297",
-        "nombre": "OnResourceExecutionAsync",
-        "line": 26,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Rechaza query y cuerpo GET antes del caso de uso; prepara no-store y correlación exclusivamente para sidebar. El nombre se conserva por contrato externo.",
-        "nameException": {
-          "kind": "framework",
-          "reason": "Contrato impuesto por Microsoft.AspNetCore.Mvc.Filters.IAsyncResourceFilter.OnResourceExecutionAsync. Renombrarlo rompe la implementación/override; conserva XML y semántica revisados."
-        }
-      },
-      {
-        "id": "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/FronteraHttpPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.OnActionExecutionAsync`0(:ActionExecutingContext,:ActionExecutionDelegate)",
-        "sourceHash": "1eba9529911fab0504a0b4c477faec3374176dbd376806e664b1dec1036be9a1",
-        "nombre": "OnActionExecutionAsync",
-        "line": 44,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Convierte binding inválido al sobre propio antes del filtro automático de ApiController, conservando la causa privada. El nombre se conserva por contrato externo.",
-        "nameException": {
-          "kind": "framework",
-          "reason": "Contrato impuesto por Microsoft.AspNetCore.Mvc.Filters.IAsyncActionFilter.OnActionExecutionAsync. Renombrarlo rompe la implementación/override; conserva XML y semántica revisados."
-        }
-      },
-      {
-        "id": "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/FronteraHttpPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.OnExceptionAsync`0(:ExceptionContext)",
-        "sourceHash": "1d57bd14af65aa5661aa43713e1fd99e776351959014e555c42b4619fe872d23",
-        "nombre": "OnExceptionAsync",
-        "line": 60,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Traduce excepciones MVC a diagnóstico seguro cuando la respuesta aún no comenzó. El nombre se conserva por contrato externo.",
-        "nameException": {
-          "kind": "framework",
-          "reason": "Contrato impuesto por Microsoft.AspNetCore.Mvc.Filters.IAsyncExceptionFilter.OnExceptionAsync. Renombrarlo rompe la implementación/override; conserva XML y semántica revisados."
-        }
-      },
-      {
-        "id": "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/FronteraHttpPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.PrepararRespuestaHttpSidebar`0(:HttpContext)",
-        "sourceHash": "4016f72ff2d08d494d8d3cfb0095e01da78a2ac9fe3b6d593813237f34c36356",
-        "nombre": "PrepararRespuestaHttpSidebar",
-        "line": 72,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Aplica Cache-Control no-store y X-Request-Id; mantiene no-store al iniciar la respuesta. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/FronteraHttpPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.ObtenerCorrelacionHttpSidebar`0(:HttpContext)",
-        "sourceHash": "f435a6d52707269441bb40db27bdbb38ce684a8cfd321d97c771df3b41f52c4a",
-        "nombre": "ObtenerCorrelacionHttpSidebar",
-        "line": 82,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Conserva o reemplaza TraceIdentifier mediante la validación segura compartida. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/FronteraHttpPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.CrearResultadoJsonSidebar`0(:AppResponses<PreferenciaSidebarRespuesta?>)",
-        "sourceHash": "642095c34dc8a670e528e247a24839627cc70e51f1cc6dd7a50d714a9726e69e",
-        "nombre": "CrearResultadoJsonSidebar",
-        "line": 91,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Produce JSON local con nombres compatibles y estado efectivo del catálogo sin cambiar opciones globales. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/FronteraHttpPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.CrearErrorFronteraSidebar`0(:HttpContext,:string?,:OperacionSidebar,:Exception?)",
-        "sourceHash": "a83283334f9ef30c40b33039fa88b1104713614cff18e317eba097004bbba50c",
-        "nombre": "CrearErrorFronteraSidebar",
-        "line": 100,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Compone el error de transporte con operación, causa privada, logging y correlación. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/ResultadoAutorizacionPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.ResultadoAutorizacionPreferenciaSidebar.ResultadoAutorizacionPreferenciaSidebar.ctor(:IAuthorizationMiddlewareResultHandler)",
-        "sourceHash": "7c6dcb9fea9d8c0ee9f2eb95404a6364674f644ae3559e0750c634f81e3a7f0b",
-        "nombre": "ResultadoAutorizacionPreferenciaSidebar",
-        "line": 17,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Recibe y conserva las dependencias o datos del tipo ResultadoAutorizacionPreferenciaSidebar para el recorrido de preferencias. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/ResultadoAutorizacionPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.ResultadoAutorizacionPreferenciaSidebar.HandleAsync`0(:RequestDelegate,:HttpContext,:AuthorizationPolicy,:PolicyAuthorizationResult)",
-        "sourceHash": "e9708d4eaad10947ff0a216fd89492d56a0a66f9d3b3125c3618801f7dfc65c7",
-        "nombre": "HandleAsync",
-        "line": 26,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Normaliza challenge/forbid solo para el controlador sidebar; delega al handler anterior las rutas ajenas y autorizaciones exitosas. El nombre se conserva por contrato externo.",
-        "nameException": {
-          "kind": "framework",
-          "reason": "Contrato impuesto por Microsoft.AspNetCore.Authorization.Policy.IAuthorizationMiddlewareResultHandler.HandleAsync. Renombrarlo rompe la implementación/override; conserva XML y semántica revisados."
-        }
-      },
-      {
-        "id": "DocuArchi.Api:Infrastructure/DependencyInjection/PreferenciasUsuarioSidebarServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.PreferenciasUsuarioSidebarServiceCollectionExtensions.AgregarPreferenciasUsuarioSidebar`0(this:IServiceCollection)",
-        "sourceHash": "c0dfe5814ba5650593a9b623c32223c662ba7616e64aa4831bdfdcfa51808937",
-        "nombre": "AgregarPreferenciasUsuarioSidebar",
-        "line": 18,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Registra servicios scoped, reloj singleton y filtros Swagger; decora el descriptor efectivo de autorización conservando su lifetime. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "DocuArchi.Api:Infrastructure/DependencyInjection/PreferenciasUsuarioSidebarServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.PreferenciasUsuarioSidebarServiceCollectionExtensions.CrearHandlerAnteriorSidebar`0(:IServiceProvider,:ServiceDescriptor?)",
-        "sourceHash": "698d447a8dc57703ea0ee32f7c0d3487f5136b164c1ad7c7586590921d77511b",
-        "nombre": "CrearHandlerAnteriorSidebar",
-        "line": 46,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Reconstruye el descriptor anterior por instancia, fábrica o tipo; usa el handler estándar si no había registro. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
-      },
-      {
-        "id": "DocuArchi.Api:Infrastructure/Swagger/PreferenciaSidebarOperationFilter.cs:DocuArchi.Api.Infrastructure.Swagger.PreferenciaSidebarOperationFilter.Apply`0(:OpenApiOperation,:OperationFilterContext)",
-        "sourceHash": "c76ff9863222dfc09ac5f2b34591d7d332e4b202b306310d6d2ba5c5e96464f8",
-        "nombre": "Apply",
-        "line": 13,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Completa exclusivamente operaciones o esquemas del sidebar con agrupación, catálogos, nulabilidad, revisión y ejemplos. El nombre se conserva por contrato externo.",
-        "nameException": {
-          "kind": "framework",
-          "reason": "Contrato impuesto por Swashbuckle.AspNetCore.SwaggerGen.ISchemaFilter.Apply o IOperationFilter.Apply según el archivo. Renombrarlo rompe la implementación/override; conserva XML y semántica revisados."
-        }
-      },
-      {
-        "id": "DocuArchi.Api:Infrastructure/Swagger/PreferenciaSidebarSchemaFilter.cs:DocuArchi.Api.Infrastructure.Swagger.PreferenciaSidebarSchemaFilter.Apply`0(:IOpenApiSchema,:SchemaFilterContext)",
-        "sourceHash": "1143894712d5c44536703fbb996e33ec504d0815bf42103272eb1b5a542b189d",
-        "nombre": "Apply",
-        "line": 15,
-        "status": "passed",
-        "explanation": "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Completa exclusivamente operaciones o esquemas del sidebar con agrupación, catálogos, nulabilidad, revisión y ejemplos. El nombre se conserva por contrato externo.",
-        "nameException": {
-          "kind": "framework",
-          "reason": "Contrato impuesto por Swashbuckle.AspNetCore.SwaggerGen.ISchemaFilter.Apply o IOperationFilter.Apply según el archivo. Renombrarlo rompe la implementación/override; conserva XML y semántica revisados."
-        }
-      }
-    ]
-  },
-  "skill": "backend-architecture-review",
-  "reviewedAtUtc": "2026-12-14T11:45:54.331Z",
-  "requiredE2E": false,
-  "repositories": [
-    {
-      "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso",
-      "repo": "MiApp.DTOs",
-      "sha": "016f8a6716058b293f6e4e4379f1f818f3a4d3ee",
-      "testedCheckout": ".tmp/scrum508-workspace/MiApp.DTOs",
-      "reviewCheckout": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-50-miapp-dt-scrum-508-pr"
-    },
-    {
-      "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso",
-      "repo": "MiApp.Models",
-      "sha": "cc00ae8b5580b8c8e281e2a51f13b50758519827",
-      "testedCheckout": ".tmp/scrum508-workspace/MiApp.Models",
-      "reviewCheckout": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-50-miapp-mo-scrum-508-pr"
-    },
-    {
-      "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso",
-      "repo": "MiApp.Repository",
-      "sha": "66a44ee498b9eaaafea9172ff0bb450b6e868503",
-      "testedCheckout": ".tmp/scrum508-workspace/MiApp.Repository",
-      "reviewCheckout": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-50-miapp-re-scrum-508-pr"
-    },
-    {
-      "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso",
-      "repo": "MiApp.Services",
-      "sha": "97a38fb3b1c6b6edba12eb582e9041e332ecc30a",
-      "testedCheckout": ".tmp/scrum508-workspace/MiApp.Services",
-      "reviewCheckout": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-50-miapp-se-scrum-508-pr"
-    },
-    {
-      "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso",
-      "repo": "DocuArchi.Api",
-      "sha": "52d9f508a530a396bedc8e9844a10426a4366f8d",
-      "testedCheckout": ".tmp/scrum508-workspace/DocuArchi.Api",
-      "reviewCheckout": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-50-docuarch-scrum-508-pr"
-    }
-  ],
-  "findings": [],
-  "status": "passed",
-  "integrationPending": [
-    "Fijar los siete SHA resultantes de integrar dependencias y aprobar full_reconstruct remoto antes del merge Core.",
-    "Confirmar entrega local final y archive/Jira después de la integración autorizada."
-  ],
-  "planningAntecedentCommit": "e7b3004d639bb7b3b0a0f585d35d75fa3f7a5d1d"
+    "schemaVersion":  1,
+    "kind":  "publication_candidate_review",
+    "reviewedBy":  "Codex",
+    "implementationComplete":  true,
+    "reason":  "Revisión de candidata: cinco commits productivos, siete snapshots backend, build Release y 153 pruebas focales; entrega development y arranque real Production con Swagger/401 aprobados. Las obligaciones de integración remota y cierre permanecen en 10.4/10.5.",
+    "apiErrorReview":  {
+                           "scope":  "new_api",
+                           "reason":  "GET/PUT de preferencias revisados sobre commits satélite identificados. HTTP serializado Production, causa real MySQL 5.1, logs/sanitización y compatibilidad comprobados. Se añade arranque real Program.cs Production y prueba anónima; el merge final requiere su validación remota propia.",
+                           "requirements":  [
+                                                {
+                                                    "id":  "ERR-01",
+                                                    "status":  "passed",
+                                                    "explanation":  "VerificarErrorAsync observa message y errors[].Code estables, UserMessage funcional, data null y meta.RequestId idéntico a X-Request-Id; el éxito conserva OK y los cinco campos del sobre.",
+                                                    "code":  {
+                                                                 "path":  ".tmp/scrum508-workspace/MiApp.Services/Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs",
+                                                                 "sha256":  "e5e52b4a2a7615002b2cbb728d0492c8f48968bed96a8f62b50375565f87306a"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarHttpProductionTests.cs",
+                                                                 "sha256":  "d2160a3565c42a1497312d1598b9c7f7fd8197df9a428978d54b647aec07c68e"
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-sidebar-continuacion.trx",
+                                                                   "sha256":  "54fbf8d008343fe3a0bf80ca12f9deb65b617445e5910ff705b7c5d022b341ac"
+                                                               },
+                                                    "testCommand":  "dotnet test .tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~PreferenciaSidebarHttpProductionTests --logger \"trx;LogFileName=http-production-sidebar-continuacion.trx\" --results-directory Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas -v minimal -p:UseSharedCompilation=false",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-02",
+                                                    "status":  "passed",
+                                                    "explanation":  "FallosProductionPublicanDiagnosticoSeguroYCausaCorrelacionada observa Stage/Operation/TechnicalDetail, DEPENDENCY_TIMEOUT para causa conocida y ausencia de TechnicalCode inventado para causa desconocida; resultado fallido conserva EngineErrorCode.",
+                                                    "code":  {
+                                                                 "path":  ".tmp/scrum508-workspace/MiApp.Services/Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs",
+                                                                 "sha256":  "e5e52b4a2a7615002b2cbb728d0492c8f48968bed96a8f62b50375565f87306a"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarHttpProductionTests.cs",
+                                                                 "sha256":  "d2160a3565c42a1497312d1598b9c7f7fd8197df9a428978d54b647aec07c68e"
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-sidebar-continuacion.trx",
+                                                                   "sha256":  "54fbf8d008343fe3a0bf80ca12f9deb65b617445e5910ff705b7c5d022b341ac"
+                                                               },
+                                                    "testCommand":  "dotnet test .tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~PreferenciaSidebarHttpProductionTests --logger \"trx;LogFileName=http-production-sidebar-continuacion.trx\" --results-directory Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas -v minimal -p:UseSharedCompilation=false",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-03",
+                                                    "status":  "passed",
+                                                    "explanation":  "La cadena principal conserva DatabaseOperationDiagnosticException/FalloResultadoSidebarException/Cause. PreferenciaSidebarFallosTests acredita causa principal, resultado sin excepción y secundarios; FalloRealDelMotorConservaCausaHastaHttpSinConfundirAusencia observa SCHEMA_UNAVAILABLE del MySqlException real en HTTP. Las pruebas HTTP distinguen rollback y commit incierto. La propagación real también se verificó por HTTP sobre MySQL 5.1.37 autorizado (5/5).",
+                                                    "code":  {
+                                                                 "path":  ".tmp/scrum508-workspace/MiApp.Repository/Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs",
+                                                                 "sha256":  "623cfb79b875a55dca06ec9c25c0bcb6099a052d1b192c15cf4aa984cd96e5d3"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarPersistenciaHttpTests.cs",
+                                                                 "sha256":  "31cc82a76448bb31a81b250d5a27c12cf87f6a7c7d43a617388786dbab05d8f1"
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-mysql51-autorizada.trx",
+                                                                   "sha256":  "e90a78ef3ac049d12c9dd3b00160f1beae8893718f37e4428d37578e13e84bbb"
+                                                               },
+                                                    "testCommand":  "$env:SCRUM508_MYSQL_FIXTURE_CONFIG=(Resolve-Path ../DocuArchi.Api/appsettings.Production.json).Path; dotnet test .tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~PreferenciaSidebarPersistenciaHttpTests --logger \"trx;LogFileName=http-production-mysql51-autorizada.trx\" --results-directory Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas -v quiet -p:UseSharedCompilation=false",
+                                                    "testOutcome":  "passed",
+                                                    "supportingEvidence":  [
+                                                                               {
+                                                                                   "path":  ".tmp/scrum508-workspace/MiApp.Repository/tests/MiApp.Repository.Tests/PreferenciaSidebarFallosTests.cs",
+                                                                                   "sha256":  "625d2c53d93e30d05df882e3ffc258c8bb698fc673d25e904787032e9ea3488e"
+                                                                               },
+                                                                               {
+                                                                                   "path":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/persistencia-fallos.trx",
+                                                                                   "sha256":  "fa57ff2bfd2ed657967432a18011cebd851cd9ec8d5e86b43680d18814a3ab32"
+                                                                               }
+                                                                           ]
+                                                },
+                                                {
+                                                    "id":  "ERR-04",
+                                                    "status":  "passed",
+                                                    "explanation":  "La fábrica admite solo clasificaciones y mensajes controlados antes de cualquier truncado. Las causas de prueba contienen un prefijo de 900 caracteres seguido de password, SQL, ruta y correo; las aserciones prohíben esos contenidos en HTTP y logs.",
+                                                    "code":  {
+                                                                 "path":  ".tmp/scrum508-workspace/MiApp.Services/Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs",
+                                                                 "sha256":  "e5e52b4a2a7615002b2cbb728d0492c8f48968bed96a8f62b50375565f87306a"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarHttpProductionTests.cs",
+                                                                 "sha256":  "d2160a3565c42a1497312d1598b9c7f7fd8197df9a428978d54b647aec07c68e"
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-sidebar-continuacion.trx",
+                                                                   "sha256":  "54fbf8d008343fe3a0bf80ca12f9deb65b617445e5910ff705b7c5d022b341ac"
+                                                               },
+                                                    "testCommand":  "dotnet test .tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~PreferenciaSidebarHttpProductionTests --logger \"trx;LogFileName=http-production-sidebar-continuacion.trx\" --results-directory Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas -v minimal -p:UseSharedCompilation=false",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-05",
+                                                    "status":  "passed",
+                                                    "explanation":  "Las aserciones relacionan X-Request-Id/meta.RequestId y el evento de fábrica con stage, usuarioId, durationMs y metaStatus. La plantilla productiva incluye operation/errorCode. No se pasa la excepción al logger.",
+                                                    "code":  {
+                                                                 "path":  ".tmp/scrum508-workspace/MiApp.Services/Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs",
+                                                                 "sha256":  "e5e52b4a2a7615002b2cbb728d0492c8f48968bed96a8f62b50375565f87306a"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarHttpProductionTests.cs",
+                                                                 "sha256":  "d2160a3565c42a1497312d1598b9c7f7fd8197df9a428978d54b647aec07c68e"
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-sidebar-continuacion.trx",
+                                                                   "sha256":  "54fbf8d008343fe3a0bf80ca12f9deb65b617445e5910ff705b7c5d022b341ac"
+                                                               },
+                                                    "testCommand":  "dotnet test .tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~PreferenciaSidebarHttpProductionTests --logger \"trx;LogFileName=http-production-sidebar-continuacion.trx\" --results-directory Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas -v minimal -p:UseSharedCompilation=false",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-06",
+                                                    "status":  "passed",
+                                                    "explanation":  "El host de prueba usa EnvironmentName Production, Kestrel y JWT real; los errores serializados publican diagnóstico permitido y no-store sin páginas Development ni stdout.",
+                                                    "code":  {
+                                                                 "path":  ".tmp/scrum508-workspace/MiApp.Services/Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs",
+                                                                 "sha256":  "e5e52b4a2a7615002b2cbb728d0492c8f48968bed96a8f62b50375565f87306a"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarHttpProductionTests.cs",
+                                                                 "sha256":  "d2160a3565c42a1497312d1598b9c7f7fd8197df9a428978d54b647aec07c68e"
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-sidebar-continuacion.trx",
+                                                                   "sha256":  "54fbf8d008343fe3a0bf80ca12f9deb65b617445e5910ff705b7c5d022b341ac"
+                                                               },
+                                                    "testCommand":  "dotnet test .tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~PreferenciaSidebarHttpProductionTests --logger \"trx;LogFileName=http-production-sidebar-continuacion.trx\" --results-directory Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas -v minimal -p:UseSharedCompilation=false",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-07",
+                                                    "status":  "passed",
+                                                    "explanation":  "API nueva. Se inspeccionaron AppResponses, JsonSerializerOptions con PropertyNamingPolicy null y la resolución de HTTP status del nuevo componente. DecoradorPreserva401Y403HistoricosDeTipologias prueba 401/403 históricos; PreferenciaSidebarComposicionTests conserva todas las operaciones y esquemas existentes en v1/cross-cutting.",
+                                                    "code":  {
+                                                                 "path":  ".tmp/scrum508-workspace/MiApp.Services/Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs",
+                                                                 "sha256":  "e5e52b4a2a7615002b2cbb728d0492c8f48968bed96a8f62b50375565f87306a"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarHttpProductionTests.cs",
+                                                                 "sha256":  "d2160a3565c42a1497312d1598b9c7f7fd8197df9a428978d54b647aec07c68e"
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-sidebar-continuacion.trx",
+                                                                   "sha256":  "54fbf8d008343fe3a0bf80ca12f9deb65b617445e5910ff705b7c5d022b341ac"
+                                                               },
+                                                    "testCommand":  "dotnet test .tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~PreferenciaSidebarHttpProductionTests --logger \"trx;LogFileName=http-production-sidebar-continuacion.trx\" --results-directory Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas -v minimal -p:UseSharedCompilation=false",
+                                                    "testOutcome":  "passed",
+                                                    "supportingEvidence":  [
+                                                                               {
+                                                                                   "path":  ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarComposicionTests.cs",
+                                                                                   "sha256":  "c42fb3b487314976bbdea30eac08ae3e265b21dee3d52203fac32374e328b40c"
+                                                                               },
+                                                                               {
+                                                                                   "path":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/composicion-openapi-sidebar.trx",
+                                                                                   "sha256":  "5403c5ec7a457a445e550de69ea0e51f499974441f789fe2ceb2371701fb343f"
+                                                                               }
+                                                                           ]
+                                                },
+                                                {
+                                                    "id":  "ERR-08",
+                                                    "status":  "passed",
+                                                    "explanation":  "Se ejecutaron contrato HTTP 29/29, comparación OpenAPI/DI 3/3, fallos de repositorio 5/5 y propagación real MySQL→HTTP 1/1. Se inspeccionaron aserciones y resultados. UI y API gestionada permanecen fuera de esta aprobación focal. Motor objetivo autorizado: persistencia 9/9 y HTTP Production 5/5.",
+                                                    "code":  {
+                                                                 "path":  ".tmp/scrum508-workspace/MiApp.Services/Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs",
+                                                                 "sha256":  "e5e52b4a2a7615002b2cbb728d0492c8f48968bed96a8f62b50375565f87306a"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarHttpProductionTests.cs",
+                                                                 "sha256":  "d2160a3565c42a1497312d1598b9c7f7fd8197df9a428978d54b647aec07c68e"
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-sidebar-continuacion.trx",
+                                                                   "sha256":  "54fbf8d008343fe3a0bf80ca12f9deb65b617445e5910ff705b7c5d022b341ac"
+                                                               },
+                                                    "testCommand":  "dotnet test .tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~PreferenciaSidebarHttpProductionTests --logger \"trx;LogFileName=http-production-sidebar-continuacion.trx\" --results-directory Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas -v minimal -p:UseSharedCompilation=false",
+                                                    "testOutcome":  "passed"
+                                                }
+                                            ]
+                       },
+    "evidence":  [
+                     "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/resumen-pruebas.json",
+                     "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/inventario-e2e.json",
+                     "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/precondicion-conector.json",
+                     "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/legibilidad-verificada.json",
+                     "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/validacion-documental-local.json",
+                     "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/estado-fuentes.json",
+                     "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/entorno-aislado-mysql51.json",
+                     "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/limpieza-fixtures-mysql51.json",
+                     "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/entrega-local-desarrollo.json",
+                     "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/entrega-local-desarrollo-aprobada.json",
+                     "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/api-gestionada-validacion.json",
+                     "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/limpieza-fixture-api-gestionada.json",
+                     "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Reconstruccion-Local/resultado.json",
+                     "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Reconstruccion-Local/resumen.json"
+                 ],
+    "pending":  [
+
+                ],
+    "codeReadabilityReview":  {
+                                  "reviewedBy":  "Codex",
+                                  "reviewedAtUtc":  "2026-12-14T11:47:47.957Z",
+                                  "members":  [
+                                                  {
+                                                      "id":  "MiApp.DTOs:DTOs/Account/Preferencias/Sidebar/GuardarPreferenciaSidebarSolicitud.cs:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitudConvertidor.Read`0(ref:Utf8JsonReader,:Type,:JsonSerializerOptions)",
+                                                      "sourceHash":  "366dec5fad37636bcd3aa8af9a012c293ca1d969e2bb0e117ed027420f70799a",
+                                                      "nombre":  "Read",
+                                                      "line":  28,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Exige objeto JSON con tres nombres únicos, tipos exactos y revisión entera no negativa; omisión, null o campo adicional lanza JsonException controlada. El nombre se conserva por contrato externo.",
+                                                      "nameException":  {
+                                                                            "kind":  "framework",
+                                                                            "reason":  "Contrato impuesto por System.Text.Json.Serialization.JsonConverter\u003cGuardarPreferenciaSidebarSolicitud\u003e.Read. Renombrarlo rompe la implementación/override; conserva XML y semántica revisados."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.DTOs:DTOs/Account/Preferencias/Sidebar/GuardarPreferenciaSidebarSolicitud.cs:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitudConvertidor.Write`0(:Utf8JsonWriter,:GuardarPreferenciaSidebarSolicitud,:JsonSerializerOptions)",
+                                                      "sourceHash":  "467f95e2d86a3c761a9eff6a3a59a2c1277f0a2a6516fb0fc70c3f0920089ddc",
+                                                      "nombre":  "Write",
+                                                      "line":  69,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Serializa los tres nombres públicos fijos sin cambiar la política JSON global. El nombre se conserva por contrato externo.",
+                                                      "nameException":  {
+                                                                            "kind":  "framework",
+                                                                            "reason":  "Contrato impuesto por System.Text.Json.Serialization.JsonConverter\u003cGuardarPreferenciaSidebarSolicitud\u003e.Write. Renombrarlo rompe la implementación/override; conserva XML y semántica revisados."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/FalloResultadoSidebarException.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.FalloResultadoSidebarException.FalloResultadoSidebarException.ctor(:int,:int?,:Exception?)",
+                                                      "sourceHash":  "d58cf3c7c4f727b20cf838364c01a359cc933f03019bffa768c6ff2a245151da",
+                                                      "nombre":  "FalloResultadoSidebarException",
+                                                      "line":  13,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Recibe y conserva las dependencias o datos del tipo FalloResultadoSidebarException para el recorrido de preferencias. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/IdentidadSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IIdentidadSidebarRepository.ConsultarModulosSidebarAsync`0(:int,:CancellationToken)",
+                                                      "sourceHash":  "b8618485feaa5b4c8963465c010802b4c0515e63099c3e31a727292fad6f5426",
+                                                      "nombre":  "ConsultarModulosSidebarAsync",
+                                                      "line":  14,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Lee empresa y módulos del catálogo servidor; conserva los fallos y no selecciona credenciales. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/IdentidadSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IIdentidadSidebarRepository.ConsultarIdentidadSidebarAsync`0(:OrigenUsuarioSidebar,:uint,:string,:CancellationToken)",
+                                                      "sourceHash":  "e9cd10de44878d019656be910aa2d36686947a5494a63201b68f0ed312337a32",
+                                                      "nombre":  "ConsultarIdentidadSidebarAsync",
+                                                      "line":  22,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Proyecta el vínculo directo y vigencia del origen acreditado con alias explícito; distingue ausencia de fallo técnico. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/IdentidadSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IdentidadSidebarRepository.IdentidadSidebarRepository.ctor(:IDapperCrudEngine,:IDbConnectionFactory)",
+                                                      "sourceHash":  "e1a46b5217c560a51036389c33a130cf181b4fc146a9c157f409800db9c72e04",
+                                                      "nombre":  "IdentidadSidebarRepository",
+                                                      "line":  34,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Recibe y conserva las dependencias o datos del tipo IdentidadSidebarRepository para el recorrido de preferencias. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/IdentidadSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IdentidadSidebarRepository.ConsultarModulosSidebarAsync`0(:int,:CancellationToken)",
+                                                      "sourceHash":  "3f08bef95ba2b1abe5143950b3ff2eac7fe052273c45a0c6e1b133bb15104f68",
+                                                      "nombre":  "ConsultarModulosSidebarAsync",
+                                                      "line":  43,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Lee empresa y módulos del catálogo servidor; conserva los fallos y no selecciona credenciales. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/IdentidadSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IdentidadSidebarRepository.ConsultarIdentidadSidebarAsync`0(:OrigenUsuarioSidebar,:uint,:string,:CancellationToken)",
+                                                      "sourceHash":  "bfe639d1870f57b36fa044f1c632c45ac7ab848296276fa55bf518c67881b140",
+                                                      "nombre":  "ConsultarIdentidadSidebarAsync",
+                                                      "line":  77,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Proyecta el vínculo directo y vigencia del origen acreditado con alias explícito; distingue ausencia de fallo técnico. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IPreferenciaSidebarRepository.ConsultarPreferenciaSidebarAsync`0(:uint,:string,:CancellationToken)",
+                                                      "sourceHash":  "6446c201ef5f5551a4f88c181ee6a2d21fc7564b1015b5e21f264a50b59dcf10",
+                                                      "nombre":  "ConsultarPreferenciaSidebarAsync",
+                                                      "line":  16,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Consulta el par del propietario acreditado sin insertar; defaults solo corresponden a ausencia real y los fallos mantienen su causa. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IPreferenciaSidebarRepository.GuardarPreferenciaSidebarAsync`0(:uint,:int,:string,:string,:string,:int,:CancellationToken)",
+                                                      "sourceHash":  "6b0950ec3e555a5c115baf950c14ac155b1bbde721eb3ada8944791060eb99be",
+                                                      "nombre":  "GuardarPreferenciaSidebarAsync",
+                                                      "line":  27,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Guarda el par completo con revisión optimista y devuelve estado confirmado o rechazo; el servicio acredita al propietario antes de persistir. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.PreferenciaSidebarRepository.ctor(:IDapperCrudEngine,:IDapperCrudTransactionalEngine,:IDbConnectionFactory,:TimeProvider)",
+                                                      "sourceHash":  "7cc0b2d38e7129b205a5113f955ca28273f3a93bea564d037d2eaec7e0eaab5a",
+                                                      "nombre":  "PreferenciaSidebarRepository",
+                                                      "line":  45,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Recibe y conserva las dependencias o datos del tipo PreferenciaSidebarRepository para el recorrido de preferencias. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.ConsultarPreferenciaSidebarAsync`0(:uint,:string,:CancellationToken)",
+                                                      "sourceHash":  "b9ee0f32e6da8f7fb936187b28e8e0a90173a4d32b95ebb484436d6163ccccbe",
+                                                      "nombre":  "ConsultarPreferenciaSidebarAsync",
+                                                      "line":  56,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Consulta el par del propietario acreditado sin insertar; defaults solo corresponden a ausencia real y los fallos mantienen su causa. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.GuardarPreferenciaSidebarAsync`0(:uint,:int,:string,:string,:string,:int,:CancellationToken)",
+                                                      "sourceHash":  "047b12b9236c0d18159b8075b66abd49558be70d2217da37c72c6d18d76606ef",
+                                                      "nombre":  "GuardarPreferenciaSidebarAsync",
+                                                      "line":  85,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Guarda el par completo con revisión optimista y devuelve estado confirmado o rechazo; el servicio acredita al propietario antes de persistir. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.GuardarParProtegidoAsync`0(:uint,:int,:string,:string,:string,:int,:IDbConnection,:IDbTransaction,:CancellationToken)",
+                                                      "sourceHash":  "9fa06dc0ae34c1883131c6011da08c799ad0a85fe03c64533d8f2206edad637f",
+                                                      "nombre":  "GuardarParProtegidoAsync",
+                                                      "line":  139,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Bloquea propietario en la misma transacción, revalida empresa y vigencia, compara revisión antes del par y exige escritura/relectura exactas. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.CrearConsultaPreferencia`0(:uint,:string)",
+                                                      "sourceHash":  "28beecc8641fead7427e7b0384f04ebad488b680039b20d4ad659d13a71726ad",
+                                                      "nombre":  "CrearConsultaPreferencia",
+                                                      "line":  196,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Construye consulta parametrizada de las seis columnas persistidas por clave canónica, sin datos de identidad externos. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.ValidarDestinoPersistencia`0(:uint,:string)",
+                                                      "sourceHash":  "b663d5c33e1ea9389c7ffe7f37efe8fb3d1720082cfbf17137a223afa19a0aa1",
+                                                      "nombre":  "ValidarDestinoPersistencia",
+                                                      "line":  206,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Rechaza propietario cero y alias ausente o no registrado antes de abrir conexión; no permite fallback. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.ObtenerFilaUnica`1(:QueryResult\u003cT\u003e,:string)",
+                                                      "sourceHash":  "f9d030a1a23d3075bd84c44e644eea88fb2344f673ea6586a8b50aa5be159b6c",
+                                                      "nombre":  "ObtenerFilaUnica",
+                                                      "line":  217,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Distingue fila única, ausencia y resultado fallido; conserva Cause y rechaza multiplicidad inesperada. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.ExigirFilaAfectada`1(:QueryResult\u003cT\u003e,:string)",
+                                                      "sourceHash":  "62ca644805b64bc07b3066c32bbad08db3b06e2c7145c7387a16f86616da4e6c",
+                                                      "nombre":  "ExigirFilaAfectada",
+                                                      "line":  236,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Solo acredita Success con exactamente una fila afectada; preserva código, conteo y causa ante cualquier otro resultado. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.LiberarRecursoPersistencia`0(:IDisposable?,:string,:DatabaseOperationDiagnostics)",
+                                                      "sourceHash":  "0e96a5d55a81f6e5ebeb4a6b1e4884b2d743c5d974724306d38f5aae6d06eeff",
+                                                      "nombre":  "LiberarRecursoPersistencia",
+                                                      "line":  251,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Libera el recurso y registra el fallo como secundario cuando ya existe una causa principal; no sustituye la confirmación del commit. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorDescriptor.primary(:string,:string,:int)",
+                                                      "sourceHash":  "504ffd64ad5e6939ac1c18a6c049fd84d53b37244a7f0eb7d33f9f29ea456c16",
+                                                      "nombre":  "PreferenciaSidebarErrorDescriptor",
+                                                      "line":  22,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Recibe y conserva las dependencias o datos del tipo PreferenciaSidebarErrorDescriptor para el recorrido de preferencias. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorCatalog.ResolverErrorSidebar`0(:string)",
+                                                      "sourceHash":  "7480fa0cadb9f1f37f8b2c22177c6f69a16b0a66da2c834ae6ef1b83706f5dc5",
+                                                      "nombre":  "ResolverErrorSidebar",
+                                                      "line":  30,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Traduce el catálogo cerrado de seis códigos a mensaje funcional y estado HTTP; códigos desconocidos producen error interno. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.PreferenciaSidebarErrorResponseFactory.ctor(:ILogger\u003cPreferenciaSidebarErrorResponseFactory\u003e)",
+                                                      "sourceHash":  "313a47dd954b6b60bbe1d8924399f914fa2fdeaa8849c82d0ef8634b257d4dd7",
+                                                      "nombre":  "PreferenciaSidebarErrorResponseFactory",
+                                                      "line":  48,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Recibe y conserva las dependencias o datos del tipo PreferenciaSidebarErrorResponseFactory para el recorrido de preferencias. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.CrearRespuestaErrorSidebar`0(:string?,:string,:OperacionSidebar,:long,:Exception?,:uint?,:bool)",
+                                                      "sourceHash":  "60ad7ca29ec24ed1361af598cf2c82fcdc7345dd2c44a33e90c17e20787b34e5",
+                                                      "nombre":  "CrearRespuestaErrorSidebar",
+                                                      "line":  59,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Proyecta únicamente textos permitidos y clasificaciones disponibles; conserva correlación, commit y rollback sin copiar mensajes privados. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerEstadoHttpSidebar`0(:AppResponses\u003cPreferenciaSidebarRespuesta?\u003e)",
+                                                      "sourceHash":  "7d6633638f3cb9ea8625603228d8948a5027b3f6c07aa91b7a9a1c978a2d1ea6",
+                                                      "nombre":  "ObtenerEstadoHttpSidebar",
+                                                      "line":  136,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Obtiene 200 por éxito o el estado efectivo del catálogo cerrado para errores. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerCorrelacionSidebarSegura`0(:string?)",
+                                                      "sourceHash":  "c1d2bfbf775ca85cf8746a8ac599192fc3b50a5aad9f482b478e10a381c052b2",
+                                                      "nombre":  "ObtenerCorrelacionSidebarSegura",
+                                                      "line":  142,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Valida longitud y alfabeto del identificador servidor; genera uno nuevo ante texto no admisible. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerDiagnosticoPersistenciaSidebar`0(:Exception?)",
+                                                      "sourceHash":  "a745f275461be2aa7f870e2cf36a1bbe341548d3a4e1c9a615610d46d463cdd5",
+                                                      "nombre":  "ObtenerDiagnosticoPersistenciaSidebar",
+                                                      "line":  148,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Recorre la cadena principal hasta encontrar DatabaseOperationDiagnosticException; las causas secundarias no sustituyen la principal. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.IPreferenciaSidebarService.ConsultarPreferenciaSidebarAsync`0(:ClaimsPrincipal,:string,:CancellationToken)",
+                                                      "sourceHash":  "6ed4de5c690742a67efcedc91b6b7d63a5cfa325b79e48fe99b3134779ec1b5e",
+                                                      "nombre":  "ConsultarPreferenciaSidebarAsync",
+                                                      "line":  19,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Consulta el par del propietario acreditado sin insertar; defaults solo corresponden a ausencia real y los fallos mantienen su causa. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.IPreferenciaSidebarService.GuardarPreferenciaSidebarAsync`0(:ClaimsPrincipal,:GuardarPreferenciaSidebarSolicitud,:string,:CancellationToken)",
+                                                      "sourceHash":  "1175092ddb5a50f7a3769d84c7fbe7deaba6f415289fdaeba3a8e07ad78a9553",
+                                                      "nombre":  "GuardarPreferenciaSidebarAsync",
+                                                      "line":  27,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Guarda el par completo con revisión optimista y devuelve estado confirmado o rechazo; el servicio acredita al propietario antes de persistir. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.PreferenciaSidebarService.ctor(:IPropietarioSidebarService,:IPreferenciaSidebarRepository,:IMapper,:PreferenciaSidebarErrorResponseFactory)",
+                                                      "sourceHash":  "e5934c6e73a11d9022d0a391b4503175baf72f1f4cca8ed25b4db4fc90d89be6",
+                                                      "nombre":  "PreferenciaSidebarService",
+                                                      "line":  46,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Recibe y conserva las dependencias o datos del tipo PreferenciaSidebarService para el recorrido de preferencias. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.ConsultarPreferenciaSidebarAsync`0(:ClaimsPrincipal,:string,:CancellationToken)",
+                                                      "sourceHash":  "66617619059eae420637737ee0597470d366bedda0ca4f704562f72c55555efd",
+                                                      "nombre":  "ConsultarPreferenciaSidebarAsync",
+                                                      "line":  57,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Consulta el par del propietario acreditado sin insertar; defaults solo corresponden a ausencia real y los fallos mantienen su causa. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.GuardarPreferenciaSidebarAsync`0(:ClaimsPrincipal,:GuardarPreferenciaSidebarSolicitud,:string,:CancellationToken)",
+                                                      "sourceHash":  "fdce3411c0d4f522bae4b3b7719756c3c5688e948af9b03ef53eadcb8af56041",
+                                                      "nombre":  "GuardarPreferenciaSidebarAsync",
+                                                      "line":  67,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Guarda el par completo con revisión optimista y devuelve estado confirmado o rechazo; el servicio acredita al propietario antes de persistir. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.EjecutarOperacionSidebarAsync`0(:ClaimsPrincipal,:string,:OperacionSidebar,:Func\u003cPropietarioSidebar, Task\u003cPreferenciaSidebar?\u003e\u003e,:bool,:CancellationToken)",
+                                                      "sourceHash":  "59c5c7e0b5548ebd5b5e53cfc3dce968165b699efe138433a67519bf94cc1e8c",
+                                                      "nombre":  "EjecutarOperacionSidebarAsync",
+                                                      "line":  82,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Acredita principal y propietario, ejecuta el caso de uso y proyecta respuesta; conserva errores técnicos y propaga cancelación del llamador. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.GuardarParSidebarAcreditadoAsync`0(:PropietarioSidebar,:GuardarPreferenciaSidebarSolicitud,:CancellationToken)",
+                                                      "sourceHash":  "2a8bc067e3aa3876f55774a9df5c1e20e62d2decc97df1d6e1b072e463a4abe4",
+                                                      "nombre":  "GuardarParSidebarAcreditadoAsync",
+                                                      "line":  122,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Traduce estados internos de persistencia a conflicto o prohibición y exige fila positiva antes de aceptar un guardado. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PreferenciaSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.RechazoPreferenciaSidebarException.RechazoPreferenciaSidebarException.ctor(:string,:bool)",
+                                                      "sourceHash":  "0beaeefe2994fd1678b92fcaa4ebec1da6a5e948b10e2ec014f42e0fec1de6e0",
+                                                      "nombre":  "RechazoPreferenciaSidebarException",
+                                                      "line":  147,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Recibe y conserva las dependencias o datos del tipo RechazoPreferenciaSidebarException para el recorrido de preferencias. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PropietarioSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.IPropietarioSidebarService.ResolverPropietarioSidebarAsync`0(:ClaimsPrincipal,:CancellationToken)",
+                                                      "sourceHash":  "596b6128d0a81b1e305b0ae32e8565a94b421e5187d21e8bfb1e4baaf4d523e3",
+                                                      "nombre":  "ResolverPropietarioSidebarAsync",
+                                                      "line":  24,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Valida claims únicos y coherentes, catálogo, alias, vínculo directo y vigencia; rechaza propósito incompatible sin elegir relaciones inversas. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PropietarioSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService.PropietarioSidebarService.ctor(:IIdentidadSidebarRepository,:IDbConnectionFactory)",
+                                                      "sourceHash":  "452b3d5de71020a015937f66f2789b1e20297a970d82e50e35d7f01a929a6b40",
+                                                      "nombre":  "PropietarioSidebarService",
+                                                      "line":  36,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Recibe y conserva las dependencias o datos del tipo PropietarioSidebarService para el recorrido de preferencias. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PropietarioSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService.ResolverPropietarioSidebarAsync`0(:ClaimsPrincipal,:CancellationToken)",
+                                                      "sourceHash":  "9382b0182fa3a0b5f649c2f58279cd733df1f9818fba31d50a2710eacb9c186f",
+                                                      "nombre":  "ResolverPropietarioSidebarAsync",
+                                                      "line":  45,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Valida claims únicos y coherentes, catálogo, alias, vínculo directo y vigencia; rechaza propósito incompatible sin elegir relaciones inversas. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Account/Preferencias/Sidebar/PropietarioSidebarService.cs:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService.ObtenerClaimUnicoSidebar`0(:ClaimsPrincipal,:string)",
+                                                      "sourceHash":  "ed0cbffe917c0d2953bafae70cb0702d93e1789a3decc145b4f03849dd2cae64",
+                                                      "nombre":  "ObtenerClaimUnicoSidebar",
+                                                      "line":  100,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Exige una única ocurrencia no vacía del claim; dos valores iguales también se rechazan. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Mapping/Account/PreferenciaSidebarMapping.cs:MiApp.Services.Service.Mapping.Account.PreferenciaSidebarMapping.RegistrarMapeoPreferenciaSidebar`0(:Profile)",
+                                                      "sourceHash":  "68f58ce0ce6c6bc57b902c217be0a636582710398c6b7098198421ccc0de8444",
+                                                      "nombre":  "RegistrarMapeoPreferenciaSidebar",
+                                                      "line":  12,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Registra los cuatro campos públicos con AutoMapper; interpreta el DATETIME persistido como UTC sin exponer propietario ni creación. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Mapping/AutoMapperProfile.cs:MiApp.Services.Service.Mapping.AutoMapperProfile.AutoMapperProfile.ctor()",
+                                                      "sourceHash":  "4757f2270880f3d331a9811d9028c04a11e256d404b5bd4e7bc7414e259c75fe",
+                                                      "nombre":  "AutoMapperProfile",
+                                                      "line":  17,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Registra mapas históricos y añade PreferenciaSidebarMapping sin reemplazar mapas existentes. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Controllers/Account/Preferencias/Sidebar/PreferenciaSidebarController.cs:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController.PreferenciaSidebarController.ctor(:IPreferenciaSidebarService)",
+                                                      "sourceHash":  "b3fef5c501fd370d997c5788348069845222bd70f4f8da894d4847cd6ab3b77e",
+                                                      "nombre":  "PreferenciaSidebarController",
+                                                      "line":  21,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Recibe y conserva las dependencias o datos del tipo PreferenciaSidebarController para el recorrido de preferencias. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Controllers/Account/Preferencias/Sidebar/PreferenciaSidebarController.cs:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController.ConsultarPreferenciaSidebarAsync`0(:CancellationToken)",
+                                                      "sourceHash":  "575a534f2e6cc8e1a1447d2de18d41c945807c7f20665217e73604b45f5a9a78",
+                                                      "nombre":  "ConsultarPreferenciaSidebarAsync",
+                                                      "line":  26,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Consulta el par del propietario acreditado sin insertar; defaults solo corresponden a ausencia real y los fallos mantienen su causa. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Controllers/Account/Preferencias/Sidebar/PreferenciaSidebarController.cs:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController.GuardarPreferenciaSidebarAsync`0(:GuardarPreferenciaSidebarSolicitud,:CancellationToken)",
+                                                      "sourceHash":  "b344f7a58c64f644f731ce5f6721d0daad9b17315963ea365ba49678051c4efc",
+                                                      "nombre":  "GuardarPreferenciaSidebarAsync",
+                                                      "line":  44,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Guarda el par completo con revisión optimista y devuelve estado confirmado o rechazo; el servicio acredita al propietario antes de persistir. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/FronteraHttpPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.FronteraHttpPreferenciaSidebar.ctor(:PreferenciaSidebarErrorResponseFactory)",
+                                                      "sourceHash":  "f0e44cb782cb1d493596ff96dcab1e8bd6e6b97d6ee0faa3811753faedb0d257",
+                                                      "nombre":  "FronteraHttpPreferenciaSidebar",
+                                                      "line":  19,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Recibe y conserva las dependencias o datos del tipo FronteraHttpPreferenciaSidebar para el recorrido de preferencias. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/FronteraHttpPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.OnResourceExecutionAsync`0(:ResourceExecutingContext,:ResourceExecutionDelegate)",
+                                                      "sourceHash":  "9490a9f023e1664a1490d5f1b2086d0e7878491b0bf5bbe36a4f123d2ef8d297",
+                                                      "nombre":  "OnResourceExecutionAsync",
+                                                      "line":  26,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Rechaza query y cuerpo GET antes del caso de uso; prepara no-store y correlación exclusivamente para sidebar. El nombre se conserva por contrato externo.",
+                                                      "nameException":  {
+                                                                            "kind":  "framework",
+                                                                            "reason":  "Contrato impuesto por Microsoft.AspNetCore.Mvc.Filters.IAsyncResourceFilter.OnResourceExecutionAsync. Renombrarlo rompe la implementación/override; conserva XML y semántica revisados."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/FronteraHttpPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.OnActionExecutionAsync`0(:ActionExecutingContext,:ActionExecutionDelegate)",
+                                                      "sourceHash":  "1eba9529911fab0504a0b4c477faec3374176dbd376806e664b1dec1036be9a1",
+                                                      "nombre":  "OnActionExecutionAsync",
+                                                      "line":  44,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Convierte binding inválido al sobre propio antes del filtro automático de ApiController, conservando la causa privada. El nombre se conserva por contrato externo.",
+                                                      "nameException":  {
+                                                                            "kind":  "framework",
+                                                                            "reason":  "Contrato impuesto por Microsoft.AspNetCore.Mvc.Filters.IAsyncActionFilter.OnActionExecutionAsync. Renombrarlo rompe la implementación/override; conserva XML y semántica revisados."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/FronteraHttpPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.OnExceptionAsync`0(:ExceptionContext)",
+                                                      "sourceHash":  "1d57bd14af65aa5661aa43713e1fd99e776351959014e555c42b4619fe872d23",
+                                                      "nombre":  "OnExceptionAsync",
+                                                      "line":  60,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Traduce excepciones MVC a diagnóstico seguro cuando la respuesta aún no comenzó. El nombre se conserva por contrato externo.",
+                                                      "nameException":  {
+                                                                            "kind":  "framework",
+                                                                            "reason":  "Contrato impuesto por Microsoft.AspNetCore.Mvc.Filters.IAsyncExceptionFilter.OnExceptionAsync. Renombrarlo rompe la implementación/override; conserva XML y semántica revisados."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/FronteraHttpPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.PrepararRespuestaHttpSidebar`0(:HttpContext)",
+                                                      "sourceHash":  "4016f72ff2d08d494d8d3cfb0095e01da78a2ac9fe3b6d593813237f34c36356",
+                                                      "nombre":  "PrepararRespuestaHttpSidebar",
+                                                      "line":  72,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Aplica Cache-Control no-store y X-Request-Id; mantiene no-store al iniciar la respuesta. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/FronteraHttpPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.ObtenerCorrelacionHttpSidebar`0(:HttpContext)",
+                                                      "sourceHash":  "f435a6d52707269441bb40db27bdbb38ce684a8cfd321d97c771df3b41f52c4a",
+                                                      "nombre":  "ObtenerCorrelacionHttpSidebar",
+                                                      "line":  82,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Conserva o reemplaza TraceIdentifier mediante la validación segura compartida. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/FronteraHttpPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.CrearResultadoJsonSidebar`0(:AppResponses\u003cPreferenciaSidebarRespuesta?\u003e)",
+                                                      "sourceHash":  "642095c34dc8a670e528e247a24839627cc70e51f1cc6dd7a50d714a9726e69e",
+                                                      "nombre":  "CrearResultadoJsonSidebar",
+                                                      "line":  91,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Produce JSON local con nombres compatibles y estado efectivo del catálogo sin cambiar opciones globales. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/FronteraHttpPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.CrearErrorFronteraSidebar`0(:HttpContext,:string?,:OperacionSidebar,:Exception?)",
+                                                      "sourceHash":  "a83283334f9ef30c40b33039fa88b1104713614cff18e317eba097004bbba50c",
+                                                      "nombre":  "CrearErrorFronteraSidebar",
+                                                      "line":  100,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Compone el error de transporte con operación, causa privada, logging y correlación. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/ResultadoAutorizacionPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.ResultadoAutorizacionPreferenciaSidebar.ResultadoAutorizacionPreferenciaSidebar.ctor(:IAuthorizationMiddlewareResultHandler)",
+                                                      "sourceHash":  "7c6dcb9fea9d8c0ee9f2eb95404a6364674f644ae3559e0750c634f81e3a7f0b",
+                                                      "nombre":  "ResultadoAutorizacionPreferenciaSidebar",
+                                                      "line":  17,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Recibe y conserva las dependencias o datos del tipo ResultadoAutorizacionPreferenciaSidebar para el recorrido de preferencias. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Infrastructure/Account/Preferencias/Sidebar/ResultadoAutorizacionPreferenciaSidebar.cs:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.ResultadoAutorizacionPreferenciaSidebar.HandleAsync`0(:RequestDelegate,:HttpContext,:AuthorizationPolicy,:PolicyAuthorizationResult)",
+                                                      "sourceHash":  "e9708d4eaad10947ff0a216fd89492d56a0a66f9d3b3125c3618801f7dfc65c7",
+                                                      "nombre":  "HandleAsync",
+                                                      "line":  26,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Normaliza challenge/forbid solo para el controlador sidebar; delega al handler anterior las rutas ajenas y autorizaciones exitosas. El nombre se conserva por contrato externo.",
+                                                      "nameException":  {
+                                                                            "kind":  "framework",
+                                                                            "reason":  "Contrato impuesto por Microsoft.AspNetCore.Authorization.Policy.IAuthorizationMiddlewareResultHandler.HandleAsync. Renombrarlo rompe la implementación/override; conserva XML y semántica revisados."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Infrastructure/DependencyInjection/PreferenciasUsuarioSidebarServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.PreferenciasUsuarioSidebarServiceCollectionExtensions.AgregarPreferenciasUsuarioSidebar`0(this:IServiceCollection)",
+                                                      "sourceHash":  "c0dfe5814ba5650593a9b623c32223c662ba7616e64aa4831bdfdcfa51808937",
+                                                      "nombre":  "AgregarPreferenciasUsuarioSidebar",
+                                                      "line":  18,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Registra servicios scoped, reloj singleton y filtros Swagger; decora el descriptor efectivo de autorización conservando su lifetime. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Infrastructure/DependencyInjection/PreferenciasUsuarioSidebarServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.PreferenciasUsuarioSidebarServiceCollectionExtensions.CrearHandlerAnteriorSidebar`0(:IServiceProvider,:ServiceDescriptor?)",
+                                                      "sourceHash":  "698d447a8dc57703ea0ee32f7c0d3487f5136b164c1ad7c7586590921d77511b",
+                                                      "nombre":  "CrearHandlerAnteriorSidebar",
+                                                      "line":  46,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Reconstruye el descriptor anterior por instancia, fábrica o tipo; usa el handler estándar si no había registro. El nombre español expresa acción y objeto; constructores conservan el nombre de su tipo."
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Infrastructure/Swagger/PreferenciaSidebarOperationFilter.cs:DocuArchi.Api.Infrastructure.Swagger.PreferenciaSidebarOperationFilter.Apply`0(:OpenApiOperation,:OperationFilterContext)",
+                                                      "sourceHash":  "c76ff9863222dfc09ac5f2b34591d7d332e4b202b306310d6d2ba5c5e96464f8",
+                                                      "nombre":  "Apply",
+                                                      "line":  13,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Completa exclusivamente operaciones o esquemas del sidebar con agrupación, catálogos, nulabilidad, revisión y ejemplos. El nombre se conserva por contrato externo.",
+                                                      "nameException":  {
+                                                                            "kind":  "framework",
+                                                                            "reason":  "Contrato impuesto por Swashbuckle.AspNetCore.SwaggerGen.ISchemaFilter.Apply o IOperationFilter.Apply según el archivo. Renombrarlo rompe la implementación/override; conserva XML y semántica revisados."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Infrastructure/Swagger/PreferenciaSidebarSchemaFilter.cs:DocuArchi.Api.Infrastructure.Swagger.PreferenciaSidebarSchemaFilter.Apply`0(:IOpenApiSchema,:SchemaFilterContext)",
+                                                      "sourceHash":  "1143894712d5c44536703fbb996e33ec504d0815bf42103272eb1b5a542b189d",
+                                                      "nombre":  "Apply",
+                                                      "line":  15,
+                                                      "status":  "passed",
+                                                      "explanation":  "Se contrastaron nombre, cuerpo y XML de parámetros/retorno: Completa exclusivamente operaciones o esquemas del sidebar con agrupación, catálogos, nulabilidad, revisión y ejemplos. El nombre se conserva por contrato externo.",
+                                                      "nameException":  {
+                                                                            "kind":  "framework",
+                                                                            "reason":  "Contrato impuesto por Swashbuckle.AspNetCore.SwaggerGen.ISchemaFilter.Apply o IOperationFilter.Apply según el archivo. Renombrarlo rompe la implementación/override; conserva XML y semántica revisados."
+                                                                        }
+                                                  }
+                                              ]
+                              },
+    "skill":  "backend-architecture-review",
+    "reviewedAtUtc":  "2026-12-14T12:03:02.7031175Z",
+    "requiredE2E":  false,
+    "repositories":  [
+                         {
+                             "branch":  "scrum-508-prompt-arquitect-nico-preferencias-perso",
+                             "repo":  "MiApp.DTOs",
+                             "sha":  "016f8a6716058b293f6e4e4379f1f818f3a4d3ee",
+                             "testedCheckout":  ".tmp/scrum508-workspace/MiApp.DTOs",
+                             "reviewCheckout":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-50-miapp-dt-scrum-508-pr"
+                         },
+                         {
+                             "branch":  "scrum-508-prompt-arquitect-nico-preferencias-perso",
+                             "repo":  "MiApp.Models",
+                             "sha":  "cc00ae8b5580b8c8e281e2a51f13b50758519827",
+                             "testedCheckout":  ".tmp/scrum508-workspace/MiApp.Models",
+                             "reviewCheckout":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-50-miapp-mo-scrum-508-pr"
+                         },
+                         {
+                             "branch":  "scrum-508-prompt-arquitect-nico-preferencias-perso",
+                             "repo":  "MiApp.Repository",
+                             "sha":  "66a44ee498b9eaaafea9172ff0bb450b6e868503",
+                             "testedCheckout":  ".tmp/scrum508-workspace/MiApp.Repository",
+                             "reviewCheckout":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-50-miapp-re-scrum-508-pr"
+                         },
+                         {
+                             "branch":  "scrum-508-prompt-arquitect-nico-preferencias-perso",
+                             "repo":  "MiApp.Services",
+                             "sha":  "97a38fb3b1c6b6edba12eb582e9041e332ecc30a",
+                             "testedCheckout":  ".tmp/scrum508-workspace/MiApp.Services",
+                             "reviewCheckout":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-50-miapp-se-scrum-508-pr"
+                         },
+                         {
+                             "branch":  "scrum-508-prompt-arquitect-nico-preferencias-perso",
+                             "repo":  "DocuArchi.Api",
+                             "sha":  "52d9f508a530a396bedc8e9844a10426a4366f8d",
+                             "testedCheckout":  ".tmp/scrum508-workspace/DocuArchi.Api",
+                             "reviewCheckout":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-50-docuarch-scrum-508-pr"
+                         }
+                     ],
+    "findings":  [
+
+                 ],
+    "status":  "passed",
+    "integrationPending":  [
+                               "Fijar los siete SHA resultantes de integrar dependencias y aprobar full_reconstruct remoto antes del merge Core.",
+                               "Confirmar entrega local final y archive/Jira después de la integración autorizada."
+                           ],
+    "planningAntecedentCommit":  "e7b3004d639bb7b3b0a0f585d35d75fa3f7a5d1d",
+    "commitSha":  "d976e20429aad015cbe47ec302a75f457fed1680",
+    "reviewedSourceCommit":  "d976e20429aad015cbe47ec302a75f457fed1680",
+    "functionalSnapshot":  "b8ae72c954460cdd95562dfcc99cd63178e2d3ce"
 }
