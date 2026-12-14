@@ -1,0 +1,3382 @@
+{
+  "reviewedUtc": "2026-11-20T19:37:15.086409+00:00",
+  "scope": "Comparison with fetched origin/main; line-ending normalization only",
+  "counts": {
+    "recover_in_separate_scrum246_pr": 6,
+    "retain_current_published_code_after_diff_review": 21,
+    "already_published_no_duplicate": 415,
+    "preserve_historical_reference_do_not_overwrite_current": 82,
+    "preserve_local_historical_evidence": 25,
+    "operator_workflow_requires_separate_review": 2,
+    "keep_private_or_environment_specific": 5,
+    "superseded_by_canonical_scrum248_change": 5
+  },
+  "files": [
+    {
+      "repo": "DocuArchiCore",
+      "path": ".gitattributes",
+      "comparison": "divergent_review",
+      "decision": "recover_in_separate_scrum246_pr"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": ".github/workflows/multirepo-backend-build.yml",
+      "comparison": "divergent_review",
+      "decision": "retain_current_published_code_after_diff_review"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": ".github/workflows/reusable-multirepo-backend-build.yml",
+      "comparison": "divergent_review",
+      "decision": "retain_current_published_code_after_diff_review"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": ".gitignore",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Architecture/DevWorkflow/Codespaces-MultiRepo-Strategy.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/01-Resumen.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/02-Cambios-Tecnicos.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/04-Funciones.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/05-Contratos-Api.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/05-Pruebas.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/07-Inventario-Tecnico.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/09-Riesgos-Y-Compatibilidad.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/10-Revision-Arquitectonica.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/Diagramas/01-Casos-De-Uso.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/Diagramas/02-Secuencia.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/Diagramas/03-Estados.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/Diagramas/04-Clases.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/METADATA.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/01-Resumen.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/02-Cambios-Tecnicos.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/02-Modelo-De-Requerimientos.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/03-Cambios-Tecnicos.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/03-Funciones.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/04-Contratos.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/04-Funciones.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/05-Contratos-Api.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/05-Pruebas.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/06-Documento-Tecnico-Frontend.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/06-Observabilidad.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/07-Inventario-Tecnico.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/07-Pruebas.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/07-Riesgos.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/08-Observabilidad.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/09-Riesgos-Y-Compatibilidad.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/Diagramas/01-Casos-De-Uso.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/Diagramas/02-Secuencia.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/Diagramas/03-Estados.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/Diagramas/04-Clases.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/Diagramas/05-Flujo-Tecnico-Completo.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/Diagramas/06-Flujo-Series-Instrumento.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/Diagramas/07-Flujo-Tecnico-ASCII.txt",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/Evidencias/revision-local-2026-10-21.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/METADATA.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/diagram-contract.json",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/review-scope.json",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/00-Requerimientos.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/01-Resumen.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/02-Cambios-Tecnicos.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/03-Arquitectura.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/04-Implementacion.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/05-Contratos-Api.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/05-Pruebas.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/06-Documento-Tecnico-Frontend.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/06-Observabilidad.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/07-Inventario-Tecnico.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/07-Metadata.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/08-Azure-Integracion.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/09-Alcance-y-Casos-De-Uso.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/10-Revision-Final-2026-10-28.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/11-Validacion-Documental.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Diagramas/01-Casos-De-Uso.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Diagramas/02-Secuencia.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Diagramas/03-Estados.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Diagramas/04-Clases.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Diagramas/05-Flujo-Tecnico-Completo.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Diagramas/05-Flujo-Tecnico-Completo.txt",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Diagramas/06-Recuperacion.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Diagramas/07-Proveedores.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Diagramas/08-Configuracion.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-auth-readonly-audit-2026-10-27.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-auth-targeted-redacted-2026-10-27.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-azure-consumer-2026-10-27.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-azure-lifecycle-2026-10-27.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-azure-probe-2026-10-27.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-azure-recovery-2026-10-27.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-azure-recovery-failed-cursor-2026-10-27.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-documentation-2026-10-28.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-documentation-review-2026-10-28.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-final-gates-before-2026-10-28.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-final-gates-fixed-2026-10-28.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-final-mysql-2026-10-28.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-final-recovery-local-2026-10-28.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-from-email.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-http-database-2026-10-27.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-http-database-2026-10-27.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-http-live-2026-10-27.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-outbox-rollout-audit-2026-10-27.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-prepublish-mysql-2026-10-27.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-recovery-local-2026-10-27.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-recovery-safety-2026-10-27.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-safety-corrected-mysql-2026-10-27.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-technical-flow-2026-10-28.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-technical-flow-2026-10-28.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-uncertain-before-2026-10-27.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-uncertain-final-mysql-2026-10-27.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/diagram-contract.json",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/review-scope.json",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/01-Adjuntos.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/01-Resumen.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/02-Cambios-Tecnicos.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/02-Contratos-Adjuntos.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/03-Persistencia-Email.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/04-Funciones.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/05-Contratos-Api.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/05-Pruebas.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/06-Documento-Tecnico-Frontend.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/06-Habilitacion-Real.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/07-Inventario-Email-Completo.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/07-Inventario-Tecnico.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/07-Pruebas-Entorno-DA.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/08-Integracion-Proyecto-Principal.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/09-Endurecimiento-Worker.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/10-Continuacion-Local-Lock.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/11-Configuracion-Local.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/12-Configuracion-Privada-IIS.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/13-Validacion-Azure-Local.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/14-Prueba-Real-Sin-Adjuntos.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/15-Diagnostico-Envio-Incierto.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/16-Diagnostico-Controlado-Proveedor.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/17-Resolucion-ACS.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/18-Configuracion-Adjuntos-Local.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/19-Conservacion-Adjuntos.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/20-Worker-Azure-Aislado.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/21-Revision-Local-Final.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/22-Reconstruccion-Aislada.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/23-Preparacion-Commits.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/24-Prueba-Adjunto-4MiB.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/25-Prueba-Decreto-1080.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/26-Borradores-y-CI.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/27-Prueba-E2E-HTTP.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/28-Reconstruccion-Remota-Final.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/29-Preparacion-Despliegue-Local.md",
+      "comparison": "local_only_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/30-Ejecucion-Manual-Visual-Studio.md",
+      "comparison": "local_only_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/31-Revision-Previo-Merge-Y-Visibilidad.md",
+      "comparison": "local_only_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/32-Saneamiento-Configuracion-E-Historial.md",
+      "comparison": "local_only_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/33-Rotacion-Credencial-Backend.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/34-Continuacion-Gates-Publicacion.md",
+      "comparison": "local_only_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/35-Preparacion-DA-WF.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/36-Email-Centralizado-DA-WF.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/37-Propuesta-Correos-OTP-Heredados.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/38-Composicion-Local-Entrega-DA-WF.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/39-Cancelacion-OTP-Heredados.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/40-Worker-DA-Manual-Verificado.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/41-Estado-Cierre-2026-11-18.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/42-Revision-Historica-Completada.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/43-Revision-Arquitectura-Email.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/44-Prueba-Automatica-Documentacion.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/45-Preparacion-Documental-Entrega.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/46-Publicacion-Y-Cierre.md",
+      "comparison": "local_only_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Database/001-adjuntos-correo.sql",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Database/002-manifiesto-mysql51.sql",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/01-Casos-De-Uso.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/02-Secuencia.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/03-Estados.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/04-Clases.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/05-Flujo-Tecnico.txt",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/06-Secuencia-HTTP.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/07-Secuencia-Adjuntos.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/08-Secuencia-Recuperacion.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/09-Componentes.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Esquemas-Texto/01-Flujo-Tecnico-Email-Completo.txt",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Esquemas-Texto/README.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Esquemas-Texto/contrato.json",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/acs-corrected-preparation.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/acs-corrected-reentry-blocked.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/acs-corrected-result.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/acs-diagnostic-result.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/acs-management-inspection-before-correction.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/acs-resolution-safety-check.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/acs-rest-diagnostic-result.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/acs-sender-correction-result.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/azure-dns-fix-result.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/azure-network-after-dns-fix.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/dns-resolver-comparison.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/mailbox-receipt-confirmation.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/manifest.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/architecture-documentation/text-scheme-validation.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/architecture-documentation/validation.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/attachment-local/Prueba-Adjuntos-DocuArchi.pdf",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/attachment-local/acs-attachment-inspection.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/attachment-local/acs-attachment-preparation.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/attachment-local/acs-attachment-reentry-blocked.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/attachment-local/acs-attachment-result.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/attachment-local/attachment-configuration-safety.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/attachment-local/attachment-local-configuration.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/attachment-local/attachment-receipt-confirmation.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/attachment-local/attachment-scanner-update.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/attachment-local/manifest.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/azure-local-preflight/acs-network-check.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/azure-local-preflight/acs-redirect-check.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/azure-local-preflight/acs-unsigned-operation-check.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/azure-local-preflight/azure-readonly-preflight.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/azure-local-preflight/azure-stage-db-check.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/backend-credential-rotation/apply-report.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/backend-credential-rotation/plan-report.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/backend-credential-rotation/runtime-working.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/backend-credential-rotation/self-test-report.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/da-wf-readiness/inventory-summary.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/da-wf-readiness/migration-report.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/da-wf-readiness/native-tests.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/decreto1080-local/document-verification.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/decreto1080-local/integrity-and-backup.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/decreto1080-local/receipt-confirmation.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/decreto1080-local/send-result.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/deployment-local-readiness/hosts.json",
+      "comparison": "local_only_review",
+      "decision": "preserve_local_historical_evidence"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/deployment-local-readiness/preflight.json",
+      "comparison": "local_only_review",
+      "decision": "preserve_local_historical_evidence"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/deployment-local-readiness/schema.json",
+      "comparison": "local_only_review",
+      "decision": "preserve_local_historical_evidence"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/documentation-delivery/ci-attempt-3.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/documentation-delivery/validation.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/email-mysql-final.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/final-local-review/e2e-inventory.json",
+      "comparison": "divergent_review",
+      "decision": "preserve_local_historical_evidence"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/final-local-review/email-mysql.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/final-local-review/manifest.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/http-e2e-local/result.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/implementation-manifest.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/integracion-proyecto-principal/email-mysql.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/integracion-proyecto-principal/integration-manifest.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/large-attachment-local/integrity-and-backup.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/large-attachment-local/receipt-confirmation.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/large-attachment-local/send-result.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/legacy-otp-cancellation/operational-readiness.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/legacy-otp-cancellation/report.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/local-configuration/clamav-installation.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/local-configuration/manifest.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/local-configuration/preflight.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/local-configuration/scanner-regression.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/lock-loss-local/email-mysql.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/lock-loss-local/lock-loss.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/lock-loss-local/manifest.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/manual-execution/azure-read-only.json",
+      "comparison": "local_only_review",
+      "decision": "preserve_local_historical_evidence"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/manual-execution/preflight.json",
+      "comparison": "local_only_review",
+      "decision": "preserve_local_historical_evidence"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/manual-execution/startup-verification.json",
+      "comparison": "local_only_review",
+      "decision": "preserve_local_historical_evidence"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/merge-readiness/audit.json",
+      "comparison": "local_only_review",
+      "decision": "preserve_local_historical_evidence"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/native-da-latest.json",
+      "comparison": "divergent_review",
+      "decision": "preserve_local_historical_evidence"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/preflight-local.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/private-configuration/configuration-separation-check.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/private-configuration/private-configuration.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/provider-diagnostic/manifest.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/provider-diagnostic/provider-diagnostic-final.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/publication-final/completion.json",
+      "comparison": "local_only_review",
+      "decision": "preserve_local_historical_evidence"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/real-email-local/real-send-inspection.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/real-email-local/real-send-preparation.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/real-email-local/real-send-reentry-blocked.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/real-email-local/real-send-result.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-local/api-error-review.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-local/email-mysql-isolated.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-local/github-pr-discovery.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-local/normative-source.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-local/result.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-local/source-snapshot.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-remote/ci-current-annotations.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-remote/compiled-docs-result.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-remote/documentation.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-remote/email-mysql.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-remote/lock-synchronization.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-remote/locked-tool-verification.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-remote/manifest-validation.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-remote/materialization.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-remote/result.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-remote/steps.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-remote/summary.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/release-finish/history-example-redaction.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/release-finish/history-example-rescan.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/release-finish/history-review-2026-11-18.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/release-finish/status-2026-11-18.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/release-preparation/ci-initial-annotations.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/release-preparation/conflict-decisions.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/release-preparation/email-mysql.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/release-preparation/prepared-commits.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/release-preparation/publication-plan.json",
+      "comparison": "local_only_review",
+      "decision": "preserve_local_historical_evidence"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/release-preparation/published-draft-prs.json",
+      "comparison": "divergent_review",
+      "decision": "preserve_local_historical_evidence"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/release-preparation/remote-baselines.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/retention-local/approved-policy.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/retention-local/inspection.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/secret-hygiene/guard-controls.json",
+      "comparison": "local_only_review",
+      "decision": "preserve_local_historical_evidence"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/secret-hygiene/history-triage-v2.json",
+      "comparison": "local_only_review",
+      "decision": "preserve_local_historical_evidence"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/secret-hygiene/preservation-verification.json",
+      "comparison": "local_only_review",
+      "decision": "preserve_local_historical_evidence"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/secret-hygiene/runtime-prepared.json",
+      "comparison": "local_only_review",
+      "decision": "preserve_local_historical_evidence"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/secret-hygiene/runtime-working.json",
+      "comparison": "local_only_review",
+      "decision": "preserve_local_historical_evidence"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/secret-hygiene/summary.json",
+      "comparison": "local_only_review",
+      "decision": "preserve_local_historical_evidence"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/send-failure-diagnostic/acs-authenticated-read-diagnostic.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/send-failure-diagnostic/acs-authentication-diagnostic.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/send-failure-diagnostic/local-send-offline-diagnostic.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/send-failure-diagnostic/real-send-inspection.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/send-failure-diagnostic/sender-dns-detailed.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/wf-centralization/da-scanner-readiness.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/wf-centralization/development-runtime.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/wf-centralization/native-tests.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/wf-centralization/operational-readiness.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/wf-centralization/sender-report.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/wf-centralization/storage-readiness.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/wf-centralization/validation-summary.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/wf-delivery/history-triage-v3-summary.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/wf-delivery/operational-readiness.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/wf-delivery/remote-readiness.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/wf-delivery/validation.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-broker-real/azure-isolated-result.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-broker-real/earlier-timeout-result.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-broker-real/verification.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-da/azure-after.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-da/azure-before.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-da/db-after.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-da/product-isolation.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-da/profile-installation.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-da/runtime-probe.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-da/runtime-verification.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-da/scanner.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-da/worker-only-runtime-verification.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-hardening/email-mysql.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-hardening/manifest.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-hardening/worker-documentation.trx",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/attachments.example.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/email-diagrams.json",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/email-source-inventory.json",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/worker-diagrams.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/worker-symbols.json",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/00-Alcance.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/01-Resumen.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/02-Cambios-Tecnicos.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/03-Funciones.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/04-Contratos.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/05-Pruebas.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/06-Observabilidad.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/07-Inventario-Tecnico.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/09-Casos-De-Uso.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/10-Pruebas.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/11-Publicacion-Y-Cierre.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/Diagramas/01-Casos-De-Uso.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/Diagramas/02-Secuencia.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/Diagramas/03-Estados.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/Diagramas/04-Clases.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/Esquema-Flujo-Tecnico.txt",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/Evidencias/archive-merge-proof-local.json",
+      "comparison": "local_only_review",
+      "decision": "preserve_local_historical_evidence"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/Evidencias/avance-local.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/Evidencias/completion.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/Evidencias/core-merge-proof.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/Evidencias/documentation-local-delivered.json",
+      "comparison": "local_only_review",
+      "decision": "preserve_local_historical_evidence"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/Evidencias/documentation-local-final.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/Evidencias/final-verification-local.json",
+      "comparison": "local_only_review",
+      "decision": "preserve_local_historical_evidence"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/Evidencias/leg-revision-semantica.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/Evidencias/satellite-merges.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/LEEME-UBICACION.txt",
+      "comparison": "local_only_review",
+      "decision": "preserve_local_historical_evidence"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/diagram-contract.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/documentation-local.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "DocuArchiCore.csproj",
+      "comparison": "divergent_review",
+      "decision": "retain_current_published_code_after_diff_review"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "TestResults/scrum246-attachment-local/attachment-local-configuration.trx",
+      "comparison": "local_only_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "TestResults/scrum246-configuration/private-configuration.trx",
+      "comparison": "local_only_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "TestResults/scrum246-hardening/regression.trx",
+      "comparison": "local_only_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "TestResults/scrum246-hardening/worker-documentation.trx",
+      "comparison": "local_only_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "TestResults/scrum246-hardening/worker-focal.trx",
+      "comparison": "local_only_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "TestResults/scrum246-hardening/worker-hardening.trx",
+      "comparison": "local_only_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "TestResults/scrum246-local-setup/scanner-regression.trx",
+      "comparison": "local_only_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "TestResults/scrum246-main-regression/Melissa_Urueta_MELISSAURUETA_2026-11-05_16_52_46_net10.0.trx",
+      "comparison": "local_only_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "TestResults/scrum246-main/Melissa_Urueta_MELISSAURUETA_2026-11-05_16_50_45_net10.0.trx",
+      "comparison": "local_only_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "TestResults/scrum246-provider-diagnostic/provider-diagnostic-final.trx",
+      "comparison": "local_only_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "TestResults/scrum246-provider-diagnostic/provider-diagnostic.trx",
+      "comparison": "local_only_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "TestResults/scrum246-resume/lock-loss.trx",
+      "comparison": "local_only_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/.gitignore",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/generate-contract.py",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/package-lock.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/package.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/record-attachment-implementation.py",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/render-email-inventory.py",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/test-reconstructed-workspace.ps1",
+      "comparison": "divergent_review",
+      "decision": "retain_current_published_code_after_diff_review"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/update-email-attachment-inventories.py",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/validate-attachment-diagrams.mjs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/validate-diagrams.mjs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/validate-diagrams.test.mjs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/validate-email-architecture.mjs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/validate-email-architecture.test.mjs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/validate-worker-diagrams.mjs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/validate-worker-diagrams.test.mjs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/azure-servicebus-probe/AuthenticationAudit.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/azure-servicebus-probe/AzureServiceBusProbe.csproj",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/azure-servicebus-probe/BrokerLifecycleProbe.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/azure-servicebus-probe/MySqlAzureRecoveryProbe.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/azure-servicebus-probe/ProductionConsumerProbe.cs",
+      "comparison": "divergent_review",
+      "decision": "recover_in_separate_scrum246_pr"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/azure-servicebus-probe/Program.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/azure-servicebus-probe/packages.lock.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/run-scrum244-e2e.ps1",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/run-scrum245-azure-probe.ps1",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/run-scrum245-recovery-e2e.ps1",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/loginDiagnostic.js",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/loginDiagnostic.test.js",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum244CorreoDispatch.live.e2e.test.js",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/AcsManagementInspection.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/AttachmentTestFixture.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/AttachmentTrialInspection.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/AttachmentTrialSupport.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/AzureEmailPreflight.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/AzureNetworkDiagnostic.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/CorrectAcsLocalSender.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/EmailAttachmentOps.csproj",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/HttpEmailE2eTransport.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/Install-EmailDaManualProfile.ps1",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/LocalEmailFailureDiagnostic.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/LocalEmailScannerChecks.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/LocalRealEmailTest.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/NativeEmailApiChecks.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/NativeEmailAttachmentChecks.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/Prepare-EmailManual.ps1",
+      "comparison": "local_only_review",
+      "decision": "operator_workflow_requires_separate_review"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/Program.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/README.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/Scrum246WorkerBrokerChecks.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/SelectedPdfTrial.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/Set-LocalAzureDns.ps1",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/Start-EmailManual.ps1",
+      "comparison": "local_only_review",
+      "decision": "operator_workflow_requires_separate_review"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/Start-LocalEmailDependencies.ps1",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/Stop-LocalEmailDependencies.ps1",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/packages.lock.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/reconstruct-local-email.py",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-worker-probe/EmailWorkerProbe.csproj",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-worker-probe/README.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-worker-probe/StartupHook.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-worker-probe/packages.lock.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/secret-hygiene/Install-SecretGuard.ps1",
+      "comparison": "local_only_review",
+      "decision": "recover_in_separate_scrum246_pr"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/secret-hygiene/README.md",
+      "comparison": "local_only_review",
+      "decision": "recover_in_separate_scrum246_pr"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/secret-hygiene/gitleaks.toml",
+      "comparison": "local_only_review",
+      "decision": "recover_in_separate_scrum246_pr"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/secret-hygiene/hooks/pre-commit",
+      "comparison": "local_only_review",
+      "decision": "recover_in_separate_scrum246_pr"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "appsettings.json",
+      "comparison": "divergent_review",
+      "decision": "keep_private_or_environment_specific"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "global.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/.openspec.yaml",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/architecture-review.json",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/build-manifest.json",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/design.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/orchestration-state.json",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/proposal.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/remote-closeout.json",
+      "comparison": "local_only_review",
+      "decision": "preserve_local_historical_evidence"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/specs/jira-scrum-246/spec.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/sync.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/tasks.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/validation-plan.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-19-scrum-247-comunicacion-azure-email-service/.openspec.yaml",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-19-scrum-247-comunicacion-azure-email-service/LEEME-UBICACION.txt",
+      "comparison": "local_only_review",
+      "decision": "preserve_local_historical_evidence"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-19-scrum-247-comunicacion-azure-email-service/architecture-review.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-19-scrum-247-comunicacion-azure-email-service/build-manifest.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-19-scrum-247-comunicacion-azure-email-service/design.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-19-scrum-247-comunicacion-azure-email-service/execution-workspace.json",
+      "comparison": "local_only_review",
+      "decision": "preserve_local_historical_evidence"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-19-scrum-247-comunicacion-azure-email-service/flow-metrics.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-19-scrum-247-comunicacion-azure-email-service/local-documentation.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-19-scrum-247-comunicacion-azure-email-service/operationalSnapshot.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-19-scrum-247-comunicacion-azure-email-service/orchestration-state.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-19-scrum-247-comunicacion-azure-email-service/prompt-validado.txt",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-19-scrum-247-comunicacion-azure-email-service/proposal.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-19-scrum-247-comunicacion-azure-email-service/specs/jira-scrum-247/spec.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-19-scrum-247-comunicacion-azure-email-service/sync.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/archive/2026-11-19-scrum-247-comunicacion-azure-email-service/tasks.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/scrum-242-logica-servicio-orquestador-email-servic/architecture-review.json",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/scrum-242-logica-servicio-orquestador-email-servic/specs/jira-scrum-242/spec.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/scrum-242-logica-servicio-orquestador-email-servic/tasks.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/scrum-244-api-rest-controller-email-service/design.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/scrum-244-api-rest-controller-email-service/specs/jira-scrum-244/spec.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/scrum-244-api-rest-controller-email-service/tasks.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/scrum-245-mensaje-envio-a-cola-servicio-email-serv/architecture-review.json",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/scrum-245-mensaje-envio-a-cola-servicio-email-serv/design.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/scrum-245-mensaje-envio-a-cola-servicio-email-serv/final-review-2026-10-28.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/scrum-245-mensaje-envio-a-cola-servicio-email-serv/final-validation-2026-10-28.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/scrum-245-mensaje-envio-a-cola-servicio-email-serv/orchestration-state.json",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/scrum-245-mensaje-envio-a-cola-servicio-email-serv/prepublication-review-2026-10-27.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/scrum-245-mensaje-envio-a-cola-servicio-email-serv/proposal.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/scrum-245-mensaje-envio-a-cola-servicio-email-serv/specs/jira-scrum-245/spec.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/scrum-245-mensaje-envio-a-cola-servicio-email-serv/tasks.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/scrum-248-integracion-certimail/.openspec.yaml",
+      "comparison": "local_only_review",
+      "decision": "superseded_by_canonical_scrum248_change"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/scrum-248-integracion-certimail/design.md",
+      "comparison": "local_only_review",
+      "decision": "superseded_by_canonical_scrum248_change"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/scrum-248-integracion-certimail/proposal.md",
+      "comparison": "local_only_review",
+      "decision": "superseded_by_canonical_scrum248_change"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/scrum-248-integracion-certimail/specs/certimail-certified-dispatch/spec.md",
+      "comparison": "local_only_review",
+      "decision": "superseded_by_canonical_scrum248_change"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/changes/scrum-248-integracion-certimail/tasks.md",
+      "comparison": "local_only_review",
+      "decision": "superseded_by_canonical_scrum248_change"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/context/multi-repo-context.md",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "openspec/specs/jira-scrum-246/spec.md",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "packages.lock.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/AttachmentTestFixtureAuthorizationTests.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/ControladorCorreoTests.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/Database/empresa-fixture.sql",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/Database/schema.sql",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/DespachoIntegrationContractTests.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/DocumentationDiagramsContractTests.cs",
+      "comparison": "divergent_review",
+      "decision": "retain_current_published_code_after_diff_review"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailArchitectureDocumentationContractTests.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailAttachmentMySqlAssertions.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailAttachmentScannerTests.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailAttachmentStoreTests.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailAttachmentWorkerTests.cs",
+      "comparison": "divergent_review",
+      "decision": "retain_current_published_code_after_diff_review"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailCentralizedRoutingTests.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailConsumerSafetyTests.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailFinalReviewRegressionTests.cs",
+      "comparison": "divergent_review",
+      "decision": "retain_current_published_code_after_diff_review"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailPrivateConfigurationTests.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailProviderFailureDiagnosticTests.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailQueueSenderContractTests.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailRepository.Tests.csproj",
+      "comparison": "divergent_review",
+      "decision": "retain_current_published_code_after_diff_review"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailUncertainOutcomeTests.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/IdempotenciaMySqlTests.cs",
+      "comparison": "divergent_review",
+      "decision": "retain_current_published_code_after_diff_review"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/LargeAttachmentFixtureTests.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/OutboxRecoverySafetyTests.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/RemitentesRepositoryTests.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/Run-LocalMySql.ps1",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/Scrum244ApiE2eTests.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/Scrum244DocumentationContractTests.cs",
+      "comparison": "divergent_review",
+      "decision": "retain_current_published_code_after_diff_review"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/Scrum245LiveDatabaseTests.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/Scrum246DocumentationContractTests.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/Scrum246LockLossTests.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/Scrum246MySqlAssertions.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/Scrum246WorkerHardeningTests.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/ServicioDespachoCorreoTests.cs",
+      "comparison": "divergent_review",
+      "decision": "retain_current_published_code_after_diff_review"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/WorkerBrokerOwnershipTests.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/packages.lock.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/EmailContractsTests.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "MiApp.Services.csproj",
+      "comparison": "divergent_review",
+      "decision": "retain_current_published_code_after_diff_review"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Attachments/ClamAvEmailAttachmentScanner.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Attachments/EmailAttachmentManifest.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Attachments/EmailAttachmentOptions.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Attachments/FileEmailAttachmentStore.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+      "comparison": "divergent_review",
+      "decision": "retain_current_published_code_after_diff_review"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/CertimailEmailProvider.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/EmailDispatchOptions.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/EmailFailureDiagnostics.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/IEmailProvider.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/IEmailRecipientExistenceValidator.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/IServiceDespachoCorreo.cs",
+      "comparison": "divergent_review",
+      "decision": "retain_current_published_code_after_diff_review"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/IdempotencyKeyFactory.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/AzureServiceBusEmailConsumer.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/AzureServiceBusMessageBus.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/EmailDispatchWorkerHostedService.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/EmailOutboxRecoveryService.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/EmailOutboxRecoveryWorker.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/EmailProviderFailureDiagnostic.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/EmailQueueOptions.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/EmailWorkerHealthCheck.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/EmailWorkerTelemetry.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/QueueHealthCheck.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/ServicioColaCorreo.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/ServicioDespachoCorreo.cs",
+      "comparison": "divergent_review",
+      "decision": "retain_current_published_code_after_diff_review"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "packages.lock.json",
+      "comparison": "divergent_review",
+      "decision": "preserve_historical_reference_do_not_overwrite_current"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/DataAccess/DapperCrudEngine.Despacho.cs",
+      "comparison": "divergent_review",
+      "decision": "retain_current_published_code_after_diff_review"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/DataAccess/DapperCrudEngine.Dispatch.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/DataAccess/DapperCrudEngine.cs",
+      "comparison": "divergent_review",
+      "decision": "retain_current_published_code_after_diff_review"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/DataAccess/DatabaseOperationDiagnostics.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Email/EmailRepositoryDiagnostic.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Email/IRepositorioCorreo.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Email/RepositorioCorreo.Despacho.cs",
+      "comparison": "divergent_review",
+      "decision": "retain_current_published_code_after_diff_review"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Email/RepositorioCorreo.OutboxRecovery.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Email/RepositorioCorreo.Remitentes.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Email/RaEmailConfiguracionEmpresa.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Email/RaEmailOutbox.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Email/RaEmailOutboxAdjunto.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Email/Core/CorreoDestinatarioDto.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Email/Core/SolicitudEnvioCorreoDto.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Email/Queue/EmailQueueMessageV1.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": ".gitignore",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Controllers/Email/Despacho/ControladorCorreo.cs",
+      "comparison": "divergent_review",
+      "decision": "retain_current_published_code_after_diff_review"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Infrastructure/DependencyInjection/EmailConfigurationExtensions.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs",
+      "comparison": "divergent_review",
+      "decision": "retain_current_published_code_after_diff_review"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Infrastructure/DependencyInjection/HttpEmailAttachmentContextAccessor.cs",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Program.cs",
+      "comparison": "divergent_review",
+      "decision": "retain_current_published_code_after_diff_review"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Properties/launchSettings.json",
+      "comparison": "divergent_review",
+      "decision": "keep_private_or_environment_specific"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "appsettings.Development.json",
+      "comparison": "divergent_review",
+      "decision": "keep_private_or_environment_specific"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "appsettings.json",
+      "comparison": "divergent_review",
+      "decision": "keep_private_or_environment_specific"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "packages.lock.json",
+      "comparison": "already_published",
+      "decision": "already_published_no_duplicate"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "web.config",
+      "comparison": "divergent_review",
+      "decision": "keep_private_or_environment_specific"
+    }
+  ]
+}
