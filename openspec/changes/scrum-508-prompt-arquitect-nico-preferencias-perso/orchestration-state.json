@@ -2,11 +2,11 @@
   "schemaVersion": "1.1",
   "issueKey": "SCRUM-508",
   "changeName": "scrum-508-prompt-arquitect-nico-preferencias-perso",
-  "phase": "implementation",
+  "phase": "publishing",
   "flowRunId": "679ea271e24c41509d4b5de00573522f",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-13T15:22:10.2336953Z",
-  "updatedAtUtc": "2026-12-13T21:55:07.919Z",
+  "updatedAtUtc": "2026-12-14T21:27:46.910Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -143,26 +143,26 @@
       "dependsOn": [],
       "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/214",
+        "number": 214,
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
-        "runId": "",
-        "conclusion": "pending",
+        "runId": "49287581521",
+        "conclusion": "success",
         "dependencySha": "",
-        "lastCheckedAtUtc": "",
+        "lastCheckedAtUtc": "2026-12-14T21:27:46.907Z",
         "errorCode": "",
         "nextAction": ""
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "458ab02046eaf03faeda10389dcf634045275950",
+        "mergedAtUtc": "2026-12-14T21:19:50Z"
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "merged"
     },
     {
       "name": "MiApp.Services",
@@ -239,9 +239,9 @@
       ],
       "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/155",
+        "number": 155,
+        "state": "pr_created"
       },
       "validation": {
         "mode": "repo_build",
@@ -256,9 +256,9 @@
         "sha": "",
         "mergedAtUtc": ""
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "in_review"
     }
   ],
   "dependencyResolution": {
