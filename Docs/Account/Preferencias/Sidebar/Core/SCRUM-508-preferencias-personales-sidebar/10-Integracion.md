@@ -1,6 +1,6 @@
 # Integración final — SCRUM-508
 
-Los cinco satélites están fusionados en el orden DTOs → Models → Repository → Services → API, con CI aprobado para cada head. Core #813 espera la reconstrucción remota de esta unidad antes de su fusión.
+Los cinco satélites están fusionados en el orden DTOs → Models → Repository → Services → API, con CI aprobado para cada head. El full_reconstruct de esta unidad aprobó en el run 49407526446. Core #813 espera los checks del head con el registro de esa evidencia antes de su fusión.
 
 | Repositorio | SHA fijado | Procedencia |
 |---|---|---|
@@ -16,10 +16,12 @@ El SHA funcional de Core incluye las dos exclusiones Compile Remove de los helpe
 
 Las cinco comparaciones head revisado → merge no tienen archivos diferentes y conservan el head revisado como merge-base. DTOs conserva adicionalmente la comparación de fuentes/pruebas de su candidata 016f8a6 a d9c06b2; los commits intermedios retiraron cachés .tmp del control de versiones.
 
+Los hashes de 26 artefactos revisados coinciden con sus blobs Git. Se fijan finales de línea LF para esos textos; cuatro archivos que estaban en CRLF conservan además sus bytes originales en `.bin`, con [trazabilidad de la conversión](Evidencias/Integracion-Final/EOL/normalizacion.json). Cambia únicamente el formato de línea, sin alterar datos ni ejecutar otro E2E.
+
 [Manifiesto inmutable](Evidencias/Integracion-Final/build-manifest.json) · [Fusiones, CI y comparaciones](Evidencias/Integracion-Final/fusiones-satelites.json). Las baselines del plan en Dependency Resolution permanecen como historia y no sustituyen estos SHA finales.
 
 Las 153 pruebas focales y el E2E real histórico (9/9 pasos, 21 intercambios HTTP, filas antes/después) conservan su fecha, comandos y fuentes originales en [07-Pruebas.md](07-Pruebas.md). No se declara una nueva ejecución E2E sobre los binarios de fusión. La reconstrucción final acredita compilación/composición de los SHA integrados; no sustituye las pruebas funcionales.
 
 La primera publicación general se retomó con el conector GitHub: el publicador heredado solo busca PR abiertos y no reconoce el DTO ya fusionado. Se verificaron explícitamente heads, bases, CI y árboles antes y después de cada merge; no se alteró el grafo congelado ni se omitieron revisiones.
 
-Estado de este registro: full_reconstruct final, merge Core, entrega local final y archivo/Jira pendientes. Sus resultados se incorporarán a la evidencia de cierre tras ejecutarlos.
+Full_reconstruct final aprobado: [atestación remota](Evidencias/Integracion-Final/validation-attestation.json) y [contraste exacto de los siete SHA](Evidencias/Integracion-Final/verificacion-atestacion.json). Los perfiles backend, docs, e2e-node y opsxj aprobaron. E2E de Node es el perfil de pruebas del tooling; no representa una nueva ejecución contra las cuentas y tablas reales. Merge Core, entrega local final y archivo/Jira permanecen pendientes.

@@ -6,7 +6,7 @@
   "flowRunId": "679ea271e24c41509d4b5de00573522f",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-13T15:22:10.2336953Z",
-  "updatedAtUtc": "2026-12-14T22:13:35.392Z",
+  "updatedAtUtc": "2026-12-14T22:47:29.878Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -58,16 +58,16 @@
       "pr": {
         "url": "https://github.com/miguelurueta/DocuArchiCore/pull/813",
         "number": 813,
-        "state": "pr_created"
+        "state": "ready_to_merge"
       },
       "validation": {
         "mode": "full_reconstruct",
-        "runId": "",
-        "conclusion": "pending",
+        "runId": "49407526446",
+        "conclusion": "success",
         "dependencySha": "DocuArchi.Api=20bc26338af01d62f86a56b35430f0f7b23abf2e;MiApp.DTOs=458ab02046eaf03faeda10389dcf634045275950;MiApp.Models=e67109e42d421554c197775cc8c4fa557b548064;MiApp.Repository=6c2a018bc057efcb6397faa5e412d5367785ff40;MiApp.Services=45a32a4111aaad6cb56e200549100e3d12186a4b",
-        "lastCheckedAtUtc": "",
+        "lastCheckedAtUtc": "2026-12-14T22:47:29.876Z",
         "errorCode": "",
-        "nextAction": "Aprobar full_reconstruct remoto de los siete SHA finales antes de fusionar Core #813."
+        "nextAction": "CI final y atestacion de siete SHA aprobados; verificar los checks del head actual antes de fusionar Core."
       },
       "merge": {
         "sha": "",
@@ -75,7 +75,7 @@
       },
       "opsNew": "done",
       "opsArchive": "pending",
-      "status": "in_review"
+      "status": "ready_to_merge"
     },
     {
       "name": "DocuArchiCore.Abstractions",

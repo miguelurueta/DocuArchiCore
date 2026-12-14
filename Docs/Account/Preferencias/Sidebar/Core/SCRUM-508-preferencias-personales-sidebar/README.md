@@ -1,6 +1,6 @@
 # SCRUM-508 — Preferencias personales del sidebar
 
-Implementación backend presente en cinco worktrees dedicados bajo .tmp/scrum508-workspace. Las pruebas de persistencia/HTTP en MySQL local 5.1.37 fueron autorizadas y aprobaron; la entrega development y el arranque real Production aprobaron. La candidata local de siete commits compila y aprueba 153 pruebas; los cinco satélites ya están fusionados con CI aprobado y los siete SHA finales están fijados. Quedan full_reconstruct remoto de esta unidad, merge Core, entrega final y cierre.
+Implementación backend presente en cinco worktrees dedicados bajo .tmp/scrum508-workspace. Las pruebas de persistencia/HTTP en MySQL local 5.1.37 fueron autorizadas y aprobaron; la entrega development y el arranque real Production aprobaron. La candidata local de siete commits compila y aprueba 153 pruebas; los cinco satélites ya están fusionados con CI aprobado y los siete SHA finales están fijados. El full_reconstruct remoto de esta unidad aprobó con los siete SHA contrastados. Quedan los checks de la actualización documental/operativa, merge Core, entrega final y cierre.
 
 - [Resumen y antecedentes](01-Resumen.md).
 - [Cambios técnicos y observabilidad](02-Cambios-Tecnicos.md).

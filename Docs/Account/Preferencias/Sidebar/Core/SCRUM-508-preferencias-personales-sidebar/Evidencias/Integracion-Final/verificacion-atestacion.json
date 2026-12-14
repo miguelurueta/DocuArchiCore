@@ -1,0 +1,55 @@
+{
+  "issueKey": "SCRUM-508",
+  "verifiedAtUtc": "2026-12-14T22:47:06.102Z",
+  "status": "passed",
+  "origin": "downloaded_remote_attestation",
+  "runId": "49407526446",
+  "snapshotHeadSha": "9028ee5bad997674e7061314fc5188da2cd32339",
+  "functionalSha": "f89ca0fa9aedc98b9659332465a93bb5d4426a69",
+  "manifestDigest": "sha256:8cbde025fc208f1cb52913a5ad7d9a17553e902cdc7f3ed88890e3e7b47617aa",
+  "validationUnitId": "sha256:fedd8386c04fdf5448fd681270c22a9e999c89ed6267af9c7605412b2b259609",
+  "profiles": [
+    "backend",
+    "docs",
+    "e2e-node",
+    "opsxj"
+  ],
+  "requiredChecks": [
+    "backend-build",
+    "docs-structure",
+    "node-e2e",
+    "opsxj-tests"
+  ],
+  "materializedHeads": [
+    {
+      "repo": "DocuArchiCore",
+      "sha": "f89ca0fa9aedc98b9659332465a93bb5d4426a69"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "20bc26338af01d62f86a56b35430f0f7b23abf2e"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sha": "458ab02046eaf03faeda10389dcf634045275950"
+    },
+    {
+      "repo": "MiApp.Models",
+      "sha": "e67109e42d421554c197775cc8c4fa557b548064"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "6c2a018bc057efcb6397faa5e412d5367785ff40"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "45a32a4111aaad6cb56e200549100e3d12186a4b"
+    }
+  ],
+  "attestationSha256": "a8f815d64bdf26682cc43acdf204a905f1ef889af1d47444f7d71a251e7b5885",
+  "limitations": "Acredita la composición inmutable y los checks indicados. El E2E real conserva su ejecución histórica y no se ha repetido sobre estos binarios de merge."
+}

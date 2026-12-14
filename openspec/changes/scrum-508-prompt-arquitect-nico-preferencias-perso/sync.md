@@ -13,7 +13,7 @@ Use this template at the start of each Jira ticket (`SCRUM-508`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | implementation_required | endpoints autenticados, frontera de errores, DI y OpenAPI | done | https://github.com/miguelurueta/DocuArchi.Api/pull/276 | pending | merged |
-| DocuArchiCore | yes | implementation_required | coordinacion, pruebas integradas y documentacion SCRUM-508 | done | https://github.com/miguelurueta/DocuArchiCore/pull/813 | pending | in_review |
+| DocuArchiCore | yes | implementation_required | coordinacion, pruebas integradas y documentacion SCRUM-508 | done | https://github.com/miguelurueta/DocuArchiCore/pull/813 | pending | ready_to_merge |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | implementation_required | contratos aditivos fusionados y verificados | done | https://github.com/miguelurueta/MiApp.DTOs/pull/214 | pending | merged |
@@ -58,4 +58,4 @@ Source: scrum-508-refinement
 | MiApp.Services | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Services.git | ba921b0f4ca50227eb589360bb0f4ccaaa731790 | n/a | merged | MERGED_BASELINE |
 ## Unidad final integrada
 
-Las filas de Dependency Resolution conservan la selección histórica congelada del plan. El manifiesto final fija los merges reales de las dependencias; Core usa el último commit funcional y permite únicamente documentación/metadata posterior. Véase [integración final](../../../Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/10-Integracion.md). Full_reconstruct de esta unidad y merge Core permanecen pendientes hasta evidencia remota.
+Las filas de Dependency Resolution conservan la selección histórica congelada del plan. El manifiesto final fija los merges reales de las dependencias; Core usa el último commit funcional y permite únicamente documentación/metadata posterior. Véase [integración final](../../../Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/10-Integracion.md). Full_reconstruct de esta unidad aprobado en el run 49407526446; atestacion descargada y contrastada contra los siete SHA. El merge Core espera los checks de la actualizacion exclusivamente operativa.

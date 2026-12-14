@@ -1,0 +1,40 @@
+{
+  "issueKey": "SCRUM-508",
+  "recordedAtUtc": "2026-12-14T22:30:50.255Z",
+  "reason": "Cuatro artefactos eran CRLF en el checkout revisado y LF en los blobs Git. Se preservan sus bytes originales y se fijan LF y hashes reproducibles de los archivos versionados; sin cambios de datos ni nueva ejecución E2E.",
+  "newE2EExecution": false,
+  "changes": [
+    {
+      "file": "07-Pruebas.md",
+      "originalSha256": "6f109bd01f8901747733c4a439c6bd1fc3fc210d96e95497202f3c61c02698e4",
+      "originalBytes": "Evidencias/Integracion-Final/EOL/07-Pruebas.md.original.bin",
+      "normalizedSha256": "fcf7de3cf8813313d840b22ecab8c413a56f3a87c50373876649fdbfd4b457c6",
+      "operation": "CRLF to LF only",
+      "semanticDataChanged": false
+    },
+    {
+      "file": "Evidencias/E2E-Datos-Existentes/Ejecuciones/2026-12-14T13-39-15.480Z/entradas-salidas-y-tablas.md",
+      "originalSha256": "ffa72380a94ec81e16ff9c390d423243bf3e31637ad1903f221c8c6f859a8381",
+      "originalBytes": "Evidencias/Integracion-Final/EOL/entradas-salidas-y-tablas.md.original.bin",
+      "normalizedSha256": "41f3bc56f9e2fbfb4bbe6a95c58121cae599ca77b4f00d485870726447dbbaa1",
+      "operation": "CRLF to LF only",
+      "semanticDataChanged": false
+    },
+    {
+      "file": "Evidencias/E2E-Datos-Existentes/Ejecuciones/2026-12-14T13-39-15.480Z/00-antes.sql.json",
+      "originalSha256": "9fc71b700de4374b2549f0da26be3c2a10d951b9231ead11ab45b63217150bcf",
+      "originalBytes": "Evidencias/Integracion-Final/EOL/00-antes.sql.json.original.bin",
+      "normalizedSha256": "15ba0134d9e7d66461e9df7a5b8f2fd569a8536b7cb0744e10baa053278fb578",
+      "operation": "CRLF to LF only",
+      "semanticDataChanged": false
+    },
+    {
+      "file": "Evidencias/E2E-Datos-Existentes/Ejecuciones/2026-12-14T13-39-15.480Z/10-estado-final.sql.json",
+      "originalSha256": "38c2f4e62dd0552ec189af1c2430b9052a80914a0e383899271ab21aba53aae2",
+      "originalBytes": "Evidencias/Integracion-Final/EOL/10-estado-final.sql.json.original.bin",
+      "normalizedSha256": "27e82b02a834092400a814c00cad888fb65634c3773802ea2aa971d17eac14c8",
+      "operation": "CRLF to LF only",
+      "semanticDataChanged": false
+    }
+  ]
+}

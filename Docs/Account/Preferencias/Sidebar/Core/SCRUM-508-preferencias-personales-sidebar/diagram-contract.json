@@ -4511,7 +4511,7 @@
   ],
   "review": {
     "reviewedBy": "Codex",
-    "reviewedAtUtc": "2026-12-14T16:44:36.263Z",
+    "reviewedAtUtc": "2026-12-14T22:30:50.256Z",
     "sourceDigest": "c61f60cc52a519b0f51922993c8df09cb370d5eeeb5c75ce7121ba37db75593b",
     "explanation": "Se contrastaron 157 símbolos, cuerpos de métodos, claims, binding y transacciones con el inventario Roslyn y pruebas focales Production/MySQL 5.7. La revisión documental describe el código presente; incluye evidencia focal MySQL 5.1.37 autorizada; no certifica despliegue gestionado, UI ni la integración final de siete commits. Revisión visual: miembros de clases enlazados a símbolos; vistas divididas por responsabilidad y firmas de secuencia completas con ajuste de texto. Los SVG/PNG se verifican mediante renderizado local. Se revisaron por separado GET y PUT contra sus métodos reales, con errores y alternativas propios de cada endpoint. Radiografía de FronteraHttp: callbacks MVC, orden de delegados, llamadas del controlador, helpers y excepciones condicionales contrastados con código y ciclo MVC de .NET 10.",
     "pending": []
@@ -4747,7 +4747,7 @@
     "e2e": {
       "status": "executed",
       "executionKind": "live",
-      "reason": "Ejecución autorizada sobre cuentas y bases existentes: 9/9 pasos, 21 intercambios HTTP en Production, sin mocks ni cuentas sintéticas. Se reutiliza la evidencia histórica íntegra y no se repiten escrituras operativas durante esta revisión.",
+      "reason": "Ejecución autorizada sobre cuentas y bases existentes: 9/9 pasos, 21 intercambios HTTP en Production, sin mocks ni cuentas sintéticas. Se reutiliza la evidencia histórica íntegra y no se repiten escrituras operativas durante esta revisión. Los finales de línea de cuatro artefactos se estabilizan en LF; sus bytes originales y hashes se conservan en Evidencias/Integracion-Final/EOL/normalizacion.json. No cambia ningún dato ni se declara otra ejecución.",
       "database": {
         "applies": true,
         "reason": "docuarchi.ra_usuario_preferencia_sidebar pasó de cero a dos filas. PUT real restableció blue/none con revisiones finales 4 y 2; no se eliminan filas ni revisiones."
@@ -4756,12 +4756,12 @@
         {
           "file": "07-Pruebas.md",
           "role": "commands",
-          "sha256": "6f109bd01f8901747733c4a439c6bd1fc3fc210d96e95497202f3c61c02698e4"
+          "sha256": "fcf7de3cf8813313d840b22ecab8c413a56f3a87c50373876649fdbfd4b457c6"
         },
         {
           "file": "Evidencias/E2E-Datos-Existentes/Ejecuciones/2026-12-14T13-39-15.480Z/entradas-salidas-y-tablas.md",
           "role": "inputs",
-          "sha256": "ffa72380a94ec81e16ff9c390d423243bf3e31637ad1903f221c8c6f859a8381"
+          "sha256": "41f3bc56f9e2fbfb4bbe6a95c58121cae599ca77b4f00d485870726447dbbaa1"
         },
         {
           "file": "Evidencias/E2E-Datos-Existentes/Ejecuciones/2026-12-14T13-39-15.480Z/resultado.json",
@@ -4771,12 +4771,12 @@
         {
           "file": "Evidencias/E2E-Datos-Existentes/Ejecuciones/2026-12-14T13-39-15.480Z/00-antes.sql.json",
           "role": "database-before",
-          "sha256": "9fc71b700de4374b2549f0da26be3c2a10d951b9231ead11ab45b63217150bcf"
+          "sha256": "15ba0134d9e7d66461e9df7a5b8f2fd569a8536b7cb0744e10baa053278fb578"
         },
         {
           "file": "Evidencias/E2E-Datos-Existentes/Ejecuciones/2026-12-14T13-39-15.480Z/10-estado-final.sql.json",
           "role": "database-after",
-          "sha256": "38c2f4e62dd0552ec189af1c2430b9052a80914a0e383899271ab21aba53aae2"
+          "sha256": "27e82b02a834092400a814c00cad888fb65634c3773802ea2aa971d17eac14c8"
         }
       ]
     },
