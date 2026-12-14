@@ -7,10 +7,15 @@ Implementación backend presente en cinco worktrees dedicados bajo .tmp/scrum508
 - [Casos de uso](02-Modelo-De-Requerimientos.md).
 - [Contrato API](03-Contrato-API.md) y [consumo frontend](06-Contrato-Frontend.md).
 - [Inventario de símbolos Roslyn](04-Funciones.md).
+- [Resumen de funciones y responsabilidades](04-Funciones-Resumen.md).
+- [Visor de diagramas con zoom](Diagramas/Visor.html): [GET: consultar preferencias](Diagramas/02-Secuencia-GET.md), [PUT: guardar preferencias](Diagramas/02-Secuencia.md), [controlador/servicio](Diagramas/04-Clases.md), [identidad](Diagramas/05-Clases-Identidad.md), [persistencia](Diagramas/06-Clases-Persistencia.md) y [datos](Diagramas/07-Clases-Datos.md).
+- [Radiografía por API y mapa de llamadas de FronteraHttpPreferenciaSidebar](Diagramas/00-Radiografia-Por-Api.md), con detalle de [GET](Diagramas/09-Secuencia-GET-Frontera-Errores.md) y [PUT](Diagramas/10-Secuencia-PUT-Frontera-Errores.md) para correlación, errores y resultado JSON.
 - [Pruebas y límites](05-Pruebas.md).
 - [Migración y reversión](Sql/README.md).
 - [Traspaso normativo a satélites](Traspaso-Backend.md).
 
 Los cuatro diagramas canónicos y diagram-contract.json representan símbolos y casos reales. documentation-local.json declara el alcance documental; su validación local no certifica por sí sola fidelidad completa del comportamiento ni reemplaza pruebas funcionales.
+
+El cierre adopta `radiografia-v1`: diez diagramas, 61 miembros representados en clases, secuencias GET/PUT con los siete métodos de la frontera HTTP y detalle de helpers/errores. [Revisión vigente](Evidencias/Revision-Calidad-Documental.md). La [mejora general del flujo OPSXJ](../../../../../Architecture/Core/Opsxj/SCRUM-PENDIENTE-calidad-documentacion/README.md), solicitada durante esta revisión, conserva documentación y pruebas propias.
 
 [OpenSpec](../../../../../../openspec/changes/scrum-508-prompt-arquitect-nico-preferencias-perso/proposal.md), [diseño](../../../../../../openspec/changes/scrum-508-prompt-arquitect-nico-preferencias-perso/design.md), [tareas](../../../../../../openspec/changes/scrum-508-prompt-arquitect-nico-preferencias-perso/tasks.md) y [evidencia inicial](Evidencias/contexto-inicial-repos.json). Las evidencias históricas de refinamiento y del fallo MySQL 5.1 se conservan con su resultado original.

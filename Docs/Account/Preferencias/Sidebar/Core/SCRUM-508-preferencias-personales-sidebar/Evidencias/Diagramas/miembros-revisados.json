@@ -1,0 +1,373 @@
+{
+  "status": "passed",
+  "sourceDigest": "c61f60cc52a519b0f51922993c8df09cb370d5eeeb5c75ce7121ba37db75593b",
+  "checkedMembers": 61,
+  "members": [
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "symbol": "DocuArchi.Api|F:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController._servicio",
+      "originalSignature": "_servicio: MiApp.Services.Service.Account.Preferencias.Sidebar.IPreferenciaSidebarService",
+      "displayedLine": "code_controller : -IPreferenciaSidebarService _servicio"
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController.#ctor(MiApp.Services.Service.Account.Preferencias.Sidebar.IPreferenciaSidebarService)",
+      "originalSignature": ".ctor(servicio: MiApp.Services.Service.Account.Preferencias.Sidebar.IPreferenciaSidebarService): No aplica",
+      "displayedLine": "code_controller : +PreferenciaSidebarController(servicio)"
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController.ConsultarPreferenciaSidebarAsync(System.Threading.CancellationToken)",
+      "originalSignature": "ConsultarPreferenciaSidebarAsync(cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult>",
+      "displayedLine": "code_controller : +ConsultarPreferenciaSidebarAsync(cancelacion) Task"
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController.GuardarPreferenciaSidebarAsync(MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud,System.Threading.CancellationToken)",
+      "originalSignature": "GuardarPreferenciaSidebarAsync(solicitud: MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult>",
+      "displayedLine": "code_controller : +GuardarPreferenciaSidebarAsync(solicitud, cancelacion) Task"
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "symbol": "MiApp.Services|F:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService._errores",
+      "originalSignature": "_errores: MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory",
+      "displayedLine": "code_service : -PreferenciaSidebarErrorResponseFactory _errores"
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "symbol": "MiApp.Services|F:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService._mapper",
+      "originalSignature": "_mapper: AutoMapper.IMapper",
+      "displayedLine": "code_service : -IMapper _mapper"
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "symbol": "MiApp.Services|F:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService._preferencias",
+      "originalSignature": "_preferencias: MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IPreferenciaSidebarRepository",
+      "displayedLine": "code_service : -IPreferenciaSidebarRepository _preferencias"
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "symbol": "MiApp.Services|F:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService._propietarios",
+      "originalSignature": "_propietarios: MiApp.Services.Service.Account.Preferencias.Sidebar.IPropietarioSidebarService",
+      "displayedLine": "code_service : -IPropietarioSidebarService _propietarios"
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "symbol": "MiApp.Services|F:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.Colores",
+      "originalSignature": "Colores: System.Collections.Generic.HashSet<string>",
+      "displayedLine": "code_service : -HashSet~string~ Colores"
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "symbol": "MiApp.Services|F:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.Patrones",
+      "originalSignature": "Patrones: System.Collections.Generic.HashSet<string>",
+      "displayedLine": "code_service : -HashSet~string~ Patrones"
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.#ctor(MiApp.Services.Service.Account.Preferencias.Sidebar.IPropietarioSidebarService,MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IPreferenciaSidebarRepository,AutoMapper.IMapper,MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory)",
+      "originalSignature": ".ctor(propietarios: MiApp.Services.Service.Account.Preferencias.Sidebar.IPropietarioSidebarService, preferencias: MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IPreferenciaSidebarRepository, mapper: AutoMapper.IMapper, errores: MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory): No aplica",
+      "displayedLine": "code_service : +PreferenciaSidebarService(propietarios, preferencias, mapper, errores)"
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.ConsultarPreferenciaSidebarAsync(System.Security.Claims.ClaimsPrincipal,System.String,System.Threading.CancellationToken)",
+      "originalSignature": "ConsultarPreferenciaSidebarAsync(principal: System.Security.Claims.ClaimsPrincipal, requestId: string, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta?>>",
+      "displayedLine": "code_service : +ConsultarPreferenciaSidebarAsync(principal, requestId, cancelacion) Task"
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.EjecutarOperacionSidebarAsync(System.Security.Claims.ClaimsPrincipal,System.String,MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar,System.Func{MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebar,System.Threading.Tasks.Task{MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar}},System.Boolean,System.Threading.CancellationToken)",
+      "originalSignature": "EjecutarOperacionSidebarAsync(principal: System.Security.Claims.ClaimsPrincipal, requestId: string, operacion: MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar, accion: System.Func<MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebar, System.Threading.Tasks.Task<MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar?>>, solicitudValida: bool, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta?>>",
+      "displayedLine": "code_service : -EjecutarOperacionSidebarAsync(principal, requestId, operacion, accion, solicitudValida, cancelacion) Task"
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.GuardarParSidebarAcreditadoAsync(MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebar,MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud,System.Threading.CancellationToken)",
+      "originalSignature": "GuardarParSidebarAcreditadoAsync(propietario: MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebar, solicitud: MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar?>",
+      "displayedLine": "code_service : -GuardarParSidebarAcreditadoAsync(propietario, solicitud, cancelacion) Task"
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.GuardarPreferenciaSidebarAsync(System.Security.Claims.ClaimsPrincipal,MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud,System.String,System.Threading.CancellationToken)",
+      "originalSignature": "GuardarPreferenciaSidebarAsync(principal: System.Security.Claims.ClaimsPrincipal, solicitud: MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud, requestId: string, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta?>>",
+      "displayedLine": "code_service : +GuardarPreferenciaSidebarAsync(principal, solicitud, requestId, cancelacion) Task"
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.IPreferenciaSidebarService.ConsultarPreferenciaSidebarAsync(System.Security.Claims.ClaimsPrincipal,System.String,System.Threading.CancellationToken)",
+      "originalSignature": "ConsultarPreferenciaSidebarAsync(principal: System.Security.Claims.ClaimsPrincipal, requestId: string, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta?>>",
+      "displayedLine": "code_iservice : +ConsultarPreferenciaSidebarAsync(principal, requestId, cancelacion) Task"
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.IPreferenciaSidebarService.GuardarPreferenciaSidebarAsync(System.Security.Claims.ClaimsPrincipal,MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud,System.String,System.Threading.CancellationToken)",
+      "originalSignature": "GuardarPreferenciaSidebarAsync(principal: System.Security.Claims.ClaimsPrincipal, solicitud: MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud, requestId: string, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta?>>",
+      "displayedLine": "code_iservice : +GuardarPreferenciaSidebarAsync(principal, solicitud, requestId, cancelacion) Task"
+    },
+    {
+      "diagram": "Diagramas/05-Clases-Identidad.md",
+      "symbol": "MiApp.Services|F:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService._conexiones",
+      "originalSignature": "_conexiones: MiApp.Repository.Repositorio.DataAccess.IDbConnectionFactory",
+      "displayedLine": "code_owner : -IDbConnectionFactory _conexiones"
+    },
+    {
+      "diagram": "Diagramas/05-Clases-Identidad.md",
+      "symbol": "MiApp.Services|F:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService._identidades",
+      "originalSignature": "_identidades: MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IIdentidadSidebarRepository",
+      "displayedLine": "code_owner : -IIdentidadSidebarRepository _identidades"
+    },
+    {
+      "diagram": "Diagramas/05-Clases-Identidad.md",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService.#ctor(MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IIdentidadSidebarRepository,MiApp.Repository.Repositorio.DataAccess.IDbConnectionFactory)",
+      "originalSignature": ".ctor(identidades: MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IIdentidadSidebarRepository, conexiones: MiApp.Repository.Repositorio.DataAccess.IDbConnectionFactory): No aplica",
+      "displayedLine": "code_owner : +PropietarioSidebarService(identidades, conexiones)"
+    },
+    {
+      "diagram": "Diagramas/05-Clases-Identidad.md",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService.ObtenerClaimUnicoSidebar(System.Security.Claims.ClaimsPrincipal,System.String)",
+      "originalSignature": "ObtenerClaimUnicoSidebar(principal: System.Security.Claims.ClaimsPrincipal, nombre: string): string?",
+      "displayedLine": "code_owner : -ObtenerClaimUnicoSidebar(principal, nombre) string?"
+    },
+    {
+      "diagram": "Diagramas/05-Clases-Identidad.md",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService.ResolverPropietarioSidebarAsync(System.Security.Claims.ClaimsPrincipal,System.Threading.CancellationToken)",
+      "originalSignature": "ResolverPropietarioSidebarAsync(principal: System.Security.Claims.ClaimsPrincipal, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebar?>",
+      "displayedLine": "code_owner : +ResolverPropietarioSidebarAsync(principal, cancelacion) Task"
+    },
+    {
+      "diagram": "Diagramas/05-Clases-Identidad.md",
+      "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.IPropietarioSidebarService.ResolverPropietarioSidebarAsync(System.Security.Claims.ClaimsPrincipal,System.Threading.CancellationToken)",
+      "originalSignature": "ResolverPropietarioSidebarAsync(principal: System.Security.Claims.ClaimsPrincipal, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebar?>",
+      "displayedLine": "code_iowner : +ResolverPropietarioSidebarAsync(principal, cancelacion) Task"
+    },
+    {
+      "diagram": "Diagramas/05-Clases-Identidad.md",
+      "symbol": "MiApp.Repository|F:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IdentidadSidebarRepository._conexiones",
+      "originalSignature": "_conexiones: MiApp.Repository.Repositorio.DataAccess.IDbConnectionFactory",
+      "displayedLine": "code_identity : -IDbConnectionFactory _conexiones"
+    },
+    {
+      "diagram": "Diagramas/05-Clases-Identidad.md",
+      "symbol": "MiApp.Repository|F:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IdentidadSidebarRepository._motor",
+      "originalSignature": "_motor: MiApp.Repository.DataAccess.IDapperCrudEngine",
+      "displayedLine": "code_identity : -IDapperCrudEngine _motor"
+    },
+    {
+      "diagram": "Diagramas/05-Clases-Identidad.md",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IdentidadSidebarRepository.#ctor(MiApp.Repository.DataAccess.IDapperCrudEngine,MiApp.Repository.Repositorio.DataAccess.IDbConnectionFactory)",
+      "originalSignature": ".ctor(motor: MiApp.Repository.DataAccess.IDapperCrudEngine, conexiones: MiApp.Repository.Repositorio.DataAccess.IDbConnectionFactory): No aplica",
+      "displayedLine": "code_identity : +IdentidadSidebarRepository(motor, conexiones)"
+    },
+    {
+      "diagram": "Diagramas/05-Clases-Identidad.md",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IdentidadSidebarRepository.ConsultarIdentidadSidebarAsync(MiApp.Models.Models.Account.Preferencias.Sidebar.OrigenUsuarioSidebar,System.UInt32,System.String,System.Threading.CancellationToken)",
+      "originalSignature": "ConsultarIdentidadSidebarAsync(origen: MiApp.Models.Models.Account.Preferencias.Sidebar.OrigenUsuarioSidebar, usuarioId: uint, aliasOrigen: string, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Models.Models.Account.Preferencias.Sidebar.IdentidadSidebar?>",
+      "displayedLine": "code_identity : +ConsultarIdentidadSidebarAsync(origen, usuarioId, aliasOrigen, cancelacion) Task"
+    },
+    {
+      "diagram": "Diagramas/05-Clases-Identidad.md",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IdentidadSidebarRepository.ConsultarModulosSidebarAsync(System.Int32,System.Threading.CancellationToken)",
+      "originalSignature": "ConsultarModulosSidebarAsync(empresaId: int, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<MiApp.Models.Models.Account.Preferencias.Sidebar.ModuloSidebar>>",
+      "displayedLine": "code_identity : +ConsultarModulosSidebarAsync(empresaId, cancelacion) Task"
+    },
+    {
+      "diagram": "Diagramas/05-Clases-Identidad.md",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IIdentidadSidebarRepository.ConsultarIdentidadSidebarAsync(MiApp.Models.Models.Account.Preferencias.Sidebar.OrigenUsuarioSidebar,System.UInt32,System.String,System.Threading.CancellationToken)",
+      "originalSignature": "ConsultarIdentidadSidebarAsync(origen: MiApp.Models.Models.Account.Preferencias.Sidebar.OrigenUsuarioSidebar, usuarioId: uint, aliasOrigen: string, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Models.Models.Account.Preferencias.Sidebar.IdentidadSidebar?>",
+      "displayedLine": "code_iidentity : +ConsultarIdentidadSidebarAsync(origen, usuarioId, aliasOrigen, cancelacion) Task"
+    },
+    {
+      "diagram": "Diagramas/05-Clases-Identidad.md",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IIdentidadSidebarRepository.ConsultarModulosSidebarAsync(System.Int32,System.Threading.CancellationToken)",
+      "originalSignature": "ConsultarModulosSidebarAsync(empresaId: int, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<MiApp.Models.Models.Account.Preferencias.Sidebar.ModuloSidebar>>",
+      "displayedLine": "code_iidentity : +ConsultarModulosSidebarAsync(empresaId, cancelacion) Task"
+    },
+    {
+      "diagram": "Diagramas/06-Clases-Persistencia.md",
+      "symbol": "MiApp.Repository|F:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository._conexiones",
+      "originalSignature": "_conexiones: MiApp.Repository.Repositorio.DataAccess.IDbConnectionFactory",
+      "displayedLine": "code_repository : -IDbConnectionFactory _conexiones"
+    },
+    {
+      "diagram": "Diagramas/06-Clases-Persistencia.md",
+      "symbol": "MiApp.Repository|F:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository._escritura",
+      "originalSignature": "_escritura: MiApp.Repository.DataAccess.IDapperCrudTransactionalEngine",
+      "displayedLine": "code_repository : -IDapperCrudTransactionalEngine _escritura"
+    },
+    {
+      "diagram": "Diagramas/06-Clases-Persistencia.md",
+      "symbol": "MiApp.Repository|F:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository._lectura",
+      "originalSignature": "_lectura: MiApp.Repository.DataAccess.IDapperCrudEngine",
+      "displayedLine": "code_repository : -IDapperCrudEngine _lectura"
+    },
+    {
+      "diagram": "Diagramas/06-Clases-Persistencia.md",
+      "symbol": "MiApp.Repository|F:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository._reloj",
+      "originalSignature": "_reloj: System.TimeProvider",
+      "displayedLine": "code_repository : -TimeProvider _reloj"
+    },
+    {
+      "diagram": "Diagramas/06-Clases-Persistencia.md",
+      "symbol": "MiApp.Repository|F:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.Tabla",
+      "originalSignature": "Tabla: string",
+      "displayedLine": "code_repository : -string Tabla"
+    },
+    {
+      "diagram": "Diagramas/06-Clases-Persistencia.md",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.#ctor(MiApp.Repository.DataAccess.IDapperCrudEngine,MiApp.Repository.DataAccess.IDapperCrudTransactionalEngine,MiApp.Repository.Repositorio.DataAccess.IDbConnectionFactory,System.TimeProvider)",
+      "originalSignature": ".ctor(lectura: MiApp.Repository.DataAccess.IDapperCrudEngine, escritura: MiApp.Repository.DataAccess.IDapperCrudTransactionalEngine, conexiones: MiApp.Repository.Repositorio.DataAccess.IDbConnectionFactory, reloj: System.TimeProvider): No aplica",
+      "displayedLine": "code_repository : +PreferenciaSidebarRepository(lectura, escritura, conexiones, reloj)"
+    },
+    {
+      "diagram": "Diagramas/06-Clases-Persistencia.md",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.ConsultarPreferenciaSidebarAsync(System.UInt32,System.String,System.Threading.CancellationToken)",
+      "originalSignature": "ConsultarPreferenciaSidebarAsync(usuarioGestionId: uint, aliasGestion: string, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar?>",
+      "displayedLine": "code_repository : +ConsultarPreferenciaSidebarAsync(usuarioGestionId, aliasGestion, cancelacion) Task"
+    },
+    {
+      "diagram": "Diagramas/06-Clases-Persistencia.md",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.CrearConsultaPreferencia(System.UInt32,System.String)",
+      "originalSignature": "CrearConsultaPreferencia(usuarioId: uint, alias: string): MiApp.Repository.DataAccess.QueryOptions",
+      "displayedLine": "code_repository : -CrearConsultaPreferencia(usuarioId, alias) QueryOptions"
+    },
+    {
+      "diagram": "Diagramas/06-Clases-Persistencia.md",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.ExigirFilaAfectada``1(MiApp.Repository.DataAccess.QueryResult{``0},System.String)",
+      "originalSignature": "ExigirFilaAfectada<T>(resultado: MiApp.Repository.DataAccess.QueryResult<T>, operacion: string): void",
+      "displayedLine": "code_repository : -ExigirFilaAfectada(resultado, operacion) void"
+    },
+    {
+      "diagram": "Diagramas/06-Clases-Persistencia.md",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.GuardarParProtegidoAsync(System.UInt32,System.Int32,System.String,System.String,System.String,System.Int32,System.Data.IDbConnection,System.Data.IDbTransaction,System.Threading.CancellationToken)",
+      "originalSignature": "GuardarParProtegidoAsync(usuarioId: uint, empresaId: int, alias: string, color: string, patron: string, revision: int, conexion: System.Data.IDbConnection, transaccion: System.Data.IDbTransaction, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Models.Models.Account.Preferencias.Sidebar.ResultadoGuardadoSidebar>",
+      "displayedLine": "code_repository : -GuardarParProtegidoAsync(usuarioId, empresaId, alias, color, patron, revision, conexion, transaccion, cancelacion) Task"
+    },
+    {
+      "diagram": "Diagramas/06-Clases-Persistencia.md",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.GuardarPreferenciaSidebarAsync(System.UInt32,System.Int32,System.String,System.String,System.String,System.Int32,System.Threading.CancellationToken)",
+      "originalSignature": "GuardarPreferenciaSidebarAsync(usuarioGestionId: uint, empresaId: int, aliasGestion: string, color: string, patron: string, revisionEsperada: int, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Models.Models.Account.Preferencias.Sidebar.ResultadoGuardadoSidebar>",
+      "displayedLine": "code_repository : +GuardarPreferenciaSidebarAsync(usuarioGestionId, empresaId, aliasGestion, color, patron, revisionEsperada, cancelacion) Task"
+    },
+    {
+      "diagram": "Diagramas/06-Clases-Persistencia.md",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.LiberarRecursoPersistencia(System.IDisposable,System.String,MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics)",
+      "originalSignature": "LiberarRecursoPersistencia(recurso: System.IDisposable?, operacion: string, diagnostico: MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics): void",
+      "displayedLine": "code_repository : -LiberarRecursoPersistencia(recurso, operacion, diagnostico) void"
+    },
+    {
+      "diagram": "Diagramas/06-Clases-Persistencia.md",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.ObtenerFilaUnica``1(MiApp.Repository.DataAccess.QueryResult{``0},System.String)",
+      "originalSignature": "ObtenerFilaUnica<T>(resultado: MiApp.Repository.DataAccess.QueryResult<T>, operacion: string): T?",
+      "displayedLine": "code_repository : ~ObtenerFilaUnica(resultado, operacion) T?"
+    },
+    {
+      "diagram": "Diagramas/06-Clases-Persistencia.md",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.ValidarDestinoPersistencia(System.UInt32,System.String)",
+      "originalSignature": "ValidarDestinoPersistencia(usuarioId: uint, alias: string): void",
+      "displayedLine": "code_repository : -ValidarDestinoPersistencia(usuarioId, alias) void"
+    },
+    {
+      "diagram": "Diagramas/06-Clases-Persistencia.md",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IPreferenciaSidebarRepository.ConsultarPreferenciaSidebarAsync(System.UInt32,System.String,System.Threading.CancellationToken)",
+      "originalSignature": "ConsultarPreferenciaSidebarAsync(usuarioGestionId: uint, aliasGestion: string, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar?>",
+      "displayedLine": "code_irepository : +ConsultarPreferenciaSidebarAsync(usuarioGestionId, aliasGestion, cancelacion) Task"
+    },
+    {
+      "diagram": "Diagramas/06-Clases-Persistencia.md",
+      "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IPreferenciaSidebarRepository.GuardarPreferenciaSidebarAsync(System.UInt32,System.Int32,System.String,System.String,System.String,System.Int32,System.Threading.CancellationToken)",
+      "originalSignature": "GuardarPreferenciaSidebarAsync(usuarioGestionId: uint, empresaId: int, aliasGestion: string, color: string, patron: string, revisionEsperada: int, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Models.Models.Account.Preferencias.Sidebar.ResultadoGuardadoSidebar>",
+      "displayedLine": "code_irepository : +GuardarPreferenciaSidebarAsync(usuarioGestionId, empresaId, aliasGestion, color, patron, revisionEsperada, cancelacion) Task"
+    },
+    {
+      "diagram": "Diagramas/07-Clases-Datos.md",
+      "symbol": "MiApp.DTOs|P:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud.ExpectedRevision",
+      "originalSignature": "ExpectedRevision: int",
+      "displayedLine": "code_request : +int ExpectedRevision"
+    },
+    {
+      "diagram": "Diagramas/07-Clases-Datos.md",
+      "symbol": "MiApp.DTOs|P:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud.SidebarColor",
+      "originalSignature": "SidebarColor: string",
+      "displayedLine": "code_request : +string SidebarColor"
+    },
+    {
+      "diagram": "Diagramas/07-Clases-Datos.md",
+      "symbol": "MiApp.DTOs|P:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud.SidebarPattern",
+      "originalSignature": "SidebarPattern: string",
+      "displayedLine": "code_request : +string SidebarPattern"
+    },
+    {
+      "diagram": "Diagramas/07-Clases-Datos.md",
+      "symbol": "MiApp.DTOs|P:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta.Revision",
+      "originalSignature": "Revision: int",
+      "displayedLine": "code_response : +int Revision"
+    },
+    {
+      "diagram": "Diagramas/07-Clases-Datos.md",
+      "symbol": "MiApp.DTOs|P:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta.SidebarColor",
+      "originalSignature": "SidebarColor: string",
+      "displayedLine": "code_response : +string SidebarColor"
+    },
+    {
+      "diagram": "Diagramas/07-Clases-Datos.md",
+      "symbol": "MiApp.DTOs|P:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta.SidebarPattern",
+      "originalSignature": "SidebarPattern: string",
+      "displayedLine": "code_response : +string SidebarPattern"
+    },
+    {
+      "diagram": "Diagramas/07-Clases-Datos.md",
+      "symbol": "MiApp.DTOs|P:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta.UpdatedAt",
+      "originalSignature": "UpdatedAt: System.DateTime?",
+      "displayedLine": "code_response : +DateTime? UpdatedAt"
+    },
+    {
+      "diagram": "Diagramas/07-Clases-Datos.md",
+      "symbol": "MiApp.Models|P:MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar.CreatedAt",
+      "originalSignature": "CreatedAt: System.DateTime",
+      "displayedLine": "code_preference : +DateTime CreatedAt"
+    },
+    {
+      "diagram": "Diagramas/07-Clases-Datos.md",
+      "symbol": "MiApp.Models|P:MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar.Revision",
+      "originalSignature": "Revision: int",
+      "displayedLine": "code_preference : +int Revision"
+    },
+    {
+      "diagram": "Diagramas/07-Clases-Datos.md",
+      "symbol": "MiApp.Models|P:MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar.SidebarColor",
+      "originalSignature": "SidebarColor: string",
+      "displayedLine": "code_preference : +string SidebarColor"
+    },
+    {
+      "diagram": "Diagramas/07-Clases-Datos.md",
+      "symbol": "MiApp.Models|P:MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar.SidebarPattern",
+      "originalSignature": "SidebarPattern: string",
+      "displayedLine": "code_preference : +string SidebarPattern"
+    },
+    {
+      "diagram": "Diagramas/07-Clases-Datos.md",
+      "symbol": "MiApp.Models|P:MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar.UpdatedAt",
+      "originalSignature": "UpdatedAt: System.DateTime",
+      "displayedLine": "code_preference : +DateTime UpdatedAt"
+    },
+    {
+      "diagram": "Diagramas/07-Clases-Datos.md",
+      "symbol": "MiApp.Models|P:MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar.UsuarioGestionId",
+      "originalSignature": "UsuarioGestionId: uint",
+      "displayedLine": "code_preference : +uint UsuarioGestionId"
+    },
+    {
+      "diagram": "Diagramas/07-Clases-Datos.md",
+      "symbol": "MiApp.Models|P:MiApp.Models.Models.Account.Preferencias.Sidebar.ResultadoGuardadoSidebar.Estado",
+      "originalSignature": "Estado: MiApp.Models.Models.Account.Preferencias.Sidebar.EstadoGuardadoSidebar",
+      "displayedLine": "code_result : +EstadoGuardadoSidebar Estado"
+    },
+    {
+      "diagram": "Diagramas/07-Clases-Datos.md",
+      "symbol": "MiApp.Models|P:MiApp.Models.Models.Account.Preferencias.Sidebar.ResultadoGuardadoSidebar.Preferencia",
+      "originalSignature": "Preferencia: MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar?",
+      "displayedLine": "code_result : +PreferenciaSidebar? Preferencia"
+    }
+  ]
+}

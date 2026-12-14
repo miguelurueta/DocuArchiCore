@@ -1,7 +1,7 @@
 {
   "status": "passed",
-  "reviewedAtUtc": "2026-12-14T13:43:33.267Z",
-  "fingerprint": "aebd37da37e51597a57426653b120de3a52f07187642150ff63138fd5943254b",
+  "reviewedAtUtc": "2026-12-14T16:44:47.072Z",
+  "fingerprint": "e4fc3bd592107a71b773fdc447cbb3f7aa520e0d6d782e478a23ae02f3e622ad",
   "sourceDigest": "c61f60cc52a519b0f51922993c8df09cb370d5eeeb5c75ce7121ba37db75593b",
   "cached": false,
   "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\documentation-local.json",
@@ -95,7 +95,7 @@
     }
   ],
   "symbols": 157,
-  "diagrams": 4,
+  "diagrams": 10,
   "useCases": 4,
   "findings": [],
   "pending": [],
@@ -4633,12 +4633,16 @@
       "sha256": "3ca454d832dde876a6f87695e8e2161f40334ed070c3441aa02f7e5b8e837bb6"
     },
     {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\04-Funciones-Resumen.md",
+      "sha256": "a0819c030c01e417e1efd092f8671b1f1b301689818e555249cbe9d79ed23f6b"
+    },
+    {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\04-Funciones.md",
       "sha256": "60f7ea327fb4fdb406abce0ae56ff27106e042fab4fac1d44f57b38f62e94dfd"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\05-Contratos-Api.md",
-      "sha256": "d91a2c34a372f5d884f3d7830ea18a2f46e1ab24a95c50168436101423a9f4ff"
+      "sha256": "50e80b9aad2512e289ee2522b45b0f4ffca48793a25a59019410c9205bb90dc6"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\05-Pruebas.md",
@@ -4654,7 +4658,7 @@
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\07-Pruebas.md",
-      "sha256": "96d55246864c6aa95242d90c0149736ef7708e46bddb81904418234b7229db73"
+      "sha256": "6f109bd01f8901747733c4a439c6bd1fc3fc210d96e95497202f3c61c02698e4"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\08-Observabilidad.md",
@@ -4666,15 +4670,23 @@
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\diagram-contract.json",
-      "sha256": "0fa8b85e538d5611fc73d66514bfbd5d7980ae9170158940f1d403cf9147d80a"
+      "sha256": "385aca7a99b6da21c5f0f3c99ec0adce511c3cb37f686c75539d62aeeb3b1130"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\00-Radiografia-Por-Api.md",
+      "sha256": "037a097968c3e9cb1d77b36d6c8ef0b097db3353776ee788cd76fb76d831f995"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\01-Casos-De-Uso.md",
       "sha256": "5e8d044563d154f4c8f3ebb895fae02939566f70373b235e8d88711e1e19dd6e"
     },
     {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\02-Secuencia-GET.md",
+      "sha256": "e8f107a792229e1763d1895e515156d64e84aa5c6157b3bd4dda918c436af3af"
+    },
+    {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\02-Secuencia.md",
-      "sha256": "ab2e70cfd006e28df0fc86c659925798eb5972d095c25c6089461d852d4e3967"
+      "sha256": "d1029b293a833f0df4677ca2efc3bb953ae81b7b76b3cd57923b782687ea042e"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\03-Estados.md",
@@ -4682,15 +4694,143 @@
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\04-Clases.md",
-      "sha256": "9e14bc2ee71c68becc615ee0f1b9c8999f304b47e3bdc2a04c55a4b98c452cf9"
+      "sha256": "2c7b092fb05c585213c2ac8d5b4c996e7746be27f76999eae61b63582a4882ee"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\05-Clases-Identidad.md",
+      "sha256": "1f7d13ab55958a29811fea790d3a92b2de6bf735da67a4bde020b2fefb47c7a5"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\06-Clases-Persistencia.md",
+      "sha256": "98872b12bef3bbf979af32774c211c9806e5d65279acafe670ff41268c0f1ae3"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\07-Clases-Datos.md",
+      "sha256": "43628bf542d1837da66c7b34c1ddf0bf1e82ce7eeadd22d1f447f9d1db5f887e"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\09-Secuencia-GET-Frontera-Errores.md",
+      "sha256": "0649403c70ae6dfe05e4be13d65bd00a68a3fd132519a1af26c45abba4efeca0"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\10-Secuencia-PUT-Frontera-Errores.md",
+      "sha256": "bde831840f80f1a625ad9e5c76cd68f25be77abb88255817d8175bca9cfca6eb"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\Exportados\\01-Casos-De-Uso.png",
+      "sha256": "dbe80fdcf7b32f7621050596cf69324a52e62f96a3fffcab28a94e493e69c78a"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\Exportados\\01-Casos-De-Uso.svg",
+      "sha256": "0e02e6475e82a7c31f93177bc3e1441e88650cd2464330d9092e8fa6cfc1e20c"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\Exportados\\02-Secuencia-GET.png",
+      "sha256": "96a4dc2c754d951db7afc606f314421ada473806be08b055c4b563fb81393b67"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\Exportados\\02-Secuencia-GET.svg",
+      "sha256": "a5367552307d2e919cac46492571381d97ebe1666ad5faf691f588f38c04140e"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\Exportados\\02-Secuencia.png",
+      "sha256": "deb60311a2933fbc5e97f65bb51bf47125a9f72078b29fda60790cbaf4f60907"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\Exportados\\02-Secuencia.svg",
+      "sha256": "6372438c6fd6464a31ff45c73ca46b3a7951c36b1ce952714328528a2bc0047e"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\Exportados\\03-Estados.png",
+      "sha256": "9b30c1ef9a99af8d85b23b5ebc6beb9783996aed97a73cab39e9af89d7d9738e"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\Exportados\\03-Estados.svg",
+      "sha256": "4d90387c1acd33b7f3e171fac54cfe343156e2712d7efbc6e557399ede3ee3a2"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\Exportados\\04-Clases.png",
+      "sha256": "c23318083f12c5fca11481faea70f7e064c20030a28adf5af1c4601240225491"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\Exportados\\04-Clases.svg",
+      "sha256": "e4d8b00b5fcad14e7fb83c70923f046ca0d865db452694137394e305be11d28a"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\Exportados\\05-Clases-Identidad.png",
+      "sha256": "b0539f646fe080cc974055945e002a42f626426f93b51b5d21027acb80cc4184"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\Exportados\\05-Clases-Identidad.svg",
+      "sha256": "863d71f6fa8fa4bce552efd98004031fcf4f271c19ac09fe2b343be5c44680dd"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\Exportados\\06-Clases-Persistencia.png",
+      "sha256": "da814f2be487073f00d3bc09dfe5d1ef9bfc126a24dc5c27837a1a08277387c1"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\Exportados\\06-Clases-Persistencia.svg",
+      "sha256": "3562f5a7a2a3da0b8e86b02ec055f036063a2ebd4a0fd9e3bf28f494402978ca"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\Exportados\\07-Clases-Datos.png",
+      "sha256": "6aafe4ab9b3e21084dbcf078cecff0542b3a885986319fec5b3e0dae431e07f2"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\Exportados\\07-Clases-Datos.svg",
+      "sha256": "1e435204ff3531bd0a87bce7179fe9e53cea62e26461106aaa74bfa1e1163cbe"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\Exportados\\09-Secuencia-GET-Frontera-Errores.png",
+      "sha256": "34134d8b7a8cf9ba5b5f20de0aa5fa373af04624d100f85833bff370ded88846"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\Exportados\\09-Secuencia-GET-Frontera-Errores.svg",
+      "sha256": "649ded024be19893be663fa862a2132b3e4957b17e3cc2c2290f4e660917f029"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\Exportados\\10-Secuencia-PUT-Frontera-Errores.png",
+      "sha256": "c6d4d2f8c8fa0772bf6139b36c3482982f4748a4f0259d3c2cf718cebeab5c3c"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\Exportados\\10-Secuencia-PUT-Frontera-Errores.svg",
+      "sha256": "0569827840c17d41b35eed2327d32473a8dd3affec0394ea09040433cbcca478"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Diagramas\\Visor.html",
+      "sha256": "2169d2ab8862a8f030784999bf77d024f522a8fa907debc513952b33d44a390e"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\documentation-local.json",
-      "sha256": "c8cb49eca45a3f151c784ac461824d065df2bf8f519dcde345f3290cc145b9cc"
+      "sha256": "71f02b1afd03daebc8f859d6eba7cd211a2cd0be0d97d0a9b4fb2951d0c3b49f"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Evidencias\\E2E-Datos-Existentes\\Ejecuciones\\2026-12-14T13-39-15.480Z\\00-antes.sql.json",
+      "sha256": "9fc71b700de4374b2549f0da26be3c2a10d951b9231ead11ab45b63217150bcf"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Evidencias\\E2E-Datos-Existentes\\Ejecuciones\\2026-12-14T13-39-15.480Z\\10-estado-final.sql.json",
+      "sha256": "38c2f4e62dd0552ec189af1c2430b9052a80914a0e383899271ab21aba53aae2"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Evidencias\\E2E-Datos-Existentes\\Ejecuciones\\2026-12-14T13-39-15.480Z\\entradas-salidas-y-tablas.md",
+      "sha256": "ffa72380a94ec81e16ff9c390d423243bf3e31637ad1903f221c8c6f859a8381"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Evidencias\\E2E-Datos-Existentes\\Ejecuciones\\2026-12-14T13-39-15.480Z\\resultado.json",
+      "sha256": "6ab4822b36de8907feb8ef30783db26ea087f8c6b4a4f2d72432556a71f91dd4"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Evidencias\\Revision-Calidad-Documental.md",
+      "sha256": "746da92652abc434b2dfd66c499016217bf59653af299bc19afecb6107caa9e0"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\README.md",
-      "sha256": "ddca482197ff530a38e4b616a3f0eee3b48c36df74831c803750d8005a66c030"
+      "sha256": "e3799ab2233f0da7970c60e0fd927d5833e365427c3f41dfd870883268a8c205"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Sql\\001-crear-preferencia-sidebar.sql",
+      "sha256": "bebb891a12f50e81135d159e0d44b7402f41cdb2f8c07dfddccffacf17d4c989"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Account\\Preferencias\\Sidebar\\Core\\SCRUM-508-preferencias-personales-sidebar\\Sql\\README.md",
@@ -4718,7 +4858,11 @@
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\documentation-tests\\validate-local.mjs",
-      "sha256": "bd1a3e6053a098d02909d1bdd54f9ef1651040e928112880f18dc2491ca293d7"
+      "sha256": "5feb0c4c13bc45bf8734e259a0e8410d33d985c42d435bcbce4e0dc63ddf35b3"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\documentation-tests\\validate-radiography.mjs",
+      "sha256": "ec99db3695ce0d62e0e612aec5ad547da7ac80f583c3ba099c11ca01b405e87b"
     }
   ],
   "limits": [

@@ -36,7 +36,7 @@ Docker MySQL 5.7 conserva evidencia adicional independiente. El host HTTP usa Ke
 
 La comparación OpenAPI verifica igualdad de todas las operaciones/esquemas históricos en v1 y cross-cutting, con únicamente GET/PUT nuevos. Se inspeccionó Program.cs y solo agrega una llamada DI. La autorización de tipologías conserva sus 401/403.
 
-Las pruebas HTTP contractuales verifican código/mensaje, estados, no-store, requestId, causas conocidas/desconocidas, resultado fallido, rollback, commit incierto y sanitización de HTTP/logs antes de truncar. Las pruebas de repositorio distinguen principal/secundarios y confirmación. Revisiones ERR/LEG en architecture-review.json y validación DOC local de 157 símbolos/cuatro diagramas.
+Las pruebas HTTP contractuales verifican código/mensaje, estados, no-store, requestId, causas conocidas/desconocidas, resultado fallido, rollback, commit incierto y sanitización de HTTP/logs antes de truncar. Las pruebas de repositorio distinguen principal/secundarios y confirmación. Revisiones ERR/LEG en architecture-review.json y validación DOC local de 157 símbolos, cuatro diagramas canónicos y seis vistas adicionales, con política radiografia-v1.
 
 Inventario inicial: npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope "preferencias sidebar SCRUM-508" --format json. El [resultado histórico](Evidencias/inventario-e2e.json) encontró cero runners específicos; ese inventario no constituye una prueba E2E. A petición del usuario se incorporó y ejecutó el recorrido backend real descrito a continuación. UI, siete SHA integrados, reconstrucción remota final y publicación/cierre siguen pendientes.
 

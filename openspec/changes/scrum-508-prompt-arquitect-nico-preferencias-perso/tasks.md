@@ -1,6 +1,6 @@
 # Plan de implementación — SCRUM-508
 
-Un único encargo backend; cada tarea tiene un resultado y una verificación principal. Los puntos marcados corresponden a resultados ya comprobados; las evidencias distinguen pruebas de contrato, integración y verificaciones pendientes. No se ha ejecutado la migración sobre la base operativa. Los 38 pendientes genéricos del generador se sustituyen por este mapa; no había tareas completadas que preservar.
+Un único encargo backend; cada tarea tiene un resultado y una verificación principal. Los puntos marcados corresponden a resultados ya comprobados; las evidencias distinguen pruebas de contrato, integración y verificaciones pendientes. El usuario creó la tabla operativa y el E2E autorizado sobre cuentas existentes aprobó 9/9 pasos con entradas, salidas y filas SQL registradas. Los 38 pendientes genéricos del generador se sustituyen por este mapa; no había tareas completadas que preservar.
 
 ## 1. Contexto y precondiciones
 

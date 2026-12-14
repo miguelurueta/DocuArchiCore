@@ -11,3 +11,11 @@ La entrega de SCRUM-508 MUST conservar el contrato funcional definido en account
 #### Scenario: Integración antes de cierre
 - **WHEN** se solicita cerrar la entrega funcional de SCRUM-508
 - **THEN** el manifiesto identifica siete commits y existe evidencia vigente de reconstrucción, revisión y entrega local para esa unidad
+
+#### Scenario: E2E adicional autorizado sobre datos existentes
+- **WHEN** el usuario instala la tabla operativa y autoriza el recorrido con sus cuentas existentes
+- **THEN** se conservan entradas y salidas HTTP reales, lecturas SQL antes/después y revisiones persistidas, diferenciando esta ejecución de los fixtures iniciales y sin declarar que restablecer el par elimina las filas
+
+#### Scenario: Revisión documental del cierre
+- **WHEN** se prepara la publicación tras adoptar radiografia-v1
+- **THEN** la documentación incluye secuencia propia por API con frontera HTTP, miembros reales en clases, resumen con rutas, visor legible y evidencia semántica/visual vigente comprobada localmente

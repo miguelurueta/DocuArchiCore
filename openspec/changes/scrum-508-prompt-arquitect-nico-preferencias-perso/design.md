@@ -176,3 +176,8 @@ PR Plan:
 | 4 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository | identidad, validación y diagnóstico focal aprobados |
 | 5 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository, MiApp.Services | HTTP Production, DI y regresión de autorización aprobados |
 | 6 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api | siete SHA finales, satélites fusionados y revisiones ERR/LEG/DOC vigentes |
+
+## Adopción de calidad documental
+
+<!-- documentation-radiography-policy: v1 -->
+Se adopta radiografia-v1 al cierre con resumen, secuencias por API y frontera HTTP, clases con miembros, visor y evidencia E2E/SQL real existente. Cada requisito se contrasta en qualityReview y en la validación local vigente.

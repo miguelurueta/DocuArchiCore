@@ -1215,7 +1215,9 @@
     "06-Documento-Tecnico-Frontend.md",
     "07-Pruebas.md",
     "08-Observabilidad.md",
-    "09-Riesgos-Y-Compatibilidad.md"
+    "09-Riesgos-Y-Compatibilidad.md",
+    "04-Funciones-Resumen.md",
+    "Evidencias/Revision-Calidad-Documental.md"
   ],
   "requiredUseCases": [
     "UC-01",
@@ -1223,5 +1225,14 @@
     "UC-03",
     "UC-04"
   ],
-  "requiredDiagrams": []
+  "requiredDiagrams": [
+    "Diagramas/05-Clases-Identidad.md",
+    "Diagramas/06-Clases-Persistencia.md",
+    "Diagramas/07-Clases-Datos.md",
+    "Diagramas/02-Secuencia-GET.md",
+    "Diagramas/02-Secuencia.md",
+    "Diagramas/09-Secuencia-GET-Frontera-Errores.md",
+    "Diagramas/10-Secuencia-PUT-Frontera-Errores.md"
+  ],
+  "qualityPolicy": "radiografia-v1"
 }

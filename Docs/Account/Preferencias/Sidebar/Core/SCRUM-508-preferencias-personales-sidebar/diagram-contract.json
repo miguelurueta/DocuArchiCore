@@ -3395,66 +3395,284 @@
       "calls": []
     },
     {
-      "file": "Diagramas/02-Secuencia.md",
+      "file": "Diagramas/02-Secuencia-GET.md",
       "kind": "sequence",
+      "endpoint": "GET /api/account/me/preferencias/sidebar",
+      "viewRole": "endpoint",
       "nodes": [
         {
           "id": "external_usuario",
           "category": "external",
-          "label": "Usuario autenticado [external]",
-          "reason": "Persona que utiliza un módulo autorizado; no es un tipo C#."
+          "label": "Cliente HTTP [external]",
+          "reason": "Consumidor que envía una petición al endpoint."
+        },
+        {
+          "id": "external_mvc",
+          "category": "external",
+          "label": "ASP.NET Core MVC [external]",
+          "reason": "Framework que enruta, activa filtros por ServiceFilter, enlaza modelos, invoca la acción y ejecuta JsonResult."
+        },
+        {
+          "id": "code_frontera",
+          "category": "code",
+          "label": "FronteraHttpPreferenciaSidebar [code]",
+          "symbol": "DocuArchi.Api|T:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar"
         },
         {
           "id": "code_controller",
           "category": "code",
-          "symbol": "DocuArchi.Api|T:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController",
-          "label": "PreferenciaSidebarController [code]"
+          "label": "PreferenciaSidebarController [code]",
+          "symbol": "DocuArchi.Api|T:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController"
         },
         {
           "id": "code_service",
           "category": "code",
-          "symbol": "MiApp.Services|T:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService",
-          "label": "PreferenciaSidebarService [code]"
+          "label": "PreferenciaSidebarService [code]",
+          "symbol": "MiApp.Services|T:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService"
         },
         {
           "id": "code_owner",
           "category": "code",
-          "symbol": "MiApp.Services|T:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService",
-          "label": "PropietarioSidebarService [code]"
+          "label": "PropietarioSidebarService [code]",
+          "symbol": "MiApp.Services|T:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService"
         },
         {
           "id": "code_repository",
           "category": "code",
-          "symbol": "MiApp.Repository|T:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository",
-          "label": "PreferenciaSidebarRepository [code]"
+          "label": "PreferenciaSidebarRepository [code]",
+          "symbol": "MiApp.Repository|T:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository"
         },
         {
           "id": "external_mysql",
           "category": "external",
           "label": "MySQL InnoDB [external]",
-          "reason": "Motor de persistencia externo al código C#; el protocolo reside en Repository."
+          "reason": "Motor externo utilizado por los repositorios."
         }
       ],
       "calls": [
         {
-          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController.GuardarPreferenciaSidebarAsync(MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud,System.Threading.CancellationToken)",
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.OnResourceExecutionAsync(Microsoft.AspNetCore.Mvc.Filters.ResourceExecutingContext,Microsoft.AspNetCore.Mvc.Filters.ResourceExecutionDelegate)",
+          "line": "external_mvc->>code_frontera: OnResourceExecutionAsync(context: Microsoft.AspNetCore.Mvc.Filters.ResourceExecutingContext, next: Microsoft.AspNetCore.Mvc.Filters.ResourceExecutionDelegate): System.Threading.Tasks.Task"
+        },
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.PrepararRespuestaHttpSidebar(Microsoft.AspNetCore.Http.HttpContext)",
+          "line": "code_frontera->>code_frontera: PrepararRespuestaHttpSidebar(contexto: Microsoft.AspNetCore.Http.HttpContext): void"
+        },
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.ObtenerCorrelacionHttpSidebar(Microsoft.AspNetCore.Http.HttpContext)",
+          "line": "code_frontera->>code_frontera: ObtenerCorrelacionHttpSidebar(contexto: Microsoft.AspNetCore.Http.HttpContext): string"
+        },
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.CrearErrorFronteraSidebar(Microsoft.AspNetCore.Http.HttpContext,System.String,MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar,System.Exception)",
+          "line": "code_frontera->>code_frontera: CrearErrorFronteraSidebar(contexto: Microsoft.AspNetCore.Http.HttpContext, codigo: string?, operacion: MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar, causa: System.Exception? = null): Microsoft.AspNetCore.Mvc.JsonResult"
+        },
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.OnActionExecutionAsync(Microsoft.AspNetCore.Mvc.Filters.ActionExecutingContext,Microsoft.AspNetCore.Mvc.Filters.ActionExecutionDelegate)",
+          "line": "external_mvc->>code_frontera: OnActionExecutionAsync(context: Microsoft.AspNetCore.Mvc.Filters.ActionExecutingContext, next: Microsoft.AspNetCore.Mvc.Filters.ActionExecutionDelegate): System.Threading.Tasks.Task"
+        },
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.CrearErrorFronteraSidebar(Microsoft.AspNetCore.Http.HttpContext,System.String,MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar,System.Exception)",
+          "line": "code_frontera->>code_frontera: CrearErrorFronteraSidebar(contexto: Microsoft.AspNetCore.Http.HttpContext, codigo: string?, operacion: MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar, causa: System.Exception? = null): Microsoft.AspNetCore.Mvc.JsonResult"
+        },
+        {
           "owner": "code_controller",
-          "line": "external_usuario->>code_controller: GuardarPreferenciaSidebarAsync(solicitud: MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult>"
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController.ConsultarPreferenciaSidebarAsync(System.Threading.CancellationToken)",
+          "line": "external_mvc->>code_controller: ConsultarPreferenciaSidebarAsync(cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult>"
         },
         {
-          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.GuardarPreferenciaSidebarAsync(System.Security.Claims.ClaimsPrincipal,MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud,System.String,System.Threading.CancellationToken)",
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.ObtenerCorrelacionHttpSidebar(Microsoft.AspNetCore.Http.HttpContext)",
+          "line": "code_controller->>code_frontera: ObtenerCorrelacionHttpSidebar(contexto: Microsoft.AspNetCore.Http.HttpContext): string"
+        },
+        {
           "owner": "code_service",
-          "line": "code_controller->>code_service: GuardarPreferenciaSidebarAsync(principal: System.Security.Claims.ClaimsPrincipal, solicitud: MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud, requestId: string, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta?>>"
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.ConsultarPreferenciaSidebarAsync(System.Security.Claims.ClaimsPrincipal,System.String,System.Threading.CancellationToken)",
+          "line": "code_controller->>code_service: ConsultarPreferenciaSidebarAsync(principal: System.Security.Claims.ClaimsPrincipal, requestId: string, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta?>>"
         },
         {
-          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService.ResolverPropietarioSidebarAsync(System.Security.Claims.ClaimsPrincipal,System.Threading.CancellationToken)",
+          "owner": "code_service",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.EjecutarOperacionSidebarAsync(System.Security.Claims.ClaimsPrincipal,System.String,MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar,System.Func{MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebar,System.Threading.Tasks.Task{MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar}},System.Boolean,System.Threading.CancellationToken)",
+          "line": "code_service->>code_service: EjecutarOperacionSidebarAsync(principal: System.Security.Claims.ClaimsPrincipal, requestId: string, operacion: MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar, accion: System.Func<MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebar, System.Threading.Tasks.Task<MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar?>>, solicitudValida: bool, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta?>>"
+        },
+        {
           "owner": "code_owner",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService.ResolverPropietarioSidebarAsync(System.Security.Claims.ClaimsPrincipal,System.Threading.CancellationToken)",
           "line": "code_service->>code_owner: ResolverPropietarioSidebarAsync(principal: System.Security.Claims.ClaimsPrincipal, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebar?>"
         },
         {
-          "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.GuardarPreferenciaSidebarAsync(System.UInt32,System.Int32,System.String,System.String,System.String,System.Int32,System.Threading.CancellationToken)",
           "owner": "code_repository",
+          "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.ConsultarPreferenciaSidebarAsync(System.UInt32,System.String,System.Threading.CancellationToken)",
+          "line": "code_service->>code_repository: ConsultarPreferenciaSidebarAsync(usuarioGestionId: uint, aliasGestion: string, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar?>"
+        },
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.CrearResultadoJsonSidebar(MiApp.DTOs.DTOs.Utilidades.AppResponses{MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta})",
+          "line": "code_controller->>code_frontera: CrearResultadoJsonSidebar(respuesta: MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta?>): Microsoft.AspNetCore.Mvc.JsonResult"
+        },
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.OnExceptionAsync(Microsoft.AspNetCore.Mvc.Filters.ExceptionContext)",
+          "line": "external_mvc->>code_frontera: OnExceptionAsync(context: Microsoft.AspNetCore.Mvc.Filters.ExceptionContext): System.Threading.Tasks.Task"
+        },
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.CrearErrorFronteraSidebar(Microsoft.AspNetCore.Http.HttpContext,System.String,MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar,System.Exception)",
+          "line": "code_frontera->>code_frontera: CrearErrorFronteraSidebar(contexto: Microsoft.AspNetCore.Http.HttpContext, codigo: string?, operacion: MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar, causa: System.Exception? = null): Microsoft.AspNetCore.Mvc.JsonResult"
+        }
+      ]
+    },
+    {
+      "file": "Diagramas/02-Secuencia.md",
+      "kind": "sequence",
+      "endpoint": "PUT /api/account/me/preferencias/sidebar",
+      "viewRole": "endpoint",
+      "nodes": [
+        {
+          "id": "external_usuario",
+          "category": "external",
+          "label": "Cliente HTTP [external]",
+          "reason": "Consumidor que envía una petición al endpoint."
+        },
+        {
+          "id": "external_mvc",
+          "category": "external",
+          "label": "ASP.NET Core MVC [external]",
+          "reason": "Framework que enruta, activa filtros por ServiceFilter, enlaza modelos, invoca la acción y ejecuta JsonResult."
+        },
+        {
+          "id": "code_frontera",
+          "category": "code",
+          "label": "FronteraHttpPreferenciaSidebar [code]",
+          "symbol": "DocuArchi.Api|T:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar"
+        },
+        {
+          "id": "code_converter",
+          "category": "code",
+          "label": "GuardarPreferenciaSidebarSolicitudConvertidor [code]",
+          "symbol": "MiApp.DTOs|T:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitudConvertidor"
+        },
+        {
+          "id": "code_controller",
+          "category": "code",
+          "label": "PreferenciaSidebarController [code]",
+          "symbol": "DocuArchi.Api|T:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController"
+        },
+        {
+          "id": "code_service",
+          "category": "code",
+          "label": "PreferenciaSidebarService [code]",
+          "symbol": "MiApp.Services|T:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService"
+        },
+        {
+          "id": "code_owner",
+          "category": "code",
+          "label": "PropietarioSidebarService [code]",
+          "symbol": "MiApp.Services|T:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService"
+        },
+        {
+          "id": "code_repository",
+          "category": "code",
+          "label": "PreferenciaSidebarRepository [code]",
+          "symbol": "MiApp.Repository|T:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository"
+        },
+        {
+          "id": "external_mysql",
+          "category": "external",
+          "label": "MySQL InnoDB [external]",
+          "reason": "Motor externo utilizado por los repositorios."
+        }
+      ],
+      "calls": [
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.OnResourceExecutionAsync(Microsoft.AspNetCore.Mvc.Filters.ResourceExecutingContext,Microsoft.AspNetCore.Mvc.Filters.ResourceExecutionDelegate)",
+          "line": "external_mvc->>code_frontera: OnResourceExecutionAsync(context: Microsoft.AspNetCore.Mvc.Filters.ResourceExecutingContext, next: Microsoft.AspNetCore.Mvc.Filters.ResourceExecutionDelegate): System.Threading.Tasks.Task"
+        },
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.PrepararRespuestaHttpSidebar(Microsoft.AspNetCore.Http.HttpContext)",
+          "line": "code_frontera->>code_frontera: PrepararRespuestaHttpSidebar(contexto: Microsoft.AspNetCore.Http.HttpContext): void"
+        },
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.ObtenerCorrelacionHttpSidebar(Microsoft.AspNetCore.Http.HttpContext)",
+          "line": "code_frontera->>code_frontera: ObtenerCorrelacionHttpSidebar(contexto: Microsoft.AspNetCore.Http.HttpContext): string"
+        },
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.CrearErrorFronteraSidebar(Microsoft.AspNetCore.Http.HttpContext,System.String,MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar,System.Exception)",
+          "line": "code_frontera->>code_frontera: CrearErrorFronteraSidebar(contexto: Microsoft.AspNetCore.Http.HttpContext, codigo: string?, operacion: MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar, causa: System.Exception? = null): Microsoft.AspNetCore.Mvc.JsonResult"
+        },
+        {
+          "owner": "code_converter",
+          "symbol": "MiApp.DTOs|M:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitudConvertidor.Read(System.Text.Json.Utf8JsonReader@,System.Type,System.Text.Json.JsonSerializerOptions)",
+          "line": "external_mvc->>code_converter: Read(ref reader: System.Text.Json.Utf8JsonReader, typeToConvert: System.Type, options: System.Text.Json.JsonSerializerOptions): MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud"
+        },
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.OnActionExecutionAsync(Microsoft.AspNetCore.Mvc.Filters.ActionExecutingContext,Microsoft.AspNetCore.Mvc.Filters.ActionExecutionDelegate)",
+          "line": "external_mvc->>code_frontera: OnActionExecutionAsync(context: Microsoft.AspNetCore.Mvc.Filters.ActionExecutingContext, next: Microsoft.AspNetCore.Mvc.Filters.ActionExecutionDelegate): System.Threading.Tasks.Task"
+        },
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.CrearErrorFronteraSidebar(Microsoft.AspNetCore.Http.HttpContext,System.String,MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar,System.Exception)",
+          "line": "code_frontera->>code_frontera: CrearErrorFronteraSidebar(contexto: Microsoft.AspNetCore.Http.HttpContext, codigo: string?, operacion: MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar, causa: System.Exception? = null): Microsoft.AspNetCore.Mvc.JsonResult"
+        },
+        {
+          "owner": "code_controller",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController.GuardarPreferenciaSidebarAsync(MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud,System.Threading.CancellationToken)",
+          "line": "external_mvc->>code_controller: GuardarPreferenciaSidebarAsync(solicitud: MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult>"
+        },
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.ObtenerCorrelacionHttpSidebar(Microsoft.AspNetCore.Http.HttpContext)",
+          "line": "code_controller->>code_frontera: ObtenerCorrelacionHttpSidebar(contexto: Microsoft.AspNetCore.Http.HttpContext): string"
+        },
+        {
+          "owner": "code_service",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.GuardarPreferenciaSidebarAsync(System.Security.Claims.ClaimsPrincipal,MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud,System.String,System.Threading.CancellationToken)",
+          "line": "code_controller->>code_service: GuardarPreferenciaSidebarAsync(principal: System.Security.Claims.ClaimsPrincipal, solicitud: MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud, requestId: string, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta?>>"
+        },
+        {
+          "owner": "code_service",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.EjecutarOperacionSidebarAsync(System.Security.Claims.ClaimsPrincipal,System.String,MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar,System.Func{MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebar,System.Threading.Tasks.Task{MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar}},System.Boolean,System.Threading.CancellationToken)",
+          "line": "code_service->>code_service: EjecutarOperacionSidebarAsync(principal: System.Security.Claims.ClaimsPrincipal, requestId: string, operacion: MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar, accion: System.Func<MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebar, System.Threading.Tasks.Task<MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar?>>, solicitudValida: bool, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta?>>"
+        },
+        {
+          "owner": "code_owner",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService.ResolverPropietarioSidebarAsync(System.Security.Claims.ClaimsPrincipal,System.Threading.CancellationToken)",
+          "line": "code_service->>code_owner: ResolverPropietarioSidebarAsync(principal: System.Security.Claims.ClaimsPrincipal, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebar?>"
+        },
+        {
+          "owner": "code_service",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.GuardarParSidebarAcreditadoAsync(MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebar,MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud,System.Threading.CancellationToken)",
+          "line": "code_service->>code_service: GuardarParSidebarAcreditadoAsync(propietario: MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebar, solicitud: MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar?>"
+        },
+        {
+          "owner": "code_repository",
+          "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.GuardarPreferenciaSidebarAsync(System.UInt32,System.Int32,System.String,System.String,System.String,System.Int32,System.Threading.CancellationToken)",
           "line": "code_service->>code_repository: GuardarPreferenciaSidebarAsync(usuarioGestionId: uint, empresaId: int, aliasGestion: string, color: string, patron: string, revisionEsperada: int, cancelacion: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Models.Models.Account.Preferencias.Sidebar.ResultadoGuardadoSidebar>"
+        },
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.CrearResultadoJsonSidebar(MiApp.DTOs.DTOs.Utilidades.AppResponses{MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta})",
+          "line": "code_controller->>code_frontera: CrearResultadoJsonSidebar(respuesta: MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta?>): Microsoft.AspNetCore.Mvc.JsonResult"
+        },
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.OnExceptionAsync(Microsoft.AspNetCore.Mvc.Filters.ExceptionContext)",
+          "line": "external_mvc->>code_frontera: OnExceptionAsync(context: Microsoft.AspNetCore.Mvc.Filters.ExceptionContext): System.Threading.Tasks.Task"
+        },
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.CrearErrorFronteraSidebar(Microsoft.AspNetCore.Http.HttpContext,System.String,MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar,System.Exception)",
+          "line": "code_frontera->>code_frontera: CrearErrorFronteraSidebar(contexto: Microsoft.AspNetCore.Http.HttpContext, codigo: string?, operacion: MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar, causa: System.Exception? = null): Microsoft.AspNetCore.Mvc.JsonResult"
         }
       ]
     },
@@ -3510,19 +3728,113 @@
           "category": "code",
           "symbol": "MiApp.Services|T:MiApp.Services.Service.Account.Preferencias.Sidebar.IPreferenciaSidebarService",
           "label": "IPreferenciaSidebarService [code]"
+        }
+      ],
+      "calls": [],
+      "edges": [
+        {
+          "from": "code_controller",
+          "to": "code_iservice",
+          "kind": "constructor"
         },
         {
-          "id": "code_repository",
-          "category": "code",
-          "symbol": "MiApp.Repository|T:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository",
-          "label": "PreferenciaSidebarRepository [code]"
+          "from": "code_service",
+          "to": "code_iservice",
+          "kind": "implements"
+        }
+      ],
+      "members": [
+        {
+          "owner": "code_controller",
+          "symbol": "DocuArchi.Api|F:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController._servicio",
+          "line": "code_controller : -IPreferenciaSidebarService _servicio"
         },
         {
-          "id": "code_irepository",
-          "category": "code",
-          "symbol": "MiApp.Repository|T:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IPreferenciaSidebarRepository",
-          "label": "IPreferenciaSidebarRepository [code]"
+          "owner": "code_controller",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController.#ctor(MiApp.Services.Service.Account.Preferencias.Sidebar.IPreferenciaSidebarService)",
+          "line": "code_controller : +PreferenciaSidebarController(servicio)"
         },
+        {
+          "owner": "code_controller",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController.ConsultarPreferenciaSidebarAsync(System.Threading.CancellationToken)",
+          "line": "code_controller : +ConsultarPreferenciaSidebarAsync(cancelacion) Task"
+        },
+        {
+          "owner": "code_controller",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController.GuardarPreferenciaSidebarAsync(MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud,System.Threading.CancellationToken)",
+          "line": "code_controller : +GuardarPreferenciaSidebarAsync(solicitud, cancelacion) Task"
+        },
+        {
+          "owner": "code_service",
+          "symbol": "MiApp.Services|F:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService._errores",
+          "line": "code_service : -PreferenciaSidebarErrorResponseFactory _errores"
+        },
+        {
+          "owner": "code_service",
+          "symbol": "MiApp.Services|F:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService._mapper",
+          "line": "code_service : -IMapper _mapper"
+        },
+        {
+          "owner": "code_service",
+          "symbol": "MiApp.Services|F:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService._preferencias",
+          "line": "code_service : -IPreferenciaSidebarRepository _preferencias"
+        },
+        {
+          "owner": "code_service",
+          "symbol": "MiApp.Services|F:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService._propietarios",
+          "line": "code_service : -IPropietarioSidebarService _propietarios"
+        },
+        {
+          "owner": "code_service",
+          "symbol": "MiApp.Services|F:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.Colores",
+          "line": "code_service : -HashSet~string~ Colores"
+        },
+        {
+          "owner": "code_service",
+          "symbol": "MiApp.Services|F:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.Patrones",
+          "line": "code_service : -HashSet~string~ Patrones"
+        },
+        {
+          "owner": "code_service",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.#ctor(MiApp.Services.Service.Account.Preferencias.Sidebar.IPropietarioSidebarService,MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IPreferenciaSidebarRepository,AutoMapper.IMapper,MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory)",
+          "line": "code_service : +PreferenciaSidebarService(propietarios, preferencias, mapper, errores)"
+        },
+        {
+          "owner": "code_service",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.ConsultarPreferenciaSidebarAsync(System.Security.Claims.ClaimsPrincipal,System.String,System.Threading.CancellationToken)",
+          "line": "code_service : +ConsultarPreferenciaSidebarAsync(principal, requestId, cancelacion) Task"
+        },
+        {
+          "owner": "code_service",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.EjecutarOperacionSidebarAsync(System.Security.Claims.ClaimsPrincipal,System.String,MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar,System.Func{MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebar,System.Threading.Tasks.Task{MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar}},System.Boolean,System.Threading.CancellationToken)",
+          "line": "code_service : -EjecutarOperacionSidebarAsync(principal, requestId, operacion, accion, solicitudValida, cancelacion) Task"
+        },
+        {
+          "owner": "code_service",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.GuardarParSidebarAcreditadoAsync(MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebar,MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud,System.Threading.CancellationToken)",
+          "line": "code_service : -GuardarParSidebarAcreditadoAsync(propietario, solicitud, cancelacion) Task"
+        },
+        {
+          "owner": "code_service",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.GuardarPreferenciaSidebarAsync(System.Security.Claims.ClaimsPrincipal,MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud,System.String,System.Threading.CancellationToken)",
+          "line": "code_service : +GuardarPreferenciaSidebarAsync(principal, solicitud, requestId, cancelacion) Task"
+        },
+        {
+          "owner": "code_iservice",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.IPreferenciaSidebarService.ConsultarPreferenciaSidebarAsync(System.Security.Claims.ClaimsPrincipal,System.String,System.Threading.CancellationToken)",
+          "line": "code_iservice : +ConsultarPreferenciaSidebarAsync(principal, requestId, cancelacion) Task"
+        },
+        {
+          "owner": "code_iservice",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.IPreferenciaSidebarService.GuardarPreferenciaSidebarAsync(System.Security.Claims.ClaimsPrincipal,MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud,System.String,System.Threading.CancellationToken)",
+          "line": "code_iservice : +GuardarPreferenciaSidebarAsync(principal, solicitud, requestId, cancelacion) Task"
+        }
+      ]
+    },
+    {
+      "file": "Diagramas/05-Clases-Identidad.md",
+      "kind": "class",
+      "nodes": [
         {
           "id": "code_owner",
           "category": "code",
@@ -3534,41 +3846,542 @@
           "category": "code",
           "symbol": "MiApp.Services|T:MiApp.Services.Service.Account.Preferencias.Sidebar.IPropietarioSidebarService",
           "label": "IPropietarioSidebarService [code]"
+        },
+        {
+          "id": "code_identity",
+          "category": "code",
+          "symbol": "MiApp.Repository|T:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IdentidadSidebarRepository",
+          "label": "IdentidadSidebarRepository [code]"
+        },
+        {
+          "id": "code_iidentity",
+          "category": "code",
+          "symbol": "MiApp.Repository|T:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IIdentidadSidebarRepository",
+          "label": "IIdentidadSidebarRepository [code]"
         }
       ],
       "calls": [],
       "edges": [
         {
-          "kind": "constructor",
-          "from": "code_controller",
-          "to": "code_iservice"
-        },
-        {
-          "kind": "implements",
-          "from": "code_service",
-          "to": "code_iservice"
-        },
-        {
-          "kind": "constructor",
-          "from": "code_service",
-          "to": "code_irepository"
-        },
-        {
-          "kind": "constructor",
-          "from": "code_service",
-          "to": "code_iowner"
-        },
-        {
-          "kind": "implements",
-          "from": "code_repository",
-          "to": "code_irepository"
-        },
-        {
-          "kind": "implements",
           "from": "code_owner",
-          "to": "code_iowner"
+          "to": "code_iowner",
+          "kind": "implements"
+        },
+        {
+          "from": "code_owner",
+          "to": "code_iidentity",
+          "kind": "constructor"
+        },
+        {
+          "from": "code_identity",
+          "to": "code_iidentity",
+          "kind": "implements"
+        }
+      ],
+      "members": [
+        {
+          "owner": "code_owner",
+          "symbol": "MiApp.Services|F:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService._conexiones",
+          "line": "code_owner : -IDbConnectionFactory _conexiones"
+        },
+        {
+          "owner": "code_owner",
+          "symbol": "MiApp.Services|F:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService._identidades",
+          "line": "code_owner : -IIdentidadSidebarRepository _identidades"
+        },
+        {
+          "owner": "code_owner",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService.#ctor(MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IIdentidadSidebarRepository,MiApp.Repository.Repositorio.DataAccess.IDbConnectionFactory)",
+          "line": "code_owner : +PropietarioSidebarService(identidades, conexiones)"
+        },
+        {
+          "owner": "code_owner",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService.ObtenerClaimUnicoSidebar(System.Security.Claims.ClaimsPrincipal,System.String)",
+          "line": "code_owner : -ObtenerClaimUnicoSidebar(principal, nombre) string?"
+        },
+        {
+          "owner": "code_owner",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService.ResolverPropietarioSidebarAsync(System.Security.Claims.ClaimsPrincipal,System.Threading.CancellationToken)",
+          "line": "code_owner : +ResolverPropietarioSidebarAsync(principal, cancelacion) Task"
+        },
+        {
+          "owner": "code_iowner",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.IPropietarioSidebarService.ResolverPropietarioSidebarAsync(System.Security.Claims.ClaimsPrincipal,System.Threading.CancellationToken)",
+          "line": "code_iowner : +ResolverPropietarioSidebarAsync(principal, cancelacion) Task"
+        },
+        {
+          "owner": "code_identity",
+          "symbol": "MiApp.Repository|F:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IdentidadSidebarRepository._conexiones",
+          "line": "code_identity : -IDbConnectionFactory _conexiones"
+        },
+        {
+          "owner": "code_identity",
+          "symbol": "MiApp.Repository|F:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IdentidadSidebarRepository._motor",
+          "line": "code_identity : -IDapperCrudEngine _motor"
+        },
+        {
+          "owner": "code_identity",
+          "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IdentidadSidebarRepository.#ctor(MiApp.Repository.DataAccess.IDapperCrudEngine,MiApp.Repository.Repositorio.DataAccess.IDbConnectionFactory)",
+          "line": "code_identity : +IdentidadSidebarRepository(motor, conexiones)"
+        },
+        {
+          "owner": "code_identity",
+          "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IdentidadSidebarRepository.ConsultarIdentidadSidebarAsync(MiApp.Models.Models.Account.Preferencias.Sidebar.OrigenUsuarioSidebar,System.UInt32,System.String,System.Threading.CancellationToken)",
+          "line": "code_identity : +ConsultarIdentidadSidebarAsync(origen, usuarioId, aliasOrigen, cancelacion) Task"
+        },
+        {
+          "owner": "code_identity",
+          "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IdentidadSidebarRepository.ConsultarModulosSidebarAsync(System.Int32,System.Threading.CancellationToken)",
+          "line": "code_identity : +ConsultarModulosSidebarAsync(empresaId, cancelacion) Task"
+        },
+        {
+          "owner": "code_iidentity",
+          "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IIdentidadSidebarRepository.ConsultarIdentidadSidebarAsync(MiApp.Models.Models.Account.Preferencias.Sidebar.OrigenUsuarioSidebar,System.UInt32,System.String,System.Threading.CancellationToken)",
+          "line": "code_iidentity : +ConsultarIdentidadSidebarAsync(origen, usuarioId, aliasOrigen, cancelacion) Task"
+        },
+        {
+          "owner": "code_iidentity",
+          "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IIdentidadSidebarRepository.ConsultarModulosSidebarAsync(System.Int32,System.Threading.CancellationToken)",
+          "line": "code_iidentity : +ConsultarModulosSidebarAsync(empresaId, cancelacion) Task"
         }
       ]
+    },
+    {
+      "file": "Diagramas/06-Clases-Persistencia.md",
+      "kind": "class",
+      "nodes": [
+        {
+          "id": "code_repository",
+          "category": "code",
+          "symbol": "MiApp.Repository|T:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository",
+          "label": "PreferenciaSidebarRepository [code]"
+        },
+        {
+          "id": "code_irepository",
+          "category": "code",
+          "symbol": "MiApp.Repository|T:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IPreferenciaSidebarRepository",
+          "label": "IPreferenciaSidebarRepository [code]"
+        }
+      ],
+      "calls": [],
+      "edges": [
+        {
+          "from": "code_repository",
+          "to": "code_irepository",
+          "kind": "implements"
+        }
+      ],
+      "members": [
+        {
+          "owner": "code_repository",
+          "symbol": "MiApp.Repository|F:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository._conexiones",
+          "line": "code_repository : -IDbConnectionFactory _conexiones"
+        },
+        {
+          "owner": "code_repository",
+          "symbol": "MiApp.Repository|F:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository._escritura",
+          "line": "code_repository : -IDapperCrudTransactionalEngine _escritura"
+        },
+        {
+          "owner": "code_repository",
+          "symbol": "MiApp.Repository|F:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository._lectura",
+          "line": "code_repository : -IDapperCrudEngine _lectura"
+        },
+        {
+          "owner": "code_repository",
+          "symbol": "MiApp.Repository|F:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository._reloj",
+          "line": "code_repository : -TimeProvider _reloj"
+        },
+        {
+          "owner": "code_repository",
+          "symbol": "MiApp.Repository|F:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.Tabla",
+          "line": "code_repository : -string Tabla"
+        },
+        {
+          "owner": "code_repository",
+          "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.#ctor(MiApp.Repository.DataAccess.IDapperCrudEngine,MiApp.Repository.DataAccess.IDapperCrudTransactionalEngine,MiApp.Repository.Repositorio.DataAccess.IDbConnectionFactory,System.TimeProvider)",
+          "line": "code_repository : +PreferenciaSidebarRepository(lectura, escritura, conexiones, reloj)"
+        },
+        {
+          "owner": "code_repository",
+          "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.ConsultarPreferenciaSidebarAsync(System.UInt32,System.String,System.Threading.CancellationToken)",
+          "line": "code_repository : +ConsultarPreferenciaSidebarAsync(usuarioGestionId, aliasGestion, cancelacion) Task"
+        },
+        {
+          "owner": "code_repository",
+          "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.CrearConsultaPreferencia(System.UInt32,System.String)",
+          "line": "code_repository : -CrearConsultaPreferencia(usuarioId, alias) QueryOptions"
+        },
+        {
+          "owner": "code_repository",
+          "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.ExigirFilaAfectada``1(MiApp.Repository.DataAccess.QueryResult{``0},System.String)",
+          "line": "code_repository : -ExigirFilaAfectada(resultado, operacion) void"
+        },
+        {
+          "owner": "code_repository",
+          "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.GuardarParProtegidoAsync(System.UInt32,System.Int32,System.String,System.String,System.String,System.Int32,System.Data.IDbConnection,System.Data.IDbTransaction,System.Threading.CancellationToken)",
+          "line": "code_repository : -GuardarParProtegidoAsync(usuarioId, empresaId, alias, color, patron, revision, conexion, transaccion, cancelacion) Task"
+        },
+        {
+          "owner": "code_repository",
+          "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.GuardarPreferenciaSidebarAsync(System.UInt32,System.Int32,System.String,System.String,System.String,System.Int32,System.Threading.CancellationToken)",
+          "line": "code_repository : +GuardarPreferenciaSidebarAsync(usuarioGestionId, empresaId, aliasGestion, color, patron, revisionEsperada, cancelacion) Task"
+        },
+        {
+          "owner": "code_repository",
+          "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.LiberarRecursoPersistencia(System.IDisposable,System.String,MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics)",
+          "line": "code_repository : -LiberarRecursoPersistencia(recurso, operacion, diagnostico) void"
+        },
+        {
+          "owner": "code_repository",
+          "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.ObtenerFilaUnica``1(MiApp.Repository.DataAccess.QueryResult{``0},System.String)",
+          "line": "code_repository : ~ObtenerFilaUnica(resultado, operacion) T?"
+        },
+        {
+          "owner": "code_repository",
+          "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.ValidarDestinoPersistencia(System.UInt32,System.String)",
+          "line": "code_repository : -ValidarDestinoPersistencia(usuarioId, alias) void"
+        },
+        {
+          "owner": "code_irepository",
+          "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IPreferenciaSidebarRepository.ConsultarPreferenciaSidebarAsync(System.UInt32,System.String,System.Threading.CancellationToken)",
+          "line": "code_irepository : +ConsultarPreferenciaSidebarAsync(usuarioGestionId, aliasGestion, cancelacion) Task"
+        },
+        {
+          "owner": "code_irepository",
+          "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IPreferenciaSidebarRepository.GuardarPreferenciaSidebarAsync(System.UInt32,System.Int32,System.String,System.String,System.String,System.Int32,System.Threading.CancellationToken)",
+          "line": "code_irepository : +GuardarPreferenciaSidebarAsync(usuarioGestionId, empresaId, aliasGestion, color, patron, revisionEsperada, cancelacion) Task"
+        }
+      ]
+    },
+    {
+      "file": "Diagramas/07-Clases-Datos.md",
+      "kind": "class",
+      "nodes": [
+        {
+          "id": "code_request",
+          "category": "code",
+          "symbol": "MiApp.DTOs|T:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud",
+          "label": "GuardarPreferenciaSidebarSolicitud [code]"
+        },
+        {
+          "id": "code_response",
+          "category": "code",
+          "symbol": "MiApp.DTOs|T:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta",
+          "label": "PreferenciaSidebarRespuesta [code]"
+        },
+        {
+          "id": "code_preference",
+          "category": "code",
+          "symbol": "MiApp.Models|T:MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar",
+          "label": "PreferenciaSidebar [code]"
+        },
+        {
+          "id": "code_result",
+          "category": "code",
+          "symbol": "MiApp.Models|T:MiApp.Models.Models.Account.Preferencias.Sidebar.ResultadoGuardadoSidebar",
+          "label": "ResultadoGuardadoSidebar [code]"
+        }
+      ],
+      "calls": [],
+      "edges": [],
+      "members": [
+        {
+          "owner": "code_request",
+          "symbol": "MiApp.DTOs|P:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud.ExpectedRevision",
+          "line": "code_request : +int ExpectedRevision"
+        },
+        {
+          "owner": "code_request",
+          "symbol": "MiApp.DTOs|P:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud.SidebarColor",
+          "line": "code_request : +string SidebarColor"
+        },
+        {
+          "owner": "code_request",
+          "symbol": "MiApp.DTOs|P:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud.SidebarPattern",
+          "line": "code_request : +string SidebarPattern"
+        },
+        {
+          "owner": "code_response",
+          "symbol": "MiApp.DTOs|P:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta.Revision",
+          "line": "code_response : +int Revision"
+        },
+        {
+          "owner": "code_response",
+          "symbol": "MiApp.DTOs|P:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta.SidebarColor",
+          "line": "code_response : +string SidebarColor"
+        },
+        {
+          "owner": "code_response",
+          "symbol": "MiApp.DTOs|P:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta.SidebarPattern",
+          "line": "code_response : +string SidebarPattern"
+        },
+        {
+          "owner": "code_response",
+          "symbol": "MiApp.DTOs|P:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta.UpdatedAt",
+          "line": "code_response : +DateTime? UpdatedAt"
+        },
+        {
+          "owner": "code_preference",
+          "symbol": "MiApp.Models|P:MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar.CreatedAt",
+          "line": "code_preference : +DateTime CreatedAt"
+        },
+        {
+          "owner": "code_preference",
+          "symbol": "MiApp.Models|P:MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar.Revision",
+          "line": "code_preference : +int Revision"
+        },
+        {
+          "owner": "code_preference",
+          "symbol": "MiApp.Models|P:MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar.SidebarColor",
+          "line": "code_preference : +string SidebarColor"
+        },
+        {
+          "owner": "code_preference",
+          "symbol": "MiApp.Models|P:MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar.SidebarPattern",
+          "line": "code_preference : +string SidebarPattern"
+        },
+        {
+          "owner": "code_preference",
+          "symbol": "MiApp.Models|P:MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar.UpdatedAt",
+          "line": "code_preference : +DateTime UpdatedAt"
+        },
+        {
+          "owner": "code_preference",
+          "symbol": "MiApp.Models|P:MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar.UsuarioGestionId",
+          "line": "code_preference : +uint UsuarioGestionId"
+        },
+        {
+          "owner": "code_result",
+          "symbol": "MiApp.Models|P:MiApp.Models.Models.Account.Preferencias.Sidebar.ResultadoGuardadoSidebar.Estado",
+          "line": "code_result : +EstadoGuardadoSidebar Estado"
+        },
+        {
+          "owner": "code_result",
+          "symbol": "MiApp.Models|P:MiApp.Models.Models.Account.Preferencias.Sidebar.ResultadoGuardadoSidebar.Preferencia",
+          "line": "code_result : +PreferenciaSidebar? Preferencia"
+        }
+      ]
+    },
+    {
+      "file": "Diagramas/09-Secuencia-GET-Frontera-Errores.md",
+      "kind": "sequence",
+      "endpoint": "GET /api/account/me/preferencias/sidebar",
+      "viewRole": "detail",
+      "nodes": [
+        {
+          "id": "code_controller",
+          "category": "code",
+          "label": "PreferenciaSidebarController [code]",
+          "symbol": "DocuArchi.Api|T:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController"
+        },
+        {
+          "id": "code_frontera",
+          "category": "code",
+          "label": "FronteraHttpPreferenciaSidebar [code]",
+          "symbol": "DocuArchi.Api|T:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar"
+        },
+        {
+          "id": "code_factory",
+          "category": "code",
+          "label": "PreferenciaSidebarErrorResponseFactory [code]",
+          "symbol": "MiApp.Services|T:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory"
+        },
+        {
+          "id": "code_catalog",
+          "category": "code",
+          "label": "PreferenciaSidebarErrorCatalog [code]",
+          "symbol": "MiApp.Services|T:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorCatalog"
+        }
+      ],
+      "calls": [
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.CrearErrorFronteraSidebar(Microsoft.AspNetCore.Http.HttpContext,System.String,MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar,System.Exception)",
+          "line": "code_frontera->>code_frontera: CrearErrorFronteraSidebar(contexto: Microsoft.AspNetCore.Http.HttpContext, codigo: string?, operacion: MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar, causa: System.Exception? = null): Microsoft.AspNetCore.Mvc.JsonResult"
+        },
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.ObtenerCorrelacionHttpSidebar(Microsoft.AspNetCore.Http.HttpContext)",
+          "line": "code_frontera->>code_frontera: ObtenerCorrelacionHttpSidebar(contexto: Microsoft.AspNetCore.Http.HttpContext): string"
+        },
+        {
+          "owner": "code_factory",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerCorrelacionSidebarSegura(System.String)",
+          "line": "code_frontera->>code_factory: ObtenerCorrelacionSidebarSegura(requestId: string?): string"
+        },
+        {
+          "owner": "code_factory",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.CrearRespuestaErrorSidebar(System.String,System.String,MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar,System.Int64,System.Exception,System.Nullable{System.UInt32},System.Boolean)",
+          "line": "code_frontera->>code_factory: CrearRespuestaErrorSidebar(codigo: string?, requestId: string, operacion: MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar, duracionMs: long, causa: System.Exception? = null, usuarioId: uint? = null, limiteRevision: bool = false): MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta?>"
+        },
+        {
+          "owner": "code_factory",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerCorrelacionSidebarSegura(System.String)",
+          "line": "code_factory->>code_factory: ObtenerCorrelacionSidebarSegura(requestId: string?): string"
+        },
+        {
+          "owner": "code_catalog",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorCatalog.ResolverErrorSidebar(System.String)",
+          "line": "code_factory->>code_catalog: ResolverErrorSidebar(codigo: string): MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorDescriptor"
+        },
+        {
+          "owner": "code_factory",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerDiagnosticoPersistenciaSidebar(System.Exception)",
+          "line": "code_factory->>code_factory: ObtenerDiagnosticoPersistenciaSidebar(causa: System.Exception?): MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics?"
+        },
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.CrearResultadoJsonSidebar(MiApp.DTOs.DTOs.Utilidades.AppResponses{MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta})",
+          "line": "code_frontera->>code_frontera: CrearResultadoJsonSidebar(respuesta: MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta?>): Microsoft.AspNetCore.Mvc.JsonResult"
+        },
+        {
+          "owner": "code_factory",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerEstadoHttpSidebar(MiApp.DTOs.DTOs.Utilidades.AppResponses{MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta})",
+          "line": "code_frontera->>code_factory: ObtenerEstadoHttpSidebar(respuesta: MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta?>): int"
+        },
+        {
+          "owner": "code_catalog",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorCatalog.ResolverErrorSidebar(System.String)",
+          "line": "code_factory->>code_catalog: ResolverErrorSidebar(codigo: string): MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorDescriptor"
+        },
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.ObtenerCorrelacionHttpSidebar(Microsoft.AspNetCore.Http.HttpContext)",
+          "line": "code_controller->>code_frontera: ObtenerCorrelacionHttpSidebar(contexto: Microsoft.AspNetCore.Http.HttpContext): string"
+        },
+        {
+          "owner": "code_factory",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerCorrelacionSidebarSegura(System.String)",
+          "line": "code_frontera->>code_factory: ObtenerCorrelacionSidebarSegura(requestId: string?): string"
+        },
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.CrearResultadoJsonSidebar(MiApp.DTOs.DTOs.Utilidades.AppResponses{MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta})",
+          "line": "code_controller->>code_frontera: CrearResultadoJsonSidebar(respuesta: MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta?>): Microsoft.AspNetCore.Mvc.JsonResult"
+        },
+        {
+          "owner": "code_factory",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerEstadoHttpSidebar(MiApp.DTOs.DTOs.Utilidades.AppResponses{MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta})",
+          "line": "code_frontera->>code_factory: ObtenerEstadoHttpSidebar(respuesta: MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta?>): int"
+        },
+        {
+          "owner": "code_catalog",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorCatalog.ResolverErrorSidebar(System.String)",
+          "line": "code_factory->>code_catalog: ResolverErrorSidebar(codigo: string): MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorDescriptor"
+        }
+      ],
+      "phase": "frontera-helpers"
+    },
+    {
+      "file": "Diagramas/10-Secuencia-PUT-Frontera-Errores.md",
+      "kind": "sequence",
+      "endpoint": "PUT /api/account/me/preferencias/sidebar",
+      "viewRole": "detail",
+      "nodes": [
+        {
+          "id": "code_controller",
+          "category": "code",
+          "label": "PreferenciaSidebarController [code]",
+          "symbol": "DocuArchi.Api|T:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController"
+        },
+        {
+          "id": "code_frontera",
+          "category": "code",
+          "label": "FronteraHttpPreferenciaSidebar [code]",
+          "symbol": "DocuArchi.Api|T:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar"
+        },
+        {
+          "id": "code_factory",
+          "category": "code",
+          "label": "PreferenciaSidebarErrorResponseFactory [code]",
+          "symbol": "MiApp.Services|T:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory"
+        },
+        {
+          "id": "code_catalog",
+          "category": "code",
+          "label": "PreferenciaSidebarErrorCatalog [code]",
+          "symbol": "MiApp.Services|T:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorCatalog"
+        }
+      ],
+      "calls": [
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.CrearErrorFronteraSidebar(Microsoft.AspNetCore.Http.HttpContext,System.String,MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar,System.Exception)",
+          "line": "code_frontera->>code_frontera: CrearErrorFronteraSidebar(contexto: Microsoft.AspNetCore.Http.HttpContext, codigo: string?, operacion: MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar, causa: System.Exception? = null): Microsoft.AspNetCore.Mvc.JsonResult"
+        },
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.ObtenerCorrelacionHttpSidebar(Microsoft.AspNetCore.Http.HttpContext)",
+          "line": "code_frontera->>code_frontera: ObtenerCorrelacionHttpSidebar(contexto: Microsoft.AspNetCore.Http.HttpContext): string"
+        },
+        {
+          "owner": "code_factory",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerCorrelacionSidebarSegura(System.String)",
+          "line": "code_frontera->>code_factory: ObtenerCorrelacionSidebarSegura(requestId: string?): string"
+        },
+        {
+          "owner": "code_factory",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.CrearRespuestaErrorSidebar(System.String,System.String,MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar,System.Int64,System.Exception,System.Nullable{System.UInt32},System.Boolean)",
+          "line": "code_frontera->>code_factory: CrearRespuestaErrorSidebar(codigo: string?, requestId: string, operacion: MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar, duracionMs: long, causa: System.Exception? = null, usuarioId: uint? = null, limiteRevision: bool = false): MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta?>"
+        },
+        {
+          "owner": "code_factory",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerCorrelacionSidebarSegura(System.String)",
+          "line": "code_factory->>code_factory: ObtenerCorrelacionSidebarSegura(requestId: string?): string"
+        },
+        {
+          "owner": "code_catalog",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorCatalog.ResolverErrorSidebar(System.String)",
+          "line": "code_factory->>code_catalog: ResolverErrorSidebar(codigo: string): MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorDescriptor"
+        },
+        {
+          "owner": "code_factory",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerDiagnosticoPersistenciaSidebar(System.Exception)",
+          "line": "code_factory->>code_factory: ObtenerDiagnosticoPersistenciaSidebar(causa: System.Exception?): MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics?"
+        },
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.CrearResultadoJsonSidebar(MiApp.DTOs.DTOs.Utilidades.AppResponses{MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta})",
+          "line": "code_frontera->>code_frontera: CrearResultadoJsonSidebar(respuesta: MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta?>): Microsoft.AspNetCore.Mvc.JsonResult"
+        },
+        {
+          "owner": "code_factory",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerEstadoHttpSidebar(MiApp.DTOs.DTOs.Utilidades.AppResponses{MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta})",
+          "line": "code_frontera->>code_factory: ObtenerEstadoHttpSidebar(respuesta: MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta?>): int"
+        },
+        {
+          "owner": "code_catalog",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorCatalog.ResolverErrorSidebar(System.String)",
+          "line": "code_factory->>code_catalog: ResolverErrorSidebar(codigo: string): MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorDescriptor"
+        },
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.ObtenerCorrelacionHttpSidebar(Microsoft.AspNetCore.Http.HttpContext)",
+          "line": "code_controller->>code_frontera: ObtenerCorrelacionHttpSidebar(contexto: Microsoft.AspNetCore.Http.HttpContext): string"
+        },
+        {
+          "owner": "code_factory",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerCorrelacionSidebarSegura(System.String)",
+          "line": "code_frontera->>code_factory: ObtenerCorrelacionSidebarSegura(requestId: string?): string"
+        },
+        {
+          "owner": "code_frontera",
+          "symbol": "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.CrearResultadoJsonSidebar(MiApp.DTOs.DTOs.Utilidades.AppResponses{MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta})",
+          "line": "code_controller->>code_frontera: CrearResultadoJsonSidebar(respuesta: MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta?>): Microsoft.AspNetCore.Mvc.JsonResult"
+        },
+        {
+          "owner": "code_factory",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerEstadoHttpSidebar(MiApp.DTOs.DTOs.Utilidades.AppResponses{MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta})",
+          "line": "code_frontera->>code_factory: ObtenerEstadoHttpSidebar(respuesta: MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta?>): int"
+        },
+        {
+          "owner": "code_catalog",
+          "symbol": "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorCatalog.ResolverErrorSidebar(System.String)",
+          "line": "code_factory->>code_catalog: ResolverErrorSidebar(codigo: string): MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorDescriptor"
+        }
+      ],
+      "phase": "frontera-helpers"
     }
   ],
   "relations": [
@@ -3601,6 +4414,16 @@
       "kind": "implements",
       "from": "MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService",
       "to": "MiApp.Services.Service.Account.Preferencias.Sidebar.IPropietarioSidebarService"
+    },
+    {
+      "from": "MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService",
+      "to": "MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IIdentidadSidebarRepository",
+      "kind": "constructor"
+    },
+    {
+      "from": "MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IdentidadSidebarRepository",
+      "to": "MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.IIdentidadSidebarRepository",
+      "kind": "implements"
     }
   ],
   "useCases": [
@@ -3688,9 +4511,281 @@
   ],
   "review": {
     "reviewedBy": "Codex",
-    "reviewedAtUtc": "2026-12-13T21:43:08.715Z",
+    "reviewedAtUtc": "2026-12-14T16:44:36.263Z",
     "sourceDigest": "c61f60cc52a519b0f51922993c8df09cb370d5eeeb5c75ce7121ba37db75593b",
-    "explanation": "Se contrastaron 157 símbolos, cuerpos de métodos, claims, binding y transacciones con el inventario Roslyn y pruebas focales Production/MySQL 5.7. La revisión documental describe el código presente; incluye evidencia focal MySQL 5.1.37 autorizada; no certifica despliegue gestionado, UI ni la integración final de siete commits.",
+    "explanation": "Se contrastaron 157 símbolos, cuerpos de métodos, claims, binding y transacciones con el inventario Roslyn y pruebas focales Production/MySQL 5.7. La revisión documental describe el código presente; incluye evidencia focal MySQL 5.1.37 autorizada; no certifica despliegue gestionado, UI ni la integración final de siete commits. Revisión visual: miembros de clases enlazados a símbolos; vistas divididas por responsabilidad y firmas de secuencia completas con ajuste de texto. Los SVG/PNG se verifican mediante renderizado local. Se revisaron por separado GET y PUT contra sus métodos reales, con errores y alternativas propios de cada endpoint. Radiografía de FronteraHttp: callbacks MVC, orden de delegados, llamadas del controlador, helpers y excepciones condicionales contrastados con código y ciclo MVC de .NET 10.",
     "pending": []
+  },
+  "qualityReview": {
+    "explanation": "Se contrastaron los siete métodos de FronteraHttpPreferenciaSidebar, callbacks MVC por ServiceFilter, llamadas directas del controlador, cortocircuitos y composición condicional del error. Se revisaron clases con 61 miembros, 10 imágenes y controles del visor. Identidad y operaciones Dapper permanecen resumidas con el alcance declarado en 00-Radiografia-Por-Api.md. La evidencia E2E corresponde a la ejecución real del 14-12-2026 a las 13:39 UTC, no a esta revisión documental.",
+    "endpoints": [
+      {
+        "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController.ConsultarPreferenciaSidebarAsync(System.Threading.CancellationToken)",
+        "explanation": "GET /api/account/me/preferencias/sidebar: acción, frontera, servicio y persistencia revisados con firmas reales. Los rechazos previos omiten la acción, el servicio devuelve errores controlados y OnExceptionAsync solo aparece para excepciones no controladas de su ámbito, sin serializar dentro del controlador.",
+        "collaborators": [
+          {
+            "symbol": "DocuArchi.Api|T:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar",
+            "methods": [
+              "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.OnResourceExecutionAsync(Microsoft.AspNetCore.Mvc.Filters.ResourceExecutingContext,Microsoft.AspNetCore.Mvc.Filters.ResourceExecutionDelegate)",
+              "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.PrepararRespuestaHttpSidebar(Microsoft.AspNetCore.Http.HttpContext)",
+              "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.ObtenerCorrelacionHttpSidebar(Microsoft.AspNetCore.Http.HttpContext)",
+              "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.CrearErrorFronteraSidebar(Microsoft.AspNetCore.Http.HttpContext,System.String,MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar,System.Exception)",
+              "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.OnActionExecutionAsync(Microsoft.AspNetCore.Mvc.Filters.ActionExecutingContext,Microsoft.AspNetCore.Mvc.Filters.ActionExecutionDelegate)",
+              "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.CrearResultadoJsonSidebar(MiApp.DTOs.DTOs.Utilidades.AppResponses{MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta})",
+              "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.OnExceptionAsync(Microsoft.AspNetCore.Mvc.Filters.ExceptionContext)"
+            ],
+            "explanation": "GET /api/account/me/preferencias/sidebar: FronteraHttpPreferenciaSidebar conserva las llamadas vinculadas a sus firmas. Se distingue la invocación del framework, la llamada directa y las ramas alternativas según el recorrido principal y su detalle de helpers."
+          },
+          {
+            "symbol": "DocuArchi.Api|T:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController",
+            "methods": [
+              "DocuArchi.Api|M:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController.ConsultarPreferenciaSidebarAsync(System.Threading.CancellationToken)"
+            ],
+            "explanation": "GET /api/account/me/preferencias/sidebar: PreferenciaSidebarController conserva las llamadas vinculadas a sus firmas. Se distingue la invocación del framework, la llamada directa y las ramas alternativas según el recorrido principal y su detalle de helpers."
+          },
+          {
+            "symbol": "MiApp.Services|T:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService",
+            "methods": [
+              "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.ConsultarPreferenciaSidebarAsync(System.Security.Claims.ClaimsPrincipal,System.String,System.Threading.CancellationToken)",
+              "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.EjecutarOperacionSidebarAsync(System.Security.Claims.ClaimsPrincipal,System.String,MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar,System.Func{MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebar,System.Threading.Tasks.Task{MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar}},System.Boolean,System.Threading.CancellationToken)"
+            ],
+            "explanation": "GET /api/account/me/preferencias/sidebar: PreferenciaSidebarService conserva las llamadas vinculadas a sus firmas. Se distingue la invocación del framework, la llamada directa y las ramas alternativas según el recorrido principal y su detalle de helpers."
+          },
+          {
+            "symbol": "MiApp.Services|T:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService",
+            "methods": [
+              "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService.ResolverPropietarioSidebarAsync(System.Security.Claims.ClaimsPrincipal,System.Threading.CancellationToken)"
+            ],
+            "explanation": "GET /api/account/me/preferencias/sidebar: PropietarioSidebarService conserva las llamadas vinculadas a sus firmas. Se distingue la invocación del framework, la llamada directa y las ramas alternativas según el recorrido principal y su detalle de helpers."
+          },
+          {
+            "symbol": "MiApp.Repository|T:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository",
+            "methods": [
+              "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.ConsultarPreferenciaSidebarAsync(System.UInt32,System.String,System.Threading.CancellationToken)"
+            ],
+            "explanation": "GET /api/account/me/preferencias/sidebar: PreferenciaSidebarRepository conserva las llamadas vinculadas a sus firmas. Se distingue la invocación del framework, la llamada directa y las ramas alternativas según el recorrido principal y su detalle de helpers."
+          },
+          {
+            "symbol": "MiApp.Services|T:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory",
+            "methods": [
+              "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerCorrelacionSidebarSegura(System.String)",
+              "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.CrearRespuestaErrorSidebar(System.String,System.String,MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar,System.Int64,System.Exception,System.Nullable{System.UInt32},System.Boolean)",
+              "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerDiagnosticoPersistenciaSidebar(System.Exception)",
+              "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerEstadoHttpSidebar(MiApp.DTOs.DTOs.Utilidades.AppResponses{MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta})"
+            ],
+            "explanation": "GET /api/account/me/preferencias/sidebar: PreferenciaSidebarErrorResponseFactory conserva las llamadas vinculadas a sus firmas. Se distingue la invocación del framework, la llamada directa y las ramas alternativas según el recorrido principal y su detalle de helpers."
+          },
+          {
+            "symbol": "MiApp.Services|T:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorCatalog",
+            "methods": [
+              "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorCatalog.ResolverErrorSidebar(System.String)"
+            ],
+            "explanation": "GET /api/account/me/preferencias/sidebar: PreferenciaSidebarErrorCatalog conserva las llamadas vinculadas a sus firmas. Se distingue la invocación del framework, la llamada directa y las ramas alternativas según el recorrido principal y su detalle de helpers."
+          }
+        ]
+      },
+      {
+        "symbol": "DocuArchi.Api|M:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController.GuardarPreferenciaSidebarAsync(MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud,System.Threading.CancellationToken)",
+        "explanation": "PUT /api/account/me/preferencias/sidebar: acción, frontera, servicio y persistencia revisados con firmas reales. Los rechazos previos omiten la acción, el servicio devuelve errores controlados y OnExceptionAsync solo aparece para excepciones no controladas de su ámbito, sin serializar dentro del controlador.",
+        "collaborators": [
+          {
+            "symbol": "DocuArchi.Api|T:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar",
+            "methods": [
+              "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.OnResourceExecutionAsync(Microsoft.AspNetCore.Mvc.Filters.ResourceExecutingContext,Microsoft.AspNetCore.Mvc.Filters.ResourceExecutionDelegate)",
+              "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.PrepararRespuestaHttpSidebar(Microsoft.AspNetCore.Http.HttpContext)",
+              "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.ObtenerCorrelacionHttpSidebar(Microsoft.AspNetCore.Http.HttpContext)",
+              "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.CrearErrorFronteraSidebar(Microsoft.AspNetCore.Http.HttpContext,System.String,MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar,System.Exception)",
+              "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.OnActionExecutionAsync(Microsoft.AspNetCore.Mvc.Filters.ActionExecutingContext,Microsoft.AspNetCore.Mvc.Filters.ActionExecutionDelegate)",
+              "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.CrearResultadoJsonSidebar(MiApp.DTOs.DTOs.Utilidades.AppResponses{MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta})",
+              "DocuArchi.Api|M:DocuArchi.Api.Infrastructure.Account.Preferencias.Sidebar.FronteraHttpPreferenciaSidebar.OnExceptionAsync(Microsoft.AspNetCore.Mvc.Filters.ExceptionContext)"
+            ],
+            "explanation": "PUT /api/account/me/preferencias/sidebar: FronteraHttpPreferenciaSidebar conserva las llamadas vinculadas a sus firmas. Se distingue la invocación del framework, la llamada directa y las ramas alternativas según el recorrido principal y su detalle de helpers."
+          },
+          {
+            "symbol": "MiApp.DTOs|T:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitudConvertidor",
+            "methods": [
+              "MiApp.DTOs|M:MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitudConvertidor.Read(System.Text.Json.Utf8JsonReader@,System.Type,System.Text.Json.JsonSerializerOptions)"
+            ],
+            "explanation": "PUT /api/account/me/preferencias/sidebar: GuardarPreferenciaSidebarSolicitudConvertidor conserva las llamadas vinculadas a sus firmas. Se distingue la invocación del framework, la llamada directa y las ramas alternativas según el recorrido principal y su detalle de helpers."
+          },
+          {
+            "symbol": "DocuArchi.Api|T:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController",
+            "methods": [
+              "DocuArchi.Api|M:DocuArchi.Api.Controllers.Account.Preferencias.Sidebar.PreferenciaSidebarController.GuardarPreferenciaSidebarAsync(MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud,System.Threading.CancellationToken)"
+            ],
+            "explanation": "PUT /api/account/me/preferencias/sidebar: PreferenciaSidebarController conserva las llamadas vinculadas a sus firmas. Se distingue la invocación del framework, la llamada directa y las ramas alternativas según el recorrido principal y su detalle de helpers."
+          },
+          {
+            "symbol": "MiApp.Services|T:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService",
+            "methods": [
+              "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.GuardarPreferenciaSidebarAsync(System.Security.Claims.ClaimsPrincipal,MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud,System.String,System.Threading.CancellationToken)",
+              "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.EjecutarOperacionSidebarAsync(System.Security.Claims.ClaimsPrincipal,System.String,MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar,System.Func{MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebar,System.Threading.Tasks.Task{MiApp.Models.Models.Account.Preferencias.Sidebar.PreferenciaSidebar}},System.Boolean,System.Threading.CancellationToken)",
+              "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarService.GuardarParSidebarAcreditadoAsync(MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebar,MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.GuardarPreferenciaSidebarSolicitud,System.Threading.CancellationToken)"
+            ],
+            "explanation": "PUT /api/account/me/preferencias/sidebar: PreferenciaSidebarService conserva las llamadas vinculadas a sus firmas. Se distingue la invocación del framework, la llamada directa y las ramas alternativas según el recorrido principal y su detalle de helpers."
+          },
+          {
+            "symbol": "MiApp.Services|T:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService",
+            "methods": [
+              "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PropietarioSidebarService.ResolverPropietarioSidebarAsync(System.Security.Claims.ClaimsPrincipal,System.Threading.CancellationToken)"
+            ],
+            "explanation": "PUT /api/account/me/preferencias/sidebar: PropietarioSidebarService conserva las llamadas vinculadas a sus firmas. Se distingue la invocación del framework, la llamada directa y las ramas alternativas según el recorrido principal y su detalle de helpers."
+          },
+          {
+            "symbol": "MiApp.Repository|T:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository",
+            "methods": [
+              "MiApp.Repository|M:MiApp.Repository.Repositorio.Account.Preferencias.Sidebar.PreferenciaSidebarRepository.GuardarPreferenciaSidebarAsync(System.UInt32,System.Int32,System.String,System.String,System.String,System.Int32,System.Threading.CancellationToken)"
+            ],
+            "explanation": "PUT /api/account/me/preferencias/sidebar: PreferenciaSidebarRepository conserva las llamadas vinculadas a sus firmas. Se distingue la invocación del framework, la llamada directa y las ramas alternativas según el recorrido principal y su detalle de helpers."
+          },
+          {
+            "symbol": "MiApp.Services|T:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory",
+            "methods": [
+              "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerCorrelacionSidebarSegura(System.String)",
+              "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.CrearRespuestaErrorSidebar(System.String,System.String,MiApp.Services.Service.Account.Preferencias.Sidebar.OperacionSidebar,System.Int64,System.Exception,System.Nullable{System.UInt32},System.Boolean)",
+              "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerDiagnosticoPersistenciaSidebar(System.Exception)",
+              "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorResponseFactory.ObtenerEstadoHttpSidebar(MiApp.DTOs.DTOs.Utilidades.AppResponses{MiApp.DTOs.DTOs.Account.Preferencias.Sidebar.PreferenciaSidebarRespuesta})"
+            ],
+            "explanation": "PUT /api/account/me/preferencias/sidebar: PreferenciaSidebarErrorResponseFactory conserva las llamadas vinculadas a sus firmas. Se distingue la invocación del framework, la llamada directa y las ramas alternativas según el recorrido principal y su detalle de helpers."
+          },
+          {
+            "symbol": "MiApp.Services|T:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorCatalog",
+            "methods": [
+              "MiApp.Services|M:MiApp.Services.Service.Account.Preferencias.Sidebar.PreferenciaSidebarErrorCatalog.ResolverErrorSidebar(System.String)"
+            ],
+            "explanation": "PUT /api/account/me/preferencias/sidebar: PreferenciaSidebarErrorCatalog conserva las llamadas vinculadas a sus firmas. Se distingue la invocación del framework, la llamada directa y las ramas alternativas según el recorrido principal y su detalle de helpers."
+          }
+        ]
+      }
+    ],
+    "visualReview": [
+      {
+        "file": "Diagramas/Visor.html",
+        "sha256": "2169d2ab8862a8f030784999bf77d024f522a8fa907debc513952b33d44a390e"
+      },
+      {
+        "file": "Diagramas/Exportados/01-Casos-De-Uso.svg",
+        "sha256": "0e02e6475e82a7c31f93177bc3e1441e88650cd2464330d9092e8fa6cfc1e20c"
+      },
+      {
+        "file": "Diagramas/Exportados/01-Casos-De-Uso.png",
+        "sha256": "dbe80fdcf7b32f7621050596cf69324a52e62f96a3fffcab28a94e493e69c78a"
+      },
+      {
+        "file": "Diagramas/Exportados/02-Secuencia-GET.svg",
+        "sha256": "a5367552307d2e919cac46492571381d97ebe1666ad5faf691f588f38c04140e"
+      },
+      {
+        "file": "Diagramas/Exportados/02-Secuencia-GET.png",
+        "sha256": "96a4dc2c754d951db7afc606f314421ada473806be08b055c4b563fb81393b67"
+      },
+      {
+        "file": "Diagramas/Exportados/02-Secuencia.svg",
+        "sha256": "6372438c6fd6464a31ff45c73ca46b3a7951c36b1ce952714328528a2bc0047e"
+      },
+      {
+        "file": "Diagramas/Exportados/02-Secuencia.png",
+        "sha256": "deb60311a2933fbc5e97f65bb51bf47125a9f72078b29fda60790cbaf4f60907"
+      },
+      {
+        "file": "Diagramas/Exportados/03-Estados.svg",
+        "sha256": "4d90387c1acd33b7f3e171fac54cfe343156e2712d7efbc6e557399ede3ee3a2"
+      },
+      {
+        "file": "Diagramas/Exportados/03-Estados.png",
+        "sha256": "9b30c1ef9a99af8d85b23b5ebc6beb9783996aed97a73cab39e9af89d7d9738e"
+      },
+      {
+        "file": "Diagramas/Exportados/04-Clases.svg",
+        "sha256": "e4d8b00b5fcad14e7fb83c70923f046ca0d865db452694137394e305be11d28a"
+      },
+      {
+        "file": "Diagramas/Exportados/04-Clases.png",
+        "sha256": "c23318083f12c5fca11481faea70f7e064c20030a28adf5af1c4601240225491"
+      },
+      {
+        "file": "Diagramas/Exportados/05-Clases-Identidad.svg",
+        "sha256": "863d71f6fa8fa4bce552efd98004031fcf4f271c19ac09fe2b343be5c44680dd"
+      },
+      {
+        "file": "Diagramas/Exportados/05-Clases-Identidad.png",
+        "sha256": "b0539f646fe080cc974055945e002a42f626426f93b51b5d21027acb80cc4184"
+      },
+      {
+        "file": "Diagramas/Exportados/06-Clases-Persistencia.svg",
+        "sha256": "3562f5a7a2a3da0b8e86b02ec055f036063a2ebd4a0fd9e3bf28f494402978ca"
+      },
+      {
+        "file": "Diagramas/Exportados/06-Clases-Persistencia.png",
+        "sha256": "da814f2be487073f00d3bc09dfe5d1ef9bfc126a24dc5c27837a1a08277387c1"
+      },
+      {
+        "file": "Diagramas/Exportados/07-Clases-Datos.svg",
+        "sha256": "1e435204ff3531bd0a87bce7179fe9e53cea62e26461106aaa74bfa1e1163cbe"
+      },
+      {
+        "file": "Diagramas/Exportados/07-Clases-Datos.png",
+        "sha256": "6aafe4ab9b3e21084dbcf078cecff0542b3a885986319fec5b3e0dae431e07f2"
+      },
+      {
+        "file": "Diagramas/Exportados/09-Secuencia-GET-Frontera-Errores.svg",
+        "sha256": "649ded024be19893be663fa862a2132b3e4957b17e3cc2c2290f4e660917f029"
+      },
+      {
+        "file": "Diagramas/Exportados/09-Secuencia-GET-Frontera-Errores.png",
+        "sha256": "34134d8b7a8cf9ba5b5f20de0aa5fa373af04624d100f85833bff370ded88846"
+      },
+      {
+        "file": "Diagramas/Exportados/10-Secuencia-PUT-Frontera-Errores.svg",
+        "sha256": "0569827840c17d41b35eed2327d32473a8dd3affec0394ea09040433cbcca478"
+      },
+      {
+        "file": "Diagramas/Exportados/10-Secuencia-PUT-Frontera-Errores.png",
+        "sha256": "c6d4d2f8c8fa0772bf6139b36c3482982f4748a4f0259d3c2cf718cebeab5c3c"
+      }
+    ],
+    "e2e": {
+      "status": "executed",
+      "executionKind": "live",
+      "reason": "Ejecución autorizada sobre cuentas y bases existentes: 9/9 pasos, 21 intercambios HTTP en Production, sin mocks ni cuentas sintéticas. Se reutiliza la evidencia histórica íntegra y no se repiten escrituras operativas durante esta revisión.",
+      "database": {
+        "applies": true,
+        "reason": "docuarchi.ra_usuario_preferencia_sidebar pasó de cero a dos filas. PUT real restableció blue/none con revisiones finales 4 y 2; no se eliminan filas ni revisiones."
+      },
+      "artifacts": [
+        {
+          "file": "07-Pruebas.md",
+          "role": "commands",
+          "sha256": "6f109bd01f8901747733c4a439c6bd1fc3fc210d96e95497202f3c61c02698e4"
+        },
+        {
+          "file": "Evidencias/E2E-Datos-Existentes/Ejecuciones/2026-12-14T13-39-15.480Z/entradas-salidas-y-tablas.md",
+          "role": "inputs",
+          "sha256": "ffa72380a94ec81e16ff9c390d423243bf3e31637ad1903f221c8c6f859a8381"
+        },
+        {
+          "file": "Evidencias/E2E-Datos-Existentes/Ejecuciones/2026-12-14T13-39-15.480Z/resultado.json",
+          "role": "outputs",
+          "sha256": "6ab4822b36de8907feb8ef30783db26ea087f8c6b4a4f2d72432556a71f91dd4"
+        },
+        {
+          "file": "Evidencias/E2E-Datos-Existentes/Ejecuciones/2026-12-14T13-39-15.480Z/00-antes.sql.json",
+          "role": "database-before",
+          "sha256": "9fc71b700de4374b2549f0da26be3c2a10d951b9231ead11ab45b63217150bcf"
+        },
+        {
+          "file": "Evidencias/E2E-Datos-Existentes/Ejecuciones/2026-12-14T13-39-15.480Z/10-estado-final.sql.json",
+          "role": "database-after",
+          "sha256": "38c2f4e62dd0552ec189af1c2430b9052a80914a0e383899271ab21aba53aae2"
+        }
+      ]
+    },
+    "sql": {
+      "status": "required",
+      "reason": "La capacidad necesita ra_usuario_preferencia_sidebar. El script versionado se entregó y el usuario creó la tabla antes del E2E real.",
+      "files": [
+        "Sql/001-crear-preferencia-sidebar.sql"
+      ]
+    }
   }
 }

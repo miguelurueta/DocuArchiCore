@@ -2,6 +2,13 @@
 
 GET y PUT /api/account/me/preferencias/sidebar. Autenticación JWT y propietario vigente acreditado por el servidor. GET no acepta cuerpo ni query funcional; cualquier query se rechaza. PUT acepta exactamente sidebarColor, sidebarPattern y expectedRevision. Campos duplicados/adicionales, omisiones, null y tipos ambiguos producen 400. El cliente no selecciona propietario ni destino.
 
+Cada operación tiene su propio diagrama de secuencia:
+
+| API | Recorrido con frontera HTTP | Detalle de helpers y errores |
+|---|---|---|
+| GET `/api/account/me/preferencias/sidebar` | [Consulta, filtros y llamadas del controlador](Diagramas/02-Secuencia-GET.md) | [Correlación, errores y JsonResult](Diagramas/09-Secuencia-GET-Frontera-Errores.md) |
+| PUT `/api/account/me/preferencias/sidebar` | [Guardado, filtros y convertidor](Diagramas/02-Secuencia.md) | [Correlación, errores y JsonResult](Diagramas/10-Secuencia-PUT-Frontera-Errores.md) |
+
 Solicitud de ejemplo:
 
 ~~~json
