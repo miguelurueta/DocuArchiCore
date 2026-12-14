@@ -1,5 +1,7 @@
 # Pruebas y evidencia — SCRUM-508
 
+La aceptación E2E sobre cuentas y tablas existentes está **pendiente**. Los recorridos anteriores ejecutaron HTTP y MySQL reales, pero sus usuarios y tablas se prepararon en esquemas temporales; no acreditan una modificación de datos operativos. La inspección posterior encontró las cuentas existentes LUZ.AGUILERA (141) y carolina.cruz (136), empresa 2/módulo 12, y confirmó que `docuarchi.ra_usuario_preferencia_sidebar` no existe. [Estado real previo, solo lectura](Evidencias/E2E-Datos-Existentes/estado-previo.json). No se ha ejecutado DDL ni DML sobre esa base para SCRUM-508. Las tareas 8.7/10.3 se reabrieron hasta instalar la tabla y ejecutar el recorrido autorizado con evidencia HTTP y SQL antes/después.
+
 [Comandos, contadores y SHA256](Evidencias/resumen-pruebas.json). Los fallos históricos se conservan y no se cuentan como PASS.
 
 | Evidencia | Pasadas/total | Resultado | Alcance |

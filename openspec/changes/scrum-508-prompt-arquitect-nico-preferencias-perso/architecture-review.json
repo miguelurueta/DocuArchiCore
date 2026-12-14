@@ -3,7 +3,7 @@
     "kind":  "publication_candidate_review",
     "reviewedBy":  "Codex",
     "implementationComplete":  true,
-    "reason":  "Candidata revisada: 153 pruebas focales y E2E backend real 15/15 con login de dos cuentas, Production, MySQL 5.1.37, concurrencia, aislamiento, reinicio y limpieza. DOC local/enterprise pasan; la reconstrucci?n remota e integraci?n final siguen pendientes en 10.4/10.5.",
+    "reason":  "Pendiente E2E solicitado sobre cuentas y tablas existentes. Los recorridos previos probaron HTTP y MySQL reales sobre datos sint?ticos; no acreditan cambios en docuarchi.",
     "apiErrorReview":  {
                            "scope":  "new_api",
                            "reason":  "GET/PUT de preferencias revisados sobre commits satélite identificados. HTTP serializado Production, causa real MySQL 5.1, logs/sanitización y compatibilidad comprobados. Se añade arranque real Program.cs Production y prueba anónima; el merge final requiere su validación remota propia.",
@@ -740,7 +740,7 @@
     "findings":  [
 
                  ],
-    "status":  "passed",
+    "status":  "pending",
     "integrationPending":  [
                                "Fijar los siete SHA resultantes de integrar dependencias y aprobar full_reconstruct remoto antes del merge Core.",
                                "Confirmar entrega local final y archive/Jira después de la integración autorizada."
@@ -749,9 +749,9 @@
     "commitSha":  "c2ec5f5d49d0d139e4d3c6d646c89a4aa8d304ba",
     "reviewedSourceCommit":  "c2ec5f5d49d0d139e4d3c6d646c89a4aa8d304ba",
     "functionalSnapshot":  "b8ae72c954460cdd95562dfcc99cd63178e2d3ce",
-    "e2eEvidence":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/E2E/resultado.json",
+    "e2eEvidence":  "",
     "e2eReview":  {
-                      "status":  "passed",
+                      "status":  "pending",
                       "scope":  "backend API real; UI fuera del alcance original",
                       "command":  "npm.cmd --prefix Tools/e2e-agent run e2e:scrum508",
                       "executedAtUtc":  "2026-12-14T12:41:00.970Z",
@@ -788,6 +788,11 @@
                                                          },
                                         "durationMs":  6525,
                                         "cleanup":  0
-                                    }
+                                    },
+                      "operationalDataRequired":  true,
+                      "operationalDataStatus":  "pending",
+                      "priorEvidenceScope":  "isolated_synthetic_accounts_and_tables",
+                      "previousSyntheticEvidence":  "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/E2E/resultado.json",
+                      "previousSyntheticOutcome":  "passed"
                   }
 }

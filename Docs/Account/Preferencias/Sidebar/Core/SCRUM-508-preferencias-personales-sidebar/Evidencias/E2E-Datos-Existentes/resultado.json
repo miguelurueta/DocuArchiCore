@@ -1,0 +1,31 @@
+{
+  "issueKey": "SCRUM-508",
+  "status": "pending_authorization",
+  "testExecuted": false,
+  "operationalDDLExecuted": false,
+  "operationalDMLExecuted": false,
+  "table": "docuarchi.ra_usuario_preferencia_sidebar",
+  "tableExists": false,
+  "configuredExistingAccounts": [
+    {
+      "login": "LUZ.AGUILERA",
+      "userId": 141,
+      "company": 2,
+      "module": 12
+    },
+    {
+      "login": "carolina.cruz",
+      "userId": 136,
+      "company": 2,
+      "module": 12
+    }
+  ],
+  "preparation": {
+    "runner": "Tools/e2e-agent/run-scrum508-existing-data.cjs",
+    "helper": "Tools/e2e-agent/helpers/Scrum508ExistingData",
+    "runnerSyntaxCheck": "passed",
+    "helperBuild": "passed",
+    "readOnlyInspection": "passed"
+  },
+  "pending": "Autorizaci?n espec?fica de instalaci?n en docuarchi y cuentas a utilizar; la autorizaci?n anterior solo inclu?a esquemas temporales."
+}
