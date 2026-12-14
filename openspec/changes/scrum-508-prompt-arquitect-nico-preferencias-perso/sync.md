@@ -19,7 +19,7 @@ Use this template at the start of each Jira ticket (`SCRUM-508`) to decide exact
 | MiApp.DTOs | yes | implementation_required | contratos aditivos fusionados y verificados | done | https://github.com/miguelurueta/MiApp.DTOs/pull/214 | pending | merged |
 | MiApp.Services | yes | implementation_required | propietario acreditado, validacion y caso de uso de preferencias | pending | n/a | pending | todo |
 | MiApp.Repository | yes | implementation_required | vinculos de identidad y persistencia transaccional de revision | pending | n/a | pending | todo |
-| MiApp.Models | yes | implementation_required | modelo interno de preferencia vinculado al usuario de Gestion | done | https://github.com/miguelurueta/MiApp.Models/pull/155 | pending | in_review |
+| MiApp.Models | yes | implementation_required | modelo interno de preferencia vinculado al usuario de Gestion | done | https://github.com/miguelurueta/MiApp.Models/pull/155 | pending | ready_to_merge |
 
 ## Operating Rule
 

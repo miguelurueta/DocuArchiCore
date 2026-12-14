@@ -6,7 +6,7 @@
   "flowRunId": "679ea271e24c41509d4b5de00573522f",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-13T15:22:10.2336953Z",
-  "updatedAtUtc": "2026-12-14T21:27:46.910Z",
+  "updatedAtUtc": "2026-12-14T21:32:51.134Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -241,16 +241,16 @@
       "pr": {
         "url": "https://github.com/miguelurueta/MiApp.Models/pull/155",
         "number": 155,
-        "state": "pr_created"
+        "state": "ready_to_merge"
       },
       "validation": {
         "mode": "repo_build",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
+        "runId": "49396860143",
+        "conclusion": "success",
+        "dependencySha": "MiApp.DTOs=458ab02046eaf03faeda10389dcf634045275950",
+        "lastCheckedAtUtc": "2026-12-14T21:32:51.133Z",
         "errorCode": "",
-        "nextAction": ""
+        "nextAction": "Fusionar Models #155 cuando esté autorizado; CI aprobado contra DTOs main 458ab02 y Models cc00ae8."
       },
       "merge": {
         "sha": "",
@@ -258,7 +258,7 @@
       },
       "opsNew": "done",
       "opsArchive": "pending",
-      "status": "in_review"
+      "status": "ready_to_merge"
     }
   ],
   "dependencyResolution": {
