@@ -179,6 +179,10 @@ try {
             Assert-Contains -Value $design -Expected 'documentation-local-policy: v1'
             Assert-Contains -Value $tasks -Expected 'opsxj:docs-validate-local'
             Assert-Contains -Value $tasks -Expected 'Sin tareas nuevas en CI.'
+            Assert-Contains -Value $design -Expected 'documentation-radiography-policy: v1'
+            foreach ($required in @('04-Funciones-Resumen.md', 'qualityPolicy radiografia-v1', 'qualityReview.endpoints', 'qualityReview.visualReview', 'qualityReview.e2e', 'qualityReview.sql', 'callbacks MVC', 'SVG/PNG', 'entradas/salidas reales')) {
+                Assert-Contains -Value $tasks -Expected $required
+            }
             # Reejecutar no reemplaza refinamientos humanos ni duplica instrucciones.
             Add-Content -LiteralPath (Join-Path $changeRoot 'design.md') -Value "`nRefinamiento humano conservado."
             $beforeRerun = Get-Content -LiteralPath (Join-Path $changeRoot 'design.md') -Raw

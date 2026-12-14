@@ -50,6 +50,51 @@ En cada carpeta, `documentation-local.json` configura el alcance:
 
 `diagram-contract.json` conserva la convención del validador Mermaid existente: symbols, diagrams, relations. Agrega useCases y review (`reviewedBy`, `reviewedAtUtc`, `sourceDigest`, `explanation`, `pending`). El inventario semántico se obtiene independientemente y debe coincidir con todos los símbolos del contrato y filas de tabla. Los endpoints incorporan revisión de autorización/validaciones y DTOs. El ejemplo ejecutable de este cambio muestra el formato completo.
 
+## Calidad obligatoria para cambios nuevos: radiografia-v1
+
+`opsxj:orchestrate:new` genera desde esta revisión el marcador `documentation-radiography-policy: v1` junto con `documentation-local-policy: v1` en `design.md`. Cada scope debe declarar `"qualityPolicy": "radiografia-v1"` en su `documentation-local.json`. El gate de publicación rechaza su omisión y ejecuta el validador local. La revisión inicial sigue siendo informativa porque aún no existe la implementación. Los cambios anteriores pueden adoptar ambos marcadores y completar estos requisitos. Se conserva la excepción de tooling/contexto verificada contra los archivos realmente cambiados.
+
+Esta comprobación documental obligatoria ocurre antes de evaluar `OPSXJ_ARCHITECTURE_REVIEW_GATE_MODE`: `advisory` y `off` no la desactivan en cambios que adoptan `radiografia-v1`. Los demás controles conservan su configuración existente.
+
+Requisitos adicionales obligatorios:
+
+- Crear `04-Funciones-Resumen.md` con tabla de Repo, Ruta, Funcion y Responsabilidad, enlazada al inventario y a las fuentes reales. No sustituye las firmas completas.
+- Mostrar atributos/campos/propiedades y operaciones/constructores reales de los tipos representados en clases. Registrar `members` con `owner`, `symbol` y `line` de declaración Mermaid. Se permite dividir un tipo entre vistas si todos sus miembros quedan representados en el conjunto. No inventar atributos cuando no existen.
+- Crear una secuencia principal independiente por verbo/ruta descubierto en código: `endpoint: "VERBO /ruta"`, `viewRole: "endpoint"` y llamada vinculada a la acción. Las vistas de detalle usan `viewRole: "detail"` y el mismo endpoint. Registrar todas ellas en `requiredDiagrams`, independientemente del inventario de diagramas.
+- Contrastar orden, parámetros, retornos, cortocircuitos y causas. Dibujar filtros, middleware y helpers consumidos como código cuando están en el alcance. Distinguir callbacks del framework y llamadas directas; una excepción no es un paso obligatorio de éxito y un rechazo previo no continúa la acción. La serialización de `JsonResult` ocurre después del retorno del controlador. Justificar el alcance resumido sin ocultar código como concepto ni afirmar cobertura de todas las instrucciones.
+- Entregar `Diagramas/Visor.html` con zoom, selección de todas las vistas y exportaciones SVG/PNG en `Diagramas/Exportados/<nombre-del-diagrama>.*`. Revisar texto, recortes, miembros, flechas y ramas en las imágenes. Conservar hashes vigentes en `qualityReview.visualReview`.
+- Documentar JSON entrante/saliente, errores posibles y puntos de origen/traducción en código. Si se declara E2E ejecutado, conservar comandos, entradas y salidas reales; cuando afecte persistencia, identificar tablas y datos antes/después. Un ejemplo, mock, prueba controlada o supuesto no acredita E2E real. Declarar lo no ejecutado y su motivo sin convertirlo en PASS de E2E. Proteger secretos y datos privados al conservar evidencia.
+- Incluir SQL de creación/migración cuando falten o cambien tablas, o justificar no aplicabilidad.
+
+En `diagram-contract.json`, agregar `qualityReview`. La revisión común `review` sigue exigiendo revisor, fecha, `sourceDigest` vigente y ausencia de pendientes. La explicación general y las de endpoints/colaboradores también deben constar literalmente en `Evidencias/Revision-Calidad-Documental.md`.
+
+```json
+{
+  "qualityReview": {
+    "explanation": "Contraste de orden, retornos, ramas, colaboradores y legibilidad; límites concretos del alcance.",
+    "endpoints": [{
+      "symbol": "<id Roslyn de la acción>",
+      "explanation": "Revisión específica del recorrido y alternativas de este endpoint.",
+      "collaborators": [{
+        "symbol": "<id Roslyn del tipo filtro/helper/colaborador>",
+        "methods": ["<ids Roslyn de métodos con llamadas en las vistas de esta API>"],
+        "explanation": "Quién llama, cuándo y qué ramas se revisaron.",
+        "notApplicableMethods": []
+      }]
+    }],
+    "visualReview": [{ "file": "Diagramas/Visor.html", "sha256": "<SHA256 real>" }],
+    "e2e": { "status": "not-run", "reason": "Motivo concreto; no representa un E2E aprobado." },
+    "sql": { "status": "not-applicable", "reason": "Sin cambios de esquema en este alcance." }
+  }
+}
+```
+
+`visualReview` debe listar además el SVG y PNG de cada diagrama gráfico. Los filtros `ServiceFilter`/`TypeFilter` de la acción/controlador se descubren desde el inventario semántico; sus callbacks/helpers deben estar representados y revisados por API. Un método que no aplique requiere `notApplicableMethods: [{"symbol":"<id>","reason":"Motivo contrastado con código"}]`, con el mismo motivo en la evidencia legible; no inventar una llamada. Filtros globales, middleware y llamadas dinámicas necesitan revisión semántica explícita: el análisis de atributos no descubre todo el pipeline.
+
+Para E2E declarado ejecutado, usar `status: "executed"`, `executionKind: "live"`, motivo/contexto y `database: {"applies": true, "reason": "Tablas y alcance realmente afectados"}`. `artifacts` contiene `{file, sha256, role}` con roles `commands`, `inputs`, `outputs` y, si aplica persistencia, `database-before` y `database-after`. Si no aplica base de datos, declarar `applies: false` y justificarlo. Los estados son `executed`, `not-run` y `not-applicable`. Para SQL requerido: `sql: {"status":"required","reason":"Cambio concreto","files":["Sql/crear-tabla.sql"]}`. Las rutas son relativas a la carpeta documental y no pueden escapar de ella.
+
+El validador comprueba omisiones estructurales, miembros/llamadas y evidencia modificada. Hashes y declaraciones no demuestran que los datos provengan de un entorno real ni que se hayan inspeccionado todas las llamadas: el revisor debe comprobar artefactos y código. No se añaden tareas a CI ni se ejecutan APIs o SQL al iniciar el cambio.
+
 ## Ejecución
 
 ```powershell

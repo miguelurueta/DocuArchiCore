@@ -1,0 +1,152 @@
+{
+  "status": "passed",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-14T16:43:38.558Z",
+  "scope": "Tooling e instrucciones documentales de OPSXJ. Sin API, SQL productivo, repos hermanos ni CI modificados.",
+  "review": "Se revisaron plantilla y marcadores de nuevos cambios, exigencia por scope, bloqueo obligatorio incluso en advisory/off, llamadas por endpoint y filtros por atributos, miembros en Mermaid, evidencia legible y hashes de artefactos. Las fixtures heredadas de publicación/composición/worktrees declaran explícitamente su carácter histórico; la nueva política tiene pruebas propias de bloqueo en los tres modos. Se conserva la no aplicabilidad de tooling/contexto comprobada contra el diff real.",
+  "tests": {
+    "documentaryTests": 51,
+    "failed": 0,
+    "runs": [
+      {
+        "command": "npm.cmd --prefix Tools/jira-open run opsxj:test-documentation-local",
+        "exitCode": 0,
+        "status": "passed",
+        "output": "Evidencias/calidad-documental-tests.log",
+        "sha256": "f3c295580cd8b5be15757c33d4a77323306425f80c61b9efd79968164f68c89b"
+      },
+      {
+        "command": "npm.cmd --prefix Tools/jira-open run opsxj:test-orchestrate-new-architecture-tasks",
+        "exitCode": 0,
+        "status": "passed",
+        "output": "Evidencias/calidad-orchestrate-new-tests.log",
+        "sha256": "0a1fbbd4c4caf5ce40b7e7d6fdae6043149b0972e174a053b8f24d030ad105d2"
+      },
+      {
+        "command": "npm.cmd --prefix Tools/jira-open run opsxj:test-architecture-review-gate",
+        "exitCode": 0,
+        "status": "passed",
+        "output": "Evidencias/calidad-gate-regresion-tests.log",
+        "sha256": "b523b20168b12affe5d32efd989b2198e1a11a1e0fc7fb92c13efd41e7fbd7b9"
+      },
+      {
+        "command": "npm.cmd --prefix Tools/jira-open run opsxj:test-orchestrate-publish",
+        "exitCode": 0,
+        "status": "passed",
+        "output": "Evidencias/calidad-orchestrate-publish-regresion.log",
+        "sha256": "7b2b3b1401f43ca335fb55d6837c9c6d3e1bd0bd29a7caf3af9bc9e0269da4f0"
+      },
+      {
+        "command": "npm.cmd --prefix Tools/jira-open run opsxj:test-orchestrate-worktree",
+        "exitCode": 0,
+        "status": "passed",
+        "output": "Evidencias/calidad-orchestrate-worktree-regresion.log",
+        "sha256": "0b1449237a167a8576a2d3eaedcff9f04f0a6afe1cc533d75125905df1477e36"
+      },
+      {
+        "command": "npm.cmd --prefix Tools/jira-open run opsxj:test-pr-composition",
+        "exitCode": 0,
+        "status": "passed",
+        "output": "Evidencias/calidad-pr-composition-regresion.log",
+        "sha256": "9dd1b7ac9a383ed77043a175ab0302dd0bf94fdab43df2cb48c9384181b3dfdc"
+      }
+    ]
+  },
+  "existingDocumentation": {
+    "scope": "SCRUM-508",
+    "status": "passed",
+    "diagrams": 10,
+    "sourceDigest": "c61f60cc52a519b0f51922993c8df09cb370d5eeeb5c75ce7121ba37db75593b",
+    "reportPath": "Tools/jira-open/.opsxj/local-documentation/f004b852e8f256427d05.json",
+    "reportSha256": "d1793e617cdbe833b36bd2317c14b9701864709205808006074f78145bf4614e",
+    "output": "Evidencias/scrum508-documentacion.log",
+    "outputSha256": "ca26206012f3fe1806387466143523f7cc92265fb9a2b253a443ceb433382997"
+  },
+  "applicability": {
+    "DOC": "Revisión de tooling, reglas y evidencias. No inventar un scope Roslyn vacío.",
+    "LEG": "No se modificaron métodos C# de producción.",
+    "ERR": "Sin cambios de API ni de contratos HTTP/errores."
+  },
+  "limits": [
+    "Las pruebas usan fixtures y servicios externos simulados; no representan E2E vivo de la aplicación.",
+    "El control estructural y los hashes no certifican fidelidad completa, legibilidad efectiva ni procedencia real de los datos E2E: se exige revisión semántica/visual del contenido."
+  ],
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "4ced1c27f0701e91063031223b0e95e71d07ab5f98a9f355cb5e52ccca6c1e34"
+    },
+    {
+      "path": "openspec/context/OPSXJ_BACKEND_RULES.md",
+      "sha256": "713b76a3e4ec0df777b83de192525c9c39e1c97dceb565d52c43b56c2842cc14"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md",
+      "sha256": "bd70d0fe9b0bb36a18f0c7b38dee27cde9f07dd37d656f54079c6ff0ed608eaf"
+    },
+    {
+      "path": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+      "sha256": "b7daea0f97f026af9ac4192d84cee7c120f5af8ec69dad1396b5a3c3cc4991fc"
+    },
+    {
+      "path": "Tools/jira-open/README.md",
+      "sha256": "f92f657f35e2da4e39abcf21c561c943ce2d038ab1256c68dfb9e3ef57eecd79"
+    },
+    {
+      "path": "Tools/jira-open/package.json",
+      "sha256": "ed721f769e0224bbb240413e6cab9d65c5d8029365ec4920e17626862a450f60"
+    },
+    {
+      "path": "Tools/jira-open/opsxj.ps1",
+      "sha256": "9a096b78f8683c24937fea4a81d7db827312b3edafa4e1c6a31bbf3e2378e0f4"
+    },
+    {
+      "path": "Tools/jira-open/documentation-local.ps1",
+      "sha256": "c30e673c3486075e60603598c89f78650ab85a40d907027f2d295acdce84ac10"
+    },
+    {
+      "path": "Tools/documentation-tests/validate-local.mjs",
+      "sha256": "5feb0c4c13bc45bf8734e259a0e8410d33d985c42d435bcbce4e0dc63ddf35b3"
+    },
+    {
+      "path": "Tools/documentation-tests/validate-radiography.mjs",
+      "sha256": "ec99db3695ce0d62e0e612aec5ad547da7ac80f583c3ba099c11ca01b405e87b"
+    },
+    {
+      "path": "Tools/documentation-tests/test-local.mjs",
+      "sha256": "b00cbfda3569a8a2afccab094b3203dfb2a089cd5724f57f7ff3782d7187a8a0"
+    },
+    {
+      "path": "Tools/documentation-tests/test-local-gate.ps1",
+      "sha256": "dd2a8905894518800bdeafc2cd9195d81b6e4d6cc0611c757d40f017333a74cf"
+    },
+    {
+      "path": "Tools/documentation-tests/test-radiography.mjs",
+      "sha256": "638265a7fbe21483b1d9d0f79b68ea1191a648de893a301b4b5a85ad5f176265"
+    },
+    {
+      "path": "Tools/jira-open/test-opsxj-orchestrate-new-architecture-tasks.ps1",
+      "sha256": "10d835e5335d7bc6d1f69034411902c398afa500b72f8b14523cbd636b669f8f"
+    },
+    {
+      "path": "Tools/jira-open/test-opsxj-architecture-review-gate.ps1",
+      "sha256": "a65d53fb67b69e133002b7af237280f41f4e309628a6360e7ad0bfbf99352822"
+    },
+    {
+      "path": "Tools/jira-open/test-opsxj-orchestrate-publish-flow.ps1",
+      "sha256": "5e5744ae054758d6e24ca502ec5cbb3831b8378d167e0e4c1a9b94d4bc8ac548"
+    },
+    {
+      "path": "Tools/jira-open/test-opsxj-orchestrate-worktree-flow.ps1",
+      "sha256": "2d1f301f416a8d264f6fc99b4496c4e9ea3b6e7973da669ff0099ef7d2f2ee55"
+    },
+    {
+      "path": "Tools/jira-open/test-opsxj-pr-composition-strategy.ps1",
+      "sha256": "39578985d34441fbd900c75d0ce1d6e318421532439e0540a5eedac64abe6af2"
+    },
+    {
+      "path": "Docs/Architecture/Core/Opsxj/SCRUM-PENDIENTE-calidad-documentacion/README.md",
+      "sha256": "82f8e78f6e82c465aeadea7653764ccab67db61eab076d4e6420624584dd1979"
+    }
+  ]
+}

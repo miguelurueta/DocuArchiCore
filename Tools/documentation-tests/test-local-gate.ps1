@@ -6,7 +6,8 @@ $ast = [Management.Automation.Language.Parser]::ParseFile((Join-Path $sourceRoot
 if ($parseErrors.Count) { throw 'Parser PowerShell fallo' }
 $functionNode = $ast.Find({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq 'Assert-ArchitectureReviewGate' }, $true)
 . ([scriptblock]::Create($functionNode.Extent.Text))
-function Get-ArchitectureReviewGateMode { 'required' }
+$global:gateMode = 'required'
+function Get-ArchitectureReviewGateMode { $global:gateMode }
 function Get-OrchestratorWorkspaceRoot { Split-Path $root -Parent }
 function Get-SyncImpactEntries {
     [pscustomobject]@{ repo='DocuArchiCore'; impact='yes'; impactType='implementation_required' }
@@ -74,6 +75,16 @@ Comprobar-Bloqueo 'fuera del impacto'
 @{ repositories=@(@{name='DocuArchiCore';include=@('Module')}) } | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $root $scope)
 Ejecutar-GatePrueba
 if ($global:nodeCalls -ne 1) { throw 'No ejecuto el validador local' }
+Set-Content (Join-Path $change 'design.md') '<!-- documentation-local-policy: v1 --><!-- documentation-radiography-policy: v1 -->'
+foreach ($mode in @('required', 'advisory', 'off')) {
+    $global:gateMode = $mode
+    Comprobar-Bloqueo 'DOC_QUALITY_POLICY_REQUIRED'
+}
+$global:gateMode = 'required'
+@{ qualityPolicy='radiografia-v1'; repositories=@(@{name='DocuArchiCore';include=@('Module')}) } | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $root $scope)
+Ejecutar-GatePrueba
+Write-Output 'PASS: nueva politica bloquea omision de radiografia antes de publicar.'
+Set-Content (Join-Path $change 'design.md') '<!-- documentation-local-policy: v1 -->'
 @{ repositories=@(@{name='DocuArchiCore';include=@('Otro')}) } | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $root $scope)
 Comprobar-Bloqueo 'DOC_LOCAL_COVERAGE'
 @{ repositories=@(@{name='DocuArchiCore';include=@('Module')}) } | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $root $scope)

@@ -260,9 +260,12 @@ try {
             Assert-Contains -Value $designText -Expected "Strategy: pending"
             Assert-Contains -Value $designText -Expected "Final integration PR: pending"
             Assert-Contains -Value $designText -Expected "Full reconstruct policy: pending"
+            # Fixture historica de composicion; la politica obligatoria se prueba en test-local-gate.
+            $designText = $designText.Replace('<!-- documentation-radiography-policy: v1 -->', '')
+            Set-Content -Path $designPath -Value $designText -NoNewline
 
             Complete-TasksForChange -RepoRoot $orchestratorRoot -ChangeName $changeName
-            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "tasks.md"))
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "tasks.md"), (Join-Path "openspec/changes/$changeName" "design.md"))
             Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-6000 complete tasks")
 
             $pendingOutput = Invoke-ExpectedFailure { & $scriptPath orchestrate:publish OPSXJ-6000 -NonInteractive }
