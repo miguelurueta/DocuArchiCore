@@ -1,0 +1,46 @@
+# Arquitectura y alcance — SCRUM-509
+
+Nueve operaciones administrativas de procesamiento de almacenamiento pasan del permiso histórico a tres capacidades del RBAC existente. El módulo sigue siendo DocumentProcessing; dos lecturas documentales conservan su autorización persistida. No cambian DTOs, rutas, tablas de procesamiento, extracción ni emisión de JWT.
+
+Antecedente: [SCRUM-453](../SCRUM-453-politicas-consulta-autorizada/README.md). Diseño y decisiones del cambio: [OpenSpec](../../../../../openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/design.md). Cada fuente del alcance se enumera abajo; no se declara cobertura global del repositorio.
+
+| Repo | Archivo incluido | Motivo |
+|---|---|---|
+| MiApp.DTOs | DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDtoRules.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.DTOs | DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingOperationDtos.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.DTOs | DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPolicyDtos.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.DTOs | DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryDtos.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.Models | Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeModels.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.Models | Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeReadModels.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.Models | Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingQueryModels.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.Models | Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingQueryOptions.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.Models | Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingResultModels.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.Models | Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingCanonicalIdentity.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.Repository | Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeOperationRepository.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.Repository | Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeReadRepository.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.Repository | Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingReadAuthorizationRepository.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.Repository | Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryRepository.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.Repository | Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingStore.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.Repository | Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatchRepository.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.Repository | Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillRepository.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.Repository | Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/Comun/AgentContextRepository.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.Repository | Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPolicyRepository.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.Services | Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs | Código afectado por el cambio o su composición. |
+| MiApp.Services | Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingApiErrors.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.Services | Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryService.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.Services | Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextVersionService.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.Services | Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingResultService.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.Services | Service/DocumentProcessing/Core/DocumentProcessingErrorResponseFactory.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.Services | Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/PermisosAdministrativosProcesamientoAlmacenamiento.cs | Código afectado por el cambio o su composición. |
+| MiApp.Services | Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillService.cs | Código afectado por el cambio o su composición. |
+| MiApp.Services | Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPolicyResolver.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| MiApp.Services | Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingIdentity.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| DocuArchi.Api | Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingController.cs | Código afectado por el cambio o su composición. |
+| DocuArchi.Api | Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingHttpBoundaryAttribute.cs | Colaborador/contrato previo necesario para explicar el recorrido; sin cambio funcional propio en SCRUM-509. |
+| DocuArchi.Api | Infrastructure/DependencyInjection/DocumentProcessingServiceCollectionExtensions.cs | Código afectado por el cambio o su composición. |
+| DocuArchi.Api | Infrastructure/Swagger/StorageProcessingPermissionsOperationFilter.cs | Código afectado por el cambio o su composición. |
+
+Las referencias DLL locales se prepararon desde los binarios verificados y el runtime ASP.NET instalado; se usan para resolver tipos, no para fingir ejecución. Framework, motores y MySQL se describen como dependencias externas. El catálogo de conexiones, metadatos de rutas físicas y utilidades generales fuera de los archivos declarados mantienen su comportamiento existente; las secuencias indican el límite del alcance.
+
+Las constantes residen en Services y se usan tanto por las guardas como por el filtro OpenAPI. El registro ConfigureSwaggerGen está dentro del módulo existente y solo publica metadatos. El filtro HTTP existente ejecuta validación/diagnóstico seguro alrededor del action. StartAsync/ResumeAsync de backfill cambian su guarda; RunPageAsync conserva identidad de servidor y no exige HttpContext. SQL incremental: [paquete](Sql/README.md). Pruebas y límites: [resultados](07-Pruebas.md).

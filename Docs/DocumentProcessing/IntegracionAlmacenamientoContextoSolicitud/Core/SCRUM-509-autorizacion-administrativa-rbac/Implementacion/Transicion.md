@@ -5,7 +5,7 @@ Inventario contrastado el 2026-12-15 con código y consultas de solo lectura del
 | Consumidor observado | Fuente | Condición de transición |
 |---|---|---|
 | Swagger de la API | `../DocuArchi.Api/Program.cs`, `Infrastructure/Swagger/StorageProcessingPermissionsOperationFilter.cs` | Publicar el permiso específico de cada acción. El arranque no incorpora XML; el filtro registrado en el módulo publica el metadato. Probar descripción y registro DI. |
-| Cliente TypeScript documental de SCRUM-453 | `../SCRUM-453-politicas-consulta-autorizada/Contratos/cliente-storage.ts` | Mantener URLs, DTOs y errores. La sesión que llama cada método debe recibir su capacidad; quien siga `statusUrl` necesita además CONSULTAR. No se convierte OPERAR en permiso de consulta. |
+| Ejemplo TypeScript documental de SCRUM-453; sin consumo productivo confirmado | `Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Contratos/cliente-storage.ts` | Mantener URLs, DTOs y errores. La sesión que llama cada método debe recibir su capacidad; quien siga `statusUrl` necesita además CONSULTAR. No se convierte OPERAR en permiso de consulta. |
 | Runner HTTP/worker existente | `Tools/e2e-agent/run-scrum453-live.cjs` | Su JWT sintético contiene el permiso antiguo. Parametrizar autenticación y evidencia preservando los once recorridos. La ejecución con JWT sintético acredita regresión aislada; la emisión normal requiere login real adicional. |
 | Prueba de emisión de claims | `Tools/e2e-agent/test/scrum362RbacClaims.live.e2e.test.js` | Reutilizar login/configuración/extracción de `perm`; comprobar capacidades obtenidas desde perfiles activos y revocación con nuevo login. No introducir nuevos emisores. |
 | Operador RBAC HTTP existente | `Tools/e2e-agent/run-scrum505-rbac-http.cjs` | Reutilizar asignación/revocación mediante API y sus controles reservados. Catalogar estas tres capacidades no autoriza al operador a concedérselas. |
@@ -13,7 +13,7 @@ Inventario contrastado el 2026-12-15 con código y consultas de solo lectura del
 | Workers | `StorageProcessingBackfillService.RunPageAsync`, dispatcher y hosted services | Continuar con identidad del servidor. Solo StartAsync/ResumeAsync de admisión exigen OPERAR; no trasladar la guarda al recorrido del worker. |
 | Frontend React disponible | `D:/imagenesda/React/DocuArchiCore.react/src` | La búsqueda literal de `document-processing/storage`, `StorageProcessing`, `gd.manager.configuracion` y `ADM_OCR_ALMACENAMIENTO_CONSULTA` no encontró consumidores en este árbol. Esto no descarta clientes externos. |
 
-Rutas de código de repos hermanos resueltas desde la raíz del coordinador; el cliente documental se enlaza desde esta carpeta. Antecedente funcional: [documentación SCRUM-453](../../SCRUM-453-politicas-consulta-autorizada/README.md).
+Rutas de código de repos hermanos resueltas desde la raíz del coordinador; el cliente TypeScript ilustrativo pertenece a la documentación previa enlazada, sin consumidor productivo confirmado. Antecedente funcional: [documentación SCRUM-453](../../SCRUM-453-politicas-consulta-autorizada/README.md).
 
 | Operaciones | Capacidad requerida |
 |---|---|

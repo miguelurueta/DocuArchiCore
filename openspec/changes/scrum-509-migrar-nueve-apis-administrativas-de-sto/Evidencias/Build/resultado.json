@@ -2,15 +2,15 @@
   "issueKey": "SCRUM-509",
   "kind": "tested_local_candidate_build",
   "status": "passed",
-  "recordedAtUtc": "2026-12-15T17:03:42.250Z",
+  "recordedAtUtc": "2026-12-15T22:54:18.908Z",
   "testExitCode": 0,
   "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
   "runnerInvocation": "node .tmp/run-scrum509-regression.cjs",
   "sdkVersion": "10.0.401",
   "regression": {
     "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/resultado.json",
-    "sha256": "babb00ebda78ecdf020ff6a69903ba34c3aa7726075edecf4fab8de578d8a079",
-    "passed": 437,
+    "sha256": "6a0de399c1e909984999154020f0a72beee44807a6b0ccba77717ebd08818b01",
+    "passed": 439,
     "failed": 0,
     "skipped": 0
   },
@@ -107,7 +107,7 @@
     },
     {
       "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingBackfillAdmissionTests.cs",
-      "sha256": "2078298375851c17d2e27c46b3f6bbfc336ae7de20a05cb2370c49434a4a4e73"
+      "sha256": "9535d4685147f28a0843dd2c49b7da29ad7993f4bacf64e633336549c785cfa0"
     },
     {
       "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingDispatchHttpTests.cs",
@@ -167,7 +167,7 @@
     },
     {
       "path": "tests/TramiteDiasVencimiento.Tests/AdministracionClaimsProviderTests.cs",
-      "sha256": "1a8d451d2b133583b36e5f0eefbb09fb25befd7f5fb4c0728c383da5407b662f"
+      "sha256": "bf968eb315759b862fe5bb924198050feb1e8c031d7356c6d12fe03f5e9263b7"
     },
     {
       "path": "tests/TramiteDiasVencimiento.Tests/RbacPermissionServiceTests.cs",
@@ -181,7 +181,7 @@
   "assemblies": [
     {
       "path": ".tmp/scrum509-artifacts/bin/DocuArchi.Api/debug/DocuArchi.Api.dll",
-      "sha256": "96f0f832f47144e2b5ac6c325f9a8b722f4dd932e26e6fa488d024926ea8a992"
+      "sha256": "e415453ec2136b42c1bdf3fe5169b6124ada4a626c350b401925804524bc73ca"
     },
     {
       "path": ".tmp/scrum509-artifacts/bin/DocuArchiCore.Abstractions/debug/DocuArchiCore.Abstractions.dll",
@@ -201,11 +201,11 @@
     },
     {
       "path": ".tmp/scrum509-artifacts/bin/MiApp.Services/debug/MiApp.Services.dll",
-      "sha256": "672ea00b1a84ce9190f9cbb2584f149948028f7a35f2be0b9acd6833bbaec560"
+      "sha256": "4f555367ac3372903fb2fb6fe59f9515f2dc72f97fc5421210d646bc940de73d"
     },
     {
       "path": ".tmp/scrum509-artifacts/bin/TramiteDiasVencimiento.Tests/debug/TramiteDiasVencimiento.Tests.dll",
-      "sha256": "cdbdcc38ca28b16f4e41c56a72337276b53f8f775515cb4cc954f7c4da1a547f"
+      "sha256": "2d7a3204d311553f42f0d9873dd5717d9dad4daccb24e3846d2f414413ecd54f"
     }
   ],
   "limitations": [

@@ -1,11 +1,11 @@
 # SCRUM-509 — Autorización administrativa RBAC de StorageProcessing
 
-Estado: implementación en curso. El refinamiento está publicado en PR 815; el código, SQL y pruebas de esta implementación aún deben acreditarse con sus resultados propios.
+Estado: implementación local en curso, con 439 pruebas de regresión y 19 ensayos SQL aislados aprobados. El refinamiento está publicado en PR 815. E2E-R/A/D, despliegue de permisos compartidos, entrega local y aprobación final siguen pendientes.
 
 Se sustituyen nueve guardas administrativas por capacidades CONSULTAR/CONFIGURAR/OPERAR independientes. Las dos lecturas documentales conservan IdUsuarioDa y ACL persistida. No se modifica el esquema ni el flujo de procesamiento.
 
 Antecedentes: [SCRUM-453](../SCRUM-453-politicas-consulta-autorizada/README.md), [diseño vigente](../../../../../openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/design.md), [referencia SQL revisada](../../../../../openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/Evidencias/Refinamiento/Referencia-SQL-Administracion.md).
 
-La estructura ampliada 01..09 se completará contra código implementado; 03-Cambios-Tecnicos.md/07-Pruebas.md reemplazan la numeración interna 02-Cambios-Tecnicos.md/05-Pruebas.md. No se declara PASS documental, E2E ni migración aplicada por este README.
+Lectura inicial: [resumen](01-Resumen.md), [arquitectura y alcance](01-Arquitectura.md), [casos por API](02-Modelo-De-Requerimientos.md), [cambios](03-Cambios-Tecnicos.md), [funciones y rutas](04-Funciones-Resumen.md), [contratos](05-Contratos-Api.md), [consumidores](06-Documento-Tecnico-Frontend.md), [SQL](Sql/README.md), [pruebas](07-Pruebas.md), [observabilidad](08-Observabilidad.md) y [riesgos](09-Riesgos-Y-Compatibilidad.md). El inventario actual contiene 611 símbolos en 34 fuentes seleccionadas. Se entregan 50 diagramas, once secuencias por API y un [visor con zoom](Diagramas/Visor.html). La revisión y el resultado del validador local se documentan por separado; este README no acredita E2E ni migración compartida.
 
 Prevalidación real de solo lectura: [resultado](Evidencias/Preflight/resultado.json). Traspaso y normas: [Services/API](Implementacion/Traspaso-Services-Api.md).

@@ -2,59 +2,10 @@
   {
     "tipo": "integracion_http_guarda_real",
     "entrada": {
-      "metodo": "GET",
-      "ruta": "/api/document-processing/storage/intents/9",
-      "cuerpo": "",
-      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR"
-    },
-    "salida": {
-      "estado": 403,
-      "cuerpo": {
-        "success": false,
-        "message": "No tienes permiso para administrar el procesamiento documental.",
-        "data": null,
-        "meta": {
-          "Total": 0,
-          "Page": 0,
-          "PageSize": 0,
-          "Status": "error",
-          "RequestId": "scrum453-http",
-          "ResponseVersion": null,
-          "RetryAfterMs": null,
-          "Metadata": {
-            "Stage": "lookup",
-            "Operation": "ConsultarIntencion",
-            "TechnicalCode": null,
-            "TechnicalDetail": null,
-            "SecondaryFailure": false
-          }
-        },
-        "errors": [
-          {
-            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
-          }
-        ]
-      },
-      "registro": {
-        "RequestId": "scrum453-http",
-        "Stage": "lookup",
-        "Operation": "ConsultarIntencion",
-        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-        "MetaStatus": "error",
-        "DurationMs": 0,
-        "UsuarioId": 77,
-        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
-      }
-    }
-  },
-  {
-    "tipo": "integracion_http_guarda_real",
-    "entrada": {
       "metodo": "POST",
       "ruta": "/api/document-processing/storage/operations/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/resume",
       "cuerpo": "{\"expectedRevision\":1,\"idempotencyKey\":\"k\"}",
-      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR"
+      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR"
     },
     "salida": {
       "estado": 403,
@@ -103,7 +54,7 @@
       "metodo": "POST",
       "ruta": "/api/document-processing/storage/intents/9/retry",
       "cuerpo": "{\"expectedRevision\":1,\"idempotencyKey\":\"k\"}",
-      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR"
+      "permiso": ""
     },
     "salida": {
       "estado": 403,
@@ -138,692 +89,6 @@
         "RequestId": "scrum453-http",
         "Stage": "command",
         "Operation": "SolicitarReintentoIntencion",
-        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-        "MetaStatus": "error",
-        "DurationMs": 0,
-        "UsuarioId": 77,
-        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
-      }
-    }
-  },
-  {
-    "tipo": "integracion_http_guarda_real",
-    "entrada": {
-      "metodo": "POST",
-      "ruta": "/api/document-processing/storage/intents/9/retry",
-      "cuerpo": "{\"expectedRevision\":1,\"idempotencyKey\":\"k\"}",
-      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR"
-    },
-    "salida": {
-      "estado": 403,
-      "cuerpo": {
-        "success": false,
-        "message": "No tienes permiso para administrar el procesamiento documental.",
-        "data": null,
-        "meta": {
-          "Total": 0,
-          "Page": 0,
-          "PageSize": 0,
-          "Status": "error",
-          "RequestId": "scrum453-http",
-          "ResponseVersion": null,
-          "RetryAfterMs": null,
-          "Metadata": {
-            "Stage": "command",
-            "Operation": "SolicitarReintentoIntencion",
-            "TechnicalCode": null,
-            "TechnicalDetail": null,
-            "SecondaryFailure": false
-          }
-        },
-        "errors": [
-          {
-            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
-          }
-        ]
-      },
-      "registro": {
-        "RequestId": "scrum453-http",
-        "Stage": "command",
-        "Operation": "SolicitarReintentoIntencion",
-        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-        "MetaStatus": "error",
-        "DurationMs": 0,
-        "UsuarioId": 77,
-        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
-      }
-    }
-  },
-  {
-    "tipo": "integracion_http_guarda_real",
-    "entrada": {
-      "metodo": "PUT",
-      "ruta": "/api/document-processing/storage/policy",
-      "cuerpo": "{\"mode\":\"disabled\",\"expectedRevision\":0}",
-      "permiso": ""
-    },
-    "salida": {
-      "estado": 403,
-      "cuerpo": {
-        "success": false,
-        "message": "No tienes permiso para administrar el procesamiento documental.",
-        "data": null,
-        "meta": {
-          "Total": 0,
-          "Page": 0,
-          "PageSize": 0,
-          "Status": "error",
-          "RequestId": "scrum453-http",
-          "ResponseVersion": null,
-          "RetryAfterMs": null,
-          "Metadata": {
-            "Stage": "command",
-            "Operation": "ActualizarPolitica",
-            "TechnicalCode": null,
-            "TechnicalDetail": null,
-            "SecondaryFailure": false
-          }
-        },
-        "errors": [
-          {
-            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
-          }
-        ]
-      },
-      "registro": {
-        "RequestId": "scrum453-http",
-        "Stage": "command",
-        "Operation": "ActualizarPolitica",
-        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-        "MetaStatus": "error",
-        "DurationMs": 0,
-        "UsuarioId": 77,
-        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
-      }
-    }
-  },
-  {
-    "tipo": "integracion_http_guarda_real",
-    "entrada": {
-      "metodo": "PUT",
-      "ruta": "/api/document-processing/storage/pause",
-      "cuerpo": "{\"paused\":true,\"expectedRevision\":1}",
-      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR"
-    },
-    "salida": {
-      "estado": 403,
-      "cuerpo": {
-        "success": false,
-        "message": "No tienes permiso para administrar el procesamiento documental.",
-        "data": null,
-        "meta": {
-          "Total": 0,
-          "Page": 0,
-          "PageSize": 0,
-          "Status": "error",
-          "RequestId": "scrum453-http",
-          "ResponseVersion": null,
-          "RetryAfterMs": null,
-          "Metadata": {
-            "Stage": "command",
-            "Operation": "ActualizarPausa",
-            "TechnicalCode": null,
-            "TechnicalDetail": null,
-            "SecondaryFailure": false
-          }
-        },
-        "errors": [
-          {
-            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
-          }
-        ]
-      },
-      "registro": {
-        "RequestId": "scrum453-http",
-        "Stage": "command",
-        "Operation": "ActualizarPausa",
-        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-        "MetaStatus": "error",
-        "DurationMs": 0,
-        "UsuarioId": 77,
-        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
-      }
-    }
-  },
-  {
-    "tipo": "integracion_http_guarda_real",
-    "entrada": {
-      "metodo": "POST",
-      "ruta": "/api/document-processing/storage/backfills",
-      "cuerpo": "{\"gabinete\":\"G\",\"idempotencyKey\":\"k\",\"batchSize\":25}",
-      "permiso": "gd.manager.configuracion"
-    },
-    "salida": {
-      "estado": 403,
-      "cuerpo": {
-        "success": false,
-        "message": "No tienes permiso para administrar el procesamiento documental.",
-        "data": null,
-        "meta": {
-          "Total": 0,
-          "Page": 0,
-          "PageSize": 0,
-          "Status": "error",
-          "RequestId": "scrum453-http",
-          "ResponseVersion": null,
-          "RetryAfterMs": null,
-          "Metadata": {
-            "Stage": "command",
-            "Operation": "IniciarBackfill",
-            "TechnicalCode": null,
-            "TechnicalDetail": null,
-            "SecondaryFailure": false
-          }
-        },
-        "errors": [
-          {
-            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
-          }
-        ]
-      },
-      "registro": {
-        "RequestId": "scrum453-http",
-        "Stage": "command",
-        "Operation": "IniciarBackfill",
-        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-        "MetaStatus": "error",
-        "DurationMs": 0,
-        "UsuarioId": 77,
-        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
-      }
-    }
-  },
-  {
-    "tipo": "integracion_http_guarda_real",
-    "entrada": {
-      "metodo": "PUT",
-      "ruta": "/api/document-processing/storage/pause",
-      "cuerpo": "{\"paused\":true,\"expectedRevision\":1}",
-      "permiso": ""
-    },
-    "salida": {
-      "estado": 403,
-      "cuerpo": {
-        "success": false,
-        "message": "No tienes permiso para administrar el procesamiento documental.",
-        "data": null,
-        "meta": {
-          "Total": 0,
-          "Page": 0,
-          "PageSize": 0,
-          "Status": "error",
-          "RequestId": "scrum453-http",
-          "ResponseVersion": null,
-          "RetryAfterMs": null,
-          "Metadata": {
-            "Stage": "command",
-            "Operation": "ActualizarPausa",
-            "TechnicalCode": null,
-            "TechnicalDetail": null,
-            "SecondaryFailure": false
-          }
-        },
-        "errors": [
-          {
-            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
-          }
-        ]
-      },
-      "registro": {
-        "RequestId": "scrum453-http",
-        "Stage": "command",
-        "Operation": "ActualizarPausa",
-        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-        "MetaStatus": "error",
-        "DurationMs": 0,
-        "UsuarioId": 77,
-        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
-      }
-    }
-  },
-  {
-    "tipo": "integracion_http_guarda_real",
-    "entrada": {
-      "metodo": "GET",
-      "ruta": "/api/document-processing/storage/intents/9",
-      "cuerpo": "",
-      "permiso": ""
-    },
-    "salida": {
-      "estado": 403,
-      "cuerpo": {
-        "success": false,
-        "message": "No tienes permiso para administrar el procesamiento documental.",
-        "data": null,
-        "meta": {
-          "Total": 0,
-          "Page": 0,
-          "PageSize": 0,
-          "Status": "error",
-          "RequestId": "scrum453-http",
-          "ResponseVersion": null,
-          "RetryAfterMs": null,
-          "Metadata": {
-            "Stage": "lookup",
-            "Operation": "ConsultarIntencion",
-            "TechnicalCode": null,
-            "TechnicalDetail": null,
-            "SecondaryFailure": false
-          }
-        },
-        "errors": [
-          {
-            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
-          }
-        ]
-      },
-      "registro": {
-        "RequestId": "scrum453-http",
-        "Stage": "lookup",
-        "Operation": "ConsultarIntencion",
-        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-        "MetaStatus": "error",
-        "DurationMs": 0,
-        "UsuarioId": 77,
-        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
-      }
-    }
-  },
-  {
-    "tipo": "integracion_http_guarda_real",
-    "entrada": {
-      "metodo": "GET",
-      "ruta": "/api/document-processing/storage/intents?gabinete=G",
-      "cuerpo": "",
-      "permiso": "gd.manager.configuracion"
-    },
-    "salida": {
-      "estado": 403,
-      "cuerpo": {
-        "success": false,
-        "message": "No tienes permiso para administrar el procesamiento documental.",
-        "data": null,
-        "meta": {
-          "Total": 0,
-          "Page": 0,
-          "PageSize": 0,
-          "Status": "error",
-          "RequestId": "scrum453-http",
-          "ResponseVersion": null,
-          "RetryAfterMs": null,
-          "Metadata": {
-            "Stage": "lookup",
-            "Operation": "ConsultarIntenciones",
-            "TechnicalCode": null,
-            "TechnicalDetail": null,
-            "SecondaryFailure": false
-          }
-        },
-        "errors": [
-          {
-            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
-          }
-        ]
-      },
-      "registro": {
-        "RequestId": "scrum453-http",
-        "Stage": "lookup",
-        "Operation": "ConsultarIntenciones",
-        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-        "MetaStatus": "error",
-        "DurationMs": 0,
-        "UsuarioId": 77,
-        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
-      }
-    }
-  },
-  {
-    "tipo": "integracion_http_guarda_real",
-    "entrada": {
-      "metodo": "POST",
-      "ruta": "/api/document-processing/storage/backfills",
-      "cuerpo": "{\"gabinete\":\"G\",\"idempotencyKey\":\"k\",\"batchSize\":25}",
-      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR"
-    },
-    "salida": {
-      "estado": 403,
-      "cuerpo": {
-        "success": false,
-        "message": "No tienes permiso para administrar el procesamiento documental.",
-        "data": null,
-        "meta": {
-          "Total": 0,
-          "Page": 0,
-          "PageSize": 0,
-          "Status": "error",
-          "RequestId": "scrum453-http",
-          "ResponseVersion": null,
-          "RetryAfterMs": null,
-          "Metadata": {
-            "Stage": "command",
-            "Operation": "IniciarBackfill",
-            "TechnicalCode": null,
-            "TechnicalDetail": null,
-            "SecondaryFailure": false
-          }
-        },
-        "errors": [
-          {
-            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
-          }
-        ]
-      },
-      "registro": {
-        "RequestId": "scrum453-http",
-        "Stage": "command",
-        "Operation": "IniciarBackfill",
-        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-        "MetaStatus": "error",
-        "DurationMs": 0,
-        "UsuarioId": 77,
-        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
-      }
-    }
-  },
-  {
-    "tipo": "integracion_http_guarda_real",
-    "entrada": {
-      "metodo": "GET",
-      "ruta": "/api/document-processing/storage/intents/9",
-      "cuerpo": "",
-      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR"
-    },
-    "salida": {
-      "estado": 403,
-      "cuerpo": {
-        "success": false,
-        "message": "No tienes permiso para administrar el procesamiento documental.",
-        "data": null,
-        "meta": {
-          "Total": 0,
-          "Page": 0,
-          "PageSize": 0,
-          "Status": "error",
-          "RequestId": "scrum453-http",
-          "ResponseVersion": null,
-          "RetryAfterMs": null,
-          "Metadata": {
-            "Stage": "lookup",
-            "Operation": "ConsultarIntencion",
-            "TechnicalCode": null,
-            "TechnicalDetail": null,
-            "SecondaryFailure": false
-          }
-        },
-        "errors": [
-          {
-            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
-          }
-        ]
-      },
-      "registro": {
-        "RequestId": "scrum453-http",
-        "Stage": "lookup",
-        "Operation": "ConsultarIntencion",
-        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-        "MetaStatus": "error",
-        "DurationMs": 0,
-        "UsuarioId": 77,
-        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
-      }
-    }
-  },
-  {
-    "tipo": "integracion_http_guarda_real",
-    "entrada": {
-      "metodo": "GET",
-      "ruta": "/api/document-processing/storage/policy",
-      "cuerpo": "",
-      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR"
-    },
-    "salida": {
-      "estado": 403,
-      "cuerpo": {
-        "success": false,
-        "message": "No tienes permiso para administrar el procesamiento documental.",
-        "data": null,
-        "meta": {
-          "Total": 0,
-          "Page": 0,
-          "PageSize": 0,
-          "Status": "error",
-          "RequestId": "scrum453-http",
-          "ResponseVersion": null,
-          "RetryAfterMs": null,
-          "Metadata": {
-            "Stage": "lookup",
-            "Operation": "ConsultarPolitica",
-            "TechnicalCode": null,
-            "TechnicalDetail": null,
-            "SecondaryFailure": false
-          }
-        },
-        "errors": [
-          {
-            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
-          }
-        ]
-      },
-      "registro": {
-        "RequestId": "scrum453-http",
-        "Stage": "lookup",
-        "Operation": "ConsultarPolitica",
-        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-        "MetaStatus": "error",
-        "DurationMs": 0,
-        "UsuarioId": 77,
-        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
-      }
-    }
-  },
-  {
-    "tipo": "integracion_http_guarda_real",
-    "entrada": {
-      "metodo": "GET",
-      "ruta": "/api/document-processing/storage/operations/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "cuerpo": "",
-      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR"
-    },
-    "salida": {
-      "estado": 403,
-      "cuerpo": {
-        "success": false,
-        "message": "No tienes permiso para administrar el procesamiento documental.",
-        "data": null,
-        "meta": {
-          "Total": 0,
-          "Page": 0,
-          "PageSize": 0,
-          "Status": "error",
-          "RequestId": "scrum453-http",
-          "ResponseVersion": null,
-          "RetryAfterMs": null,
-          "Metadata": {
-            "Stage": "lookup",
-            "Operation": "ConsultarOperacion",
-            "TechnicalCode": null,
-            "TechnicalDetail": null,
-            "SecondaryFailure": false
-          }
-        },
-        "errors": [
-          {
-            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
-          }
-        ]
-      },
-      "registro": {
-        "RequestId": "scrum453-http",
-        "Stage": "lookup",
-        "Operation": "ConsultarOperacion",
-        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-        "MetaStatus": "error",
-        "DurationMs": 0,
-        "UsuarioId": 77,
-        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
-      }
-    }
-  },
-  {
-    "tipo": "integracion_http_guarda_real",
-    "entrada": {
-      "metodo": "PUT",
-      "ruta": "/api/document-processing/storage/policy",
-      "cuerpo": "{\"mode\":\"disabled\",\"expectedRevision\":0}",
-      "permiso": "gd.manager.configuracion"
-    },
-    "salida": {
-      "estado": 403,
-      "cuerpo": {
-        "success": false,
-        "message": "No tienes permiso para administrar el procesamiento documental.",
-        "data": null,
-        "meta": {
-          "Total": 0,
-          "Page": 0,
-          "PageSize": 0,
-          "Status": "error",
-          "RequestId": "scrum453-http",
-          "ResponseVersion": null,
-          "RetryAfterMs": null,
-          "Metadata": {
-            "Stage": "command",
-            "Operation": "ActualizarPolitica",
-            "TechnicalCode": null,
-            "TechnicalDetail": null,
-            "SecondaryFailure": false
-          }
-        },
-        "errors": [
-          {
-            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
-          }
-        ]
-      },
-      "registro": {
-        "RequestId": "scrum453-http",
-        "Stage": "command",
-        "Operation": "ActualizarPolitica",
-        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-        "MetaStatus": "error",
-        "DurationMs": 0,
-        "UsuarioId": 77,
-        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
-      }
-    }
-  },
-  {
-    "tipo": "integracion_http_guarda_real",
-    "entrada": {
-      "metodo": "POST",
-      "ruta": "/api/document-processing/storage/intents/9/retry",
-      "cuerpo": "{\"expectedRevision\":1,\"idempotencyKey\":\"k\"}",
-      "permiso": "gd.manager.configuracion"
-    },
-    "salida": {
-      "estado": 403,
-      "cuerpo": {
-        "success": false,
-        "message": "No tienes permiso para administrar el procesamiento documental.",
-        "data": null,
-        "meta": {
-          "Total": 0,
-          "Page": 0,
-          "PageSize": 0,
-          "Status": "error",
-          "RequestId": "scrum453-http",
-          "ResponseVersion": null,
-          "RetryAfterMs": null,
-          "Metadata": {
-            "Stage": "command",
-            "Operation": "SolicitarReintentoIntencion",
-            "TechnicalCode": null,
-            "TechnicalDetail": null,
-            "SecondaryFailure": false
-          }
-        },
-        "errors": [
-          {
-            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
-          }
-        ]
-      },
-      "registro": {
-        "RequestId": "scrum453-http",
-        "Stage": "command",
-        "Operation": "SolicitarReintentoIntencion",
-        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-        "MetaStatus": "error",
-        "DurationMs": 0,
-        "UsuarioId": 77,
-        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
-      }
-    }
-  },
-  {
-    "tipo": "integracion_http_guarda_real",
-    "entrada": {
-      "metodo": "POST",
-      "ruta": "/api/document-processing/storage/backfills",
-      "cuerpo": "{\"gabinete\":\"G\",\"idempotencyKey\":\"k\",\"batchSize\":25}",
-      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR"
-    },
-    "salida": {
-      "estado": 403,
-      "cuerpo": {
-        "success": false,
-        "message": "No tienes permiso para administrar el procesamiento documental.",
-        "data": null,
-        "meta": {
-          "Total": 0,
-          "Page": 0,
-          "PageSize": 0,
-          "Status": "error",
-          "RequestId": "scrum453-http",
-          "ResponseVersion": null,
-          "RetryAfterMs": null,
-          "Metadata": {
-            "Stage": "command",
-            "Operation": "IniciarBackfill",
-            "TechnicalCode": null,
-            "TechnicalDetail": null,
-            "SecondaryFailure": false
-          }
-        },
-        "errors": [
-          {
-            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
-          }
-        ]
-      },
-      "registro": {
-        "RequestId": "scrum453-http",
-        "Stage": "command",
-        "Operation": "IniciarBackfill",
         "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
         "MetaStatus": "error",
         "DurationMs": 0,
@@ -884,10 +149,10 @@
   {
     "tipo": "integracion_http_guarda_real",
     "entrada": {
-      "metodo": "POST",
-      "ruta": "/api/document-processing/storage/operations/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/resume",
-      "cuerpo": "{\"expectedRevision\":1,\"idempotencyKey\":\"k\"}",
-      "permiso": ""
+      "metodo": "GET",
+      "ruta": "/api/document-processing/storage/operations/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "cuerpo": "",
+      "permiso": "gd.manager.configuracion"
     },
     "salida": {
       "estado": 403,
@@ -904,8 +169,8 @@
           "ResponseVersion": null,
           "RetryAfterMs": null,
           "Metadata": {
-            "Stage": "command",
-            "Operation": "ReanudarOperacion",
+            "Stage": "lookup",
+            "Operation": "ConsultarOperacion",
             "TechnicalCode": null,
             "TechnicalDetail": null,
             "SecondaryFailure": false
@@ -920,8 +185,57 @@
       },
       "registro": {
         "RequestId": "scrum453-http",
-        "Stage": "command",
-        "Operation": "ReanudarOperacion",
+        "Stage": "lookup",
+        "Operation": "ConsultarOperacion",
+        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+        "MetaStatus": "error",
+        "DurationMs": 0,
+        "UsuarioId": 77,
+        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
+      }
+    }
+  },
+  {
+    "tipo": "integracion_http_guarda_real",
+    "entrada": {
+      "metodo": "GET",
+      "ruta": "/api/document-processing/storage/intents?gabinete=G",
+      "cuerpo": "",
+      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR"
+    },
+    "salida": {
+      "estado": 403,
+      "cuerpo": {
+        "success": false,
+        "message": "No tienes permiso para administrar el procesamiento documental.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "scrum453-http",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "ConsultarIntenciones",
+            "TechnicalCode": null,
+            "TechnicalDetail": null,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+          }
+        ]
+      },
+      "registro": {
+        "RequestId": "scrum453-http",
+        "Stage": "lookup",
+        "Operation": "ConsultarIntenciones",
         "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
         "MetaStatus": "error",
         "DurationMs": 0,
@@ -982,108 +296,10 @@
   {
     "tipo": "integracion_http_guarda_real",
     "entrada": {
-      "metodo": "GET",
+      "metodo": "PUT",
       "ruta": "/api/document-processing/storage/policy",
-      "cuerpo": "",
-      "permiso": ""
-    },
-    "salida": {
-      "estado": 403,
-      "cuerpo": {
-        "success": false,
-        "message": "No tienes permiso para administrar el procesamiento documental.",
-        "data": null,
-        "meta": {
-          "Total": 0,
-          "Page": 0,
-          "PageSize": 0,
-          "Status": "error",
-          "RequestId": "scrum453-http",
-          "ResponseVersion": null,
-          "RetryAfterMs": null,
-          "Metadata": {
-            "Stage": "lookup",
-            "Operation": "ConsultarPolitica",
-            "TechnicalCode": null,
-            "TechnicalDetail": null,
-            "SecondaryFailure": false
-          }
-        },
-        "errors": [
-          {
-            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
-          }
-        ]
-      },
-      "registro": {
-        "RequestId": "scrum453-http",
-        "Stage": "lookup",
-        "Operation": "ConsultarPolitica",
-        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-        "MetaStatus": "error",
-        "DurationMs": 13,
-        "UsuarioId": 77,
-        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
-      }
-    }
-  },
-  {
-    "tipo": "integracion_http_guarda_real",
-    "entrada": {
-      "metodo": "GET",
-      "ruta": "/api/document-processing/storage/operations/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "cuerpo": "",
-      "permiso": "gd.manager.configuracion"
-    },
-    "salida": {
-      "estado": 403,
-      "cuerpo": {
-        "success": false,
-        "message": "No tienes permiso para administrar el procesamiento documental.",
-        "data": null,
-        "meta": {
-          "Total": 0,
-          "Page": 0,
-          "PageSize": 0,
-          "Status": "error",
-          "RequestId": "scrum453-http",
-          "ResponseVersion": null,
-          "RetryAfterMs": null,
-          "Metadata": {
-            "Stage": "lookup",
-            "Operation": "ConsultarOperacion",
-            "TechnicalCode": null,
-            "TechnicalDetail": null,
-            "SecondaryFailure": false
-          }
-        },
-        "errors": [
-          {
-            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
-          }
-        ]
-      },
-      "registro": {
-        "RequestId": "scrum453-http",
-        "Stage": "lookup",
-        "Operation": "ConsultarOperacion",
-        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-        "MetaStatus": "error",
-        "DurationMs": 0,
-        "UsuarioId": 77,
-        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
-      }
-    }
-  },
-  {
-    "tipo": "integracion_http_guarda_real",
-    "entrada": {
-      "metodo": "POST",
-      "ruta": "/api/document-processing/storage/intents/9/retry",
-      "cuerpo": "{\"expectedRevision\":1,\"idempotencyKey\":\"k\"}",
-      "permiso": ""
+      "cuerpo": "{\"mode\":\"disabled\",\"expectedRevision\":0}",
+      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR"
     },
     "salida": {
       "estado": 403,
@@ -1101,7 +317,7 @@
           "RetryAfterMs": null,
           "Metadata": {
             "Stage": "command",
-            "Operation": "SolicitarReintentoIntencion",
+            "Operation": "ActualizarPolitica",
             "TechnicalCode": null,
             "TechnicalDetail": null,
             "SecondaryFailure": false
@@ -1117,56 +333,7 @@
       "registro": {
         "RequestId": "scrum453-http",
         "Stage": "command",
-        "Operation": "SolicitarReintentoIntencion",
-        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-        "MetaStatus": "error",
-        "DurationMs": 0,
-        "UsuarioId": 77,
-        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
-      }
-    }
-  },
-  {
-    "tipo": "integracion_http_guarda_real",
-    "entrada": {
-      "metodo": "GET",
-      "ruta": "/api/document-processing/storage/intents?gabinete=G",
-      "cuerpo": "",
-      "permiso": ""
-    },
-    "salida": {
-      "estado": 403,
-      "cuerpo": {
-        "success": false,
-        "message": "No tienes permiso para administrar el procesamiento documental.",
-        "data": null,
-        "meta": {
-          "Total": 0,
-          "Page": 0,
-          "PageSize": 0,
-          "Status": "error",
-          "RequestId": "scrum453-http",
-          "ResponseVersion": null,
-          "RetryAfterMs": null,
-          "Metadata": {
-            "Stage": "lookup",
-            "Operation": "ConsultarIntenciones",
-            "TechnicalCode": null,
-            "TechnicalDetail": null,
-            "SecondaryFailure": false
-          }
-        },
-        "errors": [
-          {
-            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
-          }
-        ]
-      },
-      "registro": {
-        "RequestId": "scrum453-http",
-        "Stage": "lookup",
-        "Operation": "ConsultarIntenciones",
+        "Operation": "ActualizarPolitica",
         "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
         "MetaStatus": "error",
         "DurationMs": 0,
@@ -1216,6 +383,202 @@
         "RequestId": "scrum453-http",
         "Stage": "command",
         "Operation": "ActualizarPolitica",
+        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+        "MetaStatus": "error",
+        "DurationMs": 0,
+        "UsuarioId": 77,
+        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
+      }
+    }
+  },
+  {
+    "tipo": "integracion_http_guarda_real",
+    "entrada": {
+      "metodo": "PUT",
+      "ruta": "/api/document-processing/storage/pause",
+      "cuerpo": "{\"paused\":true,\"expectedRevision\":1}",
+      "permiso": "gd.manager.configuracion"
+    },
+    "salida": {
+      "estado": 403,
+      "cuerpo": {
+        "success": false,
+        "message": "No tienes permiso para administrar el procesamiento documental.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "scrum453-http",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "command",
+            "Operation": "ActualizarPausa",
+            "TechnicalCode": null,
+            "TechnicalDetail": null,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+          }
+        ]
+      },
+      "registro": {
+        "RequestId": "scrum453-http",
+        "Stage": "command",
+        "Operation": "ActualizarPausa",
+        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+        "MetaStatus": "error",
+        "DurationMs": 0,
+        "UsuarioId": 77,
+        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
+      }
+    }
+  },
+  {
+    "tipo": "integracion_http_guarda_real",
+    "entrada": {
+      "metodo": "GET",
+      "ruta": "/api/document-processing/storage/intents/9",
+      "cuerpo": "",
+      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR"
+    },
+    "salida": {
+      "estado": 403,
+      "cuerpo": {
+        "success": false,
+        "message": "No tienes permiso para administrar el procesamiento documental.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "scrum453-http",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "ConsultarIntencion",
+            "TechnicalCode": null,
+            "TechnicalDetail": null,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+          }
+        ]
+      },
+      "registro": {
+        "RequestId": "scrum453-http",
+        "Stage": "lookup",
+        "Operation": "ConsultarIntencion",
+        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+        "MetaStatus": "error",
+        "DurationMs": 0,
+        "UsuarioId": 77,
+        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
+      }
+    }
+  },
+  {
+    "tipo": "integracion_http_guarda_real",
+    "entrada": {
+      "metodo": "PUT",
+      "ruta": "/api/document-processing/storage/pause",
+      "cuerpo": "{\"paused\":true,\"expectedRevision\":1}",
+      "permiso": ""
+    },
+    "salida": {
+      "estado": 403,
+      "cuerpo": {
+        "success": false,
+        "message": "No tienes permiso para administrar el procesamiento documental.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "scrum453-http",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "command",
+            "Operation": "ActualizarPausa",
+            "TechnicalCode": null,
+            "TechnicalDetail": null,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+          }
+        ]
+      },
+      "registro": {
+        "RequestId": "scrum453-http",
+        "Stage": "command",
+        "Operation": "ActualizarPausa",
+        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+        "MetaStatus": "error",
+        "DurationMs": 0,
+        "UsuarioId": 77,
+        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
+      }
+    }
+  },
+  {
+    "tipo": "integracion_http_guarda_real",
+    "entrada": {
+      "metodo": "GET",
+      "ruta": "/api/document-processing/storage/policy",
+      "cuerpo": "",
+      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR"
+    },
+    "salida": {
+      "estado": 403,
+      "cuerpo": {
+        "success": false,
+        "message": "No tienes permiso para administrar el procesamiento documental.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "scrum453-http",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "ConsultarPolitica",
+            "TechnicalCode": null,
+            "TechnicalDetail": null,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+          }
+        ]
+      },
+      "registro": {
+        "RequestId": "scrum453-http",
+        "Stage": "lookup",
+        "Operation": "ConsultarPolitica",
         "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
         "MetaStatus": "error",
         "DurationMs": 0,
@@ -1276,206 +639,10 @@
   {
     "tipo": "integracion_http_guarda_real",
     "entrada": {
-      "metodo": "GET",
-      "ruta": "/api/document-processing/storage/intents?gabinete=G",
-      "cuerpo": "",
-      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR"
-    },
-    "salida": {
-      "estado": 403,
-      "cuerpo": {
-        "success": false,
-        "message": "No tienes permiso para administrar el procesamiento documental.",
-        "data": null,
-        "meta": {
-          "Total": 0,
-          "Page": 0,
-          "PageSize": 0,
-          "Status": "error",
-          "RequestId": "scrum453-http",
-          "ResponseVersion": null,
-          "RetryAfterMs": null,
-          "Metadata": {
-            "Stage": "lookup",
-            "Operation": "ConsultarIntenciones",
-            "TechnicalCode": null,
-            "TechnicalDetail": null,
-            "SecondaryFailure": false
-          }
-        },
-        "errors": [
-          {
-            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
-          }
-        ]
-      },
-      "registro": {
-        "RequestId": "scrum453-http",
-        "Stage": "lookup",
-        "Operation": "ConsultarIntenciones",
-        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-        "MetaStatus": "error",
-        "DurationMs": 0,
-        "UsuarioId": 77,
-        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
-      }
-    }
-  },
-  {
-    "tipo": "integracion_http_guarda_real",
-    "entrada": {
-      "metodo": "GET",
-      "ruta": "/api/document-processing/storage/policy",
-      "cuerpo": "",
-      "permiso": "gd.manager.configuracion"
-    },
-    "salida": {
-      "estado": 403,
-      "cuerpo": {
-        "success": false,
-        "message": "No tienes permiso para administrar el procesamiento documental.",
-        "data": null,
-        "meta": {
-          "Total": 0,
-          "Page": 0,
-          "PageSize": 0,
-          "Status": "error",
-          "RequestId": "scrum453-http",
-          "ResponseVersion": null,
-          "RetryAfterMs": null,
-          "Metadata": {
-            "Stage": "lookup",
-            "Operation": "ConsultarPolitica",
-            "TechnicalCode": null,
-            "TechnicalDetail": null,
-            "SecondaryFailure": false
-          }
-        },
-        "errors": [
-          {
-            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
-          }
-        ]
-      },
-      "registro": {
-        "RequestId": "scrum453-http",
-        "Stage": "lookup",
-        "Operation": "ConsultarPolitica",
-        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-        "MetaStatus": "error",
-        "DurationMs": 0,
-        "UsuarioId": 77,
-        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
-      }
-    }
-  },
-  {
-    "tipo": "integracion_http_guarda_real",
-    "entrada": {
-      "metodo": "GET",
-      "ruta": "/api/document-processing/storage/operations/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "cuerpo": "",
-      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR"
-    },
-    "salida": {
-      "estado": 403,
-      "cuerpo": {
-        "success": false,
-        "message": "No tienes permiso para administrar el procesamiento documental.",
-        "data": null,
-        "meta": {
-          "Total": 0,
-          "Page": 0,
-          "PageSize": 0,
-          "Status": "error",
-          "RequestId": "scrum453-http",
-          "ResponseVersion": null,
-          "RetryAfterMs": null,
-          "Metadata": {
-            "Stage": "lookup",
-            "Operation": "ConsultarOperacion",
-            "TechnicalCode": null,
-            "TechnicalDetail": null,
-            "SecondaryFailure": false
-          }
-        },
-        "errors": [
-          {
-            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
-          }
-        ]
-      },
-      "registro": {
-        "RequestId": "scrum453-http",
-        "Stage": "lookup",
-        "Operation": "ConsultarOperacion",
-        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-        "MetaStatus": "error",
-        "DurationMs": 0,
-        "UsuarioId": 77,
-        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
-      }
-    }
-  },
-  {
-    "tipo": "integracion_http_guarda_real",
-    "entrada": {
-      "metodo": "GET",
-      "ruta": "/api/document-processing/storage/intents?gabinete=G",
-      "cuerpo": "",
-      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR"
-    },
-    "salida": {
-      "estado": 403,
-      "cuerpo": {
-        "success": false,
-        "message": "No tienes permiso para administrar el procesamiento documental.",
-        "data": null,
-        "meta": {
-          "Total": 0,
-          "Page": 0,
-          "PageSize": 0,
-          "Status": "error",
-          "RequestId": "scrum453-http",
-          "ResponseVersion": null,
-          "RetryAfterMs": null,
-          "Metadata": {
-            "Stage": "lookup",
-            "Operation": "ConsultarIntenciones",
-            "TechnicalCode": null,
-            "TechnicalDetail": null,
-            "SecondaryFailure": false
-          }
-        },
-        "errors": [
-          {
-            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
-          }
-        ]
-      },
-      "registro": {
-        "RequestId": "scrum453-http",
-        "Stage": "lookup",
-        "Operation": "ConsultarIntenciones",
-        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-        "MetaStatus": "error",
-        "DurationMs": 0,
-        "UsuarioId": 77,
-        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
-      }
-    }
-  },
-  {
-    "tipo": "integracion_http_guarda_real",
-    "entrada": {
-      "metodo": "PUT",
-      "ruta": "/api/document-processing/storage/pause",
-      "cuerpo": "{\"paused\":true,\"expectedRevision\":1}",
-      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR"
+      "metodo": "POST",
+      "ruta": "/api/document-processing/storage/operations/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/resume",
+      "cuerpo": "{\"expectedRevision\":1,\"idempotencyKey\":\"k\"}",
+      "permiso": ""
     },
     "salida": {
       "estado": 403,
@@ -1493,7 +660,7 @@
           "RetryAfterMs": null,
           "Metadata": {
             "Stage": "command",
-            "Operation": "ActualizarPausa",
+            "Operation": "ReanudarOperacion",
             "TechnicalCode": null,
             "TechnicalDetail": null,
             "SecondaryFailure": false
@@ -1509,7 +676,105 @@
       "registro": {
         "RequestId": "scrum453-http",
         "Stage": "command",
-        "Operation": "ActualizarPausa",
+        "Operation": "ReanudarOperacion",
+        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+        "MetaStatus": "error",
+        "DurationMs": 0,
+        "UsuarioId": 77,
+        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
+      }
+    }
+  },
+  {
+    "tipo": "integracion_http_guarda_real",
+    "entrada": {
+      "metodo": "POST",
+      "ruta": "/api/document-processing/storage/intents/9/retry",
+      "cuerpo": "{\"expectedRevision\":1,\"idempotencyKey\":\"k\"}",
+      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR"
+    },
+    "salida": {
+      "estado": 403,
+      "cuerpo": {
+        "success": false,
+        "message": "No tienes permiso para administrar el procesamiento documental.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "scrum453-http",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "command",
+            "Operation": "SolicitarReintentoIntencion",
+            "TechnicalCode": null,
+            "TechnicalDetail": null,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+          }
+        ]
+      },
+      "registro": {
+        "RequestId": "scrum453-http",
+        "Stage": "command",
+        "Operation": "SolicitarReintentoIntencion",
+        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+        "MetaStatus": "error",
+        "DurationMs": 0,
+        "UsuarioId": 77,
+        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
+      }
+    }
+  },
+  {
+    "tipo": "integracion_http_guarda_real",
+    "entrada": {
+      "metodo": "GET",
+      "ruta": "/api/document-processing/storage/intents?gabinete=G",
+      "cuerpo": "",
+      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR"
+    },
+    "salida": {
+      "estado": 403,
+      "cuerpo": {
+        "success": false,
+        "message": "No tienes permiso para administrar el procesamiento documental.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "scrum453-http",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "ConsultarIntenciones",
+            "TechnicalCode": null,
+            "TechnicalDetail": null,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+          }
+        ]
+      },
+      "registro": {
+        "RequestId": "scrum453-http",
+        "Stage": "lookup",
+        "Operation": "ConsultarIntenciones",
         "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
         "MetaStatus": "error",
         "DurationMs": 0,
@@ -1571,6 +836,741 @@
     "tipo": "integracion_http_guarda_real",
     "entrada": {
       "metodo": "GET",
+      "ruta": "/api/document-processing/storage/operations/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "cuerpo": "",
+      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR"
+    },
+    "salida": {
+      "estado": 403,
+      "cuerpo": {
+        "success": false,
+        "message": "No tienes permiso para administrar el procesamiento documental.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "scrum453-http",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "ConsultarOperacion",
+            "TechnicalCode": null,
+            "TechnicalDetail": null,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+          }
+        ]
+      },
+      "registro": {
+        "RequestId": "scrum453-http",
+        "Stage": "lookup",
+        "Operation": "ConsultarOperacion",
+        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+        "MetaStatus": "error",
+        "DurationMs": 0,
+        "UsuarioId": 77,
+        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
+      }
+    }
+  },
+  {
+    "tipo": "integracion_http_guarda_real",
+    "entrada": {
+      "metodo": "GET",
+      "ruta": "/api/document-processing/storage/intents/9",
+      "cuerpo": "",
+      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR"
+    },
+    "salida": {
+      "estado": 403,
+      "cuerpo": {
+        "success": false,
+        "message": "No tienes permiso para administrar el procesamiento documental.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "scrum453-http",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "ConsultarIntencion",
+            "TechnicalCode": null,
+            "TechnicalDetail": null,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+          }
+        ]
+      },
+      "registro": {
+        "RequestId": "scrum453-http",
+        "Stage": "lookup",
+        "Operation": "ConsultarIntencion",
+        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+        "MetaStatus": "error",
+        "DurationMs": 0,
+        "UsuarioId": 77,
+        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
+      }
+    }
+  },
+  {
+    "tipo": "integracion_http_guarda_real",
+    "entrada": {
+      "metodo": "PUT",
+      "ruta": "/api/document-processing/storage/policy",
+      "cuerpo": "{\"mode\":\"disabled\",\"expectedRevision\":0}",
+      "permiso": "gd.manager.configuracion"
+    },
+    "salida": {
+      "estado": 403,
+      "cuerpo": {
+        "success": false,
+        "message": "No tienes permiso para administrar el procesamiento documental.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "scrum453-http",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "command",
+            "Operation": "ActualizarPolitica",
+            "TechnicalCode": null,
+            "TechnicalDetail": null,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+          }
+        ]
+      },
+      "registro": {
+        "RequestId": "scrum453-http",
+        "Stage": "command",
+        "Operation": "ActualizarPolitica",
+        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+        "MetaStatus": "error",
+        "DurationMs": 0,
+        "UsuarioId": 77,
+        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
+      }
+    }
+  },
+  {
+    "tipo": "integracion_http_guarda_real",
+    "entrada": {
+      "metodo": "GET",
+      "ruta": "/api/document-processing/storage/intents?gabinete=G",
+      "cuerpo": "",
+      "permiso": "gd.manager.configuracion"
+    },
+    "salida": {
+      "estado": 403,
+      "cuerpo": {
+        "success": false,
+        "message": "No tienes permiso para administrar el procesamiento documental.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "scrum453-http",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "ConsultarIntenciones",
+            "TechnicalCode": null,
+            "TechnicalDetail": null,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+          }
+        ]
+      },
+      "registro": {
+        "RequestId": "scrum453-http",
+        "Stage": "lookup",
+        "Operation": "ConsultarIntenciones",
+        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+        "MetaStatus": "error",
+        "DurationMs": 0,
+        "UsuarioId": 77,
+        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
+      }
+    }
+  },
+  {
+    "tipo": "integracion_http_guarda_real",
+    "entrada": {
+      "metodo": "GET",
+      "ruta": "/api/document-processing/storage/intents/9",
+      "cuerpo": "",
+      "permiso": ""
+    },
+    "salida": {
+      "estado": 403,
+      "cuerpo": {
+        "success": false,
+        "message": "No tienes permiso para administrar el procesamiento documental.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "scrum453-http",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "ConsultarIntencion",
+            "TechnicalCode": null,
+            "TechnicalDetail": null,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+          }
+        ]
+      },
+      "registro": {
+        "RequestId": "scrum453-http",
+        "Stage": "lookup",
+        "Operation": "ConsultarIntencion",
+        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+        "MetaStatus": "error",
+        "DurationMs": 0,
+        "UsuarioId": 77,
+        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
+      }
+    }
+  },
+  {
+    "tipo": "integracion_http_guarda_real",
+    "entrada": {
+      "metodo": "POST",
+      "ruta": "/api/document-processing/storage/backfills",
+      "cuerpo": "{\"gabinete\":\"G\",\"idempotencyKey\":\"k\",\"batchSize\":25}",
+      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR"
+    },
+    "salida": {
+      "estado": 403,
+      "cuerpo": {
+        "success": false,
+        "message": "No tienes permiso para administrar el procesamiento documental.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "scrum453-http",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "command",
+            "Operation": "IniciarBackfill",
+            "TechnicalCode": null,
+            "TechnicalDetail": null,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+          }
+        ]
+      },
+      "registro": {
+        "RequestId": "scrum453-http",
+        "Stage": "command",
+        "Operation": "IniciarBackfill",
+        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+        "MetaStatus": "error",
+        "DurationMs": 0,
+        "UsuarioId": 77,
+        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
+      }
+    }
+  },
+  {
+    "tipo": "integracion_http_guarda_real",
+    "entrada": {
+      "metodo": "GET",
+      "ruta": "/api/document-processing/storage/policy",
+      "cuerpo": "",
+      "permiso": ""
+    },
+    "salida": {
+      "estado": 403,
+      "cuerpo": {
+        "success": false,
+        "message": "No tienes permiso para administrar el procesamiento documental.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "scrum453-http",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "ConsultarPolitica",
+            "TechnicalCode": null,
+            "TechnicalDetail": null,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+          }
+        ]
+      },
+      "registro": {
+        "RequestId": "scrum453-http",
+        "Stage": "lookup",
+        "Operation": "ConsultarPolitica",
+        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+        "MetaStatus": "error",
+        "DurationMs": 0,
+        "UsuarioId": 77,
+        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
+      }
+    }
+  },
+  {
+    "tipo": "integracion_http_guarda_real",
+    "entrada": {
+      "metodo": "POST",
+      "ruta": "/api/document-processing/storage/backfills",
+      "cuerpo": "{\"gabinete\":\"G\",\"idempotencyKey\":\"k\",\"batchSize\":25}",
+      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR"
+    },
+    "salida": {
+      "estado": 403,
+      "cuerpo": {
+        "success": false,
+        "message": "No tienes permiso para administrar el procesamiento documental.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "scrum453-http",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "command",
+            "Operation": "IniciarBackfill",
+            "TechnicalCode": null,
+            "TechnicalDetail": null,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+          }
+        ]
+      },
+      "registro": {
+        "RequestId": "scrum453-http",
+        "Stage": "command",
+        "Operation": "IniciarBackfill",
+        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+        "MetaStatus": "error",
+        "DurationMs": 0,
+        "UsuarioId": 77,
+        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
+      }
+    }
+  },
+  {
+    "tipo": "integracion_http_guarda_real",
+    "entrada": {
+      "metodo": "PUT",
+      "ruta": "/api/document-processing/storage/pause",
+      "cuerpo": "{\"paused\":true,\"expectedRevision\":1}",
+      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR"
+    },
+    "salida": {
+      "estado": 403,
+      "cuerpo": {
+        "success": false,
+        "message": "No tienes permiso para administrar el procesamiento documental.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "scrum453-http",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "command",
+            "Operation": "ActualizarPausa",
+            "TechnicalCode": null,
+            "TechnicalDetail": null,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+          }
+        ]
+      },
+      "registro": {
+        "RequestId": "scrum453-http",
+        "Stage": "command",
+        "Operation": "ActualizarPausa",
+        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+        "MetaStatus": "error",
+        "DurationMs": 0,
+        "UsuarioId": 77,
+        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
+      }
+    }
+  },
+  {
+    "tipo": "integracion_http_guarda_real",
+    "entrada": {
+      "metodo": "GET",
+      "ruta": "/api/document-processing/storage/policy",
+      "cuerpo": "",
+      "permiso": "gd.manager.configuracion"
+    },
+    "salida": {
+      "estado": 403,
+      "cuerpo": {
+        "success": false,
+        "message": "No tienes permiso para administrar el procesamiento documental.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "scrum453-http",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "ConsultarPolitica",
+            "TechnicalCode": null,
+            "TechnicalDetail": null,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+          }
+        ]
+      },
+      "registro": {
+        "RequestId": "scrum453-http",
+        "Stage": "lookup",
+        "Operation": "ConsultarPolitica",
+        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+        "MetaStatus": "error",
+        "DurationMs": 0,
+        "UsuarioId": 77,
+        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
+      }
+    }
+  },
+  {
+    "tipo": "integracion_http_guarda_real",
+    "entrada": {
+      "metodo": "PUT",
+      "ruta": "/api/document-processing/storage/pause",
+      "cuerpo": "{\"paused\":true,\"expectedRevision\":1}",
+      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR"
+    },
+    "salida": {
+      "estado": 403,
+      "cuerpo": {
+        "success": false,
+        "message": "No tienes permiso para administrar el procesamiento documental.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "scrum453-http",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "command",
+            "Operation": "ActualizarPausa",
+            "TechnicalCode": null,
+            "TechnicalDetail": null,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+          }
+        ]
+      },
+      "registro": {
+        "RequestId": "scrum453-http",
+        "Stage": "command",
+        "Operation": "ActualizarPausa",
+        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+        "MetaStatus": "error",
+        "DurationMs": 0,
+        "UsuarioId": 77,
+        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
+      }
+    }
+  },
+  {
+    "tipo": "integracion_http_guarda_real",
+    "entrada": {
+      "metodo": "GET",
+      "ruta": "/api/document-processing/storage/intents?gabinete=G",
+      "cuerpo": "",
+      "permiso": ""
+    },
+    "salida": {
+      "estado": 403,
+      "cuerpo": {
+        "success": false,
+        "message": "No tienes permiso para administrar el procesamiento documental.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "scrum453-http",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "ConsultarIntenciones",
+            "TechnicalCode": null,
+            "TechnicalDetail": null,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+          }
+        ]
+      },
+      "registro": {
+        "RequestId": "scrum453-http",
+        "Stage": "lookup",
+        "Operation": "ConsultarIntenciones",
+        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+        "MetaStatus": "error",
+        "DurationMs": 0,
+        "UsuarioId": 77,
+        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
+      }
+    }
+  },
+  {
+    "tipo": "integracion_http_guarda_real",
+    "entrada": {
+      "metodo": "POST",
+      "ruta": "/api/document-processing/storage/intents/9/retry",
+      "cuerpo": "{\"expectedRevision\":1,\"idempotencyKey\":\"k\"}",
+      "permiso": "gd.manager.configuracion"
+    },
+    "salida": {
+      "estado": 403,
+      "cuerpo": {
+        "success": false,
+        "message": "No tienes permiso para administrar el procesamiento documental.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "scrum453-http",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "command",
+            "Operation": "SolicitarReintentoIntencion",
+            "TechnicalCode": null,
+            "TechnicalDetail": null,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+          }
+        ]
+      },
+      "registro": {
+        "RequestId": "scrum453-http",
+        "Stage": "command",
+        "Operation": "SolicitarReintentoIntencion",
+        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+        "MetaStatus": "error",
+        "DurationMs": 0,
+        "UsuarioId": 77,
+        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
+      }
+    }
+  },
+  {
+    "tipo": "integracion_http_guarda_real",
+    "entrada": {
+      "metodo": "POST",
+      "ruta": "/api/document-processing/storage/backfills",
+      "cuerpo": "{\"gabinete\":\"G\",\"idempotencyKey\":\"k\",\"batchSize\":25}",
+      "permiso": "gd.manager.configuracion"
+    },
+    "salida": {
+      "estado": 403,
+      "cuerpo": {
+        "success": false,
+        "message": "No tienes permiso para administrar el procesamiento documental.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "scrum453-http",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "command",
+            "Operation": "IniciarBackfill",
+            "TechnicalCode": null,
+            "TechnicalDetail": null,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+          }
+        ]
+      },
+      "registro": {
+        "RequestId": "scrum453-http",
+        "Stage": "command",
+        "Operation": "IniciarBackfill",
+        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+        "MetaStatus": "error",
+        "DurationMs": 0,
+        "UsuarioId": 77,
+        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
+      }
+    }
+  },
+  {
+    "tipo": "integracion_http_guarda_real",
+    "entrada": {
+      "metodo": "POST",
+      "ruta": "/api/document-processing/storage/intents/9/retry",
+      "cuerpo": "{\"expectedRevision\":1,\"idempotencyKey\":\"k\"}",
+      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR"
+    },
+    "salida": {
+      "estado": 403,
+      "cuerpo": {
+        "success": false,
+        "message": "No tienes permiso para administrar el procesamiento documental.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "scrum453-http",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "command",
+            "Operation": "SolicitarReintentoIntencion",
+            "TechnicalCode": null,
+            "TechnicalDetail": null,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+          }
+        ]
+      },
+      "registro": {
+        "RequestId": "scrum453-http",
+        "Stage": "command",
+        "Operation": "SolicitarReintentoIntencion",
+        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+        "MetaStatus": "error",
+        "DurationMs": 0,
+        "UsuarioId": 77,
+        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
+      }
+    }
+  },
+  {
+    "tipo": "integracion_http_guarda_real",
+    "entrada": {
+      "metodo": "GET",
       "ruta": "/api/document-processing/storage/intents/9",
       "cuerpo": "",
       "permiso": "gd.manager.configuracion"
@@ -1619,10 +1619,59 @@
   {
     "tipo": "integracion_http_guarda_real",
     "entrada": {
+      "metodo": "PUT",
+      "ruta": "/api/document-processing/storage/policy",
+      "cuerpo": "{\"mode\":\"disabled\",\"expectedRevision\":0}",
+      "permiso": ""
+    },
+    "salida": {
+      "estado": 403,
+      "cuerpo": {
+        "success": false,
+        "message": "No tienes permiso para administrar el procesamiento documental.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "error",
+          "RequestId": "scrum453-http",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "command",
+            "Operation": "ActualizarPolitica",
+            "TechnicalCode": null,
+            "TechnicalDetail": null,
+            "SecondaryFailure": false
+          }
+        },
+        "errors": [
+          {
+            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+          }
+        ]
+      },
+      "registro": {
+        "RequestId": "scrum453-http",
+        "Stage": "command",
+        "Operation": "ActualizarPolitica",
+        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+        "MetaStatus": "error",
+        "DurationMs": 0,
+        "UsuarioId": 77,
+        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
+      }
+    }
+  },
+  {
+    "tipo": "integracion_http_guarda_real",
+    "entrada": {
       "metodo": "POST",
       "ruta": "/api/document-processing/storage/operations/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/resume",
       "cuerpo": "{\"expectedRevision\":1,\"idempotencyKey\":\"k\"}",
-      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR"
+      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR"
     },
     "salida": {
       "estado": 403,
@@ -1668,10 +1717,10 @@
   {
     "tipo": "integracion_http_guarda_real",
     "entrada": {
-      "metodo": "PUT",
-      "ruta": "/api/document-processing/storage/pause",
-      "cuerpo": "{\"paused\":true,\"expectedRevision\":1}",
-      "permiso": "gd.manager.configuracion"
+      "metodo": "GET",
+      "ruta": "/api/document-processing/storage/operations/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "cuerpo": "",
+      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR"
     },
     "salida": {
       "estado": 403,
@@ -1688,8 +1737,8 @@
           "ResponseVersion": null,
           "RetryAfterMs": null,
           "Metadata": {
-            "Stage": "command",
-            "Operation": "ActualizarPausa",
+            "Stage": "lookup",
+            "Operation": "ConsultarOperacion",
             "TechnicalCode": null,
             "TechnicalDetail": null,
             "SecondaryFailure": false
@@ -1704,57 +1753,8 @@
       },
       "registro": {
         "RequestId": "scrum453-http",
-        "Stage": "command",
-        "Operation": "ActualizarPausa",
-        "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-        "MetaStatus": "error",
-        "DurationMs": 0,
-        "UsuarioId": 77,
-        "{OriginalFormat}": "storage_processing requestId={RequestId} stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} usuarioId={UsuarioId}"
-      }
-    }
-  },
-  {
-    "tipo": "integracion_http_guarda_real",
-    "entrada": {
-      "metodo": "PUT",
-      "ruta": "/api/document-processing/storage/policy",
-      "cuerpo": "{\"mode\":\"disabled\",\"expectedRevision\":0}",
-      "permiso": "ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR"
-    },
-    "salida": {
-      "estado": 403,
-      "cuerpo": {
-        "success": false,
-        "message": "No tienes permiso para administrar el procesamiento documental.",
-        "data": null,
-        "meta": {
-          "Total": 0,
-          "Page": 0,
-          "PageSize": 0,
-          "Status": "error",
-          "RequestId": "scrum453-http",
-          "ResponseVersion": null,
-          "RetryAfterMs": null,
-          "Metadata": {
-            "Stage": "command",
-            "Operation": "ActualizarPolitica",
-            "TechnicalCode": null,
-            "TechnicalDetail": null,
-            "SecondaryFailure": false
-          }
-        },
-        "errors": [
-          {
-            "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
-            "UserMessage": "No tienes permiso para administrar el procesamiento documental."
-          }
-        ]
-      },
-      "registro": {
-        "RequestId": "scrum453-http",
-        "Stage": "command",
-        "Operation": "ActualizarPolitica",
+        "Stage": "lookup",
+        "Operation": "ConsultarOperacion",
         "ErrorCode": "STORAGE_PROCESSING_ADMIN_REQUIRED",
         "MetaStatus": "error",
         "DurationMs": 0,

@@ -166,4 +166,9 @@ function main() {
   }
 }
 module.exports = { splitSql, validatePackage };
-if (require.main === module) main();
+if (require.main === module) {
+  if (process.argv.includes('--live')) main();
+  else require('node:test')('SCRUM-509: incremental SQL real en base propia', {
+    skip: 'Requiere ejecución explícita con --live y SCRUM509_MYSQL_ADMIN_CONNECTION; no se presenta como integración aprobada.'
+  }, () => {});
+}

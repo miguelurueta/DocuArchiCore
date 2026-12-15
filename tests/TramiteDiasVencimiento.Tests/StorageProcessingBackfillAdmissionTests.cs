@@ -12,6 +12,43 @@ namespace TramiteDiasVencimiento.Tests;
 
 public sealed class StorageProcessingBackfillAdmissionTests
 {
+    [StorageProcessingMySqlFact]
+    public async Task Worker_avanza_backfill_admitido_en_MySql_sin_sesion_http_y_conserva_actor_y_correlacion()
+    {
+        await using var basePrueba = await StorageProcessingDispatchRepositoryTests.DispatchDb.Create();
+        await basePrueba.Execute("CREATE TABLE G(ID BIGINT UNSIGNED NOT NULL PRIMARY KEY) ENGINE=InnoDB");
+        await basePrueba.Execute("INSERT INTO G(ID) VALUES(1),(2),(3)");
+        var usuario = new Mock<ICurrentUserService>(MockBehavior.Strict);
+        usuario.Setup(x => x.HasPermission(PermisosAdministrativosProcesamientoAlmacenamiento.Operar)).Returns(true);
+        usuario.Setup(x => x.ResolveUsuarioIdOrThrow()).Returns(77);
+        usuario.Setup(x => x.ResolveAliasOrThrow()).Returns("da");
+        var identidad = new StorageProcessingIdentity(basePrueba.Scope, "G", 1);
+        var identidades = new Mock<IStorageProcessingIdentityResolver>(MockBehavior.Strict);
+        identidades.Setup(x => x.ResolveAsync("da", "G", 1, It.IsAny<CancellationToken>())).ReturnsAsync(identidad);
+        var preparacion = new Mock<IStorageProcessingBackfillPreparation>(MockBehavior.Strict);
+        preparacion.Setup(x => x.PrepareAsync(basePrueba.Scope, It.IsAny<StorageProcessingBackfill>(), It.IsAny<long>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync((StorageProcessingScope _, StorageProcessingBackfill operacion, long documento, CancellationToken _) =>
+                new StorageProcessingBackfillItem(documento, null, Skip: true));
+        var repositorio = new StorageProcessingBackfillRepository(basePrueba.Store, basePrueba.Intents);
+        var servicio = new StorageProcessingBackfillService(usuario.Object, identidades.Object,
+            Options.Create(new StorageProcessingOptions { Enabled = true, BaseScopes = new() { ["da"] = basePrueba.Scope.ScopeKey } }),
+            Options.Create(new StorageProcessingDispatchOptions { Enabled = true }), basePrueba.PolicyRepository, repositorio, preparacion.Object,
+            NullLogger<StorageProcessingBackfillService>.Instance);
+        var admitida = await servicio.StartAsync("G", "worker-without-http", 2, "scrum509-worker");
+        Assert.Equal(77, admitida.ActorId); Assert.Equal("scrum509-worker", admitida.RequestId);
+        usuario.Reset(); // No queda principal ni configuración de claims disponible para el worker.
+        Assert.Equal(admitida.Id, await servicio.RunPageAsync("da"));
+        var primera = await repositorio.GetAsync(basePrueba.Scope, "G", admitida.Id);
+        Assert.NotNull(primera); Assert.Equal(2, primera.LastDocumentId); Assert.Equal(2, primera.SkippedCount);
+        Assert.Equal(admitida.Id, await servicio.RunPageAsync("da"));
+        var final = await repositorio.GetAsync(basePrueba.Scope, "G", admitida.Id);
+        Assert.NotNull(final); Assert.Equal("completed", final.Status); Assert.Equal(3, final.LastDocumentId);
+        Assert.Equal(3, final.SkippedCount); Assert.Equal(77, final.ActorId); Assert.Equal("scrum509-worker", final.RequestId);
+        Assert.Equal(0, await basePrueba.Scalar("SELECT COUNT(*) FROM ra_docproc_job"));
+        usuario.VerifyNoOtherCalls();
+        preparacion.Verify(x => x.PrepareAsync(basePrueba.Scope, It.IsAny<StorageProcessingBackfill>(), It.IsAny<long>(), It.IsAny<CancellationToken>()), Times.Exactly(3));
+    }
+
     [Theory]
     [InlineData(false, "")]
     [InlineData(true, "")]
