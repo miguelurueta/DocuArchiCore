@@ -1,54 +1,40 @@
-# Repo Impact Plan Template
+# Plan de impacto — SCRUM-509
 
-Use this template at the start of each Jira ticket (`SCRUM-509`) to decide exactly where to run `opsxj:new` and `opsxj:archive`.
-
-## Ticket
-
-- Jira key: `SCRUM-509`
-- Summary: `Migrar nueve APIs administrativas de StorageProcessing a permisos ADM específicos conservando autorización documental y contratos`
-- Coordinator change: `openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/`
+Jira: https://contasoftcompany.atlassian.net/browse/SCRUM-509.
+Cambio: openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/.
+PR coordinador: https://github.com/miguelurueta/DocuArchiCore/pull/815.
 
 ## Impact Matrix
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchi.Api | yes | traceability_only | previsto: metadatos OpenAPI de capacidades; PR al existir diff | pending | n/a | pending | tracked |
+| DocuArchiCore | yes | implementation_required | SQL, pruebas y documentación SCRUM-509; integración final | done | https://github.com/miguelurueta/DocuArchiCore/pull/815 | pending | pr_created |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | traceability_only | dependencia existente de contexto; sin cambio productivo previsto | pending | n/a | pending | tracked |
+| MiApp.Services | yes | traceability_only | previsto: guardas granulares; PR al existir diff | pending | n/a | pending | tracked |
+| MiApp.Repository | yes | traceability_only | dependencia existente de contexto; sin cambio productivo previsto | pending | n/a | pending | tracked |
+| MiApp.Models | yes | traceability_only | dependencia existente de contexto; sin cambio productivo previsto | pending | n/a | pending | tracked |
 
 ## Operating Rule
 
-Run `opsxj:new SCRUM-509` only in rows with `Impacta? = yes`.
-Only repos marked `implementation_required` should open branch/commit/PR.
-Repos marked `traceability_only` stay in `sync.md` without opening empty PRs.
-Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
+OpenSpec vive en Core. El PR Plan prevé implementación en Services/API; siguen traceability_only mientras no exista diff productivo y orchestrate:publish los promoverá al detectar cambios reales. No abrir PR vacíos de Repository/DTOs/Models/Abstractions ni copiar OpenSpec a satélites.
 
-## Typical API Change Pattern
+La planificación ya identifica el PR Core 815 real, abierto y no fusionado. No marcar CI, pruebas, entrega local o merges como terminados. La entrega local de desarrollo/final sigue pendiente.
 
-- `DocuArchi.Api`: usually yes
-- `MiApp.Services`: usually yes
-- `MiApp.Repository`: usually yes
-- `MiApp.DTOs`: usually yes
-- `MiApp.Models`: optional (only if model changes)
-- `DocuArchiCore` / `DocuArchiCore.Web`: only if coordinator or UI is in scope
+## Legibilidad y normas en traspasos
 
-
-## Legibilidad en traspasos
-
-- Incluir AGENTS.md y Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08) en cada traspaso a repos hermanos; no se heredan automaticamente. Exigir nombres descriptivos en espanol, XML util, validacion del codigo y codeReadabilityReview vigente por miembro.
-
-- Para documentacion aplicar Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md (DOC-01..08); el coordinador valida localmente las fuentes del alcance al cierre, sin tareas nuevas en CI.
+Incluir explícitamente AGENTS.md y Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08), REGLA-DIAGNOSTICO-ERRORES-API.md (ERR-01..08) y REGLA-VALIDACION-DOCUMENTAL-LOCAL.md (DOC-01..08/radiografia-v1), resueltos desde el coordinador. Enlazar commits, rutas y evidencia por miembro/requisito; no se heredan automáticamente.
 
 ## Dependency Resolution
 
 Schema version: 1.0
-Source: opsxj:orchestrate:new
+Source: SCRUM-509-refinement
 
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+|---|---|---|---|---|---|---|---|
+| DocuArchi.Api | development_dependency | merged_base | https://github.com/miguelurueta/DocuArchi.Api.git | 20bc26338af01d62f86a56b35430f0f7b23abf2e | n/a | merged | MERGED_BASELINE |
+| MiApp.Services | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Services.git | 45a32a4111aaad6cb56e200549100e3d12186a4b | n/a | merged | MERGED_BASELINE |
+
+Estas bases de desarrollo fueron verificadas contra GitHub durante el refinamiento. Sustituyen la resolución inicial vacía sin alterar flowRunId ni inventar PR funcionales. El manifiesto final deberá fijar los commits realmente integrados de los siete repos backend; estas bases no acreditan la implementación.
