@@ -3,7 +3,7 @@
   "kind": "publication_candidate_review",
   "reviewedBy": "Codex",
   "implementationComplete": true,
-  "reason": "Cinco PR satélite fusionados en orden con CI aprobado, heads/bases comprobados y cinco comparaciones head→merge sin archivos distintos. Se fija la unidad final de siete SHA, con Core funcional f89ca0f (dos Compile Remove de helpers E2E, verificación 9/9) y seis dependencias main exactas. Los cambios posteriores de Core solo son Docs/openspec. Se conservan 153 pruebas focales y E2E real histórico 9/9 con 21 intercambios HTTP, sin afirmar nueva ejecución sobre binarios de merge. ERR-01..08 conserva sus 24 hashes verificados; revisión LEG y radiografia-v1 de 157 símbolos, 10 diagramas y 61 miembros vigente. La candidata Core corregida 4a5472c aprobó previamente CI remoto (49379089025 y 49379089109); la unidad final exige su propio full_reconstruct antes del merge Core. El full_reconstruct final 49407526446 aprobó los cuatro perfiles backend/docs/e2e-node/opsxj. Su atestación descargada coincide exactamente con los siete SHA y el manifestDigest. Se revisa además la estabilización exclusiva de finales de línea en evidencia documental: cuatro archivos conservan sus bytes originales en .bin, sin cambios de datos; los 26 artefactos coinciden con los blobs Git y DOC vuelve a aprobar. Este head solo añade Docs y estado operativo; sus checks deben aprobar antes del merge.",
+  "reason": "Cierre documental sobre implementación ya integrada: seis PR de implementación fusionados, árboles de fuentes conservados y full_reconstruct 49407526446 aprobado para los siete SHA exactos. El head Core 809e0c27d aprobó sus dos CI reutilizando esa atestación; merge Core 03210d16 no alteró su árbol. Entrega local final verificada en siete destinos con build exit 0. Se contrastaron nuevamente los artefactos ERR originales: código/pruebas identifican el checkout primario conservado y cuatro TRX se preservan en paquetes binarios con los SHA256 originales exactos, tras recuperar únicamente su representación XML CRLF/texto LF/BOM. No cambian datos ni resultados. El archivo solo cambia Docs/openspec, mantiene LEG/DOC/ERR y el sourceDigest original, preserva bytes e historia E2E y registra 42 tareas completas. CI/merge de este PR de archivo, entrega posterior al archivo y cierre Jira se verifican después.",
   "apiErrorReview": {
     "scope": "new_api",
     "reason": "GET/PUT de preferencias revisados sobre commits satélite identificados. HTTP serializado Production, causa real MySQL 5.1, logs/sanitización y compatibilidad comprobados. Se añade arranque real Program.cs Production y prueba anónima; el merge final requiere su validación remota propia.",
@@ -13,15 +13,15 @@
         "status": "passed",
         "explanation": "VerificarErrorAsync observa message y errors[].Code estables, UserMessage funcional, data null y meta.RequestId idéntico a X-Request-Id; el éxito conserva OK y los cinco campos del sobre.",
         "code": {
-          "path": ".tmp/scrum508-workspace/MiApp.Services/Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs",
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum508-workspace\\MiApp.Services\\Service\\Account\\Preferencias\\Sidebar\\PreferenciaSidebarErrorResponseFactory.cs",
           "sha256": "e5e52b4a2a7615002b2cbb728d0492c8f48968bed96a8f62b50375565f87306a"
         },
         "test": {
-          "path": ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarHttpProductionTests.cs",
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum508-workspace\\DocuArchi.Api\\tests\\DocuArchi.Api.Tests\\Account\\PreferenciaSidebarHttpProductionTests.cs",
           "sha256": "d2160a3565c42a1497312d1598b9c7f7fd8197df9a428978d54b647aec07c68e"
         },
         "result": {
-          "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-sidebar-continuacion.trx",
+          "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/ERR-Original/http-production-sidebar-continuacion.trx.bin",
           "sha256": "54fbf8d008343fe3a0bf80ca12f9deb65b617445e5910ff705b7c5d022b341ac"
         },
         "testCommand": "dotnet test .tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~PreferenciaSidebarHttpProductionTests --logger \"trx;LogFileName=http-production-sidebar-continuacion.trx\" --results-directory Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas -v minimal -p:UseSharedCompilation=false",
@@ -32,15 +32,15 @@
         "status": "passed",
         "explanation": "FallosProductionPublicanDiagnosticoSeguroYCausaCorrelacionada observa Stage/Operation/TechnicalDetail, DEPENDENCY_TIMEOUT para causa conocida y ausencia de TechnicalCode inventado para causa desconocida; resultado fallido conserva EngineErrorCode.",
         "code": {
-          "path": ".tmp/scrum508-workspace/MiApp.Services/Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs",
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum508-workspace\\MiApp.Services\\Service\\Account\\Preferencias\\Sidebar\\PreferenciaSidebarErrorResponseFactory.cs",
           "sha256": "e5e52b4a2a7615002b2cbb728d0492c8f48968bed96a8f62b50375565f87306a"
         },
         "test": {
-          "path": ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarHttpProductionTests.cs",
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum508-workspace\\DocuArchi.Api\\tests\\DocuArchi.Api.Tests\\Account\\PreferenciaSidebarHttpProductionTests.cs",
           "sha256": "d2160a3565c42a1497312d1598b9c7f7fd8197df9a428978d54b647aec07c68e"
         },
         "result": {
-          "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-sidebar-continuacion.trx",
+          "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/ERR-Original/http-production-sidebar-continuacion.trx.bin",
           "sha256": "54fbf8d008343fe3a0bf80ca12f9deb65b617445e5910ff705b7c5d022b341ac"
         },
         "testCommand": "dotnet test .tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~PreferenciaSidebarHttpProductionTests --logger \"trx;LogFileName=http-production-sidebar-continuacion.trx\" --results-directory Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas -v minimal -p:UseSharedCompilation=false",
@@ -51,26 +51,26 @@
         "status": "passed",
         "explanation": "La cadena principal conserva DatabaseOperationDiagnosticException/FalloResultadoSidebarException/Cause. PreferenciaSidebarFallosTests acredita causa principal, resultado sin excepción y secundarios; FalloRealDelMotorConservaCausaHastaHttpSinConfundirAusencia observa SCHEMA_UNAVAILABLE del MySqlException real en HTTP. Las pruebas HTTP distinguen rollback y commit incierto. La propagación real también se verificó por HTTP sobre MySQL 5.1.37 autorizado (5/5).",
         "code": {
-          "path": ".tmp/scrum508-workspace/MiApp.Repository/Repositorio/Account/Preferencias/Sidebar/PreferenciaSidebarRepository.cs",
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum508-workspace\\MiApp.Repository\\Repositorio\\Account\\Preferencias\\Sidebar\\PreferenciaSidebarRepository.cs",
           "sha256": "623cfb79b875a55dca06ec9c25c0bcb6099a052d1b192c15cf4aa984cd96e5d3"
         },
         "test": {
-          "path": ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarPersistenciaHttpTests.cs",
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum508-workspace\\DocuArchi.Api\\tests\\DocuArchi.Api.Tests\\Account\\PreferenciaSidebarPersistenciaHttpTests.cs",
           "sha256": "31cc82a76448bb31a81b250d5a27c12cf87f6a7c7d43a617388786dbab05d8f1"
         },
         "result": {
-          "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-mysql51-autorizada.trx",
+          "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/ERR-Original/http-production-mysql51-autorizada.trx.bin",
           "sha256": "e90a78ef3ac049d12c9dd3b00160f1beae8893718f37e4428d37578e13e84bbb"
         },
         "testCommand": "$env:SCRUM508_MYSQL_FIXTURE_CONFIG=(Resolve-Path ../DocuArchi.Api/appsettings.Production.json).Path; dotnet test .tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~PreferenciaSidebarPersistenciaHttpTests --logger \"trx;LogFileName=http-production-mysql51-autorizada.trx\" --results-directory Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas -v quiet -p:UseSharedCompilation=false",
         "testOutcome": "passed",
         "supportingEvidence": [
           {
-            "path": ".tmp/scrum508-workspace/MiApp.Repository/tests/MiApp.Repository.Tests/PreferenciaSidebarFallosTests.cs",
+            "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum508-workspace\\MiApp.Repository\\tests\\MiApp.Repository.Tests\\PreferenciaSidebarFallosTests.cs",
             "sha256": "625d2c53d93e30d05df882e3ffc258c8bb698fc673d25e904787032e9ea3488e"
           },
           {
-            "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/persistencia-fallos.trx",
+            "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/ERR-Original/persistencia-fallos.trx.bin",
             "sha256": "fa57ff2bfd2ed657967432a18011cebd851cd9ec8d5e86b43680d18814a3ab32"
           }
         ]
@@ -80,15 +80,15 @@
         "status": "passed",
         "explanation": "La fábrica admite solo clasificaciones y mensajes controlados antes de cualquier truncado. Las causas de prueba contienen un prefijo de 900 caracteres seguido de password, SQL, ruta y correo; las aserciones prohíben esos contenidos en HTTP y logs.",
         "code": {
-          "path": ".tmp/scrum508-workspace/MiApp.Services/Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs",
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum508-workspace\\MiApp.Services\\Service\\Account\\Preferencias\\Sidebar\\PreferenciaSidebarErrorResponseFactory.cs",
           "sha256": "e5e52b4a2a7615002b2cbb728d0492c8f48968bed96a8f62b50375565f87306a"
         },
         "test": {
-          "path": ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarHttpProductionTests.cs",
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum508-workspace\\DocuArchi.Api\\tests\\DocuArchi.Api.Tests\\Account\\PreferenciaSidebarHttpProductionTests.cs",
           "sha256": "d2160a3565c42a1497312d1598b9c7f7fd8197df9a428978d54b647aec07c68e"
         },
         "result": {
-          "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-sidebar-continuacion.trx",
+          "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/ERR-Original/http-production-sidebar-continuacion.trx.bin",
           "sha256": "54fbf8d008343fe3a0bf80ca12f9deb65b617445e5910ff705b7c5d022b341ac"
         },
         "testCommand": "dotnet test .tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~PreferenciaSidebarHttpProductionTests --logger \"trx;LogFileName=http-production-sidebar-continuacion.trx\" --results-directory Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas -v minimal -p:UseSharedCompilation=false",
@@ -99,15 +99,15 @@
         "status": "passed",
         "explanation": "Las aserciones relacionan X-Request-Id/meta.RequestId y el evento de fábrica con stage, usuarioId, durationMs y metaStatus. La plantilla productiva incluye operation/errorCode. No se pasa la excepción al logger.",
         "code": {
-          "path": ".tmp/scrum508-workspace/MiApp.Services/Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs",
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum508-workspace\\MiApp.Services\\Service\\Account\\Preferencias\\Sidebar\\PreferenciaSidebarErrorResponseFactory.cs",
           "sha256": "e5e52b4a2a7615002b2cbb728d0492c8f48968bed96a8f62b50375565f87306a"
         },
         "test": {
-          "path": ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarHttpProductionTests.cs",
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum508-workspace\\DocuArchi.Api\\tests\\DocuArchi.Api.Tests\\Account\\PreferenciaSidebarHttpProductionTests.cs",
           "sha256": "d2160a3565c42a1497312d1598b9c7f7fd8197df9a428978d54b647aec07c68e"
         },
         "result": {
-          "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-sidebar-continuacion.trx",
+          "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/ERR-Original/http-production-sidebar-continuacion.trx.bin",
           "sha256": "54fbf8d008343fe3a0bf80ca12f9deb65b617445e5910ff705b7c5d022b341ac"
         },
         "testCommand": "dotnet test .tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~PreferenciaSidebarHttpProductionTests --logger \"trx;LogFileName=http-production-sidebar-continuacion.trx\" --results-directory Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas -v minimal -p:UseSharedCompilation=false",
@@ -118,15 +118,15 @@
         "status": "passed",
         "explanation": "El host de prueba usa EnvironmentName Production, Kestrel y JWT real; los errores serializados publican diagnóstico permitido y no-store sin páginas Development ni stdout.",
         "code": {
-          "path": ".tmp/scrum508-workspace/MiApp.Services/Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs",
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum508-workspace\\MiApp.Services\\Service\\Account\\Preferencias\\Sidebar\\PreferenciaSidebarErrorResponseFactory.cs",
           "sha256": "e5e52b4a2a7615002b2cbb728d0492c8f48968bed96a8f62b50375565f87306a"
         },
         "test": {
-          "path": ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarHttpProductionTests.cs",
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum508-workspace\\DocuArchi.Api\\tests\\DocuArchi.Api.Tests\\Account\\PreferenciaSidebarHttpProductionTests.cs",
           "sha256": "d2160a3565c42a1497312d1598b9c7f7fd8197df9a428978d54b647aec07c68e"
         },
         "result": {
-          "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-sidebar-continuacion.trx",
+          "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/ERR-Original/http-production-sidebar-continuacion.trx.bin",
           "sha256": "54fbf8d008343fe3a0bf80ca12f9deb65b617445e5910ff705b7c5d022b341ac"
         },
         "testCommand": "dotnet test .tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~PreferenciaSidebarHttpProductionTests --logger \"trx;LogFileName=http-production-sidebar-continuacion.trx\" --results-directory Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas -v minimal -p:UseSharedCompilation=false",
@@ -137,26 +137,26 @@
         "status": "passed",
         "explanation": "API nueva. Se inspeccionaron AppResponses, JsonSerializerOptions con PropertyNamingPolicy null y la resolución de HTTP status del nuevo componente. DecoradorPreserva401Y403HistoricosDeTipologias prueba 401/403 históricos; PreferenciaSidebarComposicionTests conserva todas las operaciones y esquemas existentes en v1/cross-cutting.",
         "code": {
-          "path": ".tmp/scrum508-workspace/MiApp.Services/Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs",
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum508-workspace\\MiApp.Services\\Service\\Account\\Preferencias\\Sidebar\\PreferenciaSidebarErrorResponseFactory.cs",
           "sha256": "e5e52b4a2a7615002b2cbb728d0492c8f48968bed96a8f62b50375565f87306a"
         },
         "test": {
-          "path": ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarHttpProductionTests.cs",
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum508-workspace\\DocuArchi.Api\\tests\\DocuArchi.Api.Tests\\Account\\PreferenciaSidebarHttpProductionTests.cs",
           "sha256": "d2160a3565c42a1497312d1598b9c7f7fd8197df9a428978d54b647aec07c68e"
         },
         "result": {
-          "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-sidebar-continuacion.trx",
+          "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/ERR-Original/http-production-sidebar-continuacion.trx.bin",
           "sha256": "54fbf8d008343fe3a0bf80ca12f9deb65b617445e5910ff705b7c5d022b341ac"
         },
         "testCommand": "dotnet test .tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~PreferenciaSidebarHttpProductionTests --logger \"trx;LogFileName=http-production-sidebar-continuacion.trx\" --results-directory Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas -v minimal -p:UseSharedCompilation=false",
         "testOutcome": "passed",
         "supportingEvidence": [
           {
-            "path": ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarComposicionTests.cs",
+            "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum508-workspace\\DocuArchi.Api\\tests\\DocuArchi.Api.Tests\\Account\\PreferenciaSidebarComposicionTests.cs",
             "sha256": "c42fb3b487314976bbdea30eac08ae3e265b21dee3d52203fac32374e328b40c"
           },
           {
-            "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/composicion-openapi-sidebar.trx",
+            "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/ERR-Original/composicion-openapi-sidebar.trx.bin",
             "sha256": "5403c5ec7a457a445e550de69ea0e51f499974441f789fe2ceb2371701fb343f"
           }
         ]
@@ -166,15 +166,15 @@
         "status": "passed",
         "explanation": "Se ejecutaron contrato HTTP 29/29, comparación OpenAPI/DI 3/3, fallos de repositorio 5/5 y propagación real MySQL→HTTP 1/1. Se inspeccionaron aserciones y resultados. UI y API gestionada permanecen fuera de esta aprobación focal. Motor objetivo autorizado: persistencia 9/9 y HTTP Production 5/5.",
         "code": {
-          "path": ".tmp/scrum508-workspace/MiApp.Services/Service/Account/Preferencias/Sidebar/PreferenciaSidebarErrorResponseFactory.cs",
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum508-workspace\\MiApp.Services\\Service\\Account\\Preferencias\\Sidebar\\PreferenciaSidebarErrorResponseFactory.cs",
           "sha256": "e5e52b4a2a7615002b2cbb728d0492c8f48968bed96a8f62b50375565f87306a"
         },
         "test": {
-          "path": ".tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/Account/PreferenciaSidebarHttpProductionTests.cs",
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum508-workspace\\DocuArchi.Api\\tests\\DocuArchi.Api.Tests\\Account\\PreferenciaSidebarHttpProductionTests.cs",
           "sha256": "d2160a3565c42a1497312d1598b9c7f7fd8197df9a428978d54b647aec07c68e"
         },
         "result": {
-          "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-sidebar-continuacion.trx",
+          "path": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/ERR-Original/http-production-sidebar-continuacion.trx.bin",
           "sha256": "54fbf8d008343fe3a0bf80ca12f9deb65b617445e5910ff705b7c5d022b341ac"
         },
         "testCommand": "dotnet test .tmp/scrum508-workspace/DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj --no-restore --filter FullyQualifiedName~PreferenciaSidebarHttpProductionTests --logger \"trx;LogFileName=http-production-sidebar-continuacion.trx\" --results-directory Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas -v minimal -p:UseSharedCompilation=false",
@@ -206,7 +206,12 @@
     "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/validation-attestation.json",
     "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/verificacion-atestacion.json",
     "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/EOL/normalizacion.json",
-    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/EOL/verificacion-blobs.json"
+    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/EOL/verificacion-blobs.json",
+    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/core-fusionado.json",
+    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/entrega-local-final.json",
+    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/cierre-previo-archivo.json",
+    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/gate-head-final.json",
+    "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/ERR-Original/recuperacion.json"
   ],
   "pending": [],
   "codeReadabilityReview": {
@@ -704,7 +709,7 @@
     ]
   },
   "skill": "backend-architecture-review",
-  "reviewedAtUtc": "2026-12-14T22:50:20.072Z",
+  "reviewedAtUtc": "2026-12-15T12:21:01.409Z",
   "requiredE2E": true,
   "repositories": [
     {
@@ -748,12 +753,11 @@
   "findings": [],
   "status": "passed",
   "integrationPending": [
-    "Verificar CI del head documental/operativo y fusionar Core #813.",
-    "Completar entrega local final y cierre archive/Jira con evidencia real."
+    "Verificar CI y merge del PR de archivo, actualizar la entrega final al archivo integrado y confirmar Jira por el flujo canónico."
   ],
   "planningAntecedentCommit": "e7b3004d639bb7b3b0a0f585d35d75fa3f7a5d1d",
-  "commitSha": "37d4f5c5c64b3d3b050762a523369c2742d367ab",
-  "reviewedSourceCommit": "37d4f5c5c64b3d3b050762a523369c2742d367ab",
+  "commitSha": "f3594f9aa05cc3f701c8319dd258962d865b8845",
+  "reviewedSourceCommit": "f3594f9aa05cc3f701c8319dd258962d865b8845",
   "functionalSnapshot": "f89ca0fa9aedc98b9659332465a93bb5d4426a69",
   "e2eEvidence": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/E2E-Datos-Existentes/Ejecuciones/2026-12-14T13-39-15.480Z/resultado.json",
   "e2eReview": {
@@ -825,7 +829,7 @@
   },
   "finalIntegration": {
     "manifestPath": "openspec/changes/scrum-508-prompt-arquitect-nico-preferencias-perso/build-manifest.json",
-    "manifestFileSha256": "88ad08fd4c39a15f5606930bad77b256e9b4944e5ce2d682bd413f327f09e0cf",
+    "manifestFileSha256": "a3c6366cb0c2e7cf8f339d78bbc6cefe897ad235885c91c87150da193d5e129f",
     "materializedHeads": [
       {
         "repo": "DocuArchiCore",
@@ -888,7 +892,11 @@
         "ciRunId": "49404094705"
       }
     ],
-    "coreMerge": "pending",
+    "coreMerge": {
+      "sha": "03210d16f0a68df50c0ff6d8a279ebf558562604",
+      "mergedAtUtc": "2026-12-14T23:20:35Z",
+      "treeUnchanged": true
+    },
     "finalRemoteReconstruction": {
       "status": "passed",
       "runId": "49407526446",
@@ -896,5 +904,32 @@
       "attestationSha256": "a8f815d64bdf26682cc43acdf204a905f1ef889af1d47444f7d71a251e7b5885"
     },
     "historicalE2ERerun": false
+  },
+  "archiveClosureReview": {
+    "reviewedAtUtc": "2026-12-15T12:21:01.409Z",
+    "primaryEvidenceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+    "checkedArtifacts": 28,
+    "productionChangesAfterSnapshot": false,
+    "sourceDigest": "c61f60cc52a519b0f51922993c8df09cb370d5eeeb5c75ce7121ba37db75593b",
+    "localDelivery": "verified",
+    "tasksCompleted": 42,
+    "originalTrxPreserved": [
+      {
+        "file": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/ERR-Original/http-production-sidebar-continuacion.trx.bin",
+        "sha256": "54fbf8d008343fe3a0bf80ca12f9deb65b617445e5910ff705b7c5d022b341ac"
+      },
+      {
+        "file": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/ERR-Original/http-production-mysql51-autorizada.trx.bin",
+        "sha256": "e90a78ef3ac049d12c9dd3b00160f1beae8893718f37e4428d37578e13e84bbb"
+      },
+      {
+        "file": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/ERR-Original/persistencia-fallos.trx.bin",
+        "sha256": "fa57ff2bfd2ed657967432a18011cebd851cd9ec8d5e86b43680d18814a3ab32"
+      },
+      {
+        "file": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/ERR-Original/composicion-openapi-sidebar.trx.bin",
+        "sha256": "5403c5ec7a457a445e550de69ea0e51f499974441f789fe2ceb2371701fb343f"
+      }
+    ]
   }
 }
