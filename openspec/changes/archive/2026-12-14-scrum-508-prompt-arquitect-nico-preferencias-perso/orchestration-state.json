@@ -1,365 +1,359 @@
-﻿{
-    "schemaVersion":  "1.1",
-    "issueKey":  "SCRUM-508",
-    "changeName":  "scrum-508-prompt-arquitect-nico-preferencias-perso",
-    "phase":  "publishing",
-    "flowRunId":  "679ea271e24c41509d4b5de00573522f",
-    "topologyTemplate":  "none",
-    "createdAtUtc":  "2026-12-13T15:22:10.2336953Z",
-    "updatedAtUtc":  "2026-12-14T22:47:29.878Z",
-    "repos":  [
-                  {
-                      "name":  "DocuArchi.Api",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "endpoints autenticados, frontera de errores, DI y OpenAPI",
-                      "dependsOn":  [
-                                        "MiApp.DTOs",
-                                        "MiApp.Models",
-                                        "MiApp.Repository",
-                                        "MiApp.Services"
-                                    ],
-                      "branch":  "scrum-508-prompt-arquitect-nico-preferencias-perso",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/276",
-                                 "number":  276,
-                                 "state":  "merged"
-                             },
-                      "validation":  {
-                                         "mode":  "repo_build",
-                                         "runId":  "49404094705",
-                                         "conclusion":  "success",
-                                         "dependencySha":  "MiApp.DTOs=458ab02046eaf03faeda10389dcf634045275950;MiApp.Models=e67109e42d421554c197775cc8c4fa557b548064;MiApp.Repository=6c2a018bc057efcb6397faa5e412d5367785ff40;MiApp.Services=45a32a4111aaad6cb56e200549100e3d12186a4b",
-                                         "lastCheckedAtUtc":  "2026-12-14T22:13:15.204Z",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "20bc26338af01d62f86a56b35430f0f7b23abf2e",
-                                    "mergedAtUtc":  "2026-12-14T22:13:11Z"
-                                },
-                      "opsNew":  "done",
-                      "opsArchive":  "pending",
-                      "status":  "merged"
-                  },
-                  {
-                      "name":  "DocuArchiCore",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "coordinacion, pruebas integradas y documentacion SCRUM-508",
-                      "dependsOn":  [
-                                        "MiApp.DTOs",
-                                        "MiApp.Models",
-                                        "MiApp.Repository",
-                                        "MiApp.Services",
-                                        "DocuArchi.Api"
-                                    ],
-                      "branch":  "scrum-508-prompt-arquitect-nico-preferencias-perso",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/813",
-                                 "number":  813,
-                                 "state":  "ready_to_merge"
-                             },
-                      "validation":  {
-                                         "mode":  "full_reconstruct",
-                                         "runId":  "49407526446",
-                                         "conclusion":  "success",
-                                         "dependencySha":  "DocuArchi.Api=20bc26338af01d62f86a56b35430f0f7b23abf2e;MiApp.DTOs=458ab02046eaf03faeda10389dcf634045275950;MiApp.Models=e67109e42d421554c197775cc8c4fa557b548064;MiApp.Repository=6c2a018bc057efcb6397faa5e412d5367785ff40;MiApp.Services=45a32a4111aaad6cb56e200549100e3d12186a4b",
-                                         "lastCheckedAtUtc":  "2026-12-14T22:47:29.876Z",
-                                         "errorCode":  "",
-                                         "nextAction":  "CI final y atestacion de siete SHA aprobados; verificar los checks del head actual antes de fusionar Core."
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "done",
-                      "opsArchive":  "pending",
-                      "status":  "ready_to_merge"
-                  },
-                  {
-                      "name":  "DocuArchiCore.Abstractions",
-                      "impact":  "no",
-                      "impactType":  "no_code_change",
-                      "reason":  "solo consulta (sin cambios)",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-508-prompt-arquitect-nico-preferencias-perso",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "n/a",
-                      "opsArchive":  "n/a",
-                      "status":  "n_a"
-                  },
-                  {
-                      "name":  "DocuArchiCore.Web",
-                      "impact":  "no",
-                      "impactType":  "no_code_change",
-                      "reason":  "solo consulta (sin cambios)",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-508-prompt-arquitect-nico-preferencias-perso",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "n/a",
-                      "opsArchive":  "n/a",
-                      "status":  "n_a"
-                  },
-                  {
-                      "name":  "MiApp.DTOs",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "contratos JSON estrictos de consulta y guardado",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-508-prompt-arquitect-nico-preferencias-perso",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/214",
-                                 "number":  214,
-                                 "state":  "merged"
-                             },
-                      "validation":  {
-                                         "mode":  "repo_build",
-                                         "runId":  "49287581521",
-                                         "conclusion":  "success",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "2026-12-14T21:41:17.554Z",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "458ab02046eaf03faeda10389dcf634045275950",
-                                    "mergedAtUtc":  "2026-12-14T21:19:50Z"
-                                },
-                      "opsNew":  "done",
-                      "opsArchive":  "pending",
-                      "status":  "merged"
-                  },
-                  {
-                      "name":  "MiApp.Services",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "propietario acreditado, validacion y caso de uso de preferencias",
-                      "dependsOn":  [
-                                        "MiApp.DTOs",
-                                        "MiApp.Models",
-                                        "MiApp.Repository"
-                                    ],
-                      "branch":  "scrum-508-prompt-arquitect-nico-preferencias-perso",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/349",
-                                 "number":  349,
-                                 "state":  "merged"
-                             },
-                      "validation":  {
-                                         "mode":  "repo_build",
-                                         "runId":  "49402380864",
-                                         "conclusion":  "success",
-                                         "dependencySha":  "MiApp.DTOs=458ab02046eaf03faeda10389dcf634045275950;MiApp.Models=e67109e42d421554c197775cc8c4fa557b548064;MiApp.Repository=6c2a018bc057efcb6397faa5e412d5367785ff40",
-                                         "lastCheckedAtUtc":  "2026-12-14T22:03:07.238Z",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "45a32a4111aaad6cb56e200549100e3d12186a4b",
-                                    "mergedAtUtc":  "2026-12-14T22:03:03Z"
-                                },
-                      "opsNew":  "done",
-                      "opsArchive":  "pending",
-                      "status":  "merged"
-                  },
-                  {
-                      "name":  "MiApp.Repository",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "vinculos de identidad y persistencia transaccional de revision",
-                      "dependsOn":  [
-                                        "MiApp.DTOs",
-                                        "MiApp.Models"
-                                    ],
-                      "branch":  "scrum-508-prompt-arquitect-nico-preferencias-perso",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/239",
-                                 "number":  239,
-                                 "state":  "merged"
-                             },
-                      "validation":  {
-                                         "mode":  "repo_build",
-                                         "runId":  "49399449282",
-                                         "conclusion":  "success",
-                                         "dependencySha":  "MiApp.DTOs=458ab02046eaf03faeda10389dcf634045275950;MiApp.Models=e67109e42d421554c197775cc8c4fa557b548064",
-                                         "lastCheckedAtUtc":  "2026-12-14T21:51:20.380Z",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "6c2a018bc057efcb6397faa5e412d5367785ff40",
-                                    "mergedAtUtc":  "2026-12-14T21:51:17Z"
-                                },
-                      "opsNew":  "done",
-                      "opsArchive":  "pending",
-                      "status":  "merged"
-                  },
-                  {
-                      "name":  "MiApp.Models",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "modelo interno de preferencia vinculada al usuario de Gestion",
-                      "dependsOn":  [
-                                        "MiApp.DTOs"
-                                    ],
-                      "branch":  "scrum-508-prompt-arquitect-nico-preferencias-perso",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/MiApp.Models/pull/155",
-                                 "number":  155,
-                                 "state":  "merged"
-                             },
-                      "validation":  {
-                                         "mode":  "repo_build",
-                                         "runId":  "49396860143",
-                                         "conclusion":  "success",
-                                         "dependencySha":  "MiApp.DTOs=458ab02046eaf03faeda10389dcf634045275950",
-                                         "lastCheckedAtUtc":  "2026-12-14T21:41:17.636Z",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "e67109e42d421554c197775cc8c4fa557b548064",
-                                    "mergedAtUtc":  "2026-12-14T21:37:48Z"
-                                },
-                      "opsNew":  "done",
-                      "opsArchive":  "pending",
-                      "status":  "merged"
-                  }
-              ],
-    "dependencyResolution":  {
-                                 "schemaVersion":  "1.0",
-                                 "resolvedAtUtc":  "2026-12-13T16:16:50.6308576Z",
-                                 "source":  "scrum-508-refinement",
-                                 "entries":  [
-                                                 {
-                                                     "repo":  "DocuArchi.Api",
-                                                     "purpose":  "development_dependency",
-                                                     "selection":  "merged_base",
-                                                     "remote":  "https://github.com/miguelurueta/DocuArchi.Api.git",
-                                                     "sha":  "d91993e76f9ce940cf92753b3bf0744cfeff6248",
-                                                     "pr":  {
-                                                                "number":  null,
-                                                                "url":  "",
-                                                                "headSha":  "",
-                                                                "state":  "merged"
-                                                            },
-                                                     "reasonCode":  "MERGED_BASELINE"
-                                                 },
-                                                 {
-                                                     "repo":  "MiApp.DTOs",
-                                                     "purpose":  "development_dependency",
-                                                     "selection":  "merged_base",
-                                                     "remote":  "https://github.com/miguelurueta/MiApp.DTOs.git",
-                                                     "sha":  "afb0e0942f75dd24fe21c86056278bfdea377c3a",
-                                                     "pr":  {
-                                                                "number":  null,
-                                                                "url":  "",
-                                                                "headSha":  "",
-                                                                "state":  "merged"
-                                                            },
-                                                     "reasonCode":  "MERGED_BASELINE"
-                                                 },
-                                                 {
-                                                     "repo":  "MiApp.Models",
-                                                     "purpose":  "development_dependency",
-                                                     "selection":  "merged_base",
-                                                     "remote":  "https://github.com/miguelurueta/MiApp.Models.git",
-                                                     "sha":  "b70aa224a1fde396d353fef5a6f92fc04d1f55f3",
-                                                     "pr":  {
-                                                                "number":  null,
-                                                                "url":  "",
-                                                                "headSha":  "",
-                                                                "state":  "merged"
-                                                            },
-                                                     "reasonCode":  "MERGED_BASELINE"
-                                                 },
-                                                 {
-                                                     "repo":  "MiApp.Repository",
-                                                     "purpose":  "development_dependency",
-                                                     "selection":  "merged_base",
-                                                     "remote":  "https://github.com/miguelurueta/MiApp.Repository.git",
-                                                     "sha":  "58fa487a3edc1a12194a9eda84d4885ad931cc1d",
-                                                     "pr":  {
-                                                                "number":  null,
-                                                                "url":  "",
-                                                                "headSha":  "",
-                                                                "state":  "merged"
-                                                            },
-                                                     "reasonCode":  "MERGED_BASELINE"
-                                                 },
-                                                 {
-                                                     "repo":  "MiApp.Services",
-                                                     "purpose":  "development_dependency",
-                                                     "selection":  "merged_base",
-                                                     "remote":  "https://github.com/miguelurueta/MiApp.Services.git",
-                                                     "sha":  "ba921b0f4ca50227eb589360bb0f4ccaaa731790",
-                                                     "pr":  {
-                                                                "number":  null,
-                                                                "url":  "",
-                                                                "headSha":  "",
-                                                                "state":  "merged"
-                                                            },
-                                                     "reasonCode":  "MERGED_BASELINE"
-                                                 }
-                                             ]
-                             },
-    "localDelivery":  {
-                          "schemaVersion":  "1.0",
-                          "policy":  "required",
-                          "destination":  "catalog_primary_checkouts",
-                          "development":  "pending",
-                          "final":  "pending"
-                      },
-    "archive":  {
-                    "branch":  "archive/scrum-508-prompt-arquitect-nico-preferencias-perso",
-                    "archiveCommitSha":  "",
-                    "commitSha":  "",
-                    "state":  "prepared",
-                    "prNumber":  "",
-                    "remoteVerifiedAtUtc":  "",
-                    "prUrl":  "",
-                    "worktreePath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj-archive\\scrum-508",
-                    "preparedAtUtc":  "2026-12-14T23:34:05.5345531Z"
-                }
+{
+  "schemaVersion": "1.1",
+  "issueKey": "SCRUM-508",
+  "changeName": "scrum-508-prompt-arquitect-nico-preferencias-perso",
+  "phase": "publishing",
+  "flowRunId": "679ea271e24c41509d4b5de00573522f",
+  "topologyTemplate": "none",
+  "createdAtUtc": "2026-12-13T15:22:10.2336953Z",
+  "updatedAtUtc": "2026-12-14T23:46:40.012Z",
+  "repos": [
+    {
+      "name": "DocuArchi.Api",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "endpoints autenticados, frontera de errores, DI y OpenAPI",
+      "dependsOn": [
+        "MiApp.DTOs",
+        "MiApp.Models",
+        "MiApp.Repository",
+        "MiApp.Services"
+      ],
+      "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso",
+      "pr": {
+        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/276",
+        "number": 276,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "49404094705",
+        "conclusion": "success",
+        "dependencySha": "MiApp.DTOs=458ab02046eaf03faeda10389dcf634045275950;MiApp.Models=e67109e42d421554c197775cc8c4fa557b548064;MiApp.Repository=6c2a018bc057efcb6397faa5e412d5367785ff40;MiApp.Services=45a32a4111aaad6cb56e200549100e3d12186a4b",
+        "lastCheckedAtUtc": "2026-12-14T22:13:15.204Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "20bc26338af01d62f86a56b35430f0f7b23abf2e",
+        "mergedAtUtc": "2026-12-14T22:13:11Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "done",
+      "status": "archived"
+    },
+    {
+      "name": "DocuArchiCore",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "coordinacion, pruebas integradas y documentacion SCRUM-508",
+      "dependsOn": [
+        "MiApp.DTOs",
+        "MiApp.Models",
+        "MiApp.Repository",
+        "MiApp.Services",
+        "DocuArchi.Api"
+      ],
+      "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso",
+      "pr": {
+        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/813",
+        "number": 813,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "full_reconstruct",
+        "runId": "49407526446",
+        "conclusion": "success",
+        "dependencySha": "DocuArchi.Api=20bc26338af01d62f86a56b35430f0f7b23abf2e;MiApp.DTOs=458ab02046eaf03faeda10389dcf634045275950;MiApp.Models=e67109e42d421554c197775cc8c4fa557b548064;MiApp.Repository=6c2a018bc057efcb6397faa5e412d5367785ff40;MiApp.Services=45a32a4111aaad6cb56e200549100e3d12186a4b",
+        "lastCheckedAtUtc": "2026-12-14T23:46:40.011Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "03210d16f0a68df50c0ff6d8a279ebf558562604",
+        "mergedAtUtc": "2026-12-14T23:20:35Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "done",
+      "status": "archived"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "impact": "no",
+      "impactType": "no_code_change",
+      "reason": "solo consulta (sin cambios)",
+      "dependsOn": [],
+      "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "n/a",
+      "opsArchive": "n/a",
+      "status": "n_a"
+    },
+    {
+      "name": "DocuArchiCore.Web",
+      "impact": "no",
+      "impactType": "no_code_change",
+      "reason": "solo consulta (sin cambios)",
+      "dependsOn": [],
+      "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "n/a",
+      "opsArchive": "n/a",
+      "status": "n_a"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "contratos JSON estrictos de consulta y guardado",
+      "dependsOn": [],
+      "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/214",
+        "number": 214,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "49287581521",
+        "conclusion": "success",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "2026-12-14T21:41:17.554Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "458ab02046eaf03faeda10389dcf634045275950",
+        "mergedAtUtc": "2026-12-14T21:19:50Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "done",
+      "status": "archived"
+    },
+    {
+      "name": "MiApp.Services",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "propietario acreditado, validacion y caso de uso de preferencias",
+      "dependsOn": [
+        "MiApp.DTOs",
+        "MiApp.Models",
+        "MiApp.Repository"
+      ],
+      "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/349",
+        "number": 349,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "49402380864",
+        "conclusion": "success",
+        "dependencySha": "MiApp.DTOs=458ab02046eaf03faeda10389dcf634045275950;MiApp.Models=e67109e42d421554c197775cc8c4fa557b548064;MiApp.Repository=6c2a018bc057efcb6397faa5e412d5367785ff40",
+        "lastCheckedAtUtc": "2026-12-14T22:03:07.238Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "45a32a4111aaad6cb56e200549100e3d12186a4b",
+        "mergedAtUtc": "2026-12-14T22:03:03Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "done",
+      "status": "archived"
+    },
+    {
+      "name": "MiApp.Repository",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "vinculos de identidad y persistencia transaccional de revision",
+      "dependsOn": [
+        "MiApp.DTOs",
+        "MiApp.Models"
+      ],
+      "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/239",
+        "number": 239,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "49399449282",
+        "conclusion": "success",
+        "dependencySha": "MiApp.DTOs=458ab02046eaf03faeda10389dcf634045275950;MiApp.Models=e67109e42d421554c197775cc8c4fa557b548064",
+        "lastCheckedAtUtc": "2026-12-14T21:51:20.380Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "6c2a018bc057efcb6397faa5e412d5367785ff40",
+        "mergedAtUtc": "2026-12-14T21:51:17Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "done",
+      "status": "archived"
+    },
+    {
+      "name": "MiApp.Models",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "modelo interno de preferencia vinculada al usuario de Gestion",
+      "dependsOn": [
+        "MiApp.DTOs"
+      ],
+      "branch": "scrum-508-prompt-arquitect-nico-preferencias-perso",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/155",
+        "number": 155,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "49396860143",
+        "conclusion": "success",
+        "dependencySha": "MiApp.DTOs=458ab02046eaf03faeda10389dcf634045275950",
+        "lastCheckedAtUtc": "2026-12-14T21:41:17.636Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "e67109e42d421554c197775cc8c4fa557b548064",
+        "mergedAtUtc": "2026-12-14T21:37:48Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "done",
+      "status": "archived"
+    }
+  ],
+  "dependencyResolution": {
+    "schemaVersion": "1.0",
+    "resolvedAtUtc": "2026-12-13T16:16:50.6308576Z",
+    "source": "scrum-508-refinement",
+    "entries": [
+      {
+        "repo": "DocuArchi.Api",
+        "purpose": "development_dependency",
+        "selection": "merged_base",
+        "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+        "sha": "d91993e76f9ce940cf92753b3bf0744cfeff6248",
+        "pr": {
+          "number": null,
+          "url": "",
+          "headSha": "",
+          "state": "merged"
+        },
+        "reasonCode": "MERGED_BASELINE"
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "purpose": "development_dependency",
+        "selection": "merged_base",
+        "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+        "sha": "afb0e0942f75dd24fe21c86056278bfdea377c3a",
+        "pr": {
+          "number": null,
+          "url": "",
+          "headSha": "",
+          "state": "merged"
+        },
+        "reasonCode": "MERGED_BASELINE"
+      },
+      {
+        "repo": "MiApp.Models",
+        "purpose": "development_dependency",
+        "selection": "merged_base",
+        "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+        "sha": "b70aa224a1fde396d353fef5a6f92fc04d1f55f3",
+        "pr": {
+          "number": null,
+          "url": "",
+          "headSha": "",
+          "state": "merged"
+        },
+        "reasonCode": "MERGED_BASELINE"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "purpose": "development_dependency",
+        "selection": "merged_base",
+        "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+        "sha": "58fa487a3edc1a12194a9eda84d4885ad931cc1d",
+        "pr": {
+          "number": null,
+          "url": "",
+          "headSha": "",
+          "state": "merged"
+        },
+        "reasonCode": "MERGED_BASELINE"
+      },
+      {
+        "repo": "MiApp.Services",
+        "purpose": "development_dependency",
+        "selection": "merged_base",
+        "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+        "sha": "ba921b0f4ca50227eb589360bb0f4ccaaa731790",
+        "pr": {
+          "number": null,
+          "url": "",
+          "headSha": "",
+          "state": "merged"
+        },
+        "reasonCode": "MERGED_BASELINE"
+      }
+    ]
+  },
+  "localDelivery": {
+    "schemaVersion": "1.0",
+    "policy": "required",
+    "destination": "catalog_primary_checkouts",
+    "development": "pending",
+    "final": "verified"
+  },
+  "archive": {
+    "branch": "archive/scrum-508-prompt-arquitect-nico-preferencias-perso",
+    "archiveCommitSha": "",
+    "commitSha": "",
+    "state": "prepared",
+    "prNumber": "",
+    "remoteVerifiedAtUtc": "",
+    "prUrl": "",
+    "worktreePath": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj-archive\\scrum-508",
+    "preparedAtUtc": "2026-12-14T23:34:05.5345531Z"
+  }
 }

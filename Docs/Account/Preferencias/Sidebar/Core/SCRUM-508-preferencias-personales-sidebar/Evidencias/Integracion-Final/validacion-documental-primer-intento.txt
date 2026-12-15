@@ -1,0 +1,16 @@
+powershell.exe : DOC_LOCAL_FAILED: DOC_DEPENDENCY: instalar dependencias locales con npm.cmd --prefix 
+Tools/documentation-tests ci; no 
+En línea: 2 Carácter: 1
++ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum508 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (DOC_LOCAL_FAILE...n-tests ci; no :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+se instala automáticamente
+En D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\jira-open\documentation-local.ps1: 58 Carácter: 64
++ ... 'passed') { throw ('DOC_LOCAL_FAILED: ' + (@($report.findings) -join  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (DOC_LOCAL_FAILE...automáticamente:String) [], RuntimeException
+    + FullyQualifiedErrorId : DOC_LOCAL_FAILED: DOC_DEPENDENCY: instalar dependencias locales con npm.cmd --prefix Too 
+   ls/documentation-tests ci; no se instala automáticamente
+ 

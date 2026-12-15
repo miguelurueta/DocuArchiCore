@@ -1,0 +1,78 @@
+{
+  "issueKey": "SCRUM-508",
+  "recordedAtUtc": "2026-12-15T11:48:17.761Z",
+  "archivePr": {
+    "number": 814,
+    "url": "https://github.com/miguelurueta/DocuArchiCore/pull/814",
+    "initialHead": "ac4a77256915d07fa91d27c27e4c8e0dcfbfb2ed"
+  },
+  "initialWrapper": {
+    "exitCode": 1,
+    "error": "NativeCommandError: git fetch escribió información normal en stderr.",
+    "remotePreparationVerified": true,
+    "correction": "El wrapper conserva stderr en el log y utiliza el exit code nativo; no se repite la preparación ni se usa un hook de prueba."
+  },
+  "workspaceGuard": {
+    "timestampUtc": "2026-12-14T23:34:05.4294250Z",
+    "mode": "strict",
+    "status": "WARN",
+    "exitCode": 0,
+    "warnings": 1427,
+    "newBlockingViolations": 0,
+    "durationMs": 327320
+  },
+  "currentStep": "Actualizar las tareas y evidencias verificadas dentro del mismo PR de archivo; CI y merge posteriores siguen pendientes.",
+  "documentaryReview": {
+    "initialStatus": "failed",
+    "initialCode": "DOC_DEPENDENCY",
+    "initialReason": "El checkout nuevo no incluye node_modules del validador.",
+    "resolution": "Se ejecuta la misma versión del validador del checkout primario, con sus dependencias instaladas, ConfigPath del archivo, RepoMapPath de los cinco checkouts revisados y ReportPath dentro del archivo. No se instalan dependencias ni se omiten controles.",
+    "validators": [
+      {
+        "file": "Tools/jira-open/documentation-local-command.ps1",
+        "sha256": "e7bb6f7e609c685959115591f55e3ba758e18c4b15958b630f751b7f166b9b75",
+        "identical": true
+      },
+      {
+        "file": "Tools/documentation-tests/validate-local.mjs",
+        "sha256": "5feb0c4c13bc45bf8734e259a0e8410d33d985c42d435bcbce4e0dc63ddf35b3",
+        "identical": true
+      },
+      {
+        "file": "Tools/documentation-tests/validate-radiography.mjs",
+        "sha256": "4c9d9974b2e58acd94df88c4cbe3613b7a287061d6a0d0bc0249d874ec910a53",
+        "identical": true
+      },
+      {
+        "file": "Tools/documentation-tests/package.json",
+        "sha256": "6173f59616a4186d5c5b9cd6e9110e7ba02fdaf3fa56a2766b047e449b64178d",
+        "identical": true
+      },
+      {
+        "file": "Tools/documentation-tests/package-lock.json",
+        "sha256": "6ade9409f478e205c5bad4160aa4f61f3a899beed735bb6e9802aff98c3fdbeb",
+        "identical": true
+      }
+    ],
+    "retry": {
+      "status": "passed",
+      "enterprise": "passed",
+      "sourceDigest": "c61f60cc52a519b0f51922993c8df09cb370d5eeeb5c75ce7121ba37db75593b",
+      "fingerprint": "a3fcada5774db1b5c1badd24d0d9c43d8f53628587cb41739ebd187063f0779a",
+      "firstAttemptOutput": "validacion-documental-primer-intento.txt",
+      "passedOutput": "validacion-documental-salida.txt"
+    },
+    "openSpec": {
+      "status": "passed",
+      "specifications": [
+        "account-sidebar-preferences",
+        "jira-scrum-508"
+      ],
+      "command": "openspec validate <capacidad> --type spec --strict",
+      "exitCodes": [
+        0,
+        0
+      ]
+    }
+  }
+}

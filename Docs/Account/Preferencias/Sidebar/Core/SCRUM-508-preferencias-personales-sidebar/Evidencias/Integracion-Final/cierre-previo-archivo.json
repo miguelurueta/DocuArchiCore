@@ -1,0 +1,129 @@
+{
+  "issueKey": "SCRUM-508",
+  "recordedAtUtc": "2026-12-14T23:46:40.022Z",
+  "core": {
+    "issueKey": "SCRUM-508",
+    "repo": "DocuArchiCore",
+    "pr": 813,
+    "url": "https://github.com/miguelurueta/DocuArchiCore/pull/813",
+    "headSha": "809e0c27df7e520576e182b35297c433eda5529c",
+    "merged": true,
+    "mergeSha": "03210d16f0a68df50c0ff6d8a279ebf558562604",
+    "mergedAtUtc": "2026-12-14T23:20:35Z",
+    "treeUnchanged": true,
+    "comparison": {
+      "base": "809e0c27df7e520576e182b35297c433eda5529c",
+      "head": "03210d16f0a68df50c0ff6d8a279ebf558562604",
+      "changedFiles": 0,
+      "mergeBaseSha": "809e0c27df7e520576e182b35297c433eda5529c"
+    },
+    "fullReconstructRunId": "49407526446",
+    "headChecks": [
+      {
+        "id": 49415994919,
+        "name": "Multi Repo Backend Build",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 49415994890,
+        "name": "opsxj-tooling-tests",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "verifiedAtUtc": "2026-12-14T23:20:38.884Z"
+  },
+  "localDelivery": {
+    "state": "verified",
+    "stage": "final",
+    "issueKey": "SCRUM-508",
+    "repos": [
+      {
+        "name": "DocuArchiCore",
+        "sha": "03210d16f0a68df50c0ff6d8a279ebf558562604",
+        "digest": "5b7b8dd2dbf672672c97c1353ffb73f92e3dd28eecf31a5f2a97a4feaf9de368"
+      },
+      {
+        "name": "DocuArchi.Api",
+        "sha": "20bc26338af01d62f86a56b35430f0f7b23abf2e",
+        "digest": "ccaa952480cf3467d49407297ee821ca92230e08c0abecce66d6a70a3e762ed1"
+      },
+      {
+        "name": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+      },
+      {
+        "name": "MiApp.DTOs",
+        "sha": "458ab02046eaf03faeda10389dcf634045275950",
+        "digest": "78f1005fd7d4f36c51552287e455781990a6c52514a0003de1ac1080e26308d8"
+      },
+      {
+        "name": "MiApp.Models",
+        "sha": "e67109e42d421554c197775cc8c4fa557b548064",
+        "digest": "6fa9443d25ad5f78e4b7114e328e2441fb71a58a88ab55a4dcbffb86d16b5312"
+      },
+      {
+        "name": "MiApp.Repository",
+        "sha": "6c2a018bc057efcb6397faa5e412d5367785ff40",
+        "digest": "65fd69efd570384c8691bbbeee46729603a5b9c0fa2f16378bdffee0a034aec7"
+      },
+      {
+        "name": "MiApp.Services",
+        "sha": "45a32a4111aaad6cb56e200549100e3d12186a4b",
+        "digest": "d3ced6f905b8cf36bf0b5c12afe736f64014d40509ee421958f4fb93f87d5375"
+      }
+    ],
+    "build": {
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+      "exitCode": 0
+    }
+  },
+  "fullReconstruct": {
+    "runId": "49407526446",
+    "unit": "sha256:fedd8386c04fdf5448fd681270c22a9e999c89ed6267af9c7605412b2b259609",
+    "materializedHeads": [
+      {
+        "repo": "DocuArchiCore",
+        "sha": "f89ca0fa9aedc98b9659332465a93bb5d4426a69"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "sha": "20bc26338af01d62f86a56b35430f0f7b23abf2e"
+      },
+      {
+        "repo": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "sha": "458ab02046eaf03faeda10389dcf634045275950"
+      },
+      {
+        "repo": "MiApp.Models",
+        "sha": "e67109e42d421554c197775cc8c4fa557b548064"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "sha": "6c2a018bc057efcb6397faa5e412d5367785ff40"
+      },
+      {
+        "repo": "MiApp.Services",
+        "sha": "45a32a4111aaad6cb56e200549100e3d12186a4b"
+      }
+    ]
+  },
+  "tasksCompleted": 42,
+  "archive": {
+    "branch": "archive/scrum-508-prompt-arquitect-nico-preferencias-perso",
+    "state": "prepared",
+    "jira": "pending_remote_verification"
+  },
+  "e2e": {
+    "historicalExecution": "2026-12-14T13-39-15.480Z",
+    "passed": 9,
+    "httpExchanges": 21,
+    "rerun": false
+  }
+}
