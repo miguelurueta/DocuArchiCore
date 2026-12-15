@@ -87,10 +87,59 @@ public sealed class StorageProcessingAdministrationServiceTests
     public async Task Falta_permiso_no_resuelve_base_ni_consulta_datos()
     {
         var fixture = new ContextoPrueba();
-        fixture.Current.Setup(x => x.HasPermission("gd.manager.configuracion")).Returns(false);
+        fixture.Current.Setup(x => x.HasPermission(PermisosAdministrativosProcesamientoAlmacenamiento.Consultar)).Returns(false);
         var error = await Assert.ThrowsAsync<StorageProcessingException>(() => fixture.Service.ConsultarPoliticaAsync(new()));
         Assert.Equal("STORAGE_PROCESSING_ADMIN_REQUIRED", error.Code);
         fixture.Connections.VerifyNoOtherCalls(); fixture.Policies.VerifyNoOtherCalls();
+    }
+
+    public static IEnumerable<object[]> MatrizCapacidades()
+    {
+        for (var operacion = 0; operacion < 9; operacion++)
+        {
+            for (var capacidades = 0; capacidades < 8; capacidades++)
+                yield return [operacion, capacidades, false];
+            yield return [operacion, 0, true];
+        }
+    }
+
+    [Theory]
+    [MemberData(nameof(MatrizCapacidades))]
+    public async Task Guarda_exige_solo_capacidad_de_la_operacion_y_rechaza_historico(int operacion, int capacidades, bool historico)
+    {
+        string[] catalogo = [PermisosAdministrativosProcesamientoAlmacenamiento.Consultar,
+            PermisosAdministrativosProcesamientoAlmacenamiento.Configurar, PermisosAdministrativosProcesamientoAlmacenamiento.Operar];
+        var permisos = catalogo.Where((_, indice) => (capacidades & (1 << indice)) != 0).ToList();
+        if (historico) permisos.Add("gd.manager.configuracion");
+        var fixture = new ContextoPrueba(permisos);
+        fixture.Connections.Setup(x => x.GetAvailableAliases()).Throws(new InvalidOperationException("AUTHORIZED_SCOPE_PROBE"));
+        int[] necesarios = [1, 2, 4, 1, 1, 4, 4, 1, 4];
+        Task Invocar() => operacion switch
+        {
+            0 => fixture.Service.ConsultarPoliticaAsync(new()),
+            1 => fixture.Service.ActualizarPoliticaAsync(new() { Mode = "disabled", ExpectedRevision = 0 }, "matrix"),
+            2 => fixture.Service.ActualizarPausaAsync(new() { Paused = true, ExpectedRevision = 0 }, "matrix"),
+            3 => fixture.Service.ConsultarIntencionesAsync(new() { Gabinete = "G" }),
+            4 => fixture.Service.ConsultarIntencionAsync(9),
+            5 => fixture.Service.SolicitarReintentoIntencionAsync(9, new() { ExpectedRevision = 1, IdempotencyKey = "matrix" }, "matrix"),
+            6 => fixture.Service.IniciarBackfillAsync(new() { Gabinete = "G", BatchSize = 25, IdempotencyKey = "matrix" }, "matrix"),
+            7 => fixture.Service.ConsultarOperacionAsync(new string('a', 32)),
+            8 => fixture.Service.ReanudarOperacionAsync(new string('a', 32), new() { ExpectedRevision = 1, IdempotencyKey = "matrix" }, "matrix"),
+            _ => throw new ArgumentOutOfRangeException(nameof(operacion))
+        };
+        if ((capacidades & necesarios[operacion]) != 0)
+        {
+            var error = await Assert.ThrowsAsync<InvalidOperationException>(Invocar);
+            Assert.Equal("AUTHORIZED_SCOPE_PROBE", error.Message);
+        }
+        else
+        {
+            var error = await Assert.ThrowsAsync<StorageProcessingException>(Invocar);
+            Assert.Equal("STORAGE_PROCESSING_ADMIN_REQUIRED", error.Code);
+            fixture.Connections.VerifyNoOtherCalls();
+        }
+        fixture.Policies.VerifyNoOtherCalls(); fixture.Reads.VerifyNoOtherCalls();
+        fixture.Operations.VerifyNoOtherCalls(); fixture.Versions.VerifyNoOtherCalls();
     }
 
     private sealed class ContextoPrueba
@@ -103,9 +152,11 @@ public sealed class StorageProcessingAdministrationServiceTests
         public readonly Mock<IStorageProcessingAdministrativeOperationRepository> Operations = new(MockBehavior.Strict);
         public readonly Mock<IStorageProcessingTextVersionService> Versions = new(MockBehavior.Strict);
         public StorageProcessingAdministrationService Service { get; }
-        public ContextoPrueba()
+        public ContextoPrueba(IEnumerable<string>? permisos = null)
         {
-            Current.Setup(x => x.HasPermission("gd.manager.configuracion")).Returns(true);
+            var disponibles = (permisos ?? [PermisosAdministrativosProcesamientoAlmacenamiento.Consultar,
+                PermisosAdministrativosProcesamientoAlmacenamiento.Configurar, PermisosAdministrativosProcesamientoAlmacenamiento.Operar]).ToArray();
+            Current.Setup(x => x.HasPermission(It.IsAny<string>())).Returns((string permiso) => disponibles.Contains(permiso, StringComparer.OrdinalIgnoreCase));
             Current.Setup(x => x.ResolveUsuarioIdOrThrow()).Returns(77);
             Current.Setup(x => x.ResolveAliasOrThrow()).Returns("DA");
             Connections.Setup(x => x.GetAvailableAliases()).Returns(["da"]);

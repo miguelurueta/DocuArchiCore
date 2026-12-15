@@ -4,6 +4,7 @@ using MiApp.DTOs.DTOs.Administracion.Seguridad.Rbac;
 using MiApp.Services.Service.Administracion.Seguridad.Rbac;
 using MiApp.Services.Service.Seguridad.Autorizacion.Constructoras;
 using MiApp.Services.Service.Seguridad.Autorizacion.Permisos;
+using MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud;
 using Moq;
 using System.Security.Claims;
 using Xunit;
@@ -12,6 +13,25 @@ namespace TramiteDiasVencimiento.Tests;
 
 public sealed class AdministracionClaimsProviderTests
 {
+    [Theory]
+    [InlineData(PermisosAdministrativosProcesamientoAlmacenamiento.Consultar)]
+    [InlineData(PermisosAdministrativosProcesamientoAlmacenamiento.Configurar)]
+    [InlineData(PermisosAdministrativosProcesamientoAlmacenamiento.Operar)]
+    public async Task Capacidades_de_procesamiento_se_emiten_como_perm_canonico_sin_duplicados(string permiso)
+    {
+        var rbac = new Mock<IRbacPermissionService>(MockBehavior.Strict);
+        rbac.Setup(x => x.ResolveEffectivePermissionsAsync(27, "DA")).ReturnsAsync(new EffectivePermissionsResolutionDto
+        {
+            SourceAvailable = true,
+            Permissions = [new EffectivePermissionDto { Code = permiso }, new EffectivePermissionDto { Code = permiso },
+                new EffectivePermissionDto { Code = permiso.ToLowerInvariant() }, new EffectivePermissionDto { Code = "gd.manager.configuracion" }]
+        });
+        var claims = await BuildProvider(rbac.Object).BuildAsync(27, " DA ");
+        var claim = Assert.Single(claims);
+        Assert.Equal("perm", claim.Type); Assert.Equal(permiso, claim.Value);
+        rbac.VerifyAll();
+    }
+
     [Fact]
     public async Task BuildAsync_emits_distinct_active_administrative_permissions_only()
     {

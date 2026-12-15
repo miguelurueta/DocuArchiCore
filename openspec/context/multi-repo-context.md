@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-12-15 10:37:14 -05:00
+- Generated: 2026-12-15 11:23:42 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -44,7 +44,7 @@
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
 - Branch: scrum-509-migrar-nueve-apis-administrativas-de-sto
-- Last commit: 18e469931 | 2026-12-15
+- Last commit: 67cbb581f | 2026-12-15
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:

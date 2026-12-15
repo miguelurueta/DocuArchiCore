@@ -93,7 +93,7 @@ Orden de corte: inventario de consumidores/perfiles -> catálogo -> asignaciones
 
 ### D-06 — Contrato HTTP y diagnóstico
 
-Conservar [Authorize] actual y StorageProcessingHttpBoundaryAttribute; no añadir políticas de middleware que cambien el 403 previo a MVC. Actualizar XML/remarks OpenAPI de las nueve acciones con el permiso exacto, sin atributos de autorización nuevos ni nueva DI.
+Conservar [Authorize] actual y StorageProcessingHttpBoundaryAttribute; no añadir políticas de middleware que cambien el 403 previo a MVC. Actualizar XML/remarks de las nueve acciones con el permiso exacto, sin atributos de autorización nuevos. Program.cs no incorpora XML a Swagger: publicar las capacidades mediante StorageProcessingPermissionsOperationFilter, limitado a este controlador y registrado con ConfigureSwaggerGen dentro del módulo existente. Esta configuración solo publica metadatos OpenAPI; no registra políticas, handlers ni otro servicio de autorización. D10/D11 conservan su descripción y autorización documental.
 
 Mantener URLs, DTOs, casing, headers, Location/statusUrl, 401 existente, 403 STORAGE_PROCESSING_ADMIN_REQUIRED y 404 anti-enumeración documental. Comparar status/message/Code/UserMessage/meta.RequestId, no solo tipos C#.
 

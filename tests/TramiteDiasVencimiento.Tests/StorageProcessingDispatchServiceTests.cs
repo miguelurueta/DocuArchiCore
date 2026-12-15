@@ -56,7 +56,7 @@ public sealed class StorageProcessingDispatchServiceTests
     public async Task BackfillAdministration_RequiresExistingPermissionBeforeResolvingAnyBaseOrCabinet()
     {
         var actor=new Mock<MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ICurrentUserService>(MockBehavior.Strict);
-        actor.Setup(x=>x.HasPermission("gd.manager.configuracion")).Returns(false);
+        actor.Setup(x=>x.HasPermission(PermisosAdministrativosProcesamientoAlmacenamiento.Operar)).Returns(false);
         var identities=new Mock<IStorageProcessingIdentityResolver>(MockBehavior.Strict);
         var service=new StorageProcessingBackfillService(actor.Object,identities.Object,Options.Create(new StorageProcessingOptions()),
             Options.Create(new StorageProcessingDispatchOptions()),new Mock<IStorageProcessingPolicyRepository>(MockBehavior.Strict).Object,

@@ -1,0 +1,217 @@
+{
+  "issueKey": "SCRUM-509",
+  "kind": "tested_local_candidate_build",
+  "status": "passed",
+  "recordedAtUtc": "2026-12-15T17:03:42.250Z",
+  "testExitCode": 0,
+  "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
+  "runnerInvocation": "node .tmp/run-scrum509-regression.cjs",
+  "sdkVersion": "10.0.401",
+  "regression": {
+    "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/resultado.json",
+    "sha256": "babb00ebda78ecdf020ff6a69903ba34c3aa7726075edecf4fab8de578d8a079",
+    "passed": 437,
+    "failed": 0,
+    "skipped": 0
+  },
+  "localSatelliteCommits": [
+    {
+      "repo": "MiApp.Services",
+      "sha": "176877f353dc478750f35cb213b90ca859b10f37",
+      "files": [
+        "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/PermisosAdministrativosProcesamientoAlmacenamiento.cs",
+        "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs",
+        "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillService.cs"
+      ],
+      "pushed": false
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "63429a2030f8311455fb74122f11fa2d19b06c0b",
+      "files": [
+        "Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingController.cs",
+        "Infrastructure/DependencyInjection/DocumentProcessingServiceCollectionExtensions.cs",
+        "Infrastructure/Swagger/StorageProcessingPermissionsOperationFilter.cs"
+      ],
+      "pushed": false
+    }
+  ],
+  "sources": [
+    {
+      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/PermisosAdministrativosProcesamientoAlmacenamiento.cs",
+      "sha256": "b912052482f2102e65116a1e2050538b46e927dc3f201f4c5a8151bd1d747148"
+    },
+    {
+      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs",
+      "sha256": "c5c99974aa29183ab7e0a9f53212d936c51dbc47c039da93d0eaa6fedf42bc17"
+    },
+    {
+      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillService.cs",
+      "sha256": "fda801846e7785e318204af3dec5f9148babb3f3967a4b94592602a33c30a403"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingController.cs",
+      "sha256": "a0c3b60a9a1722f6080115e6fc07b7708d87ee0f9893b3216452d229b63edc8d"
+    },
+    {
+      "path": "../DocuArchi.Api/Infrastructure/Swagger/StorageProcessingPermissionsOperationFilter.cs",
+      "sha256": "41644b67178db7f918c4b3ab11cba7404950b11228dda359e56ddaa056dd4587"
+    },
+    {
+      "path": "../DocuArchi.Api/Infrastructure/DependencyInjection/DocumentProcessingServiceCollectionExtensions.cs",
+      "sha256": "f2212a1b676d3ba19c031a354089d00ffba08e3ef4334607d2f6df94c287e6f0"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingHttpBoundaryAttribute.cs",
+      "sha256": "f55eccc0dfb89fecffe9042253cba74abe9e6e20bc523ba2759feb5963f4ca05"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/AdministracionClaimsProvider.cs",
+      "sha256": "982b42cf31592e0301d80b7e202caf6934b9c11d873eade8a493f6b52df5367a"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrationContractTests.cs",
+      "sha256": "7e9e0276692afcff2961aab2fe9b0857e2377437a09938e5e55166360e36eba8"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrationHttpTests.cs",
+      "sha256": "cb65a1dd7e259e96a2449805d7645991852b9edd32c6c1b468939a36d18d19bb"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrationMigrationTests.cs",
+      "sha256": "d84ee60f2a8caf8e112ba666001841d97f4aea149405ec10582196d86779960c"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrationServiceTests.cs",
+      "sha256": "76a177962b4f20e2e878a1628d2fc479f9b40d5fa3373ee7331eadb88ab019c3"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrativeBackfillTests.cs",
+      "sha256": "e1b29d0e598349e79f43610a99c69b9f84a2eb3b217714ba62f68f7cf651437d"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrativeOperationRepositoryTests.cs",
+      "sha256": "545a2e8d20659483034746fdf68b7caa772c9ecc6ae993a86c1aa96d48aacb68"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrativeReadTests.cs",
+      "sha256": "08aa686c9838eaed88d6d4f888e47a821847991e0fcdc1b0223437ca21a8f546"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrativeRetryTests.cs",
+      "sha256": "3ca05abb396d02b4326d28b327b7f68c67e89321dc405de064e31371a075de87"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdmissionTests.cs",
+      "sha256": "30b303d655f942b1ecd65213bfdc00404644ac5a54ab4adb49bccf23b6406aaa"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingBackfillAdmissionTests.cs",
+      "sha256": "2078298375851c17d2e27c46b3f6bbfc336ae7de20a05cb2370c49434a4a4e73"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingDispatchHttpTests.cs",
+      "sha256": "d40bb8c95c1a1cdcf234ac9844db0d9ed30f1de8ff28cd68eeb2bd5c1180e484"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingDispatchPipelineTests.cs",
+      "sha256": "07bf0491a46b2a439328b39f0e6a1acbb3f9b35ad0cc9ad5582a8748bb4f5efc"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingDispatchRepositoryTests.cs",
+      "sha256": "ac16d8235b4d09a9da581e2745547799296667d90e9222ef6e0ae6762094e50c"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingDispatchServiceTests.cs",
+      "sha256": "b12833acfc3cedcffe30de8cbffbcfe040d88b16f63dd76ac6f837f54709b495"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingDomainTests.cs",
+      "sha256": "30795f101ba7617f700bb82b1517db95eeb2fd73555a8d56a4d9b626716fe8a9"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingHostedTests.cs",
+      "sha256": "4c7c768817cc0195aa2ca32a797df5bfd1648cb7f00302a25f5cedb9bb343473"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingHttpTests.cs",
+      "sha256": "8154afd52201903433b8c65b29307c16b6fea9d02445b28a9413f9bf791c73ce"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingMySqlTests.cs",
+      "sha256": "c33319eab443e13d22aad4e18b83fb4ff4fbbcc43f07a81880ac08720eca8b50"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingPermissionsSwaggerTests.cs",
+      "sha256": "a7c6cdbfa980d8d07bd0bca52312dd26bd1a36f5b004bc84308b333a1b018743"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingReadAuthorizationTests.cs",
+      "sha256": "92680a7f7a2946b7c2f209f53c2113e35a967b1ea271dc12e9b399663109f702"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingRecoveryMySqlTests.cs",
+      "sha256": "9d6d8c8394ebafcd5cd5f174096dfc41d114411e9c75402f354d8a7a9dcfea97"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingTextQueryRepositoryTests.cs",
+      "sha256": "5ffecd5f540349bad033f786e86ec7017a9d421387f9cda5871c4d9ad67fb71e"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingTextQueryServiceTests.cs",
+      "sha256": "97e37d291c289930341abf47751166dd770e86322dc48d30584902067a4b9ec0"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingTextVersionServiceTests.cs",
+      "sha256": "edff3c511e3cb428a3a05cfad66c26435d94f6796bab986829e45800a630de71"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/AdministracionClaimsProviderTests.cs",
+      "sha256": "1a8d451d2b133583b36e5f0eefbb09fb25befd7f5fb4c0728c383da5407b662f"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/RbacPermissionServiceTests.cs",
+      "sha256": "2cacf00c2fcc20b5c35d6a8240b0688421383a4c8ce4d0803b16dbf29cb23874"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/CurrentUserServiceTests.cs",
+      "sha256": "8c20cd4f551a5a52bd7fc4294e92ea57c559082a87e709313d38bb634449b739"
+    }
+  ],
+  "assemblies": [
+    {
+      "path": ".tmp/scrum509-artifacts/bin/DocuArchi.Api/debug/DocuArchi.Api.dll",
+      "sha256": "96f0f832f47144e2b5ac6c325f9a8b722f4dd932e26e6fa488d024926ea8a992"
+    },
+    {
+      "path": ".tmp/scrum509-artifacts/bin/DocuArchiCore.Abstractions/debug/DocuArchiCore.Abstractions.dll",
+      "sha256": "4d0fc3d2a3f94f05afdb734913f708a6176674452ed18441006a22f73baa4143"
+    },
+    {
+      "path": ".tmp/scrum509-artifacts/bin/MiApp.DTOs/debug/MiApp.DTOs.dll",
+      "sha256": "85c3263fc3d900f5154a680adfd125428abf03e603490e3f2c16718ace2522c6"
+    },
+    {
+      "path": ".tmp/scrum509-artifacts/bin/MiApp.Models/debug/MiApp.Models.dll",
+      "sha256": "ec60de002e6450fe77fbf093c8c4e47a5c065e94576ac71680a24548dceb0b44"
+    },
+    {
+      "path": ".tmp/scrum509-artifacts/bin/MiApp.Repository/debug/MiApp.Repository.dll",
+      "sha256": "f9bdc55461e019cf0fd57c67fabab85783ce6368c2577f0469fa713d6d103894"
+    },
+    {
+      "path": ".tmp/scrum509-artifacts/bin/MiApp.Services/debug/MiApp.Services.dll",
+      "sha256": "672ea00b1a84ce9190f9cbb2584f149948028f7a35f2be0b9acd6833bbaec560"
+    },
+    {
+      "path": ".tmp/scrum509-artifacts/bin/TramiteDiasVencimiento.Tests/debug/TramiteDiasVencimiento.Tests.dll",
+      "sha256": "cdbdcc38ca28b16f4e41c56a72337276b53f8f775515cb4cc954f7c4da1a547f"
+    }
+  ],
+  "limitations": [
+    "Not a final seven-SHA build manifest",
+    "Not published or merged",
+    "Development/final local-delivery checkpoints pending",
+    "E2E pending"
+  ]
+}

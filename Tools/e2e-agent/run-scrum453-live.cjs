@@ -10,6 +10,11 @@ const { once } = require('node:events');
 const { parseJsonc } = require('./src/parseLocalJsonc.cjs');
 const root = path.resolve(__dirname, '../..');
 const api = path.resolve(root, '../DocuArchi.Api');
+const scrum509 = process.argv.includes('--scrum509');
+const issueKey = scrum509 ? 'SCRUM-509' : 'SCRUM-453';
+const administrativePermissions = scrum509 ? [
+  'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR', 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR', 'ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR'
+] : ['gd.manager.configuracion'];
 function check(value, code) { if (!value) throw new Error('SCRUM453_' + code); }
 function setting(key) {
   for (const file of ['appsettings.Development.json', 'appsettings.Production.json', 'appsettings.json']) {
@@ -60,7 +65,7 @@ check(process.argv.includes('--live'), 'EXPLICIT_LIVE_REQUIRED');
 async function main() {
   const runId = 'scrum453-live-' + crypto.randomUUID();
   const database = 'scrum453_e2e_' + crypto.randomBytes(16).toString('hex');
-  const owned = path.join(root, '.tmp', 'scrum453', runId);
+  const owned = path.join(root, '.tmp', scrum509 ? 'scrum509-e2e' : 'scrum453', runId);
   fs.mkdirSync(owned, { recursive: true });
   // Legacy system1rut has a short VARCHAR path. Use an owned short temp root
   // rather than changing that legacy schema for the test.
@@ -72,9 +77,22 @@ async function main() {
   const cabinet = 'ra_e2e453_documents';
   const sourceCabinet = 'CORRESPO';
   let child, created = false; const secondDatabase = database + "_other";
-  const result = { runId, startedAt: new Date().toISOString(), outcome: 'running', mysqlVersion: schema.version,
+  const result = { issueKey, runId, startedAt: new Date().toISOString(), outcome: 'running', mysqlVersion: schema.version,
+    authentication: { mode: 'synthetic_signed_jwt_isolated_host', normalLoginProved: false, administrativePermissions },
+    syntheticDocuments: true, existingDataE2E: false,
     boundary: 'external API process + authenticated HTTP storage + automatic hosted OCR/Office + HTTP job lookup',
     mocks: false, manuallyInvokedWorkers: false, sourceDatabaseMutated: false, documents: [], http: [], endpoints: [], flows: [] };
+  function snapshotDatabase() {
+    const metadata = db("SELECT TABLE_NAME AS tableName,COLUMN_NAME AS columnName,ORDINAL_POSITION AS position FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND (TABLE_NAME LIKE 'ra_docproc_storage_%' OR TABLE_NAME IN ('ra_docproc_job','ra_ocr_job','ra_office_job','permisos_usuarios_gabinetes')) ORDER BY TABLE_NAME,ORDINAL_POSITION");
+    const safeColumns = new Set(['id','scope_key','cabinet','document_id','status','revision','last_error_code','processed_count','skipped_count','failed_count','last_document_id','upper_document_id','actor_id','request_id','created_at','updated_at','operation_id','kind','target_id','manifest_id','intent_id','manifest_file_id','docproc_job_id','ocr_job_id','office_job_id','checkpoint_version','paused','mode','profile_key','updated_by','USUARIOS_DA_Clave_Usuario','NOMBRE_GABINETE','CONSULTA_IMAGEN']);
+    const tables = [...new Set(metadata.map(row => row.tableName))];
+    return tables.flatMap(table => {
+      const selected = metadata.filter(row => row.tableName === table && safeColumns.has(row.columnName)).map(row => row.columnName);
+      if (!selected.length) return [];
+      const sql = 'SELECT ' + selected.map(identifier).join(',') + ' FROM ' + identifier(table) + ' ORDER BY ' + selected.map(identifier).join(',');
+      return [{ table, columns: selected, sql, rows: db(sql) }];
+    });
+  }
   try {
     activeStage='create_owned_database';
     query('CREATE DATABASE ' + identifier(database) + ' CHARACTER SET utf8 COLLATE utf8_bin'); created = true;
@@ -130,6 +148,7 @@ async function main() {
     batch(ownTables.map(table => 'CREATE TABLE ' + identifier(table) + ' LIKE ' + identifier(database) + '.' + identifier(table)), secondConnection);
     batch(['system1','system1rut','detalle_gabienete','disco_detalle'].map(table => 'INSERT INTO '+identifier(table)+' SELECT * FROM '+identifier(database)+'.'+identifier(table)),secondConnection);
     batch(['INSERT INTO permisos_usuarios_gabinetes(USUARIOS_DA_Clave_Usuario,NOMBRE_GABINETE,CONSULTA_IMAGEN) VALUES(42,'+literal(cabinet)+',0)'],secondConnection);
+    if (scrum509) result.databaseBefore = snapshotDatabase();
     console.log('SCRUM453_ISOLATED_FIXTURE_READY');
     const listener = net.createServer(); listener.listen(0, '127.0.0.1'); await once(listener, 'listening');
     const baseUrl = 'http://127.0.0.1:' + listener.address().port; await new Promise(resolve => listener.close(resolve));
@@ -186,9 +205,20 @@ async function main() {
     const token = jwt(signingKey);
     async function request(method, route, body, extra={}) {
       const start=Date.now();
-      const response=await fetch(baseUrl+route,{method,headers:{...(extra['X-Anonymous']?{}:{Authorization:'Bearer '+(extra['X-Test-Token']??token)}),'Content-Type':'application/json',...extra},body:body===undefined?undefined:Buffer.isBuffer(body)?body:JSON.stringify(body),signal:AbortSignal.timeout(120000)});
+      const {'X-Anonymous':anonymous,'X-Test-Token':testToken,...publicHeaders}=extra;
+      const correlationId=runId+'-'+result.http.length;
+      const response=await fetch(baseUrl+route,{method,headers:{...(anonymous?{}:{Authorization:'Bearer '+(testToken??token)}),'Content-Type':'application/json','X-Correlation-ID':correlationId,...publicHeaders},body:body===undefined?undefined:Buffer.isBuffer(body)?body:JSON.stringify(body),signal:AbortSignal.timeout(120000)});
       const raw=await response.text(); const json=raw?JSON.parse(raw):{};
+      let actualInput = body ?? null;
+      if (scrum509 && Buffer.isBuffer(body)) {
+        const inputFolder=path.join(owned,'entradas');fs.mkdirSync(inputFolder,{recursive:true});
+        const file=path.join(inputFolder,sha(body)+'.bin');fs.writeFileSync(file,body);
+        actualInput={binaryFile:path.relative(owned,file),length:body.length,sha256:sha(body)};
+      }
       result.http.push({method,path:route,status:response.status,success:json.success,requestId:json.meta?.RequestId??json.meta?.requestId,durationMs:Date.now()-start,
+        ...(scrum509 ? { input:{body:actualInput,headers:{'Content-Type':publicHeaders['Content-Type']??'application/json','X-Correlation-ID':correlationId},authenticated:!anonymous,
+          claims:anonymous?null:JSON.parse(Buffer.from((testToken??token).split('.')[1],'base64url').toString('utf8'))},
+          output:{body:json,headers:{'Content-Type':response.headers.get('Content-Type'),'X-Correlation-ID':response.headers.get('X-Correlation-ID'),Location:response.headers.get('Location')}} } : {}),
         codes:(json.errors??[]).map(error=>error.Code).filter(code=>/^[A-Z0-9_]{1,100}$/.test(code??'')),technicalCode:json.meta?.Metadata?.TechnicalCode,
         ...(method==='GET'&&route.startsWith('/api/document-processing/storage/operations/')&&json.data?{durableState:Object.fromEntries(['status','revision','processedCount','skippedCount','failedCount','checkpoint'].map(key=>[key,json.data[key]]))}:{})});
       return {status:response.status,json,location:response.headers.get("Location")};
@@ -487,6 +517,10 @@ async function main() {
     if(child?.exitCode===null&&child.signalCode===null) { child.kill(); await Promise.race([once(child,'exit'),new Promise(resolve=>setTimeout(resolve,5000))]); }
     if(created) {
       activeStage='cleanup_owned_database';
+      if (scrum509) {
+        try { result.databaseAfter = snapshotDatabase(); }
+        catch { result.databaseSnapshotFailure = true; result.outcome = 'failed'; process.exitCode = 1; }
+      }
       check(/^scrum453_e2e_[a-f0-9]{32}$/.test(database),'OWNED_DATABASE_REQUIRED');
       check(/^scrum453_e2e_[a-f0-9]{32}_other$/.test(secondDatabase),'OWNED_SECOND_DATABASE_REQUIRED');
       query('DROP DATABASE IF EXISTS '+identifier(secondDatabase));query('DROP DATABASE '+identifier(database));result.ownedDatabaseRemoved=true;
@@ -512,7 +546,7 @@ function requireResponse(response,stage){
 function jwt(key,claims={}){
   const encode=value=>Buffer.from(JSON.stringify(value)).toString('base64url');
   const now=Math.floor(Date.now()/1000);
-  const content=encode({alg:'HS256',typ:'JWT'})+'.'+encode({iss:'scrum453-isolated',aud:'scrum453-isolated',sub:'7',usuarioid:'7',uid:'7',login:'scrum453-e2e',defaulalias:'DA',IdUsuarioDa:'42',perm:['gd.manager.configuracion'],...claims,iat:now,nbf:now-5,exp:now+1800});
+  const content=encode({alg:'HS256',typ:'JWT'})+'.'+encode({iss:'scrum453-isolated',aud:'scrum453-isolated',sub:'7',usuarioid:'7',uid:'7',login:'scrum453-e2e',defaulalias:'DA',IdUsuarioDa:'42',perm:administrativePermissions,...claims,iat:now,nbf:now-5,exp:now+1800});
   return content+'.'+crypto.createHmac('sha256',key).update(content).digest('base64url');
 }
 function textPdf(text){

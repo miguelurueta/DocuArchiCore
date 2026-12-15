@@ -66,3 +66,7 @@ Se adapta D-05 y RQ-08..RQ-11 a sus carpetas/propiedad, parámetros explícitos,
 ADM_OCR_ALMACENAMIENTO_CONSULTA ya está descrito como visibilidad de menú, módulo PROCESAMIENTO_DOCUMENTAL. No concede A01..A09 ni autoriza asignar automáticamente nuevas capacidades a ADMINISTRADOR. Se mantienen separados base, permisos, concesiones y membresías manuales.
 
 El push del commit de refinamiento 166fe1af8 fue interrumpido: GitHub confirmó que PR 815 seguía en 18e4699313deac4040c156288d529e3f9e6aafcf durante esta revisión. No presentar el refinamiento local como publicado hasta verificar su actualización remota.
+
+## Ajuste comprobado durante implementación (2026-12-15)
+
+Program.cs no incorpora comentarios XML en Swagger. D-06 y tarea 4.1 se concretan con un IOperationFilter limitado a StorageProcessingController y ConfigureSwaggerGen en el módulo existente; no cambia la autorización runtime. Se usa el ejecutor Node/PowerShell reutilizable para el ensayo SQL real en vez de duplicarlo en una prueba C#; tarea 2.6 conserva la misma verificación. El refinamiento estático inicial permanece como evidencia histórica de planificación. Las marcas actuales se respaldan en preflight, pruebas focales/HTTP y los 19 casos SQL aislados de la carpeta SCRUM-509. No acreditan E2E ni despliegue compartido.

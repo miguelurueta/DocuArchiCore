@@ -1,0 +1,75 @@
+{
+  "version_paquete": 1,
+  "nombre": "scrum-509-permisos-procesamiento-almacenamiento",
+  "estado": "validado_mysql_aislado_pendiente_despliegue",
+  "ejecucion_automatica": false,
+  "motor_objetivo": "MySQL 5.1+ / InnoDB; contrastar prevalidacion real",
+  "orden_referencia": [
+    "prevalidacion",
+    "capacidades",
+    "verificacion"
+  ],
+  "dependencias_externas": [
+    {
+      "id": "base-rbac",
+      "condicion": "Tablas RBAC y remit_dest_interno compatibles con la referencia revisada; no se reinstalan por este incremental."
+    },
+    {
+      "id": "perfil-seleccionado",
+      "condicion": "Perfil existente, activo y expresamente autorizado; no hay perfil o destinatario predeterminado."
+    }
+  ],
+  "archivos": [
+    {
+      "id": "prevalidacion",
+      "archivo": "00-prevalidacion.sql",
+      "tipo": "lectura",
+      "depende_de": [],
+      "propietario": "solo lectura",
+      "sha256": "9e911ca81f171e700af1e8694fa6af9c3eb0e222e7e796df5776d5e0f66c4404"
+    },
+    {
+      "id": "capacidades",
+      "archivo": "seguridad/01-registrar-permisos.sql",
+      "tipo": "dml_aplicacion",
+      "depende_de": [
+        "prevalidacion",
+        "externo:base-rbac"
+      ],
+      "propietario": "adm_permiso",
+      "sha256": "0b60d0564424cf38645467a0e4768436c28c33f8e0c55c81ef676376d3191311"
+    },
+    {
+      "id": "concesiones",
+      "archivo": "perfiles/02-asignaciones-explicitas.sql",
+      "tipo": "dml_aplicacion",
+      "depende_de": [
+        "capacidades",
+        "externo:perfil-seleccionado"
+      ],
+      "propietario": "adm_perfil_permiso",
+      "sha256": "eb760b2f2ed7dc6f46fef284d68f823366c6a27fd6580bd13c183228bb0edced",
+      "excluir_del_plan": true,
+      "motivo": "Requiere perfil, capacidades y confirmacion explicitos."
+    },
+    {
+      "id": "verificacion",
+      "archivo": "verificaciones/03-verificacion.sql",
+      "tipo": "lectura",
+      "depende_de": [
+        "capacidades"
+      ],
+      "propietario": "solo lectura",
+      "sha256": "abc5870df197195550be20c986da82031cacea14b376ea1a1efb8dbb976284f8"
+    }
+  ],
+  "referencias": [
+    {
+      "archivo": "rollback/04-rollback.md",
+      "tipo": "procedimiento_no_automatico",
+      "excluir_del_plan": true,
+      "sha256": "422cafe008112bb2aab0395f0cb50cea1f57caebcc1e3ba4d28ca8d742dd18b2"
+    }
+  ],
+  "evidencia_motor": "../Evidencias/Sql/2026-12-15T16-43-18-798Z-85dab3b5/resultado.json"
+}

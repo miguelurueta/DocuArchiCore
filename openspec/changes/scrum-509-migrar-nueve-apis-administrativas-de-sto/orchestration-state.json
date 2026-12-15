@@ -11,8 +11,8 @@
     {
       "name": "DocuArchi.Api",
       "impact": "yes",
-      "impactType": "traceability_only",
-      "reason": "previsto: metadatos OpenAPI de capacidades; PR al existir diff",
+      "impactType": "implementation_required",
+      "reason": "metadatos OpenAPI implementados y probados; commit local, PR pendiente",
       "dependsOn": [
         "MiApp.Services"
       ],
@@ -20,10 +20,10 @@
       "pr": {
         "url": "n/a",
         "number": null,
-        "state": "not_required"
+        "state": "waiting_dependencies"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "repo_build",
         "runId": "",
         "conclusion": "pending",
         "dependencySha": "",
@@ -37,7 +37,7 @@
       },
       "opsNew": "pending",
       "opsArchive": "pending",
-      "status": "tracked"
+      "status": "todo"
     },
     {
       "name": "DocuArchiCore",
@@ -161,17 +161,17 @@
     {
       "name": "MiApp.Services",
       "impact": "yes",
-      "impactType": "traceability_only",
-      "reason": "previsto: guardas granulares; PR al existir diff",
+      "impactType": "implementation_required",
+      "reason": "guardas granulares implementadas y probadas; commit local, PR pendiente",
       "dependsOn": [],
       "branch": "scrum-509-migrar-nueve-apis-administrativas-de-sto",
       "pr": {
         "url": "n/a",
         "number": null,
-        "state": "not_required"
+        "state": "planned"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "repo_build",
         "runId": "",
         "conclusion": "pending",
         "dependencySha": "",
@@ -185,7 +185,7 @@
       },
       "opsNew": "pending",
       "opsArchive": "pending",
-      "status": "tracked"
+      "status": "todo"
     },
     {
       "name": "MiApp.Repository",

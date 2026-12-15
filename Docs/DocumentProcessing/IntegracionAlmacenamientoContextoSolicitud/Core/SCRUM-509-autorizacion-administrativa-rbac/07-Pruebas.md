@@ -1,0 +1,27 @@
+# Pruebas y evidencia — SCRUM-509
+
+Estado al 2026-12-15: regresión focal y SQL aislado aprobados. E2E reutilizados y pruebas sobre datos existentes pendientes; no hay publicación, despliegue de permisos compartidos ni aprobación arquitectónica final.
+
+| Ejecución real | Resultado | Alcance y límite |
+|---|---|---|
+| Regresión integrada .NET | 437 Passed, 0 Failed, 0 NotExecuted | Services/API/contratos/Swagger/claims y suites MySQL existentes con conexión local suministrada. Mezcla pruebas unitarias, HTTP con dobles de datos e integración SQL aislada; no equivale a E2E de datos existentes. |
+| Guarda administrativa por HTTP Production | 36 intercambios dentro de las 437 | JWT validado, CurrentUserService y StorageProcessingAdministrationService reales; controlador, filtro, serializador y logs reales. Dependencias de datos estrictas: no hay lecturas/escrituras de negocio en las denegaciones. |
+| HTTP de administración y diagnóstico | 71 pruebas dentro de las 437 | Incluye las once rutas sin JWT, nueve acciones con capacidad ausente/incorrecta/histórica y compatibilidad de errores/correlación. Los escenarios heredados de diagnóstico usan dobles de casos de uso. |
+| Matriz de capacidades | 81 casos dentro de las 87 pruebas del servicio | Nueve acciones por ocho combinaciones, más nueve sesiones con solo permiso histórico. El caso permitido usa una sonda antes del acceso a datos; verifica elección de capacidad, no ejecución completa de negocio. |
+| Admisión de backfill | 13 dentro de las 437 | Start/Resume con OPERAR, rechazo previo a identidad, actor/requestId, correlación inválida y recorrido de página vacía sin sesión HTTP. La prueba de avance durable del worker debe completarse con el E2E reutilizado. |
+| Incremental SQL en MySQL 5.1.37 | 19 casos aprobados | Base propia con tablas compatibles y filas sintéticas. COMMIT visible en segunda conexión; ROLLBACK; idempotencia y rechazo preciso al primer error. La base temporal se eliminó. |
+| Primer ensayo del ejecutor SQL | Fallido, conservado | El conector rechazaba variables de usuario antes de la guarda. Se corrigió y se fortalecieron aserciones; sus rechazos iniciales no acreditan validaciones SQL. |
+
+Resultados por prueba, comando, tiempos, hashes de 35 fuentes y siete binarios: [resultado de regresión](Evidencias/Regresion/resultado.json). Resultado original: [TRX](Evidencias/Regresion/regresion-integrada.trx). Entradas JSON/cuerpos HTTP y salidas realmente observados de las 36 denegaciones: [intercambios HTTP](Evidencias/Regresion/intercambios-http.json). No son ejemplos redactados ni se almacenan JWT.
+
+SQL efectivos, salidas por sentencia y tablas antes/después: [ensayos SQL](Evidencias/Sql/README.md), [ejecución aprobada](Evidencias/Sql/2026-12-15T16-43-18-798Z-85dab3b5/resultado.json). Esos snapshots pertenecen a la base aislada identificada en el resultado. El [preflight de la base existente](Evidencias/Preflight/resultado.json) fue solo lectura y no sustituyó ese ensayo.
+
+Comando de regresión efectivamente ejecutado:
+
+```powershell
+dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter "FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests" --artifacts-path .tmp/scrum509-artifacts --logger "trx;LogFileName=regresion-integrada.trx" --results-directory .tmp/scrum509-results -v quiet
+```
+
+Se suministró `SCRUM450_TEST_ADMIN_CONNECTION` únicamente al entorno del proceso mediante `node .tmp/run-scrum509-regression.cjs`; su valor se omite. Los fixtures existentes crean y eliminan sus propias bases locales. La compilación aprobó con avisos del código histórico; no se declara ausencia de avisos ni ejecución de toda la solución.
+
+La evidencia conserva los commits padre de los worktrees ejecutados y hashes de sus bytes, no inventa commits finales. Los commits locales posteriores de Services/API contienen esos cambios: `176877f353dc478750f35cb213b90ca859b10f37` y `63429a2030f8311455fb74122f11fa2d19b06c0b`. Antes de publicar se deben comprobar nuevamente los hashes y completar los E2E, DOC, LEG, ERR y entrega local vigentes.
