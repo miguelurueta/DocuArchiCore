@@ -6,7 +6,7 @@
   "flowRunId": "679ea271e24c41509d4b5de00573522f",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-13T15:22:10.2336953Z",
-  "updatedAtUtc": "2026-12-14T22:47:29.878Z",
+  "updatedAtUtc": "2026-12-14T23:46:40.012Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -39,8 +39,8 @@
         "mergedAtUtc": "2026-12-14T22:13:11Z"
       },
       "opsNew": "done",
-      "opsArchive": "pending",
-      "status": "merged"
+      "opsArchive": "done",
+      "status": "archived"
     },
     {
       "name": "DocuArchiCore",
@@ -58,24 +58,24 @@
       "pr": {
         "url": "https://github.com/miguelurueta/DocuArchiCore/pull/813",
         "number": 813,
-        "state": "ready_to_merge"
+        "state": "merged"
       },
       "validation": {
         "mode": "full_reconstruct",
         "runId": "49407526446",
         "conclusion": "success",
         "dependencySha": "DocuArchi.Api=20bc26338af01d62f86a56b35430f0f7b23abf2e;MiApp.DTOs=458ab02046eaf03faeda10389dcf634045275950;MiApp.Models=e67109e42d421554c197775cc8c4fa557b548064;MiApp.Repository=6c2a018bc057efcb6397faa5e412d5367785ff40;MiApp.Services=45a32a4111aaad6cb56e200549100e3d12186a4b",
-        "lastCheckedAtUtc": "2026-12-14T22:47:29.876Z",
+        "lastCheckedAtUtc": "2026-12-14T23:46:40.011Z",
         "errorCode": "",
-        "nextAction": "CI final y atestacion de siete SHA aprobados; verificar los checks del head actual antes de fusionar Core."
+        "nextAction": ""
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "03210d16f0a68df50c0ff6d8a279ebf558562604",
+        "mergedAtUtc": "2026-12-14T23:20:35Z"
       },
       "opsNew": "done",
-      "opsArchive": "pending",
-      "status": "ready_to_merge"
+      "opsArchive": "done",
+      "status": "archived"
     },
     {
       "name": "DocuArchiCore.Abstractions",
@@ -161,8 +161,8 @@
         "mergedAtUtc": "2026-12-14T21:19:50Z"
       },
       "opsNew": "done",
-      "opsArchive": "pending",
-      "status": "merged"
+      "opsArchive": "done",
+      "status": "archived"
     },
     {
       "name": "MiApp.Services",
@@ -194,8 +194,8 @@
         "mergedAtUtc": "2026-12-14T22:03:03Z"
       },
       "opsNew": "done",
-      "opsArchive": "pending",
-      "status": "merged"
+      "opsArchive": "done",
+      "status": "archived"
     },
     {
       "name": "MiApp.Repository",
@@ -226,8 +226,8 @@
         "mergedAtUtc": "2026-12-14T21:51:17Z"
       },
       "opsNew": "done",
-      "opsArchive": "pending",
-      "status": "merged"
+      "opsArchive": "done",
+      "status": "archived"
     },
     {
       "name": "MiApp.Models",
@@ -257,8 +257,8 @@
         "mergedAtUtc": "2026-12-14T21:37:48Z"
       },
       "opsNew": "done",
-      "opsArchive": "pending",
-      "status": "merged"
+      "opsArchive": "done",
+      "status": "archived"
     }
   ],
   "dependencyResolution": {
@@ -343,17 +343,17 @@
     "policy": "required",
     "destination": "catalog_primary_checkouts",
     "development": "pending",
-    "final": "pending"
+    "final": "verified"
   },
   "archive": {
-    "state": "not_started",
-    "worktreePath": "",
-    "branch": "",
-    "prUrl": "",
-    "prNumber": "",
-    "commitSha": "",
+    "branch": "archive/scrum-508-prompt-arquitect-nico-preferencias-perso",
     "archiveCommitSha": "",
-    "preparedAtUtc": "",
-    "remoteVerifiedAtUtc": ""
+    "commitSha": "",
+    "state": "prepared",
+    "prNumber": "",
+    "remoteVerifiedAtUtc": "",
+    "prUrl": "",
+    "worktreePath": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj-archive\\scrum-508",
+    "preparedAtUtc": "2026-12-14T23:34:05.5345531Z"
   }
 }

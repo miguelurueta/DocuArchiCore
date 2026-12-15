@@ -1,10 +1,10 @@
 # Integración final — SCRUM-508
 
-Los cinco satélites están fusionados en el orden DTOs → Models → Repository → Services → API, con CI aprobado para cada head. El full_reconstruct de esta unidad aprobó en el run 49407526446. Core #813 espera los checks del head con el registro de esa evidencia antes de su fusión.
+Los cinco satélites están fusionados en el orden DTOs → Models → Repository → Services → API, con CI aprobado para cada head. El full_reconstruct de esta unidad aprobó en el run 49407526446. Core #813 quedó fusionado después de aprobar los checks del head que registra esa evidencia.
 
 | Repositorio | SHA fijado | Procedencia |
 |---|---|---|
-| DocuArchiCore | f89ca0fa9aedc98b9659332465a93bb5d4426a69 | snapshot funcional; PR #813 pendiente |
+| DocuArchiCore | f89ca0fa9aedc98b9659332465a93bb5d4426a69 | snapshot funcional; PR #813 fusionado |
 | DocuArchi.Api | 20bc26338af01d62f86a56b35430f0f7b23abf2e | [276](https://github.com/miguelurueta/DocuArchi.Api/pull/276) |
 | DocuArchiCore.Abstractions | d3208150e16bdebeeddbbb50b018fedd77f0fd65 | main sin cambios |
 | MiApp.DTOs | 458ab02046eaf03faeda10389dcf634045275950 | [214](https://github.com/miguelurueta/MiApp.DTOs/pull/214) |
@@ -24,4 +24,6 @@ Las 153 pruebas focales y el E2E real histórico (9/9 pasos, 21 intercambios HTT
 
 La primera publicación general se retomó con el conector GitHub: el publicador heredado solo busca PR abiertos y no reconoce el DTO ya fusionado. Se verificaron explícitamente heads, bases, CI y árboles antes y después de cada merge; no se alteró el grafo congelado ni se omitieron revisiones.
 
-Full_reconstruct final aprobado: [atestación remota](Evidencias/Integracion-Final/validation-attestation.json) y [contraste exacto de los siete SHA](Evidencias/Integracion-Final/verificacion-atestacion.json). Los perfiles backend, docs, e2e-node y opsxj aprobaron. E2E de Node es el perfil de pruebas del tooling; no representa una nueva ejecución contra las cuentas y tablas reales. Merge Core, entrega local final y archivo/Jira permanecen pendientes.
+Full_reconstruct final aprobado: [atestación remota](Evidencias/Integracion-Final/validation-attestation.json) y [contraste exacto de los siete SHA](Evidencias/Integracion-Final/verificacion-atestacion.json). Los perfiles backend, docs, e2e-node y opsxj aprobaron. E2E de Node es el perfil de pruebas del tooling; no representa una nueva ejecución contra las cuentas y tablas reales. Core #813 y la entrega local final están verificados: [merge](Evidencias/Integracion-Final/core-fusionado.json) y [siete destinos locales con build aprobado](Evidencias/Integracion-Final/entrega-local-final.json). El estado posterior de CI/merge del archivo y Jira se observa mediante el flujo canónico y opsxj:orchestrate:status; este registro conserva las comprobaciones previas al cierre remoto.
+
+Los cuatro TRX de ERR conservan además sus bytes originales en [ERR-Original](Evidencias/Integracion-Final/ERR-Original/recuperacion.json): XML en CRLF, texto capturado en LF y BOM UTF-8. La recuperación coincide con los SHA256 de la revisión previa y mantiene contenido, contadores y resultados. Sus copias binarias impiden conversiones de Git; no representa otra ejecución de pruebas.

@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-508`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | endpoints autenticados, frontera de errores, DI y OpenAPI | done | https://github.com/miguelurueta/DocuArchi.Api/pull/276 | pending | merged |
-| DocuArchiCore | yes | implementation_required | coordinacion, pruebas integradas y documentacion SCRUM-508 | done | https://github.com/miguelurueta/DocuArchiCore/pull/813 | pending | ready_to_merge |
+| DocuArchi.Api | yes | implementation_required | endpoints autenticados, frontera de errores, DI y OpenAPI | done | https://github.com/miguelurueta/DocuArchi.Api/pull/276 | done | archived |
+| DocuArchiCore | yes | implementation_required | coordinacion, pruebas integradas y documentacion SCRUM-508 | done | https://github.com/miguelurueta/DocuArchiCore/pull/813 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | contratos aditivos fusionados y verificados | done | https://github.com/miguelurueta/MiApp.DTOs/pull/214 | pending | merged |
-| MiApp.Services | yes | implementation_required | propietario acreditado, validacion y caso de uso de preferencias | done | https://github.com/miguelurueta/MiApp.Services/pull/349 | pending | merged |
-| MiApp.Repository | yes | implementation_required | vinculos de identidad y persistencia transaccional de revision | done | https://github.com/miguelurueta/MiApp.Repository/pull/239 | pending | merged |
-| MiApp.Models | yes | implementation_required | modelo interno de preferencia vinculado al usuario de Gestion | done | https://github.com/miguelurueta/MiApp.Models/pull/155 | pending | merged |
+| MiApp.DTOs | yes | implementation_required | contratos aditivos fusionados y verificados | done | https://github.com/miguelurueta/MiApp.DTOs/pull/214 | done | archived |
+| MiApp.Services | yes | implementation_required | propietario acreditado, validacion y caso de uso de preferencias | done | https://github.com/miguelurueta/MiApp.Services/pull/349 | done | archived |
+| MiApp.Repository | yes | implementation_required | vinculos de identidad y persistencia transaccional de revision | done | https://github.com/miguelurueta/MiApp.Repository/pull/239 | done | archived |
+| MiApp.Models | yes | implementation_required | modelo interno de preferencia vinculado al usuario de Gestion | done | https://github.com/miguelurueta/MiApp.Models/pull/155 | done | archived |
 
 ## Operating Rule
 
@@ -59,3 +59,6 @@ Source: scrum-508-refinement
 ## Unidad final integrada
 
 Las filas de Dependency Resolution conservan la selección histórica congelada del plan. El manifiesto final fija los merges reales de las dependencias; Core usa el último commit funcional y permite únicamente documentación/metadata posterior. Véase [integración final](../../../Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/10-Integracion.md). Full_reconstruct de esta unidad aprobado en el run 49407526446; atestacion descargada y contrastada contra los siete SHA. El merge Core espera los checks de la actualizacion exclusivamente operativa.
+## Cierre verificado antes de archivo
+
+Core #813 fusionado en 03210d16f0a68df50c0ff6d8a279ebf558562604, full_reconstruct 49407526446 aprobado y siete destinos locales verificados con build exit 0. Las tareas 10.4/10.5 se completan después de esos hechos. El PR de archivo, su CI y Jira se verifican remotamente por el flujo canónico.
