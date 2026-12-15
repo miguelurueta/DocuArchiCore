@@ -1,0 +1,64 @@
+{
+  "issueKey": "SCRUM-508",
+  "recordedAtUtc": "2026-12-15T12:19:04.626Z",
+  "newTestExecution": false,
+  "reason": "El checkout homogeneizó finales de línea de los TRX. Se reconstruye únicamente su representación original XML CRLF/texto LF/BOM a partir del contenido versionado; los cuatro SHA256 coinciden exactamente con los ya revisados. No cambian contenido XML, contadores ni resultados.",
+  "records": [
+    {
+      "originalPath": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-sidebar-continuacion.trx",
+      "artifactPath": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/ERR-Original/http-production-sidebar-continuacion.trx.bin",
+      "sha256": "54fbf8d008343fe3a0bf80ca12f9deb65b617445e5910ff705b7c5d022b341ac",
+      "sourceCommit": "809e0c27df7e520576e182b35297c433eda5529c",
+      "sourceBlobSha256": "522b7e7b722ab6a5a3689a97a198395a8df837cbeae4a6d31ac206b5528c2745",
+      "representation": {
+        "xmlLineEnding": "CRLF",
+        "capturedTextLineEnding": "LF",
+        "utf8Bom": true
+      },
+      "normalizedXmlUnchanged": true,
+      "counters": "<Counters total=\"29\" executed=\"29\" passed=\"29\" failed=\"0\" error=\"0\" timeout=\"0\" aborted=\"0\" inconclusive=\"0\" passedButRunAborted=\"0\" notRunnable=\"0\" notExecuted=\"0\" disconnected=\"0\" warning=\"0\" completed=\"0\" inProgress=\"0\" pending=\"0\" />"
+    },
+    {
+      "originalPath": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/http-production-mysql51-autorizada.trx",
+      "artifactPath": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/ERR-Original/http-production-mysql51-autorizada.trx.bin",
+      "sha256": "e90a78ef3ac049d12c9dd3b00160f1beae8893718f37e4428d37578e13e84bbb",
+      "sourceCommit": "809e0c27df7e520576e182b35297c433eda5529c",
+      "sourceBlobSha256": "d9f04a69525fa8cb4506586e6c8952e26441f5627e57e96c38ac61915290a359",
+      "representation": {
+        "xmlLineEnding": "CRLF",
+        "capturedTextLineEnding": "LF",
+        "utf8Bom": true
+      },
+      "normalizedXmlUnchanged": true,
+      "counters": "<Counters total=\"5\" executed=\"5\" passed=\"5\" failed=\"0\" error=\"0\" timeout=\"0\" aborted=\"0\" inconclusive=\"0\" passedButRunAborted=\"0\" notRunnable=\"0\" notExecuted=\"0\" disconnected=\"0\" warning=\"0\" completed=\"0\" inProgress=\"0\" pending=\"0\" />"
+    },
+    {
+      "originalPath": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/persistencia-fallos.trx",
+      "artifactPath": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/ERR-Original/persistencia-fallos.trx.bin",
+      "sha256": "fa57ff2bfd2ed657967432a18011cebd851cd9ec8d5e86b43680d18814a3ab32",
+      "sourceCommit": "809e0c27df7e520576e182b35297c433eda5529c",
+      "sourceBlobSha256": "e82189ec6174014676e8f666e636e3df0cb978de7648c3f174b3402d11dddf0b",
+      "representation": {
+        "xmlLineEnding": "CRLF",
+        "capturedTextLineEnding": "LF",
+        "utf8Bom": true
+      },
+      "normalizedXmlUnchanged": true,
+      "counters": "<Counters total=\"5\" executed=\"5\" passed=\"5\" failed=\"0\" error=\"0\" timeout=\"0\" aborted=\"0\" inconclusive=\"0\" passedButRunAborted=\"0\" notRunnable=\"0\" notExecuted=\"0\" disconnected=\"0\" warning=\"0\" completed=\"0\" inProgress=\"0\" pending=\"0\" />"
+    },
+    {
+      "originalPath": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Pruebas/composicion-openapi-sidebar.trx",
+      "artifactPath": "Docs/Account/Preferencias/Sidebar/Core/SCRUM-508-preferencias-personales-sidebar/Evidencias/Integracion-Final/ERR-Original/composicion-openapi-sidebar.trx.bin",
+      "sha256": "5403c5ec7a457a445e550de69ea0e51f499974441f789fe2ceb2371701fb343f",
+      "sourceCommit": "809e0c27df7e520576e182b35297c433eda5529c",
+      "sourceBlobSha256": "c35d22edff3aa9b4cda8f85f7789a7ff67f104af91500bf5d6b966390c601899",
+      "representation": {
+        "xmlLineEnding": "CRLF",
+        "capturedTextLineEnding": "LF",
+        "utf8Bom": true
+      },
+      "normalizedXmlUnchanged": true,
+      "counters": "<Counters total=\"3\" executed=\"3\" passed=\"3\" failed=\"0\" error=\"0\" timeout=\"0\" aborted=\"0\" inconclusive=\"0\" passedButRunAborted=\"0\" notRunnable=\"0\" notExecuted=\"0\" disconnected=\"0\" warning=\"0\" completed=\"0\" inProgress=\"0\" pending=\"0\" />"
+    }
+  ]
+}
