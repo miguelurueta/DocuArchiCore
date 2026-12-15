@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "kind": "external_sql_reference_review",
+  "issueKey": "SCRUM-509",
+  "recordedAtUtc": "2026-12-15T16:09:16.666Z",
+  "sourceRoot": "D:/imagenesda/GestorDocumental/Programa gestion documental/Documentacion Casos de uso/gestor documental/base de datos/bsd-base-modulo-admon-2026-08-06/sql-administracion-organizado",
+  "command": "python -B 'D:\\imagenesda\\GestorDocumental\\Programa gestion documental\\Documentacion Casos de uso\\gestor documental\\base de datos\\bsd-base-modulo-admon-2026-08-06\\sql-administracion-organizado\\validar-paquete.py' --verificar-hashes --plan",
+  "exitCode": 0,
+  "result": {
+    "estado": "passed",
+    "modo": "validacion_estatica_sin_base_de_datos",
+    "archivos_sql": 21,
+    "sentencias": 307,
+    "tablas": 8,
+    "claves_foraneas": 20,
+    "permisos": 17,
+    "perfiles": 2,
+    "menus": 7,
+    "hashes_verificados": true,
+    "plan_referencia": [
+      "00-prevalidacion.sql",
+      "base/001-tablas-rbac.sql",
+      "base/002-eventos-y-serializacion.sql",
+      "base/003-vista-auditoria.sql",
+      "base/004-inicializar-serializacion.sql",
+      "menus/administrador/001-instalar.sql",
+      "menus/contexto-historico/001-instalar.sql",
+      "menus/terceros/001-homonimia.sql",
+      "menus/procesamiento-documental/001-ocr-almacenamiento.sql",
+      "seguridad/001-capacidades-rbac.sql",
+      "menus/seguridad/001-administracion-perfiles.sql",
+      "perfiles/administrador/001-crear-perfil.sql",
+      "perfiles/admin-seguridad-rbac/001-crear-perfil.sql",
+      "perfiles/administrador/002-permisos-menu-base.sql",
+      "perfiles/administrador/003-permisos-contexto-historico.sql",
+      "perfiles/administrador/004-permisos-homonimia.sql",
+      "perfiles/administrador/005-permisos-ocr.sql",
+      "perfiles/admin-seguridad-rbac/002-permisos-gestion-rbac.sql",
+      "verificaciones/verificar-instalacion.sql"
+    ]
+  },
+  "sources": [
+    {
+      "path": "README.md",
+      "sha256": "947cd1e4482de0904079d2236d5aad1ef8dae67d7dd7ed4e993b18cc5c92ef25"
+    },
+    {
+      "path": "manifiesto.json",
+      "sha256": "2a365674bddf6db6ebf6833af9c9ab9380524d89445c7767a6b256a95da596c6"
+    },
+    {
+      "path": "inventario.json",
+      "sha256": "4242c8a7f5fa64240171b82c7c3070b08034cf51d704f581c8240beb9afdf659"
+    },
+    {
+      "path": "validar-paquete.py",
+      "sha256": "b3be1409121c48c293d61c8b9557cae1c1a640a2af381ae0d704e6a6528cee02"
+    },
+    {
+      "path": "00-prevalidacion.sql",
+      "sha256": "1ac9263cbe0211fae7a4b06cb0009992607311bdc65f201206a0763d3c55f902"
+    },
+    {
+      "path": "base/001-tablas-rbac.sql",
+      "sha256": "ba4a1025941f4a8d0a4ddba67f36c12b2d9e9ab5deab8f02dbc11ca62ad90907"
+    },
+    {
+      "path": "base/002-eventos-y-serializacion.sql",
+      "sha256": "02a7e69d1939542cc55fb7a22c4ff54c5906573b1acec1b36895a31e5de56b2b"
+    },
+    {
+      "path": "base/003-vista-auditoria.sql",
+      "sha256": "23e197bc7dde08da03b98e94380fd3f58f9226dbb0911198efc80c25d72e7926"
+    },
+    {
+      "path": "base/004-inicializar-serializacion.sql",
+      "sha256": "dc21b1eb6434fd0c467adee85d54ec393dc9fcb7f44a9824fba14e78a89ddaf2"
+    },
+    {
+      "path": "menus/administrador/001-instalar.sql",
+      "sha256": "7f37d3c5f0edbfcf8b965ffb42b90a64f56c12bc5ff2939ddfbae7e2c63572cd"
+    },
+    {
+      "path": "menus/contexto-historico/001-instalar.sql",
+      "sha256": "43a4bdf115b7e9dd8d4a6b455f0a4eda2e3d36a82536be5bb16a25dd3ca00977"
+    },
+    {
+      "path": "menus/terceros/001-homonimia.sql",
+      "sha256": "0eef6730307c8157bef5db3849876ab327d20acac96b55caa22010ceedb7b46c"
+    },
+    {
+      "path": "menus/procesamiento-documental/001-ocr-almacenamiento.sql",
+      "sha256": "82131e5e21ef3c8d2cf92769266278f7b9db4be502372aa80fab1eccca48cd32"
+    },
+    {
+      "path": "seguridad/001-capacidades-rbac.sql",
+      "sha256": "8a1d3b62e1d5d1856120f6f97b1b6d81aed88e2bb88051d58276d67c8da7315e"
+    },
+    {
+      "path": "menus/seguridad/001-administracion-perfiles.sql",
+      "sha256": "2b65f335d9806f4d67d7d45794c327614647f030d6e64f0502bf341cce710324"
+    },
+    {
+      "path": "perfiles/administrador/001-crear-perfil.sql",
+      "sha256": "fa74da6533a9d58c97fa56c24615f0a311342b02d47b4262ff6e39d54308a8bf"
+    },
+    {
+      "path": "perfiles/admin-seguridad-rbac/001-crear-perfil.sql",
+      "sha256": "cc45a0b1aabe524757bde64e817f81dc511337ba0daf96c0325b0b18bca2ab84"
+    },
+    {
+      "path": "perfiles/administrador/002-permisos-menu-base.sql",
+      "sha256": "2b606ecc3de02094a6ebfaa05b2bd6a8ef62238e2bab5f323549a278b6cbf988"
+    },
+    {
+      "path": "perfiles/administrador/003-permisos-contexto-historico.sql",
+      "sha256": "86d73b2dc813ebe157fa614d0f41f4f848989b19e47153eac254be73549c4d82"
+    },
+    {
+      "path": "perfiles/administrador/004-permisos-homonimia.sql",
+      "sha256": "66e49821b03d140da2a77651528197d302813c900a7a9225831e6c4ecd18023c"
+    },
+    {
+      "path": "perfiles/administrador/005-permisos-ocr.sql",
+      "sha256": "2fb6d113d10b3120b89af15e7c8355894bf6aa10fdc9d0c04aa20491eb7fc26f"
+    },
+    {
+      "path": "perfiles/admin-seguridad-rbac/002-permisos-gestion-rbac.sql",
+      "sha256": "3fcd5cd2a82b9ea9214721e7d7e7516e2b7f98442d076f16332735b86053e788"
+    },
+    {
+      "path": "operaciones-manuales/asignar-perfil-a-usuario.sql",
+      "sha256": "690520bd17d0f09ae538274e66019562be47685a571fe19fdd031a444f03a1e2"
+    },
+    {
+      "path": "verificaciones/verificar-instalacion.sql",
+      "sha256": "f07094f3b9259d18f0f8ecf351c7310d363bbab8fdd6d62b90e0f42b55d1a08e"
+    },
+    {
+      "path": "consultas/area-archivo.sql",
+      "sha256": "1b642da2eda43c671628cbac29485353f58c82f96ce934174d7dc60c67ae66a3"
+    }
+  ],
+  "externalFilesModified": false,
+  "databaseAccessed": false,
+  "sqlExecuted": false,
+  "implementationStatus": "planned",
+  "note": "Validación estática de la distribución de referencia. No acredita aplicación, pruebas E2E ni instalación de SCRUM-509."
+}

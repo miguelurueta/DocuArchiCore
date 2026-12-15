@@ -3,8 +3,8 @@
   "kind": "planning_validation",
   "status": "passed",
   "issueKey": "SCRUM-509",
-  "recordedAtUtc": "2026-12-15T15:49:16.620Z",
-  "contextHead": "18e4699313deac4040c156288d529e3f9e6aafcf",
+  "recordedAtUtc": "2026-12-15T16:09:20.199Z",
+  "contextHead": "166fe1af858b162cda9497317b5c9188d92e0fd7",
   "commands": [
     {
       "command": "openspec.cmd validate scrum-509-migrar-nueve-apis-administrativas-de-sto --strict",
@@ -41,17 +41,17 @@
       }
     ],
     "implementationTests": "not-run",
-    "validatedAtUtc": "2026-12-15T15:46:58.2008143Z"
+    "validatedAtUtc": "2026-12-15T16:09:20.0720254Z"
   },
   "coverage": {
     "decisions": 12,
     "requirements": 24,
     "scenarios": 24,
-    "totalTasks": 80,
+    "totalTasks": 81,
     "completed": 2,
-    "pending": 78,
+    "pending": 79,
     "complexity": {
-      "S": 44,
+      "S": 45,
       "M": 36,
       "L": 0
     },
@@ -82,6 +82,7 @@
         "2.4",
         "2.5",
         "2.6",
+        "2.7",
         "6.12",
         "7.17"
       ],
@@ -197,7 +198,8 @@
         "1.3",
         "2.1",
         "2.2",
-        "2.6"
+        "2.6",
+        "2.7"
       ],
       "RQ-02": [
         "1.4",
@@ -211,7 +213,8 @@
       "RQ-10": [
         "2.2",
         "2.4",
-        "2.6"
+        "2.6",
+        "2.7"
       ],
       "RQ-11": [
         "2.5",
@@ -353,15 +356,15 @@
     },
     {
       "path": "openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/design.md",
-      "sha256": "d83eb614b91be1febc61f5cfbf82155637a4fdddd9c6e2b5501d7cc8aa8ad053"
+      "sha256": "1dd9b3c558a69af5d79049b9d6d15d4e5702ad7577f3310d9467a9180ffa8340"
     },
     {
       "path": "openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/tasks.md",
-      "sha256": "68f670bad226cf80c3243dcc644380c86fbca0eb1387939786e1e22130367dd9"
+      "sha256": "74687a63bbc70272b986c728fe64ea00968a6f5cd624426c3a07fec8d90ef4de"
     },
     {
       "path": "openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/refinement.md",
-      "sha256": "d0605740296f3b82ff9801627b212eff43106cc4c185c79ffc900a56f538b05c"
+      "sha256": "9ecbb23c0c384b66d2e7f89ef2649ecd7f2698834eba5302c40c295c518db0be"
     },
     {
       "path": "openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/sync.md",
@@ -373,7 +376,15 @@
     },
     {
       "path": "openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/specs/storage-processing-administration-rbac/spec.md",
-      "sha256": "0a3400fcfcc507a2bfa762d44b9182fdc710027f5684ffe3b22ce42219ba89ae"
+      "sha256": "dfe53f0fed896a154196280b8cc97e5c6bd7957b202bfd9780c7c796df59d8a0"
+    },
+    {
+      "path": "openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/Evidencias/Refinamiento/Referencia-SQL-Administracion.md",
+      "sha256": "e21a1e5eb3ec11726aaa9d69fedf3ad501a2717866d7c9025e7d56a9ff40580e"
+    },
+    {
+      "path": "openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/Evidencias/Refinamiento/referencia-sql-administracion.json",
+      "sha256": "0672ea77d62d35e73eeead1a41f2487b8129f85b8ccee0d3e8d6516d87866f1e"
     },
     {
       "path": "openspec/context/multi-repo-context.md",

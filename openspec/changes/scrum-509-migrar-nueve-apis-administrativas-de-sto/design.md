@@ -73,7 +73,19 @@ Conservar alias/base y actor de sesión. No tomar actor/tenant/alias del body co
 
 Carpeta propia: Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/.
 
-Entregar Sql/00-preflight.sql, 01-registrar-permisos.sql, 02-asignaciones-explicitas.sql, 03-verificacion.sql y 04-rollback.md. Preflight comprueba esquema, versión/motores, tipos/índices y longitudes reales. Se reutilizan tablas RBAC; si faltan dependencias, bloquear y entregar su creación compatible antes de usarlas. No afirmar que ya se aplicaron.
+Fuente SQL proporcionada por el usuario: D:\imagenesda\GestorDocumental\Programa gestion documental\Documentacion Casos de uso\gestor documental\base de datos\bsd-base-modulo-admon-2026-08-06/sql-administracion-organizado. La revisión y hashes quedan en Evidencias/Refinamiento/Referencia-SQL-Administracion.md y referencia-sql-administracion.json. Adoptar su separación por responsabilidad en un incremental propio; no modificar el paquete externo ni ejecutar su consolidado como prerrequisito indiscriminado.
+
+Entregar Sql/00-prevalidacion.sql, Sql/seguridad/01-registrar-permisos.sql, Sql/perfiles/02-asignaciones-explicitas.sql, Sql/verificaciones/03-verificacion.sql y Sql/rollback/04-rollback.md. Añadir Sql/README.md, manifiesto.json e inventario.json con dependencias, propietario, tipo lectura/DML/rollback y SHA256. Mantener correspondencia con los cinco entregables del prompt original; cambia la ubicación, no el alcance.
+
+Prevalidar versión/motores, charset/collation, columnas/tipos/índices/FK y datos reales. El esquema de referencia usa InnoDB/latin1, adm_permiso.codigo VARCHAR(120) único y relaciones INT(10) UNSIGNED hacia remit_dest_interno; contrastarlo con SHOW CREATE TABLE del destino. IF NOT EXISTS no migra ni acredita compatibilidad. Si falta una dependencia base, identificar el instalador original y su hash antes del DML, sin recrear la base completa ni afirmar que se aplicó.
+
+Los tres permisos nuevos tendrán modulo PROCESAMIENTO_DOCUMENTAL. ADM_OCR_ALMACENAMIENTO_CONSULTA pertenece exclusivamente al menú existente y no habilita las APIs; tampoco se amplía el archivo de nueve capacidades reservadas ADM_RBAC_*. El archivo seguridad del incremental escribe solo adm_permiso; perfiles escribe solo concesiones en adm_perfil_permiso hacia perfiles existentes explícitos; no crear menús, perfiles ni membresías de usuarios por defecto.
+
+Cabecera parametrizada compatible con la referencia: @admon_base_esperada='REEMPLAZAR_BASE', @admon_actor_id=NULL, fecha UTC y perfil/confirmación de concesiones sin destinatario predeterminado. Validar actor activo, coincidencia BINARY/collisiones de metadatos y estado de vínculos; insertar solo si no existe y abortar ante incompatibilidad/inactivos. No asignar las tres capacidades automáticamente a ADMINISTRADOR por su concesión previa de visibilidad OCR.
+
+DML de aplicación con START TRANSACTION y COMMIT final explícito; ensayo mediante copia identificada que termina en ROLLBACK y aplicación COMMIT probada desde otra conexión. Cliente dedicado que detenga al primer error, sin --force; ante error ejecutar ROLLBACK. No prometer atomicidad global al combinar archivos o DDL, que puede confirmar implícitamente.
+
+El manifiesto propio debe declarar las dependencias externas base-rbac/perfil seleccionado, registrar las nuevas capacidades y excluir cualquier operación manual de membresía del plan general. Validar dependencias/inventario/hashes e idempotencia sin duplicar los 21 SQL de base. El validador del paquete completo presupone definiciones de perfiles y tablas dentro de su manifiesto: un incremental debe resolver dependencias externas explícitas, sin copiar DDL/perfiles para satisfacer sus conteos.
 
 Registrar únicamente los tres códigos, con metadatos/actor y sin IDs fijos, duplicados ni reactivaciones silenciosas. Asignaciones por perfil explícito, preferentemente mediante APIs RBAC existentes y auditoría. El archivo de asignaciones debe separar el plan aprobado de cualquier ejecución; sin permisos amplios ni bootstrap ADM_RBAC. Reejecución no duplica ni altera filas incompatibles.
 

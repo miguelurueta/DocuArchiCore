@@ -4,7 +4,7 @@ Estado: propuesta, diseño, especificación y tareas concretados para revisión.
 
 ## Sustitución del scaffolding
 
-Se sustituye la propuesta genérica de tooling Jira por la capacidad storage-processing-administration-rbac sobre APIs existentes. El delta jira-scrum-509 se reemplaza por 24 requisitos funcionales/transversales y 24 escenarios. Las 42 tareas genéricas, todas pendientes, se desglosan en 80: 44 S y 36 M, ninguna L; 2 de refinamiento completadas y 78 pendientes. No había tareas completas anteriores que eliminar.
+Se sustituye la propuesta genérica de tooling Jira por la capacidad storage-processing-administration-rbac sobre APIs existentes. El delta jira-scrum-509 se reemplaza por 24 requisitos funcionales/transversales y 24 escenarios. Las 42 tareas genéricas, todas pendientes, se desglosan en 81: 45 S y 36 M, ninguna L; 2 de refinamiento completadas y 79 pendientes. No había tareas completas anteriores que eliminar.
 
 El usuario indicó «continua» después de identificar refinamiento/diseño/tareas como siguiente etapa. Se aplica openspec-plan-atomic-tasks dentro de este cambio, sin implementar producto ni aprobar el diseño en nombre del usuario.
 
@@ -56,3 +56,13 @@ Se conserva flowRunId y la resolución previa vacía queda trazable en el commit
 Ejecutar OpenSpec estricto, control oficial de PR Composition Strategy/estado/topología y auditoría de cobertura D/RQ/tareas. Comprobar rutas de fuentes y hashes locales. Registrar resultados de planificación en Evidencias/Refinamiento/, separados de evidencia de código productivo.
 
 No crear architecture-review.json con requisitos ERR aprobados sin implementación ni pruebas. No activar flags de aprobación OpenSpec/arquitectónica por un PASS textual. Los SQL siguen como tareas de creación, no como migraciones aplicadas.
+
+## Estructura SQL incorporada por indicación del usuario
+
+Fuente: D:\imagenesda\GestorDocumental\Programa gestion documental\Documentacion Casos de uso\gestor documental\base de datos\bsd-base-modulo-admon-2026-08-06/sql-administracion-organizado. Se verificaron estáticamente sus 21 SQL/307 sentencias, hashes, 8 tablas, 20 FK, 17 permisos, 2 perfiles y 7 nodos; no se ejecutó SQL ni se modificó la carpeta externa. La evidencia histórica de MySQL de ese paquete no acredita SCRUM-509.
+
+Se adapta D-05 y RQ-08..RQ-11 a sus carpetas/propiedad, parámetros explícitos, DML COMMIT/ensayo ROLLBACK y manifiesto/inventario. Los cinco entregables originales se conservan con las ubicaciones documentadas; la nueva tarea 2.7 registra el contrato del incremental. Total actualizado: 81 tareas, 2 de refinamiento y 79 pendientes; no se marca ejecutada ninguna tarea SQL.
+
+ADM_OCR_ALMACENAMIENTO_CONSULTA ya está descrito como visibilidad de menú, módulo PROCESAMIENTO_DOCUMENTAL. No concede A01..A09 ni autoriza asignar automáticamente nuevas capacidades a ADMINISTRADOR. Se mantienen separados base, permisos, concesiones y membresías manuales.
+
+El push del commit de refinamiento 166fe1af8 fue interrumpido: GitHub confirmó que PR 815 seguía en 18e4699313deac4040c156288d529e3f9e6aafcf durante esta revisión. No presentar el refinamiento local como publicado hasta verificar su actualización remota.

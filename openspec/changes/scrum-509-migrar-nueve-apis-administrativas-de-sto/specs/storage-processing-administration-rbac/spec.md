@@ -58,7 +58,7 @@ El sistema MUST conservar vigencia actual del JWT: revocación administrativa af
 
 ### Requirement: RQ-08 — Preflight y registro SQL
 
-La entrega MUST crear Sql/00-preflight.sql y 01-registrar-permisos.sql en la carpeta SCRUM-509. Validar esquema/motores/versiones/longitudes e incluir creación compatible de dependencias ausentes cuando corresponda. Registrar solo los tres códigos, sin IDs fijos ni concesión automática.
+La entrega MUST adoptar el incremental organizado de D-05: Sql/00-prevalidacion.sql, seguridad/01-registrar-permisos.sql, perfiles/02-asignaciones-explicitas.sql, verificaciones/03-verificacion.sql, rollback/04-rollback.md y README/manifiesto/inventario con dependencias/propiedad/SHA256. Contrastar esquema InnoDB/latin1, tipos, índices/FK y código único VARCHAR(120) de la referencia contra el destino. Declarar instaladores base externos faltantes sin asumirlos aplicados ni duplicar la instalación. Registrar solo los tres códigos con modulo PROCESAMIENTO_DOCUMENTAL, sin IDs fijos ni concesión automática.
 
 #### Scenario: Dependencia ausente
 - **WHEN** preflight detecta tabla/campo/índice incompatible o faltante
@@ -66,7 +66,7 @@ La entrega MUST crear Sql/00-preflight.sql y 01-registrar-permisos.sql en la car
 
 ### Requirement: RQ-09 — Asignaciones explícitas
 
-La entrega MUST crear Sql/02-asignaciones-explicitas.sql con perfiles/ámbitos/actor explícitos y condiciones de ejecución. Preferir las APIs de asignación/revocación existentes cuando corresponda, con auditoría; no ampliar bootstrap ni conceder permisos por poseer el histórico.
+La entrega MUST crear Sql/perfiles/02-asignaciones-explicitas.sql para conceder capacidades solo a perfiles existentes explícitos, con ámbito/actor activos y confirmación sin predeterminar usuarios; no escribir adm_usuario_perfil ni conceder por tener el permiso de menú. Preferir las APIs de asignación/revocación existentes cuando corresponda, con auditoría; no ampliar bootstrap ni conceder permisos por poseer el histórico.
 
 #### Scenario: Asignación revisable
 - **WHEN** se prepara o ejecuta una asignación para un perfil autorizado
@@ -74,7 +74,7 @@ La entrega MUST crear Sql/02-asignaciones-explicitas.sql con perfiles/ámbitos/a
 
 ### Requirement: RQ-10 — SQL idempotente y verificación
 
-La entrega MUST crear Sql/03-verificacion.sql y demostrar en MySQL real de prueba que reejecutar catálogo/asignaciones no duplica ni reactiva silenciosamente filas incompatibles. Verificar antes/después y auditoría.
+La entrega MUST crear Sql/verificaciones/03-verificacion.sql y demostrar idempotencia/conflictos en MySQL real. Precondiciones de base/actor/perfil y metadatos BINARY se ejecutan antes de escribir; seguridad solo modifica adm_permiso y perfiles solo adm_perfil_permiso. DML de aplicación termina en COMMIT explícito, con ensayo ROLLBACK separado y persistencia contrastada desde otra conexión. El cliente para al primer error sin --force; no prometer atomicidad global ni duplicar/reactivar incompatibles. Verificar antes/después y auditoría.
 
 #### Scenario: Segunda ejecución
 - **WHEN** se repiten los scripts sobre el mismo estado controlado
@@ -82,7 +82,7 @@ La entrega MUST crear Sql/03-verificacion.sql y demostrar en MySQL real de prueb
 
 ### Requirement: RQ-11 — Rollback condicionado
 
-La entrega MUST crear Sql/04-rollback.md con reversión coordinada de aplicación y cambios propios, precondiciones de estado y tratamiento de concurrencia. Preservar auditoría/historia y datos ajenos.
+La entrega MUST crear Sql/rollback/04-rollback.md con reversión coordinada de aplicación y cambios propios, precondiciones de estado y tratamiento de concurrencia. Preservar auditoría/historia y datos ajenos.
 
 #### Scenario: Cambio concurrente
 - **WHEN** una fila modificada por el despliegue recibe después un cambio ajeno
