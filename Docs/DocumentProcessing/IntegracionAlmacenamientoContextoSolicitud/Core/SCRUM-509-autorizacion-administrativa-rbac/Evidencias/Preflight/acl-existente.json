@@ -1,0 +1,77 @@
+{
+  "issueKey": "SCRUM-509",
+  "kind": "existing_acl_read_only_inventory",
+  "recordedAtUtc": "2026-12-15T22:58:49.370Z",
+  "runnerSha256": "d51e794369846d73d53a5a68c1d5c46b1416fa366c855ccd6a4ffd9fd6ec94d7",
+  "sqlWrites": false,
+  "apiCalls": false,
+  "normalLoginProved": false,
+  "identityLink": "Catalog match by exact stored login; not proof of JWT IdUsuarioDa issuance",
+  "queries": [
+    {
+      "sql": "SELECT DATABASE() AS database_name,VERSION() AS mysql_version,@@port AS port",
+      "rows": [
+        {
+          "database_name": "docuarchi",
+          "mysql_version": "5.1.37-community",
+          "port": 3306
+        }
+      ]
+    },
+    {
+      "sql": "SELECT gabinete,tipo_rut,est_rut FROM system1rut WHERE gabinete='CORRESPO' ORDER BY tipo_rut,est_rut",
+      "rows": [
+        {
+          "gabinete": "CORRESPO",
+          "tipo_rut": 1,
+          "est_rut": " 1"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT r.id_Remit_Dest_Int AS administrative_id,u.Clave_Usuario AS da_user_id FROM remit_dest_interno r LEFT JOIN usuarios_da u ON BINARY u.idusuario=BINARY r.Login_Usuario WHERE r.id_Remit_Dest_Int IN (136,141) ORDER BY r.id_Remit_Dest_Int,u.Clave_Usuario",
+      "rows": [
+        {
+          "administrative_id": 136,
+          "da_user_id": 8
+        },
+        {
+          "administrative_id": 141,
+          "da_user_id": 4
+        }
+      ]
+    },
+    {
+      "sql": "SELECT USUARIOS_DA_Clave_Usuario AS da_user_id,GRUPOS_DA_Clave_Grupo AS group_id FROM relacion_usu_grup WHERE USUARIOS_DA_Clave_Usuario IN (8,4) ORDER BY USUARIOS_DA_Clave_Usuario,GRUPOS_DA_Clave_Grupo",
+      "rows": [
+        {
+          "da_user_id": 4,
+          "group_id": 4
+        },
+        {
+          "da_user_id": 8,
+          "group_id": 4
+        }
+      ]
+    },
+    {
+      "sql": "SELECT USUARIOS_DA_Clave_Usuario AS da_user_id,NOMBRE_GABINETE,CONSULTA_IMAGEN FROM permisos_usuarios_gabinetes WHERE USUARIOS_DA_Clave_Usuario IN (8,4) AND NOMBRE_GABINETE='CORRESPO' ORDER BY USUARIOS_DA_Clave_Usuario",
+      "rows": [
+        {
+          "da_user_id": 4,
+          "NOMBRE_GABINETE": "CORRESPO",
+          "CONSULTA_IMAGEN": 1
+        },
+        {
+          "da_user_id": 8,
+          "NOMBRE_GABINETE": "CORRESPO",
+          "CONSULTA_IMAGEN": 1
+        }
+      ]
+    },
+    {
+      "sql": "SELECT GRUPOS_DA_Clave_Grupo AS group_id,NOMBRE_GABINETE,CONSULTA_IMAGEN FROM permisos_grupos_gabinetes WHERE GRUPOS_DA_Clave_Grupo IN (4) AND NOMBRE_GABINETE='CORRESPO' ORDER BY GRUPOS_DA_Clave_Grupo",
+      "rows": []
+    }
+  ]
+}

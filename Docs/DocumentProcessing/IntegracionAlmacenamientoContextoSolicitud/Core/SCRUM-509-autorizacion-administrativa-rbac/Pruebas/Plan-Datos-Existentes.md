@@ -15,6 +15,15 @@ La [inspección real](../Evidencias/Preflight/datos-existentes.json) conserva nu
 
 El responsable debe confirmar: cuentas para sesión autorizada y sesión sin ACL; alias/gabinete/scope exactos; IDs concretos con procedencia conocida; perfil y subconjunto de capacidades de cada cuenta; actor instalador; ventana de ejecución; posibilidad de restaurar política/pausa. Hasta entonces no se ejecutan DDL, concesiones ni comandos compartidos. No se fabrican estados de jobs, documentos o historiales para convertir un caso no apto en aprobado.
 
+La [consulta posterior de ACL](../Evidencias/Preflight/acl-existente.json), también de solo lectura, encontró el gabinete canónico CORRESPO en system1rut y estas correspondencias del catálogo:
+
+| Identidad administrativa | Identidad documental | Grupo | CONSULTA_IMAGEN de usuario |
+|---|---|---|---|
+| 136 | 8 | 4 | 1 |
+| 141 | 4 | 4 | 1 |
+
+No hay relación de permiso de grupo 4 para CORRESPO. Según el repositorio vigente, se aplica entonces la relación de usuario: ambas cuentas tienen lectura de imagen. No constituyen una pareja válida para el caso negativo de ACL. Debe identificarse una sesión existente sin acceso o autorizar una revocación/restauración controlada antes de ejecutar ese caso. La correspondencia por login almacenado no demuestra qué IdUsuarioDa emite el login HTTP; ese valor se verificará en la sesión real, sin confundirlo con el ID administrativo.
+
 | Fase | Entrada efectiva que se conservará | Salida y persistencia a comprobar |
 |---|---|---|
 | Login y matriz administrativa | Login normal con secreto solo en entorno privado; payload JWT saneado sin token y permisos efectivos obtenidos por APIs RBAC | HTTP/status/correlación y tres capacidades emitidas de modo independiente. Asignación/revocación auditada; JWT anterior y nuevo se conservan como referencias privadas distintas. |

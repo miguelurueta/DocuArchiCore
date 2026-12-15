@@ -2,7 +2,7 @@
   "issueKey": "SCRUM-509",
   "kind": "tested_local_candidate_build",
   "status": "passed",
-  "recordedAtUtc": "2026-12-15T22:54:18.908Z",
+  "recordedAtUtc": "2026-12-15T22:55:07.133Z",
   "testExitCode": 0,
   "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
   "runnerInvocation": "node .tmp/run-scrum509-regression.cjs",
