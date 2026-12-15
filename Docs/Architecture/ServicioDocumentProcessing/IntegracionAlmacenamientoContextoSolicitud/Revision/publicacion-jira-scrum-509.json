@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "issueKey": "SCRUM-509",
+  "url": "https://contasoftcompany.atlassian.net/browse/SCRUM-509",
+  "project": {
+    "key": "SCRUM",
+    "name": "DocuAchiCore"
+  },
+  "sprint": {
+    "id": 1884,
+    "name": "AGENTE-CONTEXTO-SOLICITUD",
+    "stateObserved": "future"
+  },
+  "issueType": "Tarea",
+  "summary": "Migrar nueve APIs administrativas de StorageProcessing a permisos ADM específicos conservando autorización documental y contratos",
+  "planId": "c9dda811-7b79-4e87-b717-8ba57999cc17",
+  "source": {
+    "path": "Docs/Architecture/ServicioDocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/07-autorizacion-administrativa-rbac-storage.md",
+    "sha256": "fc60a65111304eed3750cf61225838e2fb57ba1a481f6a2497a8eefa73e3408c"
+  },
+  "descriptionCharacters": 31529,
+  "review": {
+    "blockers": 0,
+    "major": 0,
+    "minor": 0,
+    "info": 1
+  },
+  "apply": {
+    "command": "npm.cmd --prefix Tools/jira-open run opsxj:jira-batch -- apply c9dda811-7b79-4e87-b717-8ba57999cc17",
+    "exitCode": 0,
+    "verified": true
+  },
+  "verification": {
+    "command": "npm.cmd --prefix Tools/jira-open run opsxj:jira-batch -- verify c9dda811-7b79-4e87-b717-8ba57999cc17",
+    "exitCode": 0,
+    "ok": true,
+    "differences": [],
+    "scope": "Descripción completa, resumen, proyecto, tipo, responsable, etiquetas y sprint contrastados por el verificador del plan."
+  },
+  "capturedAtUtc": "2026-12-15T14:37:03.381Z",
+  "implementationExecuted": false
+}

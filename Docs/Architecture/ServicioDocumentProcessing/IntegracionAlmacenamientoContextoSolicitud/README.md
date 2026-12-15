@@ -23,6 +23,12 @@ Trazabilidad posterior: [SCRUM-451 — intención durable y confirmación físic
 
 Leer [00-contrato-comun.md](00-contrato-comun.md) antes de cada prompt: es parte normativa de todos. Los prompts 01–06 incluyen expresamente el estándar de implementación y documentación para su revisión individual. README y contrato común son documentos de apoyo, no prompts ejecutables independientes; su evaluación con el revisor de prompts no constituye aceptación ni rechazo de una fase. No implementar estas seis fases simultáneamente sin contratos de la fase 1 estabilizados. No incluye implementación React ni cambio del contexto histórico de respuestas.
 
+## Actualización posterior de autorización
+
+[07 — Autorización administrativa RBAC de StorageProcessing](07-autorizacion-administrativa-rbac-storage.md) define un cambio independiente sobre las nueve APIs administrativas existentes y la regresión de las dos lecturas documentales. Reutiliza los E2E de SCRUM-453 y la infraestructura de login/RBAC, exige evidencia separada de datos existentes y requiere SCRUM propio. Es un prompt preparado; no declara implementada la migración ni ejecutadas sus pruebas.
+
+Publicado en Jira como [SCRUM-509](https://contasoftcompany.atlassian.net/browse/SCRUM-509), sprint `AGENTE-CONTEXTO-SOLICITUD` (1884). Usar este ticket para iniciar la implementación; no crear otro por la referencia a ticket pendiente en la preparación histórica del prompt. [Evidencia de publicación y verificación](Revision/publicacion-jira-scrum-509.json).
+
 ## Compatibilidad con prompts anteriores
 
 - DocumentProcessing y SevicioOCR: ampliar código existente; no volver a ejecutar desde cero sus prompts fundacionales.
