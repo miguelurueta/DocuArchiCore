@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
+const root=path.resolve(__dirname,'..');
+const {parseJsonc}=require(path.join(root,'Tools/e2e-agent/src/parseLocalJsonc.cjs'));
+const config=parseJsonc(fs.readFileSync(path.resolve(root,'../DocuArchi.Api/appsettings.Production.json'),'utf8').replace(/^\uFEFF/,''));
+const connection=config.ConnectionStrings.MySqlConnection_DA;
+if(!/(?:server|host)\s*=\s*(?:localhost|127\.0\.0\.1)\s*;/i.test(connection))throw Error('LOCAL_CONNECTION_REQUIRED');
+const result=cp.spawnSync('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File',path.join(__dirname,'aplicar-sql-docuarchi-scrum509.ps1')],{cwd:root,windowsHide:true,env:{...process.env,SCRUM509_MYSQL_ADMIN_CONNECTION:connection},encoding:'utf8',stdio:['ignore','pipe','pipe'],timeout:120000});
+if(result.stdout)process.stdout.write(result.stdout);
+if(result.error||(!result.stdout&&result.status!==0))throw Error('SQL_APPLICATION_FAILED_SEE_LOCAL_EVIDENCE');
+process.exitCode=result.status??1;

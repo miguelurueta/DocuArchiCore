@@ -109,7 +109,7 @@ function main() {
       `CREATE TABLE adm_permiso(id_permiso INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,codigo VARCHAR(120) NOT NULL UNIQUE,nombre VARCHAR(160) NOT NULL,descripcion VARCHAR(250),modulo VARCHAR(80) NOT NULL,activo TINYINT(1) NOT NULL,${audit},FOREIGN KEY(creado_por) REFERENCES remit_dest_interno(id_Remit_Dest_Int),FOREIGN KEY(actualizado_por) REFERENCES remit_dest_interno(id_Remit_Dest_Int)) ENGINE=InnoDB DEFAULT CHARSET=latin1`,
       'CREATE TABLE adm_perfil_permiso(id_perfil INT UNSIGNED NOT NULL,id_permiso INT UNSIGNED NOT NULL,activo TINYINT(1) NOT NULL,asignado_en DATETIME NOT NULL,asignado_por INT UNSIGNED,PRIMARY KEY(id_perfil,id_permiso),FOREIGN KEY(id_perfil) REFERENCES adm_perfil(id_perfil),FOREIGN KEY(id_permiso) REFERENCES adm_permiso(id_permiso),FOREIGN KEY(asignado_por) REFERENCES remit_dest_interno(id_Remit_Dest_Int)) ENGINE=InnoDB DEFAULT CHARSET=latin1',
       'CREATE TABLE adm_usuario_perfil(id_Remit_Dest_Int INT UNSIGNED NOT NULL,id_perfil INT UNSIGNED NOT NULL,activo TINYINT(1) NOT NULL,PRIMARY KEY(id_Remit_Dest_Int,id_perfil)) ENGINE=InnoDB DEFAULT CHARSET=latin1',
-      'INSERT INTO remit_dest_interno VALUES(101,1),(103,0)',
+      'INSERT INTO remit_dest_interno VALUES(101,1),(102,1),(103,0)',
       "INSERT INTO adm_perfil(codigo,nombre,activo,creado_en,creado_por) VALUES('SCRUM509_TEST_PROFILE','Fixture sintetico SCRUM-509',1,UTC_TIMESTAMP(),101)",
       'INSERT INTO adm_usuario_perfil VALUES(101,1,1)'
     ];
@@ -157,6 +157,44 @@ function main() {
     const verification = splitSql(fs.readFileSync(path.join(sqlRoot, 'verificaciones/03-verificacion.sql'), 'utf8'));
     // The menu SELECT must remain valid even when that optional permission is absent.
     report.verification = { input: verification, output: batch(verification) }; assert.equal(report.verification.output.success, true);
+    // Exercise the runbook's ownership/state comparison on the owned fixture only.
+    // Each batch opens another real connection. This does not certify API audit/CAS.
+    const deployment = snapshot();
+    const permissionId = suffix => deployment[0].find(row => row.codigo === 'ADM_PROCESAMIENTO_ALMACENAMIENTO_' + suffix).id_permiso;
+    const consultar = permissionId('CONSULTAR'), operar = permissionId('OPERAR'), configurar = permissionId('CONFIGURAR');
+    const owned = deployment[1].find(row => row.id_permiso === consultar);
+    assert.equal(owned.asignado_por, 101);
+    report.rollbackForeignChange = { input: [
+      `INSERT INTO adm_perfil_permiso(id_perfil,id_permiso,activo,asignado_en,asignado_por) VALUES(1,${configurar},1,UTC_TIMESTAMP(),102)`,
+      `UPDATE adm_perfil_permiso SET asignado_por=102 WHERE id_perfil=1 AND id_permiso=${operar}`
+    ] };
+    report.rollbackForeignChange.output = batch(report.rollbackForeignChange.input);
+    assert.equal(report.rollbackForeignChange.output.success, true);
+    const sqlLiteral = value => "'" + String(value).replaceAll("'", "''") + "'";
+    const expectedOwned = `id_perfil=1 AND id_permiso IN (${consultar},${operar}) AND activo=1 AND asignado_por=101 AND asignado_en=${sqlLiteral(owned.asignado_en)}`;
+    const rollbackConflict = [
+      'START TRANSACTION',
+      `SET @rollback_ok := IF((SELECT COUNT(*) FROM adm_perfil_permiso WHERE ${expectedOwned})=2,1,0)`,
+      "SET @admon_control_sql := IF(@rollback_ok=1,'SELECT 1 AS control_ok','SELECT * FROM information_schema.SCRUM509_ROLLBACK_CONFLICTO')",
+      'PREPARE admon_control FROM @admon_control_sql', 'EXECUTE admon_control', 'DEALLOCATE PREPARE admon_control',
+      `UPDATE adm_perfil_permiso SET activo=0 WHERE ${expectedOwned}`, 'COMMIT'
+    ];
+    check('rollback_conflict_stops_before_changes', rollbackConflict, false);
+    const preserved = snapshot();
+    const singleOwned = `id_perfil=1 AND id_permiso=${consultar} AND activo=1 AND asignado_por=101 AND asignado_en=${sqlLiteral(owned.asignado_en)}`;
+    check('rollback_revised_subset_preserves_foreign_and_history', [
+      'START TRANSACTION', `UPDATE adm_perfil_permiso SET activo=0 WHERE ${singleOwned}`,
+      'SELECT ROW_COUNT() AS own_rows_revoked', 'COMMIT'
+    ], true, ({ before, after, result }) => {
+      assert.equal(result.statements[2].rows[0].own_rows_revoked, 1);
+      assert.deepEqual(after[0], before[0]); assert.deepEqual(after[2], before[2]);
+      assert.equal(after[1].length, before[1].length, 'history rows are retained');
+      for (const row of before[1]) {
+        const actual = after[1].find(item => item.id_perfil === row.id_perfil && item.id_permiso === row.id_permiso);
+        assert.deepEqual(actual, row.id_permiso === consultar ? { ...row, activo: false } : row);
+      }
+      assert.deepEqual(after[1].filter(row => row.id_permiso !== consultar), preserved[1].filter(row => row.id_permiso !== consultar));
+    });
     report.status = 'passed';
   } catch (error) { report.status = 'failed'; report.failure = { name: error.name, message: error.message }; process.exitCode = 1; }
   finally {

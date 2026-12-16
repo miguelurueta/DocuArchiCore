@@ -1,0 +1,227 @@
+{
+    "issue":  "SCRUM-509",
+    "mode":  "catalogo",
+    "database":  "docuarchi",
+    "port":  3306,
+    "actor":  141,
+    "startedAtUtc":  "2026-12-16T21:18:08.1804039Z",
+    "success":  true,
+    "commitExecuted":  true,
+    "inputs":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\Core\\SCRUM-509-autorizacion-administrativa-rbac\\Evidencias\\Sql\\Aplicacion-Docuarchi-20261216T211633Z-catalogo\\entrada.json",
+    "configuredSha256":  "862c10c62b15d9c105177ecb940c4779607bedb6e30008825062c8de0eacc04c",
+    "outputs":  [
+                    {
+                        "index":  0,
+                        "input":  "SET @admon_base_esperada := \u0027docuarchi\u0027",
+                        "affected":  0,
+                        "rows":  [
+
+                                 ]
+                    },
+                    {
+                        "index":  1,
+                        "input":  "SET @admon_actor_id := 141",
+                        "affected":  0,
+                        "rows":  [
+
+                                 ]
+                    },
+                    {
+                        "index":  2,
+                        "input":  "SET @admon_fecha := UTC_TIMESTAMP()",
+                        "affected":  0,
+                        "rows":  [
+
+                                 ]
+                    },
+                    {
+                        "index":  3,
+                        "input":  "START TRANSACTION",
+                        "affected":  0,
+                        "rows":  [
+
+                                 ]
+                    },
+                    {
+                        "index":  4,
+                        "input":  "SET @admon_ok := IF(\n  (BINARY DATABASE()=BINARY @admon_base_esperada AND @admon_base_esperada\u003c\u003e\u0027REEMPLAZAR_BASE\u0027)\n  AND ((SELECT COUNT(*) FROM remit_dest_interno WHERE id_Remit_Dest_Int=@admon_actor_id AND Estado_Usuario=1)=1)\n  AND ((SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND ENGINE=\u0027InnoDB\u0027 AND TABLE_NAME IN (\u0027remit_dest_interno\u0027,\u0027adm_permiso\u0027))=2)\n  AND ((SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=\u0027adm_permiso\u0027 AND COLUMN_NAME=\u0027codigo\u0027 AND DATA_TYPE=\u0027varchar\u0027 AND CHARACTER_MAXIMUM_LENGTH\u003e=120 AND IS_NULLABLE=\u0027NO\u0027)=1)\n  AND (EXISTS(SELECT INDEX_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=\u0027adm_permiso\u0027 GROUP BY INDEX_NAME HAVING COUNT(*)=1 AND MIN(COLUMN_NAME)=\u0027codigo\u0027 AND MAX(NON_UNIQUE)=0))\n  AND ((SELECT COUNT(*) FROM adm_permiso WHERE codigo=\u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR\u0027)=0 OR ((SELECT COUNT(*) FROM adm_permiso WHERE codigo=\u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR\u0027)=1 AND (SELECT COUNT(*) FROM adm_permiso WHERE BINARY codigo=BINARY \u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR\u0027 AND BINARY nombre=BINARY \u0027Consultar procesamiento documental de almacenamiento\u0027 AND BINARY descripcion=BINARY \u0027Consultar politica, intenciones y operaciones administrativas de procesamiento de almacenamiento.\u0027 AND BINARY modulo=BINARY \u0027PROCESAMIENTO_DOCUMENTAL\u0027 AND activo=1)=1))\n  AND ((SELECT COUNT(*) FROM adm_permiso WHERE codigo=\u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR\u0027)=0 OR ((SELECT COUNT(*) FROM adm_permiso WHERE codigo=\u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR\u0027)=1 AND (SELECT COUNT(*) FROM adm_permiso WHERE BINARY codigo=BINARY \u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR\u0027 AND BINARY nombre=BINARY \u0027Configurar politica de procesamiento de almacenamiento\u0027 AND BINARY descripcion=BINARY \u0027Actualizar politica y limites de procesamiento de almacenamiento con revision y auditoria.\u0027 AND BINARY modulo=BINARY \u0027PROCESAMIENTO_DOCUMENTAL\u0027 AND activo=1)=1))\n  AND ((SELECT COUNT(*) FROM adm_permiso WHERE codigo=\u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR\u0027)=0 OR ((SELECT COUNT(*) FROM adm_permiso WHERE codigo=\u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR\u0027)=1 AND (SELECT COUNT(*) FROM adm_permiso WHERE BINARY codigo=BINARY \u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR\u0027 AND BINARY nombre=BINARY \u0027Operar procesamiento documental de almacenamiento\u0027 AND BINARY descripcion=BINARY \u0027Pausar, reintentar, iniciar backfill y reanudar operaciones durables de procesamiento de almacenamiento.\u0027 AND BINARY modulo=BINARY \u0027PROCESAMIENTO_DOCUMENTAL\u0027 AND activo=1)=1)),1,0)",
+                        "affected":  0,
+                        "rows":  [
+
+                                 ]
+                    },
+                    {
+                        "index":  5,
+                        "input":  "SELECT DATABASE() AS base_actual,@admon_base_esperada AS base_esperada,@admon_ok AS precondiciones_ok",
+                        "affected":  -1,
+                        "rows":  [
+                                     {
+                                         "base_actual":  "docuarchi",
+                                         "base_esperada":  "docuarchi",
+                                         "precondiciones_ok":  1
+                                     }
+                                 ]
+                    },
+                    {
+                        "index":  6,
+                        "input":  "SET @admon_control_sql := IF(@admon_ok=1,\u0027SELECT 1 AS control_ok\u0027,\u0027SELECT * FROM information_schema.SCRUM509_PRECONDICION_INCUMPLIDA\u0027)",
+                        "affected":  0,
+                        "rows":  [
+
+                                 ]
+                    },
+                    {
+                        "index":  7,
+                        "input":  "PREPARE admon_control FROM @admon_control_sql",
+                        "affected":  0,
+                        "rows":  [
+
+                                 ]
+                    },
+                    {
+                        "index":  8,
+                        "input":  "EXECUTE admon_control",
+                        "affected":  -1,
+                        "rows":  [
+                                     {
+                                         "control_ok":  1
+                                     }
+                                 ]
+                    },
+                    {
+                        "index":  9,
+                        "input":  "DEALLOCATE PREPARE admon_control",
+                        "affected":  0,
+                        "rows":  [
+
+                                 ]
+                    },
+                    {
+                        "index":  10,
+                        "input":  "INSERT INTO adm_permiso(codigo,nombre,descripcion,modulo,activo,creado_en,creado_por)\nSELECT \u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR\u0027,\u0027Consultar procesamiento documental de almacenamiento\u0027,\u0027Consultar politica, intenciones y operaciones administrativas de procesamiento de almacenamiento.\u0027,\u0027PROCESAMIENTO_DOCUMENTAL\u0027,1,@admon_fecha,@admon_actor_id FROM DUAL\nWHERE @admon_ok=1 AND NOT EXISTS(SELECT 1 FROM adm_permiso WHERE codigo=\u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR\u0027)",
+                        "affected":  1,
+                        "rows":  [
+
+                                 ]
+                    },
+                    {
+                        "index":  11,
+                        "input":  "SELECT \u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR\u0027 AS permiso,ROW_COUNT() AS filas_insertadas",
+                        "affected":  -1,
+                        "rows":  [
+                                     {
+                                         "permiso":  "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR",
+                                         "filas_insertadas":  1
+                                     }
+                                 ]
+                    },
+                    {
+                        "index":  12,
+                        "input":  "INSERT INTO adm_permiso(codigo,nombre,descripcion,modulo,activo,creado_en,creado_por)\nSELECT \u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR\u0027,\u0027Configurar politica de procesamiento de almacenamiento\u0027,\u0027Actualizar politica y limites de procesamiento de almacenamiento con revision y auditoria.\u0027,\u0027PROCESAMIENTO_DOCUMENTAL\u0027,1,@admon_fecha,@admon_actor_id FROM DUAL\nWHERE @admon_ok=1 AND NOT EXISTS(SELECT 1 FROM adm_permiso WHERE codigo=\u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR\u0027)",
+                        "affected":  1,
+                        "rows":  [
+
+                                 ]
+                    },
+                    {
+                        "index":  13,
+                        "input":  "SELECT \u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR\u0027 AS permiso,ROW_COUNT() AS filas_insertadas",
+                        "affected":  -1,
+                        "rows":  [
+                                     {
+                                         "permiso":  "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR",
+                                         "filas_insertadas":  1
+                                     }
+                                 ]
+                    },
+                    {
+                        "index":  14,
+                        "input":  "INSERT INTO adm_permiso(codigo,nombre,descripcion,modulo,activo,creado_en,creado_por)\nSELECT \u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR\u0027,\u0027Operar procesamiento documental de almacenamiento\u0027,\u0027Pausar, reintentar, iniciar backfill y reanudar operaciones durables de procesamiento de almacenamiento.\u0027,\u0027PROCESAMIENTO_DOCUMENTAL\u0027,1,@admon_fecha,@admon_actor_id FROM DUAL\nWHERE @admon_ok=1 AND NOT EXISTS(SELECT 1 FROM adm_permiso WHERE codigo=\u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR\u0027)",
+                        "affected":  1,
+                        "rows":  [
+
+                                 ]
+                    },
+                    {
+                        "index":  15,
+                        "input":  "SELECT \u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR\u0027 AS permiso,ROW_COUNT() AS filas_insertadas",
+                        "affected":  -1,
+                        "rows":  [
+                                     {
+                                         "permiso":  "ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR",
+                                         "filas_insertadas":  1
+                                     }
+                                 ]
+                    },
+                    {
+                        "index":  16,
+                        "input":  "SELECT id_permiso,codigo,nombre,descripcion,modulo,activo,creado_en,creado_por,actualizado_en,actualizado_por FROM adm_permiso WHERE codigo IN (\u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR\u0027,\u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR\u0027,\u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR\u0027) ORDER BY codigo",
+                        "affected":  -1,
+                        "rows":  [
+                                     {
+                                         "id_permiso":  24,
+                                         "codigo":  "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR",
+                                         "nombre":  "Configurar politica de procesamiento de almacenamiento",
+                                         "descripcion":  "Actualizar politica y limites de procesamiento de almacenamiento con revision y auditoria.",
+                                         "modulo":  "PROCESAMIENTO_DOCUMENTAL",
+                                         "activo":  true,
+                                         "creado_en":  "2026-12-16 21:18:10.000000",
+                                         "creado_por":  141,
+                                         "actualizado_en":  null,
+                                         "actualizado_por":  null
+                                     },
+                                     {
+                                         "id_permiso":  23,
+                                         "codigo":  "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR",
+                                         "nombre":  "Consultar procesamiento documental de almacenamiento",
+                                         "descripcion":  "Consultar politica, intenciones y operaciones administrativas de procesamiento de almacenamiento.",
+                                         "modulo":  "PROCESAMIENTO_DOCUMENTAL",
+                                         "activo":  true,
+                                         "creado_en":  "2026-12-16 21:18:10.000000",
+                                         "creado_por":  141,
+                                         "actualizado_en":  null,
+                                         "actualizado_por":  null
+                                     },
+                                     {
+                                         "id_permiso":  25,
+                                         "codigo":  "ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR",
+                                         "nombre":  "Operar procesamiento documental de almacenamiento",
+                                         "descripcion":  "Pausar, reintentar, iniciar backfill y reanudar operaciones durables de procesamiento de almacenamiento.",
+                                         "modulo":  "PROCESAMIENTO_DOCUMENTAL",
+                                         "activo":  true,
+                                         "creado_en":  "2026-12-16 21:18:10.000000",
+                                         "creado_por":  141,
+                                         "actualizado_en":  null,
+                                         "actualizado_por":  null
+                                     }
+                                 ]
+                    },
+                    {
+                        "index":  17,
+                        "input":  "SELECT @admon_ok AS precondiciones_ok",
+                        "affected":  -1,
+                        "rows":  [
+                                     {
+                                         "precondiciones_ok":  1
+                                     }
+                                 ]
+                    },
+                    {
+                        "index":  18,
+                        "input":  "COMMIT",
+                        "affected":  0,
+                        "rows":  [
+
+                                 ]
+                    }
+                ],
+    "server":  {
+                   "database_name":  "docuarchi",
+                   "version":  "5.1.37-community",
+                   "port":  3306
+               },
+    "independentConnectionVerified":  true,
+    "insertedPermissions":  3,
+    "insertedGrants":  0,
+    "finishedAtUtc":  "2026-12-16T21:18:12.6354418Z"
+}

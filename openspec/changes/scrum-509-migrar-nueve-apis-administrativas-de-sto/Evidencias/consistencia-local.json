@@ -1,29 +1,43 @@
 {
   "issueKey": "SCRUM-509",
   "kind": "partial_local_evidence_consistency",
-  "recordedAtUtc": "2026-12-16T13:10:59.899Z",
   "status": "passed",
+  "recordedAtUtc": "2026-12-16T21:49:51.660Z",
+  "tasks": {
+    "completed": 67,
+    "total": 81
+  },
+  "sqlIsolated": {
+    "passed": 21,
+    "cleanup": true,
+    "runnerHashVerified": true
+  },
+  "sharedSqlApplications": [
+    {
+      "mode": "catalogo",
+      "folder": "Aplicacion-Docuarchi-20261216T211633Z-catalogo",
+      "insertedPermissions": 3,
+      "insertedGrants": 0,
+      "independentCommit": true
+    },
+    {
+      "mode": "concesiones",
+      "folder": "Aplicacion-Docuarchi-20261216T211914Z-concesiones",
+      "insertedPermissions": 0,
+      "insertedGrants": 3,
+      "independentCommit": true
+    }
+  ],
+  "postSqlNormalLogin": {
+    "http": 25,
+    "sessions": 2,
+    "administrativeCapabilitiesEmitted": 3,
+    "processingRowsUnchanged": true,
+    "hostStopped": true
+  },
   "regression": {
     "passed": 439,
-    "unchangedSources": 35,
-    "preservedAssemblies": 7
-  },
-  "development": {
-    "status": "verified",
-    "assemblies": 7,
-    "runtimeMatchesE2E": true
-  },
-  "e2eR": {
-    "status": "passed",
-    "cases": 11,
-    "http": 175,
     "sourceAndArtifactHashesVerified": true
-  },
-  "existingProbe": {
-    "http": 35,
-    "normalLogins": 2,
-    "processingDataUnchanged": true,
-    "fullExistingDataE2E": false
   },
   "documentation": {
     "status": "passed",
@@ -31,13 +45,21 @@
     "diagrams": 50,
     "useCases": 11
   },
-  "tasks": {
-    "completed": 66,
-    "total": 81
-  },
+  "foreignSettingsPreserved": true,
   "limits": [
-    "E2E-A and positive existing business-data E2E-D pending",
-    "Shared migration/grants have not been applied",
-    "No final integrated candidate, publication, merge or final approval"
-  ]
+    "New normal login proved; complete API assign/login/consume/revoke chain remains pending",
+    "Scope configuration missing on the readiness host; HTTP 500 is not business acceptance",
+    "E2E-D needs the approved documentary set and suitable durable states",
+    "No publication, final architecture approval or Jira closure"
+  ],
+  "scopedReadonlyConsumption": {
+    "http": 14,
+    "normalLogins": 2,
+    "policyStatus": 200,
+    "intentListStatus": 200,
+    "nonAdministrativeDenials": 4,
+    "processingRowsUnchanged": true,
+    "hostStopped": true,
+    "configurationOnlyOnOwnedHost": true
+  }
 }

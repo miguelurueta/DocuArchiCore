@@ -1,7 +1,7 @@
 {
   "version_paquete": 1,
   "nombre": "scrum-509-permisos-procesamiento-almacenamiento",
-  "estado": "validado_mysql_aislado_pendiente_despliegue",
+  "estado": "aplicado_docuarchi_por_instruccion_usuario_sql_aislado_21_passed",
   "ejecucion_automatica": false,
   "motor_objetivo": "MySQL 5.1+ / InnoDB; contrastar prevalidacion real",
   "orden_referencia": [
@@ -71,5 +71,19 @@
       "sha256": "422cafe008112bb2aab0395f0cb50cea1f57caebcc1e3ba4d28ca8d742dd18b2"
     }
   ],
-  "evidencia_motor": "../Evidencias/Sql/2026-12-15T20-08-11-742Z-bc28f412/resultado.json"
+  "evidencia_motor": "../Evidencias/Sql/2026-12-16T21-33-36-748Z-363ced20/resultado.json",
+  "aplicacion_docuarchi": {
+    "actor_id": 141,
+    "perfil_codigo": "ADMINISTRADOR",
+    "id_perfil": 1,
+    "permisos_ids": [
+      23,
+      24,
+      25
+    ],
+    "catalogo_insertado": 3,
+    "concesiones_insertadas": 3,
+    "commits_verificados_conexion_independiente": true,
+    "evidencia": "../Evidencias/Sql/Aplicacion-Docuarchi-20261216T211914Z-concesiones/RESUMEN.md"
+  }
 }

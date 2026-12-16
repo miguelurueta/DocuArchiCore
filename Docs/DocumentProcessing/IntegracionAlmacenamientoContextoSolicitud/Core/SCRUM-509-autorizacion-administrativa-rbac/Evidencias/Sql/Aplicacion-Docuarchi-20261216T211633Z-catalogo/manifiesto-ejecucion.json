@@ -1,0 +1,51 @@
+{
+  "issueKey": "SCRUM-509",
+  "mode": "catalogo",
+  "actualCommand": "node .tmp/ejecutar-aplicacion-sql-scrum509.cjs",
+  "database": "docuarchi",
+  "port": 3306,
+  "actor": 141,
+  "sourceSha256": "0b60d0564424cf38645467a0e4768436c28c33f8e0c55c81ef676376d3191311",
+  "configuredSha256": "862c10c62b15d9c105177ecb940c4779607bedb6e30008825062c8de0eacc04c",
+  "insertedPermissions": 3,
+  "insertedGrants": 0,
+  "commitVerified": true,
+  "artifacts": [
+    {
+      "file": "entrada.json",
+      "sha256": "b83bf9fbda10cd8e4f4a5893379a4adab5aa1c8294d22ef0586fe7b478d8b544"
+    },
+    {
+      "file": "salida.json",
+      "sha256": "1590bdb644f472b716722df276fed7ed18eba9dd90cff726a8cb1980458ac283"
+    },
+    {
+      "file": "antes.json",
+      "sha256": "1f8cae8983ecebb3419b1ac2743f3437952303e1e0de23f5f6a8827ef0be9303"
+    },
+    {
+      "file": "pendiente-commit.json",
+      "sha256": "111898a9af2e641b849e24e30646625e424935770a5612a55142ef18011c4425"
+    },
+    {
+      "file": "despues.json",
+      "sha256": "111898a9af2e641b849e24e30646625e424935770a5612a55142ef18011c4425"
+    },
+    {
+      "file": "conexion-independiente.json",
+      "sha256": "111898a9af2e641b849e24e30646625e424935770a5612a55142ef18011c4425"
+    },
+    {
+      "file": "002-capacidades-procesamiento-almacenamiento.sql",
+      "sha256": "862c10c62b15d9c105177ecb940c4779607bedb6e30008825062c8de0eacc04c"
+    },
+    {
+      "file": "Fuentes/aplicar-sql-docuarchi-scrum509.ps1",
+      "sha256": "7b31edf1ab336faf7c3210586fa96e5b807a3632ef9bfe41f42c5df019cbb0bf"
+    },
+    {
+      "file": "Fuentes/ejecutar-aplicacion-sql-scrum509.cjs",
+      "sha256": "05fbf424763db1f2189a86dbb69f0bfbc6cd20a3f98b7ef8995befb7e73b4f79"
+    }
+  ]
+}

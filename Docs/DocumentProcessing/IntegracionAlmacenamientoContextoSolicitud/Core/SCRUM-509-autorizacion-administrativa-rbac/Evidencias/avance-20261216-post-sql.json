@@ -1,0 +1,30 @@
+{
+  "issueKey": "SCRUM-509",
+  "recordedAtUtc": "2026-12-16T21:39:35.349775+00:00",
+  "completed": 67,
+  "pending": 14,
+  "newTaskCompleted": "2.5",
+  "sql": {
+    "cases": 21,
+    "result": "Evidencias/Sql/2026-12-16T21-33-36-748Z-363ced20/resultado.json",
+    "cleanup": true
+  },
+  "normalLogin": {
+    "http": 25,
+    "sessions": 2,
+    "adminCapabilities": 3,
+    "processingRowsUnchanged": true,
+    "result": "Evidencias/E2E/Diagnostico-Existente/scrum509-post-sql-login-01eb71dd-55f6-4f7d-98ee-c51710cc5329/resultado.json"
+  },
+  "operationalAcceptance": "pending_scope_configuration_and_approved_E2EA_E2ED",
+  "publicationApproved": false,
+  "scopedReadonlyConsumption": {
+    "http": 14,
+    "policy": 200,
+    "intents": 200,
+    "processingRowsUnchanged": true,
+    "source": "../Evidencias/E2E/Diagnostico-Existente/scrum509-scope-readonly-2026b097-d82b-4f86-abf4-808dc11c2943/resultado.json",
+    "fullE2EA": false,
+    "businessE2ED": false
+  }
+}

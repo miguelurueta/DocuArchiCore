@@ -1,0 +1,216 @@
+{
+    "issue":  "SCRUM-509",
+    "mode":  "concesiones",
+    "database":  "docuarchi",
+    "port":  3306,
+    "actor":  141,
+    "startedAtUtc":  "2026-12-16T21:19:18.6619764Z",
+    "success":  true,
+    "commitExecuted":  true,
+    "inputs":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\Core\\SCRUM-509-autorizacion-administrativa-rbac\\Evidencias\\Sql\\Aplicacion-Docuarchi-20261216T211914Z-concesiones\\entrada.json",
+    "configuredSha256":  "fc59f6f3f9d2e48c15edac6c3ee20d38bdf061f41e92c7c85f9432d8972a9a12",
+    "outputs":  [
+                    {
+                        "index":  0,
+                        "input":  "SET @admon_base_esperada := \u0027docuarchi\u0027",
+                        "affected":  0,
+                        "rows":  [
+
+                                 ]
+                    },
+                    {
+                        "index":  1,
+                        "input":  "SET @admon_actor_id := 141",
+                        "affected":  0,
+                        "rows":  [
+
+                                 ]
+                    },
+                    {
+                        "index":  2,
+                        "input":  "SET @admon_fecha := UTC_TIMESTAMP()",
+                        "affected":  0,
+                        "rows":  [
+
+                                 ]
+                    },
+                    {
+                        "index":  3,
+                        "input":  "SET @admon_perfil_codigo := \u0027ADMINISTRADOR\u0027",
+                        "affected":  0,
+                        "rows":  [
+
+                                 ]
+                    },
+                    {
+                        "index":  4,
+                        "input":  "SET @admon_confirmar_concesiones := 1",
+                        "affected":  0,
+                        "rows":  [
+
+                                 ]
+                    },
+                    {
+                        "index":  5,
+                        "input":  "SET @admon_conceder_consultar := 1",
+                        "affected":  0,
+                        "rows":  [
+
+                                 ]
+                    },
+                    {
+                        "index":  6,
+                        "input":  "SET @admon_conceder_configurar := 1",
+                        "affected":  0,
+                        "rows":  [
+
+                                 ]
+                    },
+                    {
+                        "index":  7,
+                        "input":  "SET @admon_conceder_operar := 1",
+                        "affected":  0,
+                        "rows":  [
+
+                                 ]
+                    },
+                    {
+                        "index":  8,
+                        "input":  "START TRANSACTION",
+                        "affected":  0,
+                        "rows":  [
+
+                                 ]
+                    },
+                    {
+                        "index":  9,
+                        "input":  "SET @admon_ok := IF(\n  (BINARY DATABASE()=BINARY @admon_base_esperada AND @admon_base_esperada\u003c\u003e\u0027REEMPLAZAR_BASE\u0027)\n  AND ((SELECT COUNT(*) FROM remit_dest_interno WHERE id_Remit_Dest_Int=@admon_actor_id AND Estado_Usuario=1)=1)\n  AND ((SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND ENGINE=\u0027InnoDB\u0027 AND TABLE_NAME IN (\u0027remit_dest_interno\u0027,\u0027adm_permiso\u0027,\u0027adm_perfil\u0027,\u0027adm_perfil_permiso\u0027))=4)\n  AND (@admon_confirmar_concesiones=1 AND @admon_perfil_codigo\u003c\u003e\u0027REEMPLAZAR_PERFIL\u0027 AND CHAR_LENGTH(@admon_perfil_codigo) BETWEEN 1 AND 80)\n  AND (@admon_conceder_consultar IN (0,1) AND @admon_conceder_configurar IN (0,1) AND @admon_conceder_operar IN (0,1) AND (@admon_conceder_consultar+@admon_conceder_configurar+@admon_conceder_operar)\u003e0)\n  AND ((SELECT COUNT(*) FROM adm_perfil WHERE codigo=@admon_perfil_codigo)=1 AND (SELECT COUNT(*) FROM adm_perfil WHERE BINARY codigo=BINARY @admon_perfil_codigo AND activo=1)=1)\n  AND ((SELECT COUNT(*) FROM adm_permiso WHERE codigo=\u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR\u0027)=1 AND (SELECT COUNT(*) FROM adm_permiso WHERE BINARY codigo=BINARY \u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR\u0027 AND BINARY nombre=BINARY \u0027Consultar procesamiento documental de almacenamiento\u0027 AND BINARY descripcion=BINARY \u0027Consultar politica, intenciones y operaciones administrativas de procesamiento de almacenamiento.\u0027 AND BINARY modulo=BINARY \u0027PROCESAMIENTO_DOCUMENTAL\u0027 AND activo=1)=1)\n  AND ((SELECT COUNT(*) FROM adm_permiso WHERE codigo=\u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR\u0027)=1 AND (SELECT COUNT(*) FROM adm_permiso WHERE BINARY codigo=BINARY \u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR\u0027 AND BINARY nombre=BINARY \u0027Configurar politica de procesamiento de almacenamiento\u0027 AND BINARY descripcion=BINARY \u0027Actualizar politica y limites de procesamiento de almacenamiento con revision y auditoria.\u0027 AND BINARY modulo=BINARY \u0027PROCESAMIENTO_DOCUMENTAL\u0027 AND activo=1)=1)\n  AND ((SELECT COUNT(*) FROM adm_permiso WHERE codigo=\u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR\u0027)=1 AND (SELECT COUNT(*) FROM adm_permiso WHERE BINARY codigo=BINARY \u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR\u0027 AND BINARY nombre=BINARY \u0027Operar procesamiento documental de almacenamiento\u0027 AND BINARY descripcion=BINARY \u0027Pausar, reintentar, iniciar backfill y reanudar operaciones durables de procesamiento de almacenamiento.\u0027 AND BINARY modulo=BINARY \u0027PROCESAMIENTO_DOCUMENTAL\u0027 AND activo=1)=1)\n  AND (NOT EXISTS(SELECT 1 FROM adm_perfil_permiso pp JOIN adm_perfil p ON p.id_perfil=pp.id_perfil JOIN adm_permiso pe ON pe.id_permiso=pp.id_permiso WHERE BINARY p.codigo=BINARY @admon_perfil_codigo AND ((@admon_conceder_consultar=1 AND BINARY pe.codigo=BINARY \u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR\u0027) OR (@admon_conceder_configurar=1 AND BINARY pe.codigo=BINARY \u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR\u0027) OR (@admon_conceder_operar=1 AND BINARY pe.codigo=BINARY \u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR\u0027)) AND pp.activo\u003c\u003e1)),1,0)",
+                        "affected":  0,
+                        "rows":  [
+
+                                 ]
+                    },
+                    {
+                        "index":  10,
+                        "input":  "SELECT DATABASE() AS base_actual,@admon_base_esperada AS base_esperada,@admon_ok AS precondiciones_ok",
+                        "affected":  -1,
+                        "rows":  [
+                                     {
+                                         "base_actual":  "docuarchi",
+                                         "base_esperada":  "docuarchi",
+                                         "precondiciones_ok":  1
+                                     }
+                                 ]
+                    },
+                    {
+                        "index":  11,
+                        "input":  "SET @admon_control_sql := IF(@admon_ok=1,\u0027SELECT 1 AS control_ok\u0027,\u0027SELECT * FROM information_schema.SCRUM509_PRECONDICION_INCUMPLIDA\u0027)",
+                        "affected":  0,
+                        "rows":  [
+
+                                 ]
+                    },
+                    {
+                        "index":  12,
+                        "input":  "PREPARE admon_control FROM @admon_control_sql",
+                        "affected":  0,
+                        "rows":  [
+
+                                 ]
+                    },
+                    {
+                        "index":  13,
+                        "input":  "EXECUTE admon_control",
+                        "affected":  -1,
+                        "rows":  [
+                                     {
+                                         "control_ok":  1
+                                     }
+                                 ]
+                    },
+                    {
+                        "index":  14,
+                        "input":  "DEALLOCATE PREPARE admon_control",
+                        "affected":  0,
+                        "rows":  [
+
+                                 ]
+                    },
+                    {
+                        "index":  15,
+                        "input":  "INSERT INTO adm_perfil_permiso(id_perfil,id_permiso,activo,asignado_en,asignado_por)\nSELECT p.id_perfil,pe.id_permiso,1,@admon_fecha,@admon_actor_id FROM adm_perfil p CROSS JOIN adm_permiso pe\nWHERE @admon_ok=1 AND @admon_confirmar_concesiones=1 AND BINARY p.codigo=BINARY @admon_perfil_codigo AND pe.activo=1\nAND ((@admon_conceder_consultar=1 AND BINARY pe.codigo=BINARY \u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR\u0027) OR (@admon_conceder_configurar=1 AND BINARY pe.codigo=BINARY \u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR\u0027) OR (@admon_conceder_operar=1 AND BINARY pe.codigo=BINARY \u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR\u0027))\nAND NOT EXISTS(SELECT 1 FROM adm_perfil_permiso pp WHERE pp.id_perfil=p.id_perfil AND pp.id_permiso=pe.id_permiso)",
+                        "affected":  3,
+                        "rows":  [
+
+                                 ]
+                    },
+                    {
+                        "index":  16,
+                        "input":  "SELECT ROW_COUNT() AS concesiones_insertadas",
+                        "affected":  -1,
+                        "rows":  [
+                                     {
+                                         "concesiones_insertadas":  3
+                                     }
+                                 ]
+                    },
+                    {
+                        "index":  17,
+                        "input":  "SELECT p.codigo AS perfil,pe.codigo AS permiso,pe.modulo,pp.activo,pp.asignado_en,pp.asignado_por FROM adm_perfil p JOIN adm_perfil_permiso pp ON pp.id_perfil=p.id_perfil JOIN adm_permiso pe ON pe.id_permiso=pp.id_permiso WHERE BINARY p.codigo=BINARY @admon_perfil_codigo AND pe.codigo IN (\u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR\u0027,\u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR\u0027,\u0027ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR\u0027) ORDER BY pe.codigo",
+                        "affected":  -1,
+                        "rows":  [
+                                     {
+                                         "perfil":  "ADMINISTRADOR",
+                                         "permiso":  "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR",
+                                         "modulo":  "PROCESAMIENTO_DOCUMENTAL",
+                                         "activo":  true,
+                                         "asignado_en":  "2026-12-16 21:19:20.000000",
+                                         "asignado_por":  141
+                                     },
+                                     {
+                                         "perfil":  "ADMINISTRADOR",
+                                         "permiso":  "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR",
+                                         "modulo":  "PROCESAMIENTO_DOCUMENTAL",
+                                         "activo":  true,
+                                         "asignado_en":  "2026-12-16 21:19:20.000000",
+                                         "asignado_por":  141
+                                     },
+                                     {
+                                         "perfil":  "ADMINISTRADOR",
+                                         "permiso":  "ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR",
+                                         "modulo":  "PROCESAMIENTO_DOCUMENTAL",
+                                         "activo":  true,
+                                         "asignado_en":  "2026-12-16 21:19:20.000000",
+                                         "asignado_por":  141
+                                     }
+                                 ]
+                    },
+                    {
+                        "index":  18,
+                        "input":  "SELECT @admon_ok AS precondiciones_ok",
+                        "affected":  -1,
+                        "rows":  [
+                                     {
+                                         "precondiciones_ok":  1
+                                     }
+                                 ]
+                    },
+                    {
+                        "index":  19,
+                        "input":  "COMMIT",
+                        "affected":  0,
+                        "rows":  [
+
+                                 ]
+                    }
+                ],
+    "server":  {
+                   "database_name":  "docuarchi",
+                   "version":  "5.1.37-community",
+                   "port":  3306
+               },
+    "independentConnectionVerified":  true,
+    "insertedPermissions":  0,
+    "insertedGrants":  3,
+    "finishedAtUtc":  "2026-12-16T21:19:23.1217253Z"
+}

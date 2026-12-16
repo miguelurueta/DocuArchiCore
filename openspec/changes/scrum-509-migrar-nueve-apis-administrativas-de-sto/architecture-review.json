@@ -4,7 +4,7 @@
   "reviewedBy": "Codex",
   "reviewedAtUtc": "2026-12-16T13:09:56.489Z",
   "implementationComplete": false,
-  "reason": "Revisión parcial verificable; no aprueba publicación. Development verificado; regresión .NET y SQL aislado aprobados, LEG/ERR focales revisados y once E2E-R reales aprobados. Diagnóstico existente con dos logins y 35 intercambios. E2E-A y aceptación positiva E2E-D, restauración compartida, candidata integrada y aprobación OpenSpec pendientes.",
+  "reason": "Revisión parcial, sin aprobación de publicación: 439 pruebas .NET y once E2E-R aprobados; 21 casos SQL aislados incluyen conflicto/reversión condicionada. Dos SQL aplicados en docuarchi y COMMIT comprobado; nuevo login de 141 emite tres capacidades. Diagnóstico posterior de 25 HTTP mantiene STORAGE_PROCESSING_SCOPE_MISSING y filas intactas. E2E-A completo, E2E-D positivo, restauración compartida, candidata integrada y aprobación OpenSpec pendientes. Lectura adicional con scope solo en host propio: 14 HTTP, dos logins normales, 200 en policy/intents para 141 y 403 para 136; filas intactas. Operaci?n durable sigue con error DB, sin aceptaci?n positiva.",
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
     "reviewedAtUtc": "2026-12-15T19:58:44.287Z",
@@ -366,9 +366,9 @@
     ]
   },
   "pending": [
-    "E2E-A: autorización concreta del plan RBAC compartido, emisión normal y revocación",
-    "E2E-D: procedencia de documentos, scope y prerrequisitos aprobados",
-    "Restauración compartida con concurrencia",
+    "E2E-A: autorización de perfil propio temporal para 136 y scope nuevo; asignación/revocación API y consumo normal por capacidad",
+    "E2E-D: procedencia/autorización del conjunto documental, scope y prerrequisitos para operaciones durables",
+    "Restauración compartida y auditoría por APIs",
     "Candidata integrada y aprobación OpenSpec"
   ],
   "documentationReview": {
@@ -398,7 +398,26 @@
       "sha256": "3396265e6c626eaaa355ada62210819b7339b4ff154b3c59ed07a4110487e3dd",
       "http": 35
     },
-    "normalRbacIssuance": "pending_shared_plan_authorization",
-    "existingBusinessDocumentAcceptance": "pending_owner_confirmation_and_prerequisites"
+    "normalRbacIssuance": {
+      "status": "proved_for_admin_after_sql",
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/Diagnostico-Existente/scrum509-post-sql-login-01eb71dd-55f6-4f7d-98ee-c51710cc5329/resultado.json",
+      "sha256": "6df9cef0bb540f65735259689d396ff7791771cd16d84122278b8403b26f17eb",
+      "fullApiAssignmentRevocationChain": "pending_authorization"
+    },
+    "existingBusinessDocumentAcceptance": "pending_owner_confirmation_and_prerequisites",
+    "scopedReadonlyConsumption": {
+      "status": "passed_for_policy_and_empty_intent_list",
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/Diagnostico-Existente/scrum509-scope-readonly-2026b097-d82b-4f86-abf4-808dc11c2943/resultado.json",
+      "sha256": "63efe2e1877916aa02d6adeddaaba4e68bbf3a32b192be3c71f836e7ba1a7242",
+      "fullApiAssignmentRevocationChain": false,
+      "existingBusinessDocumentAcceptance": false
+    }
+  },
+  "sharedSqlApplication": {
+    "status": "applied_and_verified",
+    "evidence": [
+      "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Sql/Aplicacion-Docuarchi-20261216T211633Z-catalogo/manifiesto-ejecucion.json",
+      "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Sql/Aplicacion-Docuarchi-20261216T211914Z-concesiones/manifiesto-ejecucion.json"
+    ]
   }
 }

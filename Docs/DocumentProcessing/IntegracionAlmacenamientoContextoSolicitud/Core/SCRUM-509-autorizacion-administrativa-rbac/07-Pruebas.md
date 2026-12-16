@@ -1,6 +1,6 @@
 # Pruebas y evidencia — SCRUM-509
 
-Estado al 2026-12-16: regresión focal, SQL aislado y once casos E2E-R aprobados. Diagnóstico existente con login real ejecutado; E2E-A y aceptación positiva E2E-D pendientes. No hay publicación ni despliegue de permisos compartidos ni aprobación arquitectónica final.
+Estado al 2026-12-16: regresión focal, SQL aislado y once casos E2E-R aprobados. Los dos SQL se aplicaron en docuarchi y los nuevos logins comprobaron la emisión de las tres capacidades a 141. E2E-A completo y aceptación positiva E2E-D pendientes; no hay publicación ni aprobación arquitectónica final.
 
 | Ejecución real | Resultado | Alcance y límite |
 |---|---|---|
@@ -9,12 +9,12 @@ Estado al 2026-12-16: regresión focal, SQL aislado y once casos E2E-R aprobados
 | HTTP de administración y diagnóstico | 71 pruebas dentro de las 439 | Incluye las once rutas sin JWT, nueve acciones con capacidad ausente/incorrecta/histórica y compatibilidad de errores/correlación. Los escenarios heredados de diagnóstico usan dobles de casos de uso. |
 | Matriz de capacidades | 81 casos dentro de las 87 pruebas del servicio | Nueve acciones por ocho combinaciones, más nueve sesiones con solo permiso histórico. El caso permitido usa una sonda antes del acceso a datos; verifica elección de capacidad, no ejecución completa de negocio. |
 | Admisión y avance de backfill | 14 dentro de las 439 | Start/Resume con OPERAR y rechazo previo a identidad; actor/requestId y correlación. Incluye avance persistido en MySQL de tres documentos sintéticos en dos páginas hasta completed, sin sesión HTTP; preparación doble devuelve Skip. No acredita extracción nativa ni E2E. |
-| Incremental SQL en MySQL 5.1.37 | 19 casos aprobados | Base propia con tablas compatibles y filas sintéticas. COMMIT visible en segunda conexión; ROLLBACK; idempotencia y rechazo preciso al primer error. La base temporal se eliminó. |
+| Incremental SQL en MySQL 5.1.37 | 21 casos aprobados | Base propia con tablas compatibles y filas sintéticas. COMMIT visible en segunda conexión; ROLLBACK; idempotencia y rechazo preciso al primer error. La base temporal se eliminó. |
 | Primer ensayo del ejecutor SQL | Fallido, conservado | El conector rechazaba variables de usuario antes de la guarda. Se corrigió y se fortalecieron aserciones; sus rechazos iniciales no acreditan validaciones SQL. |
 
 Resultados por prueba, comando, tiempos, hashes de 35 fuentes y siete binarios: [resultado de regresión](Evidencias/Regresion/resultado.json). Resultado original: [TRX](Evidencias/Regresion/regresion-integrada.trx). Entradas JSON/cuerpos HTTP y salidas realmente observados de las 36 denegaciones: [intercambios HTTP](Evidencias/Regresion/intercambios-http.json). No son ejemplos redactados ni se almacenan JWT.
 
-SQL efectivos, salidas por sentencia y tablas antes/después: [ensayos SQL](Evidencias/Sql/README.md), [ejecución aprobada](Evidencias/Sql/2026-12-15T20-08-11-742Z-bc28f412/resultado.json). Esos snapshots pertenecen a la base aislada identificada en el resultado. El [preflight de la base existente](Evidencias/Preflight/resultado.json) fue solo lectura y no sustituyó ese ensayo.
+SQL efectivos, salidas por sentencia y tablas antes/después: [ensayos SQL](Evidencias/Sql/README.md), [ejecución aprobada](Evidencias/Sql/2026-12-16T21-33-36-748Z-363ced20/resultado.json). Esos snapshots pertenecen a la base aislada identificada en el resultado. El [preflight de la base existente](Evidencias/Preflight/resultado.json) fue solo lectura y no sustituyó ese ensayo.
 
 Comando de regresión efectivamente ejecutado:
 
@@ -28,7 +28,7 @@ La evidencia conserva los commits padre de los worktrees ejecutados y hashes de 
 
 La suite `AdministracionClaimsProviderTests` aporta siete casos. Uno consulta MySQL mediante DapperCrudEngine → RbacPermissionRepository → RbacPermissionService → AdministracionClaimsProvider: observa tres claims canónicos y su desaparición al desactivar membresía, perfil, relación o catálogo, y fuente no disponible si falta adm_permiso. Son filas sintéticas en una base propia; falta demostrar login real, JWT emitido y consumo HTTP en E2E-A.
 
-Se preservan las ejecuciones previas de [437 casos](Evidencias/Regresion/Historica-437/preservacion.json) y [438 casos](Evidencias/Regresion/Historica-438/preservacion.json) con sus bytes y procedencia. No se presentan como resultados de las fuentes actuales. La ejecución Node sin `--live` solo registra un caso omitido expresamente y no accede a MySQL; los 19 casos aprobados corresponden a la invocación explícita `--live`.
+Se preservan las ejecuciones previas de [437 casos](Evidencias/Regresion/Historica-437/preservacion.json) y [438 casos](Evidencias/Regresion/Historica-438/preservacion.json) con sus bytes y procedencia. No se presentan como resultados de las fuentes actuales. La ejecución Node sin `--live` solo registra un caso omitido expresamente y no accede a MySQL; la ejecución vigente de 21 casos corresponde a la invocación explícita `--live`; se conserva la anterior de 19 como histórica.
 
 El [plan sobre datos existentes](Pruebas/Plan-Datos-Existentes.md) identifica los hallazgos de solo lectura y las condiciones aún pendientes antes de modificar datos compartidos.
 
@@ -38,6 +38,10 @@ E2E-R real aprobado: once casos, 175 intercambios, tres flujos, capacidades indi
 
 El diagnóstico sobre la base existente ejecutó dos logins normales y 35 intercambios: 18 respuestas administrativas 403, cuatro consultas documentales 500/STORAGE_PROCESSING_SCOPE_MISSING y once 401 sin sesión. Las filas seleccionadas permanecieron iguales. No se aplicaron catálogo, concesiones ni DDL compartidos.
 
+Ese diagnóstico es anterior a la instalación SQL. Después de los dos COMMIT, la [comprobación de emisión y lectura](Evidencias/E2E/Diagnostico-Existente/scrum509-post-sql-login-01eb71dd-55f6-4f7d-98ee-c51710cc5329/resultado.json) ejecutó otros 25 intercambios con dos logins normales: 141 recibió CONSULTAR/CONFIGURAR/OPERAR y 136 ninguna capacidad nueva. Las lecturas administrativas de 141 devolvieron 500/STORAGE_PROCESSING_SCOPE_MISSING y las de 136, 403; no se presentan los 500 como éxito de negocio. Las filas de procesamiento no cambiaron y el host propio quedó detenido. Se conserva un intento anterior fallido antes de enviar HTTP por acceso al registro de eventos de Windows; tampoco alteró las filas comparadas.
+
 Entrega development verificada con siete fuentes/binarios: [checkpoint actual](Evidencias/EntregaLocal/development-af303a49-92ef-4067-8797-252bde8e5204.json). No es la entrega final ni el manifiesto de siete commits fusionados. Las tres pruebas de protección del inyector son adicionales a las 439 .NET; no se suman como si pertenecieran al mismo ejecutor.
 
 La regresión completa se repitió el 2026-12-16: 439 aprobadas, cero fallos/omisiones, 3 m 12 s; los hashes actuales identifican el checkout ejecutado. Se preservó la [ejecución anterior de 439](Evidencias/Regresion/Historica-439-20261215/preservacion.json) antes de actualizar el TRX. Un [intento de compilación previo](Evidencias/Regresion/intento-compilacion-historico.json) no ejecutó pruebas por una copia histórica guardada accidentalmente como .cs; se corrigió a .cs.txt. El contenido normalizado de la prueba original no cambió.
+
+La [comprobaci?n adicional con scope propio](Evidencias/E2E/Diagnostico-Existente/scrum509-scope-readonly-2026b097-d82b-4f86-abf4-808dc11c2943/resultado.json) complet? 14 intercambios, sin escrituras de procesamiento: login real de 141 y GET policy/GET intents respondieron 200; la sesi?n 136 recibi? 403 en las cuatro lecturas administrativas. GET intent devolvi? 404 esperado en el scope vac?o y GET operation devolvi? 500/STORAGE_PROCESSING_DATABASE_FAILED, pendiente de su prerrequisito estructural. BaseScopes/DA se configur? solo en el entorno del host propio, ya detenido; no se modificaron appsettings ni la API de Visual Studio. No se leyeron documentos en esta comprobaci?n y no constituye E2E-A completo ni E2E-D de negocio.
