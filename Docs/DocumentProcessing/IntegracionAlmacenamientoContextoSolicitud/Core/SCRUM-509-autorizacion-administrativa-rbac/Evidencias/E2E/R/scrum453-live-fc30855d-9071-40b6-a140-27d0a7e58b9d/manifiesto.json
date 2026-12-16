@@ -1,0 +1,69 @@
+{
+  "issueKey": "SCRUM-509",
+  "kind": "live_http_mysql_hosted_workers_regression",
+  "status": "failed",
+  "existingDataE2E": false,
+  "syntheticDocuments": true,
+  "authentication": {
+    "mode": "synthetic_signed_jwt_isolated_host",
+    "normalLoginProved": false,
+    "administrativePermissions": [
+      "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR",
+      "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR",
+      "ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR"
+    ]
+  },
+  "recordedAtUtc": "2026-12-16T12:00:30.333Z",
+  "command": "node Tools/e2e-agent/run-scrum453-live.cjs --live --scrum509",
+  "invocation": "node .tmp/run-scrum509-e2er.cjs",
+  "environment": {
+    "SCRUM453_E2E_SOURCE_CONNECTION": "Supplied privately; local source schema read only",
+    "SCRUM453_E2E_API_BINARY": "../DocuArchi.Api/bin/Debug/net10.0/DocuArchi.Api.dll"
+  },
+  "httpCount": 141,
+  "provedCases": 10,
+  "failure": "SCRUM453_REAL_PROVIDER_FAULT",
+  "cleanup": {
+    "database": true,
+    "storage": true
+  },
+  "sources": [
+    {
+      "source": "Tools/e2e-agent/run-scrum453-live.cjs",
+      "artifact": "Fuentes/run-scrum453-live.cjs",
+      "sha256": "03ef4a184714764671b8a7ae1ed2475b71b56b121ca6946dece0d664645c063d",
+      "matchesExecutedHash": true,
+      "provenance": "Matches recorded runtime SHA256"
+    },
+    {
+      "source": "Tools/e2e-agent/src/scrum453PauseOwnedProvider.ps1",
+      "artifact": "Fuentes/scrum453PauseOwnedProvider.ps1",
+      "sha256": "203ac000f3aa8e279ec730cd0b0270200645616edf6278c3fae175896e3cbfb3",
+      "matchesExecutedHash": null,
+      "provenance": "Committed helper context; original run did not record helper SHA256"
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "intercambios-http.json",
+      "sha256": "ea4da3b68f5d8e03c4c87724d91359bd8c6fe7c47c57dc66021eab0920054a97"
+    },
+    {
+      "file": "resultado.json",
+      "sha256": "adc44a176e2a7a123675efcb876fbd3ae857e2b37fe0d1b5115e5111654f25a4"
+    },
+    {
+      "file": "tablas-antes.json",
+      "sha256": "c1bf94ab857c4ac94ef613f243338d4495658f55bc7ae7c42466ff67ae1457ae"
+    },
+    {
+      "file": "tablas-despues.json",
+      "sha256": "09a51396a785ef4df28d2c018ee9cc54b72c97d470867cc27546d0f8ab12494e"
+    }
+  ],
+  "limits": [
+    "Synthetic JWT signed by isolated runner; normal login not proved",
+    "Owned isolated schemas and synthetic document inputs; not existing business-data E2E",
+    "Private host logs and configuration excluded"
+  ]
+}

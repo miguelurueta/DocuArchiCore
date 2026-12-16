@@ -1,0 +1,232 @@
+[
+  {
+    "table": "permisos_usuarios_gabinetes",
+    "columns": [
+      "USUARIOS_DA_Clave_Usuario",
+      "NOMBRE_GABINETE",
+      "CONSULTA_IMAGEN"
+    ],
+    "sql": "SELECT `USUARIOS_DA_Clave_Usuario`,`NOMBRE_GABINETE`,`CONSULTA_IMAGEN` FROM `permisos_usuarios_gabinetes` ORDER BY `USUARIOS_DA_Clave_Usuario`,`NOMBRE_GABINETE`,`CONSULTA_IMAGEN`",
+    "rows": [
+      {
+        "USUARIOS_DA_Clave_Usuario": 42,
+        "NOMBRE_GABINETE": "ra_e2e453_documents",
+        "CONSULTA_IMAGEN": 1
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_job",
+    "columns": [
+      "id",
+      "operation_id",
+      "status",
+      "created_at",
+      "updated_at"
+    ],
+    "sql": "SELECT `id`,`operation_id`,`status`,`created_at`,`updated_at` FROM `ra_docproc_job` ORDER BY `id`,`operation_id`,`status`,`created_at`,`updated_at`",
+    "rows": []
+  },
+  {
+    "table": "ra_docproc_storage_admin_operation",
+    "columns": [
+      "id",
+      "operation_id",
+      "scope_key",
+      "cabinet",
+      "kind",
+      "target_id",
+      "status",
+      "actor_id",
+      "request_id",
+      "created_at",
+      "updated_at"
+    ],
+    "sql": "SELECT `id`,`operation_id`,`scope_key`,`cabinet`,`kind`,`target_id`,`status`,`actor_id`,`request_id`,`created_at`,`updated_at` FROM `ra_docproc_storage_admin_operation` ORDER BY `id`,`operation_id`,`scope_key`,`cabinet`,`kind`,`target_id`,`status`,`actor_id`,`request_id`,`created_at`,`updated_at`",
+    "rows": []
+  },
+  {
+    "table": "ra_docproc_storage_backfill",
+    "columns": [
+      "id",
+      "scope_key",
+      "cabinet",
+      "status",
+      "checkpoint_version",
+      "last_document_id",
+      "upper_document_id",
+      "processed_count",
+      "skipped_count",
+      "failed_count",
+      "revision",
+      "last_error_code",
+      "actor_id",
+      "request_id",
+      "created_at",
+      "updated_at"
+    ],
+    "sql": "SELECT `id`,`scope_key`,`cabinet`,`status`,`checkpoint_version`,`last_document_id`,`upper_document_id`,`processed_count`,`skipped_count`,`failed_count`,`revision`,`last_error_code`,`actor_id`,`request_id`,`created_at`,`updated_at` FROM `ra_docproc_storage_backfill` ORDER BY `id`,`scope_key`,`cabinet`,`status`,`checkpoint_version`,`last_document_id`,`upper_document_id`,`processed_count`,`skipped_count`,`failed_count`,`revision`,`last_error_code`,`actor_id`,`request_id`,`created_at`,`updated_at`",
+    "rows": []
+  },
+  {
+    "table": "ra_docproc_storage_dispatch",
+    "columns": [
+      "id",
+      "intent_id",
+      "manifest_file_id",
+      "docproc_job_id",
+      "ocr_job_id",
+      "office_job_id",
+      "status",
+      "revision",
+      "created_at",
+      "updated_at"
+    ],
+    "sql": "SELECT `id`,`intent_id`,`manifest_file_id`,`docproc_job_id`,`ocr_job_id`,`office_job_id`,`status`,`revision`,`created_at`,`updated_at` FROM `ra_docproc_storage_dispatch` ORDER BY `id`,`intent_id`,`manifest_file_id`,`docproc_job_id`,`ocr_job_id`,`office_job_id`,`status`,`revision`,`created_at`,`updated_at`",
+    "rows": []
+  },
+  {
+    "table": "ra_docproc_storage_dispatch_attempt",
+    "columns": [
+      "id",
+      "intent_id",
+      "scope_key",
+      "profile_key",
+      "status",
+      "request_id",
+      "last_error_code"
+    ],
+    "sql": "SELECT `id`,`intent_id`,`scope_key`,`profile_key`,`status`,`request_id`,`last_error_code` FROM `ra_docproc_storage_dispatch_attempt` ORDER BY `id`,`intent_id`,`scope_key`,`profile_key`,`status`,`request_id`,`last_error_code`",
+    "rows": []
+  },
+  {
+    "table": "ra_docproc_storage_extraction_link",
+    "columns": [
+      "id",
+      "created_at",
+      "intent_id",
+      "manifest_file_id",
+      "docproc_job_id"
+    ],
+    "sql": "SELECT `id`,`created_at`,`intent_id`,`manifest_file_id`,`docproc_job_id` FROM `ra_docproc_storage_extraction_link` ORDER BY `id`,`created_at`,`intent_id`,`manifest_file_id`,`docproc_job_id`",
+    "rows": []
+  },
+  {
+    "table": "ra_docproc_storage_intent",
+    "columns": [
+      "id",
+      "created_at",
+      "scope_key",
+      "cabinet",
+      "document_id",
+      "manifest_id",
+      "profile_key",
+      "request_id",
+      "status",
+      "revision",
+      "last_error_code",
+      "updated_at"
+    ],
+    "sql": "SELECT `id`,`created_at`,`scope_key`,`cabinet`,`document_id`,`manifest_id`,`profile_key`,`request_id`,`status`,`revision`,`last_error_code`,`updated_at` FROM `ra_docproc_storage_intent` ORDER BY `id`,`created_at`,`scope_key`,`cabinet`,`document_id`,`manifest_id`,`profile_key`,`request_id`,`status`,`revision`,`last_error_code`,`updated_at`",
+    "rows": []
+  },
+  {
+    "table": "ra_docproc_storage_manifest",
+    "columns": [
+      "id",
+      "created_at",
+      "scope_key",
+      "cabinet",
+      "document_id"
+    ],
+    "sql": "SELECT `id`,`created_at`,`scope_key`,`cabinet`,`document_id` FROM `ra_docproc_storage_manifest` ORDER BY `id`,`created_at`,`scope_key`,`cabinet`,`document_id`",
+    "rows": []
+  },
+  {
+    "table": "ra_docproc_storage_manifest_file",
+    "columns": [
+      "id",
+      "created_at",
+      "manifest_id"
+    ],
+    "sql": "SELECT `id`,`created_at`,`manifest_id` FROM `ra_docproc_storage_manifest_file` ORDER BY `id`,`created_at`,`manifest_id`",
+    "rows": []
+  },
+  {
+    "table": "ra_docproc_storage_policy",
+    "columns": [
+      "id",
+      "created_at",
+      "scope_key",
+      "cabinet",
+      "mode",
+      "profile_key",
+      "paused",
+      "revision",
+      "updated_at",
+      "updated_by",
+      "request_id"
+    ],
+    "sql": "SELECT `id`,`created_at`,`scope_key`,`cabinet`,`mode`,`profile_key`,`paused`,`revision`,`updated_at`,`updated_by`,`request_id` FROM `ra_docproc_storage_policy` ORDER BY `id`,`created_at`,`scope_key`,`cabinet`,`mode`,`profile_key`,`paused`,`revision`,`updated_at`,`updated_by`,`request_id`",
+    "rows": [
+      {
+        "id": 1,
+        "created_at": "2026-12-16 11:54:40.000000",
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "cabinet": "",
+        "mode": "enabled",
+        "profile_key": "scrum453-live",
+        "paused": 0,
+        "revision": 1,
+        "updated_at": null,
+        "updated_by": 7,
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_policy_audit",
+    "columns": [
+      "id",
+      "created_at",
+      "revision",
+      "actor_id",
+      "request_id"
+    ],
+    "sql": "SELECT `id`,`created_at`,`revision`,`actor_id`,`request_id` FROM `ra_docproc_storage_policy_audit` ORDER BY `id`,`created_at`,`revision`,`actor_id`,`request_id`",
+    "rows": []
+  },
+  {
+    "table": "ra_docproc_storage_retention_reference",
+    "columns": [
+      "id",
+      "created_at"
+    ],
+    "sql": "SELECT `id`,`created_at` FROM `ra_docproc_storage_retention_reference` ORDER BY `id`,`created_at`",
+    "rows": []
+  },
+  {
+    "table": "ra_ocr_job",
+    "columns": [
+      "id",
+      "operation_id",
+      "status",
+      "created_at",
+      "updated_at"
+    ],
+    "sql": "SELECT `id`,`operation_id`,`status`,`created_at`,`updated_at` FROM `ra_ocr_job` ORDER BY `id`,`operation_id`,`status`,`created_at`,`updated_at`",
+    "rows": []
+  },
+  {
+    "table": "ra_office_job",
+    "columns": [
+      "id",
+      "operation_id",
+      "status",
+      "created_at",
+      "updated_at"
+    ],
+    "sql": "SELECT `id`,`operation_id`,`status`,`created_at`,`updated_at` FROM `ra_office_job` ORDER BY `id`,`operation_id`,`status`,`created_at`,`updated_at`",
+    "rows": []
+  }
+]

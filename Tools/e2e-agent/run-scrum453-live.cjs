@@ -203,11 +203,23 @@ async function main() {
     const stoppedWorkers={DocumentProcessing__StorageIntegration__Dispatch__Enabled:'false',DocumentProcessing__OcrWorker__Enabled:'false',DocumentProcessing__OfficeWorker__Enabled:'false'};
     await start(stoppedWorkers);
     const token = jwt(signingKey);
+    const capabilityTokens = scrum509 ? new Map(administrativePermissions.map(permission => [permission,jwt(signingKey,{perm:[permission]})])) : new Map();
+    function defaultRequestToken(method,route) {
+      if(!scrum509)return token;
+      const pathname=route.split('?')[0],prefix='/api/document-processing/storage';
+      let permission;
+      if(pathname===prefix+'/policy')permission=method==='GET'?administrativePermissions[0]:method==='PUT'?administrativePermissions[1]:undefined;
+      else if(pathname===prefix+'/pause'&&method==='PUT'||pathname===prefix+'/backfills'&&method==='POST')permission=administrativePermissions[2];
+      else if(pathname===prefix+'/intents'||pathname.startsWith(prefix+'/intents/')||pathname.startsWith(prefix+'/operations/'))permission=method==='GET'?administrativePermissions[0]:method==='POST'?administrativePermissions[2]:undefined;
+      return capabilityTokens.get(permission)??token;
+    }
+    if(scrum509)result.authentication.positiveAdministrativeSessions='Each normal administrative request uses only its required capability; explicit negative/other-base sessions are preserved in exchanges.';
     async function request(method, route, body, extra={}) {
       const start=Date.now();
       const {'X-Anonymous':anonymous,'X-Test-Token':testToken,...publicHeaders}=extra;
+      const requestToken=testToken??defaultRequestToken(method,route);
       const correlationId=runId+'-'+result.http.length;
-      const response=await fetch(baseUrl+route,{method,headers:{...(anonymous?{}:{Authorization:'Bearer '+(testToken??token)}),'Content-Type':'application/json','X-Correlation-ID':correlationId,...publicHeaders},body:body===undefined?undefined:Buffer.isBuffer(body)?body:JSON.stringify(body),signal:AbortSignal.timeout(120000)});
+      const response=await fetch(baseUrl+route,{method,headers:{...(anonymous?{}:{Authorization:'Bearer '+requestToken}),'Content-Type':'application/json','X-Correlation-ID':correlationId,...publicHeaders},body:body===undefined?undefined:Buffer.isBuffer(body)?body:JSON.stringify(body),signal:AbortSignal.timeout(120000)});
       const raw=await response.text(); const json=raw?JSON.parse(raw):{};
       let actualInput = body ?? null;
       if (scrum509 && Buffer.isBuffer(body)) {
@@ -217,7 +229,7 @@ async function main() {
       }
       result.http.push({method,path:route,status:response.status,success:json.success,requestId:json.meta?.RequestId??json.meta?.requestId,durationMs:Date.now()-start,
         ...(scrum509 ? { input:{body:actualInput,headers:{'Content-Type':publicHeaders['Content-Type']??'application/json','X-Correlation-ID':correlationId},authenticated:!anonymous,
-          claims:anonymous?null:JSON.parse(Buffer.from((testToken??token).split('.')[1],'base64url').toString('utf8'))},
+          claims:anonymous?null:JSON.parse(Buffer.from(requestToken.split('.')[1],'base64url').toString('utf8'))},
           output:{body:json,headers:{'Content-Type':response.headers.get('Content-Type'),'X-Correlation-ID':response.headers.get('X-Correlation-ID'),Location:response.headers.get('Location')}} } : {}),
         codes:(json.errors??[]).map(error=>error.Code).filter(code=>/^[A-Z0-9_]{1,100}$/.test(code??'')),technicalCode:json.meta?.Metadata?.TechnicalCode,
         ...(method==='GET'&&route.startsWith('/api/document-processing/storage/operations/')&&json.data?{durableState:Object.fromEntries(['status','revision','processedCount','skippedCount','failedCount','checkpoint'].map(key=>[key,json.data[key]]))}:{})});
@@ -243,6 +255,11 @@ async function main() {
     for(const [index,[method,route,body]] of routeMatrix.entries()){
       check((await request(method,prefix+route,body,{'X-Anonymous':'1'})).status===401,'AUTHENTICATION_ROUTE_'+index);
       if(index<9)await expectHttp(method,prefix+route,body,403,'STORAGE_PROCESSING_ADMIN_REQUIRED',{perm:[]});
+      if(scrum509&&index<9){
+        const required=[0,1,2,0,0,2,2,0,2][index];
+        for(const permission of ['gd.manager.configuracion',...administrativePermissions.filter((_,i)=>i!==required)])
+          await expectHttp(method,prefix+route,body,403,'STORAGE_PROCESSING_ADMIN_REQUIRED',{perm:[permission]});
+      }
     }
     const initial=await expectHttp('GET',prefix+'/policy',undefined,200);
     check(initial.json.data.revision===1 && initial.json.data.effectiveEnabled===true,'BASE_POLICY');
@@ -345,6 +362,11 @@ async function main() {
     }
     const officeText=await expectHttp('GET',prefix+'/documents/'+officeDoc.documentId+'/text?gabinete='+cabinet,undefined,200);
     check(officeText.json.data.fragments.some(fragment=>fragment.text.includes('SCRUM 453')),'EXPECTED_OFFICE_TEXT');
+    if(scrum509){
+      const reader=await expectHttp('GET',prefix+'/documents/'+officeDoc.documentId+'/text?gabinete='+cabinet,undefined,200,undefined,{perm:[]});
+      check(reader.json.data.availability==='ready'&&reader.json.data.fragments.length>0,'DOCUMENTARY_READER_WITHOUT_ADMIN');
+      result.documentaryReaderWithoutAdmin={status:reader.status,availability:reader.json.data.availability,administrativePermissions:[],httpIndex:result.http.length-1};
+    }
     const search1=await expectHttp('GET',prefix+'/search?gabinete='+cabinet+'&query=SCRUM&pageSize=1',undefined,200);
     check(search1.json.data.total>=2&&search1.json.data.items.length===1,'SEARCH_TOTAL_BEFORE_PAGE');
     const search2=await expectHttp('GET',prefix+'/search?gabinete='+cabinet+'&query=SCRUM&pageSize=1&page=2',undefined,200);
@@ -456,8 +478,11 @@ async function main() {
     // Suspend one direct, owned provider process to produce a real timeout.
     // Recovery reruns the actual engine with the original job/configuration/snapshot.
     db('UPDATE ra_ocr_engine_config SET timeout_seconds=15 WHERE id=1000');
-    const fault=cp.spawn('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File',path.join(__dirname,'src/scrum453PauseOwnedProvider.ps1'),
-      '-ApiProcessId',String(child.pid),'-OwnedStorageRoot',storage],{windowsHide:true,stdio:['ignore','pipe','pipe']});
+    const faultScript=path.join(__dirname,'src/scrum453PauseOwnedProvider.ps1');
+    result.providerFaultHelperSha256=sha(fs.readFileSync(faultScript));
+    const fault=cp.spawn('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File',faultScript,
+      '-ApiProcessId',String(child.pid),'-OwnedStorageRoot',storage,
+      ...(scrum509?['-ExpectedApiBinaryPath',binary,'-ExpectedApiBinarySha256',result.apiBinarySha256,'-RunnerProcessId',String(process.pid)]:[])],{windowsHide:true,stdio:['ignore','pipe','pipe']});
     let faultOutput='',faultError='';fault.stdout.on('data',data=>{faultOutput+=data.toString();});fault.stderr.on('data',data=>{faultError+=data.toString();});
     const faultDone=once(fault,'exit');
     const bytes=fs.readFileSync(path.join(__dirname,'fixtures/files/scrum451-ocr-scanned.pdf'));
