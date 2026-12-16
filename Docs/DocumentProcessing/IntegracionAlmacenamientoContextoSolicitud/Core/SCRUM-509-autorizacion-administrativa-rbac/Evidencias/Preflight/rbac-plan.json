@@ -1,0 +1,103 @@
+{
+  "issueKey": "SCRUM-509",
+  "kind": "read_only_rbac_plan_inventory",
+  "recordedAtUtc": "2026-12-16T12:45:12.962Z",
+  "sqlWrites": false,
+  "queries": [
+    {
+      "sql": "SELECT up.id_Remit_Dest_Int AS actor_id,p.id_perfil,p.codigo,p.activo AS profile_active,up.activo AS membership_active FROM adm_usuario_perfil up JOIN adm_perfil p ON p.id_perfil=up.id_perfil ORDER BY up.id_Remit_Dest_Int,p.id_perfil",
+      "rows": [
+        {
+          "actor_id": 136,
+          "id_perfil": 9,
+          "codigo": "PERFIL_REVISION_RBAC_20261210",
+          "profile_active": false,
+          "membership_active": false
+        },
+        {
+          "actor_id": 140,
+          "id_perfil": 6,
+          "codigo": "E2E_RBAC_CONSULTA_A",
+          "profile_active": true,
+          "membership_active": true
+        },
+        {
+          "actor_id": 140,
+          "id_perfil": 7,
+          "codigo": "E2E_RBAC_CONSULTA_B",
+          "profile_active": true,
+          "membership_active": true
+        },
+        {
+          "actor_id": 141,
+          "id_perfil": 1,
+          "codigo": "ADMINISTRADOR",
+          "profile_active": true,
+          "membership_active": true
+        },
+        {
+          "actor_id": 141,
+          "id_perfil": 3,
+          "codigo": "ADMIN_SEGURIDAD_RBAC",
+          "profile_active": true,
+          "membership_active": true
+        }
+      ]
+    },
+    {
+      "sql": "SELECT up.id_Remit_Dest_Int AS actor_id,p.codigo AS profile_code,pe.codigo AS permission_code FROM adm_usuario_perfil up JOIN adm_perfil p ON p.id_perfil=up.id_perfil JOIN adm_perfil_permiso pp ON pp.id_perfil=p.id_perfil JOIN adm_permiso pe ON pe.id_permiso=pp.id_permiso WHERE up.activo=1 AND p.activo=1 AND pp.activo=1 AND pe.activo=1 AND (pe.codigo LIKE 'ADM_RBAC_%' OR pe.codigo LIKE 'ADM_PROCESAMIENTO_ALMACENAMIENTO_%') ORDER BY actor_id,profile_code,permission_code",
+      "rows": [
+        {
+          "actor_id": 140,
+          "profile_code": "E2E_RBAC_CONSULTA_A",
+          "permission_code": "ADM_RBAC_CONSULTAR"
+        },
+        {
+          "actor_id": 141,
+          "profile_code": "ADMIN_SEGURIDAD_RBAC",
+          "permission_code": "ADM_RBAC_ASIGNAR"
+        },
+        {
+          "actor_id": 141,
+          "profile_code": "ADMIN_SEGURIDAD_RBAC",
+          "permission_code": "ADM_RBAC_AUDITORIA_CONSULTAR"
+        },
+        {
+          "actor_id": 141,
+          "profile_code": "ADMIN_SEGURIDAD_RBAC",
+          "permission_code": "ADM_RBAC_CONSULTAR"
+        },
+        {
+          "actor_id": 141,
+          "profile_code": "ADMIN_SEGURIDAD_RBAC",
+          "permission_code": "ADM_RBAC_PERFIL_CREAR"
+        },
+        {
+          "actor_id": 141,
+          "profile_code": "ADMIN_SEGURIDAD_RBAC",
+          "permission_code": "ADM_RBAC_PERFIL_EDITAR"
+        },
+        {
+          "actor_id": 141,
+          "profile_code": "ADMIN_SEGURIDAD_RBAC",
+          "permission_code": "ADM_RBAC_PERFIL_ESTADO"
+        },
+        {
+          "actor_id": 141,
+          "profile_code": "ADMIN_SEGURIDAD_RBAC",
+          "permission_code": "ADM_RBAC_REVOCAR"
+        },
+        {
+          "actor_id": 141,
+          "profile_code": "ADMIN_SEGURIDAD_RBAC",
+          "permission_code": "ADM_RBAC_USUARIO_ASIGNAR"
+        },
+        {
+          "actor_id": 141,
+          "profile_code": "ADMIN_SEGURIDAD_RBAC",
+          "permission_code": "ADM_RBAC_USUARIO_REVOCAR"
+        }
+      ]
+    }
+  ]
+}

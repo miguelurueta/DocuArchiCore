@@ -2,14 +2,14 @@
   "issueKey": "SCRUM-509",
   "kind": "tested_local_candidate_build",
   "status": "passed",
-  "recordedAtUtc": "2026-12-15T22:55:07.133Z",
+  "recordedAtUtc": "2026-12-16T13:09:56.229Z",
   "testExitCode": 0,
   "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
   "runnerInvocation": "node .tmp/run-scrum509-regression.cjs",
   "sdkVersion": "10.0.401",
   "regression": {
     "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/resultado.json",
-    "sha256": "6a0de399c1e909984999154020f0a72beee44807a6b0ccba77717ebd08818b01",
+    "sha256": "e443a5e0eaf2cbeba2c57c37c67b12baeabc10360f13ce95a5a324447b972f84",
     "passed": 439,
     "failed": 0,
     "skipped": 0
@@ -107,7 +107,7 @@
     },
     {
       "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingBackfillAdmissionTests.cs",
-      "sha256": "9535d4685147f28a0843dd2c49b7da29ad7993f4bacf64e633336549c785cfa0"
+      "sha256": "1ac68b67db505fae4bf05883f4a66ed897e6b2297d4e23d76d70a6611248dc58"
     },
     {
       "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingDispatchHttpTests.cs",
@@ -205,13 +205,13 @@
     },
     {
       "path": ".tmp/scrum509-artifacts/bin/TramiteDiasVencimiento.Tests/debug/TramiteDiasVencimiento.Tests.dll",
-      "sha256": "2d7a3204d311553f42f0d9873dd5717d9dad4daccb24e3846d2f414413ecd54f"
+      "sha256": "4968b3bc081c56777155eefa9f74638f9bb005037b522741ebe39f83407d9b3f"
     }
   ],
   "limitations": [
     "Not a final seven-SHA build manifest",
     "Not published or merged",
-    "Development/final local-delivery checkpoints pending",
-    "E2E pending"
+    "Final local-delivery pending; development verified in separate evidence",
+    "E2E-A and positive E2E-D pending; E2E-R passed separately"
   ]
 }

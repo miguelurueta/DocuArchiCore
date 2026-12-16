@@ -1,0 +1,97 @@
+{
+  "issueKey": "SCRUM-509",
+  "kind": "verified_development_local_delivery",
+  "status": "verified",
+  "recordedAtUtc": "2026-12-16T12:38:32.703Z",
+  "journalId": "af303a49-92ef-4067-8797-252bde8e5204",
+  "command": "npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:local-delivery -- SCRUM-509 -Stage development -NonInteractive",
+  "exitCode": 0,
+  "stdout": "Local delivery: verified (development) for SCRUM-509",
+  "targets": [
+    {
+      "repo": "DocuArchiCore",
+      "localSourceCommit": "c7576a6e1987abb166d25023f234297944458e23",
+      "project": "DocuArchiCore.csproj",
+      "phase": "restored"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "localSourceCommit": "63429a2030f8311455fb74122f11fa2d19b06c0b",
+      "project": "DocuArchi.Api.csproj",
+      "phase": "restored"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "localSourceCommit": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "project": "DocuArchiCore.Abstractions.csproj",
+      "phase": "restored"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "localSourceCommit": "458ab02046eaf03faeda10389dcf634045275950",
+      "project": "MiApp.DTOs.csproj",
+      "phase": "restored"
+    },
+    {
+      "repo": "MiApp.Models",
+      "localSourceCommit": "e67109e42d421554c197775cc8c4fa557b548064",
+      "project": "MiApp.Models.csproj",
+      "phase": "restored"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "localSourceCommit": "6c2a018bc057efcb6397faa5e412d5367785ff40",
+      "project": "MiApp.Repository.csproj",
+      "phase": "restored"
+    },
+    {
+      "repo": "MiApp.Services",
+      "localSourceCommit": "176877f353dc478750f35cb213b90ca859b10f37",
+      "project": "MiApp.Services.csproj",
+      "phase": "restored"
+    }
+  ],
+  "assemblies": [
+    {
+      "repo": "DocuArchiCore",
+      "path": "bin/Debug/net10.0/DocuArchiCore.dll",
+      "sha256": "f3f61902d8fca0a788df317e4b017d1fd674a7b5adb7d1c3de6dc3eb9321800b"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "../DocuArchi.Api/bin/Debug/net10.0/DocuArchi.Api.dll",
+      "sha256": "ff027afb277a4bb8454ad5707df4f206631ebabb97f3fdea5cd6449c59bbe33b"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "path": "../DocuArchiCore.Abstractions/bin/Debug/net10.0/DocuArchiCore.Abstractions.dll",
+      "sha256": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "../MiApp.DTOs/bin/Debug/net10.0/MiApp.DTOs.dll",
+      "sha256": "dd9470d1b3d7c9737cb4c8abd12f8a5823b5a3c79c40be54ba7373fbfd8ce1d3"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "../MiApp.Models/bin/Debug/net10.0/MiApp.Models.dll",
+      "sha256": "a844eb54535c55e2f720ac63ef7e1f44ff06b225e5571ff76b1bac9b98803659"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/bin/Debug/net10.0/MiApp.Repository.dll",
+      "sha256": "11d5c471cf72c51bca233453e68feb12f3fe5e8f5808ad3240799c8837e3c8ad"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/bin/Debug/net10.0/MiApp.Services.dll",
+      "sha256": "a82b4e5cc0a2bdd5b0c1893eb7c7caeb3e8bf8897c3a388491ba2ce16586baac"
+    }
+  ],
+  "unrelatedApiSettingsPreserved": true,
+  "limits": [
+    "Local development checkpoint; not final integration or deployment",
+    "Source commits are local candidates, not seven final merged SHAs",
+    "Private journal snapshots, credentials and build log excluded"
+  ]
+}

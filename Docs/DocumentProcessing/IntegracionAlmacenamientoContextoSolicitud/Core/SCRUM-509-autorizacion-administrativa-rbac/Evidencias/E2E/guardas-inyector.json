@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "command": "node --test Tools/e2e-agent/test/scrum453PauseOwnedProvider.test.cjs",
+  "passed": 3,
+  "failed": 0,
+  "skipped": 0,
+  "recordedAtUtc": "2026-12-16T13:10:42.636Z",
+  "scope": "Windows native process ownership; other operating systems explicitly skip this platform-specific suite.",
+  "sources": [
+    {
+      "file": "Tools/e2e-agent/src/scrum453PauseOwnedProvider.ps1",
+      "sha256": "df897cd532a66125a8ba1980112b18f7dd5206e8117e0daeaeda4386ca09ce82"
+    },
+    {
+      "file": "Tools/e2e-agent/test/scrum453PauseOwnedProvider.test.cjs",
+      "sha256": "4568593449da158beae49f593afa521fcde529c4b85a239ce29dd84293995048"
+    }
+  ]
+}

@@ -12,7 +12,9 @@ for(const scenario of [
   {name:'rechaza la selección de binario sin prueba de hash y padre',args:['-ExpectedApiBinaryPath',binary],code:'SCRUM453_EXPLICIT_API_PROOF_REQUIRED'},
   {name:'rechaza un binario fuera de los directorios admitidos',args:['-ExpectedApiBinaryPath',path.join(os.tmpdir(),'DocuArchi.Api.dll'),'-ExpectedApiBinarySha256','0'.repeat(64),'-RunnerProcessId',String(process.pid)],code:'SCRUM453_EXPLICIT_API_PATH_REJECTED'},
   {name:'rechaza un binario con hash diferente antes de inspeccionar procesos',args:['-ExpectedApiBinaryPath',binary,'-ExpectedApiBinarySha256','0'.repeat(64),'-RunnerProcessId',String(process.pid)],code:'SCRUM453_EXPLICIT_API_HASH_MISMATCH'}
-])test('SCRUM-509: inyector '+scenario.name,()=>{
+])test('SCRUM-509: inyector '+scenario.name,{
+  skip:process.platform==='win32'?false:'Requiere Windows PowerShell y las garantías de propiedad de procesos Windows.'
+},()=>{
   const result=spawnSync('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File',helper,'-ApiProcessId','1','-OwnedStorageRoot',storage,...scenario.args],{encoding:'utf8',windowsHide:true,timeout:15000});
   assert.equal(result.error,undefined);
   assert.equal(result.status,1);

@@ -1,0 +1,43 @@
+{
+  "issueKey": "SCRUM-509",
+  "kind": "partial_local_evidence_consistency",
+  "recordedAtUtc": "2026-12-16T13:10:59.899Z",
+  "status": "passed",
+  "regression": {
+    "passed": 439,
+    "unchangedSources": 35,
+    "preservedAssemblies": 7
+  },
+  "development": {
+    "status": "verified",
+    "assemblies": 7,
+    "runtimeMatchesE2E": true
+  },
+  "e2eR": {
+    "status": "passed",
+    "cases": 11,
+    "http": 175,
+    "sourceAndArtifactHashesVerified": true
+  },
+  "existingProbe": {
+    "http": 35,
+    "normalLogins": 2,
+    "processingDataUnchanged": true,
+    "fullExistingDataE2E": false
+  },
+  "documentation": {
+    "status": "passed",
+    "symbols": 611,
+    "diagrams": 50,
+    "useCases": 11
+  },
+  "tasks": {
+    "completed": 66,
+    "total": 81
+  },
+  "limits": [
+    "E2E-A and positive existing business-data E2E-D pending",
+    "Shared migration/grants have not been applied",
+    "No final integrated candidate, publication, merge or final approval"
+  ]
+}

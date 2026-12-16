@@ -1,0 +1,200 @@
+{
+  "status": "passed",
+  "kind": "actual_live_isolated_http_capability_matrix",
+  "normalLoginProved": false,
+  "source": "resultado.json.http",
+  "routes": [
+    {
+      "api": "A01",
+      "method": "GET",
+      "requiredCapability": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR",
+      "positiveExchangeIndexes": [
+        47,
+        54,
+        99,
+        108,
+        119,
+        139
+      ],
+      "denialExchangeIndexes": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "api": "A02",
+      "method": "PUT",
+      "requiredCapability": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR",
+      "positiveExchangeIndexes": [
+        50,
+        53
+      ],
+      "denialExchangeIndexes": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "api": "A03",
+      "method": "PUT",
+      "requiredCapability": "ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR",
+      "positiveExchangeIndexes": [
+        55,
+        56,
+        62,
+        100,
+        109,
+        120,
+        140
+      ],
+      "denialExchangeIndexes": [
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "api": "A04",
+      "method": "GET",
+      "requiredCapability": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR",
+      "positiveExchangeIndexes": [
+        93
+      ],
+      "denialExchangeIndexes": [
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "api": "A05",
+      "method": "GET",
+      "requiredCapability": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR",
+      "positiveExchangeIndexes": [
+        96
+      ],
+      "denialExchangeIndexes": [
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "api": "A06",
+      "method": "POST",
+      "requiredCapability": "ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR",
+      "positiveExchangeIndexes": [
+        168,
+        169,
+        174
+      ],
+      "denialExchangeIndexes": [
+        26,
+        27,
+        28,
+        29
+      ]
+    },
+    {
+      "api": "A07",
+      "method": "POST",
+      "requiredCapability": "ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR",
+      "positiveExchangeIndexes": [
+        101,
+        102
+      ],
+      "denialExchangeIndexes": [
+        31,
+        32,
+        33,
+        34
+      ]
+    },
+    {
+      "api": "A08",
+      "method": "GET",
+      "requiredCapability": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR",
+      "positiveExchangeIndexes": [
+        105,
+        106,
+        113,
+        115,
+        116,
+        117,
+        118,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        171,
+        172,
+        173
+      ],
+      "denialExchangeIndexes": [
+        36,
+        37,
+        38,
+        39
+      ]
+    },
+    {
+      "api": "A09",
+      "method": "POST",
+      "requiredCapability": "ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR",
+      "positiveExchangeIndexes": [
+        110,
+        111,
+        114,
+        141
+      ],
+      "denialExchangeIndexes": [
+        41,
+        42,
+        43,
+        44
+      ]
+    }
+  ]
+}

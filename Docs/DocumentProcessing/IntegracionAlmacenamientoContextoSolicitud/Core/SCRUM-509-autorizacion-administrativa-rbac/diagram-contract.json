@@ -18949,8 +18949,40 @@
       }
     ],
     "e2e": {
-      "status": "not-run",
-      "reason": "Entrega local bloqueada por DLL abiertas en Visual Studio; E2E-R/A/D de SCRUM-509 aun pendientes."
+      "status": "executed",
+      "executionKind": "live",
+      "reason": "Once casos E2E-R reales sobre fixture aislado con JWT/documentos sintéticos; no acredita login normal de capacidades nuevas ni aceptación de documentos existentes. E2E-A/D positivos pendientes. Diagnóstico existente separado: 35 intercambios, dos logins normales y ausencia de mutaciones observada.",
+      "database": {
+        "applies": true,
+        "reason": "Snapshots efectivos de tablas de la base propia antes y después, capturados antes de limpiar; base compartida no modificada."
+      },
+      "artifacts": [
+        {
+          "role": "commands",
+          "file": "Evidencias/E2E/R/scrum453-live-f4234324-dc29-4ff0-b2f8-ea2e820f34db/manifiesto.json",
+          "sha256": "e6f9f8c110d441d54c8f983e9a4f501e1e604abffb873df496c959b440a696ba"
+        },
+        {
+          "role": "inputs",
+          "file": "Evidencias/E2E/R/scrum453-live-f4234324-dc29-4ff0-b2f8-ea2e820f34db/entradas-http.json",
+          "sha256": "6e301d2047d4e298a094914ecf5c8e6dcc09356a593c5e96c90e3426c74f295a"
+        },
+        {
+          "role": "outputs",
+          "file": "Evidencias/E2E/R/scrum453-live-f4234324-dc29-4ff0-b2f8-ea2e820f34db/salidas-http.json",
+          "sha256": "0a980aca5f627cd857da3faf95bc975b537a3a73cea5e8c0cb0e28d63f55400c"
+        },
+        {
+          "role": "database-before",
+          "file": "Evidencias/E2E/R/scrum453-live-f4234324-dc29-4ff0-b2f8-ea2e820f34db/tablas-antes.json",
+          "sha256": "c65398a45f5c8620fe3a25596e7d4bc6e3eb59b8e54bb479e07b8bcb393888a6"
+        },
+        {
+          "role": "database-after",
+          "file": "Evidencias/E2E/R/scrum453-live-f4234324-dc29-4ff0-b2f8-ea2e820f34db/tablas-despues.json",
+          "sha256": "8d1d6f1e91fc820bf42cd695a89ea47730ae1c65e1c0fbd0e2662bacbaec34e8"
+        }
+      ]
     },
     "sql": {
       "status": "required",

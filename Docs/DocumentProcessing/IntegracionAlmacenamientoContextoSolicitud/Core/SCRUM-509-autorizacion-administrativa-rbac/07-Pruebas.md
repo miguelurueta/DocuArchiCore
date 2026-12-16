@@ -1,6 +1,6 @@
 # Pruebas y evidencia — SCRUM-509
 
-Estado al 2026-12-15: regresión focal y SQL aislado aprobados. E2E reutilizados y pruebas sobre datos existentes pendientes; no hay publicación, despliegue de permisos compartidos ni aprobación arquitectónica final.
+Estado al 2026-12-16: regresión focal, SQL aislado y once casos E2E-R aprobados. Diagnóstico existente con login real ejecutado; E2E-A y aceptación positiva E2E-D pendientes. No hay publicación ni despliegue de permisos compartidos ni aprobación arquitectónica final.
 
 | Ejecución real | Resultado | Alcance y límite |
 |---|---|---|
@@ -33,3 +33,11 @@ Se preservan las ejecuciones previas de [437 casos](Evidencias/Regresion/Histori
 El [plan sobre datos existentes](Pruebas/Plan-Datos-Existentes.md) identifica los hallazgos de solo lectura y las condiciones aún pendientes antes de modificar datos compartidos.
 
 Validación documental local aprobada sobre 611 símbolos, 50 diagramas y once casos; [reporte vigente](../../../../../openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/Evidencias/Documentacion/validacion-local.json). Comando: `npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/documentation-local.json -ReportPath openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/Evidencias/Documentacion/validacion-local.json -Refresh`. Este control no certifica E2E ni fidelidad completa del comportamiento.
+
+E2E-R real aprobado: once casos, 175 intercambios, tres flujos, capacidades individuales y OCR/Office nativos. [Comandos, entradas, salidas y tablas modificadas](Evidencias/E2E/README.md). El ensayo de recuperación suspendió un proceso proveedor propio para producir timeout real; retry recuperó los mismos jobs y snapshot. La primera ejecución fallida se conserva por separado. Son JWT/documentos sintéticos en bases propias; no se declara emisión normal ni datos de negocio por este PASS.
+
+El diagnóstico sobre la base existente ejecutó dos logins normales y 35 intercambios: 18 respuestas administrativas 403, cuatro consultas documentales 500/STORAGE_PROCESSING_SCOPE_MISSING y once 401 sin sesión. Las filas seleccionadas permanecieron iguales. No se aplicaron catálogo, concesiones ni DDL compartidos.
+
+Entrega development verificada con siete fuentes/binarios: [checkpoint actual](Evidencias/EntregaLocal/development-af303a49-92ef-4067-8797-252bde8e5204.json). No es la entrega final ni el manifiesto de siete commits fusionados. Las tres pruebas de protección del inyector son adicionales a las 439 .NET; no se suman como si pertenecieran al mismo ejecutor.
+
+La regresión completa se repitió el 2026-12-16: 439 aprobadas, cero fallos/omisiones, 3 m 12 s; los hashes actuales identifican el checkout ejecutado. Se preservó la [ejecución anterior de 439](Evidencias/Regresion/Historica-439-20261215/preservacion.json) antes de actualizar el TRX. Un [intento de compilación previo](Evidencias/Regresion/intento-compilacion-historico.json) no ejecutó pruebas por una copia histórica guardada accidentalmente como .cs; se corrigió a .cs.txt. El contenido normalizado de la prueba original no cambió.

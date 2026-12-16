@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "kind": "implementation_review_in_progress",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-12-15T22:53:37.332Z",
+  "reviewedAtUtc": "2026-12-16T13:09:56.489Z",
   "implementationComplete": false,
-  "reason": "Revisión parcial verificable; no aprueba publicación. SQL y regresión actual aprobados; LEG/ERR focales y DOC local revisados. El intento de entrega development falló por DLL bloqueadas por la API de Visual Studio. E2E-R/A/D, restauración concurrente por APIs, candidata integrada y aprobación OpenSpec siguen pendientes.",
+  "reason": "Revisión parcial verificable; no aprueba publicación. Development verificado; regresión .NET y SQL aislado aprobados, LEG/ERR focales revisados y once E2E-R reales aprobados. Diagnóstico existente con dos logins y 35 intercambios. E2E-A y aceptación positiva E2E-D, restauración compartida, candidata integrada y aprobación OpenSpec pendientes.",
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
     "reviewedAtUtc": "2026-12-15T19:58:44.287Z",
@@ -225,7 +225,7 @@
         },
         "result": {
           "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/regresion-integrada.trx",
-          "sha256": "4c0c334a67cafe95d296f9440f2abe7ff2090de872010b758d7ba8957db4ceb3"
+          "sha256": "795f36da90882f1df2e52b8c243622f53c4b6e372b10eeb6fb8eb0472672e3d0"
         },
         "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
         "testOutcome": "passed"
@@ -244,7 +244,7 @@
         },
         "result": {
           "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/regresion-integrada.trx",
-          "sha256": "4c0c334a67cafe95d296f9440f2abe7ff2090de872010b758d7ba8957db4ceb3"
+          "sha256": "795f36da90882f1df2e52b8c243622f53c4b6e372b10eeb6fb8eb0472672e3d0"
         },
         "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
         "testOutcome": "passed"
@@ -263,7 +263,7 @@
         },
         "result": {
           "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/regresion-integrada.trx",
-          "sha256": "4c0c334a67cafe95d296f9440f2abe7ff2090de872010b758d7ba8957db4ceb3"
+          "sha256": "795f36da90882f1df2e52b8c243622f53c4b6e372b10eeb6fb8eb0472672e3d0"
         },
         "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
         "testOutcome": "passed"
@@ -282,7 +282,7 @@
         },
         "result": {
           "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/regresion-integrada.trx",
-          "sha256": "4c0c334a67cafe95d296f9440f2abe7ff2090de872010b758d7ba8957db4ceb3"
+          "sha256": "795f36da90882f1df2e52b8c243622f53c4b6e372b10eeb6fb8eb0472672e3d0"
         },
         "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
         "testOutcome": "passed"
@@ -301,7 +301,7 @@
         },
         "result": {
           "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/regresion-integrada.trx",
-          "sha256": "4c0c334a67cafe95d296f9440f2abe7ff2090de872010b758d7ba8957db4ceb3"
+          "sha256": "795f36da90882f1df2e52b8c243622f53c4b6e372b10eeb6fb8eb0472672e3d0"
         },
         "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
         "testOutcome": "passed"
@@ -320,7 +320,7 @@
         },
         "result": {
           "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/regresion-integrada.trx",
-          "sha256": "4c0c334a67cafe95d296f9440f2abe7ff2090de872010b758d7ba8957db4ceb3"
+          "sha256": "795f36da90882f1df2e52b8c243622f53c4b6e372b10eeb6fb8eb0472672e3d0"
         },
         "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
         "testOutcome": "passed"
@@ -339,7 +339,7 @@
         },
         "result": {
           "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/regresion-integrada.trx",
-          "sha256": "4c0c334a67cafe95d296f9440f2abe7ff2090de872010b758d7ba8957db4ceb3"
+          "sha256": "795f36da90882f1df2e52b8c243622f53c4b6e372b10eeb6fb8eb0472672e3d0"
         },
         "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
         "testOutcome": "passed"
@@ -358,7 +358,7 @@
         },
         "result": {
           "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/regresion-integrada.trx",
-          "sha256": "4c0c334a67cafe95d296f9440f2abe7ff2090de872010b758d7ba8957db4ceb3"
+          "sha256": "795f36da90882f1df2e52b8c243622f53c4b6e372b10eeb6fb8eb0472672e3d0"
         },
         "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
         "testOutcome": "passed"
@@ -366,11 +366,9 @@
     ]
   },
   "pending": [
-    "Local-delivery development (Visual Studio API PID 33112)",
-    "E2E-R reutilizado",
-    "E2E-A emisión normal y revocación",
-    "E2E-D plan autorizado y datos existentes",
-    "Revisión visual/documental final",
+    "E2E-A: autorización concreta del plan RBAC compartido, emisión normal y revocación",
+    "E2E-D: procedencia de documentos, scope y prerrequisitos aprobados",
+    "Restauración compartida con concurrencia",
     "Candidata integrada y aprobación OpenSpec"
   ],
   "documentationReview": {
@@ -379,10 +377,28 @@
     "diagrams": 50,
     "useCases": 11,
     "reportPath": "openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/Evidencias/Documentacion/validacion-local.json",
-    "e2eStatus": "not-run",
+    "e2eStatus": "executed_live_isolated_R_with_existing_readiness_probe",
     "limitation": "La aprobación del alcance documental no acredita ejecución E2E ni cierre del cambio.",
-    "reportSha256": "f40b97e5eda9cb8ac4d389bb3057575b4ea3ae092c5de7d91a2f350b86079ad8",
+    "reportSha256": "249a8fd3f50492a51513e99b1274814f86b8774f41b041c8991ea92a80a0b54c",
     "workflowEvidence": "openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/Evidencias/Documentacion/flujo-local.json",
-    "workflowEvidenceSha256": "f83e4537e6e72c55285c7989b3e0b351e487f5715a3629ad5d5937b6a3de5dfd"
+    "workflowEvidenceSha256": "24e650632aab3ee9b3c8304b7a5865e3d141d25a9a81f80b0ddcadae1c2f04c0"
+  },
+  "e2eReview": {
+    "status": "partial",
+    "liveIsolatedRegression": {
+      "status": "passed",
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/R/scrum453-live-f4234324-dc29-4ff0-b2f8-ea2e820f34db/manifiesto.json",
+      "sha256": "e6f9f8c110d441d54c8f983e9a4f501e1e604abffb873df496c959b440a696ba",
+      "cases": 11,
+      "http": 175
+    },
+    "existingReadinessProbe": {
+      "status": "completed_acceptance_pending",
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/Diagnostico-Existente/scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c/resultado.json",
+      "sha256": "3396265e6c626eaaa355ada62210819b7339b4ff154b3c59ed07a4110487e3dd",
+      "http": 35
+    },
+    "normalRbacIssuance": "pending_shared_plan_authorization",
+    "existingBusinessDocumentAcceptance": "pending_owner_confirmation_and_prerequisites"
   }
 }
