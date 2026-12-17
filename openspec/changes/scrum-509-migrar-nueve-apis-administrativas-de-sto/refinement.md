@@ -70,3 +70,7 @@ El push del commit de refinamiento 166fe1af8 fue interrumpido: GitHub confirmó 
 ## Ajuste comprobado durante implementación (2026-12-15)
 
 Program.cs no incorpora comentarios XML en Swagger. D-06 y tarea 4.1 se concretan con un IOperationFilter limitado a StorageProcessingController y ConfigureSwaggerGen en el módulo existente; no cambia la autorización runtime. Se usa el ejecutor Node/PowerShell reutilizable para el ensayo SQL real en vez de duplicarlo en una prueba C#; tarea 2.6 conserva la misma verificación. El refinamiento estático inicial permanece como evidencia histórica de planificación. Las marcas actuales se respaldan en preflight, pruebas focales/HTTP y los 19 casos SQL aislados de la carpeta SCRUM-509. No acreditan E2E ni despliegue compartido.
+
+## Aprobación explícita del responsable — 2026-12-17
+
+El usuario respondió «aprobada» a la solicitud explícita de aprobación OpenSpec y candidata de SCRUM-509 para continuar publicación e integración. Candidata funcional 96a353076dc57118b0729c157c8be9270bbc3b07 y revisión 9ff871146b29674ec662d801c3baa73f099cf2be. Se aceptan las tres observaciones documentadas; no se atribuyen merges, reconstrucción o cierre pendientes. Evidencia: Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/aprobacion-openspec-20261217.json.
