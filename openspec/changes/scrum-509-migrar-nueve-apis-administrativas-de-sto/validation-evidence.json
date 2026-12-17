@@ -1,12 +1,12 @@
 {
     "schemaVersion":  1,
     "createdAtUtc":  "2026-10-15T13:03:20Z",
-    "generatedAtUtc":  "2026-12-17T14:51:21Z",
-    "updatedAtUtc":  "2026-12-17T14:51:21Z",
+    "generatedAtUtc":  "2026-12-17T15:37:32Z",
+    "updatedAtUtc":  "2026-12-17T15:37:32Z",
     "issueKey":  "SCRUM-509",
     "changeName":  "scrum-509-migrar-nueve-apis-administrativas-de-sto",
-    "commitSha":  "cd6ada0632836926a43934bad8f14d673bc375a6",
-    "source":  "architecture-review.json.currentBuildEvidence: actual captured Swagger 200, 11 routes and 9 permissions, unchanged API runtime",
+    "commitSha":  "2fefd32222736908ceaa22914b07e9bbcc9c243e",
+    "source":  "architecture-review.json.fullReconstructionReview: actual reconstructed Release host, 14 HTTP, normal logins, Swagger 11 operations/9 permissions, host stopped",
     "result":  "PASS",
     "checks":  [
                    {
@@ -18,12 +18,20 @@
                        "commitSha":  "cd6ada0632836926a43934bad8f14d673bc375a6"
                    },
                    {
+                       "type":  "dotnet_build",
+                       "scope":  "full_reconstruct",
+                       "status":  "PASS",
+                       "source":  "architecture-review.json.fullReconstructionReview: seven immutable materialized SHAs, locked restore and Release build PASS; original native report preserved",
+                       "generatedAtUtc":  "2026-12-17T15:37:31Z",
+                       "commitSha":  "2fefd32222736908ceaa22914b07e9bbcc9c243e"
+                   },
+                   {
                        "type":  "api_run",
                        "scope":  "swagger_validate",
                        "status":  "PASS",
-                       "source":  "architecture-review.json.currentBuildEvidence: actual captured Swagger 200, 11 routes and 9 permissions, unchanged API runtime",
-                       "generatedAtUtc":  "2026-12-17T14:51:21Z",
-                       "commitSha":  "cd6ada0632836926a43934bad8f14d673bc375a6"
+                       "source":  "architecture-review.json.fullReconstructionReview: actual reconstructed Release host, 14 HTTP, normal logins, Swagger 11 operations/9 permissions, host stopped",
+                       "generatedAtUtc":  "2026-12-17T15:37:32Z",
+                       "commitSha":  "2fefd32222736908ceaa22914b07e9bbcc9c243e"
                    }
                ]
 }

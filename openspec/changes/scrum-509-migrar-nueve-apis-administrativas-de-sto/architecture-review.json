@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "implementation_review",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-12-17T14:51:01.603Z",
+  "reviewedAtUtc": "2026-12-17T15:34:30.474Z",
   "implementationComplete": true,
   "reason": "Revisión técnica local aprobada para la migración de permisos: guardas por capacidad antes de datos, admisión interna conservada, frontera/DTOs intactos y OpenAPI limitado al controlador. Evidencia vigente: 439 .NET, 21 SQL aislados, E2E-R/A/D y DOC/LEG/ERR. D comprueba APIs durables y extracción/ACL de 5009; tres fallos de formato existentes documentados. Aprobación OpenSpec y publicación/integración finales pendientes; no se atribuyen al usuario.",
   "codeReadabilityReview": {
@@ -602,7 +602,7 @@
   },
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "commitSha": "1ecdf1a31f389502a659685b293ffec8c218c816",
+  "commitSha": "2fefd32222736908ceaa22914b07e9bbcc9c243e",
   "status": "passed",
   "requiredE2E": true,
   "e2eEvidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/README.md",
@@ -696,5 +696,6 @@
     ],
     "releaseSmokePassed": true,
     "ciExecuted": false
-  }
+  },
+  "integrationState": "satellites merged; immutable locked restore and Release build passed; reconstructed authenticated HTTP/Swagger passed; final local delivery and archive pending"
 }
