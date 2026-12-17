@@ -1,0 +1,217 @@
+{
+  "status": "static_inspection_only",
+  "capturedAtUtc": "2026-12-17T16:58:07.130Z",
+  "repositories": [
+    {
+      "name": "DocuArchiCore",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+      "head": "39d2b2636985bc580eeefec0a76b7db2a48dc45a",
+      "branch": "scrum-431-agente-redactor-respuesta-contratos",
+      "changedFiles": [
+        "?? Docs/GestionCorrespondencia/GestionSolicitud/"
+      ]
+    },
+    {
+      "name": "DocuArchi.Api",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+      "head": "2ea8e6320aa6717ca2c2d1c71dea9118566f374d",
+      "branch": "main",
+      "changedFiles": [
+        "M DocuArchi.Api.csproj.user",
+        " M appsettings.Development.json"
+      ]
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore.Abstractions",
+      "head": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "branch": "main",
+      "changedFiles": [
+        "?? packages.lock.json"
+      ]
+    },
+    {
+      "name": "MiApp.DTOs",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs",
+      "head": "458ab02046eaf03faeda10389dcf634045275950",
+      "branch": "main",
+      "changedFiles": []
+    },
+    {
+      "name": "MiApp.Models",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+      "head": "e67109e42d421554c197775cc8c4fa557b548064",
+      "branch": "main",
+      "changedFiles": []
+    },
+    {
+      "name": "MiApp.Repository",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+      "head": "6c2a018bc057efcb6397faa5e412d5367785ff40",
+      "branch": "main",
+      "changedFiles": []
+    },
+    {
+      "name": "MiApp.Services",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "head": "a9772ae6aae9fc7b9cd47cc44e9ad34bcb534036",
+      "branch": "main",
+      "changedFiles": []
+    }
+  ],
+  "files": [
+    {
+      "repo": "DocuArchiCore",
+      "file": "Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoSolicitud/Prompts/01-diseno-base-contratos-contexto-solicitud.md",
+      "sha256": "65f2f862997c94f85a00badfc44e20846fbff46d8f21a2e17c25c02bba1cb03b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoSolicitud/Diseno-API-Contexto-Documental-Solicitud-IA.md",
+      "sha256": "02d97b8554e88b4787a9571aea5e8cb2aba18871107c2ee03d3aae571a79728e"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/IListaDocumentosRadicadosRepository.cs",
+      "sha256": "9d05293f158d12257a6f550e90f65a4eadb308884c4bb45a849cc57c3945c40c"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/GestorDocumental/ContextoDocumental/IContextoDocumentalRepository.cs",
+      "sha256": "d69e715a30e29dfea1393c571715462d7836b91692482b456eedaa774a0dcf48"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs",
+      "sha256": "2168c9374e6ae28b79a3a87bdfa1857f8a0c3a637b081e289771abe407424371"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosOperacionalService.cs",
+      "sha256": "3e663ae3af476890fa3498a16addccbb70ad300624763b1dd86f15bb50e151c3"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/Comun/AgentContextEnvelope.cs",
+      "sha256": "3e5a290bcd4e150d7e68745ec99efb777ab89b1b8698ed34164ca5c04c49e5b4"
+    },
+    {
+      "repo": "MiApp.Models",
+      "file": "Models/GestionCorrespondencia/AgentContext/Comun/AgentContextEvidence.cs",
+      "sha256": "a63ced5bacefbda5952c8f6d2474d27834d7baf9a7007f52068d4964c2fef53c"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/GestionCorrespondencia/GestionRespuesta/AgentContext/Comun/AgentContextHistoricalAdapter.cs",
+      "sha256": "1c26ce3d3a405dfed9697632271f1a685bbfd938ff53db62667bb1ff1543a235"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/Comun/AgentContextRepository.cs",
+      "sha256": "98fe3b7804d11f014a17b1890973395ffa6e283bb97643dda64b6fac874fa7ac"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryService.cs",
+      "sha256": "c22edb01f73677436e21bf4b4fdb7d904311bdaf5cb277de08ef3c06441c9d4a"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextVersionService.cs",
+      "sha256": "5757921ffb1db1a1513018d8670139015ea33345a8759d3f5930d9186012d405"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingFileSourceResolver.cs",
+      "sha256": "12f36d9d4316cc1d0532b5bd1b74fdcd34824fd9d653826e1fb3d306cc483bc2"
+    },
+    {
+      "repo": "MiApp.Models",
+      "file": "Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingCanonicalIdentity.cs",
+      "sha256": "d3e1949abe33f4763e1c4e2c86b9e618d47b3ff3daadb2bc45715b05d7d6faec"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "Tests/TramiteDiasVencimiento.Tests/AgentContextContractTests.cs",
+      "sha256": "b8171a7c99f3e00d5791fa8653b0b984af610905a4c0b514de9867e04979f4b3"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "Tests/TramiteDiasVencimiento.Tests/AgentContextHistoricalErrorHttpTests.cs",
+      "sha256": "5b5059850fcede4c818fbd93afb4872e566b08265b90cf5f36af3db3b6a6a257"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "Tests/TramiteDiasVencimiento.Tests/ListaDocumentosRadicadosRepositoryTests.cs",
+      "sha256": "02781c0a65c66ac7d079b3352158a01966d0a4b3cdc378277e060a615c92577e"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "Tests/TramiteDiasVencimiento.Tests/ListaDocumentosRadicadosRepositoryIntegrationTests.cs",
+      "sha256": "8c33b51c3139f51d7f7c387201baf6f75b99e3832e622a766ec31e1c84b09a25"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "Tools/e2e-agent/test/scrum392ContextoDocumental.live.e2e.test.js",
+      "sha256": "302eeb38ec72d5048d9ee56be24c5790a4626f43b4d73e7a878c2e681099815f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "Tools/e2e-agent/test/scrum430AgentContext.live.e2e.test.js",
+      "sha256": "896911a5138f68384408d1d1bdc4195095b0deee79f022120a2111f953455a0b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "Tools/e2e-agent/run-scrum453-live.cjs",
+      "sha256": "6970b23351330401279ba50cc28f579cb472f01189234469c586b1a62d9939c1"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "Tools/e2e-agent/src/auth.js",
+      "sha256": "f685cbff5b0211cabf1263213e85d9d103bce16d7af96c3ecb557c2c691d7ccd"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "Tools/e2e-agent/src/config.js",
+      "sha256": "05b5c9915d7ab957184ad4f78231899415b5764c110fb3f19ac822893eb72332"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "Tools/e2e-agent/src/httpClient.js",
+      "sha256": "2c072e4b758aba59be34e9d2b56b71777e512ed415d70fbbb9e7f5c164c5414e"
+    }
+  ],
+  "testsExecuted": [],
+  "runtimeEvidence": false,
+  "blockingQuestion": "Aceptar solamente radicado/Workflow acreditados o también idSolicitud aislado, con relación persistida a identificar.",
+  "findings": [
+    {
+      "id": "F-01",
+      "finding": "El endpoint oficial de solicitud no apareció en las rutas Controllers y contratos inspeccionados; la API de contexto por radicado es otra superficie."
+    },
+    {
+      "id": "F-02",
+      "finding": "SolicitaDocumentosRelacionadosAsync recibe ListaDocumentosRadicadosTreeQueryRequestDto y defaultDbAlias; gabinete/campo/radicado deben acreditarse antes."
+    },
+    {
+      "id": "F-03",
+      "finding": "Workflow requiere ruta/tarea, identidad y asignación vigente; no basta un identificador del body."
+    },
+    {
+      "id": "F-04",
+      "finding": "AgentContextEnvelope, schema agent-context-v1, contextRequestId y SourceRef ya existen; el ejemplo solicitud-v2 es propuesta y no sustituye ese contrato."
+    },
+    {
+      "id": "F-05",
+      "finding": "StorageProcessingTextVersionService invoca VerifySetAsync y el resolutor físico verifica el manifiesto original. El lector actual no demuestra la restricción de cero originales durante HTTP de solicitud."
+    },
+    {
+      "id": "F-06",
+      "finding": "AgentContextSourceResolver histórico acepta exclusivamente sourceType historico; no es un resolutor terminado de solicitud."
+    },
+    {
+      "id": "F-07",
+      "finding": "Las tablas ra_contex_solic_* del diseño son referencia de fase posterior; este inventario no acredita existencia en base ni autoriza DDL."
+    }
+  ]
+}

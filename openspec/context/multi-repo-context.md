@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-12-15 11:23:42 -05:00
+- Generated: 2026-12-17 11:56:50 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -11,7 +11,7 @@
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
 - Branch: main
-- Last commit: 20bc263 | 2026-12-14
+- Last commit: 2ea8e63 | 2026-12-17
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchi.Api.git
 - Build artifacts:
@@ -43,8 +43,8 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-509-migrar-nueve-apis-administrativas-de-sto
-- Last commit: 67cbb581f | 2026-12-15
+- Branch: scrum-431-agente-redactor-respuesta-contratos
+- Last commit: 39d2b2636 | 2026-12-17
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -361,7 +361,7 @@
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
 - Branch: main
-- Last commit: 45a32a4 | 2026-12-14
+- Last commit: a9772ae | 2026-12-17
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:

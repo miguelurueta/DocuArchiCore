@@ -1,0 +1,11 @@
+# SCRUM-431 — Base contractual del contexto documental de solicitud
+
+Estado: refinamiento en curso. [Jira SCRUM-431](https://contasoftcompany.atlassian.net/browse/SCRUM-431), [PR coordinador 817](https://github.com/miguelurueta/DocuArchiCore/pull/817).
+
+Esta carpeta conserva la documentación y evidencia propias de esta entrega. El código y las pruebas del endpoint aún no están implementados; los hallazgos iniciales proceden de inspección estática.
+
+Fuentes: [prompt 01](../../../../../Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoSolicitud/Prompts/01-diseno-base-contratos-contexto-solicitud.md), [diseño de solicitud](../../../../../Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoSolicitud/Diseno-API-Contexto-Documental-Solicitud-IA.md), [contrato transversal SCRUM-430](../../../../GestionRespuesta/AgentContext/Core/SCRUM-430-agentcontext-contrato-transversal/README.md) y [núcleo SCRUM-450](../../../../../DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-450-politica-identidad-persistencia/01-Resumen.md).
+
+Los contratos se concretarán después de resolver la identidad de entrada. El código disponible resuelve radicado y contextos Workflow, pero la exploración inicial no identificó un resolutor autorizado de `idSolicitud` aislado. La consulta al responsable está pendiente; no se inventa su relación con el radicado.
+
+La documentación final seguirá la numeración 01–09 del prompt y añadirá resumen de funciones con rutas, diagramas con miembros reales, una secuencia por API y visor/exportaciones con revisión local. DOC-01..08, LEG-01..08 y ERR-01..08 se aplican conforme a las normas del coordinador; esta carpeta inicial no acredita su cumplimiento de implementación.

@@ -1,3 +1,11 @@
+## Estado de refinamiento
+
+Continúa pendiente D-01: precisar si el contrato admite únicamente radicado/contexto Workflow acreditados o también `idSolicitud` aislado con una relación persistida a identificar. La pregunta se presentó al responsable; no se interpreta el silencio como respuesta. El contrato request y la descomposición atómica dependiente no se congelan todavía.
+
+La documentación propia y la evidencia estática están en `Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/`. El lector común inspeccionado verifica archivos originales mediante `VerifySetAsync`; no se considera compatible por sí solo con la prohibición de originales durante la consulta online. Tampoco el resolutor histórico de SourceRef acredita una integración completa de solicitud.
+
+Contexto regenerado: `openspec/context/multi-repo-context.md`. Normas: `openspec/context/OPSXJ_BACKEND_RULES.md`, DOC-01..08, LEG-01..08 y ERR-01..08 según los enlaces de la sección normativa. Los hallazgos y límites están en [refinement.md](refinement.md). Esta revisión prepara una API nueva; no acredita implementación ni pruebas del endpoint.
+
 ## Context
 
 - Jira issue key: SCRUM-431

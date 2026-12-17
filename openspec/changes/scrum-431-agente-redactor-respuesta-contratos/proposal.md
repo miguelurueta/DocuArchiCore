@@ -1,25 +1,31 @@
 ## Why
 
-Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reducir trabajo manual y mantener consistencia.
+La tool de contexto de solicitud necesita un contrato propio de lectura, autorización y procedencia que reutilice el listado documental y el envelope transversal existentes. El prompt de Jira define una base por etapas, no un agente que redacte ni un OCR nuevo. Esta propuesta sigue en refinamiento: la identidad de entrada de D-01 requiere una decisión antes de congelar el contrato.
 
 ## What Changes
 
-- Crear artefactos base del cambio a partir del issue SCRUM-431.
-- Usar summary y description de Jira como contexto inicial de propuesta.
-- Dejar el cambio listo para refinamiento en design.md, tasks.md y specs/.
+- Preparar la base del único POST api/GestionCorrespondencia/solicitudes/contexto-documental y la tool get_solicitud_document_context, en las rutas ya indicadas por el prompt.
+- Mapear AgentContextEnvelope/SourceRef existentes y acreditar gabinete, relación documental y contexto antes del listado.
+- Delimitar disponibilidad parcial cuando falte preparación; impedir el acceso a originales durante la lectura online. El lector común inspeccionado aún verifica originales: esta dependencia no se declara satisfecha.
+- Concretar pruebas de contrato, autorización, errores Production y E2E reutilizados con evidencia real; conservar la diferencia entre inspección, pruebas con dobles y HTTP real.
+- Mantener documentación propia SCRUM-431, DOC/radiografia-v1, LEG y ERR en cada traspaso.
 
 ## Capabilities
 
 ### New Capabilities
-- jira-scrum-431: Inicio de cambio OpenSpec originado en Jira issue SCRUM-431.
+
+- jira-scrum-431: seguimiento del cambio y refinamiento de los requisitos de esta entrega. La especificación funcional permanece pendiente de D-01; la plantilla inicial no acredita aprobación ni implementación.
 
 ### Modified Capabilities
-- None.
+
+- None. No se ordena una migración de APIs, persistencia ni extractores existentes.
 
 ## Impact
 
-- Jira issue: https://contasoftcompany.atlassian.net/browse/SCRUM-431
-- OpenSpec change path: openspec/changes/scrum-431-agente-redactor-respuesta-contratos/
-- Backend rules reference: openspec/context/OPSXJ_BACKEND_RULES.md
-- Legibilidad de metodos: Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08).
-- Backend architecture review standard: Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+Core conserva planificación, documentación y futuras pruebas. Los candidatos funcionales son API, DTOs, Services y un adaptador Repository si lo exige el diseño. Models y Abstractions se mantienen como dependencias a verificar; no se abren PR vacíos ni se atribuyen cambios productivos a este refinamiento. SQL de instalación de fases posteriores no se aplica.
+
+## Context Reference
+
+Contexto regenerado: openspec/context/multi-repo-context.md. Reglas: openspec/context/OPSXJ_BACKEND_RULES.md, Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md, REGLA-LEGIBILIDAD-METODOS.md y REGLA-DIAGNOSTICO-ERRORES-API.md. Las normas del coordinador se enlazarán explícitamente en los repos hermanos.
+
+[Refinamiento y decisión pendiente](refinement.md), [documentación propia](../../../Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/README.md).
