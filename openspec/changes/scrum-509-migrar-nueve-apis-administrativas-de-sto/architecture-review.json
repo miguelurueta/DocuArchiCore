@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "implementation_review",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-12-17T14:46:04.257Z",
+  "reviewedAtUtc": "2026-12-17T14:51:01.603Z",
   "implementationComplete": true,
   "reason": "Revisión técnica local aprobada para la migración de permisos: guardas por capacidad antes de datos, admisión interna conservada, frontera/DTOs intactos y OpenAPI limitado al controlador. Evidencia vigente: 439 .NET, 21 SQL aislados, E2E-R/A/D y DOC/LEG/ERR. D comprueba APIs durables y extracción/ACL de 5009; tres fallos de formato existentes documentados. Aprobación OpenSpec y publicación/integración finales pendientes; no se atribuyen al usuario.",
   "codeReadabilityReview": {
@@ -507,16 +507,16 @@
     "scope": "Candidata local; no sustituye E2E-D durable ni aprobaciones del flujo."
   },
   "currentBuildEvidence": {
-    "recordedAtUtc": "2026-12-17T13:29:46.208Z",
+    "recordedAtUtc": "2026-12-17T14:51:01.604Z",
     "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=.. --no-restore",
     "exitCode": 0,
     "warnings": 21,
     "errors": 0,
-    "elapsedSeconds": 9.61,
+    "elapsedSeconds": 19.54,
     "repositories": [
       {
         "repo": "DocuArchiCore",
-        "sha": "bf5eeaa2263d436564b0bd87fb36d45e6edf9a67"
+        "sha": "cd6ada0632836926a43934bad8f14d673bc375a6"
       },
       {
         "repo": "DocuArchi.Api",
@@ -543,19 +543,30 @@
         "sha": "176877f353dc478750f35cb213b90ca859b10f37"
       }
     ],
-    "localLog": ".tmp/scrum509-current-build.log",
-    "logSha256": "e694fd497abb766681db2afa757d248108c6d76b5d270bd5c34a01e9c239c19a",
+    "functionalCoordinatorCommit": "96a353076dc57118b0729c157c8be9270bbc3b07",
+    "metadataCommit": "cd6ada0632836926a43934bad8f14d673bc375a6",
+    "functionalSourceUnchangedFromManifest": true,
+    "localLog": ".tmp/scrum509-reviewed-candidate-build.log",
+    "logSha256": "409650e5e9598a139fb3a69263f20cea0d02dfd7772b0eaeee8fb8495bfd88b7",
     "runtimeAssemblies": {
       "DocuArchi.Api": "ff027afb277a4bb8454ad5707df4f206631ebabb97f3fdea5cd6449c59bbe33b",
+      "DocuArchiCore.Abstractions": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3",
       "MiApp.Services": "a82b4e5cc0a2bdd5b0c1893eb7c7caeb3e8bf8897c3a388491ba2ce16586baac",
       "MiApp.Repository": "11d5c471cf72c51bca233453e68feb12f3fe5e8f5808ad3240799c8837e3c8ad",
       "MiApp.Models": "a844eb54535c55e2f720ac63ef7e1f44ff06b225e5571ff76b1bac9b98803659",
       "MiApp.DTOs": "dd9470d1b3d7c9737cb4c8abd12f8a5823b5a3c79c40be54ba7373fbfd8ce1d3"
     },
+    "e2edRuntimeUnchanged": true,
     "swaggerRuntimeUnchanged": true,
     "swaggerEvidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/Diagnostico-Existente/scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb/swagger.json",
-    "swaggerSha256": "772c77faa6833262c5c76451afde331458f1459397cd292561ce14a520f763a8",
-    "scope": "repo_build and swagger_validate; not full_reconstruct, final delivery or approval"
+    "swaggerValidation": {
+      "status": "passed",
+      "http": 200,
+      "operations": 11,
+      "administrativePermissions": 9,
+      "sha256": "772c77faa6833262c5c76451afde331458f1459397cd292561ce14a520f763a8"
+    },
+    "scope": "repo_build and swagger_validate; no full_reconstruct or final delivery claimed"
   },
   "environmentPrerequisites": {
     "storageAdminOperation": {
@@ -591,7 +602,7 @@
   },
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "commitSha": "96a353076dc57118b0729c157c8be9270bbc3b07",
+  "commitSha": "cd6ada0632836926a43934bad8f14d673bc375a6",
   "status": "passed",
   "requiredE2E": true,
   "e2eEvidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/README.md",
