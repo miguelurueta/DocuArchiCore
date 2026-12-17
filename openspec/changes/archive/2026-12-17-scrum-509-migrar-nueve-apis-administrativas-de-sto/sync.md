@@ -8,14 +8,14 @@ PR coordinador: https://github.com/miguelurueta/DocuArchiCore/pull/815.
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | implementación publicada e integrada, evidencia local vigente; CI no solicitado | done | https://github.com/miguelurueta/DocuArchi.Api/pull/277 | pending | merged |
-| DocuArchiCore | yes | implementation_required | SQL, pruebas y documentación SCRUM-509; integración final | done | https://github.com/miguelurueta/DocuArchiCore/pull/815 | pending | merged |
+| DocuArchi.Api | yes | implementation_required | implementación publicada e integrada, evidencia local vigente; CI no solicitado | done | https://github.com/miguelurueta/DocuArchi.Api/pull/277 | done | archived |
+| DocuArchiCore | yes | implementation_required | SQL, pruebas y documentación SCRUM-509; integración final | done | https://github.com/miguelurueta/DocuArchiCore/pull/815 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | dependencia existente de contexto; sin cambio productivo previsto | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | implementación publicada e integrada, evidencia local vigente; CI no solicitado | done | https://github.com/miguelurueta/MiApp.Services/pull/350 | pending | merged |
-| MiApp.Repository | yes | traceability_only | dependencia existente de contexto; sin cambio productivo previsto | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | dependencia existente de contexto; sin cambio productivo previsto | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | traceability_only | dependencia existente de contexto; sin cambio productivo previsto | pending | n/a | done | archived |
+| MiApp.Services | yes | implementation_required | implementación publicada e integrada, evidencia local vigente; CI no solicitado | done | https://github.com/miguelurueta/MiApp.Services/pull/350 | done | archived |
+| MiApp.Repository | yes | traceability_only | dependencia existente de contexto; sin cambio productivo previsto | pending | n/a | done | archived |
+| MiApp.Models | yes | traceability_only | dependencia existente de contexto; sin cambio productivo previsto | pending | n/a | done | archived |
 
 ## Operating Rule
 
@@ -34,8 +34,8 @@ Source: SCRUM-509-refinement
 
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | development_dependency | merged_base | https://github.com/miguelurueta/DocuArchi.Api.git | 2ea8e6320aa6717ca2c2d1c71dea9118566f374d | https://github.com/miguelurueta/DocuArchi.Api/pull/277 | merged | MERGED_IMPLEMENTATION |
-| MiApp.Services | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Services.git | a9772ae6aae9fc7b9cd47cc44e9ad34bcb534036 | https://github.com/miguelurueta/MiApp.Services/pull/350 | merged | MERGED_IMPLEMENTATION |
+| DocuArchi.Api | yes | implementation_required | https://github.com/miguelurueta/DocuArchi.Api.git | 2ea8e6320aa6717ca2c2d1c71dea9118566f374d | https://github.com/miguelurueta/DocuArchi.Api/pull/277 | done | archived |
+| MiApp.Services | yes | implementation_required | https://github.com/miguelurueta/MiApp.Services.git | a9772ae6aae9fc7b9cd47cc44e9ad34bcb534036 | https://github.com/miguelurueta/MiApp.Services/pull/350 | done | archived |
 
 Estas bases de desarrollo fueron verificadas contra GitHub durante el refinamiento. Sustituyen la resolución inicial vacía sin alterar flowRunId ni inventar PR funcionales. El manifiesto final deberá fijar los commits realmente integrados de los siete repos backend; estas bases no acreditan la implementación.
 
