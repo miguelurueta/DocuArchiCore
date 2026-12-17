@@ -505,5 +505,56 @@
     "mergedSatelliteShas": false,
     "publicationApproved": false,
     "scope": "Candidata local; no sustituye E2E-D durable ni aprobaciones del flujo."
+  },
+  "currentBuildEvidence": {
+    "recordedAtUtc": "2026-12-17T13:29:46.208Z",
+    "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=.. --no-restore",
+    "exitCode": 0,
+    "warnings": 21,
+    "errors": 0,
+    "elapsedSeconds": 9.61,
+    "repositories": [
+      {
+        "repo": "DocuArchiCore",
+        "sha": "bf5eeaa2263d436564b0bd87fb36d45e6edf9a67"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "sha": "63429a2030f8311455fb74122f11fa2d19b06c0b"
+      },
+      {
+        "repo": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "sha": "458ab02046eaf03faeda10389dcf634045275950"
+      },
+      {
+        "repo": "MiApp.Models",
+        "sha": "e67109e42d421554c197775cc8c4fa557b548064"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "sha": "6c2a018bc057efcb6397faa5e412d5367785ff40"
+      },
+      {
+        "repo": "MiApp.Services",
+        "sha": "176877f353dc478750f35cb213b90ca859b10f37"
+      }
+    ],
+    "localLog": ".tmp/scrum509-current-build.log",
+    "logSha256": "e694fd497abb766681db2afa757d248108c6d76b5d270bd5c34a01e9c239c19a",
+    "runtimeAssemblies": {
+      "DocuArchi.Api": "ff027afb277a4bb8454ad5707df4f206631ebabb97f3fdea5cd6449c59bbe33b",
+      "MiApp.Services": "a82b4e5cc0a2bdd5b0c1893eb7c7caeb3e8bf8897c3a388491ba2ce16586baac",
+      "MiApp.Repository": "11d5c471cf72c51bca233453e68feb12f3fe5e8f5808ad3240799c8837e3c8ad",
+      "MiApp.Models": "a844eb54535c55e2f720ac63ef7e1f44ff06b225e5571ff76b1bac9b98803659",
+      "MiApp.DTOs": "dd9470d1b3d7c9737cb4c8abd12f8a5823b5a3c79c40be54ba7373fbfd8ce1d3"
+    },
+    "swaggerRuntimeUnchanged": true,
+    "swaggerEvidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/Diagnostico-Existente/scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb/swagger.json",
+    "swaggerSha256": "772c77faa6833262c5c76451afde331458f1459397cd292561ce14a520f763a8",
+    "scope": "repo_build and swagger_validate; not full_reconstruct, final delivery or approval"
   }
 }

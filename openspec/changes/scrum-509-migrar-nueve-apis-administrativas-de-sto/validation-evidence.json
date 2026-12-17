@@ -1,0 +1,29 @@
+{
+    "schemaVersion":  1,
+    "createdAtUtc":  "2026-10-15T13:03:20Z",
+    "generatedAtUtc":  "2026-12-17T13:30:49Z",
+    "updatedAtUtc":  "2026-12-17T13:30:49Z",
+    "issueKey":  "SCRUM-509",
+    "changeName":  "scrum-509-migrar-nueve-apis-administrativas-de-sto",
+    "commitSha":  "bf5eeaa2263d436564b0bd87fb36d45e6edf9a67",
+    "source":  "architecture-review.json.currentBuildEvidence: captured Swagger 200; 11 routes and 9 permissions; runtime hashes unchanged",
+    "result":  "PASS",
+    "checks":  [
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "repo_build",
+                       "status":  "PASS",
+                       "source":  "architecture-review.json.currentBuildEvidence: current commit build exit 0; 7 real repositories",
+                       "generatedAtUtc":  "2026-12-17T13:30:48Z",
+                       "commitSha":  "bf5eeaa2263d436564b0bd87fb36d45e6edf9a67"
+                   },
+                   {
+                       "type":  "api_run",
+                       "scope":  "swagger_validate",
+                       "status":  "PASS",
+                       "source":  "architecture-review.json.currentBuildEvidence: captured Swagger 200; 11 routes and 9 permissions; runtime hashes unchanged",
+                       "generatedAtUtc":  "2026-12-17T13:30:49Z",
+                       "commitSha":  "bf5eeaa2263d436564b0bd87fb36d45e6edf9a67"
+                   }
+               ]
+}
