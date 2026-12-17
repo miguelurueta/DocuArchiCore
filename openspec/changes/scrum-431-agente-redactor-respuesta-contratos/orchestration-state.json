@@ -6,7 +6,7 @@
   "flowRunId": "ce3bba9ee96e442b90f04edef916eaec",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-17T16:43:45.2982280Z",
-  "updatedAtUtc": "2026-12-17T20:32:33.427Z",
+  "updatedAtUtc": "2026-12-17T21:32:58.394Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -293,7 +293,18 @@
     "httpImplemented": false,
     "taskProgress": {
       "completed": 4,
-      "pending": 39
+      "pending": 40
+    },
+    "userSchemaReceived": {
+      "table": "ra_respuesta_radicado",
+      "primaryKey": "ID_RESPUESTA_RADICADO",
+      "note": "El usuario confirma radicados fuera de estados de Radicacion; integracion pendiente de contrastar. No equivale a un idSolicitud aislado ya resuelto."
+    },
+    "textualFlow": {
+      "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Diagramas/Flujo-Tecnico-Operacion.txt",
+      "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Flujo-Textual/revision.json",
+      "status": "partial_current_code_reviewed",
+      "finalUpdateTask": "5.10"
     }
   }
 }

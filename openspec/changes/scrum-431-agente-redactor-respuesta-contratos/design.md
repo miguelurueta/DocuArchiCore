@@ -12,6 +12,12 @@ Puede implementarse el adaptador de D-03 sin congelar D-01: recibe el `ContextoD
 
 El resultado es interno: conserva el resultado/cadena original en memoria con JsonIgnore para su futura traducción. Sus filas y totales no acreditan la ACL de la futura respuesta HTTP. No se registra todavía un controller ni un proveedor preparado ficticio. Se verifican resolución antes del listado, valores canónicos, paginación, fallos sin data, excepciones y cancelación mediante pruebas con interfaces; no se atribuye E2E a estas pruebas.
 
+### D-08 — Flujo textual y ampliación de fuentes por contrastar
+
+El usuario aporta el esquema de `ra_respuesta_radicado` y confirma que algunos radicados no pasan por `ra_rad_estados_modulo_radicacion`. La resolución futura no puede exigir esa última tabla para todos los casos. Deben contrastarse identidad del registro, gabinete/documento de origen, referencias Workflow, autorización, ambigüedades y tamaños de los identificadores, sin confundir el documento de solicitud con el documento de respuesta. Este aporte no se declara integrado en el adaptador actual.
+
+Antes de seguir con código, se entrega `Diagramas/Flujo-Tecnico-Operacion.txt` en la carpeta propia del ticket. La versión actual documenta el tramo real y sus huecos; al terminar deberá actualizarse en el mismo cambio con Cliente→Controller→Service→Repository→Respuesta, métodos/roles/decisiones/filtros y HTTP reales. La tarea 5.10 permanece pendiente hasta ese contraste final y no es una tarea diferida a post-publicación. Incluir el TXT en requiredDocuments del scope DOC al completar su configuración y renovar las huellas en Evidencias/Flujo-Textual/revision.json.
+
 ## Context
 
 - Jira issue key: SCRUM-431

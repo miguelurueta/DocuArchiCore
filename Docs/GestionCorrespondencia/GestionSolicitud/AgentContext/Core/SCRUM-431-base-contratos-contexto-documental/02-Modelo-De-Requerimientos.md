@@ -18,10 +18,13 @@ Los identificadores siguientes delimitan obligaciones confirmadas del prompt; no
 | RQ-12 | Reutilizar E2E y conservar entradas/salidas/DB reales según ejecución. | Inventario estático listo; sin E2E ejecutado. |
 | RQ-13 | Documentación propia DOC/radiografia-v1 y trazabilidad a fuentes/commits. | Carpeta inicial creada; diagramas y revisión de implementación pendientes. |
 | RQ-14 | No ejecutar DDL ni implementar persistencia/indexador/extractor de fases siguientes. | Se implementó el adaptador; no se cambió esquema ni datos de aplicación. |
-| RQ-15 | Publicación/reconstrucción/entrega final/archivo y Jira con evidencia real. | PR de planificación 817 abierto; fases de implementación pendientes. |
+| RQ-15 | Publicación/reconstrucción/entrega final/archivo y Jira con evidencia real. | PR coordinador 817 abierto; cierre global pendiente. |
+| RQ-16 | Entregar TXT con cajas/flechas/decisiones y actualizarlo al finalizar contra código y HTTP reales. | Versión parcial contrastada; tarea final 5.10 pendiente. |
 
 ## Decisiones técnicas ya sustentadas
 
 D-02: respetar rutas GestionCorrespondencia/GestionSolicitud/AgentContext y DI SolicitudDocumentalContext. D-03: reutilizar la consulta legacy detrás de adaptación de dominio, sin SQL en controller. D-04: mapear el envelope transversal real y no congelar el JSON ilustrativo como desplegado. D-05: representar explícitamente preparación faltante y bloquear evidencia textual no vigente. D-06: ejecutar ERR/LEG/DOC localmente y conservar sus límites; sin CI por esta continuación.
 
 D-01 permanece abierta: entradas acreditables RA/WF frente a idSolicitud aislado sin resolutor encontrado. No se completa un diseño ni un mapa atómico que dependa de ella.
+
+Aporte posterior del usuario: ra_respuesta_radicado es una fuente importante para radicados que no pasan por estados de Radicación. D-08 registra su contraste pendiente y la entrega del flujo TXT. No se supone integrado ni se confunden sus campos de origen/respuesta.
