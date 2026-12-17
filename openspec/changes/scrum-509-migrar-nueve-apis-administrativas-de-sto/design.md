@@ -121,6 +121,8 @@ Program.cs/HTTP/DB/proveedores reales, sin mocks/DI sustituida ni invocación ma
 
 ### D-10 — E2E-D y evidencia con datos existentes
 
+Aclaración del usuario: ampliar/acotar el contrato de backfill no forma parte de SCRUM-509. La propuesta de exigir una tarea Jira de backfill acotado como dependencia de este ticket queda retirada. Se valida la migración de permisos con el contrato existente; las limitaciones del entorno y los casos no aptos se registran con su resultado real, sin convertirlos en funcionalidades nuevas ni declararlos aprobados.
+
 Reutilizar patrones de saneamiento/snapshots de run-scrum508-existing-data.cjs sin copiar cuentas, IDs, tabla ni permisos de Sidebar. Identificar cuentas/gabinete/documentos existentes mediante consultas reales y login normal; clones y fixtures no sustituyen esta evidencia.
 
 Antes de comandos compartidos, entregar un plan revisable de ámbito, filas, límites y restauración y comprobar autorización concreta. Seleccionar casos existentes aptos para pausa/política/retry/backfill/resume; no fabricar estados de jobs ni disparar backfill masivo. Si no hay dato/credencial/permiso apto, bloquear ese caso y el cierre, conservando avances independientes.

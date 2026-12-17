@@ -18951,7 +18951,7 @@
     "e2e": {
       "status": "executed",
       "executionKind": "live",
-      "reason": "E2E-R: once casos/175 HTTP en bases propias con JWT/documentos sintéticos. E2E-A: seis escenarios/98 HTTP/diez logins normales contra la misma fuente docuarchi, con asignación/revocación API, consumo por capacidad y restauración auditada. Diagnósticos de lectura separados. E2E-D sobre documentos de negocio continúa bloqueado por datos/DDL y ausencia de un rango acotable en backfill; no se acredita por estos PASS.",
+      "reason": "E2E-R: once casos/175 HTTP con JWT/documentos sintéticos en bases propias. E2E-A: seis escenarios/98 HTTP/diez logins normales en docuarchi, asignación/revocación API, consumo por capacidad y restauración auditada. E2E-D conserva casos pendientes por condiciones del entorno/datos. El usuario confirma que ampliar backfill está fuera de SCRUM-509; no se exige una mejora ni una tarea Jira como dependencia y no se declaran aprobados los casos no ejecutados.",
       "database": {
         "applies": true,
         "reason": "E2E-R conserva sus snapshots aislados. E2E-A conserva antes/después de docuarchi y fases propias, con 17+8 auditorías; perfil, membresía y concesiones propios inactivos y override en inherit/sin pausa. Los datos previos inspeccionados se preservaron; no se procesaron documentos de negocio."

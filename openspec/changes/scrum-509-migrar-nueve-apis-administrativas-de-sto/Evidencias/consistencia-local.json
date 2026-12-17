@@ -48,7 +48,6 @@
   "foreignSettingsPreserved": true,
   "limits": [
     "E2E-D not proved by R/A or read-only preflight",
-    "Decision required before broadening document scope or API contract",
     "No publication, final architecture approval or Jira closure"
   ],
   "scopedReadonlyConsumption": {
@@ -81,6 +80,11 @@
   "e2eD": {
     "status": "blocked",
     "evidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Preflight/E2ED-20261217/diagnostico.json",
-    "reason": "Missing durable admin_operation table, no candidate intents, and API backfill cannot limit the authorized document subset"
+    "reason": "Casos no ejecutados por datos/entorno no aptos bajo el contrato actual; la ampliación de backfill no es requisito de implementación de SCRUM-509."
+  },
+  "scopeClarification": {
+    "backfillEnhancement": "out_of_scope",
+    "featureDependency": "withdrawn",
+    "testCompletionUnchanged": true
   }
 }

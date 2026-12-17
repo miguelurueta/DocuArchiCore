@@ -1,6 +1,6 @@
-# Bloqueo comprobado del E2E-D acotado — SCRUM-509
+# Limitaciones observadas en E2E-D y delimitación de alcance — SCRUM-509
 
-Fecha: 2026-12-17. El E2E-A ya está aprobado: [6 escenarios, 98 HTTP y restauración](../Evidencias/E2E/A/scrum509-e2ea-a3698b57483d4b7c/README.md). Este documento identifica por qué todavía no corresponde declarar aprobados los recorridos sobre documentos existentes.
+Fecha: 2026-12-17. El E2E-A ya está aprobado: [6 escenarios, 98 HTTP y restauración](../Evidencias/E2E/A/scrum509-e2ea-a3698b57483d4b7c/README.md). Este documento conserva hallazgos reales del entorno y del contrato existente. Ampliar el backfill queda fuera de SCRUM-509 por aclaración expresa del usuario.
 
 ## Datos y dependencias observados
 
@@ -31,10 +31,10 @@ Fuentes efectivamente inspeccionadas, conservadas con SHA256:
 
 El plan de SCRUM-509 exige un máximo de cinco IDs autorizados, no fabricar estados y conservar el contrato existente. Iniciar el backfill actual podría admitir los 1.691 documentos, incluidos los dos PDF grandes. No se lanzó ese comando ni se modificaron checkpoints mediante SQL para simular un intervalo.
 
-## Decisión pendiente
+## Delimitación confirmada
 
-Se recomienda una tarea separada para diseñar e implementar un backfill acotado, con compatibilidad, autorización, persistencia del intervalo, replay, checkpoint y pruebas reales. SCRUM-509 conserva su alcance de permisos y permanece abierto hasta satisfacer su aceptación pendiente.
+Aclaración del usuario: ampliar/acotar el contrato de backfill no forma parte de SCRUM-509. La propuesta de exigir una tarea Jira de backfill acotado como dependencia de este ticket queda retirada. Se valida la migración de permisos con el contrato existente; las limitaciones del entorno y los casos no aptos se registran con su resultado real, sin convertirlos en funcionalidades nuevas ni declararlos aprobados.
 
-Otra vía requiere que el responsable identifique una intención/operación existente de negocio en estado apto, con archivos, identidad, scope y autorización concretos. Los cinco fixtures históricos no sustituyen esa condición. La instalación aislada del DDL de SCRUM-453 resuelve la tabla faltante; el límite documental y la aptitud de los datos siguen siendo requisitos independientes.
+La selección limitada era una condición operativa del ensayo propuesto, no una funcionalidad solicitada para esta implementación. La ausencia de un selector se conserva como dato del contrato vigente; no se exige añadirlo para avanzar SCRUM-509.
 
-Estado de aceptación: E2E-D no ejecutado como recorrido positivo completo. Las inspecciones de este documento son de solo lectura y no acreditan extracción, retry, backfill ni resume sobre datos de negocio.
+La tabla de SCRUM-453 ausente y la falta de intenciones aptas siguen siendo condiciones reales de determinados casos de procesamiento. Se registran por caso y deben evaluarse al revisar la aceptación, preservando la separación entre las pruebas ya ejecutadas y las no ejecutadas. Esta rectificación no acredita extracción, retry, backfill ni resume sobre documentos de negocio.

@@ -4,7 +4,7 @@
   "reviewedBy": "Codex",
   "reviewedAtUtc": "2026-12-16T13:09:56.489Z",
   "implementationComplete": false,
-  "reason": "Revisión parcial: SQL aplicado y verificado; 439 .NET, 21 SQL aislados y 11 E2E-R previos. E2E-A aprobado con 6 escenarios/98 HTTP/10 logins normales y 17+8 auditorías, limpieza e historial preservados. Pendientes: aceptación positiva E2E-D, condiciones documentales/durables, candidata integrada y aprobación final; no aprueba publicación.",
+  "reason": "Revisión parcial: SQL aplicado y verificado; 439 .NET, 21 SQL aislados y 11 E2E-R previos. E2E-A aprobado con 6 escenarios/98 HTTP/10 logins normales y 17+8 auditorías, limpieza e historial preservados. Pendientes: aceptación positiva E2E-D, condiciones documentales/durables, candidata integrada y aprobación final; no aprueba publicación. Aclaración del responsable: ampliar backfill queda fuera; se retira la propuesta de convertir esa mejora en dependencia. Los casos de prueba no ejecutados siguen pendientes, sin aprobación final implícita.",
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
     "reviewedAtUtc": "2026-12-15T19:58:44.287Z",
@@ -366,7 +366,7 @@
     ]
   },
   "pending": [
-    "E2E-D: procedencia del conjunto documental y estados durables aptos; prerrequisito SCRUM-453 ausente",
+    "E2E-D: evaluar y registrar casos aptos con el contrato vigente y las condiciones del entorno; sin imponer una mejora de backfill",
     "Limpieza/restauración de E2E-D cuando se ejecute",
     "Candidata integrada y aprobación OpenSpec"
   ],
@@ -420,5 +420,11 @@
       "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Sql/Aplicacion-Docuarchi-20261216T211633Z-catalogo/manifiesto-ejecucion.json",
       "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Sql/Aplicacion-Docuarchi-20261216T211914Z-concesiones/manifiesto-ejecucion.json"
     ]
+  },
+  "scopeClarification": {
+    "source": "Usuario: pero eso no hace parte de este SCRUM",
+    "newBackfillContract": "out_of_scope",
+    "proposedFeatureDependency": "withdrawn",
+    "unexecutedTestsNotCertified": true
   }
 }

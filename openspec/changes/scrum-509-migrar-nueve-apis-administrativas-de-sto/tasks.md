@@ -60,6 +60,8 @@ Cada tarea tiene un entregable y una verificación principal. Las marcas se actu
 
 ## 6. E2E reales reutilizados
 
+Delimitación confirmada: las tareas de prueba ejercen el contrato existente. Implementar selección/rangos nuevos de backfill y crear una dependencia Jira para esa mejora quedan fuera del ticket. Los casos pendientes conservan su estado hasta contar con ejecución real o una decisión explícita de aceptación; esta aclaración no cambia sus marcas de prueba.
+
 - [x] 6.1 [S] Actualizar el inventario E2E y documentar gaps de emisión/evidencia/datos existentes. Área/archivos: `Tools/e2e-agent; Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Pruebas/Inventario-E2E.md`. Origen: D-09, RQ-17, RQ-18. Verificación: Se identifican runner 453 y helpers 362/505/508; inventario documental vacío no implica ausencia de runners.
 - [x] 6.2 [M] Parametrizar autenticación y salida del runner SCRUM-453 preservando once casos. Área/archivos: `Tools/e2e-agent/run-scrum453-live.cjs`. Origen: D-09, RQ-17. Verificación: El modo actual sigue ejecutable y el modo SCRUM-509 reutiliza recorridos sin copia integral.
 - [x] 6.3 [M] Componer login y asignación RBAC existentes para un mismo ámbito emisor/consumidor. Área/archivos: `Tools/e2e-agent/src/auth.js; src/config.js; src/httpClient.js; run-scrum505-rbac-http.cjs`. Origen: D-09, RQ-18. Verificación: El orquestador obtiene JWT normal tras asignación API y no combina base/host incompatibles.

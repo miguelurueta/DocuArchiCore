@@ -30,3 +30,7 @@ Las nueve APIs administrativas de StorageProcessing exigen gd.manager.configurac
 - Jira: https://contasoftcompany.atlassian.net/browse/SCRUM-509. PR coordinador: https://github.com/miguelurueta/DocuArchiCore/pull/815.
 - Fuente autorizada: Docs/Architecture/ServicioDocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/07-autorizacion-administrativa-rbac-storage.md.
 - Exclusiones: React, nuevas APIs, cambios de DTO/tablas de procesamiento, relajación global de RBAC, revocación global de JWT y escrituras operativas sin alcance autorizado.
+
+## Aclaración de alcance del responsable
+
+Aclaración del usuario: ampliar/acotar el contrato de backfill no forma parte de SCRUM-509. La propuesta de exigir una tarea Jira de backfill acotado como dependencia de este ticket queda retirada. Se valida la migración de permisos con el contrato existente; las limitaciones del entorno y los casos no aptos se registran con su resultado real, sin convertirlos en funcionalidades nuevas ni declararlos aprobados.
