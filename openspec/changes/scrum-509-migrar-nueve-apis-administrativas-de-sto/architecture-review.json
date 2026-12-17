@@ -658,5 +658,43 @@
   },
   "publicationApproved": true,
   "publicationMode": "GitHub connector and reviewed Git refs with skip ci; reuse opsxj publication functions and remote snapshots; no CI status simulated",
-  "compatibilitySpecEntry": "specs/jira-scrum-509/spec.md references the unchanged functional RQ-01..RQ-24 for the publisher"
+  "compatibilitySpecEntry": "specs/jira-scrum-509/spec.md references the unchanged functional RQ-01..RQ-24 for the publisher",
+  "fullReconstructionReview": {
+    "status": "passed",
+    "evidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Integracion/Reconstruccion-20261217/resumen.json",
+    "sha256": "3bb0bd30b4ec1813d0d5de2a371235206e87c9c54a2e0c65179c851628b364e0",
+    "manifestDigest": "sha256:ab079c480f19ba9489fc5cca0dc8dcf485815db7ce54ac7afc80ed58a7a8d754",
+    "materializedHeads": [
+      {
+        "repo": "DocuArchiCore",
+        "sha": "96a353076dc57118b0729c157c8be9270bbc3b07"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "sha": "2ea8e6320aa6717ca2c2d1c71dea9118566f374d"
+      },
+      {
+        "repo": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "sha": "458ab02046eaf03faeda10389dcf634045275950"
+      },
+      {
+        "repo": "MiApp.Models",
+        "sha": "e67109e42d421554c197775cc8c4fa557b548064"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "sha": "6c2a018bc057efcb6397faa5e412d5367785ff40"
+      },
+      {
+        "repo": "MiApp.Services",
+        "sha": "a9772ae6aae9fc7b9cd47cc44e9ad34bcb534036"
+      }
+    ],
+    "releaseSmokePassed": true,
+    "ciExecuted": false
+  }
 }

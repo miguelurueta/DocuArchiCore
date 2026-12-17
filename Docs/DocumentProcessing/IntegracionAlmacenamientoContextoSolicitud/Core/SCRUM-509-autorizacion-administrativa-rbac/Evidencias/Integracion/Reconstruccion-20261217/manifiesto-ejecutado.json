@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.06.07",
+  "solution": "DocuArchiCore.sln",
+  "coordinator": {
+    "repo": "DocuArchiCore",
+    "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+    "sha": "96a353076dc57118b0729c157c8be9270bbc3b07",
+    "snapshotKind": "functional_commit"
+  },
+  "repositories": [
+    {
+      "repo": "DocuArchi.Api",
+      "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+      "sha": "2ea8e6320aa6717ca2c2d1c71dea9118566f374d"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+      "sha": "458ab02046eaf03faeda10389dcf634045275950"
+    },
+    {
+      "repo": "MiApp.Models",
+      "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+      "sha": "e67109e42d421554c197775cc8c4fa557b548064"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+      "sha": "6c2a018bc057efcb6397faa5e412d5367785ff40"
+    },
+    {
+      "repo": "MiApp.Services",
+      "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+      "sha": "a9772ae6aae9fc7b9cd47cc44e9ad34bcb534036"
+    }
+  ],
+  "stage": "final_integration_candidate_with_merged_satellites",
+  "finalMergedSources": false,
+  "remoteReachabilityVerified": true,
+  "satellitesMerged": true,
+  "coordinatorMerged": false
+}

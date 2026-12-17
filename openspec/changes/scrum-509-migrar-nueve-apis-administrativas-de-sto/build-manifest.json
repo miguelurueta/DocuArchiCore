@@ -12,7 +12,7 @@
     {
       "repo": "DocuArchi.Api",
       "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
-      "sha": "63429a2030f8311455fb74122f11fa2d19b06c0b"
+      "sha": "2ea8e6320aa6717ca2c2d1c71dea9118566f374d"
     },
     {
       "repo": "DocuArchiCore.Abstractions",
@@ -37,10 +37,12 @@
     {
       "repo": "MiApp.Services",
       "remote": "https://github.com/miguelurueta/MiApp.Services.git",
-      "sha": "176877f353dc478750f35cb213b90ca859b10f37"
+      "sha": "a9772ae6aae9fc7b9cd47cc44e9ad34bcb534036"
     }
   ],
-  "stage": "local_candidate_before_satellite_publication",
+  "stage": "final_integration_candidate_with_merged_satellites",
   "finalMergedSources": false,
-  "remoteReachabilityVerified": false
+  "remoteReachabilityVerified": true,
+  "satellitesMerged": true,
+  "coordinatorMerged": false
 }

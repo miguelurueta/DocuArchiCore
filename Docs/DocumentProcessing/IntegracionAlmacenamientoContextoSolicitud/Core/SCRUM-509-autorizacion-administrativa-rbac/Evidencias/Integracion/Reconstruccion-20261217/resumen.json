@@ -1,0 +1,74 @@
+{
+  "issue": "SCRUM-509",
+  "status": "passed",
+  "scope": "full_reconstruct plus actual reconstructed Release HTTP/Swagger smoke",
+  "observedAtUtc": "2026-12-17T15:28:21.321Z",
+  "native": {
+    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/workspace-reconstruct.ps1 -RepoRoot <coordinator> -WorkspaceRoot <dedicated-temp> -ManifestPath <versioned-manifest> -Materialization required -NonInteractive -SyncMode none -Output json",
+    "report": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Integracion/Reconstruccion-20261217/resultado-native.json",
+    "sha256": "83d50ae04f356c76dbfc8cc074cea188431bcfdc5fe1dfdb9f99d2fdde202276",
+    "materializedHeads": [
+      {
+        "repo": "DocuArchiCore",
+        "sha": "96a353076dc57118b0729c157c8be9270bbc3b07"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "sha": "2ea8e6320aa6717ca2c2d1c71dea9118566f374d"
+      },
+      {
+        "repo": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "sha": "458ab02046eaf03faeda10389dcf634045275950"
+      },
+      {
+        "repo": "MiApp.Models",
+        "sha": "e67109e42d421554c197775cc8c4fa557b548064"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "sha": "6c2a018bc057efcb6397faa5e412d5367785ff40"
+      },
+      {
+        "repo": "MiApp.Services",
+        "sha": "a9772ae6aae9fc7b9cd47cc44e9ad34bcb534036"
+      }
+    ],
+    "manifestDigest": "sha256:ab079c480f19ba9489fc5cca0dc8dcf485815db7ce54ac7afc80ed58a7a8d754",
+    "restore": "PASS",
+    "build": "PASS",
+    "durationMs": 104496
+  },
+  "smoke": {
+    "evidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/Diagnostico-Existente/scrum509-reconstructed-readonly-33f8c1af-199b-4c3b-9fdf-bf37e1099d32/resultado.json",
+    "sha256": "9e21df01dcd219c3b24a48168be1f165517ae576f457c093ed636c06cc50a2ea",
+    "http": 14,
+    "normalLogins": 2,
+    "swagger": {
+      "status": "passed",
+      "http": 200,
+      "operations": 11,
+      "administrativePermissions": 9,
+      "sha256": "772c77faa6833262c5c76451afde331458f1459397cd292561ce14a520f763a8"
+    },
+    "runtimeAssemblies": {
+      "DocuArchi.Api": "8dfac61be09beaebd1dc1a745fce96a3aaef8c8231a554bcb1fef5bb0af84373",
+      "MiApp.Services": "c6def7873ceded544b59041c336667f2fbfa694453b03f99d4de7b5eae5aa7fd",
+      "MiApp.Repository": "10edc41e229fc2e01a5ee9744ceb5167c033b43c0ad0c5acbc139e4e775b5c48",
+      "MiApp.Models": "bd283deb3e54663cc58ee6738ddbcebca918df365b4f4cb4933cd04ebfcf28b9",
+      "MiApp.DTOs": "e3728e67e1817a8de708c8b1407dbfa0023e7039c0c71b16783363bce47265b0"
+    },
+    "processingRowsUnchanged": true,
+    "ownedHostStopped": true
+  },
+  "sourceCompatibility": "Merged Services/API trees equal their tested source commits; four untouched dependencies retain approved SHAs; coordinator functional snapshot immutable",
+  "limits": [
+    "No CI/workflow executed or checks fabricated",
+    "Native manifest profile defers API/tests; Release API smoke actually executed separately",
+    "First Release smoke failed one anonymous GET with missing private JWT key in clean clone; preserved, then configured only in owned process",
+    "Existing 439 .NET and E2E-R/A/D remain separate source-bound evidence, not rerun counts"
+  ]
+}

@@ -8,12 +8,12 @@ PR coordinador: https://github.com/miguelurueta/DocuArchiCore/pull/815.
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | metadatos OpenAPI implementados y probados; commit local, PR pendiente | pending | n/a | pending | todo |
+| DocuArchi.Api | yes | implementation_required | implementación publicada e integrada, evidencia local vigente; CI no solicitado | done | https://github.com/miguelurueta/DocuArchi.Api/pull/277 | pending | merged |
 | DocuArchiCore | yes | implementation_required | SQL, pruebas y documentación SCRUM-509; integración final | done | https://github.com/miguelurueta/DocuArchiCore/pull/815 | pending | pr_created |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | dependencia existente de contexto; sin cambio productivo previsto | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | guardas granulares implementadas y probadas; commit local, PR pendiente | pending | n/a | pending | todo |
+| MiApp.Services | yes | implementation_required | implementación publicada e integrada, evidencia local vigente; CI no solicitado | done | https://github.com/miguelurueta/MiApp.Services/pull/350 | pending | merged |
 | MiApp.Repository | yes | traceability_only | dependencia existente de contexto; sin cambio productivo previsto | pending | n/a | pending | tracked |
 | MiApp.Models | yes | traceability_only | dependencia existente de contexto; sin cambio productivo previsto | pending | n/a | pending | tracked |
 
@@ -34,8 +34,8 @@ Source: SCRUM-509-refinement
 
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | development_dependency | merged_base | https://github.com/miguelurueta/DocuArchi.Api.git | 20bc26338af01d62f86a56b35430f0f7b23abf2e | n/a | merged | MERGED_BASELINE |
-| MiApp.Services | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Services.git | 45a32a4111aaad6cb56e200549100e3d12186a4b | n/a | merged | MERGED_BASELINE |
+| DocuArchi.Api | development_dependency | merged_base | https://github.com/miguelurueta/DocuArchi.Api.git | 2ea8e6320aa6717ca2c2d1c71dea9118566f374d | https://github.com/miguelurueta/DocuArchi.Api/pull/277 | merged | MERGED_IMPLEMENTATION |
+| MiApp.Services | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Services.git | a9772ae6aae9fc7b9cd47cc44e9ad34bcb534036 | https://github.com/miguelurueta/MiApp.Services/pull/350 | merged | MERGED_IMPLEMENTATION |
 
 Estas bases de desarrollo fueron verificadas contra GitHub durante el refinamiento. Sustituyen la resolución inicial vacía sin alterar flowRunId ni inventar PR funcionales. El manifiesto final deberá fijar los commits realmente integrados de los siete repos backend; estas bases no acreditan la implementación.
 
@@ -54,3 +54,7 @@ Entrega development verificada con Core 964dc9d6fd7a55dab167ead0d86964d6d0fb1cb9
 [Resultado real de PROTOCOLO](../../../Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/D/scrum509-e2ed-751992b03c8c47d08336f555411d89f5/README.md): siete escenarios/106 HTTP/tres logins normales. Backfill/replay/reinicio/checkpoint/resume y timeout nativo/retry completados; jobs 230/130 conservados, intentos 1→2, mismo snapshot de configuración. Texto 5009 ready y búsqueda positiva con 141/136; 140 recibe 404 por ACL. Backfill completed con uno procesado y tres fallos de formato ya identificados en los conjuntos .00000; no se afirma extracción de los cuatro documentos ni se amplía el contrato. Política propia restaurada a inherit/sin pausa/revisión 5; cinco eventos auditados, huellas de filas previas y originales iguales, host detenido y derivados conservados. Los dos intentos previos de preflight se conservan separados, con cero HTTP y ninguna escritura.
 
 Los E2E-R/A/D ya tienen ejecución; aprobación OpenSpec, publicación, integración y full_reconstruct final permanecen pendientes.
+
+## Satélites integrados — 2026-12-17
+
+Services PR 350: a9772ae6aae9fc7b9cd47cc44e9ad34bcb534036. API PR 277: 2ea8e6320aa6717ca2c2d1c71dea9118566f374d. GitHub confirmó ambos merges con expected head revisado; git confirmó main y árboles idénticos a los commits funcionales probados. Publicación/merge mediante GitHub conectado, refs revisadas y skip ci por instrucción del usuario; no se simulan checks. El snapshot opsxj:orchestrate:publish -Resume contrasta su estado remoto. Las cuatro dependencias intactas siguen en los SHA aprobados. Core y full_reconstruct permanecen pendientes.

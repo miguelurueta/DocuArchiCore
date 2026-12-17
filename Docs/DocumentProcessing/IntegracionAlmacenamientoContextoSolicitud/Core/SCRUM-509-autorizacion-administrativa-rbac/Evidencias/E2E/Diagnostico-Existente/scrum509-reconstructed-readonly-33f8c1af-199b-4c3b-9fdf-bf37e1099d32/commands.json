@@ -1,0 +1,13 @@
+{
+  "issue": "SCRUM-509",
+  "command": "node .tmp/run-scrum509-reconstructed-readonly.cjs --live --read-only-probe --post-sql-login-probe --scope-readonly",
+  "runner": "runner.cjs",
+  "runnerSha256": "74b8ccf7aada2d98ddfbbb586a266aa677f6d27b5429041dfbc526d171c94c46",
+  "runtime": "Release built from seven immutable manifest SHAs in dedicated temporary workspace",
+  "privateDeploymentConfiguration": "Existing primary Production JWT and connection settings supplied only to owned host environment",
+  "workersDisabled": true,
+  "processingCommands": 0,
+  "schemaWrites": 0,
+  "startedAtUtc": "2026-12-17T15:24:41.439Z",
+  "finishedAtUtc": "2026-12-17T15:26:53.137Z"
+}
