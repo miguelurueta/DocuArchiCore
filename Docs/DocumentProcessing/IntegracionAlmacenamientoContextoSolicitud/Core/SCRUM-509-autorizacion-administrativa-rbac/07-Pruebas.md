@@ -1,6 +1,6 @@
 # Pruebas y evidencia — SCRUM-509
 
-Estado al 2026-12-16: regresión focal, SQL aislado y once casos E2E-R aprobados. Los dos SQL se aplicaron en docuarchi y los nuevos logins comprobaron la emisión de las tres capacidades a 141. E2E-A completo y aceptación positiva E2E-D pendientes; no hay publicación ni aprobación arquitectónica final.
+Estado al 2026-12-17: regresión focal, SQL aislado, once E2E-R y seis escenarios E2E-A aprobados. Los dos SQL están aplicados en docuarchi; asignación/revocación API, diez logins normales y consumo de las tres capacidades comprobados. E2E-D positivo y aprobación final pendientes; no hay publicación.
 
 | Ejecución real | Resultado | Alcance y límite |
 |---|---|---|
@@ -45,3 +45,5 @@ Entrega development verificada con siete fuentes/binarios: [checkpoint actual](E
 La regresión completa se repitió el 2026-12-16: 439 aprobadas, cero fallos/omisiones, 3 m 12 s; los hashes actuales identifican el checkout ejecutado. Se preservó la [ejecución anterior de 439](Evidencias/Regresion/Historica-439-20261215/preservacion.json) antes de actualizar el TRX. Un [intento de compilación previo](Evidencias/Regresion/intento-compilacion-historico.json) no ejecutó pruebas por una copia histórica guardada accidentalmente como .cs; se corrigió a .cs.txt. El contenido normalizado de la prueba original no cambió.
 
 La [comprobaci?n adicional con scope propio](Evidencias/E2E/Diagnostico-Existente/scrum509-scope-readonly-2026b097-d82b-4f86-abf4-808dc11c2943/resultado.json) complet? 14 intercambios, sin escrituras de procesamiento: login real de 141 y GET policy/GET intents respondieron 200; la sesi?n 136 recibi? 403 en las cuatro lecturas administrativas. GET intent devolvi? 404 esperado en el scope vac?o y GET operation devolvi? 500/STORAGE_PROCESSING_DATABASE_FAILED, pendiente de su prerrequisito estructural. BaseScopes/DA se configur? solo en el entorno del host propio, ya detenido; no se modificaron appsettings ni la API de Visual Studio. No se leyeron documentos en esta comprobaci?n y no constituye E2E-A completo ni E2E-D de negocio.
+
+E2E-A aprobado: [6 escenarios, 98 intercambios y 10 logins normales](Evidencias/E2E/A/scrum509-e2ea-a3698b57483d4b7c/README.md), con asignación/revocación API y consumo en la misma fuente docuarchi. Las tres capacidades individuales y combinadas, denegación con nuevo JWT, vigencia del JWT anterior y conflicto de reversión quedaron probados. Limpieza y 17 eventos RBAC/8 de política comprobados; E2E-D sigue pendiente y no se acredita por este resultado.

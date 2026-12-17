@@ -17787,7 +17787,7 @@
     "reviewedBy": "Codex",
     "reviewedAtUtc": "2026-12-15T22:34:30.152Z",
     "sourceDigest": "3a1924a7277751de238de28732a87db4e3050adf1aa8aa7379a2b77fa8d6ab2f",
-    "explanation": "Se contrastaron 611 símbolos de 34 fuentes seleccionadas, once acciones y recorridos con filtro, guardas, helpers, ACL, persistencia, errores, retornos y alternativas. La validación documental delimita correspondencia del alcance; E2E-R/A/D permanecen pendientes y no se certifica el comportamiento completo.",
+    "explanation": "Se contrastaron 611 símbolos de 34 fuentes seleccionadas, once acciones y recorridos con filtro, guardas, helpers, ACL, persistencia, errores, retornos y alternativas. La validación documental delimita correspondencia del alcance; E2E-R y E2E-A están documentados con sus límites; E2E-D permanece pendiente y no se certifica el comportamiento completo.",
     "pending": []
   },
   "qualityReview": {
@@ -18951,10 +18951,10 @@
     "e2e": {
       "status": "executed",
       "executionKind": "live",
-      "reason": "Once casos E2E-R reales sobre fixture aislado con JWT/documentos sintéticos; no acredita login normal de capacidades nuevas ni aceptación de documentos existentes. E2E-A/D positivos pendientes. Diagnóstico existente separado: 35 intercambios, dos logins normales y ausencia de mutaciones observada.",
+      "reason": "E2E-R: once casos/175 HTTP en bases propias con JWT/documentos sintéticos. E2E-A: seis escenarios/98 HTTP/diez logins normales contra la misma fuente docuarchi, con asignación/revocación API, consumo por capacidad y restauración auditada. Diagnósticos de lectura separados. E2E-D sobre documentos de negocio continúa bloqueado por datos/DDL y ausencia de un rango acotable en backfill; no se acredita por estos PASS.",
       "database": {
         "applies": true,
-        "reason": "Snapshots efectivos de tablas de la base propia antes y después, capturados antes de limpiar; base compartida no modificada."
+        "reason": "E2E-R conserva sus snapshots aislados. E2E-A conserva antes/después de docuarchi y fases propias, con 17+8 auditorías; perfil, membresía y concesiones propios inactivos y override en inherit/sin pausa. Los datos previos inspeccionados se preservaron; no se procesaron documentos de negocio."
       },
       "artifacts": [
         {
@@ -18981,6 +18981,31 @@
           "role": "database-after",
           "file": "Evidencias/E2E/R/scrum453-live-f4234324-dc29-4ff0-b2f8-ea2e820f34db/tablas-despues.json",
           "sha256": "8d1d6f1e91fc820bf42cd695a89ea47730ae1c65e1c0fbd0e2662bacbaec34e8"
+        },
+        {
+          "role": "commands",
+          "file": "Evidencias/E2E/A/scrum509-e2ea-a3698b57483d4b7c/commands.json",
+          "sha256": "be037b3fb7cb65fd70e454a8addc71118ad7ff3c49815c425135712ec03d80cc"
+        },
+        {
+          "role": "inputs",
+          "file": "Evidencias/E2E/A/scrum509-e2ea-a3698b57483d4b7c/entradas-http.json",
+          "sha256": "9370125eb7510f3f84e5ff326c948b7b8066d27fa1967bb648ba1084721fdfb2"
+        },
+        {
+          "role": "outputs",
+          "file": "Evidencias/E2E/A/scrum509-e2ea-a3698b57483d4b7c/salidas-http.json",
+          "sha256": "790fb323358ad05dc47ace09560592c20d46ea7ad2fd97aaf46071f1d5bea165"
+        },
+        {
+          "role": "database-before",
+          "file": "Evidencias/E2E/A/scrum509-e2ea-a3698b57483d4b7c/tablas-antes.json",
+          "sha256": "d6a36e600136e41d5f22632fc6edd2b91809cbb00d9d4d7601ee33e6ba26af0f"
+        },
+        {
+          "role": "database-after",
+          "file": "Evidencias/E2E/A/scrum509-e2ea-a3698b57483d4b7c/tablas-despues.json",
+          "sha256": "1bcb4cc7894e280f947a5e46e7b8c9011bb182378be7ce07a70fd8a7a029c628"
         }
       ]
     },

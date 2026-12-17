@@ -2,9 +2,9 @@
   "issueKey": "SCRUM-509",
   "kind": "partial_local_evidence_consistency",
   "status": "passed",
-  "recordedAtUtc": "2026-12-16T21:49:51.660Z",
+  "recordedAtUtc": "2026-12-17T12:10:05.280Z",
   "tasks": {
-    "completed": 67,
+    "completed": 70,
     "total": 81
   },
   "sqlIsolated": {
@@ -47,9 +47,8 @@
   },
   "foreignSettingsPreserved": true,
   "limits": [
-    "New normal login proved; complete API assign/login/consume/revoke chain remains pending",
-    "Scope configuration missing on the readiness host; HTTP 500 is not business acceptance",
-    "E2E-D needs the approved documentary set and suitable durable states",
+    "E2E-D not proved by R/A or read-only preflight",
+    "Decision required before broadening document scope or API contract",
     "No publication, final architecture approval or Jira closure"
   ],
   "scopedReadonlyConsumption": {
@@ -61,5 +60,27 @@
     "processingRowsUnchanged": true,
     "hostStopped": true,
     "configurationOnlyOnOwnedHost": true
+  },
+  "e2eA": {
+    "status": "passed",
+    "cases": 6,
+    "http": 98,
+    "normalLogins": 10,
+    "sourceAndArtifactHashesVerified": true,
+    "cleanup": {
+      "ownProfileAndMembershipInactive": true,
+      "ownGrantsInactive": true,
+      "overrideInheritUnpaused": true,
+      "auditRetained": true,
+      "rbacAuditEvents": 17,
+      "policyAuditEvents": 8,
+      "preexistingRowsUnchanged": true,
+      "hostStopped": true
+    }
+  },
+  "e2eD": {
+    "status": "blocked",
+    "evidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Preflight/E2ED-20261217/diagnostico.json",
+    "reason": "Missing durable admin_operation table, no candidate intents, and API backfill cannot limit the authorized document subset"
   }
 }

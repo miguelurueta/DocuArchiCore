@@ -1,0 +1,30 @@
+{
+  "actual": "node Tools/e2e-agent/run-scrum509-rbac-login.cjs --live --authorized-shared-test",
+  "plan": {
+    "issue": "SCRUM-509",
+    "runId": "scrum509-e2ea-bbf343d8d0bd405c",
+    "database": "docuarchi",
+    "port": 3306,
+    "actor": 141,
+    "recipient": 136,
+    "profile": "E2E509_STORAGE_BBF343D8D0BD405C",
+    "scope": "scrum509-rbac-bbf343d8d0bd405c",
+    "cabinet": "CORRESPO",
+    "methods": [
+      "API RBAC create/activate/membership/grant/revoke",
+      "normal login",
+      "GET policy/intents",
+      "PUT policy/pause"
+    ],
+    "excludes": [
+      "DDL",
+      "document reads/writes",
+      "retry/backfill/resume",
+      "reserved profiles",
+      "permanent ADMINISTRADOR grants"
+    ],
+    "cleanup": "API revocation and profile deactivation; override inherit/unpaused using expected revision; retain rows and audit",
+    "approval": "User: autorizado, following the concrete Plan-RBAC-Login.md and the scoped E2E-A question"
+  },
+  "authorizationPlanSha256": "[OMITIDO]"
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "sql": "SELECT p.* FROM adm_perfil p WHERE p.codigo='E2E509_STORAGE_A3698B57483D4B7C'",
+    "rows": [
+      {
+        "id_perfil": 10,
+        "codigo": "E2E509_STORAGE_A3698B57483D4B7C",
+        "nombre": "scrum509-e2ea-a3698b57483d4b7c",
+        "descripcion": "SCRUM-509 perfil propio de prueba autorizado",
+        "activo": true,
+        "creado_en": "2026-12-16 22:38:05.000000",
+        "creado_por": 141,
+        "actualizado_en": "2026-12-16 22:38:05.000000",
+        "actualizado_por": 141
+      }
+    ]
+  },
+  {
+    "sql": "SELECT pp.* FROM adm_perfil_permiso pp JOIN adm_perfil p ON p.id_perfil=pp.id_perfil WHERE p.codigo='E2E509_STORAGE_A3698B57483D4B7C' ORDER BY pp.id_permiso",
+    "rows": [
+      {
+        "id_perfil": 10,
+        "id_permiso": 23,
+        "activo": true,
+        "asignado_en": "2026-12-16 22:38:05.000000",
+        "asignado_por": 141
+      }
+    ]
+  },
+  {
+    "sql": "SELECT up.* FROM adm_usuario_perfil up JOIN adm_perfil p ON p.id_perfil=up.id_perfil WHERE p.codigo='E2E509_STORAGE_A3698B57483D4B7C' ORDER BY up.id_Remit_Dest_Int",
+    "rows": [
+      {
+        "id_Remit_Dest_Int": 136,
+        "id_perfil": 10,
+        "activo": true,
+        "asignado_en": "2026-12-16 22:38:05.000000",
+        "asignado_por": 141,
+        "revocado_en": null,
+        "revocado_por": null,
+        "motivo": "scrum509-e2ea-a3698b57483d4b7c"
+      }
+    ]
+  },
+  {
+    "sql": "SELECT * FROM ra_docproc_storage_policy WHERE scope_key='scrum509-rbac-a3698b57483d4b7c' ORDER BY id",
+    "rows": []
+  },
+  {
+    "sql": "SELECT id_evento,clave_idempotencia,perfil_codigo,permiso_codigo,id_actor,operacion,estado_anterior,estado_actual,cambio_aplicado,request_id,fecha_utc FROM adm_rbac_evento WHERE perfil_codigo='E2E509_STORAGE_A3698B57483D4B7C' ORDER BY id_evento",
+    "rows": []
+  },
+  {
+    "sql": "SELECT id_evento,clave_idempotencia,familia,operacion,perfil_codigo,id_destinatario,id_actor,estado_anterior,estado_actual,cambio_aplicado,request_id,fecha_utc,estado_http FROM adm_rbac_gestion_evento WHERE perfil_codigo='E2E509_STORAGE_A3698B57483D4B7C' ORDER BY id_evento",
+    "rows": [
+      {
+        "id_evento": 16,
+        "clave_idempotencia": "760c2586-0646-4f8d-8fce-16f347a83053",
+        "familia": "perfil",
+        "operacion": "crear",
+        "perfil_codigo": "E2E509_STORAGE_A3698B57483D4B7C",
+        "id_destinatario": null,
+        "id_actor": 141,
+        "estado_anterior": "ausente",
+        "estado_actual": "inactivo",
+        "cambio_aplicado": true,
+        "request_id": "0HNQROKVMB0LB:00000001",
+        "fecha_utc": "2026-12-16 22:38:05.000000",
+        "estado_http": 201
+      },
+      {
+        "id_evento": 17,
+        "clave_idempotencia": "629c0c85-bf89-4d1d-9a16-a68020920999",
+        "familia": "perfil",
+        "operacion": "activar",
+        "perfil_codigo": "E2E509_STORAGE_A3698B57483D4B7C",
+        "id_destinatario": null,
+        "id_actor": 141,
+        "estado_anterior": "inactivo",
+        "estado_actual": "activo",
+        "cambio_aplicado": true,
+        "request_id": "0HNQROKVMB0LD:00000001",
+        "fecha_utc": "2026-12-16 22:38:05.000000",
+        "estado_http": 200
+      },
+      {
+        "id_evento": 18,
+        "clave_idempotencia": "db265c81-bff1-4ceb-a4f8-7fc9bbdcc904",
+        "familia": "usuario_perfil",
+        "operacion": "asignar",
+        "perfil_codigo": "E2E509_STORAGE_A3698B57483D4B7C",
+        "id_destinatario": 136,
+        "id_actor": 141,
+        "estado_anterior": "ausente",
+        "estado_actual": "activo",
+        "cambio_aplicado": true,
+        "request_id": "0HNQROKVMB0LF:00000001",
+        "fecha_utc": "2026-12-16 22:38:05.000000",
+        "estado_http": 200
+      },
+      {
+        "id_evento": 19,
+        "clave_idempotencia": "5cc2ffb0-358b-4546-8aca-793e31ba42c4",
+        "familia": "perfil_permiso",
+        "operacion": "asignar",
+        "perfil_codigo": "E2E509_STORAGE_A3698B57483D4B7C",
+        "id_destinatario": null,
+        "id_actor": 141,
+        "estado_anterior": "ausente",
+        "estado_actual": "activo",
+        "cambio_aplicado": true,
+        "request_id": "0HNQROKVMB0LG:00000001",
+        "fecha_utc": "2026-12-16 22:38:05.000000",
+        "estado_http": 200
+      }
+    ]
+  },
+  {
+    "sql": "SELECT a.id,a.policy_id,a.revision,a.actor_id,a.request_id,a.created_at,MD5(a.snapshot) AS snapshot_hash FROM ra_docproc_storage_policy_audit a JOIN ra_docproc_storage_policy p ON p.id=a.policy_id WHERE p.scope_key='scrum509-rbac-a3698b57483d4b7c' ORDER BY a.id",
+    "rows": []
+  }
+]

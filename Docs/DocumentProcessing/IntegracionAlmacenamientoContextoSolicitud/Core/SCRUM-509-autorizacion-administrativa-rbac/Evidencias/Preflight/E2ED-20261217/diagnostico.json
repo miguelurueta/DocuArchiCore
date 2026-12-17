@@ -1,0 +1,146 @@
+{
+  "issue": "SCRUM-509",
+  "kind": "e2ed_real_data_readiness_not_acceptance",
+  "recordedAtUtc": "2026-12-17T12:06:16.223Z",
+  "writes": false,
+  "queries": [
+    {
+      "sql": "SELECT COUNT(*) AS documentos,MIN(ID) AS primer_id,MAX(ID) AS ultimo_id FROM CORRESPO",
+      "rows": [
+        {
+          "documentos": 1691,
+          "primer_id": 6982,
+          "ultimo_id": 10079
+        }
+      ]
+    },
+    {
+      "sql": "SELECT COUNT(*) AS tabla_operaciones_presente FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='ra_docproc_storage_admin_operation'",
+      "rows": [
+        {
+          "tabla_operaciones_presente": 0
+        }
+      ]
+    },
+    {
+      "sql": "SELECT id,scope_key,cabinet,document_id,status,revision FROM ra_docproc_storage_intent ORDER BY id",
+      "rows": [
+        {
+          "id": 1,
+          "scope_key": "scrum451-e2e-1793139385888",
+          "cabinet": "CORRESPO",
+          "document_id": 10043,
+          "status": "ready",
+          "revision": 2
+        },
+        {
+          "id": 2,
+          "scope_key": "scrum451-e2e-1793139828549-3101ef",
+          "cabinet": "CORRESPO",
+          "document_id": 10045,
+          "status": "ready",
+          "revision": 2
+        },
+        {
+          "id": 3,
+          "scope_key": "scrum451-e2e-1793140012698-ca5801",
+          "cabinet": "CORRESPO",
+          "document_id": 10047,
+          "status": "ready",
+          "revision": 2
+        },
+        {
+          "id": 4,
+          "scope_key": "scrum451-e2e-1793141881026-81ed7b",
+          "cabinet": "CORRESPO",
+          "document_id": 10051,
+          "status": "ready",
+          "revision": 2
+        },
+        {
+          "id": 5,
+          "scope_key": "scrum451-e2e-1793142425288-d895ef",
+          "cabinet": "CORRESPO",
+          "document_id": 10052,
+          "status": "ready",
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "sql": "SELECT COUNT(*) AS intenciones_candidatos FROM ra_docproc_storage_intent WHERE cabinet='CORRESPO' AND document_id IN (10075,10076,10077,10078,10079)",
+      "rows": [
+        {
+          "intenciones_candidatos": 0
+        }
+      ]
+    },
+    {
+      "sql": "SELECT status,COUNT(*) AS jobs FROM ra_ocr_job GROUP BY status ORDER BY status",
+      "rows": [
+        {
+          "status": "cancelled",
+          "jobs": 4
+        },
+        {
+          "status": "failed",
+          "jobs": 6
+        },
+        {
+          "status": "low_quality",
+          "jobs": 6
+        },
+        {
+          "status": "ready",
+          "jobs": 81
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source": "../MiApp.DTOs/DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingOperationDtos.cs",
+      "artifact": "Fuentes/StorageProcessingOperationDtos.cs.txt",
+      "sha256": "856c5451030cb29364a1bcb18a9981dcd54607053e27533cb57ec214a6392e35"
+    },
+    {
+      "source": "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillRepository.cs",
+      "artifact": "Fuentes/StorageProcessingBackfillRepository.cs.txt",
+      "sha256": "fad6b7302ac2a869c62d6758b53a5eb50be274e5e876e3ce105a20fca0060c6f"
+    },
+    {
+      "source": "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingStore.cs",
+      "artifact": "Fuentes/StorageProcessingStore.cs.txt",
+      "sha256": "bdec5bb963002fcfa5f11ff972f359643c5c971e4bd7ce8f800d88e29d2b8bdb"
+    }
+  ],
+  "status": "blocked_for_bounded_durable_E2ED",
+  "findings": [
+    {
+      "id": "DDL-453",
+      "observed": 0,
+      "required": "Canonical SCRUM-453 admin_operation table; separate explicit installation scope"
+    },
+    {
+      "id": "BOUNDED-BACKFILL",
+      "observed": "Start DTO exposes gabinete/idempotencyKey/batchSize only; registration uses maximum cabinet ID and pages from its own checkpoint",
+      "required": "Do not equate page size with a total document limit. The authorized three-document subset cannot be selected by the current API."
+    },
+    {
+      "id": "NO-EXISTING-INTENT",
+      "observed": 0,
+      "required": "An existing valid intent/operation on approved business documents is required for retry/resume; the five stored intents are historical scrum451-e2e fixtures."
+    },
+    {
+      "id": "LARGE-DOCUMENTS",
+      "observed": "10075 and 10076 each have 861 pages and a 869209903-byte original PDF",
+      "required": "Exclude both from the small test; never initiate an unbounded cabinet run under this limited authorization."
+    },
+    {
+      "id": "SMALL-CANDIDATES",
+      "observed": "10077/10078/10079 each have one page; originals and XML exist and have SHA256 snapshots",
+      "required": "Existence and lack of a plain-text test marker do not by themselves establish business provenance; 10077 was used as WF-01 in a prior read-only scenario."
+    }
+  ],
+  "acceptanceClaimed": false
+}

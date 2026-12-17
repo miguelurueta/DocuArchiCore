@@ -1,0 +1,17 @@
+{
+  "issue": "SCRUM-509",
+  "status": "verified_before_e2ea",
+  "command": "npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:local-delivery -- SCRUM-509 -Stage development -NonInteractive",
+  "observedOutput": "Local delivery: verified (development) for SCRUM-509",
+  "sourceCoordinatorCommit": "797f02afa",
+  "runtimeAssemblies": {
+    "DocuArchi.Api": "ff027afb277a4bb8454ad5707df4f206631ebabb97f3fdea5cd6449c59bbe33b",
+    "DocuArchiCore.Abstractions": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3",
+    "MiApp.Services": "a82b4e5cc0a2bdd5b0c1893eb7c7caeb3e8bf8897c3a388491ba2ce16586baac",
+    "MiApp.Repository": "11d5c471cf72c51bca233453e68feb12f3fe5e8f5808ad3240799c8837e3c8ad",
+    "MiApp.Models": "a844eb54535c55e2f720ac63ef7e1f44ff06b225e5571ff76b1bac9b98803659",
+    "MiApp.DTOs": "dd9470d1b3d7c9737cb4c8abd12f8a5823b5a3c79c40be54ba7373fbfd8ce1d3"
+  },
+  "logSha256": "ca8af8f7fcc844fad721c0a72d89a1ef29bdd1e4e306af2e4a1a8733fae382bc",
+  "limit": "Checkpoint before the E2E-A; does not certify final delivery or commits not yet merged"
+}

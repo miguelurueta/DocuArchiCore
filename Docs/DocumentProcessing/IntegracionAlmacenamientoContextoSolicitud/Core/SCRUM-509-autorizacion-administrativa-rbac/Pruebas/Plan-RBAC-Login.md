@@ -1,6 +1,6 @@
 # Plan concreto de asignación, login y revocación — SCRUM-509
 
-Estado al 2026-12-16: catálogo y concesiones SQL a ADMINISTRADOR aplicados y comprobados desde conexiones independientes. La cadena E2E-A de asignación/revocación por API sigue pendiente; este plan acota su ejecución a un perfil y un scope propios, sin DDL ni procesamiento documental.
+Estado al 2026-12-16: catálogo y concesiones SQL a ADMINISTRADOR aplicados y comprobados desde conexiones independientes. La cadena E2E-A quedó ejecutada y aprobada: [6 escenarios, 98 HTTP y limpieza auditada](../Evidencias/E2E/A/scrum509-e2ea-a3698b57483d4b7c/README.md); este plan acota su ejecución a un perfil y un scope propios, sin DDL ni procesamiento documental.
 
 La [consulta RBAC](../Evidencias/Preflight/rbac-plan.json) identifica al actor administrativo 141 como miembro de ADMINISTRADOR y ADMIN_SEGURIDAD_RBAC, con las capacidades actuales de consulta, asignación, revocación, gestión de perfiles y asignación de usuarios. La destinataria 136 no tiene membresías activas; su relación histórica con el perfil 9 está inactiva. El usuario 140 pertenece a los dos perfiles E2E_RBAC_CONSULTA_A/B y no participa en este plan.
 
@@ -19,7 +19,7 @@ Las credenciales de 141 y 136 ya están disponibles en configuración privada y 
 
 Cadena a comprobar: asignación API → nuevo login normal de 136 → claims reales emitidos → GET policy/PUT policy/PUT pause según capacidad → persistencia y auditoría → revocación API → rechazo con nuevo login. Conservar en memoria el JWT anterior y comprobar su vigencia documentada; no sustituirlo por el token recién emitido al comparar resultados. La cuenta 136 no recibe capacidades por SQL ni por membresías de perfiles reservados.
 
-Autorización pendiente de esta fase: crear/activar el perfil propio, asociarlo temporalmente a 136, asignar/revocar sus capacidades mediante API y guardar política/pausa solo en el nuevo scope. La autorización previa para aplicar los dos archivos SQL no se atribuye a estas operaciones adicionales. No se modifica la política de scopes existentes ni la relación histórica inactiva del perfil 9.
+Autorización recibida del usuario: «autorizado», en respuesta al plan concreto. Alcance ejecutado: crear/activar el perfil propio, asociarlo temporalmente a 136, asignar/revocar sus capacidades mediante API y guardar política/pausa solo en el nuevo scope. La nueva autorización cubrió este ensayo; las dos aplicaciones SQL permanecen como antecedente separado. No se modifica la política de scopes existentes ni la relación histórica inactiva del perfil 9.
 
 La matriz debe distinguir denegación por capacidad de rechazos posteriores por inexistencia o estado de un recurso. Un 404/409/500 posterior a la guarda no se presentará como ejecución de negocio aprobada. Se registrarán por separado las mutaciones de política/pausa admitidas y las rutas cuyo recurso durable apto no esté disponible; la prueba de extracción/retry real corresponde a los once casos E2E-R conservados.
 

@@ -4,7 +4,7 @@
   "reviewedBy": "Codex",
   "reviewedAtUtc": "2026-12-16T13:09:56.489Z",
   "implementationComplete": false,
-  "reason": "Revisión parcial, sin aprobación de publicación: 439 pruebas .NET y once E2E-R aprobados; 21 casos SQL aislados incluyen conflicto/reversión condicionada. Dos SQL aplicados en docuarchi y COMMIT comprobado; nuevo login de 141 emite tres capacidades. Diagnóstico posterior de 25 HTTP mantiene STORAGE_PROCESSING_SCOPE_MISSING y filas intactas. E2E-A completo, E2E-D positivo, restauración compartida, candidata integrada y aprobación OpenSpec pendientes. Lectura adicional con scope solo en host propio: 14 HTTP, dos logins normales, 200 en policy/intents para 141 y 403 para 136; filas intactas. Operaci?n durable sigue con error DB, sin aceptaci?n positiva.",
+  "reason": "Revisión parcial: SQL aplicado y verificado; 439 .NET, 21 SQL aislados y 11 E2E-R previos. E2E-A aprobado con 6 escenarios/98 HTTP/10 logins normales y 17+8 auditorías, limpieza e historial preservados. Pendientes: aceptación positiva E2E-D, condiciones documentales/durables, candidata integrada y aprobación final; no aprueba publicación.",
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
     "reviewedAtUtc": "2026-12-15T19:58:44.287Z",
@@ -366,9 +366,8 @@
     ]
   },
   "pending": [
-    "E2E-A: autorización de perfil propio temporal para 136 y scope nuevo; asignación/revocación API y consumo normal por capacidad",
-    "E2E-D: procedencia/autorización del conjunto documental, scope y prerrequisitos para operaciones durables",
-    "Restauración compartida y auditoría por APIs",
+    "E2E-D: procedencia del conjunto documental y estados durables aptos; prerrequisito SCRUM-453 ausente",
+    "Limpieza/restauración de E2E-D cuando se ejecute",
     "Candidata integrada y aprobación OpenSpec"
   ],
   "documentationReview": {
@@ -399,10 +398,12 @@
       "http": 35
     },
     "normalRbacIssuance": {
-      "status": "proved_for_admin_after_sql",
-      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/Diagnostico-Existente/scrum509-post-sql-login-01eb71dd-55f6-4f7d-98ee-c51710cc5329/resultado.json",
-      "sha256": "6df9cef0bb540f65735259689d396ff7791771cd16d84122278b8403b26f17eb",
-      "fullApiAssignmentRevocationChain": "pending_authorization"
+      "status": "passed_same_source_api_assign_login_consume_revoke",
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/A/scrum509-e2ea-a3698b57483d4b7c/manifiesto.json",
+      "sha256": "4d379b6064913bb4d518043feab280378b0b159ec792096d12730af8c2ce2587",
+      "cases": 6,
+      "http": 98,
+      "normalLogins": 10
     },
     "existingBusinessDocumentAcceptance": "pending_owner_confirmation_and_prerequisites",
     "scopedReadonlyConsumption": {

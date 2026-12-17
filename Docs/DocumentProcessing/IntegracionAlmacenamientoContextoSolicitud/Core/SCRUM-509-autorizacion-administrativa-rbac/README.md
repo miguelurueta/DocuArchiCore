@@ -1,6 +1,6 @@
 # SCRUM-509 — Autorización administrativa RBAC de StorageProcessing
 
-Estado: implementación local en curso, con 439 pruebas de regresión, 21 ensayos SQL aislados y once casos E2E-R aprobados. Entrega de desarrollo verificada; diagnóstico existente con dos logins y 35 intercambios ejecutado. Los dos SQL ya están aplicados en docuarchi; nuevos logins reales emitieron las tres capacidades para 141, en una comprobación posterior de 25 intercambios. E2E-A completo, aceptación positiva E2E-D y aprobación final siguen pendientes. El refinamiento está publicado en PR 815.
+Estado: implementación local en curso, con 439 pruebas de regresión, 21 ensayos SQL aislados y once casos E2E-R aprobados. Entrega de desarrollo verificada; diagnóstico existente con dos logins y 35 intercambios ejecutado. Los dos SQL ya están aplicados en docuarchi; nuevos logins reales emitieron las tres capacidades para 141, en una comprobación posterior de 25 intercambios. E2E-A completado: [6 escenarios y 98 HTTP](Evidencias/E2E/A/scrum509-e2ea-a3698b57483d4b7c/README.md). Aceptación positiva E2E-D y aprobación final siguen pendientes. El refinamiento está publicado en PR 815.
 
 Se sustituyen nueve guardas administrativas por capacidades CONSULTAR/CONFIGURAR/OPERAR independientes. Las dos lecturas documentales conservan IdUsuarioDa y ACL persistida. No se modifica el esquema ni el flujo de procesamiento.
 

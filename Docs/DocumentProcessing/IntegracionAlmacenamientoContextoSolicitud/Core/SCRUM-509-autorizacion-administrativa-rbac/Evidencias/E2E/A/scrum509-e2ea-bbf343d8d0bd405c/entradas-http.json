@@ -1,0 +1,161 @@
+[
+  {
+    "label": "admin-initial",
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    },
+    "actorId": 141
+  },
+  {
+    "label": "recipient-baseline",
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    },
+    "actorId": 136
+  },
+  {
+    "label": "recipient-baseline-denied-GET-/policy",
+    "method": "GET",
+    "path": "/api/document-processing/storage/policy?gabinete=CORRESPO",
+    "actorId": 136,
+    "sessionReference": "recipient-baseline",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-bbf343d8d0bd405c-2"
+    }
+  },
+  {
+    "label": "recipient-baseline-denied-PUT-/policy",
+    "method": "PUT",
+    "path": "/api/document-processing/storage/policy",
+    "actorId": 136,
+    "sessionReference": "recipient-baseline",
+    "body": {
+      "gabinete": "CORRESPO",
+      "mode": "disabled",
+      "expectedRevision": 0
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-bbf343d8d0bd405c-3"
+    }
+  },
+  {
+    "label": "recipient-baseline-denied-PUT-/pause",
+    "method": "PUT",
+    "path": "/api/document-processing/storage/pause",
+    "actorId": 136,
+    "sessionReference": "recipient-baseline",
+    "body": {
+      "gabinete": "CORRESPO",
+      "paused": true,
+      "expectedRevision": 0
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-bbf343d8d0bd405c-4"
+    }
+  },
+  {
+    "label": "recipient-baseline-denied-GET-/intents",
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=CORRESPO",
+    "actorId": 136,
+    "sessionReference": "recipient-baseline",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-bbf343d8d0bd405c-5"
+    }
+  },
+  {
+    "label": "recipient-baseline-denied-GET-/intents/1",
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents/1",
+    "actorId": 136,
+    "sessionReference": "recipient-baseline",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-bbf343d8d0bd405c-6"
+    }
+  },
+  {
+    "label": "recipient-baseline-denied-POST-/intents/1/retry",
+    "method": "POST",
+    "path": "/api/document-processing/storage/intents/1/retry",
+    "actorId": 136,
+    "sessionReference": "recipient-baseline",
+    "body": {
+      "expectedRevision": 1,
+      "idempotencyKey": "25700e44-8e3c-4007-8c11-2ccc1197cdd3"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-bbf343d8d0bd405c-7"
+    }
+  },
+  {
+    "label": "recipient-baseline-denied-POST-/backfills",
+    "method": "POST",
+    "path": "/api/document-processing/storage/backfills",
+    "actorId": 136,
+    "sessionReference": "recipient-baseline",
+    "body": {
+      "gabinete": "CORRESPO",
+      "batchSize": 1,
+      "idempotencyKey": "ce8fcb1f-7621-449c-bf97-4eecc22c2c1a"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-bbf343d8d0bd405c-8"
+    }
+  },
+  {
+    "label": "recipient-baseline-denied-GET-/operations/ffffffffffffffffffffffffffffffff",
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/ffffffffffffffffffffffffffffffff",
+    "actorId": 136,
+    "sessionReference": "recipient-baseline",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-bbf343d8d0bd405c-9"
+    }
+  },
+  {
+    "label": "recipient-baseline-denied-POST-/operations/ffffffffffffffffffffffffffffffff/resume",
+    "method": "POST",
+    "path": "/api/document-processing/storage/operations/ffffffffffffffffffffffffffffffff/resume",
+    "actorId": 136,
+    "sessionReference": "recipient-baseline",
+    "body": {
+      "expectedRevision": 1,
+      "idempotencyKey": "16eadd7f-4610-4bea-be40-c7c7b24ea0db"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-bbf343d8d0bd405c-10"
+    }
+  },
+  {
+    "label": "create-profile",
+    "method": "POST",
+    "path": "/api/administracion/seguridad/rbac/perfiles",
+    "actorId": 141,
+    "sessionReference": "admin-initial",
+    "body": {
+      "Codigo": "E2E509_STORAGE_BBF343D8D0BD405C",
+      "Nombre": "scrum509-e2ea-bbf343d8d0bd405c",
+      "Descripcion": "SCRUM-509 perfil propio de prueba autorizado",
+      "Motivo": "scrum509-e2ea-bbf343d8d0bd405c",
+      "EstadoEsperado": "ausente"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-bbf343d8d0bd405c-11",
+      "Idempotency-Key": "939ceafb-0257-4bd9-b95f-23e83a037b28"
+    }
+  }
+]

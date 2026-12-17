@@ -1,0 +1,69 @@
+{
+  "recordedAtUtc": "2026-12-17T11:58:01.218Z",
+  "writes": false,
+  "queries": [
+    {
+      "sql": "SELECT id_perfil,codigo,activo,creado_por FROM adm_perfil WHERE codigo='E2E509_STORAGE_A3698B57483D4B7C'",
+      "rows": [
+        {
+          "id_perfil": 10,
+          "codigo": "E2E509_STORAGE_A3698B57483D4B7C",
+          "activo": false,
+          "creado_por": 141
+        }
+      ]
+    },
+    {
+      "sql": "SELECT up.id_Remit_Dest_Int,up.id_perfil,up.activo FROM adm_usuario_perfil up JOIN adm_perfil p ON p.id_perfil=up.id_perfil WHERE p.codigo='E2E509_STORAGE_A3698B57483D4B7C'",
+      "rows": [
+        {
+          "id_Remit_Dest_Int": 136,
+          "id_perfil": 10,
+          "activo": false
+        }
+      ]
+    },
+    {
+      "sql": "SELECT pe.codigo,pp.activo,pp.asignado_por FROM adm_perfil_permiso pp JOIN adm_perfil p ON p.id_perfil=pp.id_perfil JOIN adm_permiso pe ON pe.id_permiso=pp.id_permiso WHERE p.codigo='E2E509_STORAGE_A3698B57483D4B7C' ORDER BY pe.codigo",
+      "rows": [
+        {
+          "codigo": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR",
+          "activo": false,
+          "asignado_por": 141
+        },
+        {
+          "codigo": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR",
+          "activo": false,
+          "asignado_por": 141
+        },
+        {
+          "codigo": "ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR",
+          "activo": false,
+          "asignado_por": 141
+        }
+      ]
+    },
+    {
+      "sql": "SELECT id,scope_key,cabinet,mode,paused,revision FROM ra_docproc_storage_policy WHERE scope_key='scrum509-rbac-a3698b57483d4b7c'",
+      "rows": [
+        {
+          "id": 1,
+          "scope_key": "scrum509-rbac-a3698b57483d4b7c",
+          "cabinet": "CORRESPO",
+          "mode": "inherit",
+          "paused": 0,
+          "revision": 8
+        }
+      ]
+    },
+    {
+      "sql": "SELECT (SELECT COUNT(*) FROM adm_rbac_evento WHERE perfil_codigo='E2E509_STORAGE_A3698B57483D4B7C')+(SELECT COUNT(*) FROM adm_rbac_gestion_evento WHERE perfil_codigo='E2E509_STORAGE_A3698B57483D4B7C') AS eventos_rbac,(SELECT COUNT(*) FROM ra_docproc_storage_policy_audit a JOIN ra_docproc_storage_policy p ON p.id=a.policy_id WHERE p.scope_key='scrum509-rbac-a3698b57483d4b7c') AS eventos_politica",
+      "rows": [
+        {
+          "eventos_rbac": 17,
+          "eventos_politica": 8
+        }
+      ]
+    }
+  ]
+}
