@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "kind": "implementation_review_in_progress",
+  "kind": "implementation_review",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-12-16T13:09:56.489Z",
-  "implementationComplete": false,
-  "reason": "E2E-R/A/D ejecutados: 11 casos R/175 HTTP, seis escenarios A/98 HTTP/diez logins normales y siete escenarios D/106 HTTP/tres logins normales sobre documentos existentes. E2E-D verifica política/pausa, backfill/replay/reinicio/resume, timeout nativo y retry con los mismos jobs, texto ready/ACL y restauración. Backfill D registra uno procesado/tres fallos de formato, limitación existente fuera del cambio de permisos. Avance 75/81; candidata/revisión final, aprobación OpenSpec, publicación e integración pendientes.",
+  "reviewedAtUtc": "2026-12-17T14:46:04.257Z",
+  "implementationComplete": true,
+  "reason": "Revisión técnica local aprobada para la migración de permisos: guardas por capacidad antes de datos, admisión interna conservada, frontera/DTOs intactos y OpenAPI limitado al controlador. Evidencia vigente: 439 .NET, 21 SQL aislados, E2E-R/A/D y DOC/LEG/ERR. D comprueba APIs durables y extracción/ACL de 5009; tres fallos de formato existentes documentados. Aprobación OpenSpec y publicación/integración finales pendientes; no se atribuyen al usuario.",
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
     "reviewedAtUtc": "2026-12-15T19:58:44.287Z",
@@ -209,7 +209,7 @@
   },
   "apiErrorReview": {
     "scope": "existing_api_errors",
-    "reason": "Migración de guardas y preservación del 403 en nueve APIs existentes; inspección de consumidores/serializador/filtro/factory y ejecución HTTP Production sobre los bytes de los commits locales Services 176877f353dc478750f35cb213b90ca859b10f37 y API 63429a2030f8311455fb74122f11fa2d19b06c0b. Evidencia focal y de integración HTTP; E2E-R/A/D ejecutados y preservados por separado; candidata final todavía por revisar.",
+    "reason": "Migración de guardas y preservación del 403 en nueve APIs existentes; inspección de consumidores/serializador/filtro/factory y ejecución HTTP Production sobre los bytes de los commits locales Services 176877f353dc478750f35cb213b90ca859b10f37 y API 63429a2030f8311455fb74122f11fa2d19b06c0b. Evidencia focal y de integración HTTP; E2E-R/A/D ejecutados y preservados por separado; candidata local revisada técnicamente; integración final pendiente.",
     "requirements": [
       {
         "id": "ERR-01",
@@ -444,7 +444,7 @@
   },
   "localCandidateEvidence": {
     "reviewedAtUtc": "2026-12-17T13:28:03.101Z",
-    "state": "development_build_and_swagger_verified_final_review_pending",
+    "state": "development_candidate_reviewed_integration_pending",
     "receipt": "Evidencias/Integracion/Development-20261217/development-before-protocolo.receipt.json",
     "sourceCommits": [
       {
@@ -588,5 +588,56 @@
     },
     "approvalIsExecutionOnly": true,
     "openSpecApproval": false
-  }
+  },
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "commitSha": "96a353076dc57118b0729c157c8be9270bbc3b07",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/README.md",
+  "scope": {
+    "repositories": [
+      "DocuArchiCore",
+      "DocuArchi.Api",
+      "DocuArchiCore.Abstractions",
+      "MiApp.DTOs",
+      "MiApp.Models",
+      "MiApp.Repository",
+      "MiApp.Services"
+    ],
+    "functionalChanges": [
+      "MiApp.Services",
+      "DocuArchi.Api"
+    ],
+    "coordinator": "SQL, pruebas, runners, documentación y composición; sin cambio funcional en DTOs/Models/Repository/Abstractions"
+  },
+  "findings": [
+    {
+      "id": "E2ED_FORMAT_COMPONENTS",
+      "severity": "warning",
+      "blocking": false,
+      "description": "Backfill D: completed, uno procesado y tres FORMAT_UNSUPPORTED por componentes .00000; limitación existente identificada antes de ejecutar, fuera de las guardas modificadas. 5009 valida timeout/retry/texto/ACL real.",
+      "evidence": "Docs\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\Core\\SCRUM-509-autorizacion-administrativa-rbac\\Evidencias\\E2E\\D\\scrum509-e2ed-751992b03c8c47d08336f555411d89f5/resumen.json"
+    },
+    {
+      "id": "WORKER_ALIAS_WINDOW",
+      "severity": "warning",
+      "blocking": false,
+      "description": "Worker OCR selecciona por alias DA. E2E ejecutado en ventana autorizada, cero trabajos ajenos y huellas previas conservadas. No se promete aislamiento permanente de jobs por scope.",
+      "evidence": "Docs\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\Core\\SCRUM-509-autorizacion-administrativa-rbac\\Evidencias\\E2E\\D\\scrum509-e2ed-751992b03c8c47d08336f555411d89f5/tablas-despues.json"
+    },
+    {
+      "id": "EXISTING_TABLE_COMMENT",
+      "severity": "info",
+      "blocking": false,
+      "description": "Tabla creada por el usuario con comentario vacío; estructura operativa y lookup HTTP verificados. Sin ALTER ni afirmación de identidad exacta del DDL.",
+      "evidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/tabla453-verificada-20261217.json"
+    }
+  ],
+  "candidateEvidence": {
+    "path": "openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/Evidencias/Integracion/candidata-local-20261217.json",
+    "sha256": "84b32b60f30e52323c9e324ffbb33edb5c2f893b2818212040a6ab211130a2db"
+  },
+  "openSpecApproval": "pending",
+  "publicationApproved": false
 }
