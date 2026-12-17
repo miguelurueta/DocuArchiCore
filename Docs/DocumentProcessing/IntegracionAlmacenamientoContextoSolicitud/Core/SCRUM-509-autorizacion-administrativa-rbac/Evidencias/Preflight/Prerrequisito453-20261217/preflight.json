@@ -1,0 +1,39 @@
+{
+  "issue": "SCRUM-509",
+  "recordedAtUtc": "2026-12-17T13:23:03.150Z",
+  "kind": "scrum453_original_ddl_read_only_preflight",
+  "writes": false,
+  "results": [
+    {
+      "sql": "SELECT DATABASE() AS database_name,VERSION() AS version,@@port AS port",
+      "rows": [
+        {
+          "database_name": "docuarchi",
+          "version": "5.1.37-community",
+          "port": 3306
+        }
+      ]
+    },
+    {
+      "sql": "SELECT TABLE_NAME,ENGINE,TABLE_COLLATION FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('ra_docproc_storage_backfill','ra_docproc_storage_admin_operation')",
+      "rows": [
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "ENGINE": "InnoDB",
+          "TABLE_COLLATION": "utf8_bin"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT COLUMN_NAME,COLUMN_TYPE,IS_NULLABLE,COLUMN_KEY FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='ra_docproc_storage_backfill' AND COLUMN_NAME='id'",
+      "rows": [
+        {
+          "COLUMN_NAME": "id",
+          "COLUMN_TYPE": "bigint(20) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "PRI"
+        }
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "reviewedBy": "Codex",
   "reviewedAtUtc": "2026-12-16T13:09:56.489Z",
   "implementationComplete": false,
-  "reason": "Revisión parcial: SQL aplicado y verificado; 439 .NET, 21 SQL aislados y 11 E2E-R previos. E2E-A aprobado con 6 escenarios/98 HTTP/10 logins normales y 17+8 auditorías, limpieza e historial preservados. Pendientes: aceptación positiva E2E-D, condiciones documentales/durables, candidata integrada y aprobación final; no aprueba publicación. Aclaración del responsable: ampliar backfill queda fuera; se retira la propuesta de convertir esa mejora en dependencia. Los casos de prueba no ejecutados siguen pendientes, sin aprobación final implícita.",
+  "reason": "Revisión parcial de SCRUM-509: SQL de permisos aplicado; 439 .NET, 21 SQL aislados, once E2E-R y seis escenarios E2E-A previos. Lecturas existentes verificadas: 54 HTTP/seis logins normales, treinta GET 200 y seis GET 404 por ACL, con filas comparadas intactas y respuesta excluded sin extracción. Avance 71/81. Pendientes: plan autorizado de escrituras, política/pausa y retry/backfill/resume E2E-D, revisión integrada final y aprobación OpenSpec. Ampliar backfill queda fuera de alcance y no es dependencia Jira. No aprueba publicación/cierre.",
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
     "reviewedAtUtc": "2026-12-15T19:58:44.287Z",
@@ -426,5 +426,84 @@
     "newBackfillContract": "out_of_scope",
     "proposedFeatureDependency": "withdrawn",
     "unexecutedTestsNotCertified": true
+  },
+  "existingDocumentReadReview": {
+    "reviewedAtUtc": "2026-12-17T13:25:51.046Z",
+    "status": "passed_for_access_and_excluded_contract",
+    "evidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/lecturas-existentes-20261217.json",
+    "sha256": "9d0bc920e842a36e05f7927903ccaa5eb481aac3f1b988a8e0ddbbc73ad4967c",
+    "extractionCertified": false,
+    "fullE2ED": false,
+    "counts": {
+      "http": 54,
+      "normalLogins": 6,
+      "authenticatedReads": 36,
+      "aclDenied404": 6
+    },
+    "remaining": "Política/pausa y retry/backfill/resume sobre datos existentes, con plan de escritura autorizado; no añadir funcionalidades ni dependencia Jira."
+  },
+  "localCandidateEvidence": {
+    "reviewedAtUtc": "2026-12-17T13:28:03.101Z",
+    "state": "development_build_and_swagger_verified_final_review_pending",
+    "receipt": "Evidencias/Integracion/Development-20261217/development-before-protocolo.receipt.json",
+    "sourceCommits": [
+      {
+        "repo": "DocuArchiCore",
+        "sha": "964dc9d6fd7a55dab167ead0d86964d6d0fb1cb9",
+        "digest": "611255581fe75dcfad05d57aeb324f3dce9c4a67287154a727df45b2714ed952"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "sha": "63429a2030f8311455fb74122f11fa2d19b06c0b",
+        "digest": "bb9e668fc181e1a7d45218fbfcae6ef89b054a518221ad1841ea8bc37e9a489a"
+      },
+      {
+        "repo": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "sha": "458ab02046eaf03faeda10389dcf634045275950",
+        "digest": "78f1005fd7d4f36c51552287e455781990a6c52514a0003de1ac1080e26308d8"
+      },
+      {
+        "repo": "MiApp.Models",
+        "sha": "e67109e42d421554c197775cc8c4fa557b548064",
+        "digest": "6fa9443d25ad5f78e4b7114e328e2441fb71a58a88ab55a4dcbffb86d16b5312"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "sha": "6c2a018bc057efcb6397faa5e412d5367785ff40",
+        "digest": "65fd69efd570384c8691bbbeee46729603a5b9c0fa2f16378bdffee0a034aec7"
+      },
+      {
+        "repo": "MiApp.Services",
+        "sha": "176877f353dc478750f35cb213b90ca859b10f37",
+        "digest": "f07c4a834d827879449277140b236ea163e866d101e4ec858f910f23fa705c1a"
+      }
+    ],
+    "build": {
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+      "exitCode": 0
+    },
+    "runtimeAssemblies": {
+      "DocuArchi.Api": "ff027afb277a4bb8454ad5707df4f206631ebabb97f3fdea5cd6449c59bbe33b",
+      "MiApp.Services": "a82b4e5cc0a2bdd5b0c1893eb7c7caeb3e8bf8897c3a388491ba2ce16586baac",
+      "MiApp.Repository": "11d5c471cf72c51bca233453e68feb12f3fe5e8f5808ad3240799c8837e3c8ad",
+      "MiApp.Models": "a844eb54535c55e2f720ac63ef7e1f44ff06b225e5571ff76b1bac9b98803659",
+      "MiApp.DTOs": "dd9470d1b3d7c9737cb4c8abd12f8a5823b5a3c79c40be54ba7373fbfd8ce1d3"
+    },
+    "swaggerValidation": {
+      "status": "passed",
+      "http": 200,
+      "operations": 11,
+      "administrativePermissions": 9,
+      "sha256": "772c77faa6833262c5c76451afde331458f1459397cd292561ce14a520f763a8"
+    },
+    "fullReconstruct": false,
+    "mergedSatelliteShas": false,
+    "publicationApproved": false,
+    "scope": "Candidata local; no sustituye E2E-D durable ni aprobaciones del flujo."
   }
 }

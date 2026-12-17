@@ -1,0 +1,299 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/documents/5006/text?gabinete=PROTOCOLO",
+    "body": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Correlation-ID": "scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb-0"
+    },
+    "authenticated": false,
+    "actorId": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/search?gabinete=PROTOCOLO&documentId=5006&query=DOCUMENTO&pageSize=1",
+    "body": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Correlation-ID": "scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb-1"
+    },
+    "authenticated": false,
+    "actorId": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/documents/5007/text?gabinete=PROTOCOLO",
+    "body": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Correlation-ID": "scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb-2"
+    },
+    "authenticated": false,
+    "actorId": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/search?gabinete=PROTOCOLO&documentId=5007&query=DOCUMENTO&pageSize=1",
+    "body": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Correlation-ID": "scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb-3"
+    },
+    "authenticated": false,
+    "actorId": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/documents/5009/text?gabinete=PROTOCOLO",
+    "body": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Correlation-ID": "scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb-4"
+    },
+    "authenticated": false,
+    "actorId": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/search?gabinete=PROTOCOLO&documentId=5009&query=DOCUMENTO&pageSize=1",
+    "body": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Correlation-ID": "scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb-5"
+    },
+    "authenticated": false,
+    "actorId": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    },
+    "authenticated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/documents/5006/text?gabinete=PROTOCOLO",
+    "body": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Correlation-ID": "scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb-7"
+    },
+    "authenticated": true,
+    "actorId": 141
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/search?gabinete=PROTOCOLO&documentId=5006&query=DOCUMENTO&pageSize=1",
+    "body": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Correlation-ID": "scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb-8"
+    },
+    "authenticated": true,
+    "actorId": 141
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/documents/5007/text?gabinete=PROTOCOLO",
+    "body": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Correlation-ID": "scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb-9"
+    },
+    "authenticated": true,
+    "actorId": 141
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/search?gabinete=PROTOCOLO&documentId=5007&query=DOCUMENTO&pageSize=1",
+    "body": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Correlation-ID": "scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb-10"
+    },
+    "authenticated": true,
+    "actorId": 141
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/documents/5009/text?gabinete=PROTOCOLO",
+    "body": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Correlation-ID": "scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb-11"
+    },
+    "authenticated": true,
+    "actorId": 141
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/search?gabinete=PROTOCOLO&documentId=5009&query=DOCUMENTO&pageSize=1",
+    "body": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Correlation-ID": "scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb-12"
+    },
+    "authenticated": true,
+    "actorId": 141
+  },
+  {
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    },
+    "authenticated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/documents/5006/text?gabinete=PROTOCOLO",
+    "body": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Correlation-ID": "scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb-14"
+    },
+    "authenticated": true,
+    "actorId": 136
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/search?gabinete=PROTOCOLO&documentId=5006&query=DOCUMENTO&pageSize=1",
+    "body": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Correlation-ID": "scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb-15"
+    },
+    "authenticated": true,
+    "actorId": 136
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/documents/5007/text?gabinete=PROTOCOLO",
+    "body": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Correlation-ID": "scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb-16"
+    },
+    "authenticated": true,
+    "actorId": 136
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/search?gabinete=PROTOCOLO&documentId=5007&query=DOCUMENTO&pageSize=1",
+    "body": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Correlation-ID": "scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb-17"
+    },
+    "authenticated": true,
+    "actorId": 136
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/documents/5009/text?gabinete=PROTOCOLO",
+    "body": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Correlation-ID": "scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb-18"
+    },
+    "authenticated": true,
+    "actorId": 136
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/search?gabinete=PROTOCOLO&documentId=5009&query=DOCUMENTO&pageSize=1",
+    "body": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Correlation-ID": "scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb-19"
+    },
+    "authenticated": true,
+    "actorId": 136
+  },
+  {
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    },
+    "authenticated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/documents/5006/text?gabinete=PROTOCOLO",
+    "body": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Correlation-ID": "scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb-21"
+    },
+    "authenticated": true,
+    "actorId": 140
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/search?gabinete=PROTOCOLO&documentId=5006&query=DOCUMENTO&pageSize=1",
+    "body": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Correlation-ID": "scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb-22"
+    },
+    "authenticated": true,
+    "actorId": 140
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/documents/5007/text?gabinete=PROTOCOLO",
+    "body": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Correlation-ID": "scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb-23"
+    },
+    "authenticated": true,
+    "actorId": 140
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/search?gabinete=PROTOCOLO&documentId=5007&query=DOCUMENTO&pageSize=1",
+    "body": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Correlation-ID": "scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb-24"
+    },
+    "authenticated": true,
+    "actorId": 140
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/documents/5009/text?gabinete=PROTOCOLO",
+    "body": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Correlation-ID": "scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb-25"
+    },
+    "authenticated": true,
+    "actorId": 140
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/search?gabinete=PROTOCOLO&documentId=5009&query=DOCUMENTO&pageSize=1",
+    "body": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Correlation-ID": "scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb-26"
+    },
+    "authenticated": true,
+    "actorId": 140
+  }
+]

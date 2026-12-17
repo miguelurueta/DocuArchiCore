@@ -1,0 +1,58 @@
+{
+  "issue": "SCRUM-509",
+  "status": "read_access_contract_passed_processing_acceptance_pending",
+  "cabinet": "PROTOCOLO",
+  "documentIds": [
+    5006,
+    5007,
+    5009
+  ],
+  "http": 27,
+  "normalLogins": 3,
+  "anonymous401": 6,
+  "authenticated200": 12,
+  "authenticated404": 6,
+  "aclNegativeObserved": true,
+  "processingUnchanged": true,
+  "documentRowsUnchanged": true,
+  "ownedHostStopped": true,
+  "extractionCertified": false,
+  "artifacts": [
+    {
+      "file": "resultado.json",
+      "sha256": "3b9cb5d3903564b38956f814e8cbd44df4c5dbde950e9c00949c18303caf9c28"
+    },
+    {
+      "file": "runner.cjs",
+      "sha256": "44481caa629e52f56f3f8e35267ec35cf71653c446dcd1619fa7358aef24538f"
+    },
+    {
+      "file": "commands.json",
+      "sha256": "e7fb6739e8c9941559315d220c41652a3fb9c53a0417a4dd28511bb113786b20"
+    },
+    {
+      "file": "intercambios-http.json",
+      "sha256": "3d200f7d20c9fc59b417a4690f08d15e769f46e66242cb813daaa19f53838bf0"
+    },
+    {
+      "file": "entradas-http.json",
+      "sha256": "8ccf3122ba3f64ccdd8bf7c3b967d94179576ffc4768217c1f5ae76f6ace8c7e"
+    },
+    {
+      "file": "salidas-http.json",
+      "sha256": "890bf8db09e3b501eb948bc27d2b151dc3ea5ef5c5075c34567c965fe0dc8b3e"
+    },
+    {
+      "file": "tablas-antes.json",
+      "sha256": "cef4f9b9a605c22a37df6376eb0c381bf736e3d35a97d38f34967e024afabe4d"
+    },
+    {
+      "file": "tablas-despues.json",
+      "sha256": "cef4f9b9a605c22a37df6376eb0c381bf736e3d35a97d38f34967e024afabe4d"
+    },
+    {
+      "file": "swagger.json",
+      "sha256": "772c77faa6833262c5c76451afde331458f1459397cd292561ce14a520f763a8"
+    }
+  ]
+}

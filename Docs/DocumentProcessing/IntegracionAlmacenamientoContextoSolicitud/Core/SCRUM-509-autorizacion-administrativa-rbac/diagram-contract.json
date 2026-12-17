@@ -18951,7 +18951,7 @@
     "e2e": {
       "status": "executed",
       "executionKind": "live",
-      "reason": "E2E-R: once casos/175 HTTP con JWT/documentos sintéticos en bases propias. E2E-A: seis escenarios/98 HTTP/diez logins normales en docuarchi, asignación/revocación API, consumo por capacidad y restauración auditada. E2E-D conserva casos pendientes por condiciones del entorno/datos. El usuario confirma que ampliar backfill está fuera de SCRUM-509; no se exige una mejora ni una tarea Jira como dependencia y no se declaran aprobados los casos no ejecutados.",
+      "reason": "E2E-R: once casos/175 HTTP con JWT/documentos sintéticos en bases propias. E2E-A: seis escenarios/98 HTTP/diez logins normales en docuarchi, asignación/revocación API, consumo por capacidad y restauración auditada. E2E-D conserva casos pendientes por condiciones del entorno/datos. El usuario confirma que ampliar backfill está fuera de SCRUM-509; no se exige una mejora ni una tarea Jira como dependencia y no se declaran aprobados los casos no ejecutados. Lecturas existentes: dos recorridos, 54 HTTP/seis logins normales, 30 GET 200 y seis GET 404 por ACL, sin comandos. Respuestas excluded y búsqueda vacía; no certifican extracción.",
       "database": {
         "applies": true,
         "reason": "E2E-R conserva sus snapshots aislados. E2E-A conserva antes/después de docuarchi y fases propias, con 17+8 auditorías; perfil, membresía y concesiones propios inactivos y override en inherit/sin pausa. Los datos previos inspeccionados se preservaron; no se procesaron documentos de negocio."
@@ -19006,6 +19006,56 @@
           "role": "database-after",
           "file": "Evidencias/E2E/A/scrum509-e2ea-a3698b57483d4b7c/tablas-despues.json",
           "sha256": "1bcb4cc7894e280f947a5e46e7b8c9011bb182378be7ce07a70fd8a7a029c628"
+        },
+        {
+          "role": "commands",
+          "file": "Evidencias/E2E/Diagnostico-Existente/scrum509-existing-docreads-5769a393-dde5-4dfc-b325-30ff802631ab/commands.json",
+          "sha256": "c7e933d9422be9c13e2d0124db06d9379690b0694a7478e7b5b241c5fa084c88"
+        },
+        {
+          "role": "inputs",
+          "file": "Evidencias/E2E/Diagnostico-Existente/scrum509-existing-docreads-5769a393-dde5-4dfc-b325-30ff802631ab/entradas-http.json",
+          "sha256": "fe6475fb90cc69286d9f17b561ca4d65cbdb151bf4878226a1938f1f40ccd073"
+        },
+        {
+          "role": "outputs",
+          "file": "Evidencias/E2E/Diagnostico-Existente/scrum509-existing-docreads-5769a393-dde5-4dfc-b325-30ff802631ab/salidas-http.json",
+          "sha256": "8aa6c23181716e79ff3683242a4c524013499194d27b1453cec8c264d545de7d"
+        },
+        {
+          "role": "database-before",
+          "file": "Evidencias/E2E/Diagnostico-Existente/scrum509-existing-docreads-5769a393-dde5-4dfc-b325-30ff802631ab/tablas-antes.json",
+          "sha256": "cef4f9b9a605c22a37df6376eb0c381bf736e3d35a97d38f34967e024afabe4d"
+        },
+        {
+          "role": "database-after",
+          "file": "Evidencias/E2E/Diagnostico-Existente/scrum509-existing-docreads-5769a393-dde5-4dfc-b325-30ff802631ab/tablas-despues.json",
+          "sha256": "cef4f9b9a605c22a37df6376eb0c381bf736e3d35a97d38f34967e024afabe4d"
+        },
+        {
+          "role": "commands",
+          "file": "Evidencias/E2E/Diagnostico-Existente/scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb/commands.json",
+          "sha256": "e7fb6739e8c9941559315d220c41652a3fb9c53a0417a4dd28511bb113786b20"
+        },
+        {
+          "role": "inputs",
+          "file": "Evidencias/E2E/Diagnostico-Existente/scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb/entradas-http.json",
+          "sha256": "8ccf3122ba3f64ccdd8bf7c3b967d94179576ffc4768217c1f5ae76f6ace8c7e"
+        },
+        {
+          "role": "outputs",
+          "file": "Evidencias/E2E/Diagnostico-Existente/scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb/salidas-http.json",
+          "sha256": "890bf8db09e3b501eb948bc27d2b151dc3ea5ef5c5075c34567c965fe0dc8b3e"
+        },
+        {
+          "role": "database-before",
+          "file": "Evidencias/E2E/Diagnostico-Existente/scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb/tablas-antes.json",
+          "sha256": "cef4f9b9a605c22a37df6376eb0c381bf736e3d35a97d38f34967e024afabe4d"
+        },
+        {
+          "role": "database-after",
+          "file": "Evidencias/E2E/Diagnostico-Existente/scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb/tablas-despues.json",
+          "sha256": "cef4f9b9a605c22a37df6376eb0c381bf736e3d35a97d38f34967e024afabe4d"
         }
       ]
     },

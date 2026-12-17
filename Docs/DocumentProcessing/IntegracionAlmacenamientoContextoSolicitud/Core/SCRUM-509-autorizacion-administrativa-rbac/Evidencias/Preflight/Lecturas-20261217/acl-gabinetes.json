@@ -1,0 +1,108 @@
+{
+  "issue": "SCRUM-509",
+  "recordedAtUtc": "2026-12-17T13:17:44.686Z",
+  "kind": "existing_cabinet_acl_read_only",
+  "writes": false,
+  "results": [
+    {
+      "sql": "SELECT NOMBRE_GABINETE AS cabinet,USUARIOS_DA_Clave_Usuario AS da_user,CONSULTA_IMAGEN AS allowed FROM permisos_usuarios_gabinetes WHERE USUARIOS_DA_Clave_Usuario IN (3,4,8) ORDER BY NOMBRE_GABINETE,USUARIOS_DA_Clave_Usuario",
+      "rows": [
+        {
+          "cabinet": "CONTABIL",
+          "da_user": 4,
+          "allowed": 1
+        },
+        {
+          "cabinet": "CONTABIL",
+          "da_user": 8,
+          "allowed": 0
+        },
+        {
+          "cabinet": "CORRESPO",
+          "da_user": 3,
+          "allowed": 1
+        },
+        {
+          "cabinet": "CORRESPO",
+          "da_user": 4,
+          "allowed": 1
+        },
+        {
+          "cabinet": "CORRESPO",
+          "da_user": 8,
+          "allowed": 1
+        },
+        {
+          "cabinet": "CREDITO",
+          "da_user": 4,
+          "allowed": 1
+        },
+        {
+          "cabinet": "CREDITO",
+          "da_user": 8,
+          "allowed": 1
+        },
+        {
+          "cabinet": "ESAL",
+          "da_user": 4,
+          "allowed": 1
+        },
+        {
+          "cabinet": "MERCANTIL",
+          "da_user": 4,
+          "allowed": 1
+        },
+        {
+          "cabinet": "ORDENREAPRACION",
+          "da_user": 4,
+          "allowed": 1
+        },
+        {
+          "cabinet": "PAGOS",
+          "da_user": 4,
+          "allowed": 1
+        },
+        {
+          "cabinet": "PRODUCIONDOC",
+          "da_user": 4,
+          "allowed": 1
+        },
+        {
+          "cabinet": "PRODUCIONDOC",
+          "da_user": 8,
+          "allowed": 1
+        },
+        {
+          "cabinet": "PROTOCOLO",
+          "da_user": 4,
+          "allowed": 1
+        },
+        {
+          "cabinet": "PROTOCOLO",
+          "da_user": 8,
+          "allowed": 1
+        },
+        {
+          "cabinet": "RUP",
+          "da_user": 4,
+          "allowed": 1
+        }
+      ]
+    },
+    {
+      "sql": "SELECT NOMBRE_GABINETE AS cabinet,GRUPOS_DA_Clave_Grupo AS group_id,CONSULTA_IMAGEN AS allowed FROM permisos_grupos_gabinetes WHERE GRUPOS_DA_Clave_Grupo=4 ORDER BY NOMBRE_GABINETE",
+      "rows": [
+        {
+          "cabinet": "ACTASCONCI",
+          "group_id": 4,
+          "allowed": 0
+        },
+        {
+          "cabinet": "CONTABIL",
+          "group_id": 4,
+          "allowed": 1
+        }
+      ]
+    }
+  ]
+}
