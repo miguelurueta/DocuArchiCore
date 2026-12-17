@@ -2,7 +2,7 @@
 
 Nueve operaciones administrativas de procesamiento de almacenamiento pasan del permiso histórico a tres capacidades del RBAC existente. El módulo sigue siendo DocumentProcessing; dos lecturas documentales conservan su autorización persistida. No cambian DTOs, rutas, tablas de procesamiento, extracción ni emisión de JWT.
 
-Antecedente: [SCRUM-453](../SCRUM-453-politicas-consulta-autorizada/README.md). Diseño y decisiones del cambio: [OpenSpec](../../../../../openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/design.md). Cada fuente del alcance se enumera abajo; no se declara cobertura global del repositorio.
+Antecedente: [SCRUM-453](../SCRUM-453-politicas-consulta-autorizada/README.md). Diseño y decisiones del cambio: [OpenSpec](../../../../../openspec/changes/archive/2026-12-17-scrum-509-migrar-nueve-apis-administrativas-de-sto/design.md). Cada fuente del alcance se enumera abajo; no se declara cobertura global del repositorio.
 
 | Repo | Archivo incluido | Motivo |
 |---|---|---|

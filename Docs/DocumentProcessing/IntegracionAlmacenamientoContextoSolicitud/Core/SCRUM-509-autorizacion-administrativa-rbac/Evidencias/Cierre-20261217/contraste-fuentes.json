@@ -1,0 +1,61 @@
+{
+  "status": "sources_identical_after_line_ending_normalization",
+  "reviewedAtUtc": "2026-12-17T16:14:08.019Z",
+  "previousSourceDigest": "3a1924a7277751de238de28732a87db4e3050adf1aa8aa7379a2b77fa8d6ab2f",
+  "currentSourceDigest": "a634e93ce9cd1d9839d794a5bd5b0a61adcf3ee4ee3c283a6d420b93eabc74d8",
+  "sourceFiles": 34,
+  "references": 206,
+  "changedFiles": [
+    {
+      "repo": "DocuArchi.Api",
+      "file": "Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingController.cs",
+      "reviewedCommit": "63429a2030f8311455fb74122f11fa2d19b06c0b",
+      "previousSha256": "a0c3b60a9a1722f6080115e6fc07b7708d87ee0f9893b3216452d229b63edc8d",
+      "currentSha256": "8971ad4a6b06c762ec7ee7156a4874155e2e3c4e091c5b0e432371eac5b5e1cc",
+      "difference": "LF to CRLF only; normalized UTF-8 text identical"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "file": "Infrastructure/DependencyInjection/DocumentProcessingServiceCollectionExtensions.cs",
+      "reviewedCommit": "63429a2030f8311455fb74122f11fa2d19b06c0b",
+      "previousSha256": "f2212a1b676d3ba19c031a354089d00ffba08e3ef4334607d2f6df94c287e6f0",
+      "currentSha256": "013f1521a9bbbefcd1bb6722a4f29b740830b42e9b5efabef69766e5243ed579",
+      "difference": "LF to CRLF only; normalized UTF-8 text identical"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "file": "Infrastructure/Swagger/StorageProcessingPermissionsOperationFilter.cs",
+      "reviewedCommit": "63429a2030f8311455fb74122f11fa2d19b06c0b",
+      "previousSha256": "41644b67178db7f918c4b3ab11cba7404950b11228dda359e56ddaa056dd4587",
+      "currentSha256": "148dc1a2fc00853a969aab9e17498b44706c096a2385e041efdbaad90db3804d",
+      "difference": "LF to CRLF only; normalized UTF-8 text identical"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/PermisosAdministrativosProcesamientoAlmacenamiento.cs",
+      "reviewedCommit": "176877f353dc478750f35cb213b90ca859b10f37",
+      "previousSha256": "b912052482f2102e65116a1e2050538b46e927dc3f201f4c5a8151bd1d747148",
+      "currentSha256": "9f7224e8046cf2abc23a23ff04fdd81a09f31d8cce0852fd2769b8ff8ec860a1",
+      "difference": "LF to CRLF only; normalized UTF-8 text identical"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs",
+      "reviewedCommit": "176877f353dc478750f35cb213b90ca859b10f37",
+      "previousSha256": "c5c99974aa29183ab7e0a9f53212d936c51dbc47c039da93d0eaa6fedf42bc17",
+      "currentSha256": "27e3718c5621d058801212d10b1077588be2f42ec7ce0c8a7739a34ed9fdb5a5",
+      "difference": "LF to CRLF only; normalized UTF-8 text identical"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillService.cs",
+      "reviewedCommit": "176877f353dc478750f35cb213b90ca859b10f37",
+      "previousSha256": "fda801846e7785e318204af3dec5f9148babb3f3967a4b94592602a33c30a403",
+      "currentSha256": "c8c330e4ce2235619e0fec2e22b8ed9444af2c3cffcf431a428a22bc94744f8a",
+      "difference": "LF to CRLF only; normalized UTF-8 text identical"
+    }
+  ],
+  "unchangedFiles": 234,
+  "productionBehaviorChanged": false,
+  "explanation": "Contraste de bytes con commits revisados y de texto normalizado. Referencias DLL intactas; los símbolos y firmas del contrato ya superaron validarSimbolos antes del fallo de vigencia. No se renueva evidencia de comportamiento por un build."
+}

@@ -1,8 +1,10 @@
 # Candidata de SCRUM-509 para aprobación OpenSpec
 
+> Registro histórico previo a la aprobación. El usuario aprobó después; publicación, archivo y Jira ya completados. Véase [cierre verificado](../10-Cierre.md).
+
 Estado: revisión técnica local aprobada; aprobación explícita del responsable pendiente. Avance: 76/81. No se atribuye aprobación OpenSpec por las autorizaciones de ejecución anteriores.
 
-Commit funcional Core: `96a353076dc57118b0729c157c8be9270bbc3b07`. Services: `176877f353dc478750f35cb213b90ca859b10f37`. API: `63429a2030f8311455fb74122f11fa2d19b06c0b`. Las cuatro dependencias intactas están fijadas en [build-manifest.json](../../../../../../openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/build-manifest.json). Es una candidata local; los SHA fusionados finales se fijarán después de integrar los satélites.
+Commit funcional Core: `96a353076dc57118b0729c157c8be9270bbc3b07`. Services: `176877f353dc478750f35cb213b90ca859b10f37`. API: `63429a2030f8311455fb74122f11fa2d19b06c0b`. Las cuatro dependencias intactas están fijadas en [build-manifest.json](../../../../../../openspec/changes/archive/2026-12-17-scrum-509-migrar-nueve-apis-administrativas-de-sto/build-manifest.json). Es una candidata local; los SHA fusionados finales se fijarán después de integrar los satélites.
 
 La implementación exige CONSULTAR/CONFIGURAR/OPERAR en las nueve APIs administrativas existentes y conserva la ACL documental en las dos consultas. SQL de permisos y concesiones aplicado y verificado; no hay cambios nuevos de contrato, DTO, tablas de procesamiento o workers productivos.
 

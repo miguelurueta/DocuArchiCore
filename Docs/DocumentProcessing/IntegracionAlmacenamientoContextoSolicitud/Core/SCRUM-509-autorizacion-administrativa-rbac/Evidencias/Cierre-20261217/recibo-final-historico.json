@@ -1,0 +1,70 @@
+{
+  "issue": "SCRUM-509",
+  "stage": "final",
+  "result": "PASS",
+  "tools": "b2fdd55af2361b23395555be3c9782185f3716bb1adab2e493709795ffca0e35",
+  "catalog": "7b4fc6ef3a989eebb9a7c3c52984daf3ae1387c542c8177baba9ee110cb6f5ab",
+  "verifiedAtUtc": "2026-12-17T16:12:17.823Z",
+  "build": {
+    "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+    "exitCode": 0
+  },
+  "repos": [
+    {
+      "name": "DocuArchiCore",
+      "destination": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+      "projectFile": "DocuArchiCore.csproj",
+      "target": "425fde8f9fb55d8286cfe124bbff716245894e01",
+      "branch": "main",
+      "digest": "b8dd45a8f675e215b7e0524872c13da0c2180f74cec2f3d8941dfe83573ce36b"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "destination": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+      "projectFile": "DocuArchi.Api.csproj",
+      "target": "2ea8e6320aa6717ca2c2d1c71dea9118566f374d",
+      "branch": "main",
+      "digest": "bb9e668fc181e1a7d45218fbfcae6ef89b054a518221ad1841ea8bc37e9a489a"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "destination": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore.Abstractions",
+      "projectFile": "DocuArchiCore.Abstractions.csproj",
+      "target": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "branch": "main",
+      "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "destination": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs",
+      "projectFile": "MiApp.DTOs.csproj",
+      "target": "458ab02046eaf03faeda10389dcf634045275950",
+      "branch": "main",
+      "digest": "78f1005fd7d4f36c51552287e455781990a6c52514a0003de1ac1080e26308d8"
+    },
+    {
+      "name": "MiApp.Models",
+      "destination": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+      "projectFile": "MiApp.Models.csproj",
+      "target": "e67109e42d421554c197775cc8c4fa557b548064",
+      "branch": "main",
+      "digest": "6fa9443d25ad5f78e4b7114e328e2441fb71a58a88ab55a4dcbffb86d16b5312"
+    },
+    {
+      "name": "MiApp.Repository",
+      "destination": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+      "projectFile": "MiApp.Repository.csproj",
+      "target": "6c2a018bc057efcb6397faa5e412d5367785ff40",
+      "branch": "main",
+      "digest": "65fd69efd570384c8691bbbeee46729603a5b9c0fa2f16378bdffee0a034aec7"
+    },
+    {
+      "name": "MiApp.Services",
+      "destination": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "projectFile": "MiApp.Services.csproj",
+      "target": "a9772ae6aae9fc7b9cd47cc44e9ad34bcb534036",
+      "branch": "main",
+      "digest": "f07c4a834d827879449277140b236ea163e866d101e4ec858f910f23fa705c1a"
+    }
+  ]
+}

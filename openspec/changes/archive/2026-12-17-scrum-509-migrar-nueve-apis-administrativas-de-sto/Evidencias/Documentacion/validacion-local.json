@@ -1,8 +1,8 @@
 {
   "status": "passed",
-  "reviewedAtUtc": "2026-12-17T15:29:27.844Z",
-  "fingerprint": "1fe8b41f465e9546cc857f84391e5cb28460f5e1c89d5c4d9fea77d800630fd7",
-  "sourceDigest": "3a1924a7277751de238de28732a87db4e3050adf1aa8aa7379a2b77fa8d6ab2f",
+  "reviewedAtUtc": "2026-12-17T16:14:27.146Z",
+  "fingerprint": "a76c61a30301366115de33c15fe1116572a90b47d411e26a4b95571f0faf36cc",
+  "sourceDigest": "a634e93ce9cd1d9839d794a5bd5b0a61adcf3ee4ee3c283a6d420b93eabc74d8",
   "cached": false,
   "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\Core\\SCRUM-509-autorizacion-administrativa-rbac\\documentation-local.json",
   "currentHeads": [
@@ -24,12 +24,12 @@
     {
       "repo": "MiApp.Services",
       "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
-      "head": "176877f353dc478750f35cb213b90ca859b10f37"
+      "head": "a9772ae6aae9fc7b9cd47cc44e9ad34bcb534036"
     },
     {
       "repo": "DocuArchi.Api",
       "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
-      "head": "63429a2030f8311455fb74122f11fa2d19b06c0b"
+      "head": "2ea8e6320aa6717ca2c2d1c71dea9118566f374d"
     }
   ],
   "scope": [
@@ -680,7 +680,7 @@
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\Controllers\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\StorageProcessingController.cs",
-      "sha256": "a0c3b60a9a1722f6080115e6fc07b7708d87ee0f9893b3216452d229b63edc8d"
+      "sha256": "8971ad4a6b06c762ec7ee7156a4874155e2e3c4e091c5b0e432371eac5b5e1cc"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\Controllers\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\StorageProcessingHttpBoundaryAttribute.cs",
@@ -688,15 +688,15 @@
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\Infrastructure\\DependencyInjection\\DocumentProcessingServiceCollectionExtensions.cs",
-      "sha256": "f2212a1b676d3ba19c031a354089d00ffba08e3ef4334607d2f6df94c287e6f0"
+      "sha256": "013f1521a9bbbefcd1bb6722a4f29b740830b42e9b5efabef69766e5243ed579"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\Infrastructure\\Swagger\\StorageProcessingPermissionsOperationFilter.cs",
-      "sha256": "41644b67178db7f918c4b3ab11cba7404950b11228dda359e56ddaa056dd4587"
+      "sha256": "148dc1a2fc00853a969aab9e17498b44706c096a2385e041efdbaad90db3804d"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\Core\\SCRUM-509-autorizacion-administrativa-rbac\\01-Arquitectura.md",
-      "sha256": "014aa8271558e63c43a7e2c117d25de209fc9f318acc6ae99e84cf781fe90d5a"
+      "sha256": "6399ca748a08ff6fa26be1c9a1856e74bd699f43e3a0dc0adffe99283b2afc3f"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\Core\\SCRUM-509-autorizacion-administrativa-rbac\\01-Resumen.md",
@@ -732,7 +732,7 @@
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\Core\\SCRUM-509-autorizacion-administrativa-rbac\\07-Pruebas.md",
-      "sha256": "06b179d3f0af9e9f87ad67a8c1062e1b3a1771f2d6ffaf02c5226174c6129bf6"
+      "sha256": "c303edf71d228fc75910cdf53c56e16b846f7e3789e8ff271f711dcd9b7a2389"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\Core\\SCRUM-509-autorizacion-administrativa-rbac\\08-Observabilidad.md",
@@ -743,8 +743,12 @@
       "sha256": "946425516f9656b47587050eee4ee670b788dfddbc6c2fd0abd76fc1a3fbcce9"
     },
     {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\Core\\SCRUM-509-autorizacion-administrativa-rbac\\10-Cierre.md",
+      "sha256": "88f12dfb1eedd120d980556bba01ec015c7f559fa335fc0fe51de957a37a1ad6"
+    },
+    {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\Core\\SCRUM-509-autorizacion-administrativa-rbac\\diagram-contract.json",
-      "sha256": "133b9638605459e815f5f86a35e2dbe82cc35a5043799e444ed21fc04ef3041c"
+      "sha256": "86338f95707f9351ecd7a323387910a331f38c32d0d6b1f9bce4ee1c6a8f2df4"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\Core\\SCRUM-509-autorizacion-administrativa-rbac\\Diagramas\\01-Casos-De-Uso.md",
@@ -1520,7 +1524,7 @@
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\Core\\SCRUM-509-autorizacion-administrativa-rbac\\README.md",
-      "sha256": "08a1df248bce25654419fdd81a8d61ea19af19a767dcea2a757a58cd4b32ec6c"
+      "sha256": "aeb7cbb423dd86d55c78a081d1f3fc00c321a88cc0c1217dd67bf21a054b01c4"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\Core\\SCRUM-509-autorizacion-administrativa-rbac\\Sql\\00-prevalidacion.sql",
@@ -1916,11 +1920,11 @@
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\PermisosAdministrativosProcesamientoAlmacenamiento.cs",
-      "sha256": "b912052482f2102e65116a1e2050538b46e927dc3f201f4c5a8151bd1d747148"
+      "sha256": "9f7224e8046cf2abc23a23ff04fdd81a09f31d8cce0852fd2769b8ff8ec860a1"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\StorageProcessingAdministrationService.cs",
-      "sha256": "c5c99974aa29183ab7e0a9f53212d936c51dbc47c039da93d0eaa6fedf42bc17"
+      "sha256": "27e3718c5621d058801212d10b1077588be2f42ec7ce0c8a7739a34ed9fdb5a5"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\StorageProcessingApiErrors.cs",
@@ -1928,7 +1932,7 @@
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\StorageProcessingBackfillService.cs",
-      "sha256": "fda801846e7785e318204af3dec5f9148babb3f3967a4b94592602a33c30a403"
+      "sha256": "c8c330e4ce2235619e0fec2e22b8ed9444af2c3cffcf431a428a22bc94744f8a"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\StorageProcessingIdentity.cs",
