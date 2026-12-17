@@ -1,0 +1,96 @@
+{
+  "issue": "SCRUM-509",
+  "recordedAtUtc": "2026-12-17T14:00:13.938Z",
+  "kind": "existing_data_execution_plan_read_only_preflight",
+  "writes": false,
+  "results": [
+    {
+      "sql": "SELECT status,COUNT(*) AS jobs FROM ra_ocr_job GROUP BY status ORDER BY status",
+      "rows": [
+        {
+          "status": "cancelled",
+          "jobs": 4
+        },
+        {
+          "status": "failed",
+          "jobs": 6
+        },
+        {
+          "status": "low_quality",
+          "jobs": 6
+        },
+        {
+          "status": "ready",
+          "jobs": 81
+        }
+      ]
+    },
+    {
+      "sql": "SELECT status,COUNT(*) AS jobs FROM ra_office_job GROUP BY status ORDER BY status",
+      "rows": [
+        {
+          "status": "conversion_failed",
+          "jobs": 14
+        },
+        {
+          "status": "converter_unavailable",
+          "jobs": 1
+        },
+        {
+          "status": "failed",
+          "jobs": 10
+        },
+        {
+          "status": "ready",
+          "jobs": 49
+        }
+      ]
+    },
+    {
+      "sql": "SELECT ID,DISC,IDEX,PAG,DBT FROM PROTOCOLO ORDER BY ID",
+      "rows": [
+        {
+          "ID": 5006,
+          "DISC": 1,
+          "IDEX": 1,
+          "PAG": 3,
+          "DBT": -1
+        },
+        {
+          "ID": 5007,
+          "DISC": 1,
+          "IDEX": 1,
+          "PAG": 3,
+          "DBT": -1
+        },
+        {
+          "ID": 5008,
+          "DISC": 1,
+          "IDEX": 1,
+          "PAG": 10,
+          "DBT": -10
+        },
+        {
+          "ID": 5009,
+          "DISC": 1,
+          "IDEX": 1,
+          "PAG": 1,
+          "DBT": 5008
+        }
+      ]
+    },
+    {
+      "sql": "SELECT id,scope_key,cabinet,mode,paused,revision FROM ra_docproc_storage_policy ORDER BY id",
+      "rows": [
+        {
+          "id": 1,
+          "scope_key": "scrum509-rbac-a3698b57483d4b7c",
+          "cabinet": "CORRESPO",
+          "mode": "inherit",
+          "paused": 0,
+          "revision": 8
+        }
+      ]
+    }
+  ]
+}

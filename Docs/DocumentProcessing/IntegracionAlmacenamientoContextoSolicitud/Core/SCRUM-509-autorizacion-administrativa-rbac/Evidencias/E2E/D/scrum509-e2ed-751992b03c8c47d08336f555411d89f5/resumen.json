@@ -1,0 +1,90 @@
+{
+  "issue": "SCRUM-509",
+  "status": "passed_with_existing_format_limitations",
+  "recordedAtUtc": "2026-12-17T14:41:36.053Z",
+  "run": "Evidencias/E2E/D/scrum509-e2ed-751992b03c8c47d08336f555411d89f5",
+  "scenarios": 7,
+  "http": 106,
+  "normalLogins": 3,
+  "httpStatuses": {
+    "200": 94,
+    "202": 6,
+    "403": 1,
+    "404": 4,
+    "409": 1
+  },
+  "scope": "scrum509-e2ed-protocolo-8336f555411d89f5",
+  "documents": [
+    5006,
+    5007,
+    5008,
+    5009
+  ],
+  "backfill": {
+    "operationId": "c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "kind": "backfill",
+    "status": "completed",
+    "gabinete": "PROTOCOLO",
+    "revision": 10,
+    "processedCount": 1,
+    "skippedCount": 0,
+    "failedCount": 3,
+    "checkpoint": "d287f5354c64428a8253f611197b4bc8b1abda4dac7d9049dfdb083113864131",
+    "createdAt": "2026-12-17T14:28:31Z",
+    "updatedAt": "2026-12-17T14:28:47Z",
+    "finishedAt": "2026-12-17T14:28:47Z"
+  },
+  "retry": {
+    "operationId": "b92c26c704744e11bfa2261632ca07d4",
+    "kind": "retry",
+    "status": "completed",
+    "gabinete": "PROTOCOLO",
+    "revision": 11,
+    "processedCount": 1,
+    "skippedCount": 0,
+    "failedCount": 0,
+    "checkpoint": null,
+    "createdAt": "2026-12-17T14:30:57Z",
+    "updatedAt": "2026-12-17T14:31:06Z",
+    "finishedAt": "2026-12-17T14:31:06Z"
+  },
+  "providerFault": {
+    "exitCode": 0,
+    "suspended": true,
+    "safeCodes": []
+  },
+  "retryJobsBefore": [
+    {
+      "docproc_job_id": 230,
+      "ocr_job_id": 130,
+      "attempt_count": 1,
+      "error_code": "CTX_HIST_OCR_TIMEOUT",
+      "config_hash": "4371bb23e92c8ffd9e6ef45f0f2a277f"
+    }
+  ],
+  "retryJobsAfter": [
+    {
+      "docproc_job_id": 230,
+      "ocr_job_id": 130,
+      "attempt_count": 2,
+      "error_code": null,
+      "config_hash": "4371bb23e92c8ffd9e6ef45f0f2a277f"
+    }
+  ],
+  "cleanup": {
+    "policyRestored": true,
+    "finalRevision": 5,
+    "ownedHostStopped": true,
+    "preexistingRowsPreserved": true,
+    "originalsUnchanged": true,
+    "auditAndDerivedRowsRetained": true
+  },
+  "originalFiles": 21,
+  "limits": [
+    "Backfill: completed con un documento procesado y tres fallos de formato; no acredita extracción de los cuatro documentos",
+    "5009: texto ready y búsqueda positiva con login normal; 140 denegado por ACL",
+    "Huellas agregadas de filas preexistentes y filas nuevas reales, no volcado completo de 542624 artefactos históricos",
+    "Texto y literal de búsqueda privados se redactan conservando tipo string y SHA256 en metadatos",
+    "Derivados y auditoría conservados; política propia inherit/sin pausa, revisión 5; no es borrado de la historia"
+  ]
+}

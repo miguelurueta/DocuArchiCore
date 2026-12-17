@@ -1,0 +1,411 @@
+[
+  {
+    "table": "ra_docproc_artifact",
+    "preexistingRows": 542624,
+    "newRows": 2,
+    "rows": [
+      {
+        "id": 542689,
+        "docproc_job_id": 230,
+        "processor_type": "OCR",
+        "created_at": "2026-12-17 14:31:05.000000",
+        "row_hash": "372cab2189cbd14e879c76dae4f57242"
+      },
+      {
+        "id": 542690,
+        "docproc_job_id": 230,
+        "processor_type": "OCR",
+        "created_at": "2026-12-17 14:31:05.000000",
+        "row_hash": "feed45f3e281b69ab959c8eeb5a0302d"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_event",
+    "preexistingRows": 1554,
+    "newRows": 2,
+    "rows": [
+      {
+        "id": 1675,
+        "docproc_job_id": 230,
+        "error_code": "CTX_HIST_OCR_TIMEOUT",
+        "created_at": "2026-12-17 14:30:48.000000",
+        "row_hash": "85af3e8edce52f05187353821e4442cd"
+      },
+      {
+        "id": 1676,
+        "docproc_job_id": 230,
+        "error_code": null,
+        "created_at": "2026-12-17 14:31:05.000000",
+        "row_hash": "18ef72e57a8e60a61c5041f1489823a9"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_job",
+    "preexistingRows": 189,
+    "newRows": 1,
+    "rows": [
+      {
+        "id": 230,
+        "operation_id": "storage-dispatch:9697ba9932c9ca67e679971814cd97cb6c7f10768b6b8ef52b55bd488c12c066",
+        "processor_type": "OCR",
+        "status": "ready",
+        "error_code": null,
+        "created_at": "2026-12-17 14:28:48.000000",
+        "updated_at": "2026-12-17 14:31:05.000000",
+        "row_hash": "c9eee35a1d070723e6a54d69457c5ff1"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_admin_operation",
+    "preexistingRows": 0,
+    "newRows": 3,
+    "rows": [
+      {
+        "id": 1,
+        "operation_id": "c4c48db53a3c46b2bcd7512d3d5fc77b",
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "cabinet": "PROTOCOLO",
+        "kind": "backfill",
+        "target_id": null,
+        "backfill_id": 1,
+        "expected_revision": 0,
+        "status": "paused",
+        "actor_id": 141,
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-14",
+        "created_at": "2026-12-17 14:28:31.000000",
+        "updated_at": null,
+        "row_hash": "6ac2aff028f5ed4e990897ded7ce59ba"
+      },
+      {
+        "id": 2,
+        "operation_id": "8e52b96c88874258bb416494d0e8953f",
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "cabinet": "PROTOCOLO",
+        "kind": "resume",
+        "target_id": 1,
+        "backfill_id": 1,
+        "expected_revision": 1,
+        "status": "accepted",
+        "actor_id": 141,
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-20",
+        "created_at": "2026-12-17 14:28:40.000000",
+        "updated_at": null,
+        "row_hash": "932d752fdeca6424e94b15f2ae9a22e1"
+      },
+      {
+        "id": 3,
+        "operation_id": "b92c26c704744e11bfa2261632ca07d4",
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "cabinet": "PROTOCOLO",
+        "kind": "retry",
+        "target_id": 6,
+        "backfill_id": null,
+        "expected_revision": 6,
+        "status": "paused",
+        "actor_id": 141,
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-95",
+        "created_at": "2026-12-17 14:30:57.000000",
+        "updated_at": null,
+        "row_hash": "89b8a7c0137ed473ab38d2bd36d5d1f8"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_backfill",
+    "preexistingRows": 0,
+    "newRows": 1,
+    "rows": [
+      {
+        "id": 1,
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "cabinet": "PROTOCOLO",
+        "status": "completed",
+        "last_document_id": 5009,
+        "upper_document_id": 5009,
+        "processed_count": 1,
+        "skipped_count": 0,
+        "failed_count": 3,
+        "revision": 10,
+        "attempts": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "last_error_code": "STORAGE_PROCESSING_FORMAT_UNSUPPORTED",
+        "actor_id": 141,
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-20",
+        "created_at": "2026-12-17 14:28:31.000000",
+        "updated_at": "2026-12-17 14:28:47.000000",
+        "row_hash": "1a54931485d644f85c9798c04155ef37"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_dispatch",
+    "preexistingRows": 0,
+    "newRows": 1,
+    "rows": [
+      {
+        "id": 1,
+        "intent_id": 6,
+        "manifest_file_id": 6,
+        "processor_type": "ocr",
+        "docproc_job_id": 230,
+        "ocr_job_id": 130,
+        "office_job_id": null,
+        "status": "queued",
+        "revision": 3,
+        "created_at": "2026-12-17 14:28:48.000000",
+        "updated_at": null,
+        "row_hash": "b2b93400ea901fb5a545e4f202edfb3a"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_dispatch_attempt",
+    "preexistingRows": 0,
+    "newRows": 4,
+    "rows": [
+      {
+        "id": 1,
+        "intent_id": 6,
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "profile_key": "image-raster-default",
+        "lease_until": "2026-12-17 14:30:48.000000",
+        "status": "completed",
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-20",
+        "last_error_code": null,
+        "row_hash": "e7952a98be17297bcdb7c183b7baa04d"
+      },
+      {
+        "id": 2,
+        "intent_id": 6,
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "profile_key": "image-raster-default",
+        "lease_until": "2026-12-17 14:32:49.000000",
+        "status": "failed",
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-20",
+        "last_error_code": "STORAGE_PROCESSING_EXTRACTION_FAILED",
+        "row_hash": "b1d6938caa583dead7156f6aab7859dd"
+      },
+      {
+        "id": 3,
+        "intent_id": 6,
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "profile_key": "image-raster-default",
+        "lease_until": "2026-12-17 14:33:03.000000",
+        "status": "completed",
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-20",
+        "last_error_code": null,
+        "row_hash": "6d9560cc42454aebca012b3674f3039d"
+      },
+      {
+        "id": 4,
+        "intent_id": 6,
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "profile_key": "image-raster-default",
+        "lease_until": "2026-12-17 14:33:06.000000",
+        "status": "completed",
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-20",
+        "last_error_code": null,
+        "row_hash": "d8221f7c8636dbd09e411b494e477e20"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_extraction_link",
+    "preexistingRows": 0,
+    "newRows": 2,
+    "rows": [
+      {
+        "id": 1,
+        "created_at": "2026-12-17 14:28:48.000000",
+        "intent_id": 6,
+        "manifest_file_id": 6,
+        "docproc_job_id": 230,
+        "row_hash": "cecbed096f710535be1d9271758ec3f5"
+      },
+      {
+        "id": 5,
+        "created_at": "2026-12-17 14:31:06.000000",
+        "intent_id": 6,
+        "manifest_file_id": 6,
+        "docproc_job_id": 230,
+        "row_hash": "9c4ea295281b677d8274334e2e2e9e22"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_intent",
+    "preexistingRows": 5,
+    "newRows": 1,
+    "rows": [
+      {
+        "id": 6,
+        "created_at": "2026-12-17 14:28:47.000000",
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "cabinet": "PROTOCOLO",
+        "document_id": 5009,
+        "manifest_id": 6,
+        "profile_key": "image-raster-default",
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-20",
+        "status": "completed",
+        "revision": 11,
+        "attempts": 4,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "last_error_code": null,
+        "updated_at": "2026-12-17 14:31:06.000000",
+        "row_hash": "7f96e2433832949f44b7b60cbd958116"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_manifest",
+    "preexistingRows": 5,
+    "newRows": 1,
+    "rows": [
+      {
+        "id": 6,
+        "created_at": "2026-12-17 14:28:48.000000",
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "cabinet": "PROTOCOLO",
+        "document_id": 5009,
+        "row_hash": "6e939b29aeb0c9a059d90e2140222401"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_manifest_file",
+    "preexistingRows": 5,
+    "newRows": 1,
+    "rows": [
+      {
+        "id": 6,
+        "created_at": "2026-12-17 14:28:48.000000",
+        "manifest_id": 6,
+        "row_hash": "0b4a61255820e4d635633636452da11b"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_policy",
+    "preexistingRows": 1,
+    "newRows": 1,
+    "rows": [
+      {
+        "id": 2,
+        "created_at": "2026-12-17 14:28:30.000000",
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "cabinet": "PROTOCOLO",
+        "mode": "inherit",
+        "profile_key": null,
+        "paused": 0,
+        "revision": 5,
+        "updated_at": "2026-12-17 14:31:17.000000",
+        "updated_by": 141,
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-105",
+        "row_hash": "496afcf0f81fd7ae8f336a5045d98140"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_policy_audit",
+    "preexistingRows": 8,
+    "newRows": 5,
+    "rows": [
+      {
+        "id": 9,
+        "created_at": "2026-12-17 14:28:30.000000",
+        "revision": 1,
+        "actor_id": 141,
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-11",
+        "row_hash": "8ee6ea614ad96537c87dcfc3ad531f78"
+      },
+      {
+        "id": 10,
+        "created_at": "2026-12-17 14:28:30.000000",
+        "revision": 2,
+        "actor_id": 141,
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-12",
+        "row_hash": "4a2a2a4623238deee78399ae5e150af0"
+      },
+      {
+        "id": 11,
+        "created_at": "2026-12-17 14:28:40.000000",
+        "revision": 3,
+        "actor_id": 141,
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-18",
+        "row_hash": "429edc826e6e1ba04a59280db0ae0537"
+      },
+      {
+        "id": 12,
+        "created_at": "2026-12-17 14:31:17.000000",
+        "revision": 4,
+        "actor_id": 141,
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-104",
+        "row_hash": "f22cd22166bcdd327c51aa9395a1605b"
+      },
+      {
+        "id": 13,
+        "created_at": "2026-12-17 14:31:17.000000",
+        "revision": 5,
+        "actor_id": 141,
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-105",
+        "row_hash": "63b063c6b5e73a997e10eedf0f37bd63"
+      }
+    ]
+  },
+  {
+    "table": "ra_ocr_artifact",
+    "preexistingRows": 174,
+    "newRows": 2,
+    "rows": [
+      {
+        "id": 239,
+        "ocr_job_id": 130,
+        "created_at": "2026-12-17 14:31:05.000000",
+        "row_hash": "1ebdcb3739393bb2f5b90dc48e9d1e23"
+      },
+      {
+        "id": 240,
+        "ocr_job_id": 130,
+        "created_at": "2026-12-17 14:31:05.000000",
+        "row_hash": "086f91c4067487aab6a495e850aec338"
+      }
+    ]
+  },
+  {
+    "table": "ra_ocr_job",
+    "preexistingRows": 97,
+    "newRows": 1,
+    "rows": [
+      {
+        "id": 130,
+        "operation_id": "storage-dispatch:9697ba9932c9ca67e679971814cd97cb6c7f10768b6b8ef52b55bd488c12c066",
+        "status": "ready",
+        "attempt_count": 2,
+        "error_code": null,
+        "created_at": "2026-12-17 14:28:48.000000",
+        "updated_at": "2026-12-17 14:31:05.000000",
+        "row_hash": "0727f0ea1e8b5d5c4b5ab0d9188f1211"
+      }
+    ]
+  },
+  {
+    "table": "ra_ocr_text_chunk",
+    "preexistingRows": 115,
+    "newRows": 1,
+    "rows": [
+      {
+        "id": 148,
+        "ocr_job_id": 130,
+        "created_at": "2026-12-17 14:31:05.000000",
+        "row_hash": "4465eaddc9fc4b31276f00281fcff197"
+      }
+    ]
+  }
+]

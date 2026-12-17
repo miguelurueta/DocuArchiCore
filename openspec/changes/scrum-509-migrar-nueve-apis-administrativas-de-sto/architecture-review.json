@@ -1,0 +1,701 @@
+{
+  "schemaVersion": 1,
+  "kind": "implementation_review",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-17T15:34:30.474Z",
+  "implementationComplete": true,
+  "reason": "Revisión técnica local aprobada para la migración de permisos: guardas por capacidad antes de datos, admisión interna conservada, frontera/DTOs intactos y OpenAPI limitado al controlador. Evidencia vigente: 439 .NET, 21 SQL aislados, E2E-R/A/D y DOC/LEG/ERR. D comprueba APIs durables y extracción/ACL de 5009; tres fallos de formato existentes documentados. Aprobación OpenSpec y publicación/integración finales pendientes; no se atribuyen al usuario.",
+  "codeReadabilityReview": {
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-12-15T19:58:44.287Z",
+    "members": [
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdministrationService.ConsultarPoliticaAsync`0(:StorageProcessingPolicyQueryDto,:CancellationToken)",
+        "sourceHash": "552b2a861f72394d1dc68371c88fe20233164d668aa982abb7fe778a71b54422",
+        "status": "passed",
+        "explanation": "Nombre español con Async; XML identifica parámetros y resultado reales del caso de uso. CONSULTAR; acredita antes de ResolverAmbito/lectura de políticas. La diferencia funcional se limita a la capacidad exigida, comprobada por la matriz y regresión actual."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdministrationService.ActualizarPoliticaAsync`0(:UpdateStorageProcessingPolicyRequestDto,:string,:CancellationToken)",
+        "sourceHash": "b21c39be3127a5d518c4baa62d4f91d86be75501ae897edec509b837c029f7bc",
+        "status": "passed",
+        "explanation": "Nombre español con Async; XML identifica parámetros y resultado reales del caso de uso. CONFIGURAR; conserva validación, perfil, revisión optimista, SaveAsync y proyección de política. La diferencia funcional se limita a la capacidad exigida, comprobada por la matriz y regresión actual."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdministrationService.ActualizarPausaAsync`0(:UpdateStorageProcessingPauseRequestDto,:string,:CancellationToken)",
+        "sourceHash": "d4f781fc1ffb7bf90d07495f2bddb87bb5c0bcec916ac008a266db96a2a87656",
+        "status": "passed",
+        "explanation": "Nombre español con Async; XML identifica parámetros y resultado reales del caso de uso. OPERAR; conserva actualización de pausa, revisión y herencia efectiva. La diferencia funcional se limita a la capacidad exigida, comprobada por la matriz y regresión actual."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdministrationService.ConsultarIntencionesAsync`0(:StorageProcessingIntentQueryDto,:CancellationToken)",
+        "sourceHash": "6bd791fa7012cbf9d37419b7f8f8fefd01a47512cc4831c1a6124ee18008f72b",
+        "status": "passed",
+        "explanation": "Nombre español con Async; XML identifica parámetros y resultado reales del caso de uso. CONSULTAR; valida y acota lectura por gabinete/paginación. La diferencia funcional se limita a la capacidad exigida, comprobada por la matriz y regresión actual."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdministrationService.ConsultarIntencionAsync`0(:long,:CancellationToken)",
+        "sourceHash": "a23a7936f9771e90d8763e79057262a15221d4f41781ec849e7caaf23a3406a0",
+        "status": "passed",
+        "explanation": "Nombre español con Async; XML identifica parámetros y resultado reales del caso de uso. CONSULTAR; conserva ámbito, invisibilidad y proyección segura. La diferencia funcional se limita a la capacidad exigida, comprobada por la matriz y regresión actual."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdministrationService.SolicitarReintentoIntencionAsync`0(:long,:RetryStorageProcessingIntentRequestDto,:string,:CancellationToken)",
+        "sourceHash": "89dd106fc663acb92775683b9c5aa6deeea71e2a6d9d08f0210fbc65546df8e4",
+        "status": "passed",
+        "explanation": "Nombre español con Async; XML identifica parámetros y resultado reales del caso de uso. OPERAR; conserva replay previo a verificación de versión y registro durable. La diferencia funcional se limita a la capacidad exigida, comprobada por la matriz y regresión actual."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdministrationService.IniciarBackfillAsync`0(:StartStorageProcessingBackfillRequestDto,:string,:CancellationToken)",
+        "sourceHash": "64ee68172ad075ebb34eb39cc98e0fcd0cd2e0f5cb42d35f5c106b886e354362",
+        "status": "passed",
+        "explanation": "Nombre español con Async; XML identifica parámetros y resultado reales del caso de uso. OPERAR; registra operación durable por repositorio, sin ejecutar extracción HTTP. La diferencia funcional se limita a la capacidad exigida, comprobada por la matriz y regresión actual."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdministrationService.ConsultarOperacionAsync`0(:string,:CancellationToken)",
+        "sourceHash": "34ac9cbe69b69b2fd01f2d432050e5615717c2c453e908d76749d6b1a122d5b9",
+        "status": "passed",
+        "explanation": "Nombre español con Async; XML identifica parámetros y resultado reales del caso de uso. CONSULTAR; proyecta backfill/retry y checkpoint del recurso original. La diferencia funcional se limita a la capacidad exigida, comprobada por la matriz y regresión actual."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdministrationService.ReanudarOperacionAsync`0(:string,:ResumeStorageProcessingOperationRequestDto,:string,:CancellationToken)",
+        "sourceHash": "2831ea2418c2dba5c9d366458594430d9525923fbd1b369651607f4c57af8157",
+        "status": "passed",
+        "explanation": "Nombre español con Async; XML identifica parámetros y resultado reales del caso de uso. OPERAR; conserva identidad pública, replay, versión y transición durable. La diferencia funcional se limita a la capacidad exigida, comprobada por la matriz y regresión actual."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdministrationService.AcreditarAdministrador`0(:string)",
+        "sourceHash": "cd50c3b669066c78d0361349f8b9eb52279634563d28e667b43ad6ad5eb4a0ab",
+        "status": "passed",
+        "explanation": "Nombre español describe la comprobación y actor. Recibe la capacidad concreta y no la deriva del cliente; HasPermission precede a ResolveUsuarioIdOrThrow y a datos. XML documenta parámetro, entero devuelto y StorageProcessingException real."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingBackfillService.StartAsync`0(:string,:string,:int,:string,:CancellationToken)",
+        "sourceHash": "b518e775e43d03b0221594c71a6a2cb2735a703badd2a7bb0891457fb9ee7893",
+        "status": "passed",
+        "explanation": "XML útil identifica todos los parámetros, correlación, actor, resultado durable y función de admisión. La implementación usa AcreditarOperador, no altera RunPageAsync y conserva llamadas del repositorio e interfaz existente.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "MiApp.Services IStorageProcessingBackfillService.StartAsync/ResumeAsync es un contrato público existente, consumido por DI y coordinadores; se conserva su firma en interfaz e implementación y no se ordena renombrado histórico fuera de SCRUM-509."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingBackfillService.ResumeAsync`0(:string,:long,:long,:string,:CancellationToken)",
+        "sourceHash": "fc5c03028605a8ea881793daf62eabeeff0612cb24ed503147db39b9e2069f50",
+        "status": "passed",
+        "explanation": "XML útil identifica todos los parámetros, correlación, actor, resultado durable y función de admisión. La implementación usa AcreditarOperador, no altera RunPageAsync y conserva llamadas del repositorio e interfaz existente.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "MiApp.Services IStorageProcessingBackfillService.StartAsync/ResumeAsync es un contrato público existente, consumido por DI y coordinadores; se conserva su firma en interfaz e implementación y no se ordena renombrado histórico fuera de SCRUM-509."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingBackfillService.primary(:ICurrentUserService,:IStorageProcessingIdentityResolver,:IOptions<StorageProcessingOptions>,:IOptions<StorageProcessingDispatchOptions>,:IStorageProcessingPolicyRepository,:IStorageProcessingBackfillRepository,:IStorageProcessingBackfillPreparation,:ILogger<StorageProcessingBackfillService>)",
+        "sourceHash": "19218c602a0b690fd42875fcdb0c63242ae9acc1c18d738118ba3fcb2b8b2c50",
+        "status": "passed",
+        "explanation": "Constructor primario de StorageProcessingBackfillService: XML identifica sus ocho dependencias reales y su finalidad. Se conserva composición existente; no hay trabajo ejecutado al construirlo.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "El constructor usa necesariamente el nombre público StorageProcessingBackfillService, ya registrado mediante IStorageProcessingBackfillService en DocumentProcessingServiceCollectionExtensions y consumido por workers existentes; cambiar el tipo excede esta migración de permisos."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingBackfillService.AcreditarOperador`0(:string)",
+        "sourceHash": "bb63341165ad113ac9ab4b7938afdf11207974fb20fa38b6f1bd0030438d364d",
+        "status": "passed",
+        "explanation": "Nombre español indica acreditación OPERAR. XML describe requestId, actor y las dos excepciones reales; preserva SecurityException por falta de capacidad y valida correlación antes de resolver actor/base."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingBackfillService.StartAsync`0(:string,:string,:int,:string,:CancellationToken)",
+        "sourceHash": "7e4b4e848110f4f7c85112f2436099a1d3c95cff4ca4245d91629c93a3e6fef6",
+        "status": "passed",
+        "explanation": "XML útil identifica todos los parámetros, correlación, actor, resultado durable y función de admisión. La implementación usa AcreditarOperador, no altera RunPageAsync y conserva llamadas del repositorio e interfaz existente.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "MiApp.Services IStorageProcessingBackfillService.StartAsync/ResumeAsync es un contrato público existente, consumido por DI y coordinadores; se conserva su firma en interfaz e implementación y no se ordena renombrado histórico fuera de SCRUM-509."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingBackfillService.ResumeAsync`0(:string,:long,:long,:string,:CancellationToken)",
+        "sourceHash": "092d40f079c1b19d11bc117a427357da6a8d64a956827ccaa48239c9797490f3",
+        "status": "passed",
+        "explanation": "XML útil identifica todos los parámetros, correlación, actor, resultado durable y función de admisión. La implementación usa AcreditarOperador, no altera RunPageAsync y conserva llamadas del repositorio e interfaz existente.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "MiApp.Services IStorageProcessingBackfillService.StartAsync/ResumeAsync es un contrato público existente, consumido por DI y coordinadores; se conserva su firma en interfaz e implementación y no se ordena renombrado histórico fuera de SCRUM-509."
+        }
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingController.cs:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ConsultarPoliticaAsync`0(:StorageProcessingPolicyQueryDto,:CancellationToken)",
+        "sourceHash": "15f5d19d326c30cc588f50dddfa7a4d6a88cea95b5543d37834bfb806490092d",
+        "status": "passed",
+        "explanation": "Nombre público español con Async y XML sobre parámetros/retorno reales. El cambio añade remarks del permiso exacto: CONSULTAR; acredita antes de ResolverAmbito/lectura de políticas. La acción mantiene firma, servicio y envelope; no introduce otro mecanismo de autorización."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingController.cs:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ActualizarPoliticaAsync`0(:UpdateStorageProcessingPolicyRequestDto,:CancellationToken)",
+        "sourceHash": "4603f039c8c2aa311961710b81a2e122b17bf63176b7146b925fa773753fda4a",
+        "status": "passed",
+        "explanation": "Nombre público español con Async y XML sobre parámetros/retorno reales. El cambio añade remarks del permiso exacto: CONFIGURAR; conserva validación, perfil, revisión optimista, SaveAsync y proyección de política. La acción mantiene firma, servicio y envelope; no introduce otro mecanismo de autorización."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingController.cs:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ActualizarPausaAsync`0(:UpdateStorageProcessingPauseRequestDto,:CancellationToken)",
+        "sourceHash": "ceaf4fe2b6873acffa3b21d2361d4f0bb7dc051f391e4a42ce68be99e6bf7fda",
+        "status": "passed",
+        "explanation": "Nombre público español con Async y XML sobre parámetros/retorno reales. El cambio añade remarks del permiso exacto: OPERAR; conserva actualización de pausa, revisión y herencia efectiva. La acción mantiene firma, servicio y envelope; no introduce otro mecanismo de autorización."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingController.cs:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ConsultarIntencionesAsync`0(:StorageProcessingIntentQueryDto,:CancellationToken)",
+        "sourceHash": "c31e82951d2de71da7c3584ef402881d2562edb8ebc629dc658a8d27c0a516b6",
+        "status": "passed",
+        "explanation": "Nombre público español con Async y XML sobre parámetros/retorno reales. El cambio añade remarks del permiso exacto: CONSULTAR; valida y acota lectura por gabinete/paginación. La acción mantiene firma, servicio y envelope; no introduce otro mecanismo de autorización."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingController.cs:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ConsultarIntencionAsync`0(:long,:CancellationToken)",
+        "sourceHash": "7c546cd5c766271b4aaf139ee9914890c7630becf6d72b8ece5fed611a9aca7e",
+        "status": "passed",
+        "explanation": "Nombre público español con Async y XML sobre parámetros/retorno reales. El cambio añade remarks del permiso exacto: CONSULTAR; conserva ámbito, invisibilidad y proyección segura. La acción mantiene firma, servicio y envelope; no introduce otro mecanismo de autorización."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingController.cs:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.SolicitarReintentoIntencionAsync`0(:long,:RetryStorageProcessingIntentRequestDto,:CancellationToken)",
+        "sourceHash": "8c8e87683647b854d32f79edca4a08d5746e428bd378120a65cad858a9a4557a",
+        "status": "passed",
+        "explanation": "Nombre público español con Async y XML sobre parámetros/retorno reales. El cambio añade remarks del permiso exacto: OPERAR; conserva replay previo a verificación de versión y registro durable. La acción mantiene firma, servicio y envelope; no introduce otro mecanismo de autorización."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingController.cs:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.IniciarBackfillAsync`0(:StartStorageProcessingBackfillRequestDto,:CancellationToken)",
+        "sourceHash": "73b8adb9b3f6ae2532ff666643fca198ead726f03c873816b8cbfb8ee2914856",
+        "status": "passed",
+        "explanation": "Nombre público español con Async y XML sobre parámetros/retorno reales. El cambio añade remarks del permiso exacto: OPERAR; registra operación durable por repositorio, sin ejecutar extracción HTTP. La acción mantiene firma, servicio y envelope; no introduce otro mecanismo de autorización."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingController.cs:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ConsultarOperacionAsync`0(:string,:CancellationToken)",
+        "sourceHash": "7ebf0784499e9dbd0f1a1d8e1e1c3f5f6b17512b19cbdcd72729b14281f9518b",
+        "status": "passed",
+        "explanation": "Nombre público español con Async y XML sobre parámetros/retorno reales. El cambio añade remarks del permiso exacto: CONSULTAR; proyecta backfill/retry y checkpoint del recurso original. La acción mantiene firma, servicio y envelope; no introduce otro mecanismo de autorización."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingController.cs:DocuArchi.Api.Controllers.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingController.ReanudarOperacionAsync`0(:string,:ResumeStorageProcessingOperationRequestDto,:CancellationToken)",
+        "sourceHash": "f1cbcb4142dcd7ff474f9cc6ff869ea8e03b4bc9027a066ddae086f988896da8",
+        "status": "passed",
+        "explanation": "Nombre público español con Async y XML sobre parámetros/retorno reales. El cambio añade remarks del permiso exacto: OPERAR; conserva identidad pública, replay, versión y transición durable. La acción mantiene firma, servicio y envelope; no introduce otro mecanismo de autorización."
+      },
+      {
+        "id": "DocuArchi.Api:Infrastructure/DependencyInjection/DocumentProcessingServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.DocumentProcessingServiceCollectionExtensions.AddDocumentProcessing`0(this:IServiceCollection,:IConfiguration)",
+        "sourceHash": "2f7baa0e7aef3ac0328922e42a9165c10b099480c9f31ead26cf70f012238acb",
+        "status": "passed",
+        "explanation": "La extensión mantiene su registro modular y parámetros reales services/config; el XML describe composición. La única nueva configuración registra el OperationFilter Swagger y no políticas de autorización ni lifetimes diferentes.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Contrato público de extensión DocumentProcessingServiceCollectionExtensions.AddDocumentProcessing(IServiceCollection,IConfiguration), invocado desde DocuArchi.Api/Program.cs; se conserva el nombre del módulo para mantener compatibilidad de arranque y consumidores."
+        }
+      },
+      {
+        "id": "DocuArchi.Api:Infrastructure/Swagger/StorageProcessingPermissionsOperationFilter.cs:DocuArchi.Api.Infrastructure.Swagger.StorageProcessingPermissionsOperationFilter.Apply`0(:OpenApiOperation,:OperationFilterContext)",
+        "sourceHash": "0cbc312c0189d330db298c084887fea74dfd5f13426eb9e27e564f0c15a51d59",
+        "status": "passed",
+        "explanation": "XML describe operación y contexto reales. Verifica DeclaringType, obtiene la capacidad y agrega descripción sin modificar autorización o DTOs; las dos lecturas documentales retornan sin cambios.",
+        "nameException": {
+          "kind": "framework",
+          "reason": "Nombre impuesto por Swashbuckle.AspNetCore.SwaggerGen.IOperationFilter.Apply(OpenApiOperation,OperationFilterContext); la integración Swagger requiere implementar exactamente ese miembro."
+        }
+      },
+      {
+        "id": "DocuArchi.Api:Infrastructure/Swagger/StorageProcessingPermissionsOperationFilter.cs:DocuArchi.Api.Infrastructure.Swagger.StorageProcessingPermissionsOperationFilter.ResolverPermisoAdministrativo`0(:string)",
+        "sourceHash": "defbc5e840ff1d51d39d5c4744a02f36ff32d5321392e9a1f916eede29e5fc74",
+        "status": "passed",
+        "explanation": "Nombre español y XML precisos sobre entrada y retorno nullable. El switch usa nameof de nueve acciones y constantes compartidas; devuelve null para cualquier otra, conservando independencia de las capacidades."
+      }
+    ]
+  },
+  "apiErrorReview": {
+    "scope": "existing_api_errors",
+    "reason": "Migración de guardas y preservación del 403 en nueve APIs existentes; inspección de consumidores/serializador/filtro/factory y ejecución HTTP Production sobre los bytes de los commits locales Services 176877f353dc478750f35cb213b90ca859b10f37 y API 63429a2030f8311455fb74122f11fa2d19b06c0b. Evidencia focal y de integración HTTP; E2E-R/A/D ejecutados y preservados por separado; candidata local revisada técnicamente; integración final pendiente.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "passed",
+        "explanation": "Las respuestas serializadas Production conservan message funcional igual a errors[].UserMessage, Code estable, data null y meta.RequestId; el 403 nuevo por capacidad mantiene STORAGE_PROCESSING_ADMIN_REQUIRED. Las 36 entradas/salidas capturadas muestran estos valores.",
+        "code": {
+          "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingApiErrors.cs",
+          "sha256": "92f22a87d4c6095740edcd61810e748624f906a209ba3bd2b38f5289b375ad8e"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrationHttpTests.cs",
+          "sha256": "cb65a1dd7e259e96a2449805d7645991852b9edd32c6c1b468939a36d18d19bb"
+        },
+        "result": {
+          "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/regresion-integrada.trx",
+          "sha256": "795f36da90882f1df2e52b8c243622f53c4b6e372b10eeb6fb8eb0472672e3d0"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-02",
+        "status": "passed",
+        "explanation": "La frontera obtiene lookup/command y ActionName reales. La prueba Production de causa conocida observa TechnicalCode y detalle controlado; la desconocida mantiene ambos null, sin inventar causa. El diagnóstico de extracción fallida conserva su causa segura con HTTP 200 de consulta.",
+        "code": {
+          "path": "../DocuArchi.Api/Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingHttpBoundaryAttribute.cs",
+          "sha256": "f55eccc0dfb89fecffe9042253cba74abe9e6e20bc523ba2759feb5963f4ca05"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrationHttpTests.cs",
+          "sha256": "cb65a1dd7e259e96a2449805d7645991852b9edd32c6c1b468939a36d18d19bb"
+        },
+        "result": {
+          "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/regresion-integrada.trx",
+          "sha256": "795f36da90882f1df2e52b8c243622f53c4b6e372b10eeb6fb8eb0472672e3d0"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-03",
+        "status": "passed",
+        "explanation": "La prueba HTTP de failed-result usa el repositorio real de autorización con resultado fallido del engine doble y Cause interno, sin lanzar desde el engine. La causa reconocida llega a HTTP; la desconocida no inventa detalle. El caso secondary distingue fallo principal y secundario mediante DatabaseOperationDiagnostics y conserva el código principal. Son inyecciones controladas de integración, no fallos E2E sobre datos existentes.",
+        "code": {
+          "path": "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingReadAuthorizationRepository.cs",
+          "sha256": "7684bff6d7b919de824edea34f3c336275e588f7b59b5d2ff3327cb49c9989ff"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrationHttpTests.cs",
+          "sha256": "cb65a1dd7e259e96a2449805d7645991852b9edd32c6c1b468939a36d18d19bb"
+        },
+        "result": {
+          "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/regresion-integrada.trx",
+          "sha256": "795f36da90882f1df2e52b8c243622f53c4b6e372b10eeb6fb8eb0472672e3d0"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-04",
+        "status": "passed",
+        "explanation": "Se inspeccionó Sanitize: elimina rutas, stack, SQL y secretos antes de truncar a 300. La prueba con password de 400 caracteres conserva SAFE_SUFFIX, y HTTP/logs excluyen los marcadores de SQL, rutas, token, correo y excepción cruda, incluso con una causa de más de 2000 caracteres.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorResponseFactory.cs",
+          "sha256": "ab2e0497d5c5111b7e0cabc371cf9c7ac27a1eb5aa2655e1e264ee42e9ecba38"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrationHttpTests.cs",
+          "sha256": "cb65a1dd7e259e96a2449805d7645991852b9edd32c6c1b468939a36d18d19bb"
+        },
+        "result": {
+          "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/regresion-integrada.trx",
+          "sha256": "795f36da90882f1df2e52b8c243622f53c4b6e372b10eeb6fb8eb0472672e3d0"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-05",
+        "status": "passed",
+        "explanation": "Las pruebas HTTP observan RequestId idéntico en cuerpo, header y evento; verifican Stage, Operation, ErrorCode, MetaStatus, DurationMs no negativo y UsuarioId 77. El logger recibe campos controlados y Exception null. Los 36 eventos efectivos están preservados en intercambios-http.json.",
+        "code": {
+          "path": "../DocuArchi.Api/Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingHttpBoundaryAttribute.cs",
+          "sha256": "f55eccc0dfb89fecffe9042253cba74abe9e6e20bc523ba2759feb5963f4ca05"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrationHttpTests.cs",
+          "sha256": "cb65a1dd7e259e96a2449805d7645991852b9edd32c6c1b468939a36d18d19bb"
+        },
+        "result": {
+          "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/regresion-integrada.trx",
+          "sha256": "795f36da90882f1df2e52b8c243622f53c4b6e372b10eeb6fb8eb0472672e3d0"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-06",
+        "status": "passed",
+        "explanation": "El host Kestrel de las 71 pruebas HTTP se construye con EnvironmentName Production. Las respuestas serializadas contienen el diagnóstico seguro sin DeveloperExceptionPage, stdout ni consola frontend. El diagnóstico conocido y la ausencia justificada de causa desconocida se verifican en el cuerpo HTTP.",
+        "code": {
+          "path": "../DocuArchi.Api/Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingHttpBoundaryAttribute.cs",
+          "sha256": "f55eccc0dfb89fecffe9042253cba74abe9e6e20bc523ba2759feb5963f4ca05"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrationHttpTests.cs",
+          "sha256": "cb65a1dd7e259e96a2449805d7645991852b9edd32c6c1b468939a36d18d19bb"
+        },
+        "result": {
+          "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/regresion-integrada.trx",
+          "sha256": "795f36da90882f1df2e52b8c243622f53c4b6e372b10eeb6fb8eb0472672e3d0"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-07",
+        "status": "passed",
+        "explanation": "Se inspeccionaron Program.cs (PropertyNamingPolicy=null), AppResponses, catálogo, filtro, DTOs y cliente TypeScript documental. La prueba usa esa política real de serialización; compara status/message/Code/UserMessage y once contratos de ruta, 202/Location y validación. El cliente TypeScript es ilustrativo y no se identificó consumidor React de estas rutas; no se declara compatibilidad de clientes externos no observados.",
+        "code": {
+          "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingApiErrors.cs",
+          "sha256": "92f22a87d4c6095740edcd61810e748624f906a209ba3bd2b38f5289b375ad8e"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrationHttpTests.cs",
+          "sha256": "cb65a1dd7e259e96a2449805d7645991852b9edd32c6c1b468939a36d18d19bb"
+        },
+        "result": {
+          "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/regresion-integrada.trx",
+          "sha256": "795f36da90882f1df2e52b8c243622f53c4b6e372b10eeb6fb8eb0472672e3d0"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-08",
+        "status": "passed",
+        "explanation": "La ejecución actual aprobó 439 pruebas, cero fallos/omisiones, incluidas 71 HTTP Production con 36 denegaciones de la guarda real. Se ejecutaron casos de contrato, causa conocida/desconocida, failed-result, compensación secundaria, sanitización antes de truncado y correlación; TRX y fuentes/binarios están identificados por hash. No se usa compilación o prompt-review como sustituto de estas observaciones ni se acredita E2E pendiente.",
+        "code": {
+          "path": "../DocuArchi.Api/Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingHttpBoundaryAttribute.cs",
+          "sha256": "f55eccc0dfb89fecffe9042253cba74abe9e6e20bc523ba2759feb5963f4ca05"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrationHttpTests.cs",
+          "sha256": "cb65a1dd7e259e96a2449805d7645991852b9edd32c6c1b468939a36d18d19bb"
+        },
+        "result": {
+          "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/regresion-integrada.trx",
+          "sha256": "795f36da90882f1df2e52b8c243622f53c4b6e372b10eeb6fb8eb0472672e3d0"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
+        "testOutcome": "passed"
+      }
+    ]
+  },
+  "pending": [
+    "E2E-D: evaluar y registrar casos aptos con el contrato vigente y las condiciones del entorno; sin imponer una mejora de backfill",
+    "Limpieza/restauración de E2E-D cuando se ejecute",
+    "Candidata integrada y aprobación OpenSpec"
+  ],
+  "documentationReview": {
+    "status": "passed_local_scope",
+    "symbols": 611,
+    "diagrams": 50,
+    "useCases": 11,
+    "reportPath": "openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/Evidencias/Documentacion/validacion-local.json",
+    "e2eStatus": "executed_live_isolated_R_with_existing_readiness_probe",
+    "limitation": "La aprobación del alcance documental no acredita ejecución E2E ni cierre del cambio.",
+    "reportSha256": "249a8fd3f50492a51513e99b1274814f86b8774f41b041c8991ea92a80a0b54c",
+    "workflowEvidence": "openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/Evidencias/Documentacion/flujo-local.json",
+    "workflowEvidenceSha256": "24e650632aab3ee9b3c8304b7a5865e3d141d25a9a81f80b0ddcadae1c2f04c0"
+  },
+  "e2eReview": {
+    "status": "partial",
+    "liveIsolatedRegression": {
+      "status": "passed",
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/R/scrum453-live-f4234324-dc29-4ff0-b2f8-ea2e820f34db/manifiesto.json",
+      "sha256": "e6f9f8c110d441d54c8f983e9a4f501e1e604abffb873df496c959b440a696ba",
+      "cases": 11,
+      "http": 175
+    },
+    "existingReadinessProbe": {
+      "status": "completed_acceptance_pending",
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/Diagnostico-Existente/scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c/resultado.json",
+      "sha256": "3396265e6c626eaaa355ada62210819b7339b4ff154b3c59ed07a4110487e3dd",
+      "http": 35
+    },
+    "normalRbacIssuance": {
+      "status": "passed_same_source_api_assign_login_consume_revoke",
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/A/scrum509-e2ea-a3698b57483d4b7c/manifiesto.json",
+      "sha256": "4d379b6064913bb4d518043feab280378b0b159ec792096d12730af8c2ce2587",
+      "cases": 6,
+      "http": 98,
+      "normalLogins": 10
+    },
+    "existingBusinessDocumentAcceptance": "pending_owner_confirmation_and_prerequisites",
+    "scopedReadonlyConsumption": {
+      "status": "passed_for_policy_and_empty_intent_list",
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/Diagnostico-Existente/scrum509-scope-readonly-2026b097-d82b-4f86-abf4-808dc11c2943/resultado.json",
+      "sha256": "63efe2e1877916aa02d6adeddaaba4e68bbf3a32b192be3c71f836e7ba1a7242",
+      "fullApiAssignmentRevocationChain": false,
+      "existingBusinessDocumentAcceptance": false
+    }
+  },
+  "sharedSqlApplication": {
+    "status": "applied_and_verified",
+    "evidence": [
+      "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Sql/Aplicacion-Docuarchi-20261216T211633Z-catalogo/manifiesto-ejecucion.json",
+      "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Sql/Aplicacion-Docuarchi-20261216T211914Z-concesiones/manifiesto-ejecucion.json"
+    ]
+  },
+  "scopeClarification": {
+    "source": "Usuario: pero eso no hace parte de este SCRUM",
+    "newBackfillContract": "out_of_scope",
+    "proposedFeatureDependency": "withdrawn",
+    "unexecutedTestsNotCertified": true
+  },
+  "existingDocumentReadReview": {
+    "reviewedAtUtc": "2026-12-17T13:25:51.046Z",
+    "status": "passed_for_access_and_excluded_contract",
+    "evidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/lecturas-existentes-20261217.json",
+    "sha256": "9d0bc920e842a36e05f7927903ccaa5eb481aac3f1b988a8e0ddbbc73ad4967c",
+    "extractionCertified": false,
+    "fullE2ED": false,
+    "counts": {
+      "http": 54,
+      "normalLogins": 6,
+      "authenticatedReads": 36,
+      "aclDenied404": 6
+    },
+    "remaining": "Política/pausa y retry/backfill/resume sobre datos existentes, con plan de escritura autorizado; no añadir funcionalidades ni dependencia Jira."
+  },
+  "localCandidateEvidence": {
+    "reviewedAtUtc": "2026-12-17T13:28:03.101Z",
+    "state": "development_candidate_reviewed_integration_pending",
+    "receipt": "Evidencias/Integracion/Development-20261217/development-before-protocolo.receipt.json",
+    "sourceCommits": [
+      {
+        "repo": "DocuArchiCore",
+        "sha": "964dc9d6fd7a55dab167ead0d86964d6d0fb1cb9",
+        "digest": "611255581fe75dcfad05d57aeb324f3dce9c4a67287154a727df45b2714ed952"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "sha": "63429a2030f8311455fb74122f11fa2d19b06c0b",
+        "digest": "bb9e668fc181e1a7d45218fbfcae6ef89b054a518221ad1841ea8bc37e9a489a"
+      },
+      {
+        "repo": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "sha": "458ab02046eaf03faeda10389dcf634045275950",
+        "digest": "78f1005fd7d4f36c51552287e455781990a6c52514a0003de1ac1080e26308d8"
+      },
+      {
+        "repo": "MiApp.Models",
+        "sha": "e67109e42d421554c197775cc8c4fa557b548064",
+        "digest": "6fa9443d25ad5f78e4b7114e328e2441fb71a58a88ab55a4dcbffb86d16b5312"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "sha": "6c2a018bc057efcb6397faa5e412d5367785ff40",
+        "digest": "65fd69efd570384c8691bbbeee46729603a5b9c0fa2f16378bdffee0a034aec7"
+      },
+      {
+        "repo": "MiApp.Services",
+        "sha": "176877f353dc478750f35cb213b90ca859b10f37",
+        "digest": "f07c4a834d827879449277140b236ea163e866d101e4ec858f910f23fa705c1a"
+      }
+    ],
+    "build": {
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+      "exitCode": 0
+    },
+    "runtimeAssemblies": {
+      "DocuArchi.Api": "ff027afb277a4bb8454ad5707df4f206631ebabb97f3fdea5cd6449c59bbe33b",
+      "MiApp.Services": "a82b4e5cc0a2bdd5b0c1893eb7c7caeb3e8bf8897c3a388491ba2ce16586baac",
+      "MiApp.Repository": "11d5c471cf72c51bca233453e68feb12f3fe5e8f5808ad3240799c8837e3c8ad",
+      "MiApp.Models": "a844eb54535c55e2f720ac63ef7e1f44ff06b225e5571ff76b1bac9b98803659",
+      "MiApp.DTOs": "dd9470d1b3d7c9737cb4c8abd12f8a5823b5a3c79c40be54ba7373fbfd8ce1d3"
+    },
+    "swaggerValidation": {
+      "status": "passed",
+      "http": 200,
+      "operations": 11,
+      "administrativePermissions": 9,
+      "sha256": "772c77faa6833262c5c76451afde331458f1459397cd292561ce14a520f763a8"
+    },
+    "fullReconstruct": false,
+    "mergedSatelliteShas": false,
+    "publicationApproved": false,
+    "scope": "Candidata local; no sustituye E2E-D durable ni aprobaciones del flujo."
+  },
+  "currentBuildEvidence": {
+    "recordedAtUtc": "2026-12-17T14:51:01.604Z",
+    "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=.. --no-restore",
+    "exitCode": 0,
+    "warnings": 21,
+    "errors": 0,
+    "elapsedSeconds": 19.54,
+    "repositories": [
+      {
+        "repo": "DocuArchiCore",
+        "sha": "cd6ada0632836926a43934bad8f14d673bc375a6"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "sha": "63429a2030f8311455fb74122f11fa2d19b06c0b"
+      },
+      {
+        "repo": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "sha": "458ab02046eaf03faeda10389dcf634045275950"
+      },
+      {
+        "repo": "MiApp.Models",
+        "sha": "e67109e42d421554c197775cc8c4fa557b548064"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "sha": "6c2a018bc057efcb6397faa5e412d5367785ff40"
+      },
+      {
+        "repo": "MiApp.Services",
+        "sha": "176877f353dc478750f35cb213b90ca859b10f37"
+      }
+    ],
+    "functionalCoordinatorCommit": "96a353076dc57118b0729c157c8be9270bbc3b07",
+    "metadataCommit": "cd6ada0632836926a43934bad8f14d673bc375a6",
+    "functionalSourceUnchangedFromManifest": true,
+    "localLog": ".tmp/scrum509-reviewed-candidate-build.log",
+    "logSha256": "409650e5e9598a139fb3a69263f20cea0d02dfd7772b0eaeee8fb8495bfd88b7",
+    "runtimeAssemblies": {
+      "DocuArchi.Api": "ff027afb277a4bb8454ad5707df4f206631ebabb97f3fdea5cd6449c59bbe33b",
+      "DocuArchiCore.Abstractions": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3",
+      "MiApp.Services": "a82b4e5cc0a2bdd5b0c1893eb7c7caeb3e8bf8897c3a388491ba2ce16586baac",
+      "MiApp.Repository": "11d5c471cf72c51bca233453e68feb12f3fe5e8f5808ad3240799c8837e3c8ad",
+      "MiApp.Models": "a844eb54535c55e2f720ac63ef7e1f44ff06b225e5571ff76b1bac9b98803659",
+      "MiApp.DTOs": "dd9470d1b3d7c9737cb4c8abd12f8a5823b5a3c79c40be54ba7373fbfd8ce1d3"
+    },
+    "e2edRuntimeUnchanged": true,
+    "swaggerRuntimeUnchanged": true,
+    "swaggerEvidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/Diagnostico-Existente/scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb/swagger.json",
+    "swaggerValidation": {
+      "status": "passed",
+      "http": 200,
+      "operations": 11,
+      "administrativePermissions": 9,
+      "sha256": "772c77faa6833262c5c76451afde331458f1459397cd292561ce14a520f763a8"
+    },
+    "scope": "repo_build and swagger_validate; no full_reconstruct or final delivery claimed"
+  },
+  "environmentPrerequisites": {
+    "storageAdminOperation": {
+      "status": "schema_operationally_compatible_and_http_lookup_verified",
+      "evidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/tabla453-verificada-20261217.json",
+      "sha256": "b770990a98ad202b3fda95661add2411166bc3ec934b1c29536c78baee38240f",
+      "agentExecutedDdl": false,
+      "documentaryDifference": "TABLE_COMMENT vacío; SQL original indica SCRUM-453:v1:admin_operation; sin ALTER",
+      "sharedProcessingPlan": "Pruebas/Plan-E2ED-PROTOCOLO.md",
+      "sharedProcessingAuthorization": "user continua; scope and plan hash preserved in E2E-D commands and aprobacion-ejecucion.json"
+    }
+  },
+  "existingDataE2EReview": {
+    "status": "passed_for_permission_and_durable_api_scope_with_existing_format_limitations",
+    "evidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/D/scrum509-e2ed-751992b03c8c47d08336f555411d89f5/resumen.json",
+    "sha256": "0e58cd26e2404a1d0e8172534ba4ca142e458562cd480735aac426bf58267a99",
+    "scenarios": 7,
+    "http": 106,
+    "normalLogins": 3,
+    "existingDocumentWithReadyText": 5009,
+    "backfillProcessed": 1,
+    "backfillFormatFailures": 3,
+    "restoration": {
+      "policyRestored": true,
+      "finalRevision": 5,
+      "ownedHostStopped": true,
+      "preexistingRowsPreserved": true,
+      "originalsUnchanged": true,
+      "auditAndDerivedRowsRetained": true
+    },
+    "approvalIsExecutionOnly": true,
+    "openSpecApproval": false
+  },
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "commitSha": "2fefd32222736908ceaa22914b07e9bbcc9c243e",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/README.md",
+  "scope": {
+    "repositories": [
+      "DocuArchiCore",
+      "DocuArchi.Api",
+      "DocuArchiCore.Abstractions",
+      "MiApp.DTOs",
+      "MiApp.Models",
+      "MiApp.Repository",
+      "MiApp.Services"
+    ],
+    "functionalChanges": [
+      "MiApp.Services",
+      "DocuArchi.Api"
+    ],
+    "coordinator": "SQL, pruebas, runners, documentación y composición; sin cambio funcional en DTOs/Models/Repository/Abstractions"
+  },
+  "findings": [
+    {
+      "id": "E2ED_FORMAT_COMPONENTS",
+      "severity": "warning",
+      "blocking": false,
+      "description": "Backfill D: completed, uno procesado y tres FORMAT_UNSUPPORTED por componentes .00000; limitación existente identificada antes de ejecutar, fuera de las guardas modificadas. 5009 valida timeout/retry/texto/ACL real.",
+      "evidence": "Docs\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\Core\\SCRUM-509-autorizacion-administrativa-rbac\\Evidencias\\E2E\\D\\scrum509-e2ed-751992b03c8c47d08336f555411d89f5/resumen.json"
+    },
+    {
+      "id": "WORKER_ALIAS_WINDOW",
+      "severity": "warning",
+      "blocking": false,
+      "description": "Worker OCR selecciona por alias DA. E2E ejecutado en ventana autorizada, cero trabajos ajenos y huellas previas conservadas. No se promete aislamiento permanente de jobs por scope.",
+      "evidence": "Docs\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\Core\\SCRUM-509-autorizacion-administrativa-rbac\\Evidencias\\E2E\\D\\scrum509-e2ed-751992b03c8c47d08336f555411d89f5/tablas-despues.json"
+    },
+    {
+      "id": "EXISTING_TABLE_COMMENT",
+      "severity": "info",
+      "blocking": false,
+      "description": "Tabla creada por el usuario con comentario vacío; estructura operativa y lookup HTTP verificados. Sin ALTER ni afirmación de identidad exacta del DDL.",
+      "evidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/tabla453-verificada-20261217.json"
+    }
+  ],
+  "candidateEvidence": {
+    "path": "openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/Evidencias/Integracion/candidata-local-20261217.json",
+    "sha256": "84b32b60f30e52323c9e324ffbb33edb5c2f893b2818212040a6ab211130a2db"
+  },
+  "openSpecApproval": {
+    "status": "approved",
+    "approvedBy": "Usuario",
+    "userMessage": "aprobada",
+    "evidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/aprobacion-openspec-20261217.json",
+    "sha256": "20a478ff78a4038014ad1996de32f4151c28a921cacf59b611a8ca8ac351e80a"
+  },
+  "publicationApproved": true,
+  "publicationMode": "GitHub connector and reviewed Git refs with skip ci; reuse opsxj publication functions and remote snapshots; no CI status simulated",
+  "compatibilitySpecEntry": "specs/jira-scrum-509/spec.md references the unchanged functional RQ-01..RQ-24 for the publisher",
+  "fullReconstructionReview": {
+    "status": "passed",
+    "evidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Integracion/Reconstruccion-20261217/resumen.json",
+    "sha256": "3bb0bd30b4ec1813d0d5de2a371235206e87c9c54a2e0c65179c851628b364e0",
+    "manifestDigest": "sha256:ab079c480f19ba9489fc5cca0dc8dcf485815db7ce54ac7afc80ed58a7a8d754",
+    "materializedHeads": [
+      {
+        "repo": "DocuArchiCore",
+        "sha": "96a353076dc57118b0729c157c8be9270bbc3b07"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "sha": "2ea8e6320aa6717ca2c2d1c71dea9118566f374d"
+      },
+      {
+        "repo": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "sha": "458ab02046eaf03faeda10389dcf634045275950"
+      },
+      {
+        "repo": "MiApp.Models",
+        "sha": "e67109e42d421554c197775cc8c4fa557b548064"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "sha": "6c2a018bc057efcb6397faa5e412d5367785ff40"
+      },
+      {
+        "repo": "MiApp.Services",
+        "sha": "a9772ae6aae9fc7b9cd47cc44e9ad34bcb534036"
+      }
+    ],
+    "releaseSmokePassed": true,
+    "ciExecuted": false
+  },
+  "integrationState": "satellites merged; immutable locked restore and Release build passed; reconstructed authenticated HTTP/Swagger passed; final local delivery and archive pending"
+}

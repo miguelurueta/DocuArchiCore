@@ -1,0 +1,109 @@
+{
+  "issue": "SCRUM-509",
+  "status": "passed_with_existing_format_limitations",
+  "artifacts": [
+    {
+      "file": "aprobacion-ejecucion.json",
+      "sha256": "5b12af462a5e83426cf590c848b2a19fe268ac30bfe1f257cf2102ca630fc826"
+    },
+    {
+      "file": "commands.json",
+      "sha256": "d93b0ee19b34347816d3c9c875fce8e9e2a9e4bd4477c83fd72f24214edcb46f"
+    },
+    {
+      "file": "entradas-http.json",
+      "sha256": "8ad42e9cc060d3514bb6454873f2652259fc08206fb594a20f8de55056821bf0"
+    },
+    {
+      "file": "intercambios-http.json",
+      "sha256": "082ea5a12e21c405a4e69d0f336c471b7ca597e249182a7bf2804066ca1d1298"
+    },
+    {
+      "file": "originales-antes.json",
+      "sha256": "84b09dff1a2fbae64160dd870f8d7d15e657cb56f4aaa457872a20a06a3961c3"
+    },
+    {
+      "file": "originales-despues.json",
+      "sha256": "84b09dff1a2fbae64160dd870f8d7d15e657cb56f4aaa457872a20a06a3961c3"
+    },
+    {
+      "file": "plan-autorizado.md",
+      "sha256": "aca46792ebcdf6e90329c2f737dd91016f95952c7b28af32e1ba5a7800adc4e9"
+    },
+    {
+      "file": "progreso.json",
+      "sha256": "743d563fe21fe209544b78239eb7371b3f980fd9b9ed68110e2cdc8b359a22e5"
+    },
+    {
+      "file": "README.md",
+      "sha256": "c7984f2912f6f96a589a14f7aac36d737daeb50f854bd298fabe7bb851335691"
+    },
+    {
+      "file": "resultado.json",
+      "sha256": "3d225dbe13323930f3c59c305010c471af4db8761273c010c2d88972dcac8caf"
+    },
+    {
+      "file": "resumen.json",
+      "sha256": "0e58cd26e2404a1d0e8172534ba4ca142e458562cd480735aac426bf58267a99"
+    },
+    {
+      "file": "salidas-http.json",
+      "sha256": "f100c96a2b03a491973345a487093212ac501a5a92a6fbd20404574a27d121c9"
+    },
+    {
+      "file": "tablas-admitida-pausada.json",
+      "sha256": "c6645039019f6d166ce4c42cc288fe6dbdc50319a3d166875f69909d7c3bab57"
+    },
+    {
+      "file": "tablas-antes-restauracion.json",
+      "sha256": "d1dba5bc897422ba2c1bacffccb770888b70ff69e5183d38aaccfaa2b7fba9e6"
+    },
+    {
+      "file": "tablas-antes.json",
+      "sha256": "fd5fa319a8c36619d569ab119d953362c382a1467cd30aabf17c193140c9d951"
+    },
+    {
+      "file": "tablas-despues.json",
+      "sha256": "be0fc1b9fdc0c5ca8823d2b01c03bdc037305700dd262ab731e113ccc196503a"
+    },
+    {
+      "file": "tablas-modificadas.json",
+      "sha256": "9e797bfcb261cab2aaba1d15f61a2281e6dfc53dcceebcebda961c914ffc6d97"
+    },
+    {
+      "file": "tablas-retry-admitido.json",
+      "sha256": "1eaf071e0a8abe4e7e6e4be797261bf448878e5f809715ef7bf2d58c57ca5e60"
+    },
+    {
+      "file": "verificacion-inyector.txt",
+      "sha256": "c8da3c1d4af59cb8900f864182175b2da300eae5c75acf62d81211f6d4e07f6d"
+    }
+  ],
+  "sources": [
+    {
+      "source": "Tools/e2e-agent/run-scrum509-existing-data.cjs",
+      "file": "sources/run-scrum509-existing-data.cjs",
+      "sha256": "b7babda7d0cc413995e8e7746c25fd5c2c967e38bc1c378ca863ce2934f50f0d"
+    },
+    {
+      "source": "Tools/e2e-agent/src/scrum453PauseOwnedProvider.ps1",
+      "file": "sources/scrum453PauseOwnedProvider.ps1",
+      "sha256": "a245a956d0a565ef1c743dd8e6c6bcde184b4952795dbc5dbf57ba392f48cc32"
+    },
+    {
+      "source": "Tools/e2e-agent/src/scrum509MysqlReadOnly.ps1",
+      "file": "sources/scrum509MysqlReadOnly.ps1",
+      "sha256": "db0b8a562c77a6602fcbb233bd220371ab70972491b65de58f2ddb73f9834a4b"
+    },
+    {
+      "source": "Tools/e2e-agent/src/auth.js",
+      "file": "sources/auth.js",
+      "sha256": "f685cbff5b0211cabf1263213e85d9d103bce16d7af96c3ecb557c2c691d7ccd"
+    },
+    {
+      "source": "Tools/e2e-agent/src/httpClient.js",
+      "file": "sources/httpClient.js",
+      "sha256": "2c072e4b758aba59be34e9d2b56b71777e512ed415d70fbbb9e7f5c164c5414e"
+    }
+  ]
+}

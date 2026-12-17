@@ -1,0 +1,571 @@
+{
+    "adm_permiso":  [
+                        {
+                            "id_permiso":  1,
+                            "codigo":  "ADM_MENU_VER",
+                            "nombre":  "Ver modulo administrador",
+                            "descripcion":  "Permite visualizar el modulo Administrador",
+                            "modulo":  "ADMINISTRADOR",
+                            "activo":  true,
+                            "creado_en":  "2026-08-06 10:49:08.000000",
+                            "creado_por":  null,
+                            "actualizado_en":  null,
+                            "actualizado_por":  null
+                        },
+                        {
+                            "id_permiso":  2,
+                            "codigo":  "ADM_CTX_HIST_CONSULTA",
+                            "nombre":  "Consultar Contexto Historico",
+                            "descripcion":  "Permite consultar panel administrativo de Contexto Historico",
+                            "modulo":  "CONTEXTO_HISTORICO",
+                            "activo":  true,
+                            "creado_en":  "2026-08-06 10:50:27.000000",
+                            "creado_por":  null,
+                            "actualizado_en":  null,
+                            "actualizado_por":  null
+                        },
+                        {
+                            "id_permiso":  3,
+                            "codigo":  "ADM_CTX_HIST_CONFIG",
+                            "nombre":  "Consultar configuracion Contexto Historico",
+                            "descripcion":  "Permite consultar configuracion efectiva OCR, Office, workers y storage",
+                            "modulo":  "CONTEXTO_HISTORICO",
+                            "activo":  true,
+                            "creado_en":  "2026-08-06 10:50:27.000000",
+                            "creado_por":  null,
+                            "actualizado_en":  null,
+                            "actualizado_por":  null
+                        },
+                        {
+                            "id_permiso":  4,
+                            "codigo":  "ADM_CTX_HIST_AUDITORIA",
+                            "nombre":  "Auditar Contexto Historico",
+                            "descripcion":  "Permite consultar snapshots, drift y auditoria de configuracion",
+                            "modulo":  "CONTEXTO_HISTORICO",
+                            "activo":  true,
+                            "creado_en":  "2026-08-06 10:50:27.000000",
+                            "creado_por":  null,
+                            "actualizado_en":  null,
+                            "actualizado_por":  null
+                        },
+                        {
+                            "id_permiso":  5,
+                            "codigo":  "ADM_CTX_HIST_OPERAR",
+                            "nombre":  "Operar Contexto Historico",
+                            "descripcion":  "Permite ejecutar operaciones administrativas controladas de Contexto Historico",
+                            "modulo":  "CONTEXTO_HISTORICO",
+                            "activo":  true,
+                            "creado_en":  "2026-08-06 10:50:27.000000",
+                            "creado_por":  null,
+                            "actualizado_en":  null,
+                            "actualizado_por":  null
+                        },
+                        {
+                            "id_permiso":  6,
+                            "codigo":  "ADM_TERCEROS_HOMONIMIA_CONSULTA",
+                            "nombre":  "Consultar indice de homonimia de terceros",
+                            "descripcion":  "Permite consultar estado, diagnostico y progreso del indice de homonimia",
+                            "modulo":  "TERCEROS_HOMONIMIA",
+                            "activo":  true,
+                            "creado_en":  "2026-08-06 10:50:27.000000",
+                            "creado_por":  null,
+                            "actualizado_en":  null,
+                            "actualizado_por":  null
+                        },
+                        {
+                            "id_permiso":  7,
+                            "codigo":  "ADM_TERCEROS_HOMONIMIA_OPERAR",
+                            "nombre":  "Operar indice de homonimia de terceros",
+                            "descripcion":  "Permite iniciar y reanudar procesos administrativos del indice de homonimia",
+                            "modulo":  "TERCEROS_HOMONIMIA",
+                            "activo":  true,
+                            "creado_en":  "2026-08-06 10:50:27.000000",
+                            "creado_por":  null,
+                            "actualizado_en":  null,
+                            "actualizado_por":  null
+                        },
+                        {
+                            "id_permiso":  9,
+                            "codigo":  "ADM_OCR_ALMACENAMIENTO_CONSULTA",
+                            "nombre":  "Ver menu OCR de almacenamiento",
+                            "descripcion":  "Visibilidad del menu OCR; no sustituye autorizacion de las APIs storage",
+                            "modulo":  "PROCESAMIENTO_DOCUMENTAL",
+                            "activo":  true,
+                            "creado_en":  "2026-12-05 16:00:40.000000",
+                            "creado_por":  141,
+                            "actualizado_en":  null,
+                            "actualizado_por":  null
+                        },
+                        {
+                            "id_permiso":  12,
+                            "codigo":  "ADM_RBAC_ASIGNAR",
+                            "nombre":  "Asignar permisos administrativos a perfiles",
+                            "descripcion":  "Autoriza asignar o reactivar permisos delegables de perfiles por la API RBAC.",
+                            "modulo":  "ADMINISTRADOR",
+                            "activo":  true,
+                            "creado_en":  "2026-12-08 02:02:09.000000",
+                            "creado_por":  141,
+                            "actualizado_en":  null,
+                            "actualizado_por":  null
+                        },
+                        {
+                            "id_permiso":  13,
+                            "codigo":  "ADM_RBAC_REVOCAR",
+                            "nombre":  "Revocar permisos administrativos de perfiles",
+                            "descripcion":  "Autoriza revocar permisos delegables de perfiles por la API RBAC.",
+                            "modulo":  "ADMINISTRADOR",
+                            "activo":  true,
+                            "creado_en":  "2026-12-08 02:02:09.000000",
+                            "creado_por":  141,
+                            "actualizado_en":  null,
+                            "actualizado_por":  null
+                        },
+                        {
+                            "id_permiso":  16,
+                            "codigo":  "ADM_RBAC_CONSULTAR",
+                            "nombre":  "Consultar administracion RBAC",
+                            "descripcion":  "Capacidad reservada de gestion RBAC",
+                            "modulo":  "ADMINISTRADOR",
+                            "activo":  true,
+                            "creado_en":  "2026-12-08 02:26:09.000000",
+                            "creado_por":  141,
+                            "actualizado_en":  null,
+                            "actualizado_por":  null
+                        },
+                        {
+                            "id_permiso":  17,
+                            "codigo":  "ADM_RBAC_AUDITORIA_CONSULTAR",
+                            "nombre":  "Consultar auditoria RBAC",
+                            "descripcion":  "Capacidad reservada de gestion RBAC",
+                            "modulo":  "ADMINISTRADOR",
+                            "activo":  true,
+                            "creado_en":  "2026-12-08 02:26:09.000000",
+                            "creado_por":  141,
+                            "actualizado_en":  null,
+                            "actualizado_por":  null
+                        },
+                        {
+                            "id_permiso":  18,
+                            "codigo":  "ADM_RBAC_USUARIO_ASIGNAR",
+                            "nombre":  "Asignar perfiles a usuarios",
+                            "descripcion":  "Capacidad reservada de gestion RBAC",
+                            "modulo":  "ADMINISTRADOR",
+                            "activo":  true,
+                            "creado_en":  "2026-12-10 00:02:18.000000",
+                            "creado_por":  141,
+                            "actualizado_en":  null,
+                            "actualizado_por":  null
+                        },
+                        {
+                            "id_permiso":  19,
+                            "codigo":  "ADM_RBAC_USUARIO_REVOCAR",
+                            "nombre":  "Revocar perfiles de usuarios",
+                            "descripcion":  "Capacidad reservada de gestion RBAC",
+                            "modulo":  "ADMINISTRADOR",
+                            "activo":  true,
+                            "creado_en":  "2026-12-10 00:02:18.000000",
+                            "creado_por":  141,
+                            "actualizado_en":  null,
+                            "actualizado_por":  null
+                        },
+                        {
+                            "id_permiso":  20,
+                            "codigo":  "ADM_RBAC_PERFIL_CREAR",
+                            "nombre":  "Crear perfiles administrativos",
+                            "descripcion":  "Capacidad reservada de gestion RBAC",
+                            "modulo":  "ADMINISTRADOR",
+                            "activo":  true,
+                            "creado_en":  "2026-12-10 00:02:18.000000",
+                            "creado_por":  141,
+                            "actualizado_en":  null,
+                            "actualizado_por":  null
+                        },
+                        {
+                            "id_permiso":  21,
+                            "codigo":  "ADM_RBAC_PERFIL_EDITAR",
+                            "nombre":  "Editar metadatos de perfiles",
+                            "descripcion":  "Capacidad reservada de gestion RBAC",
+                            "modulo":  "ADMINISTRADOR",
+                            "activo":  true,
+                            "creado_en":  "2026-12-10 00:02:18.000000",
+                            "creado_por":  141,
+                            "actualizado_en":  null,
+                            "actualizado_por":  null
+                        },
+                        {
+                            "id_permiso":  22,
+                            "codigo":  "ADM_RBAC_PERFIL_ESTADO",
+                            "nombre":  "Activar o desactivar perfiles",
+                            "descripcion":  "Capacidad reservada de gestion RBAC",
+                            "modulo":  "ADMINISTRADOR",
+                            "activo":  true,
+                            "creado_en":  "2026-12-10 00:02:18.000000",
+                            "creado_por":  141,
+                            "actualizado_en":  null,
+                            "actualizado_por":  null
+                        },
+                        {
+                            "id_permiso":  23,
+                            "codigo":  "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR",
+                            "nombre":  "Consultar procesamiento documental de almacenamiento",
+                            "descripcion":  "Consultar politica, intenciones y operaciones administrativas de procesamiento de almacenamiento.",
+                            "modulo":  "PROCESAMIENTO_DOCUMENTAL",
+                            "activo":  true,
+                            "creado_en":  "2026-12-16 21:18:10.000000",
+                            "creado_por":  141,
+                            "actualizado_en":  null,
+                            "actualizado_por":  null
+                        },
+                        {
+                            "id_permiso":  24,
+                            "codigo":  "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR",
+                            "nombre":  "Configurar politica de procesamiento de almacenamiento",
+                            "descripcion":  "Actualizar politica y limites de procesamiento de almacenamiento con revision y auditoria.",
+                            "modulo":  "PROCESAMIENTO_DOCUMENTAL",
+                            "activo":  true,
+                            "creado_en":  "2026-12-16 21:18:10.000000",
+                            "creado_por":  141,
+                            "actualizado_en":  null,
+                            "actualizado_por":  null
+                        },
+                        {
+                            "id_permiso":  25,
+                            "codigo":  "ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR",
+                            "nombre":  "Operar procesamiento documental de almacenamiento",
+                            "descripcion":  "Pausar, reintentar, iniciar backfill y reanudar operaciones durables de procesamiento de almacenamiento.",
+                            "modulo":  "PROCESAMIENTO_DOCUMENTAL",
+                            "activo":  true,
+                            "creado_en":  "2026-12-16 21:18:10.000000",
+                            "creado_por":  141,
+                            "actualizado_en":  null,
+                            "actualizado_por":  null
+                        }
+                    ],
+    "adm_perfil":  [
+                       {
+                           "id_perfil":  1,
+                           "codigo":  "ADMINISTRADOR",
+                           "nombre":  "Administrador",
+                           "descripcion":  "Perfil administrador del sistema",
+                           "activo":  true,
+                           "creado_en":  "2026-08-06 10:48:53.000000",
+                           "creado_por":  null,
+                           "actualizado_en":  null,
+                           "actualizado_por":  null
+                       },
+                       {
+                           "id_perfil":  3,
+                           "codigo":  "ADMIN_SEGURIDAD_RBAC",
+                           "nombre":  "Administracion de seguridad RBAC",
+                           "descripcion":  "Bootstrap restringido para gestionar permisos de perfiles; sin acceso documental implicito.",
+                           "activo":  true,
+                           "creado_en":  "2026-12-08 02:02:09.000000",
+                           "creado_por":  141,
+                           "actualizado_en":  null,
+                           "actualizado_por":  null
+                       },
+                       {
+                           "id_perfil":  6,
+                           "codigo":  "E2E_RBAC_CONSULTA_A",
+                           "nombre":  "E2E lectura RBAC A",
+                           "descripcion":  "Lote manual SCRUM-504",
+                           "activo":  true,
+                           "creado_en":  "2026-12-08 03:52:22.000000",
+                           "creado_por":  141,
+                           "actualizado_en":  null,
+                           "actualizado_por":  null
+                       },
+                       {
+                           "id_perfil":  7,
+                           "codigo":  "E2E_RBAC_CONSULTA_B",
+                           "nombre":  "E2E lectura RBAC B",
+                           "descripcion":  "Lote manual SCRUM-504",
+                           "activo":  true,
+                           "creado_en":  "2026-12-08 03:52:22.000000",
+                           "creado_por":  141,
+                           "actualizado_en":  null,
+                           "actualizado_por":  null
+                       },
+                       {
+                           "id_perfil":  8,
+                           "codigo":  "E2E_VISIBLE_505_347ECE7DED33",
+                           "nombre":  "Prueba visible RBAC SCRUM505 verificada",
+                           "descripcion":  "Prueba real finalizada; perfil inactivo y sin asignaciones",
+                           "activo":  false,
+                           "creado_en":  "2026-12-10 15:52:30.000000",
+                           "creado_por":  141,
+                           "actualizado_en":  "2026-12-10 15:53:06.000000",
+                           "actualizado_por":  141
+                       },
+                       {
+                           "id_perfil":  9,
+                           "codigo":  "PERFIL_REVISION_RBAC_20261210",
+                           "nombre":  "Perfil de revision RBAC editado",
+                           "descripcion":  "Nombre y descripcion actualizados mediante la API de edicion de perfiles.",
+                           "activo":  false,
+                           "creado_en":  "2026-12-10 16:50:49.000000",
+                           "creado_por":  141,
+                           "actualizado_en":  "2026-12-10 23:04:44.000000",
+                           "actualizado_por":  141
+                       }
+                   ],
+    "adm_perfil_permiso":  [
+                               {
+                                   "id_perfil":  1,
+                                   "id_permiso":  1,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-08-06 10:50:27.000000",
+                                   "asignado_por":  null
+                               },
+                               {
+                                   "id_perfil":  1,
+                                   "id_permiso":  2,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-08-06 10:50:27.000000",
+                                   "asignado_por":  null
+                               },
+                               {
+                                   "id_perfil":  1,
+                                   "id_permiso":  3,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-08-06 10:50:27.000000",
+                                   "asignado_por":  null
+                               },
+                               {
+                                   "id_perfil":  1,
+                                   "id_permiso":  4,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-08-06 10:50:27.000000",
+                                   "asignado_por":  null
+                               },
+                               {
+                                   "id_perfil":  1,
+                                   "id_permiso":  5,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-08-06 10:50:27.000000",
+                                   "asignado_por":  null
+                               },
+                               {
+                                   "id_perfil":  1,
+                                   "id_permiso":  6,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-08-06 10:50:27.000000",
+                                   "asignado_por":  null
+                               },
+                               {
+                                   "id_perfil":  1,
+                                   "id_permiso":  7,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-08-06 10:50:27.000000",
+                                   "asignado_por":  null
+                               },
+                               {
+                                   "id_perfil":  1,
+                                   "id_permiso":  9,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-12-05 16:00:40.000000",
+                                   "asignado_por":  141
+                               },
+                               {
+                                   "id_perfil":  1,
+                                   "id_permiso":  23,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-12-16 21:19:20.000000",
+                                   "asignado_por":  141
+                               },
+                               {
+                                   "id_perfil":  1,
+                                   "id_permiso":  24,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-12-16 21:19:20.000000",
+                                   "asignado_por":  141
+                               },
+                               {
+                                   "id_perfil":  1,
+                                   "id_permiso":  25,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-12-16 21:19:20.000000",
+                                   "asignado_por":  141
+                               },
+                               {
+                                   "id_perfil":  3,
+                                   "id_permiso":  12,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-12-08 02:02:09.000000",
+                                   "asignado_por":  141
+                               },
+                               {
+                                   "id_perfil":  3,
+                                   "id_permiso":  13,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-12-08 02:02:09.000000",
+                                   "asignado_por":  141
+                               },
+                               {
+                                   "id_perfil":  3,
+                                   "id_permiso":  16,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-12-08 02:26:09.000000",
+                                   "asignado_por":  141
+                               },
+                               {
+                                   "id_perfil":  3,
+                                   "id_permiso":  17,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-12-08 02:26:09.000000",
+                                   "asignado_por":  141
+                               },
+                               {
+                                   "id_perfil":  3,
+                                   "id_permiso":  18,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-12-10 00:02:18.000000",
+                                   "asignado_por":  141
+                               },
+                               {
+                                   "id_perfil":  3,
+                                   "id_permiso":  19,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-12-10 00:02:18.000000",
+                                   "asignado_por":  141
+                               },
+                               {
+                                   "id_perfil":  3,
+                                   "id_permiso":  20,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-12-10 00:02:18.000000",
+                                   "asignado_por":  141
+                               },
+                               {
+                                   "id_perfil":  3,
+                                   "id_permiso":  21,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-12-10 00:02:18.000000",
+                                   "asignado_por":  141
+                               },
+                               {
+                                   "id_perfil":  3,
+                                   "id_permiso":  22,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-12-10 00:02:18.000000",
+                                   "asignado_por":  141
+                               },
+                               {
+                                   "id_perfil":  6,
+                                   "id_permiso":  1,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-12-12 03:17:11.000000",
+                                   "asignado_por":  141
+                               },
+                               {
+                                   "id_perfil":  6,
+                                   "id_permiso":  16,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-12-08 03:52:22.000000",
+                                   "asignado_por":  141
+                               },
+                               {
+                                   "id_perfil":  7,
+                                   "id_permiso":  1,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-12-08 03:52:22.000000",
+                                   "asignado_por":  141
+                               }
+                           ],
+    "adm_usuario_perfil":  [
+                               {
+                                   "id_Remit_Dest_Int":  136,
+                                   "id_perfil":  9,
+                                   "activo":  false,
+                                   "asignado_en":  "2026-12-10 22:18:15.000000",
+                                   "asignado_por":  141,
+                                   "revocado_en":  "2026-12-10 22:18:17.000000",
+                                   "revocado_por":  141,
+                                   "motivo":  "Prueba real autorizada: revocar al 136 el perfil asignado y comprobar persistencia; responsable 141."
+                               },
+                               {
+                                   "id_Remit_Dest_Int":  140,
+                                   "id_perfil":  6,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-12-08 03:52:22.000000",
+                                   "asignado_por":  141,
+                                   "revocado_en":  null,
+                                   "revocado_por":  null,
+                                   "motivo":  "Fixture manual de consultas SCRUM-504"
+                               },
+                               {
+                                   "id_Remit_Dest_Int":  140,
+                                   "id_perfil":  7,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-12-08 03:52:22.000000",
+                                   "asignado_por":  141,
+                                   "revocado_en":  null,
+                                   "revocado_por":  null,
+                                   "motivo":  "Fixture manual de consultas SCRUM-504"
+                               },
+                               {
+                                   "id_Remit_Dest_Int":  141,
+                                   "id_perfil":  1,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-08-08 18:08:26.000000",
+                                   "asignado_por":  null,
+                                   "revocado_en":  "2026-08-12 11:54:15.000000",
+                                   "revocado_por":  141,
+                                   "motivo":  "SCRUM-364 E2E usuario sin Administrador"
+                               },
+                               {
+                                   "id_Remit_Dest_Int":  141,
+                                   "id_perfil":  3,
+                                   "activo":  true,
+                                   "asignado_en":  "2026-12-08 02:02:09.000000",
+                                   "asignado_por":  141,
+                                   "revocado_en":  null,
+                                   "revocado_por":  null,
+                                   "motivo":  "Habilitacion inicial autorizada de administracion RBAC"
+                               }
+                           ],
+    "adm_menu_permiso":  [
+                             {
+                                 "id_menu_principal":  900000,
+                                 "id_permiso":  1,
+                                 "activo":  true,
+                                 "creado_en":  "2026-08-06 10:51:37.000000",
+                                 "creado_por":  null
+                             },
+                             {
+                                 "id_menu_principal":  900001,
+                                 "id_permiso":  2,
+                                 "activo":  true,
+                                 "creado_en":  "2026-08-06 10:51:37.000000",
+                                 "creado_por":  null
+                             },
+                             {
+                                 "id_menu_principal":  900002,
+                                 "id_permiso":  6,
+                                 "activo":  true,
+                                 "creado_en":  "2026-08-06 10:51:37.000000",
+                                 "creado_por":  null
+                             },
+                             {
+                                 "id_menu_principal":  900003,
+                                 "id_permiso":  6,
+                                 "activo":  true,
+                                 "creado_en":  "2026-08-06 10:51:37.000000",
+                                 "creado_por":  null
+                             },
+                             {
+                                 "id_menu_principal":  900006,
+                                 "id_permiso":  9,
+                                 "activo":  true,
+                                 "creado_en":  "2026-12-05 16:00:40.000000",
+                                 "creado_por":  141
+                             },
+                             {
+                                 "id_menu_principal":  900007,
+                                 "id_permiso":  9,
+                                 "activo":  true,
+                                 "creado_en":  "2026-12-05 16:00:40.000000",
+                                 "creado_por":  141
+                             }
+                         ]
+}

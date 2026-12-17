@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 1,
+  "kind": "planning_validation",
+  "status": "passed",
+  "issueKey": "SCRUM-509",
+  "recordedAtUtc": "2026-12-15T16:09:20.199Z",
+  "contextHead": "166fe1af858b162cda9497317b5c9188d92e0fd7",
+  "commands": [
+    {
+      "command": "openspec.cmd validate scrum-509-migrar-nueve-apis-administrativas-de-sto --strict",
+      "exitCode": 0,
+      "outcome": "Change is valid"
+    },
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .tmp/validate-scrum509-plan.ps1",
+      "exitCode": 0,
+      "outcome": "passed"
+    },
+    {
+      "command": "node .tmp/audit-scrum509-plan.cjs",
+      "exitCode": 0,
+      "outcome": "passed"
+    }
+  ],
+  "governance": {
+    "status": "passed",
+    "scope": "Solo planificación; controles oficiales de composición, estado y dependencias",
+    "strategy": "multi_repo_compatible_sequence",
+    "topology": "none",
+    "coordinatorPr": 815,
+    "baselines": [
+      {
+        "selection": "merged_base",
+        "repo": "DocuArchi.Api",
+        "sha": "20bc26338af01d62f86a56b35430f0f7b23abf2e"
+      },
+      {
+        "selection": "merged_base",
+        "repo": "MiApp.Services",
+        "sha": "45a32a4111aaad6cb56e200549100e3d12186a4b"
+      }
+    ],
+    "implementationTests": "not-run",
+    "validatedAtUtc": "2026-12-15T16:09:20.0720254Z"
+  },
+  "coverage": {
+    "decisions": 12,
+    "requirements": 24,
+    "scenarios": 24,
+    "totalTasks": 81,
+    "completed": 2,
+    "pending": 79,
+    "complexity": {
+      "S": 45,
+      "M": 36,
+      "L": 0
+    },
+    "decisionCoverage": {
+      "D-01": [
+        "1.1",
+        "5.12",
+        "5.13"
+      ],
+      "D-12": [
+        "1.1",
+        "1.2",
+        "5.1",
+        "5.2",
+        "8.4",
+        "8.5",
+        "9.1",
+        "9.2",
+        "9.3",
+        "9.4"
+      ],
+      "D-05": [
+        "1.3",
+        "1.4",
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "2.5",
+        "2.6",
+        "2.7",
+        "6.12",
+        "7.17"
+      ],
+      "D-02": [
+        "1.4",
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.5",
+        "3.6",
+        "3.7",
+        "3.8",
+        "3.9",
+        "3.10",
+        "3.11",
+        "5.3",
+        "5.4"
+      ],
+      "D-03": [
+        "3.12",
+        "5.5",
+        "5.6"
+      ],
+      "D-06": [
+        "4.1",
+        "4.2",
+        "5.8",
+        "5.9",
+        "5.10",
+        "5.11",
+        "7.2",
+        "8.2"
+      ],
+      "D-07": [
+        "5.1",
+        "5.14",
+        "5.15"
+      ],
+      "D-08": [
+        "5.3",
+        "5.8",
+        "5.12",
+        "5.13"
+      ],
+      "D-04": [
+        "5.7",
+        "5.12",
+        "6.9"
+      ],
+      "D-09": [
+        "6.1",
+        "6.2",
+        "6.3",
+        "6.5",
+        "6.6",
+        "6.7",
+        "6.8",
+        "6.9"
+      ],
+      "D-10": [
+        "6.4",
+        "6.10",
+        "6.11",
+        "6.12",
+        "6.13",
+        "6.14",
+        "7.17"
+      ],
+      "D-11": [
+        "7.1",
+        "7.2",
+        "7.3",
+        "7.4",
+        "7.5",
+        "7.6",
+        "7.7",
+        "7.8",
+        "7.9",
+        "7.10",
+        "7.11",
+        "7.12",
+        "7.13",
+        "7.14",
+        "7.15",
+        "7.16",
+        "7.17",
+        "7.18",
+        "8.1",
+        "8.3"
+      ]
+    },
+    "requirementCoverage": {
+      "RQ-24": [
+        "1.1",
+        "1.2",
+        "7.1",
+        "8.5",
+        "9.4"
+      ],
+      "RQ-23": [
+        "1.2",
+        "5.1",
+        "5.2",
+        "8.4",
+        "8.5",
+        "9.1",
+        "9.2",
+        "9.3",
+        "9.4"
+      ],
+      "RQ-08": [
+        "1.3",
+        "2.1",
+        "2.2",
+        "2.6",
+        "2.7"
+      ],
+      "RQ-02": [
+        "1.4",
+        "3.2",
+        "5.4"
+      ],
+      "RQ-09": [
+        "1.4",
+        "2.3"
+      ],
+      "RQ-10": [
+        "2.2",
+        "2.4",
+        "2.6",
+        "2.7"
+      ],
+      "RQ-11": [
+        "2.5",
+        "2.6",
+        "6.14"
+      ],
+      "RQ-01": [
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.5",
+        "3.6",
+        "3.7",
+        "3.8",
+        "3.9",
+        "3.10",
+        "3.11",
+        "5.3"
+      ],
+      "RQ-14": [
+        "3.4",
+        "3.8",
+        "3.9",
+        "3.11",
+        "5.6",
+        "5.14",
+        "6.6",
+        "6.13"
+      ],
+      "RQ-05": [
+        "3.7",
+        "5.13",
+        "6.11"
+      ],
+      "RQ-03": [
+        "3.12",
+        "5.5",
+        "5.6"
+      ],
+      "RQ-22": [
+        "3.12",
+        "7.3",
+        "8.1"
+      ],
+      "RQ-12": [
+        "4.1",
+        "4.2",
+        "5.8",
+        "7.2"
+      ],
+      "RQ-13": [
+        "4.2",
+        "5.9",
+        "5.10",
+        "5.11",
+        "7.2",
+        "8.2"
+      ],
+      "RQ-15": [
+        "5.1",
+        "5.14",
+        "5.15",
+        "8.4"
+      ],
+      "RQ-16": [
+        "5.3",
+        "5.8",
+        "5.12",
+        "5.13",
+        "6.8"
+      ],
+      "RQ-06": [
+        "5.7",
+        "6.8"
+      ],
+      "RQ-04": [
+        "5.12",
+        "6.7",
+        "6.11"
+      ],
+      "RQ-07": [
+        "5.12",
+        "6.9",
+        "7.17"
+      ],
+      "RQ-17": [
+        "6.1",
+        "6.2",
+        "6.5",
+        "6.6",
+        "6.7"
+      ],
+      "RQ-18": [
+        "6.1",
+        "6.3",
+        "6.8",
+        "6.9"
+      ],
+      "RQ-20": [
+        "6.4",
+        "6.12",
+        "6.14",
+        "7.17"
+      ],
+      "RQ-19": [
+        "6.10",
+        "6.11",
+        "6.12",
+        "6.13"
+      ],
+      "RQ-21": [
+        "7.1",
+        "7.2",
+        "7.3",
+        "7.4",
+        "7.5",
+        "7.6",
+        "7.7",
+        "7.8",
+        "7.9",
+        "7.10",
+        "7.11",
+        "7.12",
+        "7.13",
+        "7.14",
+        "7.15",
+        "7.16",
+        "7.17",
+        "7.18",
+        "8.3"
+      ]
+    }
+  },
+  "artifacts": [
+    {
+      "path": "openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/proposal.md",
+      "sha256": "9ca8a14469c4dc15fb3d27fe075290be1977cbc26fc42f32df86b4de9996e139"
+    },
+    {
+      "path": "openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/design.md",
+      "sha256": "1dd9b3c558a69af5d79049b9d6d15d4e5702ad7577f3310d9467a9180ffa8340"
+    },
+    {
+      "path": "openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/tasks.md",
+      "sha256": "74687a63bbc70272b986c728fe64ea00968a6f5cd624426c3a07fec8d90ef4de"
+    },
+    {
+      "path": "openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/refinement.md",
+      "sha256": "9ecbb23c0c384b66d2e7f89ef2649ecd7f2698834eba5302c40c295c518db0be"
+    },
+    {
+      "path": "openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/sync.md",
+      "sha256": "7a309eed15395b480d25a14f83697a28f35544a75efa6e17df1c152bc6c75db1"
+    },
+    {
+      "path": "openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/orchestration-state.json",
+      "sha256": "019fc38c4fbf36b6aa97a1149377ab65640dd6a4312ca1d944247af78243476a"
+    },
+    {
+      "path": "openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/specs/storage-processing-administration-rbac/spec.md",
+      "sha256": "dfe53f0fed896a154196280b8cc97e5c6bd7957b202bfd9780c7c796df59d8a0"
+    },
+    {
+      "path": "openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/Evidencias/Refinamiento/Referencia-SQL-Administracion.md",
+      "sha256": "e21a1e5eb3ec11726aaa9d69fedf3ad501a2717866d7c9025e7d56a9ff40580e"
+    },
+    {
+      "path": "openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/Evidencias/Refinamiento/referencia-sql-administracion.json",
+      "sha256": "0672ea77d62d35e73eeead1a41f2487b8129f85b8ccee0d3e8d6516d87866f1e"
+    },
+    {
+      "path": "openspec/context/multi-repo-context.md",
+      "sha256": "93b9b57bfb30aace8cf216a1e5042c0bb8162d19ebf1add8e7baf39e71e18e76"
+    },
+    {
+      "path": "Docs/OpenSpec_Contexto_Operativo.md",
+      "sha256": "981e1cf4d1da724f6b0627a50a08a03d914645139982eb2ede8bc6ca45bf3bd5"
+    }
+  ],
+  "inspectedSources": [
+    {
+      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs",
+      "sha256": "98d99a7ddae40f86a2c40b7c2dc146bb079051a033120cdcc7abbcd6e52e198b"
+    },
+    {
+      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillService.cs",
+      "sha256": "a451ee45acbb88b9d02f0e041f53eae03d98a56845eab27ded6e2c7302a8eb81"
+    },
+    {
+      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryService.cs",
+      "sha256": "c22edb01f73677436e21bf4b4fdb7d904311bdaf5cb277de08ef3c06441c9d4a"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/AdministracionClaimsProvider.cs",
+      "sha256": "982b42cf31592e0301d80b7e202caf6934b9c11d873eade8a493f6b52df5367a"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingReadAuthorizationRepository.cs",
+      "sha256": "7684bff6d7b919de824edea34f3c336275e588f7b59b5d2ff3327cb49c9989ff"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingController.cs",
+      "sha256": "0cb492e14b38324b09f85a1718bf131dc7c4e96cc5cb6bd322c5360888cb47db"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingHttpBoundaryAttribute.cs",
+      "sha256": "f55eccc0dfb89fecffe9042253cba74abe9e6e20bc523ba2759feb5963f4ca05"
+    },
+    {
+      "path": "Tools/e2e-agent/run-scrum453-live.cjs",
+      "sha256": "2b6490a25c6e0c8dc46c158d9915a4aea4d51e39e8566076e730dc6e026c0c95"
+    },
+    {
+      "path": "Tools/e2e-agent/run-scrum505-rbac-http.cjs",
+      "sha256": "690fbb765b25fdae49186e933749bdde59df0bfc87af34b572c6fad249f729e1"
+    },
+    {
+      "path": "Tools/e2e-agent/test/scrum362RbacClaims.live.e2e.test.js",
+      "sha256": "6114f7c95324c90fae11789d515f15b8b2ccd336fadd4e0ad6af632355d45564"
+    },
+    {
+      "path": "Tools/e2e-agent/run-scrum508-existing-data.cjs",
+      "sha256": "a5008a7c487fb87ee9f9b30a3c1ffbf662f36770ee225a148a6258961daf5e5e"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md",
+      "sha256": "e15be5f533c4a439a1f001138fbd9dbc1fe1d548dfb095c1439d9607d6030514"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md",
+      "sha256": "61eb3e82e4f0469120a2e3c390021d6e931ff049f951f34c071af5210033d2ed"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md",
+      "sha256": "bd70d0fe9b0bb36a18f0c7b38dee27cde9f07dd37d656f54079c6ff0ed608eaf"
+    }
+  ],
+  "implementation": {
+    "codeChanged": false,
+    "sqlExecuted": false,
+    "backendTests": "not-run",
+    "e2e": "not-run",
+    "approval": "pending",
+    "note": "La aprobación es solo de las comprobaciones estructurales de planificación, no del usuario ni del comportamiento productivo."
+  }
+}

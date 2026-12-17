@@ -1,0 +1,47 @@
+{
+  "issueKey": "SCRUM-509",
+  "kind": "official_local_documentation_gate",
+  "status": "passed",
+  "recordedAtUtc": "2026-12-16T13:10:59.741Z",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File openspec/changes/scrum-509-migrar-nueve-apis-administrativas-de-sto/Evidencias/Documentacion/validar-flujo-local.ps1",
+  "exitCode": 0,
+  "stdout": "SCRUM509_OFFICIAL_DOCUMENTATION_GATE_PASSED",
+  "sourceFunction": "Tools/jira-open/documentation-local.ps1:Test-DocumentacionLocalCambio",
+  "sourceSha256": "c30e673c3486075e60603598c89f78650ab85a40d907027f2d295acdce84ac10",
+  "wrapperSha256": "b23f01f3be1b828a2657a33c80f1eab87dea703ad903f0c912a13d83048f4bf6",
+  "reportSha256": "249a8fd3f50492a51513e99b1274814f86b8774f41b041c8991ea92a80a0b54c",
+  "localHeads": [
+    {
+      "repo": "DocuArchiCore",
+      "branch": "scrum-509-migrar-nueve-apis-administrativas-de-sto",
+      "localCommit": "c7576a6e1987abb166d25023f234297944458e23"
+    },
+    {
+      "repo": "MiApp.Services",
+      "branch": "scrum-509-migrar-nueve-apis-administrativas-de-sto",
+      "localCommit": "176877f353dc478750f35cb213b90ca859b10f37"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "branch": "scrum-509-migrar-nueve-apis-administrativas-de-sto",
+      "localCommit": "63429a2030f8311455fb74122f11fa2d19b06c0b"
+    }
+  ],
+  "unrelatedSettingsPreserved": [
+    {
+      "file": "DocuArchi.Api.csproj.user",
+      "sha256": "7e8e8b9ed737465091f51058e256c51e1ae9b40a366eea4d6b60e186a6ca7788",
+      "unchanged": true
+    },
+    {
+      "file": "appsettings.Development.json",
+      "sha256": "6c5369519d95ef8650c3b997d764f56c73bdb195cf1b2b543a95e003c968780b",
+      "unchanged": true
+    }
+  ],
+  "limits": [
+    "No final seven-SHA integrated candidate",
+    "No publication or CI executed",
+    "Documentation gate does not certify runtime; live E2E evidence is linked separately; no shared permission migration"
+  ]
+}

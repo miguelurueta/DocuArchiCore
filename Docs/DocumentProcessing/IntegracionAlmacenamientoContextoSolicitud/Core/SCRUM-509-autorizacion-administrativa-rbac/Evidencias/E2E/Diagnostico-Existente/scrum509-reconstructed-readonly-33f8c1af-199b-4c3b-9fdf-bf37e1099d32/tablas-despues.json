@@ -1,0 +1,191 @@
+[
+  {
+    "table": "ra_docproc_storage_admin_operation",
+    "columns": [
+      "id",
+      "scope_key",
+      "cabinet",
+      "status",
+      "actor_id",
+      "request_id"
+    ],
+    "rows": [
+      {
+        "id": 1,
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "cabinet": "PROTOCOLO",
+        "status": "paused",
+        "actor_id": 141,
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-14"
+      },
+      {
+        "id": 2,
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "cabinet": "PROTOCOLO",
+        "status": "accepted",
+        "actor_id": 141,
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-20"
+      },
+      {
+        "id": 3,
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "cabinet": "PROTOCOLO",
+        "status": "paused",
+        "actor_id": 141,
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-95"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_backfill",
+    "columns": [
+      "id",
+      "scope_key",
+      "cabinet",
+      "status",
+      "last_document_id",
+      "upper_document_id",
+      "processed_count",
+      "skipped_count",
+      "failed_count",
+      "revision",
+      "last_error_code",
+      "actor_id",
+      "request_id"
+    ],
+    "rows": [
+      {
+        "id": 1,
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "cabinet": "PROTOCOLO",
+        "status": "completed",
+        "last_document_id": 5009,
+        "upper_document_id": 5009,
+        "processed_count": 1,
+        "skipped_count": 0,
+        "failed_count": 3,
+        "revision": 10,
+        "last_error_code": "STORAGE_PROCESSING_FORMAT_UNSUPPORTED",
+        "actor_id": 141,
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-20"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_intent",
+    "columns": [
+      "id",
+      "scope_key",
+      "cabinet",
+      "document_id",
+      "profile_key",
+      "request_id",
+      "status",
+      "revision",
+      "last_error_code"
+    ],
+    "rows": [
+      {
+        "id": 1,
+        "scope_key": "scrum451-e2e-1793139385888",
+        "cabinet": "CORRESPO",
+        "document_id": 10043,
+        "profile_key": "scrum451-e2e-1793139385888",
+        "request_id": "scrum-451-live-1793139418816-usr_141_f0619098db374a5d92bfc0760da25c26",
+        "status": "ready",
+        "revision": 2,
+        "last_error_code": null
+      },
+      {
+        "id": 2,
+        "scope_key": "scrum451-e2e-1793139828549-3101ef",
+        "cabinet": "CORRESPO",
+        "document_id": 10045,
+        "profile_key": "scrum451-e2e-1793139828549-3101ef",
+        "request_id": "scrum-451-live-1793139861490-usr_141_0ff14d7cb64e4def927c62c9fe38a468",
+        "status": "ready",
+        "revision": 2,
+        "last_error_code": null
+      },
+      {
+        "id": 3,
+        "scope_key": "scrum451-e2e-1793140012698-ca5801",
+        "cabinet": "CORRESPO",
+        "document_id": 10047,
+        "profile_key": "scrum451-e2e-1793140012698-ca5801",
+        "request_id": "scrum-451-live-1793140045574-usr_141_d4b00da9702e450187a9d2230940e5ff",
+        "status": "ready",
+        "revision": 2,
+        "last_error_code": null
+      },
+      {
+        "id": 4,
+        "scope_key": "scrum451-e2e-1793141881026-81ed7b",
+        "cabinet": "CORRESPO",
+        "document_id": 10051,
+        "profile_key": "scrum451-e2e-1793141881026-81ed7b",
+        "request_id": "scrum-451-live-1793141914392-usr_141_74c7fa68049143b49ae7492e659f34e5",
+        "status": "ready",
+        "revision": 2,
+        "last_error_code": null
+      },
+      {
+        "id": 5,
+        "scope_key": "scrum451-e2e-1793142425288-d895ef",
+        "cabinet": "CORRESPO",
+        "document_id": 10052,
+        "profile_key": "scrum451-e2e-1793142425288-d895ef",
+        "request_id": "scrum-451-live-1793142458987-usr_141_0a8db72239ac425385981a1fd455db5a",
+        "status": "ready",
+        "revision": 2,
+        "last_error_code": null
+      },
+      {
+        "id": 6,
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "cabinet": "PROTOCOLO",
+        "document_id": 5009,
+        "profile_key": "image-raster-default",
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-20",
+        "status": "completed",
+        "revision": 11,
+        "last_error_code": null
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_policy",
+    "columns": [
+      "id",
+      "scope_key",
+      "cabinet",
+      "mode",
+      "profile_key",
+      "paused",
+      "revision",
+      "request_id"
+    ],
+    "rows": [
+      {
+        "id": 1,
+        "scope_key": "scrum509-rbac-a3698b57483d4b7c",
+        "cabinet": "CORRESPO",
+        "mode": "inherit",
+        "profile_key": null,
+        "paused": 0,
+        "revision": 8,
+        "request_id": "scrum509-e2ea-a3698b57483d4b7c-95"
+      },
+      {
+        "id": 2,
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "cabinet": "PROTOCOLO",
+        "mode": "inherit",
+        "profile_key": null,
+        "paused": 0,
+        "revision": 5,
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-105"
+      }
+    ]
+  }
+]

@@ -1,0 +1,237 @@
+{
+  "recordedAtUtc": "2026-12-17T12:03:14.206Z",
+  "readOnly": true,
+  "markers": [
+    {
+      "id": 10077,
+      "plainTextTestMarkers": []
+    },
+    {
+      "id": 10078,
+      "plainTextTestMarkers": []
+    },
+    {
+      "id": 10079,
+      "plainTextTestMarkers": []
+    }
+  ],
+  "schema": [
+    {
+      "sql": "SELECT TABLE_NAME,COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('ra_ocr_engine_config','ra_ocr_profile_config','ra_ocr_job') ORDER BY TABLE_NAME,ORDINAL_POSITION",
+      "rows": [
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "engine_key"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "provider"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "display_name"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "languages"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "timeout_seconds"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "max_parallel_jobs"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "executable_config_json"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "is_active"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "operation_id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "stable_source_id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "input_file_path"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "input_file_hash"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "input_file_size_bytes"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "profile_config_id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "provider"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "status"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "mean_confidence"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "text_length"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "page_count"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "attempt_count"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "error_code"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "error_message"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "selected_config_json"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "started_at"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "finished_at"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "profile_key"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "engine_config_id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "source_kind"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "file_extensions"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "force_ocr"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "redo_ocr"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "skip_text"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "deskew"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "optimize_level"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "min_text_length"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "min_mean_confidence"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "max_file_bytes"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "max_pages"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "output_pdf_mode"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "pdfa_version"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "validate_pdfa"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "pdfa_failure_action"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "retry_policy_json"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "is_active"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "updated_at"
+        }
+      ]
+    }
+  ]
+}

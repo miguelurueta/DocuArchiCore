@@ -1,0 +1,27 @@
+{
+  "issueKey": "SCRUM-509",
+  "commits": [
+    {
+      "repo": "MiApp.Services",
+      "sha": "176877f353dc478750f35cb213b90ca859b10f37",
+      "files": [
+        "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/PermisosAdministrativosProcesamientoAlmacenamiento.cs",
+        "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs",
+        "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillService.cs"
+      ],
+      "pushed": false
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "63429a2030f8311455fb74122f11fa2d19b06c0b",
+      "files": [
+        "Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingController.cs",
+        "Infrastructure/DependencyInjection/DocumentProcessingServiceCollectionExtensions.cs",
+        "Infrastructure/Swagger/StorageProcessingPermissionsOperationFilter.cs"
+      ],
+      "pushed": false
+    }
+  ],
+  "unrelatedApiSettingsPreserved": true,
+  "verifiedTestedSources": true
+}

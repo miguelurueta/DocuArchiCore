@@ -1,0 +1,235 @@
+using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
+
+namespace MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud;
+
+/// <summary>Filtra intenciones de un gabinete sin aceptar alias o nombres de tabla.</summary>
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed class StorageProcessingIntentQueryDto
+{
+    /// <summary>Gabinete solicitado; el servidor debe acreditarlo dentro de la base autenticada.</summary>
+    [Required]
+    [StringLength(80)]
+    [RegularExpression(StorageProcessingDtoRules.PatronGabinete)]
+    [JsonPropertyName("gabinete")]
+    public string? Gabinete { get; init; }
+
+    /// <summary>Documento opcional del gabinete autorizado.</summary>
+    [Range(typeof(long), "1", "9223372036854775807")]
+    [JsonPropertyName("documentId")]
+    public long? DocumentId { get; init; }
+
+    /// <summary>Estado de intención del catálogo vigente.</summary>
+    [RegularExpression(StorageProcessingDtoRules.EstadosIntencion)]
+    [JsonPropertyName("status")]
+    public string? Status { get; init; }
+
+    /// <summary>Página pública contada desde uno.</summary>
+    [Range(1, int.MaxValue)]
+    [JsonPropertyName("page")]
+    public int Page { get; init; } = 1;
+
+    /// <summary>Cantidad máxima de elementos de la página.</summary>
+    [Range(1, 100)]
+    [JsonPropertyName("pageSize")]
+    public int PageSize { get; init; } = 25;
+}
+
+/// <summary>Vista de intención sin snapshot, leases, rutas físicas o identidades privadas.</summary>
+public sealed class StorageProcessingIntentSummaryDto
+{
+    /// <summary>Identificador de intención del ámbito autenticado.</summary>
+    [JsonPropertyName("intentId")]
+    public long IntentId { get; init; }
+
+    /// <summary>Gabinete canónico.</summary>
+    [JsonPropertyName("gabinete")]
+    public string Gabinete { get; init; } = string.Empty;
+
+    /// <summary>Documento público dentro del gabinete.</summary>
+    [JsonPropertyName("documentId")]
+    public long DocumentId { get; init; }
+
+    /// <summary>Estado durable de intención.</summary>
+    [JsonPropertyName("status")]
+    public string Status { get; init; } = string.Empty;
+
+    /// <summary>Revisión usada para concurrencia optimista.</summary>
+    [JsonPropertyName("revision")]
+    public long Revision { get; init; }
+
+    /// <summary>Versión del conjunto confirmado cuando se materializó.</summary>
+    [JsonPropertyName("contentVersion")]
+    public string? ContentVersion { get; init; }
+
+    /// <summary>Versión del perfil de extracción.</summary>
+    [JsonPropertyName("profileVersion")]
+    public string ProfileVersion { get; init; } = string.Empty;
+
+    /// <summary>Versión del extractor.</summary>
+    [JsonPropertyName("extractorVersion")]
+    public string ExtractorVersion { get; init; } = string.Empty;
+
+    /// <summary>Intentos de despacho efectivamente registrados.</summary>
+    [JsonPropertyName("attempts")]
+    public int Attempts { get; init; }
+
+    /// <summary>Código público controlado del último fallo, sin detalle crudo.</summary>
+    [JsonPropertyName("lastErrorCode")]
+    public string? LastErrorCode { get; init; }
+
+    /// <summary>Fecha de creación UTC.</summary>
+    [JsonPropertyName("createdAt")]
+    public DateTime CreatedAt { get; init; }
+
+    /// <summary>Fecha de modificación UTC cuando existe.</summary>
+    [JsonPropertyName("updatedAt")]
+    public DateTime? UpdatedAt { get; init; }
+}
+
+/// <summary>Página y total de intenciones del ámbito administrativo acreditado.</summary>
+public sealed class StorageProcessingIntentPageDto
+{
+    /// <summary>Intenciones de la página.</summary>
+    [JsonPropertyName("items")]
+    public IReadOnlyList<StorageProcessingIntentSummaryDto> Items { get; init; } = Array.Empty<StorageProcessingIntentSummaryDto>();
+
+    /// <summary>Página pública contada desde uno.</summary>
+    [Range(1, int.MaxValue)]
+    [JsonPropertyName("page")]
+    public int Page { get; init; } = 1;
+
+    /// <summary>Cantidad máxima de elementos de la página.</summary>
+    [Range(1, 100)]
+    [JsonPropertyName("pageSize")]
+    public int PageSize { get; init; } = 25;
+
+    /// <summary>Total exacto del filtro autorizado.</summary>
+    [JsonPropertyName("total")]
+    public long Total { get; init; }
+}
+
+/// <summary>Solicita reintento durable; el worker existente ejecuta el procesamiento.</summary>
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed class RetryStorageProcessingIntentRequestDto
+{
+    /// <summary>Revisión positiva observada de la intención u operación existente.</summary>
+    [Required]
+    [Range(typeof(long), "1", "9223372036854775807")]
+    [JsonPropertyName("expectedRevision")]
+    public long? ExpectedRevision { get; init; }
+
+    /// <summary>Clave de repetición administrativa; no concede autorización.</summary>
+    [Required]
+    [StringLength(120, MinimumLength = 1)]
+    [JsonPropertyName("idempotencyKey")]
+    public string? IdempotencyKey { get; init; }
+}
+
+/// <summary>Solicita recorrido administrativo explícito sobre documentos confirmados.</summary>
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed class StartStorageProcessingBackfillRequestDto
+{
+    /// <summary>Gabinete solicitado; el servidor debe acreditarlo dentro de la base autenticada.</summary>
+    [Required]
+    [StringLength(80)]
+    [RegularExpression(StorageProcessingDtoRules.PatronGabinete)]
+    [JsonPropertyName("gabinete")]
+    public string? Gabinete { get; init; }
+
+    /// <summary>Clave de repetición administrativa; no concede autorización.</summary>
+    [Required]
+    [StringLength(120, MinimumLength = 1)]
+    [JsonPropertyName("idempotencyKey")]
+    public string? IdempotencyKey { get; init; }
+
+    /// <summary>Tamaño del lote de recorrido durable.</summary>
+    [Range(1,100)]
+    [JsonPropertyName("batchSize")]
+    public int BatchSize { get; init; } = 25;
+}
+
+/// <summary>Solicita reanudar una operación recuperable sin reiniciar su checkpoint.</summary>
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed class ResumeStorageProcessingOperationRequestDto
+{
+    /// <summary>Revisión positiva observada de la intención u operación existente.</summary>
+    [Required]
+    [Range(typeof(long), "1", "9223372036854775807")]
+    [JsonPropertyName("expectedRevision")]
+    public long? ExpectedRevision { get; init; }
+
+    /// <summary>Clave de repetición administrativa; no concede autorización.</summary>
+    [Required]
+    [StringLength(120, MinimumLength = 1)]
+    [JsonPropertyName("idempotencyKey")]
+    public string? IdempotencyKey { get; init; }
+}
+
+/// <summary>Aceptación asíncrona; no indica que la extracción haya terminado.</summary>
+public sealed class StorageProcessingOperationAcceptedDto
+{
+    /// <summary>Identificador público opaco de la operación.</summary>
+    [JsonPropertyName("operationId")]
+    public string OperationId { get; init; } = string.Empty;
+
+    /// <summary>Estado durable al aceptar o repetir la petición.</summary>
+    [JsonPropertyName("status")]
+    public string Status { get; init; } = string.Empty;
+
+    /// <summary>Ruta relativa de consulta; coincide con Location.</summary>
+    [JsonPropertyName("statusUrl")]
+    public string StatusUrl { get; init; } = string.Empty;
+}
+
+/// <summary>Proyección segura de una operación durable y su avance.</summary>
+public sealed class StorageProcessingOperationStatusDto
+{
+    /// <summary>Identificador público opaco.</summary>
+    [JsonPropertyName("operationId")]
+    public string OperationId { get; init; } = string.Empty;
+
+    /// <summary>Tipo de operación administrativa.</summary>
+    [JsonPropertyName("kind")]
+    public string Kind { get; init; } = string.Empty;
+
+    /// <summary>Estado operativo durable.</summary>
+    [JsonPropertyName("status")]
+    public string Status { get; init; } = string.Empty;
+
+    /// <summary>Gabinete canónico de la operación.</summary>
+    [JsonPropertyName("gabinete")]
+    public string Gabinete { get; init; } = string.Empty;
+
+    /// <summary>Revisión para solicitar reanudación.</summary>
+    [JsonPropertyName("revision")]
+    public long Revision { get; init; }
+
+    /// <summary>Documentos procesados por la operación.</summary>
+    [JsonPropertyName("processedCount")]
+    public long ProcessedCount { get; init; }
+
+    /// <summary>Documentos omitidos conforme a política y vigencia.</summary>
+    [JsonPropertyName("skippedCount")]
+    public long SkippedCount { get; init; }
+
+    /// <summary>Documentos con fallo registrado.</summary>
+    [JsonPropertyName("failedCount")]
+    public long FailedCount { get; init; }
+
+    /// <summary>Referencia opaca de avance; no es SQL ni ruta.</summary>
+    [JsonPropertyName("checkpoint")]
+    public string? Checkpoint { get; init; }
+
+    /// <summary>Fecha de creación UTC.</summary>
+    [JsonPropertyName("createdAt")]
+    public DateTime CreatedAt { get; init; }
+
+    /// <summary>Fecha de última modificación UTC.</summary>
+    [JsonPropertyName("updatedAt")]
+    public DateTime? UpdatedAt { get; init; }
+
+    /// <summary>Fecha de finalización UTC cuando existe.</summary>
+    [JsonPropertyName("finishedAt")]
+    public DateTime? FinishedAt { get; init; }
+}

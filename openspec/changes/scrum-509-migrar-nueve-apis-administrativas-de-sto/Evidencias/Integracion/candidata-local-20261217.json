@@ -1,0 +1,118 @@
+{
+  "issue": "SCRUM-509",
+  "reviewedAtUtc": "2026-12-17T14:46:04.253Z",
+  "status": "local_candidate_reviewed",
+  "functionalCoordinatorCommit": "96a353076dc57118b0729c157c8be9270bbc3b07",
+  "manifest": "build-manifest.json",
+  "manifestSha256": "a0dab5d7e2ecc7679f7f6f18840ee0104ec864fb5b09e251317436c7f9c5d255",
+  "sources": [
+    {
+      "repo": "DocuArchiCore",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+      "sha": "96a353076dc57118b0729c157c8be9270bbc3b07"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+      "sha": "63429a2030f8311455fb74122f11fa2d19b06c0b"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+      "sha": "458ab02046eaf03faeda10389dcf634045275950"
+    },
+    {
+      "repo": "MiApp.Models",
+      "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+      "sha": "e67109e42d421554c197775cc8c4fa557b548064"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+      "sha": "6c2a018bc057efcb6397faa5e412d5367785ff40"
+    },
+    {
+      "repo": "MiApp.Services",
+      "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+      "sha": "176877f353dc478750f35cb213b90ca859b10f37"
+    }
+  ],
+  "runtimeAssemblies": {
+    "DocuArchi.Api": "ff027afb277a4bb8454ad5707df4f206631ebabb97f3fdea5cd6449c59bbe33b",
+    "DocuArchiCore.Abstractions": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3",
+    "MiApp.Services": "a82b4e5cc0a2bdd5b0c1893eb7c7caeb3e8bf8897c3a388491ba2ce16586baac",
+    "MiApp.Repository": "11d5c471cf72c51bca233453e68feb12f3fe5e8f5808ad3240799c8837e3c8ad",
+    "MiApp.Models": "a844eb54535c55e2f720ac63ef7e1f44ff06b225e5571ff76b1bac9b98803659",
+    "MiApp.DTOs": "dd9470d1b3d7c9737cb4c8abd12f8a5823b5a3c79c40be54ba7373fbfd8ce1d3"
+  },
+  "executedE2EDSourceHashes": [
+    {
+      "source": "Tools/e2e-agent/run-scrum509-existing-data.cjs",
+      "file": "sources/run-scrum509-existing-data.cjs",
+      "sha256": "b7babda7d0cc413995e8e7746c25fd5c2c967e38bc1c378ca863ce2934f50f0d"
+    },
+    {
+      "source": "Tools/e2e-agent/src/scrum453PauseOwnedProvider.ps1",
+      "file": "sources/scrum453PauseOwnedProvider.ps1",
+      "sha256": "a245a956d0a565ef1c743dd8e6c6bcde184b4952795dbc5dbf57ba392f48cc32"
+    },
+    {
+      "source": "Tools/e2e-agent/src/scrum509MysqlReadOnly.ps1",
+      "file": "sources/scrum509MysqlReadOnly.ps1",
+      "sha256": "db0b8a562c77a6602fcbb233bd220371ab70972491b65de58f2ddb73f9834a4b"
+    },
+    {
+      "source": "Tools/e2e-agent/src/auth.js",
+      "file": "sources/auth.js",
+      "sha256": "f685cbff5b0211cabf1263213e85d9d103bce16d7af96c3ecb557c2c691d7ccd"
+    },
+    {
+      "source": "Tools/e2e-agent/src/httpClient.js",
+      "file": "sources/httpClient.js",
+      "sha256": "2c072e4b758aba59be34e9d2b56b71777e512ed415d70fbbb9e7f5c164c5414e"
+    }
+  ],
+  "evidence": {
+    "regression": {
+      "tests": 439,
+      "failed": 0,
+      "skipped": 0,
+      "note": "Ejecución previa vigente por hashes de código y aserciones; no se repite la suite C# sin cambios productivos"
+    },
+    "sqlIsolated": {
+      "tests": 21
+    },
+    "E2ER": {
+      "cases": 11,
+      "http": 175
+    },
+    "E2EA": {
+      "cases": 6,
+      "http": 98,
+      "normalLogins": 10
+    },
+    "E2ED": {
+      "cases": 7,
+      "http": 106,
+      "normalLogins": 3,
+      "summary": "Docs\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\Core\\SCRUM-509-autorizacion-administrativa-rbac\\Evidencias\\E2E\\D\\scrum509-e2ed-751992b03c8c47d08336f555411d89f5/resumen.json",
+      "sha256": "0e58cd26e2404a1d0e8172534ba4ca142e458562cd480735aac426bf58267a99"
+    },
+    "providerGuards": {
+      "tests": 4,
+      "result": "Docs\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\Core\\SCRUM-509-autorizacion-administrativa-rbac\\Evidencias\\E2E\\D\\scrum509-e2ed-751992b03c8c47d08336f555411d89f5/verificacion-inyector.txt",
+      "sha256": "c8da3c1d4af59cb8900f864182175b2da300eae5c75acf62d81211f6d4e07f6d"
+    }
+  },
+  "limits": [
+    "Tres documentos con componentes .00000: fallos de formato existentes; solo 5009 acredita texto ready y búsqueda",
+    "Scope/ventana de E2E propios; worker por alias, sin nuevos filtros globales",
+    "Candidata local: no es manifiesto de siete SHA fusionados ni full_reconstruct final",
+    "Aprobación OpenSpec del responsable todavía pendiente"
+  ]
+}

@@ -1,0 +1,577 @@
+{
+  "issue": "SCRUM-509",
+  "kind": "existing_document_provenance_read_only",
+  "recordedAtUtc": "2026-12-16T22:57:18.258Z",
+  "userAuthorization": "autorizado; selected IDs still require factual provenance/state checks",
+  "writes": false,
+  "queries": [
+    {
+      "sql": "SELECT ID,DATE1,TIME1,DBT,DISC,PAG,ID_EXPEDIENTE,ID_USUARIO_GESTION,MD5(COALESCE(NUMERORADICA,'')) AS radicado_hash,(UPPER(CONCAT_WS(' ',TIPODOCUMENTO,DESCRIPCIONDOCU,ASUNTO,NOMBRE)) REGEXP 'E2E|SCRUM|FIXTURE|PRUEBA|TEST') AS marcador_pruebas FROM CORRESPO WHERE ID IN (10075,10076,10077,10078,10079) ORDER BY ID",
+      "rows": [
+        {
+          "ID": 10075,
+          "DATE1": "2026-11-12 00:00:00.000000",
+          "TIME1": "17:18:29",
+          "DBT": -2,
+          "DISC": 2,
+          "PAG": 861,
+          "ID_EXPEDIENTE": null,
+          "ID_USUARIO_GESTION": 141,
+          "radicado_hash": [
+            97,
+            53,
+            48,
+            54,
+            54,
+            51,
+            100,
+            56,
+            57,
+            100,
+            97,
+            55,
+            98,
+            49,
+            51,
+            97,
+            51,
+            51,
+            54,
+            53,
+            51,
+            102,
+            55,
+            100,
+            99,
+            102,
+            48,
+            57,
+            52,
+            101,
+            49,
+            55
+          ],
+          "marcador_pruebas": 1
+        },
+        {
+          "ID": 10076,
+          "DATE1": "2026-11-12 00:00:00.000000",
+          "TIME1": "17:24:28",
+          "DBT": -2,
+          "DISC": 2,
+          "PAG": 861,
+          "ID_EXPEDIENTE": null,
+          "ID_USUARIO_GESTION": 141,
+          "radicado_hash": [
+            49,
+            57,
+            56,
+            100,
+            52,
+            50,
+            100,
+            99,
+            97,
+            52,
+            101,
+            54,
+            52,
+            52,
+            49,
+            55,
+            49,
+            56,
+            99,
+            98,
+            102,
+            49,
+            97,
+            52,
+            56,
+            55,
+            57,
+            102,
+            97,
+            98,
+            48,
+            50
+          ],
+          "marcador_pruebas": 0
+        },
+        {
+          "ID": 10077,
+          "DATE1": "2026-11-12 00:00:00.000000",
+          "TIME1": "17:35:10",
+          "DBT": -2,
+          "DISC": 2,
+          "PAG": 1,
+          "ID_EXPEDIENTE": null,
+          "ID_USUARIO_GESTION": 141,
+          "radicado_hash": [
+            51,
+            55,
+            55,
+            51,
+            54,
+            50,
+            101,
+            54,
+            55,
+            50,
+            57,
+            49,
+            54,
+            57,
+            102,
+            97,
+            53,
+            56,
+            97,
+            52,
+            57,
+            57,
+            100,
+            48,
+            52,
+            49,
+            102,
+            99,
+            49,
+            52,
+            56,
+            97
+          ],
+          "marcador_pruebas": 0
+        },
+        {
+          "ID": 10078,
+          "DATE1": "2026-11-18 00:00:00.000000",
+          "TIME1": "06:59:08",
+          "DBT": -2,
+          "DISC": 2,
+          "PAG": 1,
+          "ID_EXPEDIENTE": null,
+          "ID_USUARIO_GESTION": 141,
+          "radicado_hash": [
+            101,
+            50,
+            49,
+            101,
+            51,
+            53,
+            99,
+            100,
+            55,
+            52,
+            100,
+            101,
+            51,
+            49,
+            51,
+            50,
+            98,
+            51,
+            56,
+            101,
+            52,
+            57,
+            52,
+            56,
+            98,
+            49,
+            99,
+            53,
+            52,
+            102,
+            57,
+            53
+          ],
+          "marcador_pruebas": 0
+        },
+        {
+          "ID": 10079,
+          "DATE1": "2026-11-18 00:00:00.000000",
+          "TIME1": "16:05:09",
+          "DBT": -2,
+          "DISC": 2,
+          "PAG": 1,
+          "ID_EXPEDIENTE": null,
+          "ID_USUARIO_GESTION": 141,
+          "radicado_hash": [
+            101,
+            50,
+            49,
+            101,
+            51,
+            53,
+            99,
+            100,
+            55,
+            52,
+            100,
+            101,
+            51,
+            49,
+            51,
+            50,
+            98,
+            51,
+            56,
+            101,
+            52,
+            57,
+            52,
+            56,
+            98,
+            49,
+            99,
+            53,
+            52,
+            102,
+            57,
+            53
+          ],
+          "marcador_pruebas": 0
+        }
+      ]
+    },
+    {
+      "sql": "SELECT TABLE_NAME,COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND (TABLE_NAME IN ('system1rut','ra_docproc_storage_intent','ra_docproc_storage_manifest','ra_docproc_storage_manifest_file') OR TABLE_NAME LIKE '%imag%') ORDER BY TABLE_NAME,ORDINAL_POSITION",
+      "rows": [
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "scope_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "cabinet"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "document_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "admission_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "admission_identity"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "dedupe_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "canonical_identity"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "manifest_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "content_version"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "operation"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "profile_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "profile_version"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "extractor_version"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "policy_snapshot"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "request_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "status"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "revision"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "attempts"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "lease_owner"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "lease_until"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "next_attempt_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "last_error_code"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "duplicate_of_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "scope_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "cabinet"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "document_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "manifest_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "content_version"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "canonical_manifest"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "confirmation_token"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest_file",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest_file",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest_file",
+          "COLUMN_NAME": "manifest_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest_file",
+          "COLUMN_NAME": "ordinal"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest_file",
+          "COLUMN_NAME": "logical_file_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest_file",
+          "COLUMN_NAME": "file_hash"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest_file",
+          "COLUMN_NAME": "size_bytes"
+        },
+        {
+          "TABLE_NAME": "ra_editor_document_images",
+          "COLUMN_NAME": "image_id"
+        },
+        {
+          "TABLE_NAME": "ra_editor_document_images",
+          "COLUMN_NAME": "image_uid"
+        },
+        {
+          "TABLE_NAME": "ra_editor_document_images",
+          "COLUMN_NAME": "file_name"
+        },
+        {
+          "TABLE_NAME": "ra_editor_document_images",
+          "COLUMN_NAME": "content_type"
+        },
+        {
+          "TABLE_NAME": "ra_editor_document_images",
+          "COLUMN_NAME": "file_size"
+        },
+        {
+          "TABLE_NAME": "ra_editor_document_images",
+          "COLUMN_NAME": "storage_type_code"
+        },
+        {
+          "TABLE_NAME": "ra_editor_document_images",
+          "COLUMN_NAME": "image_bytes"
+        },
+        {
+          "TABLE_NAME": "ra_editor_document_images",
+          "COLUMN_NAME": "storage_path"
+        },
+        {
+          "TABLE_NAME": "ra_editor_document_images",
+          "COLUMN_NAME": "public_url"
+        },
+        {
+          "TABLE_NAME": "ra_editor_document_images",
+          "COLUMN_NAME": "created_by"
+        },
+        {
+          "TABLE_NAME": "ra_editor_document_images",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_editor_document_images",
+          "COLUMN_NAME": "deleted_at"
+        },
+        {
+          "TABLE_NAME": "ra_editor_document_image_links",
+          "COLUMN_NAME": "link_id"
+        },
+        {
+          "TABLE_NAME": "ra_editor_document_image_links",
+          "COLUMN_NAME": "document_id"
+        },
+        {
+          "TABLE_NAME": "ra_editor_document_image_links",
+          "COLUMN_NAME": "image_id"
+        },
+        {
+          "TABLE_NAME": "ra_editor_document_image_links",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "sii_migra_registro_imagen",
+          "COLUMN_NAME": "id_migra_registro_imagen"
+        },
+        {
+          "TABLE_NAME": "sii_migra_registro_imagen",
+          "COLUMN_NAME": "fecha_registro"
+        },
+        {
+          "TABLE_NAME": "sii_migra_registro_imagen",
+          "COLUMN_NAME": "id_anexo_sii"
+        },
+        {
+          "TABLE_NAME": "sii_migra_registro_imagen",
+          "COLUMN_NAME": "codigo_sii"
+        },
+        {
+          "TABLE_NAME": "sii_migra_registro_imagen",
+          "COLUMN_NAME": "url_sii"
+        },
+        {
+          "TABLE_NAME": "sii_migra_registro_imagen",
+          "COLUMN_NAME": "id_imagen_docuarchi"
+        },
+        {
+          "TABLE_NAME": "sii_migra_registro_imagen",
+          "COLUMN_NAME": "gabinete"
+        },
+        {
+          "TABLE_NAME": "sii_migra_registro_imagen",
+          "COLUMN_NAME": "estado_error"
+        },
+        {
+          "TABLE_NAME": "system1rut",
+          "COLUMN_NAME": "IDRUT"
+        },
+        {
+          "TABLE_NAME": "system1rut",
+          "COLUMN_NAME": "gabinete"
+        },
+        {
+          "TABLE_NAME": "system1rut",
+          "COLUMN_NAME": "Est_rut"
+        },
+        {
+          "TABLE_NAME": "system1rut",
+          "COLUMN_NAME": "tipo_rut"
+        },
+        {
+          "TABLE_NAME": "system1rut",
+          "COLUMN_NAME": "ruta_gabi"
+        },
+        {
+          "TABLE_NAME": "system1rut",
+          "COLUMN_NAME": "orden_rut"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT id,scope_key,cabinet,document_id,status,revision FROM ra_docproc_storage_intent ORDER BY id",
+      "rows": [
+        {
+          "id": 1,
+          "scope_key": "scrum451-e2e-1793139385888",
+          "cabinet": "CORRESPO",
+          "document_id": 10043,
+          "status": "ready",
+          "revision": 2
+        },
+        {
+          "id": 2,
+          "scope_key": "scrum451-e2e-1793139828549-3101ef",
+          "cabinet": "CORRESPO",
+          "document_id": 10045,
+          "status": "ready",
+          "revision": 2
+        },
+        {
+          "id": 3,
+          "scope_key": "scrum451-e2e-1793140012698-ca5801",
+          "cabinet": "CORRESPO",
+          "document_id": 10047,
+          "status": "ready",
+          "revision": 2
+        },
+        {
+          "id": 4,
+          "scope_key": "scrum451-e2e-1793141881026-81ed7b",
+          "cabinet": "CORRESPO",
+          "document_id": 10051,
+          "status": "ready",
+          "revision": 2
+        },
+        {
+          "id": 5,
+          "scope_key": "scrum451-e2e-1793142425288-d895ef",
+          "cabinet": "CORRESPO",
+          "document_id": 10052,
+          "status": "ready",
+          "revision": 2
+        }
+      ]
+    }
+  ]
+}

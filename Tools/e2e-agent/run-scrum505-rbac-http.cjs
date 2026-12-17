@@ -10,6 +10,7 @@ const { loadConfig, configForAuthProfile } = require('./src/config');
 const { createHttpClient } = require('./src/httpClient');
 const { login } = require('./src/auth');
 const { validarEnvelopeRbac } = require('./src/scrum504RbacE2e');
+const { prepararCambioConImpactoRbac } = require('./src/scrum505RbacHttpHelpers.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
 const BASE = '/api/administracion/seguridad/rbac';
@@ -95,10 +96,8 @@ async function ejecutarRecorridoHttpRbac(fixturePath, authConfigPath, privateHos
     report.apis.push({ api, method, route: route.replace(codigo, '{perfilCodigo}'), outcome: 'passed', transitionVerified: true, replayVerified: true, denialVerified: true });
   }
   async function revision(operation, user) {
-    const value = await request('revision-' + operation, 'R02', 'GET', '/perfiles/' + codigo + '?OperacionImpacto=' + operation + (user ? '&UsuarioImpactoId=' + user : ''), 200);
-    const impact = value.meta?.Metadata?.Impacto;
-    exigir(impact && /^[a-f0-9]{64}$/.test(impact.HuellaImpacto), 'SCRUM505_HTTP_REVISION_INVALIDA');
-    return { Motivo: 'Prueba HTTP TCP aislada SCRUM505', EstadoEsperado: impact.EstadoAnterior, HuellaImpactoEsperada: impact.HuellaImpacto };
+    return prepararCambioConImpactoRbac(route => request('revision-' + operation, 'R02', 'GET', route, 200),
+      codigo, operation, user, 'Prueba HTTP TCP aislada SCRUM505');
   }
   const codigo = 'E2E505_' + randomUUID().replaceAll('-', '').slice(0, 12).toUpperCase();
   try {

@@ -1,0 +1,31 @@
+{
+    "kind":  "historical_evidence_preservation",
+    "recordedAtUtc":  "2026-12-16T13:04:15.870Z",
+    "reason":  "Fresh integrated regression after Git converted only the backfill test source from LF to CRLF; normalized content is unchanged. Original execution bytes and results are preserved.",
+    "originalRecordedAtUtc":  "2026-12-15T21:50:58.516407+00:00",
+    "files":  [
+                  {
+                      "original":  "resultado.json",
+                      "preserved":  "resultado.json",
+                      "sha256":  "6a0de399c1e909984999154020f0a72beee44807a6b0ccba77717ebd08818b01"
+                  },
+                  {
+                      "original":  "regresion-integrada.trx",
+                      "preserved":  "regresion-integrada.trx",
+                      "sha256":  "4c0c334a67cafe95d296f9440f2abe7ff2090de872010b758d7ba8957db4ceb3"
+                  },
+                  {
+                      "original":  "intercambios-http.json",
+                      "preserved":  "intercambios-http.json",
+                      "sha256":  "8716ba49592df680b0ae31dec26ff2f02c33cec3bed679e28d97561d114b976a"
+                  }
+              ],
+    "executedTestSource":  {
+                               "file":  "StorageProcessingBackfillAdmissionTests.cs.txt",
+                               "sha256":  "9535d4685147f28a0843dd2c49b7da29ad7993f4bacf64e633336549c785cfa0"
+                           },
+    "currentTestSource":  {
+                              "path":  "tests/TramiteDiasVencimiento.Tests/StorageProcessingBackfillAdmissionTests.cs",
+                              "sha256":  "1ac68b67db505fae4bf05883f4a66ed897e6b2297d4e23d76d70a6611248dc58"
+                          }
+}

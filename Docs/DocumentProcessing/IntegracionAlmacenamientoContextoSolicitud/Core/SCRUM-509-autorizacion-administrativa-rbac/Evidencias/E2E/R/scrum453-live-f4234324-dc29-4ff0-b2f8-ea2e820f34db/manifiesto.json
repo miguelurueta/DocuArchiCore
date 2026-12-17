@@ -1,0 +1,82 @@
+{
+  "issueKey": "SCRUM-509",
+  "kind": "live_http_mysql_hosted_workers_regression",
+  "status": "passed",
+  "existingDataE2E": false,
+  "syntheticDocuments": true,
+  "authentication": {
+    "mode": "synthetic_signed_jwt_isolated_host",
+    "normalLoginProved": false,
+    "administrativePermissions": [
+      "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR",
+      "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR",
+      "ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR"
+    ],
+    "positiveAdministrativeSessions": "Each normal administrative request uses only its required capability; explicit negative/other-base sessions are preserved in exchanges."
+  },
+  "recordedAtUtc": "2026-12-16T12:42:37.057Z",
+  "command": "node Tools/e2e-agent/run-scrum453-live.cjs --live --scrum509",
+  "invocation": "node .tmp/run-scrum509-e2er.cjs",
+  "environment": {
+    "SCRUM453_E2E_SOURCE_CONNECTION": "Supplied privately; local source schema read only",
+    "SCRUM453_E2E_API_BINARY": "../DocuArchi.Api/bin/Debug/net10.0/DocuArchi.Api.dll"
+  },
+  "httpCount": 175,
+  "provedCases": 11,
+  "failure": null,
+  "cleanup": {
+    "database": true,
+    "storage": true
+  },
+  "sources": [
+    {
+      "source": "Tools/e2e-agent/run-scrum453-live.cjs",
+      "artifact": "Fuentes/run-scrum453-live.cjs",
+      "sha256": "6970b23351330401279ba50cc28f579cb472f01189234469c586b1a62d9939c1",
+      "matchesExecutedHash": true,
+      "provenance": "Matches recorded runtime SHA256"
+    },
+    {
+      "source": "Tools/e2e-agent/src/scrum453PauseOwnedProvider.ps1",
+      "artifact": "Fuentes/scrum453PauseOwnedProvider.ps1",
+      "sha256": "df897cd532a66125a8ba1980112b18f7dd5206e8117e0daeaeda4386ca09ce82",
+      "matchesExecutedHash": true,
+      "provenance": "Matches recorded runtime SHA256"
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "cobertura-capacidades.json",
+      "sha256": "00901d0325f59b4172ee72bb0a8fa6ffe055d8ad500378054857bac077ade43e"
+    },
+    {
+      "file": "entradas-http.json",
+      "sha256": "6e301d2047d4e298a094914ecf5c8e6dcc09356a593c5e96c90e3426c74f295a"
+    },
+    {
+      "file": "intercambios-http.json",
+      "sha256": "e9035cf1e19230ce62ea0d9c5ffee58ee45a4919e3f9bb02266acadad4084e7c"
+    },
+    {
+      "file": "resultado.json",
+      "sha256": "598217988bfb70f3feaf52ee76ccb6ebbf71c055aeadff79898624d0f23a3e63"
+    },
+    {
+      "file": "salidas-http.json",
+      "sha256": "0a980aca5f627cd857da3faf95bc975b537a3a73cea5e8c0cb0e28d63f55400c"
+    },
+    {
+      "file": "tablas-antes.json",
+      "sha256": "c65398a45f5c8620fe3a25596e7d4bc6e3eb59b8e54bb479e07b8bcb393888a6"
+    },
+    {
+      "file": "tablas-despues.json",
+      "sha256": "8d1d6f1e91fc820bf42cd695a89ea47730ae1c65e1c0fbd0e2662bacbaec34e8"
+    }
+  ],
+  "limits": [
+    "Synthetic JWT signed by isolated runner; normal login not proved",
+    "Owned isolated schemas and synthetic document inputs; not existing business-data E2E",
+    "Private host logs and configuration excluded"
+  ]
+}

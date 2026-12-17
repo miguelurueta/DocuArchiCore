@@ -1,0 +1,79 @@
+{
+  "recordedAtUtc": "2026-12-17T12:03:48.289Z",
+  "writes": false,
+  "queries": [
+    {
+      "sql": "SELECT id,engine_key,provider,is_active FROM ra_ocr_engine_config ORDER BY id",
+      "rows": [
+        {
+          "id": 1,
+          "engine_key": "ocrmypdf-local-default",
+          "provider": "OcrMyPdfLocal",
+          "is_active": true
+        },
+        {
+          "id": 2,
+          "engine_key": "tesseract-local-image-default",
+          "provider": "TesseractLocal",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "sql": "SELECT id,profile_key,engine_config_id,source_kind,file_extensions,max_file_bytes,max_pages,is_active FROM ra_ocr_profile_config ORDER BY id",
+      "rows": [
+        {
+          "id": 1,
+          "profile_key": "pdf-scanned-or-corrupt-default",
+          "engine_config_id": 1,
+          "source_kind": "pdf",
+          "file_extensions": ".pdf",
+          "max_file_bytes": 32212254720,
+          "max_pages": null,
+          "is_active": true
+        },
+        {
+          "id": 2,
+          "profile_key": "pdf-pdfa-preservation-default",
+          "engine_config_id": 1,
+          "source_kind": "pdf",
+          "file_extensions": ".pdf",
+          "max_file_bytes": 32212254720,
+          "max_pages": null,
+          "is_active": true
+        },
+        {
+          "id": 3,
+          "profile_key": "image-raster-default",
+          "engine_config_id": 2,
+          "source_kind": "image",
+          "file_extensions": ".jpg,.jpeg,.png,.tif,.tiff,.bmp",
+          "max_file_bytes": 32212254720,
+          "max_pages": null,
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "sql": "SELECT status,COUNT(*) AS jobs FROM ra_ocr_job GROUP BY status ORDER BY status",
+      "rows": [
+        {
+          "status": "cancelled",
+          "jobs": 4
+        },
+        {
+          "status": "failed",
+          "jobs": 6
+        },
+        {
+          "status": "low_quality",
+          "jobs": 6
+        },
+        {
+          "status": "ready",
+          "jobs": 81
+        }
+      ]
+    }
+  ]
+}

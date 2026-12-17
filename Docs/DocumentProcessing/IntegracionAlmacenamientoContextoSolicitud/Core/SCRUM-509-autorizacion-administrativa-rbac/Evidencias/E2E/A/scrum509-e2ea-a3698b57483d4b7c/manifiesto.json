@@ -1,0 +1,137 @@
+{
+  "issue": "SCRUM-509",
+  "status": "passed",
+  "kind": "normal_login_rbac_assignment_consumption_revocation_same_source",
+  "recordedAtUtc": "2026-12-17T12:00:29.490Z",
+  "command": "node Tools/e2e-agent/run-scrum509-rbac-login.cjs --live --authorized-shared-test",
+  "artifacts": [
+    {
+      "file": "cobertura.json",
+      "sha256": "8600c8748a1236d9bdcb7fa1229b4f5e1e0e228cb00ddc002f0dd07616cec15d"
+    },
+    {
+      "file": "commands.json",
+      "sha256": "be037b3fb7cb65fd70e454a8addc71118ad7ff3c49815c425135712ec03d80cc"
+    },
+    {
+      "file": "entradas-http.json",
+      "sha256": "9370125eb7510f3f84e5ff326c948b7b8066d27fa1967bb648ba1084721fdfb2"
+    },
+    {
+      "file": "README.md",
+      "sha256": "147e598a3aa89d2fa1f9796618777fa2e147b0c85b76d1e7863a98c3a332ca79"
+    },
+    {
+      "file": "referencia-plan.json",
+      "sha256": "7fb6b697441113928d842b778687460a671c3d386b590843bca4b1631971468b"
+    },
+    {
+      "file": "resultado.json",
+      "sha256": "3900f67321cb89347bb55cfef0b492a7306ac9bf453b2fb7bc6601099f05607c"
+    },
+    {
+      "file": "salidas-http.json",
+      "sha256": "790fb323358ad05dc47ace09560592c20d46ea7ad2fd97aaf46071f1d5bea165"
+    },
+    {
+      "file": "tablas-antes-conflicto.json",
+      "sha256": "577354428eb3883474885f1bf37d52370601ee8aa549cbff17b7500e4ffa9aea"
+    },
+    {
+      "file": "tablas-antes-restauracion.json",
+      "sha256": "577354428eb3883474885f1bf37d52370601ee8aa549cbff17b7500e4ffa9aea"
+    },
+    {
+      "file": "tablas-antes.json",
+      "sha256": "d6a36e600136e41d5f22632fc6edd2b91809cbb00d9d4d7601ee33e6ba26af0f"
+    },
+    {
+      "file": "tablas-capacidad-0.json",
+      "sha256": "4bd49539ebfa96659efbad3dca710d3a0a7a0ecefdf898f8db583dcc0d2b8f1c"
+    },
+    {
+      "file": "tablas-capacidad-1.json",
+      "sha256": "cde273591486d038d125243c4cd8071a8f18a3897da7ccfad70efa1b04c93af4"
+    },
+    {
+      "file": "tablas-capacidad-2.json",
+      "sha256": "913e78de477d0302c66a5f6aabe249aa954810bd9a654b8f26107533eff36cee"
+    },
+    {
+      "file": "tablas-combinadas.json",
+      "sha256": "af9c820f800b46e693c0d1715cde02c4bc89a96b442f34cd3595c46c8f418993"
+    },
+    {
+      "file": "tablas-despues-conflicto.json",
+      "sha256": "577354428eb3883474885f1bf37d52370601ee8aa549cbff17b7500e4ffa9aea"
+    },
+    {
+      "file": "tablas-despues.json",
+      "sha256": "1bcb4cc7894e280f947a5e46e7b8c9011bb182378be7ce07a70fd8a7a029c628"
+    },
+    {
+      "file": "tablas-preflight.json",
+      "sha256": "2ccc2d658a1836002f04dea6a8d3689f3bdd0cfe59f648057b6ced4a4ca59ef3"
+    },
+    {
+      "file": "tablas-restauracion.json",
+      "sha256": "c3da66d47d16a9482e46b0ac71601125da9b723c436bcaff891f9a06ecd585c3"
+    },
+    {
+      "file": "verificacion-persistencia-posterior.json",
+      "sha256": "91a948dcd6b98c0fc1a4bd875aff95dcb093ae94bf0797a218980a017736a275"
+    }
+  ],
+  "sources": [
+    {
+      "source": "Tools/e2e-agent/run-scrum509-rbac-login.cjs",
+      "artifact": "Fuentes/run-scrum509-rbac-login.cjs",
+      "sha256": "c124ed0ff013fbb1ac4dd32fc790106fe7ef264a3e31f143aa7635604a54c6b4"
+    },
+    {
+      "source": "Tools/e2e-agent/src/scrum509MysqlReadOnly.ps1",
+      "artifact": "Fuentes/scrum509MysqlReadOnly.ps1",
+      "sha256": "5793e867020fefe8c05ca6787aa4618819ca2635a2b595fab959e88692089cd2"
+    },
+    {
+      "source": "Tools/e2e-agent/src/scrum505RbacHttpHelpers.cjs",
+      "artifact": "Fuentes/scrum505RbacHttpHelpers.cjs",
+      "sha256": "d3415f6440a59cb3da5b374dad7fe31548c3e25259abdbbccf2fa59246f31c3f"
+    },
+    {
+      "source": "Tools/e2e-agent/src/auth.js",
+      "artifact": "Fuentes/auth.js",
+      "sha256": "f685cbff5b0211cabf1263213e85d9d103bce16d7af96c3ecb557c2c691d7ccd"
+    },
+    {
+      "source": "Tools/e2e-agent/src/config.js",
+      "artifact": "Fuentes/config.js",
+      "sha256": "05b5c9915d7ab957184ad4f78231899415b5764c110fb3f19ac822893eb72332"
+    },
+    {
+      "source": "Tools/e2e-agent/src/httpClient.js",
+      "artifact": "Fuentes/httpClient.js",
+      "sha256": "2c072e4b758aba59be34e9d2b56b71777e512ed415d70fbbb9e7f5c164c5414e"
+    },
+    {
+      "source": "Tools/e2e-agent/src/scenarioRunner.js",
+      "artifact": "Fuentes/scenarioRunner.js",
+      "sha256": "43e7b2f97910516f0504c4916dea9c78670eba4a49bc8db3688becc9df415178"
+    }
+  ],
+  "cleanup": {
+    "ownProfileAndMembershipInactive": true,
+    "ownGrantsInactive": true,
+    "overrideInheritUnpaused": true,
+    "auditRetained": true,
+    "rbacAuditEvents": 17,
+    "policyAuditEvents": 8,
+    "preexistingRowsUnchanged": true,
+    "hostStopped": true
+  },
+  "limits": [
+    "Does not execute business documents or durable retry/backfill/resume",
+    "Does not certify E2E-D",
+    "RBAC context and storage scope configured only in owned Production host; appsettings unchanged"
+  ]
+}

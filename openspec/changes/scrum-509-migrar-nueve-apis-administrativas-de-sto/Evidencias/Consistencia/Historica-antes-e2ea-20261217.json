@@ -1,0 +1,65 @@
+{
+  "issueKey": "SCRUM-509",
+  "kind": "partial_local_evidence_consistency",
+  "status": "passed",
+  "recordedAtUtc": "2026-12-16T21:49:51.660Z",
+  "tasks": {
+    "completed": 67,
+    "total": 81
+  },
+  "sqlIsolated": {
+    "passed": 21,
+    "cleanup": true,
+    "runnerHashVerified": true
+  },
+  "sharedSqlApplications": [
+    {
+      "mode": "catalogo",
+      "folder": "Aplicacion-Docuarchi-20261216T211633Z-catalogo",
+      "insertedPermissions": 3,
+      "insertedGrants": 0,
+      "independentCommit": true
+    },
+    {
+      "mode": "concesiones",
+      "folder": "Aplicacion-Docuarchi-20261216T211914Z-concesiones",
+      "insertedPermissions": 0,
+      "insertedGrants": 3,
+      "independentCommit": true
+    }
+  ],
+  "postSqlNormalLogin": {
+    "http": 25,
+    "sessions": 2,
+    "administrativeCapabilitiesEmitted": 3,
+    "processingRowsUnchanged": true,
+    "hostStopped": true
+  },
+  "regression": {
+    "passed": 439,
+    "sourceAndArtifactHashesVerified": true
+  },
+  "documentation": {
+    "status": "passed",
+    "symbols": 611,
+    "diagrams": 50,
+    "useCases": 11
+  },
+  "foreignSettingsPreserved": true,
+  "limits": [
+    "New normal login proved; complete API assign/login/consume/revoke chain remains pending",
+    "Scope configuration missing on the readiness host; HTTP 500 is not business acceptance",
+    "E2E-D needs the approved documentary set and suitable durable states",
+    "No publication, final architecture approval or Jira closure"
+  ],
+  "scopedReadonlyConsumption": {
+    "http": 14,
+    "normalLogins": 2,
+    "policyStatus": 200,
+    "intentListStatus": 200,
+    "nonAdministrativeDenials": 4,
+    "processingRowsUnchanged": true,
+    "hostStopped": true,
+    "configurationOnlyOnOwnedHost": true
+  }
+}

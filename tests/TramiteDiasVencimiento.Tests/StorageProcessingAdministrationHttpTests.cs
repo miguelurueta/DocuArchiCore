@@ -18,6 +18,7 @@ using Microsoft.AspNetCore.Hosting.Server.Features;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using MiApp.DTOs.DTOs.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud;
 using MiApp.Models.Models.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud;
@@ -29,11 +30,12 @@ using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Errors;
 using MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim;
 using Moq;
 using Xunit;
+using Xunit.Abstractions;
 
 namespace TramiteDiasVencimiento.Tests;
 
 // Kestrel, JWT, filtros y serializador reales en Production; casos de uso dobles. No certifica E2E.
-public sealed class StorageProcessingAdministrationHttpTests
+public sealed class StorageProcessingAdministrationHttpTests(ITestOutputHelper salida)
 {
     private const string Prefix = "/api/document-processing/storage";
     private const string Id = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
@@ -53,6 +55,44 @@ public sealed class StorageProcessingAdministrationHttpTests
         new object[] { "GET", "/documents/1/text?gabinete=G", "", 200 },
         new object[] { "GET", "/search?gabinete=G&query=factura", "", 200 }
     };
+
+    public static IEnumerable<object[]> RechazosAdministrativos()
+    {
+        string[] capacidades = [PermisosAdministrativosProcesamientoAlmacenamiento.Consultar,
+            PermisosAdministrativosProcesamientoAlmacenamiento.Configurar, PermisosAdministrativosProcesamientoAlmacenamiento.Operar];
+        int[] requeridas = [0, 1, 2, 0, 0, 2, 2, 0, 2];
+        var rutas = Rutas.Take(9).ToArray();
+        for (var indice = 0; indice < rutas.Length; indice++)
+            foreach (var permiso in new[] { "", "gd.manager.configuracion" }.Concat(capacidades.Where((_, posicion) => posicion != requeridas[indice])))
+                yield return [rutas[indice][0], rutas[indice][1], rutas[indice][2], permiso];
+    }
+
+    [Theory]
+    [MemberData(nameof(RechazosAdministrativos))]
+    public async Task Servicio_real_rechaza_claim_ausente_historico_o_incorrecto_con_403_serializado(string metodo, string ruta, string cuerpo, string permiso)
+    {
+        await using var host = await HostPrueba.CrearAsync("real-administration");
+        using var respuesta = await host.EnviarAsync(metodo, ruta, cuerpo, permisos: permiso.Length == 0 ? [] : [permiso]);
+        var contenido = await respuesta.Content.ReadAsStringAsync();
+        using var documento = JsonDocument.Parse(contenido);
+        var raiz = documento.RootElement;
+        Assert.Equal(HttpStatusCode.Forbidden, respuesta.StatusCode);
+        Assert.False(raiz.GetProperty("success").GetBoolean());
+        Assert.Equal("STORAGE_PROCESSING_ADMIN_REQUIRED", raiz.GetProperty("errors")[0].GetProperty("Code").GetString());
+        Assert.Equal(raiz.GetProperty("message").GetString(), raiz.GetProperty("errors")[0].GetProperty("UserMessage").GetString());
+        Assert.Equal(JsonValueKind.Null, raiz.GetProperty("data").ValueKind);
+        var registro = Assert.Single(host.Logs.Events);
+        Assert.Equal("scrum453-http", raiz.GetProperty("meta").GetProperty("RequestId").GetString());
+        Assert.Equal("scrum453-http", registro.Data["RequestId"]);
+        Assert.Equal("STORAGE_PROCESSING_ADMIN_REQUIRED", registro.Data["ErrorCode"]);
+        Assert.Equal("error", registro.Data["MetaStatus"]);
+        Assert.Equal(77, registro.Data["UsuarioId"]);
+        Assert.Null(registro.Error);
+        host.Admin.VerifyNoOtherCalls(); host.Queries.VerifyNoOtherCalls();
+        VerificarSinSecretos(contenido + JsonSerializer.Serialize(registro.Data));
+        salida.WriteLine(JsonSerializer.Serialize(new { tipo = "integracion_http_guarda_real", entrada = new { metodo, ruta = Prefix + ruta, cuerpo, permiso },
+            salida = new { estado = (int)respuesta.StatusCode, cuerpo = JsonSerializer.Deserialize<JsonElement>(contenido), registro = registro.Data } }));
+    }
 
     [Theory]
     [MemberData(nameof(Rutas))]
@@ -130,11 +170,13 @@ public sealed class StorageProcessingAdministrationHttpTests
         Assert.Equal("error", Assert.Single(host.Logs.Events).Data["MetaStatus"]);
     }
 
-    [Fact]
-    public async Task Jwt_ausente_no_invoca_servicios_y_conserva_challenge_401()
+    [Theory]
+    [MemberData(nameof(Rutas))]
+    public async Task Jwt_ausente_no_invoca_servicios_y_conserva_challenge_401(string metodo, string ruta, string cuerpo, int estadoAutenticado)
     {
+        Assert.True(estadoAutenticado is 200 or 202);
         await using var host = await HostPrueba.CrearAsync();
-        using var response = await host.EnviarAsync("GET", "/policy", authenticated: false);
+        using var response = await host.EnviarAsync(metodo, ruta, cuerpo, authenticated: false);
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
         host.Admin.VerifyNoOtherCalls(); host.Queries.VerifyNoOtherCalls(); Assert.Empty(host.Logs.Events);
     }
@@ -223,20 +265,31 @@ public sealed class StorageProcessingAdministrationHttpTests
                 text.ThrowsAsync(scenario == "secondary" ? new DatabaseOperationDiagnosticException(diagnostic)
                     : scenario == "known" ? known : new InvalidOperationException(Secret + new string('x', 2000) + Secret));
             }
-            builder.Services.AddSingleton(admin.Object); builder.Services.AddSingleton(queries.Object);
+            if (scenario == "real-administration")
+                builder.Services.AddScoped<IStorageProcessingAdministrationService>(proveedor => new StorageProcessingAdministrationService(
+                    proveedor.GetRequiredService<ICurrentUserService>(), new Mock<IDbConnectionFactory>(MockBehavior.Strict).Object,
+                    Options.Create(new StorageProcessingOptions()), Options.Create(new StorageProcessingDispatchOptions()),
+                    new Mock<IStorageProcessingIdentityResolver>(MockBehavior.Strict).Object, new Mock<IStorageProcessingPolicyRepository>(MockBehavior.Strict).Object,
+                    new Mock<IStorageProcessingPolicyResolver>(MockBehavior.Strict).Object, new Mock<IStorageProcessingAdministrativeReadRepository>(MockBehavior.Strict).Object,
+                    new Mock<IStorageProcessingAdministrativeOperationRepository>(MockBehavior.Strict).Object, new Mock<IStorageProcessingBackfillRepository>(MockBehavior.Strict).Object,
+                    new Mock<IStorageProcessingTextVersionService>(MockBehavior.Strict).Object));
+            else builder.Services.AddSingleton(admin.Object);
+            builder.Services.AddSingleton(queries.Object);
             var app = builder.Build(); app.UseAuthentication(); app.UseAuthorization(); app.MapControllers(); await app.StartAsync();
             var address = app.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses.Single();
             return new(app, new HttpClient { BaseAddress = new(address) }, key, logs, admin, queries);
         }
 
-        public Task<HttpResponseMessage> EnviarAsync(string method, string route, string body = "", bool authenticated = true)
+        public Task<HttpResponseMessage> EnviarAsync(string method, string route, string body = "", bool authenticated = true, IEnumerable<string>? permisos = null)
         {
             var request = new HttpRequestMessage(new HttpMethod(method), Prefix + route);
             if (body.Length > 0) request.Content = new StringContent(body, Encoding.UTF8, "application/json");
             request.Headers.Add("X-Correlation-ID", "scrum453-http");
             if (authenticated)
             {
-                var token = new JwtSecurityToken("scrum453-test", "scrum453-test", [new Claim("usuarioid", "77"), new Claim("defaulalias", "da")],
+                var claims = new[] { new Claim("usuarioid", "77"), new Claim("defaulalias", "da") }
+                    .Concat((permisos ?? []).Select(permiso => new Claim("perm", permiso)));
+                var token = new JwtSecurityToken("scrum453-test", "scrum453-test", claims,
                     expires: DateTime.UtcNow.AddMinutes(5), signingCredentials: new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256));
                 request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", new JwtSecurityTokenHandler().WriteToken(token));
             }

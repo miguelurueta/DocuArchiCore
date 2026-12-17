@@ -1,0 +1,30 @@
+{
+  "issue": "SCRUM-509",
+  "recordedAtUtc": "2026-12-17T12:10:05.281Z",
+  "completed": 70,
+  "total": 81,
+  "pending": 11,
+  "e2eA": {
+    "status": "passed",
+    "cases": 6,
+    "http": 98,
+    "normalLogins": 10,
+    "sourceAndArtifactHashesVerified": true,
+    "cleanup": {
+      "ownProfileAndMembershipInactive": true,
+      "ownGrantsInactive": true,
+      "overrideInheritUnpaused": true,
+      "auditRetained": true,
+      "rbacAuditEvents": 17,
+      "policyAuditEvents": 8,
+      "preexistingRowsUnchanged": true,
+      "hostStopped": true
+    }
+  },
+  "e2eD": {
+    "status": "blocked",
+    "evidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Preflight/E2ED-20261217/diagnostico.json",
+    "reason": "Missing durable admin_operation table, no candidate intents, and API backfill cannot limit the authorized document subset"
+  },
+  "finalApproval": false
+}

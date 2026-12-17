@@ -1,0 +1,9 @@
+{
+  "command": "node .tmp/run-scrum509-sql.cjs",
+  "delegatedCommand": "node Tools/e2e-agent/test/scrum509SqlMigration.live.test.cjs --live",
+  "secretEnvironment": "SCRUM509_MYSQL_ADMIN_CONNECTION supplied privately",
+  "sourceFixture": "Owned synthetic schema; no processing writes in docuarchi",
+  "status": "passed",
+  "cases": 21,
+  "cleanup": true
+}

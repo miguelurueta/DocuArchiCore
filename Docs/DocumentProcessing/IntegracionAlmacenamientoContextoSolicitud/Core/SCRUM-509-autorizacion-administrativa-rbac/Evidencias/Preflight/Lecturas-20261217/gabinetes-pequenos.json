@@ -1,0 +1,190 @@
+{
+  "issue": "SCRUM-509",
+  "recordedAtUtc": "2026-12-17T13:01:04.093Z",
+  "kind": "read_only_small_existing_cabinet_inventory",
+  "writes": false,
+  "inventory": [
+    {
+      "sql": "SELECT r.gabinete AS cabinet,t.TABLE_NAME AS table_name,t.TABLE_ROWS AS estimated_rows,(SELECT COUNT(*) FROM information_schema.COLUMNS c WHERE c.TABLE_SCHEMA=DATABASE() AND c.TABLE_NAME=t.TABLE_NAME AND c.COLUMN_NAME IN ('ID','DISC','IDEX','PAG','DBT','TIPODOCUMENTO')) AS physical_columns FROM system1rut r JOIN information_schema.TABLES t ON t.TABLE_SCHEMA=DATABASE() AND LOWER(t.TABLE_NAME)=LOWER(r.gabinete) WHERE r.tipo_rut=1 AND r.Est_rut=1 GROUP BY r.gabinete,t.TABLE_NAME,t.TABLE_ROWS ORDER BY r.gabinete",
+      "rows": [
+        {
+          "cabinet": "CALIFICACION",
+          "table_name": "calificacion",
+          "estimated_rows": 3,
+          "physical_columns": 5
+        },
+        {
+          "cabinet": "CEDULAS",
+          "table_name": "cedulas",
+          "estimated_rows": 2,
+          "physical_columns": 5
+        },
+        {
+          "cabinet": "COMPARENDOS",
+          "table_name": "comparendos",
+          "estimated_rows": 19,
+          "physical_columns": 6
+        },
+        {
+          "cabinet": "CONTABIL",
+          "table_name": "contabil",
+          "estimated_rows": 3832,
+          "physical_columns": 6
+        },
+        {
+          "cabinet": "CONTRATOS",
+          "table_name": "contratos",
+          "estimated_rows": 2089,
+          "physical_columns": 6
+        },
+        {
+          "cabinet": "CORRESPO",
+          "table_name": "correspo",
+          "estimated_rows": 1708,
+          "physical_columns": 6
+        },
+        {
+          "cabinet": "CREDITO",
+          "table_name": "credito",
+          "estimated_rows": 179,
+          "physical_columns": 6
+        },
+        {
+          "cabinet": "DEVEMERC",
+          "table_name": "devemerc",
+          "estimated_rows": 18,
+          "physical_columns": 6
+        },
+        {
+          "cabinet": "ESAL",
+          "table_name": "esal",
+          "estimated_rows": 100,
+          "physical_columns": 6
+        },
+        {
+          "cabinet": "HOJAS_VIDA",
+          "table_name": "hojas_vida",
+          "estimated_rows": 4280,
+          "physical_columns": 6
+        },
+        {
+          "cabinet": "IMP03GESTIONTMP",
+          "table_name": "imp03gestiontmp",
+          "estimated_rows": 766,
+          "physical_columns": 6
+        },
+        {
+          "cabinet": "MERCANTIL",
+          "table_name": "mercantil",
+          "estimated_rows": 2331,
+          "physical_columns": 6
+        },
+        {
+          "cabinet": "ORDENCOMPRA",
+          "table_name": "ordencompra",
+          "estimated_rows": 6,
+          "physical_columns": 6
+        },
+        {
+          "cabinet": "ORDENREAPRACION",
+          "table_name": "ordenreapracion",
+          "estimated_rows": 10659,
+          "physical_columns": 6
+        },
+        {
+          "cabinet": "PAGOS",
+          "table_name": "pagos",
+          "estimated_rows": 1,
+          "physical_columns": 5
+        },
+        {
+          "cabinet": "POLIZA",
+          "table_name": "poliza",
+          "estimated_rows": 0,
+          "physical_columns": 5
+        },
+        {
+          "cabinet": "PRODUCIONDOC",
+          "table_name": "produciondoc",
+          "estimated_rows": 7741,
+          "physical_columns": 6
+        },
+        {
+          "cabinet": "PROTOCOLO",
+          "table_name": "protocolo",
+          "estimated_rows": 4,
+          "physical_columns": 6
+        },
+        {
+          "cabinet": "RNA",
+          "table_name": "rna",
+          "estimated_rows": 1,
+          "physical_columns": 5
+        },
+        {
+          "cabinet": "RUP",
+          "table_name": "rup",
+          "estimated_rows": 701,
+          "physical_columns": 6
+        },
+        {
+          "cabinet": "TESORERIA",
+          "table_name": "tesoreria",
+          "estimated_rows": 103560,
+          "physical_columns": 5
+        }
+      ]
+    }
+  ],
+  "counts": [
+    {
+      "sql": "SELECT 'COMPARENDOS' AS cabinet,COUNT(*) AS documents,MIN(ID) AS first_id,MAX(ID) AS last_id,SUM(PAG) AS pages FROM `comparendos`",
+      "rows": [
+        {
+          "cabinet": "COMPARENDOS",
+          "documents": 19,
+          "first_id": 5001,
+          "last_id": 5028,
+          "pages": 21
+        }
+      ]
+    },
+    {
+      "sql": "SELECT 'DEVEMERC' AS cabinet,COUNT(*) AS documents,MIN(ID) AS first_id,MAX(ID) AS last_id,SUM(PAG) AS pages FROM `devemerc`",
+      "rows": [
+        {
+          "cabinet": "DEVEMERC",
+          "documents": 18,
+          "first_id": 5001,
+          "last_id": 5018,
+          "pages": 26
+        }
+      ]
+    },
+    {
+      "sql": "SELECT 'ORDENCOMPRA' AS cabinet,COUNT(*) AS documents,MIN(ID) AS first_id,MAX(ID) AS last_id,SUM(PAG) AS pages FROM `ordencompra`",
+      "rows": [
+        {
+          "cabinet": "ORDENCOMPRA",
+          "documents": 6,
+          "first_id": 5056,
+          "last_id": 5061,
+          "pages": 42
+        }
+      ]
+    },
+    {
+      "sql": "SELECT 'PROTOCOLO' AS cabinet,COUNT(*) AS documents,MIN(ID) AS first_id,MAX(ID) AS last_id,SUM(PAG) AS pages FROM `protocolo`",
+      "rows": [
+        {
+          "cabinet": "PROTOCOLO",
+          "documents": 4,
+          "first_id": 5006,
+          "last_id": 5009,
+          "pages": 17
+        }
+      ]
+    }
+  ],
+  "limits": "Metadata discovery only; no authorization inferred for processing another cabinet"
+}

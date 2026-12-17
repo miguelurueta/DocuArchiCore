@@ -1,0 +1,22 @@
+{
+  "issue": "SCRUM-509",
+  "reason": "Dos intentos detenidos durante preflight antes de cualquier HTTP/escritura; consulta de scope corregida y captura histórica acotada. No se suman como casos aprobados.",
+  "runs": [
+    {
+      "run": "scrum509-e2ed-09de3ab32d0e4629a7daa64654998765",
+      "status": "failed",
+      "http": 0,
+      "cases": 0,
+      "failure": "READ_ONLY_SQL_FAILED",
+      "processingCommandsObserved": false
+    },
+    {
+      "run": "scrum509-e2ed-f74ceba36c6346049cb17ae277a38c20",
+      "status": "failed",
+      "http": 0,
+      "cases": 0,
+      "failure": "READ_ONLY_SQL_FAILED",
+      "processingCommandsObserved": false
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "issue": "SCRUM-509",
+  "command": "node .tmp/run-scrum509-existing-probe.cjs --live --read-only-probe --post-sql-login-probe --existing-document-reads",
+  "archivedRunner": "runner.cjs",
+  "runnerSha256": "bd63c6048711000328855eff7cbb25a2bb9d022a6369c25ba9697c40a4186860",
+  "startedAtUtc": "2026-12-17T13:11:55.730Z",
+  "finishedAtUtc": "2026-12-17T13:15:46.395Z",
+  "environment": "Production",
+  "database": "docuarchi",
+  "workersDisabled": true,
+  "processingCommands": 0,
+  "schemaWrites": 0,
+  "aclWrites": 0,
+  "normalLogin": true,
+  "syntheticJwt": false,
+  "clonedDatabase": false,
+  "limits": "No se capturaron tiempos por petición; se conservan inicio/fin de ejecución. GET sin cuerpo. No acredita extracción ni texto disponible."
+}

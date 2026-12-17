@@ -1,0 +1,1815 @@
+{
+  "issue": "SCRUM-509",
+  "runId": "scrum509-e2ed-09de3ab32d0e4629a7daa64654998765",
+  "scope": "scrum509-e2ed-protocolo-a7daa64654998765",
+  "cabinet": "PROTOCOLO",
+  "documentIds": [
+    5006,
+    5007,
+    5008,
+    5009
+  ],
+  "database": "docuarchi",
+  "port": 3306,
+  "actor": 141,
+  "readers": [
+    136,
+    140
+  ],
+  "maximumDocuments": 4,
+  "batchSize": 1,
+  "maximumMinutes": 15,
+  "approvedPlanSha256": "aca46792ebcdf6e90329c2f737dd91016f95952c7b28af32e1ba5a7800adc4e9",
+  "approvalContext": "User: continua, after the concrete PROTOCOLO plan and authorization question; this is execution approval, not OpenSpec approval",
+  "commands": [
+    "policy",
+    "pause",
+    "one backfill with replay",
+    "one resume with replay",
+    "at most one retry with replay"
+  ],
+  "originals": "read only",
+  "schemaChanges": false,
+  "rbacChanges": false,
+  "workers": "owned API, OCR DA only; no other producers during the authorized window",
+  "startedAtUtc": "2026-12-17T14:18:14.935Z",
+  "status": "failed",
+  "normalLogin": true,
+  "syntheticJwt": false,
+  "syntheticDocuments": false,
+  "clonedDatabase": false,
+  "mocks": false,
+  "manuallyInvokedWorkers": false,
+  "http": [],
+  "sql": [
+    {
+      "sql": "SELECT DATABASE() AS name,@@port AS port",
+      "rows": [
+        {
+          "name": "docuarchi",
+          "port": 3306
+        }
+      ]
+    },
+    {
+      "sql": "SELECT profile_key,engine_config_id,is_active FROM ra_ocr_profile_config WHERE profile_key='image-raster-default'",
+      "rows": [
+        {
+          "profile_key": "image-raster-default",
+          "engine_config_id": 2,
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "sql": "SELECT id,provider,timeout_seconds,is_active FROM ra_ocr_engine_config WHERE id=2",
+      "rows": [
+        {
+          "id": 2,
+          "provider": "TesseractLocal",
+          "timeout_seconds": 120,
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "sql": "SELECT id FROM ra_docproc_storage_policy WHERE scope_key='scrum509-e2ed-protocolo-a7daa64654998765'",
+      "rows": []
+    },
+    {
+      "sql": "SELECT TABLE_NAME,COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND (TABLE_NAME REGEXP '^ra_(docproc|ocr|office)_' OR TABLE_NAME IN ('adm_permiso','adm_perfil','adm_perfil_permiso','adm_usuario_perfil','PROTOCOLO')) ORDER BY TABLE_NAME,ORDINAL_POSITION",
+      "rows": [
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "id_perfil"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "codigo"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "nombre"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "descripcion"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "activo"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "creado_en"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "creado_por"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "actualizado_en"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "actualizado_por"
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "COLUMN_NAME": "id_perfil"
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "COLUMN_NAME": "id_permiso"
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "COLUMN_NAME": "activo"
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "COLUMN_NAME": "asignado_en"
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "COLUMN_NAME": "asignado_por"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "id_permiso"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "codigo"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "nombre"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "descripcion"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "modulo"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "activo"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "creado_en"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "creado_por"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "actualizado_en"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "actualizado_por"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "id_Remit_Dest_Int"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "id_perfil"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "activo"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "asignado_en"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "asignado_por"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "revocado_en"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "revocado_por"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "motivo"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "ID"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "DISC"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "PAG"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "DBT"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "IDEX"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "USER"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "DATE1"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "TIME1"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "NUMESCRITURA"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "FECHAESCRITURA"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "OTORGANTE"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "NITOTORGANTE"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "OTORGADO"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "NITOTORGADO"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "TOMOLIBRO"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "ID_INVENTARIO_DOCUMENTAL"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "FECHAELABORACION"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "ID_AREA"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "ID_SERIE"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "ID_SUB_SERIE"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "ID_TIPODOCUMENTO"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "ID_USUARIO_GESTION"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "NOMBRESERIE"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "NOMBRESUBSERIE"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "TIPODOCUMENTO"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "ID_EXPEDIENTE"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "ID_TIPO_EXPEDIENTE"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "ID_UNIDAD_CONSERVACION"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "ID_TIPO_UNIDAD_CONSERVACION"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "ID_TIPO_UNIDAD_DOCUMENTAL"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "ID_CLASE_DOCUMENTO"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "EXPEDIENTE"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "UNIDADCONSERVA"
+        },
+        {
+          "TABLE_NAME": "protocolo",
+          "COLUMN_NAME": "CLASEDOCUMENTO"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_artifact",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_artifact",
+          "COLUMN_NAME": "docproc_job_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_artifact",
+          "COLUMN_NAME": "processor_type"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_artifact",
+          "COLUMN_NAME": "processor_artifact_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_artifact",
+          "COLUMN_NAME": "artifact_type"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_artifact",
+          "COLUMN_NAME": "artifact_path"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_artifact",
+          "COLUMN_NAME": "artifact_hash"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_artifact",
+          "COLUMN_NAME": "size_bytes"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_artifact",
+          "COLUMN_NAME": "mime_type"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_artifact",
+          "COLUMN_NAME": "access_policy"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_artifact",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_event",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_event",
+          "COLUMN_NAME": "docproc_job_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_event",
+          "COLUMN_NAME": "event_type"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_event",
+          "COLUMN_NAME": "event_status"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_event",
+          "COLUMN_NAME": "message"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_event",
+          "COLUMN_NAME": "error_code"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_event",
+          "COLUMN_NAME": "metadata_json"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_event",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "operation_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "source_type"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "ruta_temporal_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "archivo_temporal_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "stored_gabinete"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "stored_id_documento"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "stored_alias"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "stable_source_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "input_file_path"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "input_file_hash"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "input_file_size_bytes"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "file_extension"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "detected_mime_type"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "processor_type"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "processor_job_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "status"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "priority"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "requested_output_json"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "metadata_json"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "error_code"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "error_message"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "created_by_usuario_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "started_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "finished_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "operation_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "operation_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "canonical_request"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "scope_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "cabinet"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "kind"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "target_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "backfill_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "expected_revision"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "status"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "actor_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "request_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "operation_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "canonical_request"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "scope_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "cabinet"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "status"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "checkpoint_version"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "last_document_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "upper_document_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "batch_size"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "processed_count"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "skipped_count"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "failed_count"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "revision"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "attempts"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "lease_owner"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "lease_until"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "next_attempt_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "last_error_code"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "actor_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "request_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "finished_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "intent_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "manifest_file_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "dispatch_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "canonical_identity"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "processor_type"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "docproc_job_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "ocr_job_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "office_job_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "status"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "revision"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "intent_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "attempt_number"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "scope_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "profile_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "owner"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "claim_revision"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "lease_until"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "status"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "effective_policy_snapshot"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "request_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "last_error_code"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "started_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "finished_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_extraction_link",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_extraction_link",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_extraction_link",
+          "COLUMN_NAME": "intent_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_extraction_link",
+          "COLUMN_NAME": "manifest_file_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_extraction_link",
+          "COLUMN_NAME": "docproc_job_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_extraction_link",
+          "COLUMN_NAME": "docproc_artifact_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_extraction_link",
+          "COLUMN_NAME": "link_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_extraction_link",
+          "COLUMN_NAME": "canonical_identity"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "scope_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "cabinet"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "document_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "admission_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "admission_identity"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "dedupe_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "canonical_identity"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "manifest_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "content_version"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "operation"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "profile_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "profile_version"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "extractor_version"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "policy_snapshot"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "request_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "status"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "revision"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "attempts"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "lease_owner"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "lease_until"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "next_attempt_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "last_error_code"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "duplicate_of_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "scope_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "cabinet"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "document_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "manifest_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "content_version"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "canonical_manifest"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "confirmation_token"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest_file",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest_file",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest_file",
+          "COLUMN_NAME": "manifest_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest_file",
+          "COLUMN_NAME": "ordinal"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest_file",
+          "COLUMN_NAME": "logical_file_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest_file",
+          "COLUMN_NAME": "file_hash"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest_file",
+          "COLUMN_NAME": "size_bytes"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "scope_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "cabinet"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "policy_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "mode"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "profile_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "max_bytes"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "max_pages"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "paused"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "revision"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "updated_by"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "request_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy_audit",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy_audit",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy_audit",
+          "COLUMN_NAME": "policy_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy_audit",
+          "COLUMN_NAME": "revision"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy_audit",
+          "COLUMN_NAME": "snapshot"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy_audit",
+          "COLUMN_NAME": "actor_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy_audit",
+          "COLUMN_NAME": "request_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_retention_reference",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_retention_reference",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_retention_reference",
+          "COLUMN_NAME": "extraction_link_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_retention_reference",
+          "COLUMN_NAME": "reference_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_retention_reference",
+          "COLUMN_NAME": "consumer"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_retention_reference",
+          "COLUMN_NAME": "external_reference"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_retention_reference",
+          "COLUMN_NAME": "released_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_retention_reference",
+          "COLUMN_NAME": "released_by"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_retention_reference",
+          "COLUMN_NAME": "release_request_id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_artifact",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_artifact",
+          "COLUMN_NAME": "ocr_job_id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_artifact",
+          "COLUMN_NAME": "artifact_type"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_artifact",
+          "COLUMN_NAME": "artifact_path"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_artifact",
+          "COLUMN_NAME": "artifact_hash"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_artifact",
+          "COLUMN_NAME": "size_bytes"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_artifact",
+          "COLUMN_NAME": "mime_type"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_artifact",
+          "COLUMN_NAME": "retention_policy"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_artifact",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_artifact",
+          "COLUMN_NAME": "storage_provider"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_artifact",
+          "COLUMN_NAME": "storage_root_key"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_artifact",
+          "COLUMN_NAME": "relative_path"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "engine_key"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "provider"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "display_name"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "languages"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "timeout_seconds"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "max_parallel_jobs"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "executable_config_json"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "is_active"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "operation_id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "stable_source_id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "input_file_path"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "input_file_hash"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "input_file_size_bytes"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "profile_config_id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "provider"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "status"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "mean_confidence"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "text_length"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "page_count"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "attempt_count"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "error_code"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "error_message"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "selected_config_json"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "started_at"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "finished_at"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "profile_key"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "engine_config_id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "source_kind"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "file_extensions"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "force_ocr"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "redo_ocr"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "skip_text"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "deskew"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "optimize_level"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "min_text_length"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "min_mean_confidence"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "max_file_bytes"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "max_pages"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "output_pdf_mode"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "pdfa_version"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "validate_pdfa"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "pdfa_failure_action"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "retry_policy_json"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "is_active"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_text_chunk",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_text_chunk",
+          "COLUMN_NAME": "ocr_job_id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_text_chunk",
+          "COLUMN_NAME": "artifact_id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_text_chunk",
+          "COLUMN_NAME": "chunk_index"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_text_chunk",
+          "COLUMN_NAME": "chunk_text"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_text_chunk",
+          "COLUMN_NAME": "chunk_hash"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_text_chunk",
+          "COLUMN_NAME": "char_start"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_text_chunk",
+          "COLUMN_NAME": "char_end"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_text_chunk",
+          "COLUMN_NAME": "token_count"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_text_chunk",
+          "COLUMN_NAME": "page_number"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_text_chunk",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_office_artifact",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_office_artifact",
+          "COLUMN_NAME": "office_job_id"
+        },
+        {
+          "TABLE_NAME": "ra_office_artifact",
+          "COLUMN_NAME": "artifact_type"
+        },
+        {
+          "TABLE_NAME": "ra_office_artifact",
+          "COLUMN_NAME": "artifact_path"
+        },
+        {
+          "TABLE_NAME": "ra_office_artifact",
+          "COLUMN_NAME": "storage_provider"
+        },
+        {
+          "TABLE_NAME": "ra_office_artifact",
+          "COLUMN_NAME": "storage_root_key"
+        },
+        {
+          "TABLE_NAME": "ra_office_artifact",
+          "COLUMN_NAME": "relative_path"
+        },
+        {
+          "TABLE_NAME": "ra_office_artifact",
+          "COLUMN_NAME": "artifact_hash"
+        },
+        {
+          "TABLE_NAME": "ra_office_artifact",
+          "COLUMN_NAME": "size_bytes"
+        },
+        {
+          "TABLE_NAME": "ra_office_artifact",
+          "COLUMN_NAME": "mime_type"
+        },
+        {
+          "TABLE_NAME": "ra_office_artifact",
+          "COLUMN_NAME": "retention_policy"
+        },
+        {
+          "TABLE_NAME": "ra_office_artifact",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_office_engine_config",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_office_engine_config",
+          "COLUMN_NAME": "engine_key"
+        },
+        {
+          "TABLE_NAME": "ra_office_engine_config",
+          "COLUMN_NAME": "provider"
+        },
+        {
+          "TABLE_NAME": "ra_office_engine_config",
+          "COLUMN_NAME": "display_name"
+        },
+        {
+          "TABLE_NAME": "ra_office_engine_config",
+          "COLUMN_NAME": "supported_extensions"
+        },
+        {
+          "TABLE_NAME": "ra_office_engine_config",
+          "COLUMN_NAME": "timeout_seconds"
+        },
+        {
+          "TABLE_NAME": "ra_office_engine_config",
+          "COLUMN_NAME": "max_parallel_jobs"
+        },
+        {
+          "TABLE_NAME": "ra_office_engine_config",
+          "COLUMN_NAME": "executable_config_json"
+        },
+        {
+          "TABLE_NAME": "ra_office_engine_config",
+          "COLUMN_NAME": "is_active"
+        },
+        {
+          "TABLE_NAME": "ra_office_engine_config",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_office_engine_config",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "operation_id"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "stable_source_id"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "input_file_path"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "input_file_hash"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "input_file_size_bytes"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "profile_config_id"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "provider"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "status"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "text_length"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "sheet_count"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "page_count"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "converted_file_path"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "attempt_count"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "error_code"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "error_message"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "selected_config_json"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "started_at"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "finished_at"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "profile_key"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "engine_config_id"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "file_extensions"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "enable_text_extraction"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "enable_legacy_conversion"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "max_chars"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "max_worksheets"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "max_rows_per_sheet"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "max_cells_per_row"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "max_converted_file_bytes"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "conversion_timeout_seconds"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "output_document_mode"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "pdfa_version"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "conversion_failure_action"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "retry_policy_json"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "artifact_policy"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "is_active"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_office_text_chunk",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_office_text_chunk",
+          "COLUMN_NAME": "office_job_id"
+        },
+        {
+          "TABLE_NAME": "ra_office_text_chunk",
+          "COLUMN_NAME": "artifact_id"
+        },
+        {
+          "TABLE_NAME": "ra_office_text_chunk",
+          "COLUMN_NAME": "chunk_index"
+        },
+        {
+          "TABLE_NAME": "ra_office_text_chunk",
+          "COLUMN_NAME": "chunk_text"
+        },
+        {
+          "TABLE_NAME": "ra_office_text_chunk",
+          "COLUMN_NAME": "chunk_hash"
+        },
+        {
+          "TABLE_NAME": "ra_office_text_chunk",
+          "COLUMN_NAME": "char_start"
+        },
+        {
+          "TABLE_NAME": "ra_office_text_chunk",
+          "COLUMN_NAME": "char_end"
+        },
+        {
+          "TABLE_NAME": "ra_office_text_chunk",
+          "COLUMN_NAME": "token_count"
+        },
+        {
+          "TABLE_NAME": "ra_office_text_chunk",
+          "COLUMN_NAME": "page_number"
+        },
+        {
+          "TABLE_NAME": "ra_office_text_chunk",
+          "COLUMN_NAME": "created_at"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT ID,DISC,IDEX,PAG,DBT FROM PROTOCOLO ORDER BY ID",
+      "rows": [
+        {
+          "ID": 5006,
+          "DISC": 1,
+          "IDEX": 1,
+          "PAG": 3,
+          "DBT": -1
+        },
+        {
+          "ID": 5007,
+          "DISC": 1,
+          "IDEX": 1,
+          "PAG": 3,
+          "DBT": -1
+        },
+        {
+          "ID": 5008,
+          "DISC": 1,
+          "IDEX": 1,
+          "PAG": 10,
+          "DBT": -10
+        },
+        {
+          "ID": 5009,
+          "DISC": 1,
+          "IDEX": 1,
+          "PAG": 1,
+          "DBT": 5008
+        }
+      ]
+    },
+    {
+      "sql": "SELECT IDRUT,gabinete,ruta_gabi,orden_rut FROM system1rut WHERE gabinete='PROTOCOLO' AND tipo_rut=1 AND Est_rut=1 ORDER BY orden_rut,IDRUT",
+      "rows": [
+        {
+          "IDRUT": 115,
+          "gabinete": "PROTOCOLO",
+          "ruta_gabi": "[RUTA_PRIVADA]",
+          "orden_rut": 0,
+          "routeSha256": "a91c35ab25d8b1dad3b6c43a1da60bd1c3167f297a714d5887fc1cac23a9906b"
+        }
+      ]
+    }
+  ],
+  "cases": [],
+  "sessions": [],
+  "hosts": [],
+  "cleanup": {
+    "ownedHostStopped": true,
+    "verificationFailure": "READ_ONLY_SQL_FAILED",
+    "auditAndDerivedRowsRetained": true
+  },
+  "sources": [
+    {
+      "source": "Tools/e2e-agent/run-scrum509-existing-data.cjs",
+      "file": "sources/run-scrum509-existing-data.cjs",
+      "sha256": "e040d3e27ab6da98713bc40ed500af28d1f9a63a76fa0f968839c8373dc2e6aa"
+    },
+    {
+      "source": "Tools/e2e-agent/src/scrum453PauseOwnedProvider.ps1",
+      "file": "sources/scrum453PauseOwnedProvider.ps1",
+      "sha256": "a245a956d0a565ef1c743dd8e6c6bcde184b4952795dbc5dbf57ba392f48cc32"
+    },
+    {
+      "source": "Tools/e2e-agent/src/scrum509MysqlReadOnly.ps1",
+      "file": "sources/scrum509MysqlReadOnly.ps1",
+      "sha256": "db0b8a562c77a6602fcbb233bd220371ab70972491b65de58f2ddb73f9834a4b"
+    },
+    {
+      "source": "Tools/e2e-agent/src/auth.js",
+      "file": "sources/auth.js",
+      "sha256": "f685cbff5b0211cabf1263213e85d9d103bce16d7af96c3ecb557c2c691d7ccd"
+    },
+    {
+      "source": "Tools/e2e-agent/src/httpClient.js",
+      "file": "sources/httpClient.js",
+      "sha256": "2c072e4b758aba59be34e9d2b56b71777e512ed415d70fbbb9e7f5c164c5414e"
+    }
+  ],
+  "provider": {
+    "executableSha256": "ccd044d6cf16eaaad151260e1fcc5e3e1504cd1b8644e940b4f7ae3e315dd0d3"
+  },
+  "runtimeAssemblies": {
+    "DocuArchi.Api": "ff027afb277a4bb8454ad5707df4f206631ebabb97f3fdea5cd6449c59bbe33b",
+    "DocuArchiCore.Abstractions": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3",
+    "MiApp.Services": "a82b4e5cc0a2bdd5b0c1893eb7c7caeb3e8bf8897c3a388491ba2ce16586baac",
+    "MiApp.Repository": "11d5c471cf72c51bca233453e68feb12f3fe5e8f5808ad3240799c8837e3c8ad",
+    "MiApp.Models": "a844eb54535c55e2f720ac63ef7e1f44ff06b225e5571ff76b1bac9b98803659",
+    "MiApp.DTOs": "dd9470d1b3d7c9737cb4c8abd12f8a5823b5a3c79c40be54ba7373fbfd8ce1d3"
+  },
+  "failedStep": "preflight",
+  "failure": "READ_ONLY_SQL_FAILED",
+  "finishedAtUtc": "2026-12-17T14:19:16.202Z"
+}

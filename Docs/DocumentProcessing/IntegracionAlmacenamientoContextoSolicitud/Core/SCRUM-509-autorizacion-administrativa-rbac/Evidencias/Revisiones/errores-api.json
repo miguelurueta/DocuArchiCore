@@ -1,0 +1,160 @@
+{
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-16T13:09:56.489Z",
+  "scope": "existing_api_errors",
+  "reason": "Migración de guardas y preservación del 403 en nueve APIs existentes; inspección de consumidores/serializador/filtro/factory y ejecución HTTP Production sobre los bytes de los commits locales Services 176877f353dc478750f35cb213b90ca859b10f37 y API 63429a2030f8311455fb74122f11fa2d19b06c0b. Evidencia focal y de integración HTTP; E2E-R/A/D y revisión de candidata final siguen pendientes.",
+  "requirements": [
+    {
+      "id": "ERR-01",
+      "status": "passed",
+      "explanation": "Las respuestas serializadas Production conservan message funcional igual a errors[].UserMessage, Code estable, data null y meta.RequestId; el 403 nuevo por capacidad mantiene STORAGE_PROCESSING_ADMIN_REQUIRED. Las 36 entradas/salidas capturadas muestran estos valores.",
+      "code": {
+        "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingApiErrors.cs",
+        "sha256": "92f22a87d4c6095740edcd61810e748624f906a209ba3bd2b38f5289b375ad8e"
+      },
+      "test": {
+        "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrationHttpTests.cs",
+        "sha256": "cb65a1dd7e259e96a2449805d7645991852b9edd32c6c1b468939a36d18d19bb"
+      },
+      "result": {
+        "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/regresion-integrada.trx",
+        "sha256": "795f36da90882f1df2e52b8c243622f53c4b6e372b10eeb6fb8eb0472672e3d0"
+      },
+      "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
+      "testOutcome": "passed"
+    },
+    {
+      "id": "ERR-02",
+      "status": "passed",
+      "explanation": "La frontera obtiene lookup/command y ActionName reales. La prueba Production de causa conocida observa TechnicalCode y detalle controlado; la desconocida mantiene ambos null, sin inventar causa. El diagnóstico de extracción fallida conserva su causa segura con HTTP 200 de consulta.",
+      "code": {
+        "path": "../DocuArchi.Api/Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingHttpBoundaryAttribute.cs",
+        "sha256": "f55eccc0dfb89fecffe9042253cba74abe9e6e20bc523ba2759feb5963f4ca05"
+      },
+      "test": {
+        "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrationHttpTests.cs",
+        "sha256": "cb65a1dd7e259e96a2449805d7645991852b9edd32c6c1b468939a36d18d19bb"
+      },
+      "result": {
+        "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/regresion-integrada.trx",
+        "sha256": "795f36da90882f1df2e52b8c243622f53c4b6e372b10eeb6fb8eb0472672e3d0"
+      },
+      "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
+      "testOutcome": "passed"
+    },
+    {
+      "id": "ERR-03",
+      "status": "passed",
+      "explanation": "La prueba HTTP de failed-result usa el repositorio real de autorización con resultado fallido del engine doble y Cause interno, sin lanzar desde el engine. La causa reconocida llega a HTTP; la desconocida no inventa detalle. El caso secondary distingue fallo principal y secundario mediante DatabaseOperationDiagnostics y conserva el código principal. Son inyecciones controladas de integración, no fallos E2E sobre datos existentes.",
+      "code": {
+        "path": "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingReadAuthorizationRepository.cs",
+        "sha256": "7684bff6d7b919de824edea34f3c336275e588f7b59b5d2ff3327cb49c9989ff"
+      },
+      "test": {
+        "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrationHttpTests.cs",
+        "sha256": "cb65a1dd7e259e96a2449805d7645991852b9edd32c6c1b468939a36d18d19bb"
+      },
+      "result": {
+        "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/regresion-integrada.trx",
+        "sha256": "795f36da90882f1df2e52b8c243622f53c4b6e372b10eeb6fb8eb0472672e3d0"
+      },
+      "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
+      "testOutcome": "passed"
+    },
+    {
+      "id": "ERR-04",
+      "status": "passed",
+      "explanation": "Se inspeccionó Sanitize: elimina rutas, stack, SQL y secretos antes de truncar a 300. La prueba con password de 400 caracteres conserva SAFE_SUFFIX, y HTTP/logs excluyen los marcadores de SQL, rutas, token, correo y excepción cruda, incluso con una causa de más de 2000 caracteres.",
+      "code": {
+        "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorResponseFactory.cs",
+        "sha256": "ab2e0497d5c5111b7e0cabc371cf9c7ac27a1eb5aa2655e1e264ee42e9ecba38"
+      },
+      "test": {
+        "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrationHttpTests.cs",
+        "sha256": "cb65a1dd7e259e96a2449805d7645991852b9edd32c6c1b468939a36d18d19bb"
+      },
+      "result": {
+        "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/regresion-integrada.trx",
+        "sha256": "795f36da90882f1df2e52b8c243622f53c4b6e372b10eeb6fb8eb0472672e3d0"
+      },
+      "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
+      "testOutcome": "passed"
+    },
+    {
+      "id": "ERR-05",
+      "status": "passed",
+      "explanation": "Las pruebas HTTP observan RequestId idéntico en cuerpo, header y evento; verifican Stage, Operation, ErrorCode, MetaStatus, DurationMs no negativo y UsuarioId 77. El logger recibe campos controlados y Exception null. Los 36 eventos efectivos están preservados en intercambios-http.json.",
+      "code": {
+        "path": "../DocuArchi.Api/Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingHttpBoundaryAttribute.cs",
+        "sha256": "f55eccc0dfb89fecffe9042253cba74abe9e6e20bc523ba2759feb5963f4ca05"
+      },
+      "test": {
+        "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrationHttpTests.cs",
+        "sha256": "cb65a1dd7e259e96a2449805d7645991852b9edd32c6c1b468939a36d18d19bb"
+      },
+      "result": {
+        "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/regresion-integrada.trx",
+        "sha256": "795f36da90882f1df2e52b8c243622f53c4b6e372b10eeb6fb8eb0472672e3d0"
+      },
+      "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
+      "testOutcome": "passed"
+    },
+    {
+      "id": "ERR-06",
+      "status": "passed",
+      "explanation": "El host Kestrel de las 71 pruebas HTTP se construye con EnvironmentName Production. Las respuestas serializadas contienen el diagnóstico seguro sin DeveloperExceptionPage, stdout ni consola frontend. El diagnóstico conocido y la ausencia justificada de causa desconocida se verifican en el cuerpo HTTP.",
+      "code": {
+        "path": "../DocuArchi.Api/Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingHttpBoundaryAttribute.cs",
+        "sha256": "f55eccc0dfb89fecffe9042253cba74abe9e6e20bc523ba2759feb5963f4ca05"
+      },
+      "test": {
+        "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrationHttpTests.cs",
+        "sha256": "cb65a1dd7e259e96a2449805d7645991852b9edd32c6c1b468939a36d18d19bb"
+      },
+      "result": {
+        "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/regresion-integrada.trx",
+        "sha256": "795f36da90882f1df2e52b8c243622f53c4b6e372b10eeb6fb8eb0472672e3d0"
+      },
+      "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
+      "testOutcome": "passed"
+    },
+    {
+      "id": "ERR-07",
+      "status": "passed",
+      "explanation": "Se inspeccionaron Program.cs (PropertyNamingPolicy=null), AppResponses, catálogo, filtro, DTOs y cliente TypeScript documental. La prueba usa esa política real de serialización; compara status/message/Code/UserMessage y once contratos de ruta, 202/Location y validación. El cliente TypeScript es ilustrativo y no se identificó consumidor React de estas rutas; no se declara compatibilidad de clientes externos no observados.",
+      "code": {
+        "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingApiErrors.cs",
+        "sha256": "92f22a87d4c6095740edcd61810e748624f906a209ba3bd2b38f5289b375ad8e"
+      },
+      "test": {
+        "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrationHttpTests.cs",
+        "sha256": "cb65a1dd7e259e96a2449805d7645991852b9edd32c6c1b468939a36d18d19bb"
+      },
+      "result": {
+        "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/regresion-integrada.trx",
+        "sha256": "795f36da90882f1df2e52b8c243622f53c4b6e372b10eeb6fb8eb0472672e3d0"
+      },
+      "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
+      "testOutcome": "passed"
+    },
+    {
+      "id": "ERR-08",
+      "status": "passed",
+      "explanation": "La ejecución actual aprobó 439 pruebas, cero fallos/omisiones, incluidas 71 HTTP Production con 36 denegaciones de la guarda real. Se ejecutaron casos de contrato, causa conocida/desconocida, failed-result, compensación secundaria, sanitización antes de truncado y correlación; TRX y fuentes/binarios están identificados por hash. No se usa compilación o prompt-review como sustituto de estas observaciones ni se acredita E2E pendiente.",
+      "code": {
+        "path": "../DocuArchi.Api/Controllers/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingHttpBoundaryAttribute.cs",
+        "sha256": "f55eccc0dfb89fecffe9042253cba74abe9e6e20bc523ba2759feb5963f4ca05"
+      },
+      "test": {
+        "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrationHttpTests.cs",
+        "sha256": "cb65a1dd7e259e96a2449805d7645991852b9edd32c6c1b468939a36d18d19bb"
+      },
+      "result": {
+        "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Regresion/regresion-integrada.trx",
+        "sha256": "795f36da90882f1df2e52b8c243622f53c4b6e372b10eeb6fb8eb0472672e3d0"
+      },
+      "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~AdministracionClaimsProviderTests|FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~CurrentUserServiceTests\" --artifacts-path .tmp/scrum509-artifacts --logger \"trx;LogFileName=regresion-integrada.trx\" --results-directory .tmp/scrum509-results -v quiet",
+      "testOutcome": "passed"
+    }
+  ]
+}

@@ -1,0 +1,1309 @@
+[
+  {
+    "label": "admin-initial",
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    },
+    "actorId": 141
+  },
+  {
+    "label": "recipient-baseline",
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    },
+    "actorId": 136
+  },
+  {
+    "label": "recipient-baseline-denied-GET-/policy",
+    "method": "GET",
+    "path": "/api/document-processing/storage/policy?gabinete=CORRESPO",
+    "actorId": 136,
+    "sessionReference": "recipient-baseline",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-2"
+    }
+  },
+  {
+    "label": "recipient-baseline-denied-PUT-/policy",
+    "method": "PUT",
+    "path": "/api/document-processing/storage/policy",
+    "actorId": 136,
+    "sessionReference": "recipient-baseline",
+    "body": {
+      "gabinete": "CORRESPO",
+      "mode": "disabled",
+      "expectedRevision": 0
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-3"
+    }
+  },
+  {
+    "label": "recipient-baseline-denied-PUT-/pause",
+    "method": "PUT",
+    "path": "/api/document-processing/storage/pause",
+    "actorId": 136,
+    "sessionReference": "recipient-baseline",
+    "body": {
+      "gabinete": "CORRESPO",
+      "paused": true,
+      "expectedRevision": 0
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-4"
+    }
+  },
+  {
+    "label": "recipient-baseline-denied-GET-/intents",
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=CORRESPO",
+    "actorId": 136,
+    "sessionReference": "recipient-baseline",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-5"
+    }
+  },
+  {
+    "label": "recipient-baseline-denied-GET-/intents/1",
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents/1",
+    "actorId": 136,
+    "sessionReference": "recipient-baseline",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-6"
+    }
+  },
+  {
+    "label": "recipient-baseline-denied-POST-/intents/1/retry",
+    "method": "POST",
+    "path": "/api/document-processing/storage/intents/1/retry",
+    "actorId": 136,
+    "sessionReference": "recipient-baseline",
+    "body": {
+      "expectedRevision": 1,
+      "idempotencyKey": "7381ffaa-35ef-4ec9-b388-c1d31571c354"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-7"
+    }
+  },
+  {
+    "label": "recipient-baseline-denied-POST-/backfills",
+    "method": "POST",
+    "path": "/api/document-processing/storage/backfills",
+    "actorId": 136,
+    "sessionReference": "recipient-baseline",
+    "body": {
+      "gabinete": "CORRESPO",
+      "batchSize": 1,
+      "idempotencyKey": "48171f56-83e8-487a-8c5e-c0ed1465773b"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-8"
+    }
+  },
+  {
+    "label": "recipient-baseline-denied-GET-/operations/ffffffffffffffffffffffffffffffff",
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/ffffffffffffffffffffffffffffffff",
+    "actorId": 136,
+    "sessionReference": "recipient-baseline",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-9"
+    }
+  },
+  {
+    "label": "recipient-baseline-denied-POST-/operations/ffffffffffffffffffffffffffffffff/resume",
+    "method": "POST",
+    "path": "/api/document-processing/storage/operations/ffffffffffffffffffffffffffffffff/resume",
+    "actorId": 136,
+    "sessionReference": "recipient-baseline",
+    "body": {
+      "expectedRevision": 1,
+      "idempotencyKey": "a73867ea-8f44-4096-b620-ba12ed862c34"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-10"
+    }
+  },
+  {
+    "label": "create-profile",
+    "method": "POST",
+    "path": "/api/administracion/seguridad/rbac/perfiles",
+    "actorId": 141,
+    "sessionReference": "admin-initial",
+    "body": {
+      "Codigo": "E2E509_STORAGE_A3698B57483D4B7C",
+      "Nombre": "scrum509-e2ea-a3698b57483d4b7c",
+      "Descripcion": "SCRUM-509 perfil propio de prueba autorizado",
+      "Motivo": "scrum509-e2ea-a3698b57483d4b7c",
+      "EstadoEsperado": "ausente"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-11",
+      "Idempotency-Key": "760c2586-0646-4f8d-8fce-16f347a83053"
+    }
+  },
+  {
+    "label": "impact-activar",
+    "method": "GET",
+    "path": "/api/administracion/seguridad/rbac/perfiles/E2E509_STORAGE_A3698B57483D4B7C?OperacionImpacto=activar",
+    "actorId": 141,
+    "sessionReference": "admin-initial",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-12"
+    }
+  },
+  {
+    "label": "activate-profile",
+    "method": "POST",
+    "path": "/api/administracion/seguridad/rbac/perfiles/E2E509_STORAGE_A3698B57483D4B7C/activar",
+    "actorId": 141,
+    "sessionReference": "admin-initial",
+    "body": {
+      "Motivo": "scrum509-e2ea-a3698b57483d4b7c",
+      "EstadoEsperado": "inactivo",
+      "HuellaImpactoEsperada": "6659a68278b4db35b762ec54580170e267b04ae75261ad6050d4a02afe3ab3bc"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-13",
+      "Idempotency-Key": "629c0c85-bf89-4d1d-9a16-a68020920999"
+    }
+  },
+  {
+    "label": "impact-asignar",
+    "method": "GET",
+    "path": "/api/administracion/seguridad/rbac/perfiles/E2E509_STORAGE_A3698B57483D4B7C?OperacionImpacto=asignar&UsuarioImpactoId=136",
+    "actorId": 141,
+    "sessionReference": "admin-initial",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-14"
+    }
+  },
+  {
+    "label": "assign-membership",
+    "method": "POST",
+    "path": "/api/administracion/seguridad/rbac/usuarios/136/perfiles/E2E509_STORAGE_A3698B57483D4B7C/asignar",
+    "actorId": 141,
+    "sessionReference": "admin-initial",
+    "body": {
+      "Motivo": "scrum509-e2ea-a3698b57483d4b7c",
+      "EstadoEsperado": "ausente",
+      "HuellaImpactoEsperada": "de4e2e34ec3f7d2c786cf1d29b141bcef522d330c540176a210c0f3d503f09ea"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-15",
+      "Idempotency-Key": "db265c81-bff1-4ceb-a4f8-7fc9bbdcc904"
+    }
+  },
+  {
+    "label": "assign-0",
+    "method": "POST",
+    "path": "/api/administracion/seguridad/rbac/perfiles/E2E509_STORAGE_A3698B57483D4B7C/permisos/ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR/asignar",
+    "actorId": 141,
+    "sessionReference": "admin-initial",
+    "body": {
+      "Motivo": "scrum509-e2ea-a3698b57483d4b7c",
+      "EstadoEsperado": "ausente"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-16",
+      "Idempotency-Key": "5cc2ffb0-358b-4546-8aca-793e31ba42c4"
+    }
+  },
+  {
+    "label": "recipient-single-0",
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    },
+    "actorId": 136
+  },
+  {
+    "label": "recipient-single-0-denied-PUT-/policy",
+    "method": "PUT",
+    "path": "/api/document-processing/storage/policy",
+    "actorId": 136,
+    "sessionReference": "recipient-single-0",
+    "body": {
+      "gabinete": "CORRESPO",
+      "mode": "disabled",
+      "expectedRevision": 0
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-18"
+    }
+  },
+  {
+    "label": "recipient-single-0-denied-PUT-/pause",
+    "method": "PUT",
+    "path": "/api/document-processing/storage/pause",
+    "actorId": 136,
+    "sessionReference": "recipient-single-0",
+    "body": {
+      "gabinete": "CORRESPO",
+      "paused": true,
+      "expectedRevision": 0
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-19"
+    }
+  },
+  {
+    "label": "recipient-single-0-denied-POST-/intents/1/retry",
+    "method": "POST",
+    "path": "/api/document-processing/storage/intents/1/retry",
+    "actorId": 136,
+    "sessionReference": "recipient-single-0",
+    "body": {
+      "expectedRevision": 1,
+      "idempotencyKey": "71bede79-19de-42cc-b497-70394e60f574"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-20"
+    }
+  },
+  {
+    "label": "recipient-single-0-denied-POST-/backfills",
+    "method": "POST",
+    "path": "/api/document-processing/storage/backfills",
+    "actorId": 136,
+    "sessionReference": "recipient-single-0",
+    "body": {
+      "gabinete": "CORRESPO",
+      "batchSize": 1,
+      "idempotencyKey": "734bc54c-2f06-4ef8-b737-8acf1cfeca05"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-21"
+    }
+  },
+  {
+    "label": "recipient-single-0-denied-POST-/operations/ffffffffffffffffffffffffffffffff/resume",
+    "method": "POST",
+    "path": "/api/document-processing/storage/operations/ffffffffffffffffffffffffffffffff/resume",
+    "actorId": 136,
+    "sessionReference": "recipient-single-0",
+    "body": {
+      "expectedRevision": 1,
+      "idempotencyKey": "cc858aed-3bac-472e-ad05-37980d750b78"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-22"
+    }
+  },
+  {
+    "label": "consume-single-0",
+    "method": "GET",
+    "path": "/api/document-processing/storage/policy?gabinete=CORRESPO",
+    "actorId": 136,
+    "sessionReference": "recipient-single-0",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-23"
+    }
+  },
+  {
+    "label": "revoke-0",
+    "method": "POST",
+    "path": "/api/administracion/seguridad/rbac/perfiles/E2E509_STORAGE_A3698B57483D4B7C/permisos/ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR/revocar",
+    "actorId": 141,
+    "sessionReference": "admin-initial",
+    "body": {
+      "Motivo": "scrum509-e2ea-a3698b57483d4b7c",
+      "EstadoEsperado": "activo"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-24",
+      "Idempotency-Key": "d24b8ce1-15fc-4476-8163-2e9c99c51575"
+    }
+  },
+  {
+    "label": "recipient-revoked-0",
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    },
+    "actorId": 136
+  },
+  {
+    "label": "recipient-revoked-0-denied-GET-/policy",
+    "method": "GET",
+    "path": "/api/document-processing/storage/policy?gabinete=CORRESPO",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-0",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-26"
+    }
+  },
+  {
+    "label": "recipient-revoked-0-denied-PUT-/policy",
+    "method": "PUT",
+    "path": "/api/document-processing/storage/policy",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-0",
+    "body": {
+      "gabinete": "CORRESPO",
+      "mode": "disabled",
+      "expectedRevision": 0
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-27"
+    }
+  },
+  {
+    "label": "recipient-revoked-0-denied-PUT-/pause",
+    "method": "PUT",
+    "path": "/api/document-processing/storage/pause",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-0",
+    "body": {
+      "gabinete": "CORRESPO",
+      "paused": true,
+      "expectedRevision": 0
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-28"
+    }
+  },
+  {
+    "label": "recipient-revoked-0-denied-GET-/intents",
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=CORRESPO",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-0",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-29"
+    }
+  },
+  {
+    "label": "recipient-revoked-0-denied-GET-/intents/1",
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents/1",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-0",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-30"
+    }
+  },
+  {
+    "label": "recipient-revoked-0-denied-POST-/intents/1/retry",
+    "method": "POST",
+    "path": "/api/document-processing/storage/intents/1/retry",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-0",
+    "body": {
+      "expectedRevision": 1,
+      "idempotencyKey": "b0e60c5c-fdaa-4130-85d2-26b50f9c37f7"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-31"
+    }
+  },
+  {
+    "label": "recipient-revoked-0-denied-POST-/backfills",
+    "method": "POST",
+    "path": "/api/document-processing/storage/backfills",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-0",
+    "body": {
+      "gabinete": "CORRESPO",
+      "batchSize": 1,
+      "idempotencyKey": "108d8572-4576-40a5-acbb-26ffcd78d66b"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-32"
+    }
+  },
+  {
+    "label": "recipient-revoked-0-denied-GET-/operations/ffffffffffffffffffffffffffffffff",
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/ffffffffffffffffffffffffffffffff",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-0",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-33"
+    }
+  },
+  {
+    "label": "recipient-revoked-0-denied-POST-/operations/ffffffffffffffffffffffffffffffff/resume",
+    "method": "POST",
+    "path": "/api/document-processing/storage/operations/ffffffffffffffffffffffffffffffff/resume",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-0",
+    "body": {
+      "expectedRevision": 1,
+      "idempotencyKey": "54607907-d1c2-4028-b44f-931c25dd3a8e"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-34"
+    }
+  },
+  {
+    "label": "old-token-still-valid-0",
+    "method": "GET",
+    "path": "/api/document-processing/storage/policy?gabinete=CORRESPO",
+    "actorId": 136,
+    "sessionReference": "recipient-single-0",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-35"
+    }
+  },
+  {
+    "label": "assign-1",
+    "method": "POST",
+    "path": "/api/administracion/seguridad/rbac/perfiles/E2E509_STORAGE_A3698B57483D4B7C/permisos/ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR/asignar",
+    "actorId": 141,
+    "sessionReference": "admin-initial",
+    "body": {
+      "Motivo": "scrum509-e2ea-a3698b57483d4b7c",
+      "EstadoEsperado": "ausente"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-36",
+      "Idempotency-Key": "f49b64ba-bc06-47f6-ae36-08cd58dfe418"
+    }
+  },
+  {
+    "label": "recipient-single-1",
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    },
+    "actorId": 136
+  },
+  {
+    "label": "recipient-single-1-denied-GET-/policy",
+    "method": "GET",
+    "path": "/api/document-processing/storage/policy?gabinete=CORRESPO",
+    "actorId": 136,
+    "sessionReference": "recipient-single-1",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-38"
+    }
+  },
+  {
+    "label": "recipient-single-1-denied-PUT-/pause",
+    "method": "PUT",
+    "path": "/api/document-processing/storage/pause",
+    "actorId": 136,
+    "sessionReference": "recipient-single-1",
+    "body": {
+      "gabinete": "CORRESPO",
+      "paused": true,
+      "expectedRevision": 0
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-39"
+    }
+  },
+  {
+    "label": "recipient-single-1-denied-GET-/intents",
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=CORRESPO",
+    "actorId": 136,
+    "sessionReference": "recipient-single-1",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-40"
+    }
+  },
+  {
+    "label": "recipient-single-1-denied-GET-/intents/1",
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents/1",
+    "actorId": 136,
+    "sessionReference": "recipient-single-1",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-41"
+    }
+  },
+  {
+    "label": "recipient-single-1-denied-POST-/intents/1/retry",
+    "method": "POST",
+    "path": "/api/document-processing/storage/intents/1/retry",
+    "actorId": 136,
+    "sessionReference": "recipient-single-1",
+    "body": {
+      "expectedRevision": 1,
+      "idempotencyKey": "e00c3cea-92c0-4184-bd9b-0c0038056ed3"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-42"
+    }
+  },
+  {
+    "label": "recipient-single-1-denied-POST-/backfills",
+    "method": "POST",
+    "path": "/api/document-processing/storage/backfills",
+    "actorId": 136,
+    "sessionReference": "recipient-single-1",
+    "body": {
+      "gabinete": "CORRESPO",
+      "batchSize": 1,
+      "idempotencyKey": "1d54284d-cd10-4f06-b2e4-bcf009254c44"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-43"
+    }
+  },
+  {
+    "label": "recipient-single-1-denied-GET-/operations/ffffffffffffffffffffffffffffffff",
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/ffffffffffffffffffffffffffffffff",
+    "actorId": 136,
+    "sessionReference": "recipient-single-1",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-44"
+    }
+  },
+  {
+    "label": "recipient-single-1-denied-POST-/operations/ffffffffffffffffffffffffffffffff/resume",
+    "method": "POST",
+    "path": "/api/document-processing/storage/operations/ffffffffffffffffffffffffffffffff/resume",
+    "actorId": 136,
+    "sessionReference": "recipient-single-1",
+    "body": {
+      "expectedRevision": 1,
+      "idempotencyKey": "ee567729-5eaf-4bb8-8e01-e17da403e336"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-45"
+    }
+  },
+  {
+    "label": "consume-single-1",
+    "method": "PUT",
+    "path": "/api/document-processing/storage/policy",
+    "actorId": 136,
+    "sessionReference": "recipient-single-1",
+    "body": {
+      "gabinete": "CORRESPO",
+      "mode": "disabled",
+      "expectedRevision": 0
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-46"
+    }
+  },
+  {
+    "label": "revoke-1",
+    "method": "POST",
+    "path": "/api/administracion/seguridad/rbac/perfiles/E2E509_STORAGE_A3698B57483D4B7C/permisos/ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR/revocar",
+    "actorId": 141,
+    "sessionReference": "admin-initial",
+    "body": {
+      "Motivo": "scrum509-e2ea-a3698b57483d4b7c",
+      "EstadoEsperado": "activo"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-47",
+      "Idempotency-Key": "719225d0-5b26-4877-8d30-1c6767cf889b"
+    }
+  },
+  {
+    "label": "recipient-revoked-1",
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    },
+    "actorId": 136
+  },
+  {
+    "label": "recipient-revoked-1-denied-GET-/policy",
+    "method": "GET",
+    "path": "/api/document-processing/storage/policy?gabinete=CORRESPO",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-1",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-49"
+    }
+  },
+  {
+    "label": "recipient-revoked-1-denied-PUT-/policy",
+    "method": "PUT",
+    "path": "/api/document-processing/storage/policy",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-1",
+    "body": {
+      "gabinete": "CORRESPO",
+      "mode": "disabled",
+      "expectedRevision": 1
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-50"
+    }
+  },
+  {
+    "label": "recipient-revoked-1-denied-PUT-/pause",
+    "method": "PUT",
+    "path": "/api/document-processing/storage/pause",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-1",
+    "body": {
+      "gabinete": "CORRESPO",
+      "paused": true,
+      "expectedRevision": 1
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-51"
+    }
+  },
+  {
+    "label": "recipient-revoked-1-denied-GET-/intents",
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=CORRESPO",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-1",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-52"
+    }
+  },
+  {
+    "label": "recipient-revoked-1-denied-GET-/intents/1",
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents/1",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-1",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-53"
+    }
+  },
+  {
+    "label": "recipient-revoked-1-denied-POST-/intents/1/retry",
+    "method": "POST",
+    "path": "/api/document-processing/storage/intents/1/retry",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-1",
+    "body": {
+      "expectedRevision": 1,
+      "idempotencyKey": "c9989258-920d-4e91-a4fd-6170d7a11cf4"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-54"
+    }
+  },
+  {
+    "label": "recipient-revoked-1-denied-POST-/backfills",
+    "method": "POST",
+    "path": "/api/document-processing/storage/backfills",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-1",
+    "body": {
+      "gabinete": "CORRESPO",
+      "batchSize": 1,
+      "idempotencyKey": "c3a9a768-96d7-44a0-bd8b-fae06af57ef0"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-55"
+    }
+  },
+  {
+    "label": "recipient-revoked-1-denied-GET-/operations/ffffffffffffffffffffffffffffffff",
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/ffffffffffffffffffffffffffffffff",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-1",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-56"
+    }
+  },
+  {
+    "label": "recipient-revoked-1-denied-POST-/operations/ffffffffffffffffffffffffffffffff/resume",
+    "method": "POST",
+    "path": "/api/document-processing/storage/operations/ffffffffffffffffffffffffffffffff/resume",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-1",
+    "body": {
+      "expectedRevision": 1,
+      "idempotencyKey": "0bf8111e-e589-40ed-9715-0372b174a97e"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-57"
+    }
+  },
+  {
+    "label": "old-token-still-valid-1",
+    "method": "PUT",
+    "path": "/api/document-processing/storage/policy",
+    "actorId": 136,
+    "sessionReference": "recipient-single-1",
+    "body": {
+      "gabinete": "CORRESPO",
+      "mode": "disabled",
+      "expectedRevision": 1
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-58"
+    }
+  },
+  {
+    "label": "assign-2",
+    "method": "POST",
+    "path": "/api/administracion/seguridad/rbac/perfiles/E2E509_STORAGE_A3698B57483D4B7C/permisos/ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR/asignar",
+    "actorId": 141,
+    "sessionReference": "admin-initial",
+    "body": {
+      "Motivo": "scrum509-e2ea-a3698b57483d4b7c",
+      "EstadoEsperado": "ausente"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-59",
+      "Idempotency-Key": "9f48b19d-0061-43fd-9771-78cfe6b12116"
+    }
+  },
+  {
+    "label": "recipient-single-2",
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    },
+    "actorId": 136
+  },
+  {
+    "label": "recipient-single-2-denied-GET-/policy",
+    "method": "GET",
+    "path": "/api/document-processing/storage/policy?gabinete=CORRESPO",
+    "actorId": 136,
+    "sessionReference": "recipient-single-2",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-61"
+    }
+  },
+  {
+    "label": "recipient-single-2-denied-PUT-/policy",
+    "method": "PUT",
+    "path": "/api/document-processing/storage/policy",
+    "actorId": 136,
+    "sessionReference": "recipient-single-2",
+    "body": {
+      "gabinete": "CORRESPO",
+      "mode": "disabled",
+      "expectedRevision": 2
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-62"
+    }
+  },
+  {
+    "label": "recipient-single-2-denied-GET-/intents",
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=CORRESPO",
+    "actorId": 136,
+    "sessionReference": "recipient-single-2",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-63"
+    }
+  },
+  {
+    "label": "recipient-single-2-denied-GET-/intents/1",
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents/1",
+    "actorId": 136,
+    "sessionReference": "recipient-single-2",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-64"
+    }
+  },
+  {
+    "label": "recipient-single-2-denied-GET-/operations/ffffffffffffffffffffffffffffffff",
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/ffffffffffffffffffffffffffffffff",
+    "actorId": 136,
+    "sessionReference": "recipient-single-2",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-65"
+    }
+  },
+  {
+    "label": "consume-single-2",
+    "method": "PUT",
+    "path": "/api/document-processing/storage/pause",
+    "actorId": 136,
+    "sessionReference": "recipient-single-2",
+    "body": {
+      "gabinete": "CORRESPO",
+      "paused": true,
+      "expectedRevision": 2
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-66"
+    }
+  },
+  {
+    "label": "revoke-2",
+    "method": "POST",
+    "path": "/api/administracion/seguridad/rbac/perfiles/E2E509_STORAGE_A3698B57483D4B7C/permisos/ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR/revocar",
+    "actorId": 141,
+    "sessionReference": "admin-initial",
+    "body": {
+      "Motivo": "scrum509-e2ea-a3698b57483d4b7c",
+      "EstadoEsperado": "activo"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-67",
+      "Idempotency-Key": "3b9106f2-ab39-4e96-ac15-1a85dbfaae5c"
+    }
+  },
+  {
+    "label": "recipient-revoked-2",
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    },
+    "actorId": 136
+  },
+  {
+    "label": "recipient-revoked-2-denied-GET-/policy",
+    "method": "GET",
+    "path": "/api/document-processing/storage/policy?gabinete=CORRESPO",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-2",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-69"
+    }
+  },
+  {
+    "label": "recipient-revoked-2-denied-PUT-/policy",
+    "method": "PUT",
+    "path": "/api/document-processing/storage/policy",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-2",
+    "body": {
+      "gabinete": "CORRESPO",
+      "mode": "disabled",
+      "expectedRevision": 3
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-70"
+    }
+  },
+  {
+    "label": "recipient-revoked-2-denied-PUT-/pause",
+    "method": "PUT",
+    "path": "/api/document-processing/storage/pause",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-2",
+    "body": {
+      "gabinete": "CORRESPO",
+      "paused": true,
+      "expectedRevision": 3
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-71"
+    }
+  },
+  {
+    "label": "recipient-revoked-2-denied-GET-/intents",
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=CORRESPO",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-2",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-72"
+    }
+  },
+  {
+    "label": "recipient-revoked-2-denied-GET-/intents/1",
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents/1",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-2",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-73"
+    }
+  },
+  {
+    "label": "recipient-revoked-2-denied-POST-/intents/1/retry",
+    "method": "POST",
+    "path": "/api/document-processing/storage/intents/1/retry",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-2",
+    "body": {
+      "expectedRevision": 1,
+      "idempotencyKey": "d5406141-8029-4ce6-ba36-7fd9c406401a"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-74"
+    }
+  },
+  {
+    "label": "recipient-revoked-2-denied-POST-/backfills",
+    "method": "POST",
+    "path": "/api/document-processing/storage/backfills",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-2",
+    "body": {
+      "gabinete": "CORRESPO",
+      "batchSize": 1,
+      "idempotencyKey": "1b3bb18b-734b-4d22-b814-5f80dc0cc72d"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-75"
+    }
+  },
+  {
+    "label": "recipient-revoked-2-denied-GET-/operations/ffffffffffffffffffffffffffffffff",
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/ffffffffffffffffffffffffffffffff",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-2",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-76"
+    }
+  },
+  {
+    "label": "recipient-revoked-2-denied-POST-/operations/ffffffffffffffffffffffffffffffff/resume",
+    "method": "POST",
+    "path": "/api/document-processing/storage/operations/ffffffffffffffffffffffffffffffff/resume",
+    "actorId": 136,
+    "sessionReference": "recipient-revoked-2",
+    "body": {
+      "expectedRevision": 1,
+      "idempotencyKey": "954113a0-c84e-4e83-8cf0-0e6659e5fe93"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-77"
+    }
+  },
+  {
+    "label": "old-token-still-valid-2",
+    "method": "PUT",
+    "path": "/api/document-processing/storage/pause",
+    "actorId": 136,
+    "sessionReference": "recipient-single-2",
+    "body": {
+      "gabinete": "CORRESPO",
+      "paused": true,
+      "expectedRevision": 3
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-78"
+    }
+  },
+  {
+    "label": "assign-combined-ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR",
+    "method": "POST",
+    "path": "/api/administracion/seguridad/rbac/perfiles/E2E509_STORAGE_A3698B57483D4B7C/permisos/ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR/asignar",
+    "actorId": 141,
+    "sessionReference": "admin-initial",
+    "body": {
+      "Motivo": "scrum509-e2ea-a3698b57483d4b7c",
+      "EstadoEsperado": "inactivo"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-79",
+      "Idempotency-Key": "5caf6e38-745a-4f9f-872a-2fd420b073e9"
+    }
+  },
+  {
+    "label": "assign-combined-ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR",
+    "method": "POST",
+    "path": "/api/administracion/seguridad/rbac/perfiles/E2E509_STORAGE_A3698B57483D4B7C/permisos/ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR/asignar",
+    "actorId": 141,
+    "sessionReference": "admin-initial",
+    "body": {
+      "Motivo": "scrum509-e2ea-a3698b57483d4b7c",
+      "EstadoEsperado": "inactivo"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-80",
+      "Idempotency-Key": "512ce327-c565-4c09-8f45-76e82de9e02e"
+    }
+  },
+  {
+    "label": "assign-combined-ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR",
+    "method": "POST",
+    "path": "/api/administracion/seguridad/rbac/perfiles/E2E509_STORAGE_A3698B57483D4B7C/permisos/ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR/asignar",
+    "actorId": 141,
+    "sessionReference": "admin-initial",
+    "body": {
+      "Motivo": "scrum509-e2ea-a3698b57483d4b7c",
+      "EstadoEsperado": "inactivo"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-81",
+      "Idempotency-Key": "20ff93e0-b5c6-4cfd-8f59-624c52e3c2a9"
+    }
+  },
+  {
+    "label": "recipient-combined",
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    },
+    "actorId": 136
+  },
+  {
+    "label": "consume-combined-0",
+    "method": "GET",
+    "path": "/api/document-processing/storage/policy?gabinete=CORRESPO",
+    "actorId": 136,
+    "sessionReference": "recipient-combined",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-83"
+    }
+  },
+  {
+    "label": "consume-combined-1",
+    "method": "PUT",
+    "path": "/api/document-processing/storage/policy",
+    "actorId": 136,
+    "sessionReference": "recipient-combined",
+    "body": {
+      "gabinete": "CORRESPO",
+      "mode": "disabled",
+      "expectedRevision": 4
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-84"
+    }
+  },
+  {
+    "label": "consume-combined-2",
+    "method": "PUT",
+    "path": "/api/document-processing/storage/pause",
+    "actorId": 136,
+    "sessionReference": "recipient-combined",
+    "body": {
+      "gabinete": "CORRESPO",
+      "paused": true,
+      "expectedRevision": 5
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-85"
+    }
+  },
+  {
+    "label": "concurrent-own-revoke",
+    "method": "POST",
+    "path": "/api/administracion/seguridad/rbac/perfiles/E2E509_STORAGE_A3698B57483D4B7C/permisos/ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR/revocar",
+    "actorId": 141,
+    "sessionReference": "admin-initial",
+    "body": {
+      "Motivo": "scrum509-e2ea-a3698b57483d4b7c",
+      "EstadoEsperado": "activo"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-86",
+      "Idempotency-Key": "6af1b2f4-b90d-49ba-8339-ac4b6e3b86f2"
+    }
+  },
+  {
+    "label": "stale-reversal-rejected",
+    "method": "POST",
+    "path": "/api/administracion/seguridad/rbac/perfiles/E2E509_STORAGE_A3698B57483D4B7C/permisos/ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR/revocar",
+    "actorId": 141,
+    "sessionReference": "admin-initial",
+    "body": {
+      "Motivo": "scrum509-e2ea-a3698b57483d4b7c",
+      "EstadoEsperado": "activo"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-87",
+      "Idempotency-Key": "0fdce3ad-2f00-49c9-b0b0-7b2223a0e13d"
+    }
+  },
+  {
+    "label": "cleanup-revoke-ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR",
+    "method": "POST",
+    "path": "/api/administracion/seguridad/rbac/perfiles/E2E509_STORAGE_A3698B57483D4B7C/permisos/ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR/revocar",
+    "actorId": 141,
+    "sessionReference": "admin-initial",
+    "body": {
+      "Motivo": "scrum509-e2ea-a3698b57483d4b7c",
+      "EstadoEsperado": "activo"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-88",
+      "Idempotency-Key": "465cf307-ab07-4c8a-abbd-bcbae8e4722e"
+    }
+  },
+  {
+    "label": "cleanup-revoke-ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR",
+    "method": "POST",
+    "path": "/api/administracion/seguridad/rbac/perfiles/E2E509_STORAGE_A3698B57483D4B7C/permisos/ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR/revocar",
+    "actorId": 141,
+    "sessionReference": "admin-initial",
+    "body": {
+      "Motivo": "scrum509-e2ea-a3698b57483d4b7c",
+      "EstadoEsperado": "activo"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-89",
+      "Idempotency-Key": "ffaac5db-9f7f-49a9-ac65-dd3d2485dd73"
+    }
+  },
+  {
+    "label": "impact-revocar",
+    "method": "GET",
+    "path": "/api/administracion/seguridad/rbac/perfiles/E2E509_STORAGE_A3698B57483D4B7C?OperacionImpacto=revocar&UsuarioImpactoId=136",
+    "actorId": 141,
+    "sessionReference": "admin-initial",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-90"
+    }
+  },
+  {
+    "label": "cleanup-membership",
+    "method": "POST",
+    "path": "/api/administracion/seguridad/rbac/usuarios/136/perfiles/E2E509_STORAGE_A3698B57483D4B7C/revocar",
+    "actorId": 141,
+    "sessionReference": "admin-initial",
+    "body": {
+      "Motivo": "scrum509-e2ea-a3698b57483d4b7c",
+      "EstadoEsperado": "activo",
+      "HuellaImpactoEsperada": "063a69be96ea4a325a63f0659be824c4402de68a5ca54af07505d16989d5aa9d"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-91",
+      "Idempotency-Key": "1900646f-2924-4e36-9951-bb1b7a38550d"
+    }
+  },
+  {
+    "label": "impact-desactivar",
+    "method": "GET",
+    "path": "/api/administracion/seguridad/rbac/perfiles/E2E509_STORAGE_A3698B57483D4B7C?OperacionImpacto=desactivar",
+    "actorId": 141,
+    "sessionReference": "admin-initial",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-92"
+    }
+  },
+  {
+    "label": "cleanup-profile",
+    "method": "POST",
+    "path": "/api/administracion/seguridad/rbac/perfiles/E2E509_STORAGE_A3698B57483D4B7C/desactivar",
+    "actorId": 141,
+    "sessionReference": "admin-initial",
+    "body": {
+      "Motivo": "scrum509-e2ea-a3698b57483d4b7c",
+      "EstadoEsperado": "activo",
+      "HuellaImpactoEsperada": "d2dd601339f7583856c8e98e9e1666084f311bf2bf27bc8d37dcb65feb5f23e3"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-93",
+      "Idempotency-Key": "d0311bf7-dc04-4740-8955-33fba151e369"
+    }
+  },
+  {
+    "label": "cleanup-policy-inherit",
+    "method": "PUT",
+    "path": "/api/document-processing/storage/policy",
+    "actorId": 141,
+    "sessionReference": "admin-initial",
+    "body": {
+      "gabinete": "CORRESPO",
+      "mode": "inherit",
+      "expectedRevision": 6
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-94"
+    }
+  },
+  {
+    "label": "cleanup-unpause",
+    "method": "PUT",
+    "path": "/api/document-processing/storage/pause",
+    "actorId": 141,
+    "sessionReference": "admin-initial",
+    "body": {
+      "gabinete": "CORRESPO",
+      "paused": false,
+      "expectedRevision": 7
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-95"
+    }
+  },
+  {
+    "label": "recipient-after-cleanup",
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    },
+    "actorId": 136
+  },
+  {
+    "label": "cleanup-login-denied",
+    "method": "GET",
+    "path": "/api/document-processing/storage/policy?gabinete=CORRESPO",
+    "actorId": 136,
+    "sessionReference": "recipient-after-cleanup",
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ea-a3698b57483d4b7c-97"
+    }
+  }
+]

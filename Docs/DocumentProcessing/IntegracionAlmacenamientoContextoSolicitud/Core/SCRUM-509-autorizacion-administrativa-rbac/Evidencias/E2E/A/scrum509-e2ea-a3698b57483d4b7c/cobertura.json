@@ -1,0 +1,66 @@
+{
+  "kind": "normal_login_rbac_assignment_consumption_revocation_same_source",
+  "status": "passed",
+  "cases": 6,
+  "http": 98,
+  "normalLogins": 10,
+  "database": "docuarchi",
+  "actor": 141,
+  "recipient": 136,
+  "profileId": 10,
+  "profile": "E2E509_STORAGE_A3698B57483D4B7C",
+  "scope": "scrum509-rbac-a3698b57483d4b7c",
+  "capabilities": [
+    {
+      "id": "capability-0",
+      "capability": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR",
+      "apiAssigned": true,
+      "normalLogin": true,
+      "consumerSucceeded": true,
+      "newLoginDeniedAfterRevocation": true,
+      "originalJwtStillValid": true,
+      "status": "passed"
+    },
+    {
+      "id": "capability-1",
+      "capability": "ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR",
+      "apiAssigned": true,
+      "normalLogin": true,
+      "consumerSucceeded": true,
+      "newLoginDeniedAfterRevocation": true,
+      "originalJwtStillValid": true,
+      "status": "passed"
+    },
+    {
+      "id": "capability-2",
+      "capability": "ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR",
+      "apiAssigned": true,
+      "normalLogin": true,
+      "consumerSucceeded": true,
+      "newLoginDeniedAfterRevocation": true,
+      "originalJwtStillValid": true,
+      "status": "passed"
+    }
+  ],
+  "allowedConsumption": [
+    "GET policy",
+    "PUT policy",
+    "PUT pause"
+  ],
+  "denials": "Nine valid administrative routes after each revocation; incorrect-capability matrix before consumption",
+  "cleanup": {
+    "ownProfileAndMembershipInactive": true,
+    "ownGrantsInactive": true,
+    "overrideInheritUnpaused": true,
+    "auditRetained": true,
+    "rbacAuditEvents": 17,
+    "policyAuditEvents": 8,
+    "preexistingRowsUnchanged": true,
+    "hostStopped": true
+  },
+  "limits": [
+    "Does not execute business documents or durable retry/backfill/resume",
+    "Does not certify E2E-D",
+    "RBAC context and storage scope configured only in owned Production host; appsettings unchanged"
+  ]
+}

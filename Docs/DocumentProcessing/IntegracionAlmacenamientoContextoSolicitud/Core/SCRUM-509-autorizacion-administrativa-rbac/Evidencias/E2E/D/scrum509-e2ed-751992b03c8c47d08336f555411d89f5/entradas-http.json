@@ -1,0 +1,1011 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/documents/5009/text?gabinete=PROTOCOLO",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-3"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/search?gabinete=PROTOCOLO&documentId=5009&query=%5BTEXTO_PRIVADO%5D&pageSize=1",
+    "querySha256": "02580249aeb5dc3acabe1072d62bda66b60dd55bf6f6dafd301e75ea845d28a4",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-4"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/documents/5009/text?gabinete=PROTOCOLO",
+    "actorId": 136,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-5"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/search?gabinete=PROTOCOLO&documentId=5009&query=%5BTEXTO_PRIVADO%5D&pageSize=1",
+    "querySha256": "02580249aeb5dc3acabe1072d62bda66b60dd55bf6f6dafd301e75ea845d28a4",
+    "actorId": 136,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-6"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/documents/5009/text?gabinete=PROTOCOLO",
+    "actorId": 140,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-7"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/search?gabinete=PROTOCOLO&documentId=5009&query=%5BTEXTO_PRIVADO%5D&pageSize=1",
+    "querySha256": "02580249aeb5dc3acabe1072d62bda66b60dd55bf6f6dafd301e75ea845d28a4",
+    "actorId": 140,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-8"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/policy?gabinete=PROTOCOLO",
+    "actorId": 136,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-9"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/policy?gabinete=PROTOCOLO",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-10"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/document-processing/storage/policy",
+    "actorId": 141,
+    "body": {
+      "gabinete": "PROTOCOLO",
+      "mode": "enabled",
+      "profileKey": "image-raster-default",
+      "expectedRevision": 0
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-11"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/document-processing/storage/pause",
+    "actorId": 141,
+    "body": {
+      "gabinete": "PROTOCOLO",
+      "paused": true,
+      "expectedRevision": 1
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-12"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/document-processing/storage/policy",
+    "actorId": 141,
+    "body": {
+      "gabinete": "PROTOCOLO",
+      "mode": "disabled",
+      "expectedRevision": 1
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-13"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/document-processing/storage/backfills",
+    "actorId": 141,
+    "body": {
+      "gabinete": "PROTOCOLO",
+      "batchSize": 1,
+      "idempotencyKey": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-backfill"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-14"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/document-processing/storage/backfills",
+    "actorId": 141,
+    "body": {
+      "gabinete": "PROTOCOLO",
+      "batchSize": 1,
+      "idempotencyKey": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-backfill"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-15"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-16"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-17"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/document-processing/storage/pause",
+    "actorId": 141,
+    "body": {
+      "gabinete": "PROTOCOLO",
+      "paused": false,
+      "expectedRevision": 2
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-18"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-19"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b/resume",
+    "actorId": 141,
+    "body": {
+      "expectedRevision": 1,
+      "idempotencyKey": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-resume"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-20"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b/resume",
+    "actorId": 141,
+    "body": {
+      "expectedRevision": 1,
+      "idempotencyKey": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-resume"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-21"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-22"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-23"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-24"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-25"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-26"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-27"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-28"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-29"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-30"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-31"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-32"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-33"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-34"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-35"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-36"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-37"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-38"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-39"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-40"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-41"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-42"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-43"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-44"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-45"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-46"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-47"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-48"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-49"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-50"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-51"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-52"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-53"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-54"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-55"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-56"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-57"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-58"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-59"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-60"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-61"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-62"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-63"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-64"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-65"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-66"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-67"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-68"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-69"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-70"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-71"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-72"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-73"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-74"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-75"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-76"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-77"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-78"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-79"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-80"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-81"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-82"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-83"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-84"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-85"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-86"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-87"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-88"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-89"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-90"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-91"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/c4c48db53a3c46b2bcd7512d3d5fc77b",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-92"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents?gabinete=PROTOCOLO&pageSize=25",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-93"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/intents/6",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-94"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/document-processing/storage/intents/6/retry",
+    "actorId": 141,
+    "body": {
+      "expectedRevision": 6,
+      "idempotencyKey": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-retry"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-95"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/document-processing/storage/intents/6/retry",
+    "actorId": 141,
+    "body": {
+      "expectedRevision": 6,
+      "idempotencyKey": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-retry"
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-96"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/operations/b92c26c704744e11bfa2261632ca07d4",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-97"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/documents/5009/text?gabinete=PROTOCOLO",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-98"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/search?gabinete=PROTOCOLO&documentId=5009&query=%5BTEXTO_PRIVADO%5D&pageSize=1",
+    "querySha256": "dbb6b7445420439cb718c54758b36a7786e639e31f5d7cd6fd09e2de293fdb6a",
+    "actorId": 141,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-99"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/documents/5009/text?gabinete=PROTOCOLO",
+    "actorId": 136,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-100"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/search?gabinete=PROTOCOLO&documentId=5009&query=%5BTEXTO_PRIVADO%5D&pageSize=1",
+    "querySha256": "dbb6b7445420439cb718c54758b36a7786e639e31f5d7cd6fd09e2de293fdb6a",
+    "actorId": 136,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-101"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/documents/5009/text?gabinete=PROTOCOLO",
+    "actorId": 140,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-102"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/search?gabinete=PROTOCOLO&documentId=5009&query=%5BTEXTO_PRIVADO%5D&pageSize=1",
+    "querySha256": "02580249aeb5dc3acabe1072d62bda66b60dd55bf6f6dafd301e75ea845d28a4",
+    "actorId": 140,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-103"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/document-processing/storage/policy",
+    "actorId": 141,
+    "body": {
+      "gabinete": "PROTOCOLO",
+      "mode": "inherit",
+      "profileKey": null,
+      "expectedRevision": 3
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-104"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/document-processing/storage/pause",
+    "actorId": 141,
+    "body": {
+      "gabinete": "PROTOCOLO",
+      "paused": false,
+      "expectedRevision": 4
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-105"
+    }
+  }
+]

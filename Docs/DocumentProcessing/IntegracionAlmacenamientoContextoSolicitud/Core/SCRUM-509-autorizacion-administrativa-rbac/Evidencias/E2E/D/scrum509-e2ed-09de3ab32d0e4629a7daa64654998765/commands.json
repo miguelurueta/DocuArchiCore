@@ -1,0 +1,44 @@
+{
+  "actual": {
+    "executable": "C:\\Program Files\\nodejs\\node.exe",
+    "arguments": [
+      "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\run-scrum509-existing-data.cjs",
+      "--live",
+      "--authorized-shared-test"
+    ],
+    "cwd": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore"
+  },
+  "issue": "SCRUM-509",
+  "runId": "scrum509-e2ed-09de3ab32d0e4629a7daa64654998765",
+  "scope": "scrum509-e2ed-protocolo-a7daa64654998765",
+  "cabinet": "PROTOCOLO",
+  "documentIds": [
+    5006,
+    5007,
+    5008,
+    5009
+  ],
+  "database": "docuarchi",
+  "port": 3306,
+  "actor": 141,
+  "readers": [
+    136,
+    140
+  ],
+  "maximumDocuments": 4,
+  "batchSize": 1,
+  "maximumMinutes": 15,
+  "approvedPlanSha256": "aca46792ebcdf6e90329c2f737dd91016f95952c7b28af32e1ba5a7800adc4e9",
+  "approvalContext": "User: continua, after the concrete PROTOCOLO plan and authorization question; this is execution approval, not OpenSpec approval",
+  "commands": [
+    "policy",
+    "pause",
+    "one backfill with replay",
+    "one resume with replay",
+    "at most one retry with replay"
+  ],
+  "originals": "read only",
+  "schemaChanges": false,
+  "rbacChanges": false,
+  "workers": "owned API, OCR DA only; no other producers during the authorized window"
+}

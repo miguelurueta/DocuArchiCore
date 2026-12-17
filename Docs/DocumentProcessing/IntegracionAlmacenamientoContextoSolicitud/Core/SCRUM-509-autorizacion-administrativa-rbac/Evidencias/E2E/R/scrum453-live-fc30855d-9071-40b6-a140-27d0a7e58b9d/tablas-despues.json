@@ -1,0 +1,776 @@
+[
+  {
+    "table": "permisos_usuarios_gabinetes",
+    "columns": [
+      "USUARIOS_DA_Clave_Usuario",
+      "NOMBRE_GABINETE",
+      "CONSULTA_IMAGEN"
+    ],
+    "sql": "SELECT `USUARIOS_DA_Clave_Usuario`,`NOMBRE_GABINETE`,`CONSULTA_IMAGEN` FROM `permisos_usuarios_gabinetes` ORDER BY `USUARIOS_DA_Clave_Usuario`,`NOMBRE_GABINETE`,`CONSULTA_IMAGEN`",
+    "rows": [
+      {
+        "USUARIOS_DA_Clave_Usuario": 42,
+        "NOMBRE_GABINETE": "ra_e2e453_documents",
+        "CONSULTA_IMAGEN": 1
+      },
+      {
+        "USUARIOS_DA_Clave_Usuario": 42,
+        "NOMBRE_GABINETE": "ra_e2e453_hidden",
+        "CONSULTA_IMAGEN": 1
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_job",
+    "columns": [
+      "id",
+      "operation_id",
+      "status",
+      "created_at",
+      "updated_at"
+    ],
+    "sql": "SELECT `id`,`operation_id`,`status`,`created_at`,`updated_at` FROM `ra_docproc_job` ORDER BY `id`,`operation_id`,`status`,`created_at`,`updated_at`",
+    "rows": [
+      {
+        "id": 1,
+        "operation_id": "storage-dispatch:bb1b4fdc03b579882adaa90b32e1793080118852e10557b7bba8e369f1068cb9",
+        "status": "ready",
+        "created_at": "2026-12-16 11:55:02.000000",
+        "updated_at": "2026-12-16 11:55:05.000000"
+      },
+      {
+        "id": 2,
+        "operation_id": "storage-dispatch:d193ad120ac8fd8eea8b486212ee0aa9596f807c6829f166c04e6bf91b4f5d9a",
+        "status": "ready",
+        "created_at": "2026-12-16 11:55:12.000000",
+        "updated_at": "2026-12-16 11:55:14.000000"
+      },
+      {
+        "id": 3,
+        "operation_id": "storage-dispatch:9a84866d0d6228669ee067802fbf0478ac292d543660c74a63aeb973f310d920",
+        "status": "ready",
+        "created_at": "2026-12-16 11:55:20.000000",
+        "updated_at": "2026-12-16 11:55:20.000000"
+      },
+      {
+        "id": 4,
+        "operation_id": "storage-dispatch:5ffa69c1167d69ea02363c47d97d3470d35a6ed55ea61f76f53d7ca765401738",
+        "status": "ready",
+        "created_at": "2026-12-16 11:55:49.000000",
+        "updated_at": "2026-12-16 11:55:51.000000"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_admin_operation",
+    "columns": [
+      "id",
+      "operation_id",
+      "scope_key",
+      "cabinet",
+      "kind",
+      "target_id",
+      "status",
+      "actor_id",
+      "request_id",
+      "created_at",
+      "updated_at"
+    ],
+    "sql": "SELECT `id`,`operation_id`,`scope_key`,`cabinet`,`kind`,`target_id`,`status`,`actor_id`,`request_id`,`created_at`,`updated_at` FROM `ra_docproc_storage_admin_operation` ORDER BY `id`,`operation_id`,`scope_key`,`cabinet`,`kind`,`target_id`,`status`,`actor_id`,`request_id`,`created_at`,`updated_at`",
+    "rows": [
+      {
+        "id": 1,
+        "operation_id": "2749b53f1669423f809bafb976ae6851",
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "cabinet": "ra_e2e453_documents",
+        "kind": "backfill",
+        "target_id": null,
+        "status": "paused",
+        "actor_id": 7,
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-73",
+        "created_at": "2026-12-16 11:55:38.000000",
+        "updated_at": null
+      },
+      {
+        "id": 2,
+        "operation_id": "3ea590e734224b138c9bf3984dd490fb",
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "cabinet": "ra_e2e453_documents",
+        "kind": "resume",
+        "target_id": 1,
+        "status": "paused",
+        "actor_id": 7,
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-82",
+        "created_at": "2026-12-16 11:55:39.000000",
+        "updated_at": null
+      },
+      {
+        "id": 3,
+        "operation_id": "cd64d4cd1f614578b82559dd6cb0b91e",
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "cabinet": "ra_e2e453_documents",
+        "kind": "resume",
+        "target_id": 1,
+        "status": "accepted",
+        "actor_id": 7,
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-86",
+        "created_at": "2026-12-16 11:55:40.000000",
+        "updated_at": null
+      },
+      {
+        "id": 4,
+        "operation_id": "68a8464c869044e794868c8a413b01d2",
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "cabinet": "ra_e2e453_documents",
+        "kind": "resume",
+        "target_id": 1,
+        "status": "accepted",
+        "actor_id": 7,
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-114",
+        "created_at": "2026-12-16 11:55:45.000000",
+        "updated_at": null
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_backfill",
+    "columns": [
+      "id",
+      "scope_key",
+      "cabinet",
+      "status",
+      "checkpoint_version",
+      "last_document_id",
+      "upper_document_id",
+      "processed_count",
+      "skipped_count",
+      "failed_count",
+      "revision",
+      "last_error_code",
+      "actor_id",
+      "request_id",
+      "created_at",
+      "updated_at"
+    ],
+    "sql": "SELECT `id`,`scope_key`,`cabinet`,`status`,`checkpoint_version`,`last_document_id`,`upper_document_id`,`processed_count`,`skipped_count`,`failed_count`,`revision`,`last_error_code`,`actor_id`,`request_id`,`created_at`,`updated_at` FROM `ra_docproc_storage_backfill` ORDER BY `id`,`scope_key`,`cabinet`,`status`,`checkpoint_version`,`last_document_id`,`upper_document_id`,`processed_count`,`skipped_count`,`failed_count`,`revision`,`last_error_code`,`actor_id`,`request_id`,`created_at`,`updated_at`",
+    "rows": [
+      {
+        "id": 1,
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "cabinet": "ra_e2e453_documents",
+        "status": "completed",
+        "checkpoint_version": 1,
+        "last_document_id": 700004,
+        "upper_document_id": 700004,
+        "processed_count": 0,
+        "skipped_count": 3,
+        "failed_count": 0,
+        "revision": 12,
+        "last_error_code": null,
+        "actor_id": 7,
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-114",
+        "created_at": "2026-12-16 11:55:38.000000",
+        "updated_at": "2026-12-16 11:55:47.000000"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_dispatch",
+    "columns": [
+      "id",
+      "intent_id",
+      "manifest_file_id",
+      "docproc_job_id",
+      "ocr_job_id",
+      "office_job_id",
+      "status",
+      "revision",
+      "created_at",
+      "updated_at"
+    ],
+    "sql": "SELECT `id`,`intent_id`,`manifest_file_id`,`docproc_job_id`,`ocr_job_id`,`office_job_id`,`status`,`revision`,`created_at`,`updated_at` FROM `ra_docproc_storage_dispatch` ORDER BY `id`,`intent_id`,`manifest_file_id`,`docproc_job_id`,`ocr_job_id`,`office_job_id`,`status`,`revision`,`created_at`,`updated_at`",
+    "rows": [
+      {
+        "id": 1,
+        "intent_id": 1,
+        "manifest_file_id": 1,
+        "docproc_job_id": 1,
+        "ocr_job_id": 1,
+        "office_job_id": null,
+        "status": "queued",
+        "revision": 1,
+        "created_at": "2026-12-16 11:55:02.000000",
+        "updated_at": null
+      },
+      {
+        "id": 2,
+        "intent_id": 2,
+        "manifest_file_id": 2,
+        "docproc_job_id": 2,
+        "ocr_job_id": 2,
+        "office_job_id": null,
+        "status": "queued",
+        "revision": 1,
+        "created_at": "2026-12-16 11:55:12.000000",
+        "updated_at": null
+      },
+      {
+        "id": 3,
+        "intent_id": 3,
+        "manifest_file_id": 3,
+        "docproc_job_id": 3,
+        "ocr_job_id": null,
+        "office_job_id": 1,
+        "status": "queued",
+        "revision": 1,
+        "created_at": "2026-12-16 11:55:20.000000",
+        "updated_at": null
+      },
+      {
+        "id": 4,
+        "intent_id": 4,
+        "manifest_file_id": 4,
+        "docproc_job_id": 4,
+        "ocr_job_id": 3,
+        "office_job_id": null,
+        "status": "queued",
+        "revision": 1,
+        "created_at": "2026-12-16 11:55:49.000000",
+        "updated_at": null
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_dispatch_attempt",
+    "columns": [
+      "id",
+      "intent_id",
+      "scope_key",
+      "profile_key",
+      "status",
+      "request_id",
+      "last_error_code"
+    ],
+    "sql": "SELECT `id`,`intent_id`,`scope_key`,`profile_key`,`status`,`request_id`,`last_error_code` FROM `ra_docproc_storage_dispatch_attempt` ORDER BY `id`,`intent_id`,`scope_key`,`profile_key`,`status`,`request_id`,`last_error_code`",
+    "rows": [
+      {
+        "id": 1,
+        "intent_id": 1,
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "profile_key": "scrum453-live",
+        "status": "completed",
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-scanned-pdf",
+        "last_error_code": null
+      },
+      {
+        "id": 2,
+        "intent_id": 1,
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "profile_key": "scrum453-live",
+        "status": "completed",
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-scanned-pdf",
+        "last_error_code": null
+      },
+      {
+        "id": 3,
+        "intent_id": 1,
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "profile_key": "scrum453-live",
+        "status": "completed",
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-scanned-pdf",
+        "last_error_code": null
+      },
+      {
+        "id": 4,
+        "intent_id": 1,
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "profile_key": "scrum453-live",
+        "status": "completed",
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-scanned-pdf",
+        "last_error_code": null
+      },
+      {
+        "id": 5,
+        "intent_id": 1,
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "profile_key": "scrum453-live",
+        "status": "completed",
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-scanned-pdf",
+        "last_error_code": null
+      },
+      {
+        "id": 6,
+        "intent_id": 2,
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "profile_key": "scrum453-live",
+        "status": "completed",
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-textual-pdf",
+        "last_error_code": null
+      },
+      {
+        "id": 7,
+        "intent_id": 2,
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "profile_key": "scrum453-live",
+        "status": "completed",
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-textual-pdf",
+        "last_error_code": null
+      },
+      {
+        "id": 8,
+        "intent_id": 2,
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "profile_key": "scrum453-live",
+        "status": "completed",
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-textual-pdf",
+        "last_error_code": null
+      },
+      {
+        "id": 9,
+        "intent_id": 3,
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "profile_key": "scrum453-live",
+        "status": "completed",
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-office-docx",
+        "last_error_code": null
+      },
+      {
+        "id": 10,
+        "intent_id": 3,
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "profile_key": "scrum453-live",
+        "status": "completed",
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-office-docx",
+        "last_error_code": null
+      },
+      {
+        "id": 11,
+        "intent_id": 4,
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "profile_key": "scrum453-live",
+        "status": "completed",
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-timeout",
+        "last_error_code": null
+      },
+      {
+        "id": 12,
+        "intent_id": 4,
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "profile_key": "scrum453-live",
+        "status": "completed",
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-timeout",
+        "last_error_code": null
+      },
+      {
+        "id": 13,
+        "intent_id": 4,
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "profile_key": "scrum453-live",
+        "status": "completed",
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-timeout",
+        "last_error_code": null
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_extraction_link",
+    "columns": [
+      "id",
+      "created_at",
+      "intent_id",
+      "manifest_file_id",
+      "docproc_job_id"
+    ],
+    "sql": "SELECT `id`,`created_at`,`intent_id`,`manifest_file_id`,`docproc_job_id` FROM `ra_docproc_storage_extraction_link` ORDER BY `id`,`created_at`,`intent_id`,`manifest_file_id`,`docproc_job_id`",
+    "rows": [
+      {
+        "id": 1,
+        "created_at": "2026-12-16 11:55:02.000000",
+        "intent_id": 1,
+        "manifest_file_id": 1,
+        "docproc_job_id": 1
+      },
+      {
+        "id": 6,
+        "created_at": "2026-12-16 11:55:05.000000",
+        "intent_id": 1,
+        "manifest_file_id": 1,
+        "docproc_job_id": 1
+      },
+      {
+        "id": 7,
+        "created_at": "2026-12-16 11:55:12.000000",
+        "intent_id": 2,
+        "manifest_file_id": 2,
+        "docproc_job_id": 2
+      },
+      {
+        "id": 10,
+        "created_at": "2026-12-16 11:55:14.000000",
+        "intent_id": 2,
+        "manifest_file_id": 2,
+        "docproc_job_id": 2
+      },
+      {
+        "id": 11,
+        "created_at": "2026-12-16 11:55:20.000000",
+        "intent_id": 3,
+        "manifest_file_id": 3,
+        "docproc_job_id": 3
+      },
+      {
+        "id": 13,
+        "created_at": "2026-12-16 11:55:21.000000",
+        "intent_id": 3,
+        "manifest_file_id": 3,
+        "docproc_job_id": 3
+      },
+      {
+        "id": 14,
+        "created_at": "2026-12-16 11:55:49.000000",
+        "intent_id": 4,
+        "manifest_file_id": 4,
+        "docproc_job_id": 4
+      },
+      {
+        "id": 17,
+        "created_at": "2026-12-16 11:55:51.000000",
+        "intent_id": 4,
+        "manifest_file_id": 4,
+        "docproc_job_id": 4
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_intent",
+    "columns": [
+      "id",
+      "created_at",
+      "scope_key",
+      "cabinet",
+      "document_id",
+      "manifest_id",
+      "profile_key",
+      "request_id",
+      "status",
+      "revision",
+      "last_error_code",
+      "updated_at"
+    ],
+    "sql": "SELECT `id`,`created_at`,`scope_key`,`cabinet`,`document_id`,`manifest_id`,`profile_key`,`request_id`,`status`,`revision`,`last_error_code`,`updated_at` FROM `ra_docproc_storage_intent` ORDER BY `id`,`created_at`,`scope_key`,`cabinet`,`document_id`,`manifest_id`,`profile_key`,`request_id`,`status`,`revision`,`last_error_code`,`updated_at`",
+    "rows": [
+      {
+        "id": 1,
+        "created_at": "2026-12-16 11:54:58.000000",
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "cabinet": "ra_e2e453_documents",
+        "document_id": 700002,
+        "manifest_id": 1,
+        "profile_key": "scrum453-live",
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-scanned-pdf",
+        "status": "completed",
+        "revision": 12,
+        "last_error_code": null,
+        "updated_at": "2026-12-16 11:55:05.000000"
+      },
+      {
+        "id": 2,
+        "created_at": "2026-12-16 11:55:11.000000",
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "cabinet": "ra_e2e453_documents",
+        "document_id": 700003,
+        "manifest_id": 2,
+        "profile_key": "scrum453-live",
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-textual-pdf",
+        "status": "completed",
+        "revision": 8,
+        "last_error_code": null,
+        "updated_at": "2026-12-16 11:55:14.000000"
+      },
+      {
+        "id": 3,
+        "created_at": "2026-12-16 11:55:20.000000",
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "cabinet": "ra_e2e453_documents",
+        "document_id": 700004,
+        "manifest_id": 3,
+        "profile_key": "scrum453-live",
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-office-docx",
+        "status": "completed",
+        "revision": 6,
+        "last_error_code": null,
+        "updated_at": "2026-12-16 11:55:21.000000"
+      },
+      {
+        "id": 4,
+        "created_at": "2026-12-16 11:55:49.000000",
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "cabinet": "ra_e2e453_documents",
+        "document_id": 700005,
+        "manifest_id": 4,
+        "profile_key": "scrum453-live",
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-timeout",
+        "status": "completed",
+        "revision": 8,
+        "last_error_code": null,
+        "updated_at": "2026-12-16 11:55:51.000000"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_manifest",
+    "columns": [
+      "id",
+      "created_at",
+      "scope_key",
+      "cabinet",
+      "document_id"
+    ],
+    "sql": "SELECT `id`,`created_at`,`scope_key`,`cabinet`,`document_id` FROM `ra_docproc_storage_manifest` ORDER BY `id`,`created_at`,`scope_key`,`cabinet`,`document_id`",
+    "rows": [
+      {
+        "id": 1,
+        "created_at": "2026-12-16 11:54:58.000000",
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "cabinet": "ra_e2e453_documents",
+        "document_id": 700002
+      },
+      {
+        "id": 2,
+        "created_at": "2026-12-16 11:55:11.000000",
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "cabinet": "ra_e2e453_documents",
+        "document_id": 700003
+      },
+      {
+        "id": 3,
+        "created_at": "2026-12-16 11:55:20.000000",
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "cabinet": "ra_e2e453_documents",
+        "document_id": 700004
+      },
+      {
+        "id": 4,
+        "created_at": "2026-12-16 11:55:49.000000",
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "cabinet": "ra_e2e453_documents",
+        "document_id": 700005
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_manifest_file",
+    "columns": [
+      "id",
+      "created_at",
+      "manifest_id"
+    ],
+    "sql": "SELECT `id`,`created_at`,`manifest_id` FROM `ra_docproc_storage_manifest_file` ORDER BY `id`,`created_at`,`manifest_id`",
+    "rows": [
+      {
+        "id": 1,
+        "created_at": "2026-12-16 11:54:58.000000",
+        "manifest_id": 1
+      },
+      {
+        "id": 2,
+        "created_at": "2026-12-16 11:55:11.000000",
+        "manifest_id": 2
+      },
+      {
+        "id": 3,
+        "created_at": "2026-12-16 11:55:20.000000",
+        "manifest_id": 3
+      },
+      {
+        "id": 4,
+        "created_at": "2026-12-16 11:55:49.000000",
+        "manifest_id": 4
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_policy",
+    "columns": [
+      "id",
+      "created_at",
+      "scope_key",
+      "cabinet",
+      "mode",
+      "profile_key",
+      "paused",
+      "revision",
+      "updated_at",
+      "updated_by",
+      "request_id"
+    ],
+    "sql": "SELECT `id`,`created_at`,`scope_key`,`cabinet`,`mode`,`profile_key`,`paused`,`revision`,`updated_at`,`updated_by`,`request_id` FROM `ra_docproc_storage_policy` ORDER BY `id`,`created_at`,`scope_key`,`cabinet`,`mode`,`profile_key`,`paused`,`revision`,`updated_at`,`updated_by`,`request_id`",
+    "rows": [
+      {
+        "id": 1,
+        "created_at": "2026-12-16 11:54:40.000000",
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "cabinet": "",
+        "mode": "enabled",
+        "profile_key": "scrum453-live",
+        "paused": 0,
+        "revision": 8,
+        "updated_at": "2026-12-16 11:55:44.000000",
+        "updated_by": 7,
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-113"
+      },
+      {
+        "id": 2,
+        "created_at": "2026-12-16 11:54:57.000000",
+        "scope_key": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d",
+        "cabinet": "ra_e2e453_documents",
+        "mode": "inherit",
+        "profile_key": null,
+        "paused": 0,
+        "revision": 2,
+        "updated_at": "2026-12-16 11:54:57.000000",
+        "updated_by": 7,
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-29"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_policy_audit",
+    "columns": [
+      "id",
+      "created_at",
+      "revision",
+      "actor_id",
+      "request_id"
+    ],
+    "sql": "SELECT `id`,`created_at`,`revision`,`actor_id`,`request_id` FROM `ra_docproc_storage_policy_audit` ORDER BY `id`,`created_at`,`revision`,`actor_id`,`request_id`",
+    "rows": [
+      {
+        "id": 1,
+        "created_at": "2026-12-16 11:54:55.000000",
+        "revision": 2,
+        "actor_id": 7,
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-23"
+      },
+      {
+        "id": 2,
+        "created_at": "2026-12-16 11:54:57.000000",
+        "revision": 1,
+        "actor_id": 7,
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-26"
+      },
+      {
+        "id": 3,
+        "created_at": "2026-12-16 11:54:57.000000",
+        "revision": 3,
+        "actor_id": 7,
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-28"
+      },
+      {
+        "id": 4,
+        "created_at": "2026-12-16 11:54:57.000000",
+        "revision": 2,
+        "actor_id": 7,
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-29"
+      },
+      {
+        "id": 5,
+        "created_at": "2026-12-16 11:55:02.000000",
+        "revision": 4,
+        "actor_id": 7,
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-35"
+      },
+      {
+        "id": 6,
+        "created_at": "2026-12-16 11:55:37.000000",
+        "revision": 5,
+        "actor_id": 7,
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-72"
+      },
+      {
+        "id": 7,
+        "created_at": "2026-12-16 11:55:39.000000",
+        "revision": 6,
+        "actor_id": 7,
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-81"
+      },
+      {
+        "id": 8,
+        "created_at": "2026-12-16 11:55:41.000000",
+        "revision": 7,
+        "actor_id": 7,
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-92"
+      },
+      {
+        "id": 9,
+        "created_at": "2026-12-16 11:55:44.000000",
+        "revision": 8,
+        "actor_id": 7,
+        "request_id": "scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d-113"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_retention_reference",
+    "columns": [
+      "id",
+      "created_at"
+    ],
+    "sql": "SELECT `id`,`created_at` FROM `ra_docproc_storage_retention_reference` ORDER BY `id`,`created_at`",
+    "rows": []
+  },
+  {
+    "table": "ra_ocr_job",
+    "columns": [
+      "id",
+      "operation_id",
+      "status",
+      "created_at",
+      "updated_at"
+    ],
+    "sql": "SELECT `id`,`operation_id`,`status`,`created_at`,`updated_at` FROM `ra_ocr_job` ORDER BY `id`,`operation_id`,`status`,`created_at`,`updated_at`",
+    "rows": [
+      {
+        "id": 1,
+        "operation_id": "storage-dispatch:bb1b4fdc03b579882adaa90b32e1793080118852e10557b7bba8e369f1068cb9",
+        "status": "ready",
+        "created_at": "2026-12-16 11:55:02.000000",
+        "updated_at": "2026-12-16 11:55:05.000000"
+      },
+      {
+        "id": 2,
+        "operation_id": "storage-dispatch:d193ad120ac8fd8eea8b486212ee0aa9596f807c6829f166c04e6bf91b4f5d9a",
+        "status": "ready",
+        "created_at": "2026-12-16 11:55:12.000000",
+        "updated_at": "2026-12-16 11:55:14.000000"
+      },
+      {
+        "id": 3,
+        "operation_id": "storage-dispatch:5ffa69c1167d69ea02363c47d97d3470d35a6ed55ea61f76f53d7ca765401738",
+        "status": "ready",
+        "created_at": "2026-12-16 11:55:49.000000",
+        "updated_at": "2026-12-16 11:55:51.000000"
+      }
+    ]
+  },
+  {
+    "table": "ra_office_job",
+    "columns": [
+      "id",
+      "operation_id",
+      "status",
+      "created_at",
+      "updated_at"
+    ],
+    "sql": "SELECT `id`,`operation_id`,`status`,`created_at`,`updated_at` FROM `ra_office_job` ORDER BY `id`,`operation_id`,`status`,`created_at`,`updated_at`",
+    "rows": [
+      {
+        "id": 1,
+        "operation_id": "storage-dispatch:9a84866d0d6228669ee067802fbf0478ac292d543660c74a63aeb973f310d920",
+        "status": "ready",
+        "created_at": "2026-12-16 11:55:20.000000",
+        "updated_at": "2026-12-16 11:55:20.000000"
+      }
+    ]
+  }
+]

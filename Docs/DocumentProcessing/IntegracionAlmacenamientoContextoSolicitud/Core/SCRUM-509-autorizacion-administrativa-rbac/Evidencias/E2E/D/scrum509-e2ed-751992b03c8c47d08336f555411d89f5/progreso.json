@@ -1,0 +1,72 @@
+{
+  "step": "final_search_140",
+  "cases": [
+    {
+      "name": "PREFLIGHT",
+      "status": "passed",
+      "recordedAtUtc": "2026-12-17T14:28:30.857Z",
+      "documents": 4,
+      "originalsHashed": true,
+      "queuesClear": true,
+      "approvedPlanSha256": "aca46792ebcdf6e90329c2f737dd91016f95952c7b28af32e1ba5a7800adc4e9"
+    },
+    {
+      "name": "POLICY_PAUSE",
+      "status": "passed",
+      "recordedAtUtc": "2026-12-17T14:28:31.042Z",
+      "lastRevision": 2
+    },
+    {
+      "name": "BACKFILL_DURABLE_RESTART",
+      "status": "passed",
+      "recordedAtUtc": "2026-12-17T14:28:32.942Z",
+      "operationId": "c4c48db53a3c46b2bcd7512d3d5fc77b",
+      "checkpoint": "a5c4dd78d5e4488209b99163de11a87ba910721b2c78ee47639e0b5b6b84d583",
+      "revision": 1
+    },
+    {
+      "name": "RESUME_ACCEPTED",
+      "status": "passed",
+      "recordedAtUtc": "2026-12-17T14:28:41.031Z",
+      "operationId": "c4c48db53a3c46b2bcd7512d3d5fc77b",
+      "revision": 1
+    },
+    {
+      "name": "BACKFILL_COMPLETED",
+      "status": "passed",
+      "recordedAtUtc": "2026-12-17T14:30:52.625Z",
+      "observed": {
+        "operationId": "c4c48db53a3c46b2bcd7512d3d5fc77b",
+        "kind": "backfill",
+        "status": "completed",
+        "gabinete": "PROTOCOLO",
+        "revision": 10,
+        "processedCount": 1,
+        "skippedCount": 0,
+        "failedCount": 3,
+        "checkpoint": "d287f5354c64428a8253f611197b4bc8b1abda4dac7d9049dfdb083113864131",
+        "createdAt": "2026-12-17T14:28:31Z",
+        "updatedAt": "2026-12-17T14:28:47Z",
+        "finishedAt": "2026-12-17T14:28:47Z"
+      }
+    },
+    {
+      "name": "RETRY_RECOVERED",
+      "status": "passed",
+      "recordedAtUtc": "2026-12-17T14:31:10.418Z",
+      "intentId": 6,
+      "operationId": "b92c26c704744e11bfa2261632ca07d4",
+      "sameJobs": true,
+      "sameSelectedConfiguration": true
+    },
+    {
+      "name": "EXISTING_DOCUMENT_TEXT_AND_ACL",
+      "status": "passed",
+      "recordedAtUtc": "2026-12-17T14:31:11.149Z",
+      "documentId": 5009,
+      "administrativeAndDocumentaryReaders": true,
+      "deniedActor": 140
+    }
+  ],
+  "http": 104
+}

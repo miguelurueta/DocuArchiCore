@@ -1,0 +1,3544 @@
+{
+  "issueKey": "SCRUM-509",
+  "kind": "existing_data_readiness_and_denial_probe",
+  "status": "probe_completed_acceptance_pending",
+  "startedAtUtc": "2026-12-16T12:43:36.529Z",
+  "normalLoginPlanned": true,
+  "syntheticAccounts": false,
+  "syntheticJwt": false,
+  "clonedDatabase": false,
+  "database": "docuarchi",
+  "processingMutationsAuthorized": false,
+  "sharedSchemaChanges": false,
+  "sharedGrantsChanged": false,
+  "fullExistingDataE2E": false,
+  "runnerSha256": "36b7aff09e29bd0d12b2b8d38a80daaeede59f4824fc2daf2e3b7012a33cfbc3",
+  "http": [
+    {
+      "input": {
+        "method": "GET",
+        "path": "/api/document-processing/storage/policy",
+        "body": null,
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-0"
+        },
+        "authenticated": false,
+        "actorId": null
+      },
+      "output": {
+        "status": 401,
+        "headers": {
+          "Content-Type": null,
+          "X-Correlation-ID": null
+        },
+        "body": null
+      }
+    },
+    {
+      "input": {
+        "method": "PUT",
+        "path": "/api/document-processing/storage/policy",
+        "body": {
+          "mode": "disabled",
+          "expectedRevision": 0
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-1"
+        },
+        "authenticated": false,
+        "actorId": null
+      },
+      "output": {
+        "status": 401,
+        "headers": {
+          "Content-Type": null,
+          "X-Correlation-ID": null
+        },
+        "body": null
+      }
+    },
+    {
+      "input": {
+        "method": "PUT",
+        "path": "/api/document-processing/storage/pause",
+        "body": {
+          "paused": true,
+          "expectedRevision": 0
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-2"
+        },
+        "authenticated": false,
+        "actorId": null
+      },
+      "output": {
+        "status": 401,
+        "headers": {
+          "Content-Type": null,
+          "X-Correlation-ID": null
+        },
+        "body": null
+      }
+    },
+    {
+      "input": {
+        "method": "GET",
+        "path": "/api/document-processing/storage/intents?gabinete=CORRESPO",
+        "body": null,
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-3"
+        },
+        "authenticated": false,
+        "actorId": null
+      },
+      "output": {
+        "status": 401,
+        "headers": {
+          "Content-Type": null,
+          "X-Correlation-ID": null
+        },
+        "body": null
+      }
+    },
+    {
+      "input": {
+        "method": "GET",
+        "path": "/api/document-processing/storage/intents/1",
+        "body": null,
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-4"
+        },
+        "authenticated": false,
+        "actorId": null
+      },
+      "output": {
+        "status": 401,
+        "headers": {
+          "Content-Type": null,
+          "X-Correlation-ID": null
+        },
+        "body": null
+      }
+    },
+    {
+      "input": {
+        "method": "POST",
+        "path": "/api/document-processing/storage/intents/1/retry",
+        "body": {
+          "expectedRevision": 1,
+          "idempotencyKey": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c"
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-5"
+        },
+        "authenticated": false,
+        "actorId": null
+      },
+      "output": {
+        "status": 401,
+        "headers": {
+          "Content-Type": null,
+          "X-Correlation-ID": null
+        },
+        "body": null
+      }
+    },
+    {
+      "input": {
+        "method": "POST",
+        "path": "/api/document-processing/storage/backfills",
+        "body": {
+          "gabinete": "CORRESPO",
+          "idempotencyKey": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c",
+          "batchSize": 1
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-6"
+        },
+        "authenticated": false,
+        "actorId": null
+      },
+      "output": {
+        "status": 401,
+        "headers": {
+          "Content-Type": null,
+          "X-Correlation-ID": null
+        },
+        "body": null
+      }
+    },
+    {
+      "input": {
+        "method": "GET",
+        "path": "/api/document-processing/storage/operations/ffffffffffffffffffffffffffffffff",
+        "body": null,
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-7"
+        },
+        "authenticated": false,
+        "actorId": null
+      },
+      "output": {
+        "status": 401,
+        "headers": {
+          "Content-Type": null,
+          "X-Correlation-ID": null
+        },
+        "body": null
+      }
+    },
+    {
+      "input": {
+        "method": "POST",
+        "path": "/api/document-processing/storage/operations/ffffffffffffffffffffffffffffffff/resume",
+        "body": {
+          "expectedRevision": 1,
+          "idempotencyKey": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c"
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-8"
+        },
+        "authenticated": false,
+        "actorId": null
+      },
+      "output": {
+        "status": 401,
+        "headers": {
+          "Content-Type": null,
+          "X-Correlation-ID": null
+        },
+        "body": null
+      }
+    },
+    {
+      "input": {
+        "method": "GET",
+        "path": "/api/document-processing/storage/documents/10079/text?gabinete=CORRESPO",
+        "body": null,
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-9"
+        },
+        "authenticated": false,
+        "actorId": null
+      },
+      "output": {
+        "status": 401,
+        "headers": {
+          "Content-Type": null,
+          "X-Correlation-ID": null
+        },
+        "body": null
+      }
+    },
+    {
+      "input": {
+        "method": "GET",
+        "path": "/api/document-processing/storage/search?gabinete=CORRESPO&documentId=10079&query=DOCUMENTO&pageSize=1",
+        "body": null,
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-10"
+        },
+        "authenticated": false,
+        "actorId": null
+      },
+      "output": {
+        "status": 401,
+        "headers": {
+          "Content-Type": null,
+          "X-Correlation-ID": null
+        },
+        "body": null
+      }
+    },
+    {
+      "input": {
+        "method": "POST",
+        "path": "/api/accout/ValidaUserAplicacion",
+        "body": {
+          "IdEmpresa": 2,
+          "IdModulo": 12,
+          "User": "LUZ.AGUILERA",
+          "Password": "[OMITIDO]"
+        },
+        "authenticated": false
+      },
+      "output": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "AUTH_SUCCESS",
+          "data": {
+            "token": "[OMITIDO]",
+            "expiracion": "2026-12-16T13:04:43.0247525Z",
+            "usuario": {
+              "usuarioId": 141,
+              "IdUsuarioWorkflow": 137,
+              "IdUsuarioWorkflowExt": 0,
+              "IdUsuarioRadicador": 27,
+              "IdUsuarioDa": 4,
+              "login": "LUZ.AGUILERA",
+              "email": "[OMITIDO]",
+              "nombre": "Luz Mary Aguilera",
+              "activo": true,
+              "defaulalias": null,
+              "defaulaliaswf": "WF",
+              "fechaLimiteAcceso": null,
+              "claims": [
+                {
+                  "nombre": "perm",
+                  "valor": "gd.manager.produccion"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.doc.generar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.doc.anular"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.doc.eliminar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.doc.almacenar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.doc.radicar.enviar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.manager.configuracion"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.manager.gestion"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.uc.registrar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.uc.editar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.uc.eliminar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.uc.archivar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.uc.trd.aplicar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.uc.trasladar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.exp.registrar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.exp.editar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.exp.eliminar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.exp.archivar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.exp.trd.aplicar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.exp.trasladar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.doc.registrar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.doc.editar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.doc.eliminar.registro"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.doc.archivar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.doc.trd.aplicar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.doc.trasladar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.archivo.prestamo"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.doc.clasificar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.doc.asignar.uc"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.doc.asignar.exp"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.doc.seleccionar.clase"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.uc.clasificar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.exp.clasificar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.mensajeria.perfil"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.admin.organica"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.admin.estructura.archivo"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.admin.trd"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.admin.tvd"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.admin.ccd"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.admin.instrumento"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.produccion.manager"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.gestion.fisica"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.gestion.expediente"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.gestion.unidad.conservacion"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.consulta.expediente"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.consulta.ccd"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.consulta.trd"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.firma.digital"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.masterinterno.radicar.enviar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.visor.express"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.migra.consulta"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.mig.migra.formato"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.mig.ejecuta.formato"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.mig.load.formato"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.mig.version.reemplazar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.mig.auto.vincula.doc.exp"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.mig.update.tipologia"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.mig.update.indice.batch"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.ver.version.restaurar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.ver.version.eliminar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.ver.version.reemplazar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.cor.archiva.tramite"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gcor.ctxhist.index.estado"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.produccion.documentos.cambiar-tipologia"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.seleccion.manual"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.seleccion.automatico"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.imagen.actualizar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.datos.externos"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.interactuar.apps"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.interactuar.mensajeria"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.interactuar.alertas"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.imagen.indice.editar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.ruta.cambiar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.anotaciones.interactuar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.pendiente.interactuar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.firma.agregar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.stamp.agregar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.imagen.adjuntar.usuario"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.imagen.imprimir"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.codigo.default.ejecutar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.imagen.adjuntar.predeterminada"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.sello.adjuntar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.usuario.cambiar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.tarea.recuperar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.tarea.unir"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.documento.duplicar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.documento.agregar.libre"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.documento.agregar.trd"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.indice.editar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.actividad.seleccionar.area"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.actividad.seleccionar.usuario"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.tarea.reasignar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.respuesta.libre"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.compartir.usuario.interno"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.compartir.email"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.lista.pendiente.aprobacion"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.respuesta.tramite"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.respuesta.tramite.reasignar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.flujo.cambiar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.respuesta.reversar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.util.paginacion"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.util.copia.estructura.produccion"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.util.relaciona.expediente"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.firma.digital"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.tarea.devolver"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.gabinete.exportar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.gabinete.master.eliminar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.tarea.workflow.reasignar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.tarea.workflow.reasignar.sii"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.doc.copia.expediente"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.indice.batch.actualizar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.visor.express"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.documento.guardar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.reasign.user.gestionar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.tarea.asignar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.ver.version.restaurar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.ver.version.eliminar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.ver.version.reemplazar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.ver.master.version.reemplazar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.sii.tarea.registro.ruta"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.sii.tarea.registro.flujo"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.sii.tarea.gestion.rue"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.sii.tarea.gestion.virtual"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.sii.tarea.gestion"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.diagram.importador.ruta"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.diagram.flujo.crear"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.diagram.actividad.agregar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.diagram.actividad.conectar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.diagram.actividad.eliminar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.diagram.conector.eliminar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.diagramador"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.radicado.crear"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.destino.interno.adicionar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.consultar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.radicado.editar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.radicado.eliminar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.guia.generar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.guia.imprimir"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.guia.eliminar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.guia.editar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.gestion.respuesta"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.gestion.correspondencia"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.gestion.reportes"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.correspondencia.remision.interna"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.correspondencia.gestion.simple"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.correspondencia.historial"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.correspondencia.archivar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.correspondencia.reversar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.correspondencia.reasignar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.control.reversar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.control.reasignar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.control.correspondencia"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.control.archivar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.interna.radicacion"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.interna.nombre.tercero"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.interna.tercero.adicionar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.interna.tercero.editar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.interna.tercero.eliminar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.interna.radicado.editar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.interna.tipo.tramite.editar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.interna.documento.editar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.interna.consultar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.radicado.imprimir"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.documentos.cambiar-tipologia"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ADM_CTX_HIST_AUDITORIA"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ADM_CTX_HIST_CONFIG"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ADM_CTX_HIST_CONSULTA"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ADM_CTX_HIST_OPERAR"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ADM_MENU_VER"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ADM_OCR_ALMACENAMIENTO_CONSULTA"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ADM_RBAC_ASIGNAR"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ADM_RBAC_AUDITORIA_CONSULTAR"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ADM_RBAC_CONSULTAR"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ADM_RBAC_PERFIL_CREAR"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ADM_RBAC_PERFIL_EDITAR"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ADM_RBAC_PERFIL_ESTADO"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ADM_RBAC_REVOCAR"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ADM_RBAC_USUARIO_ASIGNAR"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ADM_RBAC_USUARIO_REVOCAR"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ADM_TERCEROS_HOMONIMIA_CONSULTA"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ADM_TERCEROS_HOMONIMIA_OPERAR"
+                }
+              ],
+              "permisos": [
+                "gd.manager.produccion",
+                "gd.doc.generar",
+                "gd.doc.anular",
+                "gd.doc.eliminar",
+                "gd.doc.almacenar",
+                "gd.doc.radicar.enviar",
+                "gd.manager.configuracion",
+                "gd.manager.gestion",
+                "gd.uc.registrar",
+                "gd.uc.editar",
+                "gd.uc.eliminar",
+                "gd.uc.archivar",
+                "gd.uc.trd.aplicar",
+                "gd.uc.trasladar",
+                "gd.exp.registrar",
+                "gd.exp.editar",
+                "gd.exp.eliminar",
+                "gd.exp.archivar",
+                "gd.exp.trd.aplicar",
+                "gd.exp.trasladar",
+                "gd.doc.registrar",
+                "gd.doc.editar",
+                "gd.doc.eliminar.registro",
+                "gd.doc.archivar",
+                "gd.doc.trd.aplicar",
+                "gd.doc.trasladar",
+                "gd.archivo.prestamo",
+                "gd.doc.clasificar",
+                "gd.doc.asignar.uc",
+                "gd.doc.asignar.exp",
+                "gd.doc.seleccionar.clase",
+                "gd.uc.clasificar",
+                "gd.exp.clasificar",
+                "gd.mensajeria.perfil",
+                "gd.admin.organica",
+                "gd.admin.estructura.archivo",
+                "gd.admin.trd",
+                "gd.admin.tvd",
+                "gd.admin.ccd",
+                "gd.admin.instrumento",
+                "gd.produccion.manager",
+                "gd.gestion.fisica",
+                "gd.gestion.expediente",
+                "gd.gestion.unidad.conservacion",
+                "gd.consulta.expediente",
+                "gd.consulta.ccd",
+                "gd.consulta.trd",
+                "gd.firma.digital",
+                "gd.masterinterno.radicar.enviar",
+                "gd.visor.express",
+                "gd.migra.consulta",
+                "gd.mig.migra.formato",
+                "gd.mig.ejecuta.formato",
+                "gd.mig.load.formato",
+                "gd.mig.version.reemplazar",
+                "gd.mig.auto.vincula.doc.exp",
+                "gd.mig.update.tipologia",
+                "gd.mig.update.indice.batch",
+                "gd.ver.version.restaurar",
+                "gd.ver.version.eliminar",
+                "gd.ver.version.reemplazar",
+                "gd.cor.archiva.tramite",
+                "gcor.ctxhist.index.estado",
+                "gd.produccion.documentos.cambiar-tipologia",
+                "wf.seleccion.manual",
+                "wf.seleccion.automatico",
+                "wf.imagen.actualizar",
+                "wf.datos.externos",
+                "wf.interactuar.apps",
+                "wf.interactuar.mensajeria",
+                "wf.interactuar.alertas",
+                "wf.imagen.indice.editar",
+                "wf.ruta.cambiar",
+                "wf.anotaciones.interactuar",
+                "wf.pendiente.interactuar",
+                "wf.firma.agregar",
+                "wf.stamp.agregar",
+                "wf.imagen.adjuntar.usuario",
+                "wf.imagen.imprimir",
+                "wf.codigo.default.ejecutar",
+                "wf.imagen.adjuntar.predeterminada",
+                "wf.sello.adjuntar",
+                "wf.usuario.cambiar",
+                "wf.tarea.recuperar",
+                "wf.tarea.unir",
+                "wf.documento.duplicar",
+                "wf.documento.agregar.libre",
+                "wf.documento.agregar.trd",
+                "wf.indice.editar",
+                "wf.actividad.seleccionar.area",
+                "wf.actividad.seleccionar.usuario",
+                "wf.tarea.reasignar",
+                "wf.respuesta.libre",
+                "wf.compartir.usuario.interno",
+                "wf.compartir.email",
+                "wf.lista.pendiente.aprobacion",
+                "wf.respuesta.tramite",
+                "wf.respuesta.tramite.reasignar",
+                "wf.flujo.cambiar",
+                "wf.respuesta.reversar",
+                "wf.util.paginacion",
+                "wf.util.copia.estructura.produccion",
+                "wf.util.relaciona.expediente",
+                "wf.firma.digital",
+                "wf.tarea.devolver",
+                "wf.gabinete.exportar",
+                "wf.gabinete.master.eliminar",
+                "wf.tarea.workflow.reasignar",
+                "wf.tarea.workflow.reasignar.sii",
+                "wf.doc.copia.expediente",
+                "wf.indice.batch.actualizar",
+                "wf.visor.express",
+                "wf.documento.guardar",
+                "wf.reasign.user.gestionar",
+                "wf.tarea.asignar",
+                "wf.ver.version.restaurar",
+                "wf.ver.version.eliminar",
+                "wf.ver.version.reemplazar",
+                "wf.ver.master.version.reemplazar",
+                "wf.sii.tarea.registro.ruta",
+                "wf.sii.tarea.registro.flujo",
+                "wf.sii.tarea.gestion.rue",
+                "wf.sii.tarea.gestion.virtual",
+                "wf.sii.tarea.gestion",
+                "wf.diagram.importador.ruta",
+                "wf.diagram.flujo.crear",
+                "wf.diagram.actividad.agregar",
+                "wf.diagram.actividad.conectar",
+                "wf.diagram.actividad.eliminar",
+                "wf.diagram.conector.eliminar",
+                "wf.diagramador",
+                "ra.radicado.crear",
+                "ra.destino.interno.adicionar",
+                "ra.consultar",
+                "ra.radicado.editar",
+                "ra.radicado.eliminar",
+                "ra.guia.generar",
+                "ra.guia.imprimir",
+                "ra.guia.eliminar",
+                "ra.guia.editar",
+                "ra.gestion.respuesta",
+                "ra.gestion.correspondencia",
+                "ra.gestion.reportes",
+                "ra.correspondencia.remision.interna",
+                "ra.correspondencia.gestion.simple",
+                "ra.correspondencia.historial",
+                "ra.correspondencia.archivar",
+                "ra.correspondencia.reversar",
+                "ra.correspondencia.reasignar",
+                "ra.control.reversar",
+                "ra.control.reasignar",
+                "ra.control.correspondencia",
+                "ra.control.archivar",
+                "ra.interna.radicacion",
+                "ra.interna.nombre.tercero",
+                "ra.interna.tercero.adicionar",
+                "ra.interna.tercero.editar",
+                "ra.interna.tercero.eliminar",
+                "ra.interna.radicado.editar",
+                "ra.interna.tipo.tramite.editar",
+                "ra.interna.documento.editar",
+                "ra.interna.consultar",
+                "ra.radicado.imprimir",
+                "ra.documentos.cambiar-tipologia",
+                "ADM_CTX_HIST_AUDITORIA",
+                "ADM_CTX_HIST_CONFIG",
+                "ADM_CTX_HIST_CONSULTA",
+                "ADM_CTX_HIST_OPERAR",
+                "ADM_MENU_VER",
+                "ADM_OCR_ALMACENAMIENTO_CONSULTA",
+                "ADM_RBAC_ASIGNAR",
+                "ADM_RBAC_AUDITORIA_CONSULTAR",
+                "ADM_RBAC_CONSULTAR",
+                "ADM_RBAC_PERFIL_CREAR",
+                "ADM_RBAC_PERFIL_EDITAR",
+                "ADM_RBAC_PERFIL_ESTADO",
+                "ADM_RBAC_REVOCAR",
+                "ADM_RBAC_USUARIO_ASIGNAR",
+                "ADM_RBAC_USUARIO_REVOCAR",
+                "ADM_TERCEROS_HOMONIMIA_CONSULTA",
+                "ADM_TERCEROS_HOMONIMIA_OPERAR"
+              ]
+            }
+          },
+          "meta": null,
+          "errors": []
+        }
+      }
+    },
+    {
+      "input": {
+        "method": "GET",
+        "path": "/api/document-processing/storage/policy",
+        "body": null,
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-12"
+        },
+        "authenticated": true,
+        "actorId": 141
+      },
+      "output": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-12"
+        },
+        "body": {
+          "success": false,
+          "message": "No tienes permiso para administrar el procesamiento documental.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-12",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "lookup",
+              "Operation": "ConsultarPolitica",
+              "TechnicalCode": null,
+              "TechnicalDetail": null,
+              "SecondaryFailure": false
+            }
+          },
+          "errors": [
+            {
+              "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+              "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": {
+        "method": "PUT",
+        "path": "/api/document-processing/storage/policy",
+        "body": {
+          "mode": "disabled",
+          "expectedRevision": 0
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-13"
+        },
+        "authenticated": true,
+        "actorId": 141
+      },
+      "output": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-13"
+        },
+        "body": {
+          "success": false,
+          "message": "No tienes permiso para administrar el procesamiento documental.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-13",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "command",
+              "Operation": "ActualizarPolitica",
+              "TechnicalCode": null,
+              "TechnicalDetail": null,
+              "SecondaryFailure": false
+            }
+          },
+          "errors": [
+            {
+              "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+              "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": {
+        "method": "PUT",
+        "path": "/api/document-processing/storage/pause",
+        "body": {
+          "paused": true,
+          "expectedRevision": 0
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-14"
+        },
+        "authenticated": true,
+        "actorId": 141
+      },
+      "output": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-14"
+        },
+        "body": {
+          "success": false,
+          "message": "No tienes permiso para administrar el procesamiento documental.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-14",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "command",
+              "Operation": "ActualizarPausa",
+              "TechnicalCode": null,
+              "TechnicalDetail": null,
+              "SecondaryFailure": false
+            }
+          },
+          "errors": [
+            {
+              "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+              "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": {
+        "method": "GET",
+        "path": "/api/document-processing/storage/intents?gabinete=CORRESPO",
+        "body": null,
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-15"
+        },
+        "authenticated": true,
+        "actorId": 141
+      },
+      "output": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-15"
+        },
+        "body": {
+          "success": false,
+          "message": "No tienes permiso para administrar el procesamiento documental.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-15",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "lookup",
+              "Operation": "ConsultarIntenciones",
+              "TechnicalCode": null,
+              "TechnicalDetail": null,
+              "SecondaryFailure": false
+            }
+          },
+          "errors": [
+            {
+              "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+              "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": {
+        "method": "GET",
+        "path": "/api/document-processing/storage/intents/1",
+        "body": null,
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-16"
+        },
+        "authenticated": true,
+        "actorId": 141
+      },
+      "output": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-16"
+        },
+        "body": {
+          "success": false,
+          "message": "No tienes permiso para administrar el procesamiento documental.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-16",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "lookup",
+              "Operation": "ConsultarIntencion",
+              "TechnicalCode": null,
+              "TechnicalDetail": null,
+              "SecondaryFailure": false
+            }
+          },
+          "errors": [
+            {
+              "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+              "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": {
+        "method": "POST",
+        "path": "/api/document-processing/storage/intents/1/retry",
+        "body": {
+          "expectedRevision": 1,
+          "idempotencyKey": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c"
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-17"
+        },
+        "authenticated": true,
+        "actorId": 141
+      },
+      "output": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-17"
+        },
+        "body": {
+          "success": false,
+          "message": "No tienes permiso para administrar el procesamiento documental.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-17",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "command",
+              "Operation": "SolicitarReintentoIntencion",
+              "TechnicalCode": null,
+              "TechnicalDetail": null,
+              "SecondaryFailure": false
+            }
+          },
+          "errors": [
+            {
+              "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+              "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": {
+        "method": "POST",
+        "path": "/api/document-processing/storage/backfills",
+        "body": {
+          "gabinete": "CORRESPO",
+          "idempotencyKey": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c",
+          "batchSize": 1
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-18"
+        },
+        "authenticated": true,
+        "actorId": 141
+      },
+      "output": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-18"
+        },
+        "body": {
+          "success": false,
+          "message": "No tienes permiso para administrar el procesamiento documental.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-18",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "command",
+              "Operation": "IniciarBackfill",
+              "TechnicalCode": null,
+              "TechnicalDetail": null,
+              "SecondaryFailure": false
+            }
+          },
+          "errors": [
+            {
+              "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+              "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": {
+        "method": "GET",
+        "path": "/api/document-processing/storage/operations/ffffffffffffffffffffffffffffffff",
+        "body": null,
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-19"
+        },
+        "authenticated": true,
+        "actorId": 141
+      },
+      "output": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-19"
+        },
+        "body": {
+          "success": false,
+          "message": "No tienes permiso para administrar el procesamiento documental.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-19",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "lookup",
+              "Operation": "ConsultarOperacion",
+              "TechnicalCode": null,
+              "TechnicalDetail": null,
+              "SecondaryFailure": false
+            }
+          },
+          "errors": [
+            {
+              "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+              "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": {
+        "method": "POST",
+        "path": "/api/document-processing/storage/operations/ffffffffffffffffffffffffffffffff/resume",
+        "body": {
+          "expectedRevision": 1,
+          "idempotencyKey": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c"
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-20"
+        },
+        "authenticated": true,
+        "actorId": 141
+      },
+      "output": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-20"
+        },
+        "body": {
+          "success": false,
+          "message": "No tienes permiso para administrar el procesamiento documental.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-20",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "command",
+              "Operation": "ReanudarOperacion",
+              "TechnicalCode": null,
+              "TechnicalDetail": null,
+              "SecondaryFailure": false
+            }
+          },
+          "errors": [
+            {
+              "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+              "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": {
+        "method": "GET",
+        "path": "/api/document-processing/storage/documents/10079/text?gabinete=CORRESPO",
+        "body": null,
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-21"
+        },
+        "authenticated": true,
+        "actorId": 141
+      },
+      "output": {
+        "status": 500,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-21"
+        },
+        "body": {
+          "success": false,
+          "message": "La base no tiene configurado el ámbito de procesamiento documental. Contacta al administrador con el identificador de solicitud.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-21",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "lookup",
+              "Operation": "ConsultarTextoDocumento",
+              "TechnicalCode": "STORAGE_PROCESSING_SCOPE_MISSING",
+              "TechnicalDetail": "No existe un ámbito de procesamiento configurado para la base.",
+              "SecondaryFailure": false
+            }
+          },
+          "errors": [
+            {
+              "Code": "STORAGE_PROCESSING_SCOPE_MISSING",
+              "UserMessage": "La base no tiene configurado el ámbito de procesamiento documental. Contacta al administrador con el identificador de solicitud."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": {
+        "method": "GET",
+        "path": "/api/document-processing/storage/search?gabinete=CORRESPO&documentId=10079&query=DOCUMENTO&pageSize=1",
+        "body": null,
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-22"
+        },
+        "authenticated": true,
+        "actorId": 141
+      },
+      "output": {
+        "status": 500,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-22"
+        },
+        "body": {
+          "success": false,
+          "message": "La base no tiene configurado el ámbito de procesamiento documental. Contacta al administrador con el identificador de solicitud.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-22",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "lookup",
+              "Operation": "BuscarTextoGabinete",
+              "TechnicalCode": "STORAGE_PROCESSING_SCOPE_MISSING",
+              "TechnicalDetail": "No existe un ámbito de procesamiento configurado para la base.",
+              "SecondaryFailure": false
+            }
+          },
+          "errors": [
+            {
+              "Code": "STORAGE_PROCESSING_SCOPE_MISSING",
+              "UserMessage": "La base no tiene configurado el ámbito de procesamiento documental. Contacta al administrador con el identificador de solicitud."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": {
+        "method": "POST",
+        "path": "/api/accout/ValidaUserAplicacion",
+        "body": {
+          "IdEmpresa": 2,
+          "IdModulo": 12,
+          "User": "carolina.cruz",
+          "Password": "[OMITIDO]"
+        },
+        "authenticated": false
+      },
+      "output": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "AUTH_SUCCESS",
+          "data": {
+            "token": "[OMITIDO]",
+            "expiracion": "2026-12-16T13:04:43.5704924Z",
+            "usuario": {
+              "usuarioId": 136,
+              "IdUsuarioWorkflow": 139,
+              "IdUsuarioWorkflowExt": 0,
+              "IdUsuarioRadicador": 30,
+              "IdUsuarioDa": 8,
+              "login": "carolina.cruz",
+              "email": "[OMITIDO]",
+              "nombre": "Carolina Cruz Villareal Nuñes",
+              "activo": true,
+              "defaulalias": null,
+              "defaulaliaswf": "WF",
+              "fechaLimiteAcceso": "2027-12-09T00:00:00",
+              "claims": [
+                {
+                  "nombre": "perm",
+                  "valor": "gd.manager.produccion"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.doc.generar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.doc.anular"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.doc.eliminar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.doc.radicar.enviar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.uc.registrar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.uc.editar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.uc.eliminar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.uc.trd.aplicar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.uc.trasladar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.admin.organica"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.admin.estructura.archivo"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.admin.trd"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.admin.ccd"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.gestion.unidad.conservacion"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.consulta.ccd"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.consulta.trd"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.firma.digital"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.visor.express"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.seleccion.manual"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.seleccion.automatico"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.imagen.actualizar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.datos.externos"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.interactuar.apps"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.interactuar.mensajeria"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.interactuar.alertas"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.imagen.indice.editar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.ruta.cambiar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.anotaciones.interactuar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.pendiente.interactuar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.firma.agregar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.stamp.agregar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.imagen.adjuntar.usuario"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.imagen.imprimir"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.codigo.default.ejecutar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.imagen.adjuntar.predeterminada"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.sello.adjuntar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.usuario.cambiar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.tarea.unir"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.documento.duplicar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.documento.agregar.libre"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.documento.agregar.trd"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.indice.editar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.actividad.seleccionar.area"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.actividad.seleccionar.usuario"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.tarea.reasignar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.respuesta.libre"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.compartir.usuario.interno"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.compartir.email"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.estado.pendiente.aprobacion"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.lista.pendiente.aprobacion"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.respuesta.tramite"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.respuesta.tramite.reasignar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.flujo.cambiar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.respuesta.reversar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.util.paginacion"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.util.copia.estructura.produccion"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.tarea.devolver"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.indice.batch.actualizar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.visor.express"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.tarea.asignar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.ver.version.restaurar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.ver.version.eliminar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.ver.version.reemplazar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.ver.master.version.reemplazar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.tarea.flujos.consultar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.documentos.cambiar-tipologia"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.diagram.importador.ruta"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.diagram.flujo.crear"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.diagram.actividad.agregar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.diagram.actividad.conectar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.diagram.actividad.eliminar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.diagram.conector.eliminar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.diagramador"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.radicado.crear"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.destino.interno.adicionar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.consultar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.radicado.editar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.radicado.eliminar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.guia.generar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.guia.imprimir"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.guia.eliminar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.guia.editar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.gestion.respuesta"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.gestion.reportes"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.correspondencia.historial"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.control.correspondencia"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.interna.radicacion"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.interna.consultar"
+                }
+              ],
+              "permisos": [
+                "gd.manager.produccion",
+                "gd.doc.generar",
+                "gd.doc.anular",
+                "gd.doc.eliminar",
+                "gd.doc.radicar.enviar",
+                "gd.uc.registrar",
+                "gd.uc.editar",
+                "gd.uc.eliminar",
+                "gd.uc.trd.aplicar",
+                "gd.uc.trasladar",
+                "gd.admin.organica",
+                "gd.admin.estructura.archivo",
+                "gd.admin.trd",
+                "gd.admin.ccd",
+                "gd.gestion.unidad.conservacion",
+                "gd.consulta.ccd",
+                "gd.consulta.trd",
+                "gd.firma.digital",
+                "gd.visor.express",
+                "wf.seleccion.manual",
+                "wf.seleccion.automatico",
+                "wf.imagen.actualizar",
+                "wf.datos.externos",
+                "wf.interactuar.apps",
+                "wf.interactuar.mensajeria",
+                "wf.interactuar.alertas",
+                "wf.imagen.indice.editar",
+                "wf.ruta.cambiar",
+                "wf.anotaciones.interactuar",
+                "wf.pendiente.interactuar",
+                "wf.firma.agregar",
+                "wf.stamp.agregar",
+                "wf.imagen.adjuntar.usuario",
+                "wf.imagen.imprimir",
+                "wf.codigo.default.ejecutar",
+                "wf.imagen.adjuntar.predeterminada",
+                "wf.sello.adjuntar",
+                "wf.usuario.cambiar",
+                "wf.tarea.unir",
+                "wf.documento.duplicar",
+                "wf.documento.agregar.libre",
+                "wf.documento.agregar.trd",
+                "wf.indice.editar",
+                "wf.actividad.seleccionar.area",
+                "wf.actividad.seleccionar.usuario",
+                "wf.tarea.reasignar",
+                "wf.respuesta.libre",
+                "wf.compartir.usuario.interno",
+                "wf.compartir.email",
+                "wf.estado.pendiente.aprobacion",
+                "wf.lista.pendiente.aprobacion",
+                "wf.respuesta.tramite",
+                "wf.respuesta.tramite.reasignar",
+                "wf.flujo.cambiar",
+                "wf.respuesta.reversar",
+                "wf.util.paginacion",
+                "wf.util.copia.estructura.produccion",
+                "wf.tarea.devolver",
+                "wf.indice.batch.actualizar",
+                "wf.visor.express",
+                "wf.tarea.asignar",
+                "wf.ver.version.restaurar",
+                "wf.ver.version.eliminar",
+                "wf.ver.version.reemplazar",
+                "wf.ver.master.version.reemplazar",
+                "wf.tarea.flujos.consultar",
+                "wf.documentos.cambiar-tipologia",
+                "wf.diagram.importador.ruta",
+                "wf.diagram.flujo.crear",
+                "wf.diagram.actividad.agregar",
+                "wf.diagram.actividad.conectar",
+                "wf.diagram.actividad.eliminar",
+                "wf.diagram.conector.eliminar",
+                "wf.diagramador",
+                "ra.radicado.crear",
+                "ra.destino.interno.adicionar",
+                "ra.consultar",
+                "ra.radicado.editar",
+                "ra.radicado.eliminar",
+                "ra.guia.generar",
+                "ra.guia.imprimir",
+                "ra.guia.eliminar",
+                "ra.guia.editar",
+                "ra.gestion.respuesta",
+                "ra.gestion.reportes",
+                "ra.correspondencia.historial",
+                "ra.control.correspondencia",
+                "ra.interna.radicacion",
+                "ra.interna.consultar"
+              ]
+            }
+          },
+          "meta": null,
+          "errors": []
+        }
+      }
+    },
+    {
+      "input": {
+        "method": "GET",
+        "path": "/api/document-processing/storage/policy",
+        "body": null,
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-24"
+        },
+        "authenticated": true,
+        "actorId": 136
+      },
+      "output": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-24"
+        },
+        "body": {
+          "success": false,
+          "message": "No tienes permiso para administrar el procesamiento documental.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-24",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "lookup",
+              "Operation": "ConsultarPolitica",
+              "TechnicalCode": null,
+              "TechnicalDetail": null,
+              "SecondaryFailure": false
+            }
+          },
+          "errors": [
+            {
+              "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+              "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": {
+        "method": "PUT",
+        "path": "/api/document-processing/storage/policy",
+        "body": {
+          "mode": "disabled",
+          "expectedRevision": 0
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-25"
+        },
+        "authenticated": true,
+        "actorId": 136
+      },
+      "output": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-25"
+        },
+        "body": {
+          "success": false,
+          "message": "No tienes permiso para administrar el procesamiento documental.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-25",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "command",
+              "Operation": "ActualizarPolitica",
+              "TechnicalCode": null,
+              "TechnicalDetail": null,
+              "SecondaryFailure": false
+            }
+          },
+          "errors": [
+            {
+              "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+              "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": {
+        "method": "PUT",
+        "path": "/api/document-processing/storage/pause",
+        "body": {
+          "paused": true,
+          "expectedRevision": 0
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-26"
+        },
+        "authenticated": true,
+        "actorId": 136
+      },
+      "output": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-26"
+        },
+        "body": {
+          "success": false,
+          "message": "No tienes permiso para administrar el procesamiento documental.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-26",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "command",
+              "Operation": "ActualizarPausa",
+              "TechnicalCode": null,
+              "TechnicalDetail": null,
+              "SecondaryFailure": false
+            }
+          },
+          "errors": [
+            {
+              "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+              "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": {
+        "method": "GET",
+        "path": "/api/document-processing/storage/intents?gabinete=CORRESPO",
+        "body": null,
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-27"
+        },
+        "authenticated": true,
+        "actorId": 136
+      },
+      "output": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-27"
+        },
+        "body": {
+          "success": false,
+          "message": "No tienes permiso para administrar el procesamiento documental.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-27",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "lookup",
+              "Operation": "ConsultarIntenciones",
+              "TechnicalCode": null,
+              "TechnicalDetail": null,
+              "SecondaryFailure": false
+            }
+          },
+          "errors": [
+            {
+              "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+              "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": {
+        "method": "GET",
+        "path": "/api/document-processing/storage/intents/1",
+        "body": null,
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-28"
+        },
+        "authenticated": true,
+        "actorId": 136
+      },
+      "output": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-28"
+        },
+        "body": {
+          "success": false,
+          "message": "No tienes permiso para administrar el procesamiento documental.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-28",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "lookup",
+              "Operation": "ConsultarIntencion",
+              "TechnicalCode": null,
+              "TechnicalDetail": null,
+              "SecondaryFailure": false
+            }
+          },
+          "errors": [
+            {
+              "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+              "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": {
+        "method": "POST",
+        "path": "/api/document-processing/storage/intents/1/retry",
+        "body": {
+          "expectedRevision": 1,
+          "idempotencyKey": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c"
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-29"
+        },
+        "authenticated": true,
+        "actorId": 136
+      },
+      "output": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-29"
+        },
+        "body": {
+          "success": false,
+          "message": "No tienes permiso para administrar el procesamiento documental.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-29",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "command",
+              "Operation": "SolicitarReintentoIntencion",
+              "TechnicalCode": null,
+              "TechnicalDetail": null,
+              "SecondaryFailure": false
+            }
+          },
+          "errors": [
+            {
+              "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+              "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": {
+        "method": "POST",
+        "path": "/api/document-processing/storage/backfills",
+        "body": {
+          "gabinete": "CORRESPO",
+          "idempotencyKey": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c",
+          "batchSize": 1
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-30"
+        },
+        "authenticated": true,
+        "actorId": 136
+      },
+      "output": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-30"
+        },
+        "body": {
+          "success": false,
+          "message": "No tienes permiso para administrar el procesamiento documental.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-30",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "command",
+              "Operation": "IniciarBackfill",
+              "TechnicalCode": null,
+              "TechnicalDetail": null,
+              "SecondaryFailure": false
+            }
+          },
+          "errors": [
+            {
+              "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+              "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": {
+        "method": "GET",
+        "path": "/api/document-processing/storage/operations/ffffffffffffffffffffffffffffffff",
+        "body": null,
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-31"
+        },
+        "authenticated": true,
+        "actorId": 136
+      },
+      "output": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-31"
+        },
+        "body": {
+          "success": false,
+          "message": "No tienes permiso para administrar el procesamiento documental.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-31",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "lookup",
+              "Operation": "ConsultarOperacion",
+              "TechnicalCode": null,
+              "TechnicalDetail": null,
+              "SecondaryFailure": false
+            }
+          },
+          "errors": [
+            {
+              "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+              "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": {
+        "method": "POST",
+        "path": "/api/document-processing/storage/operations/ffffffffffffffffffffffffffffffff/resume",
+        "body": {
+          "expectedRevision": 1,
+          "idempotencyKey": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c"
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-32"
+        },
+        "authenticated": true,
+        "actorId": 136
+      },
+      "output": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-32"
+        },
+        "body": {
+          "success": false,
+          "message": "No tienes permiso para administrar el procesamiento documental.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-32",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "command",
+              "Operation": "ReanudarOperacion",
+              "TechnicalCode": null,
+              "TechnicalDetail": null,
+              "SecondaryFailure": false
+            }
+          },
+          "errors": [
+            {
+              "Code": "STORAGE_PROCESSING_ADMIN_REQUIRED",
+              "UserMessage": "No tienes permiso para administrar el procesamiento documental."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": {
+        "method": "GET",
+        "path": "/api/document-processing/storage/documents/10079/text?gabinete=CORRESPO",
+        "body": null,
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-33"
+        },
+        "authenticated": true,
+        "actorId": 136
+      },
+      "output": {
+        "status": 500,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-33"
+        },
+        "body": {
+          "success": false,
+          "message": "La base no tiene configurado el ámbito de procesamiento documental. Contacta al administrador con el identificador de solicitud.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-33",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "lookup",
+              "Operation": "ConsultarTextoDocumento",
+              "TechnicalCode": "STORAGE_PROCESSING_SCOPE_MISSING",
+              "TechnicalDetail": "No existe un ámbito de procesamiento configurado para la base.",
+              "SecondaryFailure": false
+            }
+          },
+          "errors": [
+            {
+              "Code": "STORAGE_PROCESSING_SCOPE_MISSING",
+              "UserMessage": "La base no tiene configurado el ámbito de procesamiento documental. Contacta al administrador con el identificador de solicitud."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": {
+        "method": "GET",
+        "path": "/api/document-processing/storage/search?gabinete=CORRESPO&documentId=10079&query=DOCUMENTO&pageSize=1",
+        "body": null,
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-34"
+        },
+        "authenticated": true,
+        "actorId": 136
+      },
+      "output": {
+        "status": 500,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "X-Correlation-ID": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-34"
+        },
+        "body": {
+          "success": false,
+          "message": "La base no tiene configurado el ámbito de procesamiento documental. Contacta al administrador con el identificador de solicitud.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "scrum509-existing-probe-77e636c8-c1e8-4a08-b31f-7ff261ff476c-34",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "lookup",
+              "Operation": "BuscarTextoGabinete",
+              "TechnicalCode": "STORAGE_PROCESSING_SCOPE_MISSING",
+              "TechnicalDetail": "No existe un ámbito de procesamiento configurado para la base.",
+              "SecondaryFailure": false
+            }
+          },
+          "errors": [
+            {
+              "Code": "STORAGE_PROCESSING_SCOPE_MISSING",
+              "UserMessage": "La base no tiene configurado el ámbito de procesamiento documental. Contacta al administrador con el identificador de solicitud."
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sql": [
+    {
+      "sql": "SELECT DATABASE() AS database_name,VERSION() AS mysql_version,@@port AS port",
+      "rows": [
+        {
+          "database_name": "docuarchi",
+          "mysql_version": "5.1.37-community",
+          "port": 3306
+        }
+      ]
+    },
+    {
+      "sql": "SELECT TABLE_NAME AS table_name,COLUMN_NAME AS column_name FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME) IN ('ra_docproc_storage_policy','ra_docproc_storage_intent','ra_docproc_storage_admin_operation','ra_docproc_storage_backfill') ORDER BY TABLE_NAME,ORDINAL_POSITION",
+      "rows": [
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "id"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "operation_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "canonical_request"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "scope_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "cabinet"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "status"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "checkpoint_version"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "last_document_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "upper_document_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "batch_size"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "processed_count"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "skipped_count"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "failed_count"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "revision"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "attempts"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "lease_owner"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "lease_until"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "next_attempt_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "last_error_code"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "actor_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "request_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "created_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "updated_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "finished_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "id"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "created_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "scope_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "cabinet"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "document_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "admission_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "admission_identity"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "dedupe_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "canonical_identity"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "manifest_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "content_version"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "operation"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "profile_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "profile_version"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "extractor_version"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "policy_snapshot"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "request_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "status"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "revision"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "attempts"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "lease_owner"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "lease_until"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "next_attempt_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "last_error_code"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "duplicate_of_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "updated_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "id"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "created_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "scope_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "cabinet"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "policy_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "mode"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "profile_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "max_bytes"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "max_pages"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "paused"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "revision"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "updated_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "updated_by"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "request_id"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`scope_key`,`cabinet`,`status`,`last_document_id`,`upper_document_id`,`processed_count`,`skipped_count`,`failed_count`,`revision`,`last_error_code`,`actor_id`,`request_id` FROM `ra_docproc_storage_backfill` ORDER BY `id`,`scope_key`,`cabinet`,`status`,`last_document_id`,`upper_document_id`,`processed_count`,`skipped_count`,`failed_count`,`revision`,`last_error_code`,`actor_id`,`request_id`",
+      "rows": []
+    },
+    {
+      "sql": "SELECT `id`,`scope_key`,`cabinet`,`document_id`,`profile_key`,`request_id`,`status`,`revision`,`last_error_code` FROM `ra_docproc_storage_intent` ORDER BY `id`,`scope_key`,`cabinet`,`document_id`,`profile_key`,`request_id`,`status`,`revision`,`last_error_code`",
+      "rows": [
+        {
+          "id": 1,
+          "scope_key": "scrum451-e2e-1793139385888",
+          "cabinet": "CORRESPO",
+          "document_id": 10043,
+          "profile_key": "scrum451-e2e-1793139385888",
+          "request_id": "scrum-451-live-1793139418816-usr_141_f0619098db374a5d92bfc0760da25c26",
+          "status": "ready",
+          "revision": 2,
+          "last_error_code": null
+        },
+        {
+          "id": 2,
+          "scope_key": "scrum451-e2e-1793139828549-3101ef",
+          "cabinet": "CORRESPO",
+          "document_id": 10045,
+          "profile_key": "scrum451-e2e-1793139828549-3101ef",
+          "request_id": "scrum-451-live-1793139861490-usr_141_0ff14d7cb64e4def927c62c9fe38a468",
+          "status": "ready",
+          "revision": 2,
+          "last_error_code": null
+        },
+        {
+          "id": 3,
+          "scope_key": "scrum451-e2e-1793140012698-ca5801",
+          "cabinet": "CORRESPO",
+          "document_id": 10047,
+          "profile_key": "scrum451-e2e-1793140012698-ca5801",
+          "request_id": "scrum-451-live-1793140045574-usr_141_d4b00da9702e450187a9d2230940e5ff",
+          "status": "ready",
+          "revision": 2,
+          "last_error_code": null
+        },
+        {
+          "id": 4,
+          "scope_key": "scrum451-e2e-1793141881026-81ed7b",
+          "cabinet": "CORRESPO",
+          "document_id": 10051,
+          "profile_key": "scrum451-e2e-1793141881026-81ed7b",
+          "request_id": "scrum-451-live-1793141914392-usr_141_74c7fa68049143b49ae7492e659f34e5",
+          "status": "ready",
+          "revision": 2,
+          "last_error_code": null
+        },
+        {
+          "id": 5,
+          "scope_key": "scrum451-e2e-1793142425288-d895ef",
+          "cabinet": "CORRESPO",
+          "document_id": 10052,
+          "profile_key": "scrum451-e2e-1793142425288-d895ef",
+          "request_id": "scrum-451-live-1793142458987-usr_141_0a8db72239ac425385981a1fd455db5a",
+          "status": "ready",
+          "revision": 2,
+          "last_error_code": null
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`scope_key`,`cabinet`,`mode`,`profile_key`,`paused`,`revision`,`request_id` FROM `ra_docproc_storage_policy` ORDER BY `id`,`scope_key`,`cabinet`,`mode`,`profile_key`,`paused`,`revision`,`request_id`",
+      "rows": []
+    },
+    {
+      "sql": "SELECT ID FROM CORRESPO WHERE ID IN (10075,10076,10077,10078,10079) ORDER BY ID",
+      "rows": [
+        {
+          "ID": 10075
+        },
+        {
+          "ID": 10076
+        },
+        {
+          "ID": 10077
+        },
+        {
+          "ID": 10078
+        },
+        {
+          "ID": 10079
+        }
+      ]
+    },
+    {
+      "sql": "SELECT TABLE_NAME AS table_name,COLUMN_NAME AS column_name FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME) IN ('ra_docproc_storage_policy','ra_docproc_storage_intent','ra_docproc_storage_admin_operation','ra_docproc_storage_backfill') ORDER BY TABLE_NAME,ORDINAL_POSITION",
+      "rows": [
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "id"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "operation_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "canonical_request"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "scope_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "cabinet"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "status"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "checkpoint_version"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "last_document_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "upper_document_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "batch_size"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "processed_count"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "skipped_count"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "failed_count"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "revision"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "attempts"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "lease_owner"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "lease_until"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "next_attempt_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "last_error_code"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "actor_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "request_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "created_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "updated_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "finished_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "id"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "created_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "scope_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "cabinet"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "document_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "admission_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "admission_identity"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "dedupe_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "canonical_identity"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "manifest_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "content_version"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "operation"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "profile_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "profile_version"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "extractor_version"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "policy_snapshot"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "request_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "status"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "revision"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "attempts"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "lease_owner"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "lease_until"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "next_attempt_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "last_error_code"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "duplicate_of_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "updated_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "id"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "created_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "scope_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "cabinet"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "policy_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "mode"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "profile_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "max_bytes"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "max_pages"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "paused"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "revision"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "updated_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "updated_by"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "request_id"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`scope_key`,`cabinet`,`status`,`last_document_id`,`upper_document_id`,`processed_count`,`skipped_count`,`failed_count`,`revision`,`last_error_code`,`actor_id`,`request_id` FROM `ra_docproc_storage_backfill` ORDER BY `id`,`scope_key`,`cabinet`,`status`,`last_document_id`,`upper_document_id`,`processed_count`,`skipped_count`,`failed_count`,`revision`,`last_error_code`,`actor_id`,`request_id`",
+      "rows": []
+    },
+    {
+      "sql": "SELECT `id`,`scope_key`,`cabinet`,`document_id`,`profile_key`,`request_id`,`status`,`revision`,`last_error_code` FROM `ra_docproc_storage_intent` ORDER BY `id`,`scope_key`,`cabinet`,`document_id`,`profile_key`,`request_id`,`status`,`revision`,`last_error_code`",
+      "rows": [
+        {
+          "id": 1,
+          "scope_key": "scrum451-e2e-1793139385888",
+          "cabinet": "CORRESPO",
+          "document_id": 10043,
+          "profile_key": "scrum451-e2e-1793139385888",
+          "request_id": "scrum-451-live-1793139418816-usr_141_f0619098db374a5d92bfc0760da25c26",
+          "status": "ready",
+          "revision": 2,
+          "last_error_code": null
+        },
+        {
+          "id": 2,
+          "scope_key": "scrum451-e2e-1793139828549-3101ef",
+          "cabinet": "CORRESPO",
+          "document_id": 10045,
+          "profile_key": "scrum451-e2e-1793139828549-3101ef",
+          "request_id": "scrum-451-live-1793139861490-usr_141_0ff14d7cb64e4def927c62c9fe38a468",
+          "status": "ready",
+          "revision": 2,
+          "last_error_code": null
+        },
+        {
+          "id": 3,
+          "scope_key": "scrum451-e2e-1793140012698-ca5801",
+          "cabinet": "CORRESPO",
+          "document_id": 10047,
+          "profile_key": "scrum451-e2e-1793140012698-ca5801",
+          "request_id": "scrum-451-live-1793140045574-usr_141_d4b00da9702e450187a9d2230940e5ff",
+          "status": "ready",
+          "revision": 2,
+          "last_error_code": null
+        },
+        {
+          "id": 4,
+          "scope_key": "scrum451-e2e-1793141881026-81ed7b",
+          "cabinet": "CORRESPO",
+          "document_id": 10051,
+          "profile_key": "scrum451-e2e-1793141881026-81ed7b",
+          "request_id": "scrum-451-live-1793141914392-usr_141_74c7fa68049143b49ae7492e659f34e5",
+          "status": "ready",
+          "revision": 2,
+          "last_error_code": null
+        },
+        {
+          "id": 5,
+          "scope_key": "scrum451-e2e-1793142425288-d895ef",
+          "cabinet": "CORRESPO",
+          "document_id": 10052,
+          "profile_key": "scrum451-e2e-1793142425288-d895ef",
+          "request_id": "scrum-451-live-1793142458987-usr_141_0a8db72239ac425385981a1fd455db5a",
+          "status": "ready",
+          "revision": 2,
+          "last_error_code": null
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`scope_key`,`cabinet`,`mode`,`profile_key`,`paused`,`revision`,`request_id` FROM `ra_docproc_storage_policy` ORDER BY `id`,`scope_key`,`cabinet`,`mode`,`profile_key`,`paused`,`revision`,`request_id`",
+      "rows": []
+    }
+  ],
+  "sessions": [
+    {
+      "actorId": 141,
+      "normalLogin": true,
+      "uid": "141",
+      "IdUsuarioDa": "4",
+      "defaulalias": "DA",
+      "permissions": [
+        "gd.manager.configuracion"
+      ]
+    },
+    {
+      "actorId": 136,
+      "normalLogin": true,
+      "uid": "136",
+      "IdUsuarioDa": "8",
+      "defaulalias": "DA",
+      "permissions": []
+    }
+  ],
+  "blockers": [
+    {
+      "actorId": 141,
+      "path": "/api/document-processing/storage/documents/10079/text?gabinete=CORRESPO",
+      "observedStatus": 500,
+      "code": "STORAGE_PROCESSING_SCOPE_MISSING",
+      "reason": "Readiness observation, not a positive existing-data acceptance claim"
+    },
+    {
+      "actorId": 141,
+      "path": "/api/document-processing/storage/search?gabinete=CORRESPO&documentId=10079&query=DOCUMENTO&pageSize=1",
+      "observedStatus": 500,
+      "code": "STORAGE_PROCESSING_SCOPE_MISSING",
+      "reason": "Readiness observation, not a positive existing-data acceptance claim"
+    },
+    {
+      "actorId": 136,
+      "path": "/api/document-processing/storage/documents/10079/text?gabinete=CORRESPO",
+      "observedStatus": 500,
+      "code": "STORAGE_PROCESSING_SCOPE_MISSING",
+      "reason": "Readiness observation, not a positive existing-data acceptance claim"
+    },
+    {
+      "actorId": 136,
+      "path": "/api/document-processing/storage/search?gabinete=CORRESPO&documentId=10079&query=DOCUMENTO&pageSize=1",
+      "observedStatus": 500,
+      "code": "STORAGE_PROCESSING_SCOPE_MISSING",
+      "reason": "Readiness observation, not a positive existing-data acceptance claim"
+    }
+  ],
+  "runtimeAssemblies": {
+    "DocuArchi.Api": "ff027afb277a4bb8454ad5707df4f206631ebabb97f3fdea5cd6449c59bbe33b",
+    "MiApp.Services": "a82b4e5cc0a2bdd5b0c1893eb7c7caeb3e8bf8897c3a388491ba2ce16586baac",
+    "MiApp.Repository": "11d5c471cf72c51bca233453e68feb12f3fe5e8f5808ad3240799c8837e3c8ad",
+    "MiApp.Models": "a844eb54535c55e2f720ac63ef7e1f44ff06b225e5571ff76b1bac9b98803659",
+    "MiApp.DTOs": "dd9470d1b3d7c9737cb4c8abd12f8a5823b5a3c79c40be54ba7373fbfd8ce1d3"
+  },
+  "server": [
+    {
+      "database_name": "docuarchi",
+      "mysql_version": "5.1.37-community",
+      "port": 3306
+    }
+  ],
+  "documentCandidates": [
+    {
+      "ID": 10075
+    },
+    {
+      "ID": 10076
+    },
+    {
+      "ID": 10077
+    },
+    {
+      "ID": 10078
+    },
+    {
+      "ID": 10079
+    }
+  ],
+  "documentProvenance": "IDs exist; owner confirmation that these are business documents is pending. This probe does not certify positive documentary acceptance.",
+  "processingDataUnchanged": true,
+  "ownedHostStopped": true,
+  "finishedAtUtc": "2026-12-16T12:45:26.858Z"
+}

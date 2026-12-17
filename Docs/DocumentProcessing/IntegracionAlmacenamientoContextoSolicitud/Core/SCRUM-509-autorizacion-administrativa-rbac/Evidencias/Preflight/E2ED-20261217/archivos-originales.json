@@ -1,0 +1,155 @@
+{
+  "issue": "SCRUM-509",
+  "kind": "existing_document_physical_read_only_preflight",
+  "recordedAtUtc": "2026-12-17T12:02:37.296Z",
+  "databaseWrites": false,
+  "fileWrites": false,
+  "routeCount": 1,
+  "rootExists": true,
+  "documents": [
+    {
+      "id": 10075,
+      "disco": 2,
+      "carpeta": 118,
+      "paginas": 861,
+      "dbt": -2,
+      "directoryExists": true,
+      "routeFingerprint": "b26c6b2818a4295e6cc8c636954e96f108386390c0be1a9f44fa9a8b42e4e34e",
+      "files": [
+        {
+          "file": "DIG00010075.pdf",
+          "size": 869209903,
+          "symlink": false,
+          "hashSkipped": "exceeds_read_only_preflight_limit"
+        },
+        {
+          "file": "FXL00010075.xml",
+          "size": 812,
+          "symlink": false,
+          "sha256": "09402d49234a83d051cb55e91823ad350fa4d13dab42d981be6fb1be9c5b46e7"
+        }
+      ],
+      "reparseOrSymlink": false,
+      "xmlPresent": true,
+      "contentPresent": true
+    },
+    {
+      "id": 10076,
+      "disco": 2,
+      "carpeta": 119,
+      "paginas": 861,
+      "dbt": -2,
+      "directoryExists": true,
+      "routeFingerprint": "24714e74d04986334936179e6ec8c92c800198ae420878d27184f215672ec7b0",
+      "files": [
+        {
+          "file": "DIG00010076.pdf",
+          "size": 869209903,
+          "symlink": false,
+          "hashSkipped": "exceeds_read_only_preflight_limit"
+        },
+        {
+          "file": "FXL00010076.xml",
+          "size": 832,
+          "symlink": false,
+          "sha256": "87321c5b5a6d429fa71526c64c149e6e31d5225d65cebcb057a39666a511b364"
+        }
+      ],
+      "reparseOrSymlink": false,
+      "xmlPresent": true,
+      "contentPresent": true
+    },
+    {
+      "id": 10077,
+      "disco": 2,
+      "carpeta": 120,
+      "paginas": 1,
+      "dbt": -2,
+      "directoryExists": true,
+      "routeFingerprint": "144674ed4c9e2b74063fbb6f3358402cd149785cd3c7d9fff216645fb3c93741",
+      "files": [
+        {
+          "file": "DIG00010077.pdf",
+          "size": 1266,
+          "symlink": false,
+          "sha256": "ee04845438bd9d8670a3a3f21f53d0dc071f6b6483b235c8e28f45a033d1d299"
+        },
+        {
+          "file": "FXL00010077.xml",
+          "size": 774,
+          "symlink": false,
+          "sha256": "2c2c6eaa305fa6ece61e28af6a0c9d782bc63d4efbddff5c2731787adf7b66bc"
+        }
+      ],
+      "reparseOrSymlink": false,
+      "xmlPresent": true,
+      "contentPresent": true
+    },
+    {
+      "id": 10078,
+      "disco": 2,
+      "carpeta": 120,
+      "paginas": 1,
+      "dbt": -2,
+      "directoryExists": true,
+      "routeFingerprint": "144674ed4c9e2b74063fbb6f3358402cd149785cd3c7d9fff216645fb3c93741",
+      "files": [
+        {
+          "file": "DIG00010078.pdf",
+          "size": 25884,
+          "symlink": false,
+          "sha256": "59920c176547b06d70d5719c0af44a6e45a6e64ba21fb66983201192529b8422"
+        },
+        {
+          "file": "FXL00010078.xml",
+          "size": 827,
+          "symlink": false,
+          "sha256": "6483ee7750b5c68879348a308d688bcf3956039a0e4fbbc05c80fba186f3c40e"
+        }
+      ],
+      "reparseOrSymlink": false,
+      "xmlPresent": true,
+      "contentPresent": true
+    },
+    {
+      "id": 10079,
+      "disco": 2,
+      "carpeta": 120,
+      "paginas": 1,
+      "dbt": -2,
+      "directoryExists": true,
+      "routeFingerprint": "144674ed4c9e2b74063fbb6f3358402cd149785cd3c7d9fff216645fb3c93741",
+      "files": [
+        {
+          "file": "DIG00010079.PDF",
+          "size": 1070,
+          "symlink": false,
+          "sha256": "a6602333fdab16f23f8d2f39792219ec9db2f79083fbb0915d1cd9b0a1abbb28"
+        },
+        {
+          "file": "FXL00010079.xml",
+          "size": 1039,
+          "symlink": false,
+          "sha256": "051c6ac42a1391bd5a5ce2b42d2e307b732c5e9418deed84ceb25ebd858c7585"
+        }
+      ],
+      "reparseOrSymlink": false,
+      "xmlPresent": true,
+      "contentPresent": true
+    }
+  ],
+  "availableProcessingTables": [
+    {
+      "TABLE_NAME": "ra_ocr_engine_config"
+    },
+    {
+      "TABLE_NAME": "ra_ocr_profile_config"
+    }
+  ],
+  "method": "Read the same DISC/IDEX route and DIG/FXL names used by StorageFolderLegacyPolicy/StorageNamingService; no file creation or content extraction",
+  "limits": [
+    "Existing rows do not by themselves certify business provenance",
+    "Presence/hash is a preflight, not successful runtime text extraction",
+    "Originals above 20 MiB are not read by this preflight"
+  ]
+}

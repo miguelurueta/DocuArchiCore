@@ -1,0 +1,396 @@
+{
+  "issue": "SCRUM-509",
+  "kind": "real_mysql_isolated_sql_integration",
+  "syntheticFixture": true,
+  "existingDataE2E": false,
+  "database": "scrum509_sql_ca27885366214d909027fe8dd4f52c39",
+  "recordedAtUtc": "2026-12-15T16:41:04.360Z",
+  "runnerSha256": "e4a998b231029b795b5a4cb630eefed5ea34be6a96d6ab0a151116500a706df4",
+  "helperSha256": "77dc25f1144415de88594c8bb92492d0a706bc7fcd2da1d0f1842e3c18bdad40",
+  "cases": [
+    {
+      "name": "catalog_defaults_rejected",
+      "input": [
+        "SET @admon_base_esperada := 'REEMPLAZAR_BASE'",
+        "SET @admon_actor_id := NULL",
+        "SET @admon_fecha := UTC_TIMESTAMP()",
+        "START TRANSACTION",
+        "SET @admon_ok := IF(\n  (BINARY DATABASE()=BINARY @admon_base_esperada AND @admon_base_esperada<>'REEMPLAZAR_BASE')\n  AND ((SELECT COUNT(*) FROM remit_dest_interno WHERE id_Remit_Dest_Int=@admon_actor_id AND Estado_Usuario=1)=1)\n  AND ((SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND ENGINE='InnoDB' AND TABLE_NAME IN ('remit_dest_interno','adm_permiso'))=2)\n  AND ((SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='adm_permiso' AND COLUMN_NAME='codigo' AND DATA_TYPE='varchar' AND CHARACTER_MAXIMUM_LENGTH>=120 AND IS_NULLABLE='NO')=1)\n  AND (EXISTS(SELECT INDEX_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='adm_permiso' GROUP BY INDEX_NAME HAVING COUNT(*)=1 AND MIN(COLUMN_NAME)='codigo' AND MAX(NON_UNIQUE)=0))\n  AND ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR')=0 OR ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR')=1 AND (SELECT COUNT(*) FROM adm_permiso WHERE BINARY codigo=BINARY 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR' AND BINARY nombre=BINARY 'Consultar procesamiento documental de almacenamiento' AND BINARY descripcion=BINARY 'Consultar politica, intenciones y operaciones administrativas de procesamiento de almacenamiento.' AND BINARY modulo=BINARY 'PROCESAMIENTO_DOCUMENTAL' AND activo=1)=1))\n  AND ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR')=0 OR ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR')=1 AND (SELECT COUNT(*) FROM adm_permiso WHERE BINARY codigo=BINARY 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR' AND BINARY nombre=BINARY 'Configurar politica de procesamiento de almacenamiento' AND BINARY descripcion=BINARY 'Actualizar politica y limites de procesamiento de almacenamiento con revision y auditoria.' AND BINARY modulo=BINARY 'PROCESAMIENTO_DOCUMENTAL' AND activo=1)=1))\n  AND ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR')=0 OR ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR')=1 AND (SELECT COUNT(*) FROM adm_permiso WHERE BINARY codigo=BINARY 'ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR' AND BINARY nombre=BINARY 'Operar procesamiento documental de almacenamiento' AND BINARY descripcion=BINARY 'Pausar, reintentar, iniciar backfill y reanudar operaciones durables de procesamiento de almacenamiento.' AND BINARY modulo=BINARY 'PROCESAMIENTO_DOCUMENTAL' AND activo=1)=1)),1,0)",
+        "SELECT DATABASE() AS base_actual,@admon_base_esperada AS base_esperada,@admon_ok AS precondiciones_ok",
+        "SET @admon_control_sql := IF(@admon_ok=1,'SELECT 1 AS control_ok','SELECT * FROM information_schema.SCRUM509_PRECONDICION_INCUMPLIDA')",
+        "PREPARE admon_control FROM @admon_control_sql",
+        "EXECUTE admon_control",
+        "DEALLOCATE PREPARE admon_control",
+        "INSERT INTO adm_permiso(codigo,nombre,descripcion,modulo,activo,creado_en,creado_por)\nSELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR','Consultar procesamiento documental de almacenamiento','Consultar politica, intenciones y operaciones administrativas de procesamiento de almacenamiento.','PROCESAMIENTO_DOCUMENTAL',1,@admon_fecha,@admon_actor_id FROM DUAL\nWHERE @admon_ok=1 AND NOT EXISTS(SELECT 1 FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR')",
+        "SELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR' AS permiso,ROW_COUNT() AS filas_insertadas",
+        "INSERT INTO adm_permiso(codigo,nombre,descripcion,modulo,activo,creado_en,creado_por)\nSELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR','Configurar politica de procesamiento de almacenamiento','Actualizar politica y limites de procesamiento de almacenamiento con revision y auditoria.','PROCESAMIENTO_DOCUMENTAL',1,@admon_fecha,@admon_actor_id FROM DUAL\nWHERE @admon_ok=1 AND NOT EXISTS(SELECT 1 FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR')",
+        "SELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR' AS permiso,ROW_COUNT() AS filas_insertadas",
+        "INSERT INTO adm_permiso(codigo,nombre,descripcion,modulo,activo,creado_en,creado_por)\nSELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR','Operar procesamiento documental de almacenamiento','Pausar, reintentar, iniciar backfill y reanudar operaciones durables de procesamiento de almacenamiento.','PROCESAMIENTO_DOCUMENTAL',1,@admon_fecha,@admon_actor_id FROM DUAL\nWHERE @admon_ok=1 AND NOT EXISTS(SELECT 1 FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR')",
+        "SELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR' AS permiso,ROW_COUNT() AS filas_insertadas",
+        "SELECT id_permiso,codigo,nombre,descripcion,modulo,activo,creado_en,creado_por,actualizado_en,actualizado_por FROM adm_permiso WHERE codigo IN ('ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR','ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR','ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR') ORDER BY codigo",
+        "SELECT @admon_ok AS precondiciones_ok",
+        "COMMIT"
+      ],
+      "before": [
+        [],
+        [],
+        [
+          {
+            "id_Remit_Dest_Int": 101,
+            "id_perfil": 1,
+            "activo": true
+          }
+        ]
+      ],
+      "output": {
+        "database": "scrum509_sql_ca27885366214d909027fe8dd4f52c39",
+        "mode": "batch",
+        "success": false,
+        "statements": [],
+        "failedIndex": 0,
+        "errorNumber": 0,
+        "rollbackExecuted": true
+      },
+      "after": [
+        [],
+        [],
+        [
+          {
+            "id_Remit_Dest_Int": 101,
+            "id_perfil": 1,
+            "activo": true
+          }
+        ]
+      ],
+      "expectedSuccess": false,
+      "status": "passed"
+    },
+    {
+      "name": "catalog_wrong_database_rejected",
+      "input": [
+        "SET @admon_base_esperada := 'another_database'",
+        "SET @admon_actor_id := 101",
+        "SET @admon_fecha := UTC_TIMESTAMP()",
+        "START TRANSACTION",
+        "SET @admon_ok := IF(\n  (BINARY DATABASE()=BINARY @admon_base_esperada AND @admon_base_esperada<>'REEMPLAZAR_BASE')\n  AND ((SELECT COUNT(*) FROM remit_dest_interno WHERE id_Remit_Dest_Int=@admon_actor_id AND Estado_Usuario=1)=1)\n  AND ((SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND ENGINE='InnoDB' AND TABLE_NAME IN ('remit_dest_interno','adm_permiso'))=2)\n  AND ((SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='adm_permiso' AND COLUMN_NAME='codigo' AND DATA_TYPE='varchar' AND CHARACTER_MAXIMUM_LENGTH>=120 AND IS_NULLABLE='NO')=1)\n  AND (EXISTS(SELECT INDEX_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='adm_permiso' GROUP BY INDEX_NAME HAVING COUNT(*)=1 AND MIN(COLUMN_NAME)='codigo' AND MAX(NON_UNIQUE)=0))\n  AND ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR')=0 OR ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR')=1 AND (SELECT COUNT(*) FROM adm_permiso WHERE BINARY codigo=BINARY 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR' AND BINARY nombre=BINARY 'Consultar procesamiento documental de almacenamiento' AND BINARY descripcion=BINARY 'Consultar politica, intenciones y operaciones administrativas de procesamiento de almacenamiento.' AND BINARY modulo=BINARY 'PROCESAMIENTO_DOCUMENTAL' AND activo=1)=1))\n  AND ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR')=0 OR ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR')=1 AND (SELECT COUNT(*) FROM adm_permiso WHERE BINARY codigo=BINARY 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR' AND BINARY nombre=BINARY 'Configurar politica de procesamiento de almacenamiento' AND BINARY descripcion=BINARY 'Actualizar politica y limites de procesamiento de almacenamiento con revision y auditoria.' AND BINARY modulo=BINARY 'PROCESAMIENTO_DOCUMENTAL' AND activo=1)=1))\n  AND ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR')=0 OR ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR')=1 AND (SELECT COUNT(*) FROM adm_permiso WHERE BINARY codigo=BINARY 'ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR' AND BINARY nombre=BINARY 'Operar procesamiento documental de almacenamiento' AND BINARY descripcion=BINARY 'Pausar, reintentar, iniciar backfill y reanudar operaciones durables de procesamiento de almacenamiento.' AND BINARY modulo=BINARY 'PROCESAMIENTO_DOCUMENTAL' AND activo=1)=1)),1,0)",
+        "SELECT DATABASE() AS base_actual,@admon_base_esperada AS base_esperada,@admon_ok AS precondiciones_ok",
+        "SET @admon_control_sql := IF(@admon_ok=1,'SELECT 1 AS control_ok','SELECT * FROM information_schema.SCRUM509_PRECONDICION_INCUMPLIDA')",
+        "PREPARE admon_control FROM @admon_control_sql",
+        "EXECUTE admon_control",
+        "DEALLOCATE PREPARE admon_control",
+        "INSERT INTO adm_permiso(codigo,nombre,descripcion,modulo,activo,creado_en,creado_por)\nSELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR','Consultar procesamiento documental de almacenamiento','Consultar politica, intenciones y operaciones administrativas de procesamiento de almacenamiento.','PROCESAMIENTO_DOCUMENTAL',1,@admon_fecha,@admon_actor_id FROM DUAL\nWHERE @admon_ok=1 AND NOT EXISTS(SELECT 1 FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR')",
+        "SELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR' AS permiso,ROW_COUNT() AS filas_insertadas",
+        "INSERT INTO adm_permiso(codigo,nombre,descripcion,modulo,activo,creado_en,creado_por)\nSELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR','Configurar politica de procesamiento de almacenamiento','Actualizar politica y limites de procesamiento de almacenamiento con revision y auditoria.','PROCESAMIENTO_DOCUMENTAL',1,@admon_fecha,@admon_actor_id FROM DUAL\nWHERE @admon_ok=1 AND NOT EXISTS(SELECT 1 FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR')",
+        "SELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR' AS permiso,ROW_COUNT() AS filas_insertadas",
+        "INSERT INTO adm_permiso(codigo,nombre,descripcion,modulo,activo,creado_en,creado_por)\nSELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR','Operar procesamiento documental de almacenamiento','Pausar, reintentar, iniciar backfill y reanudar operaciones durables de procesamiento de almacenamiento.','PROCESAMIENTO_DOCUMENTAL',1,@admon_fecha,@admon_actor_id FROM DUAL\nWHERE @admon_ok=1 AND NOT EXISTS(SELECT 1 FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR')",
+        "SELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR' AS permiso,ROW_COUNT() AS filas_insertadas",
+        "SELECT id_permiso,codigo,nombre,descripcion,modulo,activo,creado_en,creado_por,actualizado_en,actualizado_por FROM adm_permiso WHERE codigo IN ('ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR','ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR','ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR') ORDER BY codigo",
+        "SELECT @admon_ok AS precondiciones_ok",
+        "COMMIT"
+      ],
+      "before": [
+        [],
+        [],
+        [
+          {
+            "id_Remit_Dest_Int": 101,
+            "id_perfil": 1,
+            "activo": true
+          }
+        ]
+      ],
+      "output": {
+        "database": "scrum509_sql_ca27885366214d909027fe8dd4f52c39",
+        "mode": "batch",
+        "success": false,
+        "statements": [],
+        "failedIndex": 0,
+        "errorNumber": 0,
+        "rollbackExecuted": true
+      },
+      "after": [
+        [],
+        [],
+        [
+          {
+            "id_Remit_Dest_Int": 101,
+            "id_perfil": 1,
+            "activo": true
+          }
+        ]
+      ],
+      "expectedSuccess": false,
+      "status": "passed"
+    },
+    {
+      "name": "catalog_missing_actor_rejected",
+      "input": [
+        "SET @admon_base_esperada := 'scrum509_sql_ca27885366214d909027fe8dd4f52c39'",
+        "SET @admon_actor_id := 999",
+        "SET @admon_fecha := UTC_TIMESTAMP()",
+        "START TRANSACTION",
+        "SET @admon_ok := IF(\n  (BINARY DATABASE()=BINARY @admon_base_esperada AND @admon_base_esperada<>'REEMPLAZAR_BASE')\n  AND ((SELECT COUNT(*) FROM remit_dest_interno WHERE id_Remit_Dest_Int=@admon_actor_id AND Estado_Usuario=1)=1)\n  AND ((SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND ENGINE='InnoDB' AND TABLE_NAME IN ('remit_dest_interno','adm_permiso'))=2)\n  AND ((SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='adm_permiso' AND COLUMN_NAME='codigo' AND DATA_TYPE='varchar' AND CHARACTER_MAXIMUM_LENGTH>=120 AND IS_NULLABLE='NO')=1)\n  AND (EXISTS(SELECT INDEX_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='adm_permiso' GROUP BY INDEX_NAME HAVING COUNT(*)=1 AND MIN(COLUMN_NAME)='codigo' AND MAX(NON_UNIQUE)=0))\n  AND ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR')=0 OR ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR')=1 AND (SELECT COUNT(*) FROM adm_permiso WHERE BINARY codigo=BINARY 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR' AND BINARY nombre=BINARY 'Consultar procesamiento documental de almacenamiento' AND BINARY descripcion=BINARY 'Consultar politica, intenciones y operaciones administrativas de procesamiento de almacenamiento.' AND BINARY modulo=BINARY 'PROCESAMIENTO_DOCUMENTAL' AND activo=1)=1))\n  AND ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR')=0 OR ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR')=1 AND (SELECT COUNT(*) FROM adm_permiso WHERE BINARY codigo=BINARY 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR' AND BINARY nombre=BINARY 'Configurar politica de procesamiento de almacenamiento' AND BINARY descripcion=BINARY 'Actualizar politica y limites de procesamiento de almacenamiento con revision y auditoria.' AND BINARY modulo=BINARY 'PROCESAMIENTO_DOCUMENTAL' AND activo=1)=1))\n  AND ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR')=0 OR ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR')=1 AND (SELECT COUNT(*) FROM adm_permiso WHERE BINARY codigo=BINARY 'ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR' AND BINARY nombre=BINARY 'Operar procesamiento documental de almacenamiento' AND BINARY descripcion=BINARY 'Pausar, reintentar, iniciar backfill y reanudar operaciones durables de procesamiento de almacenamiento.' AND BINARY modulo=BINARY 'PROCESAMIENTO_DOCUMENTAL' AND activo=1)=1)),1,0)",
+        "SELECT DATABASE() AS base_actual,@admon_base_esperada AS base_esperada,@admon_ok AS precondiciones_ok",
+        "SET @admon_control_sql := IF(@admon_ok=1,'SELECT 1 AS control_ok','SELECT * FROM information_schema.SCRUM509_PRECONDICION_INCUMPLIDA')",
+        "PREPARE admon_control FROM @admon_control_sql",
+        "EXECUTE admon_control",
+        "DEALLOCATE PREPARE admon_control",
+        "INSERT INTO adm_permiso(codigo,nombre,descripcion,modulo,activo,creado_en,creado_por)\nSELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR','Consultar procesamiento documental de almacenamiento','Consultar politica, intenciones y operaciones administrativas de procesamiento de almacenamiento.','PROCESAMIENTO_DOCUMENTAL',1,@admon_fecha,@admon_actor_id FROM DUAL\nWHERE @admon_ok=1 AND NOT EXISTS(SELECT 1 FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR')",
+        "SELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR' AS permiso,ROW_COUNT() AS filas_insertadas",
+        "INSERT INTO adm_permiso(codigo,nombre,descripcion,modulo,activo,creado_en,creado_por)\nSELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR','Configurar politica de procesamiento de almacenamiento','Actualizar politica y limites de procesamiento de almacenamiento con revision y auditoria.','PROCESAMIENTO_DOCUMENTAL',1,@admon_fecha,@admon_actor_id FROM DUAL\nWHERE @admon_ok=1 AND NOT EXISTS(SELECT 1 FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR')",
+        "SELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR' AS permiso,ROW_COUNT() AS filas_insertadas",
+        "INSERT INTO adm_permiso(codigo,nombre,descripcion,modulo,activo,creado_en,creado_por)\nSELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR','Operar procesamiento documental de almacenamiento','Pausar, reintentar, iniciar backfill y reanudar operaciones durables de procesamiento de almacenamiento.','PROCESAMIENTO_DOCUMENTAL',1,@admon_fecha,@admon_actor_id FROM DUAL\nWHERE @admon_ok=1 AND NOT EXISTS(SELECT 1 FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR')",
+        "SELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR' AS permiso,ROW_COUNT() AS filas_insertadas",
+        "SELECT id_permiso,codigo,nombre,descripcion,modulo,activo,creado_en,creado_por,actualizado_en,actualizado_por FROM adm_permiso WHERE codigo IN ('ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR','ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR','ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR') ORDER BY codigo",
+        "SELECT @admon_ok AS precondiciones_ok",
+        "COMMIT"
+      ],
+      "before": [
+        [],
+        [],
+        [
+          {
+            "id_Remit_Dest_Int": 101,
+            "id_perfil": 1,
+            "activo": true
+          }
+        ]
+      ],
+      "output": {
+        "database": "scrum509_sql_ca27885366214d909027fe8dd4f52c39",
+        "mode": "batch",
+        "success": false,
+        "statements": [],
+        "failedIndex": 0,
+        "errorNumber": 0,
+        "rollbackExecuted": true
+      },
+      "after": [
+        [],
+        [],
+        [
+          {
+            "id_Remit_Dest_Int": 101,
+            "id_perfil": 1,
+            "activo": true
+          }
+        ]
+      ],
+      "expectedSuccess": false,
+      "status": "passed"
+    },
+    {
+      "name": "catalog_inactive_actor_rejected",
+      "input": [
+        "SET @admon_base_esperada := 'scrum509_sql_ca27885366214d909027fe8dd4f52c39'",
+        "SET @admon_actor_id := 103",
+        "SET @admon_fecha := UTC_TIMESTAMP()",
+        "START TRANSACTION",
+        "SET @admon_ok := IF(\n  (BINARY DATABASE()=BINARY @admon_base_esperada AND @admon_base_esperada<>'REEMPLAZAR_BASE')\n  AND ((SELECT COUNT(*) FROM remit_dest_interno WHERE id_Remit_Dest_Int=@admon_actor_id AND Estado_Usuario=1)=1)\n  AND ((SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND ENGINE='InnoDB' AND TABLE_NAME IN ('remit_dest_interno','adm_permiso'))=2)\n  AND ((SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='adm_permiso' AND COLUMN_NAME='codigo' AND DATA_TYPE='varchar' AND CHARACTER_MAXIMUM_LENGTH>=120 AND IS_NULLABLE='NO')=1)\n  AND (EXISTS(SELECT INDEX_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='adm_permiso' GROUP BY INDEX_NAME HAVING COUNT(*)=1 AND MIN(COLUMN_NAME)='codigo' AND MAX(NON_UNIQUE)=0))\n  AND ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR')=0 OR ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR')=1 AND (SELECT COUNT(*) FROM adm_permiso WHERE BINARY codigo=BINARY 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR' AND BINARY nombre=BINARY 'Consultar procesamiento documental de almacenamiento' AND BINARY descripcion=BINARY 'Consultar politica, intenciones y operaciones administrativas de procesamiento de almacenamiento.' AND BINARY modulo=BINARY 'PROCESAMIENTO_DOCUMENTAL' AND activo=1)=1))\n  AND ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR')=0 OR ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR')=1 AND (SELECT COUNT(*) FROM adm_permiso WHERE BINARY codigo=BINARY 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR' AND BINARY nombre=BINARY 'Configurar politica de procesamiento de almacenamiento' AND BINARY descripcion=BINARY 'Actualizar politica y limites de procesamiento de almacenamiento con revision y auditoria.' AND BINARY modulo=BINARY 'PROCESAMIENTO_DOCUMENTAL' AND activo=1)=1))\n  AND ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR')=0 OR ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR')=1 AND (SELECT COUNT(*) FROM adm_permiso WHERE BINARY codigo=BINARY 'ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR' AND BINARY nombre=BINARY 'Operar procesamiento documental de almacenamiento' AND BINARY descripcion=BINARY 'Pausar, reintentar, iniciar backfill y reanudar operaciones durables de procesamiento de almacenamiento.' AND BINARY modulo=BINARY 'PROCESAMIENTO_DOCUMENTAL' AND activo=1)=1)),1,0)",
+        "SELECT DATABASE() AS base_actual,@admon_base_esperada AS base_esperada,@admon_ok AS precondiciones_ok",
+        "SET @admon_control_sql := IF(@admon_ok=1,'SELECT 1 AS control_ok','SELECT * FROM information_schema.SCRUM509_PRECONDICION_INCUMPLIDA')",
+        "PREPARE admon_control FROM @admon_control_sql",
+        "EXECUTE admon_control",
+        "DEALLOCATE PREPARE admon_control",
+        "INSERT INTO adm_permiso(codigo,nombre,descripcion,modulo,activo,creado_en,creado_por)\nSELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR','Consultar procesamiento documental de almacenamiento','Consultar politica, intenciones y operaciones administrativas de procesamiento de almacenamiento.','PROCESAMIENTO_DOCUMENTAL',1,@admon_fecha,@admon_actor_id FROM DUAL\nWHERE @admon_ok=1 AND NOT EXISTS(SELECT 1 FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR')",
+        "SELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR' AS permiso,ROW_COUNT() AS filas_insertadas",
+        "INSERT INTO adm_permiso(codigo,nombre,descripcion,modulo,activo,creado_en,creado_por)\nSELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR','Configurar politica de procesamiento de almacenamiento','Actualizar politica y limites de procesamiento de almacenamiento con revision y auditoria.','PROCESAMIENTO_DOCUMENTAL',1,@admon_fecha,@admon_actor_id FROM DUAL\nWHERE @admon_ok=1 AND NOT EXISTS(SELECT 1 FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR')",
+        "SELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR' AS permiso,ROW_COUNT() AS filas_insertadas",
+        "INSERT INTO adm_permiso(codigo,nombre,descripcion,modulo,activo,creado_en,creado_por)\nSELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR','Operar procesamiento documental de almacenamiento','Pausar, reintentar, iniciar backfill y reanudar operaciones durables de procesamiento de almacenamiento.','PROCESAMIENTO_DOCUMENTAL',1,@admon_fecha,@admon_actor_id FROM DUAL\nWHERE @admon_ok=1 AND NOT EXISTS(SELECT 1 FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR')",
+        "SELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR' AS permiso,ROW_COUNT() AS filas_insertadas",
+        "SELECT id_permiso,codigo,nombre,descripcion,modulo,activo,creado_en,creado_por,actualizado_en,actualizado_por FROM adm_permiso WHERE codigo IN ('ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR','ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR','ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR') ORDER BY codigo",
+        "SELECT @admon_ok AS precondiciones_ok",
+        "COMMIT"
+      ],
+      "before": [
+        [],
+        [],
+        [
+          {
+            "id_Remit_Dest_Int": 101,
+            "id_perfil": 1,
+            "activo": true
+          }
+        ]
+      ],
+      "output": {
+        "database": "scrum509_sql_ca27885366214d909027fe8dd4f52c39",
+        "mode": "batch",
+        "success": false,
+        "statements": [],
+        "failedIndex": 0,
+        "errorNumber": 0,
+        "rollbackExecuted": true
+      },
+      "after": [
+        [],
+        [],
+        [
+          {
+            "id_Remit_Dest_Int": 101,
+            "id_perfil": 1,
+            "activo": true
+          }
+        ]
+      ],
+      "expectedSuccess": false,
+      "status": "passed"
+    },
+    {
+      "name": "catalog_rollback_copy",
+      "input": [
+        "SET @admon_base_esperada := 'scrum509_sql_ca27885366214d909027fe8dd4f52c39'",
+        "SET @admon_actor_id := 101",
+        "SET @admon_fecha := UTC_TIMESTAMP()",
+        "START TRANSACTION",
+        "SET @admon_ok := IF(\n  (BINARY DATABASE()=BINARY @admon_base_esperada AND @admon_base_esperada<>'REEMPLAZAR_BASE')\n  AND ((SELECT COUNT(*) FROM remit_dest_interno WHERE id_Remit_Dest_Int=@admon_actor_id AND Estado_Usuario=1)=1)\n  AND ((SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND ENGINE='InnoDB' AND TABLE_NAME IN ('remit_dest_interno','adm_permiso'))=2)\n  AND ((SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='adm_permiso' AND COLUMN_NAME='codigo' AND DATA_TYPE='varchar' AND CHARACTER_MAXIMUM_LENGTH>=120 AND IS_NULLABLE='NO')=1)\n  AND (EXISTS(SELECT INDEX_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='adm_permiso' GROUP BY INDEX_NAME HAVING COUNT(*)=1 AND MIN(COLUMN_NAME)='codigo' AND MAX(NON_UNIQUE)=0))\n  AND ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR')=0 OR ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR')=1 AND (SELECT COUNT(*) FROM adm_permiso WHERE BINARY codigo=BINARY 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR' AND BINARY nombre=BINARY 'Consultar procesamiento documental de almacenamiento' AND BINARY descripcion=BINARY 'Consultar politica, intenciones y operaciones administrativas de procesamiento de almacenamiento.' AND BINARY modulo=BINARY 'PROCESAMIENTO_DOCUMENTAL' AND activo=1)=1))\n  AND ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR')=0 OR ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR')=1 AND (SELECT COUNT(*) FROM adm_permiso WHERE BINARY codigo=BINARY 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR' AND BINARY nombre=BINARY 'Configurar politica de procesamiento de almacenamiento' AND BINARY descripcion=BINARY 'Actualizar politica y limites de procesamiento de almacenamiento con revision y auditoria.' AND BINARY modulo=BINARY 'PROCESAMIENTO_DOCUMENTAL' AND activo=1)=1))\n  AND ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR')=0 OR ((SELECT COUNT(*) FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR')=1 AND (SELECT COUNT(*) FROM adm_permiso WHERE BINARY codigo=BINARY 'ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR' AND BINARY nombre=BINARY 'Operar procesamiento documental de almacenamiento' AND BINARY descripcion=BINARY 'Pausar, reintentar, iniciar backfill y reanudar operaciones durables de procesamiento de almacenamiento.' AND BINARY modulo=BINARY 'PROCESAMIENTO_DOCUMENTAL' AND activo=1)=1)),1,0)",
+        "SELECT DATABASE() AS base_actual,@admon_base_esperada AS base_esperada,@admon_ok AS precondiciones_ok",
+        "SET @admon_control_sql := IF(@admon_ok=1,'SELECT 1 AS control_ok','SELECT * FROM information_schema.SCRUM509_PRECONDICION_INCUMPLIDA')",
+        "PREPARE admon_control FROM @admon_control_sql",
+        "EXECUTE admon_control",
+        "DEALLOCATE PREPARE admon_control",
+        "INSERT INTO adm_permiso(codigo,nombre,descripcion,modulo,activo,creado_en,creado_por)\nSELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR','Consultar procesamiento documental de almacenamiento','Consultar politica, intenciones y operaciones administrativas de procesamiento de almacenamiento.','PROCESAMIENTO_DOCUMENTAL',1,@admon_fecha,@admon_actor_id FROM DUAL\nWHERE @admon_ok=1 AND NOT EXISTS(SELECT 1 FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR')",
+        "SELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR' AS permiso,ROW_COUNT() AS filas_insertadas",
+        "INSERT INTO adm_permiso(codigo,nombre,descripcion,modulo,activo,creado_en,creado_por)\nSELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR','Configurar politica de procesamiento de almacenamiento','Actualizar politica y limites de procesamiento de almacenamiento con revision y auditoria.','PROCESAMIENTO_DOCUMENTAL',1,@admon_fecha,@admon_actor_id FROM DUAL\nWHERE @admon_ok=1 AND NOT EXISTS(SELECT 1 FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR')",
+        "SELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR' AS permiso,ROW_COUNT() AS filas_insertadas",
+        "INSERT INTO adm_permiso(codigo,nombre,descripcion,modulo,activo,creado_en,creado_por)\nSELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR','Operar procesamiento documental de almacenamiento','Pausar, reintentar, iniciar backfill y reanudar operaciones durables de procesamiento de almacenamiento.','PROCESAMIENTO_DOCUMENTAL',1,@admon_fecha,@admon_actor_id FROM DUAL\nWHERE @admon_ok=1 AND NOT EXISTS(SELECT 1 FROM adm_permiso WHERE codigo='ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR')",
+        "SELECT 'ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR' AS permiso,ROW_COUNT() AS filas_insertadas",
+        "SELECT id_permiso,codigo,nombre,descripcion,modulo,activo,creado_en,creado_por,actualizado_en,actualizado_por FROM adm_permiso WHERE codigo IN ('ADM_PROCESAMIENTO_ALMACENAMIENTO_CONSULTAR','ADM_PROCESAMIENTO_ALMACENAMIENTO_CONFIGURAR','ADM_PROCESAMIENTO_ALMACENAMIENTO_OPERAR') ORDER BY codigo",
+        "SELECT @admon_ok AS precondiciones_ok",
+        "ROLLBACK"
+      ],
+      "before": [
+        [],
+        [],
+        [
+          {
+            "id_Remit_Dest_Int": 101,
+            "id_perfil": 1,
+            "activo": true
+          }
+        ]
+      ],
+      "output": {
+        "database": "scrum509_sql_ca27885366214d909027fe8dd4f52c39",
+        "mode": "batch",
+        "success": false,
+        "statements": [],
+        "failedIndex": 0,
+        "errorNumber": 0,
+        "rollbackExecuted": true
+      },
+      "after": [
+        [],
+        [],
+        [
+          {
+            "id_Remit_Dest_Int": 101,
+            "id_perfil": 1,
+            "activo": true
+          }
+        ]
+      ],
+      "expectedSuccess": true,
+      "status": "failed"
+    }
+  ],
+  "cleanup": {
+    "database": "scrum509_sql_ca27885366214d909027fe8dd4f52c39",
+    "mode": "drop",
+    "success": true,
+    "statements": []
+  },
+  "packageFiles": [
+    {
+      "path": "00-prevalidacion.sql",
+      "sha256": "9e911ca81f171e700af1e8694fa6af9c3eb0e222e7e796df5776d5e0f66c4404"
+    },
+    {
+      "path": "seguridad/01-registrar-permisos.sql",
+      "sha256": "0b60d0564424cf38645467a0e4768436c28c33f8e0c55c81ef676376d3191311"
+    },
+    {
+      "path": "perfiles/02-asignaciones-explicitas.sql",
+      "sha256": "eb760b2f2ed7dc6f46fef284d68f823366c6a27fd6580bd13c183228bb0edced"
+    },
+    {
+      "path": "verificaciones/03-verificacion.sql",
+      "sha256": "abc5870df197195550be20c986da82031cacea14b376ea1a1efb8dbb976284f8"
+    },
+    {
+      "path": "rollback/04-rollback.md",
+      "sha256": "422cafe008112bb2aab0395f0cb50cea1f57caebcc1e3ba4d28ca8d742dd18b2"
+    }
+  ],
+  "fixture": {
+    "input": [
+      "CREATE TABLE remit_dest_interno(id_Remit_Dest_Int INT UNSIGNED NOT NULL PRIMARY KEY,Estado_Usuario INT NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=latin1",
+      "CREATE TABLE adm_perfil(id_perfil INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,codigo VARCHAR(80) NOT NULL UNIQUE,nombre VARCHAR(120) NOT NULL,descripcion VARCHAR(250),activo TINYINT(1) NOT NULL,creado_en DATETIME NOT NULL,creado_por INT UNSIGNED NULL,actualizado_en DATETIME NULL,actualizado_por INT UNSIGNED NULL) ENGINE=InnoDB DEFAULT CHARSET=latin1",
+      "CREATE TABLE adm_permiso(id_permiso INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,codigo VARCHAR(120) NOT NULL UNIQUE,nombre VARCHAR(160) NOT NULL,descripcion VARCHAR(250),modulo VARCHAR(80) NOT NULL,activo TINYINT(1) NOT NULL,creado_en DATETIME NOT NULL,creado_por INT UNSIGNED NULL,actualizado_en DATETIME NULL,actualizado_por INT UNSIGNED NULL,FOREIGN KEY(creado_por) REFERENCES remit_dest_interno(id_Remit_Dest_Int),FOREIGN KEY(actualizado_por) REFERENCES remit_dest_interno(id_Remit_Dest_Int)) ENGINE=InnoDB DEFAULT CHARSET=latin1",
+      "CREATE TABLE adm_perfil_permiso(id_perfil INT UNSIGNED NOT NULL,id_permiso INT UNSIGNED NOT NULL,activo TINYINT(1) NOT NULL,asignado_en DATETIME NOT NULL,asignado_por INT UNSIGNED,PRIMARY KEY(id_perfil,id_permiso),FOREIGN KEY(id_perfil) REFERENCES adm_perfil(id_perfil),FOREIGN KEY(id_permiso) REFERENCES adm_permiso(id_permiso),FOREIGN KEY(asignado_por) REFERENCES remit_dest_interno(id_Remit_Dest_Int)) ENGINE=InnoDB DEFAULT CHARSET=latin1",
+      "CREATE TABLE adm_usuario_perfil(id_Remit_Dest_Int INT UNSIGNED NOT NULL,id_perfil INT UNSIGNED NOT NULL,activo TINYINT(1) NOT NULL,PRIMARY KEY(id_Remit_Dest_Int,id_perfil)) ENGINE=InnoDB DEFAULT CHARSET=latin1",
+      "INSERT INTO remit_dest_interno VALUES(101,1),(103,0)",
+      "INSERT INTO adm_perfil(codigo,nombre,activo,creado_en,creado_por) VALUES('SCRUM509_TEST_PROFILE','Fixture sintetico SCRUM-509',1,UTC_TIMESTAMP(),101)",
+      "INSERT INTO adm_usuario_perfil VALUES(101,1,1)"
+    ],
+    "output": {
+      "database": "scrum509_sql_ca27885366214d909027fe8dd4f52c39",
+      "mode": "batch",
+      "success": true,
+      "statements": [
+        {
+          "index": 0,
+          "affected": 0,
+          "rows": []
+        },
+        {
+          "index": 1,
+          "affected": 0,
+          "rows": []
+        },
+        {
+          "index": 2,
+          "affected": 0,
+          "rows": []
+        },
+        {
+          "index": 3,
+          "affected": 0,
+          "rows": []
+        },
+        {
+          "index": 4,
+          "affected": 0,
+          "rows": []
+        },
+        {
+          "index": 5,
+          "affected": 2,
+          "rows": []
+        },
+        {
+          "index": 6,
+          "affected": 1,
+          "rows": []
+        },
+        {
+          "index": 7,
+          "affected": 1,
+          "rows": []
+        }
+      ]
+    }
+  },
+  "server": [
+    {
+      "version": "5.1.37-community",
+      "database_name": "scrum509_sql_ca27885366214d909027fe8dd4f52c39",
+      "port": 3306
+    }
+  ],
+  "status": "failed",
+  "failure": {
+    "name": "AssertionError",
+    "message": "catalog_rollback_copy\n\nfalse !== true\n"
+  }
+}

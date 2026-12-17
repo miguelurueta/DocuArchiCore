@@ -1,0 +1,90 @@
+{
+  "issueKey": "SCRUM-509",
+  "kind": "partial_local_evidence_consistency",
+  "status": "passed",
+  "recordedAtUtc": "2026-12-17T12:10:05.280Z",
+  "tasks": {
+    "completed": 70,
+    "total": 81
+  },
+  "sqlIsolated": {
+    "passed": 21,
+    "cleanup": true,
+    "runnerHashVerified": true
+  },
+  "sharedSqlApplications": [
+    {
+      "mode": "catalogo",
+      "folder": "Aplicacion-Docuarchi-20261216T211633Z-catalogo",
+      "insertedPermissions": 3,
+      "insertedGrants": 0,
+      "independentCommit": true
+    },
+    {
+      "mode": "concesiones",
+      "folder": "Aplicacion-Docuarchi-20261216T211914Z-concesiones",
+      "insertedPermissions": 0,
+      "insertedGrants": 3,
+      "independentCommit": true
+    }
+  ],
+  "postSqlNormalLogin": {
+    "http": 25,
+    "sessions": 2,
+    "administrativeCapabilitiesEmitted": 3,
+    "processingRowsUnchanged": true,
+    "hostStopped": true
+  },
+  "regression": {
+    "passed": 439,
+    "sourceAndArtifactHashesVerified": true
+  },
+  "documentation": {
+    "status": "passed",
+    "symbols": 611,
+    "diagrams": 50,
+    "useCases": 11
+  },
+  "foreignSettingsPreserved": true,
+  "limits": [
+    "E2E-D not proved by R/A or read-only preflight",
+    "No publication, final architecture approval or Jira closure"
+  ],
+  "scopedReadonlyConsumption": {
+    "http": 14,
+    "normalLogins": 2,
+    "policyStatus": 200,
+    "intentListStatus": 200,
+    "nonAdministrativeDenials": 4,
+    "processingRowsUnchanged": true,
+    "hostStopped": true,
+    "configurationOnlyOnOwnedHost": true
+  },
+  "e2eA": {
+    "status": "passed",
+    "cases": 6,
+    "http": 98,
+    "normalLogins": 10,
+    "sourceAndArtifactHashesVerified": true,
+    "cleanup": {
+      "ownProfileAndMembershipInactive": true,
+      "ownGrantsInactive": true,
+      "overrideInheritUnpaused": true,
+      "auditRetained": true,
+      "rbacAuditEvents": 17,
+      "policyAuditEvents": 8,
+      "preexistingRowsUnchanged": true,
+      "hostStopped": true
+    }
+  },
+  "e2eD": {
+    "status": "blocked",
+    "evidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Preflight/E2ED-20261217/diagnostico.json",
+    "reason": "Casos no ejecutados por datos/entorno no aptos bajo el contrato actual; la ampliación de backfill no es requisito de implementación de SCRUM-509."
+  },
+  "scopeClarification": {
+    "backfillEnhancement": "out_of_scope",
+    "featureDependency": "withdrawn",
+    "testCompletionUnchanged": true
+  }
+}

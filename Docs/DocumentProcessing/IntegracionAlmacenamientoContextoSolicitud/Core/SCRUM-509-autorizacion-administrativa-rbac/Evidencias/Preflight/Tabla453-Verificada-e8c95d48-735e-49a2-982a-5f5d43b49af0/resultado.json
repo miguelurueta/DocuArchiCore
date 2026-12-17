@@ -1,0 +1,308 @@
+{
+  "issue": "SCRUM-509",
+  "kind": "verification_of_user_reported_existing_scrum453_table",
+  "recordedAtUtc": "2026-12-17T13:53:45.066Z",
+  "status": "failed",
+  "creationReportedBy": "user",
+  "ddlExecutedByThisVerification": false,
+  "databaseWrites": false,
+  "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Sql/01-up-mysql51.sql",
+  "sourceSha256": "926d7ee86a5beea75942938550be5cc8e5c036b33b1ea252eb73a0103a48348a",
+  "checks": [
+    {
+      "name": "database_and_port",
+      "passed": true
+    },
+    {
+      "name": "engine_collation_comment",
+      "passed": false
+    },
+    {
+      "name": "fifteen_columns_order_type_nullability",
+      "passed": true
+    },
+    {
+      "name": "auto_increment",
+      "passed": true
+    },
+    {
+      "name": "ascii_binary_identifiers",
+      "passed": true
+    },
+    {
+      "name": "five_exact_indexes",
+      "passed": true
+    },
+    {
+      "name": "foreign_key_delete_restrict",
+      "passed": true
+    }
+  ],
+  "results": [
+    {
+      "sql": "SELECT DATABASE() AS database_name,VERSION() AS version,@@port AS port",
+      "rows": [
+        {
+          "database_name": "docuarchi",
+          "version": "5.1.37-community",
+          "port": 3306
+        }
+      ]
+    },
+    {
+      "sql": "SELECT TABLE_NAME,ENGINE,TABLE_COLLATION,TABLE_COMMENT FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('ra_docproc_storage_admin_operation','ra_docproc_storage_backfill') ORDER BY TABLE_NAME",
+      "rows": [
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "ENGINE": "InnoDB",
+          "TABLE_COLLATION": "utf8_bin",
+          "TABLE_COMMENT": ""
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "ENGINE": "InnoDB",
+          "TABLE_COLLATION": "utf8_bin",
+          "TABLE_COMMENT": "SCRUM-452:v1:backfill"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT COLUMN_NAME,COLUMN_TYPE,IS_NULLABLE,CHARACTER_SET_NAME,COLLATION_NAME,EXTRA FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='ra_docproc_storage_admin_operation' ORDER BY ORDINAL_POSITION",
+      "rows": [
+        {
+          "COLUMN_NAME": "id",
+          "COLUMN_TYPE": "bigint(20) unsigned",
+          "IS_NULLABLE": "NO",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null,
+          "EXTRA": "auto_increment"
+        },
+        {
+          "COLUMN_NAME": "operation_id",
+          "COLUMN_TYPE": "char(32)",
+          "IS_NULLABLE": "NO",
+          "CHARACTER_SET_NAME": "ascii",
+          "COLLATION_NAME": "ascii_bin",
+          "EXTRA": ""
+        },
+        {
+          "COLUMN_NAME": "operation_key",
+          "COLUMN_TYPE": "char(64)",
+          "IS_NULLABLE": "NO",
+          "CHARACTER_SET_NAME": "ascii",
+          "COLLATION_NAME": "ascii_bin",
+          "EXTRA": ""
+        },
+        {
+          "COLUMN_NAME": "canonical_request",
+          "COLUMN_TYPE": "longtext",
+          "IS_NULLABLE": "NO",
+          "CHARACTER_SET_NAME": "utf8",
+          "COLLATION_NAME": "utf8_bin",
+          "EXTRA": ""
+        },
+        {
+          "COLUMN_NAME": "scope_key",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "NO",
+          "CHARACTER_SET_NAME": "utf8",
+          "COLLATION_NAME": "utf8_bin",
+          "EXTRA": ""
+        },
+        {
+          "COLUMN_NAME": "cabinet",
+          "COLUMN_TYPE": "varchar(80)",
+          "IS_NULLABLE": "NO",
+          "CHARACTER_SET_NAME": "utf8",
+          "COLLATION_NAME": "utf8_bin",
+          "EXTRA": ""
+        },
+        {
+          "COLUMN_NAME": "kind",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "NO",
+          "CHARACTER_SET_NAME": "ascii",
+          "COLLATION_NAME": "ascii_bin",
+          "EXTRA": ""
+        },
+        {
+          "COLUMN_NAME": "target_id",
+          "COLUMN_TYPE": "bigint(20) unsigned",
+          "IS_NULLABLE": "YES",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null,
+          "EXTRA": ""
+        },
+        {
+          "COLUMN_NAME": "backfill_id",
+          "COLUMN_TYPE": "bigint(20) unsigned",
+          "IS_NULLABLE": "YES",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null,
+          "EXTRA": ""
+        },
+        {
+          "COLUMN_NAME": "expected_revision",
+          "COLUMN_TYPE": "bigint(20) unsigned",
+          "IS_NULLABLE": "NO",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null,
+          "EXTRA": ""
+        },
+        {
+          "COLUMN_NAME": "status",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "NO",
+          "CHARACTER_SET_NAME": "ascii",
+          "COLLATION_NAME": "ascii_bin",
+          "EXTRA": ""
+        },
+        {
+          "COLUMN_NAME": "actor_id",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null,
+          "EXTRA": ""
+        },
+        {
+          "COLUMN_NAME": "request_id",
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "NO",
+          "CHARACTER_SET_NAME": "utf8",
+          "COLLATION_NAME": "utf8_bin",
+          "EXTRA": ""
+        },
+        {
+          "COLUMN_NAME": "created_at",
+          "COLUMN_TYPE": "datetime",
+          "IS_NULLABLE": "NO",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null,
+          "EXTRA": ""
+        },
+        {
+          "COLUMN_NAME": "updated_at",
+          "COLUMN_TYPE": "datetime",
+          "IS_NULLABLE": "YES",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null,
+          "EXTRA": ""
+        }
+      ]
+    },
+    {
+      "sql": "SELECT INDEX_NAME,NON_UNIQUE,SEQ_IN_INDEX,COLUMN_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='ra_docproc_storage_admin_operation' ORDER BY INDEX_NAME,SEQ_IN_INDEX",
+      "rows": [
+        {
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id"
+        },
+        {
+          "INDEX_NAME": "s453_admin_operation_backfill",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "backfill_id"
+        },
+        {
+          "INDEX_NAME": "s453_admin_operation_id",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "operation_id"
+        },
+        {
+          "INDEX_NAME": "s453_admin_operation_key",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "operation_key"
+        },
+        {
+          "INDEX_NAME": "s453_admin_operation_scope",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "scope_key"
+        },
+        {
+          "INDEX_NAME": "s453_admin_operation_scope",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 2,
+          "COLUMN_NAME": "cabinet"
+        },
+        {
+          "INDEX_NAME": "s453_admin_operation_scope",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 3,
+          "COLUMN_NAME": "id"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT k.CONSTRAINT_NAME,k.COLUMN_NAME,k.REFERENCED_TABLE_NAME,k.REFERENCED_COLUMN_NAME,r.DELETE_RULE FROM information_schema.KEY_COLUMN_USAGE k JOIN information_schema.REFERENTIAL_CONSTRAINTS r ON r.CONSTRAINT_SCHEMA=k.CONSTRAINT_SCHEMA AND r.CONSTRAINT_NAME=k.CONSTRAINT_NAME AND r.TABLE_NAME=k.TABLE_NAME WHERE k.TABLE_SCHEMA=DATABASE() AND k.TABLE_NAME='ra_docproc_storage_admin_operation' AND k.REFERENCED_TABLE_NAME IS NOT NULL",
+      "rows": [
+        {
+          "CONSTRAINT_NAME": "s453_admin_operation_backfill_fk",
+          "COLUMN_NAME": "backfill_id",
+          "REFERENCED_TABLE_NAME": "ra_docproc_storage_backfill",
+          "REFERENCED_COLUMN_NAME": "id",
+          "DELETE_RULE": "RESTRICT"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT COUNT(*) AS operation_rows FROM ra_docproc_storage_admin_operation",
+      "rows": [
+        {
+          "operation_rows": 0
+        }
+      ]
+    },
+    {
+      "sql": "SELECT id,scope_key,cabinet,document_id,status,revision FROM ra_docproc_storage_intent ORDER BY id",
+      "rows": [
+        {
+          "id": 1,
+          "scope_key": "scrum451-e2e-1793139385888",
+          "cabinet": "CORRESPO",
+          "document_id": 10043,
+          "status": "ready",
+          "revision": 2
+        },
+        {
+          "id": 2,
+          "scope_key": "scrum451-e2e-1793139828549-3101ef",
+          "cabinet": "CORRESPO",
+          "document_id": 10045,
+          "status": "ready",
+          "revision": 2
+        },
+        {
+          "id": 3,
+          "scope_key": "scrum451-e2e-1793140012698-ca5801",
+          "cabinet": "CORRESPO",
+          "document_id": 10047,
+          "status": "ready",
+          "revision": 2
+        },
+        {
+          "id": 4,
+          "scope_key": "scrum451-e2e-1793141881026-81ed7b",
+          "cabinet": "CORRESPO",
+          "document_id": 10051,
+          "status": "ready",
+          "revision": 2
+        },
+        {
+          "id": 5,
+          "scope_key": "scrum451-e2e-1793142425288-d895ef",
+          "cabinet": "CORRESPO",
+          "document_id": 10052,
+          "status": "ready",
+          "revision": 2
+        }
+      ]
+    }
+  ],
+  "limits": "Verifies current schema; does not certify who executed DDL or prove HTTP/durable processing acceptance."
+}

@@ -1,0 +1,1050 @@
+{
+  "issueKey": "SCRUM-509",
+  "kind": "existing_data_readiness_and_denial_probe",
+  "status": "failed",
+  "startedAtUtc": "2026-12-17T15:18:20.038Z",
+  "normalLoginPlanned": true,
+  "syntheticAccounts": false,
+  "syntheticJwt": false,
+  "clonedDatabase": false,
+  "database": "docuarchi",
+  "processingMutationsAuthorized": false,
+  "sharedSchemaChanges": false,
+  "sharedGrantsChanged": false,
+  "fullExistingDataE2E": false,
+  "runnerSha256": "929b63af087b99e0d5619026ae17d1f2ad7ab662af476a293ec369321fb95039",
+  "http": [
+    {
+      "input": {
+        "method": "GET",
+        "path": "/api/document-processing/storage/policy",
+        "body": null,
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Correlation-ID": "scrum509-reconstructed-readonly-e1f61cc9-58a8-477a-861a-8ff517c38582-0"
+        },
+        "authenticated": false,
+        "actorId": null
+      },
+      "output": {
+        "status": 500,
+        "headers": {
+          "Content-Type": null,
+          "X-Correlation-ID": null
+        },
+        "body": null
+      }
+    }
+  ],
+  "sql": [
+    {
+      "sql": "SELECT DATABASE() AS database_name,VERSION() AS mysql_version,@@port AS port",
+      "rows": [
+        {
+          "database_name": "docuarchi",
+          "mysql_version": "5.1.37-community",
+          "port": 3306
+        }
+      ]
+    },
+    {
+      "sql": "SELECT TABLE_NAME AS table_name,COLUMN_NAME AS column_name FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME) IN ('ra_docproc_storage_policy','ra_docproc_storage_intent','ra_docproc_storage_admin_operation','ra_docproc_storage_backfill') ORDER BY TABLE_NAME,ORDINAL_POSITION",
+      "rows": [
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "id"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "operation_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "operation_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "canonical_request"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "scope_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "cabinet"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "kind"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "target_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "backfill_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "expected_revision"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "status"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "actor_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "request_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "created_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "updated_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "id"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "operation_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "canonical_request"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "scope_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "cabinet"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "status"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "checkpoint_version"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "last_document_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "upper_document_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "batch_size"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "processed_count"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "skipped_count"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "failed_count"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "revision"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "attempts"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "lease_owner"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "lease_until"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "next_attempt_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "last_error_code"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "actor_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "request_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "created_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "updated_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "finished_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "id"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "created_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "scope_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "cabinet"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "document_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "admission_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "admission_identity"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "dedupe_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "canonical_identity"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "manifest_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "content_version"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "operation"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "profile_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "profile_version"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "extractor_version"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "policy_snapshot"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "request_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "status"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "revision"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "attempts"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "lease_owner"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "lease_until"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "next_attempt_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "last_error_code"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "duplicate_of_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "updated_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "id"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "created_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "scope_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "cabinet"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "policy_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "mode"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "profile_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "max_bytes"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "max_pages"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "paused"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "revision"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "updated_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "updated_by"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "request_id"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`scope_key`,`cabinet`,`status`,`actor_id`,`request_id` FROM `ra_docproc_storage_admin_operation` ORDER BY `id`,`scope_key`,`cabinet`,`status`,`actor_id`,`request_id`",
+      "rows": [
+        {
+          "id": 1,
+          "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+          "cabinet": "PROTOCOLO",
+          "status": "paused",
+          "actor_id": 141,
+          "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-14"
+        },
+        {
+          "id": 2,
+          "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+          "cabinet": "PROTOCOLO",
+          "status": "accepted",
+          "actor_id": 141,
+          "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-20"
+        },
+        {
+          "id": 3,
+          "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+          "cabinet": "PROTOCOLO",
+          "status": "paused",
+          "actor_id": 141,
+          "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-95"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`scope_key`,`cabinet`,`status`,`last_document_id`,`upper_document_id`,`processed_count`,`skipped_count`,`failed_count`,`revision`,`last_error_code`,`actor_id`,`request_id` FROM `ra_docproc_storage_backfill` ORDER BY `id`,`scope_key`,`cabinet`,`status`,`last_document_id`,`upper_document_id`,`processed_count`,`skipped_count`,`failed_count`,`revision`,`last_error_code`,`actor_id`,`request_id`",
+      "rows": [
+        {
+          "id": 1,
+          "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+          "cabinet": "PROTOCOLO",
+          "status": "completed",
+          "last_document_id": 5009,
+          "upper_document_id": 5009,
+          "processed_count": 1,
+          "skipped_count": 0,
+          "failed_count": 3,
+          "revision": 10,
+          "last_error_code": "STORAGE_PROCESSING_FORMAT_UNSUPPORTED",
+          "actor_id": 141,
+          "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-20"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`scope_key`,`cabinet`,`document_id`,`profile_key`,`request_id`,`status`,`revision`,`last_error_code` FROM `ra_docproc_storage_intent` ORDER BY `id`,`scope_key`,`cabinet`,`document_id`,`profile_key`,`request_id`,`status`,`revision`,`last_error_code`",
+      "rows": [
+        {
+          "id": 1,
+          "scope_key": "scrum451-e2e-1793139385888",
+          "cabinet": "CORRESPO",
+          "document_id": 10043,
+          "profile_key": "scrum451-e2e-1793139385888",
+          "request_id": "scrum-451-live-1793139418816-usr_141_f0619098db374a5d92bfc0760da25c26",
+          "status": "ready",
+          "revision": 2,
+          "last_error_code": null
+        },
+        {
+          "id": 2,
+          "scope_key": "scrum451-e2e-1793139828549-3101ef",
+          "cabinet": "CORRESPO",
+          "document_id": 10045,
+          "profile_key": "scrum451-e2e-1793139828549-3101ef",
+          "request_id": "scrum-451-live-1793139861490-usr_141_0ff14d7cb64e4def927c62c9fe38a468",
+          "status": "ready",
+          "revision": 2,
+          "last_error_code": null
+        },
+        {
+          "id": 3,
+          "scope_key": "scrum451-e2e-1793140012698-ca5801",
+          "cabinet": "CORRESPO",
+          "document_id": 10047,
+          "profile_key": "scrum451-e2e-1793140012698-ca5801",
+          "request_id": "scrum-451-live-1793140045574-usr_141_d4b00da9702e450187a9d2230940e5ff",
+          "status": "ready",
+          "revision": 2,
+          "last_error_code": null
+        },
+        {
+          "id": 4,
+          "scope_key": "scrum451-e2e-1793141881026-81ed7b",
+          "cabinet": "CORRESPO",
+          "document_id": 10051,
+          "profile_key": "scrum451-e2e-1793141881026-81ed7b",
+          "request_id": "scrum-451-live-1793141914392-usr_141_74c7fa68049143b49ae7492e659f34e5",
+          "status": "ready",
+          "revision": 2,
+          "last_error_code": null
+        },
+        {
+          "id": 5,
+          "scope_key": "scrum451-e2e-1793142425288-d895ef",
+          "cabinet": "CORRESPO",
+          "document_id": 10052,
+          "profile_key": "scrum451-e2e-1793142425288-d895ef",
+          "request_id": "scrum-451-live-1793142458987-usr_141_0a8db72239ac425385981a1fd455db5a",
+          "status": "ready",
+          "revision": 2,
+          "last_error_code": null
+        },
+        {
+          "id": 6,
+          "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+          "cabinet": "PROTOCOLO",
+          "document_id": 5009,
+          "profile_key": "image-raster-default",
+          "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-20",
+          "status": "completed",
+          "revision": 11,
+          "last_error_code": null
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`scope_key`,`cabinet`,`mode`,`profile_key`,`paused`,`revision`,`request_id` FROM `ra_docproc_storage_policy` ORDER BY `id`,`scope_key`,`cabinet`,`mode`,`profile_key`,`paused`,`revision`,`request_id`",
+      "rows": [
+        {
+          "id": 1,
+          "scope_key": "scrum509-rbac-a3698b57483d4b7c",
+          "cabinet": "CORRESPO",
+          "mode": "inherit",
+          "profile_key": null,
+          "paused": 0,
+          "revision": 8,
+          "request_id": "scrum509-e2ea-a3698b57483d4b7c-95"
+        },
+        {
+          "id": 2,
+          "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+          "cabinet": "PROTOCOLO",
+          "mode": "inherit",
+          "profile_key": null,
+          "paused": 0,
+          "revision": 5,
+          "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-105"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT ID FROM CORRESPO WHERE ID IN (10075,10076,10077,10078,10079) ORDER BY ID",
+      "rows": [
+        {
+          "ID": 10075
+        },
+        {
+          "ID": 10076
+        },
+        {
+          "ID": 10077
+        },
+        {
+          "ID": 10078
+        },
+        {
+          "ID": 10079
+        }
+      ]
+    },
+    {
+      "sql": "SELECT TABLE_NAME AS table_name,COLUMN_NAME AS column_name FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME) IN ('ra_docproc_storage_policy','ra_docproc_storage_intent','ra_docproc_storage_admin_operation','ra_docproc_storage_backfill') ORDER BY TABLE_NAME,ORDINAL_POSITION",
+      "rows": [
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "id"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "operation_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "operation_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "canonical_request"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "scope_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "cabinet"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "kind"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "target_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "backfill_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "expected_revision"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "status"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "actor_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "request_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "created_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_admin_operation",
+          "column_name": "updated_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "id"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "operation_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "canonical_request"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "scope_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "cabinet"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "status"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "checkpoint_version"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "last_document_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "upper_document_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "batch_size"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "processed_count"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "skipped_count"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "failed_count"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "revision"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "attempts"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "lease_owner"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "lease_until"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "next_attempt_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "last_error_code"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "actor_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "request_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "created_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "updated_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill",
+          "column_name": "finished_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "id"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "created_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "scope_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "cabinet"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "document_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "admission_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "admission_identity"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "dedupe_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "canonical_identity"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "manifest_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "content_version"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "operation"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "profile_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "profile_version"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "extractor_version"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "policy_snapshot"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "request_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "status"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "revision"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "attempts"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "lease_owner"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "lease_until"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "next_attempt_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "last_error_code"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "duplicate_of_id"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent",
+          "column_name": "updated_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "id"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "created_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "scope_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "cabinet"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "policy_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "mode"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "profile_key"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "max_bytes"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "max_pages"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "paused"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "revision"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "updated_at"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "updated_by"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy",
+          "column_name": "request_id"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`scope_key`,`cabinet`,`status`,`actor_id`,`request_id` FROM `ra_docproc_storage_admin_operation` ORDER BY `id`,`scope_key`,`cabinet`,`status`,`actor_id`,`request_id`",
+      "rows": [
+        {
+          "id": 1,
+          "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+          "cabinet": "PROTOCOLO",
+          "status": "paused",
+          "actor_id": 141,
+          "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-14"
+        },
+        {
+          "id": 2,
+          "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+          "cabinet": "PROTOCOLO",
+          "status": "accepted",
+          "actor_id": 141,
+          "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-20"
+        },
+        {
+          "id": 3,
+          "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+          "cabinet": "PROTOCOLO",
+          "status": "paused",
+          "actor_id": 141,
+          "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-95"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`scope_key`,`cabinet`,`status`,`last_document_id`,`upper_document_id`,`processed_count`,`skipped_count`,`failed_count`,`revision`,`last_error_code`,`actor_id`,`request_id` FROM `ra_docproc_storage_backfill` ORDER BY `id`,`scope_key`,`cabinet`,`status`,`last_document_id`,`upper_document_id`,`processed_count`,`skipped_count`,`failed_count`,`revision`,`last_error_code`,`actor_id`,`request_id`",
+      "rows": [
+        {
+          "id": 1,
+          "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+          "cabinet": "PROTOCOLO",
+          "status": "completed",
+          "last_document_id": 5009,
+          "upper_document_id": 5009,
+          "processed_count": 1,
+          "skipped_count": 0,
+          "failed_count": 3,
+          "revision": 10,
+          "last_error_code": "STORAGE_PROCESSING_FORMAT_UNSUPPORTED",
+          "actor_id": 141,
+          "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-20"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`scope_key`,`cabinet`,`document_id`,`profile_key`,`request_id`,`status`,`revision`,`last_error_code` FROM `ra_docproc_storage_intent` ORDER BY `id`,`scope_key`,`cabinet`,`document_id`,`profile_key`,`request_id`,`status`,`revision`,`last_error_code`",
+      "rows": [
+        {
+          "id": 1,
+          "scope_key": "scrum451-e2e-1793139385888",
+          "cabinet": "CORRESPO",
+          "document_id": 10043,
+          "profile_key": "scrum451-e2e-1793139385888",
+          "request_id": "scrum-451-live-1793139418816-usr_141_f0619098db374a5d92bfc0760da25c26",
+          "status": "ready",
+          "revision": 2,
+          "last_error_code": null
+        },
+        {
+          "id": 2,
+          "scope_key": "scrum451-e2e-1793139828549-3101ef",
+          "cabinet": "CORRESPO",
+          "document_id": 10045,
+          "profile_key": "scrum451-e2e-1793139828549-3101ef",
+          "request_id": "scrum-451-live-1793139861490-usr_141_0ff14d7cb64e4def927c62c9fe38a468",
+          "status": "ready",
+          "revision": 2,
+          "last_error_code": null
+        },
+        {
+          "id": 3,
+          "scope_key": "scrum451-e2e-1793140012698-ca5801",
+          "cabinet": "CORRESPO",
+          "document_id": 10047,
+          "profile_key": "scrum451-e2e-1793140012698-ca5801",
+          "request_id": "scrum-451-live-1793140045574-usr_141_d4b00da9702e450187a9d2230940e5ff",
+          "status": "ready",
+          "revision": 2,
+          "last_error_code": null
+        },
+        {
+          "id": 4,
+          "scope_key": "scrum451-e2e-1793141881026-81ed7b",
+          "cabinet": "CORRESPO",
+          "document_id": 10051,
+          "profile_key": "scrum451-e2e-1793141881026-81ed7b",
+          "request_id": "scrum-451-live-1793141914392-usr_141_74c7fa68049143b49ae7492e659f34e5",
+          "status": "ready",
+          "revision": 2,
+          "last_error_code": null
+        },
+        {
+          "id": 5,
+          "scope_key": "scrum451-e2e-1793142425288-d895ef",
+          "cabinet": "CORRESPO",
+          "document_id": 10052,
+          "profile_key": "scrum451-e2e-1793142425288-d895ef",
+          "request_id": "scrum-451-live-1793142458987-usr_141_0a8db72239ac425385981a1fd455db5a",
+          "status": "ready",
+          "revision": 2,
+          "last_error_code": null
+        },
+        {
+          "id": 6,
+          "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+          "cabinet": "PROTOCOLO",
+          "document_id": 5009,
+          "profile_key": "image-raster-default",
+          "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-20",
+          "status": "completed",
+          "revision": 11,
+          "last_error_code": null
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`scope_key`,`cabinet`,`mode`,`profile_key`,`paused`,`revision`,`request_id` FROM `ra_docproc_storage_policy` ORDER BY `id`,`scope_key`,`cabinet`,`mode`,`profile_key`,`paused`,`revision`,`request_id`",
+      "rows": [
+        {
+          "id": 1,
+          "scope_key": "scrum509-rbac-a3698b57483d4b7c",
+          "cabinet": "CORRESPO",
+          "mode": "inherit",
+          "profile_key": null,
+          "paused": 0,
+          "revision": 8,
+          "request_id": "scrum509-e2ea-a3698b57483d4b7c-95"
+        },
+        {
+          "id": 2,
+          "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+          "cabinet": "PROTOCOLO",
+          "mode": "inherit",
+          "profile_key": null,
+          "paused": 0,
+          "revision": 5,
+          "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-105"
+        }
+      ]
+    }
+  ],
+  "sessions": [],
+  "blockers": [],
+  "runtimeAssemblies": {
+    "DocuArchi.Api": "8dfac61be09beaebd1dc1a745fce96a3aaef8c8231a554bcb1fef5bb0af84373",
+    "MiApp.Services": "c6def7873ceded544b59041c336667f2fbfa694453b03f99d4de7b5eae5aa7fd",
+    "MiApp.Repository": "10edc41e229fc2e01a5ee9744ceb5167c033b43c0ad0c5acbc139e4e775b5c48",
+    "MiApp.Models": "bd283deb3e54663cc58ee6738ddbcebca918df365b4f4cb4933cd04ebfcf28b9",
+    "MiApp.DTOs": "e3728e67e1817a8de708c8b1407dbfa0023e7039c0c71b16783363bce47265b0"
+  },
+  "server": [
+    {
+      "database_name": "docuarchi",
+      "mysql_version": "5.1.37-community",
+      "port": 3306
+    }
+  ],
+  "documentCandidates": [
+    {
+      "ID": 10075
+    },
+    {
+      "ID": 10076
+    },
+    {
+      "ID": 10077
+    },
+    {
+      "ID": 10078
+    },
+    {
+      "ID": 10079
+    }
+  ],
+  "documentProvenance": "IDs exist; owner confirmation that these are business documents is pending. This probe does not certify positive documentary acceptance.",
+  "ownedHostScope": "scrum509-reconstructed-readonly-e1f61cc9-58a8-477a-861a-8ff517c38582",
+  "scopeAppliedOnlyToOwnedHost": true,
+  "swaggerValidation": {
+    "status": "passed",
+    "http": 200,
+    "operations": 11,
+    "administrativePermissions": 9,
+    "sha256": "772c77faa6833262c5c76451afde331458f1459397cd292561ce14a520f763a8"
+  },
+  "failure": "ANONYMOUS_ROUTE_MUST_BE_401",
+  "ownedHostStopped": true,
+  "processingDataUnchanged": true,
+  "finishedAtUtc": "2026-12-17T15:20:29.665Z"
+}

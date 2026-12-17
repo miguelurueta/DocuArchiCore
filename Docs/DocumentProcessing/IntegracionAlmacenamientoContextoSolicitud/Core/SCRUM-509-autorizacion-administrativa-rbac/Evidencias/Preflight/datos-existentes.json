@@ -1,0 +1,255 @@
+{
+  "issueKey": "SCRUM-509",
+  "kind": "existing_data_read_only_inventory",
+  "recordedAtUtc": "2026-12-15T20:39:22.852Z",
+  "sqlWrites": false,
+  "apiCalls": false,
+  "configuredScope": null,
+  "queries": [
+    {
+      "sql": "SELECT DATABASE() AS database_name,VERSION() AS mysql_version,@@port AS port",
+      "rows": [
+        {
+          "database_name": "docuarchi",
+          "mysql_version": "5.1.37-community",
+          "port": 3306
+        }
+      ]
+    },
+    {
+      "sql": "SELECT TABLE_NAME AS table_name FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME) IN ('correspo','ra_docproc_storage_policy','ra_docproc_storage_intent','ra_docproc_storage_admin_operation','ra_docproc_storage_backfill','remit_dest_interno','usuarios_da','permisos_usuarios_gabinetes','relacion_usu_grup','permisos_grupos_gabinetes') ORDER BY TABLE_NAME",
+      "rows": [
+        {
+          "table_name": "correspo"
+        },
+        {
+          "table_name": "permisos_grupos_gabinetes"
+        },
+        {
+          "table_name": "permisos_usuarios_gabinetes"
+        },
+        {
+          "table_name": "ra_docproc_storage_backfill"
+        },
+        {
+          "table_name": "ra_docproc_storage_intent"
+        },
+        {
+          "table_name": "ra_docproc_storage_policy"
+        },
+        {
+          "table_name": "relacion_usu_grup"
+        },
+        {
+          "table_name": "remit_dest_interno"
+        },
+        {
+          "table_name": "usuarios_da"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT id,scope_key,cabinet,mode,profile_key,paused,revision FROM ra_docproc_storage_policy ORDER BY id LIMIT 20",
+      "rows": []
+    },
+    {
+      "sql": "SELECT cabinet,status,COUNT(*) AS intents,COUNT(DISTINCT document_id) AS documents FROM ra_docproc_storage_intent GROUP BY cabinet,status ORDER BY cabinet,status",
+      "rows": [
+        {
+          "cabinet": "CORRESPO",
+          "status": "ready",
+          "intents": 5,
+          "documents": 5
+        }
+      ]
+    },
+    {
+      "sql": "SELECT id,scope_key,cabinet,document_id,status,revision FROM ra_docproc_storage_intent ORDER BY id DESC LIMIT 10",
+      "rows": [
+        {
+          "id": 5,
+          "scope_key": "scrum451-e2e-1793142425288-d895ef",
+          "cabinet": "CORRESPO",
+          "document_id": 10052,
+          "status": "ready",
+          "revision": 2
+        },
+        {
+          "id": 4,
+          "scope_key": "scrum451-e2e-1793141881026-81ed7b",
+          "cabinet": "CORRESPO",
+          "document_id": 10051,
+          "status": "ready",
+          "revision": 2
+        },
+        {
+          "id": 3,
+          "scope_key": "scrum451-e2e-1793140012698-ca5801",
+          "cabinet": "CORRESPO",
+          "document_id": 10047,
+          "status": "ready",
+          "revision": 2
+        },
+        {
+          "id": 2,
+          "scope_key": "scrum451-e2e-1793139828549-3101ef",
+          "cabinet": "CORRESPO",
+          "document_id": 10045,
+          "status": "ready",
+          "revision": 2
+        },
+        {
+          "id": 1,
+          "scope_key": "scrum451-e2e-1793139385888",
+          "cabinet": "CORRESPO",
+          "document_id": 10043,
+          "status": "ready",
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "sql": "SELECT TABLE_NAME,COLUMN_NAME,COLUMN_TYPE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME) IN ('usuarios_da','remit_dest_interno') AND (COLUMN_NAME LIKE '%clave%' OR COLUMN_NAME LIKE '%login%' OR COLUMN_NAME LIKE '%usuario%' OR COLUMN_NAME='id_Remit_Dest_Int' OR COLUMN_NAME='Estado_Usuario') ORDER BY TABLE_NAME,ORDINAL_POSITION",
+      "rows": [
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "id_Remit_Dest_Int",
+          "COLUMN_TYPE": "int(10) unsigned"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "Login_Usuario",
+          "COLUMN_TYPE": "varchar(120)"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "Pasw_Usuario",
+          "COLUMN_TYPE": "varchar(20)"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "Estado_Usuario",
+          "COLUMN_TYPE": "int(10) unsigned"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "TELEFONO_USUARIO",
+          "COLUMN_TYPE": "varchar(20)"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "FIRMA_USUARIO",
+          "COLUMN_TYPE": "longblob"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "CAMBIO_CLAVE",
+          "COLUMN_TYPE": "int(11)"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "Relacion_Workflow_login",
+          "COLUMN_TYPE": "varchar(120)"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "Relacion_Da_login",
+          "COLUMN_TYPE": "varchar(120)"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "RELACION_ID_USUARIO_RADICACION",
+          "COLUMN_TYPE": "int(11)"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "RELACION_LOGIN_RADICACION",
+          "COLUMN_TYPE": "varchar(120)"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "estado_usuario_para_gestion_respuesta",
+          "COLUMN_TYPE": "int(11)"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "estado_usuario_para_gestion_pqr",
+          "COLUMN_TYPE": "int(11)"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "Relacion_Workflow_login_Extend",
+          "COLUMN_TYPE": "varchar(120)"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "Clave_Usuario",
+          "COLUMN_TYPE": "int(10) unsigned"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "idusuario",
+          "COLUMN_TYPE": "varchar(120)"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "Relacion_Gestion_Login",
+          "COLUMN_TYPE": "varchar(120)"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "EstadoUsuario",
+          "COLUMN_TYPE": "int(11)"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "Estado_Usuario",
+          "COLUMN_TYPE": "int(10) unsigned"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT id_Remit_Dest_Int,Estado_Usuario FROM remit_dest_interno WHERE id_Remit_Dest_Int IN (141,136) ORDER BY id_Remit_Dest_Int",
+      "rows": [
+        {
+          "id_Remit_Dest_Int": 136,
+          "Estado_Usuario": 1
+        },
+        {
+          "id_Remit_Dest_Int": 141,
+          "Estado_Usuario": 1
+        }
+      ]
+    },
+    {
+      "sql": "SELECT COUNT(*) AS document_count,MIN(ID) AS first_document_id,MAX(ID) AS last_document_id FROM CORRESPO",
+      "rows": [
+        {
+          "document_count": 1691,
+          "first_document_id": 6982,
+          "last_document_id": 10079
+        }
+      ]
+    },
+    {
+      "sql": "SELECT ID FROM CORRESPO WHERE ID NOT IN (SELECT document_id FROM ra_docproc_storage_intent WHERE scope_key LIKE 'scrum%') ORDER BY ID DESC LIMIT 5",
+      "rows": [
+        {
+          "ID": 10079
+        },
+        {
+          "ID": 10078
+        },
+        {
+          "ID": 10077
+        },
+        {
+          "ID": 10076
+        },
+        {
+          "ID": 10075
+        }
+      ]
+    }
+  ]
+}

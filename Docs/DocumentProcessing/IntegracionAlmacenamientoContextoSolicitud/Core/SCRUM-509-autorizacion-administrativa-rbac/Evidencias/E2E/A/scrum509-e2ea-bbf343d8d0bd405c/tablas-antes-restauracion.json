@@ -1,0 +1,30 @@
+[
+  {
+    "sql": "SELECT p.* FROM adm_perfil p WHERE p.codigo='E2E509_STORAGE_BBF343D8D0BD405C'",
+    "rows": []
+  },
+  {
+    "sql": "SELECT pp.* FROM adm_perfil_permiso pp JOIN adm_perfil p ON p.id_perfil=pp.id_perfil WHERE p.codigo='E2E509_STORAGE_BBF343D8D0BD405C' ORDER BY pp.id_permiso",
+    "rows": []
+  },
+  {
+    "sql": "SELECT up.* FROM adm_usuario_perfil up JOIN adm_perfil p ON p.id_perfil=up.id_perfil WHERE p.codigo='E2E509_STORAGE_BBF343D8D0BD405C' ORDER BY up.id_Remit_Dest_Int",
+    "rows": []
+  },
+  {
+    "sql": "SELECT * FROM ra_docproc_storage_policy WHERE scope_key='scrum509-rbac-bbf343d8d0bd405c' ORDER BY id",
+    "rows": []
+  },
+  {
+    "sql": "SELECT id_evento,clave_idempotencia,perfil_codigo,permiso_codigo,id_actor,operacion,estado_anterior,estado_actual,cambio_aplicado,request_id,fecha_utc FROM adm_rbac_evento WHERE perfil_codigo='E2E509_STORAGE_BBF343D8D0BD405C' ORDER BY id_evento",
+    "rows": []
+  },
+  {
+    "sql": "SELECT id_evento,clave_idempotencia,familia,operacion,perfil_codigo,id_destinatario,id_actor,estado_anterior,estado_actual,cambio_aplicado,request_id,fecha_utc,estado_http FROM adm_rbac_gestion_evento WHERE perfil_codigo='E2E509_STORAGE_BBF343D8D0BD405C' ORDER BY id_evento",
+    "rows": []
+  },
+  {
+    "sql": "SELECT a.id,a.policy_id,a.revision,a.actor_id,a.request_id,a.created_at,MD5(a.snapshot) AS snapshot_hash FROM ra_docproc_storage_policy_audit a JOIN ra_docproc_storage_policy p ON p.id=a.policy_id WHERE p.scope_key='scrum509-rbac-bbf343d8d0bd405c' ORDER BY a.id",
+    "rows": []
+  }
+]
