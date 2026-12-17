@@ -2,11 +2,11 @@
   "schemaVersion": "1.1",
   "issueKey": "SCRUM-509",
   "changeName": "scrum-509-migrar-nueve-apis-administrativas-de-sto",
-  "phase": "publishing",
+  "phase": "ready_for_archive",
   "flowRunId": "494250c4179744c7b49c7cc3da6aea4f",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-15T15:19:55.3756978Z",
-  "updatedAtUtc": "2026-12-17T15:14:03.936Z",
+  "updatedAtUtc": "2026-12-17T16:00:50.087Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -59,24 +59,29 @@
       "pr": {
         "url": "https://github.com/miguelurueta/DocuArchiCore/pull/815",
         "number": 815,
-        "state": "pr_created"
+        "state": "merged"
       },
       "validation": {
         "mode": "full_reconstruct",
         "runId": "",
-        "conclusion": "pending",
+        "conclusion": "not_run_per_user",
         "dependencySha": "",
         "lastCheckedAtUtc": "",
         "errorCode": "",
         "nextAction": ""
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "fd1ecb371db94ada3284dd9b3620ff07146523a2",
+        "mergedAtUtc": null
       },
       "opsNew": "done",
       "opsArchive": "pending",
-      "status": "pr_created"
+      "status": "done",
+      "localValidation": {
+        "conclusion": "passed",
+        "execution": "local",
+        "evidence": "Evidencias/Integracion/Reconstruccion-20261217/resumen.json; Evidencias/Integracion/EntregaFinal-20261217/recibo.json"
+      }
     },
     {
       "name": "DocuArchiCore.Abstractions",
@@ -318,5 +323,10 @@
     "evidence": "Evidencias/Integracion/merges-satelites-20261217.json",
     "ciRequested": false,
     "checksSimulated": false
+  },
+  "localDeliveryFinal": {
+    "result": "PASS",
+    "evidence": "Evidencias/Integracion/EntregaFinal-20261217/recibo.json",
+    "verifiedAtUtc": "2026-12-17T15:57:14.100Z"
   }
 }

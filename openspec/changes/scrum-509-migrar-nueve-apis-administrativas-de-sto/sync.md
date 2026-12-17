@@ -9,7 +9,7 @@ PR coordinador: https://github.com/miguelurueta/DocuArchiCore/pull/815.
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | implementation_required | implementación publicada e integrada, evidencia local vigente; CI no solicitado | done | https://github.com/miguelurueta/DocuArchi.Api/pull/277 | pending | merged |
-| DocuArchiCore | yes | implementation_required | SQL, pruebas y documentación SCRUM-509; integración final | done | https://github.com/miguelurueta/DocuArchiCore/pull/815 | pending | pr_created |
+| DocuArchiCore | yes | implementation_required | SQL, pruebas y documentación SCRUM-509; integración final | done | https://github.com/miguelurueta/DocuArchiCore/pull/815 | pending | merged |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | dependencia existente de contexto; sin cambio productivo previsto | pending | n/a | pending | tracked |
@@ -58,3 +58,7 @@ Los E2E-R/A/D ya tienen ejecución; aprobación OpenSpec, publicación, integrac
 ## Satélites integrados — 2026-12-17
 
 Services PR 350: a9772ae6aae9fc7b9cd47cc44e9ad34bcb534036. API PR 277: 2ea8e6320aa6717ca2c2d1c71dea9118566f374d. GitHub confirmó ambos merges con expected head revisado; git confirmó main y árboles idénticos a los commits funcionales probados. Publicación/merge mediante GitHub conectado, refs revisadas y skip ci por instrucción del usuario; no se simulan checks. El snapshot opsxj:orchestrate:publish -Resume contrasta su estado remoto. Las cuatro dependencias intactas siguen en los SHA aprobados. Core y full_reconstruct permanecen pendientes.
+
+## Entrega final verificada — 2026-12-17
+
+Core PR 815 fusionado en `fd1ecb371db94ada3284dd9b3620ff07146523a2`; Services 350 y API 277 ya fusionados. Siete repositorios habituales en main, compilación Debug PASS y configuraciones personales intactas. Recibo en `Evidencias/Integracion/EntregaFinal-20261217/recibo.json`. Este checkpoint sustituye los estados históricos anteriores: 80/81 tareas completas; solo resta archivo y cierre Jira. Sin CI ni workflows de GitHub.
