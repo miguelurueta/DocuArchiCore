@@ -17,7 +17,7 @@ Use this template at the start of each Jira ticket (`SCRUM-431`) to decide exact
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.Services | yes | implementation_required | adaptador interno implementado y probado; commit local | pending | n/a | pending | implementation_in_progress |
 | MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 | MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 
@@ -56,3 +56,7 @@ Source: opsxj:orchestrate:new
 ## Refinamiento en curso
 
 La exploración y documentación propias están en `Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental`. Contexto regenerado con Tools/Generate-OpenSpecMultiRepoContext.ps1; ver openspec/context/multi-repo-context.md. Repos satélite conservan seguimiento inicial; el impacto funcional definitivo depende del diseño. D-01 de identidad está pendiente del responsable; no se aplica código ni se presentan pruebas como ejecutadas. El Core PR 817 real se registra para evitar dejarlo como planificado.
+
+## Entrega interna independiente D-07
+
+Services `4f9b052d763df2fdf6f438bf56e3bb85626bcac5` es un commit local del adaptador, sin PR/publicación satélite. 65 pruebas .NET aprobadas (22 nuevas y 43 existentes), cero fallos/omisiones; no HTTP/E2E. D-01 y API completa siguen pendientes. Evidencia: `Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Adaptador/resultado.json`.

@@ -6,7 +6,7 @@ Los identificadores siguientes delimitan obligaciones confirmadas del prompt; no
 |---|---|---|
 | RQ-01 | Una sola ruta POST de contexto de solicitud y contrato tool-calling. | Confirmado por Jira; request pendiente D-01. |
 | RQ-02 | Identidad/alias del servidor y autorización de solicitud/documentos antes de datos y conteos. | Resolutores RA/WF existentes; idSolicitud aislado pendiente. |
-| RQ-03 | Reutilizar SolicitaDocumentosRelacionadosAsync con gabinete/campo/radicado/página acreditados. | Firma localizada; adapter aún no creado. |
+| RQ-03 | Reutilizar SolicitaDocumentosRelacionadosAsync con gabinete/campo/radicado/página acreditados. | Adaptador interno implementado; 22 casos nuevos y 43 de regresión aprobados. Request/HTTP pendientes. |
 | RQ-04 | Conservar AgentContextEnvelope, schemaVersion, contextRequestId y SourceRef comunes. | Contratos existentes localizados; mapping de solicitud pendiente. |
 | RQ-05 | Identidades opacas del núcleo y referencias de versiones/fragmentos comprobadas. | No inventar IDs ni asumir equivalencia de ejemplos. |
 | RQ-06 | Estados ready/partial/empty/failed/stale, colecciones no null y cobertura autorizada. | empty exige inventario completo sin documentos; partial permite falta de preparación. |
@@ -17,7 +17,7 @@ Los identificadores siguientes delimitan obligaciones confirmadas del prompt; no
 | RQ-11 | DI modular, capas correctas y LEG por miembro afectado. | Rutas proporcionadas en el prompt. |
 | RQ-12 | Reutilizar E2E y conservar entradas/salidas/DB reales según ejecución. | Inventario estático listo; sin E2E ejecutado. |
 | RQ-13 | Documentación propia DOC/radiografia-v1 y trazabilidad a fuentes/commits. | Carpeta inicial creada; diagramas y revisión de implementación pendientes. |
-| RQ-14 | No ejecutar DDL ni implementar persistencia/indexador/extractor de fases siguientes. | No se cambió código, esquema ni datos de aplicación. |
+| RQ-14 | No ejecutar DDL ni implementar persistencia/indexador/extractor de fases siguientes. | Se implementó el adaptador; no se cambió esquema ni datos de aplicación. |
 | RQ-15 | Publicación/reconstrucción/entrega final/archivo y Jira con evidencia real. | PR de planificación 817 abierto; fases de implementación pendientes. |
 
 ## Decisiones técnicas ya sustentadas

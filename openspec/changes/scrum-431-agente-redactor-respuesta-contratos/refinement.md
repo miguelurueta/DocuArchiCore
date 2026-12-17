@@ -1,13 +1,17 @@
-# Refinamiento — SCRUM-431
+# Refinamiento e implementación parcial — SCRUM-431
 
-Continuación autorizada por el usuario después del arranque no interactivo. PR coordinador: https://github.com/miguelurueta/DocuArchiCore/pull/817.
+PR coordinador: https://github.com/miguelurueta/DocuArchiCore/pull/817. Documentación propia: `Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental`.
 
-La documentación propia queda en `Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental`. Antecedentes y fuentes se enlazan allí; no se acumula esta entrega en SCRUM-430/450. [Inventario estático y commits](../../../Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Refinamiento/inventario-estatico.json), [requerimientos en refinamiento](../../../Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/02-Modelo-De-Requerimientos.md), [inventario de pruebas](../../../Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Pruebas/Inventario-E2E.md).
+## Estado actual
 
-D-01 pendiente de información del responsable: admitir solo radicado/contexto Workflow acreditados o también idSolicitud aislado con relación persistida. Se presentó la pregunta durante la continuación; no se interpreta silencio como aceptación. El diseño y las 42 tareas genéricas siguen pendientes de concretar; ningún desarrollo, build o E2E se marca completado.
+4/43 tareas completas. D-03/D-07 permiten la entrega independiente del adaptador de Services con ContextoDocumentalRequest interno y paginación. Commit local `4f9b052d763df2fdf6f438bf56e3bb85626bcac5`, sin publicación satélite. 65 pruebas aprobadas: 22 del adaptador y 43 de regresión, cero fallos/omisiones. [Evidencia real y límites](../../../Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Adaptador/README.md), [normas transportadas](../../../Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Traspaso-Services.md).
 
-Se localizaron consulta legacy, resolutores RA/WF, envelope común, identidad canónica y lectores. El lector actual verifica originales durante la vigencia; no se declara compatible con la restricción online del prompt. El resolver histórico de SourceRef no acredita solicitud. Las dependencias incompletas se conservan como tales.
+D-01 sigue pendiente de respuesta: aceptar solo radicado/Workflow acreditados o también idSolicitud aislado con su relación persistida. No se congeló el request HTTP ni se registró controller/DI. El lector común verifica originales; el resolver histórico SourceRef tampoco acredita una entrega de solicitud. No se declararon terminadas esas dependencias.
 
-Normas de implementación: openspec/context/OPSXJ_BACKEND_RULES.md, Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md (DOC), REGLA-LEGIBILIDAD-METODOS.md (LEG) y REGLA-DIAGNOSTICO-ERRORES-API.md (ERR); trasladar enlaces a cada repo hermano. Contexto transversal: openspec/context/multi-repo-context.md; regenerado con el generador existente; la salida quedó en .tmp/scrum431-context-refresh.log.
+## Alcance de revisión
 
-Verificaciones completadas: 2.4 clasifica la entrega como API nueva por su ruta propia; 2.5 concreta y crea la carpeta técnica del SCRUM; 3.2 mantiene la referencia expresa a OPSXJ_BACKEND_RULES en propuesta/diseño. Las otras 39 tareas permanecen pendientes; la descomposición atómica se conserva pendiente de D-01.
+LEG: cuatro miembros revisados semánticamente y verificados con la herramienta local; evidencia en `Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Adaptador`. La revisión global architecture-review.json permanece pending, incluida apiErrorReview ERR-01..08 HTTP Production y E2E. El resultado de pruebas con dobles no acredita una API ni base real.
+
+Las tres tareas iniciales completadas se conservaron. Se añadió y completó 4.9 con una sola responsabilidad y verificación principal; las otras 39 permanecen pendientes. El inventario inicial de 24 archivos se mantiene como histórico, no se reescriben sus hashes como si incluyeran este código posterior.
+
+Contexto transversal regenerado previamente: openspec/context/multi-repo-context.md. Aplicar OPSXJ_BACKEND_RULES y DOC/LEG/ERR del coordinador explícitamente en cada traspaso hermano. No se ejecutó CI ni se publicaron/mergearon fuentes funcionales satélite.

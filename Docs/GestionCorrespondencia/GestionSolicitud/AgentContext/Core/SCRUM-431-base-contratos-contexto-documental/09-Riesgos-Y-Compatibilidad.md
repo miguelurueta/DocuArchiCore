@@ -10,4 +10,4 @@ Estado: refinamiento.
 6. Los ejemplos de SQL ra_contex_solic_* no demuestran esquema instalado. Esta entrega no autoriza su aplicación ni una nueva tabla.
 7. Los repos hermanos no heredan AGENTS del coordinador. Cada traspaso deberá enlazar expresamente DOC, LEG y ERR, rutas y commits revisados.
 
-No hay rollback de datos o código de aplicación en este refinamiento: solo documentación del coordinador. Las configuraciones personales de API permanecen fuera del alcance.
+La entrega interna añade el adaptador de Services, sin DI ni despliegue HTTP. Su reversión consiste en retirar ese componente y sus pruebas mientras no tenga consumidores; no hay rollback de datos. Las configuraciones personales de API se verificaron sin cambios.

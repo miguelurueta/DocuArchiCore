@@ -28,6 +28,7 @@
 - [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
 - [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
 - [ ] 4.8 Aplicar LEG-01..08 de Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md: nombres descriptivos en espanol (verbo y objeto/finalidad), Async y XML util en metodos publicos/privados, interfaces y constructores incluidos primarios. summary explica comportamiento, param coincide con cada parametro real y returns describe resultados. Excepciones de nombre justificadas por compatibilidad; sin renombrado general historico.
+- [x] 4.9 [M] Implementar y probar el adaptador interno de resolución/listado independiente del request HTTP. Área/archivos: `MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalConsultaAdapter.cs; Tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalConsultaAdapterTests.cs`. Origen: D-03, D-07, RQ-03. Verificación: contexto antes de listado, campos canónicos, fallo/causa/cancelación preservados y pruebas focales ejecutadas; sin afirmar HTTP ni E2E.
 
 ## 5. Documentacion Tecnica
 

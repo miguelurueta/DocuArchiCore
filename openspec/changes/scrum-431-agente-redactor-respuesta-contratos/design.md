@@ -6,6 +6,12 @@ La documentación propia y la evidencia estática están en `Docs/GestionCorresp
 
 Contexto regenerado: `openspec/context/multi-repo-context.md`. Normas: `openspec/context/OPSXJ_BACKEND_RULES.md`, DOC-01..08, LEG-01..08 y ERR-01..08 según los enlaces de la sección normativa. Los hallazgos y límites están en [refinement.md](refinement.md). Esta revisión prepara una API nueva; no acredita implementación ni pruebas del endpoint.
 
+### D-07 — Entrega interna independiente
+
+Puede implementarse el adaptador de D-03 sin congelar D-01: recibe el `ContextoDocumentalRequest` interno existente y paginación, resuelve y autoriza con el servicio canónico y construye el listado con gabinete/campo/radicado acreditados. La interfaz y clase quedan bajo `MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/`, en un archivo propio según el patrón local de adaptadores. No requiere nuevos modelos de tabla, SQL ni cambios en DTOs comunes.
+
+El resultado es interno: conserva el resultado/cadena original en memoria con JsonIgnore para su futura traducción. Sus filas y totales no acreditan la ACL de la futura respuesta HTTP. No se registra todavía un controller ni un proveedor preparado ficticio. Se verifican resolución antes del listado, valores canónicos, paginación, fallos sin data, excepciones y cancelación mediante pruebas con interfaces; no se atribuye E2E a estas pruebas.
+
 ## Context
 
 - Jira issue key: SCRUM-431

@@ -6,7 +6,7 @@
   "flowRunId": "ce3bba9ee96e442b90f04edef916eaec",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-17T16:43:45.2982280Z",
-  "updatedAtUtc": "2026-12-17T17:00:11.451Z",
+  "updatedAtUtc": "2026-12-17T20:32:33.427Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -156,17 +156,17 @@
     {
       "name": "MiApp.Services",
       "impact": "yes",
-      "impactType": "traceability_only",
-      "reason": "trazabilidad centralizada sin diff funcional",
+      "impactType": "implementation_required",
+      "reason": "Adaptador interno implementado y probado; commit local, sin PR satélite aún",
       "dependsOn": [],
       "branch": "scrum-431-agente-redactor-respuesta-contratos",
       "pr": {
         "url": "n/a",
         "number": null,
-        "state": "not_required"
+        "state": "planned"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "repo_build",
         "runId": "",
         "conclusion": "pending",
         "dependencySha": "",
@@ -180,7 +180,24 @@
       },
       "opsNew": "pending",
       "opsArchive": "pending",
-      "status": "tracked"
+      "status": "implementation_in_progress",
+      "localImplementation": {
+        "commit": "4f9b052d763df2fdf6f438bf56e3bb85626bcac5",
+        "base": "a9772ae6aae9fc7b9cd47cc44e9ad34bcb534036",
+        "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Adaptador/resultado.json",
+        "publication": "local_commit_only",
+        "scope": "internal_adapter"
+      },
+      "localValidation": {
+        "conclusion": "passed",
+        "execution": "local",
+        "sourceSha": "4f9b052d763df2fdf6f438bf56e3bb85626bcac5",
+        "cases": 65,
+        "newCases": 22,
+        "existingCases": 43,
+        "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Adaptador/resultado.json",
+        "scope": "unit_and_focused_regression_only"
+      }
     },
     {
       "name": "MiApp.Repository",
@@ -270,7 +287,13 @@
     "decision": "D-01",
     "question": "¿Se admite solo radicado/contexto Workflow acreditados o también idSolicitud aislado con relación persistida a identificar?",
     "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/02-Modelo-De-Requerimientos.md",
-    "implementationStarted": false,
-    "testsExecuted": false
+    "implementationStarted": true,
+    "testsExecuted": true,
+    "scopeImplemented": "internal_adapter_only",
+    "httpImplemented": false,
+    "taskProgress": {
+      "completed": 4,
+      "pending": 39
+    }
   }
 }
