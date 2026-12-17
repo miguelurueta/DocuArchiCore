@@ -15,6 +15,7 @@ Las nueve APIs administrativas de StorageProcessing exigen gd.manager.configurac
 ### New Capabilities
 
 - storage-processing-administration-rbac: autorización granular y evidencia verificable de APIs de procesamiento ya implementadas. No añade endpoints.
+- jira-scrum-509: entrada documental de trazabilidad requerida por el publicador opsxj; remite a la especificación funcional anterior y a RQ-24/D-12.
 
 ### Modified Capabilities
 
