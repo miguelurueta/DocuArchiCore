@@ -1,65 +1,76 @@
-﻿{
-    "schemaVersion":  1,
-    "flowRunId":  "494250c4179744c7b49c7cc3da6aea4f",
-    "issueKey":  "SCRUM-509",
-    "changeName":  "scrum-509-migrar-nueve-apis-administrativas-de-sto",
-    "capturedAtUtc":  "2026-12-17T16:08:53.8174876Z",
-    "phases":  {
-                   "planning":  {
-                                    "state":  "observed",
-                                    "startedAtUtc":  "2026-12-15T15:19:55.3756978Z",
-                                    "completedAtUtc":  "2026-12-17T16:08:53.8174876Z",
-                                    "durationMs":  0,
-                                    "source":  "orchestration-state"
-                                },
-                   "publication":  {
-                                       "state":  "observed",
-                                       "startedAtUtc":  "2026-12-15T15:19:55.3756978Z",
-                                       "completedAtUtc":  "2026-12-17T16:08:53.8174876Z",
-                                       "durationMs":  0,
-                                       "source":  "orchestration-state"
-                                   },
-                   "dependencyWait":  {
-                                          "state":  "not_measured",
-                                          "startedAtUtc":  "",
-                                          "completedAtUtc":  "",
-                                          "durationMs":  0,
-                                          "source":  "not_available"
-                                      },
-                   "ci":  {
-                              "state":  "pending",
-                              "startedAtUtc":  "2026-12-17T16:08:53.8174876Z",
-                              "completedAtUtc":  "",
-                              "durationMs":  0,
-                              "source":  "github_checks"
-                          },
-                   "merge":  {
-                                 "state":  "pending",
-                                 "startedAtUtc":  "",
-                                 "completedAtUtc":  "",
-                                 "durationMs":  0,
-                                 "source":  "github_pull_request"
-                             },
-                   "evidence":  {
-                                    "state":  "completed",
-                                    "startedAtUtc":  "2026-12-17T16:08:53.8174876Z",
-                                    "completedAtUtc":  "2026-12-17T16:08:53.8174876Z",
-                                    "durationMs":  0,
-                                    "source":  "validation-evidence.json"
-                                },
-                   "archive":  {
-                                   "state":  "prepared",
-                                   "startedAtUtc":  "2026-12-17T16:02:00.9307994Z",
-                                   "completedAtUtc":  "2026-12-17T16:08:53.8174876Z",
-                                   "durationMs":  412887,
-                                   "source":  "opsxj"
-                               },
-                   "jira":  {
-                                "state":  "pending_remote_verification",
-                                "startedAtUtc":  "",
-                                "completedAtUtc":  "",
-                                "durationMs":  0,
-                                "source":  "jira"
-                            }
-               }
+{
+  "schemaVersion": 1,
+  "flowRunId": "494250c4179744c7b49c7cc3da6aea4f",
+  "issueKey": "SCRUM-509",
+  "changeName": "scrum-509-migrar-nueve-apis-administrativas-de-sto",
+  "capturedAtUtc": "2026-12-17T16:27:37.8452799Z",
+  "phases": {
+    "planning": {
+      "state": "observed",
+      "startedAtUtc": "2026-12-15T15:19:55.3756978Z",
+      "completedAtUtc": "2026-12-17T16:08:53.8174876Z",
+      "durationMs": 0,
+      "source": "orchestration-state"
+    },
+    "publication": {
+      "state": "observed",
+      "startedAtUtc": "2026-12-15T15:19:55.3756978Z",
+      "completedAtUtc": "2026-12-17T16:08:53.8174876Z",
+      "durationMs": 0,
+      "source": "orchestration-state"
+    },
+    "dependencyWait": {
+      "state": "not_measured",
+      "startedAtUtc": "",
+      "completedAtUtc": "",
+      "durationMs": 0,
+      "source": "not_available"
+    },
+    "ci": {
+      "state": "not_run_per_user",
+      "startedAtUtc": "",
+      "completedAtUtc": "",
+      "durationMs": 0,
+      "source": "explicit_user_instruction_no_ci"
+    },
+    "merge": {
+      "state": "completed",
+      "startedAtUtc": "",
+      "completedAtUtc": "2026-12-17T16:10:49Z",
+      "durationMs": null,
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Cierre-20261217/Revision-9.4/prs-verificados.json"
+    },
+    "evidence": {
+      "state": "completed",
+      "startedAtUtc": "2026-12-17T16:08:53.8174876Z",
+      "completedAtUtc": "2026-12-17T16:08:53.8174876Z",
+      "durationMs": 0,
+      "source": "validation-evidence.json"
+    },
+    "archive": {
+      "state": "completed",
+      "startedAtUtc": "2026-12-17T16:02:00.9307994Z",
+      "completedAtUtc": null,
+      "durationMs": null,
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Cierre-20261217/resultado-native.json",
+      "verifiedAtUtc": "2026-12-17T16:27:37.8452799Z"
+    },
+    "jira": {
+      "state": "completed",
+      "startedAtUtc": "",
+      "completedAtUtc": null,
+      "durationMs": null,
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Cierre-20261217/Revision-9.4/jira-verificado.json",
+      "verifiedAtUtc": "2026-12-17T16:27:37.8452799Z"
+    },
+    "localDelivery": {
+      "state": "verified",
+      "verifiedAtUtc": "2026-12-17T16:16:52.497Z",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Cierre-20261217/Revision-9.4/recibo-anterior-conciliacion.json",
+      "currentReceipt": ".git/opsxj/local-delivery/SCRUM-509/final.receipt.json"
+    }
+  },
+  "snapshotKind": "verified_closure",
+  "previousSnapshot": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Cierre-20261217/Revision-9.4/historico-flow-metrics.json",
+  "timeLimit": "Fechas de verificación explícitas; hora exacta de transición Jira y duración total del archivo no medidas."
 }

@@ -16,3 +16,5 @@ SCRUM-509 completado: 81/81 tareas. Jira confirmado en **Finalizado** por el fin
 Límite conservado: backfill completó con un documento procesado y tres fallos de formato .00000 preexistentes. No se declara extracción correcta de esos tres documentos. No se amplió el contrato ni se implementó un backfill nuevo. SQL de permisos aplicado; no se crearon nuevas tablas por esta migración.
 
 [Resultado del cierre nativo](Evidencias/Cierre-20261217/resultado-native.json), [fusión del archivo](Evidencias/Cierre-20261217/fusion-archivo.json) y [recibo de entrega histórico](Evidencias/Cierre-20261217/recibo-final-historico.json). El recibo local vigente permanece en `.git/opsxj/local-delivery/SCRUM-509/final.receipt.json` y se renueva después del último commit documental. Sin CI ni workflows de GitHub; commits y fusiones con `[skip ci]`.
+
+La tarea **9.4** tiene [evidencia directa y estados operativos conciliados](Evidencias/Cierre-20261217/Revision-9.4/README.md). Las instantáneas anteriores se conservan con su fecha; CI figura como no ejecutado por instrucción del usuario.

@@ -65,3 +65,7 @@ Core PR 815 fusionado en `fd1ecb371db94ada3284dd9b3620ff07146523a2`; Services 35
 ## Cierre confirmado — 2026-12-17
 
 Archivo PR 816 fusionado en `425fde8f9fb55d8286cfe124bbff716245894e01`; archivo remoto verificado y Jira confirmado en `Finalizado` por el finalizador nativo. 81/81 tareas completas. Los estados anteriores son históricos; evidencia en `Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Cierre-20261217/resultado-native.json`. Sin CI ni workflows de GitHub.
+
+## Conciliación de la tarea 9.4
+
+PR 815/816/277/350 y Jira Finalizado revalidados por lectura remota. Estados de archivo, Jira y entrega final conciliados; CI no ejecutado por instrucción del usuario. Evidencia: [revisión 9.4](../../../../Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Cierre-20261217/Revision-9.4/README.md).
