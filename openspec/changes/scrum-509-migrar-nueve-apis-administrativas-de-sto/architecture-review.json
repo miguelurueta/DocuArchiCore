@@ -602,7 +602,7 @@
   },
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "commitSha": "cd6ada0632836926a43934bad8f14d673bc375a6",
+  "commitSha": "1ecdf1a31f389502a659685b293ffec8c218c816",
   "status": "passed",
   "requiredE2E": true,
   "e2eEvidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/README.md",
@@ -656,5 +656,7 @@
     "evidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/aprobacion-openspec-20261217.json",
     "sha256": "20a478ff78a4038014ad1996de32f4151c28a921cacf59b611a8ca8ac351e80a"
   },
-  "publicationApproved": true
+  "publicationApproved": true,
+  "publicationMode": "GitHub connector and reviewed Git refs with skip ci; reuse opsxj publication functions and remote snapshots; no CI status simulated",
+  "compatibilitySpecEntry": "specs/jira-scrum-509/spec.md references the unchanged functional RQ-01..RQ-24 for the publisher"
 }
