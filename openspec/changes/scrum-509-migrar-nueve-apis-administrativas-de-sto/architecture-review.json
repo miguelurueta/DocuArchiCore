@@ -4,7 +4,7 @@
   "reviewedBy": "Codex",
   "reviewedAtUtc": "2026-12-16T13:09:56.489Z",
   "implementationComplete": false,
-  "reason": "Revisión parcial de SCRUM-509: SQL de permisos aplicado; 439 .NET, 21 SQL aislados, once E2E-R y seis escenarios E2E-A previos. Lecturas existentes verificadas: 54 HTTP/seis logins normales, treinta GET 200 y seis GET 404 por ACL, con filas comparadas intactas y respuesta excluded sin extracción. Avance 71/81. Pendientes: plan autorizado de escrituras, política/pausa y retry/backfill/resume E2E-D, revisión integrada final y aprobación OpenSpec. Ampliar backfill queda fuera de alcance y no es dependencia Jira. No aprueba publicación/cierre.",
+  "reason": "E2E-R/A/D ejecutados: 11 casos R/175 HTTP, seis escenarios A/98 HTTP/diez logins normales y siete escenarios D/106 HTTP/tres logins normales sobre documentos existentes. E2E-D verifica política/pausa, backfill/replay/reinicio/resume, timeout nativo y retry con los mismos jobs, texto ready/ACL y restauración. Backfill D registra uno procesado/tres fallos de formato, limitación existente fuera del cambio de permisos. Avance 75/81; candidata/revisión final, aprobación OpenSpec, publicación e integración pendientes.",
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
     "reviewedAtUtc": "2026-12-15T19:58:44.287Z",
@@ -209,7 +209,7 @@
   },
   "apiErrorReview": {
     "scope": "existing_api_errors",
-    "reason": "Migración de guardas y preservación del 403 en nueve APIs existentes; inspección de consumidores/serializador/filtro/factory y ejecución HTTP Production sobre los bytes de los commits locales Services 176877f353dc478750f35cb213b90ca859b10f37 y API 63429a2030f8311455fb74122f11fa2d19b06c0b. Evidencia focal y de integración HTTP; E2E-R/A/D y revisión de candidata final siguen pendientes.",
+    "reason": "Migración de guardas y preservación del 403 en nueve APIs existentes; inspección de consumidores/serializador/filtro/factory y ejecución HTTP Production sobre los bytes de los commits locales Services 176877f353dc478750f35cb213b90ca859b10f37 y API 63429a2030f8311455fb74122f11fa2d19b06c0b. Evidencia focal y de integración HTTP; E2E-R/A/D ejecutados y preservados por separado; candidata final todavía por revisar.",
     "requirements": [
       {
         "id": "ERR-01",
@@ -556,5 +556,37 @@
     "swaggerEvidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/Diagnostico-Existente/scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb/swagger.json",
     "swaggerSha256": "772c77faa6833262c5c76451afde331458f1459397cd292561ce14a520f763a8",
     "scope": "repo_build and swagger_validate; not full_reconstruct, final delivery or approval"
+  },
+  "environmentPrerequisites": {
+    "storageAdminOperation": {
+      "status": "schema_operationally_compatible_and_http_lookup_verified",
+      "evidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/tabla453-verificada-20261217.json",
+      "sha256": "b770990a98ad202b3fda95661add2411166bc3ec934b1c29536c78baee38240f",
+      "agentExecutedDdl": false,
+      "documentaryDifference": "TABLE_COMMENT vacío; SQL original indica SCRUM-453:v1:admin_operation; sin ALTER",
+      "sharedProcessingPlan": "Pruebas/Plan-E2ED-PROTOCOLO.md",
+      "sharedProcessingAuthorization": "user continua; scope and plan hash preserved in E2E-D commands and aprobacion-ejecucion.json"
+    }
+  },
+  "existingDataE2EReview": {
+    "status": "passed_for_permission_and_durable_api_scope_with_existing_format_limitations",
+    "evidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/D/scrum509-e2ed-751992b03c8c47d08336f555411d89f5/resumen.json",
+    "sha256": "0e58cd26e2404a1d0e8172534ba4ca142e458562cd480735aac426bf58267a99",
+    "scenarios": 7,
+    "http": 106,
+    "normalLogins": 3,
+    "existingDocumentWithReadyText": 5009,
+    "backfillProcessed": 1,
+    "backfillFormatFailures": 3,
+    "restoration": {
+      "policyRestored": true,
+      "finalRevision": 5,
+      "ownedHostStopped": true,
+      "preexistingRowsPreserved": true,
+      "originalsUnchanged": true,
+      "auditAndDerivedRowsRetained": true
+    },
+    "approvalIsExecutionOnly": true,
+    "openSpecApproval": false
   }
 }

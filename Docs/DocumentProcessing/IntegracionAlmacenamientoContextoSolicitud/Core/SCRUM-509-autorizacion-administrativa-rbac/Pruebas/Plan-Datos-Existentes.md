@@ -7,7 +7,7 @@ La [inspección real](../Evidencias/Preflight/datos-existentes.json) conserva nu
 | Precondición | Hallazgo y acción requerida |
 |---|---|
 | Catálogo administrativo | Aplicado: CONSULTAR/CONFIGURAR/OPERAR, IDs 23/24/25, concedidos expresamente a ADMINISTRADOR (ID 1), actor 141. COMMIT comprobado desde otra conexión; [entradas/salidas](../Evidencias/Sql/Aplicacion-Docuarchi-20261216T211914Z-concesiones/RESUMEN.md). |
-| Operaciones durables | Falta ra_docproc_storage_admin_operation. Contrastar y aplicar, con autorización de instalación, el prerrequisito de [SCRUM-453](../../SCRUM-453-politicas-consulta-autorizada/Sql/01-up-mysql51.sql), usando su preflight y verificación. SCRUM-509 no duplica ni reinstala esa distribución. |
+| Operaciones durables | Tabla creada por el usuario y estructura operativa verificada; comentario documental vacío. GET operation retorna 404 controlado. [Evidencia posterior](../Evidencias/tabla453-verificada-20261217.json). Sin DDL ejecutado por el agente; no repetir el CREATE original. |
 | Políticas existentes | Tras E2E-A existe únicamente su override propio CORRESPO, en inherit/sin pausa, revisión 8. No representa una política de negocio preexistente para E2E-D. |
 | Intenciones aptas | Las cinco intenciones encontradas son de scopes scrum451-e2e: fixtures históricos, excluidos como evidencia de negocio existente. Debe identificarse una intención real apta para retry o documentar el bloqueo. |
 | Configuración | StorageIntegration/BaseScopes no aparece en los tres appsettings JSON inspeccionados. Confirmar proveedores efectivos y preparar un scope acotado. No se infiere ausencia en variables de entorno u otros proveedores. |
@@ -51,3 +51,13 @@ Se ejecutaron dos recorridos de solo lectura con las cuentas existentes 141/136/
 [Resultados, entradas/salidas, SQL y hashes](../Evidencias/E2E/lecturas-existentes-20261217.json). Las filas comparadas y los metadatos documentales no cambiaron; ambos hosts propios se detuvieron. Swagger real verificó once operaciones y nueve permisos. Se mantiene pendiente el plan de escrituras, política/pausa y comandos durables de E2E-D; no hay ampliación funcional de backfill.
 
 El inventario adicional de solo lectura encontró cuatro filas en PROTOCOLO (5006–5009, diecisiete páginas) y originales TIF/XML presentes. Es un candidato para revisar el contrato de backfill existente sobre todo un gabinete pequeño; no es autorización de procesamiento ni certificación de compatibilidad/extracción. No se disparó ningún comando ni se aplicó el DDL pendiente de SCRUM-453.
+
+## Prerrequisito resuelto tras la creación informada por el usuario
+
+La tabla de operaciones es compatible para el repositorio inspeccionado, con una diferencia documental de comentario. Se ejecutaron catorce HTTP de solo lectura/login; 404 de operación ausente y 403 sin permiso, filas comparadas sin cambios. No equivale a comandos durables ejecutados. El [plan concreto PROTOCOLO](Plan-E2ED-PROTOCOLO.md) identifica las cuatro filas, cuentas, límites, ventana exclusiva DA, persistencia y restauración antes de autorizar escrituras.
+
+## E2E-D ejecutado — 2026-12-17
+
+[Resultado real de PROTOCOLO](../Evidencias/E2E/D/scrum509-e2ed-751992b03c8c47d08336f555411d89f5/README.md): siete escenarios/106 HTTP/tres logins normales. Backfill/replay/reinicio/checkpoint/resume y timeout nativo/retry completados; jobs 230/130 conservados, intentos 1→2, mismo snapshot de configuración. Texto 5009 ready y búsqueda positiva con 141/136; 140 recibe 404 por ACL. Backfill completed con uno procesado y tres fallos de formato ya identificados en los conjuntos .00000; no se afirma extracción de los cuatro documentos ni se amplía el contrato. Política propia restaurada a inherit/sin pausa/revisión 5; cinco eventos auditados, huellas de filas previas y originales iguales, host detenido y derivados conservados. Los dos intentos previos de preflight se conservan separados, con cero HTTP y ninguna escritura.
+
+Los E2E-R/A/D ya tienen ejecución; aprobación OpenSpec, publicación, integración y full_reconstruct final permanecen pendientes.

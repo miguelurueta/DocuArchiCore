@@ -1,0 +1,24 @@
+{
+  "issue": "SCRUM-509",
+  "recordedAtUtc": "2026-12-17T14:03:52.428Z",
+  "status": "schema_operationally_compatible_and_http_lookup_verified",
+  "creationReportedBy": "user",
+  "creationExecutedByAgent": false,
+  "exactDdlIdentity": false,
+  "documentaryDifference": "TABLE_COMMENT vacío; SQL original indica SCRUM-453:v1:admin_operation; sin ALTER",
+  "schema": {
+    "file": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Preflight/Tabla453-Verificada-e899843a-2b31-4d35-b58d-2be802cf496b/resultado.json",
+    "sha256": "094363da8b46f89066d31c9456720817636393c0e54ccc5506dfba25b060e4fa"
+  },
+  "http": {
+    "file": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/Diagnostico-Existente/scrum509-table453-readonly-66845208-29a2-43c1-ac98-a05b0a2fae74/resultado.json",
+    "sha256": "fa977e30494c515ab2b0dfa4a15485bd03e1f29ce0e056f680fe35973a1dd296",
+    "exchanges": 14,
+    "normalLogins": 2,
+    "expectedOperationLookup404": true,
+    "unauthorized403": true,
+    "processingRowsUnchanged": true,
+    "ownedHostStopped": true
+  },
+  "fullE2ED": false
+}

@@ -1,0 +1,633 @@
+[
+  {
+    "table": "adm_perfil",
+    "preexistingIdCeiling": null,
+    "preexistingRowCount": "7",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id_perfil` AS CHAR),'<NULL>'),IFNULL(CAST(`codigo` AS CHAR),'<NULL>'),IFNULL(CAST(`nombre` AS CHAR),'<NULL>'),IFNULL(CAST(`descripcion` AS CHAR),'<NULL>'),IFNULL(CAST(`activo` AS CHAR),'<NULL>'),IFNULL(CAST(`creado_en` AS CHAR),'<NULL>'),IFNULL(CAST(`creado_por` AS CHAR),'<NULL>'),IFNULL(CAST(`actualizado_en` AS CHAR),'<NULL>'),IFNULL(CAST(`actualizado_por` AS CHAR),'<NULL>'))) AS row_hash FROM `adm_perfil`) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "7",
+      "xor_hi": "14256424680427189249",
+      "xor_lo": "12574197579773414803",
+      "hash_crc_sum": "12523663913"
+    },
+    "addedRowsSql": null,
+    "rows": []
+  },
+  {
+    "table": "adm_perfil_permiso",
+    "preexistingIdCeiling": null,
+    "preexistingRowCount": "26",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id_perfil` AS CHAR),'<NULL>'),IFNULL(CAST(`id_permiso` AS CHAR),'<NULL>'),IFNULL(CAST(`activo` AS CHAR),'<NULL>'),IFNULL(CAST(`asignado_en` AS CHAR),'<NULL>'),IFNULL(CAST(`asignado_por` AS CHAR),'<NULL>'))) AS row_hash FROM `adm_perfil_permiso`) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "26",
+      "xor_hi": "3490044688096526852",
+      "xor_lo": "7108157808739874121",
+      "hash_crc_sum": "45439927264"
+    },
+    "addedRowsSql": null,
+    "rows": []
+  },
+  {
+    "table": "adm_permiso",
+    "preexistingIdCeiling": null,
+    "preexistingRowCount": "20",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id_permiso` AS CHAR),'<NULL>'),IFNULL(CAST(`codigo` AS CHAR),'<NULL>'),IFNULL(CAST(`nombre` AS CHAR),'<NULL>'),IFNULL(CAST(`descripcion` AS CHAR),'<NULL>'),IFNULL(CAST(`modulo` AS CHAR),'<NULL>'),IFNULL(CAST(`activo` AS CHAR),'<NULL>'),IFNULL(CAST(`creado_en` AS CHAR),'<NULL>'),IFNULL(CAST(`creado_por` AS CHAR),'<NULL>'),IFNULL(CAST(`actualizado_en` AS CHAR),'<NULL>'),IFNULL(CAST(`actualizado_por` AS CHAR),'<NULL>'))) AS row_hash FROM `adm_permiso`) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "20",
+      "xor_hi": "9729352874683897577",
+      "xor_lo": "16421301033411562349",
+      "hash_crc_sum": "46777496890"
+    },
+    "addedRowsSql": null,
+    "rows": []
+  },
+  {
+    "table": "adm_usuario_perfil",
+    "preexistingIdCeiling": null,
+    "preexistingRowCount": "6",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id_Remit_Dest_Int` AS CHAR),'<NULL>'),IFNULL(CAST(`id_perfil` AS CHAR),'<NULL>'),IFNULL(CAST(`activo` AS CHAR),'<NULL>'),IFNULL(CAST(`asignado_en` AS CHAR),'<NULL>'),IFNULL(CAST(`asignado_por` AS CHAR),'<NULL>'),IFNULL(CAST(`revocado_en` AS CHAR),'<NULL>'),IFNULL(CAST(`revocado_por` AS CHAR),'<NULL>'),IFNULL(CAST(`motivo` AS CHAR),'<NULL>'))) AS row_hash FROM `adm_usuario_perfil`) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "6",
+      "xor_hi": "12796577573023223526",
+      "xor_lo": "5416434985726218890",
+      "hash_crc_sum": "5334004749"
+    },
+    "addedRowsSql": null,
+    "rows": []
+  },
+  {
+    "table": "protocolo",
+    "preexistingIdCeiling": "5009",
+    "preexistingRowCount": "4",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`ID` AS CHAR),'<NULL>'),IFNULL(CAST(`DISC` AS CHAR),'<NULL>'),IFNULL(CAST(`PAG` AS CHAR),'<NULL>'),IFNULL(CAST(`DBT` AS CHAR),'<NULL>'),IFNULL(CAST(`IDEX` AS CHAR),'<NULL>'),IFNULL(CAST(`USER` AS CHAR),'<NULL>'),IFNULL(CAST(`DATE1` AS CHAR),'<NULL>'),IFNULL(CAST(`TIME1` AS CHAR),'<NULL>'),IFNULL(CAST(`NUMESCRITURA` AS CHAR),'<NULL>'),IFNULL(CAST(`FECHAESCRITURA` AS CHAR),'<NULL>'),IFNULL(CAST(`OTORGANTE` AS CHAR),'<NULL>'),IFNULL(CAST(`NITOTORGANTE` AS CHAR),'<NULL>'),IFNULL(CAST(`OTORGADO` AS CHAR),'<NULL>'),IFNULL(CAST(`NITOTORGADO` AS CHAR),'<NULL>'),IFNULL(CAST(`TOMOLIBRO` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_INVENTARIO_DOCUMENTAL` AS CHAR),'<NULL>'),IFNULL(CAST(`FECHAELABORACION` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_AREA` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_SERIE` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_SUB_SERIE` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_TIPODOCUMENTO` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_USUARIO_GESTION` AS CHAR),'<NULL>'),IFNULL(CAST(`NOMBRESERIE` AS CHAR),'<NULL>'),IFNULL(CAST(`NOMBRESUBSERIE` AS CHAR),'<NULL>'),IFNULL(CAST(`TIPODOCUMENTO` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_EXPEDIENTE` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_TIPO_EXPEDIENTE` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_UNIDAD_CONSERVACION` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_TIPO_UNIDAD_CONSERVACION` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_TIPO_UNIDAD_DOCUMENTAL` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_CLASE_DOCUMENTO` AS CHAR),'<NULL>'),IFNULL(CAST(`EXPEDIENTE` AS CHAR),'<NULL>'),IFNULL(CAST(`UNIDADCONSERVA` AS CHAR),'<NULL>'),IFNULL(CAST(`CLASEDOCUMENTO` AS CHAR),'<NULL>'))) AS row_hash FROM `protocolo` WHERE `ID`<=5009) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "4",
+      "xor_hi": "4147300600147008306",
+      "xor_lo": "8820003816821042425",
+      "hash_crc_sum": "5554448317"
+    },
+    "addedRowsSql": "SELECT CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`ID` AS CHAR),'<NULL>'),IFNULL(CAST(`DISC` AS CHAR),'<NULL>'),IFNULL(CAST(`PAG` AS CHAR),'<NULL>'),IFNULL(CAST(`DBT` AS CHAR),'<NULL>'),IFNULL(CAST(`IDEX` AS CHAR),'<NULL>'),IFNULL(CAST(`USER` AS CHAR),'<NULL>'),IFNULL(CAST(`DATE1` AS CHAR),'<NULL>'),IFNULL(CAST(`TIME1` AS CHAR),'<NULL>'),IFNULL(CAST(`NUMESCRITURA` AS CHAR),'<NULL>'),IFNULL(CAST(`FECHAESCRITURA` AS CHAR),'<NULL>'),IFNULL(CAST(`OTORGANTE` AS CHAR),'<NULL>'),IFNULL(CAST(`NITOTORGANTE` AS CHAR),'<NULL>'),IFNULL(CAST(`OTORGADO` AS CHAR),'<NULL>'),IFNULL(CAST(`NITOTORGADO` AS CHAR),'<NULL>'),IFNULL(CAST(`TOMOLIBRO` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_INVENTARIO_DOCUMENTAL` AS CHAR),'<NULL>'),IFNULL(CAST(`FECHAELABORACION` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_AREA` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_SERIE` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_SUB_SERIE` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_TIPODOCUMENTO` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_USUARIO_GESTION` AS CHAR),'<NULL>'),IFNULL(CAST(`NOMBRESERIE` AS CHAR),'<NULL>'),IFNULL(CAST(`NOMBRESUBSERIE` AS CHAR),'<NULL>'),IFNULL(CAST(`TIPODOCUMENTO` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_EXPEDIENTE` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_TIPO_EXPEDIENTE` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_UNIDAD_CONSERVACION` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_TIPO_UNIDAD_CONSERVACION` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_TIPO_UNIDAD_DOCUMENTAL` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_CLASE_DOCUMENTO` AS CHAR),'<NULL>'),IFNULL(CAST(`EXPEDIENTE` AS CHAR),'<NULL>'),IFNULL(CAST(`UNIDADCONSERVA` AS CHAR),'<NULL>'),IFNULL(CAST(`CLASEDOCUMENTO` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `protocolo` WHERE `ID`>5009 ORDER BY `ID` LIMIT 1001",
+    "rows": []
+  },
+  {
+    "table": "ra_docproc_artifact",
+    "preexistingIdCeiling": "542688",
+    "preexistingRowCount": "542624",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`docproc_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`processor_type` AS CHAR),'<NULL>'),IFNULL(CAST(`processor_artifact_id` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_type` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_path` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`size_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`mime_type` AS CHAR),'<NULL>'),IFNULL(CAST(`access_policy` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_artifact` WHERE `id`<=542688) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "542624",
+      "xor_hi": "5541922173564454743",
+      "xor_lo": "15293856530308775451",
+      "hash_crc_sum": "1166517906931468"
+    },
+    "addedRowsSql": "SELECT `id`,`docproc_job_id`,`processor_type`,`created_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`docproc_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`processor_type` AS CHAR),'<NULL>'),IFNULL(CAST(`processor_artifact_id` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_type` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_path` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`size_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`mime_type` AS CHAR),'<NULL>'),IFNULL(CAST(`access_policy` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_artifact` WHERE `id`>542688 ORDER BY `id` LIMIT 1001",
+    "rows": []
+  },
+  {
+    "table": "ra_docproc_event",
+    "preexistingIdCeiling": "1674",
+    "preexistingRowCount": "1554",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`docproc_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`event_type` AS CHAR),'<NULL>'),IFNULL(CAST(`event_status` AS CHAR),'<NULL>'),IFNULL(CAST(`message` AS CHAR),'<NULL>'),IFNULL(CAST(`error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`metadata_json` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_event` WHERE `id`<=1674) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "1554",
+      "xor_hi": "5343617838775991493",
+      "xor_lo": "3489507811220253682",
+      "hash_crc_sum": "3317556276530"
+    },
+    "addedRowsSql": "SELECT `id`,`docproc_job_id`,`error_code`,`created_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`docproc_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`event_type` AS CHAR),'<NULL>'),IFNULL(CAST(`event_status` AS CHAR),'<NULL>'),IFNULL(CAST(`message` AS CHAR),'<NULL>'),IFNULL(CAST(`error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`metadata_json` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_event` WHERE `id`>1674 ORDER BY `id` LIMIT 1001",
+    "rows": [
+      {
+        "id": 1675,
+        "docproc_job_id": 230,
+        "error_code": "CTX_HIST_OCR_TIMEOUT",
+        "created_at": "2026-12-17 14:30:48.000000",
+        "row_hash": "85af3e8edce52f05187353821e4442cd"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_job",
+    "preexistingIdCeiling": "229",
+    "preexistingRowCount": "189",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`operation_id` AS CHAR),'<NULL>'),IFNULL(CAST(`source_type` AS CHAR),'<NULL>'),IFNULL(CAST(`ruta_temporal_id` AS CHAR),'<NULL>'),IFNULL(CAST(`archivo_temporal_id` AS CHAR),'<NULL>'),IFNULL(CAST(`stored_gabinete` AS CHAR),'<NULL>'),IFNULL(CAST(`stored_id_documento` AS CHAR),'<NULL>'),IFNULL(CAST(`stored_alias` AS CHAR),'<NULL>'),IFNULL(CAST(`stable_source_id` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_path` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_size_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`file_extension` AS CHAR),'<NULL>'),IFNULL(CAST(`detected_mime_type` AS CHAR),'<NULL>'),IFNULL(CAST(`processor_type` AS CHAR),'<NULL>'),IFNULL(CAST(`processor_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`priority` AS CHAR),'<NULL>'),IFNULL(CAST(`requested_output_json` AS CHAR),'<NULL>'),IFNULL(CAST(`metadata_json` AS CHAR),'<NULL>'),IFNULL(CAST(`error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`error_message` AS CHAR),'<NULL>'),IFNULL(CAST(`created_by_usuario_id` AS CHAR),'<NULL>'),IFNULL(CAST(`started_at` AS CHAR),'<NULL>'),IFNULL(CAST(`finished_at` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_job` WHERE `id`<=229) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "189",
+      "xor_hi": "17948585801604101510",
+      "xor_lo": "3908979574999226941",
+      "hash_crc_sum": "412469751016"
+    },
+    "addedRowsSql": "SELECT `id`,`operation_id`,`processor_type`,`status`,`error_code`,`created_at`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`operation_id` AS CHAR),'<NULL>'),IFNULL(CAST(`source_type` AS CHAR),'<NULL>'),IFNULL(CAST(`ruta_temporal_id` AS CHAR),'<NULL>'),IFNULL(CAST(`archivo_temporal_id` AS CHAR),'<NULL>'),IFNULL(CAST(`stored_gabinete` AS CHAR),'<NULL>'),IFNULL(CAST(`stored_id_documento` AS CHAR),'<NULL>'),IFNULL(CAST(`stored_alias` AS CHAR),'<NULL>'),IFNULL(CAST(`stable_source_id` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_path` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_size_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`file_extension` AS CHAR),'<NULL>'),IFNULL(CAST(`detected_mime_type` AS CHAR),'<NULL>'),IFNULL(CAST(`processor_type` AS CHAR),'<NULL>'),IFNULL(CAST(`processor_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`priority` AS CHAR),'<NULL>'),IFNULL(CAST(`requested_output_json` AS CHAR),'<NULL>'),IFNULL(CAST(`metadata_json` AS CHAR),'<NULL>'),IFNULL(CAST(`error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`error_message` AS CHAR),'<NULL>'),IFNULL(CAST(`created_by_usuario_id` AS CHAR),'<NULL>'),IFNULL(CAST(`started_at` AS CHAR),'<NULL>'),IFNULL(CAST(`finished_at` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_job` WHERE `id`>229 ORDER BY `id` LIMIT 1001",
+    "rows": [
+      {
+        "id": 230,
+        "operation_id": "storage-dispatch:9697ba9932c9ca67e679971814cd97cb6c7f10768b6b8ef52b55bd488c12c066",
+        "processor_type": "OCR",
+        "status": "failed",
+        "error_code": "CTX_HIST_OCR_TIMEOUT",
+        "created_at": "2026-12-17 14:28:48.000000",
+        "updated_at": "2026-12-17 14:30:48.000000",
+        "row_hash": "6101512df753d4a00675d9a367c5b248"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_admin_operation",
+    "preexistingIdCeiling": "0",
+    "preexistingRowCount": "0",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`operation_id` AS CHAR),'<NULL>'),IFNULL(CAST(`operation_key` AS CHAR),'<NULL>'),IFNULL(CAST(`canonical_request` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`cabinet` AS CHAR),'<NULL>'),IFNULL(CAST(`kind` AS CHAR),'<NULL>'),IFNULL(CAST(`target_id` AS CHAR),'<NULL>'),IFNULL(CAST(`backfill_id` AS CHAR),'<NULL>'),IFNULL(CAST(`expected_revision` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`actor_id` AS CHAR),'<NULL>'),IFNULL(CAST(`request_id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_storage_admin_operation` WHERE `id`<=0) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "0",
+      "xor_hi": "0",
+      "xor_lo": "0",
+      "hash_crc_sum": "0"
+    },
+    "addedRowsSql": "SELECT `id`,`operation_id`,`scope_key`,`cabinet`,`kind`,`target_id`,`backfill_id`,`expected_revision`,`status`,`actor_id`,`request_id`,`created_at`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`operation_id` AS CHAR),'<NULL>'),IFNULL(CAST(`operation_key` AS CHAR),'<NULL>'),IFNULL(CAST(`canonical_request` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`cabinet` AS CHAR),'<NULL>'),IFNULL(CAST(`kind` AS CHAR),'<NULL>'),IFNULL(CAST(`target_id` AS CHAR),'<NULL>'),IFNULL(CAST(`backfill_id` AS CHAR),'<NULL>'),IFNULL(CAST(`expected_revision` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`actor_id` AS CHAR),'<NULL>'),IFNULL(CAST(`request_id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_storage_admin_operation` WHERE `id`>0 ORDER BY `id` LIMIT 1001",
+    "rows": [
+      {
+        "id": 1,
+        "operation_id": "c4c48db53a3c46b2bcd7512d3d5fc77b",
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "cabinet": "PROTOCOLO",
+        "kind": "backfill",
+        "target_id": null,
+        "backfill_id": 1,
+        "expected_revision": 0,
+        "status": "paused",
+        "actor_id": 141,
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-14",
+        "created_at": "2026-12-17 14:28:31.000000",
+        "updated_at": null,
+        "row_hash": "6ac2aff028f5ed4e990897ded7ce59ba"
+      },
+      {
+        "id": 2,
+        "operation_id": "8e52b96c88874258bb416494d0e8953f",
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "cabinet": "PROTOCOLO",
+        "kind": "resume",
+        "target_id": 1,
+        "backfill_id": 1,
+        "expected_revision": 1,
+        "status": "accepted",
+        "actor_id": 141,
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-20",
+        "created_at": "2026-12-17 14:28:40.000000",
+        "updated_at": null,
+        "row_hash": "932d752fdeca6424e94b15f2ae9a22e1"
+      },
+      {
+        "id": 3,
+        "operation_id": "b92c26c704744e11bfa2261632ca07d4",
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "cabinet": "PROTOCOLO",
+        "kind": "retry",
+        "target_id": 6,
+        "backfill_id": null,
+        "expected_revision": 6,
+        "status": "paused",
+        "actor_id": 141,
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-95",
+        "created_at": "2026-12-17 14:30:57.000000",
+        "updated_at": null,
+        "row_hash": "89b8a7c0137ed473ab38d2bd36d5d1f8"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_backfill",
+    "preexistingIdCeiling": "0",
+    "preexistingRowCount": "0",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`operation_key` AS CHAR),'<NULL>'),IFNULL(CAST(`canonical_request` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`cabinet` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`checkpoint_version` AS CHAR),'<NULL>'),IFNULL(CAST(`last_document_id` AS CHAR),'<NULL>'),IFNULL(CAST(`upper_document_id` AS CHAR),'<NULL>'),IFNULL(CAST(`batch_size` AS CHAR),'<NULL>'),IFNULL(CAST(`processed_count` AS CHAR),'<NULL>'),IFNULL(CAST(`skipped_count` AS CHAR),'<NULL>'),IFNULL(CAST(`failed_count` AS CHAR),'<NULL>'),IFNULL(CAST(`revision` AS CHAR),'<NULL>'),IFNULL(CAST(`attempts` AS CHAR),'<NULL>'),IFNULL(CAST(`lease_owner` AS CHAR),'<NULL>'),IFNULL(CAST(`lease_until` AS CHAR),'<NULL>'),IFNULL(CAST(`next_attempt_at` AS CHAR),'<NULL>'),IFNULL(CAST(`last_error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`actor_id` AS CHAR),'<NULL>'),IFNULL(CAST(`request_id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'),IFNULL(CAST(`finished_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_storage_backfill` WHERE `id`<=0) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "0",
+      "xor_hi": "0",
+      "xor_lo": "0",
+      "hash_crc_sum": "0"
+    },
+    "addedRowsSql": "SELECT `id`,`scope_key`,`cabinet`,`status`,`last_document_id`,`upper_document_id`,`processed_count`,`skipped_count`,`failed_count`,`revision`,`attempts`,`lease_owner`,`lease_until`,`next_attempt_at`,`last_error_code`,`actor_id`,`request_id`,`created_at`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`operation_key` AS CHAR),'<NULL>'),IFNULL(CAST(`canonical_request` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`cabinet` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`checkpoint_version` AS CHAR),'<NULL>'),IFNULL(CAST(`last_document_id` AS CHAR),'<NULL>'),IFNULL(CAST(`upper_document_id` AS CHAR),'<NULL>'),IFNULL(CAST(`batch_size` AS CHAR),'<NULL>'),IFNULL(CAST(`processed_count` AS CHAR),'<NULL>'),IFNULL(CAST(`skipped_count` AS CHAR),'<NULL>'),IFNULL(CAST(`failed_count` AS CHAR),'<NULL>'),IFNULL(CAST(`revision` AS CHAR),'<NULL>'),IFNULL(CAST(`attempts` AS CHAR),'<NULL>'),IFNULL(CAST(`lease_owner` AS CHAR),'<NULL>'),IFNULL(CAST(`lease_until` AS CHAR),'<NULL>'),IFNULL(CAST(`next_attempt_at` AS CHAR),'<NULL>'),IFNULL(CAST(`last_error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`actor_id` AS CHAR),'<NULL>'),IFNULL(CAST(`request_id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'),IFNULL(CAST(`finished_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_storage_backfill` WHERE `id`>0 ORDER BY `id` LIMIT 1001",
+    "rows": [
+      {
+        "id": 1,
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "cabinet": "PROTOCOLO",
+        "status": "completed",
+        "last_document_id": 5009,
+        "upper_document_id": 5009,
+        "processed_count": 1,
+        "skipped_count": 0,
+        "failed_count": 3,
+        "revision": 10,
+        "attempts": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "last_error_code": "STORAGE_PROCESSING_FORMAT_UNSUPPORTED",
+        "actor_id": 141,
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-20",
+        "created_at": "2026-12-17 14:28:31.000000",
+        "updated_at": "2026-12-17 14:28:47.000000",
+        "row_hash": "1a54931485d644f85c9798c04155ef37"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_dispatch",
+    "preexistingIdCeiling": "0",
+    "preexistingRowCount": "0",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`intent_id` AS CHAR),'<NULL>'),IFNULL(CAST(`manifest_file_id` AS CHAR),'<NULL>'),IFNULL(CAST(`dispatch_key` AS CHAR),'<NULL>'),IFNULL(CAST(`canonical_identity` AS CHAR),'<NULL>'),IFNULL(CAST(`processor_type` AS CHAR),'<NULL>'),IFNULL(CAST(`docproc_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`ocr_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`office_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`revision` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_storage_dispatch` WHERE `id`<=0) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "0",
+      "xor_hi": "0",
+      "xor_lo": "0",
+      "hash_crc_sum": "0"
+    },
+    "addedRowsSql": "SELECT `id`,`intent_id`,`manifest_file_id`,`processor_type`,`docproc_job_id`,`ocr_job_id`,`office_job_id`,`status`,`revision`,`created_at`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`intent_id` AS CHAR),'<NULL>'),IFNULL(CAST(`manifest_file_id` AS CHAR),'<NULL>'),IFNULL(CAST(`dispatch_key` AS CHAR),'<NULL>'),IFNULL(CAST(`canonical_identity` AS CHAR),'<NULL>'),IFNULL(CAST(`processor_type` AS CHAR),'<NULL>'),IFNULL(CAST(`docproc_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`ocr_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`office_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`revision` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_storage_dispatch` WHERE `id`>0 ORDER BY `id` LIMIT 1001",
+    "rows": [
+      {
+        "id": 1,
+        "intent_id": 6,
+        "manifest_file_id": 6,
+        "processor_type": "ocr",
+        "docproc_job_id": 230,
+        "ocr_job_id": 130,
+        "office_job_id": null,
+        "status": "retry_requested",
+        "revision": 2,
+        "created_at": "2026-12-17 14:28:48.000000",
+        "updated_at": null,
+        "row_hash": "d3b3a276a7ac99d34711d104052ecbda"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_dispatch_attempt",
+    "preexistingIdCeiling": "0",
+    "preexistingRowCount": "0",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`intent_id` AS CHAR),'<NULL>'),IFNULL(CAST(`attempt_number` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_key` AS CHAR),'<NULL>'),IFNULL(CAST(`owner` AS CHAR),'<NULL>'),IFNULL(CAST(`claim_revision` AS CHAR),'<NULL>'),IFNULL(CAST(`lease_until` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`effective_policy_snapshot` AS CHAR),'<NULL>'),IFNULL(CAST(`request_id` AS CHAR),'<NULL>'),IFNULL(CAST(`last_error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`started_at` AS CHAR),'<NULL>'),IFNULL(CAST(`finished_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_storage_dispatch_attempt` WHERE `id`<=0) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "0",
+      "xor_hi": "0",
+      "xor_lo": "0",
+      "hash_crc_sum": "0"
+    },
+    "addedRowsSql": "SELECT `id`,`intent_id`,`scope_key`,`profile_key`,`lease_until`,`status`,`request_id`,`last_error_code`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`intent_id` AS CHAR),'<NULL>'),IFNULL(CAST(`attempt_number` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_key` AS CHAR),'<NULL>'),IFNULL(CAST(`owner` AS CHAR),'<NULL>'),IFNULL(CAST(`claim_revision` AS CHAR),'<NULL>'),IFNULL(CAST(`lease_until` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`effective_policy_snapshot` AS CHAR),'<NULL>'),IFNULL(CAST(`request_id` AS CHAR),'<NULL>'),IFNULL(CAST(`last_error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`started_at` AS CHAR),'<NULL>'),IFNULL(CAST(`finished_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_storage_dispatch_attempt` WHERE `id`>0 ORDER BY `id` LIMIT 1001",
+    "rows": [
+      {
+        "id": 1,
+        "intent_id": 6,
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "profile_key": "image-raster-default",
+        "lease_until": "2026-12-17 14:30:48.000000",
+        "status": "completed",
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-20",
+        "last_error_code": null,
+        "row_hash": "e7952a98be17297bcdb7c183b7baa04d"
+      },
+      {
+        "id": 2,
+        "intent_id": 6,
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "profile_key": "image-raster-default",
+        "lease_until": "2026-12-17 14:32:49.000000",
+        "status": "failed",
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-20",
+        "last_error_code": "STORAGE_PROCESSING_EXTRACTION_FAILED",
+        "row_hash": "b1d6938caa583dead7156f6aab7859dd"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_extraction_link",
+    "preexistingIdCeiling": "0",
+    "preexistingRowCount": "0",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`intent_id` AS CHAR),'<NULL>'),IFNULL(CAST(`manifest_file_id` AS CHAR),'<NULL>'),IFNULL(CAST(`docproc_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`docproc_artifact_id` AS CHAR),'<NULL>'),IFNULL(CAST(`link_key` AS CHAR),'<NULL>'),IFNULL(CAST(`canonical_identity` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_storage_extraction_link` WHERE `id`<=0) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "0",
+      "xor_hi": "0",
+      "xor_lo": "0",
+      "hash_crc_sum": "0"
+    },
+    "addedRowsSql": "SELECT `id`,`created_at`,`intent_id`,`manifest_file_id`,`docproc_job_id`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`intent_id` AS CHAR),'<NULL>'),IFNULL(CAST(`manifest_file_id` AS CHAR),'<NULL>'),IFNULL(CAST(`docproc_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`docproc_artifact_id` AS CHAR),'<NULL>'),IFNULL(CAST(`link_key` AS CHAR),'<NULL>'),IFNULL(CAST(`canonical_identity` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_storage_extraction_link` WHERE `id`>0 ORDER BY `id` LIMIT 1001",
+    "rows": [
+      {
+        "id": 1,
+        "created_at": "2026-12-17 14:28:48.000000",
+        "intent_id": 6,
+        "manifest_file_id": 6,
+        "docproc_job_id": 230,
+        "row_hash": "cecbed096f710535be1d9271758ec3f5"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_intent",
+    "preexistingIdCeiling": "5",
+    "preexistingRowCount": "5",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`cabinet` AS CHAR),'<NULL>'),IFNULL(CAST(`document_id` AS CHAR),'<NULL>'),IFNULL(CAST(`admission_key` AS CHAR),'<NULL>'),IFNULL(CAST(`admission_identity` AS CHAR),'<NULL>'),IFNULL(CAST(`dedupe_key` AS CHAR),'<NULL>'),IFNULL(CAST(`canonical_identity` AS CHAR),'<NULL>'),IFNULL(CAST(`manifest_id` AS CHAR),'<NULL>'),IFNULL(CAST(`content_version` AS CHAR),'<NULL>'),IFNULL(CAST(`operation` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_key` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_version` AS CHAR),'<NULL>'),IFNULL(CAST(`extractor_version` AS CHAR),'<NULL>'),IFNULL(CAST(`policy_snapshot` AS CHAR),'<NULL>'),IFNULL(CAST(`request_id` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`revision` AS CHAR),'<NULL>'),IFNULL(CAST(`attempts` AS CHAR),'<NULL>'),IFNULL(CAST(`lease_owner` AS CHAR),'<NULL>'),IFNULL(CAST(`lease_until` AS CHAR),'<NULL>'),IFNULL(CAST(`next_attempt_at` AS CHAR),'<NULL>'),IFNULL(CAST(`last_error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`duplicate_of_id` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_storage_intent` WHERE `id`<=5) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "5",
+      "xor_hi": "17077302136333138132",
+      "xor_lo": "14197023573515230329",
+      "hash_crc_sum": "8792414499"
+    },
+    "addedRowsSql": "SELECT `id`,`created_at`,`scope_key`,`cabinet`,`document_id`,`manifest_id`,`profile_key`,`request_id`,`status`,`revision`,`attempts`,`lease_owner`,`lease_until`,`next_attempt_at`,`last_error_code`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`cabinet` AS CHAR),'<NULL>'),IFNULL(CAST(`document_id` AS CHAR),'<NULL>'),IFNULL(CAST(`admission_key` AS CHAR),'<NULL>'),IFNULL(CAST(`admission_identity` AS CHAR),'<NULL>'),IFNULL(CAST(`dedupe_key` AS CHAR),'<NULL>'),IFNULL(CAST(`canonical_identity` AS CHAR),'<NULL>'),IFNULL(CAST(`manifest_id` AS CHAR),'<NULL>'),IFNULL(CAST(`content_version` AS CHAR),'<NULL>'),IFNULL(CAST(`operation` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_key` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_version` AS CHAR),'<NULL>'),IFNULL(CAST(`extractor_version` AS CHAR),'<NULL>'),IFNULL(CAST(`policy_snapshot` AS CHAR),'<NULL>'),IFNULL(CAST(`request_id` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`revision` AS CHAR),'<NULL>'),IFNULL(CAST(`attempts` AS CHAR),'<NULL>'),IFNULL(CAST(`lease_owner` AS CHAR),'<NULL>'),IFNULL(CAST(`lease_until` AS CHAR),'<NULL>'),IFNULL(CAST(`next_attempt_at` AS CHAR),'<NULL>'),IFNULL(CAST(`last_error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`duplicate_of_id` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_storage_intent` WHERE `id`>5 ORDER BY `id` LIMIT 1001",
+    "rows": [
+      {
+        "id": 6,
+        "created_at": "2026-12-17 14:28:47.000000",
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "cabinet": "PROTOCOLO",
+        "document_id": 5009,
+        "manifest_id": 6,
+        "profile_key": "image-raster-default",
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-20",
+        "status": "paused",
+        "revision": 7,
+        "attempts": 2,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "last_error_code": null,
+        "updated_at": "2026-12-17 14:30:57.000000",
+        "row_hash": "0af44400c79cbb67f608e73d6a24bf1a"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_manifest",
+    "preexistingIdCeiling": "5",
+    "preexistingRowCount": "5",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`cabinet` AS CHAR),'<NULL>'),IFNULL(CAST(`document_id` AS CHAR),'<NULL>'),IFNULL(CAST(`manifest_key` AS CHAR),'<NULL>'),IFNULL(CAST(`content_version` AS CHAR),'<NULL>'),IFNULL(CAST(`canonical_manifest` AS CHAR),'<NULL>'),IFNULL(CAST(`confirmation_token` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_storage_manifest` WHERE `id`<=5) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "5",
+      "xor_hi": "2718027222954483270",
+      "xor_lo": "15706146670000499907",
+      "hash_crc_sum": "10330758378"
+    },
+    "addedRowsSql": "SELECT `id`,`created_at`,`scope_key`,`cabinet`,`document_id`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`cabinet` AS CHAR),'<NULL>'),IFNULL(CAST(`document_id` AS CHAR),'<NULL>'),IFNULL(CAST(`manifest_key` AS CHAR),'<NULL>'),IFNULL(CAST(`content_version` AS CHAR),'<NULL>'),IFNULL(CAST(`canonical_manifest` AS CHAR),'<NULL>'),IFNULL(CAST(`confirmation_token` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_storage_manifest` WHERE `id`>5 ORDER BY `id` LIMIT 1001",
+    "rows": [
+      {
+        "id": 6,
+        "created_at": "2026-12-17 14:28:48.000000",
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "cabinet": "PROTOCOLO",
+        "document_id": 5009,
+        "row_hash": "6e939b29aeb0c9a059d90e2140222401"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_manifest_file",
+    "preexistingIdCeiling": "5",
+    "preexistingRowCount": "5",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`manifest_id` AS CHAR),'<NULL>'),IFNULL(CAST(`ordinal` AS CHAR),'<NULL>'),IFNULL(CAST(`logical_file_id` AS CHAR),'<NULL>'),IFNULL(CAST(`file_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`size_bytes` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_storage_manifest_file` WHERE `id`<=5) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "5",
+      "xor_hi": "4074287633916975476",
+      "xor_lo": "16617423395957649424",
+      "hash_crc_sum": "11153022580"
+    },
+    "addedRowsSql": "SELECT `id`,`created_at`,`manifest_id`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`manifest_id` AS CHAR),'<NULL>'),IFNULL(CAST(`ordinal` AS CHAR),'<NULL>'),IFNULL(CAST(`logical_file_id` AS CHAR),'<NULL>'),IFNULL(CAST(`file_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`size_bytes` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_storage_manifest_file` WHERE `id`>5 ORDER BY `id` LIMIT 1001",
+    "rows": [
+      {
+        "id": 6,
+        "created_at": "2026-12-17 14:28:48.000000",
+        "manifest_id": 6,
+        "row_hash": "0b4a61255820e4d635633636452da11b"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_policy",
+    "preexistingIdCeiling": "1",
+    "preexistingRowCount": "1",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`cabinet` AS CHAR),'<NULL>'),IFNULL(CAST(`policy_key` AS CHAR),'<NULL>'),IFNULL(CAST(`mode` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_key` AS CHAR),'<NULL>'),IFNULL(CAST(`max_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`max_pages` AS CHAR),'<NULL>'),IFNULL(CAST(`paused` AS CHAR),'<NULL>'),IFNULL(CAST(`revision` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_by` AS CHAR),'<NULL>'),IFNULL(CAST(`request_id` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_storage_policy` WHERE `id`<=1) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "1",
+      "xor_hi": "6406308710629171015",
+      "xor_lo": "9120234469023119018",
+      "hash_crc_sum": "1761420325"
+    },
+    "addedRowsSql": "SELECT `id`,`created_at`,`scope_key`,`cabinet`,`mode`,`profile_key`,`paused`,`revision`,`updated_at`,`updated_by`,`request_id`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`cabinet` AS CHAR),'<NULL>'),IFNULL(CAST(`policy_key` AS CHAR),'<NULL>'),IFNULL(CAST(`mode` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_key` AS CHAR),'<NULL>'),IFNULL(CAST(`max_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`max_pages` AS CHAR),'<NULL>'),IFNULL(CAST(`paused` AS CHAR),'<NULL>'),IFNULL(CAST(`revision` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_by` AS CHAR),'<NULL>'),IFNULL(CAST(`request_id` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_storage_policy` WHERE `id`>1 ORDER BY `id` LIMIT 1001",
+    "rows": [
+      {
+        "id": 2,
+        "created_at": "2026-12-17 14:28:30.000000",
+        "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+        "cabinet": "PROTOCOLO",
+        "mode": "enabled",
+        "profile_key": "image-raster-default",
+        "paused": 0,
+        "revision": 3,
+        "updated_at": "2026-12-17 14:28:40.000000",
+        "updated_by": 141,
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-18",
+        "row_hash": "50e33ed0c5defe30f8e9bbd22dc2ab0f"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_policy_audit",
+    "preexistingIdCeiling": "8",
+    "preexistingRowCount": "8",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`policy_id` AS CHAR),'<NULL>'),IFNULL(CAST(`revision` AS CHAR),'<NULL>'),IFNULL(CAST(`snapshot` AS CHAR),'<NULL>'),IFNULL(CAST(`actor_id` AS CHAR),'<NULL>'),IFNULL(CAST(`request_id` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_storage_policy_audit` WHERE `id`<=8) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "8",
+      "xor_hi": "6338187843131397949",
+      "xor_lo": "633084046975159135",
+      "hash_crc_sum": "21236049032"
+    },
+    "addedRowsSql": "SELECT `id`,`created_at`,`revision`,`actor_id`,`request_id`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`policy_id` AS CHAR),'<NULL>'),IFNULL(CAST(`revision` AS CHAR),'<NULL>'),IFNULL(CAST(`snapshot` AS CHAR),'<NULL>'),IFNULL(CAST(`actor_id` AS CHAR),'<NULL>'),IFNULL(CAST(`request_id` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_storage_policy_audit` WHERE `id`>8 ORDER BY `id` LIMIT 1001",
+    "rows": [
+      {
+        "id": 9,
+        "created_at": "2026-12-17 14:28:30.000000",
+        "revision": 1,
+        "actor_id": 141,
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-11",
+        "row_hash": "8ee6ea614ad96537c87dcfc3ad531f78"
+      },
+      {
+        "id": 10,
+        "created_at": "2026-12-17 14:28:30.000000",
+        "revision": 2,
+        "actor_id": 141,
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-12",
+        "row_hash": "4a2a2a4623238deee78399ae5e150af0"
+      },
+      {
+        "id": 11,
+        "created_at": "2026-12-17 14:28:40.000000",
+        "revision": 3,
+        "actor_id": 141,
+        "request_id": "scrum509-e2ed-751992b03c8c47d08336f555411d89f5-18",
+        "row_hash": "429edc826e6e1ba04a59280db0ae0537"
+      }
+    ]
+  },
+  {
+    "table": "ra_docproc_storage_retention_reference",
+    "preexistingIdCeiling": "0",
+    "preexistingRowCount": "0",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`extraction_link_id` AS CHAR),'<NULL>'),IFNULL(CAST(`reference_key` AS CHAR),'<NULL>'),IFNULL(CAST(`consumer` AS CHAR),'<NULL>'),IFNULL(CAST(`external_reference` AS CHAR),'<NULL>'),IFNULL(CAST(`released_at` AS CHAR),'<NULL>'),IFNULL(CAST(`released_by` AS CHAR),'<NULL>'),IFNULL(CAST(`release_request_id` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_storage_retention_reference` WHERE `id`<=0) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "0",
+      "xor_hi": "0",
+      "xor_lo": "0",
+      "hash_crc_sum": "0"
+    },
+    "addedRowsSql": "SELECT `id`,`created_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`extraction_link_id` AS CHAR),'<NULL>'),IFNULL(CAST(`reference_key` AS CHAR),'<NULL>'),IFNULL(CAST(`consumer` AS CHAR),'<NULL>'),IFNULL(CAST(`external_reference` AS CHAR),'<NULL>'),IFNULL(CAST(`released_at` AS CHAR),'<NULL>'),IFNULL(CAST(`released_by` AS CHAR),'<NULL>'),IFNULL(CAST(`release_request_id` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_storage_retention_reference` WHERE `id`>0 ORDER BY `id` LIMIT 1001",
+    "rows": []
+  },
+  {
+    "table": "ra_ocr_artifact",
+    "preexistingIdCeiling": "238",
+    "preexistingRowCount": "174",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`ocr_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_type` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_path` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`size_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`mime_type` AS CHAR),'<NULL>'),IFNULL(CAST(`retention_policy` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`storage_provider` AS CHAR),'<NULL>'),IFNULL(CAST(`storage_root_key` AS CHAR),'<NULL>'),IFNULL(CAST(`relative_path` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_ocr_artifact` WHERE `id`<=238) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "174",
+      "xor_hi": "3757257352268336689",
+      "xor_lo": "10764932102238478476",
+      "hash_crc_sum": "387636963115"
+    },
+    "addedRowsSql": "SELECT `id`,`ocr_job_id`,`created_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`ocr_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_type` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_path` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`size_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`mime_type` AS CHAR),'<NULL>'),IFNULL(CAST(`retention_policy` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`storage_provider` AS CHAR),'<NULL>'),IFNULL(CAST(`storage_root_key` AS CHAR),'<NULL>'),IFNULL(CAST(`relative_path` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_ocr_artifact` WHERE `id`>238 ORDER BY `id` LIMIT 1001",
+    "rows": []
+  },
+  {
+    "table": "ra_ocr_engine_config",
+    "preexistingIdCeiling": "2",
+    "preexistingRowCount": "2",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`engine_key` AS CHAR),'<NULL>'),IFNULL(CAST(`provider` AS CHAR),'<NULL>'),IFNULL(CAST(`display_name` AS CHAR),'<NULL>'),IFNULL(CAST(`languages` AS CHAR),'<NULL>'),IFNULL(CAST(`timeout_seconds` AS CHAR),'<NULL>'),IFNULL(CAST(`max_parallel_jobs` AS CHAR),'<NULL>'),IFNULL(CAST(`executable_config_json` AS CHAR),'<NULL>'),IFNULL(CAST(`is_active` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_ocr_engine_config` WHERE `id`<=2) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "2",
+      "xor_hi": "11749228077911264298",
+      "xor_lo": "8693037557998617869",
+      "hash_crc_sum": "7673235585"
+    },
+    "addedRowsSql": "SELECT `id`,`created_at`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`engine_key` AS CHAR),'<NULL>'),IFNULL(CAST(`provider` AS CHAR),'<NULL>'),IFNULL(CAST(`display_name` AS CHAR),'<NULL>'),IFNULL(CAST(`languages` AS CHAR),'<NULL>'),IFNULL(CAST(`timeout_seconds` AS CHAR),'<NULL>'),IFNULL(CAST(`max_parallel_jobs` AS CHAR),'<NULL>'),IFNULL(CAST(`executable_config_json` AS CHAR),'<NULL>'),IFNULL(CAST(`is_active` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_ocr_engine_config` WHERE `id`>2 ORDER BY `id` LIMIT 1001",
+    "rows": []
+  },
+  {
+    "table": "ra_ocr_job",
+    "preexistingIdCeiling": "129",
+    "preexistingRowCount": "97",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`operation_id` AS CHAR),'<NULL>'),IFNULL(CAST(`stable_source_id` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_path` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_size_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_config_id` AS CHAR),'<NULL>'),IFNULL(CAST(`provider` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`mean_confidence` AS CHAR),'<NULL>'),IFNULL(CAST(`text_length` AS CHAR),'<NULL>'),IFNULL(CAST(`page_count` AS CHAR),'<NULL>'),IFNULL(CAST(`attempt_count` AS CHAR),'<NULL>'),IFNULL(CAST(`error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`error_message` AS CHAR),'<NULL>'),IFNULL(CAST(`selected_config_json` AS CHAR),'<NULL>'),IFNULL(CAST(`started_at` AS CHAR),'<NULL>'),IFNULL(CAST(`finished_at` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_ocr_job` WHERE `id`<=129) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "97",
+      "xor_hi": "16250510188447414993",
+      "xor_lo": "9046914597357821079",
+      "hash_crc_sum": "198576286879"
+    },
+    "addedRowsSql": "SELECT `id`,`operation_id`,`status`,`attempt_count`,`error_code`,`created_at`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`operation_id` AS CHAR),'<NULL>'),IFNULL(CAST(`stable_source_id` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_path` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_size_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_config_id` AS CHAR),'<NULL>'),IFNULL(CAST(`provider` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`mean_confidence` AS CHAR),'<NULL>'),IFNULL(CAST(`text_length` AS CHAR),'<NULL>'),IFNULL(CAST(`page_count` AS CHAR),'<NULL>'),IFNULL(CAST(`attempt_count` AS CHAR),'<NULL>'),IFNULL(CAST(`error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`error_message` AS CHAR),'<NULL>'),IFNULL(CAST(`selected_config_json` AS CHAR),'<NULL>'),IFNULL(CAST(`started_at` AS CHAR),'<NULL>'),IFNULL(CAST(`finished_at` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_ocr_job` WHERE `id`>129 ORDER BY `id` LIMIT 1001",
+    "rows": [
+      {
+        "id": 130,
+        "operation_id": "storage-dispatch:9697ba9932c9ca67e679971814cd97cb6c7f10768b6b8ef52b55bd488c12c066",
+        "status": "failed",
+        "attempt_count": 1,
+        "error_code": "CTX_HIST_OCR_TIMEOUT",
+        "created_at": "2026-12-17 14:28:48.000000",
+        "updated_at": "2026-12-17 14:30:48.000000",
+        "row_hash": "54a78740ca7f5b020f9a8fd3a734a5eb"
+      }
+    ]
+  },
+  {
+    "table": "ra_ocr_profile_config",
+    "preexistingIdCeiling": "3",
+    "preexistingRowCount": "3",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_key` AS CHAR),'<NULL>'),IFNULL(CAST(`engine_config_id` AS CHAR),'<NULL>'),IFNULL(CAST(`source_kind` AS CHAR),'<NULL>'),IFNULL(CAST(`file_extensions` AS CHAR),'<NULL>'),IFNULL(CAST(`force_ocr` AS CHAR),'<NULL>'),IFNULL(CAST(`redo_ocr` AS CHAR),'<NULL>'),IFNULL(CAST(`skip_text` AS CHAR),'<NULL>'),IFNULL(CAST(`deskew` AS CHAR),'<NULL>'),IFNULL(CAST(`optimize_level` AS CHAR),'<NULL>'),IFNULL(CAST(`min_text_length` AS CHAR),'<NULL>'),IFNULL(CAST(`min_mean_confidence` AS CHAR),'<NULL>'),IFNULL(CAST(`max_file_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`max_pages` AS CHAR),'<NULL>'),IFNULL(CAST(`output_pdf_mode` AS CHAR),'<NULL>'),IFNULL(CAST(`pdfa_version` AS CHAR),'<NULL>'),IFNULL(CAST(`validate_pdfa` AS CHAR),'<NULL>'),IFNULL(CAST(`pdfa_failure_action` AS CHAR),'<NULL>'),IFNULL(CAST(`retry_policy_json` AS CHAR),'<NULL>'),IFNULL(CAST(`is_active` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_ocr_profile_config` WHERE `id`<=3) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "3",
+      "xor_hi": "1801737003206011428",
+      "xor_lo": "11013139497158999129",
+      "hash_crc_sum": "3242818623"
+    },
+    "addedRowsSql": "SELECT `id`,`profile_key`,`created_at`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_key` AS CHAR),'<NULL>'),IFNULL(CAST(`engine_config_id` AS CHAR),'<NULL>'),IFNULL(CAST(`source_kind` AS CHAR),'<NULL>'),IFNULL(CAST(`file_extensions` AS CHAR),'<NULL>'),IFNULL(CAST(`force_ocr` AS CHAR),'<NULL>'),IFNULL(CAST(`redo_ocr` AS CHAR),'<NULL>'),IFNULL(CAST(`skip_text` AS CHAR),'<NULL>'),IFNULL(CAST(`deskew` AS CHAR),'<NULL>'),IFNULL(CAST(`optimize_level` AS CHAR),'<NULL>'),IFNULL(CAST(`min_text_length` AS CHAR),'<NULL>'),IFNULL(CAST(`min_mean_confidence` AS CHAR),'<NULL>'),IFNULL(CAST(`max_file_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`max_pages` AS CHAR),'<NULL>'),IFNULL(CAST(`output_pdf_mode` AS CHAR),'<NULL>'),IFNULL(CAST(`pdfa_version` AS CHAR),'<NULL>'),IFNULL(CAST(`validate_pdfa` AS CHAR),'<NULL>'),IFNULL(CAST(`pdfa_failure_action` AS CHAR),'<NULL>'),IFNULL(CAST(`retry_policy_json` AS CHAR),'<NULL>'),IFNULL(CAST(`is_active` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_ocr_profile_config` WHERE `id`>3 ORDER BY `id` LIMIT 1001",
+    "rows": []
+  },
+  {
+    "table": "ra_ocr_text_chunk",
+    "preexistingIdCeiling": "147",
+    "preexistingRowCount": "115",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`ocr_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_id` AS CHAR),'<NULL>'),IFNULL(CAST(`chunk_index` AS CHAR),'<NULL>'),IFNULL(CAST(`chunk_text` AS CHAR),'<NULL>'),IFNULL(CAST(`chunk_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`char_start` AS CHAR),'<NULL>'),IFNULL(CAST(`char_end` AS CHAR),'<NULL>'),IFNULL(CAST(`token_count` AS CHAR),'<NULL>'),IFNULL(CAST(`page_number` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_ocr_text_chunk` WHERE `id`<=147) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "115",
+      "xor_hi": "115799327068459097",
+      "xor_lo": "5584501848694049773",
+      "hash_crc_sum": "257396609918"
+    },
+    "addedRowsSql": "SELECT `id`,`ocr_job_id`,`created_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`ocr_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_id` AS CHAR),'<NULL>'),IFNULL(CAST(`chunk_index` AS CHAR),'<NULL>'),IFNULL(CAST(`chunk_text` AS CHAR),'<NULL>'),IFNULL(CAST(`chunk_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`char_start` AS CHAR),'<NULL>'),IFNULL(CAST(`char_end` AS CHAR),'<NULL>'),IFNULL(CAST(`token_count` AS CHAR),'<NULL>'),IFNULL(CAST(`page_number` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_ocr_text_chunk` WHERE `id`>147 ORDER BY `id` LIMIT 1001",
+    "rows": []
+  },
+  {
+    "table": "ra_office_artifact",
+    "preexistingIdCeiling": "1182",
+    "preexistingRowCount": "1174",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`office_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_type` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_path` AS CHAR),'<NULL>'),IFNULL(CAST(`storage_provider` AS CHAR),'<NULL>'),IFNULL(CAST(`storage_root_key` AS CHAR),'<NULL>'),IFNULL(CAST(`relative_path` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`size_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`mime_type` AS CHAR),'<NULL>'),IFNULL(CAST(`retention_policy` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_office_artifact` WHERE `id`<=1182) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "1174",
+      "xor_hi": "15446787009103895808",
+      "xor_lo": "997883230959720984",
+      "hash_crc_sum": "2450800628617"
+    },
+    "addedRowsSql": "SELECT `id`,`office_job_id`,`created_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`office_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_type` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_path` AS CHAR),'<NULL>'),IFNULL(CAST(`storage_provider` AS CHAR),'<NULL>'),IFNULL(CAST(`storage_root_key` AS CHAR),'<NULL>'),IFNULL(CAST(`relative_path` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`size_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`mime_type` AS CHAR),'<NULL>'),IFNULL(CAST(`retention_policy` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_office_artifact` WHERE `id`>1182 ORDER BY `id` LIMIT 1001",
+    "rows": []
+  },
+  {
+    "table": "ra_office_engine_config",
+    "preexistingIdCeiling": "3",
+    "preexistingRowCount": "3",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`engine_key` AS CHAR),'<NULL>'),IFNULL(CAST(`provider` AS CHAR),'<NULL>'),IFNULL(CAST(`display_name` AS CHAR),'<NULL>'),IFNULL(CAST(`supported_extensions` AS CHAR),'<NULL>'),IFNULL(CAST(`timeout_seconds` AS CHAR),'<NULL>'),IFNULL(CAST(`max_parallel_jobs` AS CHAR),'<NULL>'),IFNULL(CAST(`executable_config_json` AS CHAR),'<NULL>'),IFNULL(CAST(`is_active` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_office_engine_config` WHERE `id`<=3) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "3",
+      "xor_hi": "8802035982990515608",
+      "xor_lo": "14821412821475649967",
+      "hash_crc_sum": "8314022650"
+    },
+    "addedRowsSql": "SELECT `id`,`created_at`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`engine_key` AS CHAR),'<NULL>'),IFNULL(CAST(`provider` AS CHAR),'<NULL>'),IFNULL(CAST(`display_name` AS CHAR),'<NULL>'),IFNULL(CAST(`supported_extensions` AS CHAR),'<NULL>'),IFNULL(CAST(`timeout_seconds` AS CHAR),'<NULL>'),IFNULL(CAST(`max_parallel_jobs` AS CHAR),'<NULL>'),IFNULL(CAST(`executable_config_json` AS CHAR),'<NULL>'),IFNULL(CAST(`is_active` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_office_engine_config` WHERE `id`>3 ORDER BY `id` LIMIT 1001",
+    "rows": []
+  },
+  {
+    "table": "ra_office_job",
+    "preexistingIdCeiling": "82",
+    "preexistingRowCount": "74",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`operation_id` AS CHAR),'<NULL>'),IFNULL(CAST(`stable_source_id` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_path` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_size_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_config_id` AS CHAR),'<NULL>'),IFNULL(CAST(`provider` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`text_length` AS CHAR),'<NULL>'),IFNULL(CAST(`sheet_count` AS CHAR),'<NULL>'),IFNULL(CAST(`page_count` AS CHAR),'<NULL>'),IFNULL(CAST(`converted_file_path` AS CHAR),'<NULL>'),IFNULL(CAST(`attempt_count` AS CHAR),'<NULL>'),IFNULL(CAST(`error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`error_message` AS CHAR),'<NULL>'),IFNULL(CAST(`selected_config_json` AS CHAR),'<NULL>'),IFNULL(CAST(`started_at` AS CHAR),'<NULL>'),IFNULL(CAST(`finished_at` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_office_job` WHERE `id`<=82) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "74",
+      "xor_hi": "16535882393600903096",
+      "xor_lo": "8022203316483375806",
+      "hash_crc_sum": "160653886296"
+    },
+    "addedRowsSql": "SELECT `id`,`operation_id`,`status`,`attempt_count`,`error_code`,`created_at`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`operation_id` AS CHAR),'<NULL>'),IFNULL(CAST(`stable_source_id` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_path` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_size_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_config_id` AS CHAR),'<NULL>'),IFNULL(CAST(`provider` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`text_length` AS CHAR),'<NULL>'),IFNULL(CAST(`sheet_count` AS CHAR),'<NULL>'),IFNULL(CAST(`page_count` AS CHAR),'<NULL>'),IFNULL(CAST(`converted_file_path` AS CHAR),'<NULL>'),IFNULL(CAST(`attempt_count` AS CHAR),'<NULL>'),IFNULL(CAST(`error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`error_message` AS CHAR),'<NULL>'),IFNULL(CAST(`selected_config_json` AS CHAR),'<NULL>'),IFNULL(CAST(`started_at` AS CHAR),'<NULL>'),IFNULL(CAST(`finished_at` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_office_job` WHERE `id`>82 ORDER BY `id` LIMIT 1001",
+    "rows": []
+  },
+  {
+    "table": "ra_office_profile_config",
+    "preexistingIdCeiling": "6",
+    "preexistingRowCount": "6",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_key` AS CHAR),'<NULL>'),IFNULL(CAST(`engine_config_id` AS CHAR),'<NULL>'),IFNULL(CAST(`file_extensions` AS CHAR),'<NULL>'),IFNULL(CAST(`enable_text_extraction` AS CHAR),'<NULL>'),IFNULL(CAST(`enable_legacy_conversion` AS CHAR),'<NULL>'),IFNULL(CAST(`max_chars` AS CHAR),'<NULL>'),IFNULL(CAST(`max_worksheets` AS CHAR),'<NULL>'),IFNULL(CAST(`max_rows_per_sheet` AS CHAR),'<NULL>'),IFNULL(CAST(`max_cells_per_row` AS CHAR),'<NULL>'),IFNULL(CAST(`max_converted_file_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`conversion_timeout_seconds` AS CHAR),'<NULL>'),IFNULL(CAST(`output_document_mode` AS CHAR),'<NULL>'),IFNULL(CAST(`pdfa_version` AS CHAR),'<NULL>'),IFNULL(CAST(`conversion_failure_action` AS CHAR),'<NULL>'),IFNULL(CAST(`retry_policy_json` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_policy` AS CHAR),'<NULL>'),IFNULL(CAST(`is_active` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_office_profile_config` WHERE `id`<=6) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "6",
+      "xor_hi": "13221478879271119723",
+      "xor_lo": "721444077913218654",
+      "hash_crc_sum": "7434213825"
+    },
+    "addedRowsSql": "SELECT `id`,`profile_key`,`created_at`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_key` AS CHAR),'<NULL>'),IFNULL(CAST(`engine_config_id` AS CHAR),'<NULL>'),IFNULL(CAST(`file_extensions` AS CHAR),'<NULL>'),IFNULL(CAST(`enable_text_extraction` AS CHAR),'<NULL>'),IFNULL(CAST(`enable_legacy_conversion` AS CHAR),'<NULL>'),IFNULL(CAST(`max_chars` AS CHAR),'<NULL>'),IFNULL(CAST(`max_worksheets` AS CHAR),'<NULL>'),IFNULL(CAST(`max_rows_per_sheet` AS CHAR),'<NULL>'),IFNULL(CAST(`max_cells_per_row` AS CHAR),'<NULL>'),IFNULL(CAST(`max_converted_file_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`conversion_timeout_seconds` AS CHAR),'<NULL>'),IFNULL(CAST(`output_document_mode` AS CHAR),'<NULL>'),IFNULL(CAST(`pdfa_version` AS CHAR),'<NULL>'),IFNULL(CAST(`conversion_failure_action` AS CHAR),'<NULL>'),IFNULL(CAST(`retry_policy_json` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_policy` AS CHAR),'<NULL>'),IFNULL(CAST(`is_active` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_office_profile_config` WHERE `id`>6 ORDER BY `id` LIMIT 1001",
+    "rows": []
+  },
+  {
+    "table": "ra_office_text_chunk",
+    "preexistingIdCeiling": "2255",
+    "preexistingRowCount": "2247",
+    "fingerprintSql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`office_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_id` AS CHAR),'<NULL>'),IFNULL(CAST(`chunk_index` AS CHAR),'<NULL>'),IFNULL(CAST(`chunk_text` AS CHAR),'<NULL>'),IFNULL(CAST(`chunk_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`char_start` AS CHAR),'<NULL>'),IFNULL(CAST(`char_end` AS CHAR),'<NULL>'),IFNULL(CAST(`token_count` AS CHAR),'<NULL>'),IFNULL(CAST(`page_number` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_office_text_chunk` WHERE `id`<=2255) fingerprint_rows",
+    "fingerprint": {
+      "row_count": "2247",
+      "xor_hi": "16083766980363659424",
+      "xor_lo": "6190516426282052652",
+      "hash_crc_sum": "4788220991984"
+    },
+    "addedRowsSql": "SELECT `id`,`office_job_id`,`created_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`office_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_id` AS CHAR),'<NULL>'),IFNULL(CAST(`chunk_index` AS CHAR),'<NULL>'),IFNULL(CAST(`chunk_text` AS CHAR),'<NULL>'),IFNULL(CAST(`chunk_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`char_start` AS CHAR),'<NULL>'),IFNULL(CAST(`char_end` AS CHAR),'<NULL>'),IFNULL(CAST(`token_count` AS CHAR),'<NULL>'),IFNULL(CAST(`page_number` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_office_text_chunk` WHERE `id`>2255 ORDER BY `id` LIMIT 1001",
+    "rows": []
+  }
+]

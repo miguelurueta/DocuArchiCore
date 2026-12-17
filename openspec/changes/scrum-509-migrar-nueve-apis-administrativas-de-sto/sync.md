@@ -46,3 +46,11 @@ Services: `176877f353dc478750f35cb213b90ca859b10f37`. API: `63429a2030f8311455fb
 ## Evidencia local actualizada — 2026-12-17
 
 Entrega development verificada con Core 964dc9d6fd7a55dab167ead0d86964d6d0fb1cb9 y los mismos commits funcionales API/Services. Recibos de compilación en Evidencias/Integracion/Development-20261217. E2E-A ya ejecutado: seis escenarios/98 HTTP/diez logins normales. Lecturas existentes: dos recorridos/54 HTTP/seis logins, treinta GET 200 y seis GET 404 según ACL SQL independiente; respuestas excluded, sin certificar extracción. Avance 71/81, sin publicación, PR satélite ni integración final. La propuesta de ampliar backfill o exigir otro Jira está retirada. Permanecen pendientes el plan de escrituras y los comandos durables de E2E-D, además de las aprobaciones y etapas finales.
+
+## E2E-D verificado — 2026-12-17
+
+## E2E-D ejecutado — 2026-12-17
+
+[Resultado real de PROTOCOLO](../../../Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/D/scrum509-e2ed-751992b03c8c47d08336f555411d89f5/README.md): siete escenarios/106 HTTP/tres logins normales. Backfill/replay/reinicio/checkpoint/resume y timeout nativo/retry completados; jobs 230/130 conservados, intentos 1→2, mismo snapshot de configuración. Texto 5009 ready y búsqueda positiva con 141/136; 140 recibe 404 por ACL. Backfill completed con uno procesado y tres fallos de formato ya identificados en los conjuntos .00000; no se afirma extracción de los cuatro documentos ni se amplía el contrato. Política propia restaurada a inherit/sin pausa/revisión 5; cinco eventos auditados, huellas de filas previas y originales iguales, host detenido y derivados conservados. Los dos intentos previos de preflight se conservan separados, con cero HTTP y ninguna escritura.
+
+Los E2E-R/A/D ya tienen ejecución; aprobación OpenSpec, publicación, integración y full_reconstruct final permanecen pendientes.

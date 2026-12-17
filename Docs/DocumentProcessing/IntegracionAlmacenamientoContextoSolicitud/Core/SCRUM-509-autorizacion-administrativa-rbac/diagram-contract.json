@@ -18951,10 +18951,10 @@
     "e2e": {
       "status": "executed",
       "executionKind": "live",
-      "reason": "E2E-R: once casos/175 HTTP con JWT/documentos sintéticos en bases propias. E2E-A: seis escenarios/98 HTTP/diez logins normales en docuarchi, asignación/revocación API, consumo por capacidad y restauración auditada. E2E-D conserva casos pendientes por condiciones del entorno/datos. El usuario confirma que ampliar backfill está fuera de SCRUM-509; no se exige una mejora ni una tarea Jira como dependencia y no se declaran aprobados los casos no ejecutados. Lecturas existentes: dos recorridos, 54 HTTP/seis logins normales, 30 GET 200 y seis GET 404 por ACL, sin comandos. Respuestas excluded y búsqueda vacía; no certifican extracción.",
+      "reason": "E2E-R: once casos/175 HTTP con JWT/documentos sintéticos. E2E-A: seis escenarios/98 HTTP/diez logins normales y cadena API RBAC→login→StorageProcessing→revocación. Lecturas existentes: 54 HTTP/seis logins y ACL SQL contrastada. E2E-D: siete escenarios/106 HTTP/tres logins normales sobre PROTOCOLO, backfill/replay/reinicio/resume, timeout nativo/retry con los mismos jobs y texto ready/ACL en 5009, restauración y originales intactos. Backfill D termina con uno procesado/tres fallos de formato existentes; no acredita extracción de los cuatro ni añade funcionalidades. Aprobación OpenSpec/integración finales pendientes.",
       "database": {
         "applies": true,
-        "reason": "E2E-R conserva sus snapshots aislados. E2E-A conserva antes/después de docuarchi y fases propias, con 17+8 auditorías; perfil, membresía y concesiones propios inactivos y override en inherit/sin pausa. Los datos previos inspeccionados se preservaron; no se procesaron documentos de negocio."
+        "reason": "R conserva snapshots aislados; A conserva cambios RBAC/política propios y auditoría. D conserva huellas agregadas antes/después de filas previas, filas nuevas reales de 16 tablas, originales antes/después y política propia restaurada; derivados y auditoría permanecen. Texto privado redactado con hash y tipo string conservado."
       },
       "artifacts": [
         {
@@ -19056,6 +19056,56 @@
           "role": "database-after",
           "file": "Evidencias/E2E/Diagnostico-Existente/scrum509-existing-protocolo-docreads-c861ac5f-4724-4bf3-a245-1eaebf13b6eb/tablas-despues.json",
           "sha256": "cef4f9b9a605c22a37df6376eb0c381bf736e3d35a97d38f34967e024afabe4d"
+        },
+        {
+          "role": "commands",
+          "file": "Evidencias/E2E/Diagnostico-Existente/scrum509-table453-readonly-66845208-29a2-43c1-ac98-a05b0a2fae74/commands.json",
+          "sha256": "5ca7ecea797a80a425359d2868f654d1d8fb48ccaa53bad95b8fd6b00a668a03"
+        },
+        {
+          "role": "inputs",
+          "file": "Evidencias/E2E/Diagnostico-Existente/scrum509-table453-readonly-66845208-29a2-43c1-ac98-a05b0a2fae74/entradas-http.json",
+          "sha256": "97c18f826f87231ab5998a5d21d67aac34c4b217c56e6cc1cab73925a3c813a0"
+        },
+        {
+          "role": "outputs",
+          "file": "Evidencias/E2E/Diagnostico-Existente/scrum509-table453-readonly-66845208-29a2-43c1-ac98-a05b0a2fae74/salidas-http.json",
+          "sha256": "9fa303bb42f033d6c8c0f15c7447e4435c0fd42344f069e50f94a148c57ed1f8"
+        },
+        {
+          "role": "database-before",
+          "file": "Evidencias/E2E/Diagnostico-Existente/scrum509-table453-readonly-66845208-29a2-43c1-ac98-a05b0a2fae74/tablas-antes.json",
+          "sha256": "3218f70928541cf5d078e74e348f2560d5f6d088a8a5360830cede114e8f2037"
+        },
+        {
+          "role": "database-after",
+          "file": "Evidencias/E2E/Diagnostico-Existente/scrum509-table453-readonly-66845208-29a2-43c1-ac98-a05b0a2fae74/tablas-despues.json",
+          "sha256": "3218f70928541cf5d078e74e348f2560d5f6d088a8a5360830cede114e8f2037"
+        },
+        {
+          "role": "commands",
+          "file": "Evidencias/E2E/D/scrum509-e2ed-751992b03c8c47d08336f555411d89f5/commands.json",
+          "sha256": "d93b0ee19b34347816d3c9c875fce8e9e2a9e4bd4477c83fd72f24214edcb46f"
+        },
+        {
+          "role": "inputs",
+          "file": "Evidencias/E2E/D/scrum509-e2ed-751992b03c8c47d08336f555411d89f5/entradas-http.json",
+          "sha256": "8ad42e9cc060d3514bb6454873f2652259fc08206fb594a20f8de55056821bf0"
+        },
+        {
+          "role": "outputs",
+          "file": "Evidencias/E2E/D/scrum509-e2ed-751992b03c8c47d08336f555411d89f5/salidas-http.json",
+          "sha256": "f100c96a2b03a491973345a487093212ac501a5a92a6fbd20404574a27d121c9"
+        },
+        {
+          "role": "database-before",
+          "file": "Evidencias/E2E/D/scrum509-e2ed-751992b03c8c47d08336f555411d89f5/tablas-antes.json",
+          "sha256": "fd5fa319a8c36619d569ab119d953362c382a1467cd30aabf17c193140c9d951"
+        },
+        {
+          "role": "database-after",
+          "file": "Evidencias/E2E/D/scrum509-e2ed-751992b03c8c47d08336f555411d89f5/tablas-despues.json",
+          "sha256": "be0fc1b9fdc0c5ca8823d2b01c03bdc037305700dd262ab731e113ccc196503a"
         }
       ]
     },

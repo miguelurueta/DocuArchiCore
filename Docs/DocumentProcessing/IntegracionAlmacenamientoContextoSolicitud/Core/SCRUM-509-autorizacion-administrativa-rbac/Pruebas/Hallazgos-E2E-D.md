@@ -38,3 +38,8 @@ Aclaración del usuario: ampliar/acotar el contrato de backfill no forma parte d
 La selección limitada era una condición operativa del ensayo propuesto, no una funcionalidad solicitada para esta implementación. La ausencia de un selector se conserva como dato del contrato vigente; no se exige añadirlo para avanzar SCRUM-509.
 
 La tabla de SCRUM-453 ausente y la falta de intenciones aptas siguen siendo condiciones reales de determinados casos de procesamiento. Se registran por caso y deben evaluarse al revisar la aceptación, preservando la separación entre las pruebas ya ejecutadas y las no ejecutadas. Esta rectificación no acredita extracción, retry, backfill ni resume sobre documentos de negocio.
+## Resultados existentes posteriores a la prueba — 2026-12-17
+
+E2E-D de PROTOCOLO ejecutado: política/pausa, backfill/replay/reinicio/resume, timeout nativo/retry y lectura ready/ACL sobre 5009. El backfill completó el recorrido con uno procesado y tres fallos de formato en conjuntos .00000. Es una limitación del preparador existente, fuera de la migración de permisos; no se amplía el contrato ni se crea una dependencia Jira. La evidencia registra el resultado parcial por documento, sin afirmar extracción de los cuatro.
+
+El worker OCR selecciona trabajos por alias DA. La ventana autorizada y los controles de colas evitaron trabajar sobre filas ajenas: las huellas agregadas de las 29 tablas previas coincidieron. Este resultado no transforma la selección por alias en aislamiento permanente por scope. La tabla creada por el usuario conserva TABLE_COMMENT vacío, documentado sin ALTER. La política propia fue restaurada y los derivados/auditorías se conservaron.
