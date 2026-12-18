@@ -1,11 +1,11 @@
 {
   "skill": "backend-architecture-review",
   "status": "passed",
-  "reviewedAtUtc": "2026-12-18T15:10:00.152Z",
-  "commitSha": "344a1607bbc8501324be25d2634f19dd32253f7d",
+  "reviewedAtUtc": "2026-12-18T15:49:14.401Z",
+  "commitSha": "6f603b9170635347d2266515bcec3712133ba112",
   "requiredE2E": true,
   "e2eEvidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/E2E-Datos-Existentes/2026-12-18T05-25-17.847Z-9149f3/resultado.json",
-  "reason": "Base HTTP contractual implementada: 132 pruebas aprobadas y 11 intercambios E2E reales positivos para RA/WF/respuesta. Clave persistida existente reutilizada; DOC/radiografia-v1, LEG y ERR aprobados. Publicación por etapas en curso, sin atribuir merge ni archivo.",
+  "reason": "Implementación principal integrada tras CI exitoso de seis repos; revisión vigente de ampliación documental frontend y evidencia DOC. Archivo y entrega local aún pendientes.",
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
     "reviewedAtUtc": "2026-12-18T04:45:32.239Z",
@@ -508,11 +508,17 @@
   "explanation": "Contraste final del alcance contractual SCRUM-431: capas/DI por módulo, consulta sin duplicar listado, responsabilidad/ACL antes de metadata y conteos, revalidación, identidad común y envelope existente. Persistencia de contexto preparado/OCR/lectura de originales quedan fuera de fase y se declaran partial. Revisadas ramas de origen nullable, cancelación y causas en dependencias modificadas; 132 pruebas y 11 intercambios E2E reales. DOC/radiografia-v1 y LEG locales aprobados. Control estricto sin hallazgos; falso positivo de CancellationToken corregido con 9 casos específicos y 11 regresiones. Reconstrucción local de solución con 0 errores y 319 advertencias históricas. Las configuraciones personales mantienen hashes previos. Publicación/merge/archivo no se deducen de este PASS.",
   "documentationReview": {
     "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Documentacion/validacion-local.json",
-    "sha256": "3191e2dc50ef06a84f2b63823c37499d27b1df70d3ab2cfeedcf10a3d28f6fe3",
+    "sha256": "b368a6f4306aab69e593398b4ae67ece33c8e57d9dc758d7c8cd3a386fd9b36e",
     "sourceDigest": "3629b29a2f43ef4e4531e77e3e6777e4d72daff0649db7ceb8cba0a9a09ce7bd"
   },
   "publicationControls": {
     "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Control-Publicacion/resultado.json",
     "sha256": "19975b325ed121836ecd8e7895fc1fda8d98a86a4a11633639cc857275a1aab5"
+  },
+  "frontendDocumentationReview": {
+    "scope": "documentation_only",
+    "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Frontend/revision-guia.json",
+    "sha256": "f23c64f81d1ea9c829db56fcd90ff373d1317b26b9031963cd6c6eedbe9ed35a",
+    "reason": "Guía ampliada contra contrato y código; seis JSON históricos contrastados, 15 códigos, 14 criterios de futura UI. Sin cambio de runtime ni atribución de navegador/E2E nuevos."
   }
 }
