@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "flowRunId":  "ce3bba9ee96e442b90f04edef916eaec",
+    "issueKey":  "SCRUM-431",
+    "changeName":  "scrum-431-agente-redactor-respuesta-contratos",
+    "capturedAtUtc":  "2026-12-18T16:10:54.9693520Z",
+    "phases":  {
+                   "planning":  {
+                                    "state":  "observed",
+                                    "startedAtUtc":  "2026-12-17T16:43:45.2982280Z",
+                                    "completedAtUtc":  "2026-12-18T16:10:54.9693520Z",
+                                    "durationMs":  0,
+                                    "source":  "orchestration-state"
+                                },
+                   "publication":  {
+                                       "state":  "observed",
+                                       "startedAtUtc":  "2026-12-17T16:43:45.2982280Z",
+                                       "completedAtUtc":  "2026-12-18T16:10:54.9693520Z",
+                                       "durationMs":  0,
+                                       "source":  "orchestration-state"
+                                   },
+                   "dependencyWait":  {
+                                          "state":  "not_measured",
+                                          "startedAtUtc":  "",
+                                          "completedAtUtc":  "",
+                                          "durationMs":  0,
+                                          "source":  "not_available"
+                                      },
+                   "ci":  {
+                              "state":  "pending",
+                              "startedAtUtc":  "2026-12-18T16:10:54.9693520Z",
+                              "completedAtUtc":  "",
+                              "durationMs":  0,
+                              "source":  "github_checks"
+                          },
+                   "merge":  {
+                                 "state":  "pending",
+                                 "startedAtUtc":  "",
+                                 "completedAtUtc":  "",
+                                 "durationMs":  0,
+                                 "source":  "github_pull_request"
+                             },
+                   "evidence":  {
+                                    "state":  "completed",
+                                    "startedAtUtc":  "2026-12-18T16:10:54.9693520Z",
+                                    "completedAtUtc":  "2026-12-18T16:10:54.9693520Z",
+                                    "durationMs":  0,
+                                    "source":  "validation-evidence.json"
+                                },
+                   "archive":  {
+                                   "state":  "prepared",
+                                   "startedAtUtc":  "2026-12-18T16:03:23.9820079Z",
+                                   "completedAtUtc":  "2026-12-18T16:10:54.9693520Z",
+                                   "durationMs":  450987,
+                                   "source":  "opsxj"
+                               },
+                   "jira":  {
+                                "state":  "pending_remote_verification",
+                                "startedAtUtc":  "",
+                                "completedAtUtc":  "",
+                                "durationMs":  0,
+                                "source":  "jira"
+                            }
+               }
+}
