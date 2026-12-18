@@ -2,11 +2,11 @@
   "skill": "backend-architecture-review",
   "status": "passed",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-12-18T21:24:19.170Z",
-  "commitSha": "8126d5a88bd82d4696cacac1c5e033de82e1d05e",
+  "reviewedAtUtc": "2026-12-18T21:46:19.850Z",
+  "commitSha": "972bbac3a75a82e16662102682937a64972a0164",
   "requiredE2E": true,
   "e2eEvidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Evidencias/E2E-Persistencia/20261218T204101Z/resultado.json",
-  "reason": "Implementacion, pruebas locales, DOC y LEG aprobados; CI remota de Models 50389630412 exitosa. Repository/Core esperan dependencias y sus CI. Ningun merge autorizado ni ejecutado en esta entrega.",
+  "reason": "Revision local DOC/LEG/arquitectura vigente para persistencia interna. La integracion fue retomada por instruccion continua del usuario; estados CI/merge finales constan en orchestration-state.json y Evidencias/CI. No se deduce aprobacion de CI pendiente de este PASS local.",
   "findings": [],
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
@@ -230,8 +230,9 @@
   "explanation": "Capas separadas, interfaces propias en archivo de implementacion, comandos internos sin DTO HTTP inventado, QueryOptions parametrizado, motor existente ampliado sin modificar borrado historico, atomicidad de cinco tablas, identidad comun y scope, CAS/idempotencia, auditoria anterior y cursor monotono. MySQL real con DML sobre scope propio, sin DDL; documentado limite de referencias fixture y dependencias upstream. Normas DOC/LEG/ERR traspasadas expresamente. No se migran APIs ni se cambian workflows.",
   "documentationReview": {
     "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Evidencias/validacion-documental.json",
+    "sha256": "6d32afde491dd8e9188b23bd34837fd6481e6b725d7f6f88a9a39a20635697bd",
     "sourceDigest": "aaa28a80f9282ea15d6ffda3f69b0fc48bd9e712db9345dbc3b1237d37d8d4c2",
-    "fingerprint": "e7231c10f254b9aeaf55b1fe50e0f92bb7522f68e1916bcb17d636ad414cb001",
+    "fingerprint": "92db9d25ed722d3f78523c628a8ebbed2230855ac55d0103d4fab9c468c2b5a2",
     "status": "passed"
   },
   "implementationCommits": [
