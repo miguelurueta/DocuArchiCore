@@ -6,7 +6,7 @@
   "flowRunId": "9a12c1bf88664e10853a64e6e155a4eb",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-18T17:49:08.7727944Z",
-  "updatedAtUtc": "2026-12-18T21:23:31.585Z",
+  "updatedAtUtc": "2026-12-18T21:30:02.924Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -232,11 +232,22 @@
       "validation": {
         "mode": "repo_build",
         "runId": "50389630412",
-        "conclusion": "in_progress",
+        "conclusion": "success",
         "dependencySha": "",
-        "lastCheckedAtUtc": "",
+        "lastCheckedAtUtc": "2026-12-18T21:30:02.923Z",
         "errorCode": "",
-        "nextAction": ""
+        "nextAction": "Autorizar merge de PR157 para habilitar Repository.",
+        "reviewedHead": "7bd744e82a6191ecf6869f468a9f902bee3492a9",
+        "runUrl": "https://github.com/miguelurueta/MiApp.Models/actions/runs/50389630412",
+        "remoteEvidence": {
+          "workflow": "Multi Repo Backend Build",
+          "reconstruct": "success",
+          "checkoutChangedRef": "success",
+          "restore": "success",
+          "build": "success",
+          "backendTests": "skipped",
+          "scope": "repo_build; no sustituye pruebas locales ni reconstruccion y tests finales de Core"
+        }
       },
       "merge": {
         "sha": "",
@@ -244,7 +255,7 @@
       },
       "opsNew": "done",
       "opsArchive": "pending",
-      "status": "in_review",
+      "status": "ready_to_merge",
       "sourceCommit": "7bd744e82a6191ecf6869f468a9f902bee3492a9"
     }
   ],
@@ -313,11 +324,16 @@
       "MiApp.Repository",
       "DocuArchiCore"
     ],
-    "remoteCi": "pending",
+    "remoteCi": "models_passed_repository_and_core_pending_dependencies",
     "apiContractChanged": false,
     "ddlExecutedByAgent": false,
     "liveDatabaseEvidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Evidencias/E2E-Persistencia/20261218T204101Z/resultado.json",
     "localDocumentation": "passed",
     "codeReadability": "passed"
+  },
+  "mergeAuthorization": {
+    "status": "awaiting_user",
+    "requestedScope": "Models then Repository then Core; success of each remote CI and final reconstruction required",
+    "source": "Tools/jira-open/opsxj.ps1:7772; AutoMerge requires explicit authorization"
   }
 }

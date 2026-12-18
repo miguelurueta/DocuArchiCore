@@ -6,7 +6,7 @@
   "commitSha": "8126d5a88bd82d4696cacac1c5e033de82e1d05e",
   "requiredE2E": true,
   "e2eEvidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Evidencias/E2E-Persistencia/20261218T204101Z/resultado.json",
-  "reason": "Implementacion y pruebas locales revisadas; DOC radiografia-v1 y LEG vigentes aprobados. CI remota de Models en progreso; Repository/Core y merges permanecen pendientes en orden de dependencias.",
+  "reason": "Implementacion, pruebas locales, DOC y LEG aprobados; CI remota de Models 50389630412 exitosa. Repository/Core esperan dependencias y sus CI. Ningun merge autorizado ni ejecutado en esta entrega.",
   "findings": [],
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
@@ -250,5 +250,13 @@
       "commit": "8126d5a88bd82d4696cacac1c5e033de82e1d05e",
       "publication": "local_commit_waiting_dependencies"
     }
-  ]
+  ],
+  "remoteCiReview": {
+    "repo": "MiApp.Models",
+    "commit": "7bd744e82a6191ecf6869f468a9f902bee3492a9",
+    "runId": "50389630412",
+    "conclusion": "success",
+    "scope": "repo_build",
+    "tests": "skipped in satellite workflow; local tests and final Core validation separate"
+  }
 }
