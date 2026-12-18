@@ -7,3 +7,5 @@ La respuesta autorizada se resuelve antes del listado. Si contiene Workflow, se 
 Se corrigió la pérdida de Cause/ErrorCode en el repositorio de contexto y de excepción en identidad Workflow, conservando firmas, constructor del record y message raíz. Se retiró el AppError.Message crudo de ese catch. La causa queda privada JsonIgnore; el diagnóstico público usa códigos/descripciones controlados y mecanismos existentes.
 
 ACL antes de identidades/conteos, inventario máximo 200 y salida máxima 100; revalidación antes de entregar. El campo de relación es ENLASE acreditado por metadatos. Las dependencias históricas sin token no garantizan cancelar SQL ya en vuelo.
+
+El control de publicación confundía el nombre cancellationToken con una credencial en el campo parameters del inventario Roslyn. Se ajustó únicamente Test-HighConfidenceSecretLine en Tools/jira-open/workspace-guard.ps1 para reconocer esa anotación de tipo pública y continuar escaneando el resto de la línea. Pasaron 9 casos específicos, 11 regresiones existentes y escaneo estricto, sin baseline nuevo. [Evidencia](Evidencias/Control-Publicacion/resultado.json). No cambia la API ni añade CI.

@@ -1,0 +1,12 @@
+[PASS] valid catalog and baseline produce clean JSON
+[PASS] missing catalog fails runtime validation
+[PASS] invalid and expired baseline fail strict
+[PASS] cross repo includes and links are detected
+[PASS] disallowed ProjectReference and Web reference are detected
+[PASS] ProjectReference MSBuild properties use their declared default path
+[PASS] required repo and solution missing project are detected
+[PASS] ChangedOnly uses local HEAD against working tree
+[PASS] new changed secret fails and output redacts value
+[PASS] full strict historical secret is advisory until enterprise baseline
+[PASS] secrets baseline suppresses historical finding
+Workspace guard tests completed.

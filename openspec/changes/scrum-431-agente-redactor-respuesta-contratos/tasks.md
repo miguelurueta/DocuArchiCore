@@ -52,6 +52,8 @@
 - [x] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
 - [x] 6.6 Ejecutar npm.cmd --prefix Tools/jira-open run opsxj:code-readability -- -RequestPath <request.json> sobre repositorios/base del cambio; inspeccionar inventario y exclusiones, corregir nombres genericos y XML ausente/vacio/inconsistente. No confundir estructura valida con significado correcto.
 
+- [x] 6.7 Corregir el falso positivo de CancellationToken en parameters del inventario; ejecutar 9 casos específicos, 11 regresiones del guard y escaneo estricto sin baseline nuevo. Evidencia en Evidencias/Control-Publicacion/resultado.json.
+
 ## 7. Revision Arquitectonica Antes De Publish
 
 - [x] 7.1 Ejecutar revision contra backend-architecture-review.

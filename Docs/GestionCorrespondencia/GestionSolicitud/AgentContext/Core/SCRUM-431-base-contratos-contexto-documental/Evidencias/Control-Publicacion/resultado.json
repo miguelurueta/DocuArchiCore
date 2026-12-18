@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "recordedAtUtc": "2026-12-18T05:05:16.487Z",
+  "scope": "publication_controls",
+  "applicationRegressionCases": 132,
+  "guardInventoryCases": 9,
+  "guardExistingRegressionCases": 11,
+  "guardStrict": "PASS",
+  "baselineExceptionsAdded": 0,
+  "build": {
+    "command": "dotnet build DocuArchiCore.sln --no-restore -v quiet",
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 319,
+    "source": "working tree application code identical to 132-case/E2E checkpoint"
+  },
+  "commands": [
+    "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-workspace-guard-inventory.ps1",
+    "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-workspace-guard.ps1",
+    "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/workspace-guard.ps1 -Mode strict -ChangedOnly -Output json"
+  ],
+  "explanation": "Clasificador conserva todos los patrones históricos y solo elimina la anotación pública exacta CancellationToken del campo JSON parameters antes de seguir escaneando la línea completa. Misma línea con token/password y sufijo parecido a tipo siguen bloqueados. No se amplió baseline ni se omitieron archivos.",
+  "files": [
+    {
+      "path": "Tools/jira-open/workspace-guard.ps1",
+      "sha256": "9d2c445cf45e4eabcb1f91eaaf3729ecf94ae3848f55018a1f1f8def28ab5d43"
+    },
+    {
+      "path": "Tools/jira-open/test-workspace-guard-inventory.ps1",
+      "sha256": "00878109c6c96db7ea4ee3eab907bda5034b0912cda6beead0d26b47a1fe28f0"
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "pruebas-inventario.txt",
+      "sha256": "13ae0f6934d635a24144081e71e399dfce63e7954c906b43a7f3018d1070efdf"
+    },
+    {
+      "file": "regresion-guard.txt",
+      "sha256": "573516fb27372e03486f763c12c3467639e6d207364a9503ec756e5b43806353"
+    },
+    {
+      "file": "guard.json",
+      "sha256": "3b8028639e77cfb07f198a2a8555c55779b0d04664b04e8e736fb11378dc7fa8"
+    },
+    {
+      "file": "build-solucion.txt",
+      "sha256": "00ebc1109100f143e661b6a507a7937d0f446b5be8c277371ddee34fb0cfbc75"
+    }
+  ]
+}
