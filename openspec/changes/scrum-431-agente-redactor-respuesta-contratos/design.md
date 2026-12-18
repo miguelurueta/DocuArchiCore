@@ -1,12 +1,12 @@
 ## Estado de refinamiento
 
-Continúa pendiente D-01: precisar si el contrato admite únicamente radicado/contexto Workflow acreditados o también `idSolicitud` aislado con una relación persistida a identificar. La pregunta se presentó al responsable; no se interpreta el silencio como respuesta. El contrato request y la descomposición atómica dependiente no se congelan todavía.
+D-01: contrato de identidad resuelto para esta base: idRespuestaRadicado es opcional; se conservan RADICACION y WORKFLOW y se añade GESTION_RESPUESTA. La API rechaza propiedades desconocidas, incluido un idSolicitud genérico sin relación definida. Base HTTP implementada; preparación textual posterior y revisión final pendientes.
 
 La documentación propia y la evidencia estática están en `Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/`. El lector común inspeccionado verifica archivos originales mediante `VerifySetAsync`; no se considera compatible por sí solo con la prohibición de originales durante la consulta online. Tampoco el resolutor histórico de SourceRef acredita una integración completa de solicitud.
 
 Contexto regenerado: `openspec/context/multi-repo-context.md`. Normas: `openspec/context/OPSXJ_BACKEND_RULES.md`, DOC-01..08, LEG-01..08 y ERR-01..08 según los enlaces de la sección normativa. Los hallazgos y límites están en [refinement.md](refinement.md). Esta revisión prepara una API nueva; no acredita implementación ni pruebas del endpoint.
 
-### D-07 — Entrega interna independiente
+### D-07 — Entrega inicial independiente (histórico)
 
 Puede implementarse el adaptador de D-03 sin congelar D-01: recibe el `ContextoDocumentalRequest` interno existente y paginación, resuelve y autoriza con el servicio canónico y construye el listado con gabinete/campo/radicado acreditados. La interfaz y clase quedan bajo `MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/`, en un archivo propio según el patrón local de adaptadores. No requiere nuevos modelos de tabla, SQL ni cambios en DTOs comunes.
 
@@ -17,6 +17,18 @@ El resultado es interno: conserva el resultado/cadena original en memoria con Js
 El usuario aporta el esquema de `ra_respuesta_radicado` y confirma que algunos radicados no pasan por `ra_rad_estados_modulo_radicacion`. La resolución futura no puede exigir esa última tabla para todos los casos. Deben contrastarse identidad del registro, gabinete/documento de origen, referencias Workflow, autorización, ambigüedades y tamaños de los identificadores, sin confundir el documento de solicitud con el documento de respuesta. Este aporte no se declara integrado en el adaptador actual.
 
 Antes de seguir con código, se entrega `Diagramas/Flujo-Tecnico-Operacion.txt` en la carpeta propia del ticket. La versión actual documenta el tramo real y sus huecos; al terminar deberá actualizarse en el mismo cambio con Cliente→Controller→Service→Repository→Respuesta, métodos/roles/decisiones/filtros y HTTP reales. La tarea 5.10 permanece pendiente hasta ese contraste final y no es una tarea diferida a post-publicación. Incluir el TXT en requiredDocuments del scope DOC al completar su configuración y renovar las huellas en Evidencias/Flujo-Textual/revision.json.
+
+### D-09 — Identificador de respuesta opcional
+
+Decisión del usuario: «si puede ser pero no obligatorio». El campo público `idRespuestaRadicado`, cuando se incorpore al request, será nullable y se referirá exclusivamente a `ra_respuesta_radicado.ID_RESPUESTA_RADICADO`. Su ausencia conserva los recorridos válidos por radicado y referencias Workflow. Si se informa, debe validarse su valor positivo, existencia, autorización y coherencia con las demás referencias; no concede acceso por sí mismo ni habilita un fallback que oculte una referencia inválida. No equivale a id de tarea, aprobación ni a un `idSolicitud` genérico. La selección entre varias filas debe ser determinista y acreditada; nunca elegir la primera arbitrariamente. Los códigos HTTP/errores concretos deben contrastarse e implementarse con ERR-01..08 y pruebas, sin declararlos existentes por esta decisión documental.
+
+Esta decisión aún no modifica el adaptador interno ni el endpoint. Los escenarios de aceptación quedan en `specs/identidad-entrada-solicitud/spec.md` y en el documento propio `05-Contrato-Entrada.md`.
+
+### D-10 — Base HTTP actual y bloqueo real de configuración
+
+Endpoint y DI modular implementados. Las pruebas suman 111 casos aprobados (40 HTTP Production con dobles, 6 composición y 65 previas); los commits locales y las huellas están en Evidencias/Base-Http. Los tres orígenes, validaciones y salida parcial real se detallan en 05-Contratos-Api.md y el TXT actualizado. No se integra un lector que abra originales ni se amplían fases de persistencia/extracción.
+
+El E2E hizo login real y resolvió el radicado 2600496700167; no pudo producir identidad común por BaseScopes:DA sin configurar. Solo se encontraron ámbitos sintéticos previos de SCRUM-509; no se eligió uno arbitrariamente. El usuario tiene pendiente decidir una clave estable; no se usa silencio como aprobación. Las tablas seleccionadas conservaron hashes. Falta repetir positivos y completar DOC/ERR antes de publicar.
 
 ## Context
 

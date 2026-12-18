@@ -1,0 +1,220 @@
+{
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-18T02:23:18.156Z",
+  "members": [
+    {
+      "id": "DocuArchi.Api:Controllers/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextController.cs:DocuArchi.Api.Controllers.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextController.primary(:ISolicitudDocumentalContextService)",
+      "sourceHash": "82b4aa0353ce4b8d26b4335bb1c97ae5187baf4323c25173df2ea3eb7f4793c2",
+      "status": "passed",
+      "explanation": "Constructor primario o record revisado: parámetros XML corresponden a la firma real y explican dependencias/propiedades. No se inventan campos ni se publica una excepción como dato HTTP."
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextController.cs:DocuArchi.Api.Controllers.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextController.ConsultarContextoDocumentalSolicitudAsync`0(:SolicitudDocumentalContextRequestDto,:CancellationToken)",
+      "sourceHash": "4bcb517a484417322b58a34f0790bca1430b966041b1e650ef962e9440a9bbd9",
+      "status": "passed",
+      "explanation": "Acción HTTP delega request y User al caso de uso con correlación de frontera y CancellationToken; no ejecuta SQL ni consulta repositorios; XML y atributos HTTP contrastados."
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/DependencyInjection/SolicitudDocumentalContextServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.SolicitudDocumentalContextServiceCollectionExtensions.AgregarContextoDocumentalSolicitud`0(this:IServiceCollection,:IConfiguration)",
+      "sourceHash": "f8bc9f9200751207a7f57286d92aeb22383c896b92d8282d5e643de1cd703347",
+      "status": "passed",
+      "explanation": "Registra solo módulo propio y preserva handler anterior con lifetime efectivo; no registra dependencias sueltas en Program ni reemplaza resolutores/ACL existentes."
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/DependencyInjection/SolicitudDocumentalContextServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.SolicitudDocumentalContextServiceCollectionExtensions.CrearHandlerAnteriorSolicitud`0(:IServiceProvider,:ServiceDescriptor?)",
+      "sourceHash": "daf01461ab9a9ba10442767147c9a54cbbc0ba22e0c08832e173046c85321cc4",
+      "status": "passed",
+      "explanation": "Reconstruye descriptor anterior por instancia, factory o tipo y conserva handler estándar en ausencia; evita autorreferencia y mantiene rutas ajenas."
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/FronteraHttpSolicitudDocumental.cs:DocuArchi.Api.Infrastructure.GestionCorrespondencia.GestionSolicitud.AgentContext.FronteraHttpSolicitudDocumental.primary(:SolicitudDocumentalContextErrorResponseFactory)",
+      "sourceHash": "4cce8b4a49544e2f7d7a80654333c164bbfec08f82c8f0f99f560e91d45ac88e",
+      "status": "passed",
+      "explanation": "Constructor primario o record revisado: parámetros XML corresponden a la firma real y explican dependencias/propiedades. No se inventan campos ni se publica una excepción como dato HTTP."
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/FronteraHttpSolicitudDocumental.cs:DocuArchi.Api.Infrastructure.GestionCorrespondencia.GestionSolicitud.AgentContext.FronteraHttpSolicitudDocumental.OnResourceExecutionAsync`0(:ResourceExecutingContext,:ResourceExecutionDelegate)",
+      "sourceHash": "82a4147069d6d9ea5611f31ad94f2d2c4df1c83ac5320e994c80160a59d7e978",
+      "status": "passed",
+      "explanation": "Callback MVC previo al binding: prepara no-store/correlación y rechaza query fuera del contrato; no ejecuta la acción tras el cortocircuito.",
+      "nameException": {
+        "kind": "framework",
+        "reason": "Nombre requerido por la interfaz ASP.NET Core indicada en el XML del miembro; no puede renombrarse sin incumplir su contrato."
+      }
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/FronteraHttpSolicitudDocumental.cs:DocuArchi.Api.Infrastructure.GestionCorrespondencia.GestionSolicitud.AgentContext.FronteraHttpSolicitudDocumental.OnActionExecutionAsync`0(:ActionExecutingContext,:ActionExecutionDelegate)",
+      "sourceHash": "a798742078d8e7a3e29296d52cb01cbcf0578187fb5b68cb3a6ff6cb23cd4f52",
+      "status": "passed",
+      "explanation": "Callback MVC después del binding y antes del filtro automático: rechaza ModelState inválido o cuerpo ausente usando causa privada y error seguro; solo continúa con request enlazado.",
+      "nameException": {
+        "kind": "framework",
+        "reason": "Nombre requerido por la interfaz ASP.NET Core indicada en el XML del miembro; no puede renombrarse sin incumplir su contrato."
+      }
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/FronteraHttpSolicitudDocumental.cs:DocuArchi.Api.Infrastructure.GestionCorrespondencia.GestionSolicitud.AgentContext.FronteraHttpSolicitudDocumental.OnExceptionAsync`0(:ExceptionContext)",
+      "sourceHash": "072ded2bde6661ec847f2c6cd97071c25256ce7664ad9b3c0974707b1d1744de",
+      "status": "passed",
+      "explanation": "Callback MVC conserva cancelación de petición abortada y proyecta otros fallos solo si la respuesta no comenzó; XML coincide con firma y retorno Task.",
+      "nameException": {
+        "kind": "framework",
+        "reason": "Nombre requerido por la interfaz ASP.NET Core indicada en el XML del miembro; no puede renombrarse sin incumplir su contrato."
+      }
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/FronteraHttpSolicitudDocumental.cs:DocuArchi.Api.Infrastructure.GestionCorrespondencia.GestionSolicitud.AgentContext.FronteraHttpSolicitudDocumental.ObtenerCorrelacionSolicitud`0(:HttpContext)",
+      "sourceHash": "eabcf1fab9684c70ee61853a0b1ebb2f5e25b09d856e6223bbb06c27d907165c",
+      "status": "passed",
+      "explanation": "Valida TraceIdentifier del servidor por tamaño y alfabeto; genera Guid solo si es inválido y conserva una correlación común, sin aceptar header/body libre."
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/FronteraHttpSolicitudDocumental.cs:DocuArchi.Api.Infrastructure.GestionCorrespondencia.GestionSolicitud.AgentContext.FronteraHttpSolicitudDocumental.PrepararRespuestaSolicitud`0(:HttpContext)",
+      "sourceHash": "5f9f43be6b972a784dc727be7d3095dd07f38023895c28af208fda1cef88e42c",
+      "status": "passed",
+      "explanation": "Aplica no-store y X-Request-Id con correlación segura del host; firma void con parámetro documentado."
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/FronteraHttpSolicitudDocumental.cs:DocuArchi.Api.Infrastructure.GestionCorrespondencia.GestionSolicitud.AgentContext.FronteraHttpSolicitudDocumental.CrearResultadoSolicitud`0(:AppResponses<SolicitudDocumentalContextResponseDto>)",
+      "sourceHash": "248b3a4f50b646cb2707582c6849afa933d7ee5806a92628f3716013d50ee832",
+      "status": "passed",
+      "explanation": "Convierte el sobre al HTTP del catálogo y conserva serialización local sin modificar opciones globales; éxito 200, fallo desde primer AppError controlado."
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/ResultadoAutorizacionSolicitudDocumental.cs:DocuArchi.Api.Infrastructure.GestionCorrespondencia.GestionSolicitud.AgentContext.ResultadoAutorizacionSolicitudDocumental.primary(:IAuthorizationMiddlewareResultHandler)",
+      "sourceHash": "86a3654fb3ceb6ef6389f9d9f3a3b1b16d6d6156bbdffbe3e6e9ad4a3632151d",
+      "status": "passed",
+      "explanation": "Constructor primario o record revisado: parámetros XML corresponden a la firma real y explican dependencias/propiedades. No se inventan campos ni se publica una excepción como dato HTTP."
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/ResultadoAutorizacionSolicitudDocumental.cs:DocuArchi.Api.Infrastructure.GestionCorrespondencia.GestionSolicitud.AgentContext.ResultadoAutorizacionSolicitudDocumental.HandleAsync`0(:RequestDelegate,:HttpContext,:AuthorizationPolicy,:PolicyAuthorizationResult)",
+      "sourceHash": "5d05bdc2a99c5bf62385d55e02210476e2c4b0fb4636c274492ac4d7bf6b390b",
+      "status": "passed",
+      "explanation": "Se contrastó el callback de autorización: solo reconoce el controller de solicitud por metadatos, delega las demás rutas y éxitos al handler anterior, y produce 401/403 propios sin exponer causa de autenticación.",
+      "nameException": {
+        "kind": "framework",
+        "reason": "Nombre requerido por la interfaz ASP.NET Core indicada en el XML del miembro; no puede renombrarse sin incumplir su contrato."
+      }
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.ISolicitudDocumentalContextRepository.ConsultarContextosRespuestaAsync`0(:string?,:long?,:string,:CancellationToken)",
+      "sourceHash": "8cba9501f0aca7febd671d6d15455f3422734f57aa4b9a242b347ccf0982585c",
+      "status": "passed",
+      "explanation": "Interfaz e implementación coinciden: consulta parametrizada con QueryOptions a tabla existente, límite dos, sin autorización implícita, conserva Cause y ErrorCode del resultado fallido y comprueba cancelación antes/después."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextRepository.primary(:IDapperCrudEngine)",
+      "sourceHash": "da4ce969a1c3dfdeb978561f184a099d90eeb1bd16d0f7bca5fe09dacbf53854",
+      "status": "passed",
+      "explanation": "Constructor primario o record revisado: parámetros XML corresponden a la firma real y explican dependencias/propiedades. No se inventan campos ni se publica una excepción como dato HTTP."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextRepository.ConsultarContextosRespuestaAsync`0(:string?,:long?,:string,:CancellationToken)",
+      "sourceHash": "dc4eb5bde78f867e4247c3b01b4c0ca0bef157612dfb566ba1c330b355cc3230",
+      "status": "passed",
+      "explanation": "Interfaz e implementación coinciden: consulta parametrizada con QueryOptions a tabla existente, límite dos, sin autorización implícita, conserva Cause y ErrorCode del resultado fallido y comprueba cancelación antes/después."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalConsultaAdapter.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.ResultadoConsultaDocumentosSolicitud.primary(:bool,:string,:ContextoDocumentalServiceResult?,:AppResponses<ListaDocumentosRadicadosQueryResultDto>?,:Exception?)",
+      "sourceHash": "127f5b6b1b102040cde82dce64c11a5678316a2711c5e2005b633c19539ffeb9",
+      "status": "passed",
+      "explanation": "Se conserva el adaptador ya revisado: resolución RA/WF antes del listado, request construido desde valores acreditados, causa interna con JsonIgnore y cancelación propagada; no publica ACL por sí solo."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalConsultaAdapter.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.ISolicitudDocumentalConsultaAdapter.ConsultarDocumentosRelacionadosSolicitudAsync`0(:ContextoDocumentalRequest?,:int,:int,:CancellationToken)",
+      "sourceHash": "f94c9f0f70b530c2face81902db8cf0074ac7ce8b9c3dc88898df9a5c5992f45",
+      "status": "passed",
+      "explanation": "Se conserva el adaptador ya revisado: resolución RA/WF antes del listado, request construido desde valores acreditados, causa interna con JsonIgnore y cancelación propagada; no publica ACL por sí solo."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalConsultaAdapter.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalConsultaAdapter.primary(:IContextoDocumentalRadicadoService,:IListaDocumentosRadicadosRepository)",
+      "sourceHash": "2bd1a406f5a180303c7a0ce057c883d671a099ea4007156125b0cda5ecdeb655",
+      "status": "passed",
+      "explanation": "Se conserva el adaptador ya revisado: resolución RA/WF antes del listado, request construido desde valores acreditados, causa interna con JsonIgnore y cancelación propagada; no publica ACL por sí solo."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalConsultaAdapter.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalConsultaAdapter.ConsultarDocumentosRelacionadosSolicitudAsync`0(:ContextoDocumentalRequest?,:int,:int,:CancellationToken)",
+      "sourceHash": "fe67897d407c2e9ce36444b62d4074849a7c8996227ef43f0394139a1c33ce90",
+      "status": "passed",
+      "explanation": "Se conserva el adaptador ya revisado: resolución RA/WF antes del listado, request construido desde valores acreditados, causa interna con JsonIgnore y cancelación propagada; no publica ACL por sí solo."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalErrorDescriptor.primary(:string,:string,:int)",
+      "sourceHash": "da49141c22b23ab5c21ca4c5a27646f43d57fd61d3eef373ca5de88563c9bdf1",
+      "status": "passed",
+      "explanation": "Constructor primario o record revisado: parámetros XML corresponden a la firma real y explican dependencias/propiedades. No se inventan campos ni se publica una excepción como dato HTTP."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalErrorCatalog.ResolverErrorSolicitud`0(:string)",
+      "sourceHash": "2d22bf11e06c3b69b68ad610e3987655e24aa6977147baa5e2d8d6ad8d49c5c6",
+      "status": "passed",
+      "explanation": "Switch cerrado de códigos públicos y HTTP 400/401/403/404/409/500; mensajes controlados en español y fallback interno, sin interpolar datos de entrada."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextErrorResponseFactory.primary(:ILogger<SolicitudDocumentalContextErrorResponseFactory>)",
+      "sourceHash": "4c72d5d3d990a2788e3aaa41f338e0cf06e43a98a6594da757d1fbfb5b8c4932",
+      "status": "passed",
+      "explanation": "Constructor primario o record revisado: parámetros XML corresponden a la firma real y explican dependencias/propiedades. No se inventan campos ni se publica una excepción como dato HTTP."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextErrorResponseFactory.CrearErrorSolicitud`0(:string,:string,:string,:Exception?,:int,:long)",
+      "sourceHash": "e005eaa18eee2c1d31bb14c1778a13ea6233b4e45a1232be1b7d7814dd5c7f6d",
+      "status": "passed",
+      "explanation": "Catálogo cerrado para mensaje/código/HTTP; reutiliza diagnóstico existente, lista permitida de causas Storage, sanitización de detalle controlado, causa secundaria separada y logs sin excepciones crudas."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextErrorResponseFactory.ObtenerEstadoHttpSolicitud`0(:AppResponses<SolicitudDocumentalContextResponseDto>)",
+      "sourceHash": "994239d289b1b11b87fea42652360c71a4075c57768fc72c1f2c5508cd54c825",
+      "status": "passed",
+      "explanation": "Convierte el sobre al HTTP del catálogo y conserva serialización local sin modificar opciones globales; éxito 200, fallo desde primer AppError controlado."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.ISolicitudDocumentalContextService.ConsultarContextoSolicitudAsync`0(:SolicitudDocumentalContextRequestDto?,:ClaimsPrincipal,:string,:CancellationToken)",
+      "sourceHash": "a0a7ab4b15b403c045f0b6bab6dae8856cc61356abe8562b9303f68649ee6691",
+      "status": "passed",
+      "explanation": "Se revisó la orquestación: claims únicos, referencias opcionales, responsabilidad/área/empresa, resolución RA/WF, listado reutilizado, ACL antes de identidad/conteos, límites y revalidación. Solo partial/empty; no OCR, originales ni escrituras."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextService.primary(:ISolicitudDocumentalConsultaAdapter,:IContextoDocumentalRadicadoService,:ISolicitudDocumentalContextRepository,:IPreparacionRespuestaRepository,:IContextoDocumentalRepository,:IListaDocumentosRadicadosRepository,:IStorageProcessingReadAuthorizationRepository,:IStorageProcessingIdentityResolver,:SolicitudDocumentalContextErrorResponseFactory,:ILogger<SolicitudDocumentalContextService>)",
+      "sourceHash": "0908fc24df186385b6ba5ff23633fe34a28290cb6cf124905586422a67481df4",
+      "status": "passed",
+      "explanation": "Constructor primario o record revisado: parámetros XML corresponden a la firma real y explican dependencias/propiedades. No se inventan campos ni se publica una excepción como dato HTTP."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextService.ConsultarContextoSolicitudAsync`0(:SolicitudDocumentalContextRequestDto?,:ClaimsPrincipal,:string,:CancellationToken)",
+      "sourceHash": "5a96989919430aac87419edd92128c57171e8643945bd4e87f8046d55c582809",
+      "status": "passed",
+      "explanation": "Se revisó la orquestación: claims únicos, referencias opcionales, responsabilidad/área/empresa, resolución RA/WF, listado reutilizado, ACL antes de identidad/conteos, límites y revalidación. Solo partial/empty; no OCR, originales ni escrituras."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextService.EsSolicitudValida`0(:SolicitudDocumentalContextRequestDto?,:string?)",
+      "sourceHash": "ede5eb7812d2dbf1aad4f84d99e12e4f137b412c61d04bfd8b00bf60565e7bc1",
+      "status": "passed",
+      "explanation": "Valida combinaciones por origen y rangos antes de negocio: respuesta opcional nullable y uint, tareas sin truncar, tipos/mode admitidos y presupuestos de salida; el nombre expresa la decisión booleana."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextService.ResolverRespuestaAutorizadaAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:int,:string,:CancellationToken)",
+      "sourceHash": "829478ae05fd43a7d26cf6a139f726134d26002d005c3c91bc8b7339a7ed4097",
+      "status": "passed",
+      "explanation": "Comprueba permiso de gestión de respuesta, identidad habilitada y empresa/área/responsable; consulta referencia exacta o radicado, rechaza inexistencia/ambigüedad/discordancia y nunca toma una fila arbitraria."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextService.ResolverGabineteRespuestaAsync`0(:SolicitudRespuestaContextoRow,:ContextoDocumentalRequest,:CancellationToken)",
+      "sourceHash": "ff75ff2670fc6548d844caf58f73cc5f37d32108ecc591914b10c94dd126be91",
+      "status": "passed",
+      "explanation": "Usa únicamente GABINETE/ID_IMAGEN de origen, valida ENLASE y referencias Workflow persistidas; rechaza tarea no representable en int y contrasta gabinete/radicado sin truncar BIGINT."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextService.ObtenerClaimUnico`0(:ClaimsPrincipal,:string)",
+      "sourceHash": "2799164cf4a32eb4e93bc3d730ee3c64f02d67fb7757e6ba4563c294a15bfc81",
+      "status": "passed",
+      "explanation": "Exige exactamente un claim de tipo literal no vacío y normaliza su valor; no mezcla usuario Gestión, DocuArchi ni radicador."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.RechazoContextoSolicitudException.primary(:string,:Exception?)",
+      "sourceHash": "793dca8478f16022578e965c7bc6d87b38367e02f221a748f3f4dee0ae8ad4a8",
+      "status": "passed",
+      "explanation": "Constructor primario o record revisado: parámetros XML corresponden a la firma real y explican dependencias/propiedades. No se inventan campos ni se publica una excepción como dato HTTP."
+    }
+  ]
+}

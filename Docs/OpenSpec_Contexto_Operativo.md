@@ -2,7 +2,7 @@
 
 Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMultiRepoContext.ps1`.
 
-- Updated: 2026-12-17 11:59:10 -05:00
+- Updated: 2026-12-17 19:24:33 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Context source: openspec/context/multi-repo-context.md
 - Repositories found: 9
@@ -51,7 +51,7 @@ Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMu
   - Remote(origin): https://github.com/miguelurueta/MiApp.Repository.git
 - MiApp.Services
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-  - Branch: main
+  - Branch: scrum-431-agente-redactor-respuesta-contratos
   - Remote(origin): https://github.com/miguelurueta/MiApp.Services.git
 
 ## Referencias

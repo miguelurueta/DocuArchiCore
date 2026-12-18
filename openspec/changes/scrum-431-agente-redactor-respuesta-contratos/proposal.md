@@ -1,6 +1,6 @@
 ## Why
 
-La tool de contexto de solicitud necesita un contrato propio de lectura, autorización y procedencia que reutilice el listado documental y el envelope transversal existentes. El prompt de Jira define una base por etapas, no un agente que redacte ni un OCR nuevo. Esta propuesta sigue en refinamiento: la identidad de entrada de D-01 requiere una decisión antes de congelar el contrato.
+La tool de contexto de solicitud necesita un contrato propio de lectura, autorización y procedencia que reutilice el listado documental y el envelope transversal existentes. El prompt de Jira define una base por etapas, no un agente que redacte ni un OCR nuevo. La identidad de esta base quedó definida con idRespuestaRadicado opcional. La implementación local existe; falta configurar identidad común para aprobar E2E positivo y cerrar documentación/revisión.
 
 ## What Changes
 
@@ -14,7 +14,7 @@ La tool de contexto de solicitud necesita un contrato propio de lectura, autoriz
 
 ### New Capabilities
 
-- jira-scrum-431: seguimiento del cambio y refinamiento de los requisitos de esta entrega. La especificación funcional permanece pendiente de D-01; la plantilla inicial no acredita aprobación ni implementación.
+- jira-scrum-431: seguimiento del cambio y refinamiento de los requisitos de esta entrega. La especificación incluye los tres orígenes y el contrato parcial; el cierre global y publicación permanecen pendientes.
 
 ### Modified Capabilities
 

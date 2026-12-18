@@ -1,3 +1,7 @@
+## Base HTTP incorporada
+
+Un único controller POST y frontera MVC propia; módulo DI conserva handler anterior. DTOs públicos en MiApp.DTOs; proyección del esquema existente en MiApp.Models; lectura QueryOptions en MiApp.Repository. Service consulta/autoriza RA, Workflow o respuesta, reutiliza listado legacy y ACL común, genera identidad opaca del núcleo y devuelve partial/empty sin OCR. Las funciones y rutas están en 04-Funciones-Resumen.md. No se ejecutó DDL, CI ni cambios a configuraciones personales.
+
 # Cambios técnicos — entrega interna
 
 Implementado en MiApp.Services: SolicitudDocumentalConsultaAdapter, su interfaz y el resultado interno ResultadoConsultaDocumentosSolicitud. Se conservan las dependencias existentes y se añade una clase con dos colaboradores, sin SQL ni paquetes nuevos. [Fuente y pruebas](Evidencias/Adaptador/README.md).

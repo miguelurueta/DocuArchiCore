@@ -6,22 +6,22 @@
   "flowRunId": "ce3bba9ee96e442b90f04edef916eaec",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-17T16:43:45.2982280Z",
-  "updatedAtUtc": "2026-12-17T21:32:58.394Z",
+  "updatedAtUtc": "2026-12-18T02:36:55.251Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
       "impact": "yes",
-      "impactType": "traceability_only",
-      "reason": "trazabilidad centralizada sin diff funcional",
+      "impactType": "implementation_required",
+      "reason": "Base contractual HTTP implementada y probada; commit local sin PR satélite publicado",
       "dependsOn": [],
       "branch": "scrum-431-agente-redactor-respuesta-contratos",
       "pr": {
         "url": "n/a",
         "number": null,
-        "state": "not_required"
+        "state": "planned"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "repo_build",
         "runId": "",
         "conclusion": "pending",
         "dependencySha": "",
@@ -35,7 +35,21 @@
       },
       "opsNew": "pending",
       "opsArchive": "pending",
-      "status": "tracked"
+      "status": "implementation_in_progress",
+      "localImplementation": {
+        "commit": "3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813",
+        "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Base-Http/resultado.json",
+        "publication": "local_commit_only",
+        "scope": "http_contractual_base"
+      },
+      "localValidation": {
+        "conclusion": "passed",
+        "execution": "local",
+        "sourceSha": "3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813",
+        "cases": 111,
+        "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Base-Http/resultado.json",
+        "scope": "http_production_with_persistence_doubles_composition_and_regression"
+      }
     },
     {
       "name": "DocuArchiCore",
@@ -127,37 +141,8 @@
     {
       "name": "MiApp.DTOs",
       "impact": "yes",
-      "impactType": "traceability_only",
-      "reason": "trazabilidad centralizada sin diff funcional",
-      "dependsOn": [],
-      "branch": "scrum-431-agente-redactor-respuesta-contratos",
-      "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "not_required"
-      },
-      "validation": {
-        "mode": "not_required",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": ""
-      },
-      "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
-      },
-      "opsNew": "pending",
-      "opsArchive": "pending",
-      "status": "tracked"
-    },
-    {
-      "name": "MiApp.Services",
-      "impact": "yes",
       "impactType": "implementation_required",
-      "reason": "Adaptador interno implementado y probado; commit local, sin PR satélite aún",
+      "reason": "Base contractual HTTP implementada y probada; commit local sin PR satélite publicado",
       "dependsOn": [],
       "branch": "scrum-431-agente-redactor-respuesta-contratos",
       "pr": {
@@ -182,37 +167,77 @@
       "opsArchive": "pending",
       "status": "implementation_in_progress",
       "localImplementation": {
-        "commit": "4f9b052d763df2fdf6f438bf56e3bb85626bcac5",
-        "base": "a9772ae6aae9fc7b9cd47cc44e9ad34bcb534036",
-        "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Adaptador/resultado.json",
+        "commit": "77d66d1559bac087c4544ee1e71bb3c6146c0219",
+        "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Base-Http/resultado.json",
         "publication": "local_commit_only",
-        "scope": "internal_adapter"
+        "scope": "http_contractual_base"
       },
       "localValidation": {
         "conclusion": "passed",
         "execution": "local",
-        "sourceSha": "4f9b052d763df2fdf6f438bf56e3bb85626bcac5",
-        "cases": 65,
-        "newCases": 22,
-        "existingCases": 43,
-        "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Adaptador/resultado.json",
-        "scope": "unit_and_focused_regression_only"
+        "sourceSha": "77d66d1559bac087c4544ee1e71bb3c6146c0219",
+        "cases": 111,
+        "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Base-Http/resultado.json",
+        "scope": "http_production_with_persistence_doubles_composition_and_regression"
+      }
+    },
+    {
+      "name": "MiApp.Services",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Base contractual HTTP implementada y probada; commit local sin PR satélite publicado",
+      "dependsOn": [],
+      "branch": "scrum-431-agente-redactor-respuesta-contratos",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "planned"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "implementation_in_progress",
+      "localImplementation": {
+        "commit": "62792b3e53e69f59fd4f57f92e648654a24860e9",
+        "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Base-Http/resultado.json",
+        "publication": "local_commit_only",
+        "scope": "http_contractual_base"
+      },
+      "localValidation": {
+        "conclusion": "passed",
+        "execution": "local",
+        "sourceSha": "62792b3e53e69f59fd4f57f92e648654a24860e9",
+        "cases": 111,
+        "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Base-Http/resultado.json",
+        "scope": "http_production_with_persistence_doubles_composition_and_regression"
       }
     },
     {
       "name": "MiApp.Repository",
       "impact": "yes",
-      "impactType": "traceability_only",
-      "reason": "trazabilidad centralizada sin diff funcional",
+      "impactType": "implementation_required",
+      "reason": "Base contractual HTTP implementada y probada; commit local sin PR satélite publicado",
       "dependsOn": [],
       "branch": "scrum-431-agente-redactor-respuesta-contratos",
       "pr": {
         "url": "n/a",
         "number": null,
-        "state": "not_required"
+        "state": "planned"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "repo_build",
         "runId": "",
         "conclusion": "pending",
         "dependencySha": "",
@@ -226,22 +251,36 @@
       },
       "opsNew": "pending",
       "opsArchive": "pending",
-      "status": "tracked"
+      "status": "implementation_in_progress",
+      "localImplementation": {
+        "commit": "18ddd53d0baa786055b5c18004300d363551718a",
+        "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Base-Http/resultado.json",
+        "publication": "local_commit_only",
+        "scope": "http_contractual_base"
+      },
+      "localValidation": {
+        "conclusion": "passed",
+        "execution": "local",
+        "sourceSha": "18ddd53d0baa786055b5c18004300d363551718a",
+        "cases": 111,
+        "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Base-Http/resultado.json",
+        "scope": "http_production_with_persistence_doubles_composition_and_regression"
+      }
     },
     {
       "name": "MiApp.Models",
       "impact": "yes",
-      "impactType": "traceability_only",
-      "reason": "trazabilidad centralizada sin diff funcional",
+      "impactType": "implementation_required",
+      "reason": "Base contractual HTTP implementada y probada; commit local sin PR satélite publicado",
       "dependsOn": [],
       "branch": "scrum-431-agente-redactor-respuesta-contratos",
       "pr": {
         "url": "n/a",
         "number": null,
-        "state": "not_required"
+        "state": "planned"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "repo_build",
         "runId": "",
         "conclusion": "pending",
         "dependencySha": "",
@@ -255,7 +294,21 @@
       },
       "opsNew": "pending",
       "opsArchive": "pending",
-      "status": "tracked"
+      "status": "implementation_in_progress",
+      "localImplementation": {
+        "commit": "c1f7d627b62e8403a361211a2f9811423b174730",
+        "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Base-Http/resultado.json",
+        "publication": "local_commit_only",
+        "scope": "http_contractual_base"
+      },
+      "localValidation": {
+        "conclusion": "passed",
+        "execution": "local",
+        "sourceSha": "c1f7d627b62e8403a361211a2f9811423b174730",
+        "cases": 111,
+        "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Base-Http/resultado.json",
+        "scope": "http_production_with_persistence_doubles_composition_and_regression"
+      }
     }
   ],
   "dependencyResolution": {
@@ -283,17 +336,30 @@
     "remoteVerifiedAtUtc": ""
   },
   "refinement": {
-    "status": "awaiting_input",
+    "status": "awaiting_configuration",
     "decision": "D-01",
-    "question": "¿Se admite solo radicado/contexto Workflow acreditados o también idSolicitud aislado con relación persistida a identificar?",
+    "question": "",
+    "inputDecision": {
+      "status": "optional_identifier_implemented",
+      "decision": "D-09",
+      "field": "idRespuestaRadicado",
+      "required": false,
+      "source": "Aclaración explícita del usuario: si puede ser pero no obligatorio",
+      "preserveExistingOrigins": [
+        "RADICACION",
+        "WORKFLOW"
+      ],
+      "implementationStatus": "implemented",
+      "note": "Fuente adicional ra_respuesta_radicado; no equivale a idSolicitud genérico ni completa el contrato HTTP."
+    },
     "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/02-Modelo-De-Requerimientos.md",
     "implementationStarted": true,
     "testsExecuted": true,
-    "scopeImplemented": "internal_adapter_only",
-    "httpImplemented": false,
+    "scopeImplemented": "http_contractual_base",
+    "httpImplemented": true,
     "taskProgress": {
-      "completed": 4,
-      "pending": 40
+      "completed": 27,
+      "pending": 17
     },
     "userSchemaReceived": {
       "table": "ra_respuesta_radicado",
@@ -303,8 +369,13 @@
     "textualFlow": {
       "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Diagramas/Flujo-Tecnico-Operacion.txt",
       "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Flujo-Textual/revision.json",
-      "status": "partial_current_code_reviewed",
+      "status": "working_tree_http_base_reviewed",
       "finalUpdateTask": "5.10"
+    },
+    "configurationDecision": {
+      "status": "awaiting_user_input",
+      "key": "DocumentProcessing:StorageIntegration:BaseScopes:DA",
+      "reason": "No mapping configurado y solo scopes sinteticos SCRUM-509 encontrados; no seleccionar uno arbitrariamente."
     }
   }
 }

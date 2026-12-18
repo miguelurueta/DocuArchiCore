@@ -1,0 +1,352 @@
+{
+  "issueKey": "SCRUM-431",
+  "status": "blocked_or_failed",
+  "startedAtUtc": "2026-12-18T02:01:40.595Z",
+  "hostingEnvironment": "Production",
+  "syntheticJwt": false,
+  "mocks": false,
+  "clonedDatabase": false,
+  "businessWritesExecuted": 0,
+  "sqlExecutedByRunner": "SELECT only",
+  "textPreparationIntegrated": false,
+  "realLogins": 1,
+  "exchanges": [
+    {
+      "name": "sin-autenticacion",
+      "request": {
+        "method": "POST",
+        "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+        "body": {}
+      },
+      "response": {
+        "httpStatus": 401,
+        "requestId": "0HNQSLBK9DT53:00000003",
+        "body": {
+          "success": false,
+          "message": "SOL_CTX_UNAUTHORIZED",
+          "data": {
+            "agentContext": {
+              "schemaVersion": "agent-context-v1",
+              "requestId": "0HNQSLBK9DT53:00000003",
+              "contextRequestId": "c8338052-f527-4f4a-9809-496d3d15e74b",
+              "contextStatus": "failed",
+              "warnings": [],
+              "missingData": [],
+              "limits": {
+                "truncated": false
+              },
+              "sources": []
+            },
+            "documents": [],
+            "sourceCoverage": {
+              "inventoryComplete": false,
+              "authorizedDocumentsEvaluated": 0,
+              "documentsReturned": 0,
+              "documentsWithFragments": 0,
+              "unpreparedDocuments": 0
+            },
+            "requestedLimits": {
+              "maxDocuments": 20,
+              "maxFragmentsPerDocument": 5,
+              "maxCharacters": 20000
+            }
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "rejected",
+            "RequestId": "0HNQSLBK9DT53:00000003",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "boundary",
+              "Operation": "AtenderConsultaDocumentalHttp",
+              "TechnicalCode": null,
+              "TechnicalDetail": null
+            }
+          },
+          "errors": [
+            {
+              "Type": "Validation",
+              "Code": "SOL_CTX_UNAUTHORIZED",
+              "Message": "Debe autenticarse para consultar el contexto.",
+              "UserMessage": "Debe autenticarse para consultar el contexto.",
+              "Field": null
+            }
+          ]
+        }
+      },
+      "expectedHttpStatus": 401,
+      "passed": true
+    },
+    {
+      "name": "request-sin-referencias",
+      "request": {
+        "method": "POST",
+        "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+        "body": {}
+      },
+      "response": {
+        "httpStatus": 400,
+        "requestId": "0HNQSLBK9DT53:00000004",
+        "body": {
+          "success": false,
+          "message": "SOL_CTX_INVALID_REQUEST",
+          "data": {
+            "agentContext": {
+              "schemaVersion": "agent-context-v1",
+              "requestId": "0HNQSLBK9DT53:00000004",
+              "contextRequestId": "163f01f4-8e46-4b15-88e4-d6427c1fcc6e",
+              "contextStatus": "failed",
+              "warnings": [],
+              "missingData": [],
+              "limits": {
+                "truncated": false
+              },
+              "sources": []
+            },
+            "documents": [],
+            "sourceCoverage": {
+              "inventoryComplete": false,
+              "authorizedDocumentsEvaluated": 0,
+              "documentsReturned": 0,
+              "documentsWithFragments": 0,
+              "unpreparedDocuments": 0
+            },
+            "requestedLimits": {
+              "maxDocuments": 20,
+              "maxFragmentsPerDocument": 5,
+              "maxCharacters": 20000
+            }
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "rejected",
+            "RequestId": "0HNQSLBK9DT53:00000004",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "validate",
+              "Operation": "ValidarConsultaDocumental",
+              "TechnicalCode": null,
+              "TechnicalDetail": null
+            }
+          },
+          "errors": [
+            {
+              "Type": "Validation",
+              "Code": "SOL_CTX_INVALID_REQUEST",
+              "Message": "Revise las referencias y los límites del contexto solicitado.",
+              "UserMessage": "Revise las referencias y los límites del contexto solicitado.",
+              "Field": null
+            }
+          ]
+        }
+      },
+      "expectedHttpStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "identificador-cero",
+      "request": {
+        "method": "POST",
+        "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+        "body": {
+          "idRespuestaRadicado": 0
+        }
+      },
+      "response": {
+        "httpStatus": 400,
+        "requestId": "0HNQSLBK9DT53:00000005",
+        "body": {
+          "success": false,
+          "message": "SOL_CTX_INVALID_REQUEST",
+          "data": {
+            "agentContext": {
+              "schemaVersion": "agent-context-v1",
+              "requestId": "0HNQSLBK9DT53:00000005",
+              "contextRequestId": "81c5838c-d399-4f55-8132-fa1e1d0e5c44",
+              "contextStatus": "failed",
+              "warnings": [],
+              "missingData": [],
+              "limits": {
+                "truncated": false
+              },
+              "sources": []
+            },
+            "documents": [],
+            "sourceCoverage": {
+              "inventoryComplete": false,
+              "authorizedDocumentsEvaluated": 0,
+              "documentsReturned": 0,
+              "documentsWithFragments": 0,
+              "unpreparedDocuments": 0
+            },
+            "requestedLimits": {
+              "maxDocuments": 20,
+              "maxFragmentsPerDocument": 5,
+              "maxCharacters": 20000
+            }
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "rejected",
+            "RequestId": "0HNQSLBK9DT53:00000005",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "validate",
+              "Operation": "ValidarConsultaDocumental",
+              "TechnicalCode": null,
+              "TechnicalDetail": null
+            }
+          },
+          "errors": [
+            {
+              "Type": "Validation",
+              "Code": "SOL_CTX_INVALID_REQUEST",
+              "Message": "Revise las referencias y los límites del contexto solicitado.",
+              "UserMessage": "Revise las referencias y los límites del contexto solicitado.",
+              "Field": null
+            }
+          ]
+        }
+      },
+      "expectedHttpStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "radicacion-sin-id-respuesta",
+      "request": {
+        "method": "POST",
+        "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+        "body": {
+          "radicado": "2600496700167",
+          "resolutionSource": "RADICACION",
+          "tipo": "entrante",
+          "limits": {
+            "maxDocuments": 2
+          }
+        }
+      },
+      "response": {
+        "httpStatus": 500,
+        "requestId": "0HNQSLBK9DT53:00000006",
+        "body": {
+          "success": false,
+          "message": "SOL_CTX_READ_FAILED",
+          "data": {
+            "agentContext": {
+              "schemaVersion": "agent-context-v1",
+              "requestId": "0HNQSLBK9DT53:00000006",
+              "contextRequestId": "8464a8e8-b3de-4773-b2a1-2d3df2dd6a2a",
+              "contextStatus": "failed",
+              "warnings": [],
+              "missingData": [],
+              "limits": {
+                "truncated": false
+              },
+              "sources": []
+            },
+            "documents": [],
+            "sourceCoverage": {
+              "inventoryComplete": false,
+              "authorizedDocumentsEvaluated": 0,
+              "documentsReturned": 0,
+              "documentsWithFragments": 0,
+              "unpreparedDocuments": 0
+            },
+            "requestedLimits": {
+              "maxDocuments": 20,
+              "maxFragmentsPerDocument": 5,
+              "maxCharacters": 20000
+            }
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "0HNQSLBK9DT53:00000006",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "read-rows",
+              "Operation": "ConsultarFilasDocumentales",
+              "TechnicalCode": null,
+              "TechnicalDetail": null
+            }
+          },
+          "errors": [
+            {
+              "Type": "Technical",
+              "Code": "SOL_CTX_READ_FAILED",
+              "Message": "No se pudo completar la consulta del contexto documental.",
+              "UserMessage": "No se pudo completar la consulta del contexto documental.",
+              "Field": null
+            }
+          ]
+        }
+      },
+      "expectedHttpStatus": 200,
+      "passed": false
+    }
+  ],
+  "snapshots": [],
+  "gaps": [
+    "STORAGE_SCOPE_AMBIGUOUS"
+  ],
+  "runnerSha256": "2dce089fccda4d652eb48767d4f94a91f86aae1cf8a8efa4184bfa1644106e66",
+  "runtimeHashes": {
+    "DocuArchi.Api": "2d7a6b42193f1d2acbd5d836bbd7977a6a312603590d015f21da6daffddeec86",
+    "MiApp.Services": "1fa7247e69165bd2307a86405769a756141aeb91f2adbf06bf6ad69d756dbc24",
+    "MiApp.Repository": "bcbb96e5e2cf4ecaaa23fbfd4489fe837624a1ef9ba11f92e1cf9dc437ded849",
+    "MiApp.Models": "99b571604dd7efaa7b71a7f8a764a98fddd1a1d16fd3ffcd30ceaf55750e6189",
+    "MiApp.DTOs": "fd0f9af9784cc8e0315e3b0e15783186cbe162d1fc7d6511a5f0dd5145f6f4a7"
+  },
+  "actor": {
+    "usuarioId": 141,
+    "idUsuarioRadicador": 27,
+    "idUsuarioDa": 4
+  },
+  "snapshotBefore": {
+    "sha256": "dc2ec80feb15fe8a6ed3a1087e6180f883ed42a5ab822a29c12734ee8ca6ac6d",
+    "selectedRadicado": "2600496700167",
+    "tables": [
+      "CONTABIL",
+      "ra_respuesta_radicado",
+      "ra_rad_estados_modulo_radicacion"
+    ],
+    "rowsPerTable": [
+      2,
+      0,
+      1
+    ],
+    "authorizedFixtureDocumentIds": [
+      19262,
+      19263
+    ]
+  },
+  "fixture": {
+    "radicado": "2600496700167",
+    "tipo": "entrante",
+    "gabinete": "CONTABIL"
+  },
+  "errorCode": "CONTROLLED_RUNNER_FAILURE",
+  "snapshotAfter": {
+    "sha256": "dc2ec80feb15fe8a6ed3a1087e6180f883ed42a5ab822a29c12734ee8ca6ac6d",
+    "rowsPerTable": [
+      2,
+      0,
+      1
+    ]
+  },
+  "businessSnapshotUnchanged": true,
+  "ownedHostStopped": true,
+  "finishedAtUtc": "2026-12-18T02:02:36.861Z"
+}

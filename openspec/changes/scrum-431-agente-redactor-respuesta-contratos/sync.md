@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-431`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | base HTTP en commit local; E2E positivo pendiente | pending | pending | pending | implementation_in_progress |
 | DocuArchiCore | yes | implementation_required | OpenSpec y refinamiento SCRUM-431 | done | https://github.com/miguelurueta/DocuArchiCore/pull/817 | pending | pr_created |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | adaptador interno implementado y probado; commit local | pending | n/a | pending | implementation_in_progress |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | base HTTP en commit local; E2E positivo pendiente | pending | pending | pending | implementation_in_progress |
+| MiApp.Services | yes | implementation_required | base HTTP en commit local; E2E positivo pendiente | pending | pending | pending | implementation_in_progress |
+| MiApp.Repository | yes | implementation_required | base HTTP en commit local; E2E positivo pendiente | pending | pending | pending | implementation_in_progress |
+| MiApp.Models | yes | implementation_required | base HTTP en commit local; E2E positivo pendiente | pending | pending | pending | implementation_in_progress |
 
 ## Operating Rule
 

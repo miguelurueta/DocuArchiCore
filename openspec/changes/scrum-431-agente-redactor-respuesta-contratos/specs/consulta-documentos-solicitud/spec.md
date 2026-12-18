@@ -29,6 +29,6 @@ El adaptador MUST conservar los resultados legacy completos y las causas origina
 ### Requirement: Aislamiento de preparación y frontera pública
 El adaptador MUST limitarse a resolución y listado. No registra DI HTTP en esta etapa, no inicia OCR ni indexación, no abre originales y no retorna datos como respuesta HTTP. Los totales legacy son candidatos internos: la futura API deberá acreditar ACL y cobertura antes de exponerlos.
 
-#### Scenario: Contrato HTTP aún pendiente
+#### Scenario: El adaptador conserva su responsabilidad interna
 - **WHEN** solo se integra el adaptador interno
-- **THEN** la tarea de controller/request HTTP y la decisión D-01 permanecen pendientes; las pruebas con dobles no se reportan como E2E
+- **THEN** ese resultado interno no se publica directamente como contrato HTTP; la frontera y el servicio de solicitud componen el envelope y las pruebas con dobles no se reportan como E2E

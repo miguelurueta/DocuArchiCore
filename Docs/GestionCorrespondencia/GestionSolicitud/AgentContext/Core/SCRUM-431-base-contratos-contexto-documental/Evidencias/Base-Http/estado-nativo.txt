@@ -1,0 +1,30 @@
+Codex agent hint [orchestrate:status] SCRUM-431
+  - Usa subagente mini para exploracion, resumen Jira/OpenSpec, clasificacion de impacto, analisis focal de repos, logs, pruebas focales y documentacion tecnica.
+  - Usa agente principal para Jira/Git/GitHub, PRs, archive, decisiones multi-repo, validacion final y cierre del flujo.
+  - Politica operativa: Docs/Codex-Agent-Strategy.md
+  - Nota: el script no controla el modelo de Codex; solo orienta su uso.
+OPSXJ Orchestrated Status: SCRUM-431
+Change: scrum-431-agente-redactor-respuesta-contratos
+Lifecycle: active
+Status: BLOCKED
+Next action: Completar PR Composition Strategy en design.md.
+
+Checks:
+[PASS] openspec_artifacts: Required OpenSpec artifacts exist.
+[FAIL] tasks: tasks.md has 17 pending task(s).
+[FAIL] openspec_review: OpenSpec review confirmation is missing.
+[FAIL] pr_composition_strategy: Strategy remains pending. Final integration PR remains pending. Full reconstruct policy remains pending. PR Plan only contains placeholder rows. Final integration PR must declare Validation Mode full_reconstruct.
+[PASS] validation_evidence: No validation evidence is required by PR Composition Strategy.
+[PASS] sync: sync.md has 8 repo row(s).
+[PENDING] required_prs: 6 required PR(s) are not merged or could not be confirmed.
+[PENDING] local_delivery: local_delivery_pending: required before final Jira closure.
+
+Repos:
+- DocuArchi.Api: implementation_required, PR missing
+- DocuArchiCore: implementation_required, PR unknown
+- DocuArchiCore.Abstractions: no_code_change, PR not_required
+- DocuArchiCore.Web: no_code_change, PR not_required
+- MiApp.DTOs: implementation_required, PR missing
+- MiApp.Services: implementation_required, PR missing
+- MiApp.Repository: implementation_required, PR missing
+- MiApp.Models: implementation_required, PR missing

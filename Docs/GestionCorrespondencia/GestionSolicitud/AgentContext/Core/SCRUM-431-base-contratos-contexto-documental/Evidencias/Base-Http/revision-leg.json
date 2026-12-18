@@ -1,0 +1,232 @@
+{
+  "status": "passed",
+  "repositories": [
+    {
+      "name": "DocuArchi.Api",
+      "baseSha": "2ea8e6320aa6717ca2c2d1c71dea9118566f374d",
+      "head": "3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "baseSha": "458ab02046eaf03faeda10389dcf634045275950",
+      "head": "77d66d1559bac087c4544ee1e71bb3c6146c0219"
+    },
+    {
+      "name": "MiApp.Models",
+      "baseSha": "e67109e42d421554c197775cc8c4fa557b548064",
+      "head": "c1f7d627b62e8403a361211a2f9811423b174730"
+    },
+    {
+      "name": "MiApp.Repository",
+      "baseSha": "6c2a018bc057efcb6397faa5e412d5367785ff40",
+      "head": "18ddd53d0baa786055b5c18004300d363551718a"
+    },
+    {
+      "name": "MiApp.Services",
+      "baseSha": "a9772ae6aae9fc7b9cd47cc44e9ad34bcb534036",
+      "head": "62792b3e53e69f59fd4f57f92e648654a24860e9"
+    }
+  ],
+  "members": [
+    {
+      "id": "DocuArchi.Api:Controllers/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextController.cs:DocuArchi.Api.Controllers.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextController.primary(:ISolicitudDocumentalContextService)",
+      "sourceHash": "82b4aa0353ce4b8d26b4335bb1c97ae5187baf4323c25173df2ea3eb7f4793c2",
+      "nombre": "SolicitudDocumentalContextController",
+      "line": 12
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextController.cs:DocuArchi.Api.Controllers.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextController.ConsultarContextoDocumentalSolicitudAsync`0(:SolicitudDocumentalContextRequestDto,:CancellationToken)",
+      "sourceHash": "4bcb517a484417322b58a34f0790bca1430b966041b1e650ef962e9440a9bbd9",
+      "nombre": "ConsultarContextoDocumentalSolicitudAsync",
+      "line": 22
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/DependencyInjection/SolicitudDocumentalContextServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.SolicitudDocumentalContextServiceCollectionExtensions.AgregarContextoDocumentalSolicitud`0(this:IServiceCollection,:IConfiguration)",
+      "sourceHash": "f8bc9f9200751207a7f57286d92aeb22383c896b92d8282d5e643de1cd703347",
+      "nombre": "AgregarContextoDocumentalSolicitud",
+      "line": 17
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/DependencyInjection/SolicitudDocumentalContextServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.SolicitudDocumentalContextServiceCollectionExtensions.CrearHandlerAnteriorSolicitud`0(:IServiceProvider,:ServiceDescriptor?)",
+      "sourceHash": "daf01461ab9a9ba10442767147c9a54cbbc0ba22e0c08832e173046c85321cc4",
+      "nombre": "CrearHandlerAnteriorSolicitud",
+      "line": 35
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/FronteraHttpSolicitudDocumental.cs:DocuArchi.Api.Infrastructure.GestionCorrespondencia.GestionSolicitud.AgentContext.FronteraHttpSolicitudDocumental.primary(:SolicitudDocumentalContextErrorResponseFactory)",
+      "sourceHash": "4cce8b4a49544e2f7d7a80654333c164bbfec08f82c8f0f99f560e91d45ac88e",
+      "nombre": "FronteraHttpSolicitudDocumental",
+      "line": 12
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/FronteraHttpSolicitudDocumental.cs:DocuArchi.Api.Infrastructure.GestionCorrespondencia.GestionSolicitud.AgentContext.FronteraHttpSolicitudDocumental.OnResourceExecutionAsync`0(:ResourceExecutingContext,:ResourceExecutionDelegate)",
+      "sourceHash": "82a4147069d6d9ea5611f31ad94f2d2c4df1c83ac5320e994c80160a59d7e978",
+      "nombre": "OnResourceExecutionAsync",
+      "line": 22
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/FronteraHttpSolicitudDocumental.cs:DocuArchi.Api.Infrastructure.GestionCorrespondencia.GestionSolicitud.AgentContext.FronteraHttpSolicitudDocumental.OnActionExecutionAsync`0(:ActionExecutingContext,:ActionExecutionDelegate)",
+      "sourceHash": "a798742078d8e7a3e29296d52cb01cbcf0578187fb5b68cb3a6ff6cb23cd4f52",
+      "nombre": "OnActionExecutionAsync",
+      "line": 39
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/FronteraHttpSolicitudDocumental.cs:DocuArchi.Api.Infrastructure.GestionCorrespondencia.GestionSolicitud.AgentContext.FronteraHttpSolicitudDocumental.OnExceptionAsync`0(:ExceptionContext)",
+      "sourceHash": "072ded2bde6661ec847f2c6cd97071c25256ce7664ad9b3c0974707b1d1744de",
+      "nombre": "OnExceptionAsync",
+      "line": 55
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/FronteraHttpSolicitudDocumental.cs:DocuArchi.Api.Infrastructure.GestionCorrespondencia.GestionSolicitud.AgentContext.FronteraHttpSolicitudDocumental.ObtenerCorrelacionSolicitud`0(:HttpContext)",
+      "sourceHash": "eabcf1fab9684c70ee61853a0b1ebb2f5e25b09d856e6223bbb06c27d907165c",
+      "nombre": "ObtenerCorrelacionSolicitud",
+      "line": 70
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/FronteraHttpSolicitudDocumental.cs:DocuArchi.Api.Infrastructure.GestionCorrespondencia.GestionSolicitud.AgentContext.FronteraHttpSolicitudDocumental.PrepararRespuestaSolicitud`0(:HttpContext)",
+      "sourceHash": "5f9f43be6b972a784dc727be7d3095dd07f38023895c28af208fda1cef88e42c",
+      "nombre": "PrepararRespuestaSolicitud",
+      "line": 80
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/FronteraHttpSolicitudDocumental.cs:DocuArchi.Api.Infrastructure.GestionCorrespondencia.GestionSolicitud.AgentContext.FronteraHttpSolicitudDocumental.CrearResultadoSolicitud`0(:AppResponses<SolicitudDocumentalContextResponseDto>)",
+      "sourceHash": "248b3a4f50b646cb2707582c6849afa933d7ee5806a92628f3716013d50ee832",
+      "nombre": "CrearResultadoSolicitud",
+      "line": 89
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/ResultadoAutorizacionSolicitudDocumental.cs:DocuArchi.Api.Infrastructure.GestionCorrespondencia.GestionSolicitud.AgentContext.ResultadoAutorizacionSolicitudDocumental.primary(:IAuthorizationMiddlewareResultHandler)",
+      "sourceHash": "86a3654fb3ceb6ef6389f9d9f3a3b1b16d6d6156bbdffbe3e6e9ad4a3632151d",
+      "nombre": "ResultadoAutorizacionSolicitudDocumental",
+      "line": 12
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/ResultadoAutorizacionSolicitudDocumental.cs:DocuArchi.Api.Infrastructure.GestionCorrespondencia.GestionSolicitud.AgentContext.ResultadoAutorizacionSolicitudDocumental.HandleAsync`0(:RequestDelegate,:HttpContext,:AuthorizationPolicy,:PolicyAuthorizationResult)",
+      "sourceHash": "5d05bdc2a99c5bf62385d55e02210476e2c4b0fb4636c274492ac4d7bf6b390b",
+      "nombre": "HandleAsync",
+      "line": 21
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.ISolicitudDocumentalContextRepository.ConsultarContextosRespuestaAsync`0(:string?,:long?,:string,:CancellationToken)",
+      "sourceHash": "8cba9501f0aca7febd671d6d15455f3422734f57aa4b9a242b347ccf0982585c",
+      "nombre": "ConsultarContextosRespuestaAsync",
+      "line": 16
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextRepository.primary(:IDapperCrudEngine)",
+      "sourceHash": "da4ce969a1c3dfdeb978561f184a099d90eeb1bd16d0f7bca5fe09dacbf53854",
+      "nombre": "SolicitudDocumentalContextRepository",
+      "line": 22
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextRepository.ConsultarContextosRespuestaAsync`0(:string?,:long?,:string,:CancellationToken)",
+      "sourceHash": "dc4eb5bde78f867e4247c3b01b4c0ca0bef157612dfb566ba1c330b355cc3230",
+      "nombre": "ConsultarContextosRespuestaAsync",
+      "line": 30
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalConsultaAdapter.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.ResultadoConsultaDocumentosSolicitud.primary(:bool,:string,:ContextoDocumentalServiceResult?,:AppResponses<ListaDocumentosRadicadosQueryResultDto>?,:Exception?)",
+      "sourceHash": "127f5b6b1b102040cde82dce64c11a5678316a2711c5e2005b633c19539ffeb9",
+      "nombre": "ResultadoConsultaDocumentosSolicitud",
+      "line": 16
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalConsultaAdapter.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.ISolicitudDocumentalConsultaAdapter.ConsultarDocumentosRelacionadosSolicitudAsync`0(:ContextoDocumentalRequest?,:int,:int,:CancellationToken)",
+      "sourceHash": "f94c9f0f70b530c2face81902db8cf0074ac7ce8b9c3dc88898df9a5c5992f45",
+      "nombre": "ConsultarDocumentosRelacionadosSolicitudAsync",
+      "line": 32
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalConsultaAdapter.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalConsultaAdapter.primary(:IContextoDocumentalRadicadoService,:IListaDocumentosRadicadosRepository)",
+      "sourceHash": "2bd1a406f5a180303c7a0ce057c883d671a099ea4007156125b0cda5ecdeb655",
+      "nombre": "SolicitudDocumentalConsultaAdapter",
+      "line": 40
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalConsultaAdapter.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalConsultaAdapter.ConsultarDocumentosRelacionadosSolicitudAsync`0(:ContextoDocumentalRequest?,:int,:int,:CancellationToken)",
+      "sourceHash": "fe67897d407c2e9ce36444b62d4074849a7c8996227ef43f0394139a1c33ce90",
+      "nombre": "ConsultarDocumentosRelacionadosSolicitudAsync",
+      "line": 50
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalErrorDescriptor.primary(:string,:string,:int)",
+      "sourceHash": "da49141c22b23ab5c21ca4c5a27646f43d57fd61d3eef373ca5de88563c9bdf1",
+      "nombre": "SolicitudDocumentalErrorDescriptor",
+      "line": 16
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalErrorCatalog.ResolverErrorSolicitud`0(:string)",
+      "sourceHash": "2d22bf11e06c3b69b68ad610e3987655e24aa6977147baa5e2d8d6ad8d49c5c6",
+      "nombre": "ResolverErrorSolicitud",
+      "line": 24
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextErrorResponseFactory.primary(:ILogger<SolicitudDocumentalContextErrorResponseFactory>)",
+      "sourceHash": "4c72d5d3d990a2788e3aaa41f338e0cf06e43a98a6594da757d1fbfb5b8c4932",
+      "nombre": "SolicitudDocumentalContextErrorResponseFactory",
+      "line": 39
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextErrorResponseFactory.CrearErrorSolicitud`0(:string,:string,:string,:Exception?,:int,:long)",
+      "sourceHash": "e005eaa18eee2c1d31bb14c1778a13ea6233b4e45a1232be1b7d7814dd5c7f6d",
+      "nombre": "CrearErrorSolicitud",
+      "line": 49
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextErrorResponseFactory.ObtenerEstadoHttpSolicitud`0(:AppResponses<SolicitudDocumentalContextResponseDto>)",
+      "sourceHash": "994239d289b1b11b87fea42652360c71a4075c57768fc72c1f2c5508cd54c825",
+      "nombre": "ObtenerEstadoHttpSolicitud",
+      "line": 84
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.ISolicitudDocumentalContextService.ConsultarContextoSolicitudAsync`0(:SolicitudDocumentalContextRequestDto?,:ClaimsPrincipal,:string,:CancellationToken)",
+      "sourceHash": "a0a7ab4b15b403c045f0b6bab6dae8856cc61356abe8562b9303f68649ee6691",
+      "nombre": "ConsultarContextoSolicitudAsync",
+      "line": 33
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextService.primary(:ISolicitudDocumentalConsultaAdapter,:IContextoDocumentalRadicadoService,:ISolicitudDocumentalContextRepository,:IPreparacionRespuestaRepository,:IContextoDocumentalRepository,:IListaDocumentosRadicadosRepository,:IStorageProcessingReadAuthorizationRepository,:IStorageProcessingIdentityResolver,:SolicitudDocumentalContextErrorResponseFactory,:ILogger<SolicitudDocumentalContextService>)",
+      "sourceHash": "0908fc24df186385b6ba5ff23633fe34a28290cb6cf124905586422a67481df4",
+      "nombre": "SolicitudDocumentalContextService",
+      "line": 48
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextService.ConsultarContextoSolicitudAsync`0(:SolicitudDocumentalContextRequestDto?,:ClaimsPrincipal,:string,:CancellationToken)",
+      "sourceHash": "5a96989919430aac87419edd92128c57171e8643945bd4e87f8046d55c582809",
+      "nombre": "ConsultarContextoSolicitudAsync",
+      "line": 63
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextService.EsSolicitudValida`0(:SolicitudDocumentalContextRequestDto?,:string?)",
+      "sourceHash": "ede5eb7812d2dbf1aad4f84d99e12e4f137b412c61d04bfd8b00bf60565e7bc1",
+      "nombre": "EsSolicitudValida",
+      "line": 214
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextService.ResolverRespuestaAutorizadaAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:int,:string,:CancellationToken)",
+      "sourceHash": "829478ae05fd43a7d26cf6a139f726134d26002d005c3c91bc8b7339a7ed4097",
+      "nombre": "ResolverRespuestaAutorizadaAsync",
+      "line": 237
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextService.ResolverGabineteRespuestaAsync`0(:SolicitudRespuestaContextoRow,:ContextoDocumentalRequest,:CancellationToken)",
+      "sourceHash": "ff75ff2670fc6548d844caf58f73cc5f37d32108ecc591914b10c94dd126be91",
+      "nombre": "ResolverGabineteRespuestaAsync",
+      "line": 268
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextService.ObtenerClaimUnico`0(:ClaimsPrincipal,:string)",
+      "sourceHash": "2799164cf4a32eb4e93bc3d730ee3c64f02d67fb7757e6ba4563c294a15bfc81",
+      "nombre": "ObtenerClaimUnico",
+      "line": 293
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.RechazoContextoSolicitudException.primary(:string,:Exception?)",
+      "sourceHash": "793dca8478f16022578e965c7bc6d87b38367e02f221a748f3f4dee0ae8ad4a8",
+      "nombre": "RechazoContextoSolicitudException",
+      "line": 303
+    }
+  ],
+  "exclusions": [],
+  "findings": []
+}

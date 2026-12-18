@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-12-17 11:56:50 -05:00
+- Generated: 2026-12-17 19:22:51 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -44,7 +44,7 @@
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
 - Branch: scrum-431-agente-redactor-respuesta-contratos
-- Last commit: 39d2b2636 | 2026-12-17
+- Last commit: 05f31e485 | 2026-12-17
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -360,8 +360,8 @@
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-- Branch: main
-- Last commit: a9772ae | 2026-12-17
+- Branch: scrum-431-agente-redactor-respuesta-contratos
+- Last commit: 4f9b052 | 2026-12-17
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:

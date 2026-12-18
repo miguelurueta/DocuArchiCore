@@ -1,10 +1,15 @@
-# Resumen de funciones — alcance implementado
+# Resumen de funciones — SCRUM-431
+
+Rutas desde el coordinador. Versión de trabajo de la base HTTP; evidencia por archivo en [resultado.json](Evidencias/Base-Http/resultado.json).
 
 | Repo | Ruta | Función | Responsabilidad |
 |---|---|---|---|
-| MiApp.Services | Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalConsultaAdapter.cs | ResultadoConsultaDocumentosSolicitud(...) | Conservar resultado y diagnóstico interno sin serializar datos/cause. |
-| MiApp.Services | Misma ruta | ISolicitudDocumentalConsultaAdapter.ConsultarDocumentosRelacionadosSolicitudAsync(...) | Contrato interno de consulta con paginación y cancelación. |
-| MiApp.Services | Misma ruta | SolicitudDocumentalConsultaAdapter(...) | Inyectar resolutor existente y listado legacy. |
-| MiApp.Services | Misma ruta | SolicitudDocumentalConsultaAdapter.ConsultarDocumentosRelacionadosSolicitudAsync(...) | Resolver y autorizar contexto, construir DTO canónico y conservar fallos/cancelación. |
+| MiApp.Repository | `../MiApp.Repository/Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextRepository.cs` | `ConsultarContextosRespuestaAsync` | Lectura parametrizada de candidatas |
+| MiApp.Services | `../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs` | `ResolverErrorSolicitud`, `CrearErrorSolicitud`, `ObtenerEstadoHttpSolicitud` | Resolución, listado, autorización y proyección segura |
+| MiApp.Services | `../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs` | `ConsultarContextoSolicitudAsync`, `EsSolicitudValida`, `ResolverRespuestaAutorizadaAsync`, `ResolverGabineteRespuestaAsync`, `ObtenerClaimUnico` | Resolución, listado, autorización y proyección segura |
+| DocuArchi.Api | `../DocuArchi.Api/Controllers/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextController.cs` | `ConsultarContextoDocumentalSolicitudAsync` | Frontera HTTP, autorización o composición modular |
+| DocuArchi.Api | `../DocuArchi.Api/Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/FronteraHttpSolicitudDocumental.cs` | `OnResourceExecutionAsync`, `OnActionExecutionAsync`, `OnExceptionAsync`, `ObtenerCorrelacionSolicitud`, `PrepararRespuestaSolicitud`, `CrearResultadoSolicitud` | Frontera HTTP, autorización o composición modular |
+| DocuArchi.Api | `../DocuArchi.Api/Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/ResultadoAutorizacionSolicitudDocumental.cs` | `HandleAsync` | Frontera HTTP, autorización o composición modular |
+| DocuArchi.Api | `../DocuArchi.Api/Infrastructure/DependencyInjection/SolicitudDocumentalContextServiceCollectionExtensions.cs` | `AgregarContextoDocumentalSolicitud`, `CrearHandlerAnteriorSolicitud` | Frontera HTTP, autorización o composición modular |
 
-[Firmas, parámetros y retornos](04-Funciones.md), [revisión por miembro/hash](Evidencias/Adaptador/revision-semantica-leg.json). El código de API y otros componentes de la entrega global aún no forma parte de este inventario implementado.
+Adaptador previo: `../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalConsultaAdapter.cs` → `ConsultarDocumentosRelacionadosSolicitudAsync`. Reutilización y callbacks detallados en el [flujo TXT](Diagramas/Flujo-Tecnico-Operacion.txt).
