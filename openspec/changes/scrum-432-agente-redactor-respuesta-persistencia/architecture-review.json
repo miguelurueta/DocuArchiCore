@@ -252,11 +252,22 @@
     }
   ],
   "remoteCiReview": {
-    "repo": "MiApp.Models",
-    "commit": "7bd744e82a6191ecf6869f468a9f902bee3492a9",
-    "runId": "50389630412",
-    "conclusion": "success",
-    "scope": "repo_build",
-    "tests": "skipped in satellite workflow; local tests and final Core validation separate"
+    "status": "in_progress",
+    "models": {
+      "head": "7bd744e82a6191ecf6869f468a9f902bee3492a9",
+      "runId": "50389630412",
+      "conclusion": "success",
+      "mergeSha": "70ea266f8167b74fb654b87640e9ec8b5de213e5"
+    },
+    "repository": {
+      "head": "6ed4c49dd1801191bcf25122cfdf8c4333217241",
+      "runId": "50393909762",
+      "conclusion": "pending",
+      "pr": 241
+    },
+    "core": {
+      "pr": 820,
+      "conclusion": "pending"
+    }
   }
 }

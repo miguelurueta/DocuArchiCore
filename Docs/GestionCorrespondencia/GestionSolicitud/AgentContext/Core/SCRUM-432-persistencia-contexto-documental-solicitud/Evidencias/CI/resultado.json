@@ -1,0 +1,97 @@
+{
+  "issueKey": "SCRUM-432",
+  "status": "in_progress",
+  "updatedAtUtc": "2026-12-18T21:43:01.397Z",
+  "requireSuccessBeforeMerge": true,
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "reviewedSourceSha": null,
+      "pr": {
+        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/820",
+        "number": 820,
+        "state": "pr_created"
+      },
+      "validation": {
+        "mode": "full_reconstruct",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      }
+    },
+    {
+      "repo": "MiApp.Repository",
+      "reviewedSourceSha": "6ed4c49dd1801191bcf25122cfdf8c4333217241",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/241",
+        "number": 241,
+        "state": "open"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "50393909762",
+        "conclusion": "pending",
+        "dependencySha": "70ea266f8167b74fb654b87640e9ec8b5de213e5",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": "Esperar CI de Repository sobre 6ed4c49dd1801191bcf25122cfdf8c4333217241 antes de merge."
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      }
+    },
+    {
+      "repo": "MiApp.Models",
+      "reviewedSourceSha": "7bd744e82a6191ecf6869f468a9f902bee3492a9",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/157",
+        "number": 157,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "50389630412",
+        "conclusion": "success",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "2026-12-18T21:30:02.923Z",
+        "errorCode": "",
+        "nextAction": "Autorizar merge de PR157 para habilitar Repository.",
+        "reviewedHead": "7bd744e82a6191ecf6869f468a9f902bee3492a9",
+        "runUrl": "https://github.com/miguelurueta/MiApp.Models/actions/runs/50389630412",
+        "remoteEvidence": {
+          "workflow": "Multi Repo Backend Build",
+          "reconstruct": "success",
+          "checkoutChangedRef": "success",
+          "restore": "success",
+          "build": "success",
+          "backendTests": "skipped",
+          "scope": "repo_build; no sustituye pruebas locales ni reconstruccion y tests finales de Core"
+        }
+      },
+      "merge": {
+        "sha": "70ea266f8167b74fb654b87640e9ec8b5de213e5",
+        "mergedAtUtc": "2026-12-18T21:41:02.125Z"
+      }
+    }
+  ],
+  "reconstruction": {
+    "coordinator": "DocuArchiCore",
+    "repositoryCount": 7,
+    "status": "pending",
+    "manifest": "openspec/changes/scrum-432-agente-redactor-respuesta-persistencia/build-manifest.json"
+  },
+  "localTests": {
+    "focal": 21,
+    "regression431": 77,
+    "livePersistenceSteps": 21,
+    "liveBoundary": "MySQL real y documento CORRESPO existente, referencias fixture expresas; sin OCR ni lector preparado integrado."
+  }
+}
