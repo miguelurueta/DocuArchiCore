@@ -6,40 +6,40 @@
   "flowRunId": "ce3bba9ee96e442b90f04edef916eaec",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-17T16:43:45.2982280Z",
-  "updatedAtUtc": "2026-12-18T14:37:07.760Z",
+  "updatedAtUtc": "2026-12-18T14:46:15.209Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
       "impact": "yes",
       "impactType": "implementation_required",
-      "reason": "Base contractual HTTP implementada y probada; commit local sin PR satélite publicado",
+      "reason": "Implementación integrada en main después de CI remoto exitoso en el SHA revisado.",
       "dependsOn": [],
       "branch": "scrum-431-agente-redactor-respuesta-contratos",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/278",
+        "number": 278,
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
+        "runId": "50316801375",
+        "conclusion": "success",
+        "dependencySha": "3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813",
+        "lastCheckedAtUtc": "2026-12-18T14:46:15.201Z",
         "errorCode": "",
         "nextAction": ""
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "846237314b9870ed97eddf604f69a853d1a9ab06",
+        "mergedAtUtc": "2026-12-18T14:45:22Z"
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "implementation_in_progress",
+      "status": "merged",
       "localImplementation": {
         "commit": "3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813",
         "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Continuacion-Final/resultado.json",
-        "publication": "local_commit_only",
+        "publication": "merged",
         "scope": "http_contractual_base"
       },
       "localValidation": {
@@ -52,7 +52,8 @@
       },
       "remoteCi": {
         "repo": "DocuArchi.Api",
-        "status": "in_progress",
+        "status": "completed",
+        "conclusion": "success",
         "runId": 50316801375,
         "headSha": "3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813",
         "url": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/50316801375"
@@ -75,7 +76,7 @@
         "runId": "50237466800",
         "conclusion": "success",
         "dependencySha": "e04c4aad7de3ab4605ac554b13d377b568357d05",
-        "lastCheckedAtUtc": "2026-12-18T14:37:07.760Z",
+        "lastCheckedAtUtc": "2026-12-18T14:46:15.209Z",
         "errorCode": "",
         "nextAction": ""
       },
@@ -95,7 +96,14 @@
         "functionalSha": "e04c4aad7de3ab4605ac554b13d377b568357d05",
         "manifestDigest": "sha256:abb03d8b538a9c587ba0949ab3042efe5125c2f43cbeab4f33bfadc8d2c41de7",
         "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/50237466800",
-        "toolingRunId": 50237466774
+        "toolingRunId": 50237466774,
+        "latestSubmittedGate": {
+          "headSha": "821c57d30fe9ae7c34a561a12863eb5585d17fa1",
+          "backendRunId": 50315817187,
+          "toolingRunId": 50315816830,
+          "conclusion": "success",
+          "note": "Se verificará nuevamente el HEAD final antes del merge de Core."
+        }
       }
     },
     {
@@ -160,7 +168,7 @@
       "name": "MiApp.DTOs",
       "impact": "yes",
       "impactType": "implementation_required",
-      "reason": "Base contractual HTTP implementada y probada; commit local sin PR satélite publicado",
+      "reason": "Implementación integrada en main después de CI remoto exitoso en el SHA revisado.",
       "dependsOn": [],
       "branch": "scrum-431-agente-redactor-respuesta-contratos",
       "pr": {
@@ -173,7 +181,7 @@
         "runId": "50235093320",
         "conclusion": "success",
         "dependencySha": "77d66d1559bac087c4544ee1e71bb3c6146c0219",
-        "lastCheckedAtUtc": "2026-12-18T14:37:07.748Z",
+        "lastCheckedAtUtc": "2026-12-18T14:46:15.200Z",
         "errorCode": "",
         "nextAction": ""
       },
@@ -211,7 +219,7 @@
       "name": "MiApp.Services",
       "impact": "yes",
       "impactType": "implementation_required",
-      "reason": "Base contractual HTTP implementada y probada; commit local sin PR satélite publicado",
+      "reason": "Implementación integrada en main después de CI remoto exitoso en el SHA revisado.",
       "dependsOn": [],
       "branch": "scrum-431-agente-redactor-respuesta-contratos",
       "pr": {
@@ -224,7 +232,7 @@
         "runId": "50314961512",
         "conclusion": "success",
         "dependencySha": "d46f8481e89e9206aae79fe17348304539d7068c",
-        "lastCheckedAtUtc": "2026-12-18T14:37:07.754Z",
+        "lastCheckedAtUtc": "2026-12-18T14:46:15.201Z",
         "errorCode": "",
         "nextAction": ""
       },
@@ -262,7 +270,7 @@
       "name": "MiApp.Repository",
       "impact": "yes",
       "impactType": "implementation_required",
-      "reason": "Base contractual HTTP implementada y probada; commit local sin PR satélite publicado",
+      "reason": "Implementación integrada en main después de CI remoto exitoso en el SHA revisado.",
       "dependsOn": [],
       "branch": "scrum-431-agente-redactor-respuesta-contratos",
       "pr": {
@@ -275,7 +283,7 @@
         "runId": "50236941233",
         "conclusion": "success",
         "dependencySha": "07acd0c6d8b3bf03be514858ae0527d5525f41aa",
-        "lastCheckedAtUtc": "2026-12-18T14:37:07.754Z",
+        "lastCheckedAtUtc": "2026-12-18T14:46:15.201Z",
         "errorCode": "",
         "nextAction": ""
       },
@@ -313,7 +321,7 @@
       "name": "MiApp.Models",
       "impact": "yes",
       "impactType": "implementation_required",
-      "reason": "Base contractual HTTP implementada y probada; commit local sin PR satélite publicado",
+      "reason": "Implementación integrada en main después de CI remoto exitoso en el SHA revisado.",
       "dependsOn": [],
       "branch": "scrum-431-agente-redactor-respuesta-contratos",
       "pr": {
@@ -326,7 +334,7 @@
         "runId": "50235252731",
         "conclusion": "success",
         "dependencySha": "c1f7d627b62e8403a361211a2f9811423b174730",
-        "lastCheckedAtUtc": "2026-12-18T14:37:07.754Z",
+        "lastCheckedAtUtc": "2026-12-18T14:46:15.201Z",
         "errorCode": "",
         "nextAction": ""
       },
@@ -386,7 +394,7 @@
     "remoteVerifiedAtUtc": ""
   },
   "refinement": {
-    "status": "remote_ci_in_progress",
+    "status": "remote_ci_passed_core_merge_pending",
     "decision": "D-01",
     "question": "",
     "inputDecision": {
@@ -408,8 +416,8 @@
     "scopeImplemented": "http_contractual_base",
     "httpImplemented": true,
     "taskProgress": {
-      "completed": 43,
-      "pending": 3
+      "completed": 45,
+      "pending": 1
     },
     "userSchemaReceived": {
       "table": "ra_respuesta_radicado",
@@ -433,15 +441,15 @@
   },
   "ciPolicy": {
     "required": true,
-    "status": "in_progress",
+    "status": "success",
     "source": "Instrucción explícita del usuario: todos los repos con código deben ejecutar CI para la reconstrucción.",
-    "updatedAtUtc": "2026-12-18T14:37:07.760Z",
+    "updatedAtUtc": "2026-12-18T14:46:15.209Z",
     "requireSuccessBeforeMerge": true,
     "workflow": "multirepo-backend-build.yml",
     "repositories": [
       {
         "repo": "DocuArchiCore",
-        "reviewedSourceSha": "17a0b667cd5ccb93f7b34d662c001e391e9e5ba4",
+        "reviewedSourceSha": "e04c4aad7de3ab4605ac554b13d377b568357d05",
         "status": "completed",
         "runId": 50237466800,
         "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/50237466800",
@@ -449,15 +457,23 @@
         "headSha": "6e494ebd096db7e6b8496b831e34b19fbb4708bc",
         "functionalSha": "e04c4aad7de3ab4605ac554b13d377b568357d05",
         "manifestDigest": "sha256:abb03d8b538a9c587ba0949ab3042efe5125c2f43cbeab4f33bfadc8d2c41de7",
-        "toolingRunId": 50237466774
+        "toolingRunId": 50237466774,
+        "latestSubmittedGate": {
+          "headSha": "821c57d30fe9ae7c34a561a12863eb5585d17fa1",
+          "backendRunId": 50315817187,
+          "toolingRunId": 50315816830,
+          "conclusion": "success",
+          "note": "Se verificará nuevamente el HEAD final antes del merge de Core."
+        }
       },
       {
         "repo": "DocuArchi.Api",
         "reviewedSourceSha": "3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813",
-        "status": "in_progress",
+        "status": "completed",
         "runId": 50316801375,
         "url": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/50316801375",
-        "headSha": "3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813"
+        "headSha": "3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813",
+        "conclusion": "success"
       },
       {
         "repo": "MiApp.DTOs",

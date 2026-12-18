@@ -1,6 +1,6 @@
 # SCRUM-431 — Contexto documental de solicitud
 
-Base HTTP implementada en cinco repos hermanos; pendiente de publicación y cierre del flujo. idRespuestaRadicado es opcional. Se conservan Radicación y Workflow y se añade Gestión de respuestas, con responsabilidad y ACL vigentes.
+Base HTTP implementada e integrada en los cinco repos hermanos después de CI remoto exitoso. Core tiene reconstrucción coordinada aprobada; su integración final y el archivo siguen pendientes. idRespuestaRadicado es opcional. Se conservan Radicación y Workflow y se añade Gestión de respuestas, con responsabilidad y ACL vigentes.
 
 132 pruebas aprobadas: 49 HTTP Production con persistencia doblada, 6 de composición, 65 previas y 12 de identidad Workflow. El E2E separado pasó con un login real y 11 intercambios contra la API completa en Production, sin mocks, usando datos existentes. Los snapshots de las tablas seleccionadas no cambiaron. Se reutilizó una scope_key persistida y no se creó una clave nueva.
 
@@ -10,4 +10,4 @@ Evidencia vigente: [132 casos y hashes](Evidencias/Continuacion-Final/resultado.
 
 El endpoint devuelve metadata partial/empty; la preparación y lectura de texto corresponden a fases posteriores. No requiere DDL, no hace OCR ni escribe datos de negocio. Las dependencias documentadas incluyen código histórico reutilizado; su inventario no atribuye esas implementaciones a SCRUM-431.
 
-La condición vigente exige [CI remoto en todos los repos con código](10-Integracion-Continua.md) y reconstrucción completa antes del cierre. Los resultados locales anteriores se conservan como evidencia independiente.
+Los [seis repos con código pasaron CI remoto](10-Integracion-Continua.md), incluida la reconstrucción completa de los siete SHA del manifiesto. Los resultados locales anteriores se conservan como evidencia independiente. El último HEAD de Core se verificará antes de su merge.

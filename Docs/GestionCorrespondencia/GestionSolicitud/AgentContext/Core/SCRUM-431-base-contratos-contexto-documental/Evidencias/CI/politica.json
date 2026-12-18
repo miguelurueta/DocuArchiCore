@@ -1,14 +1,14 @@
 {
   "required": true,
-  "status": "in_progress",
+  "status": "success",
   "source": "Instrucción explícita del usuario: todos los repos con código deben ejecutar CI para la reconstrucción.",
-  "updatedAtUtc": "2026-12-18T14:37:07.760Z",
+  "updatedAtUtc": "2026-12-18T14:46:15.209Z",
   "requireSuccessBeforeMerge": true,
   "workflow": "multirepo-backend-build.yml",
   "repositories": [
     {
       "repo": "DocuArchiCore",
-      "reviewedSourceSha": "17a0b667cd5ccb93f7b34d662c001e391e9e5ba4",
+      "reviewedSourceSha": "e04c4aad7de3ab4605ac554b13d377b568357d05",
       "status": "completed",
       "runId": 50237466800,
       "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/50237466800",
@@ -16,15 +16,23 @@
       "headSha": "6e494ebd096db7e6b8496b831e34b19fbb4708bc",
       "functionalSha": "e04c4aad7de3ab4605ac554b13d377b568357d05",
       "manifestDigest": "sha256:abb03d8b538a9c587ba0949ab3042efe5125c2f43cbeab4f33bfadc8d2c41de7",
-      "toolingRunId": 50237466774
+      "toolingRunId": 50237466774,
+      "latestSubmittedGate": {
+        "headSha": "821c57d30fe9ae7c34a561a12863eb5585d17fa1",
+        "backendRunId": 50315817187,
+        "toolingRunId": 50315816830,
+        "conclusion": "success",
+        "note": "Se verificará nuevamente el HEAD final antes del merge de Core."
+      }
     },
     {
       "repo": "DocuArchi.Api",
       "reviewedSourceSha": "3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813",
-      "status": "in_progress",
+      "status": "completed",
       "runId": 50316801375,
       "url": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/50316801375",
-      "headSha": "3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813"
+      "headSha": "3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813",
+      "conclusion": "success"
     },
     {
       "repo": "MiApp.DTOs",

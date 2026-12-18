@@ -54,7 +54,7 @@
 
 - [x] 6.7 Corregir el falso positivo de CancellationToken en parameters del inventario; ejecutar 9 casos específicos, 11 regresiones del guard y escaneo estricto sin baseline nuevo. Evidencia en Evidencias/Control-Publicacion/resultado.json.
 
-- [ ] 6.8 Ejecutar CI remoto exitoso en todos los repositorios con código y reconstrucción completa en Core mediante manifiesto inmutable; registrar SHA, runId, URL, conclusión y artefactos. Se ejecuta sobre ramas/PR publicados y es obligatorio antes de cada merge; las pruebas locales no sustituyen CI. <!-- opsxj:post-publish -->
+- [x] 6.8 Ejecutar CI remoto exitoso en todos los repositorios con código y reconstrucción completa en Core mediante manifiesto inmutable; registrar SHA, runId, URL, conclusión y artefactos. Se ejecuta sobre ramas/PR publicados y es obligatorio antes de cada merge; las pruebas locales no sustituyen CI. <!-- opsxj:post-publish -->
 
 ## 7. Revision Arquitectonica Antes De Publish
 
@@ -67,5 +67,5 @@
 
 ## 8. Publicacion
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
+- [x] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
 - [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
