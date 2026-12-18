@@ -1,7 +1,7 @@
 {
   "issueKey": "SCRUM-432",
   "status": "in_progress",
-  "updatedAtUtc": "2026-12-18T21:43:01.397Z",
+  "updatedAtUtc": "2026-12-18T21:53:54.768Z",
   "requireSuccessBeforeMerge": true,
   "repositories": [
     {
@@ -32,20 +32,30 @@
       "pr": {
         "url": "https://github.com/miguelurueta/MiApp.Repository/pull/241",
         "number": 241,
-        "state": "open"
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
         "runId": "50393909762",
-        "conclusion": "pending",
+        "conclusion": "success",
         "dependencySha": "70ea266f8167b74fb654b87640e9ec8b5de213e5",
-        "lastCheckedAtUtc": "",
+        "lastCheckedAtUtc": "2026-12-18T21:53:54.759Z",
         "errorCode": "",
-        "nextAction": "Esperar CI de Repository sobre 6ed4c49dd1801191bcf25122cfdf8c4333217241 antes de merge."
+        "nextAction": "",
+        "reviewedHead": "6ed4c49dd1801191bcf25122cfdf8c4333217241",
+        "runUrl": "https://github.com/miguelurueta/MiApp.Repository/actions/runs/50393909762",
+        "remoteEvidence": {
+          "reconstruct": "success",
+          "checkoutChangedRef": "success",
+          "restore": "success",
+          "build": "success",
+          "backendTests": "skipped",
+          "scope": "repo_build"
+        }
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "224d8fbf09b1a069317e466d935818ea8f5ceb30",
+        "mergedAtUtc": "2026-12-18T21:53:54.758Z"
       }
     },
     {
