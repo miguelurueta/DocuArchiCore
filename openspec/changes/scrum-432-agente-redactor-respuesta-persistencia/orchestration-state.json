@@ -2,11 +2,11 @@
   "schemaVersion": "1.1",
   "issueKey": "SCRUM-432",
   "changeName": "scrum-432-agente-redactor-respuesta-persistencia",
-  "phase": "publishing",
+  "phase": "integration",
   "flowRunId": "9a12c1bf88664e10853a64e6e155a4eb",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-18T17:49:08.7727944Z",
-  "updatedAtUtc": "2026-12-18T22:13:54.401Z",
+  "updatedAtUtc": "2026-12-18T22:18:18.783Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -356,11 +356,17 @@
       "manifestDigest": "sha256:b030691c567b84d824877c422ca114b459af36962210c41132b1b12f8a2c6d41",
       "validationUnitId": "sha256:57ac22fc379851bd1a9d276c05ee4e65c5be90f7de3827e95f7d4abef5d79fd3",
       "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/50398062545"
+    },
+    "latestEvidenceGate": {
+      "runId": "50399814994",
+      "headSha": "1603b280f536248a7fb6da345f98627c00e0cda7",
+      "conclusion": "success",
+      "reason": "La misma unidad remota se reutilizo para cambios de evidencia permitidos, sin omitir la reconstruccion funcional."
     }
   },
   "runtimeChanges": true,
   "implementation": {
-    "status": "published_final_reconstruction_pending",
+    "status": "implemented_and_validated_pending_operational_close",
     "repositories": [
       "MiApp.Models",
       "MiApp.Repository",
