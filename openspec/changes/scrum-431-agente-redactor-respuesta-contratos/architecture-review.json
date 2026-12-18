@@ -1,8 +1,8 @@
 {
   "skill": "backend-architecture-review",
   "status": "passed",
-  "reviewedAtUtc": "2026-12-18T05:07:22.570Z",
-  "commitSha": "198e5a9a9f3fd1246c0a73fa2ff584b91781537b",
+  "reviewedAtUtc": "2026-12-18T05:11:19.851Z",
+  "commitSha": "0dc3db509817e88af09dbbc44fff88a5c120b307",
   "requiredE2E": true,
   "e2eEvidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/E2E-Datos-Existentes/2026-12-18T04-38-35.689Z-2ddcdb/resultado.json",
   "reason": "Base HTTP implementada y 111 casos aprobados. Revision global pendiente: E2E positivo bloqueado por BaseScopes:DA, cobertura real respuesta/Workflow y DOC final.",
@@ -508,7 +508,7 @@
   "explanation": "Contraste final del alcance contractual SCRUM-431: capas/DI por módulo, consulta sin duplicar listado, responsabilidad/ACL antes de metadata y conteos, revalidación, identidad común y envelope existente. Persistencia de contexto preparado/OCR/lectura de originales quedan fuera de fase y se declaran partial. Revisadas ramas de origen nullable, cancelación y causas en dependencias modificadas; 132 pruebas y 11 intercambios E2E reales. DOC/radiografia-v1 y LEG locales aprobados. Control estricto sin hallazgos; falso positivo de CancellationToken corregido con 9 casos específicos y 11 regresiones. Reconstrucción local de solución con 0 errores y 319 advertencias históricas. Las configuraciones personales mantienen hashes previos. Publicación/merge/archivo no se deducen de este PASS.",
   "documentationReview": {
     "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Documentacion/validacion-local.json",
-    "sha256": "2d2d9b58d6211bdfd3b45fa03a09a054724864336b8c3d63f6d515445f97637c",
+    "sha256": "46e945521e16527d1538f898dcfc047f7bf70669ee46764bcbabee1cf84998d8",
     "sourceDigest": "3629b29a2f43ef4e4531e77e3e6777e4d72daff0649db7ceb8cba0a9a09ce7bd"
   },
   "publicationControls": {
