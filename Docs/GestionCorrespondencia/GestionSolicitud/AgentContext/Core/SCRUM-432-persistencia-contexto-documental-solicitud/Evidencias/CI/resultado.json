@@ -1,7 +1,7 @@
 {
   "issueKey": "SCRUM-432",
-  "status": "in_progress",
-  "updatedAtUtc": "2026-12-18T21:53:54.768Z",
+  "status": "satellites_success_core_final_snapshot_pending",
+  "updatedAtUtc": "2026-12-18T22:02:56.475Z",
   "requireSuccessBeforeMerge": true,
   "repositories": [
     {
@@ -10,7 +10,7 @@
       "pr": {
         "url": "https://github.com/miguelurueta/DocuArchiCore/pull/820",
         "number": 820,
-        "state": "pr_created"
+        "state": "ci_pending"
       },
       "validation": {
         "mode": "full_reconstruct",
@@ -19,7 +19,7 @@
         "dependencySha": "",
         "lastCheckedAtUtc": "",
         "errorCode": "",
-        "nextAction": ""
+        "nextAction": "Validar reconstruccion del snapshot final antes de merge."
       },
       "merge": {
         "sha": "",
@@ -55,7 +55,7 @@
       },
       "merge": {
         "sha": "224d8fbf09b1a069317e466d935818ea8f5ceb30",
-        "mergedAtUtc": "2026-12-18T21:53:54.758Z"
+        "mergedAtUtc": "2026-12-18T21:53:15Z"
       }
     },
     {
@@ -73,7 +73,7 @@
         "dependencySha": "",
         "lastCheckedAtUtc": "2026-12-18T21:30:02.923Z",
         "errorCode": "",
-        "nextAction": "Autorizar merge de PR157 para habilitar Repository.",
+        "nextAction": "",
         "reviewedHead": "7bd744e82a6191ecf6869f468a9f902bee3492a9",
         "runUrl": "https://github.com/miguelurueta/MiApp.Models/actions/runs/50389630412",
         "remoteEvidence": {
@@ -88,7 +88,7 @@
       },
       "merge": {
         "sha": "70ea266f8167b74fb654b87640e9ec8b5de213e5",
-        "mergedAtUtc": "2026-12-18T21:41:02.125Z"
+        "mergedAtUtc": "2026-12-18T21:39:12Z"
       }
     }
   ],
@@ -103,5 +103,18 @@
     "regression431": 77,
     "livePersistenceSteps": 21,
     "liveBoundary": "MySQL real y documento CORRESPO existente, referencias fixture expresas; sin OCR ni lector preparado integrado."
-  }
+  },
+  "history": {
+    "initialCoreRun": {
+      "runId": "50397439535",
+      "submittedHead": "d7ff04ab1639fcb295621b857ff73ee8d6735bc6",
+      "functionalSha": "482c3ada25cd7af5acecc2be3edec2be75f297df",
+      "supersededBy": "final_snapshot_with_completed_publication_tasks"
+    }
+  },
+  "remaining": [
+    "Reconstruccion y CI del snapshot final de Core",
+    "Merge de Core #820",
+    "Archivo OpenSpec, entrega local y cierre Jira"
+  ]
 }

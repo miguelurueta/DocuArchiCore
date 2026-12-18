@@ -6,7 +6,7 @@
   "flowRunId": "9a12c1bf88664e10853a64e6e155a4eb",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-18T17:49:08.7727944Z",
-  "updatedAtUtc": "2026-12-18T21:53:54.759Z",
+  "updatedAtUtc": "2026-12-18T22:02:56.466Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -50,7 +50,7 @@
       "pr": {
         "url": "https://github.com/miguelurueta/DocuArchiCore/pull/820",
         "number": 820,
-        "state": "pr_created"
+        "state": "ci_pending"
       },
       "validation": {
         "mode": "full_reconstruct",
@@ -59,7 +59,7 @@
         "dependencySha": "",
         "lastCheckedAtUtc": "",
         "errorCode": "",
-        "nextAction": ""
+        "nextAction": "Validar reconstruccion del snapshot final antes de merge."
       },
       "merge": {
         "sha": "",
@@ -67,7 +67,7 @@
       },
       "opsNew": "done",
       "opsArchive": "pending",
-      "status": "pr_created"
+      "status": "ci_pending"
     },
     {
       "name": "DocuArchiCore.Abstractions",
@@ -220,7 +220,7 @@
       },
       "merge": {
         "sha": "224d8fbf09b1a069317e466d935818ea8f5ceb30",
-        "mergedAtUtc": "2026-12-18T21:53:54.758Z"
+        "mergedAtUtc": "2026-12-18T21:53:15Z"
       },
       "opsNew": "done",
       "opsArchive": "pending",
@@ -246,7 +246,7 @@
         "dependencySha": "",
         "lastCheckedAtUtc": "2026-12-18T21:30:02.923Z",
         "errorCode": "",
-        "nextAction": "Autorizar merge de PR157 para habilitar Repository.",
+        "nextAction": "",
         "reviewedHead": "7bd744e82a6191ecf6869f468a9f902bee3492a9",
         "runUrl": "https://github.com/miguelurueta/MiApp.Models/actions/runs/50389630412",
         "remoteEvidence": {
@@ -261,7 +261,7 @@
       },
       "merge": {
         "sha": "70ea266f8167b74fb654b87640e9ec8b5de213e5",
-        "mergedAtUtc": "2026-12-18T21:41:02.125Z"
+        "mergedAtUtc": "2026-12-18T21:39:12Z"
       },
       "opsNew": "done",
       "opsArchive": "pending",
@@ -311,12 +311,12 @@
     "scopeImplemented": "five_table_persistence_models_repositories_and_live_database_tests"
   },
   "refinement": {
-    "status": "implementation_complete_integration_in_progress",
+    "status": "final_snapshot_ci_pending",
     "scopeImplemented": "five_table_persistence_models_repositories_and_live_database_tests",
     "runtimeChanges": true,
     "taskProgress": {
-      "completed": 42,
-      "pending": 2
+      "completed": 44,
+      "pending": 0
     },
     "documentationRoot": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud"
   },
@@ -324,17 +324,24 @@
     "required": true,
     "requireSuccessBeforeMerge": true,
     "scope": "repos_with_code_changes_and_final_full_reconstruction",
-    "status": "pending"
+    "status": "satellites_passed_final_core_reconstruction_pending",
+    "finalSnapshotReason": "Tareas de publicacion completadas tras ejecucion nativa exitosa; tasks.md no forma parte del allowlist posterior al snapshot. Se fija una nueva unidad sin relajar CI.",
+    "initialCoreRun": {
+      "runId": "50397439535",
+      "submittedHead": "d7ff04ab1639fcb295621b857ff73ee8d6735bc6",
+      "functionalSha": "482c3ada25cd7af5acecc2be3edec2be75f297df",
+      "supersededBy": "final_snapshot_with_completed_publication_tasks"
+    }
   },
   "runtimeChanges": true,
   "implementation": {
-    "status": "local_implemented_tests_passed",
+    "status": "published_final_reconstruction_pending",
     "repositories": [
       "MiApp.Models",
       "MiApp.Repository",
       "DocuArchiCore"
     ],
-    "remoteCi": "models_and_repository_passed_merged_core_reconstruction_pending",
+    "remoteCi": "satellites_passed_core_final_snapshot_pending",
     "apiContractChanged": false,
     "ddlExecutedByAgent": false,
     "liveDatabaseEvidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Evidencias/E2E-Persistencia/20261218T204101Z/resultado.json",

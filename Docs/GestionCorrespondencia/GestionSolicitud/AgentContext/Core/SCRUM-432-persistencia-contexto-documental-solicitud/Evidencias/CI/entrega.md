@@ -1,7 +1,7 @@
-# Entrega preparada de SCRUM-432
+# Entrega de implementacion publicada — SCRUM-432
 
-Codigo: dos archivos Models y cuatro Repository; pruebas focales/real MySQL y runner versionado en Core. Documentacion propia: requisitos, cambios, firmas y rutas, contrato interno, frontend sin cambio HTTP, pruebas, diagnostico, riesgos, radiografia TXT y 17 diagramas SVG/PNG con visor.
+Se entregan los dos archivos de Models y cuatro de Repository, integrados con CI, junto con pruebas/runner de Core y documentacion propia. El PR Core #820 contiene contratos internos, rutas/firmas, limites, SQL y evidencia real de entradas/salidas/tablas; radiografia TXT y 17 diagramas con visor.
 
-Validacion funcional: builds sin errores, 21 casos focales, 77 regresiones de SCRUM-431, 21 pasos de persistencia viva, sin simular OCR/lector. Las entradas, salidas y tablas se conservan por scope.
+21 pruebas focales, 77 regresiones y 21 pasos de persistencia real aprobados. Las referencias fixture estan declaradas y no acreditan OCR/lector preparado. La API de SCRUM-431 conserva su proveedor parcial.
 
-Models integrado con CI, Repository y reconstruccion final de Core en curso. Este documento describe archivos y riesgos revisables; no afirma cierre de Jira, archivo OpenSpec ni entrega a main local pendientes.
+Las tareas de implementacion y publicacion estan completas. Sigue pendiente la reconstruccion final de Core, su merge, archivo y cierre operativo. Estos pendientes se verifican por separado antes de declarar el SCRUM cerrado.

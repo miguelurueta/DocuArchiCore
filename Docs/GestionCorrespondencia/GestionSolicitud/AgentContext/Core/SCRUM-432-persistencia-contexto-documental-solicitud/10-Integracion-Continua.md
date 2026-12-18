@@ -11,3 +11,5 @@ Cada repositorio con codigo debe pasar CI remota antes del merge. Secuencia: Mod
 Los workflows de los satelites compilan el repo revisado sobre el workspace reconstruido; su paso de tests backend no se ejecuta por defecto. Las 21 pruebas focales, 77 regresiones y prueba MySQL con 21 pasos son evidencia local separada. La reconstruccion final no se declara aprobada hasta conservar su plan y atestacion remotos.
 
 La instruccion actual del usuario, continua, retoma la integracion propuesta tras aclarar que esta entrega es persistencia interna. Se mantiene la condicion de CI exitosa antes de cada merge. No se ejecuta DDL: el usuario aplica los SQL.
+
+La publicacion nativa concluyo correctamente. Se fijara el snapshot final con las 44 tareas completadas para que el cambio de tasks.md forme parte de la unidad validada. La ejecucion inicial 50397439535 se conserva como antecedente, sin usarla como aprobacion del nuevo snapshot.
