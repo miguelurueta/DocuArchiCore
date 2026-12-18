@@ -11435,7 +11435,12 @@
     "reviewedAtUtc": "2026-12-18T04:57:10.252Z",
     "sourceDigest": "3629b29a2f43ef4e4531e77e3e6777e4d72daff0649db7ceb8cba0a9a09ce7bd",
     "explanation": "Se contrastaron fuentes y ramas reales: middleware antes de MVC, callbacks de recurso/binding/acción, excepción condicional y serialización posterior. Respuesta opcional y origen nullable se acreditan antes del listado; ACL precede a identidades/conteos y se revalida antes de entregar. Las vistas separan el único endpoint por detalle y no inventan invocaciones entre vistas.",
-    "pending": []
+    "pending": [],
+    "compositionEntryPoint": {
+      "path": "../DocuArchi.Api/Program.cs",
+      "sha256": "a941021ae7c50340c931dadeb9596993c0395ca86ae4f1da83de0da9e5c49db4",
+      "review": "Program.cs solo añade builder.Services.AgregarContextoDocumentalSolicitud(builder.Configuration) en la composición global (línea 125). La extensión y sus helpers sí están incluidos en el inventario; el arranque global histórico no se representa como clases nuevas. Cambio de una línea contrastado contra origin/main y hash conservado en Evidencias/Flujo-Textual/revision.json."
+    }
   },
   "qualityReview": {
     "explanation": "Se contrastaron fuentes y ramas reales: middleware antes de MVC, callbacks de recurso/binding/acción, excepción condicional y serialización posterior. Respuesta opcional y origen nullable se acreditan antes del listado; ACL precede a identidades/conteos y se revalida antes de entregar. Las vistas separan el único endpoint por detalle y no inventan invocaciones entre vistas.",

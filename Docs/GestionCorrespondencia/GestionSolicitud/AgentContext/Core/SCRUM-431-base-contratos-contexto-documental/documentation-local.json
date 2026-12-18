@@ -174,7 +174,12 @@
         "Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/ResultadoAutorizacionSolicitudDocumental.cs",
         "Infrastructure/DependencyInjection/SolicitudDocumentalContextServiceCollectionExtensions.cs"
       ],
-      "exclude": [],
+      "exclude": [
+        {
+          "path": "Program.cs",
+          "reason": "Program.cs solo añade builder.Services.AgregarContextoDocumentalSolicitud(builder.Configuration) en la composición global (línea 125). La extensión y sus helpers sí están incluidos en el inventario; el arranque global histórico no se representa como clases nuevas. Cambio de una línea contrastado contra origin/main y hash conservado en Evidencias/Flujo-Textual/revision.json."
+        }
+      ],
       "context": [],
       "references": [
         ".tmp/scrum431-doc-refs/Dapper.dll",

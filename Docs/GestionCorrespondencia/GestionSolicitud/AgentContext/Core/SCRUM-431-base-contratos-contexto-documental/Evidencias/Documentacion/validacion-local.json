@@ -1,7 +1,7 @@
 {
   "status": "passed",
-  "reviewedAtUtc": "2026-12-18T05:05:26.455Z",
-  "fingerprint": "735d57ee6904cc10f2e448291310c25197dd2de2f6c27277a9c63a6676ce7e9c",
+  "reviewedAtUtc": "2026-12-18T05:10:44.416Z",
+  "fingerprint": "c25bf8f5ae76e699f648dd65a011605ee67b2ddebbe02e4a1c5d206e70462d29",
   "sourceDigest": "3629b29a2f43ef4e4531e77e3e6777e4d72daff0649db7ceb8cba0a9a09ce7bd",
   "cached": false,
   "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-431-base-contratos-contexto-documental\\documentation-local.json",
@@ -97,7 +97,13 @@
       "contextSources": []
     }
   ],
-  "exclusions": [],
+  "exclusions": [
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Program.cs",
+      "reason": "Program.cs solo añade builder.Services.AgregarContextoDocumentalSolicitud(builder.Configuration) en la composición global (línea 125). La extensión y sus helpers sí están incluidos en el inventario; el arranque global histórico no se representa como clases nuevas. Cambio de una línea contrastado contra origin/main y hash conservado en Evidencias/Flujo-Textual/revision.json."
+    }
+  ],
   "symbols": 463,
   "diagrams": 17,
   "useCases": 5,
@@ -746,7 +752,7 @@
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-431-base-contratos-contexto-documental\\diagram-contract.json",
-      "sha256": "1201c33c8c41b5b025775f09f06a12ed37c9d1b629adae5a12ebce5ec157c6de"
+      "sha256": "16b426218a55e9f37630ee969976eb7b2561b6196793e24195fff866f9f54f77"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-431-base-contratos-contexto-documental\\Diagramas\\01-Casos-De-Uso.md",
@@ -970,7 +976,7 @@
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-431-base-contratos-contexto-documental\\documentation-local.json",
-      "sha256": "b0cfd90ce85bc561d09ca438e303b72c1b49e457e7957e6f12b1aaa1eff35b6a"
+      "sha256": "67dbf295f0946d9f29496cb09f5711ea913b50bc8b3d2cf7e5ef1b36ae756ae8"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-431-base-contratos-contexto-documental\\Evidencias\\E2E-Datos-Existentes\\2026-12-18T04-38-35.689Z-2ddcdb\\comando.json",
@@ -994,7 +1000,7 @@
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-431-base-contratos-contexto-documental\\Evidencias\\Revision-Calidad-Documental.md",
-      "sha256": "c45cb9fffa69ff4013801d60c140a441dff901ff15fe8eeded6aa442e8757308"
+      "sha256": "ac662fe98c55479f43821a86bd15c59220d1151eb840210102cdf4c05452d85f"
     },
     {
       "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-431-base-contratos-contexto-documental\\Pruebas\\Inventario-E2E.md",
