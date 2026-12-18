@@ -1,0 +1,162 @@
+SCRUM-432 — RECORRIDO TECNICO REAL DE PERSISTENCIA
+================================================
+Alcance: comandos internos. No hay Controller/Service nuevos ni ruta HTTP
+integrada a estas tablas. El Cliente -> Controller -> Service de SCRUM-431
+conserva su proveedor parcial; consultar su propia radiografia y contrato.
+Este cambio comienza en el consumidor/indexador dependiente, aun no integrado.
+
++--------------------------------------------------------------------+
+| INDEXADOR / CASO DE USO DEPENDIENTE (fuera del codigo de esta fase)   |
+| Acredita scope, identidad resuelta, documentos y resultado vigente.  |
+| Entrada: StorageProcessingScope {Alias, ScopeKey};                   |
+| SolicitudContextoProyeccion {IdentidadResuelta, EventoOrigen,        |
+| RevisionEsperada, Radicado?, IdTareaWf?, IdSolicitud?,               |
+| InventarioCompleto, Documentos[], Checkpoint?}.                      |
+| No se decide RA/WF en Repository ni se crean identidades de fragmento|
++---------------------------------+----------------------------------+
+                                  |
+                                  v
++--------------------------------------------------------------------+
+| SolicitudDocumentalContextIndexRepository.GuardarProyeccionAsync    |
+| -> SolicitudContextoReglas.ValidarProyeccion                         |
+| -> ObtenerClaveContexto: Encode(scope completo + identidad resuelta) |
+| -> ValidarReferencia: longitud, NFC, ASCII opaco; no rutas/URLs      |
+| Revision >=0; IDs opcionales positivos; <=200 docs / <=2000 refs.   |
+| Document: mismo scope, ID positivo, gabinete <=80, source_key unico.|
+| Estados: pending/processing/paused/excluded/ready/partial/failed/    |
+| unsupported/stale. ready exige refs; refs solo ready/partial,       |
+| version y extractionRef no nulas, cada ref de la misma extraccion.  |
+| FragmentId y orden sin duplicados; pagina positiva o null; tokens>=0|
+| Checkpoint: particion/proceso/tipo validos; cursor/revision >=0.     |
++---------------------------------+----------------------------------+
+                                  |
+                    [VALIDACION CORRECTA?]
+                  NO /                  \ SI
+                    v                    v
+       StorageProcessingException     PersistenciaContextoSolicitud
+       codigo controlado; sin DB      .EjecutarTransaccionAsync
+                                      |
++--------------------------------------------------------------------+
+| Alias existente? proveedor mysql? token no cancelado?              |
+| No -> error antes de transaccion.                                  |
+| GetOpenConnectionAsync(alias), BeginTransaction(ReadCommitted).     |
+| Fallo al abrir conserva causa; aun no existe transaccion propia.    |
+| Callback sobre Sesion con conexion/transaccion/token prestados.     |
++---------------------------------+----------------------------------+
+                                  |
+                                  v
++--------------------------------------------------------------------+
+| GuardarLoteAsync                                                   |
+| scope_key = digest(scope completo), context_key = digest canonico.  |
+| ConsultarFilaContextoAsync -> Sesion.ConsultarFilasAsync FOR UPDATE  |
+| Filtros: scope_key + context_key; compara CanonicalIdentity JSON.   |
+| Evento de lote: scope + upstream + contexto + operation projection.|
+| Consulta scope + event_key; compara identidad y firma del payload.  |
++---------------------------------+----------------------------------+
+                                  |
+                        [EVENTO YA EXISTE?]
+                     SI /                 \ NO
+                       v                   v
+             [MISMA IDENTIDAD/FIRMA?]   [REVISION COINCIDE?]
+              SI -> retorna actual       NO -> REVISION_CONFLICTO
+              NO -> EVENTO_CONFLICTO     SI -> continua
+                                  |
+                                  v
++--------------------------------------------------------------------+
+| Alta/actualizacion de contexto: revision +1; referencias opcionales, |
+| UTC, firma origen. Nueva fila reserva id BIGINT en la transaccion.   |
+| Consulta asociaciones por context_id del contexto del scope.         |
+| Itera documentos en orden de source_key.                             |
+| GuardarAsociacionAsync: Document(identity) del nucleo compartido;     |
+| compara CanonicalIdentity original si existe asociacion.             |
+| Captura source_version/extraction_ref y referencias ANTERIORES.      |
+| Alta o update por id+context_version, exactamente una fila.           |
+| Escribe version/ref/status actuales, revision+1, Linked true/false.   |
+| EliminarReferenciasAsync -> DapperCrudEngine                         |
+| .EliminarReferenciasContextoAsync(QueryOptions,conexion,tx,token):    |
+| DELETE SOLO ra_contex_solic_document_fragment WHERE                 |
+| document_context_id=@document_context_id (positivo).                 |
+| Insertar refs actuales: IDs comunes sin regenerarlos, fragment_key   |
+| digest(extractionRef+fragmentId), pagina nullable, orden/tokens.       |
+| Insertar evento association/unlink: clave incluye contexto+documento;|
+| conserva punteros/refs anteriores y actuales. Sin texto ni bytes.    |
++---------------------------------+----------------------------------+
+                                  |
+                   [ASOCIACION OMITIDA EN EL LOTE?]
+             Inventario parcial /        \ Inventario completo
+                    v                       v
+         Conservar asociacion          GuardarAsociacionAsync(stale,
+         y referencias previas         motivo unlinked, Linked=false,
+                                       refs vacias), con auditoria
+                                  |
+                                  v
++--------------------------------------------------------------------+
+| ActualizarCobertura: solo asociaciones vigentes; contadores exclusivos|
+| documents_indexed = metadata indexada, no documentos preparados.     |
+| Inventario incompleto -> partial. Completo + 0 -> empty.             |
+| Completo + todos ready/failed/stale -> estado respectivo; resto partial|
+| Actualizar contexto por id + revision esperada y scope; exige 1 fila. |
+| Insertar evento projection procesado con firma y revision.           |
++---------------------------------+----------------------------------+
+                                  |
+                       [CHECKPOINT RECIBIDO?]
+                  NO /                  \ SI
+                    |                    v
+                    | SolicitudDocumentalContextEventRepository
+                    | .AvanzarCheckpointAsync(sesion,scope,avance,UTC)
+                    | -> ConsultarCheckpointInternoAsync: scope +
+                    |    partition_key + process_name + checkpoint_type
+                    | -> validar CanonicalIdentity y revision esperada
+                    | -> Cursor nuevo >= cursor persistido?
+                    |    NO: CURSOR_RETROCESO; rollback de TODO el lote.
+                    | -> alta revision1 o update id+scope+revision exacta;
+                    |    JSON LONGTEXT {Cursor}, UTC, status active.
+                    +--------------------+
+                                         |
+                                         v
+                    [TOKEN VIGENTE ANTES DE CONFIRMAR?]
+                           SI /              \ NO
+                             v                v
+                   AttemptCommit + Commit     cancelacion -> rollback
+                   ConfirmCommit              y OperationCanceledException
+                             |
+                             v
+                   RETORNO SolicitudContextoFila
+                   solo despues de commit confirmado.
+
+FALLO EN CALLBACK/COMMIT:
+  DatabaseOperationDiagnostics.Capture(principal)
+    -> Rollback; si falla, CaptureSecondary(rollback) sin reemplazar causa.
+    -> DatabaseOperationDiagnosticException privada y controlada.
+  Cancelacion con token solicitado mantiene token y diagnostico privado.
+  Sesion.ValidarResultado conserva Cause en Success=false, aun si es null;
+  no copia ErrorMessage/SQL del proveedor a un mensaje publicable.
+
+LECTURA DE CONTEXTO:
+  ConsultarContextoAsync(scope,identidad,cancelacion)
+    -> misma transaccion/bloqueo del contexto, scope+context_key, canonical.
+    -> no existe: null; no intenta otro contexto ni concede permisos.
+    -> documentos por context_id; solo MetadataJson.Linked=true.
+    -> refs solo de ready/partial; extractionRef debe coincidir, ordenadas.
+    -> SolicitudContextoPersistido {Contexto,Documentos,Fragmentos}; sin texto.
+
+LECTURA DE AUDITORIA/CURSOR:
+  ConsultarEventosAsync -> contexto scope+key + canonical -> eventos
+  scope+context_id, orden id. Contexto ausente -> lista vacia.
+  ConsultarCheckpointAsync -> scope+particion+proceso+tipo + canonical.
+  Ausente -> null. Tope de lectura de filas/eventos 2000; exceso -> error,
+  no truncamiento silencioso. No hay paginacion inicial de auditoria.
+
+HTTP Y SEGURIDAD:
+  No hay HTTP status nuevo en este recorrido. Son excepciones internas.
+  POST/claims/errores 400/401/403/404/409/500 existentes se documentan en 431.
+  No se convierten excepciones directamente a un HTTP supuesto.
+  La capa dependiente acredita ACL/vigencia y debe sanitizar en su frontera.
+  CAS no ordena hashes sourceVersion ni acredita que el resultado exista.
+  No OCR, lectura fisica, URLs temporales, texto o summary generado aqui.
+
+RUTAS:
+  MiApp.Models/Models/GestionCorrespondencia/GestionSolicitud/AgentContext/
+  MiApp.Repository/Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/
+  MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.ContextoSolicitud.cs
+  Firmas exactas, parametros y retornos: 04-Funciones.md.

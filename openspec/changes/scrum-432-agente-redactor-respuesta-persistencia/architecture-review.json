@@ -1,0 +1,249 @@
+{
+  "skill": "backend-architecture-review",
+  "status": "pending",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-18T21:06:50.773Z",
+  "commitSha": "pending",
+  "requiredE2E": true,
+  "e2eEvidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Evidencias/E2E-Persistencia/20261218T204101Z/resultado.json",
+  "reason": "Revision funcional local completa; commits y validacion documental final pendientes antes de aprobar publicacion. CI remota no se deduce de este registro.",
+  "findings": [],
+  "codeReadabilityReview": {
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-12-18T21:06:50.769Z",
+    "members": [
+      {
+        "id": "MiApp.Models:Models/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudContextoProyeccion.cs:MiApp.Models.Models.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudContextoReglas.ValidarReferencia`0(:string,:int)",
+        "sourceHash": "79afa272954198d129a85d317e8a04bdbe24b467c4805253058fa98cd0a089ae",
+        "status": "passed",
+        "explanation": "Valida longitud/NFC y alfabeto opaco ASCII. Rechaza rutas, URLs, controles y file:; no trunca ni emite IDs."
+      },
+      {
+        "id": "MiApp.Models:Models/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudContextoProyeccion.cs:MiApp.Models.Models.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudContextoReglas.ObtenerClaveAmbito`0(:StorageProcessingScope)",
+        "sourceHash": "b061536868b5ad63070035f0c37a5aa6c79d5a445ca4bc2597503722f01f3c08",
+        "status": "passed",
+        "explanation": "Deriva digest de la clave de ambito completa mediante el codificador compartido; la columna SQL no recibe una clave truncada."
+      },
+      {
+        "id": "MiApp.Models:Models/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudContextoProyeccion.cs:MiApp.Models.Models.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudContextoReglas.ObtenerClaveContexto`0(:StorageProcessingScope,:string)",
+        "sourceHash": "28dbeede93e035b5b5f97e867de5fe91c15eb4a61f3397f4574d75999d481d5c",
+        "status": "passed",
+        "explanation": "Combina ambito e identidad previamente resuelta por el caso de uso. No decide equivalencia entre RA/WF ni usa opcionales como unicidad."
+      },
+      {
+        "id": "MiApp.Models:Models/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudContextoProyeccion.cs:MiApp.Models.Models.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudContextoReglas.ValidarProyeccion`0(:StorageProcessingScope,:SolicitudContextoProyeccion)",
+        "sourceHash": "fa7c7bd9a2936518bbd27273b8fc1d8549114beeacf3434db7a79fdf527144d1",
+        "status": "passed",
+        "explanation": "Valida limites, scope comun, IDs, estados, version/extraccion, referencias, orden, paginas y checkpoint antes de abrir conexion."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DataAccess/DapperCrudEngine.ContextoSolicitud.cs:MiApp.Repository.DataAccess.IDapperCrudContextoTransactionEngine.EliminarReferenciasContextoAsync`0(:QueryOptions,:IDbConnection,:IDbTransaction,:CancellationToken)",
+        "sourceHash": "b61550cf64643c31f7850ff7acc04c161a17c774d6406b56b0fdb11443fffd94",
+        "status": "passed",
+        "explanation": "Motor existente ampliado: DELETE parametrizado solo sobre document_fragment con un document_context_id positivo; causa privada y token preservados."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DataAccess/DapperCrudEngine.ContextoSolicitud.cs:MiApp.Repository.DataAccess.DapperCrudEngine.EliminarReferenciasContextoAsync`0(:QueryOptions,:IDbConnection,:IDbTransaction,:CancellationToken)",
+        "sourceHash": "8693cc8515fe61fc87bb961c8548e261c845351c60dfc317a6f916203bd1b442",
+        "status": "passed",
+        "explanation": "Motor existente ampliado: DELETE parametrizado solo sobre document_fragment con un document_context_id positivo; causa privada y token preservados."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/PersistenciaContextoSolicitud.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.PersistenciaContextoSolicitud.primary(:IDbConnectionFactory,:IDapperCrudEngine)",
+        "sourceHash": "3b8af313ab8760a20bca42919645e12984b7acfdded4cac87004271c2783ddac",
+        "status": "passed",
+        "explanation": "Constructor revisado contra codigo: inyecta o recibe dependencias/recursos reales y su XML coincide con los parametros. No crea conexiones por fuera de la factoria ni declara comportamiento HTTP."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/PersistenciaContextoSolicitud.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.PersistenciaContextoSolicitud.EjecutarTransaccionAsync`1(:StorageProcessingScope,:Func<Sesion, Task<T>>,:CancellationToken)",
+        "sourceHash": "79633947afeef37e58d3232b0089be01ad86af5f3e3f6bd1933d08bed0547c16",
+        "status": "passed",
+        "explanation": "Valida alias/provider, abre ReadCommitted, ejecuta callback, observa cancelacion y confirma. Fallo revierte y distingue causa principal/secundaria."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/PersistenciaContextoSolicitud.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.PersistenciaContextoSolicitud.Sesion.primary(:StorageProcessingScope,:IDapperCrudEngine,:IDbConnection,:IDbTransaction,:CancellationToken)",
+        "sourceHash": "e9bff2725ad7997dcb0ec9aff3154f818ecf1252667e22047ca47b6204a50aa3",
+        "status": "passed",
+        "explanation": "Constructor revisado contra codigo: inyecta o recibe dependencias/recursos reales y su XML coincide con los parametros. No crea conexiones por fuera de la factoria ni declara comportamiento HTTP."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/PersistenciaContextoSolicitud.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.PersistenciaContextoSolicitud.Sesion.CrearOpciones`1(:Dictionary<string, object>)",
+        "sourceHash": "56f2719940aab0574d4e82caa480a173afed88e02eb010e1439b811a3c3a33d0",
+        "status": "passed",
+        "explanation": "Restringe tipos/tablas a cinco filas conocidas e impone digest de scope cuando la fila lo posee; hijos se consultan tras validar contexto propietario."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/PersistenciaContextoSolicitud.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.PersistenciaContextoSolicitud.Sesion.ConsultarFilasAsync`1(:Dictionary<string, object>,:int)",
+        "sourceHash": "26c2bca0a12f3085871d0087361bb882bb0c731ee841ac68cfa043dd590fe9ac",
+        "status": "passed",
+        "explanation": "Consulta bloqueada con QueryOptions y proyeccion de propiedades reales, ordena por id, detecta exceso y normaliza DateTime a UTC."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/PersistenciaContextoSolicitud.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.PersistenciaContextoSolicitud.Sesion.InsertarFilaAsync`1(:T)",
+        "sourceHash": "add31b6ed7c49c9a929b4126da6e2ec2eceb7ca6aa6048cfa6c7a6f27d0ddd52",
+        "status": "passed",
+        "explanation": "Inserta columnas fijas del modelo por valores parametrizados; impone scope y retorna identidad bigint sin convertirla a int."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/PersistenciaContextoSolicitud.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.PersistenciaContextoSolicitud.Sesion.ActualizarFilaAsync`1(:T,:long,:string)",
+        "sourceHash": "ad77007b20bc294465073124efef0b96e8a194472012ea86d6401612b3152668",
+        "status": "passed",
+        "explanation": "Actualiza por id y revision esperada, con scope cuando procede; exige exactamente una fila para evitar sobrescritura concurrente."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/PersistenciaContextoSolicitud.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.PersistenciaContextoSolicitud.Sesion.EliminarReferenciasAsync`0(:long)",
+        "sourceHash": "b27b4805c861e3990c14966ebdafcfd2014b93b5e7f642c1af26744cd5467ff6",
+        "status": "passed",
+        "explanation": "Delega al motor exacto el borrado de referencias actuales de la asociacion validada, dentro de la misma transaccion."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/PersistenciaContextoSolicitud.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.PersistenciaContextoSolicitud.Sesion.ValidarResultado`1(:QueryResult<T>)",
+        "sourceHash": "028423e89ecc11f48e3b096d58acf51a69296cf21cf70cec6dd60d5ef3977cd6",
+        "status": "passed",
+        "explanation": "Traduce Success=false a codigo controlado; preserva Cause cuando existe y no inventa causa ausente ni copia mensajes del proveedor."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextEventRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.ISolicitudDocumentalContextEventRepository.ConsultarEventosAsync`0(:StorageProcessingScope,:string,:CancellationToken)",
+        "sourceHash": "990ca5746ea57d1610b70fc78a0c49e8521f4c3bc2a741c573fc3d63dd33a4a2",
+        "status": "passed",
+        "explanation": "Consulta contexto del scope y compara identidad original antes de devolver auditoria ordenada; tope 2000 sin paginacion inicial."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextEventRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.ISolicitudDocumentalContextEventRepository.ConsultarCheckpointAsync`0(:StorageProcessingScope,:string,:string,:string,:CancellationToken)",
+        "sourceHash": "a34738de041ad6aa10c13ac34c518d3bb169ec29060bc7e295a22e8d1d081963",
+        "status": "passed",
+        "explanation": "Consulta particion/proceso/tipo dentro del scope; no expone un cursor global compartido."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextEventRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextEventRepository.primary(:IDbConnectionFactory,:IDapperCrudEngine)",
+        "sourceHash": "92709fbb310bde242eeab52f35d95c6f02be9d9f79e242fcc3a1f16412e19293",
+        "status": "passed",
+        "explanation": "Constructor revisado contra codigo: inyecta o recibe dependencias/recursos reales y su XML coincide con los parametros. No crea conexiones por fuera de la factoria ni declara comportamiento HTTP."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextEventRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextEventRepository.ConsultarEventosAsync`0(:StorageProcessingScope,:string,:CancellationToken)",
+        "sourceHash": "9491f65151ba8e96eca7b59568c9ff1e06d4f227647fa8d4ebf367a04dcd87db",
+        "status": "passed",
+        "explanation": "Consulta contexto del scope y compara identidad original antes de devolver auditoria ordenada; tope 2000 sin paginacion inicial."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextEventRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextEventRepository.ConsultarCheckpointAsync`0(:StorageProcessingScope,:string,:string,:string,:CancellationToken)",
+        "sourceHash": "39e822ef7a0f13a396c0afe91624957b59278634f45289897488f719d193f0ce",
+        "status": "passed",
+        "explanation": "Consulta particion/proceso/tipo dentro del scope; no expone un cursor global compartido."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextEventRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextEventRepository.ConsultarCheckpointInternoAsync`0(:PersistenciaContextoSolicitud.Sesion,:StorageProcessingScope,:string,:string,:string)",
+        "sourceHash": "5cde9cb0094ecf5d3da8666f042e3c30f2d7ca30875b17c47e5e360253b8b22b",
+        "status": "passed",
+        "explanation": "Deriva clave de particion, valida proceso/tipo y compara identidad original del checkpoint bloqueado."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextEventRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextEventRepository.AvanzarCheckpointAsync`0(:PersistenciaContextoSolicitud.Sesion,:StorageProcessingScope,:SolicitudCheckpointAvance,:DateTime)",
+        "sourceHash": "1ed1a08a844150078f3dfd9f7a60a10877e98c3c0c2cf27ffa4605d2ea22a43e",
+        "status": "passed",
+        "explanation": "Compara revision, rechaza retroceso de Cursor y escribe revision+1 solo dentro de la transaccion del lote."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextIndexRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.ISolicitudDocumentalContextIndexRepository.GuardarProyeccionAsync`0(:StorageProcessingScope,:SolicitudContextoProyeccion,:CancellationToken)",
+        "sourceHash": "bbe9fa6e6b30254342c0234c990c4d6ca69b7263b6f1b44577b3880ab0ccb676",
+        "status": "passed",
+        "explanation": "Valida la instantanea y ejecuta el lote en la sesion transaccional; no lee archivos, autoriza HTTP ni ejecuta OCR."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextIndexRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.ISolicitudDocumentalContextIndexRepository.ConsultarContextoAsync`0(:StorageProcessingScope,:string,:CancellationToken)",
+        "sourceHash": "e1d6be9c6d85aba307fac73515bf712a85e6e8e7d8606b6ee8da327837393206",
+        "status": "passed",
+        "explanation": "Lee contexto/identidad original, filtra asociaciones Linked=true y entrega referencias de ready/partial con extractionRef coincidente."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextIndexRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextIndexRepository.primary(:IDbConnectionFactory,:IDapperCrudEngine)",
+        "sourceHash": "029059dc6627a712545b089d40dc5e9483a0cd8c71b09e6b2267e6ede6d4e258",
+        "status": "passed",
+        "explanation": "Constructor revisado contra codigo: inyecta o recibe dependencias/recursos reales y su XML coincide con los parametros. No crea conexiones por fuera de la factoria ni declara comportamiento HTTP."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextIndexRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextIndexRepository.GuardarProyeccionAsync`0(:StorageProcessingScope,:SolicitudContextoProyeccion,:CancellationToken)",
+        "sourceHash": "23fbd05a643f2546d6411bd259bb0a8966631170dd04cb384ec304eb0a6fb6c8",
+        "status": "passed",
+        "explanation": "Valida la instantanea y ejecuta el lote en la sesion transaccional; no lee archivos, autoriza HTTP ni ejecuta OCR."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextIndexRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextIndexRepository.ConsultarContextoAsync`0(:StorageProcessingScope,:string,:CancellationToken)",
+        "sourceHash": "88e56e1e79f58a2b2f5371737acc6d3f2176cc42e35f60c5e7c52a8cea0a33e4",
+        "status": "passed",
+        "explanation": "Lee contexto/identidad original, filtra asociaciones Linked=true y entrega referencias de ready/partial con extractionRef coincidente."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextIndexRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextIndexRepository.GuardarLoteAsync`0(:PersistenciaContextoSolicitud.Sesion,:StorageProcessingScope,:SolicitudContextoProyeccion)",
+        "sourceHash": "a74efa27657963fe4258a4567450b7efa441f12dadd1de2ef038df603e4e4550",
+        "status": "passed",
+        "explanation": "Comprueba evento compatible y revision, actualiza asociaciones, trata omisiones segun inventario, recalcula cobertura, audita y avanza cursor antes del commit."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextIndexRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextIndexRepository.GuardarAsociacionAsync`0(:PersistenciaContextoSolicitud.Sesion,:StorageProcessingScope,:string,:SolicitudContextoFila,:SolicitudDocumentoProyeccion,:SolicitudDocumentoFila?,:DateTime,:bool)",
+        "sourceHash": "709aa0e781d866bca959564d45f7684210f7ec3f6a81443eca597aeb5f760509",
+        "status": "passed",
+        "explanation": "Conserva identidad comun, revision, punteros y referencias previas en evento; reemplaza referencias activas y marca Linked=false al desvincular."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextIndexRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextIndexRepository.ActualizarCobertura`0(:SolicitudContextoFila,:IReadOnlyList<SolicitudDocumentoFila>)",
+        "sourceHash": "ac408121c6e964d3929aa2ccdd919d4525ce9ab05d86cf45c34586245bd2ed18",
+        "status": "passed",
+        "explanation": "Calcula contadores excluyentes de asociaciones vigentes: inventario incompleto partial, completo vacio empty, todos ready/failed/stale o partial."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextIndexRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextIndexRepository.ConsultarFilaContextoAsync`0(:PersistenciaContextoSolicitud.Sesion,:StorageProcessingCanonicalKey)",
+        "sourceHash": "0f293fb8c0c2b326c24b9e9b18653f02a740aad18308ecf1c730940d8e058481",
+        "status": "passed",
+        "explanation": "Lee por scope+context_key y exige representacion canonica original compatible con el digest."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextIndexRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextIndexRepository.ValidarIdentidadOriginal`0(:string?,:string)",
+        "sourceHash": "fa3c477e9c2cad83713de2a3fafaf33d454cf4a0cfc075ce64e2f12ad37737da",
+        "status": "passed",
+        "explanation": "Compara CanonicalIdentity persistida con la esperada; ausencia o diferencia produce conflicto controlado."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextIndexRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextIndexRepository.ConsultarVinculoVigente`0(:string?)",
+        "sourceHash": "2494c3a800f39330f3a6fe3685626aa0df3e6fe788db8fdb3478e46d3fd7315c",
+        "status": "passed",
+        "explanation": "Solo considera vigente MetadataJson.Linked=true; no deduce autorizacion por existencia de fila."
+      }
+    ]
+  },
+  "apiErrorReview": {
+    "scope": "not_applicable",
+    "reason": "Entrega interna de persistencia sin nuevo Controller ni cambios de contrato/errores HTTP. Preservacion de causas, resultado fallido y rollback/cancelacion probados; 77 regresiones de la frontera existente. Integracion HTTP del lector/indexador queda en fase dependiente, sin declararla aprobada.",
+    "internalEvidence": [
+      {
+        "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Evidencias/Pruebas/unitarias.trx",
+        "sha256": "ecee2d38abee18b5b8abb6e96e573a0762508da92f7c7f35a84e34506a1d36e4"
+      },
+      {
+        "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Evidencias/Pruebas/regresion-scrum431.trx",
+        "sha256": "a9b85ceb24c0beea19b32263f591ed17e7b9c0faeb9bd050dfd0e075fb2b776d"
+      }
+    ],
+    "upstreamReview": "openspec/changes/archive/2026-12-18-scrum-431-agente-redactor-respuesta-contratos/architecture-review.json"
+  },
+  "explanation": "Capas separadas, interfaces propias en archivo de implementacion, comandos internos sin DTO HTTP inventado, QueryOptions parametrizado, motor existente ampliado sin modificar borrado historico, atomicidad de cinco tablas, identidad comun y scope, CAS/idempotencia, auditoria anterior y cursor monotono. MySQL real con DML sobre scope propio, sin DDL; documentado limite de referencias fixture y dependencias upstream. Normas DOC/LEG/ERR traspasadas expresamente. No se migran APIs ni se cambian workflows.",
+  "documentationReview": {
+    "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Evidencias/validacion-documental.json",
+    "sourceDigest": "aaa28a80f9282ea15d6ffda3f69b0fc48bd9e712db9345dbc3b1237d37d8d4c2",
+    "fingerprint": "e7231c10f254b9aeaf55b1fe50e0f92bb7522f68e1916bcb17d636ad414cb001",
+    "status": "passed"
+  },
+  "implementationCommits": [
+    {
+      "repo": "MiApp.Models",
+      "commit": "7bd744e82a6191ecf6869f468a9f902bee3492a9",
+      "publication": "branch_pushed_pr157_ci_pending"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "commit": "6ed4c49dd1801191bcf25122cfdf8c4333217241",
+      "publication": "branch_pushed_waiting_models"
+    }
+  ]
+}

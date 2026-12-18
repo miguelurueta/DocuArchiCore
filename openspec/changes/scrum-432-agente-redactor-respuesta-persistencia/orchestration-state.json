@@ -1,286 +1,323 @@
 {
-    "schemaVersion":  "1.1",
-    "issueKey":  "SCRUM-432",
-    "changeName":  "scrum-432-agente-redactor-respuesta-persistencia",
-    "phase":  "planning",
-    "flowRunId":  "9a12c1bf88664e10853a64e6e155a4eb",
-    "topologyTemplate":  "none",
-    "createdAtUtc":  "2026-12-18T17:49:08.7727944Z",
-    "updatedAtUtc":  "2026-12-18T17:49:08.7727944Z",
-    "repos":  [
-                  {
-                      "name":  "DocuArchi.Api",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-432-agente-redactor-respuesta-persistencia",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
-                  },
-                  {
-                      "name":  "DocuArchiCore",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "orquestador openspec central",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-432-agente-redactor-respuesta-persistencia",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "todo"
-                  },
-                  {
-                      "name":  "DocuArchiCore.Abstractions",
-                      "impact":  "no",
-                      "impactType":  "no_code_change",
-                      "reason":  "solo consulta (sin cambios)",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-432-agente-redactor-respuesta-persistencia",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "n/a",
-                      "opsArchive":  "n/a",
-                      "status":  "n_a"
-                  },
-                  {
-                      "name":  "DocuArchiCore.Web",
-                      "impact":  "no",
-                      "impactType":  "no_code_change",
-                      "reason":  "solo consulta (sin cambios)",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-432-agente-redactor-respuesta-persistencia",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "n/a",
-                      "opsArchive":  "n/a",
-                      "status":  "n_a"
-                  },
-                  {
-                      "name":  "MiApp.DTOs",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-432-agente-redactor-respuesta-persistencia",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
-                  },
-                  {
-                      "name":  "MiApp.Services",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-432-agente-redactor-respuesta-persistencia",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
-                  },
-                  {
-                      "name":  "MiApp.Repository",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-432-agente-redactor-respuesta-persistencia",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
-                  },
-                  {
-                      "name":  "MiApp.Models",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-432-agente-redactor-respuesta-persistencia",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
-                  }
-              ],
-    "dependencyResolution":  {
-                                 "schemaVersion":  "1.0",
-                                 "resolvedAtUtc":  "2026-12-18T17:49:08.7024036Z",
-                                 "source":  "opsxj:orchestrate:new",
-                                 "entries":  [
-
-                                             ]
-                             },
-    "localDelivery":  {
-                          "schemaVersion":  "1.0",
-                          "policy":  "required",
-                          "destination":  "catalog_primary_checkouts",
-                          "development":  "pending",
-                          "final":  "pending"
-                      },
-    "archive":  {
-                    "state":  "not_started",
-                    "worktreePath":  "",
-                    "branch":  "",
-                    "prUrl":  "",
-                    "prNumber":  "",
-                    "commitSha":  "",
-                    "archiveCommitSha":  "",
-                    "preparedAtUtc":  "",
-                    "remoteVerifiedAtUtc":  ""
-                }
+  "schemaVersion": "1.1",
+  "issueKey": "SCRUM-432",
+  "changeName": "scrum-432-agente-redactor-respuesta-persistencia",
+  "phase": "implementation",
+  "flowRunId": "9a12c1bf88664e10853a64e6e155a4eb",
+  "topologyTemplate": "none",
+  "createdAtUtc": "2026-12-18T17:49:08.7727944Z",
+  "updatedAtUtc": "2026-12-18T21:23:31.585Z",
+  "repos": [
+    {
+      "name": "DocuArchi.Api",
+      "impact": "yes",
+      "impactType": "traceability_only",
+      "reason": "Contrato/runtime conservado; referencia a SCRUM-431 y dependencia sin cambios",
+      "dependsOn": [],
+      "branch": "scrum-432-agente-redactor-respuesta-persistencia",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "tracked"
+    },
+    {
+      "name": "DocuArchiCore",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Orquestacion, pruebas, SQL y documentacion",
+      "dependsOn": [
+        "MiApp.Models",
+        "MiApp.Repository"
+      ],
+      "branch": "scrum-432-agente-redactor-respuesta-persistencia",
+      "pr": {
+        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/820",
+        "number": 820,
+        "state": "pr_created"
+      },
+      "validation": {
+        "mode": "full_reconstruct",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "done",
+      "opsArchive": "pending",
+      "status": "pr_created"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "impact": "no",
+      "impactType": "no_code_change",
+      "reason": "solo consulta (sin cambios)",
+      "dependsOn": [],
+      "branch": "scrum-432-agente-redactor-respuesta-persistencia",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "n/a",
+      "opsArchive": "n/a",
+      "status": "n_a"
+    },
+    {
+      "name": "DocuArchiCore.Web",
+      "impact": "no",
+      "impactType": "no_code_change",
+      "reason": "solo consulta (sin cambios)",
+      "dependsOn": [],
+      "branch": "scrum-432-agente-redactor-respuesta-persistencia",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "n/a",
+      "opsArchive": "n/a",
+      "status": "n_a"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "impact": "yes",
+      "impactType": "traceability_only",
+      "reason": "Contrato/runtime conservado; referencia a SCRUM-431 y dependencia sin cambios",
+      "dependsOn": [],
+      "branch": "scrum-432-agente-redactor-respuesta-persistencia",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "tracked"
+    },
+    {
+      "name": "MiApp.Services",
+      "impact": "yes",
+      "impactType": "traceability_only",
+      "reason": "Contrato/runtime conservado; referencia a SCRUM-431 y dependencia sin cambios",
+      "dependsOn": [],
+      "branch": "scrum-432-agente-redactor-respuesta-persistencia",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "tracked"
+    },
+    {
+      "name": "MiApp.Repository",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Persistencia transaccional de las cinco tablas",
+      "dependsOn": [
+        "MiApp.Models"
+      ],
+      "branch": "scrum-432-agente-redactor-respuesta-persistencia",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "waiting_dependency"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "done",
+      "opsArchive": "pending",
+      "status": "waiting_dependency",
+      "sourceCommit": "6ed4c49dd1801191bcf25122cfdf8c4333217241"
+    },
+    {
+      "name": "MiApp.Models",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Filas y contratos internos del read model",
+      "dependsOn": [],
+      "branch": "scrum-432-agente-redactor-respuesta-persistencia",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/157",
+        "number": 157,
+        "state": "open"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "50389630412",
+        "conclusion": "in_progress",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "done",
+      "opsArchive": "pending",
+      "status": "in_review",
+      "sourceCommit": "7bd744e82a6191ecf6869f468a9f902bee3492a9"
+    }
+  ],
+  "dependencyResolution": {
+    "schemaVersion": "1.0",
+    "resolvedAtUtc": "2026-12-18T17:49:08.7024036Z",
+    "source": "opsxj:orchestrate:new",
+    "entries": []
+  },
+  "localDelivery": {
+    "schemaVersion": "1.0",
+    "policy": "required",
+    "destination": "catalog_primary_checkouts",
+    "development": "pending",
+    "final": "pending"
+  },
+  "archive": {
+    "state": "not_started",
+    "worktreePath": "",
+    "branch": "",
+    "prUrl": "",
+    "prNumber": "",
+    "commitSha": "",
+    "archiveCommitSha": "",
+    "preparedAtUtc": "",
+    "remoteVerifiedAtUtc": ""
+  },
+  "sqlDelivery": {
+    "schemaChangesAppliedBy": "user",
+    "agentMayExecuteDdl": false,
+    "agentExecutedSql": true,
+    "liveSchemaConfirmed": true,
+    "status": "user_applied_schema_verified",
+    "documentation": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/README.md",
+    "inventoryScript": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Sql/001-inventario-esquema-contexto-solicitud.sql",
+    "newInstallationScript": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Sql/002-crear-tablas-contexto-solicitud.sql",
+    "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Evidencias/Sql/revision-estatica.json",
+    "existingSchemaMigration": "no_additional_structural_change_required_for_current_contract",
+    "decision": "Instruccion de la sesion: tu creas los sql y yo aplico el sql.",
+    "userReportedApplication": "aplicado",
+    "agentExecutedSqlKind": "SELECT_metadata_and_row_counts_only",
+    "verificationEvidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Evidencias/Sql/Verificacion-Aplicacion/resultado.json",
+    "scopeImplemented": "five_table_persistence_models_repositories_and_live_database_tests"
+  },
+  "refinement": {
+    "status": "implementation_plan_defined",
+    "scopeImplemented": "sql_files_and_live_read_only_schema_verification",
+    "runtimeChanges": false,
+    "taskProgress": {
+      "completed": 3,
+      "pending": 41
+    },
+    "documentationRoot": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud"
+  },
+  "ciPolicy": {
+    "required": true,
+    "requireSuccessBeforeMerge": true,
+    "scope": "repos_with_code_changes_and_final_full_reconstruction",
+    "status": "pending"
+  },
+  "runtimeChanges": true,
+  "implementation": {
+    "status": "local_implemented_tests_passed",
+    "repositories": [
+      "MiApp.Models",
+      "MiApp.Repository",
+      "DocuArchiCore"
+    ],
+    "remoteCi": "pending",
+    "apiContractChanged": false,
+    "ddlExecutedByAgent": false,
+    "liveDatabaseEvidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Evidencias/E2E-Persistencia/20261218T204101Z/resultado.json",
+    "localDocumentation": "passed",
+    "codeReadability": "passed"
+  }
 }

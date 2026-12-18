@@ -32,6 +32,24 @@ API online
 
 ## Approach
 
+### D-01 — SQL preparado por el agente y aplicado por el usuario
+
+Instruccion explicita de la sesion: «tu creas los sql y yo aplico el sql». La entrega actual genera archivos; no autoriza al agente a aplicar DDL ni migraciones. No se ejecuto SQL contra una base para esta preparacion.
+
+Carpeta propia: `Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/`. Se enlaza SCRUM-431 como antecedente y se separan sus evidencias. La propuesta compartida conserva su ruta de Architecture; el SQL de instalacion de esta entrega se versiona dentro del scope documental propio para conservar los bytes y sus hashes.
+
+- `Sql/001-inventario-esquema-contexto-solicitud.sql`: SELECT de base/version, existencia, columnas, indices, FK y comandos SHOW CREATE entregados como texto. El usuario lo ejecuta primero.
+- `Sql/002-crear-tablas-contexto-solicitud.sql`: cinco CREATE para una instalacion nueva; cuerpo DDL igual a la propuesta revisada. El usuario lo aplica solo si el inventario confirma que las cinco tablas estan ausentes.
+- Si existe cualquier objeto, revisar su DDL real antes de preparar una migracion aditiva y su reversibilidad. No generar ALTER, backfill, sustitucion de unicidades o borrado de datos sobre un esquema supuesto. CREATE IF NOT EXISTS no acredita migracion.
+
+La revision estatica no acredita compatibilidad probada con el motor, aplicacion, implementacion de repositorios ni E2E. La aplicacion y las salidas reales del usuario siguen pendientes. Esta entrega SQL no cambia el contrato HTTP de SCRUM-431 ni habilita OCR/ready por crear tablas. El CI de los repositorios que posteriormente cambien codigo y la reconstruccion coordinada siguen siendo obligatorios antes de merge.
+
+### D-02 — Aplicacion informada y esquema real verificado
+
+El usuario informo «aplicado». Se verifico `docuarchi` con la conexion DA ya existente y diez SELECT mediante el lector de Tools/e2e-agent; no se aplicaron DDL ni escrituras por el agente. El servidor reporto MySQL 5.1.37-community y cinco tablas InnoDB con las 100 columnas, 22 indices requeridos y dos FK esperadas. Las cinco tablas tenian cero filas. El comparador no encontro diferencias con el SQL entregado, por lo que no se necesita una adaptacion estructural adicional para ese contrato actual. No se afirma conocer el estado anterior ni se certifican transacciones/E2E de persistencia.
+
+Entradas, salidas y resultado: `Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Evidencias/Sql/Verificacion-Aplicacion/`. La reserva de aplicacion de DDL/migraciones por el usuario permanece vigente. La nota pendiente de D-01 describe el estado historico antes de esta verificacion.
+
 - Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
 - Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
 - Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.
@@ -43,27 +61,55 @@ API online
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Topology template: none
 
-Allowed topology templates:
-- none
-- dto-service-api-core
+Final integration PR: DocuArchiCore
 
-Allowed values:
-- docs_only
-- single_repo
-- multi_repo_independent
-- multi_repo_compatible_sequence
-- multi_repo_breaking_sequence
-
-Final integration PR: pending
-
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Models | implementation | repo_build | none | CI remoto exitoso en SHA revisado; LEG |
+| 2 | MiApp.Repository | implementation | repo_build | MiApp.Models | Models integrado; CI remoto; pruebas de persistencia y causas |
+| 3 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Models, MiApp.Repository | Dependencias integradas; reconstruccion remota; DOC/LEG; evidencia real |
+
+La instruccion vigente exige CI remoto para cada repo que cambie codigo y reconstruccion coordinada de los siete repos de backend antes del merge final. Los resultados locales no sustituyen CI. API, DTOs y Services conservan trazabilidad y contratos existentes sin PR vacios; Abstractions permanece como dependencia sin cambios. Los cambios DDL/migraciones solo los aplica el usuario.
+
+## Alcance de implementacion confirmado — D-03
+
+- Models: filas internas de las cinco tablas y comandos/resultados de proyeccion, eventos y checkpoint. No DTO HTTP nuevo.
+- Repository: ISolicitudDocumentalContextIndexRepository y su clase en un mismo archivo; ISolicitudDocumentalContextEventRepository y su clase en otro, conforme a la politica de interfaces. Un helper privado de sesion reutiliza IDapperCrudEngine, IDapperCrudTransactionalEngine, QueryOptions, IDbConnectionFactory y DatabaseOperationDiagnostics; no modifica el motor compartido.
+- Core: pruebas de reglas, integracion real del read model, regresion de SCRUM-431, documentacion propia, secuencias del proceso interno y flujo TXT. No inventar Controller/Service para representar esta fase.
+- El endpoint de SCRUM-431 sigue partial/empty sin lector integrado. La preparacion OCR, indexacion de pertenencia, autorizacion de entrada del indexador y completitud de la API corresponden a las fases dependientes. Los repositorios exigen scope y referencias internas; sus resultados no conceden autorizacion al consumidor.
+
+## Identidad, escritura y referencias — D-04
+
+Reutilizar StorageProcessingCanonicalIdentity para codificar identidades con longitud de campos, Unicode normalizado y digest. ScopeKey del nucleo es opaco hasta 120 caracteres y la columna de esta proyeccion es CHAR(64): derivar un digest interno de ambito, conservando identidad original normalizada para comparar colisiones, nunca truncar la clave real. source_key/stable_source_id proceden de Document(identity), independientes de contexto/version; no generar otra identidad documental.
+
+El contexto recibe una identidad canonica ya resuelta por la capa de negocio; el repositorio no infiere equivalencia entre referencias HTTP. Conservar radicado/tarea/ID legacy solo como referencias de consulta. La columna id_solicitud no se convierte en un parametro HTTP ni sustituye idRespuestaRadicado opcional.
+
+Guardar una proyeccion de contexto y sus asociaciones mediante una transaccion con revision optimista: bloquear contexto, comparar revision, upsert de asociaciones, sustituir referencias actuales, auditar referencias anteriores, recalcular cobertura y avanzar checkpoint solo tras completar el lote. Una referencia de fragmento debe corresponder a la extraction_ref de su asociacion; IDs comunes no se regeneran y pagina desconocida sigue null. Estado failed/excluded/stale/unsupported no entrega referencias activas. Las referencias anteriores se conservan en auditoria sin texto, bytes, rutas o URLs temporales.
+
+La validacion de esta capa garantiza coherencia transaccional y pertenencia declarada de referencias a la extraccion. La existencia/autorizacion del resultado preparado y lectura de texto siguen siendo responsabilidades del nucleo y de sus adaptadores dependientes; no simular un lector preparado ni afirmar ese recorrido integrado. La aceptacion real debe distinguir E2E de persistencia de OCR/HTTP completo.
+
+## Eventos, checkpoints y compatibilidad — D-05
+
+Deduplicar por ambito + evento upstream + asociacion objetivo + operacion; un mismo evento puede afectar dos solicitudes sin colision. Repetir el mismo evento/payload no duplica la proyeccion; reutilizar el evento con datos incompatibles devuelve conflicto. El contexto y el documento conservan revisiones distintas de sourceVersion.
+
+Checkpoint separado por ambito/particion/proceso/tipo; comparar revision y evitar retroceso silencioso de cursor. Metadatos y payloads se construyen con campos controlados, no JSON documental libre. Fechas UTC de aplicacion, JSON LONGTEXT, SQL parametrizado y limites de IDs comprobados sin truncamiento. No presupone JSON nativo, CHECK ni SKIP LOCKED.
+
+## Errores y pruebas — D-06
+
+Esta fase interna no cambia rutas, serializadores ni errores HTTP. Registrar apiErrorReview.scope=not_applicable con esta razon, conservar las pruebas HTTP/regresion de SCRUM-431 y comprobar causas internas conocidas/desconocidas, resultados fallidos sin excepcion, rollback secundario y cancelacion. Las excepciones de negocio usan codigos controlados; los diagnosticos originales permanecen privados. El log solo incluye correlacion, etapa, codigo, duracion, tabla, filas/estado y actor cuando exista; no mensajes crudos ni SQL/credenciales/contenido.
+
+Pruebas necesarias: contexto/documento compartido, idempotencia, scope aislado, revision concurrente, cambio de version atomico, rechazo de referencias inconsistentes, estados de cobertura, checkpoints independientes y sin avance tras rollback/cancelacion. Ejecutar E2E real del recorrido interno habilitado, con tablas instaladas por el usuario y entradas/salidas/tablas antes/despues; conservar fixtures y alcance autorizado y no presentarlo como OCR ni navegador. No ejecutar DDL en tests locales o CI: las pruebas que dependan del esquema vivo deben identificar su entorno y no aparentar PASS con mocks. Las pruebas de regresion de otras capas se mantienen separadas.
+
+## D-07 — Extension limitada del motor
+
+La inspeccion de DeleteBeginTransAsync confirma que pierde la causa del proveedor y no transmite cancelacion. No modificar esa funcion historica: agregar DapperCrudEngine.ContextoSolicitud.cs, partial sobre el motor existente, con IDapperCrudContextoTransactionEngine.EliminarReferenciasContextoAsync, QueryOptions y filtro exacto document_context_id para la unica tabla de fragmentos. Reutiliza ValidateTransaction, QuoteStrict, SetSuccess y SetFailure. No crea otro acceso SQL fuera del motor.
+
+Limites iniciales: 200 asociaciones vigentes, 2000 referencias por lote; lectura interna de auditoria/filas hasta 2000 con deteccion de exceso. Referencias opacas ASCII (letras, numeros, punto, guion, guion bajo, dos puntos), sin rutas ni URLs. No se acepta texto ni JSON libre. Los contratos dependientes deben confirmar compatibilidad de sus IDs antes de integrarse; no se anuncian como lector terminado.

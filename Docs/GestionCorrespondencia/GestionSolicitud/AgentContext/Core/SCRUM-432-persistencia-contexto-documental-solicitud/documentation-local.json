@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "repositories": [
+    {
+      "name": "MiApp.Models",
+      "include": [
+        "Models/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudContextoFilas.cs",
+        "Models/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudContextoProyeccion.cs"
+      ],
+      "exclude": [],
+      "context": [],
+      "references": [
+        ".tmp/scrum432-doc-refs/Dapper.dll",
+        ".tmp/scrum432-doc-refs/DocuArchiCore.Abstractions.dll",
+        ".tmp/scrum432-doc-refs/MiApp.DTOs.dll",
+        ".tmp/scrum432-doc-refs/MiApp.Models.dll",
+        ".tmp/scrum432-doc-refs/MiApp.Repository.dll",
+        ".tmp/scrum432-doc-refs/MySql.Data.dll",
+        ".tmp/scrum432-doc-refs/Newtonsoft.Json.dll",
+        ".tmp/scrum432-doc-refs/Microsoft.Extensions.Configuration.Abstractions.dll"
+      ],
+      "globalUsings": [],
+      "defines": [
+        "NET10_0",
+        "NET10_0_OR_GREATER"
+      ]
+    },
+    {
+      "name": "MiApp.Repository",
+      "include": [
+        "Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/PersistenciaContextoSolicitud.cs",
+        "Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextIndexRepository.cs",
+        "Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextEventRepository.cs",
+        "Repositorio/DataAccess/DapperCrudEngine.ContextoSolicitud.cs"
+      ],
+      "exclude": [],
+      "context": [
+        "Repositorio/DataAccess/DapperCrudEngine.cs",
+        "Repositorio/DataAccess/DapperCrudEngine.Despacho.cs",
+        "Repositorio/DataAccess/DapperCrudEngine.Dispatch.cs",
+        "Repositorio/DataAccess/DapperCrudEngine.Transactions.cs"
+      ],
+      "references": [
+        ".tmp/scrum432-doc-refs/Dapper.dll",
+        ".tmp/scrum432-doc-refs/DocuArchiCore.Abstractions.dll",
+        ".tmp/scrum432-doc-refs/MiApp.DTOs.dll",
+        ".tmp/scrum432-doc-refs/MiApp.Models.dll",
+        ".tmp/scrum432-doc-refs/MiApp.Repository.dll",
+        ".tmp/scrum432-doc-refs/MySql.Data.dll",
+        ".tmp/scrum432-doc-refs/Newtonsoft.Json.dll",
+        ".tmp/scrum432-doc-refs/Microsoft.Extensions.Configuration.Abstractions.dll"
+      ],
+      "globalUsings": [],
+      "defines": [
+        "NET10_0",
+        "NET10_0_OR_GREATER"
+      ]
+    }
+  ],
+  "contract": "diagram-contract.json",
+  "inventory": "04-Funciones.md",
+  "useCaseDocument": "02-Modelo-De-Requerimientos.md",
+  "requiredUseCases": [
+    "UC-01",
+    "UC-02",
+    "UC-03"
+  ],
+  "requiredDocuments": [
+    "01-Resumen.md",
+    "02-Modelo-De-Requerimientos.md",
+    "03-Cambios-Tecnicos.md",
+    "04-Funciones.md",
+    "04-Funciones-Resumen.md",
+    "05-Contratos-Api.md",
+    "06-Documento-Tecnico-Frontend.md",
+    "07-Pruebas.md",
+    "08-Observabilidad.md",
+    "09-Riesgos-Y-Compatibilidad.md",
+    "Diagramas/Flujo-Tecnico-Operacion.txt",
+    "Diagramas/Flujo-Tecnico-Operacion.txt",
+    "Diagramas/Flujo-Tecnico-Operacion.txt",
+    "Diagramas/Flujo-Tecnico-Operacion.txt"
+  ],
+  "requiredDiagrams": [
+    "Diagramas/01-Casos-De-Uso.md",
+    "Diagramas/02-Secuencia.md",
+    "Diagramas/05-Secuencia-Asociacion.md",
+    "Diagramas/06-Secuencia-Lecturas.md",
+    "Diagramas/07-Secuencia-Checkpoint.md",
+    "Diagramas/03-Estados.md",
+    "Diagramas/04-Clases.md",
+    "Diagramas/08-Clases-Eventos.md",
+    "Diagramas/09-Clases-Sesion.md",
+    "Diagramas/10-Clases-Motor.md",
+    "Diagramas/11-Clases-Comandos.md",
+    "Diagramas/12-Clases-Reglas.md",
+    "Diagramas/13-Clase-SolicitudContextoFila.md",
+    "Diagramas/14-Clase-SolicitudDocumentoFila.md",
+    "Diagramas/15-Clase-SolicitudFragmentoFila.md",
+    "Diagramas/16-Clase-SolicitudEventoFila.md",
+    "Diagramas/17-Clase-SolicitudCheckpointFila.md"
+  ],
+  "qualityPolicy": "radiografia-v1"
+}

@@ -1,4 +1,8 @@
 -- PROPUESTA, NO MIGRACION EJECUTADA. Fecha: 2026-10-22.
+-- SCRUM-432: aplicacion manual reservada al usuario. Entrega versionada:
+-- Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Sql/001-inventario-esquema-contexto-solicitud.sql
+-- Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Sql/002-crear-tablas-contexto-solicitud.sql
+-- Revisar primero el inventario. El DDL de referencia se conserva sin cambios.
 -- Instalacion nueva: capacidades objetivo MySQL 5.1/InnoDB; validar motor real.
 -- CREATE IF NOT EXISTS no adapta tablas desplegadas. El prompt 02 exige
 -- inventario y migracion aditiva separada para instalaciones existentes.

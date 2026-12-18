@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "checkedAtUtc": "2026-12-18T20:00:50.209Z",
+  "executionKind": "live_read_only_schema_verification",
+  "userReportedApplication": "aplicado",
+  "ddlAppliedByAgent": false,
+  "businessWritesByAgent": 0,
+  "readOnlyHelper": "Tools/e2e-agent/run-scrum495-contextos-real.cjs:leerSql",
+  "installScript": {
+    "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Sql/002-crear-tablas-contexto-solicitud.sql",
+    "sha256": "bc259253bc606355686dc20691941160366a196e403f9428a51d4683448d7101"
+  },
+  "statementsExecuted": 10,
+  "tablesFound": 5,
+  "expectedColumnCount": 100,
+  "expectedIndexCount": 22,
+  "checks": [
+    {
+      "table": "ra_contex_solic_context_index",
+      "status": "passed",
+      "columnsCompared": 30,
+      "indexesCompared": 6
+    },
+    {
+      "table": "ra_contex_solic_document_index",
+      "status": "passed",
+      "columnsCompared": 27,
+      "indexesCompared": 5
+    },
+    {
+      "table": "ra_contex_solic_document_fragment",
+      "status": "passed",
+      "columnsCompared": 11,
+      "indexesCompared": 3
+    },
+    {
+      "table": "ra_contex_solic_document_event",
+      "status": "passed",
+      "columnsCompared": 20,
+      "indexesCompared": 5
+    },
+    {
+      "table": "ra_contex_solic_checkpoint",
+      "status": "passed",
+      "columnsCompared": 12,
+      "indexesCompared": 3
+    }
+  ],
+  "differences": [],
+  "artifacts": {
+    "inputs": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Evidencias/Sql/Verificacion-Aplicacion/entradas-consultas.json",
+    "outputs": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Evidencias/Sql/Verificacion-Aplicacion/salidas-esquema.json"
+  },
+  "limits": "Verifica estructura y filas observadas; no certifica el estado anterior, autor de cada objeto, transacciones de persistencia, HTTP ni E2E de SCRUM-432."
+}
