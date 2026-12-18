@@ -1,6 +1,6 @@
 {
   "recordedAtUtc": "2026-12-18T14:46:15.217Z",
-  "status": "success",
+  "status": "previous_reconstruction_success_final_snapshot_pending",
   "repositories": [
     {
       "repo": "DocuArchiCore",
@@ -128,8 +128,8 @@
     "apiRemotePublication": "PR 278 creado sobre rama remota revisada para preservar los dos archivos personales del checkout primario; sin omitir gates."
   },
   "remaining": [
-    "CI sobre HEAD final de metadatos de Core y merge de PR 817",
-    "Entrega final y archivo nativo de OpenSpec/Jira"
+    "Reconstrucción y tooling sobre nuevo snapshot final; merge de Core #817",
+    "Archivo nativo de OpenSpec/Jira"
   ],
   "history": {
     "failedToolingRuns": [
@@ -137,7 +137,15 @@
       50236544641
     ],
     "cause": "Checkout de Windows: Filename too long; corregido core.longpaths antes del checkout.",
-    "supersededCancelledReconstruction": 50236544669
+    "supersededCancelledReconstruction": 50236544669,
+    "finalMetadataGate": {
+      "runId": 50319434345,
+      "headSha": "0a88db9ebc2b756e8ce8486ba6267821ebec268d",
+      "conclusion": "failure",
+      "code": "OPSXJ_PLAN_POST_SNAPSHOT_NOT_ALLOWLISTED",
+      "path": "openspec/changes/scrum-431-agente-redactor-respuesta-contratos/tasks.md",
+      "resolution": "El cambio de tareas completadas no está en el allowlist de evidencia posterior al snapshot; se crea una nueva unidad sin relajar el gate."
+    }
   },
   "localEvidence": "132 pruebas y 11 intercambios E2E reales son evidencia local separada de CI remoto."
 }

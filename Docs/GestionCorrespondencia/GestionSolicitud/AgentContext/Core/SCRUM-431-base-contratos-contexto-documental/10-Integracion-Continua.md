@@ -20,3 +20,5 @@ Core reconstruyó los siete SHA exactos del manifiesto. La unidad `ae9bddf0e3fee
 La evidencia E2E con login y datos reales se conserva separada de los jobs remotos; no se atribuyen esos datos a GitHub Actions. El merge y el archivo continúan pendientes hasta superar los controles.
 
 Historial conservado: tooling de Core falló antes de las pruebas por rutas largas en checkout (50236536177 y 50236544641). Se habilitó core.longpaths antes del checkout; las nuevas ejecuciones aprobaron. La reconstrucción 50236544669 se canceló como reemplazada y no se presenta como PASS. La suite orquestada incluye los nueve casos específicos del guard; no se amplió el baseline ni se alteraron las configuraciones personales.
+
+El gate 50319434345 bloqueó el HEAD final de metadatos: tasks.md cambió para registrar tareas completadas y ese archivo no está permitido para reutilizar una atestación anterior. Se fija un nuevo snapshot y se ejecuta otra reconstrucción completa, conservando este fallo y los éxitos anteriores. El resultado de esa nueva unidad es condición del merge final de Core.

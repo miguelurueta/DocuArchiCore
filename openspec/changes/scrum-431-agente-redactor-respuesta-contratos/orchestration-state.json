@@ -394,7 +394,7 @@
     "remoteVerifiedAtUtc": ""
   },
   "refinement": {
-    "status": "remote_ci_passed_core_merge_pending",
+    "status": "final_snapshot_ci_pending",
     "decision": "D-01",
     "question": "",
     "inputDecision": {
@@ -416,8 +416,8 @@
     "scopeImplemented": "http_contractual_base",
     "httpImplemented": true,
     "taskProgress": {
-      "completed": 45,
-      "pending": 1
+      "completed": 46,
+      "pending": 0
     },
     "userSchemaReceived": {
       "table": "ra_respuesta_radicado",
@@ -441,7 +441,7 @@
   },
   "ciPolicy": {
     "required": true,
-    "status": "success",
+    "status": "final_snapshot_pending",
     "source": "Instrucción explícita del usuario: todos los repos con código deben ejecutar CI para la reconstrucción.",
     "updatedAtUtc": "2026-12-18T14:46:15.209Z",
     "requireSuccessBeforeMerge": true,
@@ -521,6 +521,7 @@
       "functionalSha": "e04c4aad7de3ab4605ac554b13d377b568357d05",
       "manifestDigest": "sha256:abb03d8b538a9c587ba0949ab3042efe5125c2f43cbeab4f33bfadc8d2c41de7"
     },
-    "localEvidence": "Las pruebas y el E2E locales anteriores se conservan como evidencia separada; no se presentan como CI remoto."
+    "localEvidence": "Las pruebas y el E2E locales anteriores se conservan como evidencia separada; no se presentan como CI remoto.",
+    "finalSnapshotReason": "El cambio de tareas completadas no está en el allowlist de evidencia posterior al snapshot; se crea una nueva unidad sin relajar el gate."
   }
 }
