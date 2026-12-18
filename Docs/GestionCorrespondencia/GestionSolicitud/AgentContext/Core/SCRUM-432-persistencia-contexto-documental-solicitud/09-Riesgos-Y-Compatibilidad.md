@@ -1,0 +1,12 @@
+# Riesgos, limites y compatibilidad
+
+- La existencia/autorizacion/vigencia de los resultados del nucleo se acredita en el indexador/lector dependiente. Esta persistencia comprueba coherencia de referencias declaradas y revision esperada, sin consultar un lector preparado. No usarla sola para entregar texto o conceder permisos.
+- sourceVersion es opaca: el repositorio no determina orden cronologico entre hashes. Revision esperada rechaza una proyeccion tomada antes de otro commit; el productor debe verificar vigencia upstream antes de proporcionar el lote. No declarar resueltos todos los eventos tardios del sistema por una prueba de CAS.
+- Limite inicial 200 documentos vigentes y 2000 referencias por lote. Lectura de filas/auditoria admite hasta 2000 y falla al exceder; la API interna de eventos no tiene paginacion inicial. Un proceso de retencion/paginacion dependiente debera extenderla sin borrar auditoria implicitamente.
+- IDs internos aceptan letras/numeros ASCII, punto, guion, guion bajo y dos puntos, hasta longitud de columna. Los adaptadores dependientes deben contrastar este alfabeto con sus IDs reales antes de integrarse; no se declara compatibilidad universal del lector.
+- Instalar 002 solo con tablas ausentes: CREATE IF NOT EXISTS no migra. La aplicacion DDL es manual del usuario. No hay migracion destructiva ni retencion automatica, backfill, cambios de permisos o nuevas tablas fuera de las cinco aprobadas.
+- Fechas son UTC de aplicacion (precision DATETIME del servidor). No se supone JSON nativo, CHECK, SKIP LOCKED ni MySQL moderno. Se valido persistencia sobre 5.1.37, sin afirmar cobertura de todo MariaDB/MySQL posible.
+- Altas concurrentes nuevas pueden recibir conflicto de unicidad del motor; no hay retry silencioso. Fallo de commit puede tener resultado incierto del proveedor: el evento estable permite reconsultar/reintentar y detectar el lote confirmado.
+- API/DTOs/Services no cambian. El mismo documento conserva identidad comun pero diferentes asociaciones por contexto. IdSolicitud interno no reemplaza IdRespuestaRadicado opcional de SCRUM-431.
+- Prueba viva conserva fixtures propios. Los fragmentos de prueba son referencias sinteticas explicitas, no evidencia de una extraccion de negocio preparada. El documento origen si existe y las escrituras/lecturas/reversiones son reales.
+- CI remota debe pasar en cada repo con codigo y reconstruccion final antes de merge. Estado de publicacion pendiente hasta existir esos resultados; sin skip-ci ni cambios a workflows.

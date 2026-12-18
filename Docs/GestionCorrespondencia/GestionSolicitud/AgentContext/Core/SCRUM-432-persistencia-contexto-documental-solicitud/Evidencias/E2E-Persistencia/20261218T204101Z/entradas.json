@@ -1,0 +1,702 @@
+[
+  {
+    "nombre": "01-inventario-pendiente",
+    "entrada": {
+      "IdentidadResuelta": "contexto-A",
+      "EventoOrigen": "evento-compartido",
+      "RevisionEsperada": 0,
+      "Radicado": null,
+      "IdTareaWf": null,
+      "IdSolicitud": null,
+      "InventarioCompleto": true,
+      "Documentos": [
+        {
+          "Identidad": {
+            "Scope": {
+              "Alias": "DA",
+              "ScopeKey": "scrum432-ebc5c77e776942b0acd31c78c40499e8"
+            },
+            "Cabinet": "CORRESPO",
+            "DocumentId": 6982
+          },
+          "Estado": "pending",
+          "MotivoDisponibilidad": null,
+          "VersionOrigen": null,
+          "ReferenciaExtraccion": null,
+          "Fragmentos": []
+        }
+      ],
+      "Checkpoint": {
+        "Particion": "particion-A",
+        "Proceso": "scrum432",
+        "Tipo": "reconcile",
+        "Cursor": 1,
+        "RevisionEsperada": 0
+      }
+    }
+  },
+  {
+    "nombre": "02-reintento-idempotente",
+    "entrada": {
+      "IdentidadResuelta": "contexto-A",
+      "EventoOrigen": "evento-compartido",
+      "RevisionEsperada": 0,
+      "Radicado": null,
+      "IdTareaWf": null,
+      "IdSolicitud": null,
+      "InventarioCompleto": true,
+      "Documentos": [
+        {
+          "Identidad": {
+            "Scope": {
+              "Alias": "DA",
+              "ScopeKey": "scrum432-ebc5c77e776942b0acd31c78c40499e8"
+            },
+            "Cabinet": "CORRESPO",
+            "DocumentId": 6982
+          },
+          "Estado": "pending",
+          "MotivoDisponibilidad": null,
+          "VersionOrigen": null,
+          "ReferenciaExtraccion": null,
+          "Fragmentos": []
+        }
+      ],
+      "Checkpoint": {
+        "Particion": "particion-A",
+        "Proceso": "scrum432",
+        "Tipo": "reconcile",
+        "Cursor": 1,
+        "RevisionEsperada": 0
+      }
+    }
+  },
+  {
+    "nombre": "03-evento-incompatible",
+    "entrada": {
+      "IdentidadResuelta": "contexto-A",
+      "EventoOrigen": "evento-compartido",
+      "RevisionEsperada": 0,
+      "Radicado": null,
+      "IdTareaWf": null,
+      "IdSolicitud": null,
+      "InventarioCompleto": true,
+      "Documentos": [
+        {
+          "Identidad": {
+            "Scope": {
+              "Alias": "DA",
+              "ScopeKey": "scrum432-ebc5c77e776942b0acd31c78c40499e8"
+            },
+            "Cabinet": "CORRESPO",
+            "DocumentId": 6982
+          },
+          "Estado": "ready",
+          "MotivoDisponibilidad": null,
+          "VersionOrigen": "fixture-v1",
+          "ReferenciaExtraccion": "fixture-extraction-1",
+          "Fragmentos": [
+            {
+              "ReferenciaExtraccion": "fixture-extraction-1",
+              "IdFragmento": "fixture-fragment-1",
+              "ReferenciaArchivo": null,
+              "Pagina": null,
+              "Orden": 0,
+              "TokensEstimados": null
+            }
+          ]
+        }
+      ],
+      "Checkpoint": {
+        "Particion": "particion-A",
+        "Proceso": "scrum432",
+        "Tipo": "reconcile",
+        "Cursor": 1,
+        "RevisionEsperada": 0
+      }
+    }
+  },
+  {
+    "nombre": "04-documento-compartido",
+    "entrada": {
+      "IdentidadResuelta": "contexto-B",
+      "EventoOrigen": "evento-compartido",
+      "RevisionEsperada": 0,
+      "Radicado": null,
+      "IdTareaWf": null,
+      "IdSolicitud": null,
+      "InventarioCompleto": true,
+      "Documentos": [
+        {
+          "Identidad": {
+            "Scope": {
+              "Alias": "DA",
+              "ScopeKey": "scrum432-ebc5c77e776942b0acd31c78c40499e8"
+            },
+            "Cabinet": "CORRESPO",
+            "DocumentId": 6982
+          },
+          "Estado": "pending",
+          "MotivoDisponibilidad": null,
+          "VersionOrigen": null,
+          "ReferenciaExtraccion": null,
+          "Fragmentos": []
+        }
+      ],
+      "Checkpoint": null
+    }
+  },
+  {
+    "nombre": "05-referencias-controladas-v1",
+    "entrada": {
+      "IdentidadResuelta": "contexto-A",
+      "EventoOrigen": "preparado-1",
+      "RevisionEsperada": 1,
+      "Radicado": null,
+      "IdTareaWf": null,
+      "IdSolicitud": null,
+      "InventarioCompleto": true,
+      "Documentos": [
+        {
+          "Identidad": {
+            "Scope": {
+              "Alias": "DA",
+              "ScopeKey": "scrum432-ebc5c77e776942b0acd31c78c40499e8"
+            },
+            "Cabinet": "CORRESPO",
+            "DocumentId": 6982
+          },
+          "Estado": "ready",
+          "MotivoDisponibilidad": null,
+          "VersionOrigen": "fixture-v1",
+          "ReferenciaExtraccion": "fixture-extraction-1",
+          "Fragmentos": [
+            {
+              "ReferenciaExtraccion": "fixture-extraction-1",
+              "IdFragmento": "fixture-fragment-1",
+              "ReferenciaArchivo": null,
+              "Pagina": null,
+              "Orden": 0,
+              "TokensEstimados": null
+            }
+          ]
+        }
+      ],
+      "Checkpoint": {
+        "Particion": "particion-A",
+        "Proceso": "scrum432",
+        "Tipo": "reconcile",
+        "Cursor": 2,
+        "RevisionEsperada": 1
+      }
+    }
+  },
+  {
+    "nombre": "06-sustitucion-atomica-v2",
+    "entrada": {
+      "IdentidadResuelta": "contexto-A",
+      "EventoOrigen": "preparado-2",
+      "RevisionEsperada": 2,
+      "Radicado": null,
+      "IdTareaWf": null,
+      "IdSolicitud": null,
+      "InventarioCompleto": true,
+      "Documentos": [
+        {
+          "Identidad": {
+            "Scope": {
+              "Alias": "DA",
+              "ScopeKey": "scrum432-ebc5c77e776942b0acd31c78c40499e8"
+            },
+            "Cabinet": "CORRESPO",
+            "DocumentId": 6982
+          },
+          "Estado": "ready",
+          "MotivoDisponibilidad": null,
+          "VersionOrigen": "fixture-v2",
+          "ReferenciaExtraccion": "fixture-extraction-2",
+          "Fragmentos": [
+            {
+              "ReferenciaExtraccion": "fixture-extraction-2",
+              "IdFragmento": "fixture-fragment-2",
+              "ReferenciaArchivo": null,
+              "Pagina": null,
+              "Orden": 0,
+              "TokensEstimados": null
+            }
+          ]
+        }
+      ],
+      "Checkpoint": {
+        "Particion": "particion-A",
+        "Proceso": "scrum432",
+        "Tipo": "reconcile",
+        "Cursor": 3,
+        "RevisionEsperada": 2
+      }
+    }
+  },
+  {
+    "nombre": "07-checkpoint-retroceso-rollback",
+    "entrada": {
+      "IdentidadResuelta": "contexto-A",
+      "EventoOrigen": "fallo-cursor",
+      "RevisionEsperada": 3,
+      "Radicado": null,
+      "IdTareaWf": null,
+      "IdSolicitud": null,
+      "InventarioCompleto": true,
+      "Documentos": [
+        {
+          "Identidad": {
+            "Scope": {
+              "Alias": "DA",
+              "ScopeKey": "scrum432-ebc5c77e776942b0acd31c78c40499e8"
+            },
+            "Cabinet": "CORRESPO",
+            "DocumentId": 6982
+          },
+          "Estado": "pending",
+          "MotivoDisponibilidad": null,
+          "VersionOrigen": null,
+          "ReferenciaExtraccion": null,
+          "Fragmentos": []
+        }
+      ],
+      "Checkpoint": {
+        "Particion": "particion-A",
+        "Proceso": "scrum432",
+        "Tipo": "reconcile",
+        "Cursor": 1,
+        "RevisionEsperada": 3
+      }
+    }
+  },
+  {
+    "nombre": "08-fragmento-inconsistente",
+    "entrada": {
+      "IdentidadResuelta": "contexto-A",
+      "EventoOrigen": "invalido",
+      "RevisionEsperada": 3,
+      "Radicado": null,
+      "IdTareaWf": null,
+      "IdSolicitud": null,
+      "InventarioCompleto": true,
+      "Documentos": [
+        {
+          "Identidad": {
+            "Scope": {
+              "Alias": "DA",
+              "ScopeKey": "scrum432-ebc5c77e776942b0acd31c78c40499e8"
+            },
+            "Cabinet": "CORRESPO",
+            "DocumentId": 6982
+          },
+          "Estado": "ready",
+          "MotivoDisponibilidad": null,
+          "VersionOrigen": "fixture-v3",
+          "ReferenciaExtraccion": "fixture-extraction-3",
+          "Fragmentos": [
+            {
+              "ReferenciaExtraccion": "otra",
+              "IdFragmento": "fixture-fragment-3",
+              "ReferenciaArchivo": null,
+              "Pagina": null,
+              "Orden": 0,
+              "TokensEstimados": null
+            }
+          ]
+        }
+      ],
+      "Checkpoint": null
+    }
+  },
+  {
+    "nombre": "09-concurrencia-revision",
+    "entrada": [
+      {
+        "IdentidadResuelta": "contexto-A",
+        "EventoOrigen": "competidor-A",
+        "RevisionEsperada": 3,
+        "Radicado": null,
+        "IdTareaWf": null,
+        "IdSolicitud": null,
+        "InventarioCompleto": true,
+        "Documentos": [
+          {
+            "Identidad": {
+              "Scope": {
+                "Alias": "DA",
+                "ScopeKey": "scrum432-ebc5c77e776942b0acd31c78c40499e8"
+              },
+              "Cabinet": "CORRESPO",
+              "DocumentId": 6982
+            },
+            "Estado": "ready",
+            "MotivoDisponibilidad": null,
+            "VersionOrigen": "fixture-v2",
+            "ReferenciaExtraccion": "fixture-extraction-2",
+            "Fragmentos": [
+              {
+                "ReferenciaExtraccion": "fixture-extraction-2",
+                "IdFragmento": "fixture-fragment-2",
+                "ReferenciaArchivo": null,
+                "Pagina": null,
+                "Orden": 0,
+                "TokensEstimados": null
+              }
+            ]
+          }
+        ],
+        "Checkpoint": null
+      },
+      {
+        "IdentidadResuelta": "contexto-A",
+        "EventoOrigen": "competidor-B",
+        "RevisionEsperada": 3,
+        "Radicado": null,
+        "IdTareaWf": null,
+        "IdSolicitud": null,
+        "InventarioCompleto": true,
+        "Documentos": [
+          {
+            "Identidad": {
+              "Scope": {
+                "Alias": "DA",
+                "ScopeKey": "scrum432-ebc5c77e776942b0acd31c78c40499e8"
+              },
+              "Cabinet": "CORRESPO",
+              "DocumentId": 6982
+            },
+            "Estado": "ready",
+            "MotivoDisponibilidad": null,
+            "VersionOrigen": "fixture-v2",
+            "ReferenciaExtraccion": "fixture-extraction-2",
+            "Fragmentos": [
+              {
+                "ReferenciaExtraccion": "fixture-extraction-2",
+                "IdFragmento": "fixture-fragment-2",
+                "ReferenciaArchivo": null,
+                "Pagina": null,
+                "Orden": 0,
+                "TokensEstimados": null
+              }
+            ]
+          }
+        ],
+        "Checkpoint": null
+      }
+    ]
+  },
+  {
+    "nombre": "10-inventario-parcial-conserva",
+    "entrada": {
+      "IdentidadResuelta": "contexto-A",
+      "EventoOrigen": "inventario-parcial",
+      "RevisionEsperada": 4,
+      "Radicado": null,
+      "IdTareaWf": null,
+      "IdSolicitud": null,
+      "InventarioCompleto": false,
+      "Documentos": [],
+      "Checkpoint": null
+    }
+  },
+  {
+    "nombre": "11-desvinculacion-completa",
+    "entrada": {
+      "IdentidadResuelta": "contexto-A",
+      "EventoOrigen": "desvincular",
+      "RevisionEsperada": 5,
+      "Radicado": null,
+      "IdTareaWf": null,
+      "IdSolicitud": null,
+      "InventarioCompleto": true,
+      "Documentos": [],
+      "Checkpoint": null
+    }
+  },
+  {
+    "nombre": "12-aislamiento-ambito",
+    "entrada": {
+      "Alias": "DA",
+      "ScopeKey": "scrum432-ebc5c77e776942b0acd31c78c40499e8-ajeno"
+    }
+  },
+  {
+    "nombre": "13-revision-obsoleta",
+    "entrada": {
+      "IdentidadResuelta": "contexto-A",
+      "EventoOrigen": "obsoleto",
+      "RevisionEsperada": 1,
+      "Radicado": null,
+      "IdTareaWf": null,
+      "IdSolicitud": null,
+      "InventarioCompleto": true,
+      "Documentos": [
+        {
+          "Identidad": {
+            "Scope": {
+              "Alias": "DA",
+              "ScopeKey": "scrum432-ebc5c77e776942b0acd31c78c40499e8"
+            },
+            "Cabinet": "CORRESPO",
+            "DocumentId": 6982
+          },
+          "Estado": "pending",
+          "MotivoDisponibilidad": null,
+          "VersionOrigen": null,
+          "ReferenciaExtraccion": null,
+          "Fragmentos": []
+        }
+      ],
+      "Checkpoint": null
+    }
+  },
+  {
+    "nombre": "14-checkpoint-particion-independiente",
+    "entrada": {
+      "IdentidadResuelta": "contexto-B",
+      "EventoOrigen": "particion-B",
+      "RevisionEsperada": 1,
+      "Radicado": null,
+      "IdTareaWf": null,
+      "IdSolicitud": null,
+      "InventarioCompleto": true,
+      "Documentos": [
+        {
+          "Identidad": {
+            "Scope": {
+              "Alias": "DA",
+              "ScopeKey": "scrum432-ebc5c77e776942b0acd31c78c40499e8"
+            },
+            "Cabinet": "CORRESPO",
+            "DocumentId": 6982
+          },
+          "Estado": "pending",
+          "MotivoDisponibilidad": null,
+          "VersionOrigen": null,
+          "ReferenciaExtraccion": null,
+          "Fragmentos": []
+        }
+      ],
+      "Checkpoint": {
+        "Particion": "particion-B",
+        "Proceso": "scrum432",
+        "Tipo": "reconcile",
+        "Cursor": 10,
+        "RevisionEsperada": 0
+      }
+    }
+  },
+  {
+    "nombre": "15-cobertura-excluded",
+    "entrada": {
+      "IdentidadResuelta": "cobertura-excluded",
+      "EventoOrigen": "estado-excluded",
+      "RevisionEsperada": 0,
+      "Radicado": null,
+      "IdTareaWf": null,
+      "IdSolicitud": null,
+      "InventarioCompleto": true,
+      "Documentos": [
+        {
+          "Identidad": {
+            "Scope": {
+              "Alias": "DA",
+              "ScopeKey": "scrum432-ebc5c77e776942b0acd31c78c40499e8"
+            },
+            "Cabinet": "CORRESPO",
+            "DocumentId": 6982
+          },
+          "Estado": "excluded",
+          "MotivoDisponibilidad": null,
+          "VersionOrigen": null,
+          "ReferenciaExtraccion": null,
+          "Fragmentos": []
+        }
+      ],
+      "Checkpoint": null
+    }
+  },
+  {
+    "nombre": "15-cobertura-failed",
+    "entrada": {
+      "IdentidadResuelta": "cobertura-failed",
+      "EventoOrigen": "estado-failed",
+      "RevisionEsperada": 0,
+      "Radicado": null,
+      "IdTareaWf": null,
+      "IdSolicitud": null,
+      "InventarioCompleto": true,
+      "Documentos": [
+        {
+          "Identidad": {
+            "Scope": {
+              "Alias": "DA",
+              "ScopeKey": "scrum432-ebc5c77e776942b0acd31c78c40499e8"
+            },
+            "Cabinet": "CORRESPO",
+            "DocumentId": 6982
+          },
+          "Estado": "failed",
+          "MotivoDisponibilidad": null,
+          "VersionOrigen": null,
+          "ReferenciaExtraccion": null,
+          "Fragmentos": []
+        }
+      ],
+      "Checkpoint": null
+    }
+  },
+  {
+    "nombre": "15-cobertura-stale",
+    "entrada": {
+      "IdentidadResuelta": "cobertura-stale",
+      "EventoOrigen": "estado-stale",
+      "RevisionEsperada": 0,
+      "Radicado": null,
+      "IdTareaWf": null,
+      "IdSolicitud": null,
+      "InventarioCompleto": true,
+      "Documentos": [
+        {
+          "Identidad": {
+            "Scope": {
+              "Alias": "DA",
+              "ScopeKey": "scrum432-ebc5c77e776942b0acd31c78c40499e8"
+            },
+            "Cabinet": "CORRESPO",
+            "DocumentId": 6982
+          },
+          "Estado": "stale",
+          "MotivoDisponibilidad": null,
+          "VersionOrigen": null,
+          "ReferenciaExtraccion": null,
+          "Fragmentos": []
+        }
+      ],
+      "Checkpoint": null
+    }
+  },
+  {
+    "nombre": "15-cobertura-unsupported",
+    "entrada": {
+      "IdentidadResuelta": "cobertura-unsupported",
+      "EventoOrigen": "estado-unsupported",
+      "RevisionEsperada": 0,
+      "Radicado": null,
+      "IdTareaWf": null,
+      "IdSolicitud": null,
+      "InventarioCompleto": true,
+      "Documentos": [
+        {
+          "Identidad": {
+            "Scope": {
+              "Alias": "DA",
+              "ScopeKey": "scrum432-ebc5c77e776942b0acd31c78c40499e8"
+            },
+            "Cabinet": "CORRESPO",
+            "DocumentId": 6982
+          },
+          "Estado": "unsupported",
+          "MotivoDisponibilidad": null,
+          "VersionOrigen": null,
+          "ReferenciaExtraccion": null,
+          "Fragmentos": []
+        }
+      ],
+      "Checkpoint": null
+    }
+  },
+  {
+    "nombre": "15-cobertura-paused",
+    "entrada": {
+      "IdentidadResuelta": "cobertura-paused",
+      "EventoOrigen": "estado-paused",
+      "RevisionEsperada": 0,
+      "Radicado": null,
+      "IdTareaWf": null,
+      "IdSolicitud": null,
+      "InventarioCompleto": true,
+      "Documentos": [
+        {
+          "Identidad": {
+            "Scope": {
+              "Alias": "DA",
+              "ScopeKey": "scrum432-ebc5c77e776942b0acd31c78c40499e8"
+            },
+            "Cabinet": "CORRESPO",
+            "DocumentId": 6982
+          },
+          "Estado": "paused",
+          "MotivoDisponibilidad": null,
+          "VersionOrigen": null,
+          "ReferenciaExtraccion": null,
+          "Fragmentos": []
+        }
+      ],
+      "Checkpoint": null
+    }
+  },
+  {
+    "nombre": "15-cobertura-processing",
+    "entrada": {
+      "IdentidadResuelta": "cobertura-processing",
+      "EventoOrigen": "estado-processing",
+      "RevisionEsperada": 0,
+      "Radicado": null,
+      "IdTareaWf": null,
+      "IdSolicitud": null,
+      "InventarioCompleto": true,
+      "Documentos": [
+        {
+          "Identidad": {
+            "Scope": {
+              "Alias": "DA",
+              "ScopeKey": "scrum432-ebc5c77e776942b0acd31c78c40499e8"
+            },
+            "Cabinet": "CORRESPO",
+            "DocumentId": 6982
+          },
+          "Estado": "processing",
+          "MotivoDisponibilidad": null,
+          "VersionOrigen": null,
+          "ReferenciaExtraccion": null,
+          "Fragmentos": []
+        }
+      ],
+      "Checkpoint": null
+    }
+  },
+  {
+    "nombre": "15-cobertura-partial",
+    "entrada": {
+      "IdentidadResuelta": "cobertura-partial",
+      "EventoOrigen": "estado-partial",
+      "RevisionEsperada": 0,
+      "Radicado": null,
+      "IdTareaWf": null,
+      "IdSolicitud": null,
+      "InventarioCompleto": true,
+      "Documentos": [
+        {
+          "Identidad": {
+            "Scope": {
+              "Alias": "DA",
+              "ScopeKey": "scrum432-ebc5c77e776942b0acd31c78c40499e8"
+            },
+            "Cabinet": "CORRESPO",
+            "DocumentId": 6982
+          },
+          "Estado": "partial",
+          "MotivoDisponibilidad": null,
+          "VersionOrigen": null,
+          "ReferenciaExtraccion": null,
+          "Fragmentos": []
+        }
+      ],
+      "Checkpoint": null
+    }
+  }
+]

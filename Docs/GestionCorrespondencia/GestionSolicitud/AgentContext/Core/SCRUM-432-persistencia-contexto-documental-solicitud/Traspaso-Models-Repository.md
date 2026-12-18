@@ -1,0 +1,7 @@
+# SCRUM-432: traspaso a Models y Repository
+
+Alcance: persistencia interna en Models/Models/GestionCorrespondencia/GestionSolicitud/AgentContext y Repository/Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext. Contrato HTTP de SCRUM-431 intacto. No ejecutar DDL: lo aplica el usuario. Esquema vivo verificado en Evidencias/Sql/Verificacion-Aplicacion.
+
+Aplicar expresamente [AGENTS](../../../../../../AGENTS.md), [LEG-01 a LEG-08](../../../../../../Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md), [DOC-01 a DOC-08](../../../../../../Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md) y [ERR-01 a ERR-08](../../../../../../Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md) del coordinador: no se heredan a repos hermanos. Rutas canonicas desde la raiz Core: AGENTS.md; Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md; Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md; Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md.
+
+Metodos espanoles descriptivos, XML con parametros y retornos reales, inventario/revision semantica por hash antes de publicar. Preservar causas internas y rollback secundario; errores publicables controlados, nunca mensajes de proveedor. No inventar HTTP/OCR para esta fase. E2E sobre base real, sin DDL automatico, con entradas/salidas/tablas; regresion del endpoint existente. CI remoto por repo con codigo y reconstruccion final de siete repos. Commits/evidencias finales se registraran al completar, no se anticipan como aprobados.

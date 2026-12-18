@@ -1,0 +1,128 @@
+{
+  "issueKey": "SCRUM-432",
+  "status": "success",
+  "updatedAtUtc": "2026-12-18T22:02:56.475Z",
+  "requireSuccessBeforeMerge": true,
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "reviewedSourceSha": null,
+      "pr": {
+        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/820",
+        "number": 820,
+        "state": "ready_to_merge"
+      },
+      "validation": {
+        "mode": "full_reconstruct",
+        "runId": "50398062545",
+        "conclusion": "success",
+        "dependencySha": "0939fc3891bf3fd8870eb83ed9ce999df263325f",
+        "lastCheckedAtUtc": "2026-12-18T22:13:54.400Z",
+        "errorCode": "",
+        "nextAction": "Verificar gate de evidencia y mergear Core."
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      }
+    },
+    {
+      "repo": "MiApp.Repository",
+      "reviewedSourceSha": "6ed4c49dd1801191bcf25122cfdf8c4333217241",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/241",
+        "number": 241,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "50393909762",
+        "conclusion": "success",
+        "dependencySha": "70ea266f8167b74fb654b87640e9ec8b5de213e5",
+        "lastCheckedAtUtc": "2026-12-18T21:53:54.759Z",
+        "errorCode": "",
+        "nextAction": "",
+        "reviewedHead": "6ed4c49dd1801191bcf25122cfdf8c4333217241",
+        "runUrl": "https://github.com/miguelurueta/MiApp.Repository/actions/runs/50393909762",
+        "remoteEvidence": {
+          "reconstruct": "success",
+          "checkoutChangedRef": "success",
+          "restore": "success",
+          "build": "success",
+          "backendTests": "skipped",
+          "scope": "repo_build"
+        }
+      },
+      "merge": {
+        "sha": "224d8fbf09b1a069317e466d935818ea8f5ceb30",
+        "mergedAtUtc": "2026-12-18T21:53:15Z"
+      }
+    },
+    {
+      "repo": "MiApp.Models",
+      "reviewedSourceSha": "7bd744e82a6191ecf6869f468a9f902bee3492a9",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/157",
+        "number": 157,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "50389630412",
+        "conclusion": "success",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "2026-12-18T21:30:02.923Z",
+        "errorCode": "",
+        "nextAction": "",
+        "reviewedHead": "7bd744e82a6191ecf6869f468a9f902bee3492a9",
+        "runUrl": "https://github.com/miguelurueta/MiApp.Models/actions/runs/50389630412",
+        "remoteEvidence": {
+          "workflow": "Multi Repo Backend Build",
+          "reconstruct": "success",
+          "checkoutChangedRef": "success",
+          "restore": "success",
+          "build": "success",
+          "backendTests": "skipped",
+          "scope": "repo_build; no sustituye pruebas locales ni reconstruccion y tests finales de Core"
+        }
+      },
+      "merge": {
+        "sha": "70ea266f8167b74fb654b87640e9ec8b5de213e5",
+        "mergedAtUtc": "2026-12-18T21:39:12Z"
+      }
+    }
+  ],
+  "reconstruction": {
+    "status": "completed",
+    "repositoryCount": 7,
+    "manifest": "openspec/changes/scrum-432-agente-redactor-respuesta-persistencia/build-manifest.json",
+    "repo": "DocuArchiCore",
+    "conclusion": "success",
+    "runId": "50398062545",
+    "headSha": "355d63354d030dfe136aec035141a6e6e2f3a18b",
+    "functionalSha": "0939fc3891bf3fd8870eb83ed9ce999df263325f",
+    "manifestDigest": "sha256:b030691c567b84d824877c422ca114b459af36962210c41132b1b12f8a2c6d41",
+    "validationUnitId": "sha256:57ac22fc379851bd1a9d276c05ee4e65c5be90f7de3827e95f7d4abef5d79fd3",
+    "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/50398062545"
+  },
+  "localTests": {
+    "focal": 21,
+    "regression431": 77,
+    "livePersistenceSteps": 21,
+    "liveBoundary": "MySQL real y documento CORRESPO existente, referencias fixture expresas; sin OCR ni lector preparado integrado."
+  },
+  "history": {
+    "initialCoreRun": {
+      "runId": "50397439535",
+      "submittedHead": "d7ff04ab1639fcb295621b857ff73ee8d6735bc6",
+      "functionalSha": "482c3ada25cd7af5acecc2be3edec2be75f297df",
+      "supersededBy": "final_snapshot_with_completed_publication_tasks",
+      "conclusion": "cancelled_superseded_by_final_snapshot"
+    }
+  },
+  "remaining": [
+    "Verificar gate del commit de evidencia y merge de Core #820",
+    "Archivo OpenSpec, entrega local y cierre Jira"
+  ],
+  "recordedAtUtc": "2026-12-18T22:13:54.402Z"
+}

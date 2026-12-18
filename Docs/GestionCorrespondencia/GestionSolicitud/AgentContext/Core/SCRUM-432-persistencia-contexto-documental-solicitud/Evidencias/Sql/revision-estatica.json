@@ -1,0 +1,48 @@
+{
+  "status": "static_review_passed",
+  "reviewedAtUtc": "2026-12-18T19:51:10.516Z",
+  "reviewedBy": "Codex",
+  "schemaChangesAppliedBy": "user",
+  "sqlExecutedByAgent": false,
+  "liveSchemaInspected": false,
+  "engineCompatibilityTested": false,
+  "e2eExecuted": false,
+  "source": {
+    "path": "Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoSolicitud/Sql/estructura-tablas-contexto-documental-solicitud.sql",
+    "sha256": "a7c259e8c4beded814686cb541a7b67ee4cface58c88c75f538cc5e1843a91af"
+  },
+  "scripts": [
+    {
+      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Sql/001-inventario-esquema-contexto-solicitud.sql",
+      "sha256": "901a95d7b94c5009ce2643fceb32765a55589aaafa0d0d0d6f66b7363f450c6a",
+      "role": "read_only_inventory"
+    },
+    {
+      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Sql/002-crear-tablas-contexto-solicitud.sql",
+      "sha256": "bc259253bc606355686dc20691941160366a196e403f9428a51d4683448d7101",
+      "role": "new_installation_only"
+    }
+  ],
+  "checks": {
+    "createTableCount": 5,
+    "tables": [
+      "ra_contex_solic_context_index",
+      "ra_contex_solic_document_index",
+      "ra_contex_solic_document_fragment",
+      "ra_contex_solic_document_event",
+      "ra_contex_solic_checkpoint"
+    ],
+    "ddlMatchesArchitectureReference": true,
+    "dependencyOrderValid": true,
+    "requiredUniqueConstraintsPresent": true,
+    "noDmlOrDestructiveCommands": true,
+    "noTextCopyInFragmentTable": true
+  },
+  "pending": [
+    "Usuario ejecuta 001 sobre la base seleccionada.",
+    "Si las cinco tablas estan ausentes, usuario puede aplicar 002 y devolver inventario posterior.",
+    "Si existe cualquier objeto, revisar DDL real y preparar migracion aditiva/rollback especificos.",
+    "Validacion de motor, codigo de persistencia y pruebas reales de SCRUM-432."
+  ],
+  "limits": "Comprobacion estatica de archivos, no parseo SQL en servidor, aplicacion, migracion ni E2E."
+}

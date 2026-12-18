@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-12-17 22:24:52 -05:00
+- Generated: 2026-12-18 15:21:05 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -10,7 +10,7 @@
 ### DocuArchi.Api
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-- Branch: scrum-431-agente-redactor-respuesta-contratos
+- Branch: main
 - Last commit: 3c3ab15 | 2026-12-17
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchi.Api.git
@@ -43,8 +43,8 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-431-agente-redactor-respuesta-contratos
-- Last commit: 483dd4bd8 | 2026-12-17
+- Branch: scrum-432-agente-redactor-respuesta-persistencia
+- Last commit: 0e3d5decd | 2026-12-18
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -319,7 +319,7 @@
 ### MiApp.DTOs
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
-- Branch: scrum-431-agente-redactor-respuesta-contratos
+- Branch: main
 - Last commit: 77d66d1 | 2026-12-17
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.DTOs.git
@@ -333,7 +333,7 @@
 ### MiApp.Models
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
-- Branch: scrum-431-agente-redactor-respuesta-contratos
+- Branch: main
 - Last commit: c1f7d62 | 2026-12-17
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Models.git
@@ -346,8 +346,8 @@
 ### MiApp.Repository
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-- Branch: scrum-431-agente-redactor-respuesta-contratos
-- Last commit: 18ddd53 | 2026-12-17
+- Branch: main
+- Last commit: 07acd0c | 2026-12-17
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Repository.git
 - Build artifacts:
@@ -360,8 +360,8 @@
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-- Branch: scrum-431-agente-redactor-respuesta-contratos
-- Last commit: 62792b3 | 2026-12-17
+- Branch: main
+- Last commit: d46f848 | 2026-12-17
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:
