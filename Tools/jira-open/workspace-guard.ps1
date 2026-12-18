@@ -327,6 +327,15 @@ function Test-UnsafeSecretValue {
 function Test-HighConfidenceSecretLine {
     param([string]$Line)
     if ([string]::IsNullOrWhiteSpace($Line)) { return $false }
+    # Roslyn's JSON inventory contains parameter declarations, not token values.
+    # Remove only the exact public CancellationToken type annotation from this
+    # field before applying all existing patterns to the remainder of the line.
+    # Other token values, fields and type-like suffixes must still be scanned.
+    if ($Line -match '^\s*"parameters"\s*:\s*"') {
+        $Line = [regex]::Replace($Line,
+            '(?i)\b(?:cancellationToken|token)\s*:\s*System\.Threading\.CancellationToken(?=[\s,"'']|$)',
+            'CancellationToken (tipo C#)')
+    }
     if ($Line -match '<[^>]+>' -or $Line -match '\$\{[^}]+\}' -or $Line -match '\*{3,}' -or $Line -match 'example\.invalid') { return $false }
     if ($Line -match '(?i)(pwd|password|secret|token|apikey|clientsecret|privatekey)\s*["'']?\s*[:=]\s*["'']?[^"''\s,;]{4,}') { return $true }
     if ($Line -match '(?i)\b(server|host)\s*=.+;\s*(uid|user id|user)\s*=.+;\s*(pwd|password)\s*=\s*[^;<>\$\{\}\*]+') { return $true }

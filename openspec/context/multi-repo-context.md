@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-12-15 11:23:42 -05:00
+- Generated: 2026-12-17 22:24:52 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -10,8 +10,8 @@
 ### DocuArchi.Api
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-- Branch: main
-- Last commit: 20bc263 | 2026-12-14
+- Branch: scrum-431-agente-redactor-respuesta-contratos
+- Last commit: 3c3ab15 | 2026-12-17
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchi.Api.git
 - Build artifacts:
@@ -43,8 +43,8 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-509-migrar-nueve-apis-administrativas-de-sto
-- Last commit: 67cbb581f | 2026-12-15
+- Branch: scrum-431-agente-redactor-respuesta-contratos
+- Last commit: 483dd4bd8 | 2026-12-17
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -319,8 +319,8 @@
 ### MiApp.DTOs
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
-- Branch: main
-- Last commit: 458ab02 | 2026-12-14
+- Branch: scrum-431-agente-redactor-respuesta-contratos
+- Last commit: 77d66d1 | 2026-12-17
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.DTOs.git
 - Build artifacts:
@@ -333,8 +333,8 @@
 ### MiApp.Models
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
-- Branch: main
-- Last commit: e67109e | 2026-12-14
+- Branch: scrum-431-agente-redactor-respuesta-contratos
+- Last commit: c1f7d62 | 2026-12-17
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Models.git
 - Build artifacts:
@@ -346,8 +346,8 @@
 ### MiApp.Repository
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-- Branch: main
-- Last commit: 6c2a018 | 2026-12-14
+- Branch: scrum-431-agente-redactor-respuesta-contratos
+- Last commit: 18ddd53 | 2026-12-17
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Repository.git
 - Build artifacts:
@@ -360,8 +360,8 @@
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-- Branch: main
-- Last commit: 45a32a4 | 2026-12-14
+- Branch: scrum-431-agente-redactor-respuesta-contratos
+- Last commit: 62792b3 | 2026-12-17
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:

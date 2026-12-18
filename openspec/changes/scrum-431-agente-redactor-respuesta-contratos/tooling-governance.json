@@ -1,0 +1,13 @@
+{
+  "mode": "opsx:explore",
+  "authorized": true,
+  "authorizedBy": "usuario de la sesion",
+  "reason": "Tras inspeccionar el control local, su falso positivo de CancellationToken, la bateria de pruebas y el fallo remoto de checkout, el usuario exige CI en todos los repositorios con codigo. Se aplica la correccion y la validacion dentro del SCRUM autorizado.",
+  "evidence": [
+    "continua",
+    "pero todos los repos con codigo deben ejecutar CI para la recontrucion sea exitosa"
+  ],
+  "scope": "SCRUM-431: reconocimiento de anotaciones CancellationToken en el inventario, sus pruebas focales y conexion a la suite existente; habilitacion de rutas largas antes del checkout del workflow de tooling. Sin omitir controles ni agregar jobs documentales.",
+  "phase": "exploracion contrastada; implementacion mediante openspec-apply-change",
+  "date": "2026-12-18"
+}

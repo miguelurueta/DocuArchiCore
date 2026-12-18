@@ -1,0 +1,483 @@
+[
+  {
+    "name": "sin-autenticacion",
+    "httpStatus": 401,
+    "requestId": "0HNQSMS4F61QB:00000003",
+    "body": {
+      "success": false,
+      "message": "SOL_CTX_UNAUTHORIZED",
+      "data": {
+        "agentContext": {
+          "schemaVersion": "agent-context-v1",
+          "requestId": "0HNQSMS4F61QB:00000003",
+          "contextRequestId": "45a8e22b-e9d5-41f8-87c5-6702fb55bd7c",
+          "contextStatus": "failed",
+          "warnings": [],
+          "missingData": [],
+          "limits": {
+            "truncated": false
+          },
+          "sources": []
+        },
+        "documents": [],
+        "sourceCoverage": {
+          "inventoryComplete": false,
+          "authorizedDocumentsEvaluated": 0,
+          "documentsReturned": 0,
+          "documentsWithFragments": 0,
+          "unpreparedDocuments": 0
+        },
+        "requestedLimits": {
+          "maxDocuments": 20,
+          "maxFragmentsPerDocument": 5,
+          "maxCharacters": 20000
+        }
+      },
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "rejected",
+        "RequestId": "0HNQSMS4F61QB:00000003",
+        "ResponseVersion": null,
+        "RetryAfterMs": null,
+        "Metadata": {
+          "Stage": "boundary",
+          "Operation": "AtenderConsultaDocumentalHttp",
+          "TechnicalCode": null,
+          "TechnicalDetail": null
+        }
+      },
+      "errors": [
+        {
+          "Type": "Validation",
+          "Code": "SOL_CTX_UNAUTHORIZED",
+          "Message": "Debe autenticarse para consultar el contexto.",
+          "UserMessage": "Debe autenticarse para consultar el contexto.",
+          "Field": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "request-sin-referencias",
+    "httpStatus": 400,
+    "requestId": "0HNQSMS4F61QB:00000004",
+    "body": {
+      "success": false,
+      "message": "SOL_CTX_INVALID_REQUEST",
+      "data": {
+        "agentContext": {
+          "schemaVersion": "agent-context-v1",
+          "requestId": "0HNQSMS4F61QB:00000004",
+          "contextRequestId": "7636f694-5155-4b20-95ff-3815083c35f1",
+          "contextStatus": "failed",
+          "warnings": [],
+          "missingData": [],
+          "limits": {
+            "truncated": false
+          },
+          "sources": []
+        },
+        "documents": [],
+        "sourceCoverage": {
+          "inventoryComplete": false,
+          "authorizedDocumentsEvaluated": 0,
+          "documentsReturned": 0,
+          "documentsWithFragments": 0,
+          "unpreparedDocuments": 0
+        },
+        "requestedLimits": {
+          "maxDocuments": 20,
+          "maxFragmentsPerDocument": 5,
+          "maxCharacters": 20000
+        }
+      },
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "rejected",
+        "RequestId": "0HNQSMS4F61QB:00000004",
+        "ResponseVersion": null,
+        "RetryAfterMs": null,
+        "Metadata": {
+          "Stage": "validate",
+          "Operation": "ValidarConsultaDocumental",
+          "TechnicalCode": null,
+          "TechnicalDetail": null
+        }
+      },
+      "errors": [
+        {
+          "Type": "Validation",
+          "Code": "SOL_CTX_INVALID_REQUEST",
+          "Message": "Revise las referencias y los límites del contexto solicitado.",
+          "UserMessage": "Revise las referencias y los límites del contexto solicitado.",
+          "Field": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "identificador-cero",
+    "httpStatus": 400,
+    "requestId": "0HNQSMS4F61QB:00000005",
+    "body": {
+      "success": false,
+      "message": "SOL_CTX_INVALID_REQUEST",
+      "data": {
+        "agentContext": {
+          "schemaVersion": "agent-context-v1",
+          "requestId": "0HNQSMS4F61QB:00000005",
+          "contextRequestId": "a518d0d8-84a0-4ffa-958f-1a8a89f82f82",
+          "contextStatus": "failed",
+          "warnings": [],
+          "missingData": [],
+          "limits": {
+            "truncated": false
+          },
+          "sources": []
+        },
+        "documents": [],
+        "sourceCoverage": {
+          "inventoryComplete": false,
+          "authorizedDocumentsEvaluated": 0,
+          "documentsReturned": 0,
+          "documentsWithFragments": 0,
+          "unpreparedDocuments": 0
+        },
+        "requestedLimits": {
+          "maxDocuments": 20,
+          "maxFragmentsPerDocument": 5,
+          "maxCharacters": 20000
+        }
+      },
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "rejected",
+        "RequestId": "0HNQSMS4F61QB:00000005",
+        "ResponseVersion": null,
+        "RetryAfterMs": null,
+        "Metadata": {
+          "Stage": "validate",
+          "Operation": "ValidarConsultaDocumental",
+          "TechnicalCode": null,
+          "TechnicalDetail": null
+        }
+      },
+      "errors": [
+        {
+          "Type": "Validation",
+          "Code": "SOL_CTX_INVALID_REQUEST",
+          "Message": "Revise las referencias y los límites del contexto solicitado.",
+          "UserMessage": "Revise las referencias y los límites del contexto solicitado.",
+          "Field": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "radicacion-sin-id-respuesta",
+    "httpStatus": 200,
+    "requestId": "0HNQSMS4F61QB:00000006",
+    "body": {
+      "success": true,
+      "message": "SOL_CTX_OK",
+      "data": {
+        "agentContext": {
+          "schemaVersion": "agent-context-v1",
+          "requestId": "0HNQSMS4F61QB:00000006",
+          "contextRequestId": "aecfe77a-4381-4715-a1ac-a1a2f9a06434",
+          "contextStatus": "partial",
+          "warnings": [
+            "DOCUMENT_OUTPUT_LIMIT_REACHED"
+          ],
+          "missingData": [
+            "PREPARED_CONTEXT_NOT_INTEGRATED"
+          ],
+          "limits": {
+            "truncated": true
+          },
+          "sources": [
+            {
+              "sourceType": "solicitud",
+              "stableSourceId": "4aa5dce790c644add4d6b3b3bf26db49f25e46a311e05a56189ec0cc816f15a6",
+              "sourceVersion": null,
+              "extractionRef": null,
+              "fragmentId": null,
+              "contextRequestId": "aecfe77a-4381-4715-a1ac-a1a2f9a06434",
+              "confidence": "baja",
+              "usage": "Metadata de la solicitud actual; sin texto preparado verificable."
+            },
+            {
+              "sourceType": "solicitud",
+              "stableSourceId": "e818915221a6f1d02f04315a62cda7c6183fab2fe30cbfff47cb768c03c5adf8",
+              "sourceVersion": null,
+              "extractionRef": null,
+              "fragmentId": null,
+              "contextRequestId": "aecfe77a-4381-4715-a1ac-a1a2f9a06434",
+              "confidence": "baja",
+              "usage": "Metadata de la solicitud actual; sin texto preparado verificable."
+            }
+          ]
+        },
+        "documents": [
+          {
+            "stableSourceId": "4aa5dce790c644add4d6b3b3bf26db49f25e46a311e05a56189ec0cc816f15a6",
+            "sourceVersion": null,
+            "extractionRef": null,
+            "availability": "pending",
+            "availabilityReason": "PREPARED_CONTEXT_NOT_INTEGRATED",
+            "summary": null,
+            "fragments": []
+          },
+          {
+            "stableSourceId": "e818915221a6f1d02f04315a62cda7c6183fab2fe30cbfff47cb768c03c5adf8",
+            "sourceVersion": null,
+            "extractionRef": null,
+            "availability": "pending",
+            "availabilityReason": "PREPARED_CONTEXT_NOT_INTEGRATED",
+            "summary": null,
+            "fragments": []
+          }
+        ],
+        "sourceCoverage": {
+          "inventoryComplete": true,
+          "authorizedDocumentsEvaluated": 19,
+          "documentsReturned": 2,
+          "documentsWithFragments": 0,
+          "unpreparedDocuments": 19
+        },
+        "requestedLimits": {
+          "maxDocuments": 2,
+          "maxFragmentsPerDocument": 5,
+          "maxCharacters": 20000
+        }
+      },
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "partial",
+        "RequestId": "0HNQSMS4F61QB:00000006",
+        "ResponseVersion": "1.0",
+        "RetryAfterMs": null,
+        "Metadata": null
+      },
+      "errors": []
+    }
+  },
+  {
+    "name": "radicacion-id-respuesta-null",
+    "httpStatus": 200,
+    "requestId": "0HNQSMS4F61QB:00000007",
+    "body": {
+      "success": true,
+      "message": "SOL_CTX_OK",
+      "data": {
+        "agentContext": {
+          "schemaVersion": "agent-context-v1",
+          "requestId": "0HNQSMS4F61QB:00000007",
+          "contextRequestId": "2a693360-3fd4-4f32-a9f3-8bac58eba2c1",
+          "contextStatus": "partial",
+          "warnings": [
+            "DOCUMENT_OUTPUT_LIMIT_REACHED"
+          ],
+          "missingData": [
+            "PREPARED_CONTEXT_NOT_INTEGRATED"
+          ],
+          "limits": {
+            "truncated": true
+          },
+          "sources": [
+            {
+              "sourceType": "solicitud",
+              "stableSourceId": "4aa5dce790c644add4d6b3b3bf26db49f25e46a311e05a56189ec0cc816f15a6",
+              "sourceVersion": null,
+              "extractionRef": null,
+              "fragmentId": null,
+              "contextRequestId": "2a693360-3fd4-4f32-a9f3-8bac58eba2c1",
+              "confidence": "baja",
+              "usage": "Metadata de la solicitud actual; sin texto preparado verificable."
+            },
+            {
+              "sourceType": "solicitud",
+              "stableSourceId": "e818915221a6f1d02f04315a62cda7c6183fab2fe30cbfff47cb768c03c5adf8",
+              "sourceVersion": null,
+              "extractionRef": null,
+              "fragmentId": null,
+              "contextRequestId": "2a693360-3fd4-4f32-a9f3-8bac58eba2c1",
+              "confidence": "baja",
+              "usage": "Metadata de la solicitud actual; sin texto preparado verificable."
+            }
+          ]
+        },
+        "documents": [
+          {
+            "stableSourceId": "4aa5dce790c644add4d6b3b3bf26db49f25e46a311e05a56189ec0cc816f15a6",
+            "sourceVersion": null,
+            "extractionRef": null,
+            "availability": "pending",
+            "availabilityReason": "PREPARED_CONTEXT_NOT_INTEGRATED",
+            "summary": null,
+            "fragments": []
+          },
+          {
+            "stableSourceId": "e818915221a6f1d02f04315a62cda7c6183fab2fe30cbfff47cb768c03c5adf8",
+            "sourceVersion": null,
+            "extractionRef": null,
+            "availability": "pending",
+            "availabilityReason": "PREPARED_CONTEXT_NOT_INTEGRATED",
+            "summary": null,
+            "fragments": []
+          }
+        ],
+        "sourceCoverage": {
+          "inventoryComplete": true,
+          "authorizedDocumentsEvaluated": 19,
+          "documentsReturned": 2,
+          "documentsWithFragments": 0,
+          "unpreparedDocuments": 19
+        },
+        "requestedLimits": {
+          "maxDocuments": 2,
+          "maxFragmentsPerDocument": 5,
+          "maxCharacters": 20000
+        }
+      },
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "partial",
+        "RequestId": "0HNQSMS4F61QB:00000007",
+        "ResponseVersion": "1.0",
+        "RetryAfterMs": null,
+        "Metadata": null
+      },
+      "errors": []
+    }
+  },
+  {
+    "name": "limite-no-admitido",
+    "httpStatus": 400,
+    "requestId": "0HNQSMS4F61QB:00000008",
+    "body": {
+      "success": false,
+      "message": "SOL_CTX_INVALID_REQUEST",
+      "data": {
+        "agentContext": {
+          "schemaVersion": "agent-context-v1",
+          "requestId": "0HNQSMS4F61QB:00000008",
+          "contextRequestId": "1fbdd2de-7a23-48c0-b40b-f910d890e8fd",
+          "contextStatus": "failed",
+          "warnings": [],
+          "missingData": [],
+          "limits": {
+            "truncated": false
+          },
+          "sources": []
+        },
+        "documents": [],
+        "sourceCoverage": {
+          "inventoryComplete": false,
+          "authorizedDocumentsEvaluated": 0,
+          "documentsReturned": 0,
+          "documentsWithFragments": 0,
+          "unpreparedDocuments": 0
+        },
+        "requestedLimits": {
+          "maxDocuments": 20,
+          "maxFragmentsPerDocument": 5,
+          "maxCharacters": 20000
+        }
+      },
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "rejected",
+        "RequestId": "0HNQSMS4F61QB:00000008",
+        "ResponseVersion": null,
+        "RetryAfterMs": null,
+        "Metadata": {
+          "Stage": "validate",
+          "Operation": "ValidarConsultaDocumental",
+          "TechnicalCode": null,
+          "TechnicalDetail": null
+        }
+      },
+      "errors": [
+        {
+          "Type": "Validation",
+          "Code": "SOL_CTX_INVALID_REQUEST",
+          "Message": "Revise las referencias y los límites del contexto solicitado.",
+          "UserMessage": "Revise las referencias y los límites del contexto solicitado.",
+          "Field": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "exploracion-respuesta-del-actor",
+    "httpStatus": 500,
+    "body": {
+      "success": false,
+      "message": "GD_DOCUMENT_CONTEXT_CONFIGURATION_INVALID",
+      "data": {
+        "agentContext": {
+          "schemaVersion": "agent-context-v1",
+          "requestId": "0HNQSMS4F61QB:00000009",
+          "contextRequestId": "a42e766f-6169-4cf7-bde9-bbc7c7dfe2e4",
+          "contextStatus": "failed",
+          "warnings": [],
+          "missingData": [],
+          "limits": {
+            "truncated": false
+          },
+          "sources": []
+        },
+        "documents": [],
+        "sourceCoverage": {
+          "inventoryComplete": false,
+          "authorizedDocumentsEvaluated": 0,
+          "documentsReturned": 0,
+          "documentsWithFragments": 0,
+          "unpreparedDocuments": 0
+        },
+        "requestedLimits": {
+          "maxDocuments": 20,
+          "maxFragmentsPerDocument": 5,
+          "maxCharacters": 20000
+        }
+      },
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "error",
+        "RequestId": "0HNQSMS4F61QB:00000009",
+        "ResponseVersion": null,
+        "RetryAfterMs": null,
+        "Metadata": {
+          "Stage": "context",
+          "Operation": "ResolverContextoDocumental",
+          "TechnicalCode": null,
+          "TechnicalDetail": null
+        }
+      },
+      "errors": [
+        {
+          "Type": "Technical",
+          "Code": "GD_DOCUMENT_CONTEXT_CONFIGURATION_INVALID",
+          "Message": "No se pudo acreditar la configuración documental del contexto.",
+          "UserMessage": "No se pudo acreditar la configuración documental del contexto.",
+          "Field": null
+        }
+      ]
+    }
+  }
+]

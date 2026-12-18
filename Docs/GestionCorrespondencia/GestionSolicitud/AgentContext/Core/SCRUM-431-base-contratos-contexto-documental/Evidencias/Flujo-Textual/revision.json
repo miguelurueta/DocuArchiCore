@@ -1,0 +1,235 @@
+{
+  "status": "final_implementation_reviewed",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-18T04:57:10.252Z",
+  "document": {
+    "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Diagramas/Flujo-Tecnico-Operacion.txt",
+    "sha256": "396d06b8e89b414fb9aa2fceec5f698ed520cc87070fdc40d436eb17cbeb8a97"
+  },
+  "sources": [
+    {
+      "repo": "MiApp.DTOs",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\DTOs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\SolicitudDocumentalContextRequestDto.cs",
+      "file": "DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextRequestDto.cs",
+      "sha256": "ae67f60ea2d23a961fcc41c495573df02dabc9e9495fed14d09e0af460341d23"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\DTOs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\SolicitudDocumentContextLimitsDto.cs",
+      "file": "DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentContextLimitsDto.cs",
+      "sha256": "2bacb4864aa971cee015904d975061e4b7e45b152168a974461eeb94c6113218"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\DTOs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\SolicitudDocumentalContextResponseDto.cs",
+      "file": "DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextResponseDto.cs",
+      "sha256": "ceac4115ffa2a5cd3c8551940c5991b1c365e6250ec848bffd744c7055630a2e"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\DTOs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\SolicitudDocumentContextDto.cs",
+      "file": "DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentContextDto.cs",
+      "sha256": "8cecba9be2ccee1bb2532931ce75c3bb7a8af094be78ab9bcc5e5910e3c7b5b7"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\DTOs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\SolicitudDocumentFragmentDto.cs",
+      "file": "DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentFragmentDto.cs",
+      "sha256": "0b10c9a04dad30903b383c47d3d7049ef8bd69ae9e0e2d3434f3dfade7018ca1"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\DTOs\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\ListaDocumentosRadicadosDtos.cs",
+      "file": "DTOs/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosDtos.cs",
+      "sha256": "9610e0d4344f40bfed5187b2f82185d47c529b6609b33ba9eaf265243c863e90"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\DTOs\\GestionCorrespondencia\\GestionRespuesta\\AgentContext\\Comun\\AgentContextEnvelope.cs",
+      "file": "DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/Comun/AgentContextEnvelope.cs",
+      "sha256": "3e5a290bcd4e150d7e68745ec99efb777ab89b1b8698ed34164ca5c04c49e5b4"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models\\Models\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\SolicitudRespuestaContextoRow.cs",
+      "file": "Models/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudRespuestaContextoRow.cs",
+      "sha256": "12cb8fde55362bf46fd179d8f7f090a9fde68ed95c4e32bc1aec862e0651bce6"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models\\Models\\GestorDocumental\\ContextoDocumental\\ContextoDocumentalModels.cs",
+      "file": "Models/GestorDocumental/ContextoDocumental/ContextoDocumentalModels.cs",
+      "sha256": "4e25e32c20db51f2446ad893eaab46387074092ebde392d15e891975fa0fb807"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models\\Models\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\StorageProcessingCanonicalIdentity.cs",
+      "file": "Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingCanonicalIdentity.cs",
+      "sha256": "d3e1949abe33f4763e1c4e2c86b9e618d47b3ff3daadb2bc45715b05d7d6faec"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\SolicitudDocumentalContextRepository.cs",
+      "file": "Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextRepository.cs",
+      "sha256": "a611a5fc078b4655c28a386781fd42735e1a6fd03b1e37a9df10c31516959472"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestorDocumental\\ContextoDocumental\\IContextoDocumentalRepository.cs",
+      "file": "Repositorio/GestorDocumental/ContextoDocumental/IContextoDocumentalRepository.cs",
+      "sha256": "adff035726bbaf4b8365d5b33da1ab9c779906e9b7b763c01bdf5c66b3db9b26"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\IListaDocumentosRadicadosRepository.cs",
+      "file": "Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/IListaDocumentosRadicadosRepository.cs",
+      "sha256": "9d05293f158d12257a6f550e90f65a4eadb308884c4bb45a849cc57c3945c40c"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\ResultadoLecturaListadoDocumental.cs",
+      "file": "Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/ResultadoLecturaListadoDocumental.cs",
+      "sha256": "a7efe42991839bf51ba065c4cedf60e8dc341f40c8ccc7692a8a9af5a41135ff"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\StorageProcessingReadAuthorizationRepository.cs",
+      "file": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingReadAuthorizationRepository.cs",
+      "sha256": "7684bff6d7b919de824edea34f3c336275e588f7b59b5d2ff3327cb49c9989ff"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestionCorrespondencia\\GestionRespuesta\\Core\\Preparacion\\PreparacionRespuestaRepository.cs",
+      "file": "Repositorio/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaRepository.cs",
+      "sha256": "e13c5ccaf5f394656f0ba1d5ef301eb47ef0e60012afedfe0fee0f2d7779a177"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\SolicitudDocumentalContextErrorResponseFactory.cs",
+      "file": "Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs",
+      "sha256": "bca2fed1652d65a1c3f5a4cca1e719568d38f865a1e4f01c48861dd22b621277"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\SolicitudDocumentalContextService.cs",
+      "file": "Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs",
+      "sha256": "b5cc5fa30572b2955feec71582a4e9f56554dad5350af109a4a75304a02aeb63"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\SolicitudDocumentalConsultaAdapter.cs",
+      "file": "Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalConsultaAdapter.cs",
+      "sha256": "0838419f9172d751d4a3af3719eed8c904a278b856c3464f27a8c9b2ab2c3de7"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\ContextoDocumental\\ContextoDocumentalService.cs",
+      "file": "Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs",
+      "sha256": "a275d42c892fe07632e7608378944156025196c27a33e3caf0192c5ad091df4b"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Workflow\\BandejaCorrespondencia\\WorkflowInboxContextResolverService.cs",
+      "file": "Service/Workflow/BandejaCorrespondencia/WorkflowInboxContextResolverService.cs",
+      "sha256": "1fe2fb67b82a2ba4d2a8c674634d652399000bab3cb711fe5fd7d3a10867e9a8"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\StorageProcessingIdentity.cs",
+      "file": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingIdentity.cs",
+      "sha256": "456037b8c92aedd416935a979446f180aa3928094801b0ba01206b055206c017"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\Documentos\\ListaDocumentosRadicados\\DiagnosticoListadoDocumental.cs",
+      "file": "Service/GestorDocumental/Documentos/ListaDocumentosRadicados/DiagnosticoListadoDocumental.cs",
+      "sha256": "f2301438ad90709fbab3e6af6bcd67c1a44f68793b90f8c7ff6a76d318686fcd"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\AlmacenamientoDocumental\\Errors\\StorageErrorResponseFactory.cs",
+      "file": "Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorResponseFactory.cs",
+      "sha256": "ab2e0497d5c5111b7e0cabc371cf9c7ac27a1eb5aa2655e1e264ee42e9ecba38"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\Controllers\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\SolicitudDocumentalContextController.cs",
+      "file": "Controllers/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextController.cs",
+      "sha256": "2ea8897f1312bd4a0d1b907a9efbe6fdf3c13657eda806fe7648879bb27a8cf4"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\Infrastructure\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\FronteraHttpSolicitudDocumental.cs",
+      "file": "Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/FronteraHttpSolicitudDocumental.cs",
+      "sha256": "c0cc1698244cc267bae01ab2c8bb9188bd988be9a13bb15ce93041f5e3c4eb3f"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\Infrastructure\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\ResultadoAutorizacionSolicitudDocumental.cs",
+      "file": "Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/ResultadoAutorizacionSolicitudDocumental.cs",
+      "sha256": "ed354fc611de62fcd742f3da24efd17697f762201cf186d963706e963bb1cb8c"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\Infrastructure\\DependencyInjection\\SolicitudDocumentalContextServiceCollectionExtensions.cs",
+      "file": "Infrastructure/DependencyInjection/SolicitudDocumentalContextServiceCollectionExtensions.cs",
+      "sha256": "c5383a2d0eb8abb45efc8336f4bc8a1e369bcd63b57f5320a4027c1f5eb9933e"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "../DocuArchi.Api/Program.cs",
+      "sha256": "a941021ae7c50340c931dadeb9596993c0395ca86ae4f1da83de0da9e5c49db4",
+      "role": "composition-entry-point"
+    }
+  ],
+  "commits": [
+    {
+      "repo": "DocuArchi.Api",
+      "commit": "3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813",
+      "publication": "local_commit_only"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "commit": "77d66d1559bac087c4544ee1e71bb3c6146c0219",
+      "publication": "local_commit_only"
+    },
+    {
+      "repo": "MiApp.Models",
+      "commit": "c1f7d627b62e8403a361211a2f9811423b174730",
+      "publication": "local_commit_only"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "commit": "07acd0c6d8b3bf03be514858ae0527d5525f41aa",
+      "publication": "local_commit_only"
+    },
+    {
+      "repo": "MiApp.Services",
+      "commit": "d46f8481e89e9206aae79fe17348304539d7068c",
+      "publication": "local_commit_only"
+    }
+  ],
+  "tests": {
+    "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Continuacion-Final/resultado.json",
+    "sha256": "49827976a46e2dc11414313470a30d333ffac3272c1cda607772b19b0c5f80fa",
+    "total": 132
+  },
+  "e2e": {
+    "report": "Evidencias/E2E-Datos-Existentes/2026-12-18T05-25-17.847Z-9149f3/resultado.json",
+    "sha256": "a5f8a3708e66133ab2fc2434d88d1c4d2368c5b730eb78e03ce7db0f3c4b76f0",
+    "exchanges": 11,
+    "realLogins": 1,
+    "businessTablesComparedUnchanged": true,
+    "scopeKey": "scrum451-e2e-1793142425288-d895ef",
+    "newScopeKey": false,
+    "runtimeMatchesFinalSolutionBuild": true,
+    "runtimeHashes": {
+      "DocuArchi.Api": "b20dd3194df1b6225839adce54ad067a54f5d5049e280bc337bae0a7d7ed81bf",
+      "MiApp.Services": "02b8e1b8c2d5eeb42c10634312852609dc70bae0440fe57a01db566204b89fa5",
+      "MiApp.Repository": "fdfbcdd9d0ed6ea2b08162ca706ec74e151d0777cd4bef81e0a8679467df8e8e",
+      "MiApp.Models": "e8d7b5d1708090d6b070bc5ffbd0cb23e3d812f939b77fa179aef015b33755f1",
+      "MiApp.DTOs": "ee172f51b56aad999c210eb4f62d94fc64b12905b19b96d8ef22d4fec399b561"
+    }
+  },
+  "explanation": "Contrastadas ramas RA/WF/respuesta, prioridad de gabinete nullable, seguridad/ACL/revalidación, listado legacy, propagación de causa y HTTP serializado. No inventa originales/OCR/fragmentos ni HTTP de cancelación. La evidencia del adaptador previo se conserva como historia."
+}

@@ -1,0 +1,102 @@
+{
+  "status": "passed",
+  "reviewedAtUtc": "2026-12-18T02:23:18.156Z",
+  "kind": "http_production_with_persistence_doubles_and_regression",
+  "total": 105,
+  "passed": 105,
+  "failed": 0,
+  "skipped": 0,
+  "newHttpCases": 40,
+  "previousAdapterAndRegressionCases": 65,
+  "command": "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter 'FullyQualifiedName~SolicitudDocumentalContextHttpTests|FullyQualifiedName~SolicitudDocumentalConsultaAdapterTests|FullyQualifiedName~ContextoDocumentalRadicadoTests|FullyQualifiedName~ListaDocumentosRadicadosRepositoryTests|FullyQualifiedName~AgentContextContractTests' --logger 'trx;LogFileName=scrum431-base-final.trx' --results-directory .tmp/scrum431-base-final-results -v quiet",
+  "sources": [
+    {
+      "repo": "MiApp.DTOs",
+      "path": "../MiApp.DTOs/DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextRequestDto.cs",
+      "sha256": "ae67f60ea2d23a961fcc41c495573df02dabc9e9495fed14d09e0af460341d23"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "../MiApp.DTOs/DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentContextLimitsDto.cs",
+      "sha256": "2bacb4864aa971cee015904d975061e4b7e45b152168a974461eeb94c6113218"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "../MiApp.DTOs/DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextResponseDto.cs",
+      "sha256": "ceac4115ffa2a5cd3c8551940c5991b1c365e6250ec848bffd744c7055630a2e"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "../MiApp.DTOs/DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentContextDto.cs",
+      "sha256": "8cecba9be2ccee1bb2532931ce75c3bb7a8af094be78ab9bcc5e5910e3c7b5b7"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "../MiApp.DTOs/DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentFragmentDto.cs",
+      "sha256": "0b10c9a04dad30903b383c47d3d7049ef8bd69ae9e0e2d3434f3dfade7018ca1"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "../MiApp.Models/Models/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudRespuestaContextoRow.cs",
+      "sha256": "12cb8fde55362bf46fd179d8f7f090a9fde68ed95c4e32bc1aec862e0651bce6"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextRepository.cs",
+      "sha256": "a611a5fc078b4655c28a386781fd42735e1a6fd03b1e37a9df10c31516959472"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs",
+      "sha256": "ac82bf7b3dce222ea4340f7d6f36b8bb11a102077ba49cc735fbc5a565a53c30"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs",
+      "sha256": "42c8d1c22be28aaa2125dd2b291334fcdaf8fcecfc38c58727d417a7fcccfe8b"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "../DocuArchi.Api/Controllers/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextController.cs",
+      "sha256": "2ea8897f1312bd4a0d1b907a9efbe6fdf3c13657eda806fe7648879bb27a8cf4"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "../DocuArchi.Api/Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/FronteraHttpSolicitudDocumental.cs",
+      "sha256": "c0cc1698244cc267bae01ab2c8bb9188bd988be9a13bb15ce93041f5e3c4eb3f"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "../DocuArchi.Api/Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/ResultadoAutorizacionSolicitudDocumental.cs",
+      "sha256": "ed354fc611de62fcd742f3da24efd17697f762201cf186d963706e963bb1cb8c"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "../DocuArchi.Api/Infrastructure/DependencyInjection/SolicitudDocumentalContextServiceCollectionExtensions.cs",
+      "sha256": "c5383a2d0eb8abb45efc8336f4bc8a1e369bcd63b57f5320a4027c1f5eb9933e"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "../DocuArchi.Api/Program.cs",
+      "sha256": "a941021ae7c50340c931dadeb9596993c0395ca86ae4f1da83de0da9e5c49db4"
+    }
+  ],
+  "test": {
+    "path": "Tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalContextHttpTests.cs",
+    "sha256": "9a72dab96906b57cfb096e0dee00cfd51b28f8c1b93859be57c39d83e943af98"
+  },
+  "trx": {
+    "path": "resultado-pruebas.xml",
+    "sha256": "c75e1e70c0245b5bd3ae53b3343ffc8db7fb5b55556e0c90f361a989ce12ae5b"
+  },
+  "stdout": {
+    "path": "salida-pruebas.txt",
+    "sha256": "0b5373540c88412551b41950d9d554ee8d1ce2bd1aebf04e4ee27d3edccb73cb"
+  },
+  "limitations": [
+    "Persistencia doblada en los 40 casos HTTP; no son E2E real.",
+    "E2E real separado detectó falta de BaseScopes:DA; no se declara aprobado.",
+    "No se integra lectura de texto preparado ni se devuelve ready.",
+    "Build de proyectos referenciados aprobado con advertencias históricas."
+  ]
+}

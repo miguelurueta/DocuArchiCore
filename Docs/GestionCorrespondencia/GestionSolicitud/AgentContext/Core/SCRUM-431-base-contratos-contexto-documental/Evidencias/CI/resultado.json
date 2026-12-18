@@ -1,0 +1,157 @@
+{
+  "recordedAtUtc": "2026-12-18T15:09:26.132Z",
+  "status": "success",
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "reviewedSourceSha": "05a21ce784fb74b7ef3e37e8f6ed5c2339283f2f",
+      "status": "completed",
+      "runId": 50320097094,
+      "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/50320097094",
+      "conclusion": "success",
+      "headSha": "dd40719b370bcb37363a38e7ee527795b7220175",
+      "functionalSha": "05a21ce784fb74b7ef3e37e8f6ed5c2339283f2f",
+      "manifestDigest": "sha256:2a29164a5966c2ccec14e5f604e98df6221ae17802ef3220e8648b50eebdfcd6",
+      "toolingRunId": 50320096843,
+      "latestSubmittedGate": {
+        "headSha": "dd40719b370bcb37363a38e7ee527795b7220175",
+        "backendRunId": 50320097094,
+        "toolingRunId": 50320096843,
+        "conclusion": "success",
+        "note": "Los commits posteriores contienen solo evidencia permitida; se verificará su gate remoto antes del merge."
+      }
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "reviewedSourceSha": "3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813",
+      "status": "completed",
+      "runId": 50316801375,
+      "url": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/50316801375",
+      "headSha": "3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813",
+      "conclusion": "success"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "reviewedSourceSha": "77d66d1559bac087c4544ee1e71bb3c6146c0219",
+      "status": "completed",
+      "runId": 50235093320,
+      "url": "https://github.com/miguelurueta/MiApp.DTOs/actions/runs/50235093320",
+      "conclusion": "success",
+      "headSha": "77d66d1559bac087c4544ee1e71bb3c6146c0219"
+    },
+    {
+      "repo": "MiApp.Models",
+      "reviewedSourceSha": "c1f7d627b62e8403a361211a2f9811423b174730",
+      "status": "completed",
+      "runId": 50235252731,
+      "url": "https://github.com/miguelurueta/MiApp.Models/actions/runs/50235252731",
+      "conclusion": "success",
+      "headSha": "c1f7d627b62e8403a361211a2f9811423b174730"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "reviewedSourceSha": "07acd0c6d8b3bf03be514858ae0527d5525f41aa",
+      "status": "completed",
+      "runId": 50236941233,
+      "url": "https://github.com/miguelurueta/MiApp.Repository/actions/runs/50236941233",
+      "headSha": "07acd0c6d8b3bf03be514858ae0527d5525f41aa",
+      "conclusion": "success"
+    },
+    {
+      "repo": "MiApp.Services",
+      "reviewedSourceSha": "d46f8481e89e9206aae79fe17348304539d7068c",
+      "status": "completed",
+      "runId": 50314961512,
+      "url": "https://github.com/miguelurueta/MiApp.Services/actions/runs/50314961512",
+      "headSha": "d46f8481e89e9206aae79fe17348304539d7068c",
+      "conclusion": "success"
+    }
+  ],
+  "reconstruction": {
+    "coordinator": "DocuArchiCore",
+    "manifest": "openspec/changes/scrum-431-agente-redactor-respuesta-contratos/build-manifest.json",
+    "repositoryCount": 7,
+    "status": "success",
+    "runId": 50320097094,
+    "functionalSha": "05a21ce784fb74b7ef3e37e8f6ed5c2339283f2f",
+    "manifestDigest": "sha256:2a29164a5966c2ccec14e5f604e98df6221ae17802ef3220e8648b50eebdfcd6",
+    "validationUnitId": "sha256:e5214da975852bf86a7256ea69c369de1a2d7eb304eec59f68e78da5bb2af172"
+  },
+  "merges": [
+    {
+      "repo": "MiApp.DTOs",
+      "pr": 215,
+      "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/215",
+      "headSha": "77d66d1559bac087c4544ee1e71bb3c6146c0219",
+      "mergeSha": "c1bc13c930d839c5fc1fc85d6050860dac1cffe0",
+      "mergedAtUtc": "2026-12-18T06:03:34Z",
+      "runId": 50235093320
+    },
+    {
+      "repo": "MiApp.Models",
+      "pr": 156,
+      "url": "https://github.com/miguelurueta/MiApp.Models/pull/156",
+      "headSha": "c1f7d627b62e8403a361211a2f9811423b174730",
+      "mergeSha": "5d39983f7d436b81a126026d0d0ec8b4c0814a8d",
+      "mergedAtUtc": "2026-12-18T06:02:11Z",
+      "runId": 50235252731
+    },
+    {
+      "repo": "MiApp.Repository",
+      "pr": 240,
+      "url": "https://github.com/miguelurueta/MiApp.Repository/pull/240",
+      "headSha": "07acd0c6d8b3bf03be514858ae0527d5525f41aa",
+      "mergeSha": "c0d887b3280af196bd9215ccb437be4a802a9f41",
+      "mergedAtUtc": "2026-12-18T14:24:44Z",
+      "runId": 50236941233
+    },
+    {
+      "repo": "MiApp.Services",
+      "pr": 351,
+      "url": "https://github.com/miguelurueta/MiApp.Services/pull/351",
+      "headSha": "d46f8481e89e9206aae79fe17348304539d7068c",
+      "mergeSha": "fc46fb3d7c57966eef08305ab20f2ffd53f80dcf",
+      "mergedAtUtc": "2026-12-18T14:34:46Z",
+      "runId": 50314961512
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "pr": 278,
+      "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/278",
+      "headSha": "3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813",
+      "mergeSha": "846237314b9870ed97eddf604f69a853d1a9ab06",
+      "mergedAtUtc": "2026-12-18T14:45:22Z",
+      "runId": 50316801375
+    }
+  ],
+  "publication": {
+    "nativeGates": "passed",
+    "apiRemotePublication": "PR 278 creado sobre rama remota revisada para preservar los dos archivos personales del checkout primario; sin omitir gates."
+  },
+  "remaining": [
+    "Verificar gate del último commit de evidencia y merge de Core #817",
+    "Archivo nativo de OpenSpec/Jira"
+  ],
+  "history": {
+    "failedToolingRuns": [
+      50236536177,
+      50236544641
+    ],
+    "cause": "Checkout de Windows: Filename too long; corregido core.longpaths antes del checkout.",
+    "supersededCancelledReconstruction": 50236544669,
+    "finalMetadataGate": {
+      "runId": 50319434345,
+      "headSha": "0a88db9ebc2b756e8ce8486ba6267821ebec268d",
+      "conclusion": "failure",
+      "code": "OPSXJ_PLAN_POST_SNAPSHOT_NOT_ALLOWLISTED",
+      "path": "openspec/changes/scrum-431-agente-redactor-respuesta-contratos/tasks.md",
+      "resolution": "El cambio de tareas completadas no está en el allowlist de evidencia posterior al snapshot; se crea una nueva unidad sin relajar el gate."
+    },
+    "initialReconstruction": {
+      "runId": 50237466800,
+      "conclusion": "success",
+      "functionalSha": "e04c4aad7de3ab4605ac554b13d377b568357d05"
+    }
+  },
+  "localEvidence": "132 pruebas y 11 intercambios E2E reales son evidencia local separada de CI remoto."
+}

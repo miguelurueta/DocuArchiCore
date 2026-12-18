@@ -1,0 +1,569 @@
+SCRUM-431 - FLUJO TECNICO TEXTUAL DE LA OPERACION
+===============================================
+
+ESTADO: VERSION PARCIAL CONTRASTADA CON EL CODIGO ACTUAL.
+Services: 4f9b052d763df2fdf6f438bf56e3bb85626bcac5 (commit local).
+Repository: 6c2a018bc057efcb6397faa5e412d5367785ff40.
+API inspeccionada: 2ea8e6320aa6717ca2c2d1c71dea9118566f374d.
+
+La API de solicitud NO esta implementada de extremo a extremo.
+La flecha Cliente -> Controller -> Service principal -> Respuesta HTTP
+se muestra con los huecos reales. No se asigna un metodo inexistente,
+un DTO publico definitivo, una regla de rol ni un HTTP no implementado.
+Los numeros HttpStatus de los resolutores son valores INTERNOS.
+La actualizacion final de este TXT es una tarea obligatoria del cambio.
+
+LEYENDA
+  +-----+  bloque de codigo o frontera identificada
+  | ... |  clase, metodo, parametros y decisiones del bloque
+  +--+--+
+     | / v flujo real del tramo implementado
+  [DEC]    decision del codigo actual
+  [SAL]    retorno o excepcion; no continua la rama normal
+  [PEND]   pieza pendiente; no representa comportamiento desplegado
+
+0. RECORRIDO GLOBAL Y FRONTERA HTTP
+----------------------------------
+
++--------------------------------------------------------------------+
+| CLIENTE / TOOL [PEND]                                               |
+| Destino previsto por Jira:                                         |
+| POST api/GestionCorrespondencia/solicitudes/contexto-documental      |
+| Tool prevista: get_solicitud_document_context                       |
+| Request publico, ejemplos reales y consumidor: pendientes.          |
++-------------------------------+------------------------------------+
+                                | SIN ENLACE IMPLEMENTADO
+                                v
++--------------------------------------------------------------------+
+| CONTROLLER [PEND]                                                  |
+| Nombre previsto: SolicitudDocumentalContextController               |
+| Clase/accion y registro DI: no existen para esta ruta inspeccionada. |
+| No hay binding/filtro MVC propio, traduccion HTTP ni Swagger final.  |
+| No se acredita aqui validacion JWT/roles, 401, 403 o respuesta 200.   |
++-------------------------------+------------------------------------+
+                                | SIN ENLACE IMPLEMENTADO
+                                v
++--------------------------------------------------------------------+
+| SERVICE PRINCIPAL [PEND]                                           |
+| Nombre previsto: SolicitudDocumentalContextService                   |
+| Metodo publico final y request: pendientes.                         |
+| Pendiente: ACL documental, cobertura, limites publicos, lectura      |
+| preparada, envelope AgentContext, catalogo/fabrica HTTP y DI.        |
++-------------------------------+------------------------------------+
+                                | CONSUMIDOR FUTURO, NO REGISTRADO
+                                v
++--------------------------------------------------------------------+
+| ADAPTADOR INTERNO [IMPLEMENTADO] - detalle 1                         |
+| SolicitudDocumentalConsultaAdapter                                 |
+| .ConsultarDocumentosRelacionadosSolicitudAsync(...)                 |
+| Resuelve contexto RA/WF, despues invoca el listado existente.        |
++-------------------------------+------------------------------------+
+                                |
+                +---------------+----------------+
+                v                                v
+  ContextoDocumentalRadicadoService        ListaDocumentosRadicadosRepository
+  .ResolveAsync(...)                       .SolicitaDocumentosRelacionadosAsync(...)
+  decisiones 2, RA=3, WF=4                 validaciones/filtros 5
+                |                                |
+                +---------------+----------------+
+                                v
++--------------------------------------------------------------------+
+| RESULTADO INTERNO [IMPLEMENTADO] - detalle 6                         |
+| ResultadoConsultaDocumentosSolicitud                               |
+| Exitoso, Etapa; Contexto/Listado/Causa con JsonIgnore.                |
+| No es el response HTTP de la nueva API.                             |
++-------------------------------+------------------------------------+
+                                | TRADUCCION PENDIENTE
+                                v
++--------------------------------------------------------------------+
+| RESPUESTA HTTP AL CLIENTE [PEND]                                    |
+| AppResponses<SolicitudDocumentalContextResponseDto> es objetivo       |
+| del prompt; no hay serializacion HTTP comprobada de esta nueva ruta.|
+| Casos internos 200/400/403/404/409/500: detalle 7.                    |
++--------------------------------------------------------------------+
+
+1. ADAPTADOR: PARAMETROS, VALIDACIONES Y ORDEN
+-------------------------------------------
+
++--------------------------------------------------------------------+
+| SolicitudDocumentalConsultaAdapter                                 |
+| Constructor real:                                                 |
+|   (IContextoDocumentalRadicadoService contextos,                     |
+|    IListaDocumentosRadicadosRepository documentos)                   |
+| Metodo real de ISolicitudDocumentalConsultaAdapter:                  |
+|   Task<ResultadoConsultaDocumentosSolicitud>                        |
+|   ConsultarDocumentosRelacionadosSolicitudAsync(                     |
+|     ContextoDocumentalRequest? contexto, int pagina,                 |
+|     int tamanoPagina, CancellationToken cancelacion = default)       |
++-------------------------------+------------------------------------+
+                                v
+  Etapa = "validate"; contexto/listado originales aun null.
+  [DEC] cancelacion solicitada?
+    SI -> [SAL] OperationCanceledException; no inicia consultas.
+    NO -> validar:
+      - contexto no null; UsuarioId > 0.
+      - DefaultAlias y Radicado no vacios/blancos.
+      - pagina > 0 y tamanoPagina > 0.
+      - ResolutionSource igual a RADICACION o WORKFLOW,
+        OrdinalIgnoreCase, sin Trim en esta comprobacion.
+  [DEC] alguna condicion invalida?
+    SI -> [SAL] Exitoso=false, Etapa=validate;
+                Contexto=(Success=false, HttpStatus INTERNO=400,
+                Code=GD_DOCUMENT_CONTEXT_INVALID_REQUEST, Data=null).
+    NO -> Etapa="context"; contextos.ResolveAsync(contexto,cancelacion).
+                                |
+                                v
+  Ejecutar detalle 2 y el resolutor seleccionado, 3 o 4.
+  [DEC] cancelacion tras resolver?
+    SI -> [SAL] OperationCanceledException; no consulta listado.
+  [DEC] resultado null, Success=false o Data=null?
+    SI -> [SAL] Exitoso=false, Etapa=context;
+                conserva resultado y Causa recibidos, sin listado.
+  [DEC] Data.NombreGabinete/Radicado vacios o CampoRadicado distinto
+        de RADICADO/ENLASE (OrdinalIgnoreCase)?
+    SI -> [SAL] Contexto interno 500,
+                GD_DOCUMENT_CONTEXT_CONFIGURATION_INVALID;
+                Data=null y causa recibida; no consulta listado.
+    NO -> construir objeto NUEVO ListaDocumentosRadicadosTreeQueryRequestDto:
+      NombreGabinete = Data.NombreGabinete; CampoRadicado = Data.CampoRadicado;
+      Radicado = Data.Radicado; Tipo = Data.Tipo;
+      ResolutionSource = contexto.ResolutionSource;
+      SourceModule = "CONSULTA"; DocumentRelationScope = "documentsOnly";
+      IdRutaWorkflow = contexto.IdRutaWorkflow;
+      IdTareaWorkflow = Data.IdTareaWorkflow;
+      WorkflowAccessMode = contexto.WorkflowAccessMode;
+      Page=pagina; PageSize=tamanoPagina; StructuredFilters=[];
+      IncludeConfig=false; EnablePagination=true; EnableColumnFilters=false.
+      Otros valores son defaults del DTO existente: SortField=ID,
+      SortDir=ASC, IdDocumentoResuelto=null, entre otros.
+                                |
+                                v
+  Etapa="read-rows"; comprobar cancelacion antes del listado.
+  documentos.SolicitaDocumentosRelacionadosAsync(
+    consulta, contexto.DefaultAlias.Trim()); ver detalle 5.
+  Comprobar cancelacion DESPUES del await.
+  [SAL] Resultado interno: Exitoso=(listado.success==true Y data no null).
+        Conserva las mismas instancias Contexto y Listado.
+
+  Manejo de excepciones de TODO el try anterior:
+    OperationCanceledException -> se propaga; no fija HTTP 408/499.
+    Otra Exception -> Exitoso=false, etapa alcanzada y causa original;
+                      conserva contexto/listado disponibles. Sin HTTP propio.
+  La firma legacy del listado no recibe token: no se garantiza cancelar
+  la consulta DB en vuelo. Tampoco hay limite maximo de pagina en el adaptador.
+
+2. RESOLUCION CANONICA: VALIDACION Y CATALOGO INTERNO
+--------------------------------------------------
+
++--------------------------------------------------------------------+
+| ContextoDocumentalRadicadoService : IContextoDocumentalRadicadoService|
+| Task<ContextoDocumentalServiceResult> ResolveAsync(                  |
+|   ContextoDocumentalRequest request, CancellationToken token)        |
+| Colaboradores: IEnumerable<IContextoDocumentalResolver>, ILogger.    |
++-------------------------------+------------------------------------+
+                                v
+  Constructor: agrupa resolutores por Source; una Source duplicada lanza
+  InvalidOperationException al construir el servicio, antes de ResolveAsync.
+  No hay traduccion HTTP implementada por este constructor.
+  Request interno existente:
+    Radicado; SourceModule?; ResolutionSource?; Tipo?;
+    IdRutaWorkflow?; IdTareaWorkflow?; UsuarioId; DefaultAlias;
+    DefaultWorkflowAlias?; RequestId; UsuarioLogin?;
+    UsuarioRadicadorId?; WorkflowAccessMode?; ReferenciaOrigen?.
+
+  RequestId vacio -> "unavailable" para logs.
+  Radicado se representa en logs mediante HashRadicado, SHA256 parcial.
+  [DEC] request null / UsuarioId<=0 / DefaultAlias vacio?
+    SI -> [SAL] 400 interno / GD_DOCUMENT_CONTEXT_INVALID_REQUEST.
+  [DEC] SourceModule informado y no es CONSULTA tras Trim, sin distinguir caja?
+    SI -> [SAL] 400 interno / GD_DOCUMENT_CONTEXT_SOURCE_INVALID.
+  [DEC] ResolutionSource no parsea, no coincide con nombre de enum real,
+        o no tiene resolutor registrado?
+    SI -> [SAL] 400 interno / GD_DOCUMENT_CONTEXT_SOURCE_INVALID.
+  [DEC] RA/WF con radicado vacio o ReferenciaOrigen no null?
+    SI -> [SAL] 400 interno / GD_DOCUMENT_CONTEXT_INVALID_REQUEST.
+  [DEC] RA con IdRutaWorkflow o IdTareaWorkflow informados?
+    SI -> [SAL] 400 interno / GD_DOCUMENT_CONTEXT_INVALID_REQUEST.
+  [DEC] RA sin UsuarioRadicadorId positivo?
+    SI -> [SAL] 400 interno / GD_DOCUMENT_CONTEXT_INVALID_REQUEST.
+  [DEC] RA con Tipo no null (incluso vacio) diferente de entrante/saliente,
+        tras Trim?
+    SI -> [SAL] 400 interno / GD_DOCUMENT_CONTEXT_INVALID_REQUEST.
+  [DEC] WF con Tipo informado, ruta/tarea no positivas,
+        DefaultWorkflowAlias vacio o UsuarioLogin vacio?
+    SI -> [SAL] 400 interno / GD_DOCUMENT_CONTEXT_INVALID_REQUEST.
+  Otros resolutores del servicio existen, pero el adaptador los rechaza
+  antes de esta llamada; no se ejecutan PR/DA/MIG en este recorrido.
+                                |
+                                v
+  [DEC] origen del contexto?
+    RADICACION -> RadicacionContextResolver.ResolveAsync -> detalle 3.
+    WORKFLOW   -> WorkflowContextResolver.ResolveAsync   -> detalle 4.
+                                |
+                                v
+  [DEC] QueryStatus devuelto?
+    NotFound             -> [SAL] 404 / GD_DOCUMENT_CONTEXT_NOT_FOUND.
+    Forbidden            -> [SAL] 403 / GD_DOCUMENT_CONTEXT_FORBIDDEN.
+    Ambiguous            -> [SAL] 409 / GD_DOCUMENT_CONTEXT_AMBIGUOUS.
+    WorkflowMismatch     -> [SAL] 409 / GD_DOCUMENT_CONTEXT_WORKFLOW_MISMATCH.
+    Otro distinto Ready  -> [SAL] 500 / GD_DOCUMENT_CONTEXT_CONFIGURATION_INVALID.
+    Ready                -> proyectar primer candidato a ContextoDocumentalRadicadoDto:
+      Radicado, Tipo, NombreGabinete, CampoRadicado, IdTareaWorkflow,
+      BusinessKey; SourceModule=CONSULTA, CodigoImpl=consulta,
+      NombreModulo=consulta, DocumentRelationScope=documentsOnly.
+      Retorna Success=true, HttpStatus=200, Code vacio y Data.
+      Si Ready llegara con Candidates vacio, First() arroja y entra al
+      catch de excepcion, no retorna un contexto vacio exitoso.
+  Catch OperationCanceledException -> propaga.
+  Catch otra Exception -> [SAL] 500 / GD_DOCUMENT_CONTEXT_UNEXPECTED,
+                         Data=null y Causa=excepcion recibida.
+  Error/ValidationError son helpers que construyen estos valores internos;
+  ValidationError registra rechazo/etapa/duracion sin radicado en claro.
+
+3. RAMA RADICACION: CONSULTAS Y PERTENENCIA REALES
+-----------------------------------------------
+
++--------------------------------------------------------------------+
+| RadicacionContextResolver.ResolveAsync(request,token)                |
+| -> ContextoDocumentalRepository.ResolveRadicacionAsync(               |
+|      request.Radicado, request.Tipo, request.DefaultAlias, token,     |
+|      request.UsuarioRadicadorId.Value)                               |
++-------------------------------+------------------------------------+
+                                v
+  QueryOptions / IDapperCrudEngine.GetAllAsync<RadicacionRow>:
+    Tabla: ra_rad_estados_modulo_radicacion r.
+    JOIN tipo_doc_entrante t ON
+      t.id_Tipo_Doc_Entrante=r.tipo_doc_entrante_id_Tipo_Doc_Entrante.
+    Filtros parametrizados:
+      r.consecutivo_radicado = Radicado.Trim().
+      r.id_usuario_radicado = UsuarioRadicadorId.
+      Si Tipo informado: t.tipo_tramite_entrante_saliente = 1 o 2.
+    Proyeccion: radicado, tipo, t.nombre_gabinete_workflow,
+      r.id_tarea_workflow. No lee texto documental ni originales.
+  [DEC] motor devuelve Success=false?
+    SI -> excepcion controlada; servicio superior devuelve 500 Unexpected.
+  [DEC] cero filas autorizadas?
+    SI -> consulta existencia por radicado, Limit=1, SIN filtro de usuario.
+      Fallo de consulta -> excepcion -> 500 interno Unexpected.
+      Existe radicado  -> [SAL] Forbidden -> 403 interno.
+      No existe        -> [SAL] NotFound  -> 404 interno.
+  [DEC] hay mas de una combinacion distinta de radicado/tipo/gabinete/tarea?
+    SI -> [SAL] Ambiguous -> 409 interno.
+    NO -> Ready; el resolutor agrupa duplicados equivalentes.
+                                |
+                                v
+  Por cada candidato: ContextoDocumentalRepository.HasDocumentRelationFieldAsync(
+    candidate.NombreGabinete, request.DefaultAlias, token).
+    Tabla detalle_gabienete (nombre literal existente).
+    Filtros GABINETE=nombre.Trim(), CAMPO=ENLASE; Limit=2.
+    Sin filas -> false -> InvalidConfiguration -> 500 interno.
+    Campo ambiguo/invalido -> excepcion -> 500 interno Unexpected.
+    Campo acreditado -> candidato con CampoRadicado=ENLASE, BusinessKey=radicado.
+  Retorna QueryStatus.Ready al detalle 2; luego vuelve al adaptador.
+
+  LIMITE ACTUAL: esta rama depende de ra_rad_estados_modulo_radicacion.
+  El caso aportado por el usuario, que solo existe en ra_respuesta_radicado,
+  no esta cubierto aqui. No hay fallback ya implementado a esa tabla.
+
+4. RAMA WORKFLOW: IDENTIDAD, TAREA, ASIGNACION Y GABINETE
+-----------------------------------------------------
+
++--------------------------------------------------------------------+
+| WorkflowContextResolver.ResolveAsync(request,token)                 |
+| -> IWorkflowInboxContextResolverService.ResolveAsync(UsuarioId)      |
+| Implementacion: WorkflowInboxContextResolverService                 |
++-------------------------------+------------------------------------+
+                                v
+  Subflujo real de identidad Workflow, sin CancellationToken en su firma:
+    Validar idUsuarioGestion>0.
+    ICurrentUserService.GetClaimValue("defaulalias") y "defaulaliaswf"
+      obligatorios; usa los aliases de esos claims.
+    IRemitDestInternoR.SolicitaEstructuraIdUsuarioGestion(id,aliasGestion).
+      success=false o data=null -> Failure interno de identidad.
+      Relacion_Workflow<=0 -> Failure.
+    IUsuarioWorkflowR.SolicitaEstructuraIdUsuarioWorkflowId(idWF,aliasWF).
+      Success=false/Data=null/grupo<=0/ruta<=0 -> Failure.
+    ISolicitaEstructuraRutaWorkflowRepository
+      .SolicitaEstructuraRutaWorkflowAsync(aliasWF).
+      Fallo, datos null, ruta no encontrada o sin nombre -> Failure.
+    IGruposWorkflowR.SolicitaEstructuraGrupoWorkflow(grupo,aliasWF).
+      Fallo, data null o id_Actividad<=0 -> Failure.
+    ResolveNumeroTareaListaAsync(idWF,aliasWF) llama a
+      ISolicitaConfiguracionListaUsuarioWorkflowRepository
+      .SolicitaConfiguracionListaUsuarioWorkflowAsync(...).
+      Fallo/data null/numero no positivo -> numero=null; no impide exito.
+    Exito -> WorkflowInboxResolvedContextDto con usuario/grupo/ruta/
+      nombreRuta/actividad/numeroLista.
+    Catch Exception -> success=false con AppError.Message=ex.Message
+      en esta dependencia heredada. No es respuesta HTTP del nuevo endpoint.
+                                |
+                                v
+  [DEC] identidad success=false o data=null?
+    SI -> Deny("workflow_identity_not_resolved") -> Forbidden -> 403 interno.
+          Este paso no propaga los errores/causa de identidad al contexto.
+  [DEC] ruta acreditada de identidad distinta de request.IdRutaWorkflow?
+    SI -> Deny("route_not_authorized") -> 403 interno.
+                                |
+                                v
+  ContextoDocumentalRepository.ResolveWorkflowTaskAsync(
+    Radicado, IdRutaWorkflow.Value, IdTareaWorkflow.Value,
+    DefaultWorkflowAlias, token).
+    Validar radicado/alias y ruta/tarea positivos.
+    rutas_workflow: id_Ruta=ruta, Limit=2; obtener Nombre_Ruta.
+      Sin ruta -> NotFound; varias/nombre no seguro -> InvalidConfiguration.
+    estados_tarea_workflow etw JOIN DAT_ADIC_TAR<Nombre_Ruta> DAT,
+      listado_actividades_workflow law y actividades_generales_workflow agw.
+    Filtros:
+      etw.Inicio_Tareas_Workflow_id_Tarea=tarea,
+      etw.ESTADO_TAREA=0, etw.ESTADO_ACTIVIDA_MODULO_RAD=0,
+      etw.Fecha_Seleccion IS NULL, etw.Fecha_Fin IS NULL.
+    Cero tareas -> NotFound; mas de una -> Ambiguous.
+    DAT.RADICADO distinto del radicado solicitado -> WorkflowMismatch.
+    Una tarea consistente -> Ready, ruta y WorkflowTaskContext.
+                                |
+                                v
+  [DEC] QueryStatus distinto Ready? -> devolver estado al detalle 2.
+  [DEC] nombreRuta distinto del nombre de la identidad?
+    SI -> Deny("route_name_mismatch") -> 403 interno.
+  Calcular commonOperationalState:
+    FechaSeleccion/FechaFin null; EstadoTarea=0;
+    EstadoActividadModuloRadicado=0; IdActividad=actividad de identidad.
+  [DEC] WorkflowAccessMode == GESTION_RESPUESTA (comparacion Ordinal)?
+    SI -> moduleOperationalState=(EstadoModuloRadicado==1).
+    NO -> moduleOperationalState=(TipoActividad==ENLASE o EstadoModuloRadicado==0).
+  [DEC] commonOperationalState Y moduleOperationalState?
+    NO -> Deny("task_not_active_or_not_in_activity") -> 403 interno.
+    SI -> continuar a asignacion directa.
+    No hay rechazo separado de modo desconocido en este resolutor;
+    no se debe inventar una validacion IsSupported que aqui no se llama.
+  [DEC] task.IdUsuarioWorkflow == identidad.IdUsuarioWorkflow?
+    NO y tarea sin usuario -> Deny("group_task_not_allowed") -> 403 interno.
+    NO y otro usuario      -> Deny("task_assigned_to_another_user") -> 403.
+    SI -> continuar. No hay bypass de administrador ni permiso ADM.
+    El texto access_mode_not_supported del ternario Deny no es alcanzable
+    bajo la condicion actual allowed=directAssignment.
+                                |
+                                v
+  ContextoDocumentalRepository.ResolveWorkflowCabinetAsync(
+    task, DefaultWorkflowAlias, DefaultAlias, token):
+    configuracion_gabinete: id_Gabinete=task.IdGabinete; Limit=2.
+      Sin filas -> NotFound; varias/nombre vacio -> InvalidConfiguration.
+    HasDocumentRelationFieldAsync(nombreGabinete,aliasDocumental,token):
+      detalle_gabienete, GABINETE=nombre, CAMPO=ENLASE, Limit=2.
+      Ausencia -> InvalidConfiguration; excepcion -> ruta de error superior.
+    Ready -> radicado de tarea, gabinete acreditado, CampoRadicado=ENLASE,
+      IdTareaWorkflow de tarea y BusinessKey=radicado.
+  Retorna al detalle 2 y despues al adaptador.
+
+5. REPOSITORY DE LISTADO: VALIDACION, FILTROS Y ACCESO A DATOS
+-----------------------------------------------------------
+
++--------------------------------------------------------------------+
+| ListaDocumentosRadicadosRepository                                 |
+| Task<AppResponses<ListaDocumentosRadicadosQueryResultDto>>           |
+| SolicitaDocumentosRelacionadosAsync(                                |
+|   ListaDocumentosRadicadosTreeQueryRequestDto request,               |
+|   string defaultDbAlias)                                           |
++-------------------------------+------------------------------------+
+                                v
+  Validar request, alias, NombreGabinete no vacios.
+  NombreGabinete.Trim() debe cumplir ^[a-zA-Z0-9_]+$.
+  porDocumento = request.IdDocumentoResuelto > 0.
+    En ESTE adaptador siempre false: se crea un request sin ese campo.
+  En rama actual: CampoRadicado obligatorio y debe ser ENLASE,
+    tras Trim/ToUpperInvariant. RADICADO se rechaza aqui aunque el adaptador
+    permita RADICADO o ENLASE; los resolutores actuales retornan ENLASE.
+  Radicado no vacio, Page>0, PageSize>0, StructuredFilters no null.
+  Scope vacio -> documentsOnly; los valores admitidos del repositorio son
+    documentsOnly/includeResponseAttachments/responseAttachmentsOnly.
+  [DEC] cualquier validacion falla?
+    SI -> [SAL] AppResponses success=false, meta.Status=validation,
+                AppError(Type=Validation,Field,Message).
+                Esta rama no fija Code/UserMessage/HttpStatus.
+                                |
+                                v
+  Construir diccionario de filtros OrdinalIgnoreCase.
+  StructuredFilters=[] en ESTE adaptador, asi que no itera elementos.
+  Reglas del bucle existente si otro consumidor aporta filtros:
+    omitir null/campo vacio/valor null;
+    whitelist: ID,DBT,PAG,TIPODOCUMENTO,ESTADO_FIRMA_DIGITAL,ENLASE,RADICADO;
+    omitir campos de relacion RADICADO/ENLASE/NUMERORADICA/RECIBOCAJA;
+    en modo porDocumento, omitir ID y columnas no acreditadas;
+    aceptar solo operadores =, eq, equals; otros se omiten.
+  Imponer AL FINAL filters[ENLASE]=radicado.Trim(): el filtro del cliente
+    no sustituye el predicado de relacion del servidor.
+  SortField whitelist: ID,DBT,PAG,TIPODOCUMENTO,ESTADO_FIRMA_DIGITAL,ENLASE;
+    vacio/no admitido -> ID. SortDir=DESC solo si coincide, resto ASC.
+  En ESTE recorrido: ID ASC por defaults del DTO.
+  pageSize=min(PageSize,5000); enablePagination=EnablePagination??true.
+                                |
+                                v
+  ConstruirConsultaListadoParametrizada(...):
+    TableName=gabinete acreditado; DefaultAlias=alias.Trim().
+    Columns=ID,DBT,PAG,TIPODOCUMENTO,ESTADO_FIRMA_DIGITAL,ENLASE.
+    Copia filtros para filas y total; mismo predicado obligatorio.
+    ApplyDocumentRelationScope(queryOptions,documentsOnly):
+      RawParameters[NombreGabineteAnexo]=gabinete;
+      AND NOT EXISTS (
+        SELECT 1 FROM ra_anexos_respuesta ar
+        WHERE ar.nombre_gabinete=@NombreGabineteAnexo
+          AND ar.id_imagen_gabinete=ID).
+    PorDocumento=false: no se ejecuta ConfigurarProyeccionDocumentoResuelto.
+    Pagination=true: Limit=pageSize; Offset=(page-1)*pageSize.
+    El helper no agrega control explicito de overflow de ese calculo.
+                                |
+                                v
+  etapaLectura=read-rows;
+  IDapperCrudEngine.GetAllAsync<ListaDocumentosRadicadosLegacyRowDto>(opciones).
+  [DEC] resultado null o Success=false?
+    SI -> CrearFalloLectura(Cause,ErrorCode,mensajeOrigen,read-rows,Repository).
+  NO -> rows=result.Data?.ToList()??[].
+  [DEC] enablePagination?
+    SI (actual) -> nueva consulta con mismos filtros/scope, sin paginar,
+      Columns=[ID], RawSelect vacio, OrderByFields=[].
+      etapaLectura=read-total; GetAllAsync<LegacyRowDto>(countOptions).
+      Fallo/null -> CrearFalloLectura(...,read-total,Repository).
+      Exito -> totalRecords=countResult.Data?.Count()??0.
+    NO (otro consumidor) -> totalRecords=rows.Count.
+  [SAL] AppResponses success=true;
+        message=Sin resultados si rows.Count=0, de otro modo OK;
+        data.Rows=rows; data.TotalRecords=totalRecords;
+        meta.Status=success, Total/Page/PageSize; errors=[].
+        Cero filas no convierte automaticamente el CONTEXTO PUBLICO en empty.
+
+  Catch OperationCanceledException -> propaga.
+  Catch otra Exception -> CrearFalloLectura(ex,0,null,etapaLectura,Exception).
+  CrearFalloLectura conserva DatabaseOperationDiagnostics y mensaje de origen
+    internos; retorna ResultadoLecturaListadoDocumental success=false,
+    data=new resultado vacio, meta.Status=error,
+    Code=GD_LISTA_DOCUMENTOS_QUERY_ERROR,
+    UserMessage=No fue posible consultar la lista de documentos.
+  No fija codigo HTTP. Se vuelve al adaptador, que conserva el resultado.
+
+  Frontera compartida real de DB: DapperCrudEngine.GetAllAsync<T>(QueryOptions)
+    ProviderBsd; GetOpenConnectionAsync(DefaultAlias); BuildSql(...).
+    ProviderBsd se evalua antes del try del motor: un fallo alli escapa al
+      repositorio consumidor y sigue su manejo de excepciones.
+    MapColumnAttributes=false por default: no remapea propiedades aqui.
+    BuildSql.ErrorCodes != YES -> QueryResult fallido sin ejecutar SELECT.
+    BuildQueryParameters -> conn.QueryAsync<T>(SQL,parametros).
+    Exito -> Data/TotalRecords/Success=true.
+    Exception -> Success=false, ErrorCode=500, ErrorMessage/Message internos
+      con mensaje del proveedor y Cause=ex; finally Dispose de conexion.
+    ConstruirSqlConParametros asigna SqlGeneral interno; no es dato publico.
+    EnableAudit=false por default en estas QueryOptions; la rama condicional
+      RegistrarAuditoria existe en el motor, pero no se habilita aqui.
+    Las firmas de este recorrido del motor no reciben CancellationToken.
+
+6. RETORNO INTERNO Y SEGURIDAD REAL DEL TRAMO IMPLEMENTADO
+-------------------------------------------------------
+
++--------------------------------------------------------------------+
+| ResultadoConsultaDocumentosSolicitud                               |
+| Exitoso: solo contexto valido + listado.success true + data no null. |
+| Etapa: validate / context / read-rows.                              |
+| Contexto, Listado y Causa: JsonIgnore; conservados en memoria.        |
++--------------------------------------------------------------------+
+
+  No se serializan las filas/causas como respuesta HTTP desde el adaptador.
+  No hay [Authorize], lectura de roles ni chequeo de permisos ADM en el
+  adaptador: recibe un contexto interno; la futura frontera debe acreditar
+  sus identidades/aliases y no tomarlos como autoridad desde el body.
+  Workflow identidad lee aliases de claims; consultas de contexto reciben
+  aliases del objeto interno. Su composicion coherente es responsabilidad
+  de la frontera pendiente.
+  RA aplica pertenencia por usuario radicador; WF exige ruta/actividad/
+  asignacion directa. Eso NO acredita la ACL de todos los documentos.
+  Filas/totales legacy siguen internos; no afirmar conteos publicos filtrados.
+  No se llama OCR, almacenamiento, indexador ni lector de originales aqui.
+  El lector de texto comun tiene su propia verificacion fisica: no forma
+  parte de esta operacion implementada ni satisface aun la restriccion online.
+  La causa se conserva cuando llega al adaptador. No reconstruye causas
+  descartadas previamente: p.ej., identidad WF fallida convertida a Forbidden
+  o las excepciones genericas de consulta de contexto que pierden Cause DB.
+
+7. CODIGOS HTTP: VALORES INTERNOS Y TRADUCCION PENDIENTE
+-----------------------------------------------------
+
+  VALOR INTERNO   CODE                                         ORIGEN
+  200             vacio                                        contexto Ready
+  400             GD_DOCUMENT_CONTEXT_INVALID_REQUEST           validacion
+  400             GD_DOCUMENT_CONTEXT_SOURCE_INVALID            origen/modulo
+  403             GD_DOCUMENT_CONTEXT_FORBIDDEN                 pertenencia/WF
+  404             GD_DOCUMENT_CONTEXT_NOT_FOUND                 sin contexto
+  409             GD_DOCUMENT_CONTEXT_AMBIGUOUS                 varios contextos
+  409             GD_DOCUMENT_CONTEXT_WORKFLOW_MISMATCH         tarea/radicado
+  500             GD_DOCUMENT_CONTEXT_CONFIGURATION_INVALID     config/campos
+  500             GD_DOCUMENT_CONTEXT_UNEXPECTED                excepcion contexto
+
+  Todos son ContextoDocumentalServiceResult.HttpStatus. No se ha probado
+  su transmision HTTP en el nuevo POST porque su Controller no existe.
+  Un fallo posterior del listado puede conservar Contexto.HttpStatus=200:
+  ese valor de resolucion no demuestra exito de toda la operacion.
+  GD_LISTA_DOCUMENTOS_QUERY_ERROR pertenece a AppResponses de listado,
+  sin HttpStatus propio. El catch general del adaptador conserva Causa,
+  pero no asigna por si mismo un codigo publico ni un HTTP.
+  No hay 401/408/429/499 implementados para esta nueva API. No se inventa
+  un 404 de red por ausencia de ruta: dependeria del host/middleware real.
+  La futura frontera debe resolver autenticacion, validacion, correlacion,
+  sanitizacion y HTTP serializado de Production con ERR-01..08 y pruebas.
+
+8. FUENTE ra_respuesta_radicado APORTADA POR EL USUARIO: PENDIENTE
+---------------------------------------------------------------
+
+  El usuario confirma que hay radicados fuera de ra_rad_estados_modulo_radicacion.
+  Esquema aportado: ra_respuesta_radicado, PK ID_RESPUESTA_RADICADO.
+  Campos relevantes: RADICADO; ID_RUTA_WF/ID_TAREA_WF; GABINETE/ID_IMAGEN;
+    ID_REMIT_DEST_INT/ID_AREA; ID_USUARIO_RADICADO;
+    ID_IMAGEN_RESPUESTA/GABINETE_RESPUESTA y RADICADO_RESPUESTA.
+
+  [PEND] Resolver esta fuente sin exigir una fila de estados de Radicacion.
+  [PEND] Identificar inequívocamente registro/solicitud y autorizacion efectiva.
+  [PEND] Separar documento de origen de documento de respuesta; el adaptador
+         actual no lee estos campos ni usa ID_RESPUESTA_RADICADO.
+  [PEND] Decidir multiples filas por radicado, referencias discordantes,
+         nulos, gabinete sin configurar y contexto sin Workflow.
+  [PEND] Contrastar tipos sin truncar: ID_RESPUESTA_RADICADO es unsigned
+         e ID_TAREA_WF es BIGINT en el esquema aportado; las referencias
+         de tarea del ContextoDocumentalRequest actual son int nullable.
+  No se agrega una flecha a esta tabla como si ya estuviera integrada.
+  El metodo heredado UsuarioTieneAccesoRespuestaRadicadoAsync existe en otro
+  componente, pero su consulta inspeccionada filtra solo ID_RESPUESTA_RADICADO;
+  no debe dibujarse como autorizacion por usuario efectiva para esta operacion.
+
+9. EVIDENCIA Y ACTUALIZACION OBLIGATORIA AL FINALIZAR
+-------------------------------------------------
+
+  Fuentes reales principales:
+  - MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/
+      SolicitudDocumentalConsultaAdapter.cs
+  - MiApp.Services/Service/GestorDocumental/ContextoDocumental/
+      ContextoDocumentalService.cs
+  - MiApp.Services/Service/Workflow/BandejaCorrespondencia/
+      WorkflowInboxContextResolverService.cs
+  - MiApp.Repository/Repositorio/GestorDocumental/ContextoDocumental/
+      IContextoDocumentalRepository.cs
+  - MiApp.Repository/Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/
+      IListaDocumentosRadicadosRepository.cs; ResultadoLecturaListadoDocumental.cs
+  - MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.cs
+  - MiApp.Models/Models/GestorDocumental/ContextoDocumental/ContextoDocumentalModels.cs
+  - MiApp.DTOs/DTOs/GestorDocumental/Documentos/ListaDocumentosRadicados/
+      ListaDocumentosRadicadosDtos.cs
+
+  Huellas de fuentes y de este TXT: ../Evidencias/Flujo-Textual/revision.json.
+  Evidencia de implementacion parcial: ../Evidencias/Adaptador/README.md.
+  65 pruebas .NET con dobles/contrato/regresion; no HTTP/E2E del nuevo POST.
+
+  Antes de cerrar la implementacion y publicar:
+    1. Actualizar ESTE MISMO archivo contra los commits finales.
+    2. Sustituir PEND por clases/metodos/DTOs reales SOLO cuando existan.
+    3. Incorporar el recorrido de ra_respuesta_radicado realmente implementado.
+    4. Mostrar middleware, filtros MVC, binding, claims/roles/politicas reales,
+       cancelacion, ramas de negocio/ACL, consultas y traduccion de errores.
+    5. Registrar el retorno del Controller y la serializacion posterior del
+       framework; no dibujar serializacion como llamada directa inventada.
+    6. Contrastar HTTP/envelopes reales de exito/error con pruebas Production
+       y E2E; no convertir el catalogo interno en evidencia HTTP.
+    7. Actualizar hashes/revision, declarar este TXT entre los documentos
+       requeridos del scope DOC y completar tarea 5.10 antes de publicar.
+    8. Entregar este archivo, fuentes y evidencia dentro del mismo SCRUM-431.

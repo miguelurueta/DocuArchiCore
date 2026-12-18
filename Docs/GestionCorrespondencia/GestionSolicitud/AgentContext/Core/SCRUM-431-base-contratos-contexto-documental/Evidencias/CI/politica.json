@@ -1,0 +1,86 @@
+{
+  "required": true,
+  "status": "success",
+  "source": "Instrucción explícita del usuario: todos los repos con código deben ejecutar CI para la reconstrucción.",
+  "updatedAtUtc": "2026-12-18T15:09:26.130Z",
+  "requireSuccessBeforeMerge": true,
+  "workflow": "multirepo-backend-build.yml",
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "reviewedSourceSha": "05a21ce784fb74b7ef3e37e8f6ed5c2339283f2f",
+      "status": "completed",
+      "runId": 50320097094,
+      "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/50320097094",
+      "conclusion": "success",
+      "headSha": "dd40719b370bcb37363a38e7ee527795b7220175",
+      "functionalSha": "05a21ce784fb74b7ef3e37e8f6ed5c2339283f2f",
+      "manifestDigest": "sha256:2a29164a5966c2ccec14e5f604e98df6221ae17802ef3220e8648b50eebdfcd6",
+      "toolingRunId": 50320096843,
+      "latestSubmittedGate": {
+        "headSha": "dd40719b370bcb37363a38e7ee527795b7220175",
+        "backendRunId": 50320097094,
+        "toolingRunId": 50320096843,
+        "conclusion": "success",
+        "note": "Los commits posteriores contienen solo evidencia permitida; se verificará su gate remoto antes del merge."
+      }
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "reviewedSourceSha": "3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813",
+      "status": "completed",
+      "runId": 50316801375,
+      "url": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/50316801375",
+      "headSha": "3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813",
+      "conclusion": "success"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "reviewedSourceSha": "77d66d1559bac087c4544ee1e71bb3c6146c0219",
+      "status": "completed",
+      "runId": 50235093320,
+      "url": "https://github.com/miguelurueta/MiApp.DTOs/actions/runs/50235093320",
+      "conclusion": "success",
+      "headSha": "77d66d1559bac087c4544ee1e71bb3c6146c0219"
+    },
+    {
+      "repo": "MiApp.Models",
+      "reviewedSourceSha": "c1f7d627b62e8403a361211a2f9811423b174730",
+      "status": "completed",
+      "runId": 50235252731,
+      "url": "https://github.com/miguelurueta/MiApp.Models/actions/runs/50235252731",
+      "conclusion": "success",
+      "headSha": "c1f7d627b62e8403a361211a2f9811423b174730"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "reviewedSourceSha": "07acd0c6d8b3bf03be514858ae0527d5525f41aa",
+      "status": "completed",
+      "runId": 50236941233,
+      "url": "https://github.com/miguelurueta/MiApp.Repository/actions/runs/50236941233",
+      "headSha": "07acd0c6d8b3bf03be514858ae0527d5525f41aa",
+      "conclusion": "success"
+    },
+    {
+      "repo": "MiApp.Services",
+      "reviewedSourceSha": "d46f8481e89e9206aae79fe17348304539d7068c",
+      "status": "completed",
+      "runId": 50314961512,
+      "url": "https://github.com/miguelurueta/MiApp.Services/actions/runs/50314961512",
+      "headSha": "d46f8481e89e9206aae79fe17348304539d7068c",
+      "conclusion": "success"
+    }
+  ],
+  "reconstruction": {
+    "coordinator": "DocuArchiCore",
+    "manifest": "openspec/changes/scrum-431-agente-redactor-respuesta-contratos/build-manifest.json",
+    "repositoryCount": 7,
+    "status": "success",
+    "runId": 50320097094,
+    "functionalSha": "05a21ce784fb74b7ef3e37e8f6ed5c2339283f2f",
+    "manifestDigest": "sha256:2a29164a5966c2ccec14e5f604e98df6221ae17802ef3220e8648b50eebdfcd6",
+    "validationUnitId": "sha256:e5214da975852bf86a7256ea69c369de1a2d7eb304eec59f68e78da5bb2af172"
+  },
+  "localEvidence": "Las pruebas y el E2E locales anteriores se conservan como evidencia separada; no se presentan como CI remoto.",
+  "finalSnapshotReason": "El cambio de tareas completadas no está en el allowlist de evidencia posterior al snapshot; se crea una nueva unidad sin relajar el gate."
+}

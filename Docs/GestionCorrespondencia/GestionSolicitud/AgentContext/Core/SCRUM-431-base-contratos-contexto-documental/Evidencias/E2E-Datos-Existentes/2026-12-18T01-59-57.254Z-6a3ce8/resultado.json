@@ -1,0 +1,29 @@
+{
+  "issueKey": "SCRUM-431",
+  "status": "blocked_or_failed",
+  "startedAtUtc": "2026-12-18T01:59:57.263Z",
+  "hostingEnvironment": "Production",
+  "syntheticJwt": false,
+  "mocks": false,
+  "clonedDatabase": false,
+  "businessWritesExecuted": 0,
+  "sqlExecutedByRunner": "SELECT only",
+  "textPreparationIntegrated": false,
+  "realLogins": 0,
+  "exchanges": [],
+  "snapshots": [],
+  "gaps": [
+    "STORAGE_SCOPE_AMBIGUOUS"
+  ],
+  "runnerSha256": "2dce089fccda4d652eb48767d4f94a91f86aae1cf8a8efa4184bfa1644106e66",
+  "runtimeHashes": {
+    "DocuArchi.Api": "2d7a6b42193f1d2acbd5d836bbd7977a6a312603590d015f21da6daffddeec86",
+    "MiApp.Services": "1fa7247e69165bd2307a86405769a756141aeb91f2adbf06bf6ad69d756dbc24",
+    "MiApp.Repository": "bcbb96e5e2cf4ecaaa23fbfd4489fe837624a1ef9ba11f92e1cf9dc437ded849",
+    "MiApp.Models": "99b571604dd7efaa7b71a7f8a764a98fddd1a1d16fd3ffcd30ceaf55750e6189",
+    "MiApp.DTOs": "fd0f9af9784cc8e0315e3b0e15783186cbe162d1fc7d6511a5f0dd5145f6f4a7"
+  },
+  "errorCode": "OWNED_API_NOT_READY",
+  "ownedHostStopped": true,
+  "finishedAtUtc": "2026-12-18T02:00:51.655Z"
+}

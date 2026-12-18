@@ -1,0 +1,116 @@
+{
+  "status": "partial_current_code_reviewed",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-17T21:34:00.631Z",
+  "artifact": {
+    "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Diagramas/Flujo-Tecnico-Operacion.txt",
+    "sha256": "1e5c575fa6fae39ff1b4e5ebadbf2743f75fbf352c480513136d5d30ca4ed57f",
+    "lines": 570,
+    "format": "text/plain; UTF-8"
+  },
+  "sources": [
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalConsultaAdapter.cs",
+      "commit": "4f9b052d763df2fdf6f438bf56e3bb85626bcac5",
+      "sha256": "0838419f9172d751d4a3af3719eed8c904a278b856c3464f27a8c9b2ab2c3de7"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs",
+      "commit": "4f9b052d763df2fdf6f438bf56e3bb85626bcac5",
+      "sha256": "2168c9374e6ae28b79a3a87bdfa1857f8a0c3a637b081e289771abe407424371"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Workflow/BandejaCorrespondencia/WorkflowInboxContextResolverService.cs",
+      "commit": "4f9b052d763df2fdf6f438bf56e3bb85626bcac5",
+      "sha256": "4268d40df211e5dd812d3ce31a929ee337c3776b003d6c2484379d1e31067fee"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/GestorDocumental/ContextoDocumental/IContextoDocumentalRepository.cs",
+      "commit": "6c2a018bc057efcb6397faa5e412d5367785ff40",
+      "sha256": "d69e715a30e29dfea1393c571715462d7836b91692482b456eedaa774a0dcf48"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/IListaDocumentosRadicadosRepository.cs",
+      "commit": "6c2a018bc057efcb6397faa5e412d5367785ff40",
+      "sha256": "9d05293f158d12257a6f550e90f65a4eadb308884c4bb45a849cc57c3945c40c"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/ResultadoLecturaListadoDocumental.cs",
+      "commit": "6c2a018bc057efcb6397faa5e412d5367785ff40",
+      "sha256": "a7efe42991839bf51ba065c4cedf60e8dc341f40c8ccc7692a8a9af5a41135ff"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/DataAccess/DapperCrudEngine.cs",
+      "commit": "6c2a018bc057efcb6397faa5e412d5367785ff40",
+      "sha256": "84ee22739b30046465acef5b14bb93c6809fe36de0fdd5751adea4df4548c9ee"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/GestionCorrespondencia/GestionRespuesta/Core/SolicitaDocumentosAdjuntosRespuestaRadicadoRepository.cs",
+      "commit": "6c2a018bc057efcb6397faa5e412d5367785ff40",
+      "sha256": "d6cd8f797ee0891c29f853205b4e83b85fe6bdd25030946c4bd6672285e91c46"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/GestorDocumental/ContextoDocumental/ContextoDocumentalModels.cs",
+      "commit": "e67109e42d421554c197775cc8c4fa557b548064",
+      "sha256": "4e25e32c20db51f2446ad893eaab46387074092ebde392d15e891975fa0fb807"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosDtos.cs",
+      "commit": "458ab02046eaf03faeda10389dcf634045275950",
+      "sha256": "9610e0d4344f40bfed5187b2f82185d47c529b6609b33ba9eaf265243c863e90"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Program.cs",
+      "commit": "2ea8e6320aa6717ca2c2d1c71dea9118566f374d",
+      "sha256": "0e24e0322ae2bf73f31ed7ce25ed14fa65f342cbef59b3ca36cbd3dc28ed03aa"
+    }
+  ],
+  "checks": [
+    {
+      "subject": "Adaptador",
+      "result": "Contraste manual de todas las validaciones, orden, campos proyectados, resultados y catches."
+    },
+    {
+      "subject": "Resolutores RA/WF",
+      "result": "Contraste de origen, pertenencia/asignacion/estado, aliases, tablas, filtros y catalogo interno."
+    },
+    {
+      "subject": "Listado/DB",
+      "result": "Contraste de ENLASE, whitelist/scope, NOT EXISTS de anexos, pagina/total y diagnostico."
+    },
+    {
+      "subject": "Roles y HTTP",
+      "result": "No se inventan roles ni respuestas HTTP de la nueva ruta; se distinguen HttpStatus internos."
+    },
+    {
+      "subject": "Fuente aportada por usuario",
+      "result": "ra_respuesta_radicado registrada como pendiente, sin fallback supuesto ni equivalencia de IDs inventada."
+    },
+    {
+      "subject": "Limites encontrados",
+      "result": "RADICADO aceptado por adaptador pero rechazado por listado; modo WF desconocido sin guard separado; causa de identidad descartada antes del adaptador; frontera HTTP inexistente."
+    }
+  ],
+  "finalUpdate": {
+    "required": true,
+    "task": "5.10",
+    "status": "pending_final_implementation"
+  },
+  "httpExecuted": false,
+  "e2eExecuted": false,
+  "limits": [
+    "Revision del recorrido parcial y dependencias identificadas; no certifica una API terminada.",
+    "Clases/metodos futuros no se presentan como codigo implementado; HTTP internos no son evidencia de red."
+  ]
+}

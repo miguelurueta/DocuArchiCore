@@ -1,0 +1,30 @@
+{
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-17T20:28:32.860Z",
+  "members": [
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalConsultaAdapter.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.ResultadoConsultaDocumentosSolicitud.primary(:bool,:string,:ContextoDocumentalServiceResult?,:AppResponses<ListaDocumentosRadicadosQueryResultDto>?,:Exception?)",
+      "sourceHash": "127f5b6b1b102040cde82dce64c11a5678316a2711c5e2005b633c19539ffeb9",
+      "status": "passed",
+      "explanation": "El constructor primario documenta sus cinco parámetros reales. El resultado conserva contexto/listado/causa internos con JsonIgnore y no declara un contrato HTTP."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalConsultaAdapter.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.ISolicitudDocumentalConsultaAdapter.ConsultarDocumentosRelacionadosSolicitudAsync`0(:ContextoDocumentalRequest?,:int,:int,:CancellationToken)",
+      "sourceHash": "f94c9f0f70b530c2face81902db8cf0074ac7ce8b9c3dc88898df9a5c5992f45",
+      "status": "passed",
+      "explanation": "Se contrastó el nombre español ConsultarDocumentosRelacionadosSolicitudAsync, sus cuatro parámetros y retorno, el orden de autorización antes del listado, uso de campos canónicos, conservación de fallo/causa y propagación de cancelación. XML de interfaz e implementación coincide con sus firmas; no se certifica ACL por fila ni frontera HTTP."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalConsultaAdapter.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalConsultaAdapter.primary(:IContextoDocumentalRadicadoService,:IListaDocumentosRadicadosRepository)",
+      "sourceHash": "2bd1a406f5a180303c7a0ce057c883d671a099ea4007156125b0cda5ecdeb655",
+      "status": "passed",
+      "explanation": "El constructor primario documenta los dos colaboradores reales y su responsabilidad: resolución autorizada y listado existente, sin SQL, extracción ni lectura física."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalConsultaAdapter.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalConsultaAdapter.ConsultarDocumentosRelacionadosSolicitudAsync`0(:ContextoDocumentalRequest?,:int,:int,:CancellationToken)",
+      "sourceHash": "fe67897d407c2e9ce36444b62d4074849a7c8996227ef43f0394139a1c33ce90",
+      "status": "passed",
+      "explanation": "Se contrastó el nombre español ConsultarDocumentosRelacionadosSolicitudAsync, sus cuatro parámetros y retorno, el orden de autorización antes del listado, uso de campos canónicos, conservación de fallo/causa y propagación de cancelación. XML de interfaz e implementación coincide con sus firmas; no se certifica ACL por fila ni frontera HTTP."
+    }
+  ]
+}

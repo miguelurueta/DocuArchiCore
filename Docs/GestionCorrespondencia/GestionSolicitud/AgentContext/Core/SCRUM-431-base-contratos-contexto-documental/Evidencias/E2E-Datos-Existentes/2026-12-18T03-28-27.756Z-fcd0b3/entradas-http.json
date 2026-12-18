@@ -1,0 +1,70 @@
+[
+  {
+    "name": "sin-autenticacion",
+    "method": "POST",
+    "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+    "body": {}
+  },
+  {
+    "name": "request-sin-referencias",
+    "method": "POST",
+    "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+    "body": {}
+  },
+  {
+    "name": "identificador-cero",
+    "method": "POST",
+    "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+    "body": {
+      "idRespuestaRadicado": 0
+    }
+  },
+  {
+    "name": "radicacion-sin-id-respuesta",
+    "method": "POST",
+    "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+    "body": {
+      "radicado": "2500466700035",
+      "resolutionSource": "RADICACION",
+      "tipo": "entrante",
+      "limits": {
+        "maxDocuments": 2
+      }
+    }
+  },
+  {
+    "name": "radicacion-id-respuesta-null",
+    "method": "POST",
+    "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+    "body": {
+      "radicado": "2500466700035",
+      "resolutionSource": "RADICACION",
+      "tipo": "entrante",
+      "limits": {
+        "maxDocuments": 2
+      },
+      "idRespuestaRadicado": null
+    }
+  },
+  {
+    "name": "limite-no-admitido",
+    "method": "POST",
+    "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+    "body": {
+      "radicado": "2500466700035",
+      "resolutionSource": "RADICACION",
+      "tipo": "entrante",
+      "limits": {
+        "maxDocuments": 101
+      }
+    }
+  },
+  {
+    "name": "exploracion-respuesta-del-actor",
+    "method": "POST",
+    "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+    "body": {
+      "idRespuestaRadicado": 765
+    }
+  }
+]

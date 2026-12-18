@@ -1,0 +1,375 @@
+{
+  "status": "passed_unit_and_focused_regression_only",
+  "capturedAtUtc": "2026-12-17T20:32:33.412Z",
+  "source": {
+    "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalConsultaAdapter.cs",
+    "sha256": "0838419f9172d751d4a3af3719eed8c904a278b856c3464f27a8c9b2ab2c3de7",
+    "commit": "4f9b052d763df2fdf6f438bf56e3bb85626bcac5"
+  },
+  "test": {
+    "path": "Tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalConsultaAdapterTests.cs",
+    "sha256": "a43972eca3e8be6428679bb21e62a34c501c27000d97ba73e8cc13298695c258"
+  },
+  "command": "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter 'FullyQualifiedName~SolicitudDocumentalConsultaAdapterTests|FullyQualifiedName~ContextoDocumentalRadicadoTests|FullyQualifiedName~ListaDocumentosRadicadosRepositoryTests|FullyQualifiedName~AgentContextContractTests' --logger 'trx;LogFileName=scrum431-adaptador-regresion.trx' --results-directory .tmp/scrum431-adapter-results -v minimal",
+  "counters": {
+    "total": 65,
+    "executed": 65,
+    "passed": 65,
+    "failed": 0,
+    "error": 0,
+    "timeout": 0,
+    "aborted": 0,
+    "inconclusive": 0,
+    "passedButRunAborted": 0,
+    "notRunnable": 0,
+    "notExecuted": 0,
+    "disconnected": 0,
+    "warning": 0,
+    "completed": 0,
+    "inProgress": 0,
+    "pending": 0
+  },
+  "adapterCases": 22,
+  "existingRegressionCases": 43,
+  "tests": [
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.CatalogoCampoRelacion_AceptaUnicamenteEnlase(field: &quot; ENLASE &quot;)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001486"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.WorkflowResolver_AplicaPoliticaPorModo(mode: &quot;WORKFLOW_INBOX&quot;, assignedUser: 99, moduleState: 0, activityType: &quot;NORMAL&quot;, expectedAllowed: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.1020697"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.SolicitudDocumentalConsultaAdapterTests.ContextoFallidoOSinDataImpideListado(exito: False, conData: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0007000"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.Controller_Exito_RetornaEnvelopeCanonicoYPropagaRequestId",
+      "outcome": "Passed",
+      "duration": "00:00:00.0185520"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ListaDocumentosRadicadosRepositoryTests.SolicitaDocumentosRelacionadosAsync_CuandoEngineFalla_RetornaErrorControlado",
+      "outcome": "Passed",
+      "duration": "00:00:00.0027856"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.RadicacionResolver_SinEnlase_FallaConfiguracionYCandidatosDuplicadosSeValidanUnaVez",
+      "outcome": "Passed",
+      "duration": "00:00:00.0027560"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ListaDocumentosRadicadosRepositoryTests.SolicitaDocumentosRelacionadosAsync_EnablePaginationFalse_NoAplicaLimitOffsetNiConsultaConteo",
+      "outcome": "Passed",
+      "duration": "00:00:00.0024017"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.SolicitudDocumentalConsultaAdapterTests.ContextoFallidoOSinDataImpideListado(exito: False, conData: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0018329"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.WorkflowResolver_AplicaPoliticaPorModo(mode: &quot;WORKFLOW_INBOX&quot;, assignedUser: 41, moduleState: 1, activityType: &quot;ENLASE&quot;, expectedAllowed: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0037467"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.SolicitudDocumentalConsultaAdapterTests.ContextoCanonicoIncompletoNoSeSustituyePorDatosDeEntrada(gabinete: &quot;&quot;, campo: &quot;ENLASE&quot;, radicado: &quot;RAD-PERSISTIDO&quot;)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0010940"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ListaDocumentosRadicadosRepositoryTests.SolicitaDocumentosRelacionadosAsync_ScopeInvalido_RetornaValidationYSinConsultarDapper",
+      "outcome": "Passed",
+      "duration": "00:00:00.0011718"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.CatalogoCampoRelacion_RechazaIndicesFuncionales(field: &quot;NUMERORADICA&quot;)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000024"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.Service_MapeaEstadoRepositorio(status: NotFound, http: 404, code: &quot;GD_DOCUMENT_CONTEXT_NOT_FOUND&quot;)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0012503"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.Service_MapeaEstadoRepositorio(status: WorkflowMismatch, http: 409, code: &quot;GD_DOCUMENT_CONTEXT_WORKFLOW_MISMATCH&quot;)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0004672"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.AgentContextContractTests.Envelope_HasSameExplicitNames_ForLegacyAndWebSerializers(naming: CamelCase)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0018861"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.CatalogoCampoRelacion_RechazaIndicesFuncionales(field: &quot;RADICADO&quot;)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000071"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.CatalogoCampoRelacion_AceptaUnicamenteEnlase(field: &quot;enlase&quot;)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000058"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.Service_MapeaEstadoRepositorio(status: Ambiguous, http: 409, code: &quot;GD_DOCUMENT_CONTEXT_AMBIGUOUS&quot;)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003656"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.SolicitudDocumentalConsultaAdapterTests.ContextoFallidoOSinDataImpideListado(exito: True, conData: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003350"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.AgentContextContractTests.Envelope_HasSameExplicitNames_ForLegacyAndWebSerializers(naming: null)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0293965"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.SolicitudDocumentalConsultaAdapterTests.ConsultaUsaContextoCanonicoAntesDelListado(origen: &quot;WORKFLOW&quot;, campo: &quot;ENLASE&quot;)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0008201"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.SolicitudDocumentalConsultaAdapterTests.EntradaInternaInvalidaNoInvocaDependencias(pagina: 0, tamano: 20, origen: &quot;RADICACION&quot;)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003597"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.SolicitudDocumentalConsultaAdapterTests.EntradaInternaInvalidaNoInvocaDependencias(pagina: 1, tamano: 20, origen: &quot;MIGRACION&quot;)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000201"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.WorkflowResolver_AplicaPoliticaPorModo(mode: &quot;WORKFLOW_INBOX&quot;, assignedUser: 41, moduleState: 0, activityType: &quot;NORMAL&quot;, expectedAllowed: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0010950"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.SolicitudDocumentalConsultaAdapterTests.CancelacionPreviaNoIniciaLecturas",
+      "outcome": "Passed",
+      "duration": "00:00:00.0041139"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.SolicitudDocumentalConsultaAdapterTests.ContextoCanonicoIncompletoNoSeSustituyePorDatosDeEntrada(gabinete: &quot;CANONICO&quot;, campo: &quot;&quot;, radicado: &quot;RAD-PERSISTIDO&quot;)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0006322"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.WorkflowResolver_AplicaPoliticaPorModo(mode: &quot;WORKFLOW_INBOX&quot;, assignedUser: null, moduleState: 0, activityType: &quot;NORMAL&quot;, expectedAllowed: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0014756"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.CatalogoCampoRelacion_AceptaUnicamenteEnlase(field: &quot;ENLASE&quot;)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001031"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ListaDocumentosRadicadosRepositoryTests.SolicitaDocumentosRelacionadosAsync_CuandoCampoRadicadoEsInvalido_RetornaValidationYSinConsultarDapper",
+      "outcome": "Passed",
+      "duration": "00:00:00.0037520"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.SolicitudDocumentalConsultaAdapterTests.ExcepcionConservaInstanciaYCadenaEnEtapaCorrecta(desdeContexto: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0043084"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.WorkflowResolver_DeniegaTareaNoOperativa(selected: 1, finished: 0, moduleState: 1, activityModuleState: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0008160"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.SolicitudDocumentalConsultaAdapterTests.FalloLegacyODataNullNoSeConvierteEnEmpty(exitoLegacy: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.1074302"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.WorkflowResolver_DeniegaTareaNoOperativa(selected: 0, finished: 0, moduleState: 2, activityModuleState: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0012362"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.WorkflowResolver_AplicaPoliticaPorModo(mode: &quot;GESTION_RESPUESTA&quot;, assignedUser: null, moduleState: 1, activityType: &quot;NORMAL&quot;, expectedAllowed: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0014811"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ListaDocumentosRadicadosRepositoryTests.SolicitaDocumentosRelacionadosAsync_CuandoRequestValido_ConstruyeQueryOptionsParametrizado",
+      "outcome": "Passed",
+      "duration": "00:00:00.0084245"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.RadicacionResolver_UsaEnlaseAunqueElIndiceFuncionalSeaOtro",
+      "outcome": "Passed",
+      "duration": "00:00:00.0078505"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ListaDocumentosRadicadosRepositoryTests.SolicitaDocumentosRelacionadosAsync_CuandoNombreGabineteEsInvalido_RetornaValidationYSinConsultarDapper",
+      "outcome": "Passed",
+      "duration": "00:00:00.0013594"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.SolicitudDocumentalConsultaAdapterTests.ExcepcionConservaInstanciaYCadenaEnEtapaCorrecta(desdeContexto: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0028480"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.WorkflowResolver_AplicaPoliticaPorModo(mode: &quot;WORKFLOW_INBOX&quot;, assignedUser: 41, moduleState: 1, activityType: &quot;NORMAL&quot;, expectedAllowed: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0012460"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.SolicitudDocumentalConsultaAdapterTests.ContextoNullNoInvocaDependencias",
+      "outcome": "Passed",
+      "duration": "00:00:00.0006757"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.SolicitudDocumentalConsultaAdapterTests.CancelacionTrasResolverImpideListadoYPropagaToken",
+      "outcome": "Passed",
+      "duration": "00:00:00.0019983"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ListaDocumentosRadicadosRepositoryTests.SolicitaDocumentosRelacionadosAsync_AplicaScopeAnexosConParametro(scope: &quot;responseAttachmentsOnly&quot;, expectedCondition: &quot;AND EXISTS&quot;)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0971199"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.SolicitudDocumentalConsultaAdapterTests.ConsultaUsaContextoCanonicoAntesDelListado(origen: &quot;RADICACION&quot;, campo: &quot;RADICADO&quot;)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0013012"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.ControllerYDi_CumplenFronteraArquitectonica",
+      "outcome": "Passed",
+      "duration": "00:00:00.0123874"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.SolicitudDocumentalConsultaAdapterTests.FalloLegacyODataNullNoSeConvierteEnEmpty(exitoLegacy: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0016941"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.WorkflowResolver_DeniegaTareaNoOperativa(selected: 0, finished: 1, moduleState: 1, activityModuleState: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0009107"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ListaDocumentosRadicadosRepositoryTests.SolicitaDocumentosRelacionadosAsync_CuandoRadicadoEsVacioYHaySearch_RetornaValidationYSinFallback",
+      "outcome": "Passed",
+      "duration": "00:00:00.0013117"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.WorkflowResolver_DeniegaTareaNoOperativa(selected: 0, finished: 0, moduleState: 1, activityModuleState: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0037912"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.SolicitudDocumentalConsultaAdapterTests.ContextoCanonicoIncompletoNoSeSustituyePorDatosDeEntrada(gabinete: &quot;CANONICO&quot;, campo: &quot;ENLASE&quot;, radicado: &quot;&quot;)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003757"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.SolicitudDocumentalConsultaAdapterTests.EntradaInternaInvalidaNoInvocaDependencias(pagina: 1, tamano: 0, origen: &quot;RADICACION&quot;)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000245"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.WorkflowResolver_DenialLog_RegistraReglaDecisionYRazon_SinDatosSensibles",
+      "outcome": "Passed",
+      "duration": "00:00:00.0124969"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.ContratoDto_SerializaCamelCaseExplicito",
+      "outcome": "Passed",
+      "duration": "00:00:00.0121256"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.CatalogoCampoRelacion_RechazaIndicesFuncionales(field: &quot;OTRO_CAMPO&quot;)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001820"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.CatalogoCampoRelacion_RechazaIndicesFuncionales(field: &quot;RECIBOCAJA&quot;)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000916"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.WorkflowResolver_AplicaPoliticaPorModo(mode: &quot;GESTION_RESPUESTA&quot;, assignedUser: 99, moduleState: 1, activityType: &quot;NORMAL&quot;, expectedAllowed: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0014617"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ListaDocumentosRadicadosRepositoryTests.SolicitaDocumentosRelacionadosAsync_AplicaScopeAnexosConParametro(scope: &quot;documentsOnly&quot;, expectedCondition: &quot;AND NOT EXISTS&quot;)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0010753"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.AgentContextContractTests.Identity_UsesScopeCabinetDocument_AndIsIndependentOfProviderOrActor",
+      "outcome": "Passed",
+      "duration": "00:00:00.0144161"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.Service_InvocaUnicamenteResolverSeleccionado",
+      "outcome": "Passed",
+      "duration": "00:00:00.0026227"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.SolicitudDocumentalConsultaAdapterTests.EntradaInternaInvalidaNoInvocaDependencias(pagina: -1, tamano: 20, origen: &quot;WORKFLOW&quot;)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0007159"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.Service_MapeaEstadoRepositorio(status: Forbidden, http: 403, code: &quot;GD_DOCUMENT_CONTEXT_FORBIDDEN&quot;)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003919"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.SolicitudDocumentalConsultaAdapterTests.CancelacionDuranteListadoNoDevuelveExito",
+      "outcome": "Passed",
+      "duration": "00:00:00.0020634"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.Service_MapeaEstadoRepositorio(status: InvalidConfiguration, http: 500, code: &quot;GD_DOCUMENT_CONTEXT_CONFIGURATION_INVALID&quot;)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0222202"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.SolicitudDocumentalConsultaAdapterTests.ConsultaUsaContextoCanonicoAntesDelListado(origen: &quot;RADICACION&quot;, campo: &quot;ENLASE&quot;)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0103775"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ContextoDocumentalRadicadoTests.WorkflowResolver_AplicaPoliticaPorModo(mode: &quot;GESTION_RESPUESTA&quot;, assignedUser: 41, moduleState: 1, activityType: &quot;NORMAL&quot;, expectedAllowed: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0018927"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.SolicitudDocumentalConsultaAdapterTests.ContextoCanonicoIncompletoNoSeSustituyePorDatosDeEntrada(gabinete: &quot;CANONICO&quot;, campo: &quot;NUMERORADICA&quot;, radicado: &quot;RAD-PERSISTIDO&quot;)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003833"
+    }
+  ],
+  "result": {
+    "file": "resultado-pruebas.xml",
+    "sha256": "3d759d968b9c496886ff2000cb8f59c0537af99b1e6f6c69ffca8400e50ce9dc"
+  },
+  "log": {
+    "file": "salida-pruebas.txt",
+    "sha256": "6b7b2b07ab0e76b5d73b79a1fb81fc82f782f538e29390e4cff146a073e12b9a"
+  },
+  "limits": [
+    "Compilación real y pruebas .NET con dobles de interfaces; no SQL de aplicación ni HTTP/E2E del nuevo endpoint.",
+    "El listado legacy no recibe CancellationToken; se comprueba cancelación antes/después, sin prometer interrupción de DB en vuelo.",
+    "Filas y totales internos no certifican ACL por documento ni cobertura pública.",
+    "DI HTTP, request D-01, proveedor preparado y pruebas HTTP Production siguen pendientes."
+  ]
+}

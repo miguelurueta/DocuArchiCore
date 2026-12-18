@@ -1,0 +1,34 @@
+{
+  "recordedAtUtc": "2026-12-18T06:05:41.032Z",
+  "merged": [
+    {
+      "repo": "MiApp.DTOs",
+      "pr": 215,
+      "head": "77d66d1559bac087c4544ee1e71bb3c6146c0219",
+      "merge": "c1bc13c930d839c5fc1fc85d6050860dac1cffe0",
+      "run": 50235093320
+    },
+    {
+      "repo": "MiApp.Models",
+      "pr": 156,
+      "head": "c1f7d627b62e8403a361211a2f9811423b174730",
+      "merge": "5d39983f7d436b81a126026d0d0ec8b4c0814a8d",
+      "run": 50235252731
+    }
+  ],
+  "repositoryRunId": 50236941233,
+  "core": {
+    "previousSubmittedSha": "6e3161b43260136f7f03db11d1467002c60ce478",
+    "backendRun": 50236544669,
+    "backendDisposition": "cancelled_as_superseded_before_fix_snapshot",
+    "toolingFailedRuns": [
+      50236536177,
+      50236544641
+    ],
+    "failedJob": 154938791206,
+    "failedStep": "Checkout",
+    "cause": "Filename too long",
+    "correction": "Habilitar core.longpaths antes del checkout, con working-directory github.workspace; el checkout ocurre antes de que exista Tools/jira-open."
+  },
+  "notClaimed": "No se declara CI global exitoso; Repository, Services, API y Core todavía requieren sus resultados."
+}
