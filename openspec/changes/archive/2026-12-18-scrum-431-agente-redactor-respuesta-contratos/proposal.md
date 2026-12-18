@@ -28,4 +28,4 @@ Core conserva planificación, documentación y futuras pruebas. Los candidatos f
 
 Contexto regenerado: openspec/context/multi-repo-context.md. Reglas: openspec/context/OPSXJ_BACKEND_RULES.md, Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md, REGLA-LEGIBILIDAD-METODOS.md y REGLA-DIAGNOSTICO-ERRORES-API.md. Las normas del coordinador se enlazarán explícitamente en los repos hermanos.
 
-[Refinamiento y decisión pendiente](refinement.md), [documentación propia](../../../Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/README.md).
+[Refinamiento y decisión pendiente](refinement.md), [documentación propia](../../../../Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/README.md).
