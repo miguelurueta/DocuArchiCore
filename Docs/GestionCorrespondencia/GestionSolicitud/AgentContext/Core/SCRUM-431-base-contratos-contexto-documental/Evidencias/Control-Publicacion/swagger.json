@@ -1,0 +1,191 @@
+{
+    "status":  "passed",
+    "environment":  "Production",
+    "command":  "node .tmp/validar-swagger431.cjs",
+    "runnerSha256":  "7aa8023ffd3307eeaca1bd0172caa1370ecb4f04d0451972c1148d6c70f8e67a",
+    "request":  {
+                    "method":  "GET",
+                    "url":  "http://127.0.0.1:23831/swagger/v1/swagger.json"
+                },
+    "ownedProcessId":  37656,
+    "runtimeHashes":  {
+                          "DocuArchi.Api":  "b20dd3194df1b6225839adce54ad067a54f5d5049e280bc337bae0a7d7ed81bf",
+                          "MiApp.Services":  "02b8e1b8c2d5eeb42c10634312852609dc70bae0440fe57a01db566204b89fa5",
+                          "MiApp.Repository":  "fdfbcdd9d0ed6ea2b08162ca706ec74e151d0777cd4bef81e0a8679467df8e8e",
+                          "MiApp.Models":  "e8d7b5d1708090d6b070bc5ffbd0cb23e3d812f939b77fa179aef015b33755f1",
+                          "MiApp.DTOs":  "ee172f51b56aad999c210eb4f62d94fc64b12905b19b96d8ef22d4fec399b561"
+                      },
+    "httpStatus":  200,
+    "openapi":  "3.0.4",
+    "operation":  {
+                      "tags":  [
+                                   "GestionCorrespondencia"
+                               ],
+                      "requestBody":  {
+                                          "content":  {
+                                                          "application/json":  {
+                                                                                   "schema":  {
+                                                                                                  "$ref":  "#/components/schemas/SolicitudDocumentalContextRequestDto"
+                                                                                              }
+                                                                               },
+                                                          "text/json":  {
+                                                                            "schema":  {
+                                                                                           "$ref":  "#/components/schemas/SolicitudDocumentalContextRequestDto"
+                                                                                       }
+                                                                        },
+                                                          "application/*+json":  {
+                                                                                     "schema":  {
+                                                                                                    "$ref":  "#/components/schemas/SolicitudDocumentalContextRequestDto"
+                                                                                                }
+                                                                                 }
+                                                      }
+                                      },
+                      "responses":  {
+                                        "200":  {
+                                                    "description":  "OK",
+                                                    "content":  {
+                                                                    "text/plain":  {
+                                                                                       "schema":  {
+                                                                                                      "$ref":  "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+                                                                                                  }
+                                                                                   },
+                                                                    "application/json":  {
+                                                                                             "schema":  {
+                                                                                                            "$ref":  "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+                                                                                                        }
+                                                                                         },
+                                                                    "text/json":  {
+                                                                                      "schema":  {
+                                                                                                     "$ref":  "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+                                                                                                 }
+                                                                                  }
+                                                                }
+                                                },
+                                        "400":  {
+                                                    "description":  "Bad Request",
+                                                    "content":  {
+                                                                    "text/plain":  {
+                                                                                       "schema":  {
+                                                                                                      "$ref":  "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+                                                                                                  }
+                                                                                   },
+                                                                    "application/json":  {
+                                                                                             "schema":  {
+                                                                                                            "$ref":  "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+                                                                                                        }
+                                                                                         },
+                                                                    "text/json":  {
+                                                                                      "schema":  {
+                                                                                                     "$ref":  "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+                                                                                                 }
+                                                                                  }
+                                                                }
+                                                },
+                                        "401":  {
+                                                    "description":  "Unauthorized",
+                                                    "content":  {
+                                                                    "text/plain":  {
+                                                                                       "schema":  {
+                                                                                                      "$ref":  "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+                                                                                                  }
+                                                                                   },
+                                                                    "application/json":  {
+                                                                                             "schema":  {
+                                                                                                            "$ref":  "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+                                                                                                        }
+                                                                                         },
+                                                                    "text/json":  {
+                                                                                      "schema":  {
+                                                                                                     "$ref":  "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+                                                                                                 }
+                                                                                  }
+                                                                }
+                                                },
+                                        "403":  {
+                                                    "description":  "Forbidden",
+                                                    "content":  {
+                                                                    "text/plain":  {
+                                                                                       "schema":  {
+                                                                                                      "$ref":  "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+                                                                                                  }
+                                                                                   },
+                                                                    "application/json":  {
+                                                                                             "schema":  {
+                                                                                                            "$ref":  "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+                                                                                                        }
+                                                                                         },
+                                                                    "text/json":  {
+                                                                                      "schema":  {
+                                                                                                     "$ref":  "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+                                                                                                 }
+                                                                                  }
+                                                                }
+                                                },
+                                        "404":  {
+                                                    "description":  "Not Found",
+                                                    "content":  {
+                                                                    "text/plain":  {
+                                                                                       "schema":  {
+                                                                                                      "$ref":  "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+                                                                                                  }
+                                                                                   },
+                                                                    "application/json":  {
+                                                                                             "schema":  {
+                                                                                                            "$ref":  "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+                                                                                                        }
+                                                                                         },
+                                                                    "text/json":  {
+                                                                                      "schema":  {
+                                                                                                     "$ref":  "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+                                                                                                 }
+                                                                                  }
+                                                                }
+                                                },
+                                        "409":  {
+                                                    "description":  "Conflict",
+                                                    "content":  {
+                                                                    "text/plain":  {
+                                                                                       "schema":  {
+                                                                                                      "$ref":  "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+                                                                                                  }
+                                                                                   },
+                                                                    "application/json":  {
+                                                                                             "schema":  {
+                                                                                                            "$ref":  "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+                                                                                                        }
+                                                                                         },
+                                                                    "text/json":  {
+                                                                                      "schema":  {
+                                                                                                     "$ref":  "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+                                                                                                 }
+                                                                                  }
+                                                                }
+                                                },
+                                        "500":  {
+                                                    "description":  "Internal Server Error",
+                                                    "content":  {
+                                                                    "text/plain":  {
+                                                                                       "schema":  {
+                                                                                                      "$ref":  "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+                                                                                                  }
+                                                                                   },
+                                                                    "application/json":  {
+                                                                                             "schema":  {
+                                                                                                            "$ref":  "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+                                                                                                        }
+                                                                                         },
+                                                                    "text/json":  {
+                                                                                      "schema":  {
+                                                                                                     "$ref":  "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+                                                                                                 }
+                                                                                  }
+                                                                }
+                                                }
+                                    }
+                  },
+    "observedAtUtc":  "2026-12-18T05:21:01.989Z",
+    "ownedHostStopped":  true,
+    "executedCommand":  "node .tmp/validar-swagger431.cjs",
+    "runtimeMatchesFinalE2E":  true,
+    "replayCommand":  "node Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Control-Publicacion/validar-swagger431.cjs"
+}

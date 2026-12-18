@@ -2,11 +2,11 @@
   "schemaVersion": "1.1",
   "issueKey": "SCRUM-431",
   "changeName": "scrum-431-agente-redactor-respuesta-contratos",
-  "phase": "planning",
+  "phase": "publishing",
   "flowRunId": "ce3bba9ee96e442b90f04edef916eaec",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-17T16:43:45.2982280Z",
-  "updatedAtUtc": "2026-12-18T04:57:10.252Z",
+  "updatedAtUtc": "2026-12-18T05:27:54.148Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -146,9 +146,9 @@
       "dependsOn": [],
       "branch": "scrum-431-agente-redactor-respuesta-contratos",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/215",
+        "number": 215,
+        "state": "open"
       },
       "validation": {
         "mode": "repo_build",
@@ -163,13 +163,13 @@
         "sha": "",
         "mergedAtUtc": ""
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "implementation_in_progress",
+      "status": "in_review",
       "localImplementation": {
         "commit": "77d66d1559bac087c4544ee1e71bb3c6146c0219",
         "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Continuacion-Final/resultado.json",
-        "publication": "local_commit_only",
+        "publication": "pull_request_open",
         "scope": "http_contractual_base"
       },
       "localValidation": {
@@ -275,9 +275,9 @@
       "dependsOn": [],
       "branch": "scrum-431-agente-redactor-respuesta-contratos",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/156",
+        "number": 156,
+        "state": "open"
       },
       "validation": {
         "mode": "repo_build",
@@ -292,13 +292,13 @@
         "sha": "",
         "mergedAtUtc": ""
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "implementation_in_progress",
+      "status": "in_review",
       "localImplementation": {
         "commit": "c1f7d627b62e8403a361211a2f9811423b174730",
         "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Continuacion-Final/resultado.json",
-        "publication": "local_commit_only",
+        "publication": "pull_request_open",
         "scope": "http_contractual_base"
       },
       "localValidation": {
@@ -336,7 +336,7 @@
     "remoteVerifiedAtUtc": ""
   },
   "refinement": {
-    "status": "final_local_review",
+    "status": "foundation_pull_requests_awaiting_merge",
     "decision": "D-01",
     "question": "",
     "inputDecision": {

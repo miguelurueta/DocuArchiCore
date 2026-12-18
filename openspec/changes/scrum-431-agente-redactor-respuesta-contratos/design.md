@@ -95,4 +95,4 @@ PR Plan:
 | 5 | DocuArchi.Api | consumer | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository, MiApp.Services | dependencies merged and local HTTP/E2E evidence |
 | 6 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api | all dependency PRs merged; local reconstruction/DOC/ERR/LEG |
 
-La validación se ejecuta localmente; no se despachan workflows ni se usa CI. Full reconstruct es una reconstrucción local ligada a los commits finales, no un resultado atribuido antes de ejecutarla. El PR coordinador existente es 817; los PR satélite aún no se publicaron. No se requiere PR vacío en Abstractions.
+La validación se ejecuta localmente; no se despachan workflows ni se usa CI. Full reconstruct es una reconstrucción local ligada a los commits finales, no un resultado atribuido antes de ejecutarla. El PR coordinador existente es 817; los PR base DTOs 215 y Models 156 están abiertos; Repository, Services y API dependen de sus merges. No se requiere PR vacío en Abstractions.
