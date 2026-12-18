@@ -1,6 +1,6 @@
 {
   "issueKey": "SCRUM-432",
-  "status": "satellites_success_core_final_snapshot_pending",
+  "status": "success",
   "updatedAtUtc": "2026-12-18T22:02:56.475Z",
   "requireSuccessBeforeMerge": true,
   "repositories": [
@@ -10,16 +10,16 @@
       "pr": {
         "url": "https://github.com/miguelurueta/DocuArchiCore/pull/820",
         "number": 820,
-        "state": "ci_pending"
+        "state": "ready_to_merge"
       },
       "validation": {
         "mode": "full_reconstruct",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
+        "runId": "50398062545",
+        "conclusion": "success",
+        "dependencySha": "0939fc3891bf3fd8870eb83ed9ce999df263325f",
+        "lastCheckedAtUtc": "2026-12-18T22:13:54.400Z",
         "errorCode": "",
-        "nextAction": "Validar reconstruccion del snapshot final antes de merge."
+        "nextAction": "Verificar gate de evidencia y mergear Core."
       },
       "merge": {
         "sha": "",
@@ -93,10 +93,17 @@
     }
   ],
   "reconstruction": {
-    "coordinator": "DocuArchiCore",
+    "status": "completed",
     "repositoryCount": 7,
-    "status": "pending",
-    "manifest": "openspec/changes/scrum-432-agente-redactor-respuesta-persistencia/build-manifest.json"
+    "manifest": "openspec/changes/scrum-432-agente-redactor-respuesta-persistencia/build-manifest.json",
+    "repo": "DocuArchiCore",
+    "conclusion": "success",
+    "runId": "50398062545",
+    "headSha": "355d63354d030dfe136aec035141a6e6e2f3a18b",
+    "functionalSha": "0939fc3891bf3fd8870eb83ed9ce999df263325f",
+    "manifestDigest": "sha256:b030691c567b84d824877c422ca114b459af36962210c41132b1b12f8a2c6d41",
+    "validationUnitId": "sha256:57ac22fc379851bd1a9d276c05ee4e65c5be90f7de3827e95f7d4abef5d79fd3",
+    "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/50398062545"
   },
   "localTests": {
     "focal": 21,
@@ -109,12 +116,13 @@
       "runId": "50397439535",
       "submittedHead": "d7ff04ab1639fcb295621b857ff73ee8d6735bc6",
       "functionalSha": "482c3ada25cd7af5acecc2be3edec2be75f297df",
-      "supersededBy": "final_snapshot_with_completed_publication_tasks"
+      "supersededBy": "final_snapshot_with_completed_publication_tasks",
+      "conclusion": "cancelled_superseded_by_final_snapshot"
     }
   },
   "remaining": [
-    "Reconstruccion y CI del snapshot final de Core",
-    "Merge de Core #820",
+    "Verificar gate del commit de evidencia y merge de Core #820",
     "Archivo OpenSpec, entrega local y cierre Jira"
-  ]
+  ],
+  "recordedAtUtc": "2026-12-18T22:13:54.402Z"
 }

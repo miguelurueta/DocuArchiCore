@@ -6,7 +6,7 @@
   "flowRunId": "9a12c1bf88664e10853a64e6e155a4eb",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-18T17:49:08.7727944Z",
-  "updatedAtUtc": "2026-12-18T22:02:56.466Z",
+  "updatedAtUtc": "2026-12-18T22:13:54.401Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -50,16 +50,16 @@
       "pr": {
         "url": "https://github.com/miguelurueta/DocuArchiCore/pull/820",
         "number": 820,
-        "state": "ci_pending"
+        "state": "ready_to_merge"
       },
       "validation": {
         "mode": "full_reconstruct",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
+        "runId": "50398062545",
+        "conclusion": "success",
+        "dependencySha": "0939fc3891bf3fd8870eb83ed9ce999df263325f",
+        "lastCheckedAtUtc": "2026-12-18T22:13:54.400Z",
         "errorCode": "",
-        "nextAction": "Validar reconstruccion del snapshot final antes de merge."
+        "nextAction": "Verificar gate de evidencia y mergear Core."
       },
       "merge": {
         "sha": "",
@@ -67,7 +67,18 @@
       },
       "opsNew": "done",
       "opsArchive": "pending",
-      "status": "ci_pending"
+      "status": "ready_to_merge",
+      "remoteCi": {
+        "repo": "DocuArchiCore",
+        "status": "completed",
+        "conclusion": "success",
+        "runId": "50398062545",
+        "headSha": "355d63354d030dfe136aec035141a6e6e2f3a18b",
+        "functionalSha": "0939fc3891bf3fd8870eb83ed9ce999df263325f",
+        "manifestDigest": "sha256:b030691c567b84d824877c422ca114b459af36962210c41132b1b12f8a2c6d41",
+        "validationUnitId": "sha256:57ac22fc379851bd1a9d276c05ee4e65c5be90f7de3827e95f7d4abef5d79fd3",
+        "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/50398062545"
+      }
     },
     {
       "name": "DocuArchiCore.Abstractions",
@@ -311,7 +322,7 @@
     "scopeImplemented": "five_table_persistence_models_repositories_and_live_database_tests"
   },
   "refinement": {
-    "status": "final_snapshot_ci_pending",
+    "status": "remote_ci_passed_core_merge_pending",
     "scopeImplemented": "five_table_persistence_models_repositories_and_live_database_tests",
     "runtimeChanges": true,
     "taskProgress": {
@@ -324,13 +335,27 @@
     "required": true,
     "requireSuccessBeforeMerge": true,
     "scope": "repos_with_code_changes_and_final_full_reconstruction",
-    "status": "satellites_passed_final_core_reconstruction_pending",
+    "status": "success",
     "finalSnapshotReason": "Tareas de publicacion completadas tras ejecucion nativa exitosa; tasks.md no forma parte del allowlist posterior al snapshot. Se fija una nueva unidad sin relajar CI.",
     "initialCoreRun": {
       "runId": "50397439535",
       "submittedHead": "d7ff04ab1639fcb295621b857ff73ee8d6735bc6",
       "functionalSha": "482c3ada25cd7af5acecc2be3edec2be75f297df",
       "supersededBy": "final_snapshot_with_completed_publication_tasks"
+    },
+    "updatedAtUtc": "2026-12-18T22:13:54.401Z",
+    "reconstruction": {
+      "status": "completed",
+      "repositoryCount": 7,
+      "manifest": "openspec/changes/scrum-432-agente-redactor-respuesta-persistencia/build-manifest.json",
+      "repo": "DocuArchiCore",
+      "conclusion": "success",
+      "runId": "50398062545",
+      "headSha": "355d63354d030dfe136aec035141a6e6e2f3a18b",
+      "functionalSha": "0939fc3891bf3fd8870eb83ed9ce999df263325f",
+      "manifestDigest": "sha256:b030691c567b84d824877c422ca114b459af36962210c41132b1b12f8a2c6d41",
+      "validationUnitId": "sha256:57ac22fc379851bd1a9d276c05ee4e65c5be90f7de3827e95f7d4abef5d79fd3",
+      "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/50398062545"
     }
   },
   "runtimeChanges": true,
@@ -341,7 +366,7 @@
       "MiApp.Repository",
       "DocuArchiCore"
     ],
-    "remoteCi": "satellites_passed_core_final_snapshot_pending",
+    "remoteCi": "all_code_repositories_passed_final_reconstruction_passed",
     "apiContractChanged": false,
     "ddlExecutedByAgent": false,
     "liveDatabaseEvidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Evidencias/E2E-Persistencia/20261218T204101Z/resultado.json",
