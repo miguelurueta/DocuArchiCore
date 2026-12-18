@@ -88,11 +88,11 @@ PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.DTOs | implementation | repo_build | none | local evidence; no CI |
-| 2 | MiApp.Models | implementation | repo_build | none | local evidence; no CI |
-| 3 | MiApp.Repository | implementation | repo_build | MiApp.Models | dependencies merged and local review |
-| 4 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository | dependencies merged and local review |
-| 5 | DocuArchi.Api | consumer | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository, MiApp.Services | dependencies merged and local HTTP/E2E evidence |
-| 6 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api | all dependency PRs merged; local reconstruction/DOC/ERR/LEG |
+| 1 | MiApp.DTOs | implementation | repo_build | none | remote CI success on reviewed SHA |
+| 2 | MiApp.Models | implementation | repo_build | none | remote CI success on reviewed SHA |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.Models | dependencies merged; remote CI success and local review |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository | dependencies merged; remote CI success and local review |
+| 5 | DocuArchi.Api | consumer | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository, MiApp.Services | dependencies merged; remote CI success and local HTTP/E2E evidence |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api | all dependency PRs merged; remote full reconstruction success; DOC/ERR/LEG |
 
-La validación se ejecuta localmente; no se despachan workflows ni se usa CI. Full reconstruct es una reconstrucción local ligada a los commits finales, no un resultado atribuido antes de ejecutarla. El PR coordinador existente es 817; los PR base DTOs 215 y Models 156 están abiertos; Repository, Services y API dependen de sus merges. No se requiere PR vacío en Abstractions.
+La instrucción vigente del usuario exige CI remoto en los seis repositorios con código: DTOs, Models, Repository, Services, API y Core. Cada repositorio requiere un resultado exitoso asociado al SHA revisado antes del merge. Los workflows existentes ejecutan la compilación por repositorio y Core valida la reconstrucción completa con los siete repos del manifiesto inmutable. Abstractions no tiene cambios propios, pero se incluye como dependencia. DOC sigue siendo un control local, sin nuevos jobs documentales. Las pruebas locales y E2E reales no sustituyen CI. La política previa sin CI se conserva solo en evidencias históricas.

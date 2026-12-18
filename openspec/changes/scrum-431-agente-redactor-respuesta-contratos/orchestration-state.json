@@ -6,7 +6,7 @@
   "flowRunId": "ce3bba9ee96e442b90f04edef916eaec",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-17T16:43:45.2982280Z",
-  "updatedAtUtc": "2026-12-18T05:27:54.148Z",
+  "updatedAtUtc": "2026-12-18T05:54:03.378Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -49,6 +49,13 @@
         "cases": 132,
         "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Continuacion-Final/resultado.json",
         "scope": "http_production_with_persistence_doubles_composition_and_regression"
+      },
+      "remoteCi": {
+        "repo": "DocuArchi.Api",
+        "reviewedSourceSha": "3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813",
+        "status": "pending",
+        "runId": null,
+        "url": null
       }
     },
     {
@@ -78,7 +85,14 @@
       },
       "opsNew": "done",
       "opsArchive": "pending",
-      "status": "pr_created"
+      "status": "pr_created",
+      "remoteCi": {
+        "repo": "DocuArchiCore",
+        "reviewedSourceSha": "17a0b667cd5ccb93f7b34d662c001e391e9e5ba4",
+        "status": "pending",
+        "runId": null,
+        "url": null
+      }
     },
     {
       "name": "DocuArchiCore.Abstractions",
@@ -179,6 +193,13 @@
         "cases": 132,
         "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Continuacion-Final/resultado.json",
         "scope": "http_production_with_persistence_doubles_composition_and_regression"
+      },
+      "remoteCi": {
+        "repo": "MiApp.DTOs",
+        "reviewedSourceSha": "77d66d1559bac087c4544ee1e71bb3c6146c0219",
+        "status": "in_progress",
+        "runId": 50235093320,
+        "url": "https://github.com/miguelurueta/MiApp.DTOs/actions/runs/50235093320"
       }
     },
     {
@@ -222,6 +243,13 @@
         "cases": 132,
         "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Continuacion-Final/resultado.json",
         "scope": "http_production_with_persistence_doubles_composition_and_regression"
+      },
+      "remoteCi": {
+        "repo": "MiApp.Services",
+        "reviewedSourceSha": "d46f8481e89e9206aae79fe17348304539d7068c",
+        "status": "pending",
+        "runId": null,
+        "url": null
       }
     },
     {
@@ -265,6 +293,13 @@
         "cases": 132,
         "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Continuacion-Final/resultado.json",
         "scope": "http_production_with_persistence_doubles_composition_and_regression"
+      },
+      "remoteCi": {
+        "repo": "MiApp.Repository",
+        "reviewedSourceSha": "07acd0c6d8b3bf03be514858ae0527d5525f41aa",
+        "status": "pending",
+        "runId": null,
+        "url": null
       }
     },
     {
@@ -308,6 +343,13 @@
         "cases": 132,
         "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Continuacion-Final/resultado.json",
         "scope": "http_production_with_persistence_doubles_composition_and_regression"
+      },
+      "remoteCi": {
+        "repo": "MiApp.Models",
+        "reviewedSourceSha": "c1f7d627b62e8403a361211a2f9811423b174730",
+        "status": "in_progress",
+        "runId": 50235252731,
+        "url": "https://github.com/miguelurueta/MiApp.Models/actions/runs/50235252731"
       }
     }
   ],
@@ -336,7 +378,7 @@
     "remoteVerifiedAtUtc": ""
   },
   "refinement": {
-    "status": "foundation_pull_requests_awaiting_merge",
+    "status": "remote_ci_required",
     "decision": "D-01",
     "question": "",
     "inputDecision": {
@@ -359,7 +401,7 @@
     "httpImplemented": true,
     "taskProgress": {
       "completed": 43,
-      "pending": 2
+      "pending": 3
     },
     "userSchemaReceived": {
       "table": "ra_respuesta_radicado",
@@ -380,5 +422,64 @@
       "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Base-Http/Claves-Existentes/auditoria.json",
       "reason": "Mapeo aislado del host E2E con scope persistido scrum451-e2e-1793142425288-d895ef y CORRESPO/10052; 11 intercambios aprobados. Sin nueva clave ni modificación de configuración personal/permanente."
     }
+  },
+  "ciPolicy": {
+    "required": true,
+    "status": "in_progress",
+    "source": "Instrucción explícita del usuario: todos los repos con código deben ejecutar CI para la reconstrucción.",
+    "updatedAtUtc": "2026-12-18T05:54:03.378Z",
+    "requireSuccessBeforeMerge": true,
+    "workflow": "multirepo-backend-build.yml",
+    "repositories": [
+      {
+        "repo": "DocuArchiCore",
+        "reviewedSourceSha": "17a0b667cd5ccb93f7b34d662c001e391e9e5ba4",
+        "status": "pending",
+        "runId": null,
+        "url": null
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "reviewedSourceSha": "3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813",
+        "status": "pending",
+        "runId": null,
+        "url": null
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "reviewedSourceSha": "77d66d1559bac087c4544ee1e71bb3c6146c0219",
+        "status": "in_progress",
+        "runId": 50235093320,
+        "url": "https://github.com/miguelurueta/MiApp.DTOs/actions/runs/50235093320"
+      },
+      {
+        "repo": "MiApp.Models",
+        "reviewedSourceSha": "c1f7d627b62e8403a361211a2f9811423b174730",
+        "status": "in_progress",
+        "runId": 50235252731,
+        "url": "https://github.com/miguelurueta/MiApp.Models/actions/runs/50235252731"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "reviewedSourceSha": "07acd0c6d8b3bf03be514858ae0527d5525f41aa",
+        "status": "pending",
+        "runId": null,
+        "url": null
+      },
+      {
+        "repo": "MiApp.Services",
+        "reviewedSourceSha": "d46f8481e89e9206aae79fe17348304539d7068c",
+        "status": "pending",
+        "runId": null,
+        "url": null
+      }
+    ],
+    "reconstruction": {
+      "coordinator": "DocuArchiCore",
+      "manifest": "openspec/changes/scrum-431-agente-redactor-respuesta-contratos/build-manifest.json",
+      "repositoryCount": 7,
+      "status": "pending"
+    },
+    "localEvidence": "Las pruebas y el E2E locales anteriores se conservan como evidencia separada; no se presentan como CI remoto."
   }
 }

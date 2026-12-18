@@ -9,3 +9,5 @@ Se corrigió la pérdida de Cause/ErrorCode en el repositorio de contexto y de e
 ACL antes de identidades/conteos, inventario máximo 200 y salida máxima 100; revalidación antes de entregar. El campo de relación es ENLASE acreditado por metadatos. Las dependencias históricas sin token no garantizan cancelar SQL ya en vuelo.
 
 El control de publicación confundía el nombre cancellationToken con una credencial en el campo parameters del inventario Roslyn. Se ajustó únicamente Test-HighConfidenceSecretLine en Tools/jira-open/workspace-guard.ps1 para reconocer esa anotación de tipo pública y continuar escaneando el resto de la línea. Pasaron 9 casos específicos, 11 regresiones existentes y escaneo estricto, sin baseline nuevo. [Evidencia](Evidencias/Control-Publicacion/resultado.json). No cambia la API ni añade CI.
+
+Por indicación vigente del usuario, CI remoto es obligatorio en todos los repos con código. Se reutilizan los workflows y el manifiesto de reconstrucción; los nueve casos del clasificador se incluyen en test-opsxj-orchestrated-suite.ps1 para que CI ejercite la corrección del control. DOC conserva su validación local.

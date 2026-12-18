@@ -54,6 +54,8 @@
 
 - [x] 6.7 Corregir el falso positivo de CancellationToken en parameters del inventario; ejecutar 9 casos específicos, 11 regresiones del guard y escaneo estricto sin baseline nuevo. Evidencia en Evidencias/Control-Publicacion/resultado.json.
 
+- [ ] 6.8 Ejecutar CI remoto exitoso en todos los repositorios con código y reconstrucción completa en Core mediante manifiesto inmutable; registrar SHA, runId, URL, conclusión y artefactos. Se ejecuta sobre ramas/PR publicados y es obligatorio antes de cada merge; las pruebas locales no sustituyen CI. <!-- opsxj:post-publish -->
+
 ## 7. Revision Arquitectonica Antes De Publish
 
 - [x] 7.1 Ejecutar revision contra backend-architecture-review.
