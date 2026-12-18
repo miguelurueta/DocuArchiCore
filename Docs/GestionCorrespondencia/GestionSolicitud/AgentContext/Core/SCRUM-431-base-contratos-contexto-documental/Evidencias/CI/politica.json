@@ -1,28 +1,28 @@
 {
   "required": true,
-  "status": "final_snapshot_pending",
+  "status": "success",
   "source": "Instrucción explícita del usuario: todos los repos con código deben ejecutar CI para la reconstrucción.",
-  "updatedAtUtc": "2026-12-18T14:46:15.209Z",
+  "updatedAtUtc": "2026-12-18T15:09:26.130Z",
   "requireSuccessBeforeMerge": true,
   "workflow": "multirepo-backend-build.yml",
   "repositories": [
     {
       "repo": "DocuArchiCore",
-      "reviewedSourceSha": "e04c4aad7de3ab4605ac554b13d377b568357d05",
+      "reviewedSourceSha": "05a21ce784fb74b7ef3e37e8f6ed5c2339283f2f",
       "status": "completed",
-      "runId": 50237466800,
-      "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/50237466800",
+      "runId": 50320097094,
+      "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/50320097094",
       "conclusion": "success",
-      "headSha": "6e494ebd096db7e6b8496b831e34b19fbb4708bc",
-      "functionalSha": "e04c4aad7de3ab4605ac554b13d377b568357d05",
-      "manifestDigest": "sha256:abb03d8b538a9c587ba0949ab3042efe5125c2f43cbeab4f33bfadc8d2c41de7",
-      "toolingRunId": 50237466774,
+      "headSha": "dd40719b370bcb37363a38e7ee527795b7220175",
+      "functionalSha": "05a21ce784fb74b7ef3e37e8f6ed5c2339283f2f",
+      "manifestDigest": "sha256:2a29164a5966c2ccec14e5f604e98df6221ae17802ef3220e8648b50eebdfcd6",
+      "toolingRunId": 50320096843,
       "latestSubmittedGate": {
-        "headSha": "821c57d30fe9ae7c34a561a12863eb5585d17fa1",
-        "backendRunId": 50315817187,
-        "toolingRunId": 50315816830,
+        "headSha": "dd40719b370bcb37363a38e7ee527795b7220175",
+        "backendRunId": 50320097094,
+        "toolingRunId": 50320096843,
         "conclusion": "success",
-        "note": "Se verificará nuevamente el HEAD final antes del merge de Core."
+        "note": "Los commits posteriores contienen solo evidencia permitida; se verificará su gate remoto antes del merge."
       }
     },
     {
@@ -76,9 +76,10 @@
     "manifest": "openspec/changes/scrum-431-agente-redactor-respuesta-contratos/build-manifest.json",
     "repositoryCount": 7,
     "status": "success",
-    "runId": 50237466800,
-    "functionalSha": "e04c4aad7de3ab4605ac554b13d377b568357d05",
-    "manifestDigest": "sha256:abb03d8b538a9c587ba0949ab3042efe5125c2f43cbeab4f33bfadc8d2c41de7"
+    "runId": 50320097094,
+    "functionalSha": "05a21ce784fb74b7ef3e37e8f6ed5c2339283f2f",
+    "manifestDigest": "sha256:2a29164a5966c2ccec14e5f604e98df6221ae17802ef3220e8648b50eebdfcd6",
+    "validationUnitId": "sha256:e5214da975852bf86a7256ea69c369de1a2d7eb304eec59f68e78da5bb2af172"
   },
   "localEvidence": "Las pruebas y el E2E locales anteriores se conservan como evidencia separada; no se presentan como CI remoto.",
   "finalSnapshotReason": "El cambio de tareas completadas no está en el allowlist de evidencia posterior al snapshot; se crea una nueva unidad sin relajar el gate."
