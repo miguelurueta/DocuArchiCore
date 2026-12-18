@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-431`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | base HTTP y E2E real aprobados; publicación pendiente | pending | pending | pending | implementation_in_progress |
+| DocuArchi.Api | yes | implementation_required | base HTTP y E2E real aprobados; publicación pendiente | pending | n/a | pending | implementation_in_progress |
 | DocuArchiCore | yes | implementation_required | OpenSpec y refinamiento SCRUM-431 | done | https://github.com/miguelurueta/DocuArchiCore/pull/817 | pending | pr_created |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | n/a | pending | merged |
-| MiApp.Services | yes | implementation_required | base HTTP y E2E real aprobados; publicación pendiente | pending | pending | pending | implementation_in_progress |
-| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/240 | pending | in_review |
-| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | n/a | pending | merged |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/215 | pending | merged |
+| MiApp.Services | yes | implementation_required | base HTTP y E2E real aprobados; publicación pendiente | pending | n/a | pending | implementation_in_progress |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/240 | pending | merged |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/156 | pending | merged |
 
 ## Operating Rule
 

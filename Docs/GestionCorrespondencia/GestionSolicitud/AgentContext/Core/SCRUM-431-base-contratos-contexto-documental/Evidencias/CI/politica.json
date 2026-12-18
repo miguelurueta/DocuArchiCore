@@ -2,16 +2,21 @@
   "required": true,
   "status": "in_progress",
   "source": "Instrucción explícita del usuario: todos los repos con código deben ejecutar CI para la reconstrucción.",
-  "updatedAtUtc": "2026-12-18T06:05:41.032Z",
+  "updatedAtUtc": "2026-12-18T14:25:59.204Z",
   "requireSuccessBeforeMerge": true,
   "workflow": "multirepo-backend-build.yml",
   "repositories": [
     {
       "repo": "DocuArchiCore",
       "reviewedSourceSha": "17a0b667cd5ccb93f7b34d662c001e391e9e5ba4",
-      "status": "pending",
-      "runId": null,
-      "url": null
+      "status": "completed",
+      "runId": 50237466800,
+      "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/50237466800",
+      "conclusion": "success",
+      "headSha": "6e494ebd096db7e6b8496b831e34b19fbb4708bc",
+      "functionalSha": "e04c4aad7de3ab4605ac554b13d377b568357d05",
+      "manifestDigest": "sha256:abb03d8b538a9c587ba0949ab3042efe5125c2f43cbeab4f33bfadc8d2c41de7",
+      "toolingRunId": 50237466774
     },
     {
       "repo": "DocuArchi.Api",
@@ -41,24 +46,29 @@
     {
       "repo": "MiApp.Repository",
       "reviewedSourceSha": "07acd0c6d8b3bf03be514858ae0527d5525f41aa",
-      "status": "in_progress",
+      "status": "completed",
       "runId": 50236941233,
       "url": "https://github.com/miguelurueta/MiApp.Repository/actions/runs/50236941233",
-      "headSha": "07acd0c6d8b3bf03be514858ae0527d5525f41aa"
+      "headSha": "07acd0c6d8b3bf03be514858ae0527d5525f41aa",
+      "conclusion": "success"
     },
     {
       "repo": "MiApp.Services",
       "reviewedSourceSha": "d46f8481e89e9206aae79fe17348304539d7068c",
-      "status": "pending",
-      "runId": null,
-      "url": null
+      "status": "in_progress",
+      "runId": 50314961512,
+      "url": "https://github.com/miguelurueta/MiApp.Services/actions/runs/50314961512",
+      "headSha": "d46f8481e89e9206aae79fe17348304539d7068c"
     }
   ],
   "reconstruction": {
     "coordinator": "DocuArchiCore",
     "manifest": "openspec/changes/scrum-431-agente-redactor-respuesta-contratos/build-manifest.json",
     "repositoryCount": 7,
-    "status": "pending"
+    "status": "success",
+    "runId": 50237466800,
+    "functionalSha": "e04c4aad7de3ab4605ac554b13d377b568357d05",
+    "manifestDigest": "sha256:abb03d8b538a9c587ba0949ab3042efe5125c2f43cbeab4f33bfadc8d2c41de7"
   },
   "localEvidence": "Las pruebas y el E2E locales anteriores se conservan como evidencia separada; no se presentan como CI remoto."
 }
