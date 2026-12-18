@@ -13,7 +13,7 @@ Use this template at the start of each Jira ticket (`SCRUM-431`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | implementation_required | base HTTP integrada con CI y E2E real aprobados | done | https://github.com/miguelurueta/DocuArchi.Api/pull/278 | pending | merged |
-| DocuArchiCore | yes | implementation_required | OpenSpec y refinamiento SCRUM-431 | done | https://github.com/miguelurueta/DocuArchiCore/pull/817 | pending | pr_created |
+| DocuArchiCore | yes | implementation_required | OpenSpec y refinamiento SCRUM-431 | done | https://github.com/miguelurueta/DocuArchiCore/pull/817 | pending | merged |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/215 | pending | merged |

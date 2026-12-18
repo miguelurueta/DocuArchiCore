@@ -129,8 +129,8 @@
     "apiRemotePublication": "PR 278 creado sobre rama remota revisada para preservar los dos archivos personales del checkout primario; sin omitir gates."
   },
   "remaining": [
-    "Verificar gate del último commit de evidencia y merge de Core #817",
-    "Archivo nativo de OpenSpec/Jira"
+    "Integrar ampliación documental frontend con CI aprobado",
+    "Archivo nativo de OpenSpec/Jira y entrega local verificada"
   ],
   "history": {
     "failedToolingRuns": [
@@ -153,5 +153,18 @@
       "functionalSha": "e04c4aad7de3ab4605ac554b13d377b568357d05"
     }
   },
-  "localEvidence": "132 pruebas y 11 intercambios E2E reales son evidencia local separada de CI remoto."
+  "localEvidence": "132 pruebas y 11 intercambios E2E reales son evidencia local separada de CI remoto.",
+  "coordinatorMerge": {
+    "sha": "d941de7ec8e570e85e79b824fdd257d9045c95e8",
+    "mergedAtUtc": "2026-12-18T15:26:11Z",
+    "pr": 817,
+    "reviewedHeadSha": "a95123ae96c3ec3e608a6d7ca9c85d51f0c917f7",
+    "verifiedGates": {
+      "headSha": "a95123ae96c3ec3e608a6d7ca9c85d51f0c917f7",
+      "backendRunId": 50323400911,
+      "toolingRunId": 50323400967,
+      "conclusion": "success",
+      "note": "Verificados antes del merge de PR 817; árbol integrado idéntico al HEAD revisado."
+    }
+  }
 }
