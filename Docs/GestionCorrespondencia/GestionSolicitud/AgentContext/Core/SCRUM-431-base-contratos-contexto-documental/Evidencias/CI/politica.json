@@ -2,7 +2,7 @@
   "required": true,
   "status": "in_progress",
   "source": "Instrucción explícita del usuario: todos los repos con código deben ejecutar CI para la reconstrucción.",
-  "updatedAtUtc": "2026-12-18T14:25:59.204Z",
+  "updatedAtUtc": "2026-12-18T14:37:07.760Z",
   "requireSuccessBeforeMerge": true,
   "workflow": "multirepo-backend-build.yml",
   "repositories": [
@@ -21,9 +21,10 @@
     {
       "repo": "DocuArchi.Api",
       "reviewedSourceSha": "3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813",
-      "status": "pending",
-      "runId": null,
-      "url": null
+      "status": "in_progress",
+      "runId": 50316801375,
+      "url": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/50316801375",
+      "headSha": "3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813"
     },
     {
       "repo": "MiApp.DTOs",
@@ -55,10 +56,11 @@
     {
       "repo": "MiApp.Services",
       "reviewedSourceSha": "d46f8481e89e9206aae79fe17348304539d7068c",
-      "status": "in_progress",
+      "status": "completed",
       "runId": 50314961512,
       "url": "https://github.com/miguelurueta/MiApp.Services/actions/runs/50314961512",
-      "headSha": "d46f8481e89e9206aae79fe17348304539d7068c"
+      "headSha": "d46f8481e89e9206aae79fe17348304539d7068c",
+      "conclusion": "success"
     }
   ],
   "reconstruction": {
