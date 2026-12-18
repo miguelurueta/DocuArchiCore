@@ -18,8 +18,8 @@ Use this template at the start of each Jira ticket (`SCRUM-432`) to decide exact
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | Contrato/runtime conservado; referencia a SCRUM-431 y dependencia sin cambios | pending | n/a | pending | tracked |
 | MiApp.Services | yes | traceability_only | Contrato/runtime conservado; referencia a SCRUM-431 y dependencia sin cambios | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | implementation_required | Persistencia transaccional de las cinco tablas | done | https://github.com/miguelurueta/MiApp.Repository/pull/241 | pending | merged |
-| MiApp.Models | yes | implementation_required | Filas y contratos internos del read model | done | https://github.com/miguelurueta/MiApp.Models/pull/157 | pending | merged |
+| MiApp.Repository | yes | implementation_required | Persistencia transaccional de las cinco tablas | done | n/a | pending | merged |
+| MiApp.Models | yes | implementation_required | Filas y contratos internos del read model | done | n/a | pending | merged |
 
 ## Operating Rule
 
