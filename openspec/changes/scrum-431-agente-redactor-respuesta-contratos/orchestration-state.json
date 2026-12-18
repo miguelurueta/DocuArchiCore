@@ -6,7 +6,7 @@
   "flowRunId": "ce3bba9ee96e442b90f04edef916eaec",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-17T16:43:45.2982280Z",
-  "updatedAtUtc": "2026-12-18T15:09:26.130Z",
+  "updatedAtUtc": "2026-12-18T15:45:58.098Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -69,7 +69,7 @@
       "pr": {
         "url": "https://github.com/miguelurueta/DocuArchiCore/pull/817",
         "number": 817,
-        "state": "pr_created"
+        "state": "merged"
       },
       "validation": {
         "mode": "full_reconstruct",
@@ -81,12 +81,12 @@
         "nextAction": ""
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "d941de7ec8e570e85e79b824fdd257d9045c95e8",
+        "mergedAtUtc": "2026-12-18T15:26:11Z"
       },
       "opsNew": "done",
       "opsArchive": "pending",
-      "status": "pr_created",
+      "status": "merged",
       "remoteCi": {
         "repo": "DocuArchiCore",
         "status": "completed",
@@ -96,7 +96,14 @@
         "functionalSha": "05a21ce784fb74b7ef3e37e8f6ed5c2339283f2f",
         "manifestDigest": "sha256:2a29164a5966c2ccec14e5f604e98df6221ae17802ef3220e8648b50eebdfcd6",
         "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/50320097094",
-        "toolingRunId": 50320096843
+        "toolingRunId": 50320096843,
+        "latestSubmittedGate": {
+          "headSha": "a95123ae96c3ec3e608a6d7ca9c85d51f0c917f7",
+          "backendRunId": 50323400911,
+          "toolingRunId": 50323400967,
+          "conclusion": "success",
+          "note": "Verificados antes del merge de PR 817; árbol integrado idéntico al HEAD revisado."
+        }
       }
     },
     {
@@ -387,7 +394,7 @@
     "remoteVerifiedAtUtc": ""
   },
   "refinement": {
-    "status": "remote_ci_passed_core_merge_pending",
+    "status": "implementation_merged_documentation_followup_pending",
     "decision": "D-01",
     "question": "",
     "inputDecision": {
@@ -452,11 +459,11 @@
         "manifestDigest": "sha256:2a29164a5966c2ccec14e5f604e98df6221ae17802ef3220e8648b50eebdfcd6",
         "toolingRunId": 50320096843,
         "latestSubmittedGate": {
-          "headSha": "dd40719b370bcb37363a38e7ee527795b7220175",
-          "backendRunId": 50320097094,
-          "toolingRunId": 50320096843,
+          "headSha": "a95123ae96c3ec3e608a6d7ca9c85d51f0c917f7",
+          "backendRunId": 50323400911,
+          "toolingRunId": 50323400967,
           "conclusion": "success",
-          "note": "Los commits posteriores contienen solo evidencia permitida; se verificará su gate remoto antes del merge."
+          "note": "Verificados antes del merge de PR 817; árbol integrado idéntico al HEAD revisado."
         }
       },
       {
@@ -517,5 +524,12 @@
     },
     "localEvidence": "Las pruebas y el E2E locales anteriores se conservan como evidencia separada; no se presentan como CI remoto.",
     "finalSnapshotReason": "El cambio de tareas completadas no está en el allowlist de evidencia posterior al snapshot; se crea una nueva unidad sin relajar el gate."
+  },
+  "postImplementationDocumentation": {
+    "branch": "docs/scrum-431-guia-frontend",
+    "status": "local_validated_publication_pending",
+    "document": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/06-Documento-Tecnico-Frontend.md",
+    "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Frontend/revision-guia.json",
+    "runtimeChanges": false
   }
 }

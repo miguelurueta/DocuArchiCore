@@ -1,5 +1,11 @@
 # Revisión semántica y visual local
 
+## Ampliación de la guía frontend — 2026-12-18
+
+Se amplió 06-Documento-Tecnico-Frontend.md contra DTOs, frontera HTTP, validación del servicio y catálogo reales de SCRUM-431. Se revisaron parámetros por origen, ID opcional, defaults y rangos, capitalización del JSON, estados/cobertura/límites, códigos HTTP, diagnóstico y correlación. Los cuatro requests y los dos bodies de respuesta reproducidos coinciden con los intercambios E2E históricos conservados; no son una nueva ejecución. Se distinguen explícitamente los requisitos de UI/concurrencia/accesibilidad y aceptación futura de lo ya implementado en backend. Evidencia de contraste, hashes de fuentes/documento y comprobaciones en [Frontend/revision-guia.json](Frontend/revision-guia.json). Diagramas y fuentes productivas no cambiaron en esta ampliación.
+
+## Revisión previa del recorrido y las vistas
+
 Se contrastaron fuentes y ramas reales: middleware antes de MVC, callbacks de recurso/binding/acción, excepción condicional y serialización posterior. Respuesta opcional y origen nullable se acreditan antes del listado; ACL precede a identidades/conteos y se revalida antes de entregar. Las vistas separan el único endpoint por detalle y no inventan invocaciones entre vistas.
 
 Se revisó un solo POST y sus variantes RA/WF/respuesta, errores de binding/autorización y revocación. El controller no llama a repositorios; los callbacks MVC son invocados por el framework.
