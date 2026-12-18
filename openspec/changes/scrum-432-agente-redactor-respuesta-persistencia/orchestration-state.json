@@ -2,11 +2,11 @@
   "schemaVersion": "1.1",
   "issueKey": "SCRUM-432",
   "changeName": "scrum-432-agente-redactor-respuesta-persistencia",
-  "phase": "implementation",
+  "phase": "publishing",
   "flowRunId": "9a12c1bf88664e10853a64e6e155a4eb",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-18T17:49:08.7727944Z",
-  "updatedAtUtc": "2026-12-18T21:30:02.924Z",
+  "updatedAtUtc": "2026-12-18T21:41:02.126Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -195,18 +195,18 @@
       ],
       "branch": "scrum-432-agente-redactor-respuesta-persistencia",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "waiting_dependency"
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/241",
+        "number": 241,
+        "state": "open"
       },
       "validation": {
         "mode": "repo_build",
-        "runId": "",
+        "runId": "50393909762",
         "conclusion": "pending",
-        "dependencySha": "",
+        "dependencySha": "70ea266f8167b74fb654b87640e9ec8b5de213e5",
         "lastCheckedAtUtc": "",
         "errorCode": "",
-        "nextAction": ""
+        "nextAction": "Esperar CI de Repository sobre 6ed4c49dd1801191bcf25122cfdf8c4333217241 antes de merge."
       },
       "merge": {
         "sha": "",
@@ -214,7 +214,7 @@
       },
       "opsNew": "done",
       "opsArchive": "pending",
-      "status": "waiting_dependency",
+      "status": "in_review",
       "sourceCommit": "6ed4c49dd1801191bcf25122cfdf8c4333217241"
     },
     {
@@ -227,7 +227,7 @@
       "pr": {
         "url": "https://github.com/miguelurueta/MiApp.Models/pull/157",
         "number": 157,
-        "state": "open"
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
@@ -250,12 +250,12 @@
         }
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "70ea266f8167b74fb654b87640e9ec8b5de213e5",
+        "mergedAtUtc": "2026-12-18T21:41:02.125Z"
       },
       "opsNew": "done",
       "opsArchive": "pending",
-      "status": "ready_to_merge",
+      "status": "merged",
       "sourceCommit": "7bd744e82a6191ecf6869f468a9f902bee3492a9"
     }
   ],
@@ -301,12 +301,12 @@
     "scopeImplemented": "five_table_persistence_models_repositories_and_live_database_tests"
   },
   "refinement": {
-    "status": "implementation_plan_defined",
-    "scopeImplemented": "sql_files_and_live_read_only_schema_verification",
-    "runtimeChanges": false,
+    "status": "implementation_complete_integration_in_progress",
+    "scopeImplemented": "five_table_persistence_models_repositories_and_live_database_tests",
+    "runtimeChanges": true,
     "taskProgress": {
-      "completed": 3,
-      "pending": 41
+      "completed": 42,
+      "pending": 2
     },
     "documentationRoot": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud"
   },
@@ -324,7 +324,7 @@
       "MiApp.Repository",
       "DocuArchiCore"
     ],
-    "remoteCi": "models_passed_repository_and_core_pending_dependencies",
+    "remoteCi": "models_passed_merged_repository_pending_core_waits_dependencies",
     "apiContractChanged": false,
     "ddlExecutedByAgent": false,
     "liveDatabaseEvidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Evidencias/E2E-Persistencia/20261218T204101Z/resultado.json",
@@ -332,8 +332,9 @@
     "codeReadability": "passed"
   },
   "mergeAuthorization": {
-    "status": "awaiting_user",
+    "status": "authorized",
     "requestedScope": "Models then Repository then Core; success of each remote CI and final reconstruction required",
-    "source": "Tools/jira-open/opsxj.ps1:7772; AutoMerge requires explicit authorization"
+    "source": "Instruccion actual del usuario: continua, tras la solicitud de integracion y aclaracion de alcance. Se conserva la condicion de CI antes de cada merge.",
+    "authorizedAtUtc": "2026-12-18T21:41:02.126Z"
   }
 }
