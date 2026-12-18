@@ -1,9 +1,7 @@
-# Resumen — SCRUM-431
+# SCRUM-431: base contractual de contexto documental
 
-Estado: refinamiento pendiente de la decisión de identidad de entrada. Entregar la base del único POST `api/GestionCorrespondencia/solicitudes/contexto-documental` y la tool `get_solicitud_document_context`, con contrato estable, autorización y límites. El contrato HTTP no está implementado todavía. El adaptador interno independiente ya se implementó y pasó 65 pruebas focales/regresión; véase Evidencias/Adaptador/README.md.
+Implementado un único POST /api/GestionCorrespondencia/solicitudes/contexto-documental para la tool prevista get_solicitud_document_context. Resuelve Radicación, Workflow o Gestión de respuestas; idRespuestaRadicado es opcional y no reemplaza los otros orígenes.
 
-El prompt delimita esta entrega frente a persistencia, indexación, extracción y cierre completo de fases posteriores. Reutilizar contratos comunes y consulta documental existente; no crear otro OCR ni generar respuestas de IA. La falta de preparación debe ser explícita y no se convierte en empty o ready sin prueba.
+Autoriza contexto, gabinete y cada documento antes de emitir metadata y conteos. Reutiliza listado legacy, identidad storage-identity-v1 y AgentContextEnvelope. Devuelve partial por preparación aún no integrada o empty tras inventario completo sin autorizados; nunca ready. No lee OCR/originales ni modifica documentos/estados.
 
-La consulta sobre `idSolicitud` aislado está pendiente: los resolutores revisados acreditan radicado y ruta/tarea Workflow. No se ha decidido admitir o rechazar esa entrada por cuenta del agente. [Inventario de código y commits](Evidencias/Refinamiento/inventario-estatico.json).
-
-[Inicio y antecedentes](README.md), [requerimientos en refinamiento](02-Modelo-De-Requerimientos.md), [pruebas e inventario E2E](07-Pruebas.md), [riesgos y dependencias](09-Riesgos-Y-Compatibilidad.md).
+132 pruebas aprobadas y E2E real de 11 intercambios sobre datos existentes. [Resultados actuales](Evidencias/Continuacion-Final/resultado.json). Publicación y cierre del flujo aún pendientes.

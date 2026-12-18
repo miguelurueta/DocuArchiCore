@@ -1,3 +1,5 @@
+> Evidencia documental histórica de la entrega parcial del adaptador. Para el estado implementado actual consultar [README](../README.md), el contrato y las pruebas finales. Las tareas pendientes mencionadas abajo pertenecen a ese momento anterior.
+
 # Clases del adaptador interno implementado
 
 Alcance: los tres tipos de `SolicitudDocumentalConsultaAdapter.cs`. El resultado es un record con cinco propiedades; la interfaz y el adaptador no declaran propiedades/campos adicionales. Los colaboradores son parámetros reales del constructor primario, representados como dependencias. [Firmas y nulabilidad](../04-Funciones.md).

@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-431`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | base HTTP en commit local; E2E positivo pendiente | pending | pending | pending | implementation_in_progress |
+| DocuArchi.Api | yes | implementation_required | base HTTP y E2E real aprobados; publicación pendiente | pending | pending | pending | implementation_in_progress |
 | DocuArchiCore | yes | implementation_required | OpenSpec y refinamiento SCRUM-431 | done | https://github.com/miguelurueta/DocuArchiCore/pull/817 | pending | pr_created |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | base HTTP en commit local; E2E positivo pendiente | pending | pending | pending | implementation_in_progress |
-| MiApp.Services | yes | implementation_required | base HTTP en commit local; E2E positivo pendiente | pending | pending | pending | implementation_in_progress |
-| MiApp.Repository | yes | implementation_required | base HTTP en commit local; E2E positivo pendiente | pending | pending | pending | implementation_in_progress |
-| MiApp.Models | yes | implementation_required | base HTTP en commit local; E2E positivo pendiente | pending | pending | pending | implementation_in_progress |
+| MiApp.DTOs | yes | implementation_required | base HTTP y E2E real aprobados; publicación pendiente | pending | pending | pending | implementation_in_progress |
+| MiApp.Services | yes | implementation_required | base HTTP y E2E real aprobados; publicación pendiente | pending | pending | pending | implementation_in_progress |
+| MiApp.Repository | yes | implementation_required | base HTTP y E2E real aprobados; publicación pendiente | pending | pending | pending | implementation_in_progress |
+| MiApp.Models | yes | implementation_required | base HTTP y E2E real aprobados; publicación pendiente | pending | pending | pending | implementation_in_progress |
 
 ## Operating Rule
 
@@ -53,10 +53,8 @@ Source: opsxj:orchestrate:new
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
 
-## Refinamiento en curso
+## Implementación y validación local actual
 
-La exploración y documentación propias están en `Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental`. Contexto regenerado con Tools/Generate-OpenSpecMultiRepoContext.ps1; ver openspec/context/multi-repo-context.md. Repos satélite conservan seguimiento inicial; el impacto funcional definitivo depende del diseño. D-01 de identidad está pendiente del responsable; no se aplica código ni se presentan pruebas como ejecutadas. El Core PR 817 real se registra para evitar dejarlo como planificado.
+Contrato HTTP concretado con idRespuestaRadicado opcional y fuentes RA/WF/respuesta. 132 pruebas aprobadas y 11 intercambios E2E reales con un login. Ámbito persistido existente reutilizado, sin nueva clave ni DDL. La entrega parcial del adaptador (commit 4f9b052) y los intentos previos se conservan en evidencias históricas; ya no representan bloqueos vigentes. Publicación/merge/archivo aún pendientes.
 
-## Entrega interna independiente D-07
-
-Services `4f9b052d763df2fdf6f438bf56e3bb85626bcac5` es un commit local del adaptador, sin PR/publicación satélite. 65 pruebas .NET aprobadas (22 nuevas y 43 existentes), cero fallos/omisiones; no HTTP/E2E. D-01 y API completa siguen pendientes. Evidencia: `Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Adaptador/resultado.json`.
+Commits locales: DocuArchi.Api `3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813`; MiApp.DTOs `77d66d1559bac087c4544ee1e71bb3c6146c0219`; MiApp.Models `c1f7d627b62e8403a361211a2f9811423b174730`; MiApp.Repository `07acd0c6d8b3bf03be514858ae0527d5525f41aa`; MiApp.Services `d46f8481e89e9206aae79fe17348304539d7068c`.

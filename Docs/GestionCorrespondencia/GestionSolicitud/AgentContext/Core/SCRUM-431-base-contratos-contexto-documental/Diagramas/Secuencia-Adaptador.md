@@ -1,3 +1,5 @@
+> Evidencia documental histórica de la entrega parcial del adaptador. Para el estado implementado actual consultar [README](../README.md), el contrato y las pruebas finales. Las tareas pendientes mencionadas abajo pertenecen a ese momento anterior.
+
 # Secuencia del adaptador interno
 
 Vista de detalle de la entrega implementada, con consumidor conceptual porque aún no se registró la frontera HTTP. [Fuente, parámetros y límites](../04-Funciones.md). No representa una secuencia de API terminada.

@@ -17,15 +17,18 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.IdentityModel.Tokens;
 using MiApp.DTOs.DTOs.GestionCorrespondencia.GestionSolicitud.AgentContext;
 using MiApp.DTOs.DTOs.GestorDocumental.ContextoDocumental;
 using MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados;
 using MiApp.DTOs.DTOs.Utilidades;
+using MiApp.DTOs.DTOs.Workflow.BandejaCorrespondencia;
 using MiApp.Models.Models.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud;
 using MiApp.Models.Models.GestionCorrespondencia.GestionRespuesta.Core.Preparacion;
 using MiApp.Models.Models.GestionCorrespondencia.GestionSolicitud.AgentContext;
 using MiApp.Repository.Repositorio.DataAccess;
+using MiApp.Repository.DataAccess;
 using MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud;
 using MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core.Preparacion;
 using MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext;
@@ -34,6 +37,7 @@ using MiApp.Repository.Repositorio.GestorDocumental.Documentos.ListaDocumentosRa
 using MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud;
 using MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext;
 using MiApp.Services.Service.GestorDocumental.ContextoDocumental;
+using MiApp.Services.Service.Workflow.BandejaCorrespondencia;
 using Moq;
 using Xunit;
 
@@ -273,6 +277,112 @@ public sealed class SolicitudDocumentalContextHttpTests
         Assert.Equal("TIMEOUT", metadata.GetProperty("TechnicalCode").GetString());
         Assert.Equal(1, metadata.GetProperty("SecondaryFailureCount").GetInt32());
         Assert.DoesNotContain("CANARY", json.GetRawText());
+    }
+
+    [Fact]
+    public async Task Identidad_Workflow_preserva_excepcion_disponible_hasta_HTTP_sin_cambiar_el_rechazo()
+    {
+        await using var h = await Host431.CrearAsync();
+        var gestion = new Mock<MiApp.Services.Service.Usuario.IRemitDestInternoR>();
+        gestion.Setup(r => r.SolicitaEstructuraIdUsuarioGestion(11, "DA")).ThrowsAsync(new TimeoutException(Privado));
+        var usuarioActual = new Mock<MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ICurrentUserService>();
+        usuarioActual.Setup(u => u.GetClaimValue("defaulalias")).Returns("DA");
+        usuarioActual.Setup(u => u.GetClaimValue("defaulaliaswf")).Returns("WF");
+        var identidad = new WorkflowInboxContextResolverService(gestion.Object,
+            Mock.Of<MiApp.Repository.Repositorio.Workflow.usuario.IUsuarioWorkflowR>(),
+            Mock.Of<MiApp.Repository.Repositorio.Workflow.RutaTrabajo.ISolicitaEstructuraRutaWorkflowRepository>(),
+            Mock.Of<MiApp.Repository.Repositorio.Workflow.Grupo.IGruposWorkflowR>(),
+            Mock.Of<MiApp.Repository.Repositorio.Workflow.usuario.ISolicitaConfiguracionListaUsuarioWorkflowRepository>(), usuarioActual.Object);
+        var real = new ContextoDocumentalRadicadoService([new WorkflowContextResolver(Mock.Of<IContextoDocumentalRepository>(),
+            identidad, NullLogger<WorkflowContextResolver>.Instance)], NullLogger<ContextoDocumentalRadicadoService>.Instance);
+        h.Contextos.Setup(c => c.ResolveAsync(It.IsAny<ContextoDocumentalRequest>(), It.IsAny<CancellationToken>()))
+            .Returns((ContextoDocumentalRequest r, CancellationToken ct) => real.ResolveAsync(r, ct));
+        using var http = await h.EnviarAsync("{\"radicado\":\"RAD-431\",\"resolutionSource\":\"WORKFLOW\",\"idRutaWorkflow\":2,\"idTareaWorkflow\":44}");
+        var json = await LeerAsync(http, 403);
+        Assert.Equal("TIMEOUT", json.GetProperty("meta").GetProperty("Metadata").GetProperty("TechnicalCode").GetString());
+        Assert.DoesNotContain("CANARY", json.GetRawText());
+        Assert.Empty(h.Documentos.Invocations);
+    }
+
+    [Theory]
+    [InlineData(false, true)]
+    [InlineData(false, false)]
+    [InlineData(true, true)]
+    [InlineData(true, false)]
+    public async Task Repositorio_contexto_preserva_causa_o_codigo_de_resultado_en_HTTP(bool workflow, bool conCausa)
+    {
+        await using var h = await Host431.CrearAsync();
+        var motor = new Mock<IDapperCrudEngine>();
+        Exception? causa = conCausa ? new TimeoutException(Privado) : null;
+        motor.Setup(m => m.GetAllAsync<It.IsAnyType>(It.IsAny<QueryOptions>())).Returns(new InvocationFunc(invocacion =>
+        {
+            var tipoResultado = typeof(QueryResult<>).MakeGenericType(invocacion.Method.GetGenericArguments()[0]);
+            var resultado = Activator.CreateInstance(tipoResultado)!;
+            tipoResultado.GetProperty("ErrorCode")!.SetValue(resultado, 78);
+            tipoResultado.GetProperty("ErrorMessage")!.SetValue(resultado, Privado);
+            tipoResultado.GetProperty("Cause", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.SetValue(resultado, causa);
+            return typeof(Task).GetMethod(nameof(Task.FromResult))!.MakeGenericMethod(tipoResultado).Invoke(null, [resultado])!;
+        }));
+        var repositorio = new ContextoDocumentalRepository(motor.Object);
+        var identidad = new Mock<IWorkflowInboxContextResolverService>();
+        identidad.Setup(i => i.ResolveAsync(11)).ReturnsAsync(new AppResponses<WorkflowInboxResolvedContextDto>
+            { success = true, data = new() { IdRutaWorkflow = 2, NombreRuta = "ruta431", IdUsuarioWorkflow = 11, IdActividad = 4 } });
+        IContextoDocumentalResolver resolutor = workflow ? new WorkflowContextResolver(repositorio, identidad.Object,
+            NullLogger<WorkflowContextResolver>.Instance) : new RadicacionContextResolver(repositorio);
+        var real = new ContextoDocumentalRadicadoService([resolutor], NullLogger<ContextoDocumentalRadicadoService>.Instance);
+        h.Contextos.Setup(c => c.ResolveAsync(It.IsAny<ContextoDocumentalRequest>(), It.IsAny<CancellationToken>()))
+            .Returns((ContextoDocumentalRequest r, CancellationToken ct) => real.ResolveAsync(r, ct));
+        using var http = await h.EnviarAsync(workflow
+            ? "{\"radicado\":\"RAD-431\",\"resolutionSource\":\"WORKFLOW\",\"idRutaWorkflow\":2,\"idTareaWorkflow\":44}" : RequestRa);
+        var json = await LeerAsync(http, 500);
+        Assert.Equal(conCausa ? "TIMEOUT" : "RESULTADO_78", json.GetProperty("meta").GetProperty("Metadata").GetProperty("TechnicalCode").GetString());
+        Assert.DoesNotContain("CANARY", json.GetRawText());
+        Assert.Empty(h.Documentos.Invocations);
+    }
+
+    [Fact]
+    public async Task Respuesta_sin_gabinete_ni_imagen_reutiliza_Workflow_persistido()
+    {
+        await using var h = await Host431.CrearAsync();
+        h.Respuestas.Setup(r => r.ConsultarContextosRespuestaAsync(It.IsAny<string?>(), It.IsAny<long?>(), "DA", It.IsAny<CancellationToken>()))
+            .ReturnsAsync([new SolicitudRespuestaContextoRow { IdRespuestaRadicado = 431, Radicado = "RAD-431", IdResponsable = 11,
+                IdArea = 4, IdRutaWorkflow = 2, IdTareaWorkflow = 44 }]);
+        using var http = await h.EnviarAsync("{\"idRespuestaRadicado\":431}");
+        var json = await LeerAsync(http, 200);
+        Assert.Equal("partial", json.GetProperty("data").GetProperty("agentContext").GetProperty("contextStatus").GetString());
+        h.Contextos.Verify(c => c.ResolveAsync(It.Is<ContextoDocumentalRequest>(r => r.ResolutionSource == "WORKFLOW"
+            && r.IdRutaWorkflow == 2 && r.IdTareaWorkflow == 44 && r.WorkflowAccessMode == "GESTION_RESPUESTA"), It.IsAny<CancellationToken>()), Times.Exactly(2));
+    }
+
+    [Fact]
+    public async Task Respuesta_sin_referencias_documentales_ni_Workflow_reutiliza_Radicacion_acreditada()
+    {
+        await using var h = await Host431.CrearAsync();
+        h.Respuestas.Setup(r => r.ConsultarContextosRespuestaAsync(It.IsAny<string?>(), It.IsAny<long?>(), "DA", It.IsAny<CancellationToken>()))
+            .ReturnsAsync([new SolicitudRespuestaContextoRow { IdRespuestaRadicado = 431, Radicado = "RAD-431", IdResponsable = 11, IdArea = 4 }]);
+        using var http = await h.EnviarAsync("{\"idRespuestaRadicado\":431}");
+        await LeerAsync(http, 200);
+        h.Contextos.Verify(c => c.ResolveAsync(It.Is<ContextoDocumentalRequest>(r => r.ResolutionSource == "RADICACION"
+            && r.IdRutaWorkflow == null && r.IdTareaWorkflow == null), It.IsAny<CancellationToken>()), Times.Exactly(2));
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Resolucion_alternativa_no_oculta_denegacion_ni_su_causa(bool workflow)
+    {
+        await using var h = await Host431.CrearAsync();
+        h.Respuestas.Setup(r => r.ConsultarContextosRespuestaAsync(It.IsAny<string?>(), It.IsAny<long?>(), "DA", It.IsAny<CancellationToken>()))
+            .ReturnsAsync([new SolicitudRespuestaContextoRow { IdRespuestaRadicado = 431, Radicado = "RAD-431", IdResponsable = 11,
+                IdArea = 4, IdRutaWorkflow = workflow ? 2 : null, IdTareaWorkflow = workflow ? 44 : null }]);
+        h.Contextos.Setup(c => c.ResolveAsync(It.IsAny<ContextoDocumentalRequest>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ContextoDocumentalServiceResult(false, 403, "GD_DOCUMENT_CONTEXT_FORBIDDEN", null, new TimeoutException(Privado)));
+        using var http = await h.EnviarAsync("{\"idRespuestaRadicado\":431}");
+        var json = await LeerAsync(http, 403);
+        Assert.Equal("TIMEOUT", json.GetProperty("meta").GetProperty("Metadata").GetProperty("TechnicalCode").GetString());
+        Assert.DoesNotContain("CANARY", json.GetRawText());
+        Assert.Empty(h.Documentos.Invocations);
+        Assert.Single(h.Contextos.Invocations);
     }
 
     [Fact]

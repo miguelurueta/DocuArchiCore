@@ -1,0 +1,39 @@
+[
+  {
+    "environmentName": "Development",
+    "connectionKeyNames": [
+      "MySqlConnection_DA",
+      "MySqlConnection_WF",
+      "MySqlConnection_WFR",
+      "OdbcServices",
+      "OdbcServicesGestor"
+    ],
+    "scopeSettings": [],
+    "relevant": [],
+    "providers": [
+      "JsonConfigurationProvider",
+      "JsonConfigurationProvider",
+      "JsonConfigurationProvider",
+      "EnvironmentVariablesConfigurationProvider"
+    ],
+    "limitation": "Reproduce los proveedores locales conocidos; no inspecciona overrides privados de otros procesos/equipos."
+  },
+  {
+    "environmentName": "Production",
+    "connectionKeyNames": [
+      "MySqlConnection_DA",
+      "MySqlConnection_WF",
+      "MySqlConnection_WFR",
+      "OdbcServices",
+      "OdbcServicesGestor"
+    ],
+    "scopeSettings": [],
+    "relevant": [],
+    "providers": [
+      "JsonConfigurationProvider",
+      "JsonConfigurationProvider",
+      "EnvironmentVariablesConfigurationProvider"
+    ],
+    "limitation": "Reproduce los proveedores locales conocidos; no inspecciona overrides privados de otros procesos/equipos."
+  }
+]

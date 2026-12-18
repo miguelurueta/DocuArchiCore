@@ -1,0 +1,155 @@
+{
+  "reviewedAtUtc": "2026-12-18T02:52:36.257Z",
+  "connectionAliases": [
+    {
+      "alias": "DA",
+      "userSecretsDefined": true,
+      "productionDefined": true,
+      "sameTarget": true
+    },
+    {
+      "alias": "WF",
+      "userSecretsDefined": true,
+      "productionDefined": true,
+      "sameTarget": true
+    },
+    {
+      "alias": "WFR",
+      "userSecretsDefined": true,
+      "productionDefined": true,
+      "sameTarget": true
+    }
+  ],
+  "scopeColumns": [
+    {
+      "TABLE_NAME": "ra_docproc_storage_admin_operation",
+      "COLUMN_NAME": "scope_key"
+    },
+    {
+      "TABLE_NAME": "ra_docproc_storage_backfill",
+      "COLUMN_NAME": "scope_key"
+    },
+    {
+      "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+      "COLUMN_NAME": "scope_key"
+    },
+    {
+      "TABLE_NAME": "ra_docproc_storage_intent",
+      "COLUMN_NAME": "scope_key"
+    },
+    {
+      "TABLE_NAME": "ra_docproc_storage_manifest",
+      "COLUMN_NAME": "scope_key"
+    },
+    {
+      "TABLE_NAME": "ra_docproc_storage_policy",
+      "COLUMN_NAME": "scope_key"
+    },
+    {
+      "TABLE_NAME": "ra_editor_template_tokens",
+      "COLUMN_NAME": "source_key"
+    }
+  ],
+  "persistedScopes": [
+    {
+      "table": "ra_docproc_storage_admin_operation",
+      "keys": [
+        {
+          "clave": "scrum509-e2ed-protocolo-8336f555411d89f5",
+          "registros": 3
+        }
+      ]
+    },
+    {
+      "table": "ra_docproc_storage_backfill",
+      "keys": [
+        {
+          "clave": "scrum509-e2ed-protocolo-8336f555411d89f5",
+          "registros": 1
+        }
+      ]
+    },
+    {
+      "table": "ra_docproc_storage_dispatch_attempt",
+      "keys": [
+        {
+          "clave": "scrum509-e2ed-protocolo-8336f555411d89f5",
+          "registros": 4
+        }
+      ]
+    },
+    {
+      "table": "ra_docproc_storage_intent",
+      "keys": [
+        {
+          "clave": "scrum451-e2e-1793139385888",
+          "registros": 1
+        },
+        {
+          "clave": "scrum451-e2e-1793139828549-3101ef",
+          "registros": 1
+        },
+        {
+          "clave": "scrum451-e2e-1793140012698-ca5801",
+          "registros": 1
+        },
+        {
+          "clave": "scrum451-e2e-1793141881026-81ed7b",
+          "registros": 1
+        },
+        {
+          "clave": "scrum451-e2e-1793142425288-d895ef",
+          "registros": 1
+        },
+        {
+          "clave": "scrum509-e2ed-protocolo-8336f555411d89f5",
+          "registros": 1
+        }
+      ]
+    },
+    {
+      "table": "ra_docproc_storage_manifest",
+      "keys": [
+        {
+          "clave": "scrum451-e2e-1793139385888",
+          "registros": 1
+        },
+        {
+          "clave": "scrum451-e2e-1793139828549-3101ef",
+          "registros": 1
+        },
+        {
+          "clave": "scrum451-e2e-1793140012698-ca5801",
+          "registros": 1
+        },
+        {
+          "clave": "scrum451-e2e-1793141881026-81ed7b",
+          "registros": 1
+        },
+        {
+          "clave": "scrum451-e2e-1793142425288-d895ef",
+          "registros": 1
+        },
+        {
+          "clave": "scrum509-e2ed-protocolo-8336f555411d89f5",
+          "registros": 1
+        }
+      ]
+    },
+    {
+      "table": "ra_docproc_storage_policy",
+      "keys": [
+        {
+          "clave": "scrum509-e2ed-protocolo-8336f555411d89f5",
+          "registros": 1
+        },
+        {
+          "clave": "scrum509-rbac-a3698b57483d4b7c",
+          "registros": 1
+        }
+      ]
+    }
+  ],
+  "businessWrites": 0,
+  "limits": "Claves de conexion y scope no son equivalentes; esta revision no demuestra la configuracion de otro proceso/equipo."
+}

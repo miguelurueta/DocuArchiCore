@@ -1,14 +1,14 @@
 {
   "skill": "backend-architecture-review",
   "status": "pending",
-  "reviewedAtUtc": "2026-12-18T02:36:55.251Z",
+  "reviewedAtUtc": "2026-12-18T04:57:10.252Z",
   "commitSha": "",
   "requiredE2E": true,
-  "e2eEvidence": "",
+  "e2eEvidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/E2E-Datos-Existentes/2026-12-18T04-38-35.689Z-2ddcdb/resultado.json",
   "reason": "Base HTTP implementada y 111 casos aprobados. Revision global pendiente: E2E positivo bloqueado por BaseScopes:DA, cobertura real respuesta/Workflow y DOC final.",
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
-    "reviewedAtUtc": "2026-12-18T02:23:18.156Z",
+    "reviewedAtUtc": "2026-12-18T04:45:32.239Z",
     "members": [
       {
         "id": "DocuArchi.Api:Controllers/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextController.cs:DocuArchi.Api.Controllers.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextController.primary(:ISolicitudDocumentalContextService)",
@@ -123,6 +123,58 @@
         "explanation": "Interfaz e implementación coinciden: consulta parametrizada con QueryOptions a tabla existente, límite dos, sin autorización implícita, conserva Cause y ErrorCode del resultado fallido y comprueba cancelación antes/después."
       },
       {
+        "id": "MiApp.Repository:Repositorio/GestorDocumental/ContextoDocumental/IContextoDocumentalRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ContextoDocumentalQueryResult.primary(:ContextoDocumentalQueryStatus,:IReadOnlyList<ContextoDocumentalCandidate>)",
+        "sourceHash": "613b0e3b4f2fa70e67bd519556ccc6c5508054e38370f661d464788449d1f741",
+        "status": "passed",
+        "explanation": "Conserva los dos parámetros y Deconstruct del record existente. La propiedad aditiva Causa tiene JsonIgnore y no altera el contrato HTTP."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestorDocumental/ContextoDocumental/IContextoDocumentalRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ContextoDocumentalRepository.ResolveRadicacionAsync`0(:string,:string?,:string,:CancellationToken,:int?)",
+        "sourceHash": "f0b095ef031c646e126c9ab8ff0228607f5b45088006c9d93820deb390db2c19",
+        "status": "passed",
+        "explanation": "Consulta por radicado/radicador y distingue inexistencia de falta de pertenencia. Los dos resultados fallidos conservan Cause como InnerException y ErrorCode en Data; XML explica filtros y rechazo.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Nombre público conservado por la interfaz existente y sus consumidores de contexto/Workflow; firma sin cambio. La finalidad y comportamiento se explican en XML. No se justifica renombrar consumidores históricos dentro de SCRUM-431."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestorDocumental/ContextoDocumental/IContextoDocumentalRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ContextoDocumentalRepository.HasDocumentRelationFieldAsync`0(:string,:string,:CancellationToken)",
+        "sourceHash": "0ec7eaad54b87d1a3875b8c317d7b5f81629bd6afc84333e6eae652a3668539c",
+        "status": "passed",
+        "explanation": "Consulta ENLASE en detalle_gabienete; ninguna fila devuelve false, ambigüedad arroja; usa el helper que conserva causa/código. No acepta un campo arbitrario del cliente.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Nombre público conservado por la interfaz existente y sus consumidores de contexto/Workflow; firma sin cambio. La finalidad y comportamiento se explican en XML. No se justifica renombrar consumidores históricos dentro de SCRUM-431."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestorDocumental/ContextoDocumental/IContextoDocumentalRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ContextoDocumentalRepository.ResolveWorkflowTaskAsync`0(:string,:int,:int,:string,:CancellationToken)",
+        "sourceHash": "3cfbbd9d8d925438169423a210f199dfee5e5f3d58c575f3f6f2c9b410699125",
+        "status": "passed",
+        "explanation": "Acredita ruta segura y tarea persistida, comprueba radicado/estado y conserva fallos mediante el helper de lectura. No concede asignación por mera existencia.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Nombre público conservado por la interfaz existente y sus consumidores de contexto/Workflow; firma sin cambio. La finalidad y comportamiento se explican en XML. No se justifica renombrar consumidores históricos dentro de SCRUM-431."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestorDocumental/ContextoDocumental/IContextoDocumentalRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ContextoDocumentalRepository.ResolveWorkflowCabinetAsync`0(:WorkflowTaskContext,:string,:string,:CancellationToken)",
+        "sourceHash": "0678d4751fd63b9a47e702ca10991fbdf85a79bef31dfc6884a958efb9a5e23c",
+        "status": "passed",
+        "explanation": "Cruza gabinete Workflow con gabinete documental y valida ENLASE. El helper conserva resultado fallido; no infiere un gabinete del body.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Nombre público conservado por la interfaz existente y sus consumidores de contexto/Workflow; firma sin cambio. La finalidad y comportamiento se explican en XML. No se justifica renombrar consumidores históricos dentro de SCRUM-431."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestorDocumental/ContextoDocumental/IContextoDocumentalRepository.cs:MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ContextoDocumentalRepository.ConsultarFilasContextoPersistidoAsync`1(:QueryOptions,:CancellationToken)",
+        "sourceHash": "8605126a5180dbb1be4247eda61d1088cc5d5d5d3d7f778639936fb59df7ee6f",
+        "status": "passed",
+        "explanation": "Nombre privado renombrado a español por finalidad. Token antes/después, tabla construida por las operaciones cerradas, y fallo conserva causa/código; no promete cancelar SQL en vuelo."
+      },
+      {
         "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalConsultaAdapter.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.ResultadoConsultaDocumentosSolicitud.primary(:bool,:string,:ContextoDocumentalServiceResult?,:AppResponses<ListaDocumentosRadicadosQueryResultDto>?,:Exception?)",
         "sourceHash": "127f5b6b1b102040cde82dce64c11a5678316a2711c5e2005b633c19539ffeb9",
         "status": "passed",
@@ -166,9 +218,9 @@
       },
       {
         "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextErrorResponseFactory.CrearErrorSolicitud`0(:string,:string,:string,:Exception?,:int,:long)",
-        "sourceHash": "e005eaa18eee2c1d31bb14c1778a13ea6233b4e45a1232be1b7d7814dd5c7f6d",
+        "sourceHash": "731f8c2964d23b2044e27e2647697a0ee5e7a457a2307c8c97abf8adfb6f6964",
         "status": "passed",
-        "explanation": "Catálogo cerrado para mensaje/código/HTTP; reutiliza diagnóstico existente, lista permitida de causas Storage, sanitización de detalle controlado, causa secundaria separada y logs sin excepciones crudas."
+        "explanation": "Proyecta Code/UserMessage y diagnóstico controlado; inspecciona la cadena para CodigoResultadoListado entero, sin sustituir código real sin excepción por una causa MySQL inventada. Sanitiza detalle controlado y separa fallo secundario. HTTP Production probado."
       },
       {
         "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextErrorResponseFactory.ObtenerEstadoHttpSolicitud`0(:AppResponses<SolicitudDocumentalContextResponseDto>)",
@@ -190,9 +242,9 @@
       },
       {
         "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextService.ConsultarContextoSolicitudAsync`0(:SolicitudDocumentalContextRequestDto?,:ClaimsPrincipal,:string,:CancellationToken)",
-        "sourceHash": "5a96989919430aac87419edd92128c57171e8643945bd4e87f8046d55c582809",
+        "sourceHash": "9082ad88856d2d0dd62d3e938ab7b7ab228b6fd24674a351e965a4b030547f75",
         "status": "passed",
-        "explanation": "Se revisó la orquestación: claims únicos, referencias opcionales, responsabilidad/área/empresa, resolución RA/WF, listado reutilizado, ACL antes de identidad/conteos, límites y revalidación. Solo partial/empty; no OCR, originales ni escrituras."
+        "explanation": "Autoriza respuesta y resuelve su gabinete antes del listado para cualquiera de los tres orígenes. Preserva opcionalidad del ID, aplica ACL antes de identidad/conteos y revalida respuesta/contexto/gabinete/documentos al entregar; no OCR ni ready."
       },
       {
         "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextService.EsSolicitudValida`0(:SolicitudDocumentalContextRequestDto?,:string?)",
@@ -208,9 +260,9 @@
       },
       {
         "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextService.ResolverGabineteRespuestaAsync`0(:SolicitudRespuestaContextoRow,:ContextoDocumentalRequest,:CancellationToken)",
-        "sourceHash": "ff75ff2670fc6548d844caf58f73cc5f37d32108ecc591914b10c94dd126be91",
+        "sourceHash": "b9bb997a24df478c98e1d5aeee2af226bd64408a761297ddf4f908f86bfcdcda",
         "status": "passed",
-        "explanation": "Usa únicamente GABINETE/ID_IMAGEN de origen, valida ENLASE y referencias Workflow persistidas; rechaza tarea no representable en int y contrasta gabinete/radicado sin truncar BIGINT."
+        "explanation": "Prioridad real: referencias Workflow persistidas, gabinete de origen presente, o RA acreditada si no hay referencias/gabinete. Null/0 imagen no impiden listar; imagen negativa se rechaza. Conserva código y causa del resolutor, valida ENLASE y nunca usa columnas de respuesta."
       },
       {
         "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextService.ObtenerClaimUnico`0(:ClaimsPrincipal,:string)",
@@ -223,52 +275,194 @@
         "sourceHash": "793dca8478f16022578e965c7bc6d87b38367e02f221a748f3f4dee0ae8ad4a8",
         "status": "passed",
         "explanation": "Constructor primario o record revisado: parámetros XML corresponden a la firma real y explican dependencias/propiedades. No se inventan campos ni se publica una excepción como dato HTTP."
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs:MiApp.Services.Service.GestorDocumental.ContextoDocumental.ContextoDocumentalRadicadoService.ResolveAsync`0(:ContextoDocumentalRequest,:CancellationToken)",
+        "sourceHash": "2bd5f9ce7e8d1f3fb44f63b1b4adbb2a2d1529fa9d331c659f629ef03627c6cc",
+        "status": "passed",
+        "explanation": "Propaga Causa del resultado rechazado sin cambiar el código/HTTP del catálogo existente. Mantiene validaciones por origen, cancelación y proyección Ready; la cadena se verifica hasta HTTP.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Nombre público conservado por la interfaz existente y sus consumidores de contexto/Workflow; firma sin cambio. La finalidad y comportamiento se explican en XML. No se justifica renombrar consumidores históricos dentro de SCRUM-431."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs:MiApp.Services.Service.GestorDocumental.ContextoDocumental.WorkflowContextResolver.ResolveAsync`0(:ContextoDocumentalRequest,:CancellationToken)",
+        "sourceHash": "74fcbb48edffe927be6e34963bd2a299afbc5c9b7e88f42a09a8937ce52260c7",
+        "status": "passed",
+        "explanation": "Conserva 403 y motivo al fallar identidad Workflow y transporta su Causa disponible mediante with; sigue comprobando actor/asignación/actividad y estado operativo antes del gabinete.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Nombre público conservado por la interfaz existente y sus consumidores de contexto/Workflow; firma sin cambio. La finalidad y comportamiento se explican en XML. No se justifica renombrar consumidores históricos dentro de SCRUM-431."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/Workflow/BandejaCorrespondencia/WorkflowInboxContextResolverService.cs:MiApp.Services.Service.Workflow.BandejaCorrespondencia.WorkflowInboxContextResolverService.ResolveAsync`0(:int)",
+        "sourceHash": "973f65156f6d9615ec5783d1fe0c1fa1083068e783aac006857878d32c0d4ffc",
+        "status": "passed",
+        "explanation": "Al capturar conserva excepción original en subtipo interno JsonIgnore. Mantiene message raíz y success, reemplaza AppError.Message crudo por texto controlado y añade código/mensaje seguro. Pasan las 12 regresiones existentes más prueba HTTP de timeout.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Nombre público conservado por la interfaz existente y sus consumidores de contexto/Workflow; firma sin cambio. La finalidad y comportamiento se explican en XML. No se justifica renombrar consumidores históricos dentro de SCRUM-431."
+        }
       }
     ]
   },
   "apiErrorReview": {
     "scope": "new_api",
-    "reason": "API nueva: 40 casos HTTP Production con persistencia doblada ejecutados. No acredita cierre global de causas perdidas en resolutores heredados ni E2E positivo; requisitos mantienen pending hasta contraste final.",
+    "reason": "Revisión del único POST nuevo y las dependencias modificadas para conservar causa. Evidencia actual 132 pruebas + E2E real. Firmas/constructor y mensaje raíz existentes conservados; excepción de provider sanitizada. Commits satélite revisados: DocuArchi.Api 3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813, MiApp.DTOs 77d66d1559bac087c4544ee1e71bb3c6146c0219, MiApp.Models c1f7d627b62e8403a361211a2f9811423b174730, MiApp.Repository 07acd0c6d8b3bf03be514858ae0527d5525f41aa, MiApp.Services d46f8481e89e9206aae79fe17348304539d7068c",
     "requirements": [
       {
         "id": "ERR-01",
-        "status": "pending",
-        "explanation": "Cobertura parcial ejecutada en SolicitudDocumentalContextHttpTests (40 casos Production; total 111 con regresiones). Evidencias/Base-Http/resultado.json. Falta revision final de consumidores/dependencias, fuentes/commits y alcance E2E; no aprobado automaticamente por tests."
+        "status": "passed",
+        "explanation": "Contrato nuevo con message=código, errors.Code/UserMessage y meta.RequestId; aserciones de HTTP serializado conservan significado. Root message del resolutor Workflow existente no cambia.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs",
+          "sha256": "bca2fed1652d65a1c3f5a4cca1e719568d38f865a1e4f01c48861dd22b621277"
+        },
+        "test": {
+          "path": "Tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalContextHttpTests.cs",
+          "sha256": "89dcd6f4947fcc002b5d6448aeb65d1232f4ea0559cea8c6bc058137c8f4cdd2"
+        },
+        "result": {
+          "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Continuacion-Final/resultado.json",
+          "sha256": "65bca17c2167cdc4ecdf168249d20cd68927618a93b8e0290422216c5ca380a7"
+        },
+        "testCommand": "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter 'FullyQualifiedName~SolicitudDocumentalCompositionTests|FullyQualifiedName~SolicitudDocumentalContextHttpTests|FullyQualifiedName~SolicitudDocumentalConsultaAdapterTests|FullyQualifiedName~ContextoDocumentalRadicadoTests|FullyQualifiedName~ListaDocumentosRadicadosRepositoryTests|FullyQualifiedName~AgentContextContractTests|FullyQualifiedName~WorkflowInboxContextResolver' --logger 'trx;LogFileName=scrum431-final-regresion.trx' --results-directory .tmp/scrum431-final-regresion-results -v quiet",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-02",
-        "status": "pending",
-        "explanation": "Cobertura parcial ejecutada en SolicitudDocumentalContextHttpTests (40 casos Production; total 111 con regresiones). Evidencias/Base-Http/resultado.json. Falta revision final de consumidores/dependencias, fuentes/commits y alcance E2E; no aprobado automaticamente por tests."
+        "status": "passed",
+        "explanation": "HTTP observa Stage/Operation/TechnicalCode/TechnicalDetail. Timeout conocido se clasifica; causa desconocida queda null. Resultado sin excepción conserva código observado RESULTADO_78, sin atribuir proveedor inexistente.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs",
+          "sha256": "bca2fed1652d65a1c3f5a4cca1e719568d38f865a1e4f01c48861dd22b621277"
+        },
+        "test": {
+          "path": "Tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalContextHttpTests.cs",
+          "sha256": "89dcd6f4947fcc002b5d6448aeb65d1232f4ea0559cea8c6bc058137c8f4cdd2"
+        },
+        "result": {
+          "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Continuacion-Final/resultado.json",
+          "sha256": "65bca17c2167cdc4ecdf168249d20cd68927618a93b8e0290422216c5ca380a7"
+        },
+        "testCommand": "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter 'FullyQualifiedName~SolicitudDocumentalCompositionTests|FullyQualifiedName~SolicitudDocumentalContextHttpTests|FullyQualifiedName~SolicitudDocumentalConsultaAdapterTests|FullyQualifiedName~ContextoDocumentalRadicadoTests|FullyQualifiedName~ListaDocumentosRadicadosRepositoryTests|FullyQualifiedName~AgentContextContractTests|FullyQualifiedName~WorkflowInboxContextResolver' --logger 'trx;LogFileName=scrum431-final-regresion.trx' --results-directory .tmp/scrum431-final-regresion-results -v quiet",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-03",
-        "status": "pending",
-        "explanation": "Cobertura parcial ejecutada en SolicitudDocumentalContextHttpTests (40 casos Production; total 111 con regresiones). Evidencias/Base-Http/resultado.json. Falta revision final de consumidores/dependencias, fuentes/commits y alcance E2E; no aprobado automaticamente por tests."
+        "status": "passed",
+        "explanation": "Pruebas con repositorio de contexto y resolutor Workflow reales sobre dependencias dobladas verifican Cause/InnerException/código hasta HTTP; falla identidad Workflow mantiene 403 y timeout. Fallo secundario se cuenta sin reemplazar principal. No se reconstruyen excepciones ausentes de dependencias históricas.",
+        "code": {
+          "path": "../MiApp.Repository/Repositorio/GestorDocumental/ContextoDocumental/IContextoDocumentalRepository.cs",
+          "sha256": "adff035726bbaf4b8365d5b33da1ab9c779906e9b7b763c01bdf5c66b3db9b26"
+        },
+        "test": {
+          "path": "Tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalContextHttpTests.cs",
+          "sha256": "89dcd6f4947fcc002b5d6448aeb65d1232f4ea0559cea8c6bc058137c8f4cdd2"
+        },
+        "result": {
+          "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Continuacion-Final/resultado.json",
+          "sha256": "65bca17c2167cdc4ecdf168249d20cd68927618a93b8e0290422216c5ca380a7"
+        },
+        "testCommand": "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter 'FullyQualifiedName~SolicitudDocumentalCompositionTests|FullyQualifiedName~SolicitudDocumentalContextHttpTests|FullyQualifiedName~SolicitudDocumentalConsultaAdapterTests|FullyQualifiedName~ContextoDocumentalRadicadoTests|FullyQualifiedName~ListaDocumentosRadicadosRepositoryTests|FullyQualifiedName~AgentContextContractTests|FullyQualifiedName~WorkflowInboxContextResolver' --logger 'trx;LogFileName=scrum431-final-regresion.trx' --results-directory .tmp/scrum431-final-regresion-results -v quiet",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-04",
-        "status": "pending",
-        "explanation": "Cobertura parcial ejecutada en SolicitudDocumentalContextHttpTests (40 casos Production; total 111 con regresiones). Evidencias/Base-Http/resultado.json. Falta revision final de consumidores/dependencias, fuentes/commits y alcance E2E; no aprobado automaticamente por tests."
+        "status": "passed",
+        "explanation": "Canarios de secretos/SQL/rutas/mensajes grandes no aparecen en JSON ni logs. Solo descripciones controladas antes de Sanitize; excepción/cadena son privadas. Catch Workflow dejó de publicar ex.Message.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs",
+          "sha256": "bca2fed1652d65a1c3f5a4cca1e719568d38f865a1e4f01c48861dd22b621277"
+        },
+        "test": {
+          "path": "Tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalContextHttpTests.cs",
+          "sha256": "89dcd6f4947fcc002b5d6448aeb65d1232f4ea0559cea8c6bc058137c8f4cdd2"
+        },
+        "result": {
+          "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Continuacion-Final/resultado.json",
+          "sha256": "65bca17c2167cdc4ecdf168249d20cd68927618a93b8e0290422216c5ca380a7"
+        },
+        "testCommand": "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter 'FullyQualifiedName~SolicitudDocumentalCompositionTests|FullyQualifiedName~SolicitudDocumentalContextHttpTests|FullyQualifiedName~SolicitudDocumentalConsultaAdapterTests|FullyQualifiedName~ContextoDocumentalRadicadoTests|FullyQualifiedName~ListaDocumentosRadicadosRepositoryTests|FullyQualifiedName~AgentContextContractTests|FullyQualifiedName~WorkflowInboxContextResolver' --logger 'trx;LogFileName=scrum431-final-regresion.trx' --results-directory .tmp/scrum431-final-regresion-results -v quiet",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-05",
-        "status": "pending",
-        "explanation": "Cobertura parcial ejecutada en SolicitudDocumentalContextHttpTests (40 casos Production; total 111 con regresiones). Evidencias/Base-Http/resultado.json. Falta revision final de consumidores/dependencias, fuentes/commits y alcance E2E; no aprobado automaticamente por tests."
+        "status": "passed",
+        "explanation": "RequestId del servidor coincide entre X-Request-Id, meta y logs; se verifican Stage/Operation/errorCode/metaStatus/durationMs y usuarioId resuelto, sin contenidos sensibles.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs",
+          "sha256": "b5cc5fa30572b2955feec71582a4e9f56554dad5350af109a4a75304a02aeb63"
+        },
+        "test": {
+          "path": "Tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalContextHttpTests.cs",
+          "sha256": "89dcd6f4947fcc002b5d6448aeb65d1232f4ea0559cea8c6bc058137c8f4cdd2"
+        },
+        "result": {
+          "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Continuacion-Final/resultado.json",
+          "sha256": "65bca17c2167cdc4ecdf168249d20cd68927618a93b8e0290422216c5ca380a7"
+        },
+        "testCommand": "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter 'FullyQualifiedName~SolicitudDocumentalCompositionTests|FullyQualifiedName~SolicitudDocumentalContextHttpTests|FullyQualifiedName~SolicitudDocumentalConsultaAdapterTests|FullyQualifiedName~ContextoDocumentalRadicadoTests|FullyQualifiedName~ListaDocumentosRadicadosRepositoryTests|FullyQualifiedName~AgentContextContractTests|FullyQualifiedName~WorkflowInboxContextResolver' --logger 'trx;LogFileName=scrum431-final-regresion.trx' --results-directory .tmp/scrum431-final-regresion-results -v quiet",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-06",
-        "status": "pending",
-        "explanation": "Cobertura parcial ejecutada en SolicitudDocumentalContextHttpTests (40 casos Production; total 111 con regresiones). Evidencias/Base-Http/resultado.json. Falta revision final de consumidores/dependencias, fuentes/commits y alcance E2E; no aprobado automaticamente por tests."
+        "status": "passed",
+        "explanation": "TestServer explícito Production y host E2E completo Production; el diagnóstico se observa en respuesta serializada, no depende de consola ni de páginas Development.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs",
+          "sha256": "bca2fed1652d65a1c3f5a4cca1e719568d38f865a1e4f01c48861dd22b621277"
+        },
+        "test": {
+          "path": "Tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalContextHttpTests.cs",
+          "sha256": "89dcd6f4947fcc002b5d6448aeb65d1232f4ea0559cea8c6bc058137c8f4cdd2"
+        },
+        "result": {
+          "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Continuacion-Final/resultado.json",
+          "sha256": "65bca17c2167cdc4ecdf168249d20cd68927618a93b8e0290422216c5ca380a7"
+        },
+        "testCommand": "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter 'FullyQualifiedName~SolicitudDocumentalCompositionTests|FullyQualifiedName~SolicitudDocumentalContextHttpTests|FullyQualifiedName~SolicitudDocumentalConsultaAdapterTests|FullyQualifiedName~ContextoDocumentalRadicadoTests|FullyQualifiedName~ListaDocumentosRadicadosRepositoryTests|FullyQualifiedName~AgentContextContractTests|FullyQualifiedName~WorkflowInboxContextResolver' --logger 'trx;LogFileName=scrum431-final-regresion.trx' --results-directory .tmp/scrum431-final-regresion-results -v quiet",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-07",
-        "status": "pending",
-        "explanation": "Cobertura parcial ejecutada en SolicitudDocumentalContextHttpTests (40 casos Production; total 111 con regresiones). Evidencias/Base-Http/resultado.json. Falta revision final de consumidores/dependencias, fuentes/commits y alcance E2E; no aprobado automaticamente por tests."
+        "status": "passed",
+        "explanation": "Endpoint nuevo sin consumidor previo desplegado. Inspeccionados AppResponses/JsonResult/opciones locales y catálogo HTTP. Se preserva handler anterior por instancia/factory/tipo (6 regresiones) y firmas/message raíz de identidad Workflow (12 regresiones existentes). El error crudo del proveedor se sustituye intencionalmente por explicación segura y campos aditivos; no migración general.",
+        "code": {
+          "path": "../DocuArchi.Api/Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/ResultadoAutorizacionSolicitudDocumental.cs",
+          "sha256": "ed354fc611de62fcd742f3da24efd17697f762201cf186d963706e963bb1cb8c"
+        },
+        "test": {
+          "path": "Tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalCompositionTests.cs",
+          "sha256": "a14f24e119b2d152e11ccc19bfeeb8099524a8132c555485c2a97ecb64676ac5"
+        },
+        "result": {
+          "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Continuacion-Final/resultado.json",
+          "sha256": "65bca17c2167cdc4ecdf168249d20cd68927618a93b8e0290422216c5ca380a7"
+        },
+        "testCommand": "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter 'FullyQualifiedName~SolicitudDocumentalCompositionTests|FullyQualifiedName~SolicitudDocumentalContextHttpTests|FullyQualifiedName~SolicitudDocumentalConsultaAdapterTests|FullyQualifiedName~ContextoDocumentalRadicadoTests|FullyQualifiedName~ListaDocumentosRadicadosRepositoryTests|FullyQualifiedName~AgentContextContractTests|FullyQualifiedName~WorkflowInboxContextResolver' --logger 'trx;LogFileName=scrum431-final-regresion.trx' --results-directory .tmp/scrum431-final-regresion-results -v quiet",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-08",
-        "status": "pending",
-        "explanation": "Cobertura parcial ejecutada en SolicitudDocumentalContextHttpTests (40 casos Production; total 111 con regresiones). Evidencias/Base-Http/resultado.json. Falta revision final de consumidores/dependencias, fuentes/commits y alcance E2E; no aprobado automaticamente por tests."
+        "status": "passed",
+        "explanation": "Ejecutadas 132 pruebas (49 HTTP nuevos, 6 composición, 65 previas y 12 Workflow), 0 fallos/omisiones, más 11 intercambios E2E reales separados. Inspeccionadas aserciones y TRX; los hashes conservan integridad, no sustituyen la revisión.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs",
+          "sha256": "bca2fed1652d65a1c3f5a4cca1e719568d38f865a1e4f01c48861dd22b621277"
+        },
+        "test": {
+          "path": "Tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalContextHttpTests.cs",
+          "sha256": "89dcd6f4947fcc002b5d6448aeb65d1232f4ea0559cea8c6bc058137c8f4cdd2"
+        },
+        "result": {
+          "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Continuacion-Final/resultado.json",
+          "sha256": "65bca17c2167cdc4ecdf168249d20cd68927618a93b8e0290422216c5ca380a7"
+        },
+        "testCommand": "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter 'FullyQualifiedName~SolicitudDocumentalCompositionTests|FullyQualifiedName~SolicitudDocumentalContextHttpTests|FullyQualifiedName~SolicitudDocumentalConsultaAdapterTests|FullyQualifiedName~ContextoDocumentalRadicadoTests|FullyQualifiedName~ListaDocumentosRadicadosRepositoryTests|FullyQualifiedName~AgentContextContractTests|FullyQualifiedName~WorkflowInboxContextResolver' --logger 'trx;LogFileName=scrum431-final-regresion.trx' --results-directory .tmp/scrum431-final-regresion-results -v quiet",
+        "testOutcome": "passed"
       }
     ]
   },
@@ -281,5 +475,33 @@
   "partialHttpEvidence": {
     "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Base-Http/resultado.json",
     "sha256": "6383e06d62cb93806926d10f34f25717cb74c2d247d65882fd7b475a4eced54a"
-  }
+  },
+  "implementationCommits": [
+    {
+      "repo": "DocuArchi.Api",
+      "commit": "3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813",
+      "publication": "local_commit_only"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "commit": "77d66d1559bac087c4544ee1e71bb3c6146c0219",
+      "publication": "local_commit_only"
+    },
+    {
+      "repo": "MiApp.Models",
+      "commit": "c1f7d627b62e8403a361211a2f9811423b174730",
+      "publication": "local_commit_only"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "commit": "07acd0c6d8b3bf03be514858ae0527d5525f41aa",
+      "publication": "local_commit_only"
+    },
+    {
+      "repo": "MiApp.Services",
+      "commit": "d46f8481e89e9206aae79fe17348304539d7068c",
+      "publication": "local_commit_only"
+    }
+  ],
+  "findings": []
 }

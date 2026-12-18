@@ -1,6 +1,6 @@
 ## Why
 
-La tool de contexto de solicitud necesita un contrato propio de lectura, autorización y procedencia que reutilice el listado documental y el envelope transversal existentes. El prompt de Jira define una base por etapas, no un agente que redacte ni un OCR nuevo. La identidad de esta base quedó definida con idRespuestaRadicado opcional. La implementación local existe; falta configurar identidad común para aprobar E2E positivo y cerrar documentación/revisión.
+La tool de contexto de solicitud necesita un contrato propio de lectura, autorización y procedencia que reutilice el listado documental y el envelope transversal existentes. El prompt de Jira define una base por etapas, no un agente que redacte ni un OCR nuevo. La identidad de esta base quedó definida con idRespuestaRadicado opcional. La implementación local y el E2E positivo existen con claves persistidas reutilizadas; falta completar el cierre documental/arquitectónico y la publicación coordinada.
 
 ## What Changes
 

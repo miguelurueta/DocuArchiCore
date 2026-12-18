@@ -1,17 +1,18 @@
-## Base HTTP actual
+# Pruebas y resultados reales
 
-111 pruebas aprobadas, 0 fallos, 0 omisiones: 40 casos HTTP nuevos en Production con persistencia doblada, 6 de composición/regresión de autorización y 65 casos previos de adaptador/regresión. [Comando, archivos y hashes](Evidencias/Base-Http/resultado.json). Build de proyectos referenciados aprobado con advertencias históricas; no se afirma cero advertencias.
+132 aprobadas, 0 fallos, 0 omisiones. [TRX](Evidencias/Continuacion-Final/regresion.trx), [salida completa](Evidencias/Continuacion-Final/salida-regresion.txt) y [comando/hashes](Evidencias/Continuacion-Final/resultado.json). La ejecución construyó proyectos referenciados con advertencias históricas.
 
-E2E real separado: API completa, login real, base local existente, sin mocks ni SQL de escritura. El intento con datos del radicado 2600496700167 resolvió RA y se bloqueó al generar identidad común por BaseScopes:DA ausente. Las tres tablas seleccionadas conservan su hash antes/después. No es E2E positivo aprobado; falta configuración y cobertura real de respuesta/Workflow. Ver [ejecuciones](Evidencias/E2E-Datos-Existentes/).
+| Grupo | Casos | Alcance |
+|---|---:|---|
+| HTTP nuevo | 49 | TestServer Production, controller/service reales, persistencia doblada. Incluye repositorio de contexto real sobre motor doblado para probar propagación. |
+| Composición | 6 | Preserva handler anterior por instancia/factory/tipo en éxitos propios y rutas ajenas. |
+| Adaptador y regresión previa | 65 | Resolución/listado, contratos transversales y repositorio legacy. |
+| Identidad Workflow existente | 12 | Regresión de identidad y message raíz. |
 
-# Pruebas — resultado actual
+Se observaron HTTP 400/401/403/404/409/500, origen sin ID y con ID opcional, gabinetes/imágenes null, responsabilidad/empresa/área, inventario/ACL/límites, revocación, timeout conocido y causa desconocida, resultado fallido sin excepción con código motor real, fallo secundario, sanitización/canarios y correlación con logs. Estas suites con dobles no se presentan como E2E.
 
-**65 pruebas .NET aprobadas, cero fallos y cero omisiones**, con compilación de los proyectos referenciados: 22 casos del adaptador y 43 de regresión del resolutor, listado y envelope existentes. [Comando, casos, hashes, TRX y stdout](Evidencias/Adaptador/README.md). Se ajustaron los fixtures RA/WF para respetar sus combinaciones reales antes de la ejecución final.
+E2E real final: [resultado](Evidencias/E2E-Datos-Existentes/2026-12-18T04-38-35.689Z-2ddcdb/resultado.json), [comando](Evidencias/E2E-Datos-Existentes/2026-12-18T04-38-35.689Z-2ddcdb/comando.json), [entradas](Evidencias/E2E-Datos-Existentes/2026-12-18T04-38-35.689Z-2ddcdb/entradas-http.json), [salidas](Evidencias/E2E-Datos-Existentes/2026-12-18T04-38-35.689Z-2ddcdb/salidas-http.json), [antes](Evidencias/E2E-Datos-Existentes/2026-12-18T04-38-35.689Z-2ddcdb/tablas-antes.json), [después](Evidencias/E2E-Datos-Existentes/2026-12-18T04-38-35.689Z-2ddcdb/tablas-despues.json). Un login real, 11 intercambios, API completa Production, sin mocks ni base clonada; runner reutiliza autenticación/cliente HTTP/lectura SQL existentes. SQL del runner solo SELECT.
 
-Estas pruebas usan dobles de interfaces y cubren autorización previa al listado, campos canónicos, contexto incompleto, data null, errores legacy, cadena de excepción y cancelación. No son E2E ni certifican la ACL/coverage de la futura API. No se ejecutó SQL de aplicación ni se inició un host del nuevo endpoint. Los avisos de compilación existentes están en stdout; no se afirma una compilación sin warnings.
+Radicación usa 2500466700035, CORRESPO y scope existente scrum451-e2e-1793142425288-d895ef. Respuesta positiva usa fila 671; la exploración de fila 765 devolvió 404 por contexto no resoluble y se conserva separada como descubrimiento de fixture, sin forzar un estado válido. Workflow usa una tarea activa realmente asignada, registrada en las entradas. Comparación de snapshots seleccionados del caso principal; no se afirma auditoría global ni ausencia de cambios de sesión derivados del login.
 
-## Cobertura pendiente
-
-Controller/request, serialización AppResponses y DI modular están implementados y cubiertos por los casos HTTP actuales. La lectura preparada corresponde a fases posteriores; E2E positivo y revisión final siguen pendientes. La batería ERR-01..08 deberá verificar causa conocida/desconocida, sanitización antes de truncado, correlación y compatibilidad. La serialización del resultado interno solo prueba JsonIgnore y no acredita respuesta HTTP.
-
-[Inventario E2E reutilizable](Pruebas/Inventario-E2E.md). La ejecución real futura debe conservar entradas/salidas saneadas, comandos, login y estado de tablas cuando se modifiquen. Clasificar cualquier JWT/fixture sintético. Un skipped, regex o ejemplo no acredita E2E real.
+Los intentos anteriores permanecen en Evidencias/E2E-Datos-Existentes. El último resultado sustituye sus bloqueos como estado vigente; no se reescriben resultados históricos. No se ejecutó OCR ni se valida lectura preparada fuera del alcance de esta fase.

@@ -1,13 +1,9 @@
-## Base HTTP incorporada
+# Cambios técnicos
 
-Un único controller POST y frontera MVC propia; módulo DI conserva handler anterior. DTOs públicos en MiApp.DTOs; proyección del esquema existente en MiApp.Models; lectura QueryOptions en MiApp.Repository. Service consulta/autoriza RA, Workflow o respuesta, reutiliza listado legacy y ACL común, genera identidad opaca del núcleo y devuelve partial/empty sin OCR. Las funciones y rutas están en 04-Funciones-Resumen.md. No se ejecutó DDL, CI ni cambios a configuraciones personales.
+Controller/frontera/autorización propia y DI modular en DocuArchi.Api; contratos en MiApp.DTOs; proyección de lectura de ra_respuesta_radicado en Models; consulta parametrizada en Repository; orquestación, adaptador y errores en Services. Program solo invoca la extensión del módulo. No se agregaron paquetes ni tablas.
 
-# Cambios técnicos — entrega interna
+La respuesta autorizada se resuelve antes del listado. Si contiene Workflow, se acredita esa tarea; si falta gabinete sin Workflow, se reutiliza Radicación acreditada. Gabinete e imagen pueden ser null en la tabla. La referencia positiva de imagen se contrasta contra inventario completo; los campos *_RESPUESTA nunca sustituyen los de origen.
 
-Implementado en MiApp.Services: SolicitudDocumentalConsultaAdapter, su interfaz y el resultado interno ResultadoConsultaDocumentosSolicitud. Se conservan las dependencias existentes y se añade una clase con dos colaboradores, sin SQL ni paquetes nuevos. [Fuente y pruebas](Evidencias/Adaptador/README.md).
+Se corrigió la pérdida de Cause/ErrorCode en el repositorio de contexto y de excepción en identidad Workflow, conservando firmas, constructor del record y message raíz. Se retiró el AppError.Message crudo de ese catch. La causa queda privada JsonIgnore; el diagnóstico público usa códigos/descripciones controlados y mecanismos existentes.
 
-El adaptador valida entrada interna/paginación positiva, delega contexto RA/WF en el resolutor canónico y solo consulta el listado tras éxito con datos. Construye un DTO legacy nuevo con gabinete/campo/radicado resueltos, documentsOnly, filtros estructurados vacíos y paginación explícita. No invoca preparación ni lector físico.
-
-Los resultados legacy y las causas originales quedan en memoria con JsonIgnore. Fallos o data null no se convierten en empty. La cancelación se propaga; el listado no admite token y su ejecución en vuelo no puede cancelarse mediante esta firma. El resultado interno no representa AppResponses de la futura API.
-
-D-01, controller, request público, DI HTTP, cobertura/ACL pública y lectura preparada siguen pendientes. No se afirma que este adaptador autorice por sí solo todos los documentos del listado ni que sus totales se puedan publicar.
+ACL antes de identidades/conteos, inventario máximo 200 y salida máxima 100; revalidación antes de entregar. El campo de relación es ENLASE acreditado por metadatos. Las dependencias históricas sin token no garantizan cancelar SQL ya en vuelo.

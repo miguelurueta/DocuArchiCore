@@ -1,3 +1,5 @@
+> Evidencia documental histórica de la entrega parcial del adaptador. Para el estado implementado actual consultar [README](../README.md), el contrato y las pruebas finales. Las tareas pendientes mencionadas abajo pertenecen a ese momento anterior.
+
 # Inventario inicial E2E — inspección estática
 
 Rutas relativas a la raíz del coordinador. Huellas en [inventario-estatico.json](../Evidencias/Refinamiento/inventario-estatico.json). Ningún caso se ha ejecutado para SCRUM-431.

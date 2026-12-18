@@ -2,10 +2,10 @@ SCRUM-431 - FLUJO TECNICO TEXTUAL DE LA BASE HTTP
 ================================================
 
 Estado: codigo HTTP implementado en working tree; sin publicacion final.
-111 pruebas aprobadas (40 HTTP Production con dobles + 6 composicion/DI + 65 previas).
-E2E real separado: login y RA ejecutados; positivo bloqueado por BaseScopes:DA.
+132 pruebas aprobadas (49 HTTP Production con dobles + 6 composicion/DI + 65 previas + 12 Workflow).
+E2E real separado: 1 login real y 11 intercambios; RA/WF/respuesta positivos; snapshots seleccionados sin cambios.
 No hay lector de texto preparado integrado en esta fase; no se emite ready.
-Fuente contractual: 05-Contratos-Api.md. Huellas: Evidencias/Base-Http/resultado.json.
+Fuente contractual: 05-Contratos-Api.md. Huellas actuales: Evidencias/Continuacion-Final/resultado.json.
 
 A. CLIENTE -> AUTENTICACION -> MVC -> CONTROLLER
 ----------------------------------------------
@@ -87,13 +87,15 @@ B. SERVICIO PRINCIPAL: VALIDACION Y SELECCION DEL ORIGEN
   Construye ContextoDocumentalRequest interno con actor/alias del servidor;
   nunca admite alias/gabinete/usuario/filtros del body.
                                    v
+  Si hay respuesta autorizada: ResolverGabineteRespuestaAsync ANTES de listar,
+  para todos los origenes; ver D. No exige origen documental no-null.
   [DEC] origen GESTION_RESPUESTA?
     NO -> SolicitudDocumentalConsultaAdapter:
       ConsultarDocumentosRelacionadosSolicitudAsync(contexto,1,201,token).
       RA/WF resueltos antes de listado; detalles heredados 1..5 abajo.
-      [DEC] habia PK opcional y gabinete no coincide con fila autorizada?
+      [DEC] habia PK opcional y gabinete no coincide con contextoRespuesta resuelto?
         SI -> SOL_CTX_REFERENCE_CONFLICT HTTP 409; FIN.
-    SI -> ResolverGabineteRespuestaAsync(...), detalle D.
+    SI -> usa contextoRespuesta previamente resuelto, detalle D.
       -> mismo IListaDocumentosRadicadosRepository existente:
         SolicitaDocumentosRelacionadosAsync(requestLegacy,aliasServidor).
         Gabinete/campo/radicado del contexto acreditado; page=1,size=201;
@@ -136,18 +138,26 @@ C. FUENTE ADICIONAL ra_respuesta_radicado: AUTORIZACION REAL
 D. GABINETE DE RESPUESTA Y WORKFLOW PERSISTIDO
 --------------------------------------------
   ResolverGabineteRespuestaAsync(respuesta,contextoInterno,token):
-  [DEC] GABINETE origen identificador [A-Za-z0-9_]{1,80}, ID_IMAGEN>0 y
+  gabinete inicial = GABINETE de origen; puede ser null.
+  [DEC] tarea>0 O ruta>0 persistidas?
+    SI -> ambas positivas y tarea<=int.MaxValue; sino conflicto HTTP 409.
+      contextos.ResolveAsync(actor with source WORKFLOW, Tipo=null,
+      ruta/tarea persistidas y mode GESTION_RESPUESTA, token).
+    NO -> [DEC] gabinete origen vacio/blanco?
+      SI -> contextos.ResolveAsync(actor with source RADICACION, Tipo=null,
+        ruta/tarea/mode=null, token). Usa radicador del servidor.
+      NO -> usa gabinete persistido; no exige una fila RA ni inventa tarea.
+  [DEC] se ejecuto resolutor?
+    Rechazo -> conserva Code y Causa; error HTTP del catalogo; no prueba
+      otro camino para esconder una tarea cerrada/no autorizada.
+    Data null, radicado distinto o gabinete informado discordante ->409.
+    Exito -> gabinete = el acreditado por el resolutor.
+  [DEC] gabinete identificador [A-Za-z0-9_]{1,80}, imagen no negativa y
     HasDocumentRelationFieldAsync(gabinete,alias,token) confirma ENLASE?
     NO -> GD_DOCUMENT_CONTEXT_CONFIGURATION_INVALID HTTP 500.
-  [DEC] la fila referencia tarea>0 o ruta>0?
-    SI -> ambas deben ser positivas y tarea<=int.MaxValue; sino HTTP 409.
-      ContextoDocumentalRadicadoService.ResolveAsync con source WORKFLOW,
-      ruta/tarea de persistencia y mode GESTION_RESPUESTA.
-      [DEC] resolver rechaza? -> mismo codigo disponible y causa preservada.
-      [DEC] gabinete/radicado resuelto difiere de la fila? -> HTTP 409.
-    NO -> responsabilidad Gestion ya acreditada; no inventa tarea Workflow.
-  Devuelve ContextoDocumentalRadicadoDto con gabinete origen/campo ENLASE,
-  radicado efectivo, SourceModule CONSULTA y documentsOnly.
+  ID_IMAGEN null o 0 es admitido; no se usa ID_IMAGEN_RESPUESTA.
+  Devuelve ContextoDocumentalRadicadoDto con gabinete acreditado, campo
+  ENLASE, radicado efectivo, SourceModule CONSULTA y documentsOnly.
 
 E. ACL, IDENTIDAD COMUN, LIMITES Y RESPUESTA
 -----------------------------------------
@@ -158,8 +168,8 @@ E. ACL, IDENTIDAD COMUN, LIMITES Y RESPUESTA
   [DEC] gabinete no acreditado/canonico distinto? -> SOL_CTX_FORBIDDEN 403.
   [DEC] total negativo o IDs repetidos en filas? -> configuracion 500.
   inventoryComplete = filas<=200 y TotalRecords==filas.Count.
-  [DEC] hay referencia respuesta, inventario completo y no contiene
-    ID_IMAGEN origen? -> conflicto 409; no declara empty ficticio.
+  [DEC] ID_IMAGEN origen>0, inventario completo y no contiene
+    ese ID_IMAGEN origen? -> conflicto 409; no declara empty ficticio.
   Para cada una de primeras 200 filas:
     [DEC] ID<=0 o ENLASE no coincide con radicado efectivo? -> 500.
     PuedeLeerDocumentoAsync(IdUsuarioDa,gabinete,ID,alias,token).
@@ -178,7 +188,7 @@ E. ACL, IDENTIDAD COMUN, LIMITES Y RESPUESTA
   Revalidar TODOS los IDs contados con PuedeLeerDocumentoAsync:
     NO -> 403 sin documentos/conteos en la salida de error.
   Si hubo respuesta: releer responsabilidad y comparar PK/radicado/gabinete/
-    documento/ruta/tarea; cambio ->409; source respuesta revalida gabinete/WF.
+    documento/ruta/tarea; cambio ->409; TODA fuente con respuesta revalida gabinete/radicado resuelto.
   Source RA/WF: ResolveAsync otra vez; rechazo se conserva o cambio ->409.
   Revalidar gabinete visible al final; revocacion ->403.
   documentsReturned = cantidad limitada; documentsWithFragments=0;
@@ -214,11 +224,16 @@ F. EXCEPCIONES Y DIAGNOSTICO
     Lista permitida de causas Storage de identidad; sanitizacion existente.
     Null donde no hay causa conocida. SecondaryFailureCount separado.
     Logs correlacionados sin excepciones, SQL ni contenido documental.
-  Limites heredados conocidos: ciertos fallos de identidad WF y consultas
-    de contexto pierden causa antes de llegar al adaptador; no se declara
-    preservacion global de causas que esas dependencias no entregan.
+  Propagacion corregida: motor Cause + ErrorCode -> InnerException/Data
+    en ContextoDocumentalRepository -> Causa del resultado interno
+    -> adaptador/servicio/factory -> diagnostico HTTP permitido.
+  Identidad Workflow fallida conserva excepcion interna JsonIgnore;
+    mantiene rechazo 403. Mensaje publico controlado, nunca ex.Message.
+  Un resultado sin excepcion conserva CodigoResultadoListado real.
+    Solo se clasifica causa existente; dependencias sin causa entregada
+    no permiten reconstruirla ni inventar un numero de proveedor.
 
-G. DETALLE DE DEPENDENCIAS REUTILIZADAS (CODIGO SIN MODIFICAR)
+G. DETALLE DE DEPENDENCIAS REUTILIZADAS (CON PROPAGACION DE CAUSA CORREGIDA)
 -----------------------------------------------------------
 Las secciones 1..5 siguientes documentan el adaptador/resolutores/listado
 heredados. Sus HttpStatus internos se traducen ahora por el catalogo de
@@ -404,8 +419,8 @@ la nueva frontera descrita arriba; no representan por si solos HTTP.
   Retorna QueryStatus.Ready al detalle 2; luego vuelve al adaptador.
 
   LIMITE ACTUAL: esta rama depende de ra_rad_estados_modulo_radicacion.
-  El caso aportado por el usuario, que solo existe en ra_respuesta_radicado,
-  no esta cubierto aqui. No hay fallback ya implementado a esa tabla.
+  Esta rama RA no consulta respuestas. La fuente adicional GESTION_RESPUESTA
+  se ejecuta por C/D; no sustituye RA/WF ni omite su autorizacion.
 
 4. RAMA WORKFLOW: IDENTIDAD, TAREA, ASIGNACION Y GABINETE
 -----------------------------------------------------
@@ -436,13 +451,13 @@ la nueva frontera descrita arriba; no representan por si solos HTTP.
       Fallo/data null/numero no positivo -> numero=null; no impide exito.
     Exito -> WorkflowInboxResolvedContextDto con usuario/grupo/ruta/
       nombreRuta/actividad/numeroLista.
-    Catch Exception -> success=false con AppError.Message=ex.Message
+    Catch Exception -> success=false, Message controlado; Causa interna JsonIgnore.
       en esta dependencia heredada. No es respuesta HTTP del nuevo endpoint.
                                 |
                                 v
   [DEC] identidad success=false o data=null?
     SI -> Deny("workflow_identity_not_resolved") -> Forbidden -> 403 interno.
-          Este paso no propaga los errores/causa de identidad al contexto.
+          Preserva Causa disponible de ResultadoIdentidadWorkflow al contexto; no copia errors crudos.
   [DEC] ruta acreditada de identidad distinta de request.IdRutaWorkflow?
     SI -> Deny("route_not_authorized") -> 403 interno.
                                 |

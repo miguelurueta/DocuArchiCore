@@ -2,7 +2,7 @@
 
 Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMultiRepoContext.ps1`.
 
-- Updated: 2026-12-17 19:24:33 -05:00
+- Updated: 2026-12-17 22:26:46 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Context source: openspec/context/multi-repo-context.md
 - Repositories found: 9
@@ -19,7 +19,7 @@ Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMu
 
 - DocuArchi.Api
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-  - Branch: main
+  - Branch: scrum-431-agente-redactor-respuesta-contratos
   - Remote(origin): https://github.com/miguelurueta/DocuArchi.Api.git
 - DocuArchi.Api.scrum205-local
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api.scrum205-local
@@ -39,15 +39,15 @@ Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMu
   - Remote(origin): https://github.com/miguelurueta/DocuArchiCore.Abstractions.git
 - MiApp.DTOs
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
-  - Branch: main
+  - Branch: scrum-431-agente-redactor-respuesta-contratos
   - Remote(origin): https://github.com/miguelurueta/MiApp.DTOs.git
 - MiApp.Models
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
-  - Branch: main
+  - Branch: scrum-431-agente-redactor-respuesta-contratos
   - Remote(origin): https://github.com/miguelurueta/MiApp.Models.git
 - MiApp.Repository
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-  - Branch: main
+  - Branch: scrum-431-agente-redactor-respuesta-contratos
   - Remote(origin): https://github.com/miguelurueta/MiApp.Repository.git
 - MiApp.Services
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services

@@ -28,7 +28,7 @@ Esta decisión aún no modifica el adaptador interno ni el endpoint. Los escenar
 
 Endpoint y DI modular implementados. Las pruebas suman 111 casos aprobados (40 HTTP Production con dobles, 6 composición y 65 previas); los commits locales y las huellas están en Evidencias/Base-Http. Los tres orígenes, validaciones y salida parcial real se detallan en 05-Contratos-Api.md y el TXT actualizado. No se integra un lector que abra originales ni se amplían fases de persistencia/extracción.
 
-El E2E hizo login real y resolvió el radicado 2600496700167; no pudo producir identidad común por BaseScopes:DA sin configurar. Solo se encontraron ámbitos sintéticos previos de SCRUM-509; no se eligió uno arbitrariamente. El usuario tiene pendiente decidir una clave estable; no se usa silencio como aprobación. Las tablas seleccionadas conservaron hashes. Falta repetir positivos y completar DOC/ERR antes de publicar.
+El E2E hizo login real y resolvió el radicado 2600496700167; no pudo producir identidad común por BaseScopes:DA sin configurar. Solo se encontraron ámbitos sintéticos previos de SCRUM-509; no se eligió uno arbitrariamente. Auditoría posterior: los aliases DA/WF/WFR están en User Secrets/Production y hay scopes persistidos. Se retira la propuesta de una clave nueva; corresponde cargar el mapeo de la clave existente adecuada al fixture. Las tablas seleccionadas conservaron hashes. Falta repetir positivos y completar DOC/ERR antes de publicar.
 
 ## Context
 
@@ -76,27 +76,23 @@ Fuente documental: Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/Co
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Topology template: none
 
-Allowed topology templates:
-- none
-- dto-service-api-core
+Final integration PR: DocuArchiCore
 
-Allowed values:
-- docs_only
-- single_repo
-- multi_repo_independent
-- multi_repo_compatible_sequence
-- multi_repo_breaking_sequence
-
-Final integration PR: pending
-
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | repo_build | none | local evidence; no CI |
+| 2 | MiApp.Models | implementation | repo_build | none | local evidence; no CI |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.Models | dependencies merged and local review |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository | dependencies merged and local review |
+| 5 | DocuArchi.Api | consumer | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository, MiApp.Services | dependencies merged and local HTTP/E2E evidence |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api | all dependency PRs merged; local reconstruction/DOC/ERR/LEG |
+
+La validación se ejecuta localmente; no se despachan workflows ni se usa CI. Full reconstruct es una reconstrucción local ligada a los commits finales, no un resultado atribuido antes de ejecutarla. El PR coordinador existente es 817; los PR satélite aún no se publicaron. No se requiere PR vacío en Abstractions.

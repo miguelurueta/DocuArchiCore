@@ -1,13 +1,11 @@
-# Riesgos, compatibilidad y dependencias
+# Riesgos y compatibilidad
 
-Estado: refinamiento.
+La preparación de texto no está integrada: partial y PREPARED_CONTEXT_NOT_INTEGRATED son intencionales. Empty solo sigue a inventario autorizado completo. La API no sustituye el OCR ni demuestra vigencia de extracciones.
 
-1. Identidad incompleta: idSolicitud aparece en ejemplos, pero la inspección no encontró un resolutor que lo vincule con seguridad a radicado/Workflow. Requiere respuesta del responsable antes de congelar el request o escribir tareas dependientes.
-2. Lector común y originales: StorageProcessingTextQueryService invoca la verificación de versión; StorageProcessingTextVersionService usa VerifySetAsync, que llega a StorageProcessingPhysicalManifest.VerifyAsync. Además el resultado inspecciona fuentes. Por tanto, llamar directamente al lector actual no demuestra la prohibición de originales del endpoint de solicitud. No cambiar el worker ni crear un extractor en esta entrega; delimitar la dependencia y el comportamiento de base sin preparación.
-3. El resolver histórico de SourceRef solo acepta sourceType historico y consulta documentos históricos. No anunciarlo como resolver terminado de solicitud.
-4. El envelope común usa agent-context-v1; el JSON solicitud-document-context-v2 del diseño es ilustrativo. Inspeccionar consumidores y documentar un mapeo compatible antes de fijar la versión pública.
-5. Counts/ACL: el listado legacy no demuestra por sí solo el filtrado de todos los conteos conforme al lector documental. Autorizar antes de selección, metadatos y cobertura.
-6. Los ejemplos de SQL ra_contex_solic_* no demuestran esquema instalado. Esta entrega no autoriza su aplicación ni una nueva tabla.
-7. Los repos hermanos no heredan AGENTS del coordinador. Cada traspaso deberá enlazar expresamente DOC, LEG y ERR, rutas y commits revisados.
+Se conserva RA/WF y el ID de respuesta opcional; no existe idSolicitud genérico. La autorización usa identidades distintas (Gestión, radicador, DocuArchi y Workflow), sin bypass de administrador. Una tarea cerrada o referencia discordante se rechaza y no cambia automáticamente de origen.
 
-La entrega interna añade el adaptador de Services, sin DI ni despliegue HTTP. Su reversión consiste en retirar ese componente y sus pruebas mientras no tenga consumidores; no hay rollback de datos. Las configuraciones personales de API se verificaron sin cambios.
+El inventario está acotado a 200 y la salida a maxDocuments; incompleto nunca se presenta como total global. La firma legacy de listado no permite cancelar SQL en vuelo. No se reconstruyen causas que una dependencia no entregue.
+
+La configuración permanente debe conservar el mapeo BaseScopes propio del despliegue. Para la prueba aislada se reutilizó una clave persistida vinculada al documento; no se dejó una clave nueva ni se modificaron configuraciones personales. No se requiere SQL de instalación/rollback para esta base; rollback de código por repos dependientes en orden inverso tras revisar consumidores.
+
+La nueva frontera es local a este endpoint. Se preservan handlers anteriores, firmas públicas y message raíz de identidad Workflow. El mensaje crudo de proveedor en su error se reemplazó por uno controlado y se conserva causa interna; regresión existente y HTTP Production ejecutadas.
