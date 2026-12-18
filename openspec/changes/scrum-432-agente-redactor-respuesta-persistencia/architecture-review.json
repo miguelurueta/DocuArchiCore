@@ -2,8 +2,8 @@
   "skill": "backend-architecture-review",
   "status": "passed",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-12-18T21:48:37.939Z",
-  "commitSha": "8cc0bd06608f8ac9db9e23ef6c40f28e74b58608",
+  "reviewedAtUtc": "2026-12-18T21:54:50.118Z",
+  "commitSha": "bad1e06e0163c46f9eedadef8e31beada297d42e",
   "requiredE2E": true,
   "e2eEvidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Evidencias/E2E-Persistencia/20261218T204101Z/resultado.json",
   "reason": "Revision local DOC/LEG/arquitectura vigente para persistencia interna. La integracion fue retomada por instruccion continua del usuario; estados CI/merge finales constan en orchestration-state.json y Evidencias/CI. No se deduce aprobacion de CI pendiente de este PASS local.",
@@ -230,9 +230,9 @@
   "explanation": "Capas separadas, interfaces propias en archivo de implementacion, comandos internos sin DTO HTTP inventado, QueryOptions parametrizado, motor existente ampliado sin modificar borrado historico, atomicidad de cinco tablas, identidad comun y scope, CAS/idempotencia, auditoria anterior y cursor monotono. MySQL real con DML sobre scope propio, sin DDL; documentado limite de referencias fixture y dependencias upstream. Normas DOC/LEG/ERR traspasadas expresamente. No se migran APIs ni se cambian workflows.",
   "documentationReview": {
     "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Evidencias/validacion-documental.json",
-    "sha256": "6d32afde491dd8e9188b23bd34837fd6481e6b725d7f6f88a9a39a20635697bd",
+    "sha256": "bb7704942c4b8adf27dc4ec3ddfbac5c7a4c9ea8b89f420a06cd96c8f870362e",
     "sourceDigest": "aaa28a80f9282ea15d6ffda3f69b0fc48bd9e712db9345dbc3b1237d37d8d4c2",
-    "fingerprint": "92db9d25ed722d3f78523c628a8ebbed2230855ac55d0103d4fab9c468c2b5a2",
+    "fingerprint": "35966bcbfa3e45d25a11393e9174fffe59dba0714848711d0b8939810a438c24",
     "status": "passed"
   },
   "implementationCommits": [
