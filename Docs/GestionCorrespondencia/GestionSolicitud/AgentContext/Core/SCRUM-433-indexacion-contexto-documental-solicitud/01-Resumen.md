@@ -16,8 +16,8 @@ Las entradas/salidas HTTP, parámetros SQL y tablas antes/durante/después está
 
 ## Integración y controles pendientes
 
-Models, Repository, Services y Api contienen 39 fuentes productivas; Core contiene pruebas, runners y documentación. DTOs y Abstractions mantienen su código. Models #158, Repository #242 y Services #352 están integrados con CI aprobada para sus commits; Api #279 tiene CI aprobada para su commit y espera autorización de integración. Los pasos de pruebas de solución de esas CI aprobadas se omitieron por configuración; las pruebas funcionales/E2E están acreditadas por separado.
+Models, Repository, Services y Api contienen 39 fuentes productivas; Core contiene pruebas, runners y documentación. DTOs y Abstractions mantienen su código. Models #158, Repository #242 y Services #352 están integrados con CI aprobada para sus commits; Api #279 también está integrada con CI aprobada. Los pasos de pruebas de solución de esas CI aprobadas se omitieron por configuración; las pruebas funcionales/E2E están acreditadas por separado.
 
-DOC local pasó con 851 símbolos, 121 diagramas y 243 artefactos visuales vigentes; LEG Verify aprobó 117 miembros y las 56 referencias ERR verificadas conservan su integridad. La revisión arquitectónica global sigue bloqueada hasta completar integración de Api, manifiesto y reconstrucción final inmutable de Core. Estado: 60/65 tareas. [Integración y evidencia por repositorio](36-Integracion-Y-CI.md).
+DOC local pasó con 851 símbolos, 121 diagramas y 243 artefactos visuales vigentes; LEG Verify aprobó 117 miembros y las 56 referencias ERR verificadas conservan su integridad. La revisión arquitectónica global sigue bloqueada hasta completar manifiesto y reconstrucción final inmutable de Core. Estado: 60/65 tareas. [Integración y evidencia por repositorio](36-Integracion-Y-CI.md).
 
 Antecedentes: [SCRUM-431](../SCRUM-431-base-contratos-contexto-documental/README.md) y [SCRUM-432](../SCRUM-432-persistencia-contexto-documental-solicitud/README.md). Las evidencias anteriores conservan el alcance y los límites de su ejecución; los resultados posteriores no reescriben sus snapshots.

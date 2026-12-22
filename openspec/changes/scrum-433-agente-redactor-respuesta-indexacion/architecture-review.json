@@ -47,7 +47,7 @@
       "id": "433-CI",
       "severity": "blocking",
       "task": "9.12",
-      "description": "CI de los cuatro satélites aprobada para los commits revisados. Models, Repository y Services integrados con árboles equivalentes. Api #279 pendiente de autorización de merge; Core mantiene revisión inmutable, manifiesto y reconstrucción final pendientes.",
+      "description": "Los cuatro satélites están integrados con CI aprobada y árboles equivalentes a los commits revisados. Core conserva revisión inmutable, manifiesto, reconstrucción y CI final pendientes.",
       "status": "pending"
     },
     {
@@ -1299,8 +1299,8 @@
       "sha256": "6f77e0b6d66c184b52aa7ef5d8fec3bbb38aa03aab87a931e359fb9c364cdf41"
     },
     "latestCommittedSourcesReport": {
-      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Publicacion/documentacion-integracion-api.json",
-      "sha256": "a82ae06ef8a78fcd7a87654908e19cb26678096039e27dd7c5342c2bcb98886a"
+      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Publicacion/documentacion-pre-core.json",
+      "sha256": "97d260a4e88c6242ba7b378ce9e6cad4ebff5e4bd881d54057aa536049214d7b"
     }
   },
   "officePreflight": {
@@ -1449,7 +1449,7 @@
   },
   "integrationProgress35": {
     "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Publicacion/estado-integracion.json",
-    "sha256": "3723703d09b58a8ef2389f13fe5d98fb3982e3feb977bcdd69076572471e4ee9"
+    "sha256": "bffaf8da2a43764f2b321e72be3a4dd868489b711f4aafe8ae8921bab8b52d90"
   },
   "modelsMerge36": {
     "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-MiApp.Models/merge-autorizado.json",
@@ -1523,5 +1523,13 @@
       "sha256": "d9270eb31e351adac0c17a5015fce1a0ed6da12f3cdef1923e332d2952f51555"
     },
     "reason": "Resúmenes, inventario de repositorios y estados de integración contrastados con fuentes y evidencia real; históricos conservados. Sin cambios de producción o pruebas en esta continuación. Core mantiene revisión inmutable, manifiesto y reconstrucción final pendientes."
+  },
+  "apiMerge39": {
+    "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-DocuArchi.Api/merge-autorizado.json",
+    "sha256": "e43d01e41ceba42ac55ea8fe986a7e2f3a959d7707f854704644b76b91e65a42"
+  },
+  "coreCandidateLocalDocumentation39": {
+    "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Publicacion/documentacion-pre-core.json",
+    "sha256": "97d260a4e88c6242ba7b378ce9e6cad4ebff5e4bd881d54057aa536049214d7b"
   }
 }

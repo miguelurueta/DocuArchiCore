@@ -2,7 +2,7 @@
 
 ## Estado actual
 
-Models #158, Repository #242 y Services #352 integrados con CI aprobada. Api #279, commit `cf0723382b66f83c90ea4f21bb1437bb6c119af7`, [CI 51111746952](https://github.com/miguelurueta/DocuArchi.Api/actions/runs/51111746952) aprobada; lista para revisión, sin merge. Los pasos de pruebas de solución de las cuatro CI fueron omitidos por configuración; las pruebas funcionales y E2E locales conservan su evidencia propia. Core sigue pendiente de manifiesto y reconstrucción final inmutable.
+Models #158, Repository #242 y Services #352 integrados con CI aprobada. Api #279 integrada como `2e342162fc6406c8a630c6b6ffba43cb0fc2c7a2`, con [CI 51111746952](https://github.com/miguelurueta/DocuArchi.Api/actions/runs/51111746952) aprobada para `cf0723382b66f83c90ea4f21bb1437bb6c119af7`. Los pasos de pruebas de solución de las cuatro CI fueron omitidos por configuración; las pruebas funcionales y E2E locales conservan su evidencia propia. Core sigue pendiente de manifiesto y reconstrucción final inmutable.
 
 ## Historial de integración
 
@@ -29,3 +29,9 @@ Api [#279](https://github.com/miguelurueta/DocuArchi.Api/pull/279), commit `cf07
 ## Resultado CI de Api
 
 Ejecución 282 / run 51111746952 success para el SHA exacto del PR #279: reconstrucción, restauración y compilación aprobadas; pruebas de solución omitidas por configuración. [Resultado y pasos reales](Evidencias/CI-DocuArchi.Api/resultado-ci.json). No se realizó el merge de Api. Los resúmenes 01/07/README y la propuesta se actualizaron para reflejar la aceptación real y diferenciar resultados históricos; no cambió producción ni se repitieron mutaciones E2E.
+
+## Api integrada; candidato de reconstrucción Core
+
+Autorización del usuario aplicada a Api #279: merge `2e342162fc6406c8a630c6b6ffba43cb0fc2c7a2`. Fetch, ancestry y árbol equivalentes al commit de CI acreditados. [Evidencia del merge](Evidencias/CI-DocuArchi.Api/merge-autorizado.json). Los cuatro satélites productivos están integrados; Core conserva sus cambios y la evidencia local en la rama de SCRUM-433.
+
+Se prepara un candidato de validación en el PR existente Core #822: fuente coordinadora fijada a su commit funcional en esa rama y seis dependencias fijadas a revisiones integradas de main. El CI consumirá esa unidad, no los checkouts con configuración privada ni el manifiesto histórico de SCRUM-432. La aprobación arquitectónica global, orchestrate:publish y el merge/cierre siguen pendientes hasta el resultado real de reconstrucción.

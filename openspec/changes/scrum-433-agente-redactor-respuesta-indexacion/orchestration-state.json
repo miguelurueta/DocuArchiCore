@@ -6,7 +6,7 @@
   "flowRunId": "e1d9745a3a694a0a82e47bc039896d18",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-18T22:51:15.5312601Z",
-  "updatedAtUtc": "2026-12-22T16:52:47.350Z",
+  "updatedAtUtc": "2026-12-22T19:23:37.325Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -22,7 +22,7 @@
       "pr": {
         "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/279",
         "number": 279,
-        "state": "pr_created"
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
@@ -31,16 +31,16 @@
         "dependencySha": "808c7436df022b53a98a90225b54a0f148a397a8",
         "lastCheckedAtUtc": "2026-12-22T16:52:47.350Z",
         "errorCode": "",
-        "nextAction": "Api #279 lista para revisión, CI aprobada para su commit; integración pendiente de autorización.",
+        "nextAction": "Api integrada con CI aprobada; continuar reconstrucción inmutable de Core.",
         "validatedCommit": "cf0723382b66f83c90ea4f21bb1437bb6c119af7"
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "2e342162fc6406c8a630c6b6ffba43cb0fc2c7a2",
+        "mergedAtUtc": "2026-12-22T19:21:47Z"
       },
       "opsNew": "pending",
       "opsArchive": "pending",
-      "status": "ci_passed"
+      "status": "merged"
     },
     {
       "name": "DocuArchiCore",
@@ -66,7 +66,7 @@
         "dependencySha": "",
         "lastCheckedAtUtc": "",
         "errorCode": "",
-        "nextAction": "Completar aceptación/arquitectura/documentación; publicar commits y ejecutar CI remota antes de merge."
+        "nextAction": "Fijar manifiesto de siete repositorios, publicar candidato en PR822 y ejecutar reconstrucción/CI final antes de aprobación global."
       },
       "merge": {
         "sha": "",
@@ -74,8 +74,9 @@
       },
       "opsNew": "pending",
       "opsArchive": "pending",
-      "status": "todo",
-      "localFunctionalCommit": "c4f3cf4bccebc816d08135a1278e1a0c969e437b"
+      "status": "validating",
+      "localFunctionalCommit": "c4f3cf4bccebc816d08135a1278e1a0c969e437b",
+      "finalSnapshotCommitPending": true
     },
     {
       "name": "DocuArchiCore.Abstractions",

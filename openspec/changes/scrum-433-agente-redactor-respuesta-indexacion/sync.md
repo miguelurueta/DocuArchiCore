@@ -12,8 +12,8 @@ Use this template at the start of each Jira ticket (`SCRUM-433`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | Registro scoped de los nuevos servicios y repositorios en la extensión del módulo. | pending | https://github.com/miguelurueta/DocuArchi.Api/pull/279 | pending | ci_passed |
-| DocuArchiCore | yes | implementation_required | Pruebas, runners reutilizados, documentación y coordinación de la reconstrucción final. | completed | https://github.com/miguelurueta/DocuArchiCore/pull/822 | pending | implementing |
+| DocuArchi.Api | yes | implementation_required | Registro scoped de los nuevos servicios y repositorios en la extensión del módulo. | pending | https://github.com/miguelurueta/DocuArchi.Api/pull/279 | pending | merged |
+| DocuArchiCore | yes | implementation_required | Pruebas, runners reutilizados, documentación y coordinación de la reconstrucción final. | completed | https://github.com/miguelurueta/DocuArchiCore/pull/822 | pending | validating |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
@@ -145,3 +145,7 @@ Usuario autorizó Services #352. Revalidados commit `0a51b529a0900ea428b94953356
 ## CI de Api aprobada
 
 Api #279, commit `cf0723382b66f83c90ea4f21bb1437bb6c119af7`, ejecución 51111746952 success: reconstrucción/restauración/compilación aprobadas y tests de solución omitidos por configuración. PR lista para revisión; merge pendiente de autorización. Los cuatro satélites tienen CI aprobada; Core conserva revisión/manifiesto/reconstrucción final pendientes. 60/65 tareas.
+
+## Api integrada y preparación de Core
+
+Merge autorizado de Api #279: `2e342162fc6406c8a630c6b6ffba43cb0fc2c7a2`, SHA validado `cf0723382b66f83c90ea4f21bb1437bb6c119af7`, CI 51111746952 success. Fetch, ancestry y comparación de árboles aprobados; configuraciones privadas conservadas. Los cuatro satélites están integrados. Se prepara candidato de CI en el PR existente de Core #822 con manifiesto de siete revisiones. El candidato no equivale a orchestrate:publish aprobado ni a merge/cierre; la revisión global sigue bloqueada hasta reconstrucción/CI final.
