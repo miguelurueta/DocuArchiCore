@@ -1602,9 +1602,10 @@
   "coreValidationCandidate40": {
     "commit": "5b2f3f079d7be6226f0b04eed6e755900416ff95",
     "manifestPath": "openspec/changes/scrum-433-agente-redactor-respuesta-indexacion/build-manifest.json",
-    "status": "pending_remote_ci",
+    "status": "passed",
     "reason": "La nueva unidad incluye helper/pruebas y transporte entre workflows, sin modificar las seis revisiones integradas.",
-    "globalApproval": false
+    "globalApproval": false,
+    "runId": "51154627350"
   },
   "coreImmutableValidation40": {
     "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-Core/Unidad-Validada-40/resultado-ci.json",
@@ -1637,5 +1638,13 @@
       "sha256": "801fe301469203861dae66573bc83e8bfdaa1f174004ab2ce48f9997ba9531e2"
     },
     "finalCommitBindingPending": true
+  },
+  "coreFinalSnapshotCandidate41": {
+    "commit": "0b69d2b355a9dd5bf53579cb4d3f7ee0282e29bd",
+    "sourceCodeIdenticalTo": "5b2f3f079d7be6226f0b04eed6e755900416ff95",
+    "manifestPath": "openspec/changes/scrum-433-agente-redactor-respuesta-indexacion/build-manifest.json",
+    "status": "pending_remote_ci",
+    "reason": "Cierre de tareas no terminales, evidencia y especificación del transporte; no cambia código ejecutable.",
+    "mergeApprovalPending": true
   }
 }

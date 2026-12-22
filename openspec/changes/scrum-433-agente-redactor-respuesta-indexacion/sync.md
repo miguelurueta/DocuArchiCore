@@ -13,7 +13,7 @@ Use this template at the start of each Jira ticket (`SCRUM-433`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | implementation_required | Registro scoped de los nuevos servicios y repositorios en la extensión del módulo. | pending | https://github.com/miguelurueta/DocuArchi.Api/pull/279 | pending | merged |
-| DocuArchiCore | yes | implementation_required | Pruebas, runners reutilizados, documentación y coordinación de la reconstrucción final. | completed | https://github.com/miguelurueta/DocuArchiCore/pull/822 | pending | validating |
+| DocuArchiCore | yes | implementation_required | Pruebas, runners reutilizados, documentación y coordinación de la reconstrucción final. | completed | https://github.com/miguelurueta/DocuArchiCore/pull/822 | pending | ci_pending |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
@@ -153,3 +153,7 @@ Merge autorizado de Api #279: `2e342162fc6406c8a630c6b6ffba43cb0fc2c7a2`, SHA va
 ## Unidad Core de código aprobada
 
 CI51154627350ytooling51154627380success; funcional5b2f3f079,head09ba53750,unidadc371de1f. Siete revisiones ycuatro perfiles/gate verificados contra atestación ypreflight.9.15confirmada,7.2/7.4/9.12registradas contra código probado;64/66tareas, terminales8.1/8.2pendientes. Evidencias yentrega en38-Entrega-Y-Validacion-Final.md. Se requiere validar el snapshot posterior de cierre; sin merge Core.
+
+## Snapshot de cierre fijado
+
+Coordinador `0b69d2b355a9dd5bf53579cb4d3f7ee0282e29bd`; seis dependencias sin cambios y código ejecutable idéntico a5b2f3f079.64/66tareas: solo terminales8.1/8.2diferidas por plantilla. Se liga la revisión al commit de metadatos y se ejecuta CI del snapshot final antes de merge.
