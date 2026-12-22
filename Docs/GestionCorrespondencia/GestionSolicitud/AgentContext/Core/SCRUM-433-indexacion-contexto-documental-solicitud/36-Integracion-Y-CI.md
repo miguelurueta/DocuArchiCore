@@ -1,5 +1,11 @@
 # Integración y CI de SCRUM-433
 
+## Estado actual
+
+Models #158, Repository #242 y Services #352 integrados con CI aprobada. Api #279, commit `cf0723382b66f83c90ea4f21bb1437bb6c119af7`, [CI 51111746952](https://github.com/miguelurueta/DocuArchi.Api/actions/runs/51111746952) aprobada; lista para revisión, sin merge. Los pasos de pruebas de solución de las cuatro CI fueron omitidos por configuración; las pruebas funcionales y E2E locales conservan su evidencia propia. Core sigue pendiente de manifiesto y reconstrucción final inmutable.
+
+## Historial de integración
+
 MiApp.Models #158 integrado como `80ef130b6d8269de13663deed2429275430db209`, CI 51064610346 aprobada. MiApp.Repository #242 integrado con autorización del usuario como `79fe934c705734be372f7243f0062ae31f6600f5`, CI 51089395474 aprobada. Ambos árboles de main coinciden con los respectivos commits validados. Los pasos de pruebas de solución fueron omitidos por configuración; las pruebas funcionales y E2E locales se acreditan en documentos anteriores.
 
 Services [#352](https://github.com/miguelurueta/MiApp.Services/pull/352), commit `0a51b529a0900ea428b94953356a6ce60b4860de`, CI [51098693994](https://github.com/miguelurueta/MiApp.Services/actions/runs/51098693994) aprobada: reconstrucción, restauración y compilación correctas. Pruebas de solución omitidas por configuración. PR listo para revisión; integración a main pendiente de autorización. Su base main conserva el mismo árbol revisado de SCRUM-431.
@@ -13,3 +19,13 @@ Evidencias: [merge Repository](Evidencias/CI-MiApp.Repository/merge-autorizado.j
 LEG Verify volvió a aprobar los 117 miembros con las bases originales fijadas, pese al avance de main. Las 56 referencias de código, pruebas y resultados ERR siguen vigentes. Se contrastaron las aserciones de HTTP serializado, causa conocida/desconocida/secundaria, sanitización, correlación y Production con el código. ERR-03 se precisó: el test del indexador exige una causa interna no nula; la inspección acredita el paso de la causa y no se atribuye al test una comparación de identidad que no ejecuta. Sin cambio de producción ni nuevas pruebas. [LEG](Evidencias/Publicacion/legibilidad-integracion.json), [referencias ERR](Evidencias/Publicacion/referencias-errores-api-integracion.json).
 
 [Resultado CI de Services](Evidencias/CI-MiApp.Services/resultado-ci.json): ejecución 362 / run 51098693994 success para el SHA exacto del PR #352. No se realizó su merge.
+
+## Services integrado y CI de Api
+
+Autorización del usuario aplicada a Services #352: merge `808c7436df022b53a98a90225b54a0f148a397a8`, CI 51098693994 aprobada para `0a51b529a0900ea428b94953356a6ce60b4860de`. Fetch local, ancestry y comparación de árboles aprobados: main conserva el código de las pruebas acreditadas. [Evidencia del merge](Evidencias/CI-MiApp.Services/merge-autorizado.json).
+
+Api [#279](https://github.com/miguelurueta/DocuArchi.Api/pull/279), commit `cf0723382b66f83c90ea4f21bb1437bb6c119af7`: CI [51111746952](https://github.com/miguelurueta/DocuArchi.Api/actions/runs/51111746952) en ejecución. Tres archivos de DI/workers; configuración privada excluida. Su main conserva el mismo árbol base revisado; el PR incluye los enlaces de las normas y evidencias exigidas. [Estado inicial de CI](Evidencias/CI-DocuArchi.Api/estado-inicial.json). No se declara CI aprobada ni merge de Api; manifiesto y reconstrucción final de Core pendientes.
+
+## Resultado CI de Api
+
+Ejecución 282 / run 51111746952 success para el SHA exacto del PR #279: reconstrucción, restauración y compilación aprobadas; pruebas de solución omitidas por configuración. [Resultado y pasos reales](Evidencias/CI-DocuArchi.Api/resultado-ci.json). No se realizó el merge de Api. Los resúmenes 01/07/README y la propuesta se actualizaron para reflejar la aceptación real y diferenciar resultados históricos; no cambió producción ni se repitieron mutaciones E2E.

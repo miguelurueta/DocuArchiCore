@@ -31,11 +31,11 @@ SCRUM-431 devuelve metadata autorizada sin preparar contexto. SCRUM-432 aporta p
 
 - PR coordinador: https://github.com/miguelurueta/DocuArchiCore/pull/822.
 - Referencia multi-repo: openspec/context/multi-repo-context.md. Regenerar antes de cambios cruzados.
-- Repos con código: Services, Repository y Api; Core contiene pruebas/runners/documentación. Models y DTOs conservan sus contratos sin cambios de producción.
+- Repos con código productivo: Models, Repository, Services y Api (39 fuentes). Core contiene pruebas/runners/documentación. DTOs y Abstractions conservan su código.
 - Documentacion propia: Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/10-Exploracion-Y-Plan.md.
 - Aplicar AGENTS.md, DOC-01..08/radiografia-v1 y ERR-01..08 segun aplicabilidad; transportarlos explicitamente en traspasos a hermanos.
-- Ampliación autorizada de alcance: tarea 9.13 para conservar procedencia de página desde el productor OCR hasta chunks/referencias/índice. La causa observada está en OcrTextChunkService.BuildChunks, que actualmente no asigna PageNumber. Implementación y pruebas de página pendientes; el E2E anterior conserva su alcance de texto/versiones/referencias.
-- Estado: base implementada; 131 pruebas focales/regresión y dos integraciones MySQL aprobadas. No se ejecutó DDL, CI remota ni E2E completo con workers. IdSolicitud interno nullable usa la fila de respuesta acreditada según aclaración del usuario; RA/WF siguen admitidos sin esa referencia.
+- Ampliación autorizada de alcance: tarea 9.13 completada. El productor y OcrTextChunkService.BuildChunks conservan la página acreditada hasta chunks/referencias/índice; procedencia desconocida permanece null. Pruebas de una/múltiples páginas y E2E real hasta el índice acreditadas en documentos 14, 15, 19 y 21. Los E2E anteriores mantienen el alcance de sus snapshots.
+- Estado inicial (histórico): base implementada; 131 pruebas focales/regresión y dos integraciones MySQL aprobadas. No se ejecutó DDL, CI remota ni E2E completo con workers. IdSolicitud interno nullable usa la fila de respuesta acreditada según aclaración del usuario; RA/WF siguen admitidos sin esa referencia.
 
 
 ## Aclaración vinculante del usuario: campos válidos de respuesta
@@ -50,8 +50,12 @@ Se reutilizan OcrWorkerHostedService y OfficeWorkerHostedService. La admisión i
 
 E2E real vigente: contexto30/evento254, dos PDFs existentes, recuperación automática antes de otra llamada manual, cinco fragmentos/10.906caracteres y páginas1–4 del OCR141 verificadas. 249regresiones,53focales,7unitarias de host/Office y1aceptación MySQL controlada aprobadas; no sumar baterías solapadas. Evidencias y límites en Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/21-Admision-Y-Reconciliacion.md.
 
-Pendientes: Office/multiarchivo real, invalidaciones de negocio E2E, revisión documental/arquitectónica de commits, CI remota por todos los repos con código y reconstrucción inmutable. Sin publicación, merge ni cierre. Integración transversal de productores/lectores en454;434/435conservan lectura preparada.
+Estado histórico de esa etapa: Office/multiarchivo e invalidaciones E2E aún pendientes entonces. La aceptación se completó después en documentos 26, 27, 30, 33 y 35; consultar el estado actual de integración en 36-Integracion-Y-CI.md. Integración transversal de productores/lectores en454;434/435conservan lectura preparada.
 
 ## Corrección autorizada de perfiles por procesador
 
 Alcance y traspaso LEG/DOC/ERR: Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/25-Implementacion-Perfiles-Por-Procesador.md. Perfil Office explícito, huella separada, bloqueo y recuperación coherentes; OCR conserva huella y JSON históricos. Sin DDL ni perfiles OCR ficticios. Validación administrativa conserva DTO/claims/códigos y se prueba en Production; E2E real8019 hasta índice. Contexto vigente: openspec/context/multi-repo-context.md.
+
+## Estado actual de aceptación e integración
+
+9.9 y correcciones de páginas/perfiles completadas con E2E reales (documentos 21, 26, 27, 30, 33 y 35). DOC local y LEG117 aprobados; 60/65 tareas. Models #158, Repository #242 y Services #352 integrados con CI aprobada. Api #279 con CI aprobada y merge pendiente de autorización; manifiesto, reconstrucción final inmutable y revisión arquitectónica global de Core pendientes. Los estados iniciales de las secciones anteriores conservan su contexto histórico. Ver 36-Integracion-Y-CI.md en la documentación del SCRUM.

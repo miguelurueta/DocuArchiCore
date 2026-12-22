@@ -1,8 +1,14 @@
-Implementación vigente: [perfiles Office/OCR y resultados reales](26-Resultado-Perfiles-Office-Y-Regresion.md).604 pruebas aprobadas/0fallos/59guardas omitidas,LEG112 y E2E Office/OCR reales aprobadas. Pendientes del SCRUM: multiarchivo mixto, invalidaciones de negocio E2E, revisión visual integral y CI/reconstrucción inmutable. Los documentos previos conservan resultados históricos de sus snapshots.
-
 # Pruebas vigentes — SCRUM-433
 
-Resultados de working tree, sin aprobación de commits/CI. Las baterías focal y regresión se solapan.
+## Estado de aceptación e integración
+
+E2E reales aprobadas: OCR multipágina (21), Office (26), multiarchivo (27), duplicados/tardíos y CAS (30), reemplazo/borrado (33), desvinculación/revocación con restitución (35). Última batería focal: 132 aprobadas/0 fallos; tres guardas del runner aprobadas. Las baterías anteriores se solapan y no se suman.
+
+DOC local aprobado (851 símbolos/121 diagramas/243 artefactos visuales), LEG Verify 117 miembros y 56 referencias ERR vigentes. Models #158, Repository #242 y Services #352 integrados con CI aprobada de reconstrucción/restauración/compilación; pruebas de solución omitidas por configuración. Api #279 tiene CI en ejecución; reconstrucción final inmutable de Core y aprobación global pendientes. [Entradas, salidas, SQL, tablas y restitución del caso 35](35-Aceptacion-Desvinculacion-Y-Revocacion-DotNet.md); [evidencia CI](36-Integracion-Y-CI.md).
+
+## Resultados históricos de la base de reconciliación (documento 21)
+
+La tabla siguiente conserva los resultados y límites de aquel snapshot. Las validaciones posteriores indicadas arriba la complementan; no representa el estado actual de CI o de revisión documental.
 
 | Validación | Resultado | Evidencia |
 |---|---|---|

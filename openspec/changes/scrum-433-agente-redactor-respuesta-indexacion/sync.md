@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-433`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | Registro scoped de los nuevos servicios y repositorios en la extensión del módulo. | pending | pendiente | pending | implementing |
+| DocuArchi.Api | yes | implementation_required | Registro scoped de los nuevos servicios y repositorios en la extensión del módulo. | pending | https://github.com/miguelurueta/DocuArchi.Api/pull/279 | pending | ci_passed |
 | DocuArchiCore | yes | implementation_required | Pruebas, runners reutilizados, documentación y coordinación de la reconstrucción final. | completed | https://github.com/miguelurueta/DocuArchiCore/pull/822 | pending | implementing |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | Caso de uso de indexación, disponibilidad persistida y envelopes internos compatibles con HTTP. | pending | pendiente | pending | implementing |
-| MiApp.Repository | yes | implementation_required | Preparación durable acotada, referencias sin texto, tarea WF y consulta exacta de eventos. | pending | https://github.com/miguelurueta/MiApp.Repository/pull/242 | pending | ci_running |
+| MiApp.Services | yes | implementation_required | Caso de uso de indexación, disponibilidad persistida y envelopes internos compatibles con HTTP. | pending | https://github.com/miguelurueta/MiApp.Services/pull/352 | pending | merged |
+| MiApp.Repository | yes | implementation_required | Preparación durable acotada, referencias sin texto, tarea WF y consulta exacta de eventos. | pending | https://github.com/miguelurueta/MiApp.Repository/pull/242 | pending | merged |
 | MiApp.Models | yes | implementation_required | Tipos internos de seguimiento y fencing, proyección compatible e identidad por procesador; cuatro fuentes productivas revisadas. | pending | https://github.com/miguelurueta/MiApp.Models/pull/158 | pending | merged |
 
 ## Operating Rule
@@ -38,7 +38,7 @@ Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
 - `DocuArchiCore` / `DocuArchiCore.Web`: only if coordinator or UI is in scope
 
 
-## Refinamiento de alcance SCRUM-433
+## Refinamiento inicial de alcance SCRUM-433 (histórico)
 
 Implementación definitiva: Models, Repository, Services y Api contienen código productivo; Core contiene pruebas, runners y documentación. El inventario vigente contiene 39 fuentes productivas. DTOs conserva contratos sin diff funcional y no requiere PR vacío. Contexto multi-repo regenerado; ramas de código creadas, commits y PR satélite pendientes.
 
@@ -137,3 +137,11 @@ Usuario autorizó Repository #242. Revalidados commit `52e6c392c660fa554da904ab2
 ## CI de Services aprobada
 
 Services #352, commit `0a51b529a0900ea428b94953356a6ce60b4860de`, ejecución 51098693994 success: reconstrucción/restauración/compilación aprobadas y tests de solución omitidos por configuración. PR listo para revisión; merge pendiente de autorización. Api y reconstrucción final de Core siguen pendientes. 60/65 tareas.
+
+## Integración autorizada de Services y CI de Api
+
+Usuario autorizó Services #352. Revalidados commit `0a51b529a0900ea428b94953356a6ce60b4860de` y CI 51098693994 success; merge `808c7436df022b53a98a90225b54a0f148a397a8`. Fetch, ancestry y comparación de árbol aprobados sin modificar archivos de trabajo. Api [#279](https://github.com/miguelurueta/DocuArchi.Api/pull/279), commit `cf0723382b66f83c90ea4f21bb1437bb6c119af7`: CI 51111746952 iniciada. Base main 8462373 conserva el árbol revisado de 3c3ab15; ninguna divergencia funcional nueva. Traspaso incluye AGENTS y enlaces explícitos DOC/LEG/ERR. Core conserva commits locales c4f3cf4bc/dda80a895, sin push; 60/65 tareas y reconstrucción final pendientes.
+
+## CI de Api aprobada
+
+Api #279, commit `cf0723382b66f83c90ea4f21bb1437bb6c119af7`, ejecución 51111746952 success: reconstrucción/restauración/compilación aprobadas y tests de solución omitidos por configuración. PR lista para revisión; merge pendiente de autorización. Los cuatro satélites tienen CI aprobada; Core conserva revisión/manifiesto/reconstrucción final pendientes. 60/65 tareas.

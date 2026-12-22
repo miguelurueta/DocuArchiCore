@@ -103,7 +103,7 @@ Se reutilizan OcrWorkerHostedService y OfficeWorkerHostedService. La admisión i
 
 E2E real vigente: contexto30/evento254, dos PDFs existentes, recuperación automática antes de otra llamada manual, cinco fragmentos/10.906caracteres y páginas1–4 del OCR141 verificadas. 249regresiones,53focales,7unitarias de host/Office y1aceptación MySQL controlada aprobadas; no sumar baterías solapadas. Evidencias y límites en Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/21-Admision-Y-Reconciliacion.md.
 
-Pendientes: Office/multiarchivo real, invalidaciones de negocio E2E, revisión documental/arquitectónica de commits, CI remota por todos los repos con código y reconstrucción inmutable. Sin publicación, merge ni cierre. Integración transversal de productores/lectores en454;434/435conservan lectura preparada.
+Estado histórico de esa etapa: Office/multiarchivo e invalidaciones E2E aún pendientes entonces. La aceptación se completó después en documentos 26, 27, 30, 33 y 35; consultar el estado actual de integración en 36-Integracion-Y-CI.md. Integración transversal de productores/lectores en454;434/435conservan lectura preparada.
 
 ## Corrección autorizada de perfiles por procesador
 
