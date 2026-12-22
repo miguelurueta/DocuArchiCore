@@ -1,0 +1,54 @@
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
+const {parseJsonc}=require(path.resolve('Tools/e2e-agent/src/parseLocalJsonc.cjs'));
+const {leerSql}=require(path.resolve('Tools/e2e-agent/run-scrum495-contextos-real.cjs'));
+const dir='.tmp/reconciliacion433/busqueda-office';fs.mkdirSync(dir,{recursive:true});
+const config=parseJsonc(fs.readFileSync('../DocuArchi.Api/appsettings.Production.json','utf8')).ConnectionStrings;
+const write=(name,v)=>fs.writeFileSync(dir+'/'+name+'.json',JSON.stringify(v,null,2)+'\n');
+const read=name=>JSON.parse(fs.readFileSync(dir+'/'+name+'.json','utf8'));
+const ident=s=>{if(!/^[A-Za-z0-9_]{1,80}$/.test(s))throw Error('INVALID_IDENTIFIER');return '`'+s+'`';};
+const lit=s=>{if(typeof s!=='string'||s.length>100||! /^[A-Za-z0-9_ -]+$/.test(s))throw Error('INVALID_LITERAL');return "'"+s+"'";};
+try{
+ const step=process.argv[2]||'inventario';
+ if(step==='inventario'){
+  const queries=[
+   'SELECT id_Remit_Dest_Int AS usuarioGestion,Relacion_Da AS usuarioDocumental,Relacion_Workflow AS usuarioWorkflow,Relacion_Id_Usuario_Radicacion AS radicador,Empresa_Gestion_Documental_Id_Empresa AS empresa,Estado_Usuario AS activo FROM remit_dest_interno WHERE id_Remit_Dest_Int=136',
+   "SELECT stored_gabinete AS gabinete,stored_id_documento AS documento,COUNT(*) AS trabajos,MAX(id) AS ultimoTrabajo,SUM(status='ready') AS listos FROM ra_docproc_job WHERE processor_type='OFFICE' AND source_type='stored-document' AND stored_id_documento>0 GROUP BY stored_gabinete,stored_id_documento ORDER BY ultimoTrabajo DESC",
+   "SELECT r.consecutivo_radicado AS radicado,CASE t.tipo_tramite_entrante_saliente WHEN 1 THEN 'entrante' WHEN 2 THEN 'saliente' END AS tipo,t.nombre_gabinete_workflow AS gabinete,COUNT(*) AS filas FROM ra_rad_estados_modulo_radicacion r INNER JOIN tipo_doc_entrante t ON t.id_Tipo_Doc_Entrante=r.tipo_doc_entrante_id_Tipo_Doc_Entrante WHERE r.id_usuario_radicado=(SELECT Relacion_Id_Usuario_Radicacion FROM remit_dest_interno WHERE id_Remit_Dest_Int=136) GROUP BY r.consecutivo_radicado,t.tipo_tramite_entrante_saliente,t.nombre_gabinete_workflow ORDER BY r.consecutivo_radicado DESC LIMIT 2000",
+   'SELECT ID_RESPUESTA_RADICADO AS respuesta,RADICADO AS radicado,ID_AREA AS area FROM ra_respuesta_radicado WHERE ID_REMIT_DEST_INT=136 ORDER BY ID_RESPUESTA_RADICADO DESC LIMIT 1000',
+   "SELECT gabinete,tipo_rut,est_rut,ruta_gabi,orden_rut,IDRUT FROM system1rut WHERE tipo_rut=1 AND est_rut=1 ORDER BY gabinete,orden_rut,IDRUT"
+  ];
+  const rows=leerSql(config.MySqlConnection_DA,queries);write('inventario.private',{readOnly:true,recordedAtUtc:new Date().toISOString(),actor:rows[0][0],office:rows[1],radicacion:rows[2],respuestas:rows[3],rutas:rows[4]});
+  const wfSql='SELECT u.idU_suario AS usuarioWorkflow,u.Grupos_Workflow_Rutas_Workflow_id_Ruta AS ruta,g.id_Actividad AS actividad,r.Nombre_Ruta AS nombreRuta FROM usuario_workflow u INNER JOIN grupos_workflow g ON g.Id_Grupo=u.Grupos_Workflow_Id_Grupo INNER JOIN rutas_workflow r ON r.id_Ruta=u.Grupos_Workflow_Rutas_Workflow_id_Ruta WHERE u.idU_suario='+Number(rows[0][0].usuarioWorkflow);
+  const [wf]=leerSql(config.MySqlConnection_WF,[wfSql]);if(wf.length!==1)throw Error('WORKFLOW_IDENTITY_AMBIGUOUS');
+  const actor=wf[0],table=ident('DAT_ADIC_TAR'+actor.nombreRuta);
+  const q="SELECT DAT.INICIO_TAREAS_WORKFLOW_ID_TAREA AS tarea,DAT.RADICADO AS radicado,DAT.estado_modulo_radicado AS estadoModulo,c.Nombre_Gabinete AS gabinete,etw.id_actividad AS actividad,agw.Tipo_Actividad AS tipoActividad FROM estados_tarea_workflow etw INNER JOIN "+table+" DAT ON DAT.INICIO_TAREAS_WORKFLOW_ID_TAREA=etw.Inicio_Tareas_Workflow_id_Tarea INNER JOIN listado_actividades_workflow law ON law.Id_Actividad=etw.Id_Actividad INNER JOIN actividades_generales_workflow agw ON agw.Id_Actividad_General=law.Actividades_Generales_Workflow_Id_Actividad_General INNER JOIN configuracion_gabinete c ON c.id_Gabinete=DAT.ID_GABINETE WHERE etw.id_usuario="+Number(actor.usuarioWorkflow)+" AND etw.id_actividad="+Number(actor.actividad)+" AND etw.estado_tarea=0 AND etw.ESTADO_ACTIVIDA_MODULO_RAD=0 AND etw.Fecha_Seleccion IS NULL AND etw.Fecha_Fin IS NULL ORDER BY etw.Inicio_Tareas_Workflow_id_Tarea DESC LIMIT 2000";
+  const [tasks]=leerSql(config.MySqlConnection_WF,[q]);write('workflow',{readOnly:true,recordedAtUtc:new Date().toISOString(),identity:actor,query:q,tasks});
+  console.log(JSON.stringify({actor:rows[0],distinctStoredOffice:rows[1],radicacionContexts:rows[2].length,responseContexts:rows[3].length,activeTasks:tasks.length,cabinets:[...new Set([...tasks.map(t=>t.gabinete),...rows[2].map(r=>r.gabinete)])]}));
+ }else if(step==='documentos'){
+  const inventory=read('inventario.private'),wf=read('workflow');const contexts=[...wf.tasks.filter(t=>wf.tasks.filter(a=>a.tarea===t.tarea).length===1).map(t=>({source:'WORKFLOW',...t,ruta:wf.identity.ruta,mode:Number(t.estadoModulo)===1?'GESTION_RESPUESTA':'WORKFLOW_INBOX'})),...inventory.radicacion.filter(r=>r.filas===1).map(r=>({source:'RADICACION',...r}))].filter(c=>typeof c.radicado==='string'&&c.radicado.trim());
+  const cabinets=[...new Set(contexts.map(c=>c.gabinete))].filter(c=>typeof c==='string'&&/^[A-Za-z0-9_]{1,80}$/.test(c));
+  const candidates=[];const errors=[];const queries=[],queryCabinets=[];
+  const qMetadata=["SELECT TABLE_NAME,COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ("+cabinets.map(lit).join(',')+")",'SELECT GRUPOS_DA_Clave_Grupo AS grupo FROM relacion_usu_grup WHERE USUARIOS_DA_Clave_Usuario='+Number(inventory.actor.usuarioDocumental),"SELECT NOMBRE_GABINETE AS gabinete,GRUPOS_DA_Clave_Grupo AS grupo,CONSULTA_IMAGEN AS permitido FROM permisos_grupos_gabinetes WHERE NOMBRE_GABINETE IN ("+cabinets.map(lit).join(',')+")",'SELECT NOMBRE_GABINETE AS gabinete,CONSULTA_IMAGEN AS permitido FROM permisos_usuarios_gabinetes WHERE USUARIOS_DA_Clave_Usuario='+Number(inventory.actor.usuarioDocumental)];
+  const meta=leerSql(config.MySqlConnection_DA,qMetadata);if(meta[1].length>1)throw Error('AMBIGUOUS_READER_GROUP');const group=Number(meta[1][0]?.grupo||0);const permissions=[];
+  for(const cabinet of cabinets){
+   const cols=meta[0].filter(c=>c.TABLE_NAME.toUpperCase()===cabinet.toUpperCase());const columns=new Set(cols.map(c=>c.COLUMN_NAME.toUpperCase()));
+   let permission=group>0?meta[2].filter(p=>Number(p.grupo)===group&&p.gabinete.toUpperCase()===cabinet.toUpperCase()):[];if(!permission.length)permission=meta[3].filter(p=>p.gabinete.toUpperCase()===cabinet.toUpperCase());
+   const allowed=permission.length===1&&Number(permission[0].permitido)===1;permissions.push({cabinet,allowed,group});if(!allowed){errors.push({cabinet,code:'NOT_AUTHORIZED'});continue;}
+   if(!['ID','DISC','IDEX','ENLASE'].every(c=>columns.has(c))){errors.push({cabinet,code:'NO_REQUIRED_RELATION_COLUMNS'});continue;}
+   const related=contexts.filter(c=>c.gabinete===cabinet);const values=[...new Set(related.map(c=>c.radicado.trim()).filter(r=>/^[A-Za-z0-9_ -]{1,100}$/.test(r)))];if(!values.length)continue;
+   const q='SELECT ID,DISC,IDEX,ENLASE'+(columns.has('PAG')?',PAG':'')+' FROM '+ident(cabinet)+' WHERE ENLASE IN ('+values.map(lit).join(',')+') ORDER BY ID LIMIT 4001';
+   queries.push(q);queryCabinets.push(cabinet);
+  }
+  const all=queries.length?leerSql(config.MySqlConnection_DA,queries):[];for(let i=0;i<all.length;i++){const cabinet=queryCabinets[i],docs=all[i];if(docs.length>4000)throw Error('DOCUMENT_DISCOVERY_BUDGET');for(const d of docs)candidates.push({cabinet,...d,contexts:contexts.filter(c=>c.gabinete===cabinet&&c.radicado.trim()===String(d.ENLASE).trim())});}
+  write('documentos',{readOnly:true,recordedAtUtc:new Date().toISOString(),contexts:contexts.length,permissions,candidates,errors});console.log(JSON.stringify({contexts:contexts.length,documents:candidates.length,permissions,errors}));
+ }else if(step==='fisicos'){
+  const inv=read('inventario.private'),data=read('documentos');const extensions=new Set(['.docx','.doc','.odt','.rtf','.xlsx','.xls','.ods','.pptx','.ppt','.odp']);const cache=new Map(),found=[],errors=[];
+  for(const d of data.candidates){const route=inv.rutas.find(r=>r.gabinete.toUpperCase()===d.cabinet.toUpperCase());if(!route){errors.push({documentId:d.ID,cabinet:d.cabinet,code:'NO_ACTIVE_ROOT'});continue;}const base=path.win32.resolve(route.ruta_gabi),folder=path.win32.resolve(base,d.cabinet+d.DISC,String(d.IDEX).padStart(5,'0'));if(path.win32.relative(base,folder).startsWith('..'))throw Error('PATH_OUTSIDE_ROOT');
+   if(!cache.has(folder)){try{cache.set(folder,fs.readdirSync(folder));}catch(e){cache.set(folder,null);errors.push({documentId:d.ID,cabinet:d.cabinet,code:e.code||'READ_FAILED'});}}
+   const names=cache.get(folder);if(!names)continue;const prefix='DIG'+String(d.ID).padStart(8,'0');const own=names.filter(n=>n.toUpperCase().startsWith(prefix+'.'));const office=own.filter(n=>extensions.has(path.win32.extname(n).toLowerCase()));if(!office.length)continue;
+   const files=office.map(name=>{const p=path.win32.join(folder,name),s=fs.lstatSync(p);if(!s.isFile()||s.isSymbolicLink())throw Error('INVALID_ORIGINAL_FILE');return {name,size:s.size};});
+   found.push({documentId:d.ID,cabinet:d.cabinet,radicado:d.ENLASE,DISC:d.DISC,IDEX:d.IDEX,files,otherFiles:own.filter(n=>!office.includes(n)),contexts:d.contexts});
+  }
+  write('office-en-contextos',{readOnly:true,recordedAtUtc:new Date().toISOString(),documentsScanned:data.candidates.length,directoriesRead:cache.size,found,errors});console.log(JSON.stringify({documentsScanned:data.candidates.length,directoriesRead:cache.size,found,errors:errors.length}));
+ }else throw Error('INVALID_STAGE');
+}catch(e){console.error(JSON.stringify({code:e.diagnostico?'OFFICE_DISCOVERY_SQL_FAILED':e.code||e.message,diagnostic:e.diagnostico??null}));process.exitCode=1;}

@@ -1,0 +1,81 @@
+{
+  "task": "9.14",
+  "status": "passed_local",
+  "columnsRead": [
+    "ID_RESPUESTA_RADICADO",
+    "RADICADO",
+    "ID_REMIT_DEST_INT",
+    "ID_AREA"
+  ],
+  "columnsDiscarded": [
+    "ID_RUTA_WF",
+    "ID_TAREA_WF",
+    "GABINETE",
+    "ID_IMAGEN"
+  ],
+  "discardScope": [
+    "SELECT",
+    "context_resolution",
+    "reference_comparison",
+    "response_revalidation",
+    "document_membership",
+    "index_identity"
+  ],
+  "legacyModelPropertiesRetainedForBinaryCompatibility": true,
+  "physicalColumnsRemoved": false,
+  "productionDapperChanged": false,
+  "schemaChanged": false,
+  "tests": {
+    "focalPassed": 73,
+    "regressionPassed": 222,
+    "failed": 0,
+    "guardedLiveFrameSkippedByDefault": 1,
+    "readabilityMembers": 46
+  },
+  "realE2E": {
+    "path": "Evidencias/E2E-Completo-Datos-Existentes/scrum433-e2ed-2a7c8c6c9f0b4b7f8b1f05f8b3cfa38f",
+    "request": {
+      "resolutionSource": "WORKFLOW",
+      "radicado": "2600466700160",
+      "idRutaWorkflow": 9,
+      "idTareaWorkflow": 1142,
+      "idRespuestaRadicado": 767
+    },
+    "states": [
+      "pending",
+      "ready",
+      "ready"
+    ],
+    "jobs": [
+      {
+        "id": 11,
+        "document_id": 10077,
+        "status": "completed",
+        "content_version": "3e3d32211e9c2d3eb1d3a509461b4f1a26b009fadfd9bfcbd8896e795c482a8b",
+        "dedupe_key": "241e738ea3119904bbeedd86170c50b3697acf678fbf3bf395de9bd81c4ee4a8",
+        "extractor_version": "storage-files-v2-pages",
+        "dispatch_id": 6,
+        "docproc_job_id": 235,
+        "job_status": "ready",
+        "processor_type": "OCR",
+        "processor_job_id": 135
+      }
+    ],
+    "http": 10,
+    "indexerFrames": 3,
+    "cleanup": {
+      "policyRestored": true,
+      "finalRevision": 4,
+      "ownedHostStopped": true,
+      "preexistingRowsPreserved": true,
+      "originalsUnchanged": true,
+      "auditAndDerivedRowsRetained": true
+    }
+  },
+  "sourceManifest": "Evidencias/Campos-Validos-Respuesta/fuentes.json",
+  "wholeTicketApproval": false,
+  "remoteCi": "pending",
+  "multipageRequestIndexAcceptance": "passed",
+  "recordedAtUtc": "2026-12-20T02:33:49.811Z",
+  "multipageRequestIndexEvidence": "Evidencias/E2E-Completo-Datos-Existentes/scrum433-e2ed-058c79746a71492c8aac1023675eb7ec/resultado-verificacion-indice.json"
+}

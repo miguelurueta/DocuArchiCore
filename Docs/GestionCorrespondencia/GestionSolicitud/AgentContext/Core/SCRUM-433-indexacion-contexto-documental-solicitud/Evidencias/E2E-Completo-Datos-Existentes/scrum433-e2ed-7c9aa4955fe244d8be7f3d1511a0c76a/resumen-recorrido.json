@@ -1,0 +1,139 @@
+{
+  "status": "passed",
+  "request": {
+    "resolutionSource": "WORKFLOW",
+    "radicado": "2300466700003",
+    "idRutaWorkflow": 9,
+    "idTareaWorkflow": 832
+  },
+  "actorId": 136,
+  "cabinet": "CORRESPO",
+  "documentId": 9702,
+  "scope": "scrum433-e2ed-7c9aa4955fe244d8be7f3d1511a0c76a",
+  "states": [
+    "pending",
+    "ready",
+    "ready"
+  ],
+  "demand": [
+    {
+      "id": 18,
+      "cabinet": "CORRESPO",
+      "last_document_id": 9700,
+      "upper_document_id": 9701,
+      "batch_size": 1,
+      "status": "accepted"
+    },
+    {
+      "id": 19,
+      "cabinet": "CORRESPO",
+      "last_document_id": 9701,
+      "upper_document_id": 9702,
+      "batch_size": 1,
+      "status": "accepted"
+    }
+  ],
+  "commonJobs": [
+    {
+      "id": 16,
+      "document_id": 9701,
+      "status": "completed",
+      "content_version": "59d947376613b60491edc6ee61cad0de61ae89e3eb02728abbcd67eb3ee936de",
+      "dedupe_key": "93d8d229197980352c195d60c9aa5472985bb5f6db1d26230842a861a01636fc",
+      "extractor_version": "storage-files-v2-pages",
+      "dispatch_id": 11,
+      "docproc_job_id": 240,
+      "job_status": "ready",
+      "processor_type": "OCR",
+      "processor_job_id": 140
+    },
+    {
+      "id": 17,
+      "document_id": 9702,
+      "status": "completed",
+      "content_version": "740285deb62b52fd6f3f5261563251ef09bfda9edce8f7af45213bf51b97b606",
+      "dedupe_key": "e8b5c165b6c5e09f4ed436c43b92c77983bd48c0eee95f3236156d2b6d1fe2cd",
+      "extractor_version": "storage-files-v2-pages",
+      "dispatch_id": 12,
+      "docproc_job_id": 241,
+      "job_status": "ready",
+      "processor_type": "OCR",
+      "processor_job_id": 141
+    }
+  ],
+  "sourceVersion": "740285deb62b52fd6f3f5261563251ef09bfda9edce8f7af45213bf51b97b606",
+  "extractionRef": "e8b5c165b6c5e09f4ed436c43b92c77983bd48c0eee95f3236156d2b6d1fe2cd",
+  "fragmentIds": [
+    "0406039058dabe69d6c1a48949386da29239b8c111aa33a0532a85f17dac4b14",
+    "0b3b3685ceabed74ee1a983b269127cb5e71567c39c96556295ea8baa9187120",
+    "c6fe61fae0ae4eb95219d3969fa491c285940701fc43fac8801249995a389353",
+    "de062b6d5bfa68e8e3a203b46e77d15eb4155bf602ee96b970e6358dfcb672de"
+  ],
+  "pageProvenanceVerified": true,
+  "physicalPages": 4,
+  "pages": [
+    {
+      "fragmentId": "0406039058dabe69d6c1a48949386da29239b8c111aa33a0532a85f17dac4b14",
+      "pageNumber": 2
+    },
+    {
+      "fragmentId": "0b3b3685ceabed74ee1a983b269127cb5e71567c39c96556295ea8baa9187120",
+      "pageNumber": 1
+    },
+    {
+      "fragmentId": "c6fe61fae0ae4eb95219d3969fa491c285940701fc43fac8801249995a389353",
+      "pageNumber": 4
+    },
+    {
+      "fragmentId": "de062b6d5bfa68e8e3a203b46e77d15eb4155bf602ee96b970e6358dfcb672de",
+      "pageNumber": 3
+    }
+  ],
+  "normalLoginTokenValidated": true,
+  "hostedWorkersReal": true,
+  "syntheticDocuments": false,
+  "clonedDatabase": false,
+  "ddlExecuted": false,
+  "internalIndexerDriver": true,
+  "requestIndexVerified": true,
+  "indexerAutomaticHostProven": true,
+  "automaticFollowUp": {
+    "context": {
+      "id": 30,
+      "context_status": "ready",
+      "inventory_complete": 1,
+      "documents_found": 2,
+      "documents_ready": 2,
+      "documents_pending": 0,
+      "documents_failed": 0,
+      "context_version": 2
+    },
+    "event": {
+      "id": 254,
+      "context_id": 30,
+      "event_type": "solicitud-reconcile",
+      "event_status": "pending",
+      "retry_count": 0,
+      "next_attempt_at": "2026-12-20 23:15:28.000000",
+      "lease_owner": null,
+      "lease_until": null,
+      "processed_at": "2026-12-20 23:14:28.000000",
+      "error_code": null
+    },
+    "initialLease": {
+      "eventId": 254,
+      "contextId": 30,
+      "owner": "scrum433-e2ed-7c9aa4955fe244d8be7f3d1511a0c76a-pending-interrupted",
+      "leaseUntil": "2026-12-20T23:14:27Z",
+      "cycle": 1,
+      "actorRevalidated": true,
+      "tokenRetained": false,
+      "processExitsWithoutCompletingLease": true
+    },
+    "hostedReconciliation": true,
+    "initialAdmission": "internal driver with normal login",
+    "manualSecondIndexerInvocationBeforeReady": false,
+    "expiredLeaseRecovered": true
+  },
+  "preparedContextHttpEndpointIntegrated": false
+}

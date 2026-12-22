@@ -37,6 +37,41 @@ namespace TramiteDiasVencimiento.Tests;
 // Kestrel, JWT, filtros y serializador reales en Production; casos de uso dobles. No certifica E2E.
 public sealed class StorageProcessingAdministrationHttpTests(ITestOutputHelper salida)
 {
+    [Theory]
+    [InlineData("office-policy", 200)]
+    [InlineData("office-policy-inactive", 400)]
+    [InlineData("office-policy-storage-failed", 500)]
+    public async Task Politica_Office_con_servicio_real_conserva_HTTP_correlacion_y_sanitizacion_en_Production(string escenario, int esperado)
+    {
+        await using var host = await HostPrueba.CrearAsync(escenario);
+        using var respuesta = await host.EnviarAsync("PUT", "/policy",
+            "{\"mode\":\"enabled\",\"profileKey\":\"legacy-office\",\"expectedRevision\":0}",
+            permisos: [PermisosAdministrativosProcesamientoAlmacenamiento.Configurar]);
+        var contenido = await respuesta.Content.ReadAsStringAsync();
+        Assert.Equal(esperado, (int)respuesta.StatusCode); VerificarSinSecretos(contenido);
+        using var json = JsonDocument.Parse(contenido);
+        Assert.Equal("scrum453-http", json.RootElement.GetProperty("meta").GetProperty("RequestId").GetString());
+        if (esperado == 200)
+        {
+            Assert.True(json.RootElement.GetProperty("success").GetBoolean());
+            Assert.Equal("legacy-office", json.RootElement.GetProperty("data").GetProperty("profileKey").GetString());
+            Assert.True(json.RootElement.GetProperty("data").GetProperty("effectiveEnabled").GetBoolean());
+            Assert.DoesNotContain("ProcessorType", contenido); Assert.DoesNotContain("ExecutableConfigJson", contenido);
+        }
+        else
+        {
+            Assert.Equal(esperado == 400 ? "STORAGE_PROCESSING_PROFILE_INVALID" : "STORAGE_PROCESSING_REQUEST_FAILED",
+                json.RootElement.GetProperty("errors")[0].GetProperty("Code").GetString());
+            Assert.False(json.RootElement.GetProperty("success").GetBoolean());
+            var registro = Assert.Single(host.Logs.Events);
+            Assert.Equal("scrum453-http", registro.Data["RequestId"]);
+            Assert.Null(registro.Error);
+            VerificarSinSecretos(JsonSerializer.Serialize(registro.Data));
+        }
+        salida.WriteLine(JsonSerializer.Serialize(new { tipo = "politica_office_http_real_servicio", escenario, estado = esperado,
+            salida = JsonSerializer.Deserialize<JsonElement>(contenido) }));
+    }
+
     private const string Prefix = "/api/document-processing/storage";
     private const string Id = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
     private const string Secret = @"private-sentinel password=private-sentinel SELECT confidential FROM docs C:\private\secret Bearer private person@example.test";
@@ -265,7 +300,36 @@ public sealed class StorageProcessingAdministrationHttpTests(ITestOutputHelper s
                 text.ThrowsAsync(scenario == "secondary" ? new DatabaseOperationDiagnosticException(diagnostic)
                     : scenario == "known" ? known : new InvalidOperationException(Secret + new string('x', 2000) + Secret));
             }
-            if (scenario == "real-administration")
+            if (scenario.StartsWith("office-policy", StringComparison.Ordinal))
+            {
+                var scope = new StorageProcessingScope("da", "office-policy-test");
+                var connections = new Mock<IDbConnectionFactory>(MockBehavior.Strict);
+                connections.Setup(x => x.GetAvailableAliases()).Returns(["da"]);
+                var policies = new Mock<IStorageProcessingPolicyRepository>(MockBehavior.Strict);
+                policies.Setup(x => x.GetAsync(scope, "", It.IsAny<CancellationToken>())).ReturnsAsync((StorageProcessingPolicy?)null);
+                policies.Setup(x => x.SaveAsync(scope, It.IsAny<StorageProcessingPolicy>(), 0, 77, It.IsAny<string>(), It.IsAny<CancellationToken>()))
+                    .ReturnsAsync((StorageProcessingScope _, StorageProcessingPolicy policy, long revision, int actor, string requestId, CancellationToken token) =>
+                    { policy.Revision = revision + 1; return policy; });
+                var reads = new Mock<IStorageProcessingAdministrativeReadRepository>(MockBehavior.Strict);
+                reads.Setup(x => x.ConsultarPerfilConfiguradoAsync(scope, "legacy-office", It.IsAny<CancellationToken>()))
+                    .ReturnsAsync((MiApp.Models.Models.DocumentProcessing.Ocr.OcrProfileConfig?)null);
+                var perfilOffice = reads.Setup(x => x.ConsultarPerfilOfficeConfiguradoAsync(scope, "legacy-office", It.IsAny<CancellationToken>()));
+                if (scenario == "office-policy-storage-failed")
+                    perfilOffice.ThrowsAsync(new InvalidOperationException(Secret, new TimeoutException(Secret)));
+                else perfilOffice.ReturnsAsync(new MiApp.Models.Models.DocumentProcessing.Office.OfficeProfileConfig { Id = 9, ProfileKey = "legacy-office", EngineConfigId = 3,
+                        IsActive = scenario == "office-policy", EnableTextExtraction = true, EnableLegacyConversion = true, MaxChars = 120000 });
+                reads.Setup(x => x.ConsultarMotorOfficeConfiguradoAsync(scope, 3, It.IsAny<CancellationToken>()))
+                    .ReturnsAsync(new MiApp.Models.Models.DocumentProcessing.Office.OfficeEngineConfig { Id = 3, EngineKey = "office", IsActive = true,
+                        Provider = "LibreOfficeHeadless", MaxParallelJobs = 1, TimeoutSeconds = 120,
+                        ExecutableConfigJson = JsonSerializer.Serialize(new { libreOfficeExecutablePath = Secret }) });
+                builder.Services.AddScoped<IStorageProcessingAdministrationService>(provider => new StorageProcessingAdministrationService(
+                    provider.GetRequiredService<ICurrentUserService>(), connections.Object,
+                    Options.Create(new StorageProcessingOptions { BaseScopes = new() { ["da"] = scope.ScopeKey } }), Options.Create(new StorageProcessingDispatchOptions()),
+                    new Mock<IStorageProcessingIdentityResolver>(MockBehavior.Strict).Object, policies.Object, new StorageProcessingPolicyResolver(), reads.Object,
+                    new Mock<IStorageProcessingAdministrativeOperationRepository>(MockBehavior.Strict).Object, new Mock<IStorageProcessingBackfillRepository>(MockBehavior.Strict).Object,
+                    new Mock<IStorageProcessingTextVersionService>(MockBehavior.Strict).Object));
+            }
+            else if (scenario == "real-administration")
                 builder.Services.AddScoped<IStorageProcessingAdministrationService>(proveedor => new StorageProcessingAdministrationService(
                     proveedor.GetRequiredService<ICurrentUserService>(), new Mock<IDbConnectionFactory>(MockBehavior.Strict).Object,
                     Options.Create(new StorageProcessingOptions()), Options.Create(new StorageProcessingDispatchOptions()),

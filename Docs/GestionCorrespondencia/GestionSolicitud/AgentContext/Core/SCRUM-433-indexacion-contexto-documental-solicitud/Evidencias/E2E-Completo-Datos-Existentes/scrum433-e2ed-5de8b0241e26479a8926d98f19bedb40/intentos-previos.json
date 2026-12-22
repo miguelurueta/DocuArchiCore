@@ -1,0 +1,28 @@
+[
+  {
+    "report": "Evidencias/E2E-Completo-Datos-Existentes/scrum433-e2ed-70ed6fb2e1954819b956bde98ccbb2a3/resultado.json",
+    "status": "failed",
+    "failure": "E2ED_AuthError",
+    "cleanup": {
+      "ownedHostStopped": true,
+      "preexistingRowsPreserved": true,
+      "originalsUnchanged": true,
+      "auditAndDerivedRowsRetained": true
+    },
+    "explanation": "Windows EventLog provider failed in the test host during login; disabled for that provider as in the existing 431 runner."
+  },
+  {
+    "report": "Evidencias/E2E-Completo-Datos-Existentes/scrum433-e2ed-7d8d75feb72444ca97fd02ab6577288a/resultado.json",
+    "status": "failed",
+    "failure": "REAL_INDEX_FRAME_PENDING_FAILED",
+    "cleanup": {
+      "policyRestored": true,
+      "finalRevision": 3,
+      "ownedHostStopped": true,
+      "preexistingRowsPreserved": true,
+      "originalsUnchanged": true,
+      "auditAndDerivedRowsRetained": true
+    },
+    "explanation": "Test driver configuration omitted inherited DbEngine; aligned the driver with host DbEngine=mysql. Neither attempt started the extractor."
+  }
+]

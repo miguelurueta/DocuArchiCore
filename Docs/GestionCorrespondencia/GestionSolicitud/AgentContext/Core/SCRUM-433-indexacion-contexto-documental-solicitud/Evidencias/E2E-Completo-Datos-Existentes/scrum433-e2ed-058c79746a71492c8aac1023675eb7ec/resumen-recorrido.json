@@ -1,0 +1,101 @@
+{
+  "status": "passed",
+  "request": {
+    "resolutionSource": "WORKFLOW",
+    "radicado": "2300466700003",
+    "idRutaWorkflow": 9,
+    "idTareaWorkflow": 832
+  },
+  "actorId": 136,
+  "cabinet": "CORRESPO",
+  "documentId": 9702,
+  "scope": "scrum433-e2ed-058c79746a71492c8aac1023675eb7ec",
+  "states": [
+    "pending",
+    "ready",
+    "ready"
+  ],
+  "demand": [
+    {
+      "id": 10,
+      "cabinet": "CORRESPO",
+      "last_document_id": 9700,
+      "upper_document_id": 9701,
+      "batch_size": 1,
+      "status": "accepted"
+    },
+    {
+      "id": 11,
+      "cabinet": "CORRESPO",
+      "last_document_id": 9701,
+      "upper_document_id": 9702,
+      "batch_size": 1,
+      "status": "accepted"
+    }
+  ],
+  "commonJobs": [
+    {
+      "id": 12,
+      "document_id": 9701,
+      "status": "completed",
+      "content_version": "59d947376613b60491edc6ee61cad0de61ae89e3eb02728abbcd67eb3ee936de",
+      "dedupe_key": "78ca9481c1630aa7a722c132971bc3083c8b9e5c7b26f59ad3e1ad7b4d06fe73",
+      "extractor_version": "storage-files-v2-pages",
+      "dispatch_id": 7,
+      "docproc_job_id": 236,
+      "job_status": "ready",
+      "processor_type": "OCR",
+      "processor_job_id": 136
+    },
+    {
+      "id": 13,
+      "document_id": 9702,
+      "status": "completed",
+      "content_version": "740285deb62b52fd6f3f5261563251ef09bfda9edce8f7af45213bf51b97b606",
+      "dedupe_key": "00004b667f5b6468ddf6af48d4bfeccbc77d4d34e637fa30d1d029703da970c6",
+      "extractor_version": "storage-files-v2-pages",
+      "dispatch_id": 8,
+      "docproc_job_id": 237,
+      "job_status": "ready",
+      "processor_type": "OCR",
+      "processor_job_id": 137
+    }
+  ],
+  "sourceVersion": "740285deb62b52fd6f3f5261563251ef09bfda9edce8f7af45213bf51b97b606",
+  "extractionRef": "00004b667f5b6468ddf6af48d4bfeccbc77d4d34e637fa30d1d029703da970c6",
+  "fragmentIds": [
+    "260a6697a10eef6f0b8e9c66af2c854f8504744e92b849ccceedbe3404f35674",
+    "8e6605977484a4b598c9f15e9aca7831be0e5a6ce7deb1c887a3d4a080a42d5a",
+    "cdbf06f5673212439801b8e007b6588ebdfb4c7bb762bf10d778521f5b1bfd16",
+    "d549738cea2a57a914b3003e7f611d1cdd9b6c14b62a3e1a7757ed36a6b14470"
+  ],
+  "pageProvenanceVerified": true,
+  "physicalPages": 4,
+  "pages": [
+    {
+      "fragmentId": "260a6697a10eef6f0b8e9c66af2c854f8504744e92b849ccceedbe3404f35674",
+      "pageNumber": 1
+    },
+    {
+      "fragmentId": "8e6605977484a4b598c9f15e9aca7831be0e5a6ce7deb1c887a3d4a080a42d5a",
+      "pageNumber": 4
+    },
+    {
+      "fragmentId": "cdbf06f5673212439801b8e007b6588ebdfb4c7bb762bf10d778521f5b1bfd16",
+      "pageNumber": 3
+    },
+    {
+      "fragmentId": "d549738cea2a57a914b3003e7f611d1cdd9b6c14b62a3e1a7757ed36a6b14470",
+      "pageNumber": 2
+    }
+  ],
+  "normalLoginTokenValidated": true,
+  "hostedWorkersReal": true,
+  "syntheticDocuments": false,
+  "clonedDatabase": false,
+  "ddlExecuted": false,
+  "internalIndexerDriver": true,
+  "requestIndexVerified": true,
+  "indexerAutomaticHostProven": false,
+  "preparedContextHttpEndpointIntegrated": false
+}

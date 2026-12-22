@@ -1,0 +1,37 @@
+{
+  "readOnly": true,
+  "recordedAtUtc": "2026-12-21T17:06:49.720Z",
+  "ocrProfiles": [
+    {
+      "profile_key": "image-raster-default",
+      "source_kind": "image",
+      "file_extensions": ".jpg,.jpeg,.png,.tif,.tiff,.bmp",
+      "engine_config_id": 2,
+      "is_active": true,
+      "provider": "TesseractLocal",
+      "timeout_seconds": 120
+    },
+    {
+      "profile_key": "pdf-pdfa-preservation-default",
+      "source_kind": "pdf",
+      "file_extensions": ".pdf",
+      "engine_config_id": 1,
+      "is_active": true,
+      "provider": "OcrMyPdfLocal",
+      "timeout_seconds": 1800
+    },
+    {
+      "profile_key": "pdf-scanned-or-corrupt-default",
+      "source_kind": "pdf",
+      "file_extensions": ".pdf",
+      "engine_config_id": 1,
+      "is_active": true,
+      "provider": "OcrMyPdfLocal",
+      "timeout_seconds": 1800
+    }
+  ],
+  "foreignOfficeQueue": [],
+  "foreignOcrQueue": [],
+  "officeNativeExecutablePresent": true,
+  "limits": "No se publican executable_config_json ni rutas privadas. Perfil Office activo y engine3 documentados en selección previa; no se crea perfil OCR para DOC."
+}

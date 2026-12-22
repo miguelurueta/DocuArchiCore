@@ -1,0 +1,54 @@
+{
+  "status": "read_only_discovery_completed",
+  "recordedAtUtc": "2026-12-22T00:06:28.502Z",
+  "documentCandidate": {
+    "cabinet": "CONTABIL",
+    "id": 16166,
+    "radicado": "2600466700019",
+    "previousE2EOriginVerified": true,
+    "physicalFilesVerified": true,
+    "deletionReadiness": "not_certified",
+    "mutationsAuthorizedByThisSearch": false
+  },
+  "accountsReviewed": [
+    {
+      "id": 194,
+      "associatedProductionRows": 40
+    },
+    {
+      "id": 196,
+      "associatedProductionRows": 3
+    }
+  ],
+  "dedicatedAccountVerified": false,
+  "documentWrites": 0,
+  "permissionWrites": 0,
+  "schemaWrites": 0,
+  "e2eExecuted": false,
+  "artifacts": [
+    {
+      "file": "esquema-y-documentos.json",
+      "sha256": "50385d5deaf70d719dddc26803f4e5438c367759a4602d446d3d56f6d1b7ab51"
+    },
+    {
+      "file": "candidatos-marcados.json",
+      "sha256": "9d3af0eaff27f862d51b55f369e17872b19d8332d21351a3dc916ffef759b1da"
+    },
+    {
+      "file": "vinculos-y-uso-cuentas.json",
+      "sha256": "2da0aa10cf0f15ebd69b1941649a2b439f59fb81c2541cfb7e80faf9fa1ceda3"
+    },
+    {
+      "file": "expediente-y-relaciones.json",
+      "sha256": "1f5ff76f5410447cfaa415a1b057c7a1a6de575cb847e66c05ef405414a259d0"
+    },
+    {
+      "file": "archivos-y-hashes.json",
+      "sha256": "f5123fc1652d9a294b71d457b4085f04519a6e7311fe4c24edb4688ec83f371d"
+    },
+    {
+      "file": "log-y-perfiles.json",
+      "sha256": "e67075db42cf9b1fef7205b9704c53070796c14e47112eb8df86143204e58225"
+    }
+  ]
+}

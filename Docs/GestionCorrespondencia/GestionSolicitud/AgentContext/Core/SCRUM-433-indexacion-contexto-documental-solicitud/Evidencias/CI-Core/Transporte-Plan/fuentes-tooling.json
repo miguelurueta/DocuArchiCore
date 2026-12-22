@@ -1,0 +1,29 @@
+{
+  "recordedAtUtc": "2026-12-22T19:46:54.863Z",
+  "files": [
+    {
+      "file": "Tools/jira-open/ci-plan-transport.ps1",
+      "sha256": "f81320ade7ac92393d711adfbbd5e8ff15051513d227b804a2591a0fc40e85ca"
+    },
+    {
+      "file": "Tools/jira-open/test-ci-plan-transport.ps1",
+      "sha256": "86c022c34955a8cbddce752243d24dfca592bb318410d04a5a450b008bb40bf8"
+    },
+    {
+      "file": "Tools/jira-open/test-opsxj-orchestrated-suite.ps1",
+      "sha256": "0c7c80d73a971e71d50ed74a826329908342107167fa7c5a9e811412d819288b"
+    },
+    {
+      "file": ".github/workflows/multirepo-backend-build.yml",
+      "sha256": "80b70febfad4456e79e71a645170c444ec7331fb317718e0cdd29f6310597bc6"
+    },
+    {
+      "file": ".github/workflows/reusable-multirepo-backend-build.yml",
+      "sha256": "4299b8afc6d3f2fc575a22627cf969cc694f5bf09d5af0a9130386fd7e53e300"
+    }
+  ],
+  "focalTransport": "passed",
+  "immutablePlanRegression": "passed",
+  "fullOpsxjSuite": "running_no_result_yet",
+  "remoteTransport": "pending"
+}

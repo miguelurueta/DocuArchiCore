@@ -1,0 +1,36 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+    "actorId": 141,
+    "requestId": "scrum433-m16166-dea74a77a7654e6dad7702fd1b9c9f48-1",
+    "body": {
+      "resolutionSource": "RADICACION",
+      "radicado": "2600466700019",
+      "tipo": "entrante"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/gestor-documental/documentos/reemplazopdf/upload-temporal/init",
+    "actorId": 141,
+    "requestId": "scrum433-m16166-dea74a77a7654e6dad7702fd1b9c9f48-2",
+    "body": {
+      "NombreOriginal": "scrum433-16166.pdf",
+      "TamanoBytes": 310,
+      "Extension": ".pdf",
+      "HashSha256Esperado": "f4d874ff596c6ba1da2db02b9e1b1f683d138e0c16566a24cebaf1f9b8919a8a",
+      "NumeroChunks": 1
+    }
+  }
+]

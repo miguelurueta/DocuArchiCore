@@ -1,0 +1,220 @@
+{
+  "issue": "SCRUM-433",
+  "recordedAtUtc": "2026-12-19T15:31:36.131Z",
+  "sqlExecuted": "SELECT only",
+  "sourceEvidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/D/scrum509-e2ed-751992b03c8c47d08336f555411d89f5/resultado.json",
+  "priorRun": {
+    "status": "passed",
+    "scope": "scrum509-e2ed-protocolo-8336f555411d89f5",
+    "cabinet": "PROTOCOLO",
+    "documentIds": [
+      5006,
+      5007,
+      5008,
+      5009
+    ],
+    "cases": 7,
+    "http": 106,
+    "normalLogin": true,
+    "syntheticDocuments": false,
+    "clonedDatabase": false,
+    "cleanup": {
+      "policyRestored": true,
+      "finalRevision": 5,
+      "ownedHostStopped": true,
+      "preexistingRowsPreserved": true,
+      "originalsUnchanged": true,
+      "auditAndDerivedRowsRetained": true
+    },
+    "retryJobsAfter": [
+      {
+        "docproc_job_id": 230,
+        "ocr_job_id": 130,
+        "attempt_count": 2,
+        "error_code": null,
+        "config_hash": "4371bb23e92c8ffd9e6ef45f0f2a277f"
+      }
+    ]
+  },
+  "queries": [
+    {
+      "sql": "SELECT DATABASE() AS database_name,VERSION() AS version",
+      "rows": [
+        {
+          "database_name": "docuarchi",
+          "version": "5.1.37-community"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT ID,DISC,IDEX,PAG,DBT FROM PROTOCOLO WHERE ID IN (5006,5007,5008,5009) ORDER BY ID",
+      "rows": [
+        {
+          "ID": 5006,
+          "DISC": 1,
+          "IDEX": 1,
+          "PAG": 3,
+          "DBT": -1
+        },
+        {
+          "ID": 5007,
+          "DISC": 1,
+          "IDEX": 1,
+          "PAG": 3,
+          "DBT": -1
+        },
+        {
+          "ID": 5008,
+          "DISC": 1,
+          "IDEX": 1,
+          "PAG": 10,
+          "DBT": -10
+        },
+        {
+          "ID": 5009,
+          "DISC": 1,
+          "IDEX": 1,
+          "PAG": 1,
+          "DBT": 5008
+        }
+      ]
+    },
+    {
+      "sql": "SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='PROTOCOLO' ORDER BY ORDINAL_POSITION",
+      "rows": [
+        {
+          "COLUMN_NAME": "ID"
+        },
+        {
+          "COLUMN_NAME": "DISC"
+        },
+        {
+          "COLUMN_NAME": "PAG"
+        },
+        {
+          "COLUMN_NAME": "DBT"
+        },
+        {
+          "COLUMN_NAME": "IDEX"
+        },
+        {
+          "COLUMN_NAME": "USER"
+        },
+        {
+          "COLUMN_NAME": "DATE1"
+        },
+        {
+          "COLUMN_NAME": "TIME1"
+        },
+        {
+          "COLUMN_NAME": "NUMESCRITURA"
+        },
+        {
+          "COLUMN_NAME": "FECHAESCRITURA"
+        },
+        {
+          "COLUMN_NAME": "OTORGANTE"
+        },
+        {
+          "COLUMN_NAME": "NITOTORGANTE"
+        },
+        {
+          "COLUMN_NAME": "OTORGADO"
+        },
+        {
+          "COLUMN_NAME": "NITOTORGADO"
+        },
+        {
+          "COLUMN_NAME": "TOMOLIBRO"
+        },
+        {
+          "COLUMN_NAME": "ID_INVENTARIO_DOCUMENTAL"
+        },
+        {
+          "COLUMN_NAME": "FECHAELABORACION"
+        },
+        {
+          "COLUMN_NAME": "ID_AREA"
+        },
+        {
+          "COLUMN_NAME": "ID_SERIE"
+        },
+        {
+          "COLUMN_NAME": "ID_SUB_SERIE"
+        },
+        {
+          "COLUMN_NAME": "ID_TIPODOCUMENTO"
+        },
+        {
+          "COLUMN_NAME": "ID_USUARIO_GESTION"
+        },
+        {
+          "COLUMN_NAME": "NOMBRESERIE"
+        },
+        {
+          "COLUMN_NAME": "NOMBRESUBSERIE"
+        },
+        {
+          "COLUMN_NAME": "TIPODOCUMENTO"
+        },
+        {
+          "COLUMN_NAME": "ID_EXPEDIENTE"
+        },
+        {
+          "COLUMN_NAME": "ID_TIPO_EXPEDIENTE"
+        },
+        {
+          "COLUMN_NAME": "ID_UNIDAD_CONSERVACION"
+        },
+        {
+          "COLUMN_NAME": "ID_TIPO_UNIDAD_CONSERVACION"
+        },
+        {
+          "COLUMN_NAME": "ID_TIPO_UNIDAD_DOCUMENTAL"
+        },
+        {
+          "COLUMN_NAME": "ID_CLASE_DOCUMENTO"
+        },
+        {
+          "COLUMN_NAME": "EXPEDIENTE"
+        },
+        {
+          "COLUMN_NAME": "UNIDADCONSERVA"
+        },
+        {
+          "COLUMN_NAME": "CLASEDOCUMENTO"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT id,scope_key,cabinet,document_id,status,content_version,manifest_id FROM ra_docproc_storage_intent WHERE cabinet='PROTOCOLO' AND document_id IN (5006,5007,5008,5009) ORDER BY id",
+      "rows": [
+        {
+          "id": 6,
+          "scope_key": "scrum509-e2ed-protocolo-8336f555411d89f5",
+          "cabinet": "PROTOCOLO",
+          "document_id": 5009,
+          "status": "completed",
+          "content_version": "6e38ccdbf103c4d601a2a8c2fb55796f556495ad60c39476c01b43320687d07d",
+          "manifest_id": 6
+        }
+      ]
+    },
+    {
+      "sql": "SELECT ID_RESPUESTA_RADICADO,RADICADO,ID_REMIT_DEST_INT,ID_AREA,ID_RUTA_WF,ID_TAREA_WF,GABINETE,ID_IMAGEN FROM ra_respuesta_radicado WHERE GABINETE='PROTOCOLO' ORDER BY ID_RESPUESTA_RADICADO DESC LIMIT 25",
+      "rows": []
+    },
+    {
+      "sql": "SELECT id_Tipo_Doc_Entrante,tipo_tramite_entrante_saliente,nombre_gabinete_workflow FROM tipo_doc_entrante WHERE nombre_gabinete_workflow='PROTOCOLO'",
+      "rows": []
+    },
+    {
+      "sql": "SELECT id,status FROM ra_ocr_job WHERE status IN ('queued','retry_pending','running') ORDER BY id LIMIT 15",
+      "rows": []
+    },
+    {
+      "sql": "SELECT id,status FROM ra_office_job WHERE status IN ('queued','retry_pending','running') ORDER BY id LIMIT 15",
+      "rows": []
+    }
+  ]
+}

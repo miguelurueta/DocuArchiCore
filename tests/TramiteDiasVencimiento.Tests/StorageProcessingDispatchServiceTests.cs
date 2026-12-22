@@ -66,10 +66,12 @@ public sealed class StorageProcessingDispatchServiceTests
         identities.VerifyNoOtherCalls();
     }
 
-    [Fact]
-    public async Task NumberedFiles_UseVerifiedSharedCopy_AndChangesNeverOverwriteThatCopyOrOriginal()
+    [Theory]
+    [InlineData(".0000")]
+    [InlineData(".00000")]
+    public async Task NumberedFiles_UseVerifiedSharedCopy_AndChangesNeverOverwriteThatCopyOrOriginal(string extension)
     {
-        using var files = new SourceFiles();
+        using var files = new SourceFiles(extension);
         var service = files.Resolver();
         await service.VerifySetAsync(files.Claim);
         var resolved = await service.ResolveAsync(files.Claim, files.Secondary);
@@ -163,21 +165,24 @@ public sealed class StorageProcessingDispatchServiceTests
     {
         public string Root { get; }=Path.Combine(Path.GetTempPath(),"scrum452-source-"+Guid.NewGuid().ToString("N"));
         public byte[] Bytes { get; }=[0x49,0x49,0x2a,0,1,2,3,4,5];
-        public string SecondaryPath => Path.Combine(Root,"G1","00001","DIG00000001.0000");
+        private readonly string extension;
+        private string SecondaryName => "DIG00000001" + extension;
+        public string SecondaryPath => Path.Combine(Root,"G1","00001",SecondaryName);
         public StorageProcessingClaim Claim { get; }
         public StorageProcessingManifestFile Secondary { get; }
-        public SourceFiles()
+        public SourceFiles(string extension = ".0000")
         {
+            this.extension = extension;
             var folder=Path.Combine(Root,"G1","00001");Directory.CreateDirectory(folder);
             File.WriteAllBytes(Path.Combine(folder,"DIG00000001.tif"),Bytes);File.WriteAllBytes(SecondaryPath,Bytes);File.WriteAllText(Path.Combine(folder,"FXL00000001.xml"),"<document />");
             var hash=Convert.ToHexStringLower(SHA256.HashData(Bytes));
-            var descriptor=StorageProcessingManifestVersion.Compute([new(0,"DIG00000001.tif",hash,(ulong)Bytes.Length),new(1,"DIG00000001.0000",hash,(ulong)Bytes.Length)]);
+            var descriptor=StorageProcessingManifestVersion.Compute([new(0,"DIG00000001.tif",hash,(ulong)Bytes.Length),new(1,SecondaryName,hash,(ulong)Bytes.Length)]);
             var policy=new StorageProcessingEffectivePolicy(true,false,"p",new('a',64),null,null,1,0);
             var snapshot=new StorageProcessingAdmissionSnapshot(2,policy,"G1/00001","FXL00000001.xml",descriptor.Files);
             var intent=new StorageProcessingIntent{Id=1,ManifestId=1,ScopeKey="test",Cabinet="G",DocumentId=1,ContentVersion=descriptor.Content.Digest,
                 PolicySnapshot=JsonSerializer.Serialize(snapshot),CanonicalIdentity="canonical",ProfileKey="p",ProfileVersion=policy.ProfileVersion!,Status="dispatched",Revision=2,RequestId="test"};
             Claim=new(new(new("da","test"),"G",1),intent,policy,"worker",2,1,1);
-            Secondary=new(){Id=2,ManifestId=1,Ordinal=1,LogicalFileId="DIG00000001.0000",FileHash=hash,SizeBytes=(ulong)Bytes.Length};
+            Secondary=new(){Id=2,ManifestId=1,Ordinal=1,LogicalFileId=SecondaryName,FileHash=hash,SizeBytes=(ulong)Bytes.Length};
         }
         public StorageProcessingFileSourceResolver Resolver()
         {

@@ -1,0 +1,37 @@
+{
+    "status":  "committed",
+    "recordedAtUtc":  "2026-12-20T01:41:54.4426474Z",
+    "authorization":  "Usuario: actualiza el valor del campo",
+    "table":  "ra_respuesta_radicado",
+    "primaryKey":  586,
+    "column":  "ID_TAREA_WF",
+    "requestedBefore":  139,
+    "requestedAfter":  803,
+    "rowsAffected":  1,
+    "before":  {
+                   "ID_RESPUESTA_RADICADO":  586,
+                   "RADICADO":  "2200466700090",
+                   "ID_RUTA_WF":  9,
+                   "ID_TAREA_WF":  139,
+                   "ID_REMIT_DEST_INT":  136,
+                   "ID_AREA":  46,
+                   "GABINETE":  null,
+                   "ID_IMAGEN":  null,
+                   "UPDATED_AT":  null
+               },
+    "after":  {
+                  "ID_RESPUESTA_RADICADO":  586,
+                  "RADICADO":  "2200466700090",
+                  "ID_RUTA_WF":  9,
+                  "ID_TAREA_WF":  803,
+                  "ID_REMIT_DEST_INT":  136,
+                  "ID_AREA":  46,
+                  "GABINETE":  null,
+                  "ID_IMAGEN":  null,
+                  "UPDATED_AT":  null
+              },
+    "workflowReferenceValidated":  true,
+    "workflowStateModified":  false,
+    "sqlSchemaModified":  false,
+    "readBackAfterCommit":  true
+}

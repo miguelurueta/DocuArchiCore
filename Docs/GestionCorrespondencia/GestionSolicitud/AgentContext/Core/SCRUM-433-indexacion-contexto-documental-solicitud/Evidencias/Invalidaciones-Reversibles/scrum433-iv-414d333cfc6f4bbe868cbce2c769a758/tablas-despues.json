@@ -1,0 +1,116 @@
+{
+  "readOnly": true,
+  "queries": [
+    {
+      "query": "SELECT ID,ENLASE,DISC,IDEX,ID_INVENTARIO_DOCUMENTAL FROM CORRESPO WHERE ID IN (8258,8259) ORDER BY ID",
+      "rows": [
+        {
+          "ID": 8258,
+          "ENLASE": "1800466703200",
+          "DISC": 2,
+          "IDEX": 97,
+          "ID_INVENTARIO_DOCUMENTAL": 1580
+        },
+        {
+          "ID": 8259,
+          "ENLASE": "1800466703200",
+          "DISC": 2,
+          "IDEX": 97,
+          "ID_INVENTARIO_DOCUMENTAL": 1581
+        }
+      ]
+    },
+    {
+      "query": "SELECT USUARIOS_DA_Clave_Usuario,NOMBRE_GABINETE,CONSULTA_IMAGEN FROM permisos_usuarios_gabinetes WHERE USUARIOS_DA_Clave_Usuario=8 AND NOMBRE_GABINETE='CORRESPO'",
+      "rows": [
+        {
+          "USUARIOS_DA_Clave_Usuario": 8,
+          "NOMBRE_GABINETE": "CORRESPO",
+          "CONSULTA_IMAGEN": 1
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,context_status,context_version,inventory_complete,documents_found FROM ra_contex_solic_context_index WHERE id=43",
+      "rows": [
+        {
+          "id": 43,
+          "context_status": "partial",
+          "context_version": 9,
+          "inventory_complete": 1,
+          "documents_found": 2
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,id_documento,extraction_status,source_version,extraction_ref,fragment_count,metadata_json FROM ra_contex_solic_document_index WHERE context_id=43 ORDER BY id",
+      "rows": [
+        {
+          "id": 70,
+          "id_documento": 8258,
+          "extraction_status": "partial",
+          "source_version": "e66403f18489fd38d997507364b07c2690cceddda9420279a7109bd28d7d2323",
+          "extraction_ref": "6acaaff09ee18c2051efa6b1aed7e9510991b54967441201eff994b4b60a8713",
+          "fragment_count": 2,
+          "metadata_json": "{\"CanonicalIdentity\":\"AAAAE3N0b3JhZ2UtaWRlbnRpdHktdjEAAAAuc2NydW00MzMtZTJlZC0zNjY5YTJlZTI2ZmY0YmI1OWQzNjU5NTJlYjViMTU3MwAAAAhDT1JSRVNQTwAAAAQ4MjU4\",\"Linked\":true}"
+        },
+        {
+          "id": 71,
+          "id_documento": 8259,
+          "extraction_status": "partial",
+          "source_version": "120da1dfa35c0a877fba869d5a4ddd4c63346055929b3f854eeb6d68fc00f0bc",
+          "extraction_ref": "5cdd615e0811aa473e0e14083b82e4852511f43ecb40038f8d0fce74d3702fbf",
+          "fragment_count": 2,
+          "metadata_json": "{\"CanonicalIdentity\":\"AAAAE3N0b3JhZ2UtaWRlbnRpdHktdjEAAAAuc2NydW00MzMtZTJlZC0zNjY5YTJlZTI2ZmY0YmI1OWQzNjU5NTJlYjViMTU3MwAAAAhDT1JSRVNQTwAAAAQ4MjU5\",\"Linked\":true}"
+        }
+      ]
+    },
+    {
+      "query": "SELECT f.id,f.document_context_id,f.fragment_id,f.extraction_ref,f.source_file_ref,f.page_number FROM ra_contex_solic_document_fragment f JOIN ra_contex_solic_document_index d ON d.id=f.document_context_id WHERE d.context_id=43 ORDER BY f.id",
+      "rows": [
+        {
+          "id": 146,
+          "document_context_id": 70,
+          "fragment_id": "39354a522ad95d282130b5ae863331f2c0802b5967ec3efc9d1945f1da90af67",
+          "extraction_ref": "6acaaff09ee18c2051efa6b1aed7e9510991b54967441201eff994b4b60a8713",
+          "source_file_ref": "35",
+          "page_number": 1
+        },
+        {
+          "id": 147,
+          "document_context_id": 70,
+          "fragment_id": "0e924329ecc3809d9674ca5252beeb51c88b986b666bc1fdd3564f5ef41d2b9e",
+          "extraction_ref": "6acaaff09ee18c2051efa6b1aed7e9510991b54967441201eff994b4b60a8713",
+          "source_file_ref": "36",
+          "page_number": 1
+        },
+        {
+          "id": 148,
+          "document_context_id": 71,
+          "fragment_id": "46fb25d2299534c0b3770f8ce9cb9857e817397aa4a8d7cbea81d12660829f73",
+          "extraction_ref": "5cdd615e0811aa473e0e14083b82e4852511f43ecb40038f8d0fce74d3702fbf",
+          "source_file_ref": "37",
+          "page_number": 1
+        },
+        {
+          "id": 149,
+          "document_context_id": 71,
+          "fragment_id": "ab6f3c3f0485a7e17ffb60499d9dd56bd82597d533e55e8228b2d48e2f153e61",
+          "extraction_ref": "5cdd615e0811aa473e0e14083b82e4852511f43ecb40038f8d0fce74d3702fbf",
+          "source_file_ref": "38",
+          "page_number": 1
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,revision,cursor_json FROM ra_contex_solic_checkpoint WHERE scope_key='b1fdbf6abf1badb9ef7427835a7ecef96311ba3682a3a7d7a2d6686b93099802' ORDER BY id",
+      "rows": [
+        {
+          "id": 29,
+          "revision": 9,
+          "cursor_json": "{\"Cursor\":9}"
+        }
+      ]
+    }
+  ]
+}

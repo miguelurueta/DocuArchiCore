@@ -1,0 +1,73 @@
+{
+  "actual": {
+    "executable": "C:\\Program Files\\nodejs\\node.exe",
+    "arguments": [
+      "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\run-scrum509-existing-data.cjs",
+      "--live",
+      "--authorized-shared-test",
+      "--scrum433"
+    ],
+    "cwd": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore"
+  },
+  "issue": "SCRUM-433",
+  "runId": "scrum433-e2ed-2a7c8c6c9f0b4b7f8b1f05f8b3cfa38f",
+  "scope": "scrum433-e2ed-2a7c8c6c9f0b4b7f8b1f05f8b3cfa38f",
+  "cabinet": "CORRESPO",
+  "documentIds": [
+    10077
+  ],
+  "database": "docuarchi",
+  "port": 3306,
+  "actor": 141,
+  "readers": [
+    136
+  ],
+  "maximumDocuments": 1,
+  "batchSize": 1,
+  "maximumMinutes": 15,
+  "approvedPlanSha256": "41f524f4fbab83de9f1030f0551c0b827d7dde6817656ac8f517bbd90bc81da4",
+  "approvalContext": "User: continua con la prueba completa; reuse existing E2E and real data.",
+  "commands": [
+    "own policy",
+    "indexer one-document admission",
+    "real worker",
+    "index reconciliation",
+    "idempotency",
+    "ready reuse with policy disabled"
+  ],
+  "originals": "read only",
+  "schemaChanges": false,
+  "rbacChanges": false,
+  "workers": "owned API, OCR DA only; no other producers during the authorized window",
+  "selection": {
+    "documentId": 10077,
+    "responseId": 767,
+    "actorId": 136,
+    "pages": 1,
+    "requirePageNumbers": true,
+    "request": {
+      "resolutionSource": "WORKFLOW",
+      "radicado": "2600466700160",
+      "idRutaWorkflow": 9,
+      "idTareaWorkflow": 1142,
+      "idRespuestaRadicado": 767
+    },
+    "radicado": "2600466700160",
+    "cabinet": "CORRESPO",
+    "profileKey": "pdf-scanned-or-corrupt-default",
+    "engineId": 1,
+    "provider": "OcrMyPdfLocal",
+    "originalFiles": [
+      {
+        "name": "DIG00010077.pdf",
+        "size": 1266,
+        "sha256": "ee04845438bd9d8670a3a3f21f53d0dc071f6b6483b235c8e28f45a033d1d299"
+      },
+      {
+        "name": "FXL00010077.xml",
+        "size": 774,
+        "sha256": "2c2c6eaa305fa6ece61e28af6a0c9d782bc63d4efbddff5c2731787adf7b66bc"
+      }
+    ]
+  }
+}

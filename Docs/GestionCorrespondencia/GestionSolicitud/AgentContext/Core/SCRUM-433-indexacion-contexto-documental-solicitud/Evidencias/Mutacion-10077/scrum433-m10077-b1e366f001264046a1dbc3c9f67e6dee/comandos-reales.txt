@@ -1,0 +1,8 @@
+dotnet build tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore
+node Tools/e2e-agent/run-scrum433-invalidacion10077-real.cjs --live --authorized-existing-document
+# Tras corregir exclusivamente el verificador (sin repetir reemplazo/DELETE):
+node Tools/e2e-agent/run-scrum433-verificar-postborrado10077.cjs --live --authorized-existing-document
+node .tmp/cierre433/verificar-invalidacion10077.cjs
+# Fuente del SELECT independiente conservada en verificar-sql-independiente.cjs.
+dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-build --no-restore --filter "FullyQualifiedName~ReconciliacionIndexacionSolicitudTests|FullyQualifiedName~SolicitudDocumentalIndexacionTests|FullyQualifiedName~DisponibilidadPersistidaProcesamientoTests|FullyQualifiedName~StorageDelete" --logger "trx;LogFileName=invalidacion10077-focal.trx" --results-directory .tmp/cierre433/pruebas
+node .tmp/cierre433/guardas-invalidacion10077.cjs

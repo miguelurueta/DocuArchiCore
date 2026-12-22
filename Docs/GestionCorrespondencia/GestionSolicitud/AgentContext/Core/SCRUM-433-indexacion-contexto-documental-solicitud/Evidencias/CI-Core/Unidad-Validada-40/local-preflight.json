@@ -1,0 +1,136 @@
+{
+    "schemaVersion":  1,
+    "origin":  "local_preflight",
+    "validationUnitId":  "sha256:c371de1fe4ff1aa4c978b1c67d200bef57830135dd8f6a1dd0deaca076e1eae9",
+    "functionalSha":  "5b2f3f079d7be6226f0b04eed6e755900416ff95",
+    "manifestDigest":  "sha256:e9654036bad896236b4b22e2159213d19cb1b745015c23fd1dc6bb9d57b0e9ae",
+    "materializedHeads":  [
+                              {
+                                  "repo":  "DocuArchiCore",
+                                  "sha":  "5b2f3f079d7be6226f0b04eed6e755900416ff95"
+                              },
+                              {
+                                  "repo":  "DocuArchi.Api",
+                                  "sha":  "2e342162fc6406c8a630c6b6ffba43cb0fc2c7a2"
+                              },
+                              {
+                                  "repo":  "DocuArchiCore.Abstractions",
+                                  "sha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+                              },
+                              {
+                                  "repo":  "MiApp.DTOs",
+                                  "sha":  "c1bc13c930d839c5fc1fc85d6050860dac1cffe0"
+                              },
+                              {
+                                  "repo":  "MiApp.Models",
+                                  "sha":  "80ef130b6d8269de13663deed2429275430db209"
+                              },
+                              {
+                                  "repo":  "MiApp.Repository",
+                                  "sha":  "79fe934c705734be372f7243f0062ae31f6600f5"
+                              },
+                              {
+                                  "repo":  "MiApp.Services",
+                                  "sha":  "808c7436df022b53a98a90225b54a0f148a397a8"
+                              }
+                          ],
+    "classifierVersion":  "2.1",
+    "profile":  [
+                    "backend",
+                    "docs",
+                    "e2e-node",
+                    "opsxj"
+                ],
+    "SDK":  "from global.json",
+    "commands":  [
+                     "dotnet restore DocuArchiCore.sln --locked-mode --configfile NuGet.config"
+                 ],
+    "lockFiles":  [
+                      {
+                          "path":  "packages.lock.json",
+                          "sha256":  "f18c68b17fbec7be19729a7e72084fbe36a121ac57e23a6f1604e3eb8f403d84"
+                      },
+                      {
+                          "path":  "tests\\EmailRepository.Tests\\packages.lock.json",
+                          "sha256":  "ceca11b18908b478ec6afa3f2655a125ab954c472bdd639d9342178559a9659f"
+                      },
+                      {
+                          "path":  "tests\\PlantillaPredeterminadaDireccion.Tests\\packages.lock.json",
+                          "sha256":  "2cc602aad11ede7ab191d248a704925ad22dbf77b1578ffdfeeb0aff66f2c94b"
+                      },
+                      {
+                          "path":  "tests\\TramiteDiasVencimiento.Tests\\packages.lock.json",
+                          "sha256":  "20dba9b565257468c04ff3d2654b24d8940c9fef955b6fca508f8149d04910f9"
+                      },
+                      {
+                          "path":  "tests\\WorkflowRealFaultHost\\packages.lock.json",
+                          "sha256":  "cb8fb5f3fc8a422a4942e25377e6bebb5aa96de5965003a2ab5a1b356236c306"
+                      },
+                      {
+                          "path":  "Tools\\e2e-agent\\azure-servicebus-probe\\packages.lock.json",
+                          "sha256":  "b6b9dae9351b19dc1ba615ef8cf87d8db2c34efa3edcbd693db6ab27f5578a1e"
+                      },
+                      {
+                          "path":  "Tools\\e2e-agent\\helpers\\Scrum428FixtureToken\\packages.lock.json",
+                          "sha256":  "914be4c0c0d8477881d25aae0e2419bea2c29049736f6b324f85c70b99325710"
+                      },
+                      {
+                          "path":  "Tools\\e2e-agent\\helpers\\Scrum508ExistingData\\packages.lock.json",
+                          "sha256":  "a4364d81a6de2707d66fbced18fbbc926c882ab96e1d1aebbb17e871285b9d75"
+                      },
+                      {
+                          "path":  "Tools\\e2e-agent\\helpers\\Scrum508Fixture\\packages.lock.json",
+                          "sha256":  "a4364d81a6de2707d66fbced18fbbc926c882ab96e1d1aebbb17e871285b9d75"
+                      },
+                      {
+                          "path":  "Tools\\e2e-agent\\Scrum496.BarreraMySql\\packages.lock.json",
+                          "sha256":  "86bb0afa17bd6788be6298e26218a90dfb7ad68adb7c7f1c113611637756b97e"
+                      },
+                      {
+                          "path":  "Tools\\email-attachments-ops\\packages.lock.json",
+                          "sha256":  "d9dfc61a1d3be96d3b123207d6fd2fb7db366db5aa5347181cb1496b0344d71b"
+                      },
+                      {
+                          "path":  "Tools\\email-worker-probe\\packages.lock.json",
+                          "sha256":  "a4364d81a6de2707d66fbced18fbbc926c882ab96e1d1aebbb17e871285b9d75"
+                      },
+                      {
+                          "path":  "Tools\\MySqlToSqlServerMigration\\packages.lock.json",
+                          "sha256":  "4237afe51c130897f6d4eb381cc8b63edc09bad9797b882161005d3dbab76a04"
+                      }
+                  ],
+    "startedAt":  "12/22/2026 19:57:07",
+    "duration":  6,
+    "requiredChecks":  [
+                           "backend-build",
+                           "docs-structure",
+                           "node-e2e",
+                           "opsxj-tests"
+                       ],
+    "results":  [
+                    {
+                        "profile":  "backend",
+                        "status":  "PASS",
+                        "message":  "Canonical locked restore completed using NuGet.config."
+                    },
+                    {
+                        "profile":  "docs",
+                        "status":  "PASS",
+                        "message":  "Structural/docs validation only; build and restore are intentionally not run."
+                    },
+                    {
+                        "profile":  "e2e-node",
+                        "status":  "PASS",
+                        "message":  "Node E2E profile is isolated from live API, database and secrets."
+                    },
+                    {
+                        "profile":  "opsxj",
+                        "status":  "PASS",
+                        "message":  "OPSXJ checks are selected by the received validation plan; no fixed suite is assumed."
+                    }
+                ],
+    "warnings":  [
+
+                 ],
+    "failureCode":  ""
+}

@@ -1,0 +1,258 @@
+AVISO: recorrido HISTORICO, anterior a tarea9.14. El código actual descarta los cuatro campos legacy de respuesta; ver 18-Campos-Validos-Respuesta.md y 43-Secuencia-API-Contexto-Campos-Validos.md.
+
+SCRUM-433 - RECORRIDO DETALLADO DEL 404 - RESPUESTA 586
+====================================================
+
+ALCANCE TEMPORAL
+Este es el recorrido historico del intento E2E que recibio HTTP 404,
+cuando ra_respuesta_radicado.ID_TAREA_WF contenia 139.
+El usuario autorizo despues cambiar ese campo a 803. El UPDATE se confirmo
+y releyo; no se ha ejecutado otra peticion HTTP para certificar su resultado.
+Los datos de tarea 803 del apartado final proceden de consultas de diagnostico,
+no de llamadas ejecutadas dentro de la peticion que devolvio 404.
+
++-----------------------------------------------------------------------+
+| 1. CLIENTE: preflight del runner E2E existente                         |
+| scrum433IndexacionExistente.cjs: contextHttp('contexto-real-antes')      |
+| POST /api/GestionCorrespondencia/solicitudes/contexto-documental        |
+| JSON real: {"idRespuestaRadicado":586}                                |
+| Actor Gestion: 136. Token procedente del login normal.                |
+| Correlacion real: 0HNQTU924LNBB:00000001                               |
++-----------------------------------+-----------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+| 2. AUTENTICACION/AUTORIZACION DEL ENDPOINT                             |
+| SolicitudDocumentalContextController: [Authorize]                     |
+| Principal autenticado? SI en esta ejecucion.                          |
+| NO => rechazo HTTP 401; no ocurrio en este caso.                       |
++-----------------------------------+-----------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+| 3. FRONTERA HTTP Y BINDING                                            |
+| FronteraHttpSolicitudDocumental.OnResourceExecutionAsync              |
+|   -> PrepararRespuestaSolicitud(HttpContext)                          |
+|      Cache-Control: no-store; X-Request-Id del TraceIdentifier seguro. |
+|   -> Hay parametros query? NO. SI => SOL_CTX_INVALID_REQUEST / 400.    |
+| JSON -> SolicitudDocumentalContextRequestDto                          |
+|   IdRespuestaRadicado=586; demas referencias publicas null.           |
+|   Limits se inicializa con los valores predeterminados del DTO.      |
+| OnActionExecutionAsync: ModelState valido y DTO presente? SI.         |
+|   NO => SOL_CTX_INVALID_REQUEST / 400; no ocurrio.                     |
++-----------------------------------+-----------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+| 4. CONTROLLER                                                       |
+| SolicitudDocumentalContextController                                 |
+|   .ConsultarContextoDocumentalSolicitudAsync(solicitud, cancelacion)   |
+| Llama al servicio con: solicitud, User, correlacion y cancelacion.    |
+| La identidad, aliases y permiso no se reciben desde el JSON.         |
++-----------------------------------+-----------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+| 5. SERVICE: validacion y eleccion del origen                          |
+| SolicitudDocumentalContextService.ConsultarContextoSolicitudAsync     |
+|   (solicitud, actor, requestId, cancelacion)                           |
+| - Cancelacion solicitada? NO; si ocurre se propaga.                   |
+| - IsAuthenticated? SI; NO => SOL_CTX_UNAUTHORIZED / 401.              |
+| - Claims unicos: usuarioid=136, defaulalias=DA, IdUsuarioDa positivo.  |
+|   Ausentes/ambiguos/invalidos => SOL_CTX_FORBIDDEN / 403.              |
+| - resolutionSource ausente e idRespuestaRadicado positivo? SI.        |
+|   origen efectivo = GESTION_RESPUESTA.                               |
+| - EsSolicitudValida(solicitud, origen): referencias y limites validos.|
+|   Invalida => SOL_CTX_INVALID_REQUEST / 400.                          |
+| - etapa = context.                                                  |
++-----------------------------------+-----------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+| 6. AUTORIZAR LA FILA DE RESPUESTA                                    |
+| ResolverRespuestaAutorizadaAsync(entrada, actor,136,"DA",cancelacion) |
+| - Permiso ra.gestion.respuesta y claim emp positivo: acreditados.     |
+| - identidades.Identidad(136,"DA",cancelacion): identidad/empresa/area.|
+| - Empresa del actor y area positiva: acreditadas.                    |
+|   Fallo en esas condiciones => SOL_CTX_FORBIDDEN / 403.               |
+|                                                                      |
+| SolicitudDocumentalContextRepository                                 |
+|   .ConsultarContextosRespuestaAsync(null,586,"DA",cancelacion)       |
+| -> IDapperCrudEngine.GetAllAsync<SolicitudRespuestaContextoRow>        |
+|    tabla: ra_respuesta_radicado; filtro ID_RESPUESTA_RADICADO=586.    |
+|    limite: 2; campos proyectados de referencia/propiedad, no OCR.     |
+|                                                                      |
+| FILA REAL HISTORICA DEVUELTA                                         |
+|   ID_RESPUESTA_RADICADO = 586                                        |
+|   RADICADO             = 2200466700090                               |
+|   ID_REMIT_DEST_INT    = 136                                         |
+|   ID_AREA              = 46                                          |
+|   ID_RUTA_WF           = 9                                           |
+|   ID_TAREA_WF          = 139  <-- referencia que produjo el fallo      |
+|   GABINETE             = null                                        |
+|   ID_IMAGEN            = null                                        |
+|                                                                      |
+| - Sin candidatas => SOL_CTX_NOT_FOUND / 404 (NO fue el caso).          |
+| - Otra responsabilidad/area => SOL_CTX_FORBIDDEN / 403.               |
+| - No unica => SOL_CTX_AMBIGUOUS / 409.                                |
+| - Referencias contradictorias => SOL_CTX_REFERENCE_CONFLICT / 409.    |
+| En esta ejecucion: fila unica, responsable136 y area46 acreditados.  |
++-----------------------------------+-----------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+| 7. DECISION DEL ORIGEN DOCUMENTAL                                    |
+| ResolverGabineteRespuestaAsync(respuesta, contextoInterno, token)     |
+|                                                                      |
+| Hay IdTareaWorkflow>0 O IdRutaWorkflow>0?                              |
+|   SI: 139 y 9 -> tomar la rama WORKFLOW.                             |
+|   Referencias incompletas/fuera de rango => conflicto / 409.          |
+|   NO: si gabinete falta, resolver RADICACION; no fue la rama tomada.  |
+|                                                                      |
+| Contexto delegado real:                                              |
+|   Radicado=2200466700090; SourceModule=CONSULTA                        |
+|   ResolutionSource=WORKFLOW; Tipo=null                               |
+|   IdRutaWorkflow=9; IdTareaWorkflow=139                               |
+|   WorkflowAccessMode=GESTION_RESPUESTA                               |
+|   UsuarioId=136; DefaultAlias=DA; DefaultWorkflowAlias=WF              |
+|   UsuarioLogin y UsuarioRadicadorId: claims acreditados del servidor. |
++-----------------------------------+-----------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+| 8. RESOLUCION COMUN DEL CONTEXTO                                     |
+| ContextoDocumentalRadicadoService.ResolveAsync(contexto, token)        |
+| - Valida actor, alias, radicado, modulo, discriminante y referencias. |
+| - En WORKFLOW exige ruta/tarea positivas, alias WF y login.           |
+|   Invalido => GD_DOCUMENT_CONTEXT_INVALID_REQUEST / 400.              |
+| - Selecciona WorkflowContextResolver.                               |
+|                                                                      |
+| WorkflowContextResolver.ResolveAsync(contexto, token)                 |
+| -> WorkflowInboxContextResolverService.ResolveAsync(136)              |
+|    Resuelve usuario Gestion -> Relacion_Workflow=139 (ID DE USUARIO), |
+|    usuario Workflow -> grupo/ruta/actividad y configuracion vigentes. |
+| -> Identidad resuelta y ruta del actor = ruta solicitada 9: SI.       |
+|    NO => GD_DOCUMENT_CONTEXT_FORBIDDEN / 403.                         |
+|                                                                      |
+| El ID de USUARIO Workflow139 no es el ID de TAREA Workflow139.        |
++-----------------------------------+-----------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+| 9. REPOSITORY: CONSULTA QUE ORIGINA EL FALLO                           |
+| ContextoDocumentalRepository.ResolveWorkflowTaskAsync                 |
+|   ("2200466700090",9,139,"WF",token)                               |
+|                                                                      |
+| Consulta ruta: rutas_workflow WHERE id_Ruta=9                         |
+| -> Una fila: Nombre_Ruta=CONTABILIDADCCV.                             |
+|    Ruta inexistente => NotFound; nombre ambiguo/inseguro => config.   |
+|                                                                      |
+| Consulta tareas en el alias WF:                                      |
+|   FROM estados_tarea_workflow etw                                    |
+|   JOIN DAT_ADIC_TARCONTABILIDADCCV DAT por ID de tarea                |
+|   JOIN listado_actividades_workflow law por ID de actividad           |
+|   JOIN actividades_generales_workflow agw por actividad general      |
+|   WHERE etw.Inicio_Tareas_Workflow_id_Tarea = 139                     |
+|     AND etw.ESTADO_TAREA = 0                                         |
+|     AND etw.ESTADO_ACTIVIDA_MODULO_RAD = 0                            |
+|     AND etw.Fecha_Seleccion IS NULL                                  |
+|     AND etw.Fecha_Fin IS NULL                                        |
+|                                                                      |
+| RESULTADO REAL: 0 FILAS.                                             |
+| Contraste adicional: incluso sin filtros operativos hay 0 filas     |
+| para tarea139 en estados_tarea_workflow y en el DAT de la ruta.       |
+|                                                                      |
+| tasks.Length == 0? SI                                               |
+| -> return ContextoDocumentalQueryStatus.NotFound                     |
+|                                                                      |
+| No se ejecutan las decisiones posteriores de tarea:                 |
+| - cantidad unica y comparacion del radicado;                         |
+| - estado operativo, actividad, modo y asignacion directa;            |
+| - ResolveWorkflowCabinetAsync y acreditacion de ENLASE.               |
++-----------------------------------+-----------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+| 10. PROPAGACION DEL RECHAZO                                         |
+| WorkflowContextResolver: estado distinto de Ready -> propaga NotFound|
+| ContextoDocumentalRadicadoService.ResolveAsync:                       |
+|   NotFound -> (Success=false,HttpStatus=404,                          |
+|                Code=GD_DOCUMENT_CONTEXT_NOT_FOUND,Data=null)          |
+| ResolverGabineteRespuestaAsync: !vigente.Success                     |
+|   -> throw RechazoContextoSolicitudException(vigente.Code, Causa)     |
+| ConsultarContextoSolicitudAsync captura ese rechazo controlado.      |
+|   -> CrearErrorSolicitud(codigo,requestId,"context",causa,136,ms)    |
++-----------------------------------+-----------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+| 11. ERROR SERIALIZADO Y RESPUESTA HTTP                               |
+| SolicitudDocumentalContextErrorResponseFactory.CrearErrorSolicitud    |
+| -> SolicitudDocumentalErrorCatalog.ResolverErrorSolicitud             |
+|    GD_DOCUMENT_CONTEXT_NOT_FOUND -> HTTP404 y mensaje seguro.        |
+| -> AppResponses<SolicitudDocumentalContextResponseDto> con:           |
+|    success=false                                                    |
+|    message=GD_DOCUMENT_CONTEXT_NOT_FOUND                             |
+|    errors[].Code=GD_DOCUMENT_CONTEXT_NOT_FOUND                        |
+|    meta.Status=rejected                                             |
+|    meta.Metadata.Stage=context                                      |
+|    meta.Metadata.Operation=ResolverContextoDocumental                 |
+|    meta.RequestId=0HNQTU924LNBB:00000001                              |
+|                                                                      |
+| Controller -> FronteraHttpSolicitudDocumental.CrearResultadoSolicitud |
+| -> ObtenerEstadoHttpSolicitud(respuesta) -> 404                       |
+| -> JsonResult application/json -> cliente.                           |
++-----------------------------------+-----------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+| 12. EFECTO SOBRE EL RUNNER E2E                                       |
+| contextHttp exige status200 y success=true. Recibio 404/false.        |
+| -> REAL_CONTEXT_NOT_AUTHORIZED                                      |
+| -> termina ese intento; conserva HTTP/SQL/snapshots y detiene su host.|
+| No ejecuto frame('pending') ni IndexarContextoSolicitudAsync.         |
+|                                                                      |
+| La API de contexto consultada no dispara indexacion/OCR.             |
+| El runner invoca al indexador en un paso separado, posterior a este. |
+| En este intento no hubo nueva proyeccion de fragmentos al indice.    |
++-----------------------------------------------------------------------+
+
+DIAGNOSTICO Y CORRECCION POSTERIORES (fuera de la peticion anterior)
+-----------------------------------------------------------------
+1. CORRESPO9666 existe: ENLASE=2200466700090 y PAG=4.
+2. DAT_ADIC_TARCONTABILIDADCCV relaciona ese radicado con tarea803.
+3. La participacion del usuario Workflow139 en tarea803 tiene seleccion
+   y fin 2022-10-25 18:39:07. Su fila abierta es actividad97, sin usuario.
+4. El usuario autorizo cambiar solo ra_respuesta_radicado.ID_TAREA_WF:
+   ID_RESPUESTA_RADICADO586, 139 -> 803; 1 fila, commit y relectura correctos.
+5. No se cambiaron estados, asignaciones ni permisos Workflow.
+6. No hay nueva respuesta HTTP observada despues de ese UPDATE. No se
+   afirma que la actualizacion garantice 200 o que el E2E ya llego al indice.
+
+EVIDENCIA RELATIVA A LA CARPETA TECNICA DE SCRUM-433
+- 16-Diagnostico-404-Contexto-Multipagina.md
+- Evidencias/Diagnostico-404/consultas-contexto.json
+- Evidencias/Diagnostico-404/contraste-referencias.json
+- Evidencias/Diagnostico-404/rechazos-http-reales.json
+- Evidencias/E2E-Completo-Datos-Existentes/
+  scrum433-e2ed-0670988d87464f2a96e3f56973d62352/intercambios-http.json
+- Evidencias/Correccion-Referencia-WF-586/
+  2026-12-20T01-41-33-304Z/resultado.json
+
+ARCHIVOS REALES (rutas relativas a cada repositorio)
+- DocuArchi.Api:
+  Controllers/GestionCorrespondencia/GestionSolicitud/AgentContext/
+    SolicitudDocumentalContextController.cs
+  Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/
+    FronteraHttpSolicitudDocumental.cs
+- MiApp.Services:
+  Service/GestionCorrespondencia/GestionSolicitud/AgentContext/
+    SolicitudDocumentalContextService.cs
+    SolicitudDocumentalContextErrorResponseFactory.cs
+  Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs
+  Service/Workflow/BandejaCorrespondencia/WorkflowInboxContextResolverService.cs
+- MiApp.Repository:
+  Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/
+    SolicitudDocumentalContextRepository.cs
+  Repositorio/GestorDocumental/ContextoDocumental/
+    IContextoDocumentalRepository.cs

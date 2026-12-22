@@ -1,0 +1,80 @@
+{
+  "actual": {
+    "executable": "C:\\Program Files\\nodejs\\node.exe",
+    "arguments": [
+      "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\run-scrum509-existing-data.cjs",
+      "--live",
+      "--authorized-shared-test",
+      "--scrum433",
+      "--office"
+    ],
+    "cwd": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore"
+  },
+  "issue": "SCRUM-433",
+  "runId": "scrum433-e2ed-8b764953bd2d40b7902b9ea063a91dd4",
+  "scope": "scrum433-e2ed-8b764953bd2d40b7902b9ea063a91dd4",
+  "cabinet": "CORRESPO",
+  "documentIds": [
+    8019
+  ],
+  "database": "docuarchi",
+  "port": 3306,
+  "actor": 141,
+  "readers": [
+    136
+  ],
+  "maximumDocuments": 1,
+  "batchSize": 1,
+  "maximumMinutes": 15,
+  "approvedPlanSha256": "9300a53f51562a69fba599607644b06bc5a54e0c7a22e0bd2874d141866090d3",
+  "approvalContext": "User: continua con la prueba, after authenticated discovery of CORRESPO8019; original read-only, no DDL or business permission changes.",
+  "commands": [
+    "own policy",
+    "indexer one-document admission",
+    "real worker",
+    "index reconciliation",
+    "idempotency",
+    "ready reuse with policy disabled"
+  ],
+  "originals": "read only",
+  "schemaChanges": false,
+  "rbacChanges": false,
+  "workers": "owned API, Office DA only; same common dispatcher/backfill, no OCR host",
+  "selection": {
+    "documentId": 8019,
+    "processor": "OFFICE",
+    "legacyPageCount": 1,
+    "originalFiles": [
+      {
+        "name": "DIG00008019.DOC",
+        "size": 292864,
+        "sha256": "3d9348d3bbdfc1a24da1f1c2c5054e963690f704ff3a4c7412f4ab9867e599cd"
+      },
+      {
+        "name": "FXL00008019.xml",
+        "size": 1000,
+        "sha256": "33d5fd0971a3fa3b77ff1db87b4593dd611c0decca55fa5d1df3247bd6626e4f"
+      }
+    ],
+    "responseId": null,
+    "actorId": 136,
+    "requirePageNumbers": false,
+    "automaticReconciliation": true,
+    "radicado": "1700456703153",
+    "cabinet": "CORRESPO",
+    "profileKey": "legacy-office-conversion-default",
+    "engineId": 3,
+    "provider": "LibreOfficeHeadless",
+    "officeProfileKey": "legacy-office-conversion-default",
+    "officeEngineId": 3,
+    "officeProvider": "LibreOfficeHeadless",
+    "request": {
+      "resolutionSource": "WORKFLOW",
+      "radicado": "1700456703153",
+      "idRutaWorkflow": 9,
+      "idTareaWorkflow": 505,
+      "workflowAccessMode": "WORKFLOW_INBOX"
+    },
+    "notes": "Office policy explicitly selects the existing Office profile and engine3. OCR profiles remain unchanged. Original DOC/XML are verified by hash. legacyPageCount is cabinet metadata, not proven physical Office page."
+  }
+}

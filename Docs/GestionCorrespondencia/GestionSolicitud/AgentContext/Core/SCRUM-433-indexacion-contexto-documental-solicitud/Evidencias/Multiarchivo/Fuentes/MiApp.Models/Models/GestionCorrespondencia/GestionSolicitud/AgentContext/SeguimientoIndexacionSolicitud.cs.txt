@@ -1,0 +1,44 @@
+namespace MiApp.Models.Models.GestionCorrespondencia.GestionSolicitud.AgentContext;
+
+/// <summary>Referencias mínimas admitidas tras autorizar el inventario; no guarda claims, tokens, permisos ni texto.</summary>
+public sealed class SolicitudSeguimientoIndexacion
+{
+    public int UsuarioGestion { get; init; }
+    public long UsuarioDocumental { get; init; }
+    public int Empresa { get; init; }
+    public int Modulo { get; init; }
+    public required string Origen { get; init; }
+    public required string Radicado { get; init; }
+    public string? Tipo { get; init; }
+    public int? RutaWorkflow { get; init; }
+    public long? TareaWorkflow { get; init; }
+    public long? RespuestaRadicado { get; init; }
+    public string? ModoWorkflow { get; init; }
+}
+
+/// <summary>Reserva interna del evento durable; su propietario y ciclo deben seguir vigentes al confirmar el índice.</summary>
+public sealed class SolicitudLeaseIndexacion
+{
+    public long EventoId { get; init; }
+    public required string Propietario { get; init; }
+    public long Ciclo { get; init; }
+}
+
+/// <summary>Trabajo recuperado de ra_contex_solic_document_event para una asociación de contexto ya admitida.</summary>
+public sealed class SolicitudTrabajoIndexacion
+{
+    public required SolicitudEventoFila Evento { get; init; }
+    public required string IdentidadResuelta { get; init; }
+    public required SolicitudSeguimientoIndexacion Seguimiento { get; init; }
+    public long Ciclo { get; init; }
+}
+
+/// <summary>Identidad revalidada contra cuentas y configuración vigentes; los permisos no provienen del evento retenido.</summary>
+public sealed class SolicitudActorIndexacion
+{
+    public required string Login { get; init; }
+    public string? AliasWorkflow { get; init; }
+    public int Radicador { get; init; }
+    public bool PermiteGestionRespuesta { get; init; }
+    public bool CuentaVigente { get; init; }
+}

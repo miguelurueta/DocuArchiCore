@@ -93,22 +93,31 @@ public sealed class StorageProcessingAdmissionTests
     [InlineData("missing_xml")]
     [InlineData("extra_companion")]
     [InlineData("complete")]
+    [InlineData("complete_five")]
+    [InlineData("extra_companion_five")]
+    [InlineData("missing_second_five")]
+    [InlineData("partial_temporary_five")]
+    [InlineData("changed_hash_five")]
+    [InlineData("missing_xml_five")]
     public async Task RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(string situation)
     {
+        var fiveDigits = situation.EndsWith("_five", StringComparison.Ordinal);
+        situation = situation.Replace("_five", "", StringComparison.Ordinal);
+        var companion = fiveDigits ? "7.00000" : "7.0000";
         var root = Path.Combine(Path.GetTempPath(), "scrum451-files-" + Guid.NewGuid().ToString("N"));
         var directory = Path.Combine(root, "G", "1");
         Directory.CreateDirectory(directory);
         try {
             var one = new byte[] { 1, 2, 3 }; var two = new byte[] { 4, 5, 6 };
             await File.WriteAllBytesAsync(Path.Combine(directory, "7.pdf"), one);
-            if (situation != "missing_second") await File.WriteAllBytesAsync(Path.Combine(directory, "7.0000"), two);
-            if (situation == "partial_temporary") await File.WriteAllTextAsync(Path.Combine(directory, "7.0000.tmp"), "partial");
-            if (situation == "extra_companion") await File.WriteAllBytesAsync(Path.Combine(directory, "7.0001"), two);
+            if (situation != "missing_second") await File.WriteAllBytesAsync(Path.Combine(directory, companion), two);
+            if (situation == "partial_temporary") await File.WriteAllTextAsync(Path.Combine(directory, companion + ".tmp"), "partial");
+            if (situation == "extra_companion") await File.WriteAllBytesAsync(Path.Combine(directory, fiveDigits ? "7.00001" : "7.0001"), two);
             if (situation == "changed_hash") await File.WriteAllBytesAsync(Path.Combine(directory, "7.pdf"), two);
             if (situation != "missing_xml") await File.WriteAllTextAsync(Path.Combine(directory, "7.xml"), "<document />");
             var snapshot = Admission().Snapshot with { RelativeDirectory = "G/1", Files = [
                 new(0, "7.pdf", Convert.ToHexStringLower(SHA256.HashData(one)), 3),
-                new(1, "7.0000", Convert.ToHexStringLower(SHA256.HashData(two)), 3)] };
+                new(1, companion, Convert.ToHexStringLower(SHA256.HashData(two)), 3)] };
             if (situation == "complete") {
                 var manifest = await StorageProcessingPhysicalManifest.VerifyAsync(snapshot, root, new StoragePathResolver());
                 Assert.Equal(2, manifest.Files.Count);

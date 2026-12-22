@@ -15,6 +15,7 @@ Write-Output 'RUN test-publish-report.cjs'
 if ($LASTEXITCODE -ne 0) { throw 'OPSXJ test failed: test-publish-report.cjs' }
 
 $tests = @(
+    "test-ci-plan-transport.ps1",
     "test-workspace-guard-inventory.ps1",
     "test-code-readability.ps1",
     "test-opsxj-pr-composition-strategy.ps1",

@@ -1,0 +1,98 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+    "actorId": 136,
+    "requestId": "scrum433-m10077-b1e366f001264046a1dbc3c9f67e6dee-2",
+    "body": {
+      "radicado": "2600466700160",
+      "resolutionSource": "WORKFLOW",
+      "tipo": null,
+      "idRutaWorkflow": 9,
+      "idTareaWorkflow": 1142,
+      "workflowAccessMode": null,
+      "idRespuestaRadicado": 767,
+      "limits": {
+        "maxDocuments": 20,
+        "maxFragmentsPerDocument": 5,
+        "maxCharacters": 20000
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/gestor-documental/documentos/reemplazopdf/upload-temporal/init",
+    "actorId": 141,
+    "requestId": "scrum433-m10077-b1e366f001264046a1dbc3c9f67e6dee-3",
+    "body": {
+      "NombreOriginal": "scrum433-10077.pdf",
+      "TamanoBytes": 1345,
+      "Extension": ".pdf",
+      "HashSha256Esperado": "54ba4fc249146b4dbf684533fd2e6bb6e2511a51626470f239fdefe8e50dc528",
+      "NumeroChunks": 1
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_1600c7cc3aae47be848b7d525de43317/af_3faf8eb7f9cf491084f980b97394be74.pdf/chunk/0",
+    "actorId": 141,
+    "requestId": "scrum433-m10077-b1e366f001264046a1dbc3c9f67e6dee-4",
+    "body": {
+      "binary": true,
+      "bytes": 1345,
+      "sha256": "54ba4fc249146b4dbf684533fd2e6bb6e2511a51626470f239fdefe8e50dc528"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_1600c7cc3aae47be848b7d525de43317/af_3faf8eb7f9cf491084f980b97394be74.pdf/complete",
+    "actorId": 141,
+    "requestId": "scrum433-m10077-b1e366f001264046a1dbc3c9f67e6dee-5",
+    "body": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/gestor-documental/documentos/reemplazopdf",
+    "actorId": 141,
+    "requestId": "scrum433-m10077-b1e366f001264046a1dbc3c9f67e6dee-6",
+    "body": {
+      "NombreGabinete": "CORRESPO",
+      "IdDocumento": 10077,
+      "RutaTemporalId": "usr_141_1600c7cc3aae47be848b7d525de43317",
+      "ArchivoTemporalId": "af_3faf8eb7f9cf491084f980b97394be74.pdf",
+      "ModuloRegistro": "WORKFLOW",
+      "Radicado": "2600466700160",
+      "IdRutaWorkflow": 9,
+      "IdTareaWorkflow": 1142,
+      "Motivo": "Aceptacion real SCRUM433 reemplazo",
+      "DescOp": "SCRUM433_E2E_REEMPLAZO"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/gestor-documental/eliminar-documento/10077?nombreGabinete=CORRESPO&sourceModule=WORKFLOW",
+    "actorId": 141,
+    "requestId": "scrum433-m10077-b1e366f001264046a1dbc3c9f67e6dee-7",
+    "body": null
+  }
+]

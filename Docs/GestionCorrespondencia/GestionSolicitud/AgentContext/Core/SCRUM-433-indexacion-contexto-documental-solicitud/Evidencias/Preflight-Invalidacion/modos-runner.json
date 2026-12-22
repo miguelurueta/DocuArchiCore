@@ -1,0 +1,113 @@
+{
+  "status": "passed",
+  "kind": "dry_runner_compatibility_not_e2e",
+  "recordedAtUtc": "2026-12-22T02:19:54.007Z",
+  "runnerSha256": "d00b13ca7d847d7bc606348a020fde329933958660c82548521461ad02716950",
+  "passed": 11,
+  "cases": [
+    {
+      "args": [],
+      "status": "passed",
+      "connectionsOpened": false,
+      "writes": 0
+    },
+    {
+      "args": [
+        "--scrum433"
+      ],
+      "status": "passed",
+      "connectionsOpened": false,
+      "writes": 0
+    },
+    {
+      "args": [
+        "--scrum433",
+        "--office"
+      ],
+      "status": "passed",
+      "connectionsOpened": false,
+      "writes": 0
+    },
+    {
+      "args": [
+        "--scrum433",
+        "--multiarchivo"
+      ],
+      "status": "passed",
+      "connectionsOpened": false,
+      "writes": 0
+    },
+    {
+      "args": [
+        "--scrum433",
+        "--multiarchivo",
+        "--verificar-eventos"
+      ],
+      "status": "passed",
+      "connectionsOpened": false,
+      "writes": 0
+    },
+    {
+      "args": [
+        "--scrum433",
+        "--preflight-invalidation"
+      ],
+      "status": "passed",
+      "connectionsOpened": false,
+      "writes": 0
+    },
+    {
+      "args": [
+        "--preflight-invalidation"
+      ],
+      "status": "passed",
+      "expectedExit": 1,
+      "connectionsOpened": false,
+      "writes": 0
+    },
+    {
+      "args": [
+        "--scrum433",
+        "--office",
+        "--preflight-invalidation"
+      ],
+      "status": "passed",
+      "expectedExit": 1,
+      "connectionsOpened": false,
+      "writes": 0
+    },
+    {
+      "args": [
+        "--scrum433",
+        "--multiarchivo",
+        "--preflight-invalidation"
+      ],
+      "status": "passed",
+      "expectedExit": 1,
+      "connectionsOpened": false,
+      "writes": 0
+    },
+    {
+      "args": [
+        "--scrum433",
+        "--multipagina",
+        "--preflight-invalidation"
+      ],
+      "status": "passed",
+      "expectedExit": 1,
+      "connectionsOpened": false,
+      "writes": 0
+    },
+    {
+      "args": [
+        "--scrum433",
+        "--preflight-invalidation",
+        "--verificar-eventos"
+      ],
+      "status": "passed",
+      "expectedExit": 1,
+      "connectionsOpened": false,
+      "writes": 0
+    }
+  ]
+}

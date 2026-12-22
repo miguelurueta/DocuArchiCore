@@ -1,0 +1,16 @@
+{
+  "executable": "dotnet",
+  "arguments": [
+    "test",
+    "tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj",
+    "--no-build",
+    "--no-restore",
+    "--filter",
+    "FullyQualifiedName~SolicitudIndexacionWorkerE2ETests",
+    "--logger",
+    "trx;LogFileName=invalidaciones-reversibles.trx",
+    "--results-directory",
+    "Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-433-indexacion-contexto-documental-solicitud\\Evidencias\\Invalidaciones-Reversibles\\scrum433-iv-414d333cfc6f4bbe868cbce2c769a758\\Indexador"
+  ],
+  "compiledTestAssemblySha256": "e1788337a633356f058919fb5d78b1fdd6b3cda2ffbb6698e3ad44fe01cbaa9d"
+}

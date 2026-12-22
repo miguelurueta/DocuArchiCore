@@ -1,0 +1,774 @@
+{
+  "issue": "SCRUM-433",
+  "recordedAtUtc": "2026-12-19T15:34:36.323Z",
+  "mode": "read_only_source_inventory",
+  "newExecutionsPerformed": false,
+  "method": "Inventario nativo sin scope, rg --files y contraste manual de contratos/guardas y metadatos de evidencia. Los nombres live/real no demuestran por sí solos ejecución ni datos existentes.",
+  "counts": {
+    "liveTestFiles": 93,
+    "topLevelRunners": 86,
+    "nativeFindings": {
+      "contract": 4,
+      "declared_flow": 1,
+      "declared_scenario": 9,
+      "documentation": 4347,
+      "generic_flow": 1,
+      "live_e2e": 93,
+      "load": 3,
+      "unit_concurrency": 2
+    },
+    "reviewedFamilies": 12
+  },
+  "families": [
+    {
+      "ids": [
+        431
+      ],
+      "domain": "Contexto de solicitud RA/WF y respuesta opcional",
+      "reuse": "Login real, descubrimiento persistido RA/WF, ACL, request/response y snapshots sobre datos existentes.",
+      "patterns": [
+        "run-scrum431-existing-data.cjs"
+      ],
+      "sources": [
+        {
+          "file": "Tools/e2e-agent/run-scrum431-existing-data.cjs",
+          "sha256": "bebcbd7c7932aac01aedbb1c6f7d442353f333ae22f2b22f94a8854ecab7f47e"
+        }
+      ],
+      "documentationFiles": 173,
+      "priorResultMetadata": [
+        {
+          "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Base-Http/resultado.json",
+          "status": "passed",
+          "sha256": "34b55c115267ede8aa8ac6a760187014cc9b7d9807f5559b58bdad0bb00a0c47"
+        },
+        {
+          "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Control-Publicacion/resultado.json",
+          "status": "passed",
+          "sha256": "a64562d8bc9bcc7e6439f727800364df04c16b3c4f782f2f1710dde14386e4fe"
+        },
+        {
+          "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Base-Http/Historico/105-casos/resultado.json",
+          "status": "passed",
+          "sha256": "419b9cacebf6b893dc0bb253dcb9ff3e4babdb80225a5c704cc5296b0671ce41"
+        },
+        {
+          "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Continuacion-Final/resultado.json",
+          "status": "passed",
+          "sha256": "94198a20f782845acd12fbf5a17940a76de655f5aa974695011ef22b5daa6527"
+        },
+        {
+          "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/Adaptador/resultado.json",
+          "status": "passed_unit_and_focused_regression_only",
+          "sha256": "6cabd5d25bf298f178ed5cd25c0b756e6466f69ad1f47e9df9ff13bcc7f7fe28"
+        },
+        {
+          "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/E2E-Datos-Existentes/2026-12-18T01-59-57.254Z-6a3ce8/resultado.json",
+          "status": "blocked_or_failed",
+          "syntheticJwt": false,
+          "clonedDatabase": false,
+          "sha256": "8d5217bdbefddc31d8f1219d8c51bd5a6b81f73125c8953ac21f58363c67dc7a"
+        },
+        {
+          "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/CI/validation-plan.json",
+          "status": "ready",
+          "sha256": "1f28ba1be7a0364713676e7ef27b5ec288517b712e805192b2a43be20ac856f6"
+        },
+        {
+          "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/CI/validation-plan-50237466800.json",
+          "status": "ready",
+          "sha256": "3a39a0396b146712d3ebdeb73ee5616bf07b6f7a494a480b6b2e58b40bfc8803"
+        },
+        {
+          "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/CI/resultado.json",
+          "status": "success",
+          "sha256": "a64726caa0bd63a3382a8da54e49d9a6ebb0e5c4b978c6f2ea100f0af02f53a4"
+        },
+        {
+          "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/E2E-Datos-Existentes/2026-12-18T02-01-40.593Z-db9e9f/resultado.json",
+          "status": "blocked_or_failed",
+          "syntheticJwt": false,
+          "clonedDatabase": false,
+          "sha256": "c9b6f4ef733871abe07a10f46a730af2dcd2345bc0b2f8d17fcb4aca69533503"
+        },
+        {
+          "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/E2E-Datos-Existentes/2026-12-18T05-25-17.847Z-9149f3/resultado.json",
+          "status": "passed",
+          "syntheticJwt": false,
+          "clonedDatabase": false,
+          "sha256": "b0d7ba37316b534e655496cadfb4fc81fc7c731ca780321c449b899f7893490a"
+        },
+        {
+          "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/E2E-Datos-Existentes/2026-12-18T03-45-45.172Z-320c86/resultado.json",
+          "status": "blocked_or_failed",
+          "syntheticJwt": false,
+          "clonedDatabase": false,
+          "sha256": "f605a5d79fd12bf3232c2a243b4640237a42ff3b3ccce5a1cd8c446361342d4a"
+        },
+        {
+          "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/E2E-Datos-Existentes/2026-12-18T03-50-18.335Z-7a4720/resultado.json",
+          "status": "passed",
+          "syntheticJwt": false,
+          "clonedDatabase": false,
+          "sha256": "f15039ac46058f872e668f292b7b28cfb215f10f8bb64ef5eab866d49390528a"
+        },
+        {
+          "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/E2E-Datos-Existentes/2026-12-18T03-28-27.756Z-fcd0b3/resultado.json",
+          "status": "passed_with_coverage_gaps",
+          "syntheticJwt": false,
+          "clonedDatabase": false,
+          "sha256": "dae7d46ba35232e473a15279eb47efc1bc7af255e54d0cbed99027f588b47ab7"
+        },
+        {
+          "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-431-base-contratos-contexto-documental/Evidencias/E2E-Datos-Existentes/2026-12-18T04-38-35.689Z-2ddcdb/resultado.json",
+          "status": "passed",
+          "syntheticJwt": false,
+          "clonedDatabase": false,
+          "sha256": "27ca26e8be403740a3c355993c004aec310d727e3c5666550b979fb22c560637"
+        }
+      ]
+    },
+    {
+      "ids": [
+        432
+      ],
+      "domain": "Persistencia del índice de solicitud",
+      "reuse": "Composición/repositories y cinco tablas reales; referencias propias de prueba y CAS/checkpoint. No es extracción ni E2E HTTP.",
+      "patterns": [
+        "run-scrum432-persistencia-real.ps1",
+        "SolicitudContextoPersistenciaMySqlTests.cs"
+      ],
+      "sources": [
+        {
+          "file": "Tools/e2e-agent/run-scrum432-persistencia-real.ps1",
+          "sha256": "9e0286fcdcff95f2d3b23a1d2521d6d860b30b84f61258d1e7c6666d894e7643"
+        },
+        {
+          "file": "tests/TramiteDiasVencimiento.Tests/SolicitudContextoPersistenciaMySqlTests.cs",
+          "sha256": "d4b4f787d5d39c59603b8b87c8cd50662ef2d604de0b3913ce600ba8b78c273e"
+        }
+      ],
+      "documentationFiles": 107,
+      "priorResultMetadata": [
+        {
+          "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Evidencias/Sql/Verificacion-Aplicacion/resultado.json",
+          "status": "passed",
+          "executionKind": "live_read_only_schema_verification",
+          "sha256": "9a7ea6307e4f54fd411f771d486e05b1b5a6edba9067a5d5d54c1f13333f5f62"
+        },
+        {
+          "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Evidencias/E2E-Persistencia/20261218T211010Z/resultado.json",
+          "status": "passed",
+          "sha256": "affed08b772f3cb4c96fb2304bfd831b47fdc267fdb1f917314e366e4c63215b"
+        },
+        {
+          "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Evidencias/CI/validation-plan.json",
+          "status": "ready",
+          "sha256": "b678243f01479769da10bf751de80ebf59ce68292f415e82dc7f5b1bbc061dab"
+        },
+        {
+          "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Evidencias/CI/resultado.json",
+          "status": "success",
+          "sha256": "cec4756a8e4de3338c40f302694c3c11bb3c76625c9d66dd089662fbeb5c83be"
+        },
+        {
+          "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Evidencias/E2E-Persistencia/20261218T204101Z/resultado.json",
+          "status": "passed",
+          "sha256": "3f1058e6fdbde7797b98cf127e35a07976c9553cf4d85a2ca971f768ac69f690"
+        },
+        {
+          "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Evidencias/E2E-Persistencia/20261218T203839Z/resultado.json",
+          "status": "failed",
+          "sha256": "ad55eab2f07e83896f97eb79038f9f3f88c5628fbbbabcdc4a1181e2bfa1877c"
+        }
+      ]
+    },
+    {
+      "ids": [
+        405,
+        407
+      ],
+      "domain": "Listado documental autorizado RA/Workflow",
+      "reuse": "Fuentes persistidas, estado/asignación, modo operativo, filtros y paginación; descubrir candidatos reales antes de indexar.",
+      "patterns": [
+        "scrum405ListaDocumentosRadicadoOperacional.live.e2e.test.js",
+        "scrum407ListaDocumentosWorkflow.live.e2e.test.js",
+        "run-scrum407-real.ps1"
+      ],
+      "sources": [
+        {
+          "file": "Tools/e2e-agent/test/scrum405ListaDocumentosRadicadoOperacional.live.e2e.test.js",
+          "sha256": "74780c9e900fefb2f4878f0ba5a4eb4f3b3e36ed03666dadca411cc11cfc8020"
+        },
+        {
+          "file": "Tools/e2e-agent/test/scrum407ListaDocumentosWorkflow.live.e2e.test.js",
+          "sha256": "573452361a7e0065ad3732f632b3a23cb74ca1dbcfe1c6c33d6a59f5c35720e8"
+        },
+        {
+          "file": "Tools/e2e-agent/run-scrum407-real.ps1",
+          "sha256": "4ab34e7fe5e2b2a732e1b6c0ee844d2b5255a9b167ff83c13a8baf8c39ba56cf"
+        }
+      ],
+      "documentationFiles": 44,
+      "priorResultMetadata": []
+    },
+    {
+      "ids": [
+        392,
+        490,
+        495
+      ],
+      "domain": "Resolución y cambio de contexto documental",
+      "reuse": "Gabinete/radicado/ruta/tarea y oráculo SQL; parte de regresión de seguridad, no prueba del nuevo índice.",
+      "patterns": [
+        "scrum392ContextoDocumental.live.e2e.test.js",
+        "scrum490ContextoDocumental.live.e2e.test.js",
+        "run-scrum495-contextos-real.cjs"
+      ],
+      "sources": [
+        {
+          "file": "Tools/e2e-agent/test/scrum392ContextoDocumental.live.e2e.test.js",
+          "sha256": "302eeb38ec72d5048d9ee56be24c5790a4626f43b4d73e7a878c2e681099815f"
+        },
+        {
+          "file": "Tools/e2e-agent/test/scrum490ContextoDocumental.live.e2e.test.js",
+          "sha256": "35c956cbe232ff940939adad959916a1b058741d32370aa83460a3e99518aa77"
+        },
+        {
+          "file": "Tools/e2e-agent/run-scrum495-contextos-real.cjs",
+          "sha256": "1f1ea5220d08bb5efb73caf9f3f9075d68c96df03cad96038e78c1d303798d5c"
+        }
+      ],
+      "documentationFiles": 344,
+      "priorResultMetadata": [
+        {
+          "file": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas.json",
+          "status": "passed",
+          "sha256": "f280c4974ee52184478edf16f63dd2ecb1a2309158439c38e9aa3160e54fdf6e"
+        },
+        {
+          "file": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas-bases.json",
+          "status": "passed",
+          "sha256": "0fdb4694d72566e10463740107575af623c05d162b6a84840d19de818f79de14"
+        },
+        {
+          "file": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/workflow-flow/resultado-real.json",
+          "status": "passed",
+          "sha256": "6f4d87f6bbe5bac2f74abe29f1bc08d6a47ccb95b554f700f63be73c0a144dbf"
+        },
+        {
+          "file": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/workflow-direct/resultado-real.json",
+          "status": "passed",
+          "sha256": "3b32b1b5631f9e9293f82d665ec91de5d7d3c2e6e07962d7b50ab837f103932f"
+        },
+        {
+          "file": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/support-no-workflow/resultado-real.json",
+          "status": "passed",
+          "sha256": "0bc027048fd6d7723818174b995c053fec6e42f0b45fecb20ff0e3323fe834a1"
+        },
+        {
+          "file": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/prepare-account/resultado-real.json",
+          "status": "passed",
+          "sha256": "88e842b0d2892a45ec6b8dd3185e93ae5b43132584fe2d35e6c62e5ceb4b1683"
+        },
+        {
+          "file": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/invalid-flow-contract/resultado-real.json",
+          "status": "passed",
+          "sha256": "74cd7859e31c089651c6c6967fbfb3d53285230e1b262854cfea96053061d344"
+        },
+        {
+          "file": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/invalid-flow/resultado-real.json",
+          "status": "passed",
+          "sha256": "a0931846b6b1c94d75d55eaefb53ed6d5300f59570107a9406c696ba3f0dca20"
+        },
+        {
+          "file": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/document-download/resultado-real.json",
+          "status": "passed",
+          "sha256": "2f89b165c9a31d0caa81e79f391251a222e26a638ad0c4144fdd72221bb02ab2"
+        },
+        {
+          "file": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/active-rejection/resultado-real.json",
+          "status": "passed",
+          "sha256": "d878409674e29fe232cd278bcd5ebef74f72de40a556575137ab04ae5390ca47"
+        },
+        {
+          "file": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/E2E/resultado-real.json",
+          "status": "passed",
+          "sha256": "98b0eef9044c4a75b487c0f91328aaf63ee027656bfec100e0685b584b87be9f"
+        },
+        {
+          "file": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/CI-Final/validation-gate.json",
+          "status": "passed",
+          "sha256": "660003723d3ddd59783cef9e7f8e68241629a3395c545db6f314c065e834e830"
+        }
+      ]
+    },
+    {
+      "ids": [
+        472
+      ],
+      "domain": "Preparación de respuesta con fuentes persistidas",
+      "reuse": "Referencias a ra_respuesta_radicado, área/actor y relación documental; la referencia continúa opcional en RA/WF.",
+      "patterns": [
+        "scrum472PreparacionRespuesta.live.e2e.test.js",
+        "PreparacionRespuestaLiveReadTests.cs"
+      ],
+      "sources": [
+        {
+          "file": "Tools/e2e-agent/test/scrum472PreparacionRespuesta.live.e2e.test.js",
+          "sha256": "04d67267a77dd401669ee33a4f52e43d2cc95c6267c79f30e875b3ac17aac834"
+        },
+        {
+          "file": "tests/TramiteDiasVencimiento.Tests/PreparacionRespuestaLiveReadTests.cs",
+          "sha256": "2f89d921461a2aeb53ca4f056bebc697e1daa743cc6095c358b0761859e01148"
+        }
+      ],
+      "documentationFiles": 41,
+      "priorResultMetadata": [
+        {
+          "file": "Docs/GestionCorrespondencia/GestionRespuesta/Core/SCRUM-472-preparacion-formulario/Evidencias/06-Pruebas-Implementacion.json",
+          "status": "passed",
+          "sha256": "5fc5e23c9e6e3d7345b4e33810dfe5298110dd65a18ab4153ee55e1a15235c20"
+        }
+      ]
+    },
+    {
+      "ids": [
+        293
+      ],
+      "domain": "Indexación histórica y pipeline anterior",
+      "reuse": "Patrones de admisión/estado/reindex/retry y evidencia. Su API histórica no implementa ni reemplaza el caso de uso SCRUM-433.",
+      "patterns": [
+        "scrum293ContextHistoryIndexacion.live.e2e.test.js",
+        "scrum293ContextHistoryFullPipeline.live.e2e.test.js"
+      ],
+      "sources": [
+        {
+          "file": "Tools/e2e-agent/test/scrum293ContextHistoryIndexacion.live.e2e.test.js",
+          "sha256": "a3ecdb3259c802a62b648ffac8d05ae571849f43ad761294be05c18089429a23"
+        },
+        {
+          "file": "Tools/e2e-agent/test/scrum293ContextHistoryFullPipeline.live.e2e.test.js",
+          "sha256": "f99dcd89ffd246901471f5aac00f10c0901d8e88e41796023d61b22d47bfbcd3"
+        }
+      ],
+      "documentationFiles": 9,
+      "priorResultMetadata": []
+    },
+    {
+      "ids": [
+        323,
+        324,
+        325
+      ],
+      "domain": "Contexto histórico → Document Processing → persistencia/cierre",
+      "reuse": "Selección de respuesta/documentos existentes, asociación a job, fragmentos y espera de estado. Contrato histórico distinto de almacenamiento compartido y del índice nuevo.",
+      "patterns": [
+        "scrum323ContextHistoryDocumentProcessing.live.e2e.test.js",
+        "scrum324ContextHistoryDocumentProcessingPersistence.live.e2e.test.js",
+        "scrum325ContextHistoryDocumentProcessingCloseout.live.e2e.test.js",
+        "scrum325ContextHistoryIndexacionAdminApis.live.e2e.test.js"
+      ],
+      "sources": [
+        {
+          "file": "Tools/e2e-agent/test/scrum323ContextHistoryDocumentProcessing.live.e2e.test.js",
+          "sha256": "c1bc3c2f60d46349a54d5291fa698b11c57e78fbae9ad15aa56644c31efd38f2"
+        },
+        {
+          "file": "Tools/e2e-agent/test/scrum324ContextHistoryDocumentProcessingPersistence.live.e2e.test.js",
+          "sha256": "c3d5f86aa48f8772c76a119071f1681fd00f79ca4911127e96369c89bb807ece"
+        },
+        {
+          "file": "Tools/e2e-agent/test/scrum325ContextHistoryDocumentProcessingCloseout.live.e2e.test.js",
+          "sha256": "b56d1b478a4d7bef84d5ddf08b7e7083a7e21489eeb1acd4772c9bb07c6375c8"
+        },
+        {
+          "file": "Tools/e2e-agent/test/scrum325ContextHistoryIndexacionAdminApis.live.e2e.test.js",
+          "sha256": "fb8eff6ff79cb19a121dba56142cc6188f0733f7b049ca16069a1f5ce9540b0a"
+        }
+      ],
+      "documentationFiles": 39,
+      "priorResultMetadata": []
+    },
+    {
+      "ids": [
+        313,
+        314
+      ],
+      "domain": "Office y stored-document sin volver a cargar originales",
+      "reuse": "Reutilizar modo stored-only y lectura/poll de outputs. Revisar helpers que actualizan estados de jobs antes de ejecutar: no acreditan una transición natural.",
+      "patterns": [
+        "scrum313OfficeWorker.live.e2e.test.js",
+        "scrum314OfficeDocumentProcessing.live.e2e.test.js"
+      ],
+      "sources": [
+        {
+          "file": "Tools/e2e-agent/test/scrum313OfficeWorker.live.e2e.test.js",
+          "sha256": "724401b50a55f56a54c54a14d4c62db2041803033214416c8eb4e5d61e219d1d"
+        },
+        {
+          "file": "Tools/e2e-agent/test/scrum314OfficeDocumentProcessing.live.e2e.test.js",
+          "sha256": "933bca73b05bbd42761833956e057706b51a9430d50aef615feca1a0c8eca16f"
+        }
+      ],
+      "documentationFiles": 26,
+      "priorResultMetadata": []
+    },
+    {
+      "ids": [
+        451
+      ],
+      "domain": "Almacenamiento durable y prueba OCR manual",
+      "reuse": "Confirmación física/manifiesto, fixture de almacenamiento y prueba OCR. run451 crea documentos de prueba; no clasificarlo como datos de negocio preexistentes ni dispatch automático.",
+      "patterns": [
+        "run-scrum451-real.cjs",
+        "run-scrum451-ocr-proof.cjs"
+      ],
+      "sources": [
+        {
+          "file": "Tools/e2e-agent/run-scrum451-real.cjs",
+          "sha256": "9f64cce7ee653ce11e86319cb738bd84d308aae254fdb55e1365f600e969778a"
+        },
+        {
+          "file": "Tools/e2e-agent/run-scrum451-ocr-proof.cjs",
+          "sha256": "95e996074cc487d33388ef24a1025ebafb6aa1e834b2279419585141786e3508"
+        }
+      ],
+      "documentationFiles": 51,
+      "priorResultMetadata": [
+        {
+          "file": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/remote-validation-plan.json",
+          "status": "ready",
+          "sha256": "cb5209b7f6837da721f27abd814bdc9ec7a6bb3dfe873cbfd8062874c21bc8cd"
+        },
+        {
+          "file": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/remote-validation-gate.json",
+          "status": "passed",
+          "sha256": "9750420b932a3995db45ba4c5bbdf090cf1e3b57b50b5b136a0bb514818f1145"
+        }
+      ]
+    },
+    {
+      "ids": [
+        452,
+        453
+      ],
+      "domain": "Workers comunes y administración en laboratorio",
+      "reuse": "Algoritmos de espera, cliente, comprobaciones de versiones/artifacts y escenarios; los runners completos crean/borran bases aisladas y usan documentos sintéticos.",
+      "patterns": [
+        "run-scrum452-live.cjs",
+        "run-scrum453-live.cjs"
+      ],
+      "sources": [
+        {
+          "file": "Tools/e2e-agent/run-scrum452-live.cjs",
+          "sha256": "2c31e0b1ed03e490081ed154312794e546cdb53b13c0ed65de9c0a0f966736cd"
+        },
+        {
+          "file": "Tools/e2e-agent/run-scrum453-live.cjs",
+          "sha256": "94a9767c0c2e3887aeb3c636ce7d11feb27aa8a5972948304f9ba6683d780a6d"
+        }
+      ],
+      "documentationFiles": 223,
+      "priorResultMetadata": [
+        {
+          "file": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/sql-validation.json",
+          "sha256": "8faecd18589f192a679249529eb98e691e319f417943d8974b129b56989bc54e"
+        },
+        {
+          "file": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/E2E/live-e2e.json",
+          "sha256": "5fd331f8021994bb461f72c2cc5fd4efc1a46c9cd9cbcc76f0a38df84df803bd"
+        },
+        {
+          "file": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Evidencias/E2E/resultado.json",
+          "sha256": "6e4ce5f0cfd6b64b5aac34dec864be69f463076848a1798c2de64899a1a9b95b"
+        }
+      ]
+    },
+    {
+      "ids": [
+        509
+      ],
+      "domain": "Worker/operaciones/ACL sobre PROTOCOLO real",
+      "reuse": "E2E-D: originales existentes 5006–5009, login normal, backfill/reinicio/resume, timeout y retry, texto/búsqueda/ACL, restauración. Revalidar condiciones actuales antes de reusar.",
+      "patterns": [
+        "run-scrum509-existing-data.cjs",
+        "run-scrum509-rbac-login.cjs"
+      ],
+      "sources": [
+        {
+          "file": "Tools/e2e-agent/run-scrum509-existing-data.cjs",
+          "sha256": "1f1ef328d9e2df3e0a6316f9403443300ebcc9c9a2b19efa2449dbbd6a39e95c"
+        },
+        {
+          "file": "Tools/e2e-agent/run-scrum509-rbac-login.cjs",
+          "sha256": "1914e1a58dd6d9ece1dda2ccd1a62d8408bae34ced4c7ea46617aa20e4531e14"
+        }
+      ],
+      "documentationFiles": 519,
+      "priorResultMetadata": [
+        {
+          "file": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Sql/2026-12-16T21-33-36-748Z-363ced20/resultado.json",
+          "status": "passed",
+          "sha256": "cc72228498d6c3f7da97ccfde31fcc0519859c4ff4d5d2d6760acf1942221ddd"
+        },
+        {
+          "file": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Sql/2026-12-15T20-08-11-742Z-bc28f412/resultado.json",
+          "status": "passed",
+          "sha256": "b546e2cc9e8a42903a1975d180df917f4a543d6c366d06eb322354551c69b72e"
+        },
+        {
+          "file": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Sql/2026-12-15T16-43-18-798Z-85dab3b5/resultado.json",
+          "status": "passed",
+          "sha256": "eb7f4625df252fa2039d2a017a42fe91e45f27db5f7ebc78192bd4cf6daa8317"
+        },
+        {
+          "file": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Sql/2026-12-15T16-41-04-352Z-d4f52c39/resultado.json",
+          "status": "failed",
+          "sha256": "aab712ce9bd13ac77e5fe0230cfdb0bb332837481c03e7fb717a9d8b35db4495"
+        },
+        {
+          "file": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Preflight/Tabla453-Verificada-e8c95d48-735e-49a2-982a-5f5d43b49af0/resultado.json",
+          "status": "failed",
+          "sha256": "cdef65150d37bd7815a626e2f3d679332c1fd8d2821ecfe3491c7f7b29e1da74"
+        },
+        {
+          "file": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Preflight/Tabla453-Verificada-e899843a-2b31-4d35-b58d-2be802cf496b/resultado.json",
+          "status": "compatible_with_documentary_difference",
+          "sha256": "094363da8b46f89066d31c9456720817636393c0e54ccc5506dfba25b060e4fa"
+        },
+        {
+          "file": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Inventario/resultado.json",
+          "status": "inventory_not_documentation_pass",
+          "sha256": "3bcd49bce7d3cb9119438c4607faef20aa44ac4db1809581466ee9e8103f1d53"
+        },
+        {
+          "file": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Integracion/Reconstruccion-20261217/resumen.json",
+          "status": "passed",
+          "sha256": "3bb0bd30b4ec1813d0d5de2a371235206e87c9c54a2e0c65179c851628b364e0"
+        },
+        {
+          "file": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/Integracion/Reconstruccion-20261217/resultado-native.json",
+          "status": "PASS",
+          "sha256": "83d50ae04f356c76dbfc8cc074cea188431bcfdc5fe1dfdb9f99d2fdde202276"
+        },
+        {
+          "file": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/R/scrum453-live-fc30855d-9071-40b6-a140-27d0a7e58b9d/resultado.json",
+          "syntheticDocuments": true,
+          "sha256": "adc44a176e2a7a123675efcb876fbd3ae857e2b37fe0d1b5115e5111654f25a4"
+        },
+        {
+          "file": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/R/scrum453-live-f4234324-dc29-4ff0-b2f8-ea2e820f34db/resultado.json",
+          "syntheticDocuments": true,
+          "sha256": "598217988bfb70f3feaf52ee76ccb6ebbf71c055aeadff79898624d0f23a3e63"
+        },
+        {
+          "file": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/Diagnostico-Existente/scrum509-table453-readonly-66845208-29a2-43c1-ac98-a05b0a2fae74/resultado.json",
+          "status": "probe_completed_acceptance_pending",
+          "syntheticJwt": false,
+          "clonedDatabase": false,
+          "sha256": "fa977e30494c515ab2b0dfa4a15485bd03e1f29ce0e056f680fe35973a1dd296"
+        },
+        {
+          "file": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/Diagnostico-Existente/scrum509-scope-readonly-2026b097-d82b-4f86-abf4-808dc11c2943/resultado.json",
+          "status": "probe_completed_acceptance_pending",
+          "syntheticJwt": false,
+          "clonedDatabase": false,
+          "sha256": "63efe2e1877916aa02d6adeddaaba4e68bbf3a32b192be3c71f836e7ba1a7242"
+        },
+        {
+          "file": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/Diagnostico-Existente/scrum509-reconstructed-readonly-e1f61cc9-58a8-477a-861a-8ff517c38582/resultado.json",
+          "status": "failed",
+          "syntheticJwt": false,
+          "clonedDatabase": false,
+          "sha256": "e126fb5fd71641bc144e9285b34f7c169e45faaeb35050948107b53caa55a7cf"
+        },
+        {
+          "file": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/Diagnostico-Existente/scrum509-reconstructed-readonly-33f8c1af-199b-4c3b-9fdf-bf37e1099d32/resultado.json",
+          "status": "probe_completed_acceptance_pending",
+          "syntheticJwt": false,
+          "clonedDatabase": false,
+          "sha256": "9e21df01dcd219c3b24a48168be1f165517ae576f457c093ed636c06cc50a2ea"
+        },
+        {
+          "file": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/Diagnostico-Existente/scrum509-post-sql-login-bb887f99-603a-40b8-bceb-30f9a02d3c14/resultado.json",
+          "status": "failed",
+          "syntheticJwt": false,
+          "clonedDatabase": false,
+          "sha256": "1061c00a56c38a7f8886629d1c7ac0e2e2ee96c18cbc77645735d89d058bbaca"
+        }
+      ]
+    },
+    {
+      "ids": [
+        364,
+        430
+      ],
+      "domain": "RBAC histórico y contrato AgentContext transversal",
+      "reuse": "Regresión de contrato/autorización; el E2E 430 declara JWT y fragmentos sintéticos, no un positivo de datos de negocio.",
+      "patterns": [
+        "scrum364RbacContextHistory.live.e2e.test.js",
+        "scrum430AgentContext.live.e2e.test.js"
+      ],
+      "sources": [
+        {
+          "file": "Tools/e2e-agent/test/scrum364RbacContextHistory.live.e2e.test.js",
+          "sha256": "e0e204242141e3b78f95fe0fd061b684ef83cc4b59c327f0931cfabc509fabb9"
+        },
+        {
+          "file": "Tools/e2e-agent/test/scrum430AgentContext.live.e2e.test.js",
+          "sha256": "896911a5138f68384408d1d1bdc4195095b0deee79f022120a2111f953455a0b"
+        }
+      ],
+      "documentationFiles": 43,
+      "priorResultMetadata": [
+        {
+          "file": "Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/Core/SCRUM-430-agentcontext-contrato-transversal/Evidencias/runtime-validation.json",
+          "status": "passed",
+          "sha256": "4a7a35775d1ded7e1c62e6f7fc1f5e6e1a39b1a2760d84310e0f77fa3eee3cdb"
+        },
+        {
+          "file": "Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/Core/SCRUM-430-agentcontext-contrato-transversal/Evidencias/existing-scrum294-live.json",
+          "sha256": "20a2c92fa71f82e051ed2941f212b3faff4294ffcb9512f1f016b6abc71918bd"
+        }
+      ]
+    }
+  ],
+  "existingLocalReports": [
+    {
+      "file": "Tools/e2e-agent/reports/scrum-313-office-worker-live/office-fast-summary.json",
+      "sha256": "30c47408ad950f9cb6c018c3ce796a3a1c130cd700f3636a7a3b1bdfd85481f3",
+      "status": null,
+      "finalDocprocStatus": "ready",
+      "finalOfficeStatus": "ready",
+      "jobId": 22,
+      "officeJobId": 4,
+      "scenarioCount": null,
+      "scope": "historical_evidence_not_reexecuted"
+    },
+    {
+      "file": "Tools/e2e-agent/reports/scrum-314-office-document-processing-live/physical-path-summary.json",
+      "sha256": "c524955156b6e11bb2037faded12691b51cda674f7dcb901101d107e06227c93",
+      "status": null,
+      "finalDocprocStatus": "ready",
+      "finalOfficeStatus": "ready",
+      "jobId": 74,
+      "officeJobId": 46,
+      "scenarioCount": null,
+      "scope": "historical_evidence_not_reexecuted"
+    },
+    {
+      "file": "Tools/e2e-agent/reports/scrum-314-office-document-processing-live/stored-document-summary.json",
+      "sha256": "3de4580eaad4956fbfc4ead0a68f6b358f4f6b0011b5ad71d03006ed6504a899",
+      "status": null,
+      "finalDocprocStatus": "ready",
+      "finalOfficeStatus": "ready",
+      "jobId": 79,
+      "officeJobId": 50,
+      "scenarioCount": null,
+      "scope": "historical_evidence_not_reexecuted"
+    },
+    {
+      "file": "Tools/e2e-agent/reports/scrum-314-office-document-processing-live/temporary-upload-summary.json",
+      "sha256": "2ad10ded542ff98c5d7e03b2b399a94695eb10dcb7f4af5bc0997032b80050e7",
+      "status": null,
+      "finalDocprocStatus": "ready",
+      "finalOfficeStatus": "ready",
+      "jobId": 76,
+      "officeJobId": 48,
+      "scenarioCount": null,
+      "scope": "historical_evidence_not_reexecuted"
+    },
+    {
+      "file": "Tools/e2e-agent/reports/scrum-325-context-history-docproc-closeout-live/node-test-20260715T083002.log",
+      "sha256": "f68aed6a3f924757a336edda278b555e9ecb7c041b4e4a7cf41acdd84b90e754",
+      "scope": "historical_log_summary_only",
+      "summary": []
+    },
+    {
+      "file": "Tools/e2e-agent/reports/scrum-325-context-history-docproc-closeout-live/node-test-20260715T083556.log",
+      "sha256": "2cced57df6ddcafe711dcb47e96f9284ebd25a8fded679646eb6676e70651f72",
+      "scope": "historical_log_summary_only",
+      "summary": []
+    },
+    {
+      "file": "Tools/e2e-agent/reports/scrum-325-context-history-docproc-closeout-live/node-test-20260715T084237.log",
+      "sha256": "db58c52e6a3c387af3e211691a101167edd8b321c5f5f671c47e3365fbac386e",
+      "scope": "historical_log_summary_only",
+      "summary": []
+    },
+    {
+      "file": "Tools/e2e-agent/reports/scrum-325-context-history-docproc-closeout-live/node-test-20260715T085221.log",
+      "sha256": "52e6f11d6484732a3f783d34b2080659fa0f781c9bca950ee27e178eced16c22",
+      "scope": "historical_log_summary_only",
+      "summary": []
+    },
+    {
+      "file": "Tools/e2e-agent/reports/scrum-325-context-history-docproc-closeout-live/node-test-concurrency-20260715T091319.log",
+      "sha256": "ef1b3f741bbe788b6440d6c9047a9cc597c2dcf0b3a26de98280246ff3b9bba8",
+      "scope": "historical_log_summary_only",
+      "summary": []
+    },
+    {
+      "file": "Tools/e2e-agent/reports/scrum-325-context-history-admin-apis-live/node-test-20260715T101430.log",
+      "sha256": "c53a0cca0e95e4dc4bf63dc4774a5937f376f447d12ad0880a67d41e444d81b5",
+      "scope": "historical_log_summary_only",
+      "summary": []
+    },
+    {
+      "file": "Tools/e2e-agent/reports/scrum-392-contexto-documental-live/summary.json",
+      "sha256": "16b362add5ddfbf763597b8e54032c8ad8815f90df0c704407e9acd1bb74a142",
+      "status": null,
+      "finalDocprocStatus": null,
+      "finalOfficeStatus": null,
+      "jobId": null,
+      "officeJobId": null,
+      "scenarioCount": null,
+      "scope": "historical_evidence_not_reexecuted"
+    },
+    {
+      "file": "Tools/e2e-agent/reports/scrum-405-lista-documentos-radicado-operacional-live/summary.json",
+      "sha256": "9904f204fc2ef40dfc4c017012db2c199e5aea86438f0e3d616b4610931c2978",
+      "status": "failed",
+      "finalDocprocStatus": null,
+      "finalOfficeStatus": null,
+      "jobId": null,
+      "officeJobId": null,
+      "scenarioCount": 0,
+      "scope": "historical_evidence_not_reexecuted"
+    },
+    {
+      "file": "Tools/e2e-agent/reports/scrum-407-lista-documentos-workflow-live/summary-carolina-cruz-20260919.json",
+      "sha256": "ffa7b97e39becb6953d80878b547053e311ed846c24699c48d1295c44c5a1ffd",
+      "status": "blocked",
+      "finalDocprocStatus": null,
+      "finalOfficeStatus": null,
+      "jobId": null,
+      "officeJobId": null,
+      "scenarioCount": 12,
+      "scope": "historical_evidence_not_reexecuted"
+    },
+    {
+      "file": "Tools/e2e-agent/reports/scrum-407-lista-documentos-workflow-live/summary-luz-aguilera-20260919.json",
+      "sha256": "f96417ea350208e3ec166fd6168d45bcf72ec6e02542b713b5e5f42b3948a00a",
+      "status": "blocked",
+      "finalDocprocStatus": null,
+      "finalOfficeStatus": null,
+      "jobId": null,
+      "officeJobId": null,
+      "scenarioCount": 12,
+      "scope": "historical_evidence_not_reexecuted"
+    },
+    {
+      "file": "Tools/e2e-agent/reports/scrum-407-lista-documentos-workflow-live/summary.json",
+      "sha256": "b60532691e0a41cce6f07fc645a8a7b9ecde25cbf991deb9b6db8a3b52294fc1",
+      "status": "blocked",
+      "finalDocprocStatus": null,
+      "finalOfficeStatus": null,
+      "jobId": null,
+      "officeJobId": null,
+      "scenarioCount": 12,
+      "scope": "historical_evidence_not_reexecuted"
+    }
+  ]
+}

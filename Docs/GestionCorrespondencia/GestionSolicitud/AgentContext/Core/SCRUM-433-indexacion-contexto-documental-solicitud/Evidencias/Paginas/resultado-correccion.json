@@ -1,0 +1,186 @@
+{
+  "task": "9.13",
+  "status": "passed_local",
+  "productionCorrectionImplemented": true,
+  "productionDapperChanged": false,
+  "newSqlRequired": false,
+  "regression": {
+    "total": 218,
+    "executed": 217,
+    "passed": 217,
+    "failed": 0,
+    "error": 0,
+    "timeout": 0,
+    "aborted": 0,
+    "inconclusive": 0,
+    "passedButRunAborted": 0,
+    "notRunnable": 0,
+    "notExecuted": 0,
+    "disconnected": 0,
+    "warning": 0,
+    "completed": 0,
+    "inProgress": 0,
+    "pending": 0,
+    "result": "Evidencias/Paginas/scrum433-paginas-http-regresion.trx",
+    "guardedLiveFrameSkippedInUnitSuite": true
+  },
+  "codeReadability": {
+    "status": "passed",
+    "members": 43,
+    "evidence": "Evidencias/Paginas/legibilidad-verificada.json"
+  },
+  "e2e": [
+    {
+      "path": "Evidencias/E2E-Completo-Datos-Existentes/scrum433-e2ed-f2371af6baf74375910bcaa510d85161",
+      "documentId": 10077,
+      "physicalPages": 1,
+      "jobs": [
+        {
+          "id": 10,
+          "document_id": 10077,
+          "status": "completed",
+          "content_version": "3e3d32211e9c2d3eb1d3a509461b4f1a26b009fadfd9bfcbd8896e795c482a8b",
+          "dedupe_key": "7b11a5aa078ec887f955c3d212aeac9639c807156e2a3a1dc6125cba012f68f3",
+          "extractor_version": "storage-files-v2-pages",
+          "dispatch_id": 5,
+          "docproc_job_id": 234,
+          "job_status": "ready",
+          "processor_type": "OCR",
+          "processor_job_id": 134
+        }
+      ],
+      "http": 9,
+      "pages": [
+        1
+      ],
+      "requestIndexVerified": true,
+      "cleanup": {
+        "policyRestored": true,
+        "finalRevision": 4,
+        "ownedHostStopped": true,
+        "preexistingRowsPreserved": true,
+        "originalsUnchanged": true,
+        "auditAndDerivedRowsRetained": true
+      }
+    },
+    {
+      "path": "Evidencias/E2E-Completo-Datos-Existentes/scrum433-e2ed-b23fbb4f9b3e4a77b3bb5fe03d146782",
+      "documentId": 9666,
+      "physicalPages": 4,
+      "jobs": [
+        {
+          "id": 9,
+          "document_id": 9666,
+          "status": "completed",
+          "content_version": "7a84969c7f13dd50c1d43e6e0b2ff03314c873be76eeec2692ebb8e0c480a307",
+          "dedupe_key": "6e3e5caee9e7914fea2694a0e9280bba1aa46a8da118784eb48b7f2bbd59d6e1",
+          "extractor_version": "storage-files-v2-pages",
+          "dispatch_id": 4,
+          "docproc_job_id": 233,
+          "job_status": "ready",
+          "processor_type": "OCR",
+          "processor_job_id": 133
+        }
+      ],
+      "http": 13,
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "requestIndexVerified": false,
+      "cleanup": {
+        "policyRestored": true,
+        "finalRevision": 4,
+        "ownedHostStopped": true,
+        "preexistingRowsPreserved": true,
+        "originalsUnchanged": true,
+        "auditAndDerivedRowsRetained": true
+      }
+    }
+  ],
+  "limitation": "Pendientes globales: Office, host automatico, invalidaciones integrales y CI/reconstruccion; pagina multipagina hasta indice verificada.",
+  "historicalJob131": "Unchanged; page_number remains NULL, no inferred UPDATE or mass reprocessing.",
+  "sourceManifest": "Evidencias/fuentes-corregidas-paginas.json",
+  "runnerManifest": [
+    {
+      "file": "Tools/e2e-agent/run-scrum509-existing-data.cjs",
+      "sha256": "3b34f88b70934a0b68b94ff7fe5bd6ed0de9a75ed233f20ac54e963a3a704e38",
+      "snapshot": "Evidencias/Paginas/Fuentes/Tools/e2e-agent/run-scrum509-existing-data.cjs.txt"
+    },
+    {
+      "file": "Tools/e2e-agent/src/scrum433IndexacionExistente.cjs",
+      "sha256": "595f73a3e5575efa6ac72a11ff1054f1ed03c113b6bb25b1e35c08b28d54f2c1",
+      "snapshot": "Evidencias/Paginas/Fuentes/Tools/e2e-agent/src/scrum433IndexacionExistente.cjs.txt"
+    },
+    {
+      "file": "Tools/e2e-agent/fixtures/scrum-433-indexacion-datos-existentes.inputs.json",
+      "sha256": "a4c187506a58518d413e0909d7bbd51cede93c156dfcbfbf12e4edf4c09eb24a",
+      "snapshot": "Evidencias/Paginas/Fuentes/Tools/e2e-agent/fixtures/scrum-433-indexacion-datos-existentes.inputs.json.txt"
+    },
+    {
+      "file": "Tools/e2e-agent/fixtures/scrum-433-indexacion-multipagina.inputs.json",
+      "sha256": "dcc4bdd5856442ab233a9a6a5d0e3c0c566acb0857877d91866f2aaf02be309d",
+      "snapshot": "Evidencias/Paginas/Fuentes/Tools/e2e-agent/fixtures/scrum-433-indexacion-multipagina.inputs.json.txt"
+    },
+    {
+      "file": "tests/TramiteDiasVencimiento.Tests/SolicitudIndexacionWorkerE2ETests.cs",
+      "sha256": "487cbfbdafae4da2025e23b3ef25feb45c875b0433aa4fe6187296de666ec05e",
+      "snapshot": "Evidencias/Paginas/Fuentes/tests/TramiteDiasVencimiento.Tests/SolicitudIndexacionWorkerE2ETests.cs.txt"
+    },
+    {
+      "file": "tests/TramiteDiasVencimiento.Tests/ComposicionIndexacionReal.cs",
+      "sha256": "b8e89a30d34d0e42036bc4f1dc1b3585d7ef8caf735374000e86e08c38b5c6d3",
+      "snapshot": "Evidencias/Paginas/Fuentes/tests/TramiteDiasVencimiento.Tests/ComposicionIndexacionReal.cs.txt"
+    },
+    {
+      "file": "tests/TramiteDiasVencimiento.Tests/OcrProcedenciaPaginasTests.cs",
+      "sha256": "a27f91686a8feca8406c39f3c2cdacb2b86822e981e935cb03bec153233f44b1",
+      "snapshot": "Evidencias/Paginas/Fuentes/tests/TramiteDiasVencimiento.Tests/OcrProcedenciaPaginasTests.cs.txt"
+    },
+    {
+      "file": "tests/TramiteDiasVencimiento.Tests/OcrVersionAdmisionPaginasTests.cs",
+      "sha256": "12a3c05837fcd33e2ed82dcf3c049dfe273f52661ae0b0fd20437dd8751c4581",
+      "snapshot": "Evidencias/Paginas/Fuentes/tests/TramiteDiasVencimiento.Tests/OcrVersionAdmisionPaginasTests.cs.txt"
+    }
+  ],
+  "remoteCi": "pending",
+  "immutableCommitReview": "pending",
+  "wholeScrumClosed": false,
+  "recordedAtUtc": "2026-12-19T17:31:37.466Z",
+  "contextResolutionDiagnosis": {
+    "response586": "404: tarea WF139 ausente de estados y DAT de ruta9",
+    "response710": "403: radicador del actor diferente del propietario del radicado",
+    "evidence": "16-Diagnostico-404-Contexto-Multipagina.md"
+  },
+  "authorizedReferenceCorrection": {
+    "recordedAtUtc": "2026-12-20T01:41:54.4426474Z",
+    "status": "committed",
+    "table": "ra_respuesta_radicado",
+    "responseId": 586,
+    "field": "ID_TAREA_WF",
+    "before": 139,
+    "after": 803,
+    "rowsAffected": 1,
+    "verifiedAfterCommit": true,
+    "evidence": "Evidencias/Correccion-Referencia-WF-586/2026-12-20T01-41-33-304Z/resultado.json",
+    "sha256": "29f7bd73ace9bf45d929822bbb1773f3ed6ddec87d6fa7fae7ff33d47e8fdfbc",
+    "workflowStatesChanged": false,
+    "httpContextRetested": false
+  },
+  "fullMultipageIndexE2E": {
+    "status": "passed",
+    "path": "Evidencias/E2E-Completo-Datos-Existentes/scrum433-e2ed-058c79746a71492c8aac1023675eb7ec/resultado-verificacion-indice.json",
+    "contextId": 24,
+    "ocrJobId": 137,
+    "pages": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "contextStatus": "ready",
+    "documentsReady": 2
+  }
+}

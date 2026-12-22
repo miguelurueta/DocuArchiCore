@@ -1,0 +1,108 @@
+{
+  "recordedAtUtc": "2026-12-21T16:12:47.718Z",
+  "readOnly": true,
+  "documentId": 9987,
+  "workflow": {
+    "query": "SELECT DAT.INICIO_TAREAS_WORKFLOW_ID_TAREA AS tarea,DAT.RADICADO AS radicado,DAT.estado_modulo_radicado AS estadoModulo,etw.id_usuario AS usuarioWorkflow,etw.id_actividad AS actividad,etw.estado_tarea AS estadoTarea,etw.ESTADO_ACTIVIDA_MODULO_RAD AS estadoActividad,etw.Fecha_Seleccion IS NULL AS sinSeleccion,etw.Fecha_Fin IS NULL AS sinFin FROM `DAT_ADIC_TARCONTABILIDADCCV` DAT LEFT JOIN estados_tarea_workflow etw ON etw.Inicio_Tareas_Workflow_id_Tarea=DAT.INICIO_TAREAS_WORKFLOW_ID_TAREA WHERE DAT.RADICADO='2200466700018' LIMIT 30",
+    "rows": [
+      {
+        "tarea": 748,
+        "radicado": "2200466700018",
+        "estadoModulo": 1,
+        "usuarioWorkflow": 139,
+        "actividad": 116,
+        "estadoTarea": 0,
+        "estadoActividad": 0,
+        "sinSeleccion": 0,
+        "sinFin": 0
+      },
+      {
+        "tarea": 748,
+        "radicado": "2200466700018",
+        "estadoModulo": 1,
+        "usuarioWorkflow": 135,
+        "actividad": 115,
+        "estadoTarea": 0,
+        "estadoActividad": 0,
+        "sinSeleccion": 1,
+        "sinFin": 1
+      }
+    ]
+  },
+  "queries": [
+    {
+      "query": "SELECT ID_RESPUESTA_RADICADO,RADICADO,ID_REMIT_DEST_INT,ID_AREA FROM ra_respuesta_radicado WHERE RADICADO='2200466700018'",
+      "rows": [
+        {
+          "ID_RESPUESTA_RADICADO": 552,
+          "RADICADO": "2200466700018",
+          "ID_REMIT_DEST_INT": 144,
+          "ID_AREA": 45
+        }
+      ]
+    },
+    {
+      "query": "SELECT Clave_Usuario,Relacion_Gestion,EstadoUsuario FROM usuarios_da WHERE Relacion_Gestion=136",
+      "rows": [
+        {
+          "Clave_Usuario": 8,
+          "Relacion_Gestion": 136,
+          "EstadoUsuario": 1
+        }
+      ]
+    },
+    {
+      "query": "SELECT TABLE_NAME,COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='ra_rad_estados_modulo_radicacion' ORDER BY ORDINAL_POSITION",
+      "rows": [
+        {
+          "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+          "COLUMN_NAME": "id_estado_radicado"
+        },
+        {
+          "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+          "COLUMN_NAME": "system_plantilla_radicado_id_Plantilla"
+        },
+        {
+          "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+          "COLUMN_NAME": "id_radicado"
+        },
+        {
+          "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+          "COLUMN_NAME": "consecutivo_radicado"
+        },
+        {
+          "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+          "COLUMN_NAME": "fecha_registro"
+        },
+        {
+          "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+          "COLUMN_NAME": "estado"
+        },
+        {
+          "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+          "COLUMN_NAME": "remitente"
+        },
+        {
+          "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+          "COLUMN_NAME": "id_usuario_radicado"
+        },
+        {
+          "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+          "COLUMN_NAME": "id_tarea_workflow"
+        },
+        {
+          "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+          "COLUMN_NAME": "tipo_doc_entrante_id_Tipo_Doc_Entrante"
+        },
+        {
+          "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+          "COLUMN_NAME": "tipo_plantilla_radicado"
+        },
+        {
+          "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+          "COLUMN_NAME": "log_error_wf_asing"
+        }
+      ]
+    }
+  ]
+}

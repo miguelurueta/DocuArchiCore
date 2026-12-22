@@ -341,13 +341,13 @@ public sealed class SolicitudDocumentalContextHttpTests
     }
 
     [Fact]
-    public async Task Respuesta_sin_gabinete_ni_imagen_reutiliza_Workflow_persistido()
+    public async Task Respuesta_descarta_metadata_legacy_y_reutiliza_Workflow_explicito()
     {
         await using var h = await Host431.CrearAsync();
         h.Respuestas.Setup(r => r.ConsultarContextosRespuestaAsync(It.IsAny<string?>(), It.IsAny<long?>(), "DA", It.IsAny<CancellationToken>()))
             .ReturnsAsync([new SolicitudRespuestaContextoRow { IdRespuestaRadicado = 431, Radicado = "RAD-431", IdResponsable = 11,
-                IdArea = 4, IdRutaWorkflow = 2, IdTareaWorkflow = 44 }]);
-        using var http = await h.EnviarAsync("{\"idRespuestaRadicado\":431}");
+                IdArea = 4, IdRutaWorkflow = 999, IdTareaWorkflow = 888, GabineteOrigen = "gabinete_incorrecto", IdDocumentoOrigen = -1 }]);
+        using var http = await h.EnviarAsync("{\"idRespuestaRadicado\":431,\"radicado\":\"RAD-431\",\"resolutionSource\":\"WORKFLOW\",\"idRutaWorkflow\":2,\"idTareaWorkflow\":44}");
         var json = await LeerAsync(http, 200);
         Assert.Equal("partial", json.GetProperty("data").GetProperty("agentContext").GetProperty("contextStatus").GetString());
         h.Contextos.Verify(c => c.ResolveAsync(It.Is<ContextoDocumentalRequest>(r => r.ResolutionSource == "WORKFLOW"
@@ -366,6 +366,49 @@ public sealed class SolicitudDocumentalContextHttpTests
             && r.IdRutaWorkflow == null && r.IdTareaWorkflow == null), It.IsAny<CancellationToken>()), Times.Exactly(2));
     }
 
+    [Fact]
+    public async Task Metadata_legacy_cambiante_no_altera_el_contexto_RA_ni_la_revalidacion_de_respuesta()
+    {
+        await using var h = await Host431.CrearAsync();
+        h.Respuestas.SetupSequence(r => r.ConsultarContextosRespuestaAsync(It.IsAny<string?>(), It.IsAny<long?>(), "DA", It.IsAny<CancellationToken>()))
+            .ReturnsAsync([new() { IdRespuestaRadicado = 431, Radicado = "RAD-431", IdResponsable = 11, IdArea = 4,
+                IdRutaWorkflow = 999, IdTareaWorkflow = 888, GabineteOrigen = "gabinete_incorrecto", IdDocumentoOrigen = -1 }])
+            .ReturnsAsync([new() { IdRespuestaRadicado = 431, Radicado = "RAD-431", IdResponsable = 11, IdArea = 4,
+                IdRutaWorkflow = null, IdTareaWorkflow = 123, GabineteOrigen = "otro_gabinete", IdDocumentoOrigen = 999 }]);
+        using var http = await h.EnviarAsync("{\"resolutionSource\":\"RADICACION\",\"radicado\":\"RAD-431\",\"idRespuestaRadicado\":431}");
+        var json = await LeerAsync(http, 200);
+        Assert.Single(json.GetProperty("data").GetProperty("documents").EnumerateArray());
+        h.Contextos.Verify(c => c.ResolveAsync(It.Is<ContextoDocumentalRequest>(r => r.ResolutionSource == "RADICACION"
+            && r.IdRutaWorkflow == null && r.IdTareaWorkflow == null), It.IsAny<CancellationToken>()), Times.Exactly(2));
+        h.Respuestas.Verify(r => r.ConsultarContextosRespuestaAsync(null, 431, "DA", It.IsAny<CancellationToken>()), Times.Exactly(2));
+    }
+
+    [Fact]
+    public async Task Respuesta_usa_Workflow_del_request_GestionRespuesta_sin_tomar_referencias_legacy()
+    {
+        await using var h = await Host431.CrearAsync();
+        h.Respuestas.Setup(r => r.ConsultarContextosRespuestaAsync(It.IsAny<string?>(), It.IsAny<long?>(), "DA", It.IsAny<CancellationToken>()))
+            .ReturnsAsync([new() { IdRespuestaRadicado = 431, Radicado = "RAD-431", IdResponsable = 11, IdArea = 4,
+                IdRutaWorkflow = -1, IdTareaWorkflow = 999, GabineteOrigen = "ignorar", IdDocumentoOrigen = -1 }]);
+        using var http = await h.EnviarAsync("{\"idRespuestaRadicado\":431,\"idRutaWorkflow\":2,\"idTareaWorkflow\":44}");
+        await LeerAsync(http, 200);
+        h.Contextos.Verify(c => c.ResolveAsync(It.Is<ContextoDocumentalRequest>(r => r.ResolutionSource == "WORKFLOW"
+            && r.IdRutaWorkflow == 2 && r.IdTareaWorkflow == 44), It.IsAny<CancellationToken>()), Times.Exactly(2));
+    }
+
+    [Fact]
+    public async Task Respuesta_sin_referencias_explicitas_no_deduce_Workflow_desde_columnas_descartadas()
+    {
+        await using var h = await Host431.CrearAsync();
+        h.Respuestas.Setup(r => r.ConsultarContextosRespuestaAsync(It.IsAny<string?>(), It.IsAny<long?>(), "DA", It.IsAny<CancellationToken>()))
+            .ReturnsAsync([new() { IdRespuestaRadicado = 431, Radicado = "RAD-431", IdResponsable = 11, IdArea = 4,
+                IdRutaWorkflow = 999, IdTareaWorkflow = 888, GabineteOrigen = "ignorar", IdDocumentoOrigen = -1 }]);
+        using var http = await h.EnviarAsync("{\"idRespuestaRadicado\":431}");
+        await LeerAsync(http, 200);
+        h.Contextos.Verify(c => c.ResolveAsync(It.Is<ContextoDocumentalRequest>(r => r.ResolutionSource == "RADICACION"
+            && r.IdRutaWorkflow == null && r.IdTareaWorkflow == null), It.IsAny<CancellationToken>()), Times.Exactly(2));
+    }
+
     [Theory]
     [InlineData(true)]
     [InlineData(false)]
@@ -377,7 +420,9 @@ public sealed class SolicitudDocumentalContextHttpTests
                 IdArea = 4, IdRutaWorkflow = workflow ? 2 : null, IdTareaWorkflow = workflow ? 44 : null }]);
         h.Contextos.Setup(c => c.ResolveAsync(It.IsAny<ContextoDocumentalRequest>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(new ContextoDocumentalServiceResult(false, 403, "GD_DOCUMENT_CONTEXT_FORBIDDEN", null, new TimeoutException(Privado)));
-        using var http = await h.EnviarAsync("{\"idRespuestaRadicado\":431}");
+        using var http = await h.EnviarAsync(workflow
+            ? "{\"idRespuestaRadicado\":431,\"radicado\":\"RAD-431\",\"resolutionSource\":\"WORKFLOW\",\"idRutaWorkflow\":2,\"idTareaWorkflow\":44}"
+            : "{\"idRespuestaRadicado\":431}");
         var json = await LeerAsync(http, 403);
         Assert.Equal("TIMEOUT", json.GetProperty("meta").GetProperty("Metadata").GetProperty("TechnicalCode").GetString());
         Assert.DoesNotContain("CANARY", json.GetRawText());
@@ -386,13 +431,14 @@ public sealed class SolicitudDocumentalContextHttpTests
     }
 
     [Fact]
-    public async Task Origen_de_respuesta_ausente_del_listado_no_se_declara_empty()
+    public async Task Imagen_legacy_descartada_no_impide_empty_de_listado_acreditado()
     {
         await using var h = await Host431.CrearAsync();
         h.ConfigurarListado([]);
         using var http = await h.EnviarAsync("{\"idRespuestaRadicado\":431}");
-        var json = await LeerAsync(http, 409);
-        Assert.Equal("SOL_CTX_REFERENCE_CONFLICT", json.GetProperty("errors")[0].GetProperty("Code").GetString());
+        var json = await LeerAsync(http, 200);
+        Assert.Equal("empty", json.GetProperty("data").GetProperty("agentContext").GetProperty("contextStatus").GetString());
+        Assert.True(json.GetProperty("data").GetProperty("sourceCoverage").GetProperty("inventoryComplete").GetBoolean());
     }
 
     [Fact]

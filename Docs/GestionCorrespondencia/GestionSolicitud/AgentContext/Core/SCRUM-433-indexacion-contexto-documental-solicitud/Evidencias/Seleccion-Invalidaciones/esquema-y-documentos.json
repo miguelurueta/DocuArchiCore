@@ -1,0 +1,1513 @@
+{
+  "readOnly": true,
+  "recordedAtUtc": "2026-12-21T23:59:47.686Z",
+  "queries": [
+    {
+      "query": "SELECT TABLE_NAME,COLUMN_NAME,DATA_TYPE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('CORRESPO','CONTABIL','remit_dest_interno','usuarios_da','usuario_radicador','logdocuarchi','ra_anexos_respuesta','ra_relacion_radicado_documento','produccion_documental','ra_respuesta_radicado') ORDER BY TABLE_NAME,ORDINAL_POSITION",
+      "rows": [
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "DISC",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "PAG",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "DBT",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "IDEX",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "USER",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "DATE1",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "TIME1",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "NOMBRE",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "NIT",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "TIPO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "FECHA",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ENLASE",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "NUMEROFACTUR",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "BENEFICIARIO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "NUMERORADICA",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "CAUSACION",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "FECHACAUSACION",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "CONSECUTIVO",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "DESCRIPCION",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "CARPETAARCHIVO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "CAJAARCHIVO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "STANARCHIVO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "EXPEDIENTE",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "NOMBRESERIE",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "NOMBRESUBSERIE",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "TIPODOCUMENTO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_AREA",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_SERIE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_SUB_SERIE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_TIPODOCUMENTO",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_USUARIO_GESTION",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_TIPO_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_UNIDAD_CONSERVACION",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_TIPO_UNIDAD_CONSERVACION",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_TIPO_UNIDAD_DOCUMENTAL",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_CLASE_DOCUMENTO",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "UNIDADCONSERVA",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "CLASEDOCUMENTO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_INVENTARIO_DOCUMENTAL",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "FECHAELABORACION",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ESTADO_FIRMA_DIGITAL",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "DA_MIG",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "CTRL_ACES",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_PROP",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_REGISTRO_VERSION",
+          "DATA_TYPE": "bigint"
+        },
+        {
+          "TABLE_NAME": "contabil",
+          "COLUMN_NAME": "ID_VERSION_DOC",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "DISC",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "PAG",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "DBT",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "IDEX",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "USER",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "DATE1",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "TIME1",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "TIPODOCUMENTO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "DESCRIPCIONDOCU",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "CONSECUTIVO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "FECHADOCUMENTO",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "REMITENTE",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "NITREMITENTE",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "DESTINATARIO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "NITDESTINATARIO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "NUMERORADICA",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ENLASE",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "CAJAARCHIVO",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "CARPETAARCHIVO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ASUNTO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_INVENTARIO_DOCUMENTAL",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "FECHAELABORACION",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_AREA",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_SERIE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_SUB_SERIE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_TIPODOCUMENTO",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_USUARIO_GESTION",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "NOMBRESERIE",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "NOMBRESUBSERIE",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_TIPO_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_UNIDAD_CONSERVACION",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_TIPO_UNIDAD_CONSERVACION",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_TIPO_UNIDAD_DOCUMENTAL",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_CLASE_DOCUMENTO",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "EXPEDIENTE",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "UNIDADCONSERVA",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "CLASEDOCUMENTO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "TIPORADICADO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "NOMBRE",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ESTADO_FIRMA_DIGITAL",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "id_tran",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "desc_op",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "USER_OPER",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "DATE_TRANS",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "RUT_DOCU",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "GABINETE",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "CAMPOS",
+          "DATA_TYPE": "text"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "IP_TRANS",
+          "DATA_TYPE": "text"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "HORA_REGISTRO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "MODULO_REGISTRO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "Id_log_docuarchi",
+          "DATA_TYPE": "bigint"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "RADICADO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "ID_TAREA_WF",
+          "DATA_TYPE": "bigint"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "ID_RUTA_WF",
+          "DATA_TYPE": "bigint"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "USER_PROPIETARIO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "logdocuarchi",
+          "COLUMN_NAME": "TIPOLOGIA_DOCUMENTAL",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_anexos_respuesta",
+          "COLUMN_NAME": "id_anexo_respuesta",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_anexos_respuesta",
+          "COLUMN_NAME": "ra_respuesta_radicado_ID_RESPUESTA_RADICADO",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_anexos_respuesta",
+          "COLUMN_NAME": "id_imagen_gabinete",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_anexos_respuesta",
+          "COLUMN_NAME": "nombre_gabinete",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_anexos_respuesta",
+          "COLUMN_NAME": "nombre_archivo",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "ID_RESPUESTA_RADICADO",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "ID_REMIT_DEST_INT",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "ID_AREA",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "system_plantilla_radicado_id_plantilla",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "RADICADO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "ID_RUTA_WF",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "ID_TAREA_WF",
+          "DATA_TYPE": "bigint"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "FECHA_REGISTRO",
+          "DATA_TYPE": "datetime"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "FECHA_VENCE",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "FECHA_RESPUETA",
+          "DATA_TYPE": "datetime"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "HORA_RESPUESTA",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "TIEMPO_RESPUESTA",
+          "DATA_TYPE": "bigint"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "RADICADO_RESPUESTA",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "MEDIO_ENVIO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "EMPRESA_ENVIO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "GUIA_ENVIO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "FECHA_ENVIO",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "HORA_ENVIO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "ID_USUARIO_RADICADO",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "ID_IMAGEN",
+          "DATA_TYPE": "bigint"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "GABINETE",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "NOTA_RESPUESTA",
+          "DATA_TYPE": "longtext"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "FECHA_RECIBO_FISICO",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "HORA_RECIBO_FISICO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "DESTINATARIO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "DIRECCION_DESTINATARIO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "TRAMITE_DOCUMENTO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "ESTADO_ENVIO",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "ESTADO_RESPUESTA",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "id_usuario_gestion_propietario",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "codigo_dest_externo",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "ASUNTO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "AREA_RESPONSABLE",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "CARGO_RESPONSABLE",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "USUARIO_RESPONSABLE",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "ID_IMAGEN_RESPUESTA",
+          "DATA_TYPE": "bigint"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "GABINETE_RESPUESTA",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "ID_USUARIO_GESTION_ENVIA",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "ID_USUARIO_GESTION_ARCHIVA",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "Numero_Guia_Interna",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "estado_envio_correo",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "TIPO_RESPUESTA_ELAB_USUARIO",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "ESTADO_APROBACION",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "TIEMPO_RESPUESTA_APROBACION",
+          "DATA_TYPE": "bigint"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "NOTA_SOLICITUD",
+          "DATA_TYPE": "longtext"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "DESCRIPCION_ESTADO_APROBACION",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "FECHA_REGISTRO_SOLICITUD",
+          "DATA_TYPE": "datetime"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "FECHA_REGISTRO_APROBACION",
+          "DATA_TYPE": "datetime"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "ID_SOLICITUDES_APROBACION_RESP",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "ID_TIPO_DOC_RESPUESTA",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "FECHA_REGISTRO_EVIO_CORREO",
+          "DATA_TYPE": "datetime"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "CORREO_NOTIFICACION",
+          "DATA_TYPE": "longtext"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "FECHA_CONFIRMACION_CORREO_RECIBIDO",
+          "DATA_TYPE": "datetime"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "IP_CONFIRMACION_CORREO_RECIBIDO",
+          "DATA_TYPE": "longtext"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "HUELLA_CORREO_RECIBIDO",
+          "DATA_TYPE": "longtext"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "TIPO_RESPUESTA",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "TipoRadicado",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "IdTipoRadicado",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_respuesta_radicado",
+          "COLUMN_NAME": "UPDATED_AT",
+          "DATA_TYPE": "datetime"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "id_Remit_Dest_Int",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "Areas_Dep_Radicacion_id_Areas_Dep",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "Nombre_Remitente",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "Cargo_Remite",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "Login_Usuario",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "Pasw_Usuario",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "Estado_Usuario",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "Correo_Electronico",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "TELEFONO_USUARIO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "FIRMA_USUARIO",
+          "DATA_TYPE": "longblob"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "FECHA_CREACION",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "CAMBIO_CLAVE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "PASW_ENCRIPT",
+          "DATA_TYPE": "longtext"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "Empresa_Gestion_Documental_id_empresa",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "Relacion_Workflow",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "ID_SEDES_EMPRESA",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "RELACION_DA",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "Relacion_Workflow_login",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "Relacion_Da_login",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "RELACION_ID_USUARIO_RADICACION",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "RELACION_LOGIN_RADICACION",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "estado_usuario_para_gestion_respuesta",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "estado_usuario_para_gestion_pqr",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "IDENTIFICACION",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "DIRECCION",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "fecha_limite_acceso",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "Relacion_Workflow_Extend",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "Relacion_Workflow_login_Extend",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "estado_radicacion_correspondencia",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno",
+          "COLUMN_NAME": "estado_reasignacion_correspondencia",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "Clave_Usuario",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "idusuario",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "pasword",
+          "DATA_TYPE": "tinyblob"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "consuarchi",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "almaarchi",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "importex",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "actimp",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "expordata",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "eliminar",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "impri",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "guardar",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "editarreg",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "editarimag",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "nombre",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "correo",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "cargo",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "pasw_encript",
+          "DATA_TYPE": "longtext"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "fecha_creacion",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "numerodias_pasw",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "Relacion_Gestion",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "Relacion_Gestion_Login",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "EstadoUsuario",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "fecha_limite_acceso",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "Estado_Usuario",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "usuario_radicador",
+          "COLUMN_NAME": "id_usuario",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "usuario_radicador",
+          "COLUMN_NAME": "login_Usuario",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "usuario_radicador",
+          "COLUMN_NAME": "Pasw_Usuario",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "usuario_radicador",
+          "COLUMN_NAME": "Nombre_Usuario",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "usuario_radicador",
+          "COLUMN_NAME": "correo_usuario",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "usuario_radicador",
+          "COLUMN_NAME": "Fecha_Creacion",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "usuario_radicador",
+          "COLUMN_NAME": "Firma_Usuario",
+          "DATA_TYPE": "longblob"
+        },
+        {
+          "TABLE_NAME": "usuario_radicador",
+          "COLUMN_NAME": "SMPT_ENVIA",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "usuario_radicador",
+          "COLUMN_NAME": "PASW_ENCRIPT",
+          "DATA_TYPE": "longtext"
+        },
+        {
+          "TABLE_NAME": "usuario_radicador",
+          "COLUMN_NAME": "Empresa_Gestion_Documental_id_empresa",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "usuario_radicador",
+          "COLUMN_NAME": "SEDES_EMPRESA_ID_SEDES_EMPRESA",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "usuario_radicador",
+          "COLUMN_NAME": "TIPO_IMPRESION",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "usuario_radicador",
+          "COLUMN_NAME": "Relacion_Gestion",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "usuario_radicador",
+          "COLUMN_NAME": "Relacion_Gestion_Login",
+          "DATA_TYPE": "varchar"
+        }
+      ]
+    },
+    {
+      "query": "SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND (TABLE_NAME LIKE '%anexo%' OR TABLE_NAME LIKE '%relacion%' OR TABLE_NAME LIKE '%produccion%' OR TABLE_NAME LIKE '%permiso%' OR TABLE_NAME LIKE '%document%' OR TABLE_NAME LIKE '%firma%') ORDER BY TABLE_NAME",
+      "rows": [
+        {
+          "TABLE_NAME": "adm_menu_permiso"
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso"
+        },
+        {
+          "TABLE_NAME": "adm_permiso"
+        },
+        {
+          "TABLE_NAME": "empresa_gestion_documental"
+        },
+        {
+          "TABLE_NAME": "estados_documentos"
+        },
+        {
+          "TABLE_NAME": "permisos_grupos_gabinetes"
+        },
+        {
+          "TABLE_NAME": "permisos_plantilla"
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes"
+        },
+        {
+          "TABLE_NAME": "ra_anexos_respuesta"
+        },
+        {
+          "TABLE_NAME": "ra_campos_fecha_gabinete_produccion"
+        },
+        {
+          "TABLE_NAME": "ra_campos_relacionados_plantilla_gabinete"
+        },
+        {
+          "TABLE_NAME": "ra_campos_relacionados_ruta_plantilla"
+        },
+        {
+          "TABLE_NAME": "ra_cd_documentos_compartidos"
+        },
+        {
+          "TABLE_NAME": "ra_cd_documentos_corregidos_solicitudes_aprobacion"
+        },
+        {
+          "TABLE_NAME": "ra_cd_notas_usuario_documento_compartido"
+        },
+        {
+          "TABLE_NAME": "ra_cd_usuarios_documentos_compartidos"
+        },
+        {
+          "TABLE_NAME": "ra_context_history_document_fragment"
+        },
+        {
+          "TABLE_NAME": "ra_context_history_document_index"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_fragment"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index"
+        },
+        {
+          "TABLE_NAME": "ra_de_fondo_documental"
+        },
+        {
+          "TABLE_NAME": "ra_de_registro_relaciones_jerarquia"
+        },
+        {
+          "TABLE_NAME": "ra_editor_documents"
+        },
+        {
+          "TABLE_NAME": "ra_editor_document_context"
+        },
+        {
+          "TABLE_NAME": "ra_editor_document_formats"
+        },
+        {
+          "TABLE_NAME": "ra_editor_document_images"
+        },
+        {
+          "TABLE_NAME": "ra_editor_document_image_links"
+        },
+        {
+          "TABLE_NAME": "ra_editor_document_statuses"
+        },
+        {
+          "TABLE_NAME": "ra_entr_relacion_radicados"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_relacion_campos_gabinete_expediente"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_relacion_index_gabinete_expediente"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_relacion_tramite_index_gab_expediente"
+        },
+        {
+          "TABLE_NAME": "ra_log_documentos_compartidos"
+        },
+        {
+          "TABLE_NAME": "ra_log_organizacion_documental"
+        },
+        {
+          "TABLE_NAME": "ra_menu_relacion_rol_usuario"
+        },
+        {
+          "TABLE_NAME": "ra_org_relacion_areas_depart_radicacion"
+        },
+        {
+          "TABLE_NAME": "ra_permisos_instrumentos_archivisticos"
+        },
+        {
+          "TABLE_NAME": "ra_pro_config_producion_documental"
+        },
+        {
+          "TABLE_NAME": "ra_pro_consecutivo_documento_produccion"
+        },
+        {
+          "TABLE_NAME": "ra_pro_permisos_niveles"
+        },
+        {
+          "TABLE_NAME": "ra_pro_relacion_exp_produccion"
+        },
+        {
+          "TABLE_NAME": "ra_pro_relacion_rad_interno"
+        },
+        {
+          "TABLE_NAME": "ra_ra_realcion_firmas_autorizadas"
+        },
+        {
+          "TABLE_NAME": "ra_ra_registro_firma_documento"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_campos_tramite_gabinete_expediente"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_expediente"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_notificacion"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_plantilla_gabinete"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_plantilla_radicado_gabinete"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_pla_validacion_pla_radicacion"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_radicados_respuestas"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_radicado_externo_expediente"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_ruta_plantilla"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_tramite_flujo_wokflow"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_tramite_gabinete_expediente"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_unidad"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_usuario_evento"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_usuario_plantilla_validacion"
+        },
+        {
+          "TABLE_NAME": "ra_rel_copia_wf_produccion"
+        },
+        {
+          "TABLE_NAME": "ra_restri_relacion_tramite"
+        },
+        {
+          "TABLE_NAME": "ra_restri_relacion_usuarios_vinculados_restricion"
+        },
+        {
+          "TABLE_NAME": "ra_ser_tipos_documento_serviciointegracion"
+        },
+        {
+          "TABLE_NAME": "ra_tipo_documento"
+        },
+        {
+          "TABLE_NAME": "ra_ver_control_version_documento"
+        },
+        {
+          "TABLE_NAME": "ra_ver_log_version_documento"
+        },
+        {
+          "TABLE_NAME": "ra_ver_version_documento"
+        },
+        {
+          "TABLE_NAME": "ra_vis_per_perfil_permiso"
+        },
+        {
+          "TABLE_NAME": "ra_vis_per_permiso"
+        },
+        {
+          "TABLE_NAME": "registro_producion_documental"
+        },
+        {
+          "TABLE_NAME": "relacion_script_plantilla"
+        },
+        {
+          "TABLE_NAME": "relacion_usuarios_reporte"
+        },
+        {
+          "TABLE_NAME": "relacion_usuario_evento"
+        },
+        {
+          "TABLE_NAME": "relacion_usu_grup"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion"
+        },
+        {
+          "TABLE_NAME": "series_documentales"
+        },
+        {
+          "TABLE_NAME": "subseries_documentales"
+        },
+        {
+          "TABLE_NAME": "tipos_unidad_documental"
+        }
+      ]
+    },
+    {
+      "query": "SELECT ID,DISC,IDEX,PAG,ENLASE FROM CORRESPO WHERE ID IN (9926,9931,9701,9702,8019,8258,8259) ORDER BY ID",
+      "rows": [
+        {
+          "ID": 8019,
+          "DISC": 2,
+          "IDEX": 96,
+          "PAG": 1,
+          "ENLASE": "1700456703153"
+        },
+        {
+          "ID": 8258,
+          "DISC": 2,
+          "IDEX": 97,
+          "PAG": 2,
+          "ENLASE": "1800466703200"
+        },
+        {
+          "ID": 8259,
+          "DISC": 2,
+          "IDEX": 97,
+          "PAG": 2,
+          "ENLASE": "1800466703200"
+        },
+        {
+          "ID": 9701,
+          "DISC": 2,
+          "IDEX": 107,
+          "PAG": 1,
+          "ENLASE": "2300466700003"
+        },
+        {
+          "ID": 9702,
+          "DISC": 2,
+          "IDEX": 107,
+          "PAG": 4,
+          "ENLASE": "2300466700003"
+        }
+      ]
+    },
+    {
+      "query": "SELECT ID,DISC,IDEX,PAG,ENLASE FROM CONTABIL WHERE ID IN (15991,16164,16166,16167,16168,16169) ORDER BY ID",
+      "rows": [
+        {
+          "ID": 15991,
+          "DISC": 7,
+          "IDEX": 96,
+          "PAG": 1,
+          "ENLASE": "2600466700019"
+        },
+        {
+          "ID": 16164,
+          "DISC": 7,
+          "IDEX": 97,
+          "PAG": 1,
+          "ENLASE": "2000496703331"
+        },
+        {
+          "ID": 16166,
+          "DISC": 7,
+          "IDEX": 97,
+          "PAG": 1,
+          "ENLASE": "2600466700019"
+        },
+        {
+          "ID": 16167,
+          "DISC": 7,
+          "IDEX": 97,
+          "PAG": 1,
+          "ENLASE": "2600466700019"
+        }
+      ]
+    }
+  ]
+}

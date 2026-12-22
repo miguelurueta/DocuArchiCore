@@ -1,0 +1,41 @@
+{
+  "command": "node Tools/e2e-agent/run-scrum433-invalidaciones-reversibles.cjs --live --authorized-reversible-source-changes",
+  "plan": {
+    "cabinet": "CORRESPO",
+    "documents": [
+      8258,
+      8259
+    ],
+    "contextId": 43,
+    "actorId": 136,
+    "daUserId": 8,
+    "sourceMutations": [
+      {
+        "table": "CORRESPO",
+        "filter": {
+          "ID": 8259
+        },
+        "field": "ENLASE",
+        "before": "1800466703200",
+        "temporary": null,
+        "restore": true
+      },
+      {
+        "table": "permisos_usuarios_gabinetes",
+        "filter": {
+          "USUARIOS_DA_Clave_Usuario": 8,
+          "NOMBRE_GABINETE": "CORRESPO"
+        },
+        "field": "CONSULTA_IMAGEN",
+        "before": 1,
+        "temporary": 0,
+        "restore": true
+      }
+    ],
+    "legacyDependency": false,
+    "ddl": false,
+    "newOcr": false,
+    "producerApiInvoked": false
+  },
+  "executedPlanSha256": "9ca2e2f20c2c828c7d0dba0d25e42e7018b319c9c814b74f49615b1bd610b3ac"
+}

@@ -1,0 +1,104 @@
+{
+  "queries": [
+    {
+      "query": "SELECT ID,DISC,IDEX,PAG,DBT,ENLASE FROM CORRESPO WHERE ID=8019",
+      "rows": [
+        {
+          "ID": 8019,
+          "DISC": 2,
+          "IDEX": 96,
+          "PAG": 1,
+          "DBT": -5,
+          "ENLASE": "1700456703153"
+        }
+      ]
+    },
+    {
+      "query": "SELECT ID_RESPUESTA_RADICADO,RADICADO,ID_REMIT_DEST_INT,ID_AREA FROM ra_respuesta_radicado WHERE RADICADO='1700456703153'",
+      "rows": [
+        {
+          "ID_RESPUESTA_RADICADO": 370,
+          "RADICADO": "1700456703153",
+          "ID_REMIT_DEST_INT": 136,
+          "ID_AREA": 46
+        }
+      ]
+    },
+    {
+      "query": "SELECT profile_key,engine_config_id,file_extensions,enable_text_extraction,enable_legacy_conversion,is_active FROM ra_office_profile_config WHERE is_active=1 ORDER BY profile_key",
+      "rows": [
+        {
+          "profile_key": "excel-openxml-default",
+          "engine_config_id": 2,
+          "file_extensions": ".xlsx,.xlsm,.xltx,.xltm",
+          "enable_text_extraction": true,
+          "enable_legacy_conversion": false,
+          "is_active": true
+        },
+        {
+          "profile_key": "legacy-office-conversion-default",
+          "engine_config_id": 3,
+          "file_extensions": ".doc,.rtf,.xls,.ppt,.pps,.pot",
+          "enable_text_extraction": true,
+          "enable_legacy_conversion": true,
+          "is_active": true
+        },
+        {
+          "profile_key": "opendocument-conversion-default",
+          "engine_config_id": 3,
+          "file_extensions": ".odt,.ott,.ods,.ots,.odp,.otp",
+          "enable_text_extraction": true,
+          "enable_legacy_conversion": true,
+          "is_active": true
+        },
+        {
+          "profile_key": "scrum-314-pdfa-live",
+          "engine_config_id": 3,
+          "file_extensions": ".docx",
+          "enable_text_extraction": true,
+          "enable_legacy_conversion": false,
+          "is_active": true
+        },
+        {
+          "profile_key": "text-tabular-default",
+          "engine_config_id": 1,
+          "file_extensions": ".txt,.csv,.tsv",
+          "enable_text_extraction": true,
+          "enable_legacy_conversion": false,
+          "is_active": true
+        },
+        {
+          "profile_key": "word-openxml-default",
+          "engine_config_id": 1,
+          "file_extensions": ".docx,.docm,.dotx,.dotm",
+          "enable_text_extraction": true,
+          "enable_legacy_conversion": false,
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,provider,supported_extensions,is_active FROM ra_office_engine_config WHERE is_active=1 ORDER BY id",
+      "rows": [
+        {
+          "id": 1,
+          "provider": "OpenXmlDirect",
+          "supported_extensions": ".docx,.docm,.dotx,.dotm,.txt,.csv,.tsv",
+          "is_active": true
+        },
+        {
+          "id": 2,
+          "provider": "ClosedXmlDirect",
+          "supported_extensions": ".xlsx,.xlsm,.xltx,.xltm",
+          "is_active": true
+        },
+        {
+          "id": 3,
+          "provider": "LibreOfficeHeadless",
+          "supported_extensions": ".doc,.rtf,.xls,.ppt,.pps,.pot,.odt,.ott,.ods,.ots,.odp,.otp",
+          "is_active": true
+        }
+      ]
+    }
+  ]
+}

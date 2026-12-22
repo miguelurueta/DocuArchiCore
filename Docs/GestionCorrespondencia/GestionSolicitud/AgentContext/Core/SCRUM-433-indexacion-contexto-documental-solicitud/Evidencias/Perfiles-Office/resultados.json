@@ -1,0 +1,67 @@
+{
+  "status": "passed_local",
+  "recordedAtUtc": "2026-12-21T23:10:32.207Z",
+  "regression": {
+    "total": 663,
+    "executed": 604,
+    "passed": 604,
+    "failed": 0,
+    "error": 0,
+    "timeout": 0,
+    "aborted": 0,
+    "inconclusive": 0,
+    "passedButRunAborted": 0,
+    "notRunnable": 0,
+    "notExecuted": 0,
+    "disconnected": 0,
+    "warning": 0,
+    "completed": 0,
+    "inProgress": 0,
+    "pending": 0
+  },
+  "legMembers": 112,
+  "office": {
+    "result": "Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-433-indexacion-contexto-documental-solicitud\\Evidencias\\E2E-Completo-Datos-Existentes\\scrum433-e2ed-8b764953bd2d40b7902b9ea063a91dd4/resultado.json",
+    "sha256": "3fe9158da1aea03294f6e24267d4e7a4263b73c76c9e7e41f492f3926d18f187",
+    "contextId": 38,
+    "jobId": 89,
+    "documents": 1,
+    "characters": 2717,
+    "fragments": 1,
+    "http": 10,
+    "sqlVerified": true
+  },
+  "ocr": {
+    "result": "Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-433-indexacion-contexto-documental-solicitud\\Evidencias\\E2E-Completo-Datos-Existentes\\scrum433-e2ed-172d39c9f6064942a1df06a2a7860a3c/resultado.json",
+    "sha256": "b8590f809489b1fd5e0061d249201e1bd21d6fa50b9bbccdd055a06f4b5535e8",
+    "contextId": 39,
+    "jobId": 143,
+    "pages": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "http": 16,
+    "sqlVerified": true
+  },
+  "commands": {
+    "build": "dotnet build ../DocuArchi.Api/DocuArchi.Api.csproj --no-restore --configuration Debug -p:SatelliteRoot=D:/imagenesda/GestorDocumental/DocuArchiCore -v:q",
+    "test": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-build --no-restore --configuration Debug --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~PerfilesProcesamientoAlmacenamientoTests|FullyQualifiedName~OfficeWorkerServicesTests|FullyQualifiedName~OcrProcedenciaPaginasTests|FullyQualifiedName~OcrVersionAdmisionPaginasTests|FullyQualifiedName~OcrArtifactServicesTests|FullyQualifiedName~DocumentProcessingOcrIntegrationTests|FullyQualifiedName~DisponibilidadPersistidaProcesamientoTests|FullyQualifiedName~SolicitudDocumentalIndexacionTests|FullyQualifiedName~SolicitudDocumentalContextHttpTests|FullyQualifiedName~SolicitudDocumentalConsultaAdapterTests|FullyQualifiedName~SolicitudDocumentalCompositionTests|FullyQualifiedName~SolicitudContextoPersistenciaTests|FullyQualifiedName~SolicitudRespuestaCamposValidosTests|FullyQualifiedName~ReconciliacionIndexacionSolicitudTests\" --logger \"trx;LogFileName=perfiles-office-regresion-candidata.trx\" --results-directory .tmp/perfiles-office433/pruebas -v:q",
+    "office": "node Tools/e2e-agent/run-scrum509-existing-data.cjs --live --authorized-shared-test --scrum433 --office",
+    "ocr": "node Tools/e2e-agent/run-scrum509-existing-data.cjs --live --authorized-shared-test --scrum433 --multipagina"
+  },
+  "limitations": [
+    "59 casos omitidos por guardas de entorno/BDD, no representan aceptación ejecutada.",
+    "El E2E Office acredita un DOC real, no un conjunto físico mixto OCR/Office.",
+    "Persistencia del índice y recuperación de todo el texto persistido, no reconocimiento perfecto ni número de página Office.",
+    "Sin CI remota, reconstrucción inmutable ni cierre del SCRUM."
+  ],
+  "documentation": {
+    "status": "blocked_by_declared_pending",
+    "report": "documentacion-local.json",
+    "findings": [
+      "DOC_PENDING: existen componentes/validaciones pendientes; no se declara cobertura completa"
+    ]
+  }
+}

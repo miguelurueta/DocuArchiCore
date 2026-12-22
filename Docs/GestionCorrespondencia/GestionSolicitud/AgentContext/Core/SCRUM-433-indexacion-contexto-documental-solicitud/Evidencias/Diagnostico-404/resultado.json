@@ -1,0 +1,79 @@
+{
+  "recordedAtUtc": "2026-12-20T01:37:32.259Z",
+  "scope": "Diagnóstico de los rechazos que bloquearon el E2E multipágina; sin cambios runtime ni datos.",
+  "databaseWrites": false,
+  "response586": {
+    "httpStatus": 404,
+    "code": "GD_DOCUMENT_CONTEXT_NOT_FOUND",
+    "responseRowExists": true,
+    "routeId": 9,
+    "routeName": "CONTABILIDADCCV",
+    "taskId": 139,
+    "taskStateRows": 0,
+    "taskRouteDataRows": 0,
+    "exactResolverQueryRows": 0,
+    "documentId": 9666,
+    "sourceDocumentExists": true,
+    "cause": "La respuesta apunta a una tarea no presente en las fuentes del alias WF configurado. La consulta queda vacía incluso antes de filtrar estado/selección/fin; no se acredita tarea cerrada ni borrado histórico."
+  },
+  "response710": {
+    "httpStatus": 403,
+    "code": "GD_DOCUMENT_CONTEXT_FORBIDDEN",
+    "gestionActor": 136,
+    "actorRadicacionId": 30,
+    "radicadoOwnerId": 27,
+    "authorizedRadicacionQueryRows": 0,
+    "cause": "Sin gabinete ni referencias WF en la respuesta, se resuelve por Radicación. El registro pertenece al radicador 27 y el actor autenticado acredita otro radicador; el filtro retorna vacío y la comprobación de existencia produce Forbidden."
+  },
+  "realTaskForRadicado": {
+    "taskId": 803,
+    "workflowUserId": 139,
+    "rows": [
+      {
+        "Inicio_Tareas_Workflow_id_Tarea": 803,
+        "RADICADO": "2200466700090",
+        "id_actividad": 97,
+        "id_usuario": null,
+        "ESTADO_TAREA": 0,
+        "ESTADO_ACTIVIDA_MODULO_RAD": 0,
+        "Fecha_Seleccion": null,
+        "Fecha_Fin": null
+      },
+      {
+        "Inicio_Tareas_Workflow_id_Tarea": 803,
+        "RADICADO": "2200466700090",
+        "id_actividad": 116,
+        "id_usuario": 139,
+        "ESTADO_TAREA": 0,
+        "ESTADO_ACTIVIDA_MODULO_RAD": 0,
+        "Fecha_Seleccion": "2022-10-25 18:39:07",
+        "Fecha_Fin": "2022-10-25 18:39:07"
+      }
+    ],
+    "interpretation": "ID_TAREA_WF=139 no corresponde a la tarea real 803. Coincide con el ID de usuario Workflow, sin demostrar qué proceso histórico lo escribió. La intervención del usuario139 en tarea803 tiene selección y fin; la fila abierta es de actividad97 sin asignación directa."
+  },
+  "sourceFiles": [
+    {
+      "file": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs",
+      "sha256": "b3e2abb1b030b52b13153e256ed5dc3799bffe4c768aa7ef653080126ba4e37d"
+    },
+    {
+      "file": "../MiApp.Services/Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs",
+      "sha256": "894f13550e92527076963199892afc16036036c961197801c99d385123fc60d4"
+    },
+    {
+      "file": "../MiApp.Repository/Repositorio/GestorDocumental/ContextoDocumental/IContextoDocumentalRepository.cs",
+      "sha256": "4ba3471c8f6a887c5dadab8d7e6419b76a637ac4ea60d6f8dea7adc0b30c5750"
+    },
+    {
+      "file": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs",
+      "sha256": "7f1aedaf7041fe0c42b1fdcfbbb3bd369754f0c38a8c05e2e631164a81a800df"
+    }
+  ],
+  "httpEvidence": "rechazos-http-reales.json",
+  "databaseEvidence": [
+    "consultas-contexto.json",
+    "contraste-referencias.json"
+  ],
+  "noProductionFixClaimed": true
+}

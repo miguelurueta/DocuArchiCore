@@ -1,0 +1,36 @@
+[
+  {
+    "step": "desvincular",
+    "sql": "UPDATE CORRESPO SET ENLASE=NULL WHERE ID=@id AND ENLASE=@original",
+    "parameters": {
+      "id": 8259,
+      "original": "1800466703200"
+    },
+    "affectedRows": 1,
+    "atUtc": "2026-12-22T12:44:50.6096072Z"
+  },
+  {
+    "step": "restituir-enlace",
+    "sql": "UPDATE CORRESPO SET ENLASE=@original WHERE ID=@id AND ENLASE IS NULL",
+    "parameters": {
+      "original": "1800466703200",
+      "id": 8259
+    },
+    "affectedRows": 1,
+    "atUtc": "2026-12-22T12:44:51.2057142Z"
+  },
+  {
+    "step": "revocar",
+    "sql": "UPDATE permisos_usuarios_gabinetes SET CONSULTA_IMAGEN=0 WHERE USUARIOS_DA_Clave_Usuario=8 AND NOMBRE_GABINETE=\u0027CORRESPO\u0027 AND CONSULTA_IMAGEN=1",
+    "parameters": {},
+    "affectedRows": 1,
+    "atUtc": "2026-12-22T12:44:51.4907508Z"
+  },
+  {
+    "step": "restituir-permiso",
+    "sql": "UPDATE permisos_usuarios_gabinetes SET CONSULTA_IMAGEN=1 WHERE USUARIOS_DA_Clave_Usuario=8 AND NOMBRE_GABINETE=\u0027CORRESPO\u0027 AND CONSULTA_IMAGEN=0",
+    "parameters": {},
+    "affectedRows": 1,
+    "atUtc": "2026-12-22T12:45:51.4282998Z"
+  }
+]

@@ -1,0 +1,560 @@
+[
+  {
+    "step": "before",
+    "contexts": [],
+    "events": [],
+    "checkpoints": []
+  },
+  {
+    "step": "admitted",
+    "contexts": [
+      {
+        "id": 28,
+        "context_status": "partial",
+        "inventory_complete": 1,
+        "documents_found": 1,
+        "documents_stale": 0,
+        "context_version": 1
+      }
+    ],
+    "events": [
+      {
+        "id": 228,
+        "context_id": 28,
+        "event_type": "association",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      },
+      {
+        "id": 229,
+        "context_id": 28,
+        "event_type": "projection",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      },
+      {
+        "id": 230,
+        "context_id": 28,
+        "event_type": "solicitud-reconcile",
+        "event_status": "pending",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": "2026-12-20T22:41:12",
+        "error_code": null
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": 14,
+        "revision": 1,
+        "cursor_json": "{\u0022Cursor\u0022:1}"
+      }
+    ]
+  },
+  {
+    "step": "one-concurrent-owner",
+    "contexts": [
+      {
+        "id": 28,
+        "context_status": "partial",
+        "inventory_complete": 1,
+        "documents_found": 1,
+        "documents_stale": 0,
+        "context_version": 1
+      }
+    ],
+    "events": [
+      {
+        "id": 228,
+        "context_id": 28,
+        "event_type": "association",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      },
+      {
+        "id": 229,
+        "context_id": 28,
+        "event_type": "projection",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      },
+      {
+        "id": 230,
+        "context_id": 28,
+        "event_type": "solicitud-reconcile",
+        "event_status": "processing",
+        "retry_count": 0,
+        "lease_owner": "worker-two",
+        "lease_until": "2026-12-20T22:43:12",
+        "next_attempt_at": "2026-12-20T22:41:12",
+        "error_code": null
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": 14,
+        "revision": 1,
+        "cursor_json": "{\u0022Cursor\u0022:1}"
+      }
+    ]
+  },
+  {
+    "step": "lost-owner-rolled-back",
+    "contexts": [
+      {
+        "id": 28,
+        "context_status": "partial",
+        "inventory_complete": 1,
+        "documents_found": 1,
+        "documents_stale": 0,
+        "context_version": 1
+      }
+    ],
+    "events": [
+      {
+        "id": 228,
+        "context_id": 28,
+        "event_type": "association",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      },
+      {
+        "id": 229,
+        "context_id": 28,
+        "event_type": "projection",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      },
+      {
+        "id": 230,
+        "context_id": 28,
+        "event_type": "solicitud-reconcile",
+        "event_status": "processing",
+        "retry_count": 0,
+        "lease_owner": "worker-two",
+        "lease_until": "2026-12-20T22:43:12",
+        "next_attempt_at": "2026-12-20T22:41:12",
+        "error_code": null
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": 14,
+        "revision": 1,
+        "cursor_json": "{\u0022Cursor\u0022:1}"
+      }
+    ]
+  },
+  {
+    "step": "projection-and-next-cycle-committed",
+    "contexts": [
+      {
+        "id": 28,
+        "context_status": "partial",
+        "inventory_complete": 1,
+        "documents_found": 1,
+        "documents_stale": 0,
+        "context_version": 2
+      }
+    ],
+    "events": [
+      {
+        "id": 228,
+        "context_id": 28,
+        "event_type": "association",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      },
+      {
+        "id": 229,
+        "context_id": 28,
+        "event_type": "projection",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      },
+      {
+        "id": 230,
+        "context_id": 28,
+        "event_type": "solicitud-reconcile",
+        "event_status": "pending",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": "2026-12-20T22:42:12",
+        "error_code": null
+      },
+      {
+        "id": 233,
+        "context_id": 28,
+        "event_type": "association",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      },
+      {
+        "id": 234,
+        "context_id": 28,
+        "event_type": "projection",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": 14,
+        "revision": 2,
+        "cursor_json": "{\u0022Cursor\u0022:2}"
+      }
+    ]
+  },
+  {
+    "step": "expired-lease-recovered",
+    "contexts": [
+      {
+        "id": 28,
+        "context_status": "partial",
+        "inventory_complete": 1,
+        "documents_found": 1,
+        "documents_stale": 0,
+        "context_version": 2
+      }
+    ],
+    "events": [
+      {
+        "id": 228,
+        "context_id": 28,
+        "event_type": "association",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      },
+      {
+        "id": 229,
+        "context_id": 28,
+        "event_type": "projection",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      },
+      {
+        "id": 230,
+        "context_id": 28,
+        "event_type": "solicitud-reconcile",
+        "event_status": "processing",
+        "retry_count": 0,
+        "lease_owner": "recovered-worker",
+        "lease_until": "2026-12-20T22:43:12",
+        "next_attempt_at": "2026-12-20T22:41:11",
+        "error_code": null
+      },
+      {
+        "id": 233,
+        "context_id": 28,
+        "event_type": "association",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      },
+      {
+        "id": 234,
+        "context_id": 28,
+        "event_type": "projection",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": 14,
+        "revision": 2,
+        "cursor_json": "{\u0022Cursor\u0022:2}"
+      }
+    ]
+  },
+  {
+    "step": "retry-exhaustion-stale",
+    "contexts": [
+      {
+        "id": 28,
+        "context_status": "stale",
+        "inventory_complete": 0,
+        "documents_found": 1,
+        "documents_stale": 1,
+        "context_version": 3
+      }
+    ],
+    "events": [
+      {
+        "id": 228,
+        "context_id": 28,
+        "event_type": "association",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      },
+      {
+        "id": 229,
+        "context_id": 28,
+        "event_type": "projection",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      },
+      {
+        "id": 230,
+        "context_id": 28,
+        "event_type": "solicitud-reconcile",
+        "event_status": "failed",
+        "retry_count": 5,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": "2026-12-20T22:42:12",
+        "error_code": "SOLICITUD_INDEXACION_REINTENTO"
+      },
+      {
+        "id": 233,
+        "context_id": 28,
+        "event_type": "association",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      },
+      {
+        "id": 234,
+        "context_id": 28,
+        "event_type": "projection",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      },
+      {
+        "id": 237,
+        "context_id": 28,
+        "event_type": "unlink",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": 14,
+        "revision": 3,
+        "cursor_json": "{\u0022Cursor\u0022:3}"
+      }
+    ]
+  },
+  {
+    "step": "controlled-revocation-stale-not-empty",
+    "contexts": [
+      {
+        "id": 28,
+        "context_status": "stale",
+        "inventory_complete": 0,
+        "documents_found": 1,
+        "documents_stale": 1,
+        "context_version": 3
+      },
+      {
+        "id": 29,
+        "context_status": "stale",
+        "inventory_complete": 0,
+        "documents_found": 1,
+        "documents_stale": 1,
+        "context_version": 2
+      }
+    ],
+    "events": [
+      {
+        "id": 228,
+        "context_id": 28,
+        "event_type": "association",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      },
+      {
+        "id": 229,
+        "context_id": 28,
+        "event_type": "projection",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      },
+      {
+        "id": 230,
+        "context_id": 28,
+        "event_type": "solicitud-reconcile",
+        "event_status": "failed",
+        "retry_count": 5,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": "2026-12-20T22:42:12",
+        "error_code": "SOLICITUD_INDEXACION_REINTENTO"
+      },
+      {
+        "id": 233,
+        "context_id": 28,
+        "event_type": "association",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      },
+      {
+        "id": 234,
+        "context_id": 28,
+        "event_type": "projection",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      },
+      {
+        "id": 237,
+        "context_id": 28,
+        "event_type": "unlink",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      },
+      {
+        "id": 238,
+        "context_id": 29,
+        "event_type": "association",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      },
+      {
+        "id": 239,
+        "context_id": 29,
+        "event_type": "projection",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      },
+      {
+        "id": 240,
+        "context_id": 29,
+        "event_type": "solicitud-reconcile",
+        "event_status": "failed",
+        "retry_count": 1,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": "2026-12-20T22:42:13",
+        "error_code": "SOLICITUD_INDEXACION_ACTOR_REVOCADO"
+      },
+      {
+        "id": 241,
+        "context_id": 29,
+        "event_type": "unlink",
+        "event_status": "processed",
+        "retry_count": 0,
+        "lease_owner": null,
+        "lease_until": null,
+        "next_attempt_at": null,
+        "error_code": null
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": 14,
+        "revision": 3,
+        "cursor_json": "{\u0022Cursor\u0022:3}"
+      },
+      {
+        "id": 15,
+        "revision": 2,
+        "cursor_json": "{\u0022Cursor\u0022:2}"
+      }
+    ]
+  }
+]

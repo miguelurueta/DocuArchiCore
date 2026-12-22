@@ -1,0 +1,60 @@
+[
+  {
+    "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/E2E-Completo-Datos-Existentes/scrum433-e2ed-0670988d87464f2a96e3f56973d62352/intercambios-http.json",
+    "sha256": "27ea4e67ba0a94a583bd865a2b0eb0f1f69c0253e766f90b5d8d23a58ec2676f",
+    "input": {
+      "method": "POST",
+      "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+      "actorId": 136,
+      "body": {
+        "idRespuestaRadicado": 586
+      }
+    },
+    "status": 404,
+    "message": "GD_DOCUMENT_CONTEXT_NOT_FOUND",
+    "metadata": {
+      "Total": 0,
+      "Page": 0,
+      "PageSize": 0,
+      "Status": "rejected",
+      "RequestId": "0HNQTU924LNBB:00000001",
+      "ResponseVersion": null,
+      "RetryAfterMs": null,
+      "Metadata": {
+        "Stage": "context",
+        "Operation": "ResolverContextoDocumental",
+        "TechnicalCode": null,
+        "TechnicalDetail": null
+      }
+    }
+  },
+  {
+    "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/E2E-Completo-Datos-Existentes/scrum433-e2ed-9cc4d5781b7e47c8aebce3efa448035d/intercambios-http.json",
+    "sha256": "9cdbd24f39fdcf96284c9bcc1dc3c044eee9f56e81338d045f7a4a8670c620fd",
+    "input": {
+      "method": "POST",
+      "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+      "actorId": 136,
+      "body": {
+        "idRespuestaRadicado": 710
+      }
+    },
+    "status": 403,
+    "message": "GD_DOCUMENT_CONTEXT_FORBIDDEN",
+    "metadata": {
+      "Total": 0,
+      "Page": 0,
+      "PageSize": 0,
+      "Status": "rejected",
+      "RequestId": "0HNQTUFNJHC91:00000001",
+      "ResponseVersion": null,
+      "RetryAfterMs": null,
+      "Metadata": {
+        "Stage": "context",
+        "Operation": "ResolverContextoDocumental",
+        "TechnicalCode": null,
+        "TechnicalDetail": null
+      }
+    }
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "policy": [
+    {
+      "id": 4,
+      "created_at": "2026-12-19T00:32:51",
+      "scope_key": "scrum433-prep-3cf75ec2710443f7807a0c63bc8129a2",
+      "cabinet": "",
+      "policy_key": "381c61e85b53873168eb7559133d441dd4c1ae7c3e210ac9111c1e5ffe3cea94",
+      "mode": "disabled",
+      "profile_key": null,
+      "max_bytes": null,
+      "max_pages": null,
+      "paused": 0,
+      "revision": 2,
+      "updated_at": "2026-12-19T00:32:51",
+      "updated_by": 141,
+      "request_id": "scrum433-prep-disable"
+    }
+  ],
+  "backfill": [
+    {
+      "id": 3,
+      "operation_key": "cccd2e9cbfbae0bbef547b8f2ef503eedd92861d776fdc21ed2fa98ae04e385a",
+      "canonical_request": "AAAAGnN0b3JhZ2UtZG9jdW1lbnQtZGVtYW5kLXYxAAAAQDAzZWU1ZWExZDBiOTE3YTBiZGMxYjU4Nzk0MGU3OWE3ZmVjNjBjMzFlNDJlOTMyZGVkMzVhMTRmMTljMTM3ODMAAAAOZ2VuZXJhdGlvbi1vbmU=",
+      "scope_key": "scrum433-prep-3cf75ec2710443f7807a0c63bc8129a2",
+      "cabinet": "CORRESPO",
+      "status": "paused",
+      "checkpoint_version": 1,
+      "last_document_id": 10051,
+      "upper_document_id": 10052,
+      "batch_size": 1,
+      "processed_count": 0,
+      "skipped_count": 0,
+      "failed_count": 0,
+      "revision": 3,
+      "attempts": 1,
+      "lease_owner": null,
+      "lease_until": null,
+      "next_attempt_at": null,
+      "last_error_code": "SCRUM433_FIXTURE_RETAINED",
+      "actor_id": 141,
+      "request_id": "scrum433-prep-first",
+      "created_at": "2026-12-19T00:32:51",
+      "updated_at": "2026-12-19T00:32:51",
+      "finished_at": null
+    }
+  ],
+  "intents": []
+}

@@ -1,0 +1,101 @@
+{
+  "status": "failed_confirmed",
+  "recordedAtUtc": "2026-12-21T17:14:50.911Z",
+  "sources": [
+    {
+      "source": "Tools/e2e-agent/run-scrum509-existing-data.cjs",
+      "file": "sources/office-diagnostico-0-run-scrum509-existing-data.cjs.txt",
+      "sha256": "912af858d5b6a801825123d6fc20375983ecc28ff396e51d63e46915f3b4c57e"
+    },
+    {
+      "source": "Tools/e2e-agent/src/scrum433IndexacionExistente.cjs",
+      "file": "sources/office-diagnostico-1-scrum433IndexacionExistente.cjs.txt",
+      "sha256": "9b8aeb601a9ad66b00f7041ede1ecf14887c2a5b215bfe1dea9e3338143add26"
+    },
+    {
+      "source": "Tools/e2e-agent/fixtures/scrum-433-indexacion-office.inputs.json",
+      "file": "sources/office-diagnostico-2-scrum-433-indexacion-office.inputs.json.txt",
+      "sha256": "390c844016ddd5f049ec087fbb968331051a76171f10d0c7735c9f4452b5f184"
+    },
+    {
+      "source": "tests/TramiteDiasVencimiento.Tests/SolicitudIndexacionWorkerE2ETests.cs",
+      "file": "sources/office-diagnostico-3-SolicitudIndexacionWorkerE2ETests.cs.txt",
+      "sha256": "ef3f63ab18b96f638a7358b1ed1816faeb1ec0d1aca33c572ccb2c8b2a0e7fee"
+    },
+    {
+      "source": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillPreparation.cs",
+      "file": "sources/office-diagnostico-4-StorageProcessingBackfillPreparation.cs.txt",
+      "sha256": "fd1f1a0e6dec198f52d60f74c3f34b0eb69e728f5f16978aea27124842acfb36"
+    },
+    {
+      "source": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPolicyResolver.cs",
+      "file": "sources/office-diagnostico-5-StorageProcessingPolicyResolver.cs.txt",
+      "sha256": "2d44d17b470ce73e4ad686adabd5f392e1a78d3b1c08f638c39a42d34904856f"
+    },
+    {
+      "source": "../MiApp.Repository/Repositorio/DocumentProcessing/Ocr/Configuration/OcrConfigurationRepository.cs",
+      "file": "sources/office-diagnostico-6-OcrConfigurationRepository.cs.txt",
+      "sha256": "2153e0d4c968b98049052cb1a42bfbbad397958fa721758ab58cb82ac77b24f9"
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "commands.json",
+      "sha256": "3fbb238366cb7a02ee6ea9143180fe2736ce4bae99ccd9e055c96d277481b473"
+    },
+    {
+      "file": "entrada-indexador-pending.json",
+      "sha256": "6f56d8a48762898a90cf54ad4fafb1288000c21a6d4350995771204e9cc444f2"
+    },
+    {
+      "file": "Indexador/pending/resultado.json",
+      "sha256": "095fd3ef2fe095737cc190b5914067dc87a45d965e8a56bc3400e78267a6107b"
+    },
+    {
+      "file": "Indexador/pending/pending.trx",
+      "sha256": "8d74f6cb3d301e53988f861086c63d72a6e0097e790ddc6306422c96030c18da"
+    },
+    {
+      "file": "entradas-http.json",
+      "sha256": "9735eaa1ccf8d0f67ba3e79c8e66cca1bb27a525392a73c93e20c42619cdf19d"
+    },
+    {
+      "file": "salidas-http.json",
+      "sha256": "f5beb884ea5c1902767bab09e1d15299b373f87386150514c301938c99ef6ea0"
+    },
+    {
+      "file": "preparacion-office-observada.json",
+      "sha256": "442bbbb57aa4852f62910d9cedd63e2a535a40b4d63c22c8e0726ddb6d4fd311"
+    },
+    {
+      "file": "verificacion-sql-fallo-office.json",
+      "sha256": "158ea3048070dbf4d08750c577b1ef23009f917335fd80ce816c7ef66b557ca3"
+    },
+    {
+      "file": "originales-antes.json",
+      "sha256": "b94bae5750be78e78403bdfd8261bea66843407d3bf1f005a48163496c3f1dc7"
+    },
+    {
+      "file": "originales-despues.json",
+      "sha256": "b94bae5750be78e78403bdfd8261bea66843407d3bf1f005a48163496c3f1dc7"
+    },
+    {
+      "file": "tablas-antes.json",
+      "sha256": "c918d787df195e80c648048ef405f799f1e71872f869f3087350a0b247c25dbe"
+    },
+    {
+      "file": "tablas-despues.json",
+      "sha256": "2d552226d4081457b5aef086d7c74cd2bfbd78875d2e923f7aaaea6e4e2fdb10"
+    },
+    {
+      "file": "resultado.json",
+      "sha256": "0c392de545e7a6d9a6c70aa3e562b137e25e7a8b4ddd87e7009aa9ae627db8e3"
+    },
+    {
+      "file": "perfiles-verificados.json",
+      "sha256": "0874cfa4a0cbbb481317724ba9e9411d374428e341366ffbf1a4e3ff50bb3a5b"
+    }
+  ],
+  "csharpProductionChangedInThisIncrement": false,
+  "ocrBaselineRerun": false
+}

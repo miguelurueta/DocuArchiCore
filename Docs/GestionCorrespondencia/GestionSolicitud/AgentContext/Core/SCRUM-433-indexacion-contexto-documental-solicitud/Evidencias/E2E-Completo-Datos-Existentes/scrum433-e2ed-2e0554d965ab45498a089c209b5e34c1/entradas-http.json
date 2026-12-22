@@ -1,0 +1,74 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+    "actorId": 136,
+    "body": {
+      "resolutionSource": "WORKFLOW",
+      "radicado": "2300466700003",
+      "idRutaWorkflow": 9,
+      "idTareaWorkflow": 832
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/document-processing/storage/policy",
+    "actorId": 141,
+    "body": {
+      "gabinete": "CORRESPO",
+      "mode": "enabled",
+      "profileKey": "pdf-scanned-or-corrupt-default",
+      "expectedRevision": 0
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum433-e2ed-2e0554d965ab45498a089c209b5e34c1-3"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/document-processing/storage/policy",
+    "actorId": 141,
+    "body": {
+      "gabinete": "CORRESPO",
+      "mode": "inherit",
+      "profileKey": null,
+      "expectedRevision": 1
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum433-e2ed-2e0554d965ab45498a089c209b5e34c1-4"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/document-processing/storage/pause",
+    "actorId": 141,
+    "body": {
+      "gabinete": "CORRESPO",
+      "paused": false,
+      "expectedRevision": 2
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum433-e2ed-2e0554d965ab45498a089c209b5e34c1-5"
+    }
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "readOnly": true,
+  "recordedAtUtc": "2026-12-22T00:05:07.327Z",
+  "writes": 0,
+  "queries": [
+    {
+      "query": "SELECT id_tran,GABINETE,MODULO_REGISTRO,DATE_TRANS,RADICADO,ID_TAREA_WF,ID_RUTA_WF FROM logdocuarchi WHERE id_tran=16166 AND UPPER(GABINETE)='CONTABIL' ORDER BY DATE_TRANS DESC,HORA_REGISTRO DESC LIMIT 3",
+      "rows": []
+    },
+    {
+      "query": "SELECT p.id_Remit_Dest_Int AS user_id,p.id_perfil AS profile_id,a.activo AS profile_active,(UPPER(CONCAT_WS(' ',a.codigo,a.nombre)) REGEXP 'SCRUM|E2E|PRUEBA|TEST') AS test_profile_marker FROM adm_usuario_perfil p JOIN adm_perfil a ON a.id_perfil=p.id_perfil WHERE p.id_Remit_Dest_Int IN (194,196) ORDER BY p.id_Remit_Dest_Int,p.id_perfil",
+      "rows": []
+    }
+  ]
+}

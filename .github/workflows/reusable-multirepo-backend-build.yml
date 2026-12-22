@@ -16,7 +16,7 @@ on:
         required: true
         type: string
       validation_plan_base64:
-        description: Base64-encoded normalized validation plan from the detector.
+        description: Normalized plan transport (gzip-prefixed Base64; legacy Base64 accepted).
         required: true
         type: string
       validation_unit_id:
@@ -80,7 +80,7 @@ jobs:
         id: plan
         shell: pwsh
         run: |
-          $json = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String("${{ inputs.validation_plan_base64 }}"))
+          $json = & ./DocuArchiCore/Tools/jira-open/ci-plan-transport.ps1 -Mode Decode -Transport "${{ inputs.validation_plan_base64 }}"
           $plan = $json | ConvertFrom-Json
           if ($plan.status -ne "ready" -or -not [bool]$plan.requiresHeavyValidation) {
             throw "OPSXJ_CI_PLAN_NOT_HEAVY: reusable workflow received a non-heavy plan."

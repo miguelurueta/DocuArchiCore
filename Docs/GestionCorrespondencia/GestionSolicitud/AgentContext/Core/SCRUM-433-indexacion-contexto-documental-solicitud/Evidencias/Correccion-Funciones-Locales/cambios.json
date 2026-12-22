@@ -1,0 +1,42 @@
+{
+  "status": "class_members_corrected_visual_review_pending",
+  "recordedAtUtc": "2026-12-22T12:55:23.344Z",
+  "reason": "Las funciones locales pertenecen al cuerpo de un método; no deben declararse como operaciones de instancia de la clase. Se conservan símbolos/firmas/inventario y se muestran como notas.",
+  "productionChanged": false,
+  "validatorChanged": false,
+  "changed": [
+    {
+      "file": "Diagramas/05-Clases-IPreparacionDocumentoProcesamientoRepository.md",
+      "localFunctions": [
+        {
+          "symbol": "MiApp.Repository|MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.PreparacionDocumentoProcesamientoRepository|MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.PreparacionDocumentoProcesamientoRepository.SolicitarPreparacionDocumentoAsync(MiApp.Models.Models.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingIdentity, string, int, string, System.Threading.CancellationToken)|SolicitarPreparacionDocumentoAsync.AdmitirPreparacionDocumentoAsync(): System.Threading.Tasks.Task<MiApp.Models.Models.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingBackfill?>",
+          "name": "AdmitirPreparacionDocumentoAsync"
+        }
+      ],
+      "priorSvg": "6c012b7ee8f9a434773bc994cf9689bf831b38a29f306385ffafba8a813518ed",
+      "priorPng": "329d9debd395029833a1bae31591fc7a04bf7b0dd074fdfd2e21231f0e2771cd"
+    },
+    {
+      "file": "Diagramas/76-Clase-StorageProcessingCanonicalIdentity-a2293.md",
+      "localFunctions": [
+        {
+          "symbol": "MiApp.Models|MiApp.Models.Models.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingCanonicalIdentity|MiApp.Models.Models.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingCanonicalIdentity.ProfileVersion(MiApp.Models.Models.DocumentProcessing.Ocr.OcrProfileConfig, MiApp.Models.Models.DocumentProcessing.Ocr.OcrEngineConfig, ulong?, int?)|ProfileVersion.Bool(b: bool): string",
+          "name": "Bool"
+        }
+      ],
+      "priorSvg": "29e7e3bfdf6f1fbfe706c72fdb75906b81e16587fd342e268d057f414214a090",
+      "priorPng": "726990f3c2b7d5c4c0062990ac46b901938b1a70d9b71b7649c32e0aa949de3b"
+    },
+    {
+      "file": "Diagramas/96-Clase-StorageProcessingDispatchRepository-1a681.md",
+      "localFunctions": [
+        {
+          "symbol": "MiApp.Repository|MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingDispatchRepository|MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingDispatchRepository.CoincidePoliticaPerfilAsync(MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingStore.Session, MiApp.Models.Models.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingIdentity, MiApp.Models.Models.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingEffectivePolicy, MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingDispatchRepository.PerfilBloqueado, bool)|CoincidePoliticaPerfilAsync.Min<T>(first: T?, second: T?): T?",
+          "name": "Min"
+        }
+      ],
+      "priorSvg": "497f3f1509ab46a6da330aca81985b9b74ac7afa148fcd97656606ee7f6f4668",
+      "priorPng": "e0a084e8f3138dcfff984aeb52eeeaaee24764896cff353a6f9d379638e9e58c"
+    }
+  ]
+}

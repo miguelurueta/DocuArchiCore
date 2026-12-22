@@ -1,0 +1,151 @@
+using System.Text.RegularExpressions;
+using MiApp.Models.Models.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud;
+
+namespace MiApp.Models.Models.GestionCorrespondencia.GestionSolicitud.AgentContext;
+
+/// <summary>Inventario completo o parcial ya autorizado por el indexador. No recibe texto ni resuelve permisos.</summary>
+public sealed class SolicitudContextoProyeccion
+{
+    public required string IdentidadResuelta { get; init; }
+    public required string EventoOrigen { get; init; }
+    public long RevisionEsperada { get; init; }
+    public string? Radicado { get; init; }
+    public long? IdTareaWf { get; init; }
+    public long? IdSolicitud { get; init; }
+    public bool InventarioCompleto { get; init; }
+    public IReadOnlyList<SolicitudDocumentoProyeccion> Documentos { get; init; } = [];
+    public SolicitudCheckpointAvance? Checkpoint { get; init; }
+    /// <summary>Referencias mínimas para seguimiento durable; null conserva el contrato histórico de persistencia.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public SolicitudSeguimientoIndexacion? Seguimiento { get; init; }
+    /// <summary>Fencing interno de la reserva; no participa en la identidad ni en el hash de proyección.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public SolicitudLeaseIndexacion? ReservaSeguimiento { get; init; }
+}
+
+/// <summary>Asociacion vigente a un documento y a referencias emitidas por el nucleo; no contiene texto.</summary>
+public sealed class SolicitudDocumentoProyeccion
+{
+    public required StorageProcessingIdentity Identidad { get; init; }
+    public string Estado { get; init; } = "pending";
+    public string? MotivoDisponibilidad { get; init; }
+    public string? VersionOrigen { get; init; }
+    public string? ReferenciaExtraccion { get; init; }
+    public IReadOnlyList<SolicitudFragmentoReferencia> Fragmentos { get; init; } = [];
+}
+
+/// <summary>Referencia opaca conservada del resultado compartido. Pagina desconocida permanece nula.</summary>
+public sealed class SolicitudFragmentoReferencia
+{
+    public required string ReferenciaExtraccion { get; init; }
+    public required string IdFragmento { get; init; }
+    public string? ReferenciaArchivo { get; init; }
+    public int? Pagina { get; init; }
+    public int Orden { get; init; }
+    public int? TokensEstimados { get; init; }
+}
+
+/// <summary>Avance monotono de una particion, ligado a la transaccion de proyeccion.</summary>
+public sealed class SolicitudCheckpointAvance
+{
+    public required string Particion { get; init; }
+    public required string Proceso { get; init; }
+    public required string Tipo { get; init; }
+    public long Cursor { get; init; }
+    public long RevisionEsperada { get; init; }
+}
+
+/// <summary>Lectura interna de la proyeccion; el consumidor debe volver a aplicar su autorizacion.</summary>
+public sealed class SolicitudContextoPersistido
+{
+    public required SolicitudContextoFila Contexto { get; init; }
+    public IReadOnlyList<SolicitudDocumentoFila> Documentos { get; init; } = [];
+    public IReadOnlyList<SolicitudFragmentoFila> Fragmentos { get; init; } = [];
+}
+
+/// <summary>Reglas de identidad y limites de una instantanea interna antes de abrir la transaccion.</summary>
+public static class SolicitudContextoReglas
+{
+    public static readonly IReadOnlySet<string> Estados = new HashSet<string>(StringComparer.Ordinal)
+        { "pending", "processing", "paused", "excluded", "ready", "partial", "failed", "unsupported", "stale" };
+
+    /// <summary>Valida una referencia opaca sin truncarla ni aceptar rutas, URLs o caracteres de control.</summary>
+    /// <param name="valor">Identificador interno formado por letras ASCII, numeros, punto, guion, guion bajo o dos puntos.</param>
+    /// <param name="limite">Longitud maxima de la columna destino.</param>
+    /// <returns>Identificador normalizado, o error controlado de validacion.</returns>
+    public static string ValidarReferencia(string valor, int limite = 500)
+    {
+        var normalizado = StorageProcessingCanonicalIdentity.Required(valor, limite);
+        if (!Regex.IsMatch(normalizado, @"\A[A-Za-z0-9_.:-]+\z") || normalizado.StartsWith("file:", StringComparison.OrdinalIgnoreCase))
+            throw new StorageProcessingException("SOLICITUD_CONTEXTO_REFERENCIA_INVALIDA");
+        return normalizado;
+    }
+
+    /// <summary>Deriva la clave SQL de ambito sin truncar la clave compartida de hasta 120 caracteres.</summary>
+    /// <param name="ambito">Ambito y alias acreditados por la capa de negocio.</param>
+    /// <returns>Digest y representacion canonica que permiten detectar colisiones.</returns>
+    public static StorageProcessingCanonicalKey ObtenerClaveAmbito(StorageProcessingScope ambito) =>
+        StorageProcessingCanonicalIdentity.Encode("solicitud-scope-v1", StorageProcessingCanonicalIdentity.Required(ambito.ScopeKey, 120));
+
+    /// <summary>Codifica ambito e identidad ya resuelta; no infiere equivalencias entre radicacion y workflow.</summary>
+    /// <param name="ambito">Ambito acreditado, sin exposicion al cliente HTTP.</param>
+    /// <param name="identidad">Identidad canonica estable aportada por el caso de uso.</param>
+    /// <returns>Clave independiente de versiones o referencias opcionales de consulta.</returns>
+    public static StorageProcessingCanonicalKey ObtenerClaveContexto(StorageProcessingScope ambito, string identidad) =>
+        StorageProcessingCanonicalIdentity.Encode("solicitud-context-v1", StorageProcessingCanonicalIdentity.Required(ambito.ScopeKey, 120),
+            StorageProcessingCanonicalIdentity.Required(identidad, 500));
+
+    /// <summary>Rechaza inventarios incoherentes o mayores al limite antes de modificar tablas.</summary>
+    /// <param name="ambito">Ambito unico de todos los documentos de la instantanea.</param>
+    /// <param name="proyeccion">Instantanea autorizada; hasta 200 documentos y 2000 referencias en total.</param>
+    public static void ValidarProyeccion(StorageProcessingScope ambito, SolicitudContextoProyeccion proyeccion)
+    {
+        ObtenerClaveContexto(ambito, proyeccion.IdentidadResuelta);
+        ValidarReferencia(proyeccion.EventoOrigen);
+        if (proyeccion.RevisionEsperada < 0 || proyeccion.Documentos.Count > 200 ||
+            proyeccion.Documentos.Sum(d => (long)d.Fragmentos.Count) > 2000 ||
+            proyeccion.IdTareaWf <= 0 || proyeccion.IdSolicitud <= 0)
+            throw new StorageProcessingException("SOLICITUD_CONTEXTO_PROYECCION_INVALIDA");
+        if (proyeccion.Radicado is not null) StorageProcessingCanonicalIdentity.Required(proyeccion.Radicado, 120);
+        if (proyeccion.Seguimiento is { } seguimiento && (seguimiento.UsuarioGestion <= 0 || seguimiento.UsuarioDocumental <= 0
+            || seguimiento.Empresa <= 0 || seguimiento.Modulo <= 0 || seguimiento.Radicado != proyeccion.Radicado
+            || seguimiento.Origen is not ("RADICACION" or "WORKFLOW" or "GESTION_RESPUESTA")))
+            throw new StorageProcessingException("SOLICITUD_INDEXACION_SEGUIMIENTO_INVALIDO");
+        if (proyeccion.ReservaSeguimiento is { } reserva && (proyeccion.Seguimiento is null || reserva.EventoId <= 0 || reserva.Ciclo <= 0
+            || string.IsNullOrWhiteSpace(reserva.Propietario)))
+            throw new StorageProcessingException("SOLICITUD_INDEXACION_LEASE_PERDIDO");
+        var documentos = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var documento in proyeccion.Documentos)
+        {
+            if (documento.Identidad.Scope != ambito || !Estados.Contains(documento.Estado) ||
+                !documentos.Add(StorageProcessingCanonicalIdentity.Document(documento.Identidad).Digest))
+                throw new StorageProcessingException("SOLICITUD_CONTEXTO_DOCUMENTO_INVALIDO");
+            ValidarReferencia(documento.Identidad.Cabinet, 80);
+            if (documento.VersionOrigen is not null) ValidarReferencia(documento.VersionOrigen);
+            if (documento.ReferenciaExtraccion is not null) ValidarReferencia(documento.ReferenciaExtraccion);
+            if (documento.MotivoDisponibilidad is not null) ValidarReferencia(documento.MotivoDisponibilidad, 100);
+            if (documento.Estado == "ready" && documento.Fragmentos.Count == 0 ||
+                documento.Fragmentos.Count > 0 && (documento.Estado is not ("ready" or "partial") ||
+                    documento.VersionOrigen is null || documento.ReferenciaExtraccion is null))
+                throw new StorageProcessingException("SOLICITUD_CONTEXTO_EXTRACCION_INVALIDA");
+            var fragmentos = new HashSet<string>(StringComparer.Ordinal);
+            var ordenes = new HashSet<int>();
+            foreach (var fragmento in documento.Fragmentos)
+            {
+                ValidarReferencia(fragmento.IdFragmento);
+                if (fragmento.ReferenciaArchivo is not null) ValidarReferencia(fragmento.ReferenciaArchivo);
+                if (fragmento.ReferenciaExtraccion != documento.ReferenciaExtraccion || !fragmentos.Add(fragmento.IdFragmento) ||
+                    !ordenes.Add(fragmento.Orden) || fragmento.Orden < 0 || fragmento.Pagina <= 0 || fragmento.TokensEstimados < 0)
+                    throw new StorageProcessingException("SOLICITUD_CONTEXTO_FRAGMENTO_INVALIDO");
+            }
+        }
+        if (proyeccion.Checkpoint is { } checkpoint)
+        {
+            ValidarReferencia(checkpoint.Particion, 500);
+            ValidarReferencia(checkpoint.Proceso, 80);
+            ValidarReferencia(checkpoint.Tipo, 40);
+            if (checkpoint.Cursor < 0 || checkpoint.RevisionEsperada < 0)
+                throw new StorageProcessingException("SOLICITUD_CONTEXTO_CHECKPOINT_INVALIDO");
+        }
+    }
+}

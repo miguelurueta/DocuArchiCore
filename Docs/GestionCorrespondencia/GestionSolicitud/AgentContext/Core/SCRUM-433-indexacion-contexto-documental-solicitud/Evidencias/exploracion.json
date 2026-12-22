@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "issueKey": "SCRUM-433",
+  "recordedAtUtc": "2026-12-18T23:13:32.781Z",
+  "reviewer": "Codex",
+  "phase": "planning",
+  "evidenceKind": "static_source_review_and_local_inventory",
+  "repositoryHeads": [
+    {
+      "name": "DocuArchiCore",
+      "relative": ".",
+      "branch": "scrum-433-agente-redactor-respuesta-indexacion",
+      "head": "ebd3ba2c071e2e5d56d53c9cc5c9584f4c37b578"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "relative": "../DocuArchi.Api",
+      "branch": "main",
+      "head": "3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "relative": "../DocuArchiCore.Abstractions",
+      "branch": "main",
+      "head": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "relative": "../MiApp.DTOs",
+      "branch": "main",
+      "head": "77d66d1559bac087c4544ee1e71bb3c6146c0219"
+    },
+    {
+      "name": "MiApp.Models",
+      "relative": "../MiApp.Models",
+      "branch": "main",
+      "head": "70ea266f8167b74fb654b87640e9ec8b5de213e5"
+    },
+    {
+      "name": "MiApp.Repository",
+      "relative": "../MiApp.Repository",
+      "branch": "main",
+      "head": "224d8fbf09b1a069317e466d935818ea8f5ceb30"
+    },
+    {
+      "name": "MiApp.Services",
+      "relative": "../MiApp.Services",
+      "branch": "main",
+      "head": "d46f8481e89e9206aae79fe17348304539d7068c"
+    }
+  ],
+  "sources": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "4ced1c27f0701e91063031223b0e95e71d07ab5f98a9f355cb5e52ccca6c1e34"
+    },
+    {
+      "path": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+      "sha256": "b7daea0f97f026af9ac4192d84cee7c120f5af8ec69dad1396b5a3c3cc4991fc"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md",
+      "sha256": "61eb3e82e4f0469120a2e3c390021d6e931ff049f951f34c071af5210033d2ed"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md",
+      "sha256": "bd70d0fe9b0bb36a18f0c7b38dee27cde9f07dd37d656f54079c6ff0ed608eaf"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md",
+      "sha256": "e15be5f533c4a439a1f001138fbd9dbc1fe1d548dfb095c1439d9607d6030514"
+    },
+    {
+      "path": "Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoSolicitud/Prompts/03-indexacion-contexto-documental-solicitud.md",
+      "sha256": "d3f2051abb7bf33b062df09035c658877649ce48ff5200a466efd3e3380e6831"
+    },
+    {
+      "path": "Docs/Architecture/ServicioDocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/00-contrato-comun.md",
+      "sha256": "a9b49f68918282a8249f16f5fd7d46ab078aee8d9641eeaa5a9c9043d5500281"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalConsultaAdapter.cs",
+      "sha256": "df5ef766f85f526f99c8fb4d81f4236fcd7b1950127629f7a6b5fcdda131333b"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs",
+      "sha256": "d37baaa1a27efd96758157c7373485a2294ea79df7c540dd47f6d2727c0b2656"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs",
+      "sha256": "894f13550e92527076963199892afc16036036c961197801c99d385123fc60d4"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/ContextoDocumental/IContextoDocumentalRepository.cs",
+      "sha256": "4ba3471c8f6a887c5dadab8d7e6419b76a637ac4ea60d6f8dea7adc0b30c5750"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/IListaDocumentosRadicadosRepository.cs",
+      "sha256": "9d05293f158d12257a6f550e90f65a4eadb308884c4bb45a849cc57c3945c40c"
+    },
+    {
+      "path": "../MiApp.Models/Models/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudContextoProyeccion.cs",
+      "sha256": "c698ac50ec154f848fd54b2df8e1c17788146b19beafc48da41cc7845386ed48"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextIndexRepository.cs",
+      "sha256": "7152124ab76e8fbce4ec4c59d4c47cb0f811a0d7fc9b60356afc33f4f62d6f8c"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextEventRepository.cs",
+      "sha256": "7617c5e0b37a3fca564449707dd38ca490e0ba70113c01113d152176b7cd9689"
+    },
+    {
+      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingIdentity.cs",
+      "sha256": "456037b8c92aedd416935a979446f180aa3928094801b0ba01206b055206c017"
+    },
+    {
+      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryService.cs",
+      "sha256": "c22edb01f73677436e21bf4b4fdb7d904311bdaf5cb277de08ef3c06441c9d4a"
+    },
+    {
+      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextVersionService.cs",
+      "sha256": "5757921ffb1db1a1513018d8670139015ea33345a8759d3f5930d9186012d405"
+    },
+    {
+      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdmissionService.cs",
+      "sha256": "1377d1c3c40cdcf3c34373490d946ec9d64e6417d631e48ed7eae1b6cef96b87"
+    },
+    {
+      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillPreparation.cs",
+      "sha256": "fd1f1a0e6dec198f52d60f74c3f34b0eb69e728f5f16978aea27124842acfb36"
+    },
+    {
+      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingResultService.cs",
+      "sha256": "121fa7fdedc03b3e1f9c8b4839fc149f5e9eafb843262d1b81bf8816ab47b56d"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryRepository.cs",
+      "sha256": "01a05ac17922506a3fd3184a8fdda4ed56e5ce246a8bdf458b029efd637cddbd"
+    },
+    {
+      "path": "../MiApp.DTOs/DTOs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryDtos.cs",
+      "sha256": "350ec7679fa8a7c626d515796795c4530a574e434c9673c55d17aad44c4f6ada"
+    },
+    {
+      "path": "../MiApp.DTOs/DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextRequestDto.cs",
+      "sha256": "323029088128252f7d8901bb8d49700d2cad936963e5c7202347d49592150dfd"
+    },
+    {
+      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-432-persistencia-contexto-documental-solicitud/Sql/002-crear-tablas-contexto-solicitud.sql",
+      "sha256": "3b5e78065239dd9ad33090c28639bdc18b58cef90e096e15dea53592ddc9a99c"
+    },
+    {
+      "path": "Tools/e2e-agent/run-scrum431-existing-data.cjs",
+      "sha256": "4bb946ca9c1bc5947aaa1209b7f274fa700c616bcb3717fb651c160dce56c438"
+    },
+    {
+      "path": "Tools/e2e-agent/run-scrum432-persistencia-real.ps1",
+      "sha256": "9e0286fcdcff95f2d3b23a1d2521d6d860b30b84f61258d1e7c6666d894e7643"
+    },
+    {
+      "path": "Tools/e2e-agent/run-scrum452-live.cjs",
+      "sha256": "1dd985f38b8e9ad604ae9ef7654bfaa1ba625def64d13a745ee5d262e4f9a0be"
+    },
+    {
+      "path": "Tools/e2e-agent/run-scrum453-live.cjs",
+      "sha256": "6970b23351330401279ba50cc28f579cb472f01189234469c586b1a62d9939c1"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalConsultaAdapterTests.cs",
+      "sha256": "7a7eb33c75bed29c1f7edee284158fee0ba2715852db7703a2f4695f9ef474fa"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalContextHttpTests.cs",
+      "sha256": "5fe638aeefef9e6d2ebeca95c8149efc1785ac286efa366af445d58eb9e5eea2"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalCompositionTests.cs",
+      "sha256": "8d7e10ec5e89a0434d36789c98bfcce95539376ad9a00e8f79babe0664585db4"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/SolicitudContextoPersistenciaTests.cs",
+      "sha256": "10b37dc4571ab59b336d143aea13da0e48d0d0d0194a488343a0b72c4e1c6a54"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/SolicitudContextoPersistenciaMySqlTests.cs",
+      "sha256": "d4b4f787d5d39c59603b8b87c8cd50662ef2d604de0b3913ce600ba8b78c273e"
+    }
+  ],
+  "inventories": [
+    {
+      "command": "npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope SCRUM-433 --format json",
+      "exitCode": 0,
+      "kind": "local_read_only_inventory",
+      "result": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/inventario-e2e-scrum433.json",
+      "sha256": "033155c572b606647532fa781dd5d5107c093b3209d51a5cdbf249354bf3a75b",
+      "summary": {
+        "findings": 2,
+        "byType": {
+          "documentation": 2
+        },
+        "specificCoverageFound": false
+      }
+    },
+    {
+      "command": "npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope solicitud --format json",
+      "exitCode": 0,
+      "kind": "local_read_only_inventory",
+      "result": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/inventario-e2e-solicitud.json",
+      "sha256": "ad0e0a4e434ab98d3aaed0168f6ca0066385f609dadb5d6e134241104fcffa67",
+      "summary": {
+        "findings": 962,
+        "byType": {
+          "documentation": 953,
+          "live_e2e": 9
+        },
+        "specificCoverageFound": true
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "IDX433-01",
+      "state": "open",
+      "reason": "El lector comun actual entrega texto y verifica archivos; falta fijar contrato de disponibilidad/referencias sin trabajo fisico desde el indexador."
+    },
+    {
+      "id": "IDX433-02",
+      "state": "open",
+      "reason": "Fijar preparacion durable por documento y suscripcion o barrido reanudable sin otra cola OCR."
+    },
+    {
+      "id": "IDX433-03",
+      "state": "open",
+      "reason": "Adaptador y resolutor exigen radicado; falta recorrido interno autorizado de tarea sola."
+    },
+    {
+      "id": "IDX433-04",
+      "state": "awaiting_domain_definition_or_controlled_rejection",
+      "reason": "IdSolicitud interno nullable no tiene resolutor ni equivalencia de negocio comprobada; IdRespuestaRadicado sigue opcional."
+    },
+    {
+      "id": "IDX433-05",
+      "state": "open",
+      "reason": "Instantanea completa desvincula omitidos y limita 200 documentos; definir reconciliacion por paginas/generacion y rechazo de presupuesto."
+    },
+    {
+      "id": "IDX433-06",
+      "state": "open",
+      "reason": "Definir admision del trabajo, actor de fondo revalidado y recuperacion; checkpoint no acredita cola o lease."
+    }
+  ],
+  "executed": {
+    "productionCodeChanged": false,
+    "databaseRead": false,
+    "databaseWrite": false,
+    "ddl": false,
+    "build": false,
+    "unitTests": false,
+    "e2e": false,
+    "remoteCi": false,
+    "merge": false
+  },
+  "outcome": "Planning refined; implementation and integration remain pending. This is not runtime or architecture approval."
+}

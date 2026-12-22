@@ -1,0 +1,42 @@
+{
+  "status": "prepared_blocked_by_legacy_runtime_and_test_actor",
+  "recordedAtUtc": "2026-12-22T03:06:32.578Z",
+  "inspection": "read_only_completed",
+  "documentWrites": 0,
+  "permissionWrites": 0,
+  "ddlExecuted": false,
+  "newHttpApi": false,
+  "e2eExecuted": false,
+  "existingIndexedAssociations": 19,
+  "observedDocumentRelationMismatches": 0,
+  "candidateAccounts": [
+    {
+      "gestionId": 194,
+      "daId": 55,
+      "radicadorId": 76,
+      "gestionRespuesta": 0
+    },
+    {
+      "gestionId": 196,
+      "daId": 57,
+      "radicadorId": 78,
+      "gestionRespuesta": 0
+    }
+  ],
+  "groupPrecedenceConfirmedInSource": true,
+  "legacyEditorLocatedInSource": true,
+  "legacyIisProcessObserved": false,
+  "legacyUrlConfirmed": false,
+  "dedicatedActorConfirmed": false,
+  "productionSourcesUnchanged": 39,
+  "task99Completed": false,
+  "tasks": "57/65",
+  "remainingPrerequisites": [
+    "URL_local_legacy_operativa_y_sesion_normal",
+    "canal_real_para_desvincular_y_restituir_relacion",
+    "canal_real_para_revocar_y_restituir_permiso_efectivo",
+    "cuenta_exclusiva_con_consulta_inicial_acreditada"
+  ],
+  "firstReadAttemptFailed": true,
+  "secondReadAttemptPassed": true
+}

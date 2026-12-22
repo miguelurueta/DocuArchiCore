@@ -1,0 +1,71 @@
+{
+  "recordedAtUtc": "2026-12-19T15:36:31.467Z",
+  "sourceReport": "Evidencias/E2E-Contexto-Existente/2026-12-19T15-33-19.409Z-afd67f/resultado.json",
+  "status": "passed",
+  "normalLogins": 1,
+  "http": [
+    {
+      "name": "sin-autenticacion",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "name": "request-sin-referencias",
+      "status": 400,
+      "passed": true
+    },
+    {
+      "name": "identificador-cero",
+      "status": 400,
+      "passed": true
+    },
+    {
+      "name": "radicacion-sin-id-respuesta",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "radicacion-id-respuesta-null",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "limite-no-admitido",
+      "status": 400,
+      "passed": true
+    },
+    {
+      "name": "respuesta-inexistente",
+      "status": 404,
+      "passed": true
+    },
+    {
+      "name": "gestion-respuesta-con-id",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "gestion-respuesta-sin-id",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "respuesta-radicado-discordante",
+      "status": 409,
+      "passed": true
+    },
+    {
+      "name": "workflow-sin-id-respuesta",
+      "status": 200,
+      "passed": true
+    }
+  ],
+  "sourceRows": [
+    51,
+    1,
+    1
+  ],
+  "businessSnapshotUnchanged": true,
+  "ownedHostStopped": true,
+  "fullNewIndexerWorkerPipelineProven": false
+}

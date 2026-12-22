@@ -1,0 +1,119 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+    "actorId": 136,
+    "body": {
+      "resolutionSource": "WORKFLOW",
+      "radicado": "2600466700160",
+      "idRutaWorkflow": 9,
+      "idTareaWorkflow": 1142,
+      "idRespuestaRadicado": 767
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/document-processing/storage/policy",
+    "actorId": 141,
+    "body": {
+      "gabinete": "CORRESPO",
+      "mode": "enabled",
+      "profileKey": "pdf-scanned-or-corrupt-default",
+      "expectedRevision": 0
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum433-e2ed-2210cbf6d0e6423686ea9d89a54b9a9e-3"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/documents/10077/text?gabinete=CORRESPO&pageSize=100",
+    "actorId": 136,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum433-e2ed-2210cbf6d0e6423686ea9d89a54b9a9e-4"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/documents/10077/text?gabinete=CORRESPO&pageSize=100",
+    "actorId": 136,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum433-e2ed-2210cbf6d0e6423686ea9d89a54b9a9e-5"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/document-processing/storage/policy",
+    "actorId": 141,
+    "body": {
+      "gabinete": "CORRESPO",
+      "mode": "disabled",
+      "profileKey": null,
+      "expectedRevision": 1
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum433-e2ed-2210cbf6d0e6423686ea9d89a54b9a9e-6"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+    "actorId": 136,
+    "body": {
+      "resolutionSource": "WORKFLOW",
+      "radicado": "2600466700160",
+      "idRutaWorkflow": 9,
+      "idTareaWorkflow": 1142,
+      "idRespuestaRadicado": 767
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/document-processing/storage/policy",
+    "actorId": 141,
+    "body": {
+      "gabinete": "CORRESPO",
+      "mode": "inherit",
+      "profileKey": null,
+      "expectedRevision": 2
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum433-e2ed-2210cbf6d0e6423686ea9d89a54b9a9e-8"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/document-processing/storage/pause",
+    "actorId": 141,
+    "body": {
+      "gabinete": "CORRESPO",
+      "paused": false,
+      "expectedRevision": 3
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum433-e2ed-2210cbf6d0e6423686ea9d89a54b9a9e-9"
+    }
+  }
+]

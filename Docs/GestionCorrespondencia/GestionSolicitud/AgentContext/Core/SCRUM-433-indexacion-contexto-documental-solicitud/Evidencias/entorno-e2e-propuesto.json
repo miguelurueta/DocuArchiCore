@@ -1,0 +1,210 @@
+{
+  "issueKey": "SCRUM-433",
+  "generatedAtUtc": "2026-12-19T00:21:48.882Z",
+  "sourceDatabase": {
+    "name": "docuarchi",
+    "version": "5.1.37-community"
+  },
+  "sourceCabinet": "CORRESPO",
+  "sourceActorId": 141,
+  "sourceDaActorId": 4,
+  "targetDatabase": "scrum433_e2e",
+  "tableCount": 46,
+  "tables": [
+    {
+      "name": "correspo",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "da_extension",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "detalle_gabienete",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "disco_detalle",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "logdocuarchi",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "permisos_grupos_gabinetes",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "permisos_usuarios_gabinetes",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_cert_indice_expediente",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_contex_solic_checkpoint",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_contex_solic_context_index",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_contex_solic_document_event",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_contex_solic_document_fragment",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_contex_solic_document_index",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_docproc_artifact",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_docproc_event",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_docproc_job",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_docproc_storage_admin_operation",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_docproc_storage_backfill",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_docproc_storage_dispatch",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_docproc_storage_dispatch_attempt",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_docproc_storage_extraction_link",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_docproc_storage_intent",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_docproc_storage_manifest",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_docproc_storage_manifest_file",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_docproc_storage_policy",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_docproc_storage_policy_audit",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_docproc_storage_retention_reference",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_log_sotorage_compensacion",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_ocr_artifact",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_ocr_engine_config",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_ocr_job",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_ocr_profile_config",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_ocr_text_chunk",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_office_artifact",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_office_engine_config",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_office_job",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_office_profile_config",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_office_text_chunk",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_respuesta_radicado",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "ra_tipo_documento",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "registro_producion_documental",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "relacion_usu_grup",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "remit_dest_interno",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "system1",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "system1rut",
+      "engine": "MyISAM"
+    },
+    {
+      "name": "usuarios_da",
+      "engine": "InnoDB"
+    }
+  ],
+  "sqlFile": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Sql/001-preparar-entorno-e2e-aislado.sql",
+  "sha256": "50dc70ff09f077b9c6ac422ddcff02e83e26103840fecdb2d889c1273eee5e55",
+  "ddlExecuted": false,
+  "statementKindsGenerated": [
+    "CREATE DATABASE",
+    "CREATE TABLE LIKE",
+    "ALTER TABLE isolated cabinet",
+    "INSERT SELECT metadata"
+  ],
+  "purpose": "Worker E2E isolation; no production schema addition",
+  "runtimeRationale": "OCR/Office workers claim shared queues; isolate them from application jobs."
+}

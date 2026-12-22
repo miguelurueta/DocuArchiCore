@@ -1,0 +1,150 @@
+{
+  "readOnly": true,
+  "queries": [
+    {
+      "query": "SELECT ID,DISC,IDEX,PAG,ENLASE,ID_INVENTARIO_DOCUMENTAL,ID_EXPEDIENTE,ESTADO_FIRMA_DIGITAL FROM CONTABIL WHERE ID=16166",
+      "rows": [
+        {
+          "ID": 16166,
+          "DISC": 7,
+          "IDEX": 97,
+          "PAG": 1,
+          "ENLASE": "2600466700019",
+          "ID_INVENTARIO_DOCUMENTAL": 22983,
+          "ID_EXPEDIENTE": 575,
+          "ESTADO_FIRMA_DIGITAL": 0
+        }
+      ]
+    },
+    {
+      "query": "SELECT ID_REGISTRO_PRODUCION_DOCUMENTAL,ID_DOCUMENTO_DOCUARCHI_ALMACEN,NOMBRE_GABINETE,RADICADO_DOCUMENTO,EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE,ESTADO_ELIMINA_PRODUCION_DOCUMENTAL,ESTADO_FIRMA_DIGITAL FROM registro_producion_documental WHERE ID_REGISTRO_PRODUCION_DOCUMENTAL=22983",
+      "rows": [
+        {
+          "ID_REGISTRO_PRODUCION_DOCUMENTAL": 22983,
+          "ID_DOCUMENTO_DOCUARCHI_ALMACEN": 16166,
+          "NOMBRE_GABINETE": "CONTABIL",
+          "RADICADO_DOCUMENTO": "2600466700019",
+          "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE": 575,
+          "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL": 0,
+          "ESTADO_FIRMA_DIGITAL": 0
+        }
+      ]
+    },
+    {
+      "query": "SELECT ID_EXPEDIENTE,ESTADO_EXPEDIENTE,NUMERO_FOLIOS_CONTENIDOS,NUMERO_ELECTRONICO_CONTENIDO FROM expediente_archivo WHERE ID_EXPEDIENTE=575",
+      "rows": [
+        {
+          "ID_EXPEDIENTE": 575,
+          "ESTADO_EXPEDIENTE": 1,
+          "NUMERO_FOLIOS_CONTENIDOS": 648,
+          "NUMERO_ELECTRONICO_CONTENIDO": 661
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,scope_key,cabinet,document_id,status,manifest_id,content_version,dedupe_key,last_error_code FROM ra_docproc_storage_intent WHERE UPPER(cabinet)='CONTABIL' AND document_id=16166 ORDER BY id",
+      "rows": []
+    },
+    {
+      "query": "SELECT id,context_id,extraction_status,source_version,extraction_ref FROM ra_contex_solic_document_index WHERE UPPER(gabinete)='CONTABIL' AND id_documento=16166 ORDER BY id",
+      "rows": []
+    },
+    {
+      "query": "SELECT id_tran,GABINETE,desc_op,MODULO_REGISTRO,DATE_TRANS,HORA_REGISTRO,MD5(CAMPOS) AS fields_hash FROM logdocuarchi WHERE id_tran=16166 AND UPPER(GABINETE)='CONTABIL' ORDER BY DATE_TRANS,HORA_REGISTRO",
+      "rows": [
+        {
+          "id_tran": 16166,
+          "GABINETE": "CONTABIL",
+          "desc_op": "SCRUM433_E2E_REEMPLAZO",
+          "MODULO_REGISTRO": "PRODUCCION",
+          "DATE_TRANS": "2026-12-22",
+          "HORA_REGISTRO": "01:11:21",
+          "fields_hash": [
+            49,
+            56,
+            51,
+            101,
+            97,
+            102,
+            56,
+            101,
+            98,
+            52,
+            97,
+            100,
+            99,
+            100,
+            99,
+            99,
+            56,
+            50,
+            49,
+            101,
+            102,
+            55,
+            50,
+            99,
+            50,
+            48,
+            54,
+            100,
+            102,
+            54,
+            98,
+            51
+          ]
+        },
+        {
+          "id_tran": 16166,
+          "GABINETE": "CONTABIL",
+          "desc_op": "SCRUM433_E2E_RESTAURACION",
+          "MODULO_REGISTRO": "PRODUCCION",
+          "DATE_TRANS": "2026-12-22",
+          "HORA_REGISTRO": "01:11:55",
+          "fields_hash": [
+            53,
+            98,
+            99,
+            52,
+            102,
+            55,
+            50,
+            56,
+            51,
+            57,
+            50,
+            102,
+            100,
+            99,
+            51,
+            55,
+            53,
+            57,
+            51,
+            49,
+            49,
+            98,
+            51,
+            97,
+            53,
+            99,
+            53,
+            99,
+            51,
+            50,
+            101,
+            52
+          ]
+        }
+      ]
+    },
+    {
+      "query": "SELECT COUNT(*) AS context_document_count FROM CONTABIL WHERE ENLASE='2600466700019'",
+      "rows": [
+        {
+          "context_document_count": 645
+        }
+      ]
+    }
+  ]
+}

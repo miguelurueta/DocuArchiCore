@@ -1,0 +1,93 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+    "actorId": 136,
+    "body": {
+      "resolutionSource": "WORKFLOW",
+      "radicado": "1700456703153",
+      "idRutaWorkflow": 9,
+      "idTareaWorkflow": 505,
+      "workflowAccessMode": "WORKFLOW_INBOX"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/document-processing/storage/policy",
+    "actorId": 141,
+    "body": {
+      "gabinete": "CORRESPO",
+      "mode": "enabled",
+      "profileKey": "legacy-office-conversion-default",
+      "expectedRevision": 0
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum433-e2ed-a458c596b1a14036a52c8dc2bcba6295-3"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/documents/8019/text?gabinete=CORRESPO&pageSize=100",
+    "actorId": 136,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum433-e2ed-a458c596b1a14036a52c8dc2bcba6295-4"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/document-processing/storage/documents/8019/text?gabinete=CORRESPO&pageSize=100",
+    "actorId": 136,
+    "body": null,
+    "headers": {
+      "X-Correlation-ID": "scrum433-e2ed-a458c596b1a14036a52c8dc2bcba6295-5"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/document-processing/storage/policy",
+    "actorId": 141,
+    "body": {
+      "gabinete": "CORRESPO",
+      "mode": "inherit",
+      "profileKey": null,
+      "expectedRevision": 1
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum433-e2ed-a458c596b1a14036a52c8dc2bcba6295-6"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/document-processing/storage/pause",
+    "actorId": 141,
+    "body": {
+      "gabinete": "CORRESPO",
+      "paused": false,
+      "expectedRevision": 2
+    },
+    "headers": {
+      "X-Correlation-ID": "scrum433-e2ed-a458c596b1a14036a52c8dc2bcba6295-7"
+    }
+  }
+]

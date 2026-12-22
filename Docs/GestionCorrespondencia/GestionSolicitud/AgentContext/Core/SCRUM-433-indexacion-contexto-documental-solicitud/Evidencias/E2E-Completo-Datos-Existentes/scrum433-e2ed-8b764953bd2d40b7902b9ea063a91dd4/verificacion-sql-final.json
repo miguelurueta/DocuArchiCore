@@ -1,0 +1,106 @@
+{
+  "status": "passed",
+  "recordedAtUtc": "2026-12-21T23:04:51.989Z",
+  "databaseWrites": false,
+  "contextId": 38,
+  "documentContextId": 61,
+  "officeJobId": 89,
+  "characters": 2717,
+  "queries": [
+    {
+      "query": "SELECT id,radicado,id_tarea_wf,context_status,inventory_complete,documents_found,documents_ready,documents_failed,context_version FROM ra_contex_solic_context_index WHERE id=38",
+      "rows": [
+        {
+          "id": 38,
+          "radicado": "1700456703153",
+          "id_tarea_wf": 505,
+          "context_status": "ready",
+          "inventory_complete": 1,
+          "documents_found": 1,
+          "documents_ready": 1,
+          "documents_failed": 0,
+          "context_version": 4
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,context_id,id_documento,gabinete,extraction_status,fragment_count,source_version,extraction_ref FROM ra_contex_solic_document_index WHERE id=61",
+      "rows": [
+        {
+          "id": 61,
+          "context_id": 38,
+          "id_documento": 8019,
+          "gabinete": "CORRESPO",
+          "extraction_status": "ready",
+          "fragment_count": 1,
+          "source_version": "58b020114134764dff76549c299a0a2b87913285f3c293f3b55f94af9ef89b5d",
+          "extraction_ref": "e6e69c7a3a4a6d677d1b6fe6e4c19d6af8a33921bbed4826497a1880237e4c78"
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,fragment_id,page_number,extraction_ref FROM ra_contex_solic_document_fragment WHERE document_context_id=61 ORDER BY selection_order,id",
+      "rows": [
+        {
+          "id": 57,
+          "fragment_id": "126e03ff5c887ac48ee7ab45afbfadca8938eaaffaa9753f81e4885648b5ffd6",
+          "page_number": null,
+          "extraction_ref": "e6e69c7a3a4a6d677d1b6fe6e4c19d6af8a33921bbed4826497a1880237e4c78"
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,status,provider,profile_config_id,error_code FROM ra_office_job WHERE id=89",
+      "rows": [
+        {
+          "id": 89,
+          "status": "ready",
+          "provider": "LibreOfficeHeadless",
+          "profile_config_id": 3,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,office_job_id,artifact_id,chunk_index,char_start,char_end,CHAR_LENGTH(chunk_text) AS text_characters,chunk_hash FROM ra_office_text_chunk WHERE office_job_id=89 ORDER BY chunk_index,id",
+      "rows": [
+        {
+          "id": 2261,
+          "office_job_id": 89,
+          "artifact_id": 1188,
+          "chunk_index": 0,
+          "char_start": 0,
+          "char_end": 2717,
+          "text_characters": 2717,
+          "chunk_hash": "a47190cf1b749250548d6d388eb8b949c2015f500a6fc232191db9fa893b9e24"
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,status,profile_key,profile_version,last_error_code FROM ra_docproc_storage_intent WHERE id=24",
+      "rows": [
+        {
+          "id": 24,
+          "status": "completed",
+          "profile_key": "legacy-office-conversion-default",
+          "profile_version": "dfc3c6df489b5d5db834662dbedc376d5cbd2f667c527f8105507ea7a8ebdc6c",
+          "last_error_code": null
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,event_status,retry_count,lease_owner,lease_until,processed_at,error_code FROM ra_contex_solic_document_event WHERE context_id=38 AND event_type='solicitud-reconcile'",
+      "rows": [
+        {
+          "id": 287,
+          "event_status": "pending",
+          "retry_count": 0,
+          "lease_owner": null,
+          "lease_until": null,
+          "processed_at": "2026-12-21 20:59:26.000000",
+          "error_code": null
+        }
+      ]
+    }
+  ]
+}

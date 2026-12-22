@@ -1,0 +1,31 @@
+{
+  "kind": "live_indexer_mysql_integration",
+  "request": {
+    "radicado": "2500466700035",
+    "resolutionSource": "RADICACION",
+    "tipo": "entrante",
+    "idRutaWorkflow": null,
+    "idTareaWorkflow": null,
+    "workflowAccessMode": null,
+    "idRespuestaRadicado": null,
+    "limits": {
+      "maxDocuments": 20,
+      "maxFragmentsPerDocument": 5,
+      "maxCharacters": 20000
+    }
+  },
+  "actor": {
+    "usuarioId": 141,
+    "idUsuarioDa": 4
+  },
+  "eventOrigin": "scrum433-real-1474ec16042a4590b09ba1b474bd8054",
+  "sourceFixtureSha256": "27ca26e8be403740a3c355993c004aec310d727e3c5666550b979fb22c560637",
+  "scopeVerifiedAgainstExistingIntent": true,
+  "ddlExecuted": false,
+  "httpExecuted": false,
+  "loginExecuted": false,
+  "actorSource": "fresh database identity for trusted internal invocation; no HTTP authentication claim",
+  "extractionExecuted": false,
+  "preparationGateInThisInvocation": false,
+  "note": "Existing documents, real ACL/listing/common metadata and five-table writes. Does not certify common worker convergence or prepared HTTP reading."
+}

@@ -1,0 +1,38 @@
+{
+  "step": "policy_disabled",
+  "cases": [
+    {
+      "name": "CONTEXTO_REAL_AUTORIZADO",
+      "status": "passed",
+      "recordedAtUtc": "2026-12-19T15:54:40.831Z",
+      "actorId": 136,
+      "responseId": 767,
+      "cabinet": "CORRESPO",
+      "documentId": 10077
+    },
+    {
+      "name": "INDEXADOR_ADMITE_UN_DOCUMENTO",
+      "status": "pending",
+      "recordedAtUtc": "2026-12-19T15:54:51.274Z",
+      "operationId": 5
+    },
+    {
+      "name": "WORKER_REAL_COMPLETADO",
+      "status": "passed",
+      "recordedAtUtc": "2026-12-19T15:55:07.782Z",
+      "documentId": 10077,
+      "fragments": 1,
+      "contentVersion": "3e3d32211e9c2d3eb1d3a509461b4f1a26b009fadfd9bfcbd8896e795c482a8b"
+    },
+    {
+      "name": "REFERENCIAS_REUTILIZADAS_SIN_NUEVO_TRABAJO",
+      "status": "passed",
+      "recordedAtUtc": "2026-12-19T15:55:27.431Z",
+      "sourceVersion": "3e3d32211e9c2d3eb1d3a509461b4f1a26b009fadfd9bfcbd8896e795c482a8b",
+      "extractionRef": "d195e2c8ed0888c839e5c9a7d76b42e29b76fc6aa034e1f6d91ce52bef778885",
+      "fragments": 1,
+      "idempotencyVerifiedByEachFrame": true
+    }
+  ],
+  "http": 8
+}

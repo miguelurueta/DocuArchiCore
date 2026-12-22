@@ -1,0 +1,318 @@
+{
+  "scope": "Métodos afectados de SCRUM433, tareas9.13/9.14 y observabilidad de9.12",
+  "review": {
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-12-20T03:33:01.955Z",
+    "members": [
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/PreparacionDocumentoProcesamientoRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IPreparacionDocumentoProcesamientoRepository.ConsultarPreparacionDocumentoAsync`0(:StorageProcessingIdentity,:string,:CancellationToken)",
+        "sourceHash": "16d394d54cb2398c12d61aeb9777cd928c935421a992e8c76d4c4b1ed82b2f99",
+        "status": "passed",
+        "explanation": "Lee la demanda exacta o una demanda activa del mismo documento por prefijo canónico; limita candidatos a 100 y no admite trabajo nuevo."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/PreparacionDocumentoProcesamientoRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IPreparacionDocumentoProcesamientoRepository.SolicitarPreparacionDocumentoAsync`0(:StorageProcessingIdentity,:string,:int,:string,:CancellationToken)",
+        "sourceHash": "8b0f478bad286978bc69e99aa643074d13713142aa14e3566132ecb28cd3976b",
+        "status": "passed",
+        "explanation": "Revalida política y existencia, deduplica entre consumidores y fija last_document_id=ID-1, upper_document_id=ID y batch_size=1 en el backfill común existente."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/PreparacionDocumentoProcesamientoRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.PreparacionDocumentoProcesamientoRepository.primary(:StorageProcessingStore)",
+        "sourceHash": "0e402c43317fea40ba4064c8d017fbd59888e40b1b263dfd17f386d18c649b73",
+        "status": "passed",
+        "explanation": "Inyecta la sesión transaccional común; no crea una conexión, cola ni worker paralelo de OCR."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/PreparacionDocumentoProcesamientoRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.PreparacionDocumentoProcesamientoRepository.ConsultarPreparacionDocumentoAsync`0(:StorageProcessingIdentity,:string,:CancellationToken)",
+        "sourceHash": "8de06c04268693f5992e8ba51a7ca250b0fc165b58e8fd2cb6788752b1ef86e6",
+        "status": "passed",
+        "explanation": "Lee la demanda exacta o una demanda activa del mismo documento por prefijo canónico; limita candidatos a 100 y no admite trabajo nuevo."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/PreparacionDocumentoProcesamientoRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.PreparacionDocumentoProcesamientoRepository.CoincidirIdentidadDemanda`0(:string,:byte[])",
+        "sourceHash": "1c20de182e558ddfa1752e596dd6164246f9183770d202b2958bf824f68ca92e",
+        "status": "passed",
+        "explanation": "Compara dominio e identidad con campos canónicos de longitud explícita; descarta otra clase de backfill o Base64 inválido sin registrar la carga."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/PreparacionDocumentoProcesamientoRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.PreparacionDocumentoProcesamientoRepository.SolicitarPreparacionDocumentoAsync`0(:StorageProcessingIdentity,:string,:int,:string,:CancellationToken)",
+        "sourceHash": "d2ffec226e870e4a63c91dad91396f01a8e6bc51a706fb4e7ae0713192eb91cf",
+        "status": "passed",
+        "explanation": "Revalida política y existencia, deduplica entre consumidores y fija last_document_id=ID-1, upper_document_id=ID y batch_size=1 en el backfill común existente."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingIntentRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingIntentRepository.RegisterEnlistedAsync`0(:StorageProcessingAdmission,:string,:IDbConnection,:IDbTransaction,:CancellationToken)",
+        "sourceHash": "0ad54a4fc8572bf817b3eba859e5dff3e2ec9bf8ac50b1df0f052e46df6b7735",
+        "status": "passed",
+        "explanation": "Busca primero la admisión v2-pages y luego el replay v1 de la misma identidad/operación/snapshot. Si existe la devuelve sin insertar; conflicto rechaza. Solo las nuevas usan storage-files-v2-pages; no confirma ni revierte la transacción del llamador.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "IStorageProcessingIntentRepository.RegisterEnlistedAsync es la admisión transaccional compartida consumida por StorageProcessingAdmissionService; firma pública conservada."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingTextQueryRepository.ConsultarReferenciasFragmentosAsync`0(:StorageProcessingIdentity,:long,:long,:long,:string,:int,:CancellationToken)",
+        "sourceHash": "028f713532a399450a3f0dc06ec7297799aeba82fa592d6767628f89702283fc",
+        "status": "passed",
+        "explanation": "Reutiliza joins/identidad del lector común, sustituye selección de chunk_text por cadena vacía y conserva exactamente la referencia canónica existente."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingTextQueryRepository.ConsultarReferenciasFragmentosAsync`0(:StorageProcessingIdentity,:long,:long,:long,:string,:int,:CancellationToken)",
+        "sourceHash": "b0e1234c2da07e51116dabdf9027a48a9ea02b9d4bd8c48ee8c666b2c5c1466b",
+        "status": "passed",
+        "explanation": "Reutiliza joins/identidad del lector común, sustituye selección de chunk_text por cadena vacía y conserva exactamente la referencia canónica existente."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/ReferenciaTareaIndexacionRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.IReferenciaTareaIndexacionRepository.ConsultarRadicadoTareaAsync`0(:int,:int,:string,:CancellationToken)",
+        "sourceHash": "d9556f1fb5400d96a61583ee3e3f425e879723e52e739fa751b5ae210ad135bb",
+        "status": "passed",
+        "explanation": "Lee ruta y relación candidata de tarea con parámetros y nombre de tabla acreditado; el resolutor existente verifica luego estado y asignación."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/ReferenciaTareaIndexacionRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.ReferenciaTareaIndexacionRepository.primary(:IDapperCrudEngine)",
+        "sourceHash": "089d2d194a4db5e29b205f445d61b72c09e83024b73d273964fecef108c1f30b",
+        "status": "passed",
+        "explanation": "Inyecta IDapperCrudEngine; no crea otra consulta de documentos relacionados."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/ReferenciaTareaIndexacionRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.ReferenciaTareaIndexacionRepository.ConsultarRadicadoTareaAsync`0(:int,:int,:string,:CancellationToken)",
+        "sourceHash": "e0b84370ed4125a0c773e57a5c4c298be19e415e7d73356b8c5691be0fd30be2",
+        "status": "passed",
+        "explanation": "Lee ruta y relación candidata de tarea con parámetros y nombre de tabla acreditado; el resolutor existente verifica luego estado y asignación."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextEventRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.ISolicitudDocumentalContextEventRepository.ConsultarEventoOrigenAsync`0(:StorageProcessingScope,:string,:string,:CancellationToken)",
+        "sourceHash": "11e15e4019186f3e94cc683abf9658f2abf826af072a8bc67fad8dc6c8c79022",
+        "status": "passed",
+        "explanation": "Busca la clave exacta de proyección y verifica su identidad original; evita cargar toda la auditoría y su límite de 2000 para deduplicar."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextEventRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextEventRepository.ConsultarEventoOrigenAsync`0(:StorageProcessingScope,:string,:string,:CancellationToken)",
+        "sourceHash": "a7b7a015268d093f5a6d6257ea7a29942fcd5cd4463b738a76d97a8980103ccf",
+        "status": "passed",
+        "explanation": "Busca la clave exacta de proyección y verifica su identidad original; evita cargar toda la auditoría y su límite de 2000 para deduplicar."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextRepository.ConsultarContextosRespuestaAsync`0(:string?,:long?,:string,:CancellationToken)",
+        "sourceHash": "5f3755e274e92f9830cd57620da4759f1c90dda728f4fb048e2503fa46285832",
+        "status": "passed",
+        "explanation": "Consulta únicamente ID_RESPUESTA_RADICADO, RADICADO, ID_REMIT_DEST_INT e ID_AREA con filtros parametrizados y límite dos; descarta del SELECT las cuatro columnas de metadata inválida y preserva errores/cancelación."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/Core/DocumentProcessingOcrJobProcessor.cs:MiApp.Services.Service.DocumentProcessing.Core.DocumentProcessingOcrJobProcessor.ProcessAsync`0(:OcrWorkerExecutionRequest,:CancellationToken)",
+        "sourceHash": "749946707ca867f809bec1576efe5ce628c18826b228d3c03dd8917777e234e9",
+        "status": "passed",
+        "explanation": "Ejecuta el engine configurado del trabajo; entrega result.Text y result.Paginas al fragmentador. Conserva estados ready/low_quality y diagnósticos internos existentes.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementación del contrato IOcrJobProcessor.ProcessAsync consumido por OcrWorkerService; firma pública conservada."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/DisponibilidadPersistidaProcesamientoService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.ReferenciaFragmentoComun.primary(:string,:string,:int?,:int)",
+        "sourceHash": "7974469fabaedfa82121ae439bdb7c73c93e4fc7cf53c8ae7e84b7c3632ef930",
+        "status": "passed",
+        "explanation": "Transporta referencia emitida por el núcleo, archivo persistido, página nullable y orden, sin texto ni paths."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/DisponibilidadPersistidaProcesamientoService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.DisponibilidadPersistidaDocumento.primary(:string,:string?,:string?,:string?,:IReadOnlyList<ReferenciaFragmentoComun>,:bool,:string)",
+        "sourceHash": "8468c2d042797c719b1be446065045a48becbc384b17232ab00c0c2edbcf631a",
+        "status": "passed",
+        "explanation": "Transporta estado exclusivo, motivo controlado, versión/extracción comunes, referencias y sello de observación; no acredita vigencia física por sí sola."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/DisponibilidadPersistidaProcesamientoService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IDisponibilidadPersistidaProcesamientoService.ConsultarDisponibilidadPersistidaAsync`0(:StorageProcessingIdentity,:int,:CancellationToken)",
+        "sourceHash": "445082d1635f9c9867542cee69ed4162ad5f69d3a80aa21e58a945e1a9f54a0d",
+        "status": "passed",
+        "explanation": "Consulta último conjunto confirmado, políticas, demanda y cobertura de todos los archivos; solo lee referencias. Revalida la intención y rechaza cambios observados; un resultado retenido puede reutilizarse con política apagada."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/DisponibilidadPersistidaProcesamientoService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.DisponibilidadPersistidaProcesamientoService.primary(:IStorageProcessingIntentRepository,:IStorageProcessingPolicyRepository,:IStorageProcessingDispatchRepository,:IDocumentProcessingRepository,:IStorageProcessingTextQueryRepository,:IOptions<StorageProcessingOptions>,:IPreparacionDocumentoProcesamientoRepository)",
+        "sourceHash": "3965b6e9de61ea1d518fc6a1e55fbf9a1a06d417baeacbb0c246f09df25d90db",
+        "status": "passed",
+        "explanation": "Inyecta lectores comunes y demanda durable. No inyecta lectores físicos, parsers, extractores ni admisión de almacenamiento."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/DisponibilidadPersistidaProcesamientoService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.DisponibilidadPersistidaProcesamientoService.ConsultarDisponibilidadPersistidaAsync`0(:StorageProcessingIdentity,:int,:CancellationToken)",
+        "sourceHash": "f1208a7928d495ed35677a1928d4901c226bf97b1d1784b9aa616c7fbe9e9ab8",
+        "status": "passed",
+        "explanation": "Consulta último conjunto confirmado, políticas, demanda y cobertura de todos los archivos; solo lee referencias. Revalida la intención y rechaza cambios observados; un resultado retenido puede reutilizarse con política apagada."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/Ocr/Artifacts/OcrArtifactServices.cs:MiApp.Services.Service.DocumentProcessing.Ocr.Artifacts.IOcrTextChunkService.ChunkAsync`0(:long,:long,:string,:string,:string,:CancellationToken)",
+        "sourceHash": "b56b87a95cc3927aa4b2273c719fdb4e5d9584259646a6beff288bfee08a921a",
+        "status": "passed",
+        "explanation": "Firma compatible anterior: delega con mapa null y conserva procedencia desconocida, offsets y segmentación histórica.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "IOcrTextChunkService.ChunkAsync y sus implementadores/consumidores existentes mantienen compatibilidad binaria. La nueva operación usa nombre español."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/Ocr/Artifacts/OcrArtifactServices.cs:MiApp.Services.Service.DocumentProcessing.Ocr.Artifacts.IOcrTextChunkService.CrearFragmentosPorPaginaAsync`0(:long,:long,:string,:IReadOnlyList<TramoPaginaOcr>?,:string,:string,:CancellationToken)",
+        "sourceHash": "c2e556c7e1119c34d80e87cf42c3b7145e97269d7bd115f8284ea9107e22b1f5",
+        "status": "passed",
+        "explanation": "Valida IDs, cancelación y mapa completo antes de persistir. La implementación divide por página; el método predeterminado de interfaz admite la ruta histórica y rechaza mapas conocidos si el implementador antiguo no los soporta."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/Ocr/Artifacts/OcrArtifactServices.cs:MiApp.Services.Service.DocumentProcessing.Ocr.Artifacts.OcrTextChunkService.ChunkAsync`0(:long,:long,:string,:string,:string,:CancellationToken)",
+        "sourceHash": "202c9aef2bd0312b162882abec462f82426f2634972a1c69f5faab5ea7b8032e",
+        "status": "passed",
+        "explanation": "Firma compatible anterior: delega con mapa null y conserva procedencia desconocida, offsets y segmentación histórica.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "IOcrTextChunkService.ChunkAsync y sus implementadores/consumidores existentes mantienen compatibilidad binaria. La nueva operación usa nombre español."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/Ocr/Artifacts/OcrArtifactServices.cs:MiApp.Services.Service.DocumentProcessing.Ocr.Artifacts.OcrTextChunkService.CrearFragmentosPorPaginaAsync`0(:long,:long,:string,:IReadOnlyList<TramoPaginaOcr>?,:string,:string,:CancellationToken)",
+        "sourceHash": "f5b1fdd37e97968a64f2625e59b70668e46a17dad149080a31ab7737bc808463",
+        "status": "passed",
+        "explanation": "Valida IDs, cancelación y mapa completo antes de persistir. La implementación divide por página; el método predeterminado de interfaz admite la ruta histórica y rechaza mapas conocidos si el implementador antiguo no los soporta."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/Ocr/Artifacts/OcrArtifactServices.cs:MiApp.Services.Service.DocumentProcessing.Ocr.Artifacts.OcrTextChunkService.ValidarMapaPaginas`0(:string,:IReadOnlyList<TramoPaginaOcr>?)",
+        "sourceHash": "26a24c38a49897f06250978e62d050d8e26656c8e02bc5853d8102cb74782801",
+        "status": "passed",
+        "explanation": "Admite ausencia de mapa; exige páginas positivas crecientes, posiciones contiguas, longitudes no negativas y cobertura exacta. No rellena huecos ni inventa procedencia."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/Ocr/Artifacts/OcrArtifactServices.cs:MiApp.Services.Service.DocumentProcessing.Ocr.Artifacts.OcrTextChunkService.ConstruirFragmentosTexto`0(:long,:long,:string,:IReadOnlyList<TramoPaginaOcr>?,:CancellationToken)",
+        "sourceHash": "924eab07dcdc3d8c7f227245775a35c8a8a5b0b313e8872f9bbb04f213e15187",
+        "status": "passed",
+        "explanation": "Fragmenta cada página sin cruzar límites; omite páginas vacías, mantiene índice y offsets globales, calcula hash del substring y limita solapamiento a cada página. Sin mapa mantiene page_number null."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/Ocr/ProcedenciaPaginasOcr.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Ocr.TramoPaginaOcr.primary(:int,:int,:int)",
+        "sourceHash": "b353d9199a2beb5288b6160a133a94cfd2efb6082598cab8319c1e8aaeafa749",
+        "status": "passed",
+        "explanation": "Ubica una página física positiva en el texto UTF-16 global con inicio y longitud; una página vacía ocupa longitud cero."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/Ocr/ProcedenciaPaginasOcr.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Ocr.ProcedenciaPaginasOcr.ExtraerTextoPdfPorPaginas`0(:string,:int,:CancellationToken)",
+        "sourceHash": "986496a6d09a8c58847754f3f8af72973a81a3add945db93020a36b637d62b23",
+        "status": "passed",
+        "explanation": "Lee páginas físicas con iText desde el PDF producido por el engine. Conserva concatenación histórica y límite; registra páginas vacías sin desplazar las posteriores y comprueba cancelación entre páginas."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/Ocr/ProcedenciaPaginasOcr.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Ocr.ProcedenciaPaginasOcr.ObtenerPaginasTesseract`0(:string,:string)",
+        "sourceHash": "e4e3721efd064434bd9d817ec02b023d1b0ffc298477e09209720d187fcae710",
+        "status": "passed",
+        "explanation": "Contrasta encabezado y páginas nivel uno del TSV con separadores form-feed del TXT original. Retorna null ante ausencia o incoherencia y no deduce páginas del chunk_index."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/Ocr/TesseractRespuestaHistoricalOcrEngine.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Ocr.TesseractRespuestaHistoricalOcrEngine.ExtractAsync`0(:RespuestaHistoricalOcrRequest,:CancellationToken)",
+        "sourceHash": "9ab40888db5c61cf831f6d75b65139da8450b2628b92a83c11c505b5be3e29c7",
+        "status": "passed",
+        "explanation": "Conserva validaciones de fuente/proveedor y contrato IRespuestaHistoricalOcrEngine. Enruta a PDF o imagen y transporta procedencia interna sin cambiar JSON público.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementación de IRespuestaHistoricalOcrEngine.ExtractAsync, compartida por consumidores existentes; firma pública conservada."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/Ocr/TesseractRespuestaHistoricalOcrEngine.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Ocr.TesseractRespuestaHistoricalOcrEngine.ExtraerImagenConPaginasAsync`0(:RespuestaHistoricalOcrRequest,:string,:string,:string,:string,:Stopwatch,:CancellationToken)",
+        "sourceHash": "27130f09d283eeb376d132ce63e9ff7e832483f8566aceeb11040e4d20880033",
+        "status": "passed",
+        "explanation": "Ejecuta Tesseract y obtiene texto/TSV del mismo proceso. Adjunta procedencia acreditable tanto al resultado válido como a baja calidad con texto."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/Ocr/TesseractRespuestaHistoricalOcrEngine.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Ocr.TesseractRespuestaHistoricalOcrEngine.ExtraerPdfConPaginasAsync`0(:RespuestaHistoricalOcrRequest,:string,:string,:string,:Stopwatch,:CancellationToken)",
+        "sourceHash": "b7c63a07b94d798d8a1ab443728f3602e1ba0bd34a519a145bb53b931109846f",
+        "status": "passed",
+        "explanation": "Ejecuta OCRmyPDF y obtiene texto y tramos por página del PDF resultante; conserva procedencia también si hay texto de baja calidad."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/Ocr/TesseractRespuestaHistoricalOcrEngine.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Ocr.TesseractRespuestaHistoricalOcrEngine.AdjuntarPaginasOcr`0(:RespuestaHistoricalOcrResult,:IReadOnlyList<TramoPaginaOcr>?)",
+        "sourceHash": "ed5268496cd425572d3cd0b72bb853782bc5453eb0cb079b954a47bce353103f",
+        "status": "passed",
+        "explanation": "Añade al resultado el mapa interno opcional. No altera texto, calidad, códigos ni artefactos."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.Indexing.ISolicitudDocumentalContextIndexingService.IndexarContextoSolicitudAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:string,:string,:CancellationToken)",
+        "sourceHash": "322f30c895dbbadbc03e49b8211404618a4495e1028c333e309239da086450ba",
+        "status": "passed",
+        "explanation": "Reutiliza autorización/listado, rechaza inventario incompleto antes de efectos, obtiene metadata común, admite demanda cuando corresponde, relee su resultado, revalida inventario/observaciones y confirma proyección con CAS y checkpoint. El intervalo entre última revalidación y commit no reemplaza la autorización/vigencia al leer."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.Indexing.SolicitudDocumentalContextIndexingService.primary(:ISolicitudDocumentalContextService,:IStorageProcessingIdentityResolver,:IDisponibilidadPersistidaProcesamientoService,:IPreparacionDocumentoProcesamientoRepository,:ISolicitudDocumentalContextIndexRepository,:ISolicitudDocumentalContextEventRepository,:IReferenciaTareaIndexacionRepository,:IWorkflowInboxContextResolverService,:IOptions<StorageProcessingOptions>,:ILogger<SolicitudDocumentalContextIndexingService>)",
+        "sourceHash": "acaff505cf4e6c03f80c8423d64f8befffaaf68dd7c3b5a01b7fa7ade25353a7",
+        "status": "passed",
+        "explanation": "Inyecta colaboraciones de resolución, metadata y persistencia para invocación controlada fuera de HTTP. No arranca un host ni tareas olvidadas desde el constructor."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.Indexing.SolicitudDocumentalContextIndexingService.IndexarContextoSolicitudAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:string,:string,:CancellationToken)",
+        "sourceHash": "76033138a8de542daac1187e82a1ff60f66ca9ba531e1a31a26208585fc1470a",
+        "status": "passed",
+        "explanation": "Autoriza y lista mediante 431, acredita ámbito/identidad, consulta disponibilidad sin texto ni archivos, admite preparación común si procede y revalida inventario/sellos antes del CAS/checkpoint. Registra la decisión documental en Debug después de validar la proyección individual, con identidades opacas; el evento de commit en Information usa los once contadores persistidos (encontrados/indexados y nueve estados), cobertura, contexto/revisión y tarea. Radicado/version/extracción se correlacionan mediante digests; no registra valores upstream crudos, texto, alias, rutas, credenciales ni excepción. El log de commit se emite solo tras GuardarProyeccionAsync confirmado; una observación Debug no acredita commit. Mantiene deduplicación, causa y cancelación existentes."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.Indexing.SolicitudDocumentalContextIndexingService.ConsultarInventarioIndexacionAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:string,:CancellationToken)",
+        "sourceHash": "cb3048f6f6e20af4a680bb1a9d51c20c707d3aa9135476cc92a25534e00be3c1",
+        "status": "passed",
+        "explanation": "Consume el inventario interno de la consulta existente; conserva causa privada de error y rechaza más de 200 documentos o listado incompleto, sin convertir un fallo en empty."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.Indexing.SolicitudDocumentalContextIndexingService.CompletarReferenciaTareaAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:int,:CancellationToken)",
+        "sourceHash": "b03a995b511b727c3e89567ec7043913531538c0cb7c697a4538d2bada83c36b",
+        "status": "passed",
+        "explanation": "Solo para WF sin radicado, obtiene ruta del usuario y relación persistida de tarea; rechaza contradicciones antes de reutilizar todas las validaciones del servicio existente."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.Indexing.SolicitudDocumentalContextIndexingService.ObtenerClaimIndexacion`0(:ClaimsPrincipal,:string)",
+        "sourceHash": "bce68fd62e49011929f7fcafa86469ba7ac75587f832619829e93d22423b3d02",
+        "status": "passed",
+        "explanation": "Devuelve un único claim no vacío; rechaza ausencia o duplicidad en vez de seleccionar el primero."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/InventarioContextoSolicitud.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.InventarioContextoSolicitud.primary(:string,:string,:string,:IReadOnlyList<long>,:bool,:string?,:int?,:long?,:long?)",
+        "sourceHash": "c500ad2c5bb43aeea4589389cb4cf6453cff4e7be7a245551cd67a4b32c03fa9",
+        "status": "passed",
+        "explanation": "Transporta gabinete/radicado/origen efectivos, IDs autorizados completos y referencias persistidas opcionales; es interno y no modifica el JSON HTTP."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextErrorResponseFactory.CrearErrorSolicitud`0(:string,:string,:string,:Exception?,:int,:long)",
+        "sourceHash": "0ea8e7c364e78b31160061b9f572c55a1651c20f3928daf413829875cc7f267e",
+        "status": "passed",
+        "explanation": "Mantiene catálogo y proyección HTTP existentes y conserva la causa original en ResultadoConsultaConCausa con JsonIgnore; no emite excepciones ni datos del proveedor."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextService.ConsultarContextoSolicitudAsync`0(:SolicitudDocumentalContextRequestDto?,:ClaimsPrincipal,:string,:CancellationToken)",
+        "sourceHash": "8b12fefdf1c8e0ae2ef9651c8d72a05d6bce7a769adea4416706ed5adb01a3cb",
+        "status": "passed",
+        "explanation": "Autoriza y lista por el origen RA/WF acreditado. De respuesta solo consume ID, radicado, responsable y área. Gestión de respuesta resuelve WF desde referencias explícitas o RA sin ellas; revalida propiedad/contexto/ACL y no consume las cuatro columnas legacy descartadas."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextService.ResolverRespuestaAutorizadaAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:int,:string,:CancellationToken)",
+        "sourceHash": "91095e91a670b93934615d92c24abb5d5ec11d04534d902a3e140ed707a80a95",
+        "status": "passed",
+        "explanation": "Acredita permiso, empresa, responsable/área y fila única; contrasta identificador y radicado. No contrasta ruta/tarea/gabinete/imagen de la fila de respuesta."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextService.ResolverGabineteRespuestaAsync`0(:SolicitudRespuestaContextoRow,:ContextoDocumentalRequest,:CancellationToken)",
+        "sourceHash": "fd25095dbfd55a30d5d6d4ae55b8cb435779279fa41734b2555dd6405fa536a7",
+        "status": "passed",
+        "explanation": "En Gestión de respuesta usa ruta/tarea del request validado por el resolutor Workflow; sin referencias explícitas usa Radicación autorizada. Rechaza pares incompletos, preserva denegación y valida gabinete/ENLASE canónicos. No toma metadata documental/Workflow de ra_respuesta_radicado."
+      },
+      {
+        "id": "DocuArchi.Api:Infrastructure/DependencyInjection/SolicitudDocumentalContextServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.SolicitudDocumentalContextServiceCollectionExtensions.AgregarContextoDocumentalSolicitud`0(this:IServiceCollection,:IConfiguration)",
+        "sourceHash": "3772c73611fd8dd0eb41eebe4cd2988862113ad3babfc04f72bf86ea23d72729",
+        "status": "passed",
+        "explanation": "Añade registros scoped del indexador y repositorios comunes, conservando el decorador de autorización anterior; no modifica Program.cs ni activa un worker nuevo."
+      }
+    ]
+  },
+  "exclusions": [
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/ComposicionIndexacionReal.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/DisponibilidadPersistidaProcesamientoTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/OcrProcedenciaPaginasTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/OcrVersionAdmisionPaginasTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalContextHttpTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalIndexacionTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/SolicitudIndexacionMySqlRealTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/SolicitudIndexacionWorkerE2ETests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/SolicitudRespuestaCamposValidosTests.cs: prueba/tooling/generado"
+  ],
+  "architectureApproval": false,
+  "immutableCommitReviewPending": true
+}

@@ -1,0 +1,208 @@
+{
+  "recordedAtUtc": "2026-12-22T20:00:55.660Z",
+  "runId": 51154627350,
+  "headSha": "09ba537502d02676de0aa4c2b147927ed986e7fa",
+  "jobs": {
+    "jobs": [
+      {
+        "id": 157983842024,
+        "name": "Detect immutable validation plan",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 51154627350,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Checkout repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Resolve explicit event SHAs and changed paths",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Create plan and locate a compatible remote attestation",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Upload normalized validation plan",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          }
+        ]
+      },
+      {
+        "id": 157984203879,
+        "name": "Validate immutable unit / Validate immutable multi-repo unit",
+        "status": "in_progress",
+        "conclusion": null,
+        "run_id": 51154627350,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Enable long Git paths",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Checkout DocuArchiCore",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Setup .NET",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Install OpenSpec CLI",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Materialize normalized validation plan",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Configure dependency access",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Reconstruct manifest workspace",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Run canonical local preflight",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Build backend profile",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Validate Email diagrams, semantic inventory and SCRUM-242-244-245-246 contracts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Validate SCRUM-472 documentation against immutable sources",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 13
+          },
+          {
+            "name": "Run OPSXJ profile",
+            "status": "pending",
+            "conclusion": null,
+            "number": 14
+          },
+          {
+            "name": "Run Node E2E profile",
+            "status": "pending",
+            "conclusion": null,
+            "number": 15
+          },
+          {
+            "name": "Run documentation structure profile",
+            "status": "pending",
+            "conclusion": null,
+            "number": 16
+          },
+          {
+            "name": "Validate documentation diagrams against compiled code",
+            "status": "pending",
+            "conclusion": null,
+            "number": 17
+          },
+          {
+            "name": "Publish immutable remote attestation",
+            "status": "pending",
+            "conclusion": null,
+            "number": 18
+          },
+          {
+            "name": "Upload validation attestation",
+            "status": "pending",
+            "conclusion": null,
+            "number": 19
+          },
+          {
+            "name": "Upload validation reports",
+            "status": "pending",
+            "conclusion": null,
+            "number": 20
+          },
+          {
+            "name": "Post Setup Node.js",
+            "status": "pending",
+            "conclusion": null,
+            "number": 39
+          },
+          {
+            "name": "Post Setup .NET",
+            "status": "pending",
+            "conclusion": null,
+            "number": 40
+          }
+        ]
+      },
+      {
+        "id": 157984206682,
+        "name": "Validate submitted Email diagrams and semantic source references",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 51154627350,
+        "logs_url": null,
+        "steps": null
+      }
+    ]
+  },
+  "localSuite": "passed",
+  "localSuiteExitCode": 0
+}

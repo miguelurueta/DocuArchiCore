@@ -1,0 +1,48 @@
+{
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "arguments": [
+    "Tools\\e2e-agent\\run-scrum433-verificar-postborrado10077.cjs",
+    "--live",
+    "--authorized-existing-document"
+  ],
+  "verification": {
+    "executable": "dotnet",
+    "arguments": [
+      "test",
+      "tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj",
+      "--no-build",
+      "--no-restore",
+      "--filter",
+      "FullyQualifiedName~SolicitudIndexacionWorkerE2ETests",
+      "--logger",
+      "trx;LogFileName=postborrado.trx",
+      "--results-directory",
+      "Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-433-indexacion-contexto-documental-solicitud\\Evidencias\\Mutacion-10077\\scrum433-m10077-b1e366f001264046a1dbc3c9f67e6dee\\Reverificacion-Postborrado\\verificacion-000c9d674cc74c7b83aebcb75de3a651"
+    ]
+  },
+  "originalRunId": "scrum433-m10077-b1e366f001264046a1dbc3c9f67e6dee",
+  "attempt": "verificacion-000c9d674cc74c7b83aebcb75de3a651",
+  "sources": [
+    {
+      "source": "Tools/e2e-agent/run-scrum433-verificar-postborrado10077.cjs",
+      "file": "run-scrum433-verificar-postborrado10077.cjs",
+      "sha256": "453cb407d679885bd4919cab7365edafb8a74694af8e6546d2c17544c3cfeabd"
+    },
+    {
+      "source": "tests/TramiteDiasVencimiento.Tests/SolicitudIndexacionWorkerE2ETests.cs",
+      "file": "SolicitudIndexacionWorkerE2ETests.cs.txt",
+      "sha256": "f7d9979405ac935f61f656d4e3acfb421656e546f1ccab5597dd31d09f326fd6"
+    },
+    {
+      "source": "tests/TramiteDiasVencimiento.Tests/ComposicionIndexacionReal.cs",
+      "file": "ComposicionIndexacionReal.cs.txt",
+      "sha256": "f5fe31dadb89f71eb9697c67cc560c5254635027022da7966a0086189713de52"
+    },
+    {
+      "source": "Tools/e2e-agent/fixtures/scrum-433-invalidacion-10077.inputs.json",
+      "file": "scrum-433-invalidacion-10077.inputs.json",
+      "sha256": "2e567cabb20e0a245fba5cdb7011b7365147785a162a52b66d994827150d5fce"
+    }
+  ],
+  "compiledTestAssemblySha256": "fbf96a46aca5fdd13560f5f137807d75afa242102389049289a0f1d55746bad7"
+}

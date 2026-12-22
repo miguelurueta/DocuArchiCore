@@ -1,0 +1,96 @@
+{
+  "status": "passed_replacement_and_deletion_after_verifier_correction",
+  "recordedAtUtc": "2026-12-22T02:51:50.744Z",
+  "runId": "scrum433-m10077-b1e366f001264046a1dbc3c9f67e6dee",
+  "baselineScope": "scrum433-e2ed-2210cbf6d0e6423686ea9d89a54b9a9e",
+  "contextId": 44,
+  "documentId": 10077,
+  "cabinet": "CORRESPO",
+  "readerId": 136,
+  "operatorId": 141,
+  "httpExchanges": 8,
+  "normalLogin": true,
+  "syntheticJwt": false,
+  "clonedDatabase": false,
+  "repositoryDoubles": false,
+  "serviceDoubles": false,
+  "productionSourcesUnchanged": 39,
+  "ddlExecuted": false,
+  "manualSqlWrites": false,
+  "productionRepositoriesWroteIndex": true,
+  "replacement": {
+    "http": 200,
+    "intent33": "obsolete",
+    "oldReferencesWithdrawn": true,
+    "contextState": "partial",
+    "contextVersion": 6,
+    "associationState": "excluded",
+    "availabilityReason": "policy_disabled"
+  },
+  "deletion": {
+    "http": 200,
+    "physicalAndDatabaseCommitted": true,
+    "contextState": "empty",
+    "contextVersion": 8,
+    "linked": false,
+    "currentDocuments": 0,
+    "currentFragments": 0,
+    "checkpointCursor": 8,
+    "checkpointRevision": 8,
+    "realBackgroundReconciler": true,
+    "reservationsProcessed": 1
+  },
+  "initialVerification": {
+    "status": "failed",
+    "cause": "El verificador uso Single sobre la consulta productiva que filtra Linked=false; la reconciliacion ya habia confirmado empty/revision7.",
+    "preserved": true,
+    "productionFixNeeded": false
+  },
+  "correctedVerification": {
+    "evidence": "Evidencias/Mutacion-10077/scrum433-m10077-b1e366f001264046a1dbc3c9f67e6dee/Reverificacion-Postborrado/verificacion-000c9d674cc74c7b83aebcb75de3a651",
+    "sourceMutationRepeated": false,
+    "passed": true
+  },
+  "historicalOcr": {
+    "jobId": 156,
+    "status": "ready",
+    "characters": 173,
+    "pageNumber": 1,
+    "preserved": true,
+    "stillReferencedInIndex": false
+  },
+  "auditIds": [
+    57626,
+    57627
+  ],
+  "privateBackupHashesVerified": true,
+  "otherFilesUnchanged": true,
+  "ownedHostStopped": true,
+  "focal": {
+    "total": 132,
+    "executed": 132,
+    "passed": 132,
+    "failed": 0,
+    "error": 0,
+    "timeout": 0,
+    "aborted": 0,
+    "inconclusive": 0,
+    "passedButRunAborted": 0,
+    "notRunnable": 0,
+    "notExecuted": 0,
+    "disconnected": 0,
+    "warning": 0,
+    "completed": 0,
+    "inProgress": 0,
+    "pending": 0
+  },
+  "runnerGuardCases": 6,
+  "task99Completed": false,
+  "remaining": [
+    "desvinculacion_real",
+    "revocacion_real",
+    "revision_final_documental_y_commits",
+    "CI_remota_y_reconstruccion_inmutable"
+  ],
+  "producer454NotificationProven": false
+}
