@@ -1,6 +1,6 @@
 # SCRUM-433 — Indexación del contexto documental
 
-Implementación vigente: [multiarchivo real y corrección de acompañantes](27-Validacion-Multiarchivo-Real.md).611 pruebas aprobadas/0fallos/59guardas omitidas,LEG117 y E2E multiarchivo real aprobada: contexto42 partial,4fragmentos/1051caracteres. Office/OCR anteriores conservan sus resultados y snapshots en26.60/65tareas completas. Reemplazo/borrado10077aceptados en33(contexto44empty/revisión8,cero referencias). Invalidaciones9.9completadas en35. Models #158, Repository #242 y Services #352 integrados con CI aprobada; Api #279 integrada con CI aprobada. Pendientes: revisión inmutable y reconstrucción final de Core.
+Implementación vigente: [multiarchivo real y corrección de acompañantes](27-Validacion-Multiarchivo-Real.md).611 pruebas aprobadas/0fallos/59guardas omitidas,LEG117 y E2E multiarchivo real aprobada: contexto42 partial,4fragmentos/1051caracteres. Office/OCR anteriores conservan sus resultados y snapshots en26.64/66 tareas. Reemplazo/borrado10077aceptados en33(contexto44empty/revisión8,cero referencias). Invalidaciones9.9completadas en35. Models #158, Repository #242 y Services #352 integrados con CI aprobada; Api #279 integrada con CI aprobada. Pendientes: revisión inmutable y reconstrucción final de Core.
 
 - [Resultado Office/OCR, contratos y SQL](26-Resultado-Perfiles-Office-Y-Regresion.md)
 - [Resultado multiarchivo real, entradas/salidas y SQL](27-Validacion-Multiarchivo-Real.md)
@@ -24,8 +24,10 @@ Antecedentes:[SCRUM-431](../SCRUM-431-base-contratos-contexto-documental/README.
 
 - [Desvinculación/revocación reales aprobadas, con restitución](35-Aceptacion-Desvinculacion-Y-Revocacion-DotNet.md)
 
-Validación documental local final: PASS (851símbolos/121diagramas), LEG117 Verify PASS. Tres notas de funciones locales corregidas y exportadas;243hashes visuales vigentes.60/65tareas; revisión final de commits, reconstrucción inmutable y revisión final de Core pendientes.
+Validación documental local final: PASS (851símbolos/121diagramas), LEG117 Verify PASS. Tres notas de funciones locales corregidas y exportadas;243hashes visuales vigentes.64/66 tareas; revisión final de commits, reconstrucción inmutable y revisión final de Core pendientes.
 
 - [Integración y CI por repositorio](36-Integracion-Y-CI.md)
 
-CI de Core: primer intento bloqueado por tamaño de outputs antes de reconstruir; tarea 9.15 y corrección local documentadas en [transporte del plan](37-Correccion-Transporte-Plan-CI.md). Estado actual: 60/66 tareas; reconstrucción/atestación final pendiente.
+CI de Core: primer intento bloqueado por tamaño de outputs antes de reconstruir; tarea 9.15 y corrección local documentadas en [transporte del plan](37-Correccion-Transporte-Plan-CI.md). Estado actual: 64/66 tareas; unidad de código aprobada; validación del snapshot de cierre pendiente.
+
+[Entrega y validación final](38-Entrega-Y-Validacion-Final.md): unidad de código Core y cuatro satélites aprobados; snapshot de cierre en preparación.

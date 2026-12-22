@@ -149,3 +149,7 @@ Api #279, commit `cf0723382b66f83c90ea4f21bb1437bb6c119af7`, ejecución 51111746
 ## Api integrada y preparación de Core
 
 Merge autorizado de Api #279: `2e342162fc6406c8a630c6b6ffba43cb0fc2c7a2`, SHA validado `cf0723382b66f83c90ea4f21bb1437bb6c119af7`, CI 51111746952 success. Fetch, ancestry y comparación de árboles aprobados; configuraciones privadas conservadas. Los cuatro satélites están integrados. Se prepara candidato de CI en el PR existente de Core #822 con manifiesto de siete revisiones. El candidato no equivale a orchestrate:publish aprobado ni a merge/cierre; la revisión global sigue bloqueada hasta reconstrucción/CI final.
+
+## Unidad Core de código aprobada
+
+CI51154627350ytooling51154627380success; funcional5b2f3f079,head09ba53750,unidadc371de1f. Siete revisiones ycuatro perfiles/gate verificados contra atestación ypreflight.9.15confirmada,7.2/7.4/9.12registradas contra código probado;64/66tareas, terminales8.1/8.2pendientes. Evidencias yentrega en38-Entrega-Y-Validacion-Final.md. Se requiere validar el snapshot posterior de cierre; sin merge Core.

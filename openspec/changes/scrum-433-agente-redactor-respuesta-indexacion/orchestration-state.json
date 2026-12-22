@@ -6,7 +6,7 @@
   "flowRunId": "e1d9745a3a694a0a82e47bc039896d18",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-18T22:51:15.5312601Z",
-  "updatedAtUtc": "2026-12-22T19:48:23.762Z",
+  "updatedAtUtc": "2026-12-22T20:14:06.307Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -57,17 +57,17 @@
       "pr": {
         "url": "https://github.com/miguelurueta/DocuArchiCore/pull/822",
         "number": 822,
-        "state": "pr_created"
+        "state": "ready_to_merge"
       },
       "validation": {
         "mode": "full_reconstruct",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
+        "runId": "51154627350",
+        "conclusion": "success",
+        "dependencySha": "DocuArchi.Api=2e342162fc6406c8a630c6b6ffba43cb0fc2c7a2;MiApp.Models=80ef130b6d8269de13663deed2429275430db209;MiApp.Repository=79fe934c705734be372f7243f0062ae31f6600f5;MiApp.Services=808c7436df022b53a98a90225b54a0f148a397a8",
+        "lastCheckedAtUtc": "2026-12-22T20:14:06.307Z",
         "errorCode": "",
-        "nextAction": "Segundo candidato: transporte gzip probado sin pérdida; ejecutar perfiles backend/docs/e2e-node/opsxj sobre siete revisiones fijadas.",
-        "validatedCommit": "5b2f3f079d7be6226f0b04eed6e755900416ff95",
+        "nextAction": "Unidad de código aprobada; preparar snapshot de cierre y su validación antes de merge.",
+        "validatedCommit": "09ba537502d02676de0aa4c2b147927ed986e7fa",
         "attempts": [
           {
             "runId": "51150279241",
@@ -76,7 +76,10 @@
             "failureCode": "GITHUB_JOB_OUTPUTS_TOO_LARGE",
             "reconstructionExecuted": false
           }
-        ]
+        ],
+        "functionalSha": "5b2f3f079d7be6226f0b04eed6e755900416ff95",
+        "validationUnitId": "sha256:c371de1fe4ff1aa4c978b1c67d200bef57830135dd8f6a1dd0deaca076e1eae9",
+        "manifestDigest": "sha256:e9654036bad896236b4b22e2159213d19cb1b745015c23fd1dc6bb9d57b0e9ae"
       },
       "merge": {
         "sha": "",
@@ -84,7 +87,7 @@
       },
       "opsNew": "pending",
       "opsArchive": "pending",
-      "status": "validating",
+      "status": "ready_to_merge",
       "localFunctionalCommit": "5b2f3f079d7be6226f0b04eed6e755900416ff95",
       "finalSnapshotCommitPending": false
     },

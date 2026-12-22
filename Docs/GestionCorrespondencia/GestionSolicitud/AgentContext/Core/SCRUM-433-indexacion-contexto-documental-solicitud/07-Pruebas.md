@@ -43,4 +43,6 @@ Actualización: [E2E Office ejecutada y bloqueada por perfil común](24-Resultad
 
 [Resultados y comandos vigentes](Evidencias/Perfiles-Office/resultados.json), [TRX604](Evidencias/Perfiles-Office/regresion.trx), [revisión LEG112](Evidencias/Perfiles-Office/revision-legibilidad.json). Las59guardas omitidas no se cuentan como aceptación ejecutada. E2E Office:5casos/10HTTP; OCR multipágina:5casos/16HTTP. Ambas con SQL independiente, inputs/outputs reales, restore de política y originales intactos. No sumar las focales a604 porque se solapan. Evidencia y límites en26.
 
-CI de Core: primer intento bloqueado por tamaño de outputs antes de reconstruir; tarea 9.15 y corrección local documentadas en [transporte del plan](37-Correccion-Transporte-Plan-CI.md). Estado actual: 60/66 tareas; reconstrucción/atestación final pendiente.
+CI de Core: primer intento bloqueado por tamaño de outputs antes de reconstruir; tarea 9.15 y corrección local documentadas en [transporte del plan](37-Correccion-Transporte-Plan-CI.md). Estado actual: 64/66 tareas; unidad de código aprobada; validación del snapshot de cierre pendiente.
+
+[Entrega y validación final](38-Entrega-Y-Validacion-Final.md): unidad de código Core y cuatro satélites aprobados; snapshot de cierre en preparación.

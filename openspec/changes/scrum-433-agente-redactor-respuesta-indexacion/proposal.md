@@ -58,4 +58,6 @@ Alcance y traspaso LEG/DOC/ERR: Docs/GestionCorrespondencia/GestionSolicitud/Age
 
 ## Estado actual de aceptación e integración
 
-9.9 y correcciones de páginas/perfiles completadas con E2E reales (documentos 21, 26, 27, 30, 33 y 35). DOC local y LEG117 aprobados; 60/65 tareas. Models #158, Repository #242 y Services #352 integrados con CI aprobada. Api #279 integrada con CI aprobada; manifiesto, reconstrucción final inmutable y revisión arquitectónica global de Core pendientes. Los estados iniciales de las secciones anteriores conservan su contexto histórico. Ver 36-Integracion-Y-CI.md en la documentación del SCRUM.
+9.9 y correcciones de páginas/perfiles completadas con E2E reales (documentos 21, 26, 27, 30, 33 y 35). DOC local y LEG117 aprobados; 64/66 tareas. Models #158, Repository #242 y Services #352 integrados con CI aprobada. Api #279 integrada con CI aprobada. La unidad Core c371de1f aprobó reconstrucción de siete revisiones y perfiles backend/docs/e2e-node/opsxj; se prepara el snapshot de cierre y su revisión ligada al commit final. Los estados iniciales de las secciones anteriores conservan su contexto histórico. Ver 36-Integracion-Y-CI.md en la documentación del SCRUM.
+
+Tarea 9.15 de transporte CI completada: el primer Core falló por outputs mayores de1MiB; gzip conserva el JSON íntegro y compatibilidad anterior, con regresión local completa y recepción remota aprobadas. Diagnóstico y datos reales en37; entrega y límites en38.

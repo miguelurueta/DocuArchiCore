@@ -24,7 +24,7 @@
       "severity": "blocking",
       "task": "9.4",
       "description": "Admisión y seguimiento durable en la transacción del índice; workers OCR/Office existentes reservan/revalidan/reconcilian. E2E real acredita recuperación automática OCR del contexto30/evento254; integración inicial de productores pertenece a454.",
-      "status": "passed_local",
+      "status": "passed",
       "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/21-Admision-Y-Reconciliacion.md"
     },
     {
@@ -32,7 +32,7 @@
       "severity": "blocking",
       "task": "9.9",
       "description": "Aceptación9.9completa localmente: duplicados/tardíos y CAS en30,reemplazo/borrado efectivos en33ydesvinculación/revocación en35con datos reales .NET. Caso35:6HTTP,SQL de precondición explícito yreversible,contexto43revisiones5→6→7→8→9,403yretirada de referencias por permiso actual,4referencias recuperadas y6archivos intactos. SQL independiente/132focales/3guardas aprobados. No certifica API productora/454ni CI/commits finales.",
-      "status": "passed_local",
+      "status": "passed",
       "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/35-Aceptacion-Desvinculacion-Y-Revocacion-DotNet.md"
     },
     {
@@ -40,20 +40,20 @@
       "severity": "required",
       "task": "9.12",
       "description": "Cobertura completa en log de commit, decisiones documentales en Debug y referencias opacas; 33 pruebas focales y 235 regresiones aprobadas. Evidencia local de working tree; no aprobación integral ni CI.",
-      "status": "passed_local",
+      "status": "passed",
       "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/20-Observabilidad-Indexador.md"
     },
     {
       "id": "433-CI",
       "severity": "blocking",
       "task": "9.12",
-      "description": "Los cuatro satélites están integrados y validados. Primer CI de Core 51150279241 rechazado al publicar outputs >1 MiB, antes de reconstruir. Plan aceptado/artefacto conservado. Tarea 9.15: transporte gzip reversible compatible, pruebas locales y nueva unidad/CI pendientes.",
-      "status": "pending"
+      "description": "CI de los cuatro satélites y unidad Core c371de1f aprobadas, con siete revisiones materializadas y cuatro perfiles/gate. Primer fallo de outputs corregido por 9.15 y conservado. Snapshot posterior de cierre pendiente de validación por política inmutable.",
+      "status": "passed"
     },
     {
       "id": "433-RESPUESTA-CAMPOS",
       "task": "9.14",
-      "status": "passed_local",
+      "status": "passed",
       "severity": "required",
       "description": "SELECT de cuatro columnas; Services descarta metadata legacy en resolución/revalidación/identidad. 222 regresiones, LEG46 y E2E con referencias Workflow explícitas aprobados; evidencia de working tree, no cierre/CI del SCRUM.",
       "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/18-Campos-Validos-Respuesta.md"
@@ -61,7 +61,7 @@
     {
       "id": "433-OFFICE-PERFIL",
       "severity": "blocking",
-      "status": "passed_local",
+      "status": "passed",
       "task": "9.8",
       "description": "Office8019 y multiarchivo8258/8259 acreditados. Acompañantes de cuatro/cinco dígitos, versión/referencias por archivo e índice parcial conservador; SQL independiente y replay sin nuevos trabajos.",
       "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/27-Validacion-Multiarchivo-Real.md"
@@ -401,7 +401,7 @@
     ]
   },
   "codeReadabilityReview": {
-    "status": "passed_local",
+    "status": "passed",
     "reviewedBy": "Codex",
     "reviewedAtUtc": "2026-12-21T23:50:17.756Z",
     "evidence": {
@@ -409,8 +409,8 @@
       "sha256": "0a742cb42df1f2979a67ca4a2eb057855af3bec02c09a97d6c93f3d5fa3f2211"
     },
     "verification": {
-      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Publicacion/legibilidad-commits.json",
-      "sha256": "18e38afbbbd8b25f86634edde6a7132930fd09a37cb02b59a99c0dda2c9065f9"
+      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Cierre-Revision-Final/legibilidad-verificada.json",
+      "sha256": "0b1ab7c722d0eed59678fa0ae7ed14cd9a110fc55b96ebbef4720f3b571d86a6"
     },
     "members": [
       {
@@ -1260,7 +1260,7 @@
     }
   },
   "documentaryReview": {
-    "status": "passed_local",
+    "status": "passed",
     "reason": "Revisión documental local del working tree SCRUM-433:851símbolos de39fuentes/128tipos y121diagramas contrastados con el inventario y firmas reales. Las111vistas de clases en19hojas y10vistas de secuencia/flujo/estado fueron inspeccionadas;243artefactos visuales conservan sus hashes. E2E reales OCR/multipágina,Office8019,multiarchivo8258/8259,eventos duplicados/tardíos y CAS,reemplazo/borrado10077ydesvinculación/revocación .NET están acreditados con entradas/salidas,SQL independiente y límites explícitos. Caso35:6HTTP,precondiciones SQL explícitas/reversibles,contexto43revisiones5–9,4FragmentId originales recuperados,6archivos yfilas de origen restituidos;132regresiones focales y3guardas aprobadas. No hay pendiente documental de aceptación9.9; los commits finales,CI por repositorio yreconstrucción inmutable se controlan por separado antes de merge/cierre. Esta correspondencia local no certifica por sí sola la totalidad del comportamiento ni cobertura ajena al alcance.",
     "visualReview": {
       "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Multiarchivo/revision-visual.json",
@@ -1299,8 +1299,8 @@
       "sha256": "6f77e0b6d66c184b52aa7ef5d8fec3bbb38aa03aab87a931e359fb9c364cdf41"
     },
     "latestCommittedSourcesReport": {
-      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-Core/Transporte-Plan/documentacion-local.json",
-      "sha256": "30d3499d02674d34ec1f821d28f9df450aeab8641cd905e0d39c7788b34a0fb8"
+      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Cierre-Revision-Final/documentacion-local.json",
+      "sha256": "24e544e6e2fd706fdef286b51502bd0fa594a0e4611c88351751f10a54f23b8b"
     }
   },
   "officePreflight": {
@@ -1449,7 +1449,7 @@
   },
   "integrationProgress35": {
     "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Publicacion/estado-integracion.json",
-    "sha256": "bffaf8da2a43764f2b321e72be3a4dd868489b711f4aafe8ae8921bab8b52d90"
+    "sha256": "4d7169148b9f777cf04325539e0c14cf76d8ab45a08f3101e62b6ca29446d42a"
   },
   "modelsMerge36": {
     "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-MiApp.Models/merge-autorizado.json",
@@ -1579,8 +1579,8 @@
   "coreTransport40": {
     "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-Core/Transporte-Plan/plan-real-verificado.json",
     "sha256": "38dfd8fb2fd8b8200e1a42da2ae88a8ebf6f4907b1f4e8dc0f95cd7c1be84f70",
-    "status": "passed_local",
-    "remoteAcceptancePending": true,
+    "status": "passed",
+    "remoteAcceptancePending": false,
     "documentation": {
       "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-Core/Transporte-Plan/documentacion-local.json",
       "sha256": "30d3499d02674d34ec1f821d28f9df450aeab8641cd905e0d39c7788b34a0fb8"
@@ -1588,6 +1588,15 @@
     "toolingSources": {
       "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-Core/Transporte-Plan/fuentes-tooling.json",
       "sha256": "f88fcf12de96befc5e2096137eb5651b64162e6e18284f2ee3596e7fb78ea2fb"
+    },
+    "remoteAcceptance": {
+      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-Core/Transporte-Plan/recepcion-remota.json",
+      "sha256": "1a3983911c76863dd05beaba1bbaf53fe1977f40e62c744c870a4fa3b4aea689"
+    },
+    "fullSuite": {
+      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-Core/Transporte-Plan/opsxj-completa.log.txt",
+      "sha256": "57b8415e15a8b9ef4dd4739356263f4f157f72a51350af7330d91bf3dfdde3b7",
+      "status": "passed"
     }
   },
   "coreValidationCandidate40": {
@@ -1596,5 +1605,37 @@
     "status": "pending_remote_ci",
     "reason": "La nueva unidad incluye helper/pruebas y transporte entre workflows, sin modificar las seis revisiones integradas.",
     "globalApproval": false
+  },
+  "coreImmutableValidation40": {
+    "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-Core/Unidad-Validada-40/resultado-ci.json",
+    "sha256": "6bb9840f9d1402856a35f3606cd4fb4b5f54737585df65a632a20ca7b2526727",
+    "attestation": {
+      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-Core/Unidad-Validada-40/validation-attestation.json",
+      "sha256": "43b6136e7337646ad02120ecaa6a0153c5a8dad35c865ab236bc9dcbff281488"
+    },
+    "status": "passed"
+  },
+  "sourceCommitReview40": {
+    "commit": "09ba537502d02676de0aa4c2b147927ed986e7fa",
+    "functionalSha": "5b2f3f079d7be6226f0b04eed6e755900416ff95",
+    "status": "passed",
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-12-22T20:17:27.328Z",
+    "explanation": "39 fuentes productivas sin cambios respecto de E2E; cinco fuentes de tooling verificadas por roundtrip, regresión y CI completo. Causas/errores/contratos, campos válidos de respuesta, leases y permisos contrastados con pruebas y evidencias. Evidencia de cierre en working tree; rebind al snapshot final pendiente."
+  },
+  "closureLocalReview41": {
+    "status": "passed",
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-12-22T20:21:58.701Z",
+    "reviewedHead": "09ba537502d02676de0aa4c2b147927ed986e7fa",
+    "documentation": {
+      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Cierre-Revision-Final/documentacion-local.json",
+      "sha256": "24e544e6e2fd706fdef286b51502bd0fa594a0e4611c88351751f10a54f23b8b"
+    },
+    "codeIdentity": {
+      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Cierre-Revision-Final/identidad-codigo-validado.json",
+      "sha256": "801fe301469203861dae66573bc83e8bfdaa1f174004ab2ce48f9997ba9531e2"
+    },
+    "finalCommitBindingPending": true
   }
 }

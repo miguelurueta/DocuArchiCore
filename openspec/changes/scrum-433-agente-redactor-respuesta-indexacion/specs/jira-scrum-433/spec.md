@@ -159,3 +159,20 @@ La lectura de ra_respuesta_radicado MUST usar solo identificador de respuesta, r
 #### Scenario: Referencia de respuesta sin Workflow explicito
 - **WHEN** se acredita la respuesta y no se aportan ruta/tarea Workflow explicitas
 - **THEN** se usa Radicacion autorizada para resolver gabinete; una denegacion conserva su error y no dispara otro camino ni OCR
+
+### Requirement: Transporte íntegro del plan de CI
+
+El flujo MUST transportar el plan normalizado completo entre jobs sin exceder el presupuesto de outputs, conservando la unidad inmutable, las siete revisiones, perfiles, comprobaciones y artefacto JSON original. El consumidor MUST mantener compatibilidad con planes Base64 anteriores. Esta corrección no modifica los gates de validación ni añade validación documental local al CI.
+
+#### Scenario: Plan extenso con documentación y evidencias
+- **GIVEN** un plan normalizado cuya representación Base64 sin comprimir supera el límite de outputs observado
+- **WHEN** el detector lo codifica mediante el transporte gzip y el consumidor lo decodifica
+- **THEN** el JSON completo es idéntico, las rutas y requiredChecks se conservan y la unidad puede reconstruirse con las mismas siete revisiones
+
+#### Scenario: Compatibilidad del consumidor anterior
+- **WHEN** el consumidor recibe el formato Base64 anterior sin prefijo gzip
+- **THEN** recupera el mismo JSON y aplica las comprobaciones existentes de estado, ejecución pesada y unidad
+
+#### Scenario: Transporte comprimido inválido
+- **WHEN** se recibe un payload gzip malformado
+- **THEN** la operación rechaza el transporte explícitamente y no produce un plan aceptado
