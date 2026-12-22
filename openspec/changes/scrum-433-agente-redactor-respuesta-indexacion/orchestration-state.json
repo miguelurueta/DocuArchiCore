@@ -6,7 +6,7 @@
   "flowRunId": "e1d9745a3a694a0a82e47bc039896d18",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-18T22:51:15.5312601Z",
-  "updatedAtUtc": "2026-12-22T19:23:37.325Z",
+  "updatedAtUtc": "2026-12-22T19:32:06.051Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -66,7 +66,8 @@
         "dependencySha": "",
         "lastCheckedAtUtc": "",
         "errorCode": "",
-        "nextAction": "Fijar manifiesto de siete repositorios, publicar candidato en PR822 y ejecutar reconstrucción/CI final antes de aprobación global."
+        "nextAction": "Candidato fijado: publicar rama del PR822 y ejecutar CI inmutable; aprobación global pendiente.",
+        "validatedCommit": "30ca626ee1fcee2e48c864e2f973d484805cd59b"
       },
       "merge": {
         "sha": "",
@@ -75,8 +76,8 @@
       "opsNew": "pending",
       "opsArchive": "pending",
       "status": "validating",
-      "localFunctionalCommit": "c4f3cf4bccebc816d08135a1278e1a0c969e437b",
-      "finalSnapshotCommitPending": true
+      "localFunctionalCommit": "30ca626ee1fcee2e48c864e2f973d484805cd59b",
+      "finalSnapshotCommitPending": false
     },
     {
       "name": "DocuArchiCore.Abstractions",

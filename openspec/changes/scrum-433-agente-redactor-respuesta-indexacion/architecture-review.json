@@ -1531,5 +1531,45 @@
   "coreCandidateLocalDocumentation39": {
     "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Publicacion/documentacion-pre-core.json",
     "sha256": "97d260a4e88c6242ba7b378ce9e6cad4ebff5e4bd881d54057aa536049214d7b"
+  },
+  "coreValidationCandidate39": {
+    "commit": "30ca626ee1fcee2e48c864e2f973d484805cd59b",
+    "branch": "scrum-433-agente-redactor-respuesta-indexacion",
+    "manifestPath": "openspec/changes/scrum-433-agente-redactor-respuesta-indexacion/build-manifest.json",
+    "status": "pending_remote_ci",
+    "sourceApproval": "Continuación autorizada del SCRUM en el PR coordinador existente #822; usuario autorizó Api #279 para continuar con la reconstrucción final de Core.",
+    "dependencies": [
+      {
+        "repo": "DocuArchi.Api",
+        "sha": "2e342162fc6406c8a630c6b6ffba43cb0fc2c7a2",
+        "source": "merged_base"
+      },
+      {
+        "repo": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "source": "merged_base"
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "sha": "c1bc13c930d839c5fc1fc85d6050860dac1cffe0",
+        "source": "merged_base"
+      },
+      {
+        "repo": "MiApp.Models",
+        "sha": "80ef130b6d8269de13663deed2429275430db209",
+        "source": "merged_base"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "sha": "79fe934c705734be372f7243f0062ae31f6600f5",
+        "source": "merged_base"
+      },
+      {
+        "repo": "MiApp.Services",
+        "sha": "808c7436df022b53a98a90225b54a0f148a397a8",
+        "source": "merged_base"
+      }
+    ],
+    "globalApproval": false
   }
 }
