@@ -1,0 +1,424 @@
+{
+  "recordedAtUtc": "2026-12-22T20:48:32.429Z",
+  "headSha": "4fb206524aba37f762680f0eb8b631bd71c14faa",
+  "runs": {
+    "workflow_runs": [
+      {
+        "id": 51162278079,
+        "name": "opsxj-tooling-tests",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 457,
+        "jobs_url": "https://api.github.com/repos/miguelurueta/DocuArchiCore/actions/runs/51162278079/jobs",
+        "logs_url": "https://api.github.com/repos/miguelurueta/DocuArchiCore/actions/runs/51162278079/logs",
+        "workflow_id": 240200527
+      },
+      {
+        "id": 51162278142,
+        "name": "Multi Repo Backend Build",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 2098,
+        "jobs_url": "https://api.github.com/repos/miguelurueta/DocuArchiCore/actions/runs/51162278142/jobs",
+        "logs_url": "https://api.github.com/repos/miguelurueta/DocuArchiCore/actions/runs/51162278142/logs",
+        "workflow_id": 295020651
+      }
+    ]
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "id": 158010414883,
+        "name": "Detect immutable validation plan",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 51162278142,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Checkout repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Resolve explicit event SHAs and changed paths",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Create plan and locate a compatible remote attestation",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Upload normalized validation plan",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          }
+        ]
+      },
+      {
+        "id": 158010832365,
+        "name": "Validate immutable unit / Validate immutable multi-repo unit",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 51162278142,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Enable long Git paths",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Checkout DocuArchiCore",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Setup .NET",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Install OpenSpec CLI",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Materialize normalized validation plan",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Configure dependency access",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Reconstruct manifest workspace",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Run canonical local preflight",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Build backend profile",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Validate Email diagrams, semantic inventory and SCRUM-242-244-245-246 contracts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Validate SCRUM-472 documentation against immutable sources",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Run OPSXJ profile",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Run Node E2E profile",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          },
+          {
+            "name": "Run documentation structure profile",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "Validate documentation diagrams against compiled code",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          },
+          {
+            "name": "Publish immutable remote attestation",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "Upload validation attestation",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          },
+          {
+            "name": "Upload validation reports",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 20
+          },
+          {
+            "name": "Post Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 39
+          },
+          {
+            "name": "Post Setup .NET",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 40
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 41
+          }
+        ]
+      },
+      {
+        "id": 158010835412,
+        "name": "Validate submitted Email diagrams and semantic source references",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 51162278142,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 158020028787,
+        "name": "Immutable validation gate",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 51162278142,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Require documentation contract result",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 2
+          },
+          {
+            "name": "Checkout gate implementation",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Download normalized validation plan",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Materialize validation-gate inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Download current immutable attestation",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Evaluate immutable validation gate",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          }
+        ]
+      },
+      {
+        "id": 158020466535,
+        "name": "CI flow summary",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 51162278142,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Publish validation summary",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          }
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "artifacts": [
+      {
+        "id": 17593105713,
+        "name": "validation-reports-51162278142",
+        "size_in_bytes": 22627,
+        "url": "https://api.github.com/repos/miguelurueta/DocuArchiCore/actions/artifacts/17593105713",
+        "archive_download_url": "https://api.github.com/repos/miguelurueta/DocuArchiCore/actions/artifacts/17593105713/zip",
+        "expired": false,
+        "created_at": "2026-12-22T20:43:12Z",
+        "expires_at": "2027-03-22T20:30:08Z",
+        "updated_at": "2026-12-22T20:43:12Z",
+        "digest": "sha256:6d825b3459a5dcadd4d1d9b720775fcf14c5daf3f1b6e0af699f8002779c5766",
+        "workflow_run": {
+          "id": 51162278142,
+          "repository_id": 1106216766,
+          "head_repository_id": 1106216766,
+          "head_branch": "scrum-433-agente-redactor-respuesta-indexacion",
+          "head_sha": "4fb206524aba37f762680f0eb8b631bd71c14faa"
+        }
+      },
+      {
+        "id": 17592505414,
+        "name": "validation-plan-51162278142",
+        "size_in_bytes": 18195,
+        "url": "https://api.github.com/repos/miguelurueta/DocuArchiCore/actions/artifacts/17592505414",
+        "archive_download_url": "https://api.github.com/repos/miguelurueta/DocuArchiCore/actions/artifacts/17592505414/zip",
+        "expired": false,
+        "created_at": "2026-12-22T20:30:38Z",
+        "expires_at": "2027-01-21T20:30:37Z",
+        "updated_at": "2026-12-22T20:30:38Z",
+        "digest": "sha256:4aea5103ae81aa7ef6f91acb80f09b4a9f323a278d7a70ae7e6f5ccc1b682cef",
+        "workflow_run": {
+          "id": 51162278142,
+          "repository_id": 1106216766,
+          "head_repository_id": 1106216766,
+          "head_branch": "scrum-433-agente-redactor-respuesta-indexacion",
+          "head_sha": "4fb206524aba37f762680f0eb8b631bd71c14faa"
+        }
+      },
+      {
+        "id": 17591829350,
+        "name": "validation-attestation-b8c217055d2699e5949324c12160304a648a819d3d6bbad6ba4e500fb2aba991",
+        "size_in_bytes": 932,
+        "url": "https://api.github.com/repos/miguelurueta/DocuArchiCore/actions/artifacts/17591829350",
+        "archive_download_url": "https://api.github.com/repos/miguelurueta/DocuArchiCore/actions/artifacts/17591829350/zip",
+        "expired": false,
+        "created_at": "2026-12-22T20:43:11Z",
+        "expires_at": "2027-01-21T20:43:10Z",
+        "updated_at": "2026-12-22T20:43:11Z",
+        "digest": "sha256:cb54e2cf16b1273b14d1a30988227fc0e3219b2d290e92d8ddf66225a140c4ad",
+        "workflow_run": {
+          "id": 51162278142,
+          "repository_id": 1106216766,
+          "head_repository_id": 1106216766,
+          "head_branch": "scrum-433-agente-redactor-respuesta-indexacion",
+          "head_sha": "4fb206524aba37f762680f0eb8b631bd71c14faa"
+        }
+      }
+    ]
+  },
+  "pullRequest": {
+    "url": "https://github.com/miguelurueta/DocuArchiCore/pull/822",
+    "number": 822,
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "draft": false,
+    "body": "El contexto documental se indexa y reconcilia mediante los servicios y workers OCR/Office existentes, con seguimiento durable y revalidación de actor, permisos, vínculos, versiones y cobertura. Conserva el contrato HTTP y la referencia opcional a la respuesta; la página OCR acreditada llega hasta el índice y los perfiles distinguen Office/OCR. Core contiene las pruebas, runners reutilizados y documentación; los cambios productivos están integrados en [Models #158](https://github.com/miguelurueta/MiApp.Models/pull/158), [Repository #242](https://github.com/miguelurueta/MiApp.Repository/pull/242), [Services #352](https://github.com/miguelurueta/MiApp.Services/pull/352) y [Api #279](https://github.com/miguelurueta/DocuArchi.Api/pull/279), con sus CI aprobadas y árboles equivalentes a los commits revisados.\n\nE2E locales con datos reales: OCR multipágina hasta el índice, Office, multiarchivo, duplicados/eventos tardíos/CAS, reemplazo/borrado y desvinculación/revocación con restitución. Se conservan entradas/salidas HTTP, SQL parametrizado, tablas y resultados reales. La regresión amplia de 611 y la focal posterior de 132 se solapan; no se suman. El caso multiarchivo conserva partial cuando corresponde; no se declara extracción completa ni se sustituye E2E por pruebas con dobles.\n\nValidación local: DOC con 851 símbolos/121 diagramas/243 artefactos visuales; LEG Verify 117 miembros y evidencia ERR-01..08 sobre causa, sanitización, correlación, compatibilidad y Production. La política documental local conserva sus controles fuera del CI. El cambio de transporte entre workflows se limita a la tarea 9.15, sin configuraciones privadas publicadas.\n\nCandidato de validación final: snapshot Core `5b2f3f079d7be6226f0b04eed6e755900416ff95`, seis dependencias de main fijadas en el manifiesto. Unidad `sha256:c371de1fe4ff1aa4c978b1c67d200bef57830135dd8f6a1dd0deaca076e1eae9`; perfiles backend, docs, e2e-node y opsxj. [CI de Core 51154627350](https://github.com/miguelurueta/DocuArchiCore/actions/runs/51154627350) en ejecución: planificación, recepción del plan comprimido, reconstrucción y compilación backend aprobadas; validaciones restantes pendientes.\n\nEl primer intento 51150279241 fue rechazado por GitHub antes de reconstruir: outputs mayores de 1.048.576 bytes. La tarea 9.15 añade transporte gzip reversible y compatible con Base64 anterior; conserva el JSON completo y todos los controles. Plan real: 1.113.112 → 47.394 bytes de output, JSON idéntico. Pruebas de 5.000 rutas, compatibilidad, rechazo de payload inválido y regresión de planificación aprobadas; batería completa OPSXJ aprobada localmente y transporte confirmado remotamente. [Diagnóstico y evidencia](https://github.com/miguelurueta/DocuArchiCore/blob/scrum-433-agente-redactor-respuesta-indexacion/Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/37-Correccion-Transporte-Plan-CI.md). La revisión arquitectónica global, orchestrate:publish y merge/cierre permanecen pendientes del CI completo.\n\n[Resumen técnico](https://github.com/miguelurueta/DocuArchiCore/blob/scrum-433-agente-redactor-respuesta-indexacion/Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/01-Resumen.md), [pruebas y evidencias](https://github.com/miguelurueta/DocuArchiCore/blob/scrum-433-agente-redactor-respuesta-indexacion/Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/07-Pruebas.md), [última aceptación real](https://github.com/miguelurueta/DocuArchiCore/blob/scrum-433-agente-redactor-respuesta-indexacion/Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/35-Aceptacion-Desvinculacion-Y-Revocacion-DotNet.md), [integración por repositorio](https://github.com/miguelurueta/DocuArchiCore/blob/scrum-433-agente-redactor-respuesta-indexacion/Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/36-Integracion-Y-CI.md), [recorrido textual](https://github.com/miguelurueta/DocuArchiCore/blob/scrum-433-agente-redactor-respuesta-indexacion/Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/Flujo-Tecnico-Operacion.txt).\n\nJira: https://contasoftcompany.atlassian.net/browse/SCRUM-433",
+    "title": "SCRUM-433: indexar y reconciliar contexto documental con evidencia real",
+    "base": "main",
+    "base_sha": "1238f9d6869456bab7fa85ad1740ca0521ddf480",
+    "head": "scrum-433-agente-redactor-respuesta-indexacion",
+    "head_sha": "4fb206524aba37f762680f0eb8b631bd71c14faa",
+    "head_repo_id": 1106216766,
+    "head_repo_full_name": "miguelurueta/DocuArchiCore",
+    "merge_commit_sha": "0bd3ad441ba69e15e52cbc6aa72d73d5a190034e",
+    "user": {
+      "login": "miguelurueta",
+      "name": "miguelurueta",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/196410380?v=4",
+      "id": 196410380
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-12-18T22:51:27Z",
+    "updated_at": "2026-12-22T20:30:03Z",
+    "closed_at": null,
+    "merged_at": null,
+    "commits": 11,
+    "changed_files": 1957,
+    "additions": 797860,
+    "deletions": 451,
+    "display_url": "https://github.com/miguelurueta/DocuArchiCore/pull/822",
+    "display_title": "SCRUM-433: indexar y reconciliar contexto documental con evidencia real"
+  },
+  "status": "passed",
+  "materializedHeadsVerified": 7,
+  "allRequiredChecksPassed": true,
+  "businessE2EExecutedByThisCi": false
+}

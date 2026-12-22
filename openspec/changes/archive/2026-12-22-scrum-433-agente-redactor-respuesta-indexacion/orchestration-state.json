@@ -1,0 +1,319 @@
+﻿{
+    "schemaVersion":  "1.1",
+    "issueKey":  "SCRUM-433",
+    "changeName":  "scrum-433-agente-redactor-respuesta-indexacion",
+    "phase":  "implementing",
+    "flowRunId":  "e1d9745a3a694a0a82e47bc039896d18",
+    "topologyTemplate":  "none",
+    "createdAtUtc":  "2026-12-18T22:51:15.5312601Z",
+    "updatedAtUtc":  "2026-12-22T21:08:54.020Z",
+    "repos":  [
+                  {
+                      "name":  "DocuArchi.Api",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "DI modular de indexación/seguimiento y llamadas desde los workers OCR/Office existentes, sin controller nuevo.",
+                      "dependsOn":  [
+                                        "MiApp.Models",
+                                        "MiApp.Repository",
+                                        "MiApp.Services"
+                                    ],
+                      "branch":  "scrum-433-agente-redactor-respuesta-indexacion",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/279",
+                                 "number":  279,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "51111746952",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "808c7436df022b53a98a90225b54a0f148a397a8",
+                                         "lastCheckedAtUtc":  "2026-12-22T16:52:47.350Z",
+                                         "errorCode":  "",
+                                         "nextAction":  "Api integrada con CI aprobada; continuar reconstrucción inmutable de Core.",
+                                         "validatedCommit":  "cf0723382b66f83c90ea4f21bb1437bb6c119af7"
+                                     },
+                      "merge":  {
+                                    "sha":  "2e342162fc6406c8a630c6b6ffba43cb0fc2c7a2",
+                                    "mergedAtUtc":  "2026-12-22T19:21:47Z"
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "DocuArchiCore",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Pruebas, runners reutilizados, documentación y coordinación de la reconstrucción final.",
+                      "dependsOn":  [
+                                        "MiApp.Models",
+                                        "MiApp.Repository",
+                                        "MiApp.Services",
+                                        "DocuArchi.Api"
+                                    ],
+                      "branch":  "scrum-433-agente-redactor-respuesta-indexacion",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/822",
+                                 "number":  822,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "full_reconstruct",
+                                         "runId":  "51162278142",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "DocuArchi.Api=2e342162fc6406c8a630c6b6ffba43cb0fc2c7a2;MiApp.Models=80ef130b6d8269de13663deed2429275430db209;MiApp.Repository=79fe934c705734be372f7243f0062ae31f6600f5;MiApp.Services=808c7436df022b53a98a90225b54a0f148a397a8",
+                                         "lastCheckedAtUtc":  "2026-12-22T20:48:32.429Z",
+                                         "errorCode":  "",
+                                         "nextAction":  "Integrado con CI aprobada; continuar archivo, entrega local y cierre Jira.",
+                                         "validatedCommit":  "4fb206524aba37f762680f0eb8b631bd71c14faa",
+                                         "attempts":  [
+                                                          {
+                                                              "runId":  "51150279241",
+                                                              "headSha":  "90ea524f23b33043bf750271d343fc5ee2c0f0d8",
+                                                              "conclusion":  "failure",
+                                                              "failureCode":  "GITHUB_JOB_OUTPUTS_TOO_LARGE",
+                                                              "reconstructionExecuted":  false
+                                                          }
+                                                      ],
+                                         "functionalSha":  "0b69d2b355a9dd5bf53579cb4d3f7ee0282e29bd",
+                                         "validationUnitId":  "sha256:b8c217055d2699e5949324c12160304a648a819d3d6bbad6ba4e500fb2aba991",
+                                         "manifestDigest":  "sha256:7cf9f2c51f3550e8b84a43594033d01a0c30aff1a8cf92b841e0eb995469e83f",
+                                         "previousValidatedRunId":  "51154627350",
+                                         "previousValidatedFunctionalSha":  "5b2f3f079d7be6226f0b04eed6e755900416ff95"
+                                     },
+                      "merge":  {
+                                    "sha":  "97e8943c6f336f5a721c7d430b7592badc3eeb5e",
+                                    "mergedAtUtc":  "2026-12-22T21:02:49Z"
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "merged",
+                      "localFunctionalCommit":  "0b69d2b355a9dd5bf53579cb4d3f7ee0282e29bd",
+                      "finalSnapshotCommitPending":  false
+                  },
+                  {
+                      "name":  "DocuArchiCore.Abstractions",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-433-agente-redactor-respuesta-indexacion",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Web",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-433-agente-redactor-respuesta-indexacion",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.DTOs",
+                      "impact":  "yes",
+                      "impactType":  "traceability_only",
+                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-433-agente-redactor-respuesta-indexacion",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  },
+                  {
+                      "name":  "MiApp.Services",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Caso de uso de indexación, disponibilidad persistida y envelopes internos compatibles con HTTP.",
+                      "dependsOn":  [
+                                        "MiApp.Models",
+                                        "MiApp.Repository"
+                                    ],
+                      "branch":  "scrum-433-agente-redactor-respuesta-indexacion",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/352",
+                                 "number":  352,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "51098693994",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "79fe934c705734be372f7243f0062ae31f6600f5",
+                                         "lastCheckedAtUtc":  "2026-12-22T15:52:30.161Z",
+                                         "errorCode":  "",
+                                         "nextAction":  "Services integrado con CI aprobada; continuar CI de Api.",
+                                         "validatedCommit":  "0a51b529a0900ea428b94953356a6ce60b4860de"
+                                     },
+                      "merge":  {
+                                    "sha":  "808c7436df022b53a98a90225b54a0f148a397a8",
+                                    "mergedAtUtc":  "2026-12-22T16:36:23Z"
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Repository",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Preparación durable acotada, referencias sin texto, tarea WF y consulta exacta de eventos.",
+                      "dependsOn":  [
+                                        "MiApp.Models"
+                                    ],
+                      "branch":  "scrum-433-agente-redactor-respuesta-indexacion",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/242",
+                                 "number":  242,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "51089395474",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "80ef130b6d8269de13663deed2429275430db209",
+                                         "lastCheckedAtUtc":  "2026-12-22T15:19:04.301Z",
+                                         "errorCode":  "",
+                                         "nextAction":  "Repository integrado con CI aprobada; continuar CI de Services.",
+                                         "validatedCommit":  "52e6c392c660fa554da904ab259c8e0c08c3ecb2"
+                                     },
+                      "merge":  {
+                                    "sha":  "79fe934c705734be372f7243f0062ae31f6600f5",
+                                    "mergedAtUtc":  "2026-12-22T15:38:10Z"
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Models",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Tipos internos de seguimiento y fencing de la proyección; sin cambios HTTP ni esquema SQL.",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-433-agente-redactor-respuesta-indexacion",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Models/pull/158",
+                                 "number":  158,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "51064610346",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-12-22T13:19:34.163Z",
+                                         "errorCode":  "",
+                                         "nextAction":  "Models integrado yCI del SHA validado aprobada; continuar con CI de Repository.",
+                                         "validatedCommit":  "63a190dbea0ac5af928f06aa7740c3f864b17c58"
+                                     },
+                      "merge":  {
+                                    "sha":  "80ef130b6d8269de13663deed2429275430db209",
+                                    "mergedAtUtc":  "2026-12-22T14:56:44Z"
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  }
+              ],
+    "dependencyResolution":  {
+                                 "schemaVersion":  "1.0",
+                                 "resolvedAtUtc":  "2026-12-18T22:51:15.4599404Z",
+                                 "source":  "opsxj:orchestrate:new",
+                                 "entries":  [
+
+                                             ]
+                             },
+    "localDelivery":  {
+                          "schemaVersion":  "1.0",
+                          "policy":  "required",
+                          "destination":  "catalog_primary_checkouts",
+                          "development":  "pending",
+                          "final":  "pending"
+                      },
+    "archive":  {
+                    "branch":  "archive/scrum-433-agente-redactor-respuesta-indexacion",
+                    "archiveCommitSha":  "",
+                    "commitSha":  "",
+                    "state":  "prepared",
+                    "prNumber":  "",
+                    "remoteVerifiedAtUtc":  "",
+                    "prUrl":  "",
+                    "worktreePath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj-archive\\scrum-433",
+                    "preparedAtUtc":  "2026-12-22T21:20:50.5688804Z"
+                },
+    "localTerminalActions41":  {
+                                   "completed":  true,
+                                   "source":  "orchestrate:publish -Resume readOnly ready y entrega técnica38",
+                                   "tasks":  "66/66",
+                                   "postValidationBookkeeping":  true
+                               }
+}

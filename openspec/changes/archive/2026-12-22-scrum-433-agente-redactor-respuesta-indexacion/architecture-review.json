@@ -1310,8 +1310,8 @@
       "sha256": "6f77e0b6d66c184b52aa7ef5d8fec3bbb38aa03aab87a931e359fb9c364cdf41"
     },
     "latestCommittedSourcesReport": {
-      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Cierre-Revision-Final/documentacion-local.json",
-      "sha256": "24e544e6e2fd706fdef286b51502bd0fa594a0e4611c88351751f10a54f23b8b"
+      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-Core/Unidad-Final-41/documentacion-local.json",
+      "sha256": "6854af2dc8ff1dc77e3b36778dbadd6a8175f2bfc2e1f355c5c5a316892aab0e"
     }
   },
   "officePreflight": {
@@ -1460,7 +1460,7 @@
   },
   "integrationProgress35": {
     "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Publicacion/estado-integracion.json",
-    "sha256": "4d7169148b9f777cf04325539e0c14cf76d8ab45a08f3101e62b6ca29446d42a"
+    "sha256": "22027b1cc134c7fd8dd704a7f166be36ebcdfd3fcd6b4dc1ee550a8294d9a4ac"
   },
   "modelsMerge36": {
     "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-MiApp.Models/merge-autorizado.json",
@@ -1655,16 +1655,37 @@
     "commit": "0b69d2b355a9dd5bf53579cb4d3f7ee0282e29bd",
     "sourceCodeIdenticalTo": "5b2f3f079d7be6226f0b04eed6e755900416ff95",
     "manifestPath": "openspec/changes/scrum-433-agente-redactor-respuesta-indexacion/build-manifest.json",
-    "status": "pending_remote_ci",
+    "status": "passed",
     "reason": "Cierre de tareas no terminales, evidencia y especificación del transporte; no cambia código ejecutable.",
-    "mergeApprovalPending": true
+    "mergeApprovalPending": true,
+    "runId": "51162278142"
   },
   "architectureApprovalScope41": {
     "status": "passed",
     "subjectCommit": "7d8882353308721f3028918215281c592b66e1ab",
     "executableSourcesIdenticalToValidatedUnit": "sha256:c371de1fe4ff1aa4c978b1c67d200bef57830135dd8f6a1dd0deaca076e1eae9",
     "review": "Implementación y documentación final contrastadas con evidencia HTTP/SQL/E2E real, DOC local, LEG117, ERR01..08 y CI completo de código. El cierre solo modifica Docs/OpenSpec; la revisión no autoriza merge ni declara aprobado el nuevo CI antes de ejecutarlo.",
-    "finalSnapshotCiPending": true,
+    "finalSnapshotCiPending": false,
     "mergeAuthorizationPending": true
+  },
+  "finalImmutableValidation41": {
+    "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-Core/Unidad-Final-41/resultado-ci.json",
+    "sha256": "b4f04369493ed5cc5e092ebb3a1e02ae5d2a100235fef09033fbda580312555e",
+    "attestation": {
+      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-Core/Unidad-Final-41/validation-attestation.json",
+      "sha256": "fe966302414907b4946911110131642ebe78b5ef215d16ab73a73129add2a59f"
+    },
+    "status": "passed",
+    "postValidationBookkeeping": true
+  },
+  "postValidationEvidence41": {
+    "localOnlyUntilArchive": true,
+    "status": "passed",
+    "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-Core/Unidad-Final-41/documentacion-local.json",
+    "sha256": "6854af2dc8ff1dc77e3b36778dbadd6a8175f2bfc2e1f355c5c5a316892aab0e"
+  },
+  "coreMerge42": {
+    "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Publicacion/merge-core.json",
+    "sha256": "74da0f404fc12b119543665f502145cb514a6278e159a09b3d73b506122fdec4"
   }
 }
