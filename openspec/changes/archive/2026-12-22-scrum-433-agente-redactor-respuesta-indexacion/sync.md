@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-433`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | Registro scoped de los nuevos servicios y repositorios en la extensión del módulo. | pending | https://github.com/miguelurueta/DocuArchi.Api/pull/279 | pending | merged |
-| DocuArchiCore | yes | implementation_required | Pruebas, runners reutilizados, documentación y coordinación de la reconstrucción final. | completed | https://github.com/miguelurueta/DocuArchiCore/pull/822 | pending | ci_pending |
+| DocuArchi.Api | yes | implementation_required | Registro scoped de los nuevos servicios y repositorios en la extensión del módulo. | pending | https://github.com/miguelurueta/DocuArchi.Api/pull/279 | done | archived |
+| DocuArchiCore | yes | implementation_required | Pruebas, runners reutilizados, documentación y coordinación de la reconstrucción final. | completed | https://github.com/miguelurueta/DocuArchiCore/pull/822 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | Caso de uso de indexación, disponibilidad persistida y envelopes internos compatibles con HTTP. | pending | https://github.com/miguelurueta/MiApp.Services/pull/352 | pending | merged |
-| MiApp.Repository | yes | implementation_required | Preparación durable acotada, referencias sin texto, tarea WF y consulta exacta de eventos. | pending | https://github.com/miguelurueta/MiApp.Repository/pull/242 | pending | merged |
-| MiApp.Models | yes | implementation_required | Tipos internos de seguimiento y fencing, proyección compatible e identidad por procesador; cuatro fuentes productivas revisadas. | pending | https://github.com/miguelurueta/MiApp.Models/pull/158 | pending | merged |
+| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | done | archived |
+| MiApp.Services | yes | implementation_required | Caso de uso de indexación, disponibilidad persistida y envelopes internos compatibles con HTTP. | pending | https://github.com/miguelurueta/MiApp.Services/pull/352 | done | archived |
+| MiApp.Repository | yes | implementation_required | Preparación durable acotada, referencias sin texto, tarea WF y consulta exacta de eventos. | pending | https://github.com/miguelurueta/MiApp.Repository/pull/242 | done | archived |
+| MiApp.Models | yes | implementation_required | Tipos internos de seguimiento y fencing, proyección compatible e identidad por procesador; cuatro fuentes productivas revisadas. | pending | https://github.com/miguelurueta/MiApp.Models/pull/158 | done | archived |
 
 ## Operating Rule
 

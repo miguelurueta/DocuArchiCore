@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "flowRunId":  "e1d9745a3a694a0a82e47bc039896d18",
+    "issueKey":  "SCRUM-433",
+    "changeName":  "scrum-433-agente-redactor-respuesta-indexacion",
+    "capturedAtUtc":  "2026-12-22T21:20:50.6062466Z",
+    "phases":  {
+                   "planning":  {
+                                    "state":  "observed",
+                                    "startedAtUtc":  "2026-12-18T22:51:15.5312601Z",
+                                    "completedAtUtc":  "2026-12-22T21:20:50.6062466Z",
+                                    "durationMs":  0,
+                                    "source":  "orchestration-state"
+                                },
+                   "publication":  {
+                                       "state":  "observed",
+                                       "startedAtUtc":  "2026-12-18T22:51:15.5312601Z",
+                                       "completedAtUtc":  "2026-12-22T21:20:50.6062466Z",
+                                       "durationMs":  0,
+                                       "source":  "orchestration-state"
+                                   },
+                   "dependencyWait":  {
+                                          "state":  "not_measured",
+                                          "startedAtUtc":  "",
+                                          "completedAtUtc":  "",
+                                          "durationMs":  0,
+                                          "source":  "not_available"
+                                      },
+                   "ci":  {
+                              "state":  "pending",
+                              "startedAtUtc":  "2026-12-22T21:20:50.6062466Z",
+                              "completedAtUtc":  "",
+                              "durationMs":  0,
+                              "source":  "github_checks"
+                          },
+                   "merge":  {
+                                 "state":  "pending",
+                                 "startedAtUtc":  "",
+                                 "completedAtUtc":  "",
+                                 "durationMs":  0,
+                                 "source":  "github_pull_request"
+                             },
+                   "evidence":  {
+                                    "state":  "completed",
+                                    "startedAtUtc":  "2026-12-22T21:20:50.6062466Z",
+                                    "completedAtUtc":  "2026-12-22T21:20:50.6062466Z",
+                                    "durationMs":  0,
+                                    "source":  "validation-evidence.json"
+                                },
+                   "archive":  {
+                                   "state":  "prepared",
+                                   "startedAtUtc":  "2026-12-22T21:12:11.4933091Z",
+                                   "completedAtUtc":  "2026-12-22T21:20:50.6062466Z",
+                                   "durationMs":  519113,
+                                   "source":  "opsxj"
+                               },
+                   "jira":  {
+                                "state":  "pending_remote_verification",
+                                "startedAtUtc":  "",
+                                "completedAtUtc":  "",
+                                "durationMs":  0,
+                                "source":  "jira"
+                            }
+               }
+}
