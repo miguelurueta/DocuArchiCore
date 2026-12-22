@@ -4,69 +4,21 @@
   "issueKey": "SCRUM-433",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-12-21T16:09:46.049Z",
+  "reviewedAtUtc": "2026-12-22T20:28:10.194Z",
   "reviewedBy": "Codex",
-  "commitSha": "ebd3ba2c071e2e5d56d53c9cc5c9584f4c37b578",
-  "status": "blocked",
+  "commitSha": "7d8882353308721f3028918215281c592b66e1ab",
+  "status": "passed",
   "requiredE2E": true,
-  "workingTreeReview": true,
-  "immutableCommitReviewPending": true,
+  "workingTreeReview": false,
+  "immutableCommitReviewPending": false,
   "satelliteHeads": {
-    "DocuArchiCore": "ebd3ba2c071e2e5d56d53c9cc5c9584f4c37b578",
+    "DocuArchiCore": "7d8882353308721f3028918215281c592b66e1ab",
     "MiApp.Repository": "52e6c392c660fa554da904ab259c8e0c08c3ecb2",
     "MiApp.Services": "0a51b529a0900ea428b94953356a6ce60b4860de",
     "DocuArchi.Api": "cf0723382b66f83c90ea4f21bb1437bb6c119af7",
     "MiApp.Models": "63a190dbea0ac5af928f06aa7740c3f864b17c58"
   },
-  "findings": [
-    {
-      "id": "433-ADMISION",
-      "severity": "blocking",
-      "task": "9.4",
-      "description": "Admisión y seguimiento durable en la transacción del índice; workers OCR/Office existentes reservan/revalidan/reconcilian. E2E real acredita recuperación automática OCR del contexto30/evento254; integración inicial de productores pertenece a454.",
-      "status": "passed",
-      "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/21-Admision-Y-Reconciliacion.md"
-    },
-    {
-      "id": "433-INVALIDACION",
-      "severity": "blocking",
-      "task": "9.9",
-      "description": "Aceptación9.9completa localmente: duplicados/tardíos y CAS en30,reemplazo/borrado efectivos en33ydesvinculación/revocación en35con datos reales .NET. Caso35:6HTTP,SQL de precondición explícito yreversible,contexto43revisiones5→6→7→8→9,403yretirada de referencias por permiso actual,4referencias recuperadas y6archivos intactos. SQL independiente/132focales/3guardas aprobados. No certifica API productora/454ni CI/commits finales.",
-      "status": "passed",
-      "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/35-Aceptacion-Desvinculacion-Y-Revocacion-DotNet.md"
-    },
-    {
-      "id": "433-LOG",
-      "severity": "required",
-      "task": "9.12",
-      "description": "Cobertura completa en log de commit, decisiones documentales en Debug y referencias opacas; 33 pruebas focales y 235 regresiones aprobadas. Evidencia local de working tree; no aprobación integral ni CI.",
-      "status": "passed",
-      "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/20-Observabilidad-Indexador.md"
-    },
-    {
-      "id": "433-CI",
-      "severity": "blocking",
-      "task": "9.12",
-      "description": "CI de los cuatro satélites y unidad Core c371de1f aprobadas, con siete revisiones materializadas y cuatro perfiles/gate. Primer fallo de outputs corregido por 9.15 y conservado. Snapshot posterior de cierre pendiente de validación por política inmutable.",
-      "status": "passed"
-    },
-    {
-      "id": "433-RESPUESTA-CAMPOS",
-      "task": "9.14",
-      "status": "passed",
-      "severity": "required",
-      "description": "SELECT de cuatro columnas; Services descarta metadata legacy en resolución/revalidación/identidad. 222 regresiones, LEG46 y E2E con referencias Workflow explícitas aprobados; evidencia de working tree, no cierre/CI del SCRUM.",
-      "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/18-Campos-Validos-Respuesta.md"
-    },
-    {
-      "id": "433-OFFICE-PERFIL",
-      "severity": "blocking",
-      "status": "passed",
-      "task": "9.8",
-      "description": "Office8019 y multiarchivo8258/8259 acreditados. Acompañantes de cuatro/cinco dígitos, versión/referencias por archivo e índice parcial conservador; SQL independiente y replay sin nuevos trabajos.",
-      "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/27-Validacion-Multiarchivo-Real.md"
-    }
-  ],
+  "findings": [],
   "e2eEvidence": {
     "status": "passed",
     "command": "node Tools/e2e-agent/run-scrum509-existing-data.cjs --live --authorized-shared-test --scrum433 --multipagina",
@@ -1227,6 +1179,65 @@
       "task": "9.13",
       "description": "Página real acreditada en OCR, lector común e índice: PDF9702 de cuatro páginas, contexto24/Workflow832, jobs136/137, SQL independiente e idempotencia con política deshabilitada.",
       "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/19-Resultado-E2E-Multipagina-Hasta-Indice.md"
+    },
+    {
+      "id": "433-ADMISION",
+      "severity": "blocking",
+      "task": "9.4",
+      "description": "Admisión y seguimiento durable en la transacción del índice; workers OCR/Office existentes reservan/revalidan/reconcilian. E2E real acredita recuperación automática OCR del contexto30/evento254; integración inicial de productores pertenece a454.",
+      "status": "passed",
+      "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/21-Admision-Y-Reconciliacion.md",
+      "resolvedAtUtc": "2026-12-22T20:28:10.194Z",
+      "resolution": "Código, prueba y evidencia del requisito contrastados; CI de las fuentes aprobada. Se conserva severidad histórica y límites de aceptación."
+    },
+    {
+      "id": "433-INVALIDACION",
+      "severity": "blocking",
+      "task": "9.9",
+      "description": "Aceptación9.9completa localmente: duplicados/tardíos y CAS en30,reemplazo/borrado efectivos en33ydesvinculación/revocación en35con datos reales .NET. Caso35:6HTTP,SQL de precondición explícito yreversible,contexto43revisiones5→6→7→8→9,403yretirada de referencias por permiso actual,4referencias recuperadas y6archivos intactos. SQL independiente/132focales/3guardas aprobados. No certifica API productora/454ni CI/commits finales.",
+      "status": "passed",
+      "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/35-Aceptacion-Desvinculacion-Y-Revocacion-DotNet.md",
+      "resolvedAtUtc": "2026-12-22T20:28:10.194Z",
+      "resolution": "Código, prueba y evidencia del requisito contrastados; CI de las fuentes aprobada. Se conserva severidad histórica y límites de aceptación."
+    },
+    {
+      "id": "433-LOG",
+      "severity": "required",
+      "task": "9.12",
+      "description": "Cobertura completa en log de commit, decisiones documentales en Debug y referencias opacas; 33 pruebas focales y 235 regresiones aprobadas. Evidencia local de working tree; no aprobación integral ni CI.",
+      "status": "passed",
+      "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/20-Observabilidad-Indexador.md",
+      "resolvedAtUtc": "2026-12-22T20:28:10.194Z",
+      "resolution": "Código, prueba y evidencia del requisito contrastados; CI de las fuentes aprobada. Se conserva severidad histórica y límites de aceptación."
+    },
+    {
+      "id": "433-CI",
+      "severity": "blocking",
+      "task": "9.12",
+      "description": "CI de los cuatro satélites y unidad Core c371de1f aprobadas, con siete revisiones materializadas y cuatro perfiles/gate. Primer fallo de outputs corregido por 9.15 y conservado. Snapshot posterior de cierre pendiente de validación por política inmutable.",
+      "status": "passed",
+      "resolvedAtUtc": "2026-12-22T20:28:10.194Z",
+      "resolution": "Código, prueba y evidencia del requisito contrastados; CI de las fuentes aprobada. Se conserva severidad histórica y límites de aceptación."
+    },
+    {
+      "id": "433-RESPUESTA-CAMPOS",
+      "task": "9.14",
+      "status": "passed",
+      "severity": "required",
+      "description": "SELECT de cuatro columnas; Services descarta metadata legacy en resolución/revalidación/identidad. 222 regresiones, LEG46 y E2E con referencias Workflow explícitas aprobados; evidencia de working tree, no cierre/CI del SCRUM.",
+      "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/18-Campos-Validos-Respuesta.md",
+      "resolvedAtUtc": "2026-12-22T20:28:10.194Z",
+      "resolution": "Código, prueba y evidencia del requisito contrastados; CI de las fuentes aprobada. Se conserva severidad histórica y límites de aceptación."
+    },
+    {
+      "id": "433-OFFICE-PERFIL",
+      "severity": "blocking",
+      "status": "passed",
+      "task": "9.8",
+      "description": "Office8019 y multiarchivo8258/8259 acreditados. Acompañantes de cuatro/cinco dígitos, versión/referencias por archivo e índice parcial conservador; SQL independiente y replay sin nuevos trabajos.",
+      "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/27-Validacion-Multiarchivo-Real.md",
+      "resolvedAtUtc": "2026-12-22T20:28:10.194Z",
+      "resolution": "Código, prueba y evidencia del requisito contrastados; CI de las fuentes aprobada. Se conserva severidad histórica y límites de aceptación."
     }
   ],
   "pageProvenanceEvidence": {
@@ -1637,7 +1648,8 @@
       "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Cierre-Revision-Final/identidad-codigo-validado.json",
       "sha256": "801fe301469203861dae66573bc83e8bfdaa1f174004ab2ce48f9997ba9531e2"
     },
-    "finalCommitBindingPending": true
+    "finalCommitBindingPending": false,
+    "boundCommit": "7d8882353308721f3028918215281c592b66e1ab"
   },
   "coreFinalSnapshotCandidate41": {
     "commit": "0b69d2b355a9dd5bf53579cb4d3f7ee0282e29bd",
@@ -1646,5 +1658,13 @@
     "status": "pending_remote_ci",
     "reason": "Cierre de tareas no terminales, evidencia y especificación del transporte; no cambia código ejecutable.",
     "mergeApprovalPending": true
+  },
+  "architectureApprovalScope41": {
+    "status": "passed",
+    "subjectCommit": "7d8882353308721f3028918215281c592b66e1ab",
+    "executableSourcesIdenticalToValidatedUnit": "sha256:c371de1fe4ff1aa4c978b1c67d200bef57830135dd8f6a1dd0deaca076e1eae9",
+    "review": "Implementación y documentación final contrastadas con evidencia HTTP/SQL/E2E real, DOC local, LEG117, ERR01..08 y CI completo de código. El cierre solo modifica Docs/OpenSpec; la revisión no autoriza merge ni declara aprobado el nuevo CI antes de ejecutarlo.",
+    "finalSnapshotCiPending": true,
+    "mergeAuthorizationPending": true
   }
 }
