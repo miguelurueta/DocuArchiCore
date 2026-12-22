@@ -1,0 +1,754 @@
+{
+  "status": "passed",
+  "repositories": [
+    {
+      "name": "MiApp.Repository",
+      "baseSha": "224d8fbf09b1a069317e466d935818ea8f5ceb30",
+      "head": "52e6c392c660fa554da904ab259c8e0c08c3ecb2"
+    },
+    {
+      "name": "MiApp.Services",
+      "baseSha": "d46f8481e89e9206aae79fe17348304539d7068c",
+      "head": "0a51b529a0900ea428b94953356a6ce60b4860de"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "baseSha": "3c3ab157dbfb39736f8a01b08bd9dc1f5a34f813",
+      "head": "cf0723382b66f83c90ea4f21bb1437bb6c119af7"
+    },
+    {
+      "name": "DocuArchiCore",
+      "baseSha": "1238f9d6869456bab7fa85ad1740ca0521ddf480",
+      "head": "ebd3ba2c071e2e5d56d53c9cc5c9584f4c37b578"
+    },
+    {
+      "name": "MiApp.Models",
+      "baseSha": "70ea266f8167b74fb654b87640e9ec8b5de213e5",
+      "head": "63a190dbea0ac5af928f06aa7740c3f864b17c58"
+    }
+  ],
+  "members": [
+    {
+      "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/PreparacionDocumentoProcesamientoRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IPreparacionDocumentoProcesamientoRepository.ConsultarPreparacionDocumentoAsync`0(:StorageProcessingIdentity,:string,:CancellationToken)",
+      "sourceHash": "16d394d54cb2398c12d61aeb9777cd928c935421a992e8c76d4c4b1ed82b2f99",
+      "nombre": "ConsultarPreparacionDocumentoAsync",
+      "line": 13
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/PreparacionDocumentoProcesamientoRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IPreparacionDocumentoProcesamientoRepository.SolicitarPreparacionDocumentoAsync`0(:StorageProcessingIdentity,:string,:int,:string,:CancellationToken)",
+      "sourceHash": "8b0f478bad286978bc69e99aa643074d13713142aa14e3566132ecb28cd3976b",
+      "nombre": "SolicitarPreparacionDocumentoAsync",
+      "line": 23
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/PreparacionDocumentoProcesamientoRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.PreparacionDocumentoProcesamientoRepository.primary(:StorageProcessingStore)",
+      "sourceHash": "0e402c43317fea40ba4064c8d017fbd59888e40b1b263dfd17f386d18c649b73",
+      "nombre": "PreparacionDocumentoProcesamientoRepository",
+      "line": 29
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/PreparacionDocumentoProcesamientoRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.PreparacionDocumentoProcesamientoRepository.ConsultarPreparacionDocumentoAsync`0(:StorageProcessingIdentity,:string,:CancellationToken)",
+      "sourceHash": "8de06c04268693f5992e8ba51a7ca250b0fc165b58e8fd2cb6788752b1ef86e6",
+      "nombre": "ConsultarPreparacionDocumentoAsync",
+      "line": 36
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/PreparacionDocumentoProcesamientoRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.PreparacionDocumentoProcesamientoRepository.CoincidirIdentidadDemanda`0(:string,:byte[])",
+      "sourceHash": "1c20de182e558ddfa1752e596dd6164246f9183770d202b2958bf824f68ca92e",
+      "nombre": "CoincidirIdentidadDemanda",
+      "line": 59
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/PreparacionDocumentoProcesamientoRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.PreparacionDocumentoProcesamientoRepository.SolicitarPreparacionDocumentoAsync`0(:StorageProcessingIdentity,:string,:int,:string,:CancellationToken)",
+      "sourceHash": "d2ffec226e870e4a63c91dad91396f01a8e6bc51a706fb4e7ae0713192eb91cf",
+      "nombre": "SolicitarPreparacionDocumentoAsync",
+      "line": 72
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeReadRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingAdministrativeReadRepository.ConsultarPerfilOfficeConfiguradoAsync`0(:StorageProcessingScope,:string,:CancellationToken)",
+      "sourceHash": "05a77bef9d4dfd6e9ae50126c46069e40d48b18784580148bf5c534c9142b653",
+      "nombre": "ConsultarPerfilOfficeConfiguradoAsync",
+      "line": 48
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeReadRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingAdministrativeReadRepository.ConsultarMotorOfficeConfiguradoAsync`0(:StorageProcessingScope,:long,:CancellationToken)",
+      "sourceHash": "82bdae06ce2118f684c73898a62fc77c7666c12c65ba5d4abff00a3e097118ef",
+      "nombre": "ConsultarMotorOfficeConfiguradoAsync",
+      "line": 55
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeReadRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdministrativeReadRepository.primary(:StorageProcessingStore)",
+      "sourceHash": "1d9d56235726f5b80e6c8b70ebb71260db8974f4c400009c681183d3fa4485b6",
+      "nombre": "StorageProcessingAdministrativeReadRepository",
+      "line": 60
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeReadRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdministrativeReadRepository.ConsultarPerfilOfficeConfiguradoAsync`0(:StorageProcessingScope,:string,:CancellationToken)",
+      "sourceHash": "c3de0035ee0d8ed8279f7e754c5838b6680ec55645808f7a23da6c1411eb11d8",
+      "nombre": "ConsultarPerfilOfficeConfiguradoAsync",
+      "line": 132
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeReadRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdministrativeReadRepository.ConsultarMotorOfficeConfiguradoAsync`0(:StorageProcessingScope,:long,:CancellationToken)",
+      "sourceHash": "ad4184382d73c83f46b09e30dfd9e8ed69e6d07e28079910c6f7fc5898b3f082",
+      "nombre": "ConsultarMotorOfficeConfiguradoAsync",
+      "line": 143
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatchRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingDispatchRepository.RetryFailedChildAsync`0(:StorageProcessingClaim,:long,:int,:int,:CancellationToken)",
+      "sourceHash": "3b53d847fdafd97362bb98fd208f99c392062ad149c67b8dc1ae38805f8eea81",
+      "nombre": "RetryFailedChildAsync",
+      "line": 43
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatchRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingDispatchRepository.PerfilBloqueado.primary(:OcrProfileConfig?,:OcrEngineConfig?,:OfficeProfileConfig?,:OfficeEngineConfig?)",
+      "sourceHash": "33007d75b4c877f57481d3a42014585b1f5c7e55f20f868a5d88409c84de97d5",
+      "nombre": "PerfilBloqueado",
+      "line": 118
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatchRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingDispatchRepository.PerfilBloqueado.CalcularVersionPerfil`0(:ulong?,:int?)",
+      "sourceHash": "d5baa53b74931748d3a3cbfaff4e55c5cb472739df2a74f5cd2884d3f51e828c",
+      "nombre": "CalcularVersionPerfil",
+      "line": 134
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatchRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingDispatchRepository.ConsultarProcesadorIntencion`0(:StorageProcessingIntent)",
+      "sourceHash": "b37398fcf69e3d24af65ee318d3fa3d4e51f369c24c16fcf296b71ee23d6caff",
+      "nombre": "ConsultarProcesadorIntencion",
+      "line": 142
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatchRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingDispatchRepository.BloquearPerfilProcesamientoAsync`0(:StorageProcessingStore.Session,:string,:string?)",
+      "sourceHash": "c373d422140d22912f45c1cb29b4e897e51af8b34ca2cf55b556b139381bd1a0",
+      "nombre": "BloquearPerfilProcesamientoAsync",
+      "line": 154
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatchRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingDispatchRepository.CoincidePoliticaPerfilAsync`0(:StorageProcessingStore.Session,:StorageProcessingIdentity,:StorageProcessingEffectivePolicy,:PerfilBloqueado,:bool)",
+      "sourceHash": "ea938568fdadcf71d86cdd7a173e7bbe16084b4220fdd9f88384bfcf95d9516d",
+      "nombre": "CoincidePoliticaPerfilAsync",
+      "line": 179
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatchRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingDispatchRepository.ClaimAsync`0(:StorageProcessingIdentity,:long,:long,:StorageProcessingEffectivePolicy,:string,:int,:int,:CancellationToken)",
+      "sourceHash": "c71e6ea4e5bfc137e1f8ca241038b9b7c3394c39f28aeee729a22c15449f768f",
+      "nombre": "ClaimAsync",
+      "line": 215
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatchRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingDispatchRepository.CreateAsync`0(:StorageProcessingClaim,:StorageProcessingManifestFile,:DocumentProcessingJob,:OcrJob?,:OfficeJob?,:CancellationToken)",
+      "sourceHash": "e060d98196f23334975d796ff32e0ac6d6021d60e6a258d2add492b07a01a72d",
+      "nombre": "CreateAsync",
+      "line": 351
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingIntentRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingIntentRepository.RegisterEnlistedAsync`0(:StorageProcessingAdmission,:string,:IDbConnection,:IDbTransaction,:CancellationToken)",
+      "sourceHash": "0ad54a4fc8572bf817b3eba859e5dff3e2ec9bf8ac50b1df0f052e46df6b7735",
+      "nombre": "RegisterEnlistedAsync",
+      "line": 43
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingTextQueryRepository.ConsultarReferenciasFragmentosAsync`0(:StorageProcessingIdentity,:long,:long,:long,:string,:int,:CancellationToken)",
+      "sourceHash": "028f713532a399450a3f0dc06ec7297799aeba82fa592d6767628f89702283fc",
+      "nombre": "ConsultarReferenciasFragmentosAsync",
+      "line": 51
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryRepository.cs:MiApp.Repository.Repositorio.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingTextQueryRepository.ConsultarReferenciasFragmentosAsync`0(:StorageProcessingIdentity,:long,:long,:long,:string,:int,:CancellationToken)",
+      "sourceHash": "b0e1234c2da07e51116dabdf9027a48a9ea02b9d4bd8c48ee8c666b2c5c1466b",
+      "nombre": "ConsultarReferenciasFragmentosAsync",
+      "line": 68
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/ActorIndexacionSolicitudRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.IActorIndexacionSolicitudRepository.ConsultarActorVigenteAsync`0(:StorageProcessingScope,:SolicitudSeguimientoIndexacion,:CancellationToken)",
+      "sourceHash": "dc310b77d3b5db7e6fbe921f37c73977d4e087a3093930a9132c0f0535f335ad",
+      "nombre": "ConsultarActorVigenteAsync",
+      "line": 16
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/ActorIndexacionSolicitudRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.ActorIndexacionSolicitudRepository.primary(:IDapperCrudEngine)",
+      "sourceHash": "ac9d02eff53885bc8817caf9ebe4ea5d1c451a773339d0ccb57a6b027436b07a",
+      "nombre": "ActorIndexacionSolicitudRepository",
+      "line": 21
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/ActorIndexacionSolicitudRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.ActorIndexacionSolicitudRepository.ConsultarActorVigenteAsync`0(:StorageProcessingScope,:SolicitudSeguimientoIndexacion,:CancellationToken)",
+      "sourceHash": "0a968703afe022cf76437d1d967da41f422a14d8e292da91d5ca557c358de365",
+      "nombre": "ConsultarActorVigenteAsync",
+      "line": 54
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/ActorIndexacionSolicitudRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.ActorIndexacionSolicitudRepository.ConsultarFilaUnicaAsync`1(:QueryOptions,:CancellationToken)",
+      "sourceHash": "cd9d79d87c444a835c961d0faf0ee226a585f67ed8c97e5f83df9d4503531a3d",
+      "nombre": "ConsultarFilaUnicaAsync",
+      "line": 98
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/PersistenciaContextoSolicitud.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.PersistenciaContextoSolicitud.Sesion.ObtenerHoraServidorAsync`0()",
+      "sourceHash": "b3b8dc7f2332e0b01a01ce73e587359e3ff63ee709b5326370dd766f92441201",
+      "nombre": "ObtenerHoraServidorAsync",
+      "line": 112
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/PersistenciaContextoSolicitud.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.PersistenciaContextoSolicitud.Sesion.ConsultarSeguimientoVencidoAsync`0()",
+      "sourceHash": "03ed95489bb2949bb497b70b0e3dcd6fc96da1aafd8bd9ac9487a3b4b6fffb98",
+      "nombre": "ConsultarSeguimientoVencidoAsync",
+      "line": 125
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/PersistenciaContextoSolicitud.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.PersistenciaContextoSolicitud.Sesion.ActualizarEventoSeguimientoAsync`0(:SolicitudEventoFila)",
+      "sourceHash": "409fea5883e70b8d9f269caed38992738eb4b639f72b94accb6b2f4b6f24e115",
+      "nombre": "ActualizarEventoSeguimientoAsync",
+      "line": 141
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/ReferenciaTareaIndexacionRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.IReferenciaTareaIndexacionRepository.ConsultarRadicadoTareaAsync`0(:int,:int,:string,:CancellationToken)",
+      "sourceHash": "d9556f1fb5400d96a61583ee3e3f425e879723e52e739fa751b5ae210ad135bb",
+      "nombre": "ConsultarRadicadoTareaAsync",
+      "line": 16
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/ReferenciaTareaIndexacionRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.ReferenciaTareaIndexacionRepository.primary(:IDapperCrudEngine)",
+      "sourceHash": "089d2d194a4db5e29b205f445d61b72c09e83024b73d273964fecef108c1f30b",
+      "nombre": "ReferenciaTareaIndexacionRepository",
+      "line": 21
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/ReferenciaTareaIndexacionRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.ReferenciaTareaIndexacionRepository.ConsultarRadicadoTareaAsync`0(:int,:int,:string,:CancellationToken)",
+      "sourceHash": "e0b84370ed4125a0c773e57a5c4c298be19e415e7d73356b8c5691be0fd30be2",
+      "nombre": "ConsultarRadicadoTareaAsync",
+      "line": 32
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SeguimientoIndexacionSolicitudRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.ISeguimientoIndexacionSolicitudRepository.ReservarSiguienteAsync`0(:StorageProcessingScope,:string,:CancellationToken)",
+      "sourceHash": "ba0555fb385d58af1acc0db71424d6627d587e001adf36dafd83c5d3de43ef18",
+      "nombre": "ReservarSiguienteAsync",
+      "line": 17
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SeguimientoIndexacionSolicitudRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.ISeguimientoIndexacionSolicitudRepository.RegistrarFalloAsync`0(:StorageProcessingScope,:SolicitudTrabajoIndexacion,:bool,:CancellationToken)",
+      "sourceHash": "d8a1529e4e14111e20dcaf50218fd2d58f61af7ed04c6d320029184169025435",
+      "nombre": "RegistrarFalloAsync",
+      "line": 25
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SeguimientoIndexacionSolicitudRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SeguimientoIndexacionSolicitudRepository.primary(:IDbConnectionFactory,:IDapperCrudEngine)",
+      "sourceHash": "dab474c6aabeb821489f650109006ee9359c8879c4163afaee62b5169e076221",
+      "nombre": "SeguimientoIndexacionSolicitudRepository",
+      "line": 31
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SeguimientoIndexacionSolicitudRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SeguimientoIndexacionSolicitudRepository.ReservarSiguienteAsync`0(:StorageProcessingScope,:string,:CancellationToken)",
+      "sourceHash": "0b625e572443719028baa150e3a6835953a6d2d88db05b92b55ccc4c5a878a48",
+      "nombre": "ReservarSiguienteAsync",
+      "line": 50
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SeguimientoIndexacionSolicitudRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SeguimientoIndexacionSolicitudRepository.RegistrarFalloAsync`0(:StorageProcessingScope,:SolicitudTrabajoIndexacion,:bool,:CancellationToken)",
+      "sourceHash": "fa83246109023f7eb6fa261b1dec1a51b696971e561fca769bdf3d74acfabf2b",
+      "nombre": "RegistrarFalloAsync",
+      "line": 82
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SeguimientoIndexacionSolicitudRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SeguimientoIndexacionSolicitudRepository.GuardarSeguimientoEnTransaccionAsync`0(:PersistenciaContextoSolicitud.Sesion,:StorageProcessingScope,:SolicitudContextoFila,:SolicitudSeguimientoIndexacion,:SolicitudLeaseIndexacion?)",
+      "sourceHash": "1b34b08f77231e69d61222e8864054600315f8dce8a0c4a7f357cc9f8ef8a2d0",
+      "nombre": "GuardarSeguimientoEnTransaccionAsync",
+      "line": 111
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SeguimientoIndexacionSolicitudRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SeguimientoIndexacionSolicitudRepository.LeerCargaSeguimiento`0(:SolicitudEventoFila,:StorageProcessingScope)",
+      "sourceHash": "0b41dbfb12bc4f2e347b354828af4b3a27a215c5e074b59b29fc0c0cdcdab02b",
+      "nombre": "LeerCargaSeguimiento",
+      "line": 155
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextEventRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.ISolicitudDocumentalContextEventRepository.ConsultarEventoOrigenAsync`0(:StorageProcessingScope,:string,:string,:CancellationToken)",
+      "sourceHash": "11e15e4019186f3e94cc683abf9658f2abf826af072a8bc67fad8dc6c8c79022",
+      "nombre": "ConsultarEventoOrigenAsync",
+      "line": 33
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextEventRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextEventRepository.ConsultarEventoOrigenAsync`0(:StorageProcessingScope,:string,:string,:CancellationToken)",
+      "sourceHash": "a7b7a015268d093f5a6d6257ea7a29942fcd5cd4463b738a76d97a8980103ccf",
+      "nombre": "ConsultarEventoOrigenAsync",
+      "line": 47
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextEventRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextEventRepository.ConsultarCheckpointInternoAsync`0(:PersistenciaContextoSolicitud.Sesion,:StorageProcessingScope,:string,:string,:string)",
+      "sourceHash": "510fc01525a33f2b2a941234d76edd4e4fdccc7b18b3ff901592f8e7f15bfed1",
+      "nombre": "ConsultarCheckpointInternoAsync",
+      "line": 92
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextIndexRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextIndexRepository.GuardarLoteAsync`0(:PersistenciaContextoSolicitud.Sesion,:StorageProcessingScope,:SolicitudContextoProyeccion)",
+      "sourceHash": "50cb6ada750152064632336533a68b096f95324dc0563b40fb930c4f52ea810c",
+      "nombre": "GuardarLoteAsync",
+      "line": 74
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextIndexRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextIndexRepository.InvalidarContextoSeguimientoAsync`0(:PersistenciaContextoSolicitud.Sesion,:StorageProcessingScope,:string,:string,:DateTime,:string)",
+      "sourceHash": "d4ed860cfff687f2caca022f03d396d92cff0c4e260dde10a5c2d8850a544b7b",
+      "nombre": "InvalidarContextoSeguimientoAsync",
+      "line": 145
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextRepository.ConsultarContextosRespuestaAsync`0(:string?,:long?,:string,:CancellationToken)",
+      "sourceHash": "5f3755e274e92f9830cd57620da4759f1c90dda728f4fb048e2503fa46285832",
+      "nombre": "ConsultarContextosRespuestaAsync",
+      "line": 30
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/Core/DocumentProcessingOcrJobProcessor.cs:MiApp.Services.Service.DocumentProcessing.Core.DocumentProcessingOcrJobProcessor.ProcessAsync`0(:OcrWorkerExecutionRequest,:CancellationToken)",
+      "sourceHash": "749946707ca867f809bec1576efe5ce628c18826b228d3c03dd8917777e234e9",
+      "nombre": "ProcessAsync",
+      "line": 34
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/DisponibilidadPersistidaProcesamientoService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.ReferenciaFragmentoComun.primary(:string,:string,:int?,:int)",
+      "sourceHash": "7974469fabaedfa82121ae439bdb7c73c93e4fc7cf53c8ae7e84b7c3632ef930",
+      "nombre": "ReferenciaFragmentoComun",
+      "line": 13
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/DisponibilidadPersistidaProcesamientoService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.DisponibilidadPersistidaDocumento.primary(:string,:string?,:string?,:string?,:IReadOnlyList<ReferenciaFragmentoComun>,:bool,:string)",
+      "sourceHash": "8468c2d042797c719b1be446065045a48becbc384b17232ab00c0c2edbcf631a",
+      "nombre": "DisponibilidadPersistidaDocumento",
+      "line": 23
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/DisponibilidadPersistidaProcesamientoService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IDisponibilidadPersistidaProcesamientoService.ConsultarDisponibilidadPersistidaAsync`0(:StorageProcessingIdentity,:int,:CancellationToken)",
+      "sourceHash": "445082d1635f9c9867542cee69ed4162ad5f69d3a80aa21e58a945e1a9f54a0d",
+      "nombre": "ConsultarDisponibilidadPersistidaAsync",
+      "line": 34
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/DisponibilidadPersistidaProcesamientoService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.DisponibilidadPersistidaProcesamientoService.primary(:IStorageProcessingIntentRepository,:IStorageProcessingPolicyRepository,:IStorageProcessingDispatchRepository,:IDocumentProcessingRepository,:IStorageProcessingTextQueryRepository,:IOptions<StorageProcessingOptions>,:IPreparacionDocumentoProcesamientoRepository)",
+      "sourceHash": "3965b6e9de61ea1d518fc6a1e55fbf9a1a06d417baeacbb0c246f09df25d90db",
+      "nombre": "DisponibilidadPersistidaProcesamientoService",
+      "line": 46
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/DisponibilidadPersistidaProcesamientoService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.DisponibilidadPersistidaProcesamientoService.ConsultarDisponibilidadPersistidaAsync`0(:StorageProcessingIdentity,:int,:CancellationToken)",
+      "sourceHash": "f1208a7928d495ed35677a1928d4901c226bf97b1d1784b9aa616c7fbe9e9ab8",
+      "nombre": "ConsultarDisponibilidadPersistidaAsync",
+      "line": 56
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/SeleccionPerfilProcesamientoAlmacenamiento.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.SeleccionPerfilProcesamientoAlmacenamiento.ResolverPoliticaPorFormatoAsync`0(:StorageProcessingScope,:string,:StorageProcessingPolicy?,:StorageProcessingPolicy?,:IOcrConfigurationRepository,:IOfficeConfigurationRepository?,:IStorageProcessingPolicyResolver,:CancellationToken)",
+      "sourceHash": "7db84d8fd746b45b4d4afbd94b69cbc718342d2a910a3671d4a99af15814742f",
+      "nombre": "ResolverPoliticaPorFormatoAsync",
+      "line": 21
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdministrationService.ResolverPoliticaAsync`0(:StorageProcessingScope,:StorageProcessingPolicy?,:StorageProcessingPolicy?,:CancellationToken)",
+      "sourceHash": "4a1a4a998849c739600569730b6d63d62a2fa87f19d2decae52e44036c9204b9",
+      "nombre": "ResolverPoliticaAsync",
+      "line": 309
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdmissionService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdmissionService.primary(:IOptions<StorageProcessingOptions>,:IStorageProcessingIdentityResolver,:IStorageProcessingPolicyRepository,:IStorageProcessingPolicyResolver,:IOcrConfigurationRepository,:IStorageProcessingIntentRepository,:IStorageProcessingManifestRepository,:IStoragePlanBuilder,:IStorageRouteRepository,:IStoragePathResolver,:ILogger<StorageProcessingAdmissionService>,:IOfficeConfigurationRepository?)",
+      "sourceHash": "8614c5cae4c34490c7d478249bd23162245d11eec1b055f375e33df25e0ebed7",
+      "nombre": "StorageProcessingAdmissionService",
+      "line": 44
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdmissionService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdmissionService.PrepareAsync`0(:StorageContext,:StorageIdentityReservationResult,:CancellationToken)",
+      "sourceHash": "63d6737f300f1691f63788429f66d5d959952b7a978d73ae4f3726636b22eb73",
+      "nombre": "PrepareAsync",
+      "line": 58
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdmissionService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdmissionService.ConfirmAsync`0(:StorageContext,:CancellationToken)",
+      "sourceHash": "5a1175182ebc640bb37fd69005c8e6cde6538b46b534000a325d5198ee18b63d",
+      "nombre": "ConfirmAsync",
+      "line": 90
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdmissionService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdmissionService.ReconcileAsync`0(:string,:long,:CancellationToken)",
+      "sourceHash": "3f2740f2f099554700162cdb7f28f0d322f56fc3e335f665e87a80363cddb825",
+      "nombre": "ReconcileAsync",
+      "line": 108
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdmissionService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdmissionService.ConfirmarAdmisionDocumentoAsync`0(:StorageProcessingIntent,:StorageProcessingIdentity,:CancellationToken)",
+      "sourceHash": "282c0782d4fe303e1fc5b788b68fedcd56e8a4c58fa8dace801c0c0a9dd9412d",
+      "nombre": "ConfirmarAdmisionDocumentoAsync",
+      "line": 186
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdmissionService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingAdmissionService.ResolverPoliticaDocumentoAsync`0(:StorageProcessingIdentity,:string,:CancellationToken)",
+      "sourceHash": "da4b11a48eaaf0f9b4148ac3de6bbb7cbab44b5516f7889cb3207c97e0e397cb",
+      "nombre": "ResolverPoliticaDocumentoAsync",
+      "line": 208
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdmissionService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingPhysicalManifest.EsArchivoAcompananteNumerado`0(:string)",
+      "sourceHash": "3892a3430feb1c26618d210f49b439753b81a0c66476578e67326adef3dcd2ee",
+      "nombre": "EsArchivoAcompananteNumerado",
+      "line": 232
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdmissionService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingPhysicalManifest.VerifyAsync`0(:StorageProcessingAdmissionSnapshot,:string,:IStoragePathResolver,:CancellationToken)",
+      "sourceHash": "676e1a9a43a230d2c8bb939fa433e3a8d9a0f8ee75262fedff49a3eca47e1aa4",
+      "nombre": "VerifyAsync",
+      "line": 257
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillPreparation.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingBackfillPreparation.primary(:IStorageProcessingIdentityResolver,:IReemplazoPdfDocumentLocationRepository,:IStorageRouteRepository,:IStorageFolderLegacyPolicy,:IStoragePathResolver,:IStorageNamingService,:IStorageProcessingPolicyRepository,:IStorageProcessingPolicyResolver,:IOcrConfigurationRepository,:IStorageProcessingIntentRepository,:IStorageProcessingDispatchRepository,:IStorageProcessingResultService,:IOfficeConfigurationRepository?)",
+      "sourceHash": "a1f82512f8a82662a2b01feb6c1b78e97f68230534e750589d481b0acdc550ac",
+      "nombre": "StorageProcessingBackfillPreparation",
+      "line": 33
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillPreparation.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingBackfillPreparation.PrepareAsync`0(:StorageProcessingScope,:StorageProcessingBackfill,:long,:CancellationToken)",
+      "sourceHash": "ec19b99695291e15d053a882576c297d4e07df03be32ae17545d5e03ae4f0572",
+      "nombre": "PrepareAsync",
+      "line": 47
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatcher.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingDispatcher.primary(:IOptions<StorageProcessingOptions>,:IOptions<StorageProcessingDispatchOptions>,:IStorageProcessingIdentityResolver,:IStorageProcessingPolicyRepository,:IStorageProcessingPolicyResolver,:IOcrConfigurationRepository,:IStorageProcessingDispatchRepository,:IStorageProcessingFileSourceResolver,:IDocumentProcessingService,:IStorageProcessingResultService,:ILogger<StorageProcessingDispatcher>,:IOfficeConfigurationRepository?)",
+      "sourceHash": "870760ec767f61dd56bc6dce380463037c2cdf440674c4502510104b02862700",
+      "nombre": "StorageProcessingDispatcher",
+      "line": 32
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatcher.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingDispatcher.RunPageAsync`0(:string,:long,:CancellationToken)",
+      "sourceHash": "5135ced1e2394f7f5233990c67d42cd60c5d36a19b50e37ef7dcfbec01db6503",
+      "nombre": "RunPageAsync",
+      "line": 46
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatcher.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingDispatcher.ResolverPoliticaIntencionAsync`0(:StorageProcessingIdentity,:StorageProcessingIntent,:CancellationToken)",
+      "sourceHash": "61c0e61823454a64111fe810d35e1658b745fcd3d2526f78315ae4184385cbf8",
+      "nombre": "ResolverPoliticaIntencionAsync",
+      "line": 77
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingFileSourceResolver.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingFileSourceResolver.ResolveAsync`0(:StorageProcessingClaim,:StorageProcessingManifestFile,:CancellationToken)",
+      "sourceHash": "026a72b37399df40443648c4c19456a93c68872f642cc999f67abceb90d40641",
+      "nombre": "ResolveAsync",
+      "line": 20
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingFileSourceResolver.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingFileSourceResolver.primary(:IStorageRouteRepository,:IStoragePathResolver)",
+      "sourceHash": "3a35291017a9c9cfa94dd0c1dedf4914068689ba149f65a6699a169a7390ded6",
+      "nombre": "StorageProcessingFileSourceResolver",
+      "line": 27
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingFileSourceResolver.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingFileSourceResolver.ResolveAsync`0(:StorageProcessingClaim,:StorageProcessingManifestFile,:CancellationToken)",
+      "sourceHash": "0f6cab7358b97edef7817493f8afe7a8dd363274edf36bbd2e3c9f660bdfddbf",
+      "nombre": "ResolveAsync",
+      "line": 56
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingJobFactory.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingJobFactory.CreateAsync`0(:StorageProcessingClaim,:StorageProcessingManifestFile,:CancellationToken)",
+      "sourceHash": "63e8c8846176c0514541ddb29271908b0eb87f68f6a7e5d0b8c5615de6112304",
+      "nombre": "CreateAsync",
+      "line": 36
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPolicyResolver.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingPolicyResolver.Resolve`0(:StorageProcessingPolicy?,:StorageProcessingPolicy?,:OcrProfileConfig?,:OcrEngineConfig?)",
+      "sourceHash": "c66468536b3c6a9bfbadcc0be8b84f52ec285506f004b47abbb52696a3f8f3c4",
+      "nombre": "Resolve",
+      "line": 17
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPolicyResolver.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingPolicyResolver.ResolverPoliticaOffice`0(:StorageProcessingPolicy?,:StorageProcessingPolicy?,:OfficeProfileConfig?,:OfficeEngineConfig?)",
+      "sourceHash": "2e75ec37f319325186985c0a51c025965753b0e8295db3cbde5b0b06c296937d",
+      "nombre": "ResolverPoliticaOffice",
+      "line": 25
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPolicyResolver.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingPolicyResolver.Resolve`0(:StorageProcessingPolicy?,:StorageProcessingPolicy?,:OcrProfileConfig?,:OcrEngineConfig?)",
+      "sourceHash": "fec969e0f6dc03bc319e63103f36960e6b5205b5762026c7cfac268c19c2c3e2",
+      "nombre": "Resolve",
+      "line": 39
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPolicyResolver.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingPolicyResolver.ResolverPoliticaOffice`0(:StorageProcessingPolicy?,:StorageProcessingPolicy?,:OfficeProfileConfig?,:OfficeEngineConfig?)",
+      "sourceHash": "deb4cae0789743ac0ac4e83929fd7083ab7ca96a29aed90f50fec2fb16573785",
+      "nombre": "ResolverPoliticaOffice",
+      "line": 59
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPolicyResolver.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingPolicyResolver.ResolverHerenciaPolitica`0(:StorageProcessingPolicy?,:StorageProcessingPolicy?)",
+      "sourceHash": "b78b1026f3c69185167236b02e7beb33b5e326983b6a4e8a075acb05642710a1",
+      "nombre": "ResolverHerenciaPolitica",
+      "line": 75
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/Ocr/Artifacts/OcrArtifactServices.cs:MiApp.Services.Service.DocumentProcessing.Ocr.Artifacts.IOcrTextChunkService.ChunkAsync`0(:long,:long,:string,:string,:string,:CancellationToken)",
+      "sourceHash": "b56b87a95cc3927aa4b2273c719fdb4e5d9584259646a6beff288bfee08a921a",
+      "nombre": "ChunkAsync",
+      "line": 45
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/Ocr/Artifacts/OcrArtifactServices.cs:MiApp.Services.Service.DocumentProcessing.Ocr.Artifacts.IOcrTextChunkService.CrearFragmentosPorPaginaAsync`0(:long,:long,:string,:IReadOnlyList<TramoPaginaOcr>?,:string,:string,:CancellationToken)",
+      "sourceHash": "c2e556c7e1119c34d80e87cf42c3b7145e97269d7bd115f8284ea9107e22b1f5",
+      "nombre": "CrearFragmentosPorPaginaAsync",
+      "line": 62
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/Ocr/Artifacts/OcrArtifactServices.cs:MiApp.Services.Service.DocumentProcessing.Ocr.Artifacts.OcrTextChunkService.ChunkAsync`0(:long,:long,:string,:string,:string,:CancellationToken)",
+      "sourceHash": "202c9aef2bd0312b162882abec462f82426f2634972a1c69f5faab5ea7b8032e",
+      "nombre": "ChunkAsync",
+      "line": 432
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/Ocr/Artifacts/OcrArtifactServices.cs:MiApp.Services.Service.DocumentProcessing.Ocr.Artifacts.OcrTextChunkService.CrearFragmentosPorPaginaAsync`0(:long,:long,:string,:IReadOnlyList<TramoPaginaOcr>?,:string,:string,:CancellationToken)",
+      "sourceHash": "f5b1fdd37e97968a64f2625e59b70668e46a17dad149080a31ab7737bc808463",
+      "nombre": "CrearFragmentosPorPaginaAsync",
+      "line": 445
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/Ocr/Artifacts/OcrArtifactServices.cs:MiApp.Services.Service.DocumentProcessing.Ocr.Artifacts.OcrTextChunkService.ValidarMapaPaginas`0(:string,:IReadOnlyList<TramoPaginaOcr>?)",
+      "sourceHash": "26a24c38a49897f06250978e62d050d8e26656c8e02bc5853d8102cb74782801",
+      "nombre": "ValidarMapaPaginas",
+      "line": 465
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/Ocr/Artifacts/OcrArtifactServices.cs:MiApp.Services.Service.DocumentProcessing.Ocr.Artifacts.OcrTextChunkService.ConstruirFragmentosTexto`0(:long,:long,:string,:IReadOnlyList<TramoPaginaOcr>?,:CancellationToken)",
+      "sourceHash": "924eab07dcdc3d8c7f227245775a35c8a8a5b0b313e8872f9bbb04f213e15187",
+      "nombre": "ConstruirFragmentosTexto",
+      "line": 486
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/Office/Conversion/OfficeConversionExecutors.cs:MiApp.Services.Service.DocumentProcessing.Office.Conversion.LibreOfficeDocumentConverter.ConvertAsync`0(:OfficeDocumentConverterRequest,:CancellationToken)",
+      "sourceHash": "e908b804487f328414c76c07cc3f11e63667ad565a7983caa87187eab7451ef4",
+      "nombre": "ConvertAsync",
+      "line": 73
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/Ocr/ProcedenciaPaginasOcr.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Ocr.TramoPaginaOcr.primary(:int,:int,:int)",
+      "sourceHash": "b353d9199a2beb5288b6160a133a94cfd2efb6082598cab8319c1e8aaeafa749",
+      "nombre": "TramoPaginaOcr",
+      "line": 12
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/Ocr/ProcedenciaPaginasOcr.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Ocr.ProcedenciaPaginasOcr.ExtraerTextoPdfPorPaginas`0(:string,:int,:CancellationToken)",
+      "sourceHash": "986496a6d09a8c58847754f3f8af72973a81a3add945db93020a36b637d62b23",
+      "nombre": "ExtraerTextoPdfPorPaginas",
+      "line": 22
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/Ocr/ProcedenciaPaginasOcr.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Ocr.ProcedenciaPaginasOcr.ObtenerPaginasTesseract`0(:string,:string)",
+      "sourceHash": "e4e3721efd064434bd9d817ec02b023d1b0ffc298477e09209720d187fcae710",
+      "nombre": "ObtenerPaginasTesseract",
+      "line": 50
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/Ocr/TesseractRespuestaHistoricalOcrEngine.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Ocr.TesseractRespuestaHistoricalOcrEngine.ExtractAsync`0(:RespuestaHistoricalOcrRequest,:CancellationToken)",
+      "sourceHash": "9ab40888db5c61cf831f6d75b65139da8450b2628b92a83c11c505b5be3e29c7",
+      "nombre": "ExtractAsync",
+      "line": 51
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/Ocr/TesseractRespuestaHistoricalOcrEngine.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Ocr.TesseractRespuestaHistoricalOcrEngine.ExtraerImagenConPaginasAsync`0(:RespuestaHistoricalOcrRequest,:string,:string,:string,:string,:Stopwatch,:CancellationToken)",
+      "sourceHash": "27130f09d283eeb376d132ce63e9ff7e832483f8566aceeb11040e4d20880033",
+      "nombre": "ExtraerImagenConPaginasAsync",
+      "line": 118
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/Ocr/TesseractRespuestaHistoricalOcrEngine.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Ocr.TesseractRespuestaHistoricalOcrEngine.ExtraerPdfConPaginasAsync`0(:RespuestaHistoricalOcrRequest,:string,:string,:string,:Stopwatch,:CancellationToken)",
+      "sourceHash": "b7c63a07b94d798d8a1ab443728f3602e1ba0bd34a519a145bb53b931109846f",
+      "nombre": "ExtraerPdfConPaginasAsync",
+      "line": 233
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/Ocr/TesseractRespuestaHistoricalOcrEngine.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Ocr.TesseractRespuestaHistoricalOcrEngine.AdjuntarPaginasOcr`0(:RespuestaHistoricalOcrResult,:IReadOnlyList<TramoPaginaOcr>?)",
+      "sourceHash": "ed5268496cd425572d3cd0b72bb853782bc5453eb0cb079b954a47bce353103f",
+      "nombre": "AdjuntarPaginasOcr",
+      "line": 427
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/ReconciliacionIndexacionSolicitudService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.Indexing.IReconciliacionIndexacionSolicitudService.ReconciliarPendientesAsync`0(:string,:CancellationToken)",
+      "sourceHash": "13f102350b70ba6f59aa5ced2ca73b18bf6685716ba1bb20fe3965547ae0e312",
+      "nombre": "ReconciliarPendientesAsync",
+      "line": 21
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/ReconciliacionIndexacionSolicitudService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.Indexing.ReconciliacionIndexacionSolicitudService.primary(:ISeguimientoIndexacionSolicitudRepository,:IActorIndexacionSolicitudRepository,:ISolicitudDocumentalContextIndexingService,:IOptions<StorageProcessingOptions>,:IHttpContextAccessor,:ILogger<ReconciliacionIndexacionSolicitudService>)",
+      "sourceHash": "bb03481543de42714f7e12a6336b8e9d8c32d1529b62b6da0ab5797c8b72b33b",
+      "nombre": "ReconciliacionIndexacionSolicitudService",
+      "line": 31
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/ReconciliacionIndexacionSolicitudService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.Indexing.ReconciliacionIndexacionSolicitudService.ReconciliarPendientesAsync`0(:string,:CancellationToken)",
+      "sourceHash": "0cb689a8084b58d7ce8aa8243e8ba9a73fea0d3f7674f6932b3b7d4e66a75ffe",
+      "nombre": "ReconciliarPendientesAsync",
+      "line": 40
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/ReconciliacionIndexacionSolicitudService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.Indexing.ReconciliacionIndexacionSolicitudService.ReconstruirActorSolicitud`0(:StorageProcessingScope,:SolicitudSeguimientoIndexacion,:SolicitudActorIndexacion)",
+      "sourceHash": "6abf6bafec0b47a90d22b248640fff4a1d06ac2f08b7cc9b27ec41b5e325152c",
+      "nombre": "ReconstruirActorSolicitud",
+      "line": 87
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/ReconciliacionIndexacionSolicitudService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.Indexing.ReconciliacionIndexacionSolicitudService.ObtenerCodigoReconciliacion`0(:Exception)",
+      "sourceHash": "f17710d6224a6e739e018fe59299be6162853d4e17ca2b4236fe7f58c436978d",
+      "nombre": "ObtenerCodigoReconciliacion",
+      "line": 103
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.Indexing.ISolicitudDocumentalContextIndexingService.IndexarContextoSolicitudAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:string,:string,:CancellationToken)",
+      "sourceHash": "322f30c895dbbadbc03e49b8211404618a4495e1028c333e309239da086450ba",
+      "nombre": "IndexarContextoSolicitudAsync",
+      "line": 27
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.Indexing.ISolicitudDocumentalContextIndexingService.ReconciliarContextoSolicitudAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:string,:string,:SolicitudLeaseIndexacion,:CancellationToken)",
+      "sourceHash": "cdd8a41d02bb8cb766d2abefd396f7c0f2488c52785f529d954c83e8cf16229f",
+      "nombre": "ReconciliarContextoSolicitudAsync",
+      "line": 37
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.Indexing.SolicitudDocumentalContextIndexingService.primary(:ISolicitudDocumentalContextService,:IStorageProcessingIdentityResolver,:IDisponibilidadPersistidaProcesamientoService,:IPreparacionDocumentoProcesamientoRepository,:ISolicitudDocumentalContextIndexRepository,:ISolicitudDocumentalContextEventRepository,:IReferenciaTareaIndexacionRepository,:IWorkflowInboxContextResolverService,:IOptions<StorageProcessingOptions>,:ILogger<SolicitudDocumentalContextIndexingService>)",
+      "sourceHash": "acaff505cf4e6c03f80c8423d64f8befffaaf68dd7c3b5a01b7fa7ade25353a7",
+      "nombre": "SolicitudDocumentalContextIndexingService",
+      "line": 52
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.Indexing.SolicitudDocumentalContextIndexingService.IndexarContextoSolicitudAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:string,:string,:CancellationToken)",
+      "sourceHash": "652dae802b5882c9974cd0bc9a923d1ae08eaf17d0c777ab1ef506eb082cd9a9",
+      "nombre": "IndexarContextoSolicitudAsync",
+      "line": 66
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.Indexing.SolicitudDocumentalContextIndexingService.ReconciliarContextoSolicitudAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:string,:string,:SolicitudLeaseIndexacion,:CancellationToken)",
+      "sourceHash": "43df465ce2ea467fe8a1bc4af7128e65f0c5cae452e29904880c4925f49f53b1",
+      "nombre": "ReconciliarContextoSolicitudAsync",
+      "line": 78
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.Indexing.SolicitudDocumentalContextIndexingService.EjecutarIndexacionSolicitudAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:string,:string,:SolicitudLeaseIndexacion?,:CancellationToken)",
+      "sourceHash": "c1597e2a28730c942b8ea64dc34a3f1e809260bad616123b18eb996540627c7c",
+      "nombre": "EjecutarIndexacionSolicitudAsync",
+      "line": 90
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.Indexing.SolicitudDocumentalContextIndexingService.ConsultarInventarioIndexacionAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:string,:CancellationToken)",
+      "sourceHash": "cb3048f6f6e20af4a680bb1a9d51c20c707d3aa9135476cc92a25534e00be3c1",
+      "nombre": "ConsultarInventarioIndexacionAsync",
+      "line": 215
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.Indexing.SolicitudDocumentalContextIndexingService.CompletarReferenciaTareaAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:int,:CancellationToken)",
+      "sourceHash": "b03a995b511b727c3e89567ec7043913531538c0cb7c697a4538d2bada83c36b",
+      "nombre": "CompletarReferenciaTareaAsync",
+      "line": 232
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.Indexing.SolicitudDocumentalContextIndexingService.ObtenerClaimIndexacion`0(:ClaimsPrincipal,:string)",
+      "sourceHash": "bce68fd62e49011929f7fcafa86469ba7ac75587f832619829e93d22423b3d02",
+      "nombre": "ObtenerClaimIndexacion",
+      "line": 253
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/InventarioContextoSolicitud.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.InventarioContextoSolicitud.primary(:string,:string,:string,:IReadOnlyList<long>,:bool,:string?,:int?,:long?,:long?)",
+      "sourceHash": "c500ad2c5bb43aeea4589389cb4cf6453cff4e7be7a245551cd67a4b32c03fa9",
+      "nombre": "InventarioContextoSolicitud",
+      "line": 17
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextErrorResponseFactory.CrearErrorSolicitud`0(:string,:string,:string,:Exception?,:int,:long)",
+      "sourceHash": "0ea8e7c364e78b31160061b9f572c55a1651c20f3928daf413829875cc7f267e",
+      "nombre": "CrearErrorSolicitud",
+      "line": 49
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextService.ConsultarContextoSolicitudAsync`0(:SolicitudDocumentalContextRequestDto?,:ClaimsPrincipal,:string,:CancellationToken)",
+      "sourceHash": "8b12fefdf1c8e0ae2ef9651c8d72a05d6bce7a769adea4416706ed5adb01a3cb",
+      "nombre": "ConsultarContextoSolicitudAsync",
+      "line": 63
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextService.ResolverRespuestaAutorizadaAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:int,:string,:CancellationToken)",
+      "sourceHash": "91095e91a670b93934615d92c24abb5d5ec11d04534d902a3e140ed707a80a95",
+      "nombre": "ResolverRespuestaAutorizadaAsync",
+      "line": 242
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextService.ResolverGabineteRespuestaAsync`0(:SolicitudRespuestaContextoRow,:ContextoDocumentalRequest,:CancellationToken)",
+      "sourceHash": "fd25095dbfd55a30d5d6d4ae55b8cb435779279fa41734b2555dd6405fa536a7",
+      "nombre": "ResolverGabineteRespuestaAsync",
+      "line": 271
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/DependencyInjection/SolicitudDocumentalContextServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.SolicitudDocumentalContextServiceCollectionExtensions.AgregarContextoDocumentalSolicitud`0(this:IServiceCollection,:IConfiguration)",
+      "sourceHash": "345d31bc56e4414977362593c1487c2c3d904bd48842b32aeffd7f8dc149ce59",
+      "nombre": "AgregarContextoDocumentalSolicitud",
+      "line": 20
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/HostedServices/OcrWorkerHostedService.cs:DocuArchi.Api.Infrastructure.HostedServices.OcrWorkerHostedService.ExecuteAsync`0(:CancellationToken)",
+      "sourceHash": "80fdea11411da810aed2319b51ddb2c817380c2f80404cf20701d9f2bfb292b8",
+      "nombre": "ExecuteAsync",
+      "line": 37
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/HostedServices/OcrWorkerHostedService.cs:DocuArchi.Api.Infrastructure.HostedServices.OcrWorkerHostedService.EjecutarLoteAsync`0(:CancellationToken)",
+      "sourceHash": "78a698a994d3b2ab9370fa4e7cd5824710fe344fb46c8fadd110ccf8cf16c7fb",
+      "nombre": "EjecutarLoteAsync",
+      "line": 73
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/HostedServices/OcrWorkerHostedService.cs:DocuArchi.Api.Infrastructure.HostedServices.OcrWorkerHostedService.EjecutarAliasAsync`0(:string,:CancellationToken)",
+      "sourceHash": "2bdb29a3cee1721531daacd013f9abbce3e580ddebbd4176fd3248b72eae73b6",
+      "nombre": "EjecutarAliasAsync",
+      "line": 85
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/HostedServices/OfficeWorkerHostedService.cs:DocuArchi.Api.Infrastructure.HostedServices.OfficeWorkerHostedService.ExecuteAsync`0(:CancellationToken)",
+      "sourceHash": "0946d672c2c058f3082ae5c6386705e5131cc70ae943fd334f4e00db00a4a7f8",
+      "nombre": "ExecuteAsync",
+      "line": 37
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/HostedServices/OfficeWorkerHostedService.cs:DocuArchi.Api.Infrastructure.HostedServices.OfficeWorkerHostedService.EjecutarLoteAsync`0(:CancellationToken)",
+      "sourceHash": "78a698a994d3b2ab9370fa4e7cd5824710fe344fb46c8fadd110ccf8cf16c7fb",
+      "nombre": "EjecutarLoteAsync",
+      "line": 73
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/HostedServices/OfficeWorkerHostedService.cs:DocuArchi.Api.Infrastructure.HostedServices.OfficeWorkerHostedService.EjecutarAliasAsync`0(:string,:CancellationToken)",
+      "sourceHash": "ce34f11d7b662009c04670f87a685ae1a935ca0d48e18055cdbf086bcf6e6321",
+      "nombre": "EjecutarAliasAsync",
+      "line": 85
+    },
+    {
+      "id": "MiApp.Models:Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingCanonicalIdentity.cs:MiApp.Models.Models.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingCanonicalIdentity.CalcularVersionPerfilOffice`0(:MiApp.Models.Models.DocumentProcessing.Office.OfficeProfileConfig,:MiApp.Models.Models.DocumentProcessing.Office.OfficeEngineConfig,:ulong?,:int?)",
+      "sourceHash": "1b788657c5541a3d52ad76a3318dcdc51f1573b31f4ab13c2d98c2e46c9f073e",
+      "nombre": "CalcularVersionPerfilOffice",
+      "line": 79
+    },
+    {
+      "id": "MiApp.Models:Models/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudContextoProyeccion.cs:MiApp.Models.Models.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudContextoReglas.ValidarProyeccion`0(:StorageProcessingScope,:SolicitudContextoProyeccion)",
+      "sourceHash": "c502a77503bd16ee85fd13a458d3adb3383986ec9275280df9d981e13311de4d",
+      "nombre": "ValidarProyeccion",
+      "line": 101
+    }
+  ],
+  "exclusions": [
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/ComposicionIndexacionReal.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/DisponibilidadPersistidaProcesamientoTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/InvalidacionesReversiblesSolicitudE2E.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/OcrProcedenciaPaginasTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/OcrVersionAdmisionPaginasTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/PerfilesProcesamientoAlmacenamientoTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/ReconciliacionIndexacionSolicitudTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/SeguimientoIndexacionMySqlRealTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalContextHttpTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalIndexacionTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/SolicitudIndexacionMySqlRealTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/SolicitudIndexacionWorkerE2ETests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/SolicitudRespuestaCamposValidosTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrationHttpTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/StorageProcessingAdministrationServiceTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/StorageProcessingAdmissionTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/StorageProcessingDispatchServiceTests.cs: prueba/tooling/generado"
+  ],
+  "findings": []
+}

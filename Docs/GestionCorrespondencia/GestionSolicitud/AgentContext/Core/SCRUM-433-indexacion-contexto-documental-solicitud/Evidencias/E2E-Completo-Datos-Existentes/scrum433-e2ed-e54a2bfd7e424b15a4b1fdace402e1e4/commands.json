@@ -1,0 +1,119 @@
+{
+  "actual": {
+    "executable": "C:\\Program Files\\nodejs\\node.exe",
+    "arguments": [
+      "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\run-scrum509-existing-data.cjs",
+      "--live",
+      "--authorized-shared-test",
+      "--scrum433",
+      "--multipagina"
+    ],
+    "cwd": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore"
+  },
+  "issue": "SCRUM-433",
+  "runId": "scrum433-e2ed-e54a2bfd7e424b15a4b1fdace402e1e4",
+  "scope": "scrum433-e2ed-e54a2bfd7e424b15a4b1fdace402e1e4",
+  "cabinet": "CORRESPO",
+  "documentIds": [
+    10019,
+    10020,
+    10021
+  ],
+  "database": "docuarchi",
+  "port": 3306,
+  "actor": 141,
+  "readers": [
+    136
+  ],
+  "maximumDocuments": 3,
+  "batchSize": 1,
+  "maximumMinutes": 15,
+  "approvedPlanSha256": "41f524f4fbab83de9f1030f0551c0b827d7dde6817656ac8f517bbd90bc81da4",
+  "approvalContext": "User: continua con la prueba completa; reuse existing E2E and real data.",
+  "commands": [
+    "own policy",
+    "indexer one-document admission",
+    "real worker",
+    "index reconciliation",
+    "idempotency",
+    "ready reuse with policy disabled"
+  ],
+  "originals": "read only",
+  "schemaChanges": false,
+  "rbacChanges": false,
+  "workers": "owned API, OCR DA only; no other producers during the authorized window",
+  "selection": {
+    "documentId": 10019,
+    "responseId": 710,
+    "actorId": 136,
+    "pages": 2,
+    "requirePageNumbers": true,
+    "radicado": "2600466700062",
+    "cabinet": "CORRESPO",
+    "profileKey": "pdf-scanned-or-corrupt-default",
+    "engineId": 1,
+    "provider": "OcrMyPdfLocal",
+    "originalFiles": [
+      {
+        "name": "DIG00010019.PDF",
+        "size": 22227,
+        "sha256": "dbff892e9cbfc8dd3adaa05c73453c9ec0ae639d6cd7cd2baa7d6999b6922aa1"
+      },
+      {
+        "name": "FXL00010019.xml",
+        "size": 995,
+        "sha256": "375f4fc2aaee0478412bb84b70c408faea992a737c9fffa77eeaecc9b07f3b4d"
+      }
+    ],
+    "documents": [
+      {
+        "documentId": 10019,
+        "pages": 2,
+        "originalFiles": [
+          {
+            "name": "DIG00010019.PDF",
+            "size": 22227,
+            "sha256": "dbff892e9cbfc8dd3adaa05c73453c9ec0ae639d6cd7cd2baa7d6999b6922aa1"
+          },
+          {
+            "name": "FXL00010019.xml",
+            "size": 995,
+            "sha256": "375f4fc2aaee0478412bb84b70c408faea992a737c9fffa77eeaecc9b07f3b4d"
+          }
+        ]
+      },
+      {
+        "documentId": 10020,
+        "pages": 1,
+        "originalFiles": [
+          {
+            "name": "DIG00010020.PDF",
+            "size": 14465,
+            "sha256": "a7720b0688187fcb33f9e6a20ecc1f7462611892e1c175abfa04a11d4d4fd2cd"
+          },
+          {
+            "name": "FXL00010020.xml",
+            "size": 1019,
+            "sha256": "62bedd5217f1e971b31c46443b59ef6d31cf79ae0e34c02fb86cf3818acf7364"
+          }
+        ]
+      },
+      {
+        "documentId": 10021,
+        "pages": 1,
+        "originalFiles": [
+          {
+            "name": "DIG00010021.PDF",
+            "size": 671411,
+            "sha256": "54f82f37bcc26e3e1f680b28658e3f0ea080919e1e81e871f8fc60a408c20f4c"
+          },
+          {
+            "name": "FXL00010021.xml",
+            "size": 1017,
+            "sha256": "f72e1d33f3f8a7807d381512a7e73c968b715a609763e83432c150605024df42"
+          }
+        ]
+      }
+    ]
+  }
+}

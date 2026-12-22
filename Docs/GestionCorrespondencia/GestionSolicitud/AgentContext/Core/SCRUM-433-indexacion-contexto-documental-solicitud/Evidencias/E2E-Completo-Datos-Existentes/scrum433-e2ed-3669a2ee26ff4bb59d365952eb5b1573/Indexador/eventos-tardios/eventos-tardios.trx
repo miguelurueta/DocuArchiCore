@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="2a135bb1-e185-404b-b3f8-f06502d119c2" name="maum_@WORKFLOW 2026-12-21 19:54:41" runUser="WORKFLOW\maum_" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-21T19:54:41.2642577-05:00" queuing="2026-12-21T19:54:41.2642580-05:00" start="2026-12-21T19:54:39.0863781-05:00" finish="2026-12-21T19:54:41.2696414-05:00" />
+  <TestSettings name="default" id="7c06e0f6-6eae-4fad-a6f0-4f6437d322e4">
+    <Deployment runDeploymentRoot="maum__WORKFLOW_2026-12-21_19_54_41" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="cd6b6700-2cbf-4117-add1-07ac98c6769b" testId="3f00c9fe-9efd-f1a9-b23d-d2cddde15ff5" testName="TramiteDiasVencimiento.Tests.SolicitudIndexacionWorkerE2ETests.Frame_IndexacionReutilizaServiciosRealesYVerificaReferenciasDeWorker" computerName="WORKFLOW" duration="00:00:00.9500213" startTime="2026-12-21T19:54:41.1850684-05:00" endTime="2026-12-21T19:54:41.1851007-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cd6b6700-2cbf-4117-add1-07ac98c6769b" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TramiteDiasVencimiento.Tests.SolicitudIndexacionWorkerE2ETests.Frame_IndexacionReutilizaServiciosRealesYVerificaReferenciasDeWorker" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="3f00c9fe-9efd-f1a9-b23d-d2cddde15ff5">
+      <Execution id="cd6b6700-2cbf-4117-add1-07ac98c6769b" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.SolicitudIndexacionWorkerE2ETests" name="Frame_IndexacionReutilizaServiciosRealesYVerificaReferenciasDeWorker" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="3f00c9fe-9efd-f1a9-b23d-d2cddde15ff5" executionId="cd6b6700-2cbf-4117-add1-07ac98c6769b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados sin formato de lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos los resultados cargados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:00.18]   Discovering: TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:00.73]   Discovered:  TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:00.74]   Starting:    TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:01.73]   Finished:    TramiteDiasVencimiento.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

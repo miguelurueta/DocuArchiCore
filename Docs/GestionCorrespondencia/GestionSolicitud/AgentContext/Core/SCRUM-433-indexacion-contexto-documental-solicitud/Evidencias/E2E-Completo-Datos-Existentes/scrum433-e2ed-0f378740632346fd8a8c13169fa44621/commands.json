@@ -1,0 +1,75 @@
+{
+  "actual": {
+    "executable": "C:\\Program Files\\nodejs\\node.exe",
+    "arguments": [
+      "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\run-scrum509-existing-data.cjs",
+      "--live",
+      "--authorized-shared-test",
+      "--scrum433",
+      "--office"
+    ],
+    "cwd": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore"
+  },
+  "issue": "SCRUM-433",
+  "runId": "scrum433-e2ed-0f378740632346fd8a8c13169fa44621",
+  "scope": "scrum433-e2ed-0f378740632346fd8a8c13169fa44621",
+  "cabinet": "CORRESPO",
+  "documentIds": [
+    8019
+  ],
+  "database": "docuarchi",
+  "port": 3306,
+  "actor": 141,
+  "readers": [
+    136
+  ],
+  "maximumDocuments": 1,
+  "batchSize": 1,
+  "maximumMinutes": 15,
+  "approvedPlanSha256": "fa0216b567d7b1a153d4d8b571e7c2ba10c6e209e32f83c8a749e34ae39b2a4f",
+  "approvalContext": "User: continua con la prueba, after authenticated discovery of CORRESPO8019; original read-only, no DDL or business permission changes.",
+  "commands": [
+    "own policy",
+    "indexer one-document admission",
+    "real worker",
+    "index reconciliation",
+    "idempotency",
+    "ready reuse with policy disabled"
+  ],
+  "originals": "read only",
+  "schemaChanges": false,
+  "rbacChanges": false,
+  "workers": "owned API, Office DA only; same common dispatcher/backfill, no OCR host",
+  "selection": {
+    "documentId": 8019,
+    "processor": "OFFICE",
+    "legacyPageCount": 1,
+    "originalFiles": [
+      {
+        "name": "DIG00008019.DOC",
+        "size": 292864,
+        "sha256": "3d9348d3bbdfc1a24da1f1c2c5054e963690f704ff3a4c7412f4ab9867e599cd"
+      }
+    ],
+    "responseId": null,
+    "actorId": 136,
+    "requirePageNumbers": false,
+    "automaticReconciliation": true,
+    "radicado": "1700456703153",
+    "cabinet": "CORRESPO",
+    "profileKey": "pdf-scanned-or-corrupt-default",
+    "engineId": 1,
+    "provider": "OcrMyPdfLocal",
+    "officeProfileKey": "legacy-office-conversion-default",
+    "officeEngineId": 3,
+    "officeProvider": "LibreOfficeHeadless",
+    "request": {
+      "resolutionSource": "WORKFLOW",
+      "radicado": "1700456703153",
+      "idRutaWorkflow": 9,
+      "idTareaWorkflow": 505,
+      "workflowAccessMode": "WORKFLOW_INBOX"
+    },
+    "notes": "Common storage policy currently validates OCR profiles; selecting an existing policy profile does not convert the DOC to PDF or change the Office processor. Missing XML original is retained; production preparation must accept it or fail. legacyPageCount is cabinet PAG, not proven physical Office page."
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "status": "passed",
+  "recordedAtUtc": "2026-12-22T02:48:15.180Z",
+  "runId": "scrum433-m10077-b1e366f001264046a1dbc3c9f67e6dee",
+  "readOnly": true,
+  "initialVerificationStatus": "failed",
+  "correctedVerificationEvidence": "Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-433-indexacion-contexto-documental-solicitud\\Evidencias\\Mutacion-10077\\scrum433-m10077-b1e366f001264046a1dbc3c9f67e6dee\\Reverificacion-Postborrado\\verificacion-000c9d674cc74c7b83aebcb75de3a651",
+  "contextId": 44,
+  "documentId": 10077,
+  "associationId": 72,
+  "intentId": 33,
+  "oldOcrJobId": 156,
+  "oldOcrCharacters": 173,
+  "oldOcrPages": [
+    1
+  ],
+  "oldFragmentId": "7c5906dab6de05c689f6525e9ac2cae040e130225f6e18303c3647fcc8aa4afc",
+  "contextStatus": "empty",
+  "contextVersion": 8,
+  "linked": false,
+  "currentFragments": 0,
+  "sourcePdfAndXmlAbsent": true,
+  "privateBackupHashesVerified": true,
+  "otherFilesUnchanged": true,
+  "newAudits": [
+    {
+      "audit_id": 57626,
+      "id_tran": 10077,
+      "GABINETE": "CORRESPO",
+      "desc_op": "SCRUM433_E2E_REEMPLAZO",
+      "MODULO_REGISTRO": "WORKFLOW",
+      "DATE_TRANS": "2026-12-22",
+      "HORA_REGISTRO": "02:39:30"
+    },
+    {
+      "audit_id": 57627,
+      "id_tran": 10077,
+      "GABINETE": "CORRESPO",
+      "desc_op": "Eliminar",
+      "MODULO_REGISTRO": "WORKFLOW",
+      "DATE_TRANS": "2026-12-21",
+      "HORA_REGISTRO": "21:40:07"
+    }
+  ],
+  "checkpointRevision": 8,
+  "checkpointCursor": 8,
+  "actualWorkerReservations": 1,
+  "queries": [
+    {
+      "query": "SELECT ID,DISC,IDEX,PAG,ENLASE FROM CORRESPO WHERE ID=10077",
+      "rows": []
+    },
+    {
+      "query": "SELECT ID_REGISTRO_PRODUCION_DOCUMENTAL,ESTADO_ELIMINA_PRODUCION_DOCUMENTAL FROM registro_producion_documental WHERE ID_REGISTRO_PRODUCION_DOCUMENTAL=23367",
+      "rows": []
+    },
+    {
+      "query": "SELECT id,context_status,inventory_complete,documents_found,documents_ready,context_version FROM ra_contex_solic_context_index WHERE id=44",
+      "rows": [
+        {
+          "id": 44,
+          "context_status": "empty",
+          "inventory_complete": 1,
+          "documents_found": 0,
+          "documents_ready": 0,
+          "context_version": 8
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,context_id,id_documento,gabinete,extraction_status,source_version,extraction_ref,fragment_count,metadata_json FROM ra_contex_solic_document_index WHERE id=72 AND context_id=44",
+      "rows": [
+        {
+          "id": 72,
+          "context_id": 44,
+          "id_documento": 10077,
+          "gabinete": "CORRESPO",
+          "extraction_status": "stale",
+          "source_version": null,
+          "extraction_ref": null,
+          "fragment_count": 0,
+          "metadata_json": "{\"CanonicalIdentity\":\"AAAAE3N0b3JhZ2UtaWRlbnRpdHktdjEAAAAuc2NydW00MzMtZTJlZC0yMjEwY2JmNmQwZTY0MjM2ODZlYTlkODlhNTRiOWE5ZQAAAAhDT1JSRVNQTwAAAAUxMDA3Nw==\",\"Linked\":false}"
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,fragment_id,page_number,extraction_ref FROM ra_contex_solic_document_fragment WHERE document_context_id=72",
+      "rows": []
+    },
+    {
+      "query": "SELECT id,status,revision,content_version,dedupe_key,last_error_code FROM ra_docproc_storage_intent WHERE id=33",
+      "rows": [
+        {
+          "id": 33,
+          "status": "obsolete",
+          "revision": 7,
+          "content_version": "3e3d32211e9c2d3eb1d3a509461b4f1a26b009fadfd9bfcbd8896e795c482a8b",
+          "dedupe_key": "1507209d65c08456d1cf8beafb5b2ad0a08811c001855633a3223f9d34c9343a",
+          "last_error_code": null
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,status,error_code FROM ra_ocr_job WHERE id=156",
+      "rows": [
+        {
+          "id": 156,
+          "status": "ready",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,ocr_job_id,page_number,chunk_index,CHAR_LENGTH(chunk_text) AS characters,chunk_hash FROM ra_ocr_text_chunk WHERE ocr_job_id=156 ORDER BY chunk_index,id",
+      "rows": [
+        {
+          "id": 189,
+          "ocr_job_id": 156,
+          "page_number": 1,
+          "chunk_index": 0,
+          "characters": 173,
+          "chunk_hash": "bfb8a9654dc44399f68b96c238aded3a9c0bc706620d91a037f6ac35fa417365"
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,revision,cursor_json FROM ra_contex_solic_checkpoint WHERE scope_key='077826a2392cb9c1c372239b9a681c62f9e811fe5cf538fc80828810d8999f8b' ORDER BY id",
+      "rows": [
+        {
+          "id": 30,
+          "revision": 8,
+          "cursor_json": "{\"Cursor\":8}"
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,event_status,retry_count,next_attempt_at,error_code FROM ra_contex_solic_document_event WHERE context_id=44 AND event_type='solicitud-reconcile' ORDER BY id",
+      "rows": [
+        {
+          "id": 373,
+          "event_status": "pending",
+          "retry_count": 0,
+          "next_attempt_at": "2026-12-22 02:45:35.000000",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "query": "SELECT Id_log_docuarchi AS audit_id,id_tran,GABINETE,desc_op,MODULO_REGISTRO,DATE_TRANS,HORA_REGISTRO FROM logdocuarchi WHERE id_tran=10077 AND UPPER(GABINETE)='CORRESPO' ORDER BY Id_log_docuarchi",
+      "rows": [
+        {
+          "audit_id": 57330,
+          "id_tran": 10077,
+          "GABINETE": "CORRESPO",
+          "desc_op": "Registra",
+          "MODULO_REGISTRO": "WORKFLOW",
+          "DATE_TRANS": "2026-11-12",
+          "HORA_REGISTRO": "22:35:11"
+        },
+        {
+          "audit_id": 57626,
+          "id_tran": 10077,
+          "GABINETE": "CORRESPO",
+          "desc_op": "SCRUM433_E2E_REEMPLAZO",
+          "MODULO_REGISTRO": "WORKFLOW",
+          "DATE_TRANS": "2026-12-22",
+          "HORA_REGISTRO": "02:39:30"
+        },
+        {
+          "audit_id": 57627,
+          "id_tran": 10077,
+          "GABINETE": "CORRESPO",
+          "desc_op": "Eliminar",
+          "MODULO_REGISTRO": "WORKFLOW",
+          "DATE_TRANS": "2026-12-21",
+          "HORA_REGISTRO": "21:40:07"
+        }
+      ]
+    }
+  ]
+}

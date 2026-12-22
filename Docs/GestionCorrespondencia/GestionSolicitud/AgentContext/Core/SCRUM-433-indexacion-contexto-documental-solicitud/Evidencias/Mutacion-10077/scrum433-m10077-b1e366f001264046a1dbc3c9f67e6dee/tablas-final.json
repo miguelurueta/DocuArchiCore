@@ -1,0 +1,230 @@
+{
+  "readOnly": true,
+  "queries": [
+    {
+      "query": "SELECT ID,DISC,IDEX,PAG,ENLASE,ID_INVENTARIO_DOCUMENTAL,ID_EXPEDIENTE,ESTADO_FIRMA_DIGITAL FROM CORRESPO WHERE ID=10077",
+      "rows": []
+    },
+    {
+      "query": "SELECT ID_REGISTRO_PRODUCION_DOCUMENTAL,ID_DOCUMENTO_DOCUARCHI_ALMACEN,NOMBRE_GABINETE,RADICADO_DOCUMENTO,EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE,ESTADO_ELIMINA_PRODUCION_DOCUMENTAL,ESTADO_FIRMA_DIGITAL FROM registro_producion_documental WHERE ID_REGISTRO_PRODUCION_DOCUMENTAL=23367",
+      "rows": []
+    },
+    {
+      "query": "SELECT id,context_status,inventory_complete,documents_found,documents_ready,documents_excluded,documents_stale,context_version FROM ra_contex_solic_context_index WHERE id=44",
+      "rows": [
+        {
+          "id": 44,
+          "context_status": "empty",
+          "inventory_complete": 1,
+          "documents_found": 0,
+          "documents_ready": 0,
+          "documents_excluded": 0,
+          "documents_stale": 0,
+          "context_version": 7
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,scope_key,cabinet,document_id,status,revision,manifest_id,content_version,dedupe_key,last_error_code FROM ra_docproc_storage_intent WHERE id=33",
+      "rows": [
+        {
+          "id": 33,
+          "scope_key": "scrum433-e2ed-2210cbf6d0e6423686ea9d89a54b9a9e",
+          "cabinet": "CORRESPO",
+          "document_id": 10077,
+          "status": "obsolete",
+          "revision": 7,
+          "manifest_id": 33,
+          "content_version": "3e3d32211e9c2d3eb1d3a509461b4f1a26b009fadfd9bfcbd8896e795c482a8b",
+          "dedupe_key": "1507209d65c08456d1cf8beafb5b2ad0a08811c001855633a3223f9d34c9343a",
+          "last_error_code": null
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,context_id,id_documento,extraction_status,source_version,extraction_ref,fragment_count,metadata_json FROM ra_contex_solic_document_index WHERE id=72 AND context_id=44",
+      "rows": [
+        {
+          "id": 72,
+          "context_id": 44,
+          "id_documento": 10077,
+          "extraction_status": "stale",
+          "source_version": null,
+          "extraction_ref": null,
+          "fragment_count": 0,
+          "metadata_json": "{\"CanonicalIdentity\":\"AAAAE3N0b3JhZ2UtaWRlbnRpdHktdjEAAAAuc2NydW00MzMtZTJlZC0yMjEwY2JmNmQwZTY0MjM2ODZlYTlkODlhNTRiOWE5ZQAAAAhDT1JSRVNQTwAAAAUxMDA3Nw==\",\"Linked\":false}"
+        }
+      ]
+    },
+    {
+      "query": "SELECT Id_log_docuarchi AS audit_id,id_tran,GABINETE,desc_op,MODULO_REGISTRO,DATE_TRANS,HORA_REGISTRO,MD5(CAMPOS) AS fields_hash FROM logdocuarchi WHERE id_tran=10077 AND UPPER(GABINETE)='CORRESPO' ORDER BY DATE_TRANS,HORA_REGISTRO,Id_log_docuarchi",
+      "rows": [
+        {
+          "audit_id": 57330,
+          "id_tran": 10077,
+          "GABINETE": "CORRESPO",
+          "desc_op": "Registra",
+          "MODULO_REGISTRO": "WORKFLOW",
+          "DATE_TRANS": "2026-11-12",
+          "HORA_REGISTRO": "22:35:11",
+          "fields_hash": [
+            99,
+            102,
+            49,
+            55,
+            56,
+            102,
+            98,
+            55,
+            102,
+            52,
+            99,
+            48,
+            97,
+            49,
+            56,
+            51,
+            100,
+            100,
+            99,
+            52,
+            102,
+            48,
+            53,
+            97,
+            100,
+            51,
+            54,
+            100,
+            51,
+            98,
+            52,
+            49
+          ]
+        },
+        {
+          "audit_id": 57627,
+          "id_tran": 10077,
+          "GABINETE": "CORRESPO",
+          "desc_op": "Eliminar",
+          "MODULO_REGISTRO": "WORKFLOW",
+          "DATE_TRANS": "2026-12-21",
+          "HORA_REGISTRO": "21:40:07",
+          "fields_hash": [
+            101,
+            98,
+            100,
+            97,
+            52,
+            57,
+            53,
+            48,
+            51,
+            50,
+            54,
+            97,
+            97,
+            53,
+            50,
+            48,
+            52,
+            102,
+            49,
+            48,
+            101,
+            49,
+            57,
+            53,
+            100,
+            97,
+            50,
+            99,
+            101,
+            98,
+            54,
+            51
+          ]
+        },
+        {
+          "audit_id": 57626,
+          "id_tran": 10077,
+          "GABINETE": "CORRESPO",
+          "desc_op": "SCRUM433_E2E_REEMPLAZO",
+          "MODULO_REGISTRO": "WORKFLOW",
+          "DATE_TRANS": "2026-12-22",
+          "HORA_REGISTRO": "02:39:30",
+          "fields_hash": [
+            100,
+            51,
+            97,
+            99,
+            48,
+            50,
+            52,
+            97,
+            102,
+            56,
+            102,
+            54,
+            51,
+            56,
+            52,
+            98,
+            54,
+            55,
+            55,
+            100,
+            51,
+            49,
+            50,
+            99,
+            53,
+            53,
+            49,
+            51,
+            52,
+            50,
+            49,
+            99
+          ]
+        }
+      ]
+    },
+    {
+      "query": "SELECT COUNT(*) AS context_document_count FROM CORRESPO WHERE ENLASE='2600466700160'",
+      "rows": [
+        {
+          "context_document_count": 0
+        }
+      ]
+    },
+    {
+      "query": "SELECT f.id,f.fragment_id,f.extraction_ref,f.source_file_ref,f.page_number FROM ra_contex_solic_document_fragment f WHERE f.document_context_id=72 ORDER BY f.id",
+      "rows": []
+    },
+    {
+      "query": "SELECT id,event_status,retry_count,next_attempt_at,lease_owner,lease_until,error_code FROM ra_contex_solic_document_event WHERE context_id=44 AND event_type='solicitud-reconcile' ORDER BY id",
+      "rows": [
+        {
+          "id": 373,
+          "event_status": "pending",
+          "retry_count": 0,
+          "next_attempt_at": "2026-12-22 02:41:21.000000",
+          "lease_owner": null,
+          "lease_until": null,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,revision,cursor_json FROM ra_contex_solic_checkpoint WHERE scope_key='077826a2392cb9c1c372239b9a681c62f9e811fe5cf538fc80828810d8999f8b' ORDER BY id",
+      "rows": [
+        {
+          "id": 30,
+          "revision": 7,
+          "cursor_json": "{\"Cursor\":7}"
+        }
+      ]
+    }
+  ]
+}

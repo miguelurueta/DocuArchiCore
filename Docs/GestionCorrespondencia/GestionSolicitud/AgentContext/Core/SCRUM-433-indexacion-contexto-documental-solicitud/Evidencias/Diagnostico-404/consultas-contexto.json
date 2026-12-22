@@ -1,0 +1,103 @@
+{
+  "recordedAtUtc": "2026-12-20T01:33:23.694Z",
+  "databaseWrites": false,
+  "DA": [
+    {
+      "query": "SELECT ID_RESPUESTA_RADICADO,RADICADO,ID_REMIT_DEST_INT,ID_AREA,ID_RUTA_WF,ID_TAREA_WF,GABINETE,ID_IMAGEN FROM ra_respuesta_radicado WHERE ID_RESPUESTA_RADICADO IN (586,710,767) ORDER BY ID_RESPUESTA_RADICADO",
+      "rows": [
+        {
+          "ID_RESPUESTA_RADICADO": 586,
+          "RADICADO": "2200466700090",
+          "ID_REMIT_DEST_INT": 136,
+          "ID_AREA": 46,
+          "ID_RUTA_WF": 9,
+          "ID_TAREA_WF": 139,
+          "GABINETE": null,
+          "ID_IMAGEN": null
+        },
+        {
+          "ID_RESPUESTA_RADICADO": 710,
+          "RADICADO": "2600466700062",
+          "ID_REMIT_DEST_INT": 136,
+          "ID_AREA": 46,
+          "ID_RUTA_WF": null,
+          "ID_TAREA_WF": null,
+          "GABINETE": null,
+          "ID_IMAGEN": null
+        },
+        {
+          "ID_RESPUESTA_RADICADO": 767,
+          "RADICADO": "2600466700160",
+          "ID_REMIT_DEST_INT": 136,
+          "ID_AREA": 46,
+          "ID_RUTA_WF": 9,
+          "ID_TAREA_WF": 1142,
+          "GABINETE": null,
+          "ID_IMAGEN": null
+        }
+      ]
+    },
+    {
+      "query": "SELECT ID,ENLASE,PAG FROM CORRESPO WHERE ID IN (9666,10019,10077) ORDER BY ID",
+      "rows": [
+        {
+          "ID": 9666,
+          "ENLASE": "2200466700090",
+          "PAG": 4
+        },
+        {
+          "ID": 10019,
+          "ENLASE": "2600466700062",
+          "PAG": 2
+        },
+        {
+          "ID": 10077,
+          "ENLASE": "2600466700160",
+          "PAG": 1
+        }
+      ]
+    },
+    {
+      "query": "SELECT id_estado_radicado,consecutivo_radicado,id_usuario_radicado,id_tarea_workflow,tipo_doc_entrante_id_Tipo_Doc_Entrante FROM ra_rad_estados_modulo_radicacion WHERE consecutivo_radicado IN ('2200466700090','2600466700062','2600466700160') ORDER BY id_estado_radicado",
+      "rows": [
+        {
+          "id_estado_radicado": 221,
+          "consecutivo_radicado": "2600466700062",
+          "id_usuario_radicado": 27,
+          "id_tarea_workflow": 966,
+          "tipo_doc_entrante_id_Tipo_Doc_Entrante": 3
+        },
+        {
+          "id_estado_radicado": 330,
+          "consecutivo_radicado": "2600466700160",
+          "id_usuario_radicado": 27,
+          "id_tarea_workflow": 1142,
+          "tipo_doc_entrante_id_Tipo_Doc_Entrante": 1
+        }
+      ]
+    }
+  ],
+  "WF": [
+    {
+      "query": "SELECT id_Ruta,Nombre_Ruta FROM rutas_workflow WHERE id_Ruta=9",
+      "rows": [
+        {
+          "id_Ruta": 9,
+          "Nombre_Ruta": "CONTABILIDADCCV"
+        }
+      ]
+    },
+    {
+      "query": "SELECT Inicio_Tareas_Workflow_id_Tarea,id_actividad,id_usuario,estado_tarea,ESTADO_ACTIVIDA_MODULO_RAD,CAST(Fecha_Seleccion AS CHAR) AS Fecha_Seleccion,CAST(Fecha_Fin AS CHAR) AS Fecha_Fin FROM estados_tarea_workflow WHERE Inicio_Tareas_Workflow_id_Tarea=139 ORDER BY id_actividad LIMIT 100",
+      "rows": []
+    },
+    {
+      "query": "SELECT INICIO_TAREAS_WORKFLOW_ID_TAREA,RADICADO,ID_GABINETE,estado_modulo_radicado FROM DAT_ADIC_TARCONTABILIDADCCV WHERE INICIO_TAREAS_WORKFLOW_ID_TAREA=139",
+      "rows": []
+    },
+    {
+      "query": "SELECT etw.Inicio_Tareas_Workflow_id_Tarea AS IdTareaWorkflow,DAT.RADICADO AS Radicado,DAT.ID_GABINETE AS IdGabinete,etw.id_actividad AS IdActividad,etw.id_usuario AS IdUsuarioWorkflow FROM estados_tarea_workflow etw INNER JOIN DAT_ADIC_TARCONTABILIDADCCV DAT ON DAT.INICIO_TAREAS_WORKFLOW_ID_TAREA=etw.Inicio_Tareas_Workflow_id_Tarea INNER JOIN listado_actividades_workflow law ON law.Id_Actividad=etw.Id_Actividad INNER JOIN actividades_generales_workflow agw ON agw.Id_Actividad_General=law.Actividades_Generales_Workflow_Id_Actividad_General WHERE etw.Inicio_Tareas_Workflow_id_Tarea=139 AND etw.ESTADO_TAREA=0 AND etw.ESTADO_ACTIVIDA_MODULO_RAD=0 AND etw.Fecha_Seleccion IS NULL AND etw.Fecha_Fin IS NULL",
+      "rows": []
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "status": "passed_local",
+  "recordedAtUtc": "2026-12-22T00:57:50.617Z",
+  "runId": "scrum433-e2ed-3669a2ee26ff4bb59d365952eb5b1573",
+  "contextId": 43,
+  "e2eCases": 6,
+  "httpExchanges": 11,
+  "currentRevision": 5,
+  "oldEventRevision": 1,
+  "replays": 4,
+  "staleWriteCode": "SOLICITUD_CONTEXTO_REVISION_CONFLICTO",
+  "checkpointRevision": 5,
+  "fragments": 4,
+  "characters": 1051,
+  "focalPassed": 68,
+  "focalFailed": 0,
+  "runnerModesPassed": 7,
+  "cleanup": {
+    "policyRestored": true,
+    "finalRevision": 4,
+    "ownedHostStopped": true,
+    "preexistingRowsPreserved": true,
+    "originalsUnchanged": true,
+    "auditAndDerivedRowsRetained": true
+  },
+  "evidence": "Evidencias/E2E-Completo-Datos-Existentes/scrum433-e2ed-3669a2ee26ff4bb59d365952eb5b1573",
+  "commands": {
+    "e2e": {
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\run-scrum509-existing-data.cjs",
+        "--live",
+        "--authorized-shared-test",
+        "--scrum433",
+        "--multiarchivo",
+        "--verificar-eventos"
+      ],
+      "cwd": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore"
+    },
+    "test": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-build --no-restore --filter 'FullyQualifiedName~SolicitudDocumentalIndexacionTests|FullyQualifiedName~ReconciliacionIndexacionSolicitudTests|FullyQualifiedName~SolicitudContextoPersistenciaTests' --logger 'trx;LogFileName=regresion-eventos.trx' --results-directory .tmp/cierre433/pruebas",
+    "sql": "node .tmp/cierre433/verificar-sql-eventos.cjs"
+  },
+  "limitations": [
+    "No se ejecutó reemplazo, borrado, desvinculación ni revocación real de negocio.",
+    "La comprobación CAS invoca el repositorio real; no se afirma recepción automática de una notificación del productor454.",
+    "68focales solapan la regresión611 anterior; no se suman como pruebas únicas.",
+    "57/65 tareas, sin publicación, CI remota, reconstrucción inmutable ni merge."
+  ]
+}

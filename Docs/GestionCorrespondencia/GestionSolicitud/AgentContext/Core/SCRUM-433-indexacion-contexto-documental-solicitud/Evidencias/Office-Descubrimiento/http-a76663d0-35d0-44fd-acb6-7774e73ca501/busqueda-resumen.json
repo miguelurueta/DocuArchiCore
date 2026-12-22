@@ -1,0 +1,90 @@
+{
+  "recordedAtUtc": "2026-12-21T16:56:12.875Z",
+  "readOnlyBusiness": true,
+  "reader": {
+    "usuarioGestion": 136,
+    "usuarioDocumental": 8,
+    "usuarioWorkflow": 139,
+    "radicador": 30,
+    "empresa": 2,
+    "activo": 1
+  },
+  "workflowTasks": 79,
+  "uniqueCandidateContexts": 72,
+  "authorizedCabinets": [
+    {
+      "cabinet": "CORRESPO",
+      "allowed": true,
+      "group": 4
+    },
+    {
+      "cabinet": "CONTABIL",
+      "allowed": true,
+      "group": 4
+    },
+    {
+      "cabinet": "CREDITO",
+      "allowed": true,
+      "group": 4
+    }
+  ],
+  "documentsInspected": 162,
+  "directoriesRead": 21,
+  "officeCandidates": [
+    {
+      "documentId": 8019,
+      "cabinet": "CORRESPO",
+      "radicado": "1700456703153",
+      "DISC": 2,
+      "IDEX": 96,
+      "files": [
+        {
+          "name": "DIG00008019.DOC",
+          "size": 292864
+        }
+      ],
+      "otherFiles": [],
+      "contexts": [
+        {
+          "source": "WORKFLOW",
+          "tarea": 505,
+          "radicado": "1700456703153",
+          "estadoModulo": 0,
+          "gabinete": "CORRESPO",
+          "actividad": 116,
+          "tipoActividad": "USUARIO",
+          "ruta": 9,
+          "mode": "WORKFLOW_INBOX"
+        }
+      ]
+    },
+    {
+      "documentId": 8390,
+      "cabinet": "CORRESPO",
+      "radicado": "1900466703232",
+      "DISC": 2,
+      "IDEX": 98,
+      "files": [
+        {
+          "name": "DIG00008390.XLSX",
+          "size": 12592
+        }
+      ],
+      "otherFiles": [],
+      "contexts": [
+        {
+          "source": "WORKFLOW",
+          "tarea": 578,
+          "radicado": "1900466703232",
+          "estadoModulo": 0,
+          "gabinete": "CORRESPO",
+          "actividad": 116,
+          "tipoActividad": "USUARIO",
+          "ruta": 9,
+          "mode": "WORKFLOW_INBOX"
+        }
+      ]
+    }
+  ],
+  "selection": "8019 confirmado por HTTP200 y stableSourceId canónico;8390 candidato SQL/físico sin validación HTTP en esta ejecución"
+}

@@ -1,0 +1,95 @@
+{
+  "step": "policy_disabled",
+  "cases": [
+    {
+      "name": "CONTEXTO_REAL_AUTORIZADO",
+      "status": "passed",
+      "recordedAtUtc": "2026-12-22T00:51:59.229Z",
+      "actorId": 136,
+      "responseId": null,
+      "cabinet": "CORRESPO",
+      "documentId": 8258
+    },
+    {
+      "name": "INDEXADOR_ADMITE_UN_DOCUMENTO",
+      "status": "pending",
+      "recordedAtUtc": "2026-12-22T00:52:08.781Z",
+      "operationId": 36
+    },
+    {
+      "name": "WORKER_REAL_COMPLETADO",
+      "status": "passed",
+      "recordedAtUtc": "2026-12-22T00:52:28.894Z",
+      "documentId": 8258,
+      "fragments": 2,
+      "contentVersion": "e66403f18489fd38d997507364b07c2690cceddda9420279a7109bd28d7d2323"
+    },
+    {
+      "name": "INDICE_PARTIAL_REAL_SIN_READY_SUPUESTO",
+      "status": "passed",
+      "recordedAtUtc": "2026-12-22T00:54:10.772Z",
+      "contextId": 43,
+      "eventId": 358,
+      "contextVersion": 2
+    },
+    {
+      "name": "EVENTOS_DUPLICADOS_TARDIOS_Y_CAS_REALES",
+      "status": "passed",
+      "recordedAtUtc": "2026-12-22T00:54:43.825Z",
+      "contextId": 43,
+      "currentRevision": 5,
+      "oldEventRevision": 1,
+      "currentEvent": "scrum433-e2ed-3669a2ee26ff4bb59d365952eb5b1573-eventos-tardios",
+      "oldEvent": "scrum433-e2ed-3669a2ee26ff4bb59d365952eb5b1573-pending",
+      "replays": [
+        {
+          "eventOrigin": "scrum433-e2ed-3669a2ee26ff4bb59d365952eb5b1573-eventos-tardios",
+          "returnedVersion": 5,
+          "returnedState": "partial",
+          "tablesUnchanged": true
+        },
+        {
+          "eventOrigin": "scrum433-e2ed-3669a2ee26ff4bb59d365952eb5b1573-eventos-tardios",
+          "returnedVersion": 5,
+          "returnedState": "partial",
+          "tablesUnchanged": true
+        },
+        {
+          "eventOrigin": "scrum433-e2ed-3669a2ee26ff4bb59d365952eb5b1573-pending",
+          "returnedVersion": 5,
+          "returnedState": "partial",
+          "tablesUnchanged": true
+        },
+        {
+          "eventOrigin": "scrum433-e2ed-3669a2ee26ff4bb59d365952eb5b1573-pending",
+          "returnedVersion": 5,
+          "returnedState": "partial",
+          "tablesUnchanged": true
+        }
+      ],
+      "staleWriteCode": "SOLICITUD_CONTEXTO_REVISION_CONFLICTO",
+      "staleEventPersisted": false,
+      "checkpointRevision": 5,
+      "allScopedTablesUnchanged": true,
+      "fragmentsPreserved": 4,
+      "documentsPreserved": 2,
+      "normalLoginTokenValidated": true,
+      "repositoryDoubles": false,
+      "serviceDoubles": false,
+      "businessPermissionsChanged": false,
+      "originalDocumentsChanged": false,
+      "businessInvalidationsProven": false,
+      "note": "Replays de eventos reales y CAS sobre referencias reales; no acredita reemplazo, borrado, desvinculación ni revocación de negocio."
+    },
+    {
+      "name": "REFERENCIAS_REUTILIZADAS_SIN_NUEVO_TRABAJO",
+      "status": "passed",
+      "recordedAtUtc": "2026-12-22T00:54:43.986Z",
+      "sourceVersion": "e66403f18489fd38d997507364b07c2690cceddda9420279a7109bd28d7d2323",
+      "extractionRef": "6acaaff09ee18c2051efa6b1aed7e9510991b54967441201eff994b4b60a8713",
+      "fragments": 2,
+      "idempotencyVerifiedByEachFrame": true
+    }
+  ],
+  "http": 9
+}

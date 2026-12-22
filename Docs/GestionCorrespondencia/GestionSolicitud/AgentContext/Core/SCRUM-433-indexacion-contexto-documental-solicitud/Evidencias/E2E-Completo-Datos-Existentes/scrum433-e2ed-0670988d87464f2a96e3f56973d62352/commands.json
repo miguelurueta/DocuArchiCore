@@ -1,0 +1,67 @@
+{
+  "actual": {
+    "executable": "C:\\Program Files\\nodejs\\node.exe",
+    "arguments": [
+      "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\run-scrum509-existing-data.cjs",
+      "--live",
+      "--authorized-shared-test",
+      "--scrum433",
+      "--multipagina"
+    ],
+    "cwd": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore"
+  },
+  "issue": "SCRUM-433",
+  "runId": "scrum433-e2ed-0670988d87464f2a96e3f56973d62352",
+  "scope": "scrum433-e2ed-0670988d87464f2a96e3f56973d62352",
+  "cabinet": "CORRESPO",
+  "documentIds": [
+    9666
+  ],
+  "database": "docuarchi",
+  "port": 3306,
+  "actor": 141,
+  "readers": [
+    136
+  ],
+  "maximumDocuments": 1,
+  "batchSize": 1,
+  "maximumMinutes": 15,
+  "approvedPlanSha256": "41f524f4fbab83de9f1030f0551c0b827d7dde6817656ac8f517bbd90bc81da4",
+  "approvalContext": "User: continua con la prueba completa; reuse existing E2E and real data.",
+  "commands": [
+    "own policy",
+    "indexer one-document admission",
+    "real worker",
+    "index reconciliation",
+    "idempotency",
+    "ready reuse with policy disabled"
+  ],
+  "originals": "read only",
+  "schemaChanges": false,
+  "rbacChanges": false,
+  "workers": "owned API, OCR DA only; no other producers during the authorized window",
+  "selection": {
+    "documentId": 9666,
+    "responseId": 586,
+    "actorId": 136,
+    "pages": 4,
+    "requirePageNumbers": true,
+    "radicado": "2200466700090",
+    "cabinet": "CORRESPO",
+    "profileKey": "pdf-scanned-or-corrupt-default",
+    "engineId": 1,
+    "provider": "OcrMyPdfLocal",
+    "originalFiles": [
+      {
+        "name": "DIG00009666.PDF",
+        "size": 287893,
+        "sha256": "001b358f4f49f89beaa5eb94a34bb7b281200490a4a11601c6131eba0580f894"
+      },
+      {
+        "name": "FXL00009666.xml",
+        "size": 924,
+        "sha256": "39219867426cb504e97a7eb9021dd3d74343fa006c524deb7217d3fa3b0d322d"
+      }
+    ]
+  }
+}

@@ -1,0 +1,477 @@
+{
+  "readOnly": true,
+  "recordedAtUtc": "2026-12-22T00:04:09.240Z",
+  "databaseWrites": 0,
+  "queries": [
+    {
+      "query": "SELECT ID_EXPEDIENTE,ESTADO_EXPEDIENTE,ESTADO_ARCHIVO_EXPEDIENTE,ID_EMPRESA_EXPEDIENTE,NUMERO_FOLIOS_CONTENIDOS,NUMERO_ELECTRONICO_CONTENIDO FROM expediente_archivo WHERE ID_EXPEDIENTE=575",
+      "rows": [
+        {
+          "ID_EXPEDIENTE": 575,
+          "ESTADO_EXPEDIENTE": 1,
+          "ESTADO_ARCHIVO_EXPEDIENTE": 0,
+          "ID_EMPRESA_EXPEDIENTE": 2,
+          "NUMERO_FOLIOS_CONTENIDOS": 648,
+          "NUMERO_ELECTRONICO_CONTENIDO": 661
+        }
+      ]
+    },
+    {
+      "query": "SELECT p.ID_USUARIO_GESTION,COUNT(*) AS total,SUM(UPPER(CONCAT_WS(' ',p.ASUNTO_DOCUMENTO,p.TEMA_DOCUMENTO,p.SEGUNDO_NOMBRE_DOCUMENTO)) REGEXP 'SCRUM|E2E|PRUEBA|TEST') AS rows_with_test_markers,SUM(p.ESTADO_ELIMINA_PRODUCION_DOCUMENTAL=0) AS not_deleted,SUM(p.ID_DOCUMENTO_DOCUARCHI_ALMACEN>0) AS linked_storage,SUM(p.EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE>0) AS linked_file FROM registro_producion_documental p WHERE p.ID_USUARIO_GESTION IN (194,196) OR p.remit_dest_interno_idremit_dest_interno IN (194,196) GROUP BY p.ID_USUARIO_GESTION",
+      "rows": [
+        {
+          "ID_USUARIO_GESTION": 194,
+          "total": 40,
+          "rows_with_test_markers": 0,
+          "not_deleted": 40,
+          "linked_storage": 40,
+          "linked_file": 16
+        },
+        {
+          "ID_USUARIO_GESTION": 196,
+          "total": 3,
+          "rows_with_test_markers": 0,
+          "not_deleted": 3,
+          "linked_storage": 3,
+          "linked_file": 1
+        }
+      ]
+    },
+    {
+      "query": "SELECT ra_respuesta_radicado_ID_RESPUESTA_RADICADO AS response_id,id_imagen_gabinete AS document_id,nombre_gabinete AS cabinet FROM ra_anexos_respuesta WHERE (UPPER(nombre_gabinete)='CONTABIL' AND id_imagen_gabinete IN (16166,16167)) OR (UPPER(nombre_gabinete)='CORRESPO' AND id_imagen_gabinete IN (10069,10068,10067,10054))",
+      "rows": []
+    },
+    {
+      "query": "SELECT TABLE_NAME,COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('adm_usuario_perfil','adm_perfil','ra_contex_solic_context_index','ra_contex_solic_document_event') ORDER BY TABLE_NAME,ORDINAL_POSITION",
+      "rows": [
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "id_perfil"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "codigo"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "nombre"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "descripcion"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "activo"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "creado_en"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "creado_por"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "actualizado_en"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "actualizado_por"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "id_Remit_Dest_Int"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "id_perfil"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "activo"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "asignado_en"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "asignado_por"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "revocado_en"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "revocado_por"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "motivo"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "scope_key"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "context_key"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "solicitud_identity"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "radicado"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "id_tarea_wf"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "id_solicitud"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "context_status"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "inventory_complete"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "documents_found"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "documents_indexed"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "documents_ready"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "documents_pending"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "documents_processing"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "documents_paused"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "documents_excluded"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "documents_partial"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "documents_failed"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "documents_unsupported"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "documents_stale"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "quality_score"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "completeness_score"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "freshness_score"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "source_hash"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "source_updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "indexed_at"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "context_version"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "metadata_json"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "scope_key"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "event_key"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "context_id"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "document_context_id"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "source_key"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "source_version"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "extraction_ref"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "event_type"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "event_status"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "payload_json"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "error_code"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "error_message"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "retry_count"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "next_attempt_at"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "lease_owner"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "lease_until"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "processed_at"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "updated_at"
+        }
+      ]
+    }
+  ],
+  "workflowQueries": [
+    {
+      "query": "SELECT TABLE_NAME,COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('inicio_tareas_workflow','usuario_workflow','rutas_workflow') ORDER BY TABLE_NAME,ORDINAL_POSITION",
+      "rows": [
+        {
+          "TABLE_NAME": "inicio_tareas_workflow",
+          "COLUMN_NAME": "id_Tarea"
+        },
+        {
+          "TABLE_NAME": "inicio_tareas_workflow",
+          "COLUMN_NAME": "Rutas_Workflow_id_Ruta"
+        },
+        {
+          "TABLE_NAME": "inicio_tareas_workflow",
+          "COLUMN_NAME": "Fecha_Ini_Workflow"
+        },
+        {
+          "TABLE_NAME": "inicio_tareas_workflow",
+          "COLUMN_NAME": "Flag_sistema"
+        },
+        {
+          "TABLE_NAME": "inicio_tareas_workflow",
+          "COLUMN_NAME": "Id_Dat_Ext"
+        },
+        {
+          "TABLE_NAME": "rutas_workflow",
+          "COLUMN_NAME": "id_Ruta"
+        },
+        {
+          "TABLE_NAME": "rutas_workflow",
+          "COLUMN_NAME": "Nombre_Ruta"
+        },
+        {
+          "TABLE_NAME": "rutas_workflow",
+          "COLUMN_NAME": "Descripcion_Ruta"
+        },
+        {
+          "TABLE_NAME": "rutas_workflow",
+          "COLUMN_NAME": "Fecha_Creacion"
+        },
+        {
+          "TABLE_NAME": "rutas_workflow",
+          "COLUMN_NAME": "Estado_Ruta"
+        },
+        {
+          "TABLE_NAME": "rutas_workflow",
+          "COLUMN_NAME": "Archivo_Plantilla"
+        },
+        {
+          "TABLE_NAME": "rutas_workflow",
+          "COLUMN_NAME": "Ruta_Archivo_Server"
+        },
+        {
+          "TABLE_NAME": "rutas_workflow",
+          "COLUMN_NAME": "Archivo_Plantilla_Mindifucion"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "COLUMN_NAME": "idU_suario"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "COLUMN_NAME": "Grupos_Workflow_Rutas_Workflow_id_Ruta"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "COLUMN_NAME": "Grupos_Workflow_Id_Grupo"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "COLUMN_NAME": "login_Usuario"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "COLUMN_NAME": "Pasword_Usuario"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "COLUMN_NAME": "Nombre_Usuario"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "COLUMN_NAME": "Cargo_Usuario"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "COLUMN_NAME": "Telefono_Usuario"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "COLUMN_NAME": "Area_Usuario"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "COLUMN_NAME": "Correo_Usuario"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "COLUMN_NAME": "Firma_Usuario"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "COLUMN_NAME": "Fecha_Creacion"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "COLUMN_NAME": "Cambio_Clave"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "COLUMN_NAME": "Intervalo_Usuario"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "COLUMN_NAME": "pasw_encript"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "COLUMN_NAME": "numerodias_pasw"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "COLUMN_NAME": "Relacion_Gestion"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "COLUMN_NAME": "Relacion_Gestion_Login"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "COLUMN_NAME": "ESTADO_USUARIO"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "COLUMN_NAME": "Permiso_precausar"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "COLUMN_NAME": "Permiso_registrar_pago"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "COLUMN_NAME": "estado_envio_correo"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "COLUMN_NAME": "estado_balanceo_grupo"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "COLUMN_NAME": "UTIL_ASIGNA_TAREA"
+        },
+        {
+          "TABLE_NAME": "usuario_workflow",
+          "COLUMN_NAME": "fecha_limite_acceso"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1225 @@
+{
+  "status": "passed_local",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-21T23:50:17.739Z",
+  "explanation": "851 símbolos de39fuentes/128tipos y121diagramas contrastados. Acompañantes de cuatro/cinco dígitos, selección OCR/Office y controles de manifiesto documentados.611pruebas aprobadas/0fallos,LEG117 y E2E multiarchivo real8258/8259 aprobada con SQL independiente: contexto42 partial,4fragmentos/1051caracteres.111vistas de clases revisadas en19hojas y10vistas de flujo/secuencia/estado inspeccionadas; visor con zoom/selección/ajuste aprobado. Pendientes invalidaciones reales9.9 y revisión de commits/CI/reconstrucción inmutable; sin aprobación integral del SCRUM.",
+  "diagrams": 121,
+  "classViews": 111,
+  "otherViews": 10,
+  "files": [
+    {
+      "file": "Diagramas/Visor.html",
+      "sha256": "e1295326de234db2bf7e5a25b2f921dd20e554f947f75e2661d389461d8e7400"
+    },
+    {
+      "file": "Diagramas/Exportados/01-Casos-De-Uso.svg",
+      "sha256": "2bb56203775b691ada171a32267b3ee0289c5e680d113508d09686396d19b9b2"
+    },
+    {
+      "file": "Diagramas/Exportados/01-Casos-De-Uso.png",
+      "sha256": "d858f0276f301a5f2406ef55b06ccdf6126071436a33864386e7840d2aab4ea7"
+    },
+    {
+      "file": "Diagramas/Exportados/02-Secuencia.svg",
+      "sha256": "0e892b6c5dac8b0279ea824095779c6f1dc214ab34423fdffb5b20e412c9315f"
+    },
+    {
+      "file": "Diagramas/Exportados/02-Secuencia.png",
+      "sha256": "8c6bf7b05a391346433aee06a52d9cc23c9ae2d70a7326e16b32041b5c6246c3"
+    },
+    {
+      "file": "Diagramas/Exportados/03-Estados.svg",
+      "sha256": "3982a7afbd0f3a1bf50c5a22a6c25088e51cea9ca6546515ba27892af5c4a789"
+    },
+    {
+      "file": "Diagramas/Exportados/03-Estados.png",
+      "sha256": "7358f991270fdfc24fa3eaf8ad8c7a97af44da9040bf8e989721f72378e00620"
+    },
+    {
+      "file": "Diagramas/Exportados/04-Clases.svg",
+      "sha256": "72fd31c1fe9569d9cef7762c36357e6e39679fff879ebed912c0afac03254d4f"
+    },
+    {
+      "file": "Diagramas/Exportados/04-Clases.png",
+      "sha256": "51ecb3ee8e3a2b4df91b17969e1ec42aad3b10c5844ae36b1f3e2d162fed33aa"
+    },
+    {
+      "file": "Diagramas/Exportados/05-Clases-IPreparacionDocumentoProcesamientoRepository.svg",
+      "sha256": "6c012b7ee8f9a434773bc994cf9689bf831b38a29f306385ffafba8a813518ed"
+    },
+    {
+      "file": "Diagramas/Exportados/05-Clases-IPreparacionDocumentoProcesamientoRepository.png",
+      "sha256": "329d9debd395029833a1bae31591fc7a04bf7b0dd074fdfd2e21231f0e2771cd"
+    },
+    {
+      "file": "Diagramas/Exportados/06-Clases-IStorageProcessingTextQueryRepository.svg",
+      "sha256": "5e98fb52c51661016b18108ea4866b0016300bf2e6298050b10436244d5f3fd5"
+    },
+    {
+      "file": "Diagramas/Exportados/06-Clases-IStorageProcessingTextQueryRepository.png",
+      "sha256": "bf6c3477cdb84cffcd3048d76aa2f3ee770d0d48aa91a971f6461601b13f8ac0"
+    },
+    {
+      "file": "Diagramas/Exportados/07-Clases-IReferenciaTareaIndexacionRepository.svg",
+      "sha256": "862da0874bb8799919532121f2d3d81e9144e0a6636ee0f622fa1b3a1a85fd34"
+    },
+    {
+      "file": "Diagramas/Exportados/07-Clases-IReferenciaTareaIndexacionRepository.png",
+      "sha256": "91b2bb71fa6580a46bd465a795acd92d7b64597be9c5147dd15fda6bc8a3d848"
+    },
+    {
+      "file": "Diagramas/Exportados/08-Clases-ISolicitudDocumentalContextEventRepository.svg",
+      "sha256": "bf8cb445527d857cf89fc148956d39a743855a7f1d09f9bc0c689df24a549aa3"
+    },
+    {
+      "file": "Diagramas/Exportados/08-Clases-ISolicitudDocumentalContextEventRepository.png",
+      "sha256": "5a4d61630fc13fcf9c0cbecc5cc59a68185c82504febbc8d98c6af59199be10a"
+    },
+    {
+      "file": "Diagramas/Exportados/09-Clases-DisponibilidadPersistidaDocumento.svg",
+      "sha256": "359c02905207b3ce7bff554dbce592216b33ef1beea2c8534e296469ccea1337"
+    },
+    {
+      "file": "Diagramas/Exportados/09-Clases-DisponibilidadPersistidaDocumento.png",
+      "sha256": "256a6443d4347b480b6a267a5c77b34f97079ce827aba7e0990ed4d7b3e5216d"
+    },
+    {
+      "file": "Diagramas/Exportados/10-Clases-ISolicitudDocumentalContextIndexingService.svg",
+      "sha256": "ffa44e8bee969945a48be9f56d5c593174f82863e13dbe9d8b071ea956c6fb16"
+    },
+    {
+      "file": "Diagramas/Exportados/10-Clases-ISolicitudDocumentalContextIndexingService.png",
+      "sha256": "a58ffb81fc9144d914720cb6b98baa284e6c05dcac252b9bc35eea47ceba1bb4"
+    },
+    {
+      "file": "Diagramas/Exportados/11-Clases-InventarioContextoSolicitud.svg",
+      "sha256": "ad9197bc7f3f659d01e651daeedcf0f71bfa94d6e3655d585c017cfc6be896ee"
+    },
+    {
+      "file": "Diagramas/Exportados/11-Clases-InventarioContextoSolicitud.png",
+      "sha256": "5a22a1123e9205199a17f28e8b134ece08217c16ba4aa44bc4459c0a2683e1ba"
+    },
+    {
+      "file": "Diagramas/Exportados/12-Clases-SolicitudDocumentalContextErrorResponseFactory.svg",
+      "sha256": "7e61a134e56afa9210fb693bdfeca33effbf6daf67fa0c8c73b65c60795f5926"
+    },
+    {
+      "file": "Diagramas/Exportados/12-Clases-SolicitudDocumentalContextErrorResponseFactory.png",
+      "sha256": "d4935139e0e595ffa2975a69627450657ac098b99667818e8c866b89b62f2057"
+    },
+    {
+      "file": "Diagramas/Exportados/13-Clases-ISolicitudDocumentalContextService.svg",
+      "sha256": "0b911a5f6d0493bb643e4d9d85833ddac2351b632f4becb298cb2c06cf7a3f0d"
+    },
+    {
+      "file": "Diagramas/Exportados/13-Clases-ISolicitudDocumentalContextService.png",
+      "sha256": "2694c49bf8b4fdf88a45c1cb8c0d529a8c6523624ef17a69bcdda8a71094768b"
+    },
+    {
+      "file": "Diagramas/Exportados/14-Clases-IStorageProcessingIntentRepository.svg",
+      "sha256": "c7de83a6708ce3547be191c77021c6045c26df1dfdb7e3cc436c5f3c1443d7cb"
+    },
+    {
+      "file": "Diagramas/Exportados/14-Clases-IStorageProcessingIntentRepository.png",
+      "sha256": "bdaba95bb7a52303e4daec7613cd93bccf0e736ace5f45c23341611b569c5293"
+    },
+    {
+      "file": "Diagramas/Exportados/15-Clases-StorageProcessingIntentRepository.svg",
+      "sha256": "c9df587cf9f4afef53887be1aae9f30b271275e58dbf1040c82209ef5376db0a"
+    },
+    {
+      "file": "Diagramas/Exportados/15-Clases-StorageProcessingIntentRepository.png",
+      "sha256": "97540fe1fb88d5aa3e63d1c64691d53b34312d04d4e3de2e6617ff6eedb29484"
+    },
+    {
+      "file": "Diagramas/Exportados/16-Clases-DocumentProcessingOcrJobProcessor.svg",
+      "sha256": "3652af340f04d32ec8a97ae9d9c534f3dafa6b958f57767858b4ba5379cfa5ab"
+    },
+    {
+      "file": "Diagramas/Exportados/16-Clases-DocumentProcessingOcrJobProcessor.png",
+      "sha256": "f34e4fdf7fe8564a6eb9fcc0d28ff7267b216aa695b3a28810d98d8dd48b731a"
+    },
+    {
+      "file": "Diagramas/Exportados/17-Clases-IOcrArtifactStore.svg",
+      "sha256": "970fcb47564fa85d4328f6d621c0d271328db97d5d7b42a8c5e49e8f2590debd"
+    },
+    {
+      "file": "Diagramas/Exportados/17-Clases-IOcrArtifactStore.png",
+      "sha256": "c18b2ec556b62987e6e0ab86557f35587fb5892c5fa62ee25f6e71fe2902f201"
+    },
+    {
+      "file": "Diagramas/Exportados/18-Clases-IOcrPdfaValidator.svg",
+      "sha256": "a92f6f219b7fb5771161fdee420bb83f58aaf614d6d35a5f515ff8428ce42e7b"
+    },
+    {
+      "file": "Diagramas/Exportados/18-Clases-IOcrPdfaValidator.png",
+      "sha256": "b992b767f201ce061b3287036cded15b9ca95e66d2629a296da8c3baa7c1dfd6"
+    },
+    {
+      "file": "Diagramas/Exportados/19-Clases-IOcrPdfDeliveryPolicy.svg",
+      "sha256": "68a3dbc6c88df1a1fc8f065d4f1ccbd54c7f505b22a154f412d1bcf435ea7c2e"
+    },
+    {
+      "file": "Diagramas/Exportados/19-Clases-IOcrPdfDeliveryPolicy.png",
+      "sha256": "58573875a29b30eaf7c85524f4265193dcc692a1421f8913fdc2cff75cb5310d"
+    },
+    {
+      "file": "Diagramas/Exportados/20-Clases-IOcrRetentionPolicyResolver.svg",
+      "sha256": "802f76ac86c25e9b74b3c04ee02a472a8d62d6db54761c6c2c793095f07f3864"
+    },
+    {
+      "file": "Diagramas/Exportados/20-Clases-IOcrRetentionPolicyResolver.png",
+      "sha256": "5e3ba9d878b73d578d19df1579e6c7a6fddc5511ebfb50fe238d0b5524a27cad"
+    },
+    {
+      "file": "Diagramas/Exportados/21-Clases-IOcrTextChunkService.svg",
+      "sha256": "77de3c203d3f2e6c36f8a0003b45f381b66754a5b9f2e97fb61f08d99784f4ff"
+    },
+    {
+      "file": "Diagramas/Exportados/21-Clases-IOcrTextChunkService.png",
+      "sha256": "b20913a384a70d905ca854ccf1e226485547d74e02723f457f52644413e26d70"
+    },
+    {
+      "file": "Diagramas/Exportados/22-Clases-OcrArtifactStore.svg",
+      "sha256": "d7beb6e70a2c76044c833e35bf0a34ffa551289e526bc0414576817be760697d"
+    },
+    {
+      "file": "Diagramas/Exportados/22-Clases-OcrArtifactStore.png",
+      "sha256": "b24fa3427a4b16413b71bd479b9dc64236ab4dcca4660d4435858a2ad0db02a5"
+    },
+    {
+      "file": "Diagramas/Exportados/23-Clases-OcrPdfaValidator.svg",
+      "sha256": "c0684f3def7b71b1329e43524c62082cc912352d80dca403fbf775f26675c56d"
+    },
+    {
+      "file": "Diagramas/Exportados/23-Clases-OcrPdfaValidator.png",
+      "sha256": "a3950e3b4fb8568bd2c4fec6338bab238a5a45ad0e5dcc395126a0ee2a7f420b"
+    },
+    {
+      "file": "Diagramas/Exportados/24-Clases-OcrPdfDeliveryPolicy.svg",
+      "sha256": "d52ac1788f62580f600fb2790f3b4f0057c62e4d74d609c037f425d2cf2053ce"
+    },
+    {
+      "file": "Diagramas/Exportados/24-Clases-OcrPdfDeliveryPolicy.png",
+      "sha256": "841c5b4d67813218d008785b93b735d76abd3b7e6d08550d29ee11c951786271"
+    },
+    {
+      "file": "Diagramas/Exportados/25-Clases-OcrRetentionPolicyResolver.svg",
+      "sha256": "d62d95f2bb625734c3014d80363232ccba636188fcb91fc11d5e4a5e3a30538a"
+    },
+    {
+      "file": "Diagramas/Exportados/25-Clases-OcrRetentionPolicyResolver.png",
+      "sha256": "c1acae88ed467ef397e92af761dee43d94e5e199b0b6f5544d3762a68ddf5c7c"
+    },
+    {
+      "file": "Diagramas/Exportados/26-Clases-OcrTextChunkService.svg",
+      "sha256": "4dba52461fdb58e4717ad7155020f0c1a220e45c65f3f97b0a3289ba287dd572"
+    },
+    {
+      "file": "Diagramas/Exportados/26-Clases-OcrTextChunkService.png",
+      "sha256": "ca94c75e9133196acb6bfa5e7219253856065c1b8f12e32d42db13fffaa94ad7"
+    },
+    {
+      "file": "Diagramas/Exportados/27-Clases-ProcedenciaPaginasOcr.svg",
+      "sha256": "915c26a4658a3e166e8c8e6ae67f189541eec6a917faff1608f39368143b3b3a"
+    },
+    {
+      "file": "Diagramas/Exportados/27-Clases-ProcedenciaPaginasOcr.png",
+      "sha256": "2a51c17f35192ab7f72bcf4f632db61dac33e3d48bd519bcd2b78a8f9c0cda0e"
+    },
+    {
+      "file": "Diagramas/Exportados/28-Clases-TramoPaginaOcr.svg",
+      "sha256": "3a0cc8d7427ffff8f4c06d54e62343af549a657fbe4ba2d7b1e6af0e5294b438"
+    },
+    {
+      "file": "Diagramas/Exportados/28-Clases-TramoPaginaOcr.png",
+      "sha256": "9548a2fe087e4bb10a50f966d7af49e97dbf75cc4b8706b66a182ac08bcfe39e"
+    },
+    {
+      "file": "Diagramas/Exportados/29-Clases-OcrArtifactStorageOptions.svg",
+      "sha256": "9e109543c5b3712544263afc85ad6c12657c41ccbb45a9f19bdeb8e269154ca8"
+    },
+    {
+      "file": "Diagramas/Exportados/29-Clases-OcrArtifactStorageOptions.png",
+      "sha256": "308882b7ac2b9841e83febce87a345b6a9170b8783090d3374c0286b4499d5e9"
+    },
+    {
+      "file": "Diagramas/Exportados/30-Clases-OcrSyncExecutionOptions.svg",
+      "sha256": "65dcbee07bb13224cf334c4a1fee83bb9dbd8c9d0d48601d22bef666c57d550b"
+    },
+    {
+      "file": "Diagramas/Exportados/30-Clases-OcrSyncExecutionOptions.png",
+      "sha256": "f9dd3420898565c7608c5770e9ca295b93a92eb8ddce38e935c304e74006c343"
+    },
+    {
+      "file": "Diagramas/Exportados/31-Clases-OcrTextChunkOptions.svg",
+      "sha256": "65f1c7496412746e0620dddec76c3f62fdfed7cd1e4e9859f306a4edf81be21a"
+    },
+    {
+      "file": "Diagramas/Exportados/31-Clases-OcrTextChunkOptions.png",
+      "sha256": "a979686be07f38bce4222d46dc1109e44c0f222d912b9f687a5fb3a76a4e735e"
+    },
+    {
+      "file": "Diagramas/Exportados/32-Clases-RespuestaHistoricalOcrOptions.svg",
+      "sha256": "609bf528dd87237773ae70cf10f1cf978b8b5a9ebebcc40091a61652e0dfeaea"
+    },
+    {
+      "file": "Diagramas/Exportados/32-Clases-RespuestaHistoricalOcrOptions.png",
+      "sha256": "3b4c1734be540a7f7634de78034964ebc9869c40e3b1b1672ef95af6830eefb0"
+    },
+    {
+      "file": "Diagramas/Exportados/33-Clases-RespuestaHistoricalOcrRequest.svg",
+      "sha256": "4fbd9808eec72e99288578a15d56419f1bd922913c5b9011f45ee86fcbb4aee2"
+    },
+    {
+      "file": "Diagramas/Exportados/33-Clases-RespuestaHistoricalOcrRequest.png",
+      "sha256": "c3a77b449a1766f8edfd61933f18f9825d546c2948673c100f68e8cb42370a6f"
+    },
+    {
+      "file": "Diagramas/Exportados/34-Clases-RespuestaHistoricalOcrResult.svg",
+      "sha256": "24d73353b06e182bc5426ed710f4800c8af53b3f0959591210e9a97f851450df"
+    },
+    {
+      "file": "Diagramas/Exportados/34-Clases-RespuestaHistoricalOcrResult.png",
+      "sha256": "10bb977928a2ec8364c3d14194dd71694b5160888f8762e6485f3e6eb3294768"
+    },
+    {
+      "file": "Diagramas/Exportados/35-Clases-TesseractRespuestaHistoricalOcrEngine.svg",
+      "sha256": "66df5959dbd3674906678373548db4f2da63610d0eb480be8a8606ec962b1d6a"
+    },
+    {
+      "file": "Diagramas/Exportados/35-Clases-TesseractRespuestaHistoricalOcrEngine.png",
+      "sha256": "bee7dc6269611ca1048b89337f1f0875cfc40529b96585c33fc36773b03b78ef"
+    },
+    {
+      "file": "Diagramas/Exportados/40-Secuencia-Procedencia-Paginas-OCR.svg",
+      "sha256": "f8c2123542b53acb26f5c99d17f9bc863863245e3d0b7100faf0d129680e91a5"
+    },
+    {
+      "file": "Diagramas/Exportados/40-Secuencia-Procedencia-Paginas-OCR.png",
+      "sha256": "f85860666bb177dc1a7c24348044835883bbd8942d8d7b66f57e7728dde22971"
+    },
+    {
+      "file": "Diagramas/Exportados/41-Clases-ISolicitudDocumentalContextRepository.svg",
+      "sha256": "03ec241d5376bd0a20d3528fc8098caa518fa5bae9781c74083c271401f340ad"
+    },
+    {
+      "file": "Diagramas/Exportados/41-Clases-ISolicitudDocumentalContextRepository.png",
+      "sha256": "2f7621d9e51a0b123eb74f475359bb83475d972eb63663abd56fcb030a2f5a22"
+    },
+    {
+      "file": "Diagramas/Exportados/42-Clases-SolicitudDocumentalContextRepository.svg",
+      "sha256": "58d4c2537223e30b3014876b6fb8069fa770743d42251411e16b2d6b52b9be9f"
+    },
+    {
+      "file": "Diagramas/Exportados/42-Clases-SolicitudDocumentalContextRepository.png",
+      "sha256": "346ffa41723f4f723b5f2136a73fb0305b43053e237248531135858981b86d6f"
+    },
+    {
+      "file": "Diagramas/Exportados/43-Secuencia-API-Contexto-Campos-Validos.svg",
+      "sha256": "bbd37b90ca507866c17cf512311957e54222970d998d92edab34abf8dbadfd95"
+    },
+    {
+      "file": "Diagramas/Exportados/43-Secuencia-API-Contexto-Campos-Validos.png",
+      "sha256": "770905df34ca99c8d7d5eed9f13d955f4855a67cd089da629f87ff3f838e2d64"
+    },
+    {
+      "file": "Diagramas/Exportados/44-Secuencia-Reconciliacion-Automatica.svg",
+      "sha256": "082e321c65050bf44b7277719f58e1c1627bddad3f9563e4e5bc2a0a6df4dc1d"
+    },
+    {
+      "file": "Diagramas/Exportados/44-Secuencia-Reconciliacion-Automatica.png",
+      "sha256": "86379d9d1ea4c7ab1fbfaf1e6a3f69fb11bbaad716126228178a42dabdc04dcd"
+    },
+    {
+      "file": "Diagramas/Exportados/45-Secuencia-Commit-Y-Lease.svg",
+      "sha256": "5a5b67a0d5733aca9a4b9e45802f532b2b14a67abd9604169d1a3d1084ddcc16"
+    },
+    {
+      "file": "Diagramas/Exportados/45-Secuencia-Commit-Y-Lease.png",
+      "sha256": "9584080ab6851a9a149f604fe7b3ab03c292b498b2367bc2074008407a47d5cc"
+    },
+    {
+      "file": "Diagramas/Exportados/46-Clase-DocumentProcessingOcrWorkerOptions-5edbf.svg",
+      "sha256": "722cb3aa3981f4aed928d1d86f4ed460674cb8c2b04e8ec55566ed8d619607af"
+    },
+    {
+      "file": "Diagramas/Exportados/46-Clase-DocumentProcessingOcrWorkerOptions-5edbf.png",
+      "sha256": "966cc23d3bce03fcbffd0507b2be775d5c84a5cf482c939abe5715ccdf6bf6c7"
+    },
+    {
+      "file": "Diagramas/Exportados/47-Clase-OcrWorkerHostedService-fdce4.svg",
+      "sha256": "3236614f8ad61d84c274269986c6f2228544c81020b19077fc40bcc0fcfaebe8"
+    },
+    {
+      "file": "Diagramas/Exportados/47-Clase-OcrWorkerHostedService-fdce4.png",
+      "sha256": "e284faf2d83f63595c8a66a93ad92b7447a9ccb1dd4f156e8318377377206254"
+    },
+    {
+      "file": "Diagramas/Exportados/48-Clase-DocumentProcessingOfficeWorkerOptions-8cdf4.svg",
+      "sha256": "9de99852e387bd919b4de1b40a9d19f2dc12279dbbd5f8e5b9e8a2a753045499"
+    },
+    {
+      "file": "Diagramas/Exportados/48-Clase-DocumentProcessingOfficeWorkerOptions-8cdf4.png",
+      "sha256": "7010537a2c24044ddc1b6cbe0cd76a4698024fe8f3ccc40e9667477899d83063"
+    },
+    {
+      "file": "Diagramas/Exportados/49-Clase-OfficeWorkerHostedService-6b8fc.svg",
+      "sha256": "a8f53dfbbb7f834977d20ec75d063647c760ce9299886f09ea44d62d34eebddb"
+    },
+    {
+      "file": "Diagramas/Exportados/49-Clase-OfficeWorkerHostedService-6b8fc.png",
+      "sha256": "024b45f12c62e150ed53f825b7eaf3a6d65fe3ae39776015898ac258e5335f01"
+    },
+    {
+      "file": "Diagramas/Exportados/50-Clase-SolicitudActorIndexacion-20c63.svg",
+      "sha256": "f40abac621f7b871a037a263936ace1e69fa021f0292076cfb5b8494eb22d6b4"
+    },
+    {
+      "file": "Diagramas/Exportados/50-Clase-SolicitudActorIndexacion-20c63.png",
+      "sha256": "7d0dfc00e001ca3d29bdf707c57521032feca323ad4d2a65b9efd0b852ae6fb8"
+    },
+    {
+      "file": "Diagramas/Exportados/51-Clase-SolicitudLeaseIndexacion-d7bc8.svg",
+      "sha256": "46f38a1e74a088701dad8ea9f5cdfb3f9de8d26ff3eaa2d5116aff652f99c5a1"
+    },
+    {
+      "file": "Diagramas/Exportados/51-Clase-SolicitudLeaseIndexacion-d7bc8.png",
+      "sha256": "04a61da8a7bcb0848bc00e5a5084fb87b7c193877649cd8566944dc7ba4dfc59"
+    },
+    {
+      "file": "Diagramas/Exportados/52-Clase-SolicitudSeguimientoIndexacion-31291.svg",
+      "sha256": "094afca98860b89331e9c4a63cba9eb918060e08e264fb5b18fa74eb5822a8c4"
+    },
+    {
+      "file": "Diagramas/Exportados/52-Clase-SolicitudSeguimientoIndexacion-31291.png",
+      "sha256": "1c153f6dad2d4851ddc90c9ebbb4eea915b4906a5f6e9fdc5d5fc8cce55bcc0c"
+    },
+    {
+      "file": "Diagramas/Exportados/53-Clase-SolicitudTrabajoIndexacion-bab8d.svg",
+      "sha256": "e5eecbcf087a3ebfaa311c6261661fd64f3a3ac63876fae12295965fef42263d"
+    },
+    {
+      "file": "Diagramas/Exportados/53-Clase-SolicitudTrabajoIndexacion-bab8d.png",
+      "sha256": "bf591cff852b691ffb24f51692f5a4c9f54588ce914148696086e11da66b5ffe"
+    },
+    {
+      "file": "Diagramas/Exportados/54-Clase-SolicitudCheckpointAvance-b1caa.svg",
+      "sha256": "d06940c2056e563cc18ed5df00540712d693cc8dd77181fc77d67583be7f7808"
+    },
+    {
+      "file": "Diagramas/Exportados/54-Clase-SolicitudCheckpointAvance-b1caa.png",
+      "sha256": "ea69f8c067ceca51ee5ba10b16fccabe2e79ff46f052a4ff48f5ceba804d1b1f"
+    },
+    {
+      "file": "Diagramas/Exportados/55-Clase-SolicitudContextoPersistido-4757d.svg",
+      "sha256": "1e6a75e6eb43bd53a10d877bd26c8af7db8d26ce6e5191cc84db17790ff2f2d4"
+    },
+    {
+      "file": "Diagramas/Exportados/55-Clase-SolicitudContextoPersistido-4757d.png",
+      "sha256": "c8e66a7ac6c6e9eed1f5bd0bcd38f1656207c62b660a213dbabd5d4ebe883dc0"
+    },
+    {
+      "file": "Diagramas/Exportados/56-Clase-SolicitudContextoProyeccion-00ad4.svg",
+      "sha256": "05ec79e5bc426887b72990e4e3e12ff39a8b34157f04d3c310f68450df717b10"
+    },
+    {
+      "file": "Diagramas/Exportados/56-Clase-SolicitudContextoProyeccion-00ad4.png",
+      "sha256": "f6487d7848fdefdf1bd1e79d69c7e6a440e21dc89a26fd6d5a63812b0c22a050"
+    },
+    {
+      "file": "Diagramas/Exportados/57-Clase-SolicitudContextoReglas-5147c.svg",
+      "sha256": "bf8a497e67a770f394513210670175b1b5ecd7e3406bce36e536eb8dee25689e"
+    },
+    {
+      "file": "Diagramas/Exportados/57-Clase-SolicitudContextoReglas-5147c.png",
+      "sha256": "8047f8078d989b89228c1c77b22eb855e206c0257db0f9fa56856709ba7d4adc"
+    },
+    {
+      "file": "Diagramas/Exportados/58-Clase-SolicitudDocumentoProyeccion-17c7e.svg",
+      "sha256": "e68aed5d1f84afa112f613ed6c63265a9f6b6a15475cf02847834d1e4506f3af"
+    },
+    {
+      "file": "Diagramas/Exportados/58-Clase-SolicitudDocumentoProyeccion-17c7e.png",
+      "sha256": "2914ade03a5dcb3484fe7aa067aabcf7a27fcb05cd9d026c09fceacb2ceb6cb5"
+    },
+    {
+      "file": "Diagramas/Exportados/59-Clase-SolicitudFragmentoReferencia-cc79a.svg",
+      "sha256": "4dab3500069cf9d21b0d6d8605bfd150da6fa95714294ed2a2a5320d2630043f"
+    },
+    {
+      "file": "Diagramas/Exportados/59-Clase-SolicitudFragmentoReferencia-cc79a.png",
+      "sha256": "ec767ef17e68b30a7c9841a9abb27e14a8de0ca883b8feea191da161f1f6bfe6"
+    },
+    {
+      "file": "Diagramas/Exportados/60-Clase-ActorIndexacionSolicitudRepository-fe8ad.svg",
+      "sha256": "51d3db78f8253bf944a4edacf30c280dd73d5b8d57d237cb6e283371d0f04be6"
+    },
+    {
+      "file": "Diagramas/Exportados/60-Clase-ActorIndexacionSolicitudRepository-fe8ad.png",
+      "sha256": "dbd34d7ba81ca458e03e8a4f76e79cd00340ca45603ba937e0e87dcf14d79a7e"
+    },
+    {
+      "file": "Diagramas/Exportados/61-Clase-CuentaGestion-d2875.svg",
+      "sha256": "155f496bd56a020c82c9f81f67c414cc88556385b20d9b9cbe5bdfe35547367c"
+    },
+    {
+      "file": "Diagramas/Exportados/61-Clase-CuentaGestion-d2875.png",
+      "sha256": "2875679f209790b19e9ffcd5990b0e6703ced6497414098cdd5f914977b9ba8e"
+    },
+    {
+      "file": "Diagramas/Exportados/62-Clase-CuentaRelacionada-b4461.svg",
+      "sha256": "5a8ad8c560d6cbbb6eae63ddca8dc997082630539f9c2026e23561c71e71b607"
+    },
+    {
+      "file": "Diagramas/Exportados/62-Clase-CuentaRelacionada-b4461.png",
+      "sha256": "1d1926d8f9d908dee41eb814f52ef625ae6f89b0296488a2fcb87db3e16b100d"
+    },
+    {
+      "file": "Diagramas/Exportados/63-Clase-Modulo-9c941.svg",
+      "sha256": "20852ef8d218f27842fee0bd24ad28213c437bfb2b9bde27468b0cd25c4a46ac"
+    },
+    {
+      "file": "Diagramas/Exportados/63-Clase-Modulo-9c941.png",
+      "sha256": "ea3600c9ef7db7b9317c9838852b70b9ac804935afe6249744066870b81795e8"
+    },
+    {
+      "file": "Diagramas/Exportados/64-Clase-Perfil-1d31d.svg",
+      "sha256": "f4c7df10fccdcb24a60b5cbe7734d7b96a47d6f3944db7603ca525a6398f6b68"
+    },
+    {
+      "file": "Diagramas/Exportados/64-Clase-Perfil-1d31d.png",
+      "sha256": "9562e71efb0e00bb5bed6996372911bfff0eae9d90eedf6fb4c5bf61f6467a7b"
+    },
+    {
+      "file": "Diagramas/Exportados/65-Clase-IActorIndexacionSolicitudRepository-9e723.svg",
+      "sha256": "e1411801a472b1877bf8e72e654db3ed90988b6a40829272b0d9338c8e2c5c51"
+    },
+    {
+      "file": "Diagramas/Exportados/65-Clase-IActorIndexacionSolicitudRepository-9e723.png",
+      "sha256": "01c22c585aa4c97f3b60eb4eda1ea701ab16a1071c6c1862f0dd4611f42ee5e5"
+    },
+    {
+      "file": "Diagramas/Exportados/66-Clase-PersistenciaContextoSolicitud-7e39e.svg",
+      "sha256": "818058d6b20f5bbb1327aa1758c7f3a00330d52e61450c9d64f916b037e8f862"
+    },
+    {
+      "file": "Diagramas/Exportados/66-Clase-PersistenciaContextoSolicitud-7e39e.png",
+      "sha256": "9e4ed8267eecc1c3f81da01eb4c3a8e2fcfef9101d51d8f1bddf8f2853e06697"
+    },
+    {
+      "file": "Diagramas/Exportados/67-Clase-Sesion-4afea.svg",
+      "sha256": "87cf777828058472e0c6e299a85f058aff56c84c72541d478433cd470f3abece"
+    },
+    {
+      "file": "Diagramas/Exportados/67-Clase-Sesion-4afea.png",
+      "sha256": "f8416dd8cf070007c08efd59f980281b98f72f5e40ea9e7789172b4618ddcb03"
+    },
+    {
+      "file": "Diagramas/Exportados/68-Clase-HoraServidor-39336.svg",
+      "sha256": "74324f098196f73892b81a2fcd17a9a6285f014584655c90cb7b2bbc767f4adb"
+    },
+    {
+      "file": "Diagramas/Exportados/68-Clase-HoraServidor-39336.png",
+      "sha256": "e1d54658e03d04241caa17d21d413008e2a9d0ea67b1c563d7f15854b067018c"
+    },
+    {
+      "file": "Diagramas/Exportados/69-Clase-ISeguimientoIndexacionSolicitudRepository-eae67.svg",
+      "sha256": "3a40ce4ca719afdbe9999a6c814b5d7380f8781e12254bf577845ba5ee329208"
+    },
+    {
+      "file": "Diagramas/Exportados/69-Clase-ISeguimientoIndexacionSolicitudRepository-eae67.png",
+      "sha256": "db2c34e51c527e2417badfca0d2d8a416d04421086a683f34ade85889d10f1a3"
+    },
+    {
+      "file": "Diagramas/Exportados/70-Clase-SeguimientoIndexacionSolicitudRepository-967f3.svg",
+      "sha256": "4b8a098b38f0868add827da5a2a8bd792b93bbdeaaa0b008eb351b2103762a8e"
+    },
+    {
+      "file": "Diagramas/Exportados/70-Clase-SeguimientoIndexacionSolicitudRepository-967f3.png",
+      "sha256": "1e62cb0df0fbd28e2c8db2cc809f7ffa24b8d867416aa21dd6102dcead1f4a53"
+    },
+    {
+      "file": "Diagramas/Exportados/71-Clase-CargaSeguimiento-a22ef.svg",
+      "sha256": "3d9660884f1984052936cfdb0075d0f8e7e9297a713e880d0de38bd7cce357c2"
+    },
+    {
+      "file": "Diagramas/Exportados/71-Clase-CargaSeguimiento-a22ef.png",
+      "sha256": "a64c2214d775fedbd7b974613a74e08d85496014cb8403e7d14166be9b6250d0"
+    },
+    {
+      "file": "Diagramas/Exportados/72-Clase-ISolicitudDocumentalContextIndexRepository-72765.svg",
+      "sha256": "cf548a73f512274484a7f1d44766938c042715cbe65200137e6c5031cc6345e0"
+    },
+    {
+      "file": "Diagramas/Exportados/72-Clase-ISolicitudDocumentalContextIndexRepository-72765.png",
+      "sha256": "9dc6fd0fe68eb55191a2d0477d35f342af617d5f457ff9563cae688ab2691cbf"
+    },
+    {
+      "file": "Diagramas/Exportados/73-Clase-SolicitudDocumentalContextIndexRepository-bad63.svg",
+      "sha256": "f601dbe2f2eb21feb9591197acccb9723c0ee9f788b5dd882ce0fa18f09bd760"
+    },
+    {
+      "file": "Diagramas/Exportados/73-Clase-SolicitudDocumentalContextIndexRepository-bad63.png",
+      "sha256": "caddf2c1ca5ca5957f2926187799cdc86b02475af117ff2a0a0a588ebd2f2509"
+    },
+    {
+      "file": "Diagramas/Exportados/74-Clase-IReconciliacionIndexacionSolicitudService-61ec4.svg",
+      "sha256": "443f11bb25260775133e61d3cadcdaa159a7fa24aed7ba30863c02beb93e9422"
+    },
+    {
+      "file": "Diagramas/Exportados/74-Clase-IReconciliacionIndexacionSolicitudService-61ec4.png",
+      "sha256": "37751ed07dbd32b755a3e186a7aa1f1180a0483ffd3bf772b0310727c9c5972c"
+    },
+    {
+      "file": "Diagramas/Exportados/75-Clase-ReconciliacionIndexacionSolicitudService-2abbb.svg",
+      "sha256": "99bb7968a741ac7748f5b362130a0295d39f44dd7c517769ffce8495aef6d544"
+    },
+    {
+      "file": "Diagramas/Exportados/75-Clase-ReconciliacionIndexacionSolicitudService-2abbb.png",
+      "sha256": "981c99ad7ea6d9dca27d4f3bc3c2878c3e7ce8e727ea53a1603c632374617dba"
+    },
+    {
+      "file": "Diagramas/Exportados/76-Clase-StorageProcessingCanonicalIdentity-a2293.svg",
+      "sha256": "29e7e3bfdf6f1fbfe706c72fdb75906b81e16587fd342e268d057f414214a090"
+    },
+    {
+      "file": "Diagramas/Exportados/76-Clase-StorageProcessingCanonicalIdentity-a2293.png",
+      "sha256": "726990f3c2b7d5c4c0062990ac46b901938b1a70d9b71b7649c32e0aa949de3b"
+    },
+    {
+      "file": "Diagramas/Exportados/77-Clase-StorageProcessingCanonicalKey-732a3.svg",
+      "sha256": "a0977626314640bfd3abf0e0b07181d3c912041b33616ddb0934a77efacaee98"
+    },
+    {
+      "file": "Diagramas/Exportados/77-Clase-StorageProcessingCanonicalKey-732a3.png",
+      "sha256": "948d3c752e377008bcf4a88887964befb487ccf497a577c11b48a40e0c84cf5a"
+    },
+    {
+      "file": "Diagramas/Exportados/78-Clase-StorageProcessingEffectivePolicy-75ada.svg",
+      "sha256": "3d08b2c58ce1b8a32ee3da010bb6f25afa605accdd5d3dbdf0a562c1d96c45b4"
+    },
+    {
+      "file": "Diagramas/Exportados/78-Clase-StorageProcessingEffectivePolicy-75ada.png",
+      "sha256": "dac308de3038d0c991e706eec97619d51e1131fb6e99135fbb2337fe55c9d1c7"
+    },
+    {
+      "file": "Diagramas/Exportados/79-Clase-StorageProcessingException-846e5.svg",
+      "sha256": "351df73e93aa111f38b5fc73177915620f574939fb82242a7fba15136361b157"
+    },
+    {
+      "file": "Diagramas/Exportados/79-Clase-StorageProcessingException-846e5.png",
+      "sha256": "7310e6012863ed6dec5251c2a4f2b5fc060ac7a2aff148fd37395d76f3d319d2"
+    },
+    {
+      "file": "Diagramas/Exportados/80-Clase-StorageProcessingExtractionLink-ae737.svg",
+      "sha256": "0fc055b3c57d062ada6a7ac0a346e0f9ff26cd06fb9c70746c6d3a654c35f4f0"
+    },
+    {
+      "file": "Diagramas/Exportados/80-Clase-StorageProcessingExtractionLink-ae737.png",
+      "sha256": "a7f19cd8d9d9ae88fb38e76ff14125e94bff27196ea81c7dda11d6aef39f9003"
+    },
+    {
+      "file": "Diagramas/Exportados/81-Clase-StorageProcessingFile-e4363.svg",
+      "sha256": "5d04ebfe9d73df76355fa35c241324813dca0d1155f5471bbd80e58b9ec2e087"
+    },
+    {
+      "file": "Diagramas/Exportados/81-Clase-StorageProcessingFile-e4363.png",
+      "sha256": "d74586900c2b86798de8fcfeae91b9dce3c72cd029a3e218484a0e9a45db7e3f"
+    },
+    {
+      "file": "Diagramas/Exportados/82-Clase-StorageProcessingIdentity-0d47d.svg",
+      "sha256": "0b4ff46443edd57a243382925396040d2c25654bf7946fa2417867adcca17029"
+    },
+    {
+      "file": "Diagramas/Exportados/82-Clase-StorageProcessingIdentity-0d47d.png",
+      "sha256": "38bbe4b0de3bb5a068f3f05051ee4ad3a2500411f65dfaa68be5e50de1654f53"
+    },
+    {
+      "file": "Diagramas/Exportados/83-Clase-StorageProcessingIntent-08aed.svg",
+      "sha256": "f920115fb3f5c6a13bdbf4237bd8c008719f90897053a23a1a9522d8ec7a38df"
+    },
+    {
+      "file": "Diagramas/Exportados/83-Clase-StorageProcessingIntent-08aed.png",
+      "sha256": "7c437d658efd78ac2c8833919acd1bec427a6c10319ecbefb7200882e462549c"
+    },
+    {
+      "file": "Diagramas/Exportados/84-Clase-StorageProcessingManifest-4b037.svg",
+      "sha256": "bb2426d4ae52dabe3b9dff4c3edc5fda4140cb6def5685dc1d81179ce2854907"
+    },
+    {
+      "file": "Diagramas/Exportados/84-Clase-StorageProcessingManifest-4b037.png",
+      "sha256": "cb58924b71aa714bcaa656a16729e846814626aba75f14957ba012ddbe62d0b9"
+    },
+    {
+      "file": "Diagramas/Exportados/85-Clase-StorageProcessingManifestDescriptor-d4377.svg",
+      "sha256": "a9d99dd146c4d9a2f6e22ce8279249eb3ca28806e015e8a0190ce1f7ea6a0a9f"
+    },
+    {
+      "file": "Diagramas/Exportados/85-Clase-StorageProcessingManifestDescriptor-d4377.png",
+      "sha256": "2683d6df300346e09f1e8c8f6aff61b5c5c5a31c13a9478402e05afca003baab"
+    },
+    {
+      "file": "Diagramas/Exportados/86-Clase-StorageProcessingManifestFile-d3343.svg",
+      "sha256": "f20507f1ec9cfaa42ae793e8b1ec94b3e0607eac9b635cf619fc4c1e42ba6277"
+    },
+    {
+      "file": "Diagramas/Exportados/86-Clase-StorageProcessingManifestFile-d3343.png",
+      "sha256": "ac42b378f5c2f70d9c6e0a29e7bbf94850239a8408daa2d3aa71afe07bf4a28e"
+    },
+    {
+      "file": "Diagramas/Exportados/87-Clase-StorageProcessingOptions-bc1ac.svg",
+      "sha256": "e758593588c4047779488096dc5aca84cd5c03edcf31eefe9d9990053f9eba9c"
+    },
+    {
+      "file": "Diagramas/Exportados/87-Clase-StorageProcessingOptions-bc1ac.png",
+      "sha256": "08e829c449b7ebc9f0c1c486e8c5739b32514b7a4072b63198ac7a465c828161"
+    },
+    {
+      "file": "Diagramas/Exportados/88-Clase-StorageProcessingPolicy-ab9f5.svg",
+      "sha256": "9ebf4c4e880794d913875694485e501857f27f5cc15a7bd4e5074277a343fdfa"
+    },
+    {
+      "file": "Diagramas/Exportados/88-Clase-StorageProcessingPolicy-ab9f5.png",
+      "sha256": "c63a2af77db9bf9674abdb7e5debf81f2c2fb0515dd1c8408a0fad06b12ae7a2"
+    },
+    {
+      "file": "Diagramas/Exportados/89-Clase-StorageProcessingPolicyAudit-eb121.svg",
+      "sha256": "fcfbbcb8311db189c76584a94ad569ca7e94b310d95490a9cbd117a9e912dd86"
+    },
+    {
+      "file": "Diagramas/Exportados/89-Clase-StorageProcessingPolicyAudit-eb121.png",
+      "sha256": "095fce47f602c10a150defbd96b44a0b502d6e5ba4c0e66af75e3c22d74d91da"
+    },
+    {
+      "file": "Diagramas/Exportados/90-Clase-StorageProcessingRetentionReference-6f84e.svg",
+      "sha256": "7965d42600c15c180f0b03fe987e22effc99f91408411419ac01d74308f4b50a"
+    },
+    {
+      "file": "Diagramas/Exportados/90-Clase-StorageProcessingRetentionReference-6f84e.png",
+      "sha256": "4fbd5a48caeb1e116b68e80c5df0de26814d69ad23bd189c2ffdd46b376c70ed"
+    },
+    {
+      "file": "Diagramas/Exportados/91-Clase-StorageProcessingScope-a011c.svg",
+      "sha256": "0e318e5c10d71eda239bb69a53d53db0bd3e2f22999007bf555ebb449ae54f99"
+    },
+    {
+      "file": "Diagramas/Exportados/91-Clase-StorageProcessingScope-a011c.png",
+      "sha256": "cb619a3b5e24fd5d667fbcfb7d490cde9c5f01835f4d6f8710cf447bee732a4c"
+    },
+    {
+      "file": "Diagramas/Exportados/92-Clase-IStorageProcessingAdministrativeReadRepository-b5bed.svg",
+      "sha256": "1d008eda31cf9bb58b3fe688e1966ed4cc90a3a36ef6cf5c9523111485cc8b0f"
+    },
+    {
+      "file": "Diagramas/Exportados/92-Clase-IStorageProcessingAdministrativeReadRepository-b5bed.png",
+      "sha256": "6f1119d093d4a7e9ae8e8721fe3cb58aa5c9ab8b2de2e171f0aa55dd64cd9ce8"
+    },
+    {
+      "file": "Diagramas/Exportados/93-Clase-StorageProcessingAdministrativeReadRepository-6b8cf.svg",
+      "sha256": "b11a52042b26ed4b3a9b98dfaaaafc39e4b728ed939adbb461ad7979b0dfca27"
+    },
+    {
+      "file": "Diagramas/Exportados/93-Clase-StorageProcessingAdministrativeReadRepository-6b8cf.png",
+      "sha256": "1915dc98a4ad2f00149fb2313b538c1cc111f083f8546a568139a91133b2f8c3"
+    },
+    {
+      "file": "Diagramas/Exportados/94-Clase-TotalIntenciones-fcec2.svg",
+      "sha256": "69e668c13670448ca72fb0016c60ed00af468391d97d9327da9b5c21658e06d4"
+    },
+    {
+      "file": "Diagramas/Exportados/94-Clase-TotalIntenciones-fcec2.png",
+      "sha256": "d922cd2bca0e267e977c935b8b2c12051b880183dd6350f0b3f69647963f5014"
+    },
+    {
+      "file": "Diagramas/Exportados/95-Clase-IStorageProcessingDispatchRepository-07a9c.svg",
+      "sha256": "39d91e80c849cb627aed62678eae5a6ac63a842f8d0fd46dad5326cf5a470fbe"
+    },
+    {
+      "file": "Diagramas/Exportados/95-Clase-IStorageProcessingDispatchRepository-07a9c.png",
+      "sha256": "ebb05d606778a20c4e0e26949eab2a20138bbccfc1a3be9255283db9654e1f8e"
+    },
+    {
+      "file": "Diagramas/Exportados/96-Clase-StorageProcessingDispatchRepository-1a681.svg",
+      "sha256": "497f3f1509ab46a6da330aca81985b9b74ac7afa148fcd97656606ee7f6f4668"
+    },
+    {
+      "file": "Diagramas/Exportados/96-Clase-StorageProcessingDispatchRepository-1a681.png",
+      "sha256": "e0a084e8f3138dcfff984aeb52eeeaaee24764896cff353a6f9d379638e9e58c"
+    },
+    {
+      "file": "Diagramas/Exportados/97-Clase-CountRow-37746.svg",
+      "sha256": "cc968bac2dd0c1c5f247ccffb51721a70c9a443b9958f812f08bfb9a661aa2b0"
+    },
+    {
+      "file": "Diagramas/Exportados/97-Clase-CountRow-37746.png",
+      "sha256": "dfe8ffb27ebf3ad94612b759e96894d3ef45b7d22a7eac9bf8cd117ab5e3bd5a"
+    },
+    {
+      "file": "Diagramas/Exportados/98-Clase-PerfilBloqueado-a52c3.svg",
+      "sha256": "cca23657bcdcce5a3c091659ee82fc241d5e78843b43ee6e1ae0b02cb02a7efd"
+    },
+    {
+      "file": "Diagramas/Exportados/98-Clase-PerfilBloqueado-a52c3.png",
+      "sha256": "a871cf03824fbb8ae8c6e74980533e1fd82a50cd48bf38b1a717a77907d408f9"
+    },
+    {
+      "file": "Diagramas/Exportados/99-Clase-SeleccionPerfilProcesamientoAlmacenamiento-1d381.svg",
+      "sha256": "a1234b1efc0317ee384219b5c61a7a343a91d76e582e33105b26939b28f6004e"
+    },
+    {
+      "file": "Diagramas/Exportados/99-Clase-SeleccionPerfilProcesamientoAlmacenamiento-1d381.png",
+      "sha256": "a08dcaf098aea70931b52ffeb4ddf7ce5e9b4a95919e64697a94938da7633271"
+    },
+    {
+      "file": "Diagramas/Exportados/100-Clase-IStorageProcessingAdministrationService-c12a6.svg",
+      "sha256": "b2cf4c742b970daa940d18f4e1a140b2f5eddcf1e4d3b4b7c3883aa364dbb800"
+    },
+    {
+      "file": "Diagramas/Exportados/100-Clase-IStorageProcessingAdministrationService-c12a6.png",
+      "sha256": "c5523030a825e9b595d0ac5a42ff12801178b05bd054382b49ba0a9956b89936"
+    },
+    {
+      "file": "Diagramas/Exportados/101-Clase-StorageProcessingAdministrationService-9d7c3.svg",
+      "sha256": "6099a363f481cb07361116b6b8d9d3c868a7e413ec5feb75325a1ec80048959f"
+    },
+    {
+      "file": "Diagramas/Exportados/101-Clase-StorageProcessingAdministrationService-9d7c3.png",
+      "sha256": "0beb6bb716065da7b980b4eefb63a00e2427f2ee4ba19b105fe0def79b9f60d6"
+    },
+    {
+      "file": "Diagramas/Exportados/102-Clase-IStorageProcessingAdmissionService-fc65b.svg",
+      "sha256": "a8aa3103ff357b05f42f64871e2d67757f221e16f68327fca2015945fb7cf10f"
+    },
+    {
+      "file": "Diagramas/Exportados/102-Clase-IStorageProcessingAdmissionService-fc65b.png",
+      "sha256": "136448f2506e098d997111acdc40d61478e755ffdbd433034e2fbe4920374ffb"
+    },
+    {
+      "file": "Diagramas/Exportados/103-Clase-StorageProcessingAdmissionService-065ac.svg",
+      "sha256": "973b156642f8f40e35b97c203686ee0e19bf6cbad158d227e50e46905973e084"
+    },
+    {
+      "file": "Diagramas/Exportados/103-Clase-StorageProcessingAdmissionService-065ac.png",
+      "sha256": "a15385c1bd4b4781f12a88bcfbd815cbd7101582fa58d50289438d5067490452"
+    },
+    {
+      "file": "Diagramas/Exportados/104-Clase-StorageProcessingPhysicalManifest-63b7f.svg",
+      "sha256": "e08ba68cc877dbeb3fb0dcac00342a6c2517e0a99246db21e724aeb922e2993d"
+    },
+    {
+      "file": "Diagramas/Exportados/104-Clase-StorageProcessingPhysicalManifest-63b7f.png",
+      "sha256": "5a61bd45df2220170a0cd91fe2ff985a3635a285fb34d3fa3658eae830b73362"
+    },
+    {
+      "file": "Diagramas/Exportados/105-Clase-IStorageProcessingBackfillPreparation-40f2b.svg",
+      "sha256": "2de448cd6133ceef5f667253881a67d6f44f5e0556cea738d85abd7dd32b4efc"
+    },
+    {
+      "file": "Diagramas/Exportados/105-Clase-IStorageProcessingBackfillPreparation-40f2b.png",
+      "sha256": "1c50eff11d949ea4449d9f00d617c0559e3e0a70d1e768c8b2f72be6443f898d"
+    },
+    {
+      "file": "Diagramas/Exportados/106-Clase-StorageProcessingBackfillPreparation-e16fe.svg",
+      "sha256": "bbfca1a75226b76a1a8a7a09f0c8ab2fd6b87502aa99ad987cfdd564b1c53c35"
+    },
+    {
+      "file": "Diagramas/Exportados/106-Clase-StorageProcessingBackfillPreparation-e16fe.png",
+      "sha256": "2d550c9c52537484ae2ec3783140ba3ff096b07e29ac53695458aebccc8e6434"
+    },
+    {
+      "file": "Diagramas/Exportados/107-Clase-IStorageProcessingDispatcher-ccbc1.svg",
+      "sha256": "62cb99b5b3b7047ab244f74fec70c23e492eddccf005c785b38e5958996438b6"
+    },
+    {
+      "file": "Diagramas/Exportados/107-Clase-IStorageProcessingDispatcher-ccbc1.png",
+      "sha256": "5ef4bb9470b8820eb413e71c17653e39151a7635ed86056ba75a8470481cfde6"
+    },
+    {
+      "file": "Diagramas/Exportados/108-Clase-StorageProcessingDispatcher-5b119.svg",
+      "sha256": "415e1f32e702fcda46f4891ab0504edb392307437de4d2785ebb1ffc903258c0"
+    },
+    {
+      "file": "Diagramas/Exportados/108-Clase-StorageProcessingDispatcher-5b119.png",
+      "sha256": "5fde527b0c3be981c763d25ef81b82616aaa3579b33a3482ebe6310481efff8c"
+    },
+    {
+      "file": "Diagramas/Exportados/109-Clase-IStorageProcessingJobFactory-e8dee.svg",
+      "sha256": "5454adcbb866036a4d2faaa6e15155b6c2b76beb5fd23195b70c76e6fe814c37"
+    },
+    {
+      "file": "Diagramas/Exportados/109-Clase-IStorageProcessingJobFactory-e8dee.png",
+      "sha256": "7e8132c8909df5141a10639b84e3575a497d5e8de3279410371ccc534aa2a64a"
+    },
+    {
+      "file": "Diagramas/Exportados/110-Clase-StorageProcessingJobFactory-9bc92.svg",
+      "sha256": "9f2b362065f1eee3d6fcd8629a445087a5be3eacef094470298b7f2267a0605f"
+    },
+    {
+      "file": "Diagramas/Exportados/110-Clase-StorageProcessingJobFactory-9bc92.png",
+      "sha256": "4494ff6820163fd49381de03f49f97004ac65d215f8c2dcb2cd76bda394ba8f9"
+    },
+    {
+      "file": "Diagramas/Exportados/111-Clase-IStorageProcessingPolicyResolver-c4bc7.svg",
+      "sha256": "f9821ca414f4a77daead3b6f81e75164a95e75d3a5306b0abcb0dddaaa84200c"
+    },
+    {
+      "file": "Diagramas/Exportados/111-Clase-IStorageProcessingPolicyResolver-c4bc7.png",
+      "sha256": "bc9d7ff19d40e81970524b2a4f8347051add9f39167b5d3d9a44aafee147092d"
+    },
+    {
+      "file": "Diagramas/Exportados/112-Clase-StorageProcessingPolicyResolver-94cce.svg",
+      "sha256": "a2b81713ce91e88b80b823a7f47ddccf80cb10be7b29da5ba03a35e93be4ddec"
+    },
+    {
+      "file": "Diagramas/Exportados/112-Clase-StorageProcessingPolicyResolver-94cce.png",
+      "sha256": "99a3ffceff4ae63650748bcd9085b47ff99bd60e2e81720f15478c8f528776a9"
+    },
+    {
+      "file": "Diagramas/Exportados/113-Clase-ExternalProcessOfficePdfaValidator-fec56.svg",
+      "sha256": "ff7ff9cc522fee47a32ce6ce3e75091cafbadd90f29b6be91fffa589c38a9240"
+    },
+    {
+      "file": "Diagramas/Exportados/113-Clase-ExternalProcessOfficePdfaValidator-fec56.png",
+      "sha256": "5ef9e053decf6e9caaa083dcf86c246d1e762cbf69e245b85c11aa3b00b6e148"
+    },
+    {
+      "file": "Diagramas/Exportados/114-Clase-IOfficeDocumentConverter-2a9ef.svg",
+      "sha256": "aba938790afa511359de2712d70f6b5df0dea4fe7d322537f55bafe7ec859fc0"
+    },
+    {
+      "file": "Diagramas/Exportados/114-Clase-IOfficeDocumentConverter-2a9ef.png",
+      "sha256": "28b5c445a8fff6f86fcbd266731c72103a0ed44661546fadb83b6ccb9f4b8487"
+    },
+    {
+      "file": "Diagramas/Exportados/115-Clase-IOfficePdfaValidator-62bed.svg",
+      "sha256": "7ccde4221cb91c44268a90070da49562beff35e29dce839024c0e382be45c01c"
+    },
+    {
+      "file": "Diagramas/Exportados/115-Clase-IOfficePdfaValidator-62bed.png",
+      "sha256": "d1a048c790d96d31607a00d5d920eed80493c1c59f50f0ab9fa7560449b2df94"
+    },
+    {
+      "file": "Diagramas/Exportados/116-Clase-LibreOfficeDocumentConverter-fc2db.svg",
+      "sha256": "6ddb7c6a69b7e139510bb16214aa5d924adbaee2c9586eb28e94b989f05ad2b6"
+    },
+    {
+      "file": "Diagramas/Exportados/116-Clase-LibreOfficeDocumentConverter-fc2db.png",
+      "sha256": "518b69b51cab704bebc03762bcbb76a62fbb7796b391c9b6f8aaea52241018a8"
+    },
+    {
+      "file": "Diagramas/Exportados/117-Clase-OfficeDocumentConverterRequest-e5c80.svg",
+      "sha256": "7d3282e39d74082ed46c45f55edc2fc53d5e2a141d8b0013f5b1b7bfc9b314cd"
+    },
+    {
+      "file": "Diagramas/Exportados/117-Clase-OfficeDocumentConverterRequest-e5c80.png",
+      "sha256": "2264dbc2e5b3f966e61a536c2318c9aa815a0c510aa6527cbcac5414a6123506"
+    },
+    {
+      "file": "Diagramas/Exportados/118-Clase-OfficeDocumentConverterResult-17ef3.svg",
+      "sha256": "6596135e5dbfe5839ff1ec9a410d67a82a03b2cd8358bfe0166b6903d9380f4f"
+    },
+    {
+      "file": "Diagramas/Exportados/118-Clase-OfficeDocumentConverterResult-17ef3.png",
+      "sha256": "5d0f573ad5f4d8c31d5243b698ec69e2bbc37de356c34dd30c5e77eae8097078"
+    },
+    {
+      "file": "Diagramas/Exportados/119-Clase-OfficePdfaValidationRequest-2066e.svg",
+      "sha256": "e963293fbe73686b61b05268f2f62fa7e028f9a34c79f7b2af0140094b4cdf77"
+    },
+    {
+      "file": "Diagramas/Exportados/119-Clase-OfficePdfaValidationRequest-2066e.png",
+      "sha256": "0498be2e5b36ef62c30f0b69c24973c74cc92c131cd5e83091b95815a5c3b98b"
+    },
+    {
+      "file": "Diagramas/Exportados/120-Clase-OfficePdfaValidationResult-e15e8.svg",
+      "sha256": "5dfd94aa7c25b1aff36c13ca426549bdca811217fb550c08f77b707fc2c63cdd"
+    },
+    {
+      "file": "Diagramas/Exportados/120-Clase-OfficePdfaValidationResult-e15e8.png",
+      "sha256": "9b8c2a545c88df98851fa80f037091d303be5455fea9ea4b749d25b3d9ac2ab7"
+    },
+    {
+      "file": "Diagramas/Exportados/130-Secuencia-Perfiles-Por-Procesador.svg",
+      "sha256": "3892f26d6a00aba24803f62a7e35eec244d4274fbdb803c1baa65657957ad417"
+    },
+    {
+      "file": "Diagramas/Exportados/130-Secuencia-Perfiles-Por-Procesador.png",
+      "sha256": "d1379c9f50ecba392ace74f22d65700bf7c79a2b362eb28ed8537e0756abecc1"
+    },
+    {
+      "file": "Diagramas/Exportados/131-Secuencia-Bloqueo-Perfil.svg",
+      "sha256": "f0bf01fa566ad71d38e6ae89b7e0031c2762f614ef4370c0a559bba8a51f87cf"
+    },
+    {
+      "file": "Diagramas/Exportados/131-Secuencia-Bloqueo-Perfil.png",
+      "sha256": "a3d5b3d26860565e43596baf65036251309459d40a9f081e45fbd0620803a62c"
+    },
+    {
+      "file": "Diagramas/Exportados/132-Secuencia-Conversion-Office-Windows.svg",
+      "sha256": "7aa205b668a915a2b3984085a5f07577b0c0ebe52bf2f95459c01e1464e1b4e7"
+    },
+    {
+      "file": "Diagramas/Exportados/132-Secuencia-Conversion-Office-Windows.png",
+      "sha256": "bf06b7bd8165604ad032378bc4ba3aca9a989138526267637091a905f122f641"
+    },
+    {
+      "file": "Diagramas/Exportados/133-Clase-IStorageProcessingFileSourceResolver-284da.svg",
+      "sha256": "1aef206a9ff3a1cf0ff947dcaa821741f6ec47a4b665ec630090523040e926f3"
+    },
+    {
+      "file": "Diagramas/Exportados/133-Clase-IStorageProcessingFileSourceResolver-284da.png",
+      "sha256": "82f8706df2447dfc97fc4ec71ddaff5e57ba2db2ac269fb8d619dc5e85225941"
+    },
+    {
+      "file": "Diagramas/Exportados/134-Clase-StorageProcessingFileSourceResolver-4533e.svg",
+      "sha256": "2e2688b73b2b3f7f24aab562026ca469176169521d501a59337ac0e633b329ea"
+    },
+    {
+      "file": "Diagramas/Exportados/134-Clase-StorageProcessingFileSourceResolver-4533e.png",
+      "sha256": "517285b1f6e47f28404506bf8bc401db5a59f25bd28f9d32af5bdab16b2b9bcb"
+    }
+  ],
+  "sheets": [
+    {
+      "file": "Evidencias/Diagramas/Revision-Integral/Hoja-01.png",
+      "sha256": "e73353dd41efc64ed3b759fbd1479e461f85b4d7da7e40c942110c3dea78876a",
+      "diagrams": [
+        "Diagramas/04-Clases.md",
+        "Diagramas/05-Clases-IPreparacionDocumentoProcesamientoRepository.md",
+        "Diagramas/06-Clases-IStorageProcessingTextQueryRepository.md",
+        "Diagramas/07-Clases-IReferenciaTareaIndexacionRepository.md",
+        "Diagramas/08-Clases-ISolicitudDocumentalContextEventRepository.md",
+        "Diagramas/09-Clases-DisponibilidadPersistidaDocumento.md"
+      ]
+    },
+    {
+      "file": "Evidencias/Diagramas/Revision-Integral/Hoja-02.png",
+      "sha256": "885bd8357db723f2da0fc879bf082df9cee4f2cd55113a82ae5aaa3d679862c1",
+      "diagrams": [
+        "Diagramas/10-Clases-ISolicitudDocumentalContextIndexingService.md",
+        "Diagramas/11-Clases-InventarioContextoSolicitud.md",
+        "Diagramas/12-Clases-SolicitudDocumentalContextErrorResponseFactory.md",
+        "Diagramas/13-Clases-ISolicitudDocumentalContextService.md",
+        "Diagramas/14-Clases-IStorageProcessingIntentRepository.md",
+        "Diagramas/15-Clases-StorageProcessingIntentRepository.md"
+      ]
+    },
+    {
+      "file": "Evidencias/Diagramas/Revision-Integral/Hoja-03.png",
+      "sha256": "2bff7e44c2affc227b9a04a908b7d565f625cbf63c20f5972ffb5512c0577f12",
+      "diagrams": [
+        "Diagramas/16-Clases-DocumentProcessingOcrJobProcessor.md",
+        "Diagramas/17-Clases-IOcrArtifactStore.md",
+        "Diagramas/18-Clases-IOcrPdfaValidator.md",
+        "Diagramas/19-Clases-IOcrPdfDeliveryPolicy.md",
+        "Diagramas/20-Clases-IOcrRetentionPolicyResolver.md",
+        "Diagramas/21-Clases-IOcrTextChunkService.md"
+      ]
+    },
+    {
+      "file": "Evidencias/Diagramas/Revision-Integral/Hoja-04.png",
+      "sha256": "368380f0575466a035907fb9cba1a80c23677fd471ed79f27b08499b73c6e69d",
+      "diagrams": [
+        "Diagramas/22-Clases-OcrArtifactStore.md",
+        "Diagramas/23-Clases-OcrPdfaValidator.md",
+        "Diagramas/24-Clases-OcrPdfDeliveryPolicy.md",
+        "Diagramas/25-Clases-OcrRetentionPolicyResolver.md",
+        "Diagramas/26-Clases-OcrTextChunkService.md",
+        "Diagramas/27-Clases-ProcedenciaPaginasOcr.md"
+      ]
+    },
+    {
+      "file": "Evidencias/Diagramas/Revision-Integral/Hoja-05.png",
+      "sha256": "b50f2cd54bff2340484b956c1646168dd9e8beb161a01b1dc40f0a40d90a5db4",
+      "diagrams": [
+        "Diagramas/28-Clases-TramoPaginaOcr.md",
+        "Diagramas/29-Clases-OcrArtifactStorageOptions.md",
+        "Diagramas/30-Clases-OcrSyncExecutionOptions.md",
+        "Diagramas/31-Clases-OcrTextChunkOptions.md",
+        "Diagramas/32-Clases-RespuestaHistoricalOcrOptions.md",
+        "Diagramas/33-Clases-RespuestaHistoricalOcrRequest.md"
+      ]
+    },
+    {
+      "file": "Evidencias/Diagramas/Revision-Integral/Hoja-06.png",
+      "sha256": "a8e668b168b2b5ceddfbe45da003f74cd4a362e674858016d46da6d91f7101cd",
+      "diagrams": [
+        "Diagramas/34-Clases-RespuestaHistoricalOcrResult.md",
+        "Diagramas/35-Clases-TesseractRespuestaHistoricalOcrEngine.md",
+        "Diagramas/41-Clases-ISolicitudDocumentalContextRepository.md",
+        "Diagramas/42-Clases-SolicitudDocumentalContextRepository.md",
+        "Diagramas/46-Clase-DocumentProcessingOcrWorkerOptions-5edbf.md",
+        "Diagramas/47-Clase-OcrWorkerHostedService-fdce4.md"
+      ]
+    },
+    {
+      "file": "Evidencias/Diagramas/Revision-Integral/Hoja-07.png",
+      "sha256": "9184b449e2e4ccccf2f42abee9b3921e2948b1c5258544d2e203e4f55be2982e",
+      "diagrams": [
+        "Diagramas/48-Clase-DocumentProcessingOfficeWorkerOptions-8cdf4.md",
+        "Diagramas/49-Clase-OfficeWorkerHostedService-6b8fc.md",
+        "Diagramas/50-Clase-SolicitudActorIndexacion-20c63.md",
+        "Diagramas/51-Clase-SolicitudLeaseIndexacion-d7bc8.md",
+        "Diagramas/52-Clase-SolicitudSeguimientoIndexacion-31291.md",
+        "Diagramas/53-Clase-SolicitudTrabajoIndexacion-bab8d.md"
+      ]
+    },
+    {
+      "file": "Evidencias/Diagramas/Revision-Integral/Hoja-08.png",
+      "sha256": "0ff1df69b5812d0f5f8db08ddb35f906c7cbb260af27808192c6ccd801367b1d",
+      "diagrams": [
+        "Diagramas/54-Clase-SolicitudCheckpointAvance-b1caa.md",
+        "Diagramas/55-Clase-SolicitudContextoPersistido-4757d.md",
+        "Diagramas/56-Clase-SolicitudContextoProyeccion-00ad4.md",
+        "Diagramas/57-Clase-SolicitudContextoReglas-5147c.md",
+        "Diagramas/58-Clase-SolicitudDocumentoProyeccion-17c7e.md",
+        "Diagramas/59-Clase-SolicitudFragmentoReferencia-cc79a.md"
+      ]
+    },
+    {
+      "file": "Evidencias/Diagramas/Revision-Integral/Hoja-09.png",
+      "sha256": "19ca484ef16ca5290f5496bafa6cab2430cc58795f6937a3879faf64fbb18fc4",
+      "diagrams": [
+        "Diagramas/60-Clase-ActorIndexacionSolicitudRepository-fe8ad.md",
+        "Diagramas/61-Clase-CuentaGestion-d2875.md",
+        "Diagramas/62-Clase-CuentaRelacionada-b4461.md",
+        "Diagramas/63-Clase-Modulo-9c941.md",
+        "Diagramas/64-Clase-Perfil-1d31d.md",
+        "Diagramas/65-Clase-IActorIndexacionSolicitudRepository-9e723.md"
+      ]
+    },
+    {
+      "file": "Evidencias/Diagramas/Revision-Integral/Hoja-10.png",
+      "sha256": "4e5f58af1b20b42bf9b630cc7f0bb990fc4192ea2cccdb36056e673db89a26f5",
+      "diagrams": [
+        "Diagramas/66-Clase-PersistenciaContextoSolicitud-7e39e.md",
+        "Diagramas/67-Clase-Sesion-4afea.md",
+        "Diagramas/68-Clase-HoraServidor-39336.md",
+        "Diagramas/69-Clase-ISeguimientoIndexacionSolicitudRepository-eae67.md",
+        "Diagramas/70-Clase-SeguimientoIndexacionSolicitudRepository-967f3.md",
+        "Diagramas/71-Clase-CargaSeguimiento-a22ef.md"
+      ]
+    },
+    {
+      "file": "Evidencias/Diagramas/Revision-Integral/Hoja-11.png",
+      "sha256": "a087c1c20eaaaa63aa049d4b66138ed9d6759203d2ce6f2b0f6a248d4b3a57ea",
+      "diagrams": [
+        "Diagramas/72-Clase-ISolicitudDocumentalContextIndexRepository-72765.md",
+        "Diagramas/73-Clase-SolicitudDocumentalContextIndexRepository-bad63.md",
+        "Diagramas/74-Clase-IReconciliacionIndexacionSolicitudService-61ec4.md",
+        "Diagramas/75-Clase-ReconciliacionIndexacionSolicitudService-2abbb.md",
+        "Diagramas/76-Clase-StorageProcessingCanonicalIdentity-a2293.md",
+        "Diagramas/77-Clase-StorageProcessingCanonicalKey-732a3.md"
+      ]
+    },
+    {
+      "file": "Evidencias/Diagramas/Revision-Integral/Hoja-12.png",
+      "sha256": "56d80084eb8f29cec06da0b2ea482af09e672512cfec5b3808710e0652789626",
+      "diagrams": [
+        "Diagramas/78-Clase-StorageProcessingEffectivePolicy-75ada.md",
+        "Diagramas/79-Clase-StorageProcessingException-846e5.md",
+        "Diagramas/80-Clase-StorageProcessingExtractionLink-ae737.md",
+        "Diagramas/81-Clase-StorageProcessingFile-e4363.md",
+        "Diagramas/82-Clase-StorageProcessingIdentity-0d47d.md",
+        "Diagramas/83-Clase-StorageProcessingIntent-08aed.md"
+      ]
+    },
+    {
+      "file": "Evidencias/Diagramas/Revision-Integral/Hoja-13.png",
+      "sha256": "372d4c44e9118030ecb3d3f027a7d15fe7d5392f4ae6cd192b2ba5cacc2beb09",
+      "diagrams": [
+        "Diagramas/84-Clase-StorageProcessingManifest-4b037.md",
+        "Diagramas/85-Clase-StorageProcessingManifestDescriptor-d4377.md",
+        "Diagramas/86-Clase-StorageProcessingManifestFile-d3343.md",
+        "Diagramas/87-Clase-StorageProcessingOptions-bc1ac.md",
+        "Diagramas/88-Clase-StorageProcessingPolicy-ab9f5.md",
+        "Diagramas/89-Clase-StorageProcessingPolicyAudit-eb121.md"
+      ]
+    },
+    {
+      "file": "Evidencias/Diagramas/Revision-Integral/Hoja-14.png",
+      "sha256": "0cf18f855d5d30cb3bf06b85461ea74998f2bcba9d1fdd8089c7c25dec8eb3dd",
+      "diagrams": [
+        "Diagramas/90-Clase-StorageProcessingRetentionReference-6f84e.md",
+        "Diagramas/91-Clase-StorageProcessingScope-a011c.md",
+        "Diagramas/92-Clase-IStorageProcessingAdministrativeReadRepository-b5bed.md",
+        "Diagramas/93-Clase-StorageProcessingAdministrativeReadRepository-6b8cf.md",
+        "Diagramas/94-Clase-TotalIntenciones-fcec2.md",
+        "Diagramas/95-Clase-IStorageProcessingDispatchRepository-07a9c.md"
+      ]
+    },
+    {
+      "file": "Evidencias/Diagramas/Revision-Integral/Hoja-15.png",
+      "sha256": "c8c2c3ee77107134162422a47b1089ec7e8fdacf696b129b68e078e3ffd8b327",
+      "diagrams": [
+        "Diagramas/96-Clase-StorageProcessingDispatchRepository-1a681.md",
+        "Diagramas/97-Clase-CountRow-37746.md",
+        "Diagramas/98-Clase-PerfilBloqueado-a52c3.md",
+        "Diagramas/99-Clase-SeleccionPerfilProcesamientoAlmacenamiento-1d381.md",
+        "Diagramas/100-Clase-IStorageProcessingAdministrationService-c12a6.md",
+        "Diagramas/101-Clase-StorageProcessingAdministrationService-9d7c3.md"
+      ]
+    },
+    {
+      "file": "Evidencias/Diagramas/Revision-Integral/Hoja-16.png",
+      "sha256": "57879f51ca9e3b8bcfbe742a3882ab9d8d294243ada4cfde43ee3b27eef16a50",
+      "diagrams": [
+        "Diagramas/102-Clase-IStorageProcessingAdmissionService-fc65b.md",
+        "Diagramas/103-Clase-StorageProcessingAdmissionService-065ac.md",
+        "Diagramas/104-Clase-StorageProcessingPhysicalManifest-63b7f.md",
+        "Diagramas/105-Clase-IStorageProcessingBackfillPreparation-40f2b.md",
+        "Diagramas/106-Clase-StorageProcessingBackfillPreparation-e16fe.md",
+        "Diagramas/107-Clase-IStorageProcessingDispatcher-ccbc1.md"
+      ]
+    },
+    {
+      "file": "Evidencias/Diagramas/Revision-Integral/Hoja-17.png",
+      "sha256": "67272be1b63f22b64e55a00b755b5e143a733f02d5dc3d4b4f0a69839f1839bb",
+      "diagrams": [
+        "Diagramas/108-Clase-StorageProcessingDispatcher-5b119.md",
+        "Diagramas/109-Clase-IStorageProcessingJobFactory-e8dee.md",
+        "Diagramas/110-Clase-StorageProcessingJobFactory-9bc92.md",
+        "Diagramas/111-Clase-IStorageProcessingPolicyResolver-c4bc7.md",
+        "Diagramas/112-Clase-StorageProcessingPolicyResolver-94cce.md",
+        "Diagramas/113-Clase-ExternalProcessOfficePdfaValidator-fec56.md"
+      ]
+    },
+    {
+      "file": "Evidencias/Diagramas/Revision-Integral/Hoja-18.png",
+      "sha256": "47a640ca69370c16914fab6db33ecbbe7dd37a4e8a42a2476b0bb8b47bc2f625",
+      "diagrams": [
+        "Diagramas/114-Clase-IOfficeDocumentConverter-2a9ef.md",
+        "Diagramas/115-Clase-IOfficePdfaValidator-62bed.md",
+        "Diagramas/116-Clase-LibreOfficeDocumentConverter-fc2db.md",
+        "Diagramas/117-Clase-OfficeDocumentConverterRequest-e5c80.md",
+        "Diagramas/118-Clase-OfficeDocumentConverterResult-17ef3.md",
+        "Diagramas/119-Clase-OfficePdfaValidationRequest-2066e.md"
+      ]
+    },
+    {
+      "file": "Evidencias/Diagramas/Revision-Integral/Hoja-19.png",
+      "sha256": "9feba061731cb91e81bd3adad97fc79843aff5d5221effdf4fa10a35949a2682",
+      "diagrams": [
+        "Diagramas/120-Clase-OfficePdfaValidationResult-e15e8.md",
+        "Diagramas/133-Clase-IStorageProcessingFileSourceResolver-284da.md",
+        "Diagramas/134-Clase-StorageProcessingFileSourceResolver-4533e.md"
+      ]
+    }
+  ],
+  "viewer": {
+    "status": "passed",
+    "zoom": true,
+    "selection": true,
+    "fitToWidth": true,
+    "selected": "04-Clases",
+    "imageWidth": 943,
+    "zoomPercent": 186
+  },
+  "manualNotes": [
+    "Clases: atributos/propiedades/campos/constructores/operaciones y funciones locales con propietario. Tipos sin operaciones no reciben operaciones inventadas.",
+    "Secuencia02: retirada llamada duplicada; commit y rollback tienen retornos separados.",
+    "Vistas05/76/96: funciones locales representadas como operaciones, no atributos.",
+    "Vistas de API: callbacks de filtros previos a acción, cortocircuitos y serialización posterior; firmas completas conservadas y vista navegable con zoom."
+  ]
+}

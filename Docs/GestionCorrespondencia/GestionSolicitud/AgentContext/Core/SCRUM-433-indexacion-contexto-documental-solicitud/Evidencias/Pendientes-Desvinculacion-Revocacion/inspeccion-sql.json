@@ -1,0 +1,717 @@
+{
+  "status": "read_only_inspection_completed",
+  "recordedAtUtc": "2026-12-22T03:02:21.726Z",
+  "documentWrites": 0,
+  "permissionWrites": 0,
+  "ddlExecuted": false,
+  "httpMutations": 0,
+  "queries": [
+    {
+      "query": "SELECT c.id AS context_id,c.radicado,c.context_status,c.context_version,c.inventory_complete,c.documents_found,d.id AS association_id,d.id_documento,d.extraction_status,d.fragment_count,d.metadata_json,b.ID AS current_document_id,b.ENLASE AS current_relation,b.ID_INVENTARIO_DOCUMENTAL,b.ID_USUARIO_GESTION FROM ra_contex_solic_context_index c JOIN ra_contex_solic_document_index d ON d.context_id=c.id LEFT JOIN CORRESPO b ON b.ID=d.id_documento WHERE UPPER(d.gabinete)='CORRESPO' AND c.id BETWEEN 1 AND 44 AND d.fragment_count>0 AND d.extraction_status IN ('ready','partial') ORDER BY c.id,d.id LIMIT 80",
+      "rows": [
+        {
+          "context_id": 20,
+          "radicado": "2600466700160",
+          "context_status": "ready",
+          "context_version": 3,
+          "inventory_complete": 1,
+          "documents_found": 1,
+          "association_id": 38,
+          "id_documento": 10077,
+          "extraction_status": "ready",
+          "fragment_count": 1,
+          "metadata_json": "{\"CanonicalIdentity\":\"AAAAE3N0b3JhZ2UtaWRlbnRpdHktdjEAAAAuc2NydW00MzMtZTJlZC01ZGU4YjAyNDFlMjY0NzlhODkyNmQ5OGYxOWJlZGI0MAAAAAhDT1JSRVNQTwAAAAUxMDA3Nw==\",\"Linked\":true}",
+          "current_document_id": null,
+          "current_relation": null,
+          "ID_INVENTARIO_DOCUMENTAL": null,
+          "ID_USUARIO_GESTION": null
+        },
+        {
+          "context_id": 21,
+          "radicado": "2600466700160",
+          "context_status": "ready",
+          "context_version": 3,
+          "inventory_complete": 1,
+          "documents_found": 1,
+          "association_id": 39,
+          "id_documento": 10077,
+          "extraction_status": "ready",
+          "fragment_count": 1,
+          "metadata_json": "{\"CanonicalIdentity\":\"AAAAE3N0b3JhZ2UtaWRlbnRpdHktdjEAAAAuc2NydW00MzMtZTJlZC0zNmQ1ZjNhYTQ3NzE0YTExOGFiZWI5MDFlMmY4NGM1ZAAAAAhDT1JSRVNQTwAAAAUxMDA3Nw==\",\"Linked\":true}",
+          "current_document_id": null,
+          "current_relation": null,
+          "ID_INVENTARIO_DOCUMENTAL": null,
+          "ID_USUARIO_GESTION": null
+        },
+        {
+          "context_id": 22,
+          "radicado": "2600466700160",
+          "context_status": "ready",
+          "context_version": 3,
+          "inventory_complete": 1,
+          "documents_found": 1,
+          "association_id": 40,
+          "id_documento": 10077,
+          "extraction_status": "ready",
+          "fragment_count": 1,
+          "metadata_json": "{\"CanonicalIdentity\":\"AAAAE3N0b3JhZ2UtaWRlbnRpdHktdjEAAAAuc2NydW00MzMtZTJlZC1mMjM3MWFmNmJhZjc0Mzc1OTEwYmNhYTUxMGQ4NTE2MQAAAAhDT1JSRVNQTwAAAAUxMDA3Nw==\",\"Linked\":true}",
+          "current_document_id": null,
+          "current_relation": null,
+          "ID_INVENTARIO_DOCUMENTAL": null,
+          "ID_USUARIO_GESTION": null
+        },
+        {
+          "context_id": 23,
+          "radicado": "2600466700160",
+          "context_status": "ready",
+          "context_version": 3,
+          "inventory_complete": 1,
+          "documents_found": 1,
+          "association_id": 41,
+          "id_documento": 10077,
+          "extraction_status": "ready",
+          "fragment_count": 1,
+          "metadata_json": "{\"CanonicalIdentity\":\"AAAAE3N0b3JhZ2UtaWRlbnRpdHktdjEAAAAuc2NydW00MzMtZTJlZC0yYTdjOGM2YzlmMGI0YjdmOGIxZjA1ZjhiM2NmYTM4ZgAAAAhDT1JSRVNQTwAAAAUxMDA3Nw==\",\"Linked\":true}",
+          "current_document_id": null,
+          "current_relation": null,
+          "ID_INVENTARIO_DOCUMENTAL": null,
+          "ID_USUARIO_GESTION": null
+        },
+        {
+          "context_id": 24,
+          "radicado": "2300466700003",
+          "context_status": "ready",
+          "context_version": 3,
+          "inventory_complete": 1,
+          "documents_found": 2,
+          "association_id": 42,
+          "id_documento": 9701,
+          "extraction_status": "ready",
+          "fragment_count": 1,
+          "metadata_json": "{\"CanonicalIdentity\":\"AAAAE3N0b3JhZ2UtaWRlbnRpdHktdjEAAAAuc2NydW00MzMtZTJlZC0wNThjNzk3NDZhNzE0OTJjOGFhYzEwMjM2NzVlYjdlYwAAAAhDT1JSRVNQTwAAAAQ5NzAx\",\"Linked\":true}",
+          "current_document_id": 9701,
+          "current_relation": "2300466700003",
+          "ID_INVENTARIO_DOCUMENTAL": 19385,
+          "ID_USUARIO_GESTION": 136
+        },
+        {
+          "context_id": 24,
+          "radicado": "2300466700003",
+          "context_status": "ready",
+          "context_version": 3,
+          "inventory_complete": 1,
+          "documents_found": 2,
+          "association_id": 43,
+          "id_documento": 9702,
+          "extraction_status": "ready",
+          "fragment_count": 4,
+          "metadata_json": "{\"CanonicalIdentity\":\"AAAAE3N0b3JhZ2UtaWRlbnRpdHktdjEAAAAuc2NydW00MzMtZTJlZC0wNThjNzk3NDZhNzE0OTJjOGFhYzEwMjM2NzVlYjdlYwAAAAhDT1JSRVNQTwAAAAQ5NzAy\",\"Linked\":true}",
+          "current_document_id": 9702,
+          "current_relation": "2300466700003",
+          "ID_INVENTARIO_DOCUMENTAL": 19386,
+          "ID_USUARIO_GESTION": 136
+        },
+        {
+          "context_id": 27,
+          "radicado": "2300466700003",
+          "context_status": "ready",
+          "context_version": 4,
+          "inventory_complete": 1,
+          "documents_found": 2,
+          "association_id": 48,
+          "id_documento": 9701,
+          "extraction_status": "ready",
+          "fragment_count": 1,
+          "metadata_json": "{\"CanonicalIdentity\":\"AAAAE3N0b3JhZ2UtaWRlbnRpdHktdjEAAAAuc2NydW00MzMtZTJlZC1mNGI2YjUzYmFlZGM0OWM1YWNhYzM1YmIzNjI1MDYzMgAAAAhDT1JSRVNQTwAAAAQ5NzAx\",\"Linked\":true}",
+          "current_document_id": 9701,
+          "current_relation": "2300466700003",
+          "ID_INVENTARIO_DOCUMENTAL": 19385,
+          "ID_USUARIO_GESTION": 136
+        },
+        {
+          "context_id": 27,
+          "radicado": "2300466700003",
+          "context_status": "ready",
+          "context_version": 4,
+          "inventory_complete": 1,
+          "documents_found": 2,
+          "association_id": 49,
+          "id_documento": 9702,
+          "extraction_status": "ready",
+          "fragment_count": 4,
+          "metadata_json": "{\"CanonicalIdentity\":\"AAAAE3N0b3JhZ2UtaWRlbnRpdHktdjEAAAAuc2NydW00MzMtZTJlZC1mNGI2YjUzYmFlZGM0OWM1YWNhYzM1YmIzNjI1MDYzMgAAAAhDT1JSRVNQTwAAAAQ5NzAy\",\"Linked\":true}",
+          "current_document_id": 9702,
+          "current_relation": "2300466700003",
+          "ID_INVENTARIO_DOCUMENTAL": 19386,
+          "ID_USUARIO_GESTION": 136
+        },
+        {
+          "context_id": 30,
+          "radicado": "2300466700003",
+          "context_status": "ready",
+          "context_version": 4,
+          "inventory_complete": 1,
+          "documents_found": 2,
+          "association_id": 52,
+          "id_documento": 9702,
+          "extraction_status": "ready",
+          "fragment_count": 4,
+          "metadata_json": "{\"CanonicalIdentity\":\"AAAAE3N0b3JhZ2UtaWRlbnRpdHktdjEAAAAuc2NydW00MzMtZTJlZC03YzlhYTQ5NTVmZTI0NGQ4YmU3ZjNkMTUxMWEwYzc2YQAAAAhDT1JSRVNQTwAAAAQ5NzAy\",\"Linked\":true}",
+          "current_document_id": 9702,
+          "current_relation": "2300466700003",
+          "ID_INVENTARIO_DOCUMENTAL": 19386,
+          "ID_USUARIO_GESTION": 136
+        },
+        {
+          "context_id": 30,
+          "radicado": "2300466700003",
+          "context_status": "ready",
+          "context_version": 4,
+          "inventory_complete": 1,
+          "documents_found": 2,
+          "association_id": 53,
+          "id_documento": 9701,
+          "extraction_status": "ready",
+          "fragment_count": 1,
+          "metadata_json": "{\"CanonicalIdentity\":\"AAAAE3N0b3JhZ2UtaWRlbnRpdHktdjEAAAAuc2NydW00MzMtZTJlZC03YzlhYTQ5NTVmZTI0NGQ4YmU3ZjNkMTUxMWEwYzc2YQAAAAhDT1JSRVNQTwAAAAQ5NzAx\",\"Linked\":true}",
+          "current_document_id": 9701,
+          "current_relation": "2300466700003",
+          "ID_INVENTARIO_DOCUMENTAL": 19385,
+          "ID_USUARIO_GESTION": 136
+        },
+        {
+          "context_id": 38,
+          "radicado": "1700456703153",
+          "context_status": "ready",
+          "context_version": 4,
+          "inventory_complete": 1,
+          "documents_found": 1,
+          "association_id": 61,
+          "id_documento": 8019,
+          "extraction_status": "ready",
+          "fragment_count": 1,
+          "metadata_json": "{\"CanonicalIdentity\":\"AAAAE3N0b3JhZ2UtaWRlbnRpdHktdjEAAAAuc2NydW00MzMtZTJlZC04Yjc2NDk1M2JkMmQ0MGI3OTAyYjllYTA2M2E5MWRkNAAAAAhDT1JSRVNQTwAAAAQ4MDE5\",\"Linked\":true}",
+          "current_document_id": 8019,
+          "current_relation": "1700456703153",
+          "ID_INVENTARIO_DOCUMENTAL": 1132,
+          "ID_USUARIO_GESTION": 136
+        },
+        {
+          "context_id": 39,
+          "radicado": "2300466700003",
+          "context_status": "ready",
+          "context_version": 4,
+          "inventory_complete": 1,
+          "documents_found": 2,
+          "association_id": 62,
+          "id_documento": 9702,
+          "extraction_status": "ready",
+          "fragment_count": 4,
+          "metadata_json": "{\"CanonicalIdentity\":\"AAAAE3N0b3JhZ2UtaWRlbnRpdHktdjEAAAAuc2NydW00MzMtZTJlZC0xNzJkMzljOWY2MDY0OTQyYTFkZjA2YTJhNzg2MGEzYwAAAAhDT1JSRVNQTwAAAAQ5NzAy\",\"Linked\":true}",
+          "current_document_id": 9702,
+          "current_relation": "2300466700003",
+          "ID_INVENTARIO_DOCUMENTAL": 19386,
+          "ID_USUARIO_GESTION": 136
+        },
+        {
+          "context_id": 39,
+          "radicado": "2300466700003",
+          "context_status": "ready",
+          "context_version": 4,
+          "inventory_complete": 1,
+          "documents_found": 2,
+          "association_id": 63,
+          "id_documento": 9701,
+          "extraction_status": "ready",
+          "fragment_count": 1,
+          "metadata_json": "{\"CanonicalIdentity\":\"AAAAE3N0b3JhZ2UtaWRlbnRpdHktdjEAAAAuc2NydW00MzMtZTJlZC0xNzJkMzljOWY2MDY0OTQyYTFkZjA2YTJhNzg2MGEzYwAAAAhDT1JSRVNQTwAAAAQ5NzAx\",\"Linked\":true}",
+          "current_document_id": 9701,
+          "current_relation": "2300466700003",
+          "ID_INVENTARIO_DOCUMENTAL": 19385,
+          "ID_USUARIO_GESTION": 136
+        },
+        {
+          "context_id": 41,
+          "radicado": "1800466703200",
+          "context_status": "partial",
+          "context_version": 10,
+          "inventory_complete": 1,
+          "documents_found": 2,
+          "association_id": 66,
+          "id_documento": 8259,
+          "extraction_status": "partial",
+          "fragment_count": 2,
+          "metadata_json": "{\"CanonicalIdentity\":\"AAAAE3N0b3JhZ2UtaWRlbnRpdHktdjEAAAAuc2NydW00MzMtZTJlZC0xMmY5MjA5ZDA2ZmQ0M2Y3OGRlMTAwNjA0Y2ExYWUxOQAAAAhDT1JSRVNQTwAAAAQ4MjU5\",\"Linked\":true}",
+          "current_document_id": 8259,
+          "current_relation": "1800466703200",
+          "ID_INVENTARIO_DOCUMENTAL": 1581,
+          "ID_USUARIO_GESTION": 141
+        },
+        {
+          "context_id": 41,
+          "radicado": "1800466703200",
+          "context_status": "partial",
+          "context_version": 10,
+          "inventory_complete": 1,
+          "documents_found": 2,
+          "association_id": 67,
+          "id_documento": 8258,
+          "extraction_status": "partial",
+          "fragment_count": 2,
+          "metadata_json": "{\"CanonicalIdentity\":\"AAAAE3N0b3JhZ2UtaWRlbnRpdHktdjEAAAAuc2NydW00MzMtZTJlZC0xMmY5MjA5ZDA2ZmQ0M2Y3OGRlMTAwNjA0Y2ExYWUxOQAAAAhDT1JSRVNQTwAAAAQ4MjU4\",\"Linked\":true}",
+          "current_document_id": 8258,
+          "current_relation": "1800466703200",
+          "ID_INVENTARIO_DOCUMENTAL": 1580,
+          "ID_USUARIO_GESTION": 141
+        },
+        {
+          "context_id": 42,
+          "radicado": "1800466703200",
+          "context_status": "partial",
+          "context_version": 4,
+          "inventory_complete": 1,
+          "documents_found": 2,
+          "association_id": 68,
+          "id_documento": 8258,
+          "extraction_status": "partial",
+          "fragment_count": 2,
+          "metadata_json": "{\"CanonicalIdentity\":\"AAAAE3N0b3JhZ2UtaWRlbnRpdHktdjEAAAAuc2NydW00MzMtZTJlZC00YzgyMGFkY2MwODI0ODRlYTJhNWZmM2I2NGZiMDY0OQAAAAhDT1JSRVNQTwAAAAQ4MjU4\",\"Linked\":true}",
+          "current_document_id": 8258,
+          "current_relation": "1800466703200",
+          "ID_INVENTARIO_DOCUMENTAL": 1580,
+          "ID_USUARIO_GESTION": 141
+        },
+        {
+          "context_id": 42,
+          "radicado": "1800466703200",
+          "context_status": "partial",
+          "context_version": 4,
+          "inventory_complete": 1,
+          "documents_found": 2,
+          "association_id": 69,
+          "id_documento": 8259,
+          "extraction_status": "partial",
+          "fragment_count": 2,
+          "metadata_json": "{\"CanonicalIdentity\":\"AAAAE3N0b3JhZ2UtaWRlbnRpdHktdjEAAAAuc2NydW00MzMtZTJlZC00YzgyMGFkY2MwODI0ODRlYTJhNWZmM2I2NGZiMDY0OQAAAAhDT1JSRVNQTwAAAAQ4MjU5\",\"Linked\":true}",
+          "current_document_id": 8259,
+          "current_relation": "1800466703200",
+          "ID_INVENTARIO_DOCUMENTAL": 1581,
+          "ID_USUARIO_GESTION": 141
+        },
+        {
+          "context_id": 43,
+          "radicado": "1800466703200",
+          "context_status": "partial",
+          "context_version": 5,
+          "inventory_complete": 1,
+          "documents_found": 2,
+          "association_id": 70,
+          "id_documento": 8258,
+          "extraction_status": "partial",
+          "fragment_count": 2,
+          "metadata_json": "{\"CanonicalIdentity\":\"AAAAE3N0b3JhZ2UtaWRlbnRpdHktdjEAAAAuc2NydW00MzMtZTJlZC0zNjY5YTJlZTI2ZmY0YmI1OWQzNjU5NTJlYjViMTU3MwAAAAhDT1JSRVNQTwAAAAQ4MjU4\",\"Linked\":true}",
+          "current_document_id": 8258,
+          "current_relation": "1800466703200",
+          "ID_INVENTARIO_DOCUMENTAL": 1580,
+          "ID_USUARIO_GESTION": 141
+        },
+        {
+          "context_id": 43,
+          "radicado": "1800466703200",
+          "context_status": "partial",
+          "context_version": 5,
+          "inventory_complete": 1,
+          "documents_found": 2,
+          "association_id": 71,
+          "id_documento": 8259,
+          "extraction_status": "partial",
+          "fragment_count": 2,
+          "metadata_json": "{\"CanonicalIdentity\":\"AAAAE3N0b3JhZ2UtaWRlbnRpdHktdjEAAAAuc2NydW00MzMtZTJlZC0zNjY5YTJlZTI2ZmY0YmI1OWQzNjU5NTJlYjViMTU3MwAAAAhDT1JSRVNQTwAAAAQ4MjU5\",\"Linked\":true}",
+          "current_document_id": 8259,
+          "current_relation": "1800466703200",
+          "ID_INVENTARIO_DOCUMENTAL": 1581,
+          "ID_USUARIO_GESTION": 141
+        }
+      ]
+    },
+    {
+      "query": "SELECT e.id,e.context_id,e.event_status,e.retry_count,e.next_attempt_at,e.error_code,e.payload_json FROM ra_contex_solic_document_event e WHERE e.context_id BETWEEN 1 AND 44 AND e.event_type='solicitud-reconcile' ORDER BY e.context_id,e.id LIMIT 60",
+      "rows": [
+        {
+          "id": 219,
+          "context_id": 25,
+          "event_status": "pending",
+          "retry_count": 0,
+          "next_attempt_at": "2026-12-20 21:24:02.000000",
+          "error_code": null,
+          "actor_id": 136,
+          "da_user_id": 8,
+          "source": "WORKFLOW",
+          "radicado": "2300466700003",
+          "workflow_task": 832
+        },
+        {
+          "id": 223,
+          "context_id": 26,
+          "event_status": "processing",
+          "retry_count": 0,
+          "next_attempt_at": "2026-12-20 21:46:30.000000",
+          "error_code": null,
+          "actor_id": 136,
+          "da_user_id": 8,
+          "source": "WORKFLOW",
+          "radicado": "2300466700003",
+          "workflow_task": 832
+        },
+        {
+          "id": 227,
+          "context_id": 27,
+          "event_status": "pending",
+          "retry_count": 0,
+          "next_attempt_at": "2026-12-20 22:43:17.000000",
+          "error_code": null,
+          "actor_id": 136,
+          "da_user_id": 8,
+          "source": "WORKFLOW",
+          "radicado": "2300466700003",
+          "workflow_task": 832
+        },
+        {
+          "id": 230,
+          "context_id": 28,
+          "event_status": "failed",
+          "retry_count": 5,
+          "next_attempt_at": "2026-12-20 22:42:12.000000",
+          "error_code": "SOLICITUD_INDEXACION_REINTENTO",
+          "actor_id": 136,
+          "da_user_id": 8,
+          "source": "WORKFLOW",
+          "radicado": "2300466700003",
+          "workflow_task": 832
+        },
+        {
+          "id": 240,
+          "context_id": 29,
+          "event_status": "failed",
+          "retry_count": 1,
+          "next_attempt_at": "2026-12-20 22:42:13.000000",
+          "error_code": "SOLICITUD_INDEXACION_ACTOR_REVOCADO",
+          "actor_id": 136,
+          "da_user_id": 8,
+          "source": "WORKFLOW",
+          "radicado": "2300466700003",
+          "workflow_task": 832
+        },
+        {
+          "id": 254,
+          "context_id": 30,
+          "event_status": "pending",
+          "retry_count": 0,
+          "next_attempt_at": "2026-12-20 23:15:28.000000",
+          "error_code": null,
+          "actor_id": 136,
+          "da_user_id": 8,
+          "source": "WORKFLOW",
+          "radicado": "2300466700003",
+          "workflow_task": 832
+        },
+        {
+          "id": 266,
+          "context_id": 31,
+          "event_status": "processing",
+          "retry_count": 0,
+          "next_attempt_at": "2026-12-21 17:11:25.000000",
+          "error_code": null,
+          "actor_id": 136,
+          "da_user_id": 8,
+          "source": "WORKFLOW",
+          "radicado": "1700456703153",
+          "workflow_task": 505
+        },
+        {
+          "id": 269,
+          "context_id": 32,
+          "event_status": "processing",
+          "retry_count": 0,
+          "next_attempt_at": "2026-12-21 19:01:10.000000",
+          "error_code": null,
+          "actor_id": 136,
+          "da_user_id": 8,
+          "source": "WORKFLOW",
+          "radicado": "1700456703153",
+          "workflow_task": 505
+        },
+        {
+          "id": 272,
+          "context_id": 33,
+          "event_status": "processing",
+          "retry_count": 0,
+          "next_attempt_at": "2026-12-21 19:08:34.000000",
+          "error_code": null,
+          "actor_id": 136,
+          "da_user_id": 8,
+          "source": "WORKFLOW",
+          "radicado": "1700456703153",
+          "workflow_task": 505
+        },
+        {
+          "id": 275,
+          "context_id": 34,
+          "event_status": "processing",
+          "retry_count": 0,
+          "next_attempt_at": "2026-12-21 19:11:44.000000",
+          "error_code": null,
+          "actor_id": 136,
+          "da_user_id": 8,
+          "source": "WORKFLOW",
+          "radicado": "1700456703153",
+          "workflow_task": 505
+        },
+        {
+          "id": 278,
+          "context_id": 35,
+          "event_status": "processing",
+          "retry_count": 0,
+          "next_attempt_at": "2026-12-21 19:16:44.000000",
+          "error_code": null,
+          "actor_id": 136,
+          "da_user_id": 8,
+          "source": "WORKFLOW",
+          "radicado": "1700456703153",
+          "workflow_task": 505
+        },
+        {
+          "id": 281,
+          "context_id": 36,
+          "event_status": "processing",
+          "retry_count": 0,
+          "next_attempt_at": "2026-12-21 19:27:39.000000",
+          "error_code": null,
+          "actor_id": 136,
+          "da_user_id": 8,
+          "source": "WORKFLOW",
+          "radicado": "1700456703153",
+          "workflow_task": 505
+        },
+        {
+          "id": 284,
+          "context_id": 37,
+          "event_status": "processing",
+          "retry_count": 0,
+          "next_attempt_at": "2026-12-21 20:27:51.000000",
+          "error_code": null,
+          "actor_id": 136,
+          "da_user_id": 8,
+          "source": "WORKFLOW",
+          "radicado": "1700456703153",
+          "workflow_task": 505
+        },
+        {
+          "id": 287,
+          "context_id": 38,
+          "event_status": "pending",
+          "retry_count": 0,
+          "next_attempt_at": "2026-12-21 21:00:26.000000",
+          "error_code": null,
+          "actor_id": 136,
+          "da_user_id": 8,
+          "source": "WORKFLOW",
+          "radicado": "1700456703153",
+          "workflow_task": 505
+        },
+        {
+          "id": 297,
+          "context_id": 39,
+          "event_status": "pending",
+          "retry_count": 0,
+          "next_attempt_at": "2026-12-21 23:07:12.000000",
+          "error_code": null,
+          "actor_id": 136,
+          "da_user_id": 8,
+          "source": "WORKFLOW",
+          "radicado": "2300466700003",
+          "workflow_task": 832
+        },
+        {
+          "id": 310,
+          "context_id": 40,
+          "event_status": "processing",
+          "retry_count": 0,
+          "next_attempt_at": "2026-12-21 23:20:05.000000",
+          "error_code": null,
+          "actor_id": 136,
+          "da_user_id": 8,
+          "source": "WORKFLOW",
+          "radicado": "1800466703200",
+          "workflow_task": 555
+        },
+        {
+          "id": 314,
+          "context_id": 41,
+          "event_status": "pending",
+          "retry_count": 0,
+          "next_attempt_at": "2026-12-21 23:39:09.000000",
+          "error_code": null,
+          "actor_id": 136,
+          "da_user_id": 8,
+          "source": "WORKFLOW",
+          "radicado": "1800466703200",
+          "workflow_task": 555
+        },
+        {
+          "id": 345,
+          "context_id": 42,
+          "event_status": "pending",
+          "retry_count": 0,
+          "next_attempt_at": "2026-12-21 23:42:17.000000",
+          "error_code": null,
+          "actor_id": 136,
+          "da_user_id": 8,
+          "source": "WORKFLOW",
+          "radicado": "1800466703200",
+          "workflow_task": 555
+        },
+        {
+          "id": 358,
+          "context_id": 43,
+          "event_status": "pending",
+          "retry_count": 0,
+          "next_attempt_at": "2026-12-22 00:55:04.000000",
+          "error_code": null,
+          "actor_id": 136,
+          "da_user_id": 8,
+          "source": "WORKFLOW",
+          "radicado": "1800466703200",
+          "workflow_task": 555
+        },
+        {
+          "id": 373,
+          "context_id": 44,
+          "event_status": "pending",
+          "retry_count": 0,
+          "next_attempt_at": "2026-12-22 02:45:35.000000",
+          "error_code": null,
+          "actor_id": 136,
+          "da_user_id": 8,
+          "source": "WORKFLOW",
+          "radicado": "2600466700160",
+          "workflow_task": 1142
+        }
+      ]
+    },
+    {
+      "query": "SELECT id_Remit_Dest_Int AS actor_id,Estado_Usuario AS active,Relacion_Da AS da_user_id,Relacion_Workflow AS workflow_user_id,Relacion_Id_Usuario_Radicacion AS radicador_id,Empresa_Gestion_Documental_Id_Empresa AS company_id FROM remit_dest_interno WHERE id_Remit_Dest_Int IN (136,141,194,196) ORDER BY id_Remit_Dest_Int",
+      "rows": [
+        {
+          "actor_id": 136,
+          "active": 1,
+          "da_user_id": 8,
+          "workflow_user_id": 139,
+          "radicador_id": 30,
+          "company_id": 2
+        },
+        {
+          "actor_id": 141,
+          "active": 1,
+          "da_user_id": 4,
+          "workflow_user_id": 137,
+          "radicador_id": 27,
+          "company_id": 2
+        },
+        {
+          "actor_id": 194,
+          "active": 1,
+          "da_user_id": 55,
+          "workflow_user_id": 182,
+          "radicador_id": 76,
+          "company_id": 2
+        },
+        {
+          "actor_id": 196,
+          "active": 1,
+          "da_user_id": 57,
+          "workflow_user_id": 184,
+          "radicador_id": 78,
+          "company_id": 2
+        }
+      ]
+    },
+    {
+      "query": "SELECT r.USUARIOS_DA_Clave_Usuario AS da_user_id,r.GRUPOS_DA_Clave_Grupo AS group_id FROM relacion_usu_grup r WHERE r.USUARIOS_DA_Clave_Usuario IN (SELECT Relacion_Da FROM remit_dest_interno WHERE id_Remit_Dest_Int IN (136,141,194,196)) ORDER BY r.USUARIOS_DA_Clave_Usuario,r.GRUPOS_DA_Clave_Grupo",
+      "rows": [
+        {
+          "da_user_id": 4,
+          "group_id": 4
+        },
+        {
+          "da_user_id": 8,
+          "group_id": 4
+        }
+      ]
+    },
+    {
+      "query": "SELECT p.USUARIOS_DA_Clave_Usuario AS da_user_id,p.NOMBRE_GABINETE AS cabinet,p.CONSULTA_IMAGEN AS can_read FROM permisos_usuarios_gabinetes p WHERE p.USUARIOS_DA_Clave_Usuario IN (SELECT Relacion_Da FROM remit_dest_interno WHERE id_Remit_Dest_Int IN (136,141,194,196)) AND UPPER(p.NOMBRE_GABINETE) IN ('CORRESPO','CONTABIL') ORDER BY p.USUARIOS_DA_Clave_Usuario,p.NOMBRE_GABINETE",
+      "rows": [
+        {
+          "da_user_id": 4,
+          "cabinet": "CONTABIL",
+          "can_read": 1
+        },
+        {
+          "da_user_id": 4,
+          "cabinet": "CORRESPO",
+          "can_read": 1
+        },
+        {
+          "da_user_id": 8,
+          "cabinet": "CONTABIL",
+          "can_read": 0
+        },
+        {
+          "da_user_id": 8,
+          "cabinet": "CORRESPO",
+          "can_read": 1
+        }
+      ]
+    },
+    {
+      "query": "SELECT p.GRUPOS_DA_Clave_Grupo AS group_id,p.NOMBRE_GABINETE AS cabinet,p.CONSULTA_IMAGEN AS can_read FROM permisos_grupos_gabinetes p WHERE p.GRUPOS_DA_Clave_Grupo IN (SELECT r.GRUPOS_DA_Clave_Grupo FROM relacion_usu_grup r JOIN remit_dest_interno u ON u.Relacion_Da=r.USUARIOS_DA_Clave_Usuario WHERE u.id_Remit_Dest_Int IN (136,141,194,196)) AND UPPER(p.NOMBRE_GABINETE) IN ('CORRESPO','CONTABIL') ORDER BY p.GRUPOS_DA_Clave_Grupo,p.NOMBRE_GABINETE",
+      "rows": [
+        {
+          "group_id": 4,
+          "cabinet": "CONTABIL",
+          "can_read": 1
+        }
+      ]
+    },
+    {
+      "query": "SELECT Usuario_Radicador_id_usuario AS radicador_id,Permiso_Gestion_Respuesta AS can_manage_response FROM perfilar_usuario_radicador WHERE Usuario_Radicador_id_usuario IN (SELECT Relacion_Id_Usuario_Radicacion FROM remit_dest_interno WHERE id_Remit_Dest_Int IN (136,141,194,196)) ORDER BY Usuario_Radicador_id_usuario",
+      "rows": [
+        {
+          "radicador_id": 27,
+          "can_manage_response": 1
+        },
+        {
+          "radicador_id": 27,
+          "can_manage_response": 1
+        },
+        {
+          "radicador_id": 30,
+          "can_manage_response": 1
+        },
+        {
+          "radicador_id": 76,
+          "can_manage_response": 0
+        },
+        {
+          "radicador_id": 78,
+          "can_manage_response": 0
+        }
+      ]
+    }
+  ],
+  "existingIndexedDocuments": 19,
+  "existingDocumentRelationMismatches": [],
+  "revocationE2EProven": false,
+  "unlinkE2EProven": false
+}

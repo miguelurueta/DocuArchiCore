@@ -1,0 +1,30 @@
+{
+  "recordedAtUtc": "2026-12-21T16:15:25.808Z",
+  "build": {
+    "command": "dotnet build ../DocuArchi.Api/DocuArchi.Api.csproj --no-restore --configuration Debug -v:q",
+    "result": "0errors,309existingwarnings"
+  },
+  "regression": {
+    "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-build --no-restore --configuration Debug --filter \"FullyQualifiedName~DisponibilidadPersistidaProcesamientoTests|FullyQualifiedName~SolicitudDocumentalIndexacionTests|FullyQualifiedName~SolicitudDocumentalContextHttpTests|FullyQualifiedName~SolicitudDocumentalConsultaAdapterTests|FullyQualifiedName~SolicitudDocumentalCompositionTests|FullyQualifiedName~SolicitudContextoPersistenciaTests|FullyQualifiedName~SolicitudIndexacionWorkerE2ETests|FullyQualifiedName~OcrProcedenciaPaginasTests|FullyQualifiedName~OcrVersionAdmisionPaginasTests|FullyQualifiedName~OcrArtifactServicesTests|FullyQualifiedName~DocumentProcessingOcrIntegrationTests|FullyQualifiedName~StorageProcessingAdmissionTests|FullyQualifiedName~StorageProcessingTextQueryServiceTests|FullyQualifiedName~SolicitudRespuestaCamposValidosTests|FullyQualifiedName~ReconciliacionIndexacionSolicitudTests|FullyQualifiedName~SeguimientoIndexacionMySqlRealTests\" --logger \"trx;LogFileName=reconciliacion-regresion-verificable.trx\" --results-directory .tmp/reconciliacion433/pruebas -v:q",
+    "result": "249passed,0failed,2guardedLiveSkipped",
+    "trx": "regresion.trx"
+  },
+  "e2e": {
+    "command": "node Tools/e2e-agent/run-scrum509-existing-data.cjs --live --authorized-shared-test --scrum433 --multipagina",
+    "result": "passed",
+    "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/E2E-Completo-Datos-Existentes/scrum433-e2ed-7c9aa4955fe244d8be7f3d1511a0c76a/resultado.json"
+  },
+  "focal": {
+    "result": "53passed",
+    "trx": "focal.trx"
+  },
+  "hostsOffice": {
+    "result": "7passed",
+    "trx": "hosts-office-unitarios.trx"
+  },
+  "mysql": {
+    "result": "1passed",
+    "trx": "seguimiento-mysql-real.trx",
+    "kind": "controlled_repository_acceptance_not_business_revocation_E2E"
+  }
+}

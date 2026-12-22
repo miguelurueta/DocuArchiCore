@@ -1,0 +1,471 @@
+{
+  "recordedAtUtc": "2026-12-19T16:03:04.888Z",
+  "countMeaning": "Before is real baseline row count; after=baseline+captured new rows. Preexisting row fingerprints unchanged. New rows may be updated during the run; IDs and final values retained.",
+  "tables": [
+    {
+      "table": "ra_contex_solic_checkpoint",
+      "before": 5,
+      "added": 1,
+      "after": 6,
+      "rows": [
+        {
+          "id": 6,
+          "scope_key": "348d9a37b259bfe04d7436b876d8d619ccd8f66740c5ed1095f72bcca78171a2",
+          "status": "active",
+          "revision": 3,
+          "created_at": "2026-12-19 15:54:45.000000",
+          "updated_at": "2026-12-19 15:55:24.000000",
+          "row_hash": "d733a6884bb94c3ff39283a027d60247"
+        }
+      ]
+    },
+    {
+      "table": "ra_contex_solic_context_index",
+      "before": 19,
+      "added": 1,
+      "after": 20,
+      "rows": [
+        {
+          "id": 20,
+          "scope_key": "348d9a37b259bfe04d7436b876d8d619ccd8f66740c5ed1095f72bcca78171a2",
+          "created_at": "2026-12-19 15:54:45.000000",
+          "updated_at": "2026-12-19 15:55:24.000000",
+          "row_hash": "7ac67122951e57d674ab7f774c5f9679"
+        }
+      ]
+    },
+    {
+      "table": "ra_contex_solic_document_event",
+      "before": 178,
+      "added": 6,
+      "after": 184,
+      "rows": [
+        {
+          "id": 183,
+          "scope_key": "348d9a37b259bfe04d7436b876d8d619ccd8f66740c5ed1095f72bcca78171a2",
+          "error_code": null,
+          "next_attempt_at": null,
+          "lease_owner": null,
+          "lease_until": null,
+          "created_at": "2026-12-19 15:54:45.000000",
+          "updated_at": "2026-12-19 15:54:45.000000",
+          "row_hash": "3b8c6fa6f5e8d7d520b8d3f734802797"
+        },
+        {
+          "id": 184,
+          "scope_key": "348d9a37b259bfe04d7436b876d8d619ccd8f66740c5ed1095f72bcca78171a2",
+          "error_code": null,
+          "next_attempt_at": null,
+          "lease_owner": null,
+          "lease_until": null,
+          "created_at": "2026-12-19 15:54:45.000000",
+          "updated_at": "2026-12-19 15:54:45.000000",
+          "row_hash": "e811593d7ecb319e4d1e53bfe6f76353"
+        },
+        {
+          "id": 185,
+          "scope_key": "348d9a37b259bfe04d7436b876d8d619ccd8f66740c5ed1095f72bcca78171a2",
+          "error_code": null,
+          "next_attempt_at": null,
+          "lease_owner": null,
+          "lease_until": null,
+          "created_at": "2026-12-19 15:55:12.000000",
+          "updated_at": "2026-12-19 15:55:12.000000",
+          "row_hash": "aaf0f0d5efa8fe6e7ad9ce1babf3eeaf"
+        },
+        {
+          "id": 186,
+          "scope_key": "348d9a37b259bfe04d7436b876d8d619ccd8f66740c5ed1095f72bcca78171a2",
+          "error_code": null,
+          "next_attempt_at": null,
+          "lease_owner": null,
+          "lease_until": null,
+          "created_at": "2026-12-19 15:55:12.000000",
+          "updated_at": "2026-12-19 15:55:12.000000",
+          "row_hash": "0288047933603d35d6a7590b0966a3f5"
+        },
+        {
+          "id": 187,
+          "scope_key": "348d9a37b259bfe04d7436b876d8d619ccd8f66740c5ed1095f72bcca78171a2",
+          "error_code": null,
+          "next_attempt_at": null,
+          "lease_owner": null,
+          "lease_until": null,
+          "created_at": "2026-12-19 15:55:24.000000",
+          "updated_at": "2026-12-19 15:55:24.000000",
+          "row_hash": "70141aa9fb82e8e5e662451686d516cc"
+        },
+        {
+          "id": 188,
+          "scope_key": "348d9a37b259bfe04d7436b876d8d619ccd8f66740c5ed1095f72bcca78171a2",
+          "error_code": null,
+          "next_attempt_at": null,
+          "lease_owner": null,
+          "lease_until": null,
+          "created_at": "2026-12-19 15:55:24.000000",
+          "updated_at": "2026-12-19 15:55:24.000000",
+          "row_hash": "afb0c71c55489f353a5d043010f2a187"
+        }
+      ]
+    },
+    {
+      "table": "ra_contex_solic_document_fragment",
+      "before": 0,
+      "added": 1,
+      "after": 1,
+      "rows": [
+        {
+          "id": 8,
+          "created_at": "2026-12-19 15:55:24.000000",
+          "row_hash": "12d18d0ec1d1fb67c083a1a56e0aa15a"
+        }
+      ]
+    },
+    {
+      "table": "ra_contex_solic_document_index",
+      "before": 37,
+      "added": 1,
+      "after": 38,
+      "rows": [
+        {
+          "id": 38,
+          "created_at": "2026-12-19 15:54:45.000000",
+          "updated_at": "2026-12-19 15:55:24.000000",
+          "row_hash": "7527c4c353d155221857ae80e640dc3f"
+        }
+      ]
+    },
+    {
+      "table": "ra_docproc_artifact",
+      "before": 542626,
+      "added": 2,
+      "after": 542628,
+      "rows": [
+        {
+          "id": 542691,
+          "docproc_job_id": 231,
+          "processor_type": "OCR",
+          "created_at": "2026-12-19 15:54:59.000000",
+          "row_hash": "17ed1e049bc19317bb9d55014484e338"
+        },
+        {
+          "id": 542692,
+          "docproc_job_id": 231,
+          "processor_type": "OCR",
+          "created_at": "2026-12-19 15:54:59.000000",
+          "row_hash": "561778d88ac16b1492dd81c1523d07c6"
+        }
+      ]
+    },
+    {
+      "table": "ra_docproc_event",
+      "before": 1556,
+      "added": 1,
+      "after": 1557,
+      "rows": [
+        {
+          "id": 1677,
+          "docproc_job_id": 231,
+          "error_code": null,
+          "created_at": "2026-12-19 15:54:59.000000",
+          "row_hash": "c84ce11272104b04e2f0737e930e22b6"
+        }
+      ]
+    },
+    {
+      "table": "ra_docproc_job",
+      "before": 190,
+      "added": 1,
+      "after": 191,
+      "rows": [
+        {
+          "id": 231,
+          "operation_id": "storage-dispatch:5c1f3a3d2c28b5de103dd6739438ec8508f0874f82c0b0dbc243cb8026bca93e",
+          "processor_type": "OCR",
+          "status": "ready",
+          "error_code": null,
+          "created_at": "2026-12-19 15:54:55.000000",
+          "updated_at": "2026-12-19 15:54:59.000000",
+          "row_hash": "1b71c9be13a6de574ab789e3cb2fcf3f"
+        }
+      ]
+    },
+    {
+      "table": "ra_docproc_storage_backfill",
+      "before": 4,
+      "added": 1,
+      "after": 5,
+      "rows": [
+        {
+          "id": 5,
+          "scope_key": "scrum433-e2ed-5de8b0241e26479a8926d98f19bedb40",
+          "cabinet": "CORRESPO",
+          "status": "completed",
+          "last_document_id": 10077,
+          "upper_document_id": 10077,
+          "processed_count": 1,
+          "skipped_count": 0,
+          "failed_count": 0,
+          "revision": 3,
+          "attempts": 0,
+          "lease_owner": null,
+          "lease_until": null,
+          "next_attempt_at": null,
+          "last_error_code": null,
+          "actor_id": 136,
+          "request_id": "scrum433-e2ed-5de8b0241e26479a8926d98f19bedb40-pending",
+          "created_at": "2026-12-19 15:54:45.000000",
+          "updated_at": "2026-12-19 15:54:55.000000",
+          "row_hash": "ab97c5f9e99c58a3c2aa0fe78c2b2e00"
+        }
+      ]
+    },
+    {
+      "table": "ra_docproc_storage_dispatch",
+      "before": 1,
+      "added": 1,
+      "after": 2,
+      "rows": [
+        {
+          "id": 2,
+          "intent_id": 7,
+          "manifest_file_id": 7,
+          "processor_type": "ocr",
+          "docproc_job_id": 231,
+          "ocr_job_id": 131,
+          "office_job_id": null,
+          "status": "queued",
+          "revision": 1,
+          "created_at": "2026-12-19 15:54:55.000000",
+          "updated_at": null,
+          "row_hash": "d4e4e9b9d7923f93aa37ff8628b77091"
+        }
+      ]
+    },
+    {
+      "table": "ra_docproc_storage_dispatch_attempt",
+      "before": 4,
+      "added": 2,
+      "after": 6,
+      "rows": [
+        {
+          "id": 5,
+          "intent_id": 7,
+          "scope_key": "scrum433-e2ed-5de8b0241e26479a8926d98f19bedb40",
+          "profile_key": "pdf-scanned-or-corrupt-default",
+          "lease_until": "2026-12-19 15:56:55.000000",
+          "status": "completed",
+          "request_id": "scrum433-e2ed-5de8b0241e26479a8926d98f19bedb40-pending",
+          "last_error_code": null,
+          "row_hash": "cbb3a1d99860cd44f19ff534091f7d3f"
+        },
+        {
+          "id": 6,
+          "intent_id": 7,
+          "scope_key": "scrum433-e2ed-5de8b0241e26479a8926d98f19bedb40",
+          "profile_key": "pdf-scanned-or-corrupt-default",
+          "lease_until": "2026-12-19 15:57:00.000000",
+          "status": "completed",
+          "request_id": "scrum433-e2ed-5de8b0241e26479a8926d98f19bedb40-pending",
+          "last_error_code": null,
+          "row_hash": "a86b353c83fec60b4d6a62c46f03e91e"
+        }
+      ]
+    },
+    {
+      "table": "ra_docproc_storage_extraction_link",
+      "before": 2,
+      "added": 2,
+      "after": 4,
+      "rows": [
+        {
+          "id": 6,
+          "created_at": "2026-12-19 15:54:55.000000",
+          "intent_id": 7,
+          "manifest_file_id": 7,
+          "docproc_job_id": 231,
+          "row_hash": "27f6727c4c461c57af1e2445f74cfb87"
+        },
+        {
+          "id": 8,
+          "created_at": "2026-12-19 15:55:00.000000",
+          "intent_id": 7,
+          "manifest_file_id": 7,
+          "docproc_job_id": 231,
+          "row_hash": "b624683cdaa410da906cdcca88f3e3d1"
+        }
+      ]
+    },
+    {
+      "table": "ra_docproc_storage_intent",
+      "before": 6,
+      "added": 1,
+      "after": 7,
+      "rows": [
+        {
+          "id": 7,
+          "created_at": "2026-12-19 15:54:55.000000",
+          "scope_key": "scrum433-e2ed-5de8b0241e26479a8926d98f19bedb40",
+          "cabinet": "CORRESPO",
+          "document_id": 10077,
+          "manifest_id": 7,
+          "profile_key": "pdf-scanned-or-corrupt-default",
+          "request_id": "scrum433-e2ed-5de8b0241e26479a8926d98f19bedb40-pending",
+          "status": "completed",
+          "revision": 6,
+          "attempts": 2,
+          "lease_owner": null,
+          "lease_until": null,
+          "next_attempt_at": null,
+          "last_error_code": null,
+          "updated_at": "2026-12-19 15:55:00.000000",
+          "row_hash": "f61aa798b1cf6aa8c93f0b56f5212ecb"
+        }
+      ]
+    },
+    {
+      "table": "ra_docproc_storage_manifest",
+      "before": 6,
+      "added": 1,
+      "after": 7,
+      "rows": [
+        {
+          "id": 7,
+          "created_at": "2026-12-19 15:54:55.000000",
+          "scope_key": "scrum433-e2ed-5de8b0241e26479a8926d98f19bedb40",
+          "cabinet": "CORRESPO",
+          "document_id": 10077,
+          "row_hash": "d55d26b6a57af0f0502020a061c4cf90"
+        }
+      ]
+    },
+    {
+      "table": "ra_docproc_storage_manifest_file",
+      "before": 6,
+      "added": 1,
+      "after": 7,
+      "rows": [
+        {
+          "id": 7,
+          "created_at": "2026-12-19 15:54:55.000000",
+          "manifest_id": 7,
+          "row_hash": "cbdca39d9874c00c5147fb24d4469c91"
+        }
+      ]
+    },
+    {
+      "table": "ra_docproc_storage_policy",
+      "before": 6,
+      "added": 1,
+      "after": 7,
+      "rows": [
+        {
+          "id": 7,
+          "created_at": "2026-12-19 15:54:40.000000",
+          "scope_key": "scrum433-e2ed-5de8b0241e26479a8926d98f19bedb40",
+          "cabinet": "CORRESPO",
+          "mode": "inherit",
+          "profile_key": null,
+          "paused": 0,
+          "revision": 4,
+          "updated_at": "2026-12-19 15:55:31.000000",
+          "updated_by": 141,
+          "request_id": "scrum433-e2ed-5de8b0241e26479a8926d98f19bedb40-9",
+          "row_hash": "a868b2e9a4d7c7bcd197cd6de115a4d6"
+        }
+      ]
+    },
+    {
+      "table": "ra_docproc_storage_policy_audit",
+      "before": 22,
+      "added": 4,
+      "after": 26,
+      "rows": [
+        {
+          "id": 23,
+          "created_at": "2026-12-19 15:54:40.000000",
+          "revision": 1,
+          "actor_id": 141,
+          "request_id": "scrum433-e2ed-5de8b0241e26479a8926d98f19bedb40-3",
+          "row_hash": "53f09aef6a51f8ed5aac03d9e82640b1"
+        },
+        {
+          "id": 24,
+          "created_at": "2026-12-19 15:55:20.000000",
+          "revision": 2,
+          "actor_id": 141,
+          "request_id": "scrum433-e2ed-5de8b0241e26479a8926d98f19bedb40-6",
+          "row_hash": "a794a6835bc2d128c8ce6a7545d50c6b"
+        },
+        {
+          "id": 25,
+          "created_at": "2026-12-19 15:55:31.000000",
+          "revision": 3,
+          "actor_id": 141,
+          "request_id": "scrum433-e2ed-5de8b0241e26479a8926d98f19bedb40-8",
+          "row_hash": "0364f11603e1c5c9bbbb2f171454a2f6"
+        },
+        {
+          "id": 26,
+          "created_at": "2026-12-19 15:55:31.000000",
+          "revision": 4,
+          "actor_id": 141,
+          "request_id": "scrum433-e2ed-5de8b0241e26479a8926d98f19bedb40-9",
+          "row_hash": "04cb5dcf802b2f8169e328687ad3b3e8"
+        }
+      ]
+    },
+    {
+      "table": "ra_ocr_artifact",
+      "before": 176,
+      "added": 2,
+      "after": 178,
+      "rows": [
+        {
+          "id": 241,
+          "ocr_job_id": 131,
+          "created_at": "2026-12-19 15:54:59.000000",
+          "row_hash": "0bba5cec378d0cc68727aa186637e500"
+        },
+        {
+          "id": 242,
+          "ocr_job_id": 131,
+          "created_at": "2026-12-19 15:54:59.000000",
+          "row_hash": "4bb3f5330833cab53d1f2aab4ef2384b"
+        }
+      ]
+    },
+    {
+      "table": "ra_ocr_job",
+      "before": 98,
+      "added": 1,
+      "after": 99,
+      "rows": [
+        {
+          "id": 131,
+          "operation_id": "storage-dispatch:5c1f3a3d2c28b5de103dd6739438ec8508f0874f82c0b0dbc243cb8026bca93e",
+          "status": "ready",
+          "attempt_count": 1,
+          "error_code": null,
+          "created_at": "2026-12-19 15:54:55.000000",
+          "updated_at": "2026-12-19 15:54:59.000000",
+          "row_hash": "a3d09ad0569b31e1c999098ef17f3168"
+        }
+      ]
+    },
+    {
+      "table": "ra_ocr_text_chunk",
+      "before": 116,
+      "added": 1,
+      "after": 117,
+      "rows": [
+        {
+          "id": 149,
+          "ocr_job_id": 131,
+          "created_at": "2026-12-19 15:54:59.000000",
+          "row_hash": "e8804c6d846717cbd8b6b7ebcefafe06"
+        }
+      ]
+    }
+  ]
+}

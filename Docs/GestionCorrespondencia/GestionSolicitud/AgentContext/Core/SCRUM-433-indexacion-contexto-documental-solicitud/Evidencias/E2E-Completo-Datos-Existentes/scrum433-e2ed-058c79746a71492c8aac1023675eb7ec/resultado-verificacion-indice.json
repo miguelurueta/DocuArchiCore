@@ -1,0 +1,209 @@
+{
+  "status": "passed",
+  "task": "9.13",
+  "recordedAtUtc": "2026-12-20T02:59:57.665Z",
+  "executionKind": "existing_real_documents_real_hosted_ocr_internal_indexer_mysql_normal_login",
+  "request": {
+    "resolutionSource": "WORKFLOW",
+    "radicado": "2300466700003",
+    "idRutaWorkflow": 9,
+    "idTareaWorkflow": 832
+  },
+  "actorId": 136,
+  "documentIds": [
+    9701,
+    9702
+  ],
+  "targetDocumentId": 9702,
+  "physicalPages": 4,
+  "ocrJobs": [
+    {
+      "documentId": 9701,
+      "ocrJobId": 136,
+      "docprocJobId": 236,
+      "status": "ready"
+    },
+    {
+      "documentId": 9702,
+      "ocrJobId": 137,
+      "docprocJobId": 237,
+      "status": "ready"
+    }
+  ],
+  "contextId": 24,
+  "documentContextId": 43,
+  "output": {
+    "Id": 24,
+    "ScopeKey": "8cde9b0ca41a23cc953c7a08891f7d8343cf218d59fc7936ce461b38c17ddcdc",
+    "ContextKey": "ecbe66edf48916d0f191702099ff6c8203cfb1b5f8b216f45033b202ab31b6f9",
+    "SolicitudIdentity": "de038457b6c316e7e387590b7ff39bbbc240886ed89de8199d5fa966c1dc8bf1",
+    "Radicado": "2300466700003",
+    "IdTareaWf": 832,
+    "IdSolicitud": null,
+    "ContextStatus": "ready",
+    "InventoryComplete": true,
+    "DocumentsFound": 2,
+    "DocumentsIndexed": 2,
+    "DocumentsReady": 2,
+    "DocumentsPending": 0,
+    "DocumentsProcessing": 0,
+    "DocumentsPaused": 0,
+    "DocumentsExcluded": 0,
+    "DocumentsPartial": 0,
+    "DocumentsFailed": 0,
+    "DocumentsUnsupported": 0,
+    "DocumentsStale": 0,
+    "QualityScore": null,
+    "CompletenessScore": null,
+    "FreshnessScore": null,
+    "SourceHash": "918a482cc2eec75e760bf9dc7dfb08c38b9020da0ea9d2f0d09b3a40dbb50225",
+    "SourceUpdatedAt": null,
+    "IndexedAt": "2026-12-20T02:55:33.7576167Z",
+    "ContextVersion": 3,
+    "MetadataJson": "{\"CanonicalIdentity\":\"AAAAFHNvbGljaXR1ZC1jb250ZXh0LXYxAAAALnNjcnVtNDMzLWUyZWQtMDU4Yzc5NzQ2YTcxNDkyYzhhYWMxMDIzNjc1ZWI3ZWMAAABAZGUwMzg0NTdiNmMzMTZlN2UzODc1OTBiN2ZmMzliYmJjMjQwODg2ZWQ4OWRlODE5OWQ1ZmE5NjZjMWRjOGJmMQ==\"}",
+    "CreatedAt": "2026-12-20T02:54:16Z",
+    "UpdatedAt": "2026-12-20T02:55:33.7576167Z"
+  },
+  "fragmentRows": [
+    {
+      "id": 21,
+      "document_context_id": 43,
+      "fragment_id": "260a6697a10eef6f0b8e9c66af2c854f8504744e92b849ccceedbe3404f35674",
+      "page_number": 1,
+      "selection_order": 0,
+      "extraction_ref": "00004b667f5b6468ddf6af48d4bfeccbc77d4d34e637fa30d1d029703da970c6"
+    },
+    {
+      "id": 22,
+      "document_context_id": 43,
+      "fragment_id": "d549738cea2a57a914b3003e7f611d1cdd9b6c14b62a3e1a7757ed36a6b14470",
+      "page_number": 2,
+      "selection_order": 1,
+      "extraction_ref": "00004b667f5b6468ddf6af48d4bfeccbc77d4d34e637fa30d1d029703da970c6"
+    },
+    {
+      "id": 23,
+      "document_context_id": 43,
+      "fragment_id": "cdbf06f5673212439801b8e007b6588ebdfb4c7bb762bf10d778521f5b1bfd16",
+      "page_number": 3,
+      "selection_order": 2,
+      "extraction_ref": "00004b667f5b6468ddf6af48d4bfeccbc77d4d34e637fa30d1d029703da970c6"
+    },
+    {
+      "id": 24,
+      "document_context_id": 43,
+      "fragment_id": "8e6605977484a4b598c9f15e9aca7831be0e5a6ce7deb1c887a3d4a080a42d5a",
+      "page_number": 4,
+      "selection_order": 3,
+      "extraction_ref": "00004b667f5b6468ddf6af48d4bfeccbc77d4d34e637fa30d1d029703da970c6"
+    }
+  ],
+  "ocrChunkRows": [
+    {
+      "id": 158,
+      "ocr_job_id": 137,
+      "artifact_id": 253,
+      "chunk_index": 0,
+      "page_number": 1,
+      "char_start": 0,
+      "char_end": 2293,
+      "text_characters": 2293,
+      "chunk_hash": "26c3e0bb9e067949682a8d6f6e69a9928279009edfbabd699a452a91d24f43de"
+    },
+    {
+      "id": 159,
+      "ocr_job_id": 137,
+      "artifact_id": 253,
+      "chunk_index": 1,
+      "page_number": 2,
+      "char_start": 2293,
+      "char_end": 4534,
+      "text_characters": 2241,
+      "chunk_hash": "79d525178aec8eec5f2c7aef9c72245b4ad4404a68b9dff90ff82f3084ccc38a"
+    },
+    {
+      "id": 160,
+      "ocr_job_id": 137,
+      "artifact_id": 253,
+      "chunk_index": 2,
+      "page_number": 3,
+      "char_start": 4534,
+      "char_end": 7186,
+      "text_characters": 2652,
+      "chunk_hash": "5442f78d8db1e05b681213ce4286304ff3fe8100f275e75dff34fe4ede23eac5"
+    },
+    {
+      "id": 161,
+      "ocr_job_id": 137,
+      "artifact_id": 253,
+      "chunk_index": 3,
+      "page_number": 4,
+      "char_start": 7186,
+      "char_end": 10502,
+      "text_characters": 3316,
+      "chunk_hash": "1c9dac91b9b060fcb180438b9e6aefc528e60b16787bb897b0d1d8295b25202d"
+    }
+  ],
+  "pagesMatchAcrossOcrCommonAndIndex": true,
+  "independentSqlReadAfterCommit": true,
+  "indexerFramesPassed": 3,
+  "idempotentRetryContextVersion": 3,
+  "states": [
+    "pending",
+    "ready",
+    "ready"
+  ],
+  "httpExchanges": 16,
+  "normalLoginSessions": 2,
+  "tables": [
+    {
+      "table": "ra_contex_solic_checkpoint",
+      "before": 9,
+      "after": 10,
+      "newRetainedRows": 1
+    },
+    {
+      "table": "ra_contex_solic_context_index",
+      "before": 23,
+      "after": 24,
+      "newRetainedRows": 1
+    },
+    {
+      "table": "ra_contex_solic_document_event",
+      "before": 202,
+      "after": 211,
+      "newRetainedRows": 9
+    },
+    {
+      "table": "ra_contex_solic_document_fragment",
+      "before": 4,
+      "after": 9,
+      "newRetainedRows": 5
+    },
+    {
+      "table": "ra_contex_solic_document_index",
+      "before": 41,
+      "after": 43,
+      "newRetainedRows": 2
+    }
+  ],
+  "cleanup": {
+    "policyRestored": true,
+    "finalRevision": 4,
+    "ownedHostStopped": true,
+    "preexistingRowsPreserved": true,
+    "originalsUnchanged": true,
+    "auditAndDerivedRowsRetained": true
+  },
+  "sourceManifest": "fuentes-ejecutadas.json",
+  "limitations": [
+    "Invocacion interna del indexador con JWT validado de login normal; no acredita su host automatico.",
+    "API online mantiene metadata partial/empty; no se afirma integrar el endpoint preparado de fases posteriores.",
+    "Office, invalidaciones integrales, CI remota y reconstruccion inmutable permanecen pendientes del SCRUM."
+  ],
+  "syntheticDocuments": false,
+  "clonedDatabase": false,
+  "ddlExecuted": false,
+  "businessRelationshipsChanged": false,
+  "permissionChanges": false
+}

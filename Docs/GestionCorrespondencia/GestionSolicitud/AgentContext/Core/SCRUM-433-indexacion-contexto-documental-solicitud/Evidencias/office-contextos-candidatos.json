@@ -1,0 +1,174 @@
+{
+  "sql": [
+    "SELECT j.id,j.stored_gabinete,j.stored_id_documento,j.status,j.processor_job_id,r.ID_RESPUESTA_RADICADO,r.ID_REMIT_DEST_INT,r.RADICADO,(SELECT COUNT(*) FROM CORRESPO x WHERE x.ENLASE=r.RADICADO) AS document_count FROM ra_docproc_job j LEFT JOIN CORRESPO d ON j.stored_gabinete='CORRESPO' AND d.ID=j.stored_id_documento LEFT JOIN ra_respuesta_radicado r ON r.RADICADO=d.ENLASE WHERE j.processor_type='OFFICE' AND j.stored_id_documento IS NOT NULL ORDER BY j.id DESC LIMIT 15"
+  ],
+  "rows": [
+    [
+      {
+        "id": 228,
+        "stored_gabinete": "IMP03GESTIONTMP",
+        "stored_id_documento": 5722,
+        "status": "ready",
+        "processor_job_id": 82,
+        "ID_RESPUESTA_RADICADO": null,
+        "ID_REMIT_DEST_INT": null,
+        "RADICADO": null,
+        "document_count": 0
+      },
+      {
+        "id": 227,
+        "stored_gabinete": "IMP03GESTIONTMP",
+        "stored_id_documento": 5722,
+        "status": "ready",
+        "processor_job_id": 81,
+        "ID_RESPUESTA_RADICADO": null,
+        "ID_REMIT_DEST_INT": null,
+        "RADICADO": null,
+        "document_count": 0
+      },
+      {
+        "id": 218,
+        "stored_gabinete": "IMP03GESTIONTMP",
+        "stored_id_documento": 5722,
+        "status": "ready",
+        "processor_job_id": 80,
+        "ID_RESPUESTA_RADICADO": null,
+        "ID_REMIT_DEST_INT": null,
+        "RADICADO": null,
+        "document_count": 0
+      },
+      {
+        "id": 217,
+        "stored_gabinete": "IMP03GESTIONTMP",
+        "stored_id_documento": 5722,
+        "status": "ready",
+        "processor_job_id": 79,
+        "ID_RESPUESTA_RADICADO": null,
+        "ID_REMIT_DEST_INT": null,
+        "RADICADO": null,
+        "document_count": 0
+      },
+      {
+        "id": 208,
+        "stored_gabinete": "IMP03GESTIONTMP",
+        "stored_id_documento": 5722,
+        "status": "ready",
+        "processor_job_id": 78,
+        "ID_RESPUESTA_RADICADO": null,
+        "ID_REMIT_DEST_INT": null,
+        "RADICADO": null,
+        "document_count": 0
+      },
+      {
+        "id": 207,
+        "stored_gabinete": "IMP03GESTIONTMP",
+        "stored_id_documento": 5722,
+        "status": "ready",
+        "processor_job_id": 77,
+        "ID_RESPUESTA_RADICADO": null,
+        "ID_REMIT_DEST_INT": null,
+        "RADICADO": null,
+        "document_count": 0
+      },
+      {
+        "id": 202,
+        "stored_gabinete": "IMP03GESTIONTMP",
+        "stored_id_documento": 5722,
+        "status": "ready",
+        "processor_job_id": 76,
+        "ID_RESPUESTA_RADICADO": null,
+        "ID_REMIT_DEST_INT": null,
+        "RADICADO": null,
+        "document_count": 0
+      },
+      {
+        "id": 193,
+        "stored_gabinete": "IMP03GESTIONTMP",
+        "stored_id_documento": 5722,
+        "status": "ready",
+        "processor_job_id": 75,
+        "ID_RESPUESTA_RADICADO": null,
+        "ID_REMIT_DEST_INT": null,
+        "RADICADO": null,
+        "document_count": 0
+      },
+      {
+        "id": 192,
+        "stored_gabinete": "IMP03GESTIONTMP",
+        "stored_id_documento": 5722,
+        "status": "ready",
+        "processor_job_id": 74,
+        "ID_RESPUESTA_RADICADO": null,
+        "ID_REMIT_DEST_INT": null,
+        "RADICADO": null,
+        "document_count": 0
+      },
+      {
+        "id": 187,
+        "stored_gabinete": "IMP03GESTIONTMP",
+        "stored_id_documento": 5722,
+        "status": "ready",
+        "processor_job_id": 73,
+        "ID_RESPUESTA_RADICADO": null,
+        "ID_REMIT_DEST_INT": null,
+        "RADICADO": null,
+        "document_count": 0
+      },
+      {
+        "id": 186,
+        "stored_gabinete": "IMP03GESTIONTMP",
+        "stored_id_documento": 5722,
+        "status": "ready",
+        "processor_job_id": 72,
+        "ID_RESPUESTA_RADICADO": null,
+        "ID_REMIT_DEST_INT": null,
+        "RADICADO": null,
+        "document_count": 0
+      },
+      {
+        "id": 184,
+        "stored_gabinete": "IMP03GESTIONTMP",
+        "stored_id_documento": 5722,
+        "status": "ready",
+        "processor_job_id": 71,
+        "ID_RESPUESTA_RADICADO": null,
+        "ID_REMIT_DEST_INT": null,
+        "RADICADO": null,
+        "document_count": 0
+      },
+      {
+        "id": 176,
+        "stored_gabinete": "IMP03GESTIONTMP",
+        "stored_id_documento": 5722,
+        "status": "ready",
+        "processor_job_id": 70,
+        "ID_RESPUESTA_RADICADO": null,
+        "ID_REMIT_DEST_INT": null,
+        "RADICADO": null,
+        "document_count": 0
+      },
+      {
+        "id": 175,
+        "stored_gabinete": "IMP03GESTIONTMP",
+        "stored_id_documento": 5722,
+        "status": "ready",
+        "processor_job_id": 69,
+        "ID_RESPUESTA_RADICADO": null,
+        "ID_REMIT_DEST_INT": null,
+        "RADICADO": null,
+        "document_count": 0
+      },
+      {
+        "id": 170,
+        "stored_gabinete": "IMP03GESTIONTMP",
+        "stored_id_documento": 5722,
+        "status": "ready",
+        "processor_job_id": 68,
+        "ID_RESPUESTA_RADICADO": null,
+        "ID_REMIT_DEST_INT": null,
+        "RADICADO": null,
+        "document_count": 0
+      }
+    ]
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "status": "passed",
+  "recordedAtUtc": "2026-12-21T23:07:36.934Z",
+  "databaseWrites": false,
+  "contextId": 39,
+  "documentContextId": 62,
+  "ocrJobId": 143,
+  "queries": [
+    {
+      "query": "SELECT id,radicado,id_tarea_wf,id_solicitud,context_status,inventory_complete,documents_found,documents_indexed,documents_ready,documents_pending,documents_processing,documents_failed,context_version FROM ra_contex_solic_context_index WHERE id=39",
+      "rows": [
+        {
+          "id": 39,
+          "radicado": "2300466700003",
+          "id_tarea_wf": 832,
+          "id_solicitud": null,
+          "context_status": "ready",
+          "inventory_complete": 1,
+          "documents_found": 2,
+          "documents_indexed": 2,
+          "documents_ready": 2,
+          "documents_pending": 0,
+          "documents_processing": 0,
+          "documents_failed": 0,
+          "context_version": 4
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,context_id,id_documento,gabinete,extraction_status,fragment_count,source_version,extraction_ref,context_version FROM ra_contex_solic_document_index WHERE context_id=39 ORDER BY id_documento",
+      "rows": [
+        {
+          "id": 63,
+          "context_id": 39,
+          "id_documento": 9701,
+          "gabinete": "CORRESPO",
+          "extraction_status": "ready",
+          "fragment_count": 1,
+          "source_version": "59d947376613b60491edc6ee61cad0de61ae89e3eb02728abbcd67eb3ee936de",
+          "extraction_ref": "9538a04fcd2acb7459acf0121710fb8229e38bbc89c134a13ff69c65e69d46ec",
+          "context_version": 4
+        },
+        {
+          "id": 62,
+          "context_id": 39,
+          "id_documento": 9702,
+          "gabinete": "CORRESPO",
+          "extraction_status": "ready",
+          "fragment_count": 4,
+          "source_version": "740285deb62b52fd6f3f5261563251ef09bfda9edce8f7af45213bf51b97b606",
+          "extraction_ref": "2634e1c88c959bd8ae38aee879c636f08906821074e64fcf0813a59bd98b2345",
+          "context_version": 4
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,document_context_id,fragment_id,page_number,selection_order,extraction_ref FROM ra_contex_solic_document_fragment WHERE document_context_id=62 ORDER BY selection_order,id",
+      "rows": [
+        {
+          "id": 68,
+          "document_context_id": 62,
+          "fragment_id": "df0f40f98768f11356899713d518f26a8b98d944a018ec640c69c8754477b7be",
+          "page_number": 1,
+          "selection_order": 0,
+          "extraction_ref": "2634e1c88c959bd8ae38aee879c636f08906821074e64fcf0813a59bd98b2345"
+        },
+        {
+          "id": 69,
+          "document_context_id": 62,
+          "fragment_id": "e90841ade45323212d6e4d9201dece6095e6e20fdf0218292f73261b9e360a34",
+          "page_number": 2,
+          "selection_order": 1,
+          "extraction_ref": "2634e1c88c959bd8ae38aee879c636f08906821074e64fcf0813a59bd98b2345"
+        },
+        {
+          "id": 70,
+          "document_context_id": 62,
+          "fragment_id": "005c923fb487e564e17ebcc8f01f864cb05d589afe55bfaeb674aa2e81b50d5b",
+          "page_number": 3,
+          "selection_order": 2,
+          "extraction_ref": "2634e1c88c959bd8ae38aee879c636f08906821074e64fcf0813a59bd98b2345"
+        },
+        {
+          "id": 71,
+          "document_context_id": 62,
+          "fragment_id": "1c005a5d2879a96e0befea083c0b1dd2fcb27d24f5aeab0e37b9dee66701a254",
+          "page_number": 4,
+          "selection_order": 3,
+          "extraction_ref": "2634e1c88c959bd8ae38aee879c636f08906821074e64fcf0813a59bd98b2345"
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,ocr_job_id,artifact_id,chunk_index,page_number,char_start,char_end,CHAR_LENGTH(chunk_text) AS text_characters,chunk_hash FROM ra_ocr_text_chunk WHERE ocr_job_id=143 ORDER BY chunk_index,id",
+      "rows": [
+        {
+          "id": 173,
+          "ocr_job_id": 143,
+          "artifact_id": 265,
+          "chunk_index": 0,
+          "page_number": 1,
+          "char_start": 0,
+          "char_end": 2293,
+          "text_characters": 2293,
+          "chunk_hash": "26c3e0bb9e067949682a8d6f6e69a9928279009edfbabd699a452a91d24f43de"
+        },
+        {
+          "id": 174,
+          "ocr_job_id": 143,
+          "artifact_id": 265,
+          "chunk_index": 1,
+          "page_number": 2,
+          "char_start": 2293,
+          "char_end": 4534,
+          "text_characters": 2241,
+          "chunk_hash": "79d525178aec8eec5f2c7aef9c72245b4ad4404a68b9dff90ff82f3084ccc38a"
+        },
+        {
+          "id": 175,
+          "ocr_job_id": 143,
+          "artifact_id": 265,
+          "chunk_index": 2,
+          "page_number": 3,
+          "char_start": 4534,
+          "char_end": 7186,
+          "text_characters": 2652,
+          "chunk_hash": "5442f78d8db1e05b681213ce4286304ff3fe8100f275e75dff34fe4ede23eac5"
+        },
+        {
+          "id": 176,
+          "ocr_job_id": 143,
+          "artifact_id": 265,
+          "chunk_index": 3,
+          "page_number": 4,
+          "char_start": 7186,
+          "char_end": 10502,
+          "text_characters": 3316,
+          "chunk_hash": "1c9dac91b9b060fcb180438b9e6aefc528e60b16787bb897b0d1d8295b25202d"
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,context_id,event_type,event_status,retry_count,next_attempt_at,lease_owner,lease_until,processed_at,error_code FROM ra_contex_solic_document_event WHERE context_id=39 AND event_type='solicitud-reconcile'",
+      "rows": [
+        {
+          "id": 297,
+          "context_id": 39,
+          "event_type": "solicitud-reconcile",
+          "event_status": "pending",
+          "retry_count": 0,
+          "next_attempt_at": "2026-12-21 23:07:12.000000",
+          "lease_owner": null,
+          "lease_until": null,
+          "processed_at": "2026-12-21 23:06:12.000000",
+          "error_code": null
+        }
+      ]
+    }
+  ]
+}

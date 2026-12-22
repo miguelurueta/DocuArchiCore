@@ -7,19 +7,30 @@ const {parseJsonc}=require('./src/parseLocalJsonc.cjs');
 const {resolveEnvPlaceholders,configForAuthProfile}=require('./src/config');
 const {createHttpClient}=require('./src/httpClient');
 const {login}=require('./src/auth');
-const ROOT=path.resolve(__dirname,'../..'),DOCS=path.join(ROOT,'Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac');
-const PREFIX='/api/document-processing/storage',CABINET='PROTOCOLO',IDS=[5006,5007,5008,5009];
+const ROOT=path.resolve(__dirname,'../..'),PARA433=process.argv.includes('--scrum433'),OFFICE433=PARA433&&process.argv.includes('--office'),MULTIARCHIVO433=PARA433&&process.argv.includes('--multiarchivo');
+const SELECCION433=PARA433?JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures',OFFICE433?'scrum-433-indexacion-office.inputs.json':MULTIARCHIVO433?'scrum-433-indexacion-multiarchivo.inputs.json':process.argv.includes('--multipagina')?'scrum-433-indexacion-multipagina.inputs.json':'scrum-433-indexacion-datos-existentes.inputs.json'),'utf8')):null;
+const DOCS=path.join(ROOT,PARA433?'Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud':'Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac');
+const PREFIX='/api/document-processing/storage',CABINET=PARA433?'CORRESPO':'PROTOCOLO',IDS=PARA433?(SELECCION433.documents||[SELECCION433]).map(d=>d.documentId):[5006,5007,5008,5009];
+const OFFICE_EXECUTABLE='C:/Program Files/LibreOffice/program/soffice.com';
 const sha=value=>crypto.createHash('sha256').update(value).digest('hex'),sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const ensure=(value,code)=>{if(!value)throw Error(code);};
 const lit=value=>{ensure(/^[A-Za-z0-9_-]+$/.test(value),'SQL_LITERAL_REJECTED');return "'"+value+"'";};
 const ident=value=>{ensure(/^[A-Za-z0-9_]+$/.test(value),'SQL_IDENTIFIER_REJECTED');return '`'+value+'`';};
 async function main(){
- const runId='scrum509-e2ed-'+crypto.randomUUID().replaceAll('-',''),scope='scrum509-e2ed-protocolo-'+runId.slice(-16);
- const planPath=path.join(DOCS,'Pruebas/Plan-E2ED-PROTOCOLO.md');
+ const runId=(PARA433?'scrum433-e2ed-':'scrum509-e2ed-')+crypto.randomUUID().replaceAll('-',''),scope=PARA433?runId:'scrum509-e2ed-protocolo-'+runId.slice(-16);
+ const verificaEventos=process.argv.includes('--verificar-eventos');
+ const preflightInvalidacion=process.argv.includes('--preflight-invalidation');
+ ensure(!preflightInvalidacion||(PARA433&&!MULTIARCHIVO433&&!OFFICE433&&!verificaEventos&&!process.argv.includes('--multipagina')),'DELETE_PREFLIGHT_REQUIRES_DEFAULT_433_FIXTURE');
+ ensure(!verificaEventos||(PARA433&&MULTIARCHIVO433&&!OFFICE433),'EVENT_REPLAY_REQUIRES_BOUNDED_MULTIFILE_CONTEXT');
+ const planPath=path.join(DOCS,preflightInvalidacion?'32-Preflight-Invalidacion-Con-Pipeline-Real.md':verificaEventos?'30-Aceptacion-Eventos-Duplicados-Y-Tardios.md':OFFICE433?'23-Plan-E2E-Office-Real.md':MULTIARCHIVO433?'27-Validacion-Multiarchivo-Real.md':PARA433?'12-Plan-E2E-Datos-Existentes.md':'Pruebas/Plan-E2ED-PROTOCOLO.md');
  const plan={issue:'SCRUM-509',runId,scope,cabinet:CABINET,documentIds:IDS,database:'docuarchi',port:3306,actor:141,readers:[136,140],maximumDocuments:4,batchSize:1,maximumMinutes:15,approvedPlanSha256:sha(fs.readFileSync(planPath)),approvalContext:'User: continua, after the concrete PROTOCOLO plan and authorization question; this is execution approval, not OpenSpec approval',commands:['policy','pause','one backfill with replay','one resume with replay','at most one retry with replay'],originals:'read only',schemaChanges:false,rbacChanges:false,workers:'owned API, OCR DA only; no other producers during the authorized window'};
+ if(PARA433){ensure(Number.isSafeInteger(SELECCION433.documentId)&&SELECCION433.documentId>0&&(SELECCION433.responseId==null||Number.isSafeInteger(SELECCION433.responseId)&&SELECCION433.responseId>0)&&[141,136].includes(SELECCION433.actorId),'SCRUM433_BOUNDED_SELECTION_REQUIRED');ensure(SELECCION433.responseId!=null||SELECCION433.request&&['RADICACION','WORKFLOW'].includes(SELECCION433.request.resolutionSource),'EXPLICIT_PRIMARY_CONTEXT_REQUIRED');ensure(IDS.length>=1&&IDS.length<=3&&new Set(IDS).size===IDS.length,'BOUNDED_REAL_CONTEXT_REQUIRED');Object.assign(plan,{issue:'SCRUM-433',selection:SELECCION433,maximumDocuments:IDS.length,readers:[SELECCION433.actorId],commands:['own policy','indexer one-document admission','real worker','index reconciliation','idempotency','ready reuse with policy disabled'],workers:OFFICE433?'owned API, Office DA only; same common dispatcher/backfill, no OCR host':'owned API, OCR DA only; no other producers during the authorized window',approvalContext:OFFICE433?'User: continua con la prueba, after authenticated discovery of CORRESPO8019; original read-only, no DDL or business permission changes.':'User: continua con la prueba completa; reuse existing E2E and real data.'});}
+ if(verificaEventos){plan.commands.push('duplicate and delayed real projection events','stale projection CAS rejection with unchanged checkpoint');plan.eventReplayPlan=path.relative(ROOT,planPath).replaceAll('\\','/');}
+ if(preflightInvalidacion){plan.commands=['normal login','authorized complete context reads','read-only real delete restriction pipeline'];plan.workers='owned API with OCR/Office/storage dispatch disabled';plan.additionalReadOnlyDocuments=[9701,9702];plan.maximumDocuments=3;}
  if(!process.argv.includes('--live')){console.log(JSON.stringify({status:'dry_run_no_connections_or_writes',plan},null,2));return;}
  ensure(process.argv.includes('--authorized-shared-test'),'EXPLICIT_SHARED_TEST_FLAG_REQUIRED');
- const out=path.join(DOCS,'Evidencias/E2E/D',runId),owned=path.join(ROOT,'.tmp/scrum509-e2ed',runId);fs.mkdirSync(out,{recursive:true});fs.mkdirSync(owned,{recursive:true});
+ // LibreOffice crea un árbol de perfil profundo; una ruta corta evita exceder MAX_PATH en Windows.
+ const out=path.join(DOCS,PARA433?'Evidencias/E2E-Completo-Datos-Existentes':'Evidencias/E2E/D',runId),owned=OFFICE433?path.join(ROOT,'.tmp/o433',runId.slice(-12)):path.join(ROOT,PARA433?'.tmp/scrum433-e2ed':'.tmp/scrum509-e2ed',runId);fs.mkdirSync(out,{recursive:true});fs.mkdirSync(owned,{recursive:true});
  const production=parseJsonc(fs.readFileSync(path.resolve(ROOT,'../DocuArchi.Api/appsettings.Production.json'),'utf8').replace(/^\uFEFF/,''));
  const connection=production.ConnectionStrings?.MySqlConnection_DA;
  ensure(typeof connection==='string'&&/(?:server|host)\s*=\s*(?:localhost|127\.0\.0\.1)\s*;/i.test(connection)&&/(?:database|initial catalog)\s*=\s*docuarchi\s*(?:;|$)/i.test(connection),'LOCAL_SOURCE_REQUIRED');
@@ -54,10 +65,10 @@ async function main(){
  const record=(name,details)=>{report.cases.push({name,status:'passed',recordedAtUtc:new Date().toISOString(),...details});save('progreso.json',{step:currentStep,cases:report.cases,http:report.http.length});console.log('SCRUM509_E2ED_'+name);};
  const checkTime=()=>ensure(Date.now()<deadline,'EXECUTION_BUDGET_EXCEEDED');
  function physical(){
-  const q=query([`SELECT ID,DISC,IDEX,PAG,DBT FROM ${CABINET} ORDER BY ID`,`SELECT IDRUT,gabinete,ruta_gabi,orden_rut FROM system1rut WHERE gabinete='${CABINET}' AND tipo_rut=1 AND Est_rut=1 ORDER BY orden_rut,IDRUT`]);
+  const q=query([`SELECT ID,DISC,IDEX,PAG,DBT FROM ${CABINET}${PARA433?' WHERE ID IN ('+IDS.join(',')+')':''} ORDER BY ID`,`SELECT IDRUT,gabinete,ruta_gabi,orden_rut FROM system1rut WHERE gabinete='${CABINET}' AND tipo_rut=1 AND Est_rut=1 ORDER BY orden_rut,IDRUT`]);
   // Routes are private configuration, never copied into public SQL evidence.
   const routeRows=q[1].rows;report.sql[report.sql.length-1]={sql:q[1].sql,rows:routeRows.map(r=>({...r,ruta_gabi:'[RUTA_PRIVADA]',routeSha256:sha(Buffer.from(r.ruta_gabi))}))};
-  ensure(JSON.stringify(q[0].rows.map(x=>Number(x.ID)))===JSON.stringify(IDS)&&q[0].rows.reduce((n,r)=>n+Number(r.PAG),0)===17,'CABINET_SELECTION_CHANGED');ensure(routeRows.length>0,'ACTIVE_ROUTE_REQUIRED');
+  ensure(JSON.stringify(q[0].rows.map(x=>Number(x.ID)))===JSON.stringify(IDS)&&q[0].rows.reduce((n,r)=>n+Number(r.PAG),0)===(PARA433?(SELECCION433.documents||[SELECCION433]).reduce((n,d)=>n+(OFFICE433?d.legacyPageCount:d.pages),0):17),'CABINET_SELECTION_CHANGED');ensure(routeRows.length>0,'ACTIVE_ROUTE_REQUIRED');
   const base=path.win32.resolve(routeRows[0].ruta_gabi),documents=[];
   for(const row of q[0].rows){
    const dir=path.win32.resolve(base,CABINET+row.DISC,String(row.IDEX).padStart(5,'0')),relative=path.win32.relative(base,dir);
@@ -66,13 +77,13 @@ async function main(){
    const files=fs.readdirSync(dir).filter(n=>n.toUpperCase().startsWith(stem+'.')||n.toUpperCase()===xml.toUpperCase()).sort().map(name=>{
     const file=path.win32.join(dir,name),st=fs.lstatSync(file);ensure(st.isFile()&&!st.isSymbolicLink()&&st.size<=20*1024*1024,'ORIGINAL_OUTSIDE_APPROVED_LIMIT');return {name,size:st.size,sha256:sha(fs.readFileSync(file))};
    });
-   ensure(files.some(f=>f.name.toUpperCase()===xml.toUpperCase())&&files.some(f=>f.name.toUpperCase().startsWith(stem+'.')),'ORIGINAL_SET_INCOMPLETE');
+   if(OFFICE433||MULTIARCHIVO433){const expected=(SELECCION433.documents||[SELECCION433]).find(d=>d.documentId===Number(row.ID))?.originalFiles;ensure(expected&&JSON.stringify(files)===JSON.stringify(expected),'APPROVED_ORIGINAL_SET_CHANGED');}else ensure(files.some(f=>f.name.toUpperCase()===xml.toUpperCase())&&files.some(f=>f.name.toUpperCase().startsWith(stem+'.')),'ORIGINAL_SET_INCOMPLETE');
    documents.push({...row,directorySha256:sha(Buffer.from(dir)),files});
   }
   return documents;
  }
  function snapshot(label){
-  const safe=new Set(['id','id_permiso','id_perfil','id_Remit_Dest_Int','scope_key','cabinet','document_id','status','revision','mode','paused','profile_key','actor_id','updated_by','request_id','created_at','updated_at','operation_id','kind','target_id','backfill_id','expected_revision','manifest_id','intent_id','manifest_file_id','docproc_job_id','ocr_job_id','office_job_id','attempt_count','attempts','processed_count','skipped_count','failed_count','last_document_id','upper_document_id','last_error_code','error_code','lease_owner','lease_until','next_attempt_at','processor_type']);
+  const safe=new Set(['id','id_permiso','id_perfil','id_Remit_Dest_Int','scope_key','cabinet','document_id','status','revision','mode','paused','profile_key','actor_id','updated_by','request_id','created_at','updated_at','operation_id','kind','target_id','backfill_id','expected_revision','manifest_id','intent_id','manifest_file_id','docproc_job_id','ocr_job_id','office_job_id','attempt_count','attempts','processed_count','skipped_count','failed_count','last_document_id','upper_document_id','last_error_code','error_code','lease_owner','lease_until','next_attempt_at','processor_type','page_number','chunk_index','char_start','char_end','chunk_hash']);
   const tables=[...new Set(metadata.map(r=>r.TABLE_NAME))];
   if(!baselineBounds){
    baselineBounds=new Map();
@@ -93,7 +104,7 @@ async function main(){
   save('tablas-'+label+'.json',result);return result;
  }
  function foreignPending(){
-  const r=query([`SELECT j.id,j.status FROM ra_ocr_job j WHERE j.status IN ('queued','retry_pending') AND NOT EXISTS (SELECT 1 FROM ra_docproc_storage_dispatch d JOIN ra_docproc_storage_intent i ON i.id=d.intent_id WHERE d.ocr_job_id=j.id AND i.scope_key=${lit(scope)})`,`SELECT id,status FROM ra_office_job WHERE status IN ('queued','retry_pending')`]);
+  const r=query([`SELECT j.id,j.status FROM ra_ocr_job j WHERE j.status IN ('queued','retry_pending') AND NOT EXISTS (SELECT 1 FROM ra_docproc_storage_dispatch d JOIN ra_docproc_storage_intent i ON i.id=d.intent_id WHERE d.ocr_job_id=j.id AND i.scope_key=${lit(scope)})`,OFFICE433?`SELECT j.id,j.status FROM ra_office_job j WHERE j.status IN ('queued','processing','retry_pending') AND NOT EXISTS (SELECT 1 FROM ra_docproc_storage_dispatch d JOIN ra_docproc_storage_intent i ON i.id=d.intent_id WHERE d.office_job_id=j.id AND i.scope_key=${lit(scope)})`:`SELECT id,status FROM ra_office_job WHERE status IN ('queued','retry_pending')`]);
   ensure(r.every(x=>x.rows.length===0),'FOREIGN_PENDING_JOBS_DETECTED');
  }
  async function stop(){
@@ -101,7 +112,9 @@ async function main(){
  }
  async function start(workers=false){
   await stop();if(workers)foreignPending();
-  const env={...process.env,DOTNET_ENVIRONMENT:'Production',ASPNETCORE_ENVIRONMENT:'Production',DbEngine:'mysql',EmailDispatch__EnableDispatchService:'false',EmailDispatch__Broker__UseAzureServiceBus:'false',Radicacion__E2ERequestDump__Enabled:'false',DocumentProcessing__StorageIntegration__Enabled:'true',DocumentProcessing__StorageIntegration__BaseScopes__DA:scope,DocumentProcessing__StorageIntegration__Dispatch__Enabled:workers?'true':'false',DocumentProcessing__StorageIntegration__Dispatch__BatchSize:'1',DocumentProcessing__StorageIntegration__Dispatch__MaxTransientAttempts:'1',DocumentProcessing__StorageIntegration__Dispatch__MaxConcurrentDocuments:'1',DocumentProcessing__OcrWorker__Enabled:workers?'true':'false',DocumentProcessing__OcrWorker__DefaultDbAlias:'DA',DocumentProcessing__OcrWorker__PollIntervalSeconds:'1',DocumentProcessing__OcrWorker__MaxBatchSize:'1',DocumentProcessing__OfficeWorker__Enabled:'false',RespuestaHistoricalContext__DocumentExtraction__Ocr__Enabled:'true',RespuestaHistoricalContext__DocumentExtraction__Ocr__TesseractExecutablePath:provider,RespuestaHistoricalContext__DocumentExtraction__Ocr__ArtifactsRootPath:path.join(owned,'native'),RespuestaHistoricalContext__DocumentExtraction__Ocr__ArtifactStorage__RootPath:path.join(owned,'ocr'),RuntimePaths__Root:path.join(owned,'runtime'),DataProtection__KeysPath:path.join(owned,'keys'),Logging__LogLevel__Default:'Warning'};
+  const env={...process.env,DOTNET_ENVIRONMENT:'Production',ASPNETCORE_ENVIRONMENT:'Production',DbEngine:'mysql',EmailDispatch__EnableDispatchService:'false',EmailDispatch__Broker__UseAzureServiceBus:'false',Radicacion__E2ERequestDump__Enabled:'false',DocumentProcessing__StorageIntegration__Enabled:'true',DocumentProcessing__StorageIntegration__BaseScopes__DA:scope,DocumentProcessing__StorageIntegration__Dispatch__Enabled:workers?'true':'false',DocumentProcessing__StorageIntegration__Dispatch__BatchSize:'1',DocumentProcessing__StorageIntegration__Dispatch__MaxTransientAttempts:'1',DocumentProcessing__StorageIntegration__Dispatch__MaxConcurrentDocuments:'1',DocumentProcessing__OcrWorker__Enabled:workers&&!OFFICE433?'true':'false',DocumentProcessing__OcrWorker__DefaultDbAlias:'DA',DocumentProcessing__OcrWorker__PollIntervalSeconds:'1',DocumentProcessing__OcrWorker__MaxBatchSize:'1',DocumentProcessing__OfficeWorker__Enabled:workers&&OFFICE433?'true':'false',RespuestaHistoricalContext__DocumentExtraction__Ocr__Enabled:'true',RespuestaHistoricalContext__DocumentExtraction__Ocr__TesseractExecutablePath:provider,RespuestaHistoricalContext__DocumentExtraction__Ocr__ArtifactsRootPath:path.join(owned,'native'),RespuestaHistoricalContext__DocumentExtraction__Ocr__ArtifactStorage__RootPath:path.join(owned,'ocr'),RuntimePaths__Root:path.join(owned,'runtime'),DataProtection__KeysPath:path.join(owned,'keys'),Logging__LogLevel__Default:'Warning'};
+  if(PARA433){env.Logging__EventLog__LogLevel__Default='None';env.RespuestaHistoricalContext__DocumentExtraction__Ocr__OcrMyPdfExecutablePath='C:/Python314/Scripts/ocrmypdf.exe';env.RespuestaHistoricalContext__DocumentExtraction__Ocr__GhostscriptExecutablePath='C:/Program Files/gs/gs10.07.1/bin/gswin64c.exe';}
+  if(OFFICE433){Object.assign(env,{DocumentProcessing__OfficeWorker__DefaultDbAlias:'DA',DocumentProcessing__OfficeWorker__PollIntervalSeconds:'1',DocumentProcessing__OfficeWorker__MaxBatchSize:'1',RespuestaHistoricalContext__DocumentExtraction__Office__EnableLegacyDocConversion:'true',RespuestaHistoricalContext__DocumentExtraction__Office__ArtifactsRoot:path.join(owned,'office'),RespuestaHistoricalContext__DocumentExtraction__Office__ArtifactStorage__RootPath:path.join(owned,'office'),RespuestaHistoricalContext__DocumentExtraction__Office__LibreOfficeExecutablePath:OFFICE_EXECUTABLE});}
   for(const key of Object.keys(env))if(/^ConnectionStrings__/i.test(key)||/^DocumentProcessing__StorageIntegration__BaseScopes__/i.test(key))delete env[key];
   env.DocumentProcessing__StorageIntegration__BaseScopes__DA=scope;
   for(const [k,v]of Object.entries(production.ConnectionStrings))env['ConnectionStrings__'+k]=v;
@@ -128,18 +141,26 @@ async function main(){
  }
  const policy=()=>request('read_policy','GET','/policy?gabinete='+CABINET,200);
  const operation=id=>request('operation_status','GET','/operations/'+id,200);
- async function setPolicy(mode){const result=await request('policy_'+mode,'PUT','/policy',200,{gabinete:CABINET,mode,profileKey:mode==='enabled'?'image-raster-default':null,expectedRevision:lastRevision});lastRevision=result.data.revision;policyCreated=true;return result;}
+ async function setPolicy(mode){const result=await request('policy_'+mode,'PUT','/policy',200,{gabinete:CABINET,mode,profileKey:mode==='enabled'?(PARA433?SELECCION433.profileKey:'image-raster-default'):null,expectedRevision:lastRevision});lastRevision=result.data.revision;policyCreated=true;return result;}
  async function pause(value){const result=await request('pause_'+value,'PUT','/pause',200,{gabinete:CABINET,paused:value,expectedRevision:lastRevision});lastRevision=result.data.revision;return result;}
  try{
-  ensure(fs.existsSync(provider),'NATIVE_TESSERACT_REQUIRED');report.provider={executableSha256:sha(fs.readFileSync(provider))};
+  if(OFFICE433)ensure(fs.existsSync(OFFICE_EXECUTABLE),'NATIVE_LIBREOFFICE_CONSOLE_REQUIRED');
+  if(!OFFICE433)ensure(fs.existsSync(provider),'NATIVE_TESSERACT_REQUIRED');report.provider={processor:OFFICE433?'OFFICE':'OCR',executableSha256:sha(fs.readFileSync(OFFICE433?OFFICE_EXECUTABLE:provider))};
   report.runtimeAssemblies={};for(const name of ['DocuArchi.Api','DocuArchiCore.Abstractions','MiApp.Services','MiApp.Repository','MiApp.Models','MiApp.DTOs'])report.runtimeAssemblies[name]=sha(fs.readFileSync(path.join(runtime,name+'.dll')));
-  for(const source of ['Tools/e2e-agent/run-scrum509-existing-data.cjs','Tools/e2e-agent/src/scrum453PauseOwnedProvider.ps1','Tools/e2e-agent/src/scrum509MysqlReadOnly.ps1','Tools/e2e-agent/src/auth.js','Tools/e2e-agent/src/httpClient.js']){const file='sources/'+path.basename(source);fs.mkdirSync(path.dirname(path.join(out,file)),{recursive:true});fs.copyFileSync(path.join(ROOT,source),path.join(out,file));report.sources.push({source,file,sha256:sha(fs.readFileSync(path.join(ROOT,source)))});}
-  const initial=query(["SELECT DATABASE() AS name,@@port AS port",`SELECT profile_key,engine_config_id,is_active FROM ra_ocr_profile_config WHERE profile_key='image-raster-default'`,`SELECT id,provider,timeout_seconds,is_active FROM ra_ocr_engine_config WHERE id=2`,`SELECT id FROM ra_docproc_storage_policy WHERE scope_key=${lit(scope)}`,"SELECT TABLE_NAME,COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND (TABLE_NAME REGEXP '^ra_(docproc|ocr|office)_' OR TABLE_NAME IN ('adm_permiso','adm_perfil','adm_perfil_permiso','adm_usuario_perfil','PROTOCOLO')) ORDER BY TABLE_NAME,ORDINAL_POSITION"]);
-  ensure(initial[0].rows[0].name==='docuarchi'&&Number(initial[0].rows[0].port)===3306,'WRONG_DATABASE');ensure(initial[1].rows.length===1&&initial[1].rows[0].is_active&&Number(initial[1].rows[0].engine_config_id)===2,'IMAGE_PROFILE_UNAVAILABLE');
-  const engine=initial[2].rows[0];ensure(engine?.is_active&&engine.provider==='TesseractLocal'&&engine.timeout_seconds>0&&engine.timeout_seconds<=350,'APPROVED_NATIVE_ENGINE_UNAVAILABLE');ensure(initial[3].rows.length===0,'OWNED_SCOPE_ALREADY_EXISTS');metadata=initial[4].rows;
+  for(const source of ['Tools/e2e-agent/run-scrum509-existing-data.cjs','Tools/e2e-agent/src/scrum453PauseOwnedProvider.ps1','Tools/e2e-agent/src/scrum509MysqlReadOnly.ps1','Tools/e2e-agent/src/auth.js','Tools/e2e-agent/src/httpClient.js',...(PARA433?['Tools/e2e-agent/src/scrum433IndexacionExistente.cjs','tests/TramiteDiasVencimiento.Tests/SolicitudIndexacionWorkerE2ETests.cs','tests/TramiteDiasVencimiento.Tests/ComposicionIndexacionReal.cs']:[])]){const file='sources/'+path.basename(source)+(source.endsWith('.cs')?'.txt':'');fs.mkdirSync(path.dirname(path.join(out,file)),{recursive:true});fs.copyFileSync(path.join(ROOT,source),path.join(out,file));report.sources.push({source,file,sha256:sha(fs.readFileSync(path.join(ROOT,source)))});}
+  const profileKey=PARA433?SELECCION433.profileKey:'image-raster-default',engineId=PARA433?SELECCION433.engineId:2;
+  const initial=query(["SELECT DATABASE() AS name,@@port AS port",`SELECT profile_key,engine_config_id,is_active FROM ${OFFICE433?'ra_office_profile_config':'ra_ocr_profile_config'} WHERE profile_key=${lit(profileKey)}`,`SELECT id,provider,timeout_seconds,is_active FROM ${OFFICE433?'ra_office_engine_config':'ra_ocr_engine_config'} WHERE id=${engineId}`,`SELECT id FROM ra_docproc_storage_policy WHERE scope_key=${lit(scope)}`,"SELECT TABLE_NAME,COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND (TABLE_NAME REGEXP '^ra_(docproc|ocr|office)_' OR "+(PARA433?"TABLE_NAME LIKE 'ra_contex_solic_%' OR ":'')+"TABLE_NAME IN ('adm_permiso','adm_perfil','adm_perfil_permiso','adm_usuario_perfil','"+CABINET+"')) ORDER BY TABLE_NAME,ORDINAL_POSITION"]);
+  ensure(initial[0].rows[0].name==='docuarchi'&&Number(initial[0].rows[0].port)===3306,'WRONG_DATABASE');ensure(initial[1].rows.length===1&&initial[1].rows[0].is_active&&Number(initial[1].rows[0].engine_config_id)===engineId,'IMAGE_PROFILE_UNAVAILABLE');
+  const engine=initial[2].rows[0];ensure(engine?.is_active&&engine.provider===(PARA433?SELECCION433.provider:'TesseractLocal')&&engine.timeout_seconds>0&&engine.timeout_seconds<=(PARA433?1800:350),'APPROVED_NATIVE_ENGINE_UNAVAILABLE');ensure(initial[3].rows.length===0,'OWNED_SCOPE_ALREADY_EXISTS');metadata=initial[4].rows;
   physicalBefore=physical();save('originales-antes.json',physicalBefore);foreignPending();before=snapshot('antes');
   const port=await new Promise(resolve=>{const listener=net.createServer();listener.listen(0,'127.0.0.1',()=>{const value=listener.address().port;listener.close(()=>resolve(value));});});origin='http://127.0.0.1:'+port;client=createHttpClient({probe:{timeoutMs:45000,disableKeepAlive:true}});
-  await start(false);admin=await authenticate(141);reader=await authenticate(136,'carolina');denied=await authenticate(140,'rbacConsulta',true);
+  await start(false);admin=await authenticate(141);
+  if(PARA433){
+   const actor=SELECCION433.actorId===141?admin:await authenticate(136,'carolina');deadline=Date.now()+15*60*1000;
+   await require('./src/scrum433IndexacionExistente.cjs').ejecutar({root:ROOT,selection:SELECCION433,scope,runId,owned,out,report,production,actor,admin,client,origin,query,save,record,request,setPolicy,start,stop,snapshot,foreignPending,ensure});
+   report.status='passed';return;
+  }
+  reader=await authenticate(136,'carolina');denied=await authenticate(140,'rbacConsulta',true);
   for(const session of [admin,reader,denied]){
    const visible=session.actor!==140;
    await request('initial_text_'+session.actor,'GET','/documents/5009/text?gabinete='+CABINET,visible?200:404,undefined,session);

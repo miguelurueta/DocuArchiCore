@@ -1,0 +1,1739 @@
+{
+  "readOnly": true,
+  "recordedAtUtc": "2026-12-22T00:02:18.688Z",
+  "queries": [
+    {
+      "query": "SELECT u.id_Remit_Dest_Int AS id,u.Estado_Usuario AS active,u.Empresa_Gestion_Documental_id_empresa AS company,(UPPER(TRIM(u.Nombre_Remitente)) IN ('PRUEBAS','PRUEBA','USUARIO PRUEBA','USUARIO DE PRUEBA','USUARIO PRUEBAS','USUARIO DE PRUEBAS','TEST','QA')) AS exact_generic_test_name,(SELECT COUNT(*) FROM ra_respuesta_radicado r WHERE r.ID_REMIT_DEST_INT=u.id_Remit_Dest_Int OR r.id_usuario_gestion_propietario=u.id_Remit_Dest_Int) AS assigned_responses,(SELECT COUNT(*) FROM registro_producion_documental p WHERE p.remit_dest_interno_idremit_dest_interno=u.id_Remit_Dest_Int OR p.ID_USUARIO_GESTION=u.id_Remit_Dest_Int) AS production_rows,(SELECT COUNT(*) FROM CORRESPO c WHERE c.ID_USUARIO_GESTION=u.id_Remit_Dest_Int) AS correspondence_documents,(SELECT COUNT(*) FROM CONTABIL c WHERE c.ID_USUARIO_GESTION=u.id_Remit_Dest_Int) AS accounting_documents FROM remit_dest_interno u WHERE u.id_Remit_Dest_Int IN (194,196) ORDER BY u.id_Remit_Dest_Int",
+      "rows": [
+        {
+          "id": 194,
+          "active": 1,
+          "company": 2,
+          "exact_generic_test_name": 0,
+          "assigned_responses": 0,
+          "production_rows": 40,
+          "correspondence_documents": 0,
+          "accounting_documents": 0
+        },
+        {
+          "id": 196,
+          "active": 1,
+          "company": 2,
+          "exact_generic_test_name": 0,
+          "assigned_responses": 0,
+          "production_rows": 3,
+          "correspondence_documents": 0,
+          "accounting_documents": 0
+        }
+      ]
+    },
+    {
+      "query": "SELECT id_tran,GABINETE,MODULO_REGISTRO,DATE_TRANS,RADICADO,ID_TAREA_WF,ID_RUTA_WF,(UPPER(COALESCE(desc_op,'')) REGEXP 'SCRUM|E2E|PRUEBA|TEST') AS operation_test_marker,(UPPER(COALESCE(CAMPOS,'')) REGEXP 'SCRUM|E2E|PRUEBA|TEST') AS fields_test_marker FROM logdocuarchi WHERE (id_tran IN (16166,16167) AND UPPER(GABINETE)='CONTABIL') OR (id_tran IN (10069,10068,10067,10065,10062,10061,10060,10054,10024,9997) AND UPPER(GABINETE)='CORRESPO') ORDER BY DATE_TRANS DESC,id_tran DESC LIMIT 40",
+      "rows": [
+        {
+          "id_tran": 10069,
+          "GABINETE": "CORRESPO",
+          "MODULO_REGISTRO": "WORKFLOW",
+          "DATE_TRANS": "2026-11-10",
+          "RADICADO": "2600456700156",
+          "ID_TAREA_WF": 1138,
+          "ID_RUTA_WF": 9,
+          "operation_test_marker": 0,
+          "fields_test_marker": 1
+        },
+        {
+          "id_tran": 10068,
+          "GABINETE": "CORRESPO",
+          "MODULO_REGISTRO": "WORKFLOW",
+          "DATE_TRANS": "2026-11-10",
+          "RADICADO": "2600456700154",
+          "ID_TAREA_WF": 1137,
+          "ID_RUTA_WF": 9,
+          "operation_test_marker": 0,
+          "fields_test_marker": 1
+        },
+        {
+          "id_tran": 10067,
+          "GABINETE": "CORRESPO",
+          "MODULO_REGISTRO": "WORKFLOW",
+          "DATE_TRANS": "2026-11-10",
+          "RADICADO": "2600456700153",
+          "ID_TAREA_WF": 1136,
+          "ID_RUTA_WF": 9,
+          "operation_test_marker": 0,
+          "fields_test_marker": 1
+        },
+        {
+          "id_tran": 10061,
+          "GABINETE": "CORRESPO",
+          "MODULO_REGISTRO": "WORKFLOW",
+          "DATE_TRANS": "2026-11-07",
+          "RADICADO": "2600456700139",
+          "ID_TAREA_WF": 1124,
+          "ID_RUTA_WF": 9,
+          "operation_test_marker": 0,
+          "fields_test_marker": 1
+        },
+        {
+          "id_tran": 10060,
+          "GABINETE": "CORRESPO",
+          "MODULO_REGISTRO": "WORKFLOW",
+          "DATE_TRANS": "2026-11-04",
+          "RADICADO": "2600456700125",
+          "ID_TAREA_WF": 1111,
+          "ID_RUTA_WF": 9,
+          "operation_test_marker": 0,
+          "fields_test_marker": 1
+        },
+        {
+          "id_tran": 10054,
+          "GABINETE": "CORRESPO",
+          "MODULO_REGISTRO": "WORKFLOW",
+          "DATE_TRANS": "2026-11-03",
+          "RADICADO": "2600456700114",
+          "ID_TAREA_WF": 1101,
+          "ID_RUTA_WF": 9,
+          "operation_test_marker": 0,
+          "fields_test_marker": 1
+        },
+        {
+          "id_tran": 10054,
+          "GABINETE": "CORRESPO",
+          "MODULO_REGISTRO": "WORKFLOW",
+          "DATE_TRANS": "2026-11-03",
+          "RADICADO": null,
+          "ID_TAREA_WF": 0,
+          "ID_RUTA_WF": 9,
+          "operation_test_marker": 0,
+          "fields_test_marker": 0
+        },
+        {
+          "id_tran": 10054,
+          "GABINETE": "CORRESPO",
+          "MODULO_REGISTRO": "DOCUARCHI",
+          "DATE_TRANS": "2026-11-03",
+          "RADICADO": null,
+          "ID_TAREA_WF": 0,
+          "ID_RUTA_WF": 0,
+          "operation_test_marker": 0,
+          "fields_test_marker": 1
+        },
+        {
+          "id_tran": 10054,
+          "GABINETE": "CORRESPO",
+          "MODULO_REGISTRO": "WORKFLOW",
+          "DATE_TRANS": "2026-11-03",
+          "RADICADO": null,
+          "ID_TAREA_WF": 0,
+          "ID_RUTA_WF": 9,
+          "operation_test_marker": 0,
+          "fields_test_marker": 0
+        },
+        {
+          "id_tran": 10054,
+          "GABINETE": "CORRESPO",
+          "MODULO_REGISTRO": "DOCUARCHI",
+          "DATE_TRANS": "2026-11-03",
+          "RADICADO": null,
+          "ID_TAREA_WF": 0,
+          "ID_RUTA_WF": 0,
+          "operation_test_marker": 0,
+          "fields_test_marker": 1
+        },
+        {
+          "id_tran": 10054,
+          "GABINETE": "CORRESPO",
+          "MODULO_REGISTRO": "WORKFLOW",
+          "DATE_TRANS": "2026-11-03",
+          "RADICADO": null,
+          "ID_TAREA_WF": 0,
+          "ID_RUTA_WF": 9,
+          "operation_test_marker": 0,
+          "fields_test_marker": 0
+        },
+        {
+          "id_tran": 10054,
+          "GABINETE": "CORRESPO",
+          "MODULO_REGISTRO": "DOCUARCHI",
+          "DATE_TRANS": "2026-11-03",
+          "RADICADO": null,
+          "ID_TAREA_WF": 0,
+          "ID_RUTA_WF": 0,
+          "operation_test_marker": 0,
+          "fields_test_marker": 1
+        },
+        {
+          "id_tran": 10054,
+          "GABINETE": "CORRESPO",
+          "MODULO_REGISTRO": "WORKFLOW",
+          "DATE_TRANS": "2026-11-03",
+          "RADICADO": null,
+          "ID_TAREA_WF": 0,
+          "ID_RUTA_WF": 9,
+          "operation_test_marker": 0,
+          "fields_test_marker": 0
+        },
+        {
+          "id_tran": 10054,
+          "GABINETE": "CORRESPO",
+          "MODULO_REGISTRO": "DOCUARCHI",
+          "DATE_TRANS": "2026-11-03",
+          "RADICADO": null,
+          "ID_TAREA_WF": 0,
+          "ID_RUTA_WF": 0,
+          "operation_test_marker": 0,
+          "fields_test_marker": 1
+        },
+        {
+          "id_tran": 10024,
+          "GABINETE": "CORRESPO",
+          "MODULO_REGISTRO": "WORKFLOW",
+          "DATE_TRANS": "2026-09-29",
+          "RADICADO": "2600466700064",
+          "ID_TAREA_WF": 968,
+          "ID_RUTA_WF": 9,
+          "operation_test_marker": 0,
+          "fields_test_marker": 0
+        },
+        {
+          "id_tran": 10024,
+          "GABINETE": "CORRESPO",
+          "MODULO_REGISTRO": "DOCUARCHI",
+          "DATE_TRANS": "2026-09-29",
+          "RADICADO": null,
+          "ID_TAREA_WF": 0,
+          "ID_RUTA_WF": 0,
+          "operation_test_marker": 0,
+          "fields_test_marker": 1
+        },
+        {
+          "id_tran": 10024,
+          "GABINETE": "CORRESPO",
+          "MODULO_REGISTRO": "WORKFLOW",
+          "DATE_TRANS": "2026-09-29",
+          "RADICADO": "2600466700064",
+          "ID_TAREA_WF": 968,
+          "ID_RUTA_WF": 9,
+          "operation_test_marker": 0,
+          "fields_test_marker": 0
+        },
+        {
+          "id_tran": 10024,
+          "GABINETE": "CORRESPO",
+          "MODULO_REGISTRO": "DOCUARCHI",
+          "DATE_TRANS": "2026-09-29",
+          "RADICADO": null,
+          "ID_TAREA_WF": 0,
+          "ID_RUTA_WF": 0,
+          "operation_test_marker": 0,
+          "fields_test_marker": 1
+        },
+        {
+          "id_tran": 10024,
+          "GABINETE": "CORRESPO",
+          "MODULO_REGISTRO": "WORKFLOW",
+          "DATE_TRANS": "2026-09-09",
+          "RADICADO": "2600466700064",
+          "ID_TAREA_WF": 968,
+          "ID_RUTA_WF": 9,
+          "operation_test_marker": 0,
+          "fields_test_marker": 1
+        },
+        {
+          "id_tran": 10024,
+          "GABINETE": "CORRESPO",
+          "MODULO_REGISTRO": "WORKFLOW",
+          "DATE_TRANS": "2026-09-09",
+          "RADICADO": null,
+          "ID_TAREA_WF": 0,
+          "ID_RUTA_WF": 9,
+          "operation_test_marker": 0,
+          "fields_test_marker": 0
+        },
+        {
+          "id_tran": 10024,
+          "GABINETE": "CORRESPO",
+          "MODULO_REGISTRO": "DOCUARCHI",
+          "DATE_TRANS": "2026-09-09",
+          "RADICADO": null,
+          "ID_TAREA_WF": 0,
+          "ID_RUTA_WF": 0,
+          "operation_test_marker": 0,
+          "fields_test_marker": 1
+        },
+        {
+          "id_tran": 10024,
+          "GABINETE": "CORRESPO",
+          "MODULO_REGISTRO": "WORKFLOW",
+          "DATE_TRANS": "2026-09-09",
+          "RADICADO": null,
+          "ID_TAREA_WF": 0,
+          "ID_RUTA_WF": 9,
+          "operation_test_marker": 0,
+          "fields_test_marker": 0
+        },
+        {
+          "id_tran": 10024,
+          "GABINETE": "CORRESPO",
+          "MODULO_REGISTRO": "DOCUARCHI",
+          "DATE_TRANS": "2026-09-09",
+          "RADICADO": null,
+          "ID_TAREA_WF": 0,
+          "ID_RUTA_WF": 0,
+          "operation_test_marker": 0,
+          "fields_test_marker": 1
+        },
+        {
+          "id_tran": 9997,
+          "GABINETE": "CORRESPO",
+          "MODULO_REGISTRO": "WORKFLOW",
+          "DATE_TRANS": "2026-07-13",
+          "RADICADO": "2500466700035",
+          "ID_TAREA_WF": 933,
+          "ID_RUTA_WF": 9,
+          "operation_test_marker": 0,
+          "fields_test_marker": 1
+        },
+        {
+          "id_tran": 16167,
+          "GABINETE": "CONTABIL",
+          "MODULO_REGISTRO": "WORKFLOW",
+          "DATE_TRANS": "2026-06-02",
+          "RADICADO": "2600466700019",
+          "ID_TAREA_WF": 686,
+          "ID_RUTA_WF": 9,
+          "operation_test_marker": 0,
+          "fields_test_marker": 0
+        }
+      ]
+    },
+    {
+      "query": "SELECT ID_REGISTRO_PRODUCION_DOCUMENTAL,ID_DOCUMENTO_DOCUARCHI_ALMACEN,NOMBRE_GABINETE,RADICADO_DOCUMENTO,EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE,ESTADO_ELIMINA_PRODUCION_DOCUMENTAL,ESTADO_FIRMA_DIGITAL FROM registro_producion_documental WHERE UPPER(NOMBRE_GABINETE)='CONTABIL' AND ID_DOCUMENTO_DOCUARCHI_ALMACEN IN (16166,16167)",
+      "rows": [
+        {
+          "ID_REGISTRO_PRODUCION_DOCUMENTAL": 22983,
+          "ID_DOCUMENTO_DOCUARCHI_ALMACEN": 16166,
+          "NOMBRE_GABINETE": "CONTABIL",
+          "RADICADO_DOCUMENTO": "2600466700019",
+          "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE": 575,
+          "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL": 0,
+          "ESTADO_FIRMA_DIGITAL": 0
+        },
+        {
+          "ID_REGISTRO_PRODUCION_DOCUMENTAL": 22984,
+          "ID_DOCUMENTO_DOCUARCHI_ALMACEN": 16167,
+          "NOMBRE_GABINETE": "CONTABIL",
+          "RADICADO_DOCUMENTO": "2600466700019",
+          "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE": 575,
+          "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL": 0,
+          "ESTADO_FIRMA_DIGITAL": 0
+        }
+      ]
+    },
+    {
+      "query": "SELECT TABLE_NAME,COLUMN_NAME,DATA_TYPE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND (TABLE_NAME LIKE '%expediente%' OR TABLE_NAME LIKE '%inventario%') ORDER BY TABLE_NAME,ORDINAL_POSITION",
+      "rows": [
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "ID_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "UNIDAD_CONSERVACION_ID_UNIDAD_CONSERVACION",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "CONSECUTIVO_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "CODIGO_LARGO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "CODIGO_UNICO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "CONSECUTIVO_EXPEDIENTE_2",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "CONSECUTIVO_DOCUMENTO",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "FECHA_CREACION",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "CODIGO_AREA_TRD",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "NOMBRE_AREA_TRD",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "CODIGO_SERIE_TRD",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "NOMBRE_SERIE_TRD",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "CODIGO_SUB_SERIE_TRD",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "NOMBRE_SUBSERIE_TRD",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "FECHA_EXTREMA_INICIAL",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "FECHA_EXTREMA_FINAL",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "RANGO_EXTREMO_INICIAL",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "RANGO_EXTREMO_FINAL",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "COMPOSICION_EXPEDIENTE",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "MODULO_PRODUCTOR",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "NUMERO_FOLIOS_CONTENIDOS",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "ESTADO_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "TIPO_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "ID_USUARIO_GESTION",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "ESTADO_ARCHIVO_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "EXPEDIENTE_PADRE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "TEMA_EXPEDIENTE",
+          "DATA_TYPE": "longtext"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "ID_EMPRESA_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "RA_TIP_EXPE_ID_TIPO_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "NUMERO_DIGITALIZADO_CONTENIDO",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "NUMERO_ELECTRONICO_CONTENIDO",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "ASUNTO_EXPEDIENTE",
+          "DATA_TYPE": "longtext"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "VOLUMEN_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "ENTRE_PAÑO_ID_ENTREPAÑO",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "TIPO_UNIDAD_CONSERVACION",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "TIPO_UNIDAD_ID_TIPO",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "OBSERVACION_EXPEDIENTE",
+          "DATA_TYPE": "longtext"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "ID_TIPO_UNIDAD_DOCUMENTAL",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "NOMBRE_TIPO_UNIDAD_DOCUMENTAL",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "ID_SUB_AREA",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "NOMBRE_SUB_AREA",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "RA_DE_REGISTRO_JERARQUIA_ID_REGISTRO_JERARQUIA",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "Estado_Publico_Sub_Expediente",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "NOMBRE_PERSONA_EXPEDIENTE",
+          "DATA_TYPE": "longtext"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "IDENTIFICACION_PERSONA_EXPEDIENTE",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "ID_FONDO",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "NOMBRE_FONDO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "Id_tipos_ciclo_archivo",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "NOMBRE_CICLO_ARCHIVO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "NOMBRE_RESPONSABLE_EXPEDIENTE",
+          "DATA_TYPE": "longtext"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "IDENFICACION_RESPONSABLE_EXPEDIENTE",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "ALEAS_EXPEDIENTE",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "expediente_relacion_producion",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "fecha_registro",
+          "DATA_TYPE": "datetime"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "fecha_ret_central",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "fecha_ret_gestion",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "fecha_ret_historico",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "id_instrumento",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "GABINETE_PRODUCION",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "Id_registro_procedimiento",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "Id_registro_proceso",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "ID_DISCO",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "ESTADO_FIRMA",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "FECHA_FIRMA",
+          "DATA_TYPE": "datetime"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "estado_expediente_electronico",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "ORDEN_INDICE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "ULTIMA_PAGINA_INDICE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "ra_auto_registro_expediente_id_auto_registro",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_aleas_campos_rotulo_expediente",
+          "COLUMN_NAME": "ID_RA_ALEAS_CAMPOS_ROTULO_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_aleas_campos_rotulo_expediente",
+          "COLUMN_NAME": "NOMBRE_CAMPO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_aleas_campos_rotulo_expediente",
+          "COLUMN_NAME": "ALEAS_CAMPO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_aleas_campos_rotulo_expediente",
+          "COLUMN_NAME": "RA_CONF_ROT_EXP_ID_ROTULO_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_auto_campos_gestion_expediente",
+          "COLUMN_NAME": "id_auto_campo",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_auto_campos_gestion_expediente",
+          "COLUMN_NAME": "ra_auto_registro_expediente_id_auto_registro",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_auto_campos_gestion_expediente",
+          "COLUMN_NAME": "id_fondo",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_auto_campos_gestion_expediente",
+          "COLUMN_NAME": "id_instrumento",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_auto_campos_gestion_expediente",
+          "COLUMN_NAME": "d_area",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_auto_campos_gestion_expediente",
+          "COLUMN_NAME": "id_serie",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_auto_campos_gestion_expediente",
+          "COLUMN_NAME": "id_sub_serie",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_auto_campo_unico_expediente",
+          "COLUMN_NAME": "id_auto_campo_unico",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_auto_campo_unico_expediente",
+          "COLUMN_NAME": "ra_auto_registro_expediente_id_auto_registro",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_auto_campo_unico_expediente",
+          "COLUMN_NAME": "campo_expediente",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_auto_campo_unico_expediente",
+          "COLUMN_NAME": "estado_obligatorio",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_auto_campo_unico_expediente",
+          "COLUMN_NAME": "estado_unico",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_auto_detalle_campos_expediente",
+          "COLUMN_NAME": "id_auto_detalle_campos_expediente",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_auto_detalle_campos_expediente",
+          "COLUMN_NAME": "nombre_campo",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_auto_detalle_campos_expediente",
+          "COLUMN_NAME": "tipo_campo",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_auto_detalle_campos_expediente",
+          "COLUMN_NAME": "longitud_campo",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_auto_detalle_campos_expediente",
+          "COLUMN_NAME": "estado_campo",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_auto_registro_expediente",
+          "COLUMN_NAME": "id_auto_registro",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_auto_registro_expediente",
+          "COLUMN_NAME": "nombre_auto_registro",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_auto_registro_expediente",
+          "COLUMN_NAME": "funcion_servicio_datos",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_auto_rel_campos_gabinete_expediente",
+          "COLUMN_NAME": "id_auto_rel_campos_gabinete_expediente",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_auto_rel_campos_gabinete_expediente",
+          "COLUMN_NAME": "ra_auto_detalle_campos_expediente_id_campos_expediente",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_auto_rel_campos_gabinete_expediente",
+          "COLUMN_NAME": "detalle_gabienete_id_detalle_gabinete",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_auto_rel_campos_gabinete_expediente",
+          "COLUMN_NAME": "ra_auto_registro_expediente_id_auto_registro",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_auto_rel_campos_plantilla_rad_expediente",
+          "COLUMN_NAME": "idra_auto_rel_campos_plantilla_rad_expediente",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_auto_rel_campos_plantilla_rad_expediente",
+          "COLUMN_NAME": "detalle_plantilla_radicado_Plantilla_Radicado_id_Plantilla",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_auto_rel_campos_plantilla_rad_expediente",
+          "COLUMN_NAME": "ra_auto_detalle_campos_epediente_id_detalle_campos_expediente",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_auto_rel_campos_plantilla_rad_expediente",
+          "COLUMN_NAME": "ra_auto_registro_expediente_id_auto_registro",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_auto_rel_campos_plantilla_rad_expediente",
+          "COLUMN_NAME": "detalle_plantilla_radicado_id_detalle_plantilla_radicado",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_cert_indice_expediente",
+          "COLUMN_NAME": "id_cert_indice_expediente",
+          "DATA_TYPE": "bigint"
+        },
+        {
+          "TABLE_NAME": "ra_cert_indice_expediente",
+          "COLUMN_NAME": "registro_producion_documental_ID_REGISTRO_PRODUCION_DOCUMENTAL",
+          "DATA_TYPE": "bigint"
+        },
+        {
+          "TABLE_NAME": "ra_cert_indice_expediente",
+          "COLUMN_NAME": "expediente_archivo_ID_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_cert_indice_expediente",
+          "COLUMN_NAME": "Nombre_documento",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_cert_indice_expediente",
+          "COLUMN_NAME": "Tipologia_documental",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_cert_indice_expediente",
+          "COLUMN_NAME": "fecha_declaracion_documento",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "ra_cert_indice_expediente",
+          "COLUMN_NAME": "fecha_incorporacion_documento",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "ra_cert_indice_expediente",
+          "COLUMN_NAME": "valor_huella",
+          "DATA_TYPE": "longtext"
+        },
+        {
+          "TABLE_NAME": "ra_cert_indice_expediente",
+          "COLUMN_NAME": "Funcion_resumen",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_cert_indice_expediente",
+          "COLUMN_NAME": "orden_documento_expedicion",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_cert_indice_expediente",
+          "COLUMN_NAME": "pagina_inicial",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_cert_indice_expediente",
+          "COLUMN_NAME": "pagina_final",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_cert_indice_expediente",
+          "COLUMN_NAME": "formato",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_cert_indice_expediente",
+          "COLUMN_NAME": "dimension_kb",
+          "DATA_TYPE": "longtext"
+        },
+        {
+          "TABLE_NAME": "ra_cert_indice_expediente",
+          "COLUMN_NAME": "origen",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_cert_indice_expediente",
+          "COLUMN_NAME": "ruta_documento",
+          "DATA_TYPE": "longtext"
+        },
+        {
+          "TABLE_NAME": "ra_cert_indice_expediente",
+          "COLUMN_NAME": "numero_folios",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_cert_indice_expediente",
+          "COLUMN_NAME": "segundo_nombre",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_cert_registro_certificado_expediente",
+          "COLUMN_NAME": "id_registro_certficado_expediente",
+          "DATA_TYPE": "bigint"
+        },
+        {
+          "TABLE_NAME": "ra_cert_registro_certificado_expediente",
+          "COLUMN_NAME": "ra_cert_certificado_id_certificado",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_cert_registro_certificado_expediente",
+          "COLUMN_NAME": "expediente_archivo_ID_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_cert_registro_certificado_expediente",
+          "COLUMN_NAME": "fecha_registro",
+          "DATA_TYPE": "datetime"
+        },
+        {
+          "TABLE_NAME": "ra_cert_registro_certificado_expediente",
+          "COLUMN_NAME": "id_usuario_gestion",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "ID_ROTULO_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "ID_TIPO_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "ID_USUARIO_GESTION",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "nombre_plantilla",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "EJE_X",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "EJE_Y",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "chekmarco",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "numero_columnas_datos",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "image_empresa",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "nit_empresa",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "nombre_empresa",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "DATOS_UNIDAD_CONSERVACION",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "Codigo_unico",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "Tema_unidad",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "Fechas_Extremas",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "Rangos_Extremos",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "Descripcion_unidad",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "TRD_UNIDAD_CONSERVACION",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "Nombre_Area",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "Codigo_Area",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "Nombre_Serie",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "Codigo_Serie",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "Nombre_sub_Serie",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "Codigo_sub_Serie",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "Edificio",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "Piso",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "Area",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "Estante",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "Modulo",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "Estrepano",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "Tema",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "UBICACION_UNIDAD_CONSERVACION",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "TAM_LETRA_TITULO",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "TAM_LETRA_DATOS_UNIDAD",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "TAM_LETRA_DATOS_TRD",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "TAM_LETRA_UBICACION",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "Observacion",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "numero_folio",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "numero_volumen",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "nombre_propietario",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "identificacion_propietario",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "nombre_fondo",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "nombre_responsable",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "identificacion_responsable",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_configuracion_rotulo_expediente",
+          "COLUMN_NAME": "version_trd",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_consecutivo_expediente_archivo",
+          "COLUMN_NAME": "CONSECUTIVO_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_detalle_expediente",
+          "COLUMN_NAME": "id_detalle_expediente",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_detalle_expediente",
+          "COLUMN_NAME": "nombre_campo",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_detalle_expediente",
+          "COLUMN_NAME": "tipo_campo",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_detalle_expediente",
+          "COLUMN_NAME": "longitud_campo",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_detalle_expediente",
+          "COLUMN_NAME": "estado_campo",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_detalle_indice_expediente",
+          "COLUMN_NAME": "Id_detalle_indice_expediente",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_detalle_indice_expediente",
+          "COLUMN_NAME": "registro_producion_documental_ID_REGISTRO_PRODUCION_DOCUMENTAL",
+          "DATA_TYPE": "bigint"
+        },
+        {
+          "TABLE_NAME": "ra_detalle_indice_expediente",
+          "COLUMN_NAME": "expediente_archivo_ID_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_detalle_indice_expediente",
+          "COLUMN_NAME": "ID",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_detalle_indice_expediente",
+          "COLUMN_NAME": "Nombre_Documento",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_detalle_indice_expediente",
+          "COLUMN_NAME": "Tipologia_Documental",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "ra_detalle_indice_expediente",
+          "COLUMN_NAME": "Valor_Huella",
+          "DATA_TYPE": "longtext"
+        },
+        {
+          "TABLE_NAME": "ra_detalle_indice_expediente",
+          "COLUMN_NAME": "Funcion_Resumen",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_detalle_indice_expediente",
+          "COLUMN_NAME": "Orden_Documento_Expediente",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_detalle_indice_expediente",
+          "COLUMN_NAME": "Pagina_Inicio",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_detalle_indice_expediente",
+          "COLUMN_NAME": "Pagina_Fin",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_detalle_indice_expediente",
+          "COLUMN_NAME": "Formato",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_detalle_indice_expediente",
+          "COLUMN_NAME": "Tamano",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_detalle_indice_expediente",
+          "COLUMN_NAME": "Origen",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_detalle_indice_expediente",
+          "COLUMN_NAME": "fecha_registro_indice",
+          "DATA_TYPE": "datetime"
+        },
+        {
+          "TABLE_NAME": "ra_detalle_indice_expediente",
+          "COLUMN_NAME": "ruta_documento",
+          "DATA_TYPE": "text"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_campos_detalle_expediente",
+          "COLUMN_NAME": "id_campo_detalle_expediente",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_campos_detalle_expediente",
+          "COLUMN_NAME": "Ra_gabexp_detalle_expediente_id_nombre_detalle_expediente",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_campos_detalle_expediente",
+          "COLUMN_NAME": "nombre_campo",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_campos_detalle_expediente",
+          "COLUMN_NAME": "tipo_campo",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_campos_detalle_expediente",
+          "COLUMN_NAME": "longitud_campo",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_campos_detalle_expediente",
+          "COLUMN_NAME": "estado_campo",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_detalle_expediente",
+          "COLUMN_NAME": "id_nombre_detalle_expediente",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_detalle_expediente",
+          "COLUMN_NAME": "nombre_detalle_expediente",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_detalle_expediente",
+          "COLUMN_NAME": "fecha_registro_detalle",
+          "DATA_TYPE": "datetime"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_detalle_expediente",
+          "COLUMN_NAME": "estado",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_detalle_expediente",
+          "COLUMN_NAME": "default_2",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_relacion_campos_gabinete_expediente",
+          "COLUMN_NAME": "id_relacion_campos_tramite_gabinete_expediente",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_relacion_campos_gabinete_expediente",
+          "COLUMN_NAME": "Ra_gabexp_campos_detalle_expediente_id_campo_detalle_expediente",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_relacion_campos_gabinete_expediente",
+          "COLUMN_NAME": "detalle_gabienete_id_detalle_gabinete",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_relacion_campos_gabinete_expediente",
+          "COLUMN_NAME": "relacion_index_gabinete_expediente_id_relacion_gab_expe",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_relacion_campos_gabinete_expediente",
+          "COLUMN_NAME": "estado_relacion",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_relacion_index_gabinete_expediente",
+          "COLUMN_NAME": "id_relacion_gab_expe",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_relacion_index_gabinete_expediente",
+          "COLUMN_NAME": "Ra_gabexp_detalle_expediente_id_nombre_detalle_expediente",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_relacion_index_gabinete_expediente",
+          "COLUMN_NAME": "system1_id_gabinete",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_relacion_index_gabinete_expediente",
+          "COLUMN_NAME": "nombre_relacion",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_relacion_index_gabinete_expediente",
+          "COLUMN_NAME": "fecha_relacion",
+          "DATA_TYPE": "datetime"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_relacion_index_gabinete_expediente",
+          "COLUMN_NAME": "estado",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_relacion_index_gabinete_expediente",
+          "COLUMN_NAME": "default_relacion",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_relacion_tramite_index_gab_expediente",
+          "COLUMN_NAME": "id_gabexp_relacion_tramite_index_gab_expediente",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_relacion_tramite_index_gab_expediente",
+          "COLUMN_NAME": "relacion_index_gabinete_expediente_id_relacion_gab_expe",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_gabexp_relacion_tramite_index_gab_expediente",
+          "COLUMN_NAME": "fecha_relacion",
+          "DATA_TYPE": "datetime"
+        },
+        {
+          "TABLE_NAME": "ra_indice_expediente",
+          "COLUMN_NAME": "Id_indice_expediente",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_indice_expediente",
+          "COLUMN_NAME": "expediente_archivo_ID_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_indice_expediente",
+          "COLUMN_NAME": "Fecha_indice",
+          "DATA_TYPE": "datetime"
+        },
+        {
+          "TABLE_NAME": "ra_log_expediente",
+          "COLUMN_NAME": "id_tran",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_log_expediente",
+          "COLUMN_NAME": "desc_op",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_log_expediente",
+          "COLUMN_NAME": "USER_OPER",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_log_expediente",
+          "COLUMN_NAME": "ID_USER",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_log_expediente",
+          "COLUMN_NAME": "DATE_TRANS",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "ra_log_expediente",
+          "COLUMN_NAME": "ID_UNIDAD",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_log_expediente",
+          "COLUMN_NAME": "CAMPOS",
+          "DATA_TYPE": "text"
+        },
+        {
+          "TABLE_NAME": "ra_log_expediente",
+          "COLUMN_NAME": "IP_TRANS",
+          "DATA_TYPE": "text"
+        },
+        {
+          "TABLE_NAME": "ra_log_expediente",
+          "COLUMN_NAME": "HORA_REGISTRO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_log_expediente",
+          "COLUMN_NAME": "MODULO_REGISTRO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "id_tran",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "desc_op",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "USER_OPER",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "ID_USER",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "DATE_TRANS",
+          "DATA_TYPE": "date"
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "ID_REGISTRO_PRODUCCION",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "CAMPOS",
+          "DATA_TYPE": "text"
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "IP_TRANS",
+          "DATA_TYPE": "text"
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "HORA_REGISTRO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_log_inventario",
+          "COLUMN_NAME": "MODULO_REGISTRO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_m_registro_meta_dato_expediente",
+          "COLUMN_NAME": "id_registro_meta_dato_expediente",
+          "DATA_TYPE": "bigint"
+        },
+        {
+          "TABLE_NAME": "ra_m_registro_meta_dato_expediente",
+          "COLUMN_NAME": "ra_m_sistema_meta_datos_id_sistema_meta_datos",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_m_registro_meta_dato_expediente",
+          "COLUMN_NAME": "expediente_archivo_ID_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_m_registro_meta_dato_expediente",
+          "COLUMN_NAME": "fecha_registro",
+          "DATA_TYPE": "datetime"
+        },
+        {
+          "TABLE_NAME": "ra_m_registro_meta_dato_expediente",
+          "COLUMN_NAME": "meta_dato_registro",
+          "DATA_TYPE": "longblob"
+        },
+        {
+          "TABLE_NAME": "ra_m_registro_meta_dato_expediente",
+          "COLUMN_NAME": "id_usuario_gestion",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_plantilla_rotulo_usuario_expediente",
+          "COLUMN_NAME": "ID_RA_PLANTILLA_ROTULO_USUARIO",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_plantilla_rotulo_usuario_expediente",
+          "COLUMN_NAME": "REMIT_DEST_INTERNO_ID_REMIT_DEST_INT",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_plantilla_rotulo_usuario_expediente",
+          "COLUMN_NAME": "RA_CONF_ROT_EXP_ID_ROTULO_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_pro_campos_unicos_expediente",
+          "COLUMN_NAME": "ID_CAMPO_UNICO",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_pro_campos_unicos_expediente",
+          "COLUMN_NAME": "NOMBRE_CAMPO",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles_has_expediente_archivo",
+          "COLUMN_NAME": "ra_pro_niveles_id_nivel",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles_has_expediente_archivo",
+          "COLUMN_NAME": "expediente_archivo_ID_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_pro_niveles_has_expediente_archivo",
+          "COLUMN_NAME": "id_registro",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_campos_tramite_gabinete_expediente",
+          "COLUMN_NAME": "id_relacion_campos_tramite_gabinete_expediente",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_campos_tramite_gabinete_expediente",
+          "COLUMN_NAME": "Ra_detalle_expediente_id_detalle_expediente",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_campos_tramite_gabinete_expediente",
+          "COLUMN_NAME": "detalle_gabienete_id_detalle_gabinete",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_campos_tramite_gabinete_expediente",
+          "COLUMN_NAME": "Ra_relacion_gabinete_id_rel_gabinete",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_campos_tramite_gabinete_expediente",
+          "COLUMN_NAME": "estado_relacion",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_expediente",
+          "COLUMN_NAME": "ID_EXPEDIENTE_PADRE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_expediente",
+          "COLUMN_NAME": "ID_EXPDIENTE_HIJO",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_radicado_externo_expediente",
+          "COLUMN_NAME": "id_relacion_radicado_externo_expediente",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_radicado_externo_expediente",
+          "COLUMN_NAME": "expediente_archivo_ID_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_radicado_externo_expediente",
+          "COLUMN_NAME": "RadicadoExterno",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_radicado_externo_expediente",
+          "COLUMN_NAME": "fechaRegistro",
+          "DATA_TYPE": "datetime"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_tramite_gabinete_expediente",
+          "COLUMN_NAME": "id_relacion_tramite_gabinete_expediente",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_tramite_gabinete_expediente",
+          "COLUMN_NAME": "remit_dest_interno_id_Remit_Dest_Int",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_tramite_gabinete_expediente",
+          "COLUMN_NAME": "system1_id_gabinete",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_relacion_tramite_gabinete_expediente",
+          "COLUMN_NAME": "estado_relacion",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_ruta_expediente",
+          "COLUMN_NAME": "ID_RUTA_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_ruta_expediente",
+          "COLUMN_NAME": "DISCO",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_ruta_expediente",
+          "COLUMN_NAME": "RUTA",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_ruta_expediente",
+          "COLUMN_NAME": "NUM_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_ruta_expediente",
+          "COLUMN_NAME": "NUMERO_MAX_EXP",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_tipo_expediente",
+          "COLUMN_NAME": "ID_TIPO_EXPEDIENTE",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_tipo_expediente",
+          "COLUMN_NAME": "NOMBRE_TIPO_EXPEDIENTE",
+          "DATA_TYPE": "varchar"
+        },
+        {
+          "TABLE_NAME": "ra_tipo_expediente",
+          "COLUMN_NAME": "EXPEDIENTE_AYUDA",
+          "DATA_TYPE": "text"
+        },
+        {
+          "TABLE_NAME": "ra_tipo_expediente",
+          "COLUMN_NAME": "ESTADO_TIPO",
+          "DATA_TYPE": "int"
+        },
+        {
+          "TABLE_NAME": "ra_tipo_expediente",
+          "COLUMN_NAME": "REQUIERE_UNIDAD_CONSERVACION",
+          "DATA_TYPE": "int"
+        }
+      ]
+    }
+  ],
+  "configConnectionKeyNames": [
+    "MySqlConnection_DA",
+    "MySqlConnection_WF",
+    "MySqlConnection_WFR"
+  ]
+}

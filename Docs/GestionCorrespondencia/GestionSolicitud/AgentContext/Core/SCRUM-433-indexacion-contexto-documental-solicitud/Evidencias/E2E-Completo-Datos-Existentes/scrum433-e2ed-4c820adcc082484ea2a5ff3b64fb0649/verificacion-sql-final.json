@@ -1,0 +1,228 @@
+{
+  "status": "passed",
+  "recordedAtUtc": "2026-12-21T23:46:33.060Z",
+  "databaseWrites": false,
+  "contextId": 42,
+  "ocrJobIds": [
+    148,
+    149,
+    150,
+    151
+  ],
+  "characters": 1051,
+  "fragments": 4,
+  "documentsPartial": 2,
+  "documentsReady": 0,
+  "queries": [
+    {
+      "query": "SELECT id,radicado,id_tarea_wf,context_status,inventory_complete,documents_found,documents_ready,documents_partial,documents_pending,context_version FROM ra_contex_solic_context_index WHERE id=42",
+      "rows": [
+        {
+          "id": 42,
+          "radicado": "1800466703200",
+          "id_tarea_wf": 555,
+          "context_status": "partial",
+          "inventory_complete": 1,
+          "documents_found": 2,
+          "documents_ready": 0,
+          "documents_partial": 2,
+          "documents_pending": 0,
+          "context_version": 4
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,context_id,id_documento,gabinete,extraction_status,fragment_count,source_version,extraction_ref FROM ra_contex_solic_document_index WHERE context_id=42 ORDER BY id_documento",
+      "rows": [
+        {
+          "id": 68,
+          "context_id": 42,
+          "id_documento": 8258,
+          "gabinete": "CORRESPO",
+          "extraction_status": "partial",
+          "fragment_count": 2,
+          "source_version": "e66403f18489fd38d997507364b07c2690cceddda9420279a7109bd28d7d2323",
+          "extraction_ref": "a473e7c514c6c1107a7b0336126d2c17b07581ac565ef652d297d6fc4b8b7e68"
+        },
+        {
+          "id": 69,
+          "context_id": 42,
+          "id_documento": 8259,
+          "gabinete": "CORRESPO",
+          "extraction_status": "partial",
+          "fragment_count": 2,
+          "source_version": "120da1dfa35c0a877fba869d5a4ddd4c63346055929b3f854eeb6d68fc00f0bc",
+          "extraction_ref": "65d551553f973f25a819f27cb2889163dcb36143bb35fe1954278dd1af41801d"
+        }
+      ]
+    },
+    {
+      "query": "SELECT f.id,f.document_context_id,f.fragment_id,f.source_file_ref,f.page_number,f.extraction_ref FROM ra_contex_solic_document_fragment f JOIN ra_contex_solic_document_index d ON d.id=f.document_context_id WHERE d.context_id=42 ORDER BY d.id_documento,f.selection_order,f.id",
+      "rows": [
+        {
+          "id": 117,
+          "document_context_id": 68,
+          "fragment_id": "91834ea6d4e6441fefd0304360a0209de29fb390012feb871f913fdb0b4b5218",
+          "source_file_ref": "31",
+          "page_number": 1,
+          "extraction_ref": "a473e7c514c6c1107a7b0336126d2c17b07581ac565ef652d297d6fc4b8b7e68"
+        },
+        {
+          "id": 118,
+          "document_context_id": 68,
+          "fragment_id": "71f3f79c1489816c12eec5145d78b49889a323c121762349f4940966e2b48429",
+          "source_file_ref": "32",
+          "page_number": 1,
+          "extraction_ref": "a473e7c514c6c1107a7b0336126d2c17b07581ac565ef652d297d6fc4b8b7e68"
+        },
+        {
+          "id": 119,
+          "document_context_id": 69,
+          "fragment_id": "373aab096ecfc8f9563a30cae426c9ce127591679510675928386b8153daa4e0",
+          "source_file_ref": "33",
+          "page_number": 1,
+          "extraction_ref": "65d551553f973f25a819f27cb2889163dcb36143bb35fe1954278dd1af41801d"
+        },
+        {
+          "id": 120,
+          "document_context_id": 69,
+          "fragment_id": "c1e0e945e9222d15f7e752b740d03bd42602494cf251cd8aa926f32ec20038d1",
+          "source_file_ref": "34",
+          "page_number": 1,
+          "extraction_ref": "65d551553f973f25a819f27cb2889163dcb36143bb35fe1954278dd1af41801d"
+        }
+      ]
+    },
+    {
+      "query": "SELECT i.id AS intent_id,i.document_id,f.id AS manifest_file_id,f.ordinal,f.logical_file_id,f.file_hash,f.size_bytes,d.docproc_job_id,d.ocr_job_id,j.status AS job_status FROM ra_docproc_storage_intent i JOIN ra_docproc_storage_manifest_file f ON f.manifest_id=i.manifest_id JOIN ra_docproc_storage_dispatch d ON d.intent_id=i.id AND d.manifest_file_id=f.id JOIN ra_ocr_job j ON j.id=d.ocr_job_id WHERE i.id IN (29,30) ORDER BY i.document_id,f.ordinal",
+      "rows": [
+        {
+          "intent_id": 29,
+          "document_id": 8258,
+          "manifest_file_id": 31,
+          "ordinal": 0,
+          "logical_file_id": "DIG00008258.TIF",
+          "file_hash": "567a0ed07ce82dbc2678a2282faeab267e965f4c5e0984a62da67e88f8dc4dca",
+          "size_bytes": 7354,
+          "docproc_job_id": 255,
+          "ocr_job_id": 148,
+          "job_status": "low_quality"
+        },
+        {
+          "intent_id": 29,
+          "document_id": 8258,
+          "manifest_file_id": 32,
+          "ordinal": 1,
+          "logical_file_id": "DIG00008258.00000",
+          "file_hash": "7bd5d8fc4cd5d015933391a6071d0bcbd055a5790d2931a82ee34fed9dc6563b",
+          "size_bytes": 64756,
+          "docproc_job_id": 256,
+          "ocr_job_id": 149,
+          "job_status": "ready"
+        },
+        {
+          "intent_id": 30,
+          "document_id": 8259,
+          "manifest_file_id": 33,
+          "ordinal": 0,
+          "logical_file_id": "DIG00008259.TIF",
+          "file_hash": "67a26edebca80db5029afa1746327bf71ac45b7a884ed86e8bcaf0ad63d33ec4",
+          "size_bytes": 6750,
+          "docproc_job_id": 257,
+          "ocr_job_id": 150,
+          "job_status": "low_quality"
+        },
+        {
+          "intent_id": 30,
+          "document_id": 8259,
+          "manifest_file_id": 34,
+          "ordinal": 1,
+          "logical_file_id": "DIG00008259.00000",
+          "file_hash": "3acc3ccafdb2d6d7ce174ccfe1fc05186411b1877af46bdc0224fb23c10ecb57",
+          "size_bytes": 64360,
+          "docproc_job_id": 258,
+          "ocr_job_id": 151,
+          "job_status": "ready"
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,ocr_job_id,chunk_index,page_number,char_start,char_end,CHAR_LENGTH(chunk_text) AS text_characters,chunk_hash FROM ra_ocr_text_chunk WHERE ocr_job_id IN (148,149,150,151) ORDER BY ocr_job_id,chunk_index,id",
+      "rows": [
+        {
+          "id": 181,
+          "ocr_job_id": 148,
+          "chunk_index": 0,
+          "page_number": 1,
+          "char_start": 0,
+          "char_end": 47,
+          "text_characters": 47,
+          "chunk_hash": "ffd3cdedfa9d58d7f45f9ba22092ac42dd6253320213be76992da9ac5613dab9"
+        },
+        {
+          "id": 182,
+          "ocr_job_id": 149,
+          "chunk_index": 0,
+          "page_number": 1,
+          "char_start": 0,
+          "char_end": 579,
+          "text_characters": 579,
+          "chunk_hash": "144a2e93c8e162040500cdae87a45a8c794cd0645c0f61c3d54bf41de970fb14"
+        },
+        {
+          "id": 183,
+          "ocr_job_id": 150,
+          "chunk_index": 0,
+          "page_number": 1,
+          "char_start": 0,
+          "char_end": 33,
+          "text_characters": 33,
+          "chunk_hash": "d47fa9c6569903b574951394f198b6efdc9f56152b8d999439124e7b561b5cd0"
+        },
+        {
+          "id": 184,
+          "ocr_job_id": 151,
+          "chunk_index": 0,
+          "page_number": 1,
+          "char_start": 0,
+          "char_end": 392,
+          "text_characters": 392,
+          "chunk_hash": "1b58dbc705861a6f16876fac40246363e66a5915f2f474f6ca73b538dfbd78d7"
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,document_id,status,content_version,dedupe_key FROM ra_docproc_storage_intent WHERE id IN (29,30) ORDER BY document_id",
+      "rows": [
+        {
+          "id": 29,
+          "document_id": 8258,
+          "status": "completed",
+          "content_version": "e66403f18489fd38d997507364b07c2690cceddda9420279a7109bd28d7d2323",
+          "dedupe_key": "a473e7c514c6c1107a7b0336126d2c17b07581ac565ef652d297d6fc4b8b7e68"
+        },
+        {
+          "id": 30,
+          "document_id": 8259,
+          "status": "completed",
+          "content_version": "120da1dfa35c0a877fba869d5a4ddd4c63346055929b3f854eeb6d68fc00f0bc",
+          "dedupe_key": "65d551553f973f25a819f27cb2889163dcb36143bb35fe1954278dd1af41801d"
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,event_status,retry_count,lease_owner,lease_until,processed_at,error_code FROM ra_contex_solic_document_event WHERE context_id=42 AND event_type='solicitud-reconcile'",
+      "rows": [
+        {
+          "id": 345,
+          "event_status": "pending",
+          "retry_count": 0,
+          "lease_owner": null,
+          "lease_until": null,
+          "processed_at": "2026-12-21 23:41:17.000000",
+          "error_code": null
+        }
+      ]
+    }
+  ]
+}

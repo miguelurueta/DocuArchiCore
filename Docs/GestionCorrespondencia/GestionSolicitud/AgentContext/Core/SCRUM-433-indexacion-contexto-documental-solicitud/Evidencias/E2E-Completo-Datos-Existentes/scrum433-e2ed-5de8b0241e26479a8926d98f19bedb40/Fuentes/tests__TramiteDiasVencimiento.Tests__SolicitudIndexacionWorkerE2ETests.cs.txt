@@ -1,0 +1,135 @@
+using System.Globalization;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
+using System.Text.Json;
+using Dapper;
+using Microsoft.Extensions.Configuration;
+using MySql.Data.MySqlClient;
+using Microsoft.IdentityModel.Tokens;
+using MiApp.DTOs.DTOs.GestionCorrespondencia.GestionSolicitud.AgentContext;
+using MiApp.Models.Models.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud;
+using MiApp.Models.Models.GestionCorrespondencia.GestionSolicitud.AgentContext;
+using MiApp.Repository.Repositorio.DataAccess;
+using Xunit;
+
+namespace TramiteDiasVencimiento.Tests;
+
+public sealed class IndexacionWorkerE2EAttribute : FactAttribute
+{
+    public IndexacionWorkerE2EAttribute()
+    {
+        if (Environment.GetEnvironmentVariable("SCRUM433_WORKER_E2E") != "1")
+            Skip = "Requiere runner de worker real y frame controlado. Admite datos existentes con JWT de login normal validado; nunca ejecuta DDL.";
+    }
+}
+
+public sealed class SolicitudIndexacionWorkerE2ETests
+{
+    [IndexacionWorkerE2E]
+    public async Task Frame_IndexacionReutilizaServiciosRealesYVerificaReferenciasDeWorker()
+    {
+        var framePath = Environment.GetEnvironmentVariable("SCRUM433_WORKER_FRAME") ?? throw new InvalidOperationException("WORKER_FRAME_REQUIRED");
+        var configPath = Environment.GetEnvironmentVariable("SCRUM433_WORKER_CONFIG") ?? throw new InvalidOperationException("WORKER_CONFIG_REQUIRED");
+        var salida = Environment.GetEnvironmentVariable("SCRUM433_WORKER_SALIDA") ?? throw new InvalidOperationException("WORKER_OUTPUT_REQUIRED");
+        Directory.CreateDirectory(salida);
+        var fase = "frame";
+        try
+        {
+            var frame = JsonSerializer.Deserialize<Frame>(await File.ReadAllTextAsync(framePath), new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
+            Assert.True(frame.Scope.StartsWith("scrum433-worker-") || frame.Scope.StartsWith("scrum433-e2ed-"));
+            Assert.StartsWith("scrum433-", frame.EventOrigin);
+            var config = new ConfigurationBuilder().AddJsonFile(configPath).Build();
+            var cadena = new MySqlConnectionStringBuilder(config.GetConnectionString("MySqlConnection_DA"));
+            Assert.Contains(cadena.Server, new[] { "127.0.0.1", "localhost", "::1" });
+            Assert.Equal(frame.NormalLoginTokenFile is null ? "scrum433_e2e" : "docuarchi", cadena.Database, ignoreCase: true);
+            using var db = await new DbConnectionFactoryImpl(config, "DA").GetOpenConnectionAsync("DA");
+            fase = "fixture-actor";
+            var usuario = await db.QuerySingleAsync<Actor>("SELECT id_Remit_Dest_Int AS Id,Login_Usuario AS Login,Relacion_Da AS UsuarioDa,Relacion_Id_Usuario_Radicacion AS Radicador,Empresa_Gestion_Documental_Id_Empresa AS Empresa FROM remit_dest_interno WHERE id_Remit_Dest_Int=@id AND Estado_Usuario=1", new { id = frame.ActorId });
+            Assert.True(usuario.UsuarioDa > 0 && usuario.Empresa > 0);
+            ClaimsPrincipal actor;
+            if (frame.NormalLoginTokenFile is not null)
+            {
+                fase = "validate-real-login-token";
+                var handler = new JwtSecurityTokenHandler { MapInboundClaims = false };
+                actor = handler.ValidateToken(await File.ReadAllTextAsync(frame.NormalLoginTokenFile), new TokenValidationParameters {
+                    ValidateIssuerSigningKey = true, IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(config["Jwt:Key"]!)),
+                    ValidateIssuer = true, ValidIssuer = config["Jwt:Issuer"], ValidateAudience = true, ValidAudience = config["Jwt:Audience"], ValidateLifetime = true, ClockSkew = TimeSpan.Zero
+                }, out _);
+                Assert.Equal(usuario.Id.ToString(CultureInfo.InvariantCulture), actor.FindFirst("usuarioid")?.Value);
+                Assert.Equal(usuario.UsuarioDa.ToString(CultureInfo.InvariantCulture), actor.FindFirst("IdUsuarioDa")?.Value);
+                Assert.Equal("DA", actor.FindFirst("defaulalias")?.Value);
+            }
+            else actor = new ClaimsPrincipal(new ClaimsIdentity(new[] { new Claim("usuarioid", usuario.Id.ToString(CultureInfo.InvariantCulture)),
+                new Claim("IdUsuarioDa", usuario.UsuarioDa.ToString(CultureInfo.InvariantCulture)), new Claim("IdUsuarioRadicador", usuario.Radicador.ToString(CultureInfo.InvariantCulture)),
+                new Claim("emp", usuario.Empresa.ToString(CultureInfo.InvariantCulture)), new Claim("defaulalias", "DA"), new Claim("defaulaliaswf", "WF"),
+                new Claim("login", usuario.Login), new Claim("perm", "ra.gestion.respuesta") }, "isolated-owned-fixture-actor"));
+            var escenario = ComposicionIndexacionReal.CrearEscenarioIndexacionReal(config, actor, frame.Scope, frame.PreparationEnabled);
+            var entrada = frame.Request ?? new SolicitudDocumentalContextRequestDto { IdRespuestaRadicado = frame.ResponseId };
+            fase = "index-real";
+            var resultado = await escenario.Indexador.IndexarContextoSolicitudAsync(entrada, actor, frame.EventOrigin, frame.EventOrigin);
+            Assert.Equal(frame.ResponseId, resultado.IdSolicitud); Assert.Equal(1, resultado.DocumentsFound);
+            var persistido = await escenario.Indices.ConsultarContextoAsync(new("da", frame.Scope), resultado.SolicitudIdentity);
+            Assert.NotNull(persistido);
+            var documento = Assert.Single(persistido.Documentos);
+            if (frame.DocumentId > 0) Assert.Equal(frame.DocumentId, documento.IdDocumento);
+            if (frame.Cabinet is not null) Assert.Equal(frame.Cabinet, documento.Gabinete);
+            Assert.Equal(frame.Expected, documento.ExtractionStatus);
+            if (frame.Expected == "ready")
+            {
+                Assert.True(persistido.Fragmentos.Count > 0); Assert.NotNull(documento.SourceVersion); Assert.NotNull(documento.ExtractionRef);
+                var intencion = await db.QuerySingleAsync<Intento>("SELECT id AS Id,content_version AS Version,dedupe_key AS Extraccion FROM ra_docproc_storage_intent WHERE scope_key=@scope AND cabinet=@cabinet AND document_id=@document ORDER BY id DESC LIMIT 1",
+                    new { scope = frame.Scope, cabinet = documento.Gabinete, document = documento.IdDocumento });
+                Assert.Equal(intencion.Version, documento.SourceVersion); Assert.Equal(intencion.Extraccion, documento.ExtractionRef);
+                Assert.All(persistido.Fragmentos, f => Assert.Equal(documento.ExtractionRef, f.ExtractionRef));
+                Assert.Equal(persistido.Fragmentos.Count, persistido.Fragmentos.Select(f => f.FragmentId).Distinct().Count());
+            }
+            else Assert.Empty(persistido.Fragmentos);
+            var version = resultado.ContextVersion;
+            fase = "idempotency-real";
+            var repetido = await escenario.Indexador.IndexarContextoSolicitudAsync(entrada, actor, frame.EventOrigin, frame.EventOrigin);
+            Assert.Equal(version, repetido.ContextVersion);
+            await File.WriteAllTextAsync(Path.Combine(salida, "resultado.json"), JsonSerializer.Serialize(new {
+                status = "passed", stage = frame.Stage, request = entrada, eventOrigin = frame.EventOrigin,
+                output = resultado, association = documento, references = persistido.Fragmentos,
+                idempotentRetryVersion = repetido.ContextVersion, normalLoginTokenValidated = frame.NormalLoginTokenFile is not null,
+                httpContextPreparationEndpointUsed = false, repositoryDoubles = false, serviceDoubles = false
+            }, new JsonSerializerOptions { WriteIndented = true }));
+        }
+        catch (Exception causa)
+        {
+            var codigo = causa is StorageProcessingException error ? error.Code : causa.GetType().Name;
+            await File.WriteAllTextAsync(Path.Combine(salida, "resultado.json"), JsonSerializer.Serialize(new { status = "failed", stage = fase, errorCode = codigo }));
+            throw new Xunit.Sdk.XunitException("SCRUM433_WORKER_FRAME_FAILED stage=" + fase + " code=" + codigo);
+        }
+    }
+
+    private sealed class Frame
+    {
+        public string Scope { get; set; } = "";
+        public string Stage { get; set; } = "";
+        public int ActorId { get; set; }
+        public long ResponseId { get; set; }
+        public string EventOrigin { get; set; } = "";
+        public string Expected { get; set; } = "";
+        public string? NormalLoginTokenFile { get; set; }
+        public long DocumentId { get; set; }
+        public string? Cabinet { get; set; }
+        public bool PreparationEnabled { get; set; } = true;
+        public SolicitudDocumentalContextRequestDto? Request { get; set; }
+    }
+    private sealed class Actor
+    {
+        public int Id { get; set; }
+        public string Login { get; set; } = "";
+        public int UsuarioDa { get; set; }
+        public int Radicador { get; set; }
+        public int Empresa { get; set; }
+    }
+    private sealed class Intento
+    {
+        public long Id { get; set; }
+        public string? Version { get; set; }
+        public string? Extraccion { get; set; }
+    }
+}

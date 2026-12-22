@@ -1,0 +1,411 @@
+{
+  "readOnly": true,
+  "recordedAtUtc": "2026-12-21T16:09:34.853Z",
+  "queries": [
+    {
+      "query": "SELECT TABLE_NAME,COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('correspo','CORRESPO','ra_docproc_job','ra_docproc_storage_intent','ra_docproc_storage_file') ORDER BY TABLE_NAME,ORDINAL_POSITION",
+      "rows": [
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "DISC"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "PAG"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "DBT"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "IDEX"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "USER"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "DATE1"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "TIME1"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "TIPODOCUMENTO"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "DESCRIPCIONDOCU"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "CONSECUTIVO"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "FECHADOCUMENTO"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "REMITENTE"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "NITREMITENTE"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "DESTINATARIO"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "NITDESTINATARIO"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "NUMERORADICA"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ENLASE"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "CAJAARCHIVO"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "CARPETAARCHIVO"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ASUNTO"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_INVENTARIO_DOCUMENTAL"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "FECHAELABORACION"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_AREA"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_SERIE"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_SUB_SERIE"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_TIPODOCUMENTO"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_USUARIO_GESTION"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "NOMBRESERIE"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "NOMBRESUBSERIE"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_EXPEDIENTE"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_TIPO_EXPEDIENTE"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_UNIDAD_CONSERVACION"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_TIPO_UNIDAD_CONSERVACION"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_TIPO_UNIDAD_DOCUMENTAL"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_CLASE_DOCUMENTO"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "EXPEDIENTE"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "UNIDADCONSERVA"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "CLASEDOCUMENTO"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "TIPORADICADO"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "NOMBRE"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ESTADO_FIRMA_DIGITAL"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "operation_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "source_type"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "ruta_temporal_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "archivo_temporal_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "stored_gabinete"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "stored_id_documento"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "stored_alias"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "stable_source_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "input_file_path"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "input_file_hash"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "input_file_size_bytes"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "file_extension"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "detected_mime_type"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "processor_type"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "processor_job_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "status"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "priority"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "requested_output_json"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "metadata_json"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "error_code"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "error_message"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "created_by_usuario_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "started_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "finished_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "scope_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "cabinet"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "document_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "admission_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "admission_identity"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "dedupe_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "canonical_identity"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "manifest_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "content_version"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "operation"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "profile_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "profile_version"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "extractor_version"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "policy_snapshot"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "request_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "status"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "revision"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "attempts"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "lease_owner"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "lease_until"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "next_attempt_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "last_error_code"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "duplicate_of_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "updated_at"
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,status,processor_type,processor_job_id FROM ra_docproc_job WHERE id=79",
+      "rows": [
+        {
+          "id": 79,
+          "status": "ready",
+          "processor_type": "OFFICE",
+          "processor_job_id": 50
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,status FROM ra_office_job WHERE id=50",
+      "rows": [
+        {
+          "id": 50,
+          "status": "ready"
+        }
+      ]
+    }
+  ]
+}

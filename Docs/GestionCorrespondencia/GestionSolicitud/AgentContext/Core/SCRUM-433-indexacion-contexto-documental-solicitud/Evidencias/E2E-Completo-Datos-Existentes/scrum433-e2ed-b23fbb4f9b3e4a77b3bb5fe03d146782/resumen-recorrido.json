@@ -1,0 +1,77 @@
+{
+  "status": "passed",
+  "request": {
+    "idRespuestaRadicado": 586
+  },
+  "actorId": 136,
+  "cabinet": "CORRESPO",
+  "documentId": 9666,
+  "scope": "scrum433-e2ed-b23fbb4f9b3e4a77b3bb5fe03d146782",
+  "states": [
+    "pending",
+    "ready",
+    "ready"
+  ],
+  "demand": [
+    {
+      "id": 7,
+      "cabinet": "CORRESPO",
+      "last_document_id": 9665,
+      "upper_document_id": 9666,
+      "batch_size": 1,
+      "status": "accepted"
+    }
+  ],
+  "commonJobs": [
+    {
+      "id": 9,
+      "document_id": 9666,
+      "status": "completed",
+      "content_version": "7a84969c7f13dd50c1d43e6e0b2ff03314c873be76eeec2692ebb8e0c480a307",
+      "dedupe_key": "6e3e5caee9e7914fea2694a0e9280bba1aa46a8da118784eb48b7f2bbd59d6e1",
+      "extractor_version": "storage-files-v2-pages",
+      "dispatch_id": 4,
+      "docproc_job_id": 233,
+      "job_status": "ready",
+      "processor_type": "OCR",
+      "processor_job_id": 133
+    }
+  ],
+  "sourceVersion": "7a84969c7f13dd50c1d43e6e0b2ff03314c873be76eeec2692ebb8e0c480a307",
+  "extractionRef": "6e3e5caee9e7914fea2694a0e9280bba1aa46a8da118784eb48b7f2bbd59d6e1",
+  "fragmentIds": [
+    "420242bdc2f7e406f053644e257b3b9d791d37c2e21e23b19f7ce5f28678f155",
+    "744f8c70b2009057add37472ec8420db9ebc839aa7079cedc0e43d24e29de02f",
+    "7ee409de182e61cb42861255fb08df9799c3830ecf5ea271aab38d540d512d14",
+    "9b9afc83dc377b505c309a69d66bc38742dedf650ca5304226c35c6b7183fa2e"
+  ],
+  "pageProvenanceVerified": true,
+  "physicalPages": 4,
+  "pages": [
+    {
+      "fragmentId": "420242bdc2f7e406f053644e257b3b9d791d37c2e21e23b19f7ce5f28678f155",
+      "pageNumber": 2
+    },
+    {
+      "fragmentId": "744f8c70b2009057add37472ec8420db9ebc839aa7079cedc0e43d24e29de02f",
+      "pageNumber": 1
+    },
+    {
+      "fragmentId": "7ee409de182e61cb42861255fb08df9799c3830ecf5ea271aab38d540d512d14",
+      "pageNumber": 4
+    },
+    {
+      "fragmentId": "9b9afc83dc377b505c309a69d66bc38742dedf650ca5304226c35c6b7183fa2e",
+      "pageNumber": 3
+    }
+  ],
+  "normalLoginTokenValidated": true,
+  "hostedWorkersReal": true,
+  "syntheticDocuments": false,
+  "clonedDatabase": false,
+  "ddlExecuted": false,
+  "internalIndexerDriver": false,
+  "requestIndexVerified": false,
+  "indexerAutomaticHostProven": false,
+  "preparedContextHttpEndpointIntegrated": false
+}

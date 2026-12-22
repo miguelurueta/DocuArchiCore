@@ -1,0 +1,39 @@
+{
+  "context": [
+    {
+      "id": 42,
+      "context_status": "partial",
+      "inventory_complete": 1,
+      "documents_found": 2,
+      "documents_ready": 0,
+      "documents_partial": 2,
+      "documents_pending": 0,
+      "documents_failed": 0,
+      "context_version": 2
+    }
+  ],
+  "events": [
+    {
+      "id": 345,
+      "context_id": 42,
+      "event_type": "solicitud-reconcile",
+      "event_status": "pending",
+      "retry_count": 0,
+      "next_attempt_at": "2026-12-21 23:42:17.000000",
+      "lease_owner": null,
+      "lease_until": null,
+      "processed_at": "2026-12-21 23:41:17.000000",
+      "error_code": null
+    }
+  ],
+  "initialLease": {
+    "eventId": 345,
+    "contextId": 42,
+    "owner": "scrum433-e2ed-4c820adcc082484ea2a5ff3b64fb0649-pending-interrupted",
+    "leaseUntil": "2026-12-21T23:41:17Z",
+    "cycle": 1,
+    "actorRevalidated": true,
+    "tokenRetained": false,
+    "processExitsWithoutCompletingLease": true
+  }
+}

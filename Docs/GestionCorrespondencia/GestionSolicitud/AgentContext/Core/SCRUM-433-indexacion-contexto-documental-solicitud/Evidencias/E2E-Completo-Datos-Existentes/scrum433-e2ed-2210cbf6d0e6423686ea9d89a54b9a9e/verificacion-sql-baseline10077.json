@@ -1,0 +1,96 @@
+{
+  "status": "passed",
+  "recordedAtUtc": "2026-12-22T02:19:00.033Z",
+  "readOnly": true,
+  "contextId": 44,
+  "documentId": 10077,
+  "ocrJobId": 156,
+  "intentId": 33,
+  "fragments": 1,
+  "pages": [
+    1
+  ],
+  "characters": 173,
+  "sourceVersion": "3e3d32211e9c2d3eb1d3a509461b4f1a26b009fadfd9bfcbd8896e795c482a8b",
+  "extractionRef": "1507209d65c08456d1cf8beafb5b2ad0a08811c001855633a3223f9d34c9343a",
+  "sourceOriginalsUnchanged": true,
+  "queries": [
+    {
+      "query": "SELECT id,context_status,inventory_complete,documents_found,documents_ready,context_version FROM ra_contex_solic_context_index WHERE id=44",
+      "rows": [
+        {
+          "id": 44,
+          "context_status": "ready",
+          "inventory_complete": 1,
+          "documents_found": 1,
+          "documents_ready": 1,
+          "context_version": 4
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,id_documento,gabinete,extraction_status,source_version,extraction_ref,fragment_count FROM ra_contex_solic_document_index WHERE context_id=44 ORDER BY id",
+      "rows": [
+        {
+          "id": 72,
+          "id_documento": 10077,
+          "gabinete": "CORRESPO",
+          "extraction_status": "ready",
+          "source_version": "3e3d32211e9c2d3eb1d3a509461b4f1a26b009fadfd9bfcbd8896e795c482a8b",
+          "extraction_ref": "1507209d65c08456d1cf8beafb5b2ad0a08811c001855633a3223f9d34c9343a",
+          "fragment_count": 1
+        }
+      ]
+    },
+    {
+      "query": "SELECT f.id,f.document_context_id,f.fragment_id,f.source_file_ref,f.page_number,f.extraction_ref FROM ra_contex_solic_document_fragment f JOIN ra_contex_solic_document_index d ON d.id=f.document_context_id WHERE d.context_id=44 ORDER BY f.id",
+      "rows": [
+        {
+          "id": 138,
+          "document_context_id": 72,
+          "fragment_id": "7c5906dab6de05c689f6525e9ac2cae040e130225f6e18303c3647fcc8aa4afc",
+          "source_file_ref": "39",
+          "page_number": 1,
+          "extraction_ref": "1507209d65c08456d1cf8beafb5b2ad0a08811c001855633a3223f9d34c9343a"
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,status,profile_config_id,error_code FROM ra_ocr_job WHERE id=156",
+      "rows": [
+        {
+          "id": 156,
+          "status": "ready",
+          "profile_config_id": 1,
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,ocr_job_id,page_number,chunk_index,CHAR_LENGTH(chunk_text) AS characters,chunk_hash FROM ra_ocr_text_chunk WHERE ocr_job_id=156 ORDER BY chunk_index,id",
+      "rows": [
+        {
+          "id": 189,
+          "ocr_job_id": 156,
+          "page_number": 1,
+          "chunk_index": 0,
+          "characters": 173,
+          "chunk_hash": "bfb8a9654dc44399f68b96c238aded3a9c0bc706620d91a037f6ac35fa417365"
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,scope_key,document_id,status,content_version,dedupe_key FROM ra_docproc_storage_intent WHERE id=33",
+      "rows": [
+        {
+          "id": 33,
+          "scope_key": "scrum433-e2ed-2210cbf6d0e6423686ea9d89a54b9a9e",
+          "document_id": 10077,
+          "status": "completed",
+          "content_version": "3e3d32211e9c2d3eb1d3a509461b4f1a26b009fadfd9bfcbd8896e795c482a8b",
+          "dedupe_key": "1507209d65c08456d1cf8beafb5b2ad0a08811c001855633a3223f9d34c9343a"
+        }
+      ]
+    }
+  ]
+}

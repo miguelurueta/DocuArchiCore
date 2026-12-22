@@ -1,0 +1,13 @@
+const fs=require('fs'),path=require('path'),cp=require('child_process');
+const {parseJsonc}=require('../Tools/e2e-agent/src/parseLocalJsonc.cjs');
+const root=process.cwd(),cfg=parseJsonc(fs.readFileSync('../DocuArchi.Api/appsettings.Production.json','utf8'));
+for(const alias of ['DA','WF'])if(!/(?:server|host)\s*=\s*(?:localhost|127\.0\.0\.1|::1)(?:\s*;|$)/i.test(cfg.ConnectionStrings['MySqlConnection_'+alias]||''))throw Error('LOCAL_DATABASE_REQUIRED');
+const dll=['net45','net40'].map(framework=>path.join(process.env.USERPROFILE,'.nuget/packages/mysql.data/6.9.12/lib',framework,'MySql.Data.dll')).find(p=>fs.existsSync(p));
+if(!dll)throw Error('COMPATIBLE_EXISTING_MYSQL_DRIVER_REQUIRED');
+const evidence=path.resolve('Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Correccion-Referencia-WF-586',new Date().toISOString().replace(/[:.]/g,'-'));
+if(!evidence.startsWith(root+path.sep))throw Error('EVIDENCE_OUTSIDE_WORKSPACE');
+fs.mkdirSync(evidence,{recursive:true});
+fs.writeFileSync(path.join(evidence,'entrada.json'),JSON.stringify({authorization:'Usuario: actualiza el valor del campo',table:'ra_respuesta_radicado',filter:{ID_RESPUESTA_RADICADO:586,RADICADO:'2200466700090',ID_RUTA_WF:9,ID_TAREA_WF:139},set:{ID_TAREA_WF:803},maximumRowsAffected:1},null,2)+'\n');
+const r=cp.spawnSync('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File',path.join(root,'.tmp/actualizar-referencia-wf586.ps1')],{cwd:root,encoding:'utf8',windowsHide:true,timeout:120000,stdio:['ignore','pipe','pipe'],env:{...process.env,SCRUM433_CORRECCION_DA:cfg.ConnectionStrings.MySqlConnection_DA,SCRUM433_CORRECCION_WF:cfg.ConnectionStrings.MySqlConnection_WF,SCRUM433_CORRECCION_MYSQL_DLL:dll,SCRUM433_CORRECCION_SALIDA:path.join(evidence,'resultado.json')}});
+console.log(JSON.stringify({exitCode:r.status,evidence:path.relative(root,evidence),output:String(r.stdout||'').trim()}));
+if(r.status!==0)process.exitCode=1;

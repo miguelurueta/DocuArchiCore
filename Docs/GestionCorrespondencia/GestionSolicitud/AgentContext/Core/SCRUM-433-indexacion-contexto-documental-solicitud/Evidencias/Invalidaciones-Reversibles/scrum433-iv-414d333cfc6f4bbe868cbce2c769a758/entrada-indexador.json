@@ -1,0 +1,36 @@
+{
+  "scope": "scrum433-e2ed-3669a2ee26ff4bb59d365952eb5b1573",
+  "actorId": 136,
+  "request": {
+    "resolutionSource": "WORKFLOW",
+    "radicado": "1800466703200",
+    "idRutaWorkflow": 9,
+    "idTareaWorkflow": 555,
+    "workflowAccessMode": "WORKFLOW_INBOX"
+  },
+  "sourceMutationPlan": [
+    {
+      "table": "CORRESPO",
+      "filter": {
+        "ID": 8259
+      },
+      "field": "ENLASE",
+      "before": "1800466703200",
+      "temporary": null,
+      "restore": true
+    },
+    {
+      "table": "permisos_usuarios_gabinetes",
+      "filter": {
+        "USUARIOS_DA_Clave_Usuario": 8,
+        "NOMBRE_GABINETE": "CORRESPO"
+      },
+      "field": "CONSULTA_IMAGEN",
+      "before": 1,
+      "temporary": 0,
+      "restore": true
+    }
+  ],
+  "normalLogin": true,
+  "preparationEnabled": false
+}

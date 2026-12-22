@@ -1,0 +1,119 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="a07b1a8b-748c-4b72-9d6d-03d5658acaf8" name="maum_@WORKFLOW 2026-12-21 18:21:17" runUser="workflow\CodexSandboxOffline" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-21T18:21:17.8769331-05:00" queuing="2026-12-21T18:21:17.8769334-05:00" start="2026-12-21T18:21:16.1621080-05:00" finish="2026-12-21T18:21:17.9284711-05:00" />
+  <TestSettings name="default" id="2e78657a-6b7a-460f-8256-ff29ffd42c12">
+    <Deployment runDeploymentRoot="maum__WORKFLOW_2026-12-21_18_21_17" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="4c38f2da-4c4b-404c-ac2f-e821c29a861d" testId="12fa5a6d-23ce-b994-8389-d554eead15df" testName="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(situation: &quot;complete&quot;)" computerName="WORKFLOW" duration="00:00:00.0087844" startTime="2026-12-21T18:21:17.8568339-05:00" endTime="2026-12-21T18:21:17.8568342-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4c38f2da-4c4b-404c-ac2f-e821c29a861d" />
+    <UnitTestResult executionId="5810091a-2026-4745-8e9b-2fecf9c62bbd" testId="2ea710c2-829a-91b6-e61d-73380335a8bb" testName="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(situation: &quot;partial_temporary_five&quot;)" computerName="WORKFLOW" duration="00:00:00.0084440" startTime="2026-12-21T18:21:17.7823245-05:00" endTime="2026-12-21T18:21:17.7823248-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5810091a-2026-4745-8e9b-2fecf9c62bbd" />
+    <UnitTestResult executionId="c24073a5-04dc-40c8-989f-5e5cea13d274" testId="4d6d50c9-2489-30ba-203d-919538f98831" testName="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(situation: &quot;missing_xml&quot;)" computerName="WORKFLOW" duration="00:00:00.0046431" startTime="2026-12-21T18:21:17.7992577-05:00" endTime="2026-12-21T18:21:17.7992583-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c24073a5-04dc-40c8-989f-5e5cea13d274" />
+    <UnitTestResult executionId="0db4c93c-8af1-4258-b071-54fa6a381bca" testId="ccf5c1a3-15d9-df49-1452-f8c772e2962c" testName="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(situation: &quot;extra_companion_five&quot;)" computerName="WORKFLOW" duration="00:00:00.0087095" startTime="2026-12-21T18:21:17.8552709-05:00" endTime="2026-12-21T18:21:17.8552712-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0db4c93c-8af1-4258-b071-54fa6a381bca">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Throws() Failure: No exception was thrown&#xD;
+Expected: typeof(MiApp.Models.Models.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingException)</Message>
+          <StackTrace>   at TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(String situation) in D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\StorageProcessingAdmissionTests.cs:line 125&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="26549a50-8ace-4016-b2c7-608d1b5f46e6" testId="3700d8bd-59fe-0b98-f9b1-f7958ecd15c7" testName="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(situation: &quot;changed_hash_five&quot;)" computerName="WORKFLOW" duration="00:00:00.0054591" startTime="2026-12-21T18:21:17.8171254-05:00" endTime="2026-12-21T18:21:17.8171257-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="26549a50-8ace-4016-b2c7-608d1b5f46e6" />
+    <UnitTestResult executionId="0159d5db-b55b-4564-bad7-75c24430b49e" testId="53355762-808f-619a-52a9-23a2a932f99f" testName="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(situation: &quot;extra_companion&quot;)" computerName="WORKFLOW" duration="00:00:00.0122320" startTime="2026-12-21T18:21:17.7735973-05:00" endTime="2026-12-21T18:21:17.7735976-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0159d5db-b55b-4564-bad7-75c24430b49e" />
+    <UnitTestResult executionId="cead7122-7365-436b-a7f6-ce4aadd79176" testId="bd9d68d8-098f-c823-62d7-f140ce15afd2" testName="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(situation: &quot;missing_second_five&quot;)" computerName="WORKFLOW" duration="00:00:00.0042187" startTime="2026-12-21T18:21:17.8614495-05:00" endTime="2026-12-21T18:21:17.8614501-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cead7122-7365-436b-a7f6-ce4aadd79176" />
+    <UnitTestResult executionId="40d3fa09-6172-4353-a57c-92d6289906d3" testId="60ed99de-3a60-dbd8-0233-68051fdb6248" testName="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(situation: &quot;changed_hash&quot;)" computerName="WORKFLOW" duration="00:00:00.0112964" startTime="2026-12-21T18:21:17.7941551-05:00" endTime="2026-12-21T18:21:17.7941555-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="40d3fa09-6172-4353-a57c-92d6289906d3" />
+    <UnitTestResult executionId="764d794d-178e-4ed3-b8ec-86d3301ea36f" testId="7da54987-9832-ed99-be2f-555b2dc70e16" testName="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(situation: &quot;partial_temporary&quot;)" computerName="WORKFLOW" duration="00:00:00.0049904" startTime="2026-12-21T18:21:17.8224052-05:00" endTime="2026-12-21T18:21:17.8224055-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="764d794d-178e-4ed3-b8ec-86d3301ea36f" />
+    <UnitTestResult executionId="8202abdc-1b08-4b2f-b343-83395ba4398c" testId="e2f91eb5-3a66-494d-e880-97b2f1db8fca" testName="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(situation: &quot;complete_five&quot;)" computerName="WORKFLOW" duration="00:00:00.0117813" startTime="2026-12-21T18:21:17.8113618-05:00" endTime="2026-12-21T18:21:17.8113625-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8202abdc-1b08-4b2f-b343-83395ba4398c" />
+    <UnitTestResult executionId="dd64e3c2-6ed7-4b83-b2e7-f908ff8e5e19" testId="a807d36c-a49b-5fdd-eaae-bd6098bacd70" testName="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(situation: &quot;missing_xml_five&quot;)" computerName="WORKFLOW" duration="00:00:00.0473290" startTime="2026-12-21T18:21:17.7629479-05:00" endTime="2026-12-21T18:21:17.7630943-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dd64e3c2-6ed7-4b83-b2e7-f908ff8e5e19" />
+    <UnitTestResult executionId="fb8890df-9e94-4ee2-a8ed-9ba18bbdfff3" testId="45d70eea-29b2-9cc1-a801-469970cc294c" testName="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(situation: &quot;missing_second&quot;)" computerName="WORKFLOW" duration="00:00:00.0039599" startTime="2026-12-21T18:21:17.8266333-05:00" endTime="2026-12-21T18:21:17.8266335-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fb8890df-9e94-4ee2-a8ed-9ba18bbdfff3" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(situation: &quot;complete&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="12fa5a6d-23ce-b994-8389-d554eead15df">
+      <Execution id="4c38f2da-4c4b-404c-ac2f-e821c29a861d" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests" name="RealFileSet_ConfirmsOnlyCompleteUnchangedFiles" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(situation: &quot;complete_five&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="e2f91eb5-3a66-494d-e880-97b2f1db8fca">
+      <Execution id="8202abdc-1b08-4b2f-b343-83395ba4398c" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests" name="RealFileSet_ConfirmsOnlyCompleteUnchangedFiles" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(situation: &quot;changed_hash&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="60ed99de-3a60-dbd8-0233-68051fdb6248">
+      <Execution id="40d3fa09-6172-4353-a57c-92d6289906d3" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests" name="RealFileSet_ConfirmsOnlyCompleteUnchangedFiles" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(situation: &quot;missing_second&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="45d70eea-29b2-9cc1-a801-469970cc294c">
+      <Execution id="fb8890df-9e94-4ee2-a8ed-9ba18bbdfff3" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests" name="RealFileSet_ConfirmsOnlyCompleteUnchangedFiles" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(situation: &quot;partial_temporary&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="7da54987-9832-ed99-be2f-555b2dc70e16">
+      <Execution id="764d794d-178e-4ed3-b8ec-86d3301ea36f" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests" name="RealFileSet_ConfirmsOnlyCompleteUnchangedFiles" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(situation: &quot;changed_hash_five&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="3700d8bd-59fe-0b98-f9b1-f7958ecd15c7">
+      <Execution id="26549a50-8ace-4016-b2c7-608d1b5f46e6" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests" name="RealFileSet_ConfirmsOnlyCompleteUnchangedFiles" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(situation: &quot;missing_xml_five&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="a807d36c-a49b-5fdd-eaae-bd6098bacd70">
+      <Execution id="dd64e3c2-6ed7-4b83-b2e7-f908ff8e5e19" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests" name="RealFileSet_ConfirmsOnlyCompleteUnchangedFiles" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(situation: &quot;partial_temporary_five&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="2ea710c2-829a-91b6-e61d-73380335a8bb">
+      <Execution id="5810091a-2026-4745-8e9b-2fecf9c62bbd" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests" name="RealFileSet_ConfirmsOnlyCompleteUnchangedFiles" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(situation: &quot;missing_second_five&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="bd9d68d8-098f-c823-62d7-f140ce15afd2">
+      <Execution id="cead7122-7365-436b-a7f6-ce4aadd79176" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests" name="RealFileSet_ConfirmsOnlyCompleteUnchangedFiles" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(situation: &quot;extra_companion_five&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="ccf5c1a3-15d9-df49-1452-f8c772e2962c">
+      <Execution id="0db4c93c-8af1-4258-b071-54fa6a381bca" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests" name="RealFileSet_ConfirmsOnlyCompleteUnchangedFiles" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(situation: &quot;missing_xml&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="4d6d50c9-2489-30ba-203d-919538f98831">
+      <Execution id="c24073a5-04dc-40c8-989f-5e5cea13d274" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests" name="RealFileSet_ConfirmsOnlyCompleteUnchangedFiles" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(situation: &quot;extra_companion&quot;)" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="53355762-808f-619a-52a9-23a2a932f99f">
+      <Execution id="0159d5db-b55b-4564-bad7-75c24430b49e" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests" name="RealFileSet_ConfirmsOnlyCompleteUnchangedFiles" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="12fa5a6d-23ce-b994-8389-d554eead15df" executionId="4c38f2da-4c4b-404c-ac2f-e821c29a861d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2ea710c2-829a-91b6-e61d-73380335a8bb" executionId="5810091a-2026-4745-8e9b-2fecf9c62bbd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4d6d50c9-2489-30ba-203d-919538f98831" executionId="c24073a5-04dc-40c8-989f-5e5cea13d274" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ccf5c1a3-15d9-df49-1452-f8c772e2962c" executionId="0db4c93c-8af1-4258-b071-54fa6a381bca" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3700d8bd-59fe-0b98-f9b1-f7958ecd15c7" executionId="26549a50-8ace-4016-b2c7-608d1b5f46e6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="53355762-808f-619a-52a9-23a2a932f99f" executionId="0159d5db-b55b-4564-bad7-75c24430b49e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bd9d68d8-098f-c823-62d7-f140ce15afd2" executionId="cead7122-7365-436b-a7f6-ce4aadd79176" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="60ed99de-3a60-dbd8-0233-68051fdb6248" executionId="40d3fa09-6172-4353-a57c-92d6289906d3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7da54987-9832-ed99-be2f-555b2dc70e16" executionId="764d794d-178e-4ed3-b8ec-86d3301ea36f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e2f91eb5-3a66-494d-e880-97b2f1db8fca" executionId="8202abdc-1b08-4b2f-b343-83395ba4398c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a807d36c-a49b-5fdd-eaae-bd6098bacd70" executionId="dd64e3c2-6ed7-4b83-b2e7-f908ff8e5e19" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="45d70eea-29b2-9cc1-a801-469970cc294c" executionId="fb8890df-9e94-4ee2-a8ed-9ba18bbdfff3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados sin formato de lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos los resultados cargados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="12" executed="12" passed="11" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:00.26]   Discovering: TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:00.93]   Discovered:  TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:00.94]   Starting:    TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:01.13]       Assert.Throws() Failure: No exception was thrown&#xD;
+[xUnit.net 00:00:01.13]       Expected: typeof(MiApp.Models.Models.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingException)&#xD;
+[xUnit.net 00:00:01.13]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.13]         D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\StorageProcessingAdmissionTests.cs(125,0): at TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(String situation)&#xD;
+[xUnit.net 00:00:01.13]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.15]   Finished:    TramiteDiasVencimiento.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="WORKFLOW" outcome="Error" timestamp="2026-12-21T18:21:17.8826023-05:00">
+        <Text>[xUnit.net 00:00:01.13]     TramiteDiasVencimiento.Tests.StorageProcessingAdmissionTests.RealFileSet_ConfirmsOnlyCompleteUnchangedFiles(situation: "extra_companion_five") [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

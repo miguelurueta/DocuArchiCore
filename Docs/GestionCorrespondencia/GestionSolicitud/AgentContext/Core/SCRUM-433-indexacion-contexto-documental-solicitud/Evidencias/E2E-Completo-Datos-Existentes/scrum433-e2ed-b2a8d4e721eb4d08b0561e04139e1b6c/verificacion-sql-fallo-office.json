@@ -1,0 +1,77 @@
+{
+  "status": "confirmed_failure",
+  "recordedAtUtc": "2026-12-21T17:13:24.523Z",
+  "databaseWrites": false,
+  "scope": "scrum433-e2ed-b2a8d4e721eb4d08b0561e04139e1b6c",
+  "contextId": 31,
+  "documentContextId": 54,
+  "queries": [
+    {
+      "query": "SELECT id,context_status,inventory_complete,documents_found,documents_pending,documents_ready,context_version FROM ra_contex_solic_context_index WHERE id=31",
+      "rows": [
+        {
+          "id": 31,
+          "context_status": "partial",
+          "inventory_complete": 1,
+          "documents_found": 1,
+          "documents_pending": 1,
+          "documents_ready": 0,
+          "context_version": 1
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,context_id,id_documento,extraction_status,source_version,extraction_ref,fragment_count FROM ra_contex_solic_document_index WHERE context_id=31",
+      "rows": [
+        {
+          "id": 54,
+          "context_id": 31,
+          "id_documento": 8019,
+          "extraction_status": "pending",
+          "source_version": null,
+          "extraction_ref": null,
+          "fragment_count": 0
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,status,processed_count,skipped_count,failed_count,last_error_code FROM ra_docproc_storage_backfill WHERE scope_key='scrum433-e2ed-b2a8d4e721eb4d08b0561e04139e1b6c'",
+      "rows": [
+        {
+          "id": 20,
+          "status": "paused",
+          "processed_count": 0,
+          "skipped_count": 0,
+          "failed_count": 0,
+          "last_error_code": "STORAGE_PROCESSING_PROFILE_INVALID"
+        }
+      ]
+    },
+    {
+      "query": "SELECT COUNT(*) AS intenciones FROM ra_docproc_storage_intent WHERE scope_key='scrum433-e2ed-b2a8d4e721eb4d08b0561e04139e1b6c'",
+      "rows": [
+        {
+          "intenciones": 0
+        }
+      ]
+    },
+    {
+      "query": "SELECT COUNT(*) AS trabajosOffice FROM ra_office_job j JOIN ra_docproc_storage_dispatch d ON d.office_job_id=j.id JOIN ra_docproc_storage_intent i ON i.id=d.intent_id WHERE i.scope_key='scrum433-e2ed-b2a8d4e721eb4d08b0561e04139e1b6c'",
+      "rows": [
+        {
+          "trabajosOffice": 0
+        }
+      ]
+    },
+    {
+      "query": "SELECT COUNT(*) AS trabajosOcr FROM ra_ocr_job j JOIN ra_docproc_storage_dispatch d ON d.ocr_job_id=j.id JOIN ra_docproc_storage_intent i ON i.id=d.intent_id WHERE i.scope_key='scrum433-e2ed-b2a8d4e721eb4d08b0561e04139e1b6c'",
+      "rows": [
+        {
+          "trabajosOcr": 0
+        }
+      ]
+    }
+  ],
+  "originalsUnchanged": true,
+  "ownedHostStopped": true
+}

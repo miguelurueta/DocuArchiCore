@@ -1,0 +1,109 @@
+{
+  "actual": {
+    "executable": "C:\\Program Files\\nodejs\\node.exe",
+    "arguments": [
+      "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\run-scrum509-existing-data.cjs",
+      "--live",
+      "--authorized-shared-test",
+      "--scrum433",
+      "--multipagina"
+    ],
+    "cwd": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore"
+  },
+  "issue": "SCRUM-433",
+  "runId": "scrum433-e2ed-058c79746a71492c8aac1023675eb7ec",
+  "scope": "scrum433-e2ed-058c79746a71492c8aac1023675eb7ec",
+  "cabinet": "CORRESPO",
+  "documentIds": [
+    9701,
+    9702
+  ],
+  "database": "docuarchi",
+  "port": 3306,
+  "actor": 141,
+  "readers": [
+    136
+  ],
+  "maximumDocuments": 2,
+  "batchSize": 1,
+  "maximumMinutes": 15,
+  "approvedPlanSha256": "af9934877d07ba6d2cace99b587715d6d27f3ac3cf8068fb16841bc6e8dd86a0",
+  "approvalContext": "User: continua con la prueba completa; reuse existing E2E and real data.",
+  "commands": [
+    "own policy",
+    "indexer one-document admission",
+    "real worker",
+    "index reconciliation",
+    "idempotency",
+    "ready reuse with policy disabled"
+  ],
+  "originals": "read only",
+  "schemaChanges": false,
+  "rbacChanges": false,
+  "workers": "owned API, OCR DA only; no other producers during the authorized window",
+  "selection": {
+    "documentId": 9702,
+    "pages": 4,
+    "originalFiles": [
+      {
+        "name": "DIG00009702.PDF",
+        "size": 635591,
+        "sha256": "3b3e08b573f1539c48be115b2f0895655cd1dcb0793e3814535ad2da93bbf916"
+      },
+      {
+        "name": "FXL00009702.xml",
+        "size": 924,
+        "sha256": "d45858c7e626c47376d43d05435bbf0f95ce4bc71930e46d08c22f09b534bf8d"
+      }
+    ],
+    "responseId": null,
+    "actorId": 136,
+    "requirePageNumbers": true,
+    "radicado": "2300466700003",
+    "cabinet": "CORRESPO",
+    "profileKey": "pdf-scanned-or-corrupt-default",
+    "engineId": 1,
+    "provider": "OcrMyPdfLocal",
+    "request": {
+      "resolutionSource": "WORKFLOW",
+      "radicado": "2300466700003",
+      "idRutaWorkflow": 9,
+      "idTareaWorkflow": 832
+    },
+    "documents": [
+      {
+        "documentId": 9701,
+        "pages": 1,
+        "originalFiles": [
+          {
+            "name": "DIG00009701.PDF",
+            "size": 1469,
+            "sha256": "edcd85a20918e13c83a31841c53d1258303622d23a1d629824a0cdadfc6a77ba"
+          },
+          {
+            "name": "FXL00009701.xml",
+            "size": 933,
+            "sha256": "65f42a832df9cd769de96d14d9ef22da969a67f9086a82f17efedfd9b786cf48"
+          }
+        ]
+      },
+      {
+        "documentId": 9702,
+        "pages": 4,
+        "originalFiles": [
+          {
+            "name": "DIG00009702.PDF",
+            "size": 635591,
+            "sha256": "3b3e08b573f1539c48be115b2f0895655cd1dcb0793e3814535ad2da93bbf916"
+          },
+          {
+            "name": "FXL00009702.xml",
+            "size": 924,
+            "sha256": "d45858c7e626c47376d43d05435bbf0f95ce4bc71930e46d08c22f09b534bf8d"
+          }
+        ]
+      }
+    ],
+    "commonDocumentOnly": false
+  }
+}

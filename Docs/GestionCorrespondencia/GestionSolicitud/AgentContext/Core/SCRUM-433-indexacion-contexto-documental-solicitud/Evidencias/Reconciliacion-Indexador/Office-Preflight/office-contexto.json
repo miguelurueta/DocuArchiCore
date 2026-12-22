@@ -1,0 +1,45 @@
+{
+  "recordedAtUtc": "2026-12-21T16:10:46.383Z",
+  "readOnly": true,
+  "queries": [
+    {
+      "query": "SELECT ID,NUMERORADICA,ENLASE,ID_USUARIO_GESTION,TIPORADICADO FROM correspo WHERE ID=9987",
+      "rows": [
+        {
+          "ID": 9987,
+          "NUMERORADICA": "2200466700018",
+          "ENLASE": "2200466700018",
+          "ID_USUARIO_GESTION": 144,
+          "TIPORADICADO": null
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,document_id,cabinet,status,content_version,scope_key FROM ra_docproc_storage_intent WHERE cabinet='CORRESPO' AND document_id=9987 ORDER BY id DESC LIMIT 5",
+      "rows": []
+    },
+    {
+      "query": "SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME LIKE 'ra_docproc_storage%manifest%'",
+      "rows": [
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest_file"
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,source_type,status,processor_type,processor_job_id FROM ra_docproc_job WHERE id=79",
+      "rows": [
+        {
+          "id": 79,
+          "source_type": "stored-document",
+          "status": "ready",
+          "processor_type": "OFFICE",
+          "processor_job_id": 50
+        }
+      ]
+    }
+  ]
+}

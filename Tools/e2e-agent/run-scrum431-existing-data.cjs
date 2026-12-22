@@ -53,10 +53,14 @@ async function main() {
   const radicadoSeleccionado = indiceRadicado >= 0 ? process.argv[indiceRadicado + 1] : null;
   if (indiceRadicado >= 0 && (!radicadoSeleccionado || radicadoSeleccionado.length > 100 || /[\u0000-\u001f]/.test(radicadoSeleccionado)))
     throw Error('EXPLICIT_RADICADO_INVALID');
+  const paraScrum433 = process.argv.includes('--scrum433');
+  const destinoEvidencia = paraScrum433
+    ? path.join(root, 'Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/E2E-Contexto-Existente')
+    : docs;
   const marca = new Date().toISOString().replaceAll(':', '-') + '-' + crypto.randomBytes(3).toString('hex');
-  const salida = path.join(docs, marca), privado = path.join(root, '.tmp/scrum431-e2e', marca);
+  const salida = path.join(destinoEvidencia, marca), privado = path.join(root, '.tmp/scrum431-e2e', marca);
   fs.mkdirSync(salida, { recursive: true }); fs.mkdirSync(privado, { recursive: true });
-  const informe = { issueKey: 'SCRUM-431', status: 'running', startedAtUtc: new Date().toISOString(),
+  const informe = { issueKey: paraScrum433 ? 'SCRUM-433' : 'SCRUM-431', sourceRunner: 'Tools/e2e-agent/run-scrum431-existing-data.cjs', status: 'running', startedAtUtc: new Date().toISOString(),
     hostingEnvironment: 'Production', syntheticJwt: false, mocks: false, clonedDatabase: false,
     businessWritesExecuted: 0, sqlExecutedByRunner: 'SELECT only', textPreparationIntegrated: false,
     realLogins: 0, exchanges: [], snapshots: [], gaps: [], runnerSha256: sha(fs.readFileSync(__filename)) };

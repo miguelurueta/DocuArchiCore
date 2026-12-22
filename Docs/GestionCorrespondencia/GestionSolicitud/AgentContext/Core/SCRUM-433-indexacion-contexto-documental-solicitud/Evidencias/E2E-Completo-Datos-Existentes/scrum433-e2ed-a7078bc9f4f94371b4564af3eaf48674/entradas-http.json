@@ -1,0 +1,45 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+    "actorId": 136,
+    "body": {
+      "resolutionSource": "WORKFLOW",
+      "radicado": "2600466700160",
+      "idRutaWorkflow": 9,
+      "idTareaWorkflow": 1142,
+      "idRespuestaRadicado": 767
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+    "actorId": 136,
+    "body": {
+      "resolutionSource": "WORKFLOW",
+      "radicado": "2300466700003",
+      "idRutaWorkflow": 9,
+      "idTareaWorkflow": 832
+    }
+  }
+]

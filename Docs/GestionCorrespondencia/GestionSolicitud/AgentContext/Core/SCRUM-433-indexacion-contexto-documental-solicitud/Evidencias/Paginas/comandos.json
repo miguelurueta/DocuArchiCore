@@ -1,0 +1,8 @@
+{
+  "regression": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-build --no-restore --configuration Debug --filter \"FullyQualifiedName~DisponibilidadPersistidaProcesamientoTests|FullyQualifiedName~SolicitudDocumentalIndexacionTests|FullyQualifiedName~SolicitudDocumentalContextHttpTests|FullyQualifiedName~SolicitudDocumentalConsultaAdapterTests|FullyQualifiedName~SolicitudDocumentalCompositionTests|FullyQualifiedName~SolicitudContextoPersistenciaTests|FullyQualifiedName~SolicitudIndexacionWorkerE2ETests|FullyQualifiedName~OcrProcedenciaPaginasTests|FullyQualifiedName~OcrVersionAdmisionPaginasTests|FullyQualifiedName~OcrArtifactServicesTests|FullyQualifiedName~DocumentProcessingOcrIntegrationTests|FullyQualifiedName~StorageProcessingAdmissionTests|FullyQualifiedName~StorageProcessingTextQueryServiceTests\" --logger \"trx;LogFileName=scrum433-paginas-http-regresion.trx\" --results-directory .tmp/scrum433-pruebas",
+  "e2eSinglePage": "node Tools/e2e-agent/run-scrum509-existing-data.cjs --live --authorized-shared-test --scrum433",
+  "e2eMultipage": "node Tools/e2e-agent/run-scrum509-existing-data.cjs --live --authorized-shared-test --scrum433 --multipagina",
+  "readability": "npm.cmd --prefix Tools/jira-open run opsxj:code-readability -- -RequestPath D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum433-leg-request.json -Verify",
+  "docGate": "node Tools/documentation-tests/validate-local.mjs --config Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/documentation-local.json --report .tmp/scrum433-doc-paginas-final.json",
+  "scope": "Local working tree only. CI, reconstruction and unresolved acceptance remain pending."
+}

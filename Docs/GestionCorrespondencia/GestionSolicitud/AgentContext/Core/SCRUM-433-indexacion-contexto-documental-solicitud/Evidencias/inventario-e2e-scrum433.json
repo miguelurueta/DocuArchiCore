@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "scope": "SCRUM-433",
+  "mode": "local_read_only",
+  "summary": {
+    "findings": 2,
+    "byType": {
+      "documentation": 2
+    },
+    "specificCoverageFound": false
+  },
+  "findings": [
+    {
+      "type": "documentation",
+      "source": "Docs/Architecture/GestionRespuesta/AgenteContext/Implementacio/Inventario-Jira-Prompts-Agente-Redactor-20261022.md",
+      "title": "Documentación relacionada: Inventario-Jira-Prompts-Agente-Redactor-20261022.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/Architecture/GestionRespuesta/AgenteContext/Implementacio/Orden-Consolidado-Tickets-Jira-OCR-Contextos-Agente-Redactor.md",
+      "title": "Documentación relacionada: Orden-Consolidado-Tickets-Jira-OCR-Contextos-Agente-Redactor.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    }
+  ],
+  "recommendations": [
+    "No hay cobertura específica para 'SCRUM-433'; documentar el vacío y declarar un escenario seguro si el flujo genérico no expresa la semántica requerida."
+  ]
+}

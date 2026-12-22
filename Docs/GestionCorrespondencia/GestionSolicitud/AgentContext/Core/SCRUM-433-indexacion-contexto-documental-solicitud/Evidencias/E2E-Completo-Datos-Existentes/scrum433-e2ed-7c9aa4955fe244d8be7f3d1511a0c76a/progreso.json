@@ -1,0 +1,46 @@
+{
+  "step": "policy_disabled",
+  "cases": [
+    {
+      "name": "CONTEXTO_REAL_AUTORIZADO",
+      "status": "passed",
+      "recordedAtUtc": "2026-12-20T23:12:23.322Z",
+      "actorId": 136,
+      "responseId": null,
+      "cabinet": "CORRESPO",
+      "documentId": 9702
+    },
+    {
+      "name": "INDEXADOR_ADMITE_UN_DOCUMENTO",
+      "status": "pending",
+      "recordedAtUtc": "2026-12-20T23:12:32.738Z",
+      "operationId": 18
+    },
+    {
+      "name": "WORKER_REAL_COMPLETADO",
+      "status": "passed",
+      "recordedAtUtc": "2026-12-20T23:13:20.607Z",
+      "documentId": 9702,
+      "fragments": 4,
+      "contentVersion": "740285deb62b52fd6f3f5261563251ef09bfda9edce8f7af45213bf51b97b606"
+    },
+    {
+      "name": "INDICE_READY_POR_WORKER_EXISTENTE_TRAS_LEASE_ABANDONADO",
+      "status": "passed",
+      "recordedAtUtc": "2026-12-20T23:14:39.567Z",
+      "contextId": 30,
+      "eventId": 254,
+      "contextVersion": 2
+    },
+    {
+      "name": "REFERENCIAS_REUTILIZADAS_SIN_NUEVO_TRABAJO",
+      "status": "passed",
+      "recordedAtUtc": "2026-12-20T23:15:07.736Z",
+      "sourceVersion": "740285deb62b52fd6f3f5261563251ef09bfda9edce8f7af45213bf51b97b606",
+      "extractionRef": "e8b5c165b6c5e09f4ed436c43b92c77983bd48c0eee95f3236156d2b6d1fe2cd",
+      "fragments": 4,
+      "idempotencyVerifiedByEachFrame": true
+    }
+  ],
+  "http": 14
+}

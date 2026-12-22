@@ -1,0 +1,77 @@
+{
+  "status": "passed_local",
+  "recordedAtUtc": "2026-12-21T23:50:17.599Z",
+  "workingTree": true,
+  "regression": {
+    "total": 670,
+    "executed": 611,
+    "passed": 611,
+    "failed": 0,
+    "error": 0,
+    "timeout": 0,
+    "aborted": 0,
+    "inconclusive": 0,
+    "passedButRunAborted": 0,
+    "notRunnable": 0,
+    "notExecuted": 0,
+    "disconnected": 0,
+    "warning": 0,
+    "completed": 0,
+    "inProgress": 0,
+    "pending": 0
+  },
+  "focal": {
+    "passed": 47,
+    "failed": 0
+  },
+  "reproductionBefore": {
+    "passed": 11,
+    "failed": 1,
+    "expectedFailure": "extra_companion_five"
+  },
+  "legMembers": 117,
+  "e2e": {
+    "runId": "scrum433-e2ed-4c820adcc082484ea2a5ff3b64fb0649",
+    "status": "passed",
+    "cases": 5,
+    "http": 11,
+    "contextId": 42,
+    "documents": [
+      8258,
+      8259
+    ],
+    "manifestFilesPerDocument": 2,
+    "ocrJobs": [
+      148,
+      149,
+      150,
+      151
+    ],
+    "fragments": 4,
+    "characters": 1051,
+    "documentsReady": 0,
+    "documentsPartial": 2,
+    "cleanup": {
+      "policyRestored": true,
+      "finalRevision": 4,
+      "ownedHostStopped": true,
+      "preexistingRowsPreserved": true,
+      "originalsUnchanged": true,
+      "auditAndDerivedRowsRetained": true
+    },
+    "evidence": "Evidencias/E2E-Completo-Datos-Existentes/scrum433-e2ed-4c820adcc082484ea2a5ff3b64fb0649"
+  },
+  "commands": {
+    "build": "dotnet build ../DocuArchi.Api/DocuArchi.Api.csproj --no-restore",
+    "test": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-build --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~PerfilesProcesamientoAlmacenamientoTests|FullyQualifiedName~OfficeWorkerServicesTests|FullyQualifiedName~OcrProcedenciaPaginasTests|FullyQualifiedName~OcrVersionAdmisionPaginasTests|FullyQualifiedName~OcrArtifactServicesTests|FullyQualifiedName~DocumentProcessingOcrIntegrationTests|FullyQualifiedName~DisponibilidadPersistidaProcesamientoTests|FullyQualifiedName~SolicitudDocumentalIndexacionTests|FullyQualifiedName~SolicitudDocumentalContextHttpTests|FullyQualifiedName~SolicitudDocumentalConsultaAdapterTests|FullyQualifiedName~SolicitudDocumentalCompositionTests|FullyQualifiedName~SolicitudContextoPersistenciaTests|FullyQualifiedName~SolicitudRespuestaCamposValidosTests|FullyQualifiedName~ReconciliacionIndexacionSolicitudTests\" --logger \"trx;LogFileName=multiarchivo-regresion.trx\" --results-directory .tmp/cierre433/pruebas",
+    "e2e": "node Tools/e2e-agent/run-scrum509-existing-data.cjs --live --authorized-shared-test --scrum433 --multiarchivo",
+    "leg": "npm.cmd --prefix Tools/jira-open run opsxj:code-readability -- -RequestPath .tmp/scrum433-leg-request.json -Verify",
+    "sql": "node .tmp/cierre433/verificar-sql-multiarchivo.cjs"
+  },
+  "limitations": [
+    "Sin E2E de invalidaciones reales de negocio de9.9.",
+    "Sin revisión ligada a commits finales, CI remota ni reconstrucción inmutable.",
+    "partial no certifica reconocimiento completo ni calidad suficiente de todos los archivos.",
+    "page_number es local al archivo; no se deduce página global del sufijo numérico."
+  ]
+}

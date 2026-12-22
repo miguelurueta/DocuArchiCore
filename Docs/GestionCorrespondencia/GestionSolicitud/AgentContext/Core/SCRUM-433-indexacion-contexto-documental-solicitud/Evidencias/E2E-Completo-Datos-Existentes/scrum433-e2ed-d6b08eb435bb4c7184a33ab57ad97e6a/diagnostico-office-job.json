@@ -1,0 +1,49 @@
+{
+  "recordedAtUtc": "2026-12-21T19:14:35.217Z",
+  "readOnly": true,
+  "queries": [
+    {
+      "query": "SELECT id,status,error_code,provider,attempt_count,profile_config_id FROM ra_office_job WHERE id=85",
+      "rows": [
+        {
+          "id": 85,
+          "status": "conversion_failed",
+          "error_code": "OFFICE_CONVERSION_FAILED",
+          "provider": "LibreOfficeHeadless",
+          "attempt_count": 1,
+          "profile_config_id": 3
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,status,error_code FROM ra_docproc_job WHERE id=244",
+      "rows": [
+        {
+          "id": 244,
+          "status": "failed",
+          "error_code": "OFFICE_CONVERSION_FAILED"
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,status,last_error_code,attempts FROM ra_docproc_storage_intent WHERE id=20",
+      "rows": [
+        {
+          "id": 20,
+          "status": "failed",
+          "last_error_code": "STORAGE_PROCESSING_EXTRACTION_FAILED",
+          "attempts": 2
+        }
+      ]
+    },
+    {
+      "query": "SELECT artifact_type,size_bytes FROM ra_office_artifact WHERE office_job_id=85",
+      "rows": [
+        {
+          "artifact_type": "plain_text",
+          "size_bytes": 2757
+        }
+      ]
+    }
+  ]
+}

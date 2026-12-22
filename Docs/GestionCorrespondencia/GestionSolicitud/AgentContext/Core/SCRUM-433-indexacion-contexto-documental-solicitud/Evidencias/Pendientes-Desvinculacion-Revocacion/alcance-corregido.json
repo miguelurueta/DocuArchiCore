@@ -1,0 +1,24 @@
+{
+  "status": "net_acceptance_pending_without_legacy_dependency",
+  "recordedAtUtc": "2026-12-22T03:14:56.869Z",
+  "reason": "Correccion explicita del usuario: el sistema legacy no pertenece a este desarrollo.",
+  "replacesAssessment": {
+    "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Pendientes-Desvinculacion-Revocacion/resultados.json",
+    "sha256": "49be11e60c154f570bea11492ea4090e38fe17e6f92e1039e8582b004c1b180f"
+  },
+  "legacyUrlRequired": false,
+  "legacySessionRequired": false,
+  "legacyServiceRequired": false,
+  "dedicatedAccountIsFunctionalRequirement": false,
+  "executionPath": "runner_existente_servicios_repositorios_workers_dotnet",
+  "realDataRequired": true,
+  "controlledUpstreamChangesMustBeExplicitAndReversible": true,
+  "remainingCases": [
+    "desvinculacion_real",
+    "revocacion_real"
+  ],
+  "documentWrites": 0,
+  "permissionWrites": 0,
+  "e2eExecuted": false,
+  "tasks": "57/65"
+}

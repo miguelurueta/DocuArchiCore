@@ -1,0 +1,19 @@
+{
+  "recordedAtUtc": "2026-12-19T01:47:38.027Z",
+  "commands": [
+    {
+      "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --configuration Debug --filter \"FullyQualifiedName~DisponibilidadPersistidaProcesamientoTests|FullyQualifiedName~SolicitudDocumentalIndexacionTests|FullyQualifiedName~SolicitudDocumentalContextHttpTests|FullyQualifiedName~SolicitudDocumentalConsultaAdapterTests|FullyQualifiedName~SolicitudDocumentalCompositionTests|FullyQualifiedName~SolicitudContextoPersistenciaTests|FullyQualifiedName~SolicitudIndexacionWorkerE2ETests\" --logger \"trx;LogFileName=scrum433-base-regresion.trx\" --results-directory .tmp/scrum433-pruebas",
+      "result": "131 passed, 1 skipped, 0 failed",
+      "artifact": "Evidencias/Pruebas/scrum433-base-regresion.trx"
+    },
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum433-indexacion-real.ps1 -NoBuild",
+      "result": "2 passed, 0 failed",
+      "artifact": "Evidencias/Integracion-MySql/20261219T014605Z/resultado.json"
+    },
+    {
+      "command": "node Tools/e2e-agent/run-scrum433-worker-live.cjs --live --inspect",
+      "result": "blocked: SCRUM433_E2E_SCHEMA_NOT_APPLIED; no DDL executed"
+    }
+  ]
+}

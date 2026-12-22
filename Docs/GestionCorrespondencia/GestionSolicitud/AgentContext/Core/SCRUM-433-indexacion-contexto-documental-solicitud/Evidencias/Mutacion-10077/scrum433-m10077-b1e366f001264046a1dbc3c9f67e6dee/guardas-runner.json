@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "kind": "dry_runner_guards_not_e2e",
+  "recordedAtUtc": "2026-12-22T02:49:54.108Z",
+  "passed": 6,
+  "sources": [
+    {
+      "source": "Tools/e2e-agent/run-scrum433-invalidacion10077-real.cjs",
+      "sha256": "75c0ef848a28a2e446bfade0ac41ad8768f337c983c4e5f1a23922b317e2347c"
+    },
+    {
+      "source": "Tools/e2e-agent/run-scrum433-verificar-postborrado10077.cjs",
+      "sha256": "453cb407d679885bd4919cab7365edafb8a74694af8e6546d2c17544c3cfeabd"
+    }
+  ],
+  "cases": [
+    {
+      "runner": "Tools/e2e-agent/run-scrum433-invalidacion10077-real.cjs",
+      "arguments": [],
+      "status": "passed",
+      "connections": 0,
+      "writes": 0
+    },
+    {
+      "runner": "Tools/e2e-agent/run-scrum433-invalidacion10077-real.cjs",
+      "arguments": [
+        "--authorized-existing-document"
+      ],
+      "status": "passed",
+      "connections": 0,
+      "writes": 0
+    },
+    {
+      "runner": "Tools/e2e-agent/run-scrum433-invalidacion10077-real.cjs",
+      "arguments": [
+        "--live"
+      ],
+      "status": "passed",
+      "expectedExit": 1,
+      "connections": 0,
+      "writes": 0
+    },
+    {
+      "runner": "Tools/e2e-agent/run-scrum433-verificar-postborrado10077.cjs",
+      "arguments": [],
+      "status": "passed",
+      "connections": 0,
+      "writes": 0
+    },
+    {
+      "runner": "Tools/e2e-agent/run-scrum433-verificar-postborrado10077.cjs",
+      "arguments": [
+        "--authorized-existing-document"
+      ],
+      "status": "passed",
+      "connections": 0,
+      "writes": 0
+    },
+    {
+      "runner": "Tools/e2e-agent/run-scrum433-verificar-postborrado10077.cjs",
+      "arguments": [
+        "--live"
+      ],
+      "status": "passed",
+      "expectedExit": 1,
+      "connections": 0,
+      "writes": 0
+    }
+  ]
+}

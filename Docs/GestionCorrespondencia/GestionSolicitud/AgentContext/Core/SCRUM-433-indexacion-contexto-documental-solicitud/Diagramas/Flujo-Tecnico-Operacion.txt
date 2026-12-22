@@ -1,0 +1,587 @@
+SCRUM-433 — RECORRIDO TECNICO DEL CODIGO ACTUAL
+Estado: seguimiento durable y perfiles OCR/Office implementados; E2E Office8019 y OCR9701/9702 aprobadas. Multiarchivo mixto, invalidaciones E2E y cierre pendientes.
+No hay Controller nuevo ni endpoint de indexacion. La invocacion siguiente ocurre fuera de HTTP.
+
+[Cliente interno autorizado / driver de fondo]
+  entrada: SolicitudDocumentalContextRequestDto, ClaimsPrincipal del servidor,
+           eventoOrigen estable, requestId, CancellationToken
+  |
+  v
+[SolicitudDocumentalContextIndexingService.IndexarContextoSolicitudAsync]
+  -> EjecutarIndexacionSolicitudAsync(entrada,actor,eventoOrigen,requestId,reserva=null,cancelacion)
+  - cancellation.ThrowIfCancellationRequested
+  - actor.IsAuthenticated? NO -> StorageProcessingException(SOL_CTX_UNAUTHORIZED)
+  - eventoOrigen opaco <=120; requestId [A-Za-z0-9:_-] <=120
+  - usuarioid e IdUsuarioDa unicos, positivos? NO -> SOL_CTX_FORBIDDEN
+  - emp y mod únicos positivos? NO -> SOLICITUD_INDEXACION_ACTOR_INVALIDO
+  |
+  v
+[CompletarReferenciaTareaAsync]
+  WF y radicado vacio?
+  +-- NO -> conserva request
+  '-- SI -> tarea positiva <= int.MaxValue
+       -> WorkflowInboxContextResolverService.ResolveAsync(usuarioId)
+       -> identidad/ruta valida y consistente? NO -> SOL_CTX_FORBIDDEN
+       -> ReferenciaTareaIndexacionRepository.ConsultarRadicadoTareaAsync
+          lee rutas_workflow.Nombre_Ruta; valida identificador de servidor
+          lee DAT_ADIC_TAR<ruta> por tarea con QueryOptions/parametros
+          ausencia/ambiguedad/configuracion invalida -> rechazo; conserva causa de motor
+       -> request interno completado con ruta/radicado; no cambia JSON online
+  |
+  v
+[ConsultarInventarioIndexacionAsync]
+  -> SolicitudDocumentalContextService.ConsultarContextoSolicitudAsync
+     - claims y limites existentes de 431
+     - origen RA/WF/GESTION_RESPUESTA; idRespuestaRadicado opcional
+     - respuesta adicional? ResolverRespuestaAutorizadaAsync:
+       permiso funcional, identidad activa, empresa/area/responsabilidad,
+       fila unica ra_respuesta_radicado; solo ID/radicado/responsable/area
+     - ResolverGabineteRespuestaAsync cuando corresponde:
+       solo GESTION_RESPUESTA: WF explicito del request o RA acreditada; ENLASE valido
+       ID_RUTA_WF, ID_TAREA_WF, GABINETE, ID_IMAGEN de respuesta descartados
+     - RA/WF: SolicitudDocumentalConsultaAdapter.ConsultarDocumentosRelacionadosSolicitudAsync
+       -> ContextoDocumentalRadicadoService.ResolveAsync (estado/asignacion/ruta)
+       -> ListaDocumentosRadicadosRepository.SolicitaDocumentosRelacionadosAsync
+     - GESTION_RESPUESTA: mismo repositorio legacy con gabinete/campo/radicado acreditados
+     - request legacy: Page=1, PageSize=201, documentsOnly, StructuredFilters=[]
+     - error/data null/IDs duplicados/relacion incoherente -> error; NO empty
+     - StorageProcessingReadAuthorizationRepository.ConsultarGabineteVisibleAsync
+       y PuedeLeerDocumentoAsync por candidato; nunca usa politica OCR como permiso
+     - identidad comun para salida y revalidacion de ACL/contexto/respuesta
+     - devuelve AppResponses habitual + ResultadoConsultaConInventario.Inventario [JsonIgnore]
+       errores conservan ResultadoConsultaConCausa.Causa [JsonIgnore]
+  -> success=false? lanza codigo controlado con causa privada preservada
+  -> inventario incompleto o >200? SOLICITUD_INDEXACION_INVENTARIO_INCOMPLETO
+     NO prepara documentos, NO escribe asociaciones, NO avanza cursor
+  |
+  v
+[Ambito e identidad de contexto]
+  BaseScopes del servidor; alias normalizado, scope canonico
+  clave: origen + gabinete/radicado/tipo efectivos + ruta/tarea + actor DA
+  GESTION_RESPUESTA incluye ID de fila efectiva; opcional extra no cambia clave RA/WF
+  -> ISolicitudDocumentalContextIndexRepository.ConsultarContextoAsync
+  -> ISolicitudDocumentalContextEventRepository.ConsultarEventoOrigenAsync
+     clave exacta y CanonicalIdentity comprobada
+     evento ya confirmado?
+       admisión sin lease -> devuelve contexto actual, sin efectos nuevos
+       reconciliación con lease -> SOLICITUD_INDEXACION_LEASE_PERDIDO
+  |
+  v
+[Cada documento autorizado, ordenado por ID]
+  -> StorageProcessingIdentityResolver.ResolveAsync: mismo ambito/cabinete/documento
+     conflicto de ambito -> aborta lote
+  -> DisponibilidadPersistidaProcesamientoService.ConsultarDisponibilidadPersistidaAsync
+     - politica base/gabinete + ultima intencion + existencia del documento
+     - documento borrado -> stale sin referencias
+     - sin intencion vigente / obsolete / cancelled:
+       -> PreparacionDocumentoProcesamientoRepository.ConsultarPreparacionDocumentoAsync
+          exacta por documento/generacion; fallback solo demanda activa canonica del documento
+          demanda finalizada sin intencion -> failed, no pending infinito
+          demanda activa + politica/pausa apagada -> paused
+          demanda accepted/running -> pending/processing sin duplicarla
+          ninguna + politica deshabilitada -> excluded
+          ninguna + pausa -> paused
+          ninguna + habilitada -> pending, PuedePreparar=true
+          relectura de intencion cambia? -> STORAGE_PROCESSING_OBSERVATION_CONFLICT
+     - intencion esperando confirmacion fisica -> pending/paused, sin inventar version
+     - manifiesto confirmado:
+       StorageProcessingDispatchRepository.FilePageAsync (hasta 201; >200 rechaza)
+       por archivo GetAsync -> DocumentProcessingRepository.GetJobAsync
+       identidad/hash del job deben coincidir con el archivo confirmado
+       job ausente/fallido/no soportado/en proceso -> estado real controlado
+       job ready/low_quality -> ListArtifactsAsync, descriptor plain_text unico
+       -> StorageProcessingTextQueryRepository.ConsultarReferenciasFragmentosAsync
+          mismos joins/filtros que lector comun; SQL selecciona '' AS Text
+          ReferenceKey canonica preservada; pagina desconocida null
+       presupuesto/referencia incoherente -> error; no truncado ready
+       estado agregado multiarchivo; conjunto incompleto nunca ready completo
+       revalida ultima intencion/revision/version; conflicto -> rechaza observacion
+       politica apagada no impide reutilizar resultado listo existente
+  -> PuedePreparar=true?
+     +-- NO -> conserva estado/referencias comunes
+     '-- SI -> PreparacionDocumentoProcesamientoRepository.SolicitarPreparacionDocumentoAsync
+          transaccion comun: politica/existencia actuales, clave documento+generacion
+          demanda equivalente -> misma operacion
+          nueva -> ra_docproc_storage_backfill: last=ID-1, upper=ID, batch_size=1
+          politica ya no permite? null -> conflicto, sin confirmar contexto
+          trabajador fisico comun la ejecutara; no OCR/archivos desde indexador
+          relee disponibilidad despues de admitir; no fabrica estado de resultado
+  -> valida proyeccion individual (IDs, estado, version/extraccion/fragmentos)
+     exito -> Debug con documento/sourceId, version/extraccion opacas y decision:
+       preparation_requested / result_reused / excluded / paused / observed
+       no acredita commit; el lote aun puede rechazarse en las validaciones posteriores
+     fallo individual de presupuesto/referencia controlado -> documento failed y codigo seguro
+     cancelacion, conflicto o identidad invalida -> propaga; no transforma en empty
+  -> referencias totales >2000? rechaza lote antes de guardar contexto
+  |
+  v
+[Revalidacion previa al commit]
+  ConsultarInventarioIndexacionAsync nuevamente: ACL/origen/respuesta/listado completo
+  diferencias en gabinete/radicado/origen/ruta/tarea/respuesta/IDs -> INVENTARIO_CAMBIO
+  relee cada disponibilidad y compara Sello -> cambio: OBSERVATION_CONFLICT
+  nota: no sustituye autorizacion/vigencia fisica al leer ni promete atomica global
+  |
+  v
+[ConsultarCheckpointAsync -> GuardarProyeccionAsync de SCRUM-432]
+  identidad contexto + evento estable + RevisionEsperada
+  IdSolicitud = ID_RESPUESTA_RADICADO acreditado o null; IdTareaWf opcional
+  InventarioCompleto=true solo despues de validaciones completas
+  transaccion: contexto + asociaciones/version/referencias + eventos + checkpoint
+  - CAS de contexto/documentos/checkpoint; error -> rollback sin avance de cursor
+  - actualiza una asociacion actual por contexto/source_key
+  - audita referencias anteriores y sustituye las activas
+  - desvincula omitidos de un inventario completo autorizado
+  - contadores exclusivos y estado agregado segun repositorio de 432
+  - checkpoint proceso=solicitud-index, tipo=revision, cursor=contextVersion+1
+  - GuardarSeguimientoEnTransaccionAsync AL FINAL y ANTES del commit:
+      admisión: crear evento solicitud-reconcile único o conservar/reactivar el existente
+      worker: validar evento/propietario/ciclo/lease con reloj MySQL
+        incompatible -> SOLICITUD_INDEXACION_LEASE_PERDIDO: ROLLBACK de todo el lote
+        vigente -> ciclo+1, próximo intento+60s, quitar lease, processed_at actual
+  - COMMIT de contexto/asociaciones/fragmentos/auditoría/checkpoint/seguimiento
+  |
+  v
+[Respuesta interna: SolicitudContextoFila confirmada]
+  Information solo despues del commit: contexto/revision, tarea, inventario completo,
+  encontrados/indexados y nueve estados exclusivos de la fila persistida
+  radicado correlacionado por digest; no registra su valor crudo
+  log seguro correlacionado, sin texto/bytes/paths/SQL/secretos
+  replay de evento confirmado mantiene retorno temprano, sin otro log de commit
+  el invocador conserva el evento y debe revalidar actor al reintentar
+
+RECORRIDO HTTP QUE PERMANECE SEPARADO:
+Cliente -> POST SolicitudDocumentalContextController -> FronteraHttpSolicitudDocumental
+        -> SolicitudDocumentalContextService -> resolutores/listado/ACL -> AppResponses
+No llama IndexarContextoSolicitudAsync ni admite OCR.
+HTTP existentes del catalogo: 400 referencias/limites, 401 autenticacion, 403 acceso,
+404 contexto ausente, 409 ambiguedad/conflicto, 500 configuracion/listado/fallo generico.
+Esos codigos no son HTTP de una API de indexacion nueva.
+
+PENDIENTES DECLARADOS:
+E2E Office/multiarchivo e invalidaciones de negocio no acreditados. Recuperación automática
+sí probada. Revisión final DOC/LEG/ERR, CI remota por repo y reconstrucción inmutable pendientes.
+
+
+TAREA 9.13 - PAGINA FISICA DEL PRODUCTOR OCR (sin API nueva)
+
+[Admisión común existente -> StorageProcessingIntentRepository.RegisterEnlistedAsync]
+  entrada: StorageProcessingAdmission + requestId + conexión/transacción del llamador
+  - identidad y snapshot de política acreditados antes de este repositorio
+  - clave v2-pages existente? SI -> comprobar identidad/snapshot, devolver la misma fila
+  - si no existe, clave v1 de la misma operación existente?
+      SI -> comprobar identidad/snapshot, devolver la fila histórica sin duplicarla
+      NO -> insertar admisión con ExtractorVersion=storage-files-v2-pages
+  - snapshot distinto -> STORAGE_PROCESSING_ADMISSION_CONFLICT
+  - no commit/rollback de la transacción prestada; no UPDATE histórico de páginas
+  |
+  v (confirmación/manifiesto/dispatch y worker comunes existentes)
+[DocumentProcessingOcrJobProcessor.ProcessAsync(request, cancellationToken)]
+  - conserva validación de ruta/snapshot de configuración del trabajo
+  - llama al engine seleccionado; mantiene estados/códigos y artefactos existentes
+  |
+  v
+[TesseractRespuestaHistoricalOcrEngine.ExtractAsync(request, cancellationToken)]
+  - conserva validaciones existentes de entrada, proveedor y herramientas
+  - PDF?
+    SI -> ExtraerPdfConPaginasAsync -> OCRmyPDF real -> PDF de salida
+       -> ProcedenciaPaginasOcr.ExtraerTextoPdfPorPaginas(rutaPdf,maximoCaracteres,cancelacion)
+       -> PdfDocument.GetNumberOfPages, GetTextFromPage por página física desde 1
+       -> mantener texto + Environment.NewLine y límite históricos
+       -> TramoPaginaOcr(numero,inicio UTF-16,longitud); vacía: longitud 0
+    NO (imagen/TIFF) -> ExtraerImagenConPaginasAsync -> Tesseract real -> TXT/TSV
+       -> ProcedenciaPaginasOcr.ObtenerPaginasTesseract(texto,tsv)
+       -> encabezado/páginas nivel 1 consecutivas y form-feed coherentes?
+          SI -> tramos físicos originales; NO -> null (procedencia desconocida)
+  - AdjuntarPaginasOcr(resultado,paginas) tanto en éxito como baja calidad con texto
+  - resultado.Paginas es interno y JsonIgnore: el JSON existente no añade ese mapa
+  |
+  v
+[DocumentProcessingOcrJobProcessor.ProcessAsync]
+  - almacenamiento de plain_text/artefactos existente
+  - CrearFragmentosPorPaginaAsync(jobId,artifactId,result.Text,result.Paginas,alias,usuario,token)
+  |
+  v
+[OcrTextChunkService.CrearFragmentosPorPaginaAsync]
+  - cancelar -> propagar OperationCanceledException; no persistir tras la comprobación
+  - chunking deshabilitado -> resultado sin chunks, comportamiento existente
+  - IDs inválidos -> OCR_CHUNK_REQUEST_INVALID
+  - ValidarMapaPaginas: null/vacío = procedencia desconocida
+    si conocido: páginas positivas crecientes, posiciones contiguas, longitudes >=0,
+                cobertura exacta del texto, sin huecos/solapamientos/overflow
+    incoherente -> OCR_CHUNK_PAGE_MAP_INVALID, sin escribir chunks
+  - ConstruirFragmentosTexto:
+    conocido -> cada página por separado; vacías no crean texto ni desplazan números
+    desconocido -> segmentación histórica completa y PageNumber=null
+    MaxCharsPerChunk >=1; overlap entre 0 y max/2, limitado a la misma página
+    ChunkIndex global, CharStart/CharEnd globales UTF-16 [inicio,fin), texto substring,
+    ChunkHash SHA256 de ese texto; varios chunks pueden tener la misma página
+  - compatibilidad: ChunkAsync(...) delega con mapa null
+    implementador antiguo de interfaz que reciba mapa conocido sin soportarlo
+       -> OCR_CHUNK_PAGE_MAP_UNSUPPORTED; no fingir que conservó las páginas
+  |
+  v
+[OcrTextChunkRepository.CreateManyAsync -> ra_ocr_text_chunk]
+  persiste PageNumber recibido, hash, texto y offsets. Columna nullable ya existente.
+  |
+  v
+[StorageProcessingTextQueryRepository.ConsultarFragmentosAsync]
+  SQL común filtra scope/gabinete/documento/intención/archivo/artefacto y job listo
+  devuelve PageNumber persistido y ReferenceKey canónica; page/pageSize HTTP solo paginan
+  |
+  +--> [API existente GET /api/document-processing/storage/documents/{id}/text]
+  |      autorización existente por sesión/documento y validación física de versión
+  |      HTTP de la frontera existente; no hay código HTTP nuevo por el mapa interno
+  |
+  v
+[ConsultarReferenciasFragmentosAsync -> DisponibilidadPersistidaProcesamientoService]
+  SELECT sin chunk_text -> ReferenciaFragmentoComun.Pagina, sin recalcularla
+  |
+  v (nueva reconciliación interna autorizada)
+[SolicitudDocumentalContextIndexingService.IndexarContextoSolicitudAsync]
+  Pagina común -> proyección IdFragmento/ReferenciaArchivo/Pagina/Orden
+  -> SolicitudDocumentalContextIndexRepository.GuardarProyeccionAsync
+  -> ra_contex_solic_document_fragment.page_number
+  resultado: misma página acreditada o null; no extrae texto ni interpreta archivos
+
+Los códigos OCR_CHUNK_PAGE_MAP_* son diagnósticos internos del procesamiento,
+no respuestas de una API nueva. La frontera HTTP y permisos previos se conservan.
+Los jobs históricos (incluido OCR 131) mantienen NULL; cualquier nueva extracción
+se admite por el núcleo con su identidad, versiones, política y auditoría.
+
+SEGUIMIENTO AUTOMATICO EN HOSTS EXISTENTES
+
+[OcrWorkerHostedService / OfficeWorkerHostedService.ExecuteAsync(stoppingToken)]
+  ¿host habilitado? NO -> termina sin ciclo
+  SI -> EjecutarLoteAsync -> aliases del servidor -> EjecutarAliasAsync
+    scope existente: recovery -> dispatcher -> reconciliador -> backfill
+    después conserva coordinador/procesador físico original y su límite de lote
+    cancelación -> termina ciclo; error de integración -> log seguro y pendiente
+  |
+  v
+[ReconciliacionIndexacionSolicitudService.ReconciliarPendientesAsync(alias,cancelacion)]
+  cancelación -> propaga; HttpContext previo -> SOLICITUD_INDEXACION_SOLO_SEGUNDO_PLANO
+  integración deshabilitada / alias no configurado -> retorna0 sin reservas
+  hasta5 trabajos por alias y ciclo:
+    -> SeguimientoIndexacionSolicitudRepository.ReservarSiguienteAsync(ambito,owner,ct)
+       transacción: ConsultarSeguimientoVencidoAsync, solo scope+tipo solicitud-reconcile
+       pending vencido O processing con lease vencido; next_attempt_at<=UTC_TIMESTAMP
+       ORDER BY next_attempt_at,id, LIMIT1 FOR UPDATE
+       ninguno -> null, termina ciclo
+       payload inválido -> evento failed/código SEGUIMIENTO_INVALIDO, sin error_message
+                          libera lease y retorna null; siguiente ciclo podrá continuar
+       válido -> processing, owner opaco nuevo, lease+120s (reloj MySQL), COMMIT
+    -> ActorIndexacionSolicitudRepository.ConsultarActorVigenteAsync(ambito,seguimiento,ct)
+       gestor_modulos: módulo documental activo, empresa y alias iguales al servidor
+       remit_dest_interno + usuarios_da: IDs/empresa/relaciones/logins bidireccionales
+       origen WF o tarea? -> módulo WF activo + usuario_workflow relacionado y activo
+       cuenta Gestión activa y fecha de acceso vigente; documental activa
+       perfilar_usuario_radicador: permiso actual de Gestión de respuesta
+       no consulta secretos; expiración de login directo WF no gobierna acceso delegado
+       consulta fallida -> ACTOR_CONSULTA_FALLIDA con causa privada
+       >1 candidato -> ACTOR_AMBIGUO; cuenta ausente/incoherente -> null
+    ¿cuenta vigente? NO -> SOLICITUD_INDEXACION_ACTOR_REVOCADO
+    SI -> ReconstruirActorSolicitud: IDs/aliases servidor, permiso ACTUAL, sin JWT
+       HttpContext temporal exclusivo + requestId=solicitud:evento:ciclo
+       DTO con origen/radicado/tipo/ruta/tarea/respuesta/modo retenidos (no autorización)
+       -> ReconciliarContextoSolicitudAsync(entrada,actor,evento,requestId,lease,ct)
+          -> EjecutarIndexacionSolicitudAsync: recorrido de arriba, misma autorización
+          RA/WF no toman respuesta opcional para identidad del seguimiento
+          no usa ID_RUTA_WF/ID_TAREA_WF/GABINETE/ID_IMAGEN de ra_respuesta_radicado
+          revalida inventario, ACL y observaciones; CAS y fencing antes del commit
+    éxito -> contexto confirmado; lease liberado y siguiente observación a60s
+    cancelación DEL worker -> propaga ANTES de clasificar/contar fallo; lease recuperable
+    otra excepción -> ObtenerCodigoReconciliacion recorre StorageProcessingException
+      ACTOR_REVOCADO/SOL_CTX_FORBIDDEN/SOL_CTX_NOT_FOUND/
+      GD_DOCUMENT_CONTEXT_NOT_FOUND/GD_DOCUMENT_CONTEXT_FORBIDDEN -> revocado=true
+      resto -> revocado=false, fallo reintentable
+      -> RegistrarFalloAsync(ambito,trabajo,revocado,ct), transacción:
+         propietario/ciclo/lease inválidos? -> false, sin mutar
+         reserva vigente -> retry_count+1, sin mensaje privado, liberar lease
+         revocado O retry>=5?
+           NO -> evento pending, próximo intento+60s
+           SI -> InvalidarContextoSeguimientoAsync en LA MISMA transacción:
+             auditar referencias, desvincular y stale asociaciones, quitar refs activas
+             contexto stale, inventory_complete=false, source_hash=null, revisión+1
+             checkpoint atómico; motivo access_revoked O reconciliation_failed
+             evento failed, sin reintento automático
+         error de persistencia -> rollback, propaga al host; lease original recuperable
+      log controlado; finally limpia HttpContext en éxito/rechazo/cancelación
+  retorna cantidad procesada. No escanea contextos históricos no admitidos.
+
+[Salida del proceso de fondo]
+  No tiene código HTTP. Produce contexto/proyección/eventos/checkpoint y logs seguros.
+  Ante nueva indexación autorizada se puede reactivar seguimiento failed.
+  La lectura común de texto vuelve a autorizar y verifica versión/archivos.
+
+[Evidencia real vigente]
+  contexto30, evento254: lease abandonado recuperado por host existente; ready2docs
+  9701:1página/404caracteres;9702:4páginas/10502caracteres;5fragmentos totales
+  OCR141 y páginas1-4 comprobados por SQL independiente; originales intactos.
+  Detalle/contratos/entradas/salidas/tablas:21-Admision-Y-Reconciliacion.md.
+
+PERFILES POR PROCESADOR — INCREMENTO AUTORIZADO
+
+[Cliente administrativo autenticado]
+  PUT /api/document-processing/storage/policy
+  UpdateStorageProcessingPolicyRequestDto:
+    mode,profileKey,maxBytes,maxPages,expectedRevision y gabinete opcional
+  Sin alias/conexión/ruta privada/ProcessorType enviado por el cliente.
+  |
+  v
+[JWT + autorización administrativa existentes + StorageProcessingHttpBoundaryAttribute]
+  no autenticado -> HTTP401; sin capacidad Configurar -> HTTP403
+  binding/selector privado inválido -> HTTP400 STORAGE_PROCESSING_POLICY_INVALID
+  un rechazo previo no ejecuta la acción.
+  |
+  v
+[StorageProcessingController.ActualizarPoliticaAsync(request,token)]
+  -> administration.ActualizarPoliticaAsync(request,HttpContext.TraceIdentifier,token)
+     StorageProcessingAdministrationService conserva validación/ámbito del servidor,
+     gabinete acreditado, expectedRevision y guardado optimista/auditoría.
+  -> ResolverPoliticaAsync(scope,basis,cabinet,token)
+     clave = cabinet.ProfileKey ?? basis.ProfileKey
+     política habilitada? NO -> resolver puro sin catálogo
+     SI -> reads.ConsultarPerfilConfiguradoAsync(scope,clave,token) [OCR histórico]
+       perfil OCR existe? SI -> motor OCR + policyResolver.Resolve(...)
+       NO -> reads.ConsultarPerfilOfficeConfiguradoAsync(scope,clave,token)
+          -> reads.ConsultarMotorOfficeConfiguradoAsync(scope,perfil.EngineConfigId,token)
+          -> policyResolver.ResolverPoliticaOffice(basis,cabinet,perfil,motor)
+     lecturas Office: StorageProcessingAdministrativeReadRepository, sesión común
+       filtros parametrizados por profile_key o id, tablas existentes
+       ra_office_profile_config y ra_office_engine_config
+  |
+  +-- Perfil/motor inválido -> HTTP400 STORAGE_PROCESSING_PROFILE_INVALID en PUT
+  +-- Conflicto expectedRevision -> HTTP409 del contrato existente
+  +-- Fallo técnico de catálogo -> HTTP500 STORAGE_PROCESSING_REQUEST_FAILED
+  '-- Guardado válido -> HTTP200 AppResponses<StorageProcessingPolicyDto>
+       ProyectarPolitica conserva DTO público; ProcessorType no se expone.
+       La frontera conserva RequestId, causa interna y diagnóstico sanitizado.
+       Serialización después del retorno de Controller; no ejecuta extractor.
+
+[Admisión/preparación de documento autorizado — NO HTTP]
+  StorageProcessingBackfillPreparation.PrepareAsync(scope,operation,documentId,token)
+    acredita identidad canónica/ruta/carpeta, rechaza reparse/temp/incompleto,
+    exige conjunto físico y XML y conserva límites físicos/canónicos existentes.
+  StorageProcessingAdmissionService.PrepareAsync / ConfirmAsync / ReconcileAsync
+    usa ResolverPoliticaDocumentoAsync o ConfirmarAdmisionDocumentoAsync,
+    sin ejecutar extracción en la confirmación HTTP de almacenamiento.
+  Ambas rutas -> SeleccionPerfilProcesamientoAlmacenamiento.ResolverPoliticaPorFormatoAsync
+    (ambito,extension,politicaBase,politicaGabinete,perfilesOcr,perfilesOffice,politicas,ct)
+    cancelación -> propaga; deshabilitado -> política sin consultas de catálogo.
+    normaliza extensión -> DocumentProcessingService.SelectProcessor(formato)
+    |
+    +-- OFFICE:
+    |   repositorio Office o clave ausentes -> STORAGE_PROCESSING_PROFILE_INVALID
+    |   GetActiveProfileAsync(alias,formato,clave) -> GetActiveEngineAsync(alias,id)
+    |   DOC/RTF/XLS/PPT requieren EnableLegacyConversion; no se fabrican capacidades
+    |   que el worker existente no tenga para esos formatos.
+    |   ResolverPoliticaOffice: herencia/ámbito/límites + perfil/motor no nulos,
+    |     activos, misma clave/relación, extracción habilitada, MaxChars/cupo>0
+    |     inválido -> STORAGE_PROCESSING_PROFILE_INVALID
+    |   válido -> ProcessorType=OFFICE + CalcularVersionPerfilOffice(...)
+    |     dominio storage-office-profile-v1, perfil/motor/límites canonizados.
+    |     MaxConvertedFileBytes es límite de conversión, no límite de entrada.
+    '-- OCR: GetActiveProfileAsync(alias,sourceKind,formato,clave) + motor OCR
+        Resolve(...) conserva ProfileVersion y límites históricos.
+        ProcessorType=null se omite del JSON; snapshot histórico conserva forma.
+    clave de familia incompatible -> rechazo, sin fallback ni perfil ficticio.
+
+[Despacho de la intención persistida]
+  StorageProcessingDispatcher.RunPageAsync(alias,afterId,token)
+    -> ResolverPoliticaIntencionAsync(identity,row,token)
+       pausa/deshabilitado: permite observar hijos ya confirmados sin admitir otros
+       habilitado: catálogo por formato; perfil inválido conserva snapshot para
+       reconciliar, pero no autoriza crear hijos con configuración inválida.
+    -> StorageProcessingDispatchRepository.ClaimAsync(...)
+       candidato/snapshot -> ConsultarProcesadorIntencion
+       -> BloquearPerfilProcesamientoAsync(sesion,clave,procesador)
+          OFFICE: FOR UPDATE perfil Office antes de motor Office
+          null/OCR: catálogo OCR histórico; desconocido: rechazo
+       -> CoincidePoliticaPerfilAsync: revisiones/pausa/clave/familia/huella/límites
+       revalida intención, lease/revisión/plazo/ocupación y cupo del perfil.
+       no candidato válido -> null/espera o rechazo controlado, según condición.
+    -> flujo existente de claim/heartbeat/manifest/fuente física
+       -> StorageProcessingJobFactory.CreateAsync(claim,file,ct) cuando corresponde
+          configuración Office pide RequestedProfileKey=claim.Intent.ProfileKey
+          -> StorageProcessingDispatchRepository.CreateAsync(...,parent,ocr,office,ct)
+             transacción: bloqueo, política, lease, versión y cupo nuevamente
+             hijo Office debe tener el perfil y huella de la intención.
+             padre/hijo/despacho se confirman juntos; replay reutiliza confirmados.
+       RetryFailedChildAsync: IDs existentes, timeout recuperable/límite/backoff,
+         bloqueo/propietario/versión/cupo vigentes; no borra historial.
+       cambio físico/reparse -> obsoleto; falta de cupo/política cambiada -> espera;
+       otros errores se clasifican por el flujo previo. Sin código HTTP en fondo.
+
+[Worker Office existente]
+  OfficeWorkerHostedService -> coordinador/procesador Office existentes
+    -> OfficeTextExtractor -> OfficeLegacyConverter -> conversor histórico DOC
+       extrae texto real con calidad/límites, artefacto y chunks existentes.
+    -> servicio de conversión existente -> LibreOfficeDocumentConverter.ConvertAsync
+       valida ejecutable y destino, crea perfil temporal único/corto del sistema
+       fuera del árbol profundo de artefactos (evita MAX_PATH probado).
+       ResolveExecutablePath usa soffice.com junto al soffice.exe configurado.
+       Process directo/ArgumentList/headless/ventana oculta/salidas concurrentes.
+       timeout -> mata árbol propio -> OFFICE_CONVERSION_TIMEOUT;
+       cancelación del llamador -> mata árbol propio, espera y propaga cancelación;
+       salida no válida o artefacto ausente -> OFFICE_CONVERSION_FAILED,
+         conserva fallback PDF/A histórico solo donde ya corresponde.
+       salida válida -> resultado con MIME/archivo derivado real.
+       finally limpia solo el perfil propio; fallo de limpieza no oculta causa.
+    -> ra_office_job/artifact/text_chunk, padre común ready e intención completed.
+    -> reconciliador de solicitud del host existente: autorización/listado/ACL,
+       referencias/versiones, CAS/fencing/checkpoint y seguimiento ya descritos.
+
+[Resultados reales del incremento de perfiles, snapshot conservado en26]
+  Office8019: backfill27,intención24,padre248,Office89,contexto38,asociación61,
+    1fragmento/2717caracteres, pageNumber=null (sin página física inventada).
+    5casos/10HTTP,lease recuperado automáticamente,replay y política apagada.
+  OCR9701/9702: contexto39,OCR143 multipágina,páginas1–4 por SQL,
+    5casos/16HTTP,índice automático y reutilización sin nuevos trabajos.
+  Política restaurada,hosts propios detenidos,filas anteriores/originales intactos.
+  SQL de consulta Office: ../Sql/consulta-office-8019.sql.
+  Entradas/salidas/tablas/comandos/hashes:26-Resultado-Perfiles-Office-Y-Regresion.md.
+  604pruebas aprobadas,0fallos,59guardas omitidas; LEG112 local aprobado.
+  Este resultado histórico precede la aceptación multiarchivo descrita abajo.
+
+===============================================================================
+INCREMENTO VIGENTE: ACOMPAÑANTES NUMÉRICOS DE CUATRO/CINCO DÍGITOS
+===============================================================================
+[Admisión y backfill de documento real]
+  StorageProcessingBackfillPreparation.PrepareAsync(identity,policy,token)
+    -> ordena archivos usando
+       StorageProcessingPhysicalManifest.EsArchivoAcompananteNumerado(nombreArchivo)
+       ¿Extensión de cuatro o cinco dígitos ASCII?
+         SI -> acompañante; se ordena después del principal con extensión real.
+         NO -> principal/otro formato; conserva validaciones existentes.
+    -> catálogo por formato y snapshot/manifiesto completo; no deduce páginas.
+
+[Dispatcher con reserva vigente: antes de crear/ejecutar hijos]
+  StorageProcessingPhysicalManifest.VerifyAsync(snapshot,root,paths,token)
+    -> valida identidad, directorio, XML, ficheros, tamaños, hashes y reparse.
+    -> EsArchivoAcompananteNumerado también detecta archivos extra de5dígitos.
+       ¿Conjunto cambiado, archivo/XML faltante o acompañante extra?
+         SI -> STORAGE_PROCESSING_PHYSICAL_CHANGED; sin éxito supuesto.
+         NO -> continuar con archivo acreditado.
+  StorageProcessingFileSourceResolver.ResolveAsync(claim,file,token)
+    -> snapshot/versión, ordinal/identidad/hash/tamaño, límite y ruta segura.
+    -> ¿EsArchivoAcompananteNumerado(file.LogicalFileId)?
+       SI -> DetectNumberedFormatAsync(input,token), leyendo firma física.
+       NO -> extensión existente.
+    -> copia compartida en .docproc-input/<identidad>/input.<formato acreditado>.
+       ¿Existe caché con contenido divergente? -> rechazo; no sobrescribe.
+       ¿Firma/formato admitido? -> procesador existente, sin cambiar original.
+       Error o cancelación -> propagación/clasificación existente; no HTTP nuevo.
+
+[Workers OCR existentes -> resultado común -> índice de solicitud]
+  OCR148/150 low_quality y OCR149/151 ready; los cuatro generaron artefactos/chunks.
+    -> lector común permite recuperar artefactos disponibles por versión/referencia.
+    -> DisponibilidadPersistidaProcesamientoService exige estado por cada archivo.
+       ¿Todos los archivos ready con fragmentos? -> documento ready.
+       ¿Hay low_quality/cobertura incompleta con fragmentos? -> documento partial.
+    -> reconciliador habitual recupera lease del evento345, revalida actor/inventario,
+       actualiza asociaciones/referencias/contexto con CAS y checkpoint existentes.
+    -> contexto42 partial: encontrados2,ready0,partial2,pending0,failed0.
+    -> CORRESPO8258: TIF + .00000;2fragmentos/626caracteres.
+    -> CORRESPO8259: TIF + .00000;2fragmentos/425caracteres.
+    -> page_number=1 es local a cada archivo; no equivale a páginas globales1–2.
+    -> replay con política deshabilitada reutiliza trabajos y referencias.
+
+[Aceptación y evidencia vigente]
+  5casos/11HTTP reales; SQL independiente y limpieza aprobados; originales intactos.
+  611regresiones/0fallos/59guardas omitidas,47focales,LEG117;build sin errores.
+  121vistas inspeccionadas,visor y243hashes vigentes. Entradas/salidas/tablas/SQL en27.
+  Pendiente: invalidaciones reales9.9 y revisión final de commits/CI/reconstrucción.
+  Sin DDL, contrato HTTP nuevo, rebaja de calidad, publicación, merge ni cierre.
+
+[ACEPTACION30: EVENTOS DUPLICADOS/TARDIOS CON DATOS REALES]
+  Mismo indexador/repositorios; no hay endpoint nuevo ni cambio productivo.
+  JWT normal validado -> inventario/autorizacion actuales -> evento ya confirmado:
+    return actual.Contexto (revision5partial), incluso replay del evento pending/revision1.
+  Dos replays actuales + dos antiguos: mismas filas,fragmentos,eventos y checkpoint.
+  Repositorio con referencias reales + RevisionEsperada=1 frente a actual5:
+    SOLICITUD_CONTEXTO_REVISION_CONFLICTO -> rollback; sin evento ni cursor nuevo.
+  Contexto43,4fragmentos/1051caracteres. SQL independiente PASS,6casos/11HTTP.
+  No acredita reemplazo,borrado,desvinculacion ni revocacion de negocio.
+
+[CASO31: MUTACION AUTORIZADA CONTABIL16166]
+  Login141normal -> upload existente(init/chunk/complete) -> ReemplazoPdfController.Post
+    -> ReemplazoPdfService.ExecuteAsync -> ReemplazoPdfStorageReplacementExecutor.ExecuteAsync
+    -> respaldo/copia/hash -> RevalidateAfterMutationAsync (sin intencion previa: no-op)
+    -> logdocuarchi -> HTTP200.
+  DELETE16166/CONTABIL/PRODUCCION -> DeleteDocumentoController.EliminarDocumento
+    -> restricciones -> DeleteRadicadoInventarioRule: inventario22983/radicado presente
+    -> HTTP409 DELETE_RADICADO_INVENTORY_BLOCKED; no transaccion/fase fisica de borrado.
+  Upload/reemplazo original por la misma API -> HTTP200 -> SHA inicial yXML restaurados.
+  Dos auditorias,otros archivos intactos. Contexto645/HTTPinventoryComplete=false;
+  indexador no invocado,no se acredita invalidacion de referencias ni borrado efectivo.
+
+[PREFLIGHT32YBASELINE10077]
+  Login normal136/141 -> consulta de contextos completos10077y9701/9702.
+  AddStorageEngine -> IStorageDeleteRestrictionPipeline.EvaluateAsync ->12reglas reales.
+  Solo10077/141canDelete=true;136y9701/9702rechazados por propiedad.
+  No se invoca caso de uso/transaccion/fase fisica de DELETE en el preflight.
+  E2E baseline existente -> intencion33/padre263/OCR156 -> contexto44ready,
+  1fragmento/173caracteres/pagina1,originales intactos,SQL independiente aprobado.
+  Esta baseline yel preflight no acreditan invalidacion; mutacion10077pendiente de autorizacion.
+
+[CASO33: REEMPLAZO Y BORRADO REALES CORRESPO/10077]
+  Autorizacion exclusiva -> login normal141(mutacion)/136(lectura), baseline44ready.
+  Upload existente init -> chunk binario -> complete (tres HTTP200).
+  POST reemplazopdf: CORRESPO10077/WORKFLOW9/1142/radicado2600466700160
+    -> ReemplazoPdfController.Post -> ReemplazoPdfService.ExecuteAsync
+    -> ReemplazoPdfStorageReplacementExecutor.ExecuteAsync -> archivo/hash nuevo
+    -> RevalidateAfterMutationAsync -> intencion33obsolete -> auditoria57626 -> HTTP200.
+  IndexarContextoSolicitudAsync con136/preparacion deshabilitada
+    -> listado real completo:1documento -> disponibilidad excluida/policy_disabled
+    -> GuardarProyeccionAsync -> contexto44partial/revision6; version/ref null y0fragmentos.
+  DELETE10077?nombreGabinete=CORRESPO&sourceModule=WORKFLOW
+    -> DeleteDocumentoController.EliminarDocumento -> EliminarDocumentoUseCase.ExecuteAsync
+    -> pipeline real vuelve a evaluar restricciones: permite
+    -> orquestacion transaccional y borrado fisico -> auditoria57627 -> HTTP200.
+  ReconciliacionIndexacionSolicitudService.ReconciliarPendientesAsync(DA)
+    -> reserva durable373 -> actor actual desde base -> reconstruye principal interno
+    -> ReconciliarContextoSolicitudAsync -> resuelve/lista upstream:0documentos
+    -> GuardarProyeccionAsync -> asociacion72stale/Linked=false,0referencias,empty.
+  Lector productivo ConsultarContextoAsync filtra Linked=false ->0asociaciones vigentes.
+    -> Verificador inicial Single falla tras commit(empty/revision7); no es fallo de negocio.
+    -> Test corregido lee fila historica por SELECT con contexto/ambito/documento/gabinete.
+    -> Repite solo reconciliacion:1reserva real,sin forzar reloj/lease -> empty/revision8,
+       checkpoint8; repeticion inmediata no cambia revision; SQL independiente PASS.
+  PDF/XML y filas CORRESPO10077/produccion23367 ausentes; backups/otros archivos verificados.
+  OCR156ready/173caracteres/pagina1 permanece historico,sin referencias vigentes del indice.
+  8HTTP,132regresiones y6guardas aprobadas. Desvinculacion/revocacion reales pendientes.
+  Este disparador interno no acredita notificacion automatica del productor454.
+
+[PREPARACION34: DESVINCULACION/REVOCACION, NO E2E EJECUTADO]
+  Inspeccion SELECT de contextos1-44/CORRESPO ->19asociaciones con referencias.
+  Documento presente/ENLASE coincide ->ninguna desvinculacion previa acreditada.
+  Actor136 ->usuarioDA8 ->grupo4; CORRESPOsin fila de grupo ->permiso individual1.
+  CONTABILtiene permiso de grupo1 ->prevalece sobre individual0deDA8.
+  Actores194/196 ->radicadores76/78 ->GestionRespuesta0: no baseline autorizado.
+  Fuentes legacy ->editor de indice con sesion/guardas ->canal operativo por confirmar.
+  Sin URL/cuenta exclusiva apta ->no ejecutar mutacion ni presentar lectura como E2E.
+
+[CORRECCION DE ALCANCE34POR EL USUARIO]
+  URL/sesion/servicio legacy NO son dependencias del desarrollo ni de sus pruebas.
+  Runner existente ->servicios/repositorios/workers .NET ->base y documentos reales.
+  Concretar cambio explicito/acotado/reversible de relacion o permiso,
+  reconciliar y verificar indice/evento/checkpoint/restitucion. Sin otro E2E ejecutado.
+
+[CASO35: DESVINCULACION Y REVOCACION REALES EN .NET]
+  Login normal136/DA8 ->HTTP contexto200 ->baseline43partial/revision5,2docs/4refs.
+  Driver: UPDATE CORRESPO8259.ENLASE original->NULL (precondicion explicita,1fila).
+  HTTP contexto200 ->listado completo1doc8258.
+  ReconciliarPendientesAsync ->reserva358/actor actual ->ReconciliarContextoSolicitudAsync
+    ->GuardarProyeccionAsync ->43partial/revision6;8259stale/Linked=false;8258con2refs.
+  DML parametrizado restaura enlace ->IndexarContextoSolicitudAsync/evento nuevo
+    ->HTTP200 ->43partial/revision7,2docs/4FragmentId originales.
+  Driver: permiso individual CORRESPO/DA8 CONSULTA_IMAGEN1->0 (1fila,sin grupo sustituto).
+  HTTP contexto403 SOL_CTX_FORBIDDEN. Worker espera programacion durable real,
+    reconstruye actor ->revalida permiso actual ->rechazo ->RegistrarFalloAsync(revocado=true)
+    ->43stale/revision8/inventario incompleto,0refs/0docs visibles,
+      seguimiento358failed/SOLICITUD_INDEXACION_ACTOR_REVOCADO,checkpoint8.
+  DML restaura permiso0->1 ->IndexarContextoSolicitudAsync/evento nuevo
+    ->43partial/revision9,4FragmentId originales,checkpoint9,seguimiento pending.
+  HTTP200,SQL independiente PASS,6archivos por hash yfilas completas restituidas.
+  Dos reservas reales,replays inmediatos sin cambio,sin forzar reloj/lease ni nuevo OCR.
+  9.9COMPLETADA;58/65tareas. No certifica API productora ni notificacion454.

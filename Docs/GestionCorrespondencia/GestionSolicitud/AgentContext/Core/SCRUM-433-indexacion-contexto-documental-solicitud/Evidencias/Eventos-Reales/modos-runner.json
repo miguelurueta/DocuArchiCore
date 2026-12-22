@@ -1,0 +1,472 @@
+{
+  "status": "passed",
+  "recordedAtUtc": "2026-12-22T00:53:35.839Z",
+  "node": "v24.12.0",
+  "kind": "runner_dry_run_compatibility_not_e2e",
+  "passed": 7,
+  "runnerSha256": "1c9ab2790f08f5b826e210e51aa9eea92a37bc1ad0e34f6ffde9935443136b5b",
+  "cases": [
+    {
+      "name": "legacy509",
+      "status": "passed",
+      "connectionsOpened": false,
+      "mutationsExecuted": 0,
+      "plan": {
+        "issue": "SCRUM-509",
+        "runId": "scrum509-e2ed-007e14d65433432e9b2f0dfecf06ef0f",
+        "scope": "scrum509-e2ed-protocolo-9b2f0dfecf06ef0f",
+        "cabinet": "PROTOCOLO",
+        "documentIds": [
+          5006,
+          5007,
+          5008,
+          5009
+        ],
+        "database": "docuarchi",
+        "port": 3306,
+        "actor": 141,
+        "readers": [
+          136,
+          140
+        ],
+        "maximumDocuments": 4,
+        "batchSize": 1,
+        "maximumMinutes": 15,
+        "approvedPlanSha256": "a62e804598a38fec494f055f88ea0f872ee5618a8f5a6cdd3f804db2955aebba",
+        "approvalContext": "User: continua, after the concrete PROTOCOLO plan and authorization question; this is execution approval, not OpenSpec approval",
+        "commands": [
+          "policy",
+          "pause",
+          "one backfill with replay",
+          "one resume with replay",
+          "at most one retry with replay"
+        ],
+        "originals": "read only",
+        "schemaChanges": false,
+        "rbacChanges": false,
+        "workers": "owned API, OCR DA only; no other producers during the authorized window"
+      }
+    },
+    {
+      "name": "solicitud433",
+      "status": "passed",
+      "connectionsOpened": false,
+      "mutationsExecuted": 0,
+      "plan": {
+        "issue": "SCRUM-433",
+        "runId": "scrum433-e2ed-b432ae7a03644bd2b05bf508f130410b",
+        "scope": "scrum433-e2ed-b432ae7a03644bd2b05bf508f130410b",
+        "cabinet": "CORRESPO",
+        "documentIds": [
+          10077
+        ],
+        "database": "docuarchi",
+        "port": 3306,
+        "actor": 141,
+        "readers": [
+          136
+        ],
+        "maximumDocuments": 1,
+        "batchSize": 1,
+        "maximumMinutes": 15,
+        "approvedPlanSha256": "af9934877d07ba6d2cace99b587715d6d27f3ac3cf8068fb16841bc6e8dd86a0",
+        "approvalContext": "User: continua con la prueba completa; reuse existing E2E and real data.",
+        "commands": [
+          "own policy",
+          "indexer one-document admission",
+          "real worker",
+          "index reconciliation",
+          "idempotency",
+          "ready reuse with policy disabled"
+        ],
+        "originals": "read only",
+        "schemaChanges": false,
+        "rbacChanges": false,
+        "workers": "owned API, OCR DA only; no other producers during the authorized window",
+        "selection": {
+          "documentId": 10077,
+          "responseId": 767,
+          "actorId": 136,
+          "pages": 1,
+          "requirePageNumbers": true,
+          "request": {
+            "resolutionSource": "WORKFLOW",
+            "radicado": "2600466700160",
+            "idRutaWorkflow": 9,
+            "idTareaWorkflow": 1142,
+            "idRespuestaRadicado": 767
+          },
+          "radicado": "2600466700160",
+          "cabinet": "CORRESPO",
+          "profileKey": "pdf-scanned-or-corrupt-default",
+          "engineId": 1,
+          "provider": "OcrMyPdfLocal",
+          "originalFiles": [
+            {
+              "name": "DIG00010077.pdf",
+              "size": 1266,
+              "sha256": "ee04845438bd9d8670a3a3f21f53d0dc071f6b6483b235c8e28f45a033d1d299"
+            },
+            {
+              "name": "FXL00010077.xml",
+              "size": 774,
+              "sha256": "2c2c6eaa305fa6ece61e28af6a0c9d782bc63d4efbddff5c2731787adf7b66bc"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "office433",
+      "status": "passed",
+      "connectionsOpened": false,
+      "mutationsExecuted": 0,
+      "plan": {
+        "issue": "SCRUM-433",
+        "runId": "scrum433-e2ed-84d2e00dadc04717a5be39fb2ec06b51",
+        "scope": "scrum433-e2ed-84d2e00dadc04717a5be39fb2ec06b51",
+        "cabinet": "CORRESPO",
+        "documentIds": [
+          8019
+        ],
+        "database": "docuarchi",
+        "port": 3306,
+        "actor": 141,
+        "readers": [
+          136
+        ],
+        "maximumDocuments": 1,
+        "batchSize": 1,
+        "maximumMinutes": 15,
+        "approvedPlanSha256": "9300a53f51562a69fba599607644b06bc5a54e0c7a22e0bd2874d141866090d3",
+        "approvalContext": "User: continua con la prueba, after authenticated discovery of CORRESPO8019; original read-only, no DDL or business permission changes.",
+        "commands": [
+          "own policy",
+          "indexer one-document admission",
+          "real worker",
+          "index reconciliation",
+          "idempotency",
+          "ready reuse with policy disabled"
+        ],
+        "originals": "read only",
+        "schemaChanges": false,
+        "rbacChanges": false,
+        "workers": "owned API, Office DA only; same common dispatcher/backfill, no OCR host",
+        "selection": {
+          "documentId": 8019,
+          "processor": "OFFICE",
+          "legacyPageCount": 1,
+          "originalFiles": [
+            {
+              "name": "DIG00008019.DOC",
+              "size": 292864,
+              "sha256": "3d9348d3bbdfc1a24da1f1c2c5054e963690f704ff3a4c7412f4ab9867e599cd"
+            },
+            {
+              "name": "FXL00008019.xml",
+              "size": 1000,
+              "sha256": "33d5fd0971a3fa3b77ff1db87b4593dd611c0decca55fa5d1df3247bd6626e4f"
+            }
+          ],
+          "responseId": null,
+          "actorId": 136,
+          "requirePageNumbers": false,
+          "automaticReconciliation": true,
+          "radicado": "1700456703153",
+          "cabinet": "CORRESPO",
+          "profileKey": "legacy-office-conversion-default",
+          "engineId": 3,
+          "provider": "LibreOfficeHeadless",
+          "officeProfileKey": "legacy-office-conversion-default",
+          "officeEngineId": 3,
+          "officeProvider": "LibreOfficeHeadless",
+          "request": {
+            "resolutionSource": "WORKFLOW",
+            "radicado": "1700456703153",
+            "idRutaWorkflow": 9,
+            "idTareaWorkflow": 505,
+            "workflowAccessMode": "WORKFLOW_INBOX"
+          },
+          "notes": "Office policy explicitly selects the existing Office profile and engine3. OCR profiles remain unchanged. Original DOC/XML are verified by hash. legacyPageCount is cabinet metadata, not proven physical Office page."
+        }
+      }
+    },
+    {
+      "name": "multiarchivo433",
+      "status": "passed",
+      "connectionsOpened": false,
+      "mutationsExecuted": 0,
+      "plan": {
+        "issue": "SCRUM-433",
+        "runId": "scrum433-e2ed-c4ad1c47803a4857b9e1d121cb86256c",
+        "scope": "scrum433-e2ed-c4ad1c47803a4857b9e1d121cb86256c",
+        "cabinet": "CORRESPO",
+        "documentIds": [
+          8258,
+          8259
+        ],
+        "database": "docuarchi",
+        "port": 3306,
+        "actor": 141,
+        "readers": [
+          136
+        ],
+        "maximumDocuments": 2,
+        "batchSize": 1,
+        "maximumMinutes": 15,
+        "approvedPlanSha256": "d5393a23fdb6f5a53b8eddb8e10fd01c5dcb6b1a62ba77420d629bc087e029d9",
+        "approvalContext": "User: continua con la prueba completa; reuse existing E2E and real data.",
+        "commands": [
+          "own policy",
+          "indexer one-document admission",
+          "real worker",
+          "index reconciliation",
+          "idempotency",
+          "ready reuse with policy disabled"
+        ],
+        "originals": "read only",
+        "schemaChanges": false,
+        "rbacChanges": false,
+        "workers": "owned API, OCR DA only; no other producers during the authorized window",
+        "selection": {
+          "documentId": 8258,
+          "pages": 2,
+          "legacyPageCount": 2,
+          "expectedManifestFiles": 2,
+          "originalFiles": [
+            {
+              "name": "DIG00008258.00000",
+              "size": 64756,
+              "sha256": "7bd5d8fc4cd5d015933391a6071d0bcbd055a5790d2931a82ee34fed9dc6563b"
+            },
+            {
+              "name": "DIG00008258.TIF",
+              "size": 7354,
+              "sha256": "567a0ed07ce82dbc2678a2282faeab267e965f4c5e0984a62da67e88f8dc4dca"
+            },
+            {
+              "name": "FXL00008258.xml",
+              "size": 914,
+              "sha256": "bfc42add29ac866479af487b18181d7c90433d7ec83b3ec45ea1dbd5789fb7c1"
+            }
+          ],
+          "multiFile": true,
+          "processor": "OCR",
+          "responseId": null,
+          "actorId": 136,
+          "requirePageNumbers": false,
+          "automaticReconciliation": true,
+          "radicado": "1800466703200",
+          "cabinet": "CORRESPO",
+          "profileKey": "image-raster-default",
+          "engineId": 2,
+          "provider": "TesseractLocal",
+          "documents": [
+            {
+              "documentId": 8258,
+              "pages": 2,
+              "legacyPageCount": 2,
+              "expectedManifestFiles": 2,
+              "originalFiles": [
+                {
+                  "name": "DIG00008258.00000",
+                  "size": 64756,
+                  "sha256": "7bd5d8fc4cd5d015933391a6071d0bcbd055a5790d2931a82ee34fed9dc6563b"
+                },
+                {
+                  "name": "DIG00008258.TIF",
+                  "size": 7354,
+                  "sha256": "567a0ed07ce82dbc2678a2282faeab267e965f4c5e0984a62da67e88f8dc4dca"
+                },
+                {
+                  "name": "FXL00008258.xml",
+                  "size": 914,
+                  "sha256": "bfc42add29ac866479af487b18181d7c90433d7ec83b3ec45ea1dbd5789fb7c1"
+                }
+              ]
+            },
+            {
+              "documentId": 8259,
+              "pages": 2,
+              "legacyPageCount": 2,
+              "expectedManifestFiles": 2,
+              "originalFiles": [
+                {
+                  "name": "DIG00008259.00000",
+                  "size": 64360,
+                  "sha256": "3acc3ccafdb2d6d7ce174ccfe1fc05186411b1877af46bdc0224fb23c10ecb57"
+                },
+                {
+                  "name": "DIG00008259.TIF",
+                  "size": 6750,
+                  "sha256": "67a26edebca80db5029afa1746327bf71ac45b7a884ed86e8bcaf0ad63d33ec4"
+                },
+                {
+                  "name": "FXL00008259.xml",
+                  "size": 905,
+                  "sha256": "8843e8bae47e8c7ec169119100ea60b41258f1d6d99bc20fb2b95eb86289549f"
+                }
+              ]
+            }
+          ],
+          "request": {
+            "resolutionSource": "WORKFLOW",
+            "radicado": "1800466703200",
+            "idRutaWorkflow": 9,
+            "idTareaWorkflow": 555,
+            "workflowAccessMode": "WORKFLOW_INBOX"
+          },
+          "notes": "Datos existentes sin modificar. Cada documento contiene un TIF y un acompañante numerado de cinco dígitos. PAG es metadata legacy; no se infiere página global de la extensión. Se valida conjunto completo y referencias por archivo. La ejecución real previa observó low_quality en cada TIF principal y ready en su acompañante. Se exige contexto partial/ready=0 y no se alteran umbrales para forzar ready.",
+          "expectedAvailability": "partial"
+        }
+      }
+    },
+    {
+      "name": "eventos433",
+      "status": "passed",
+      "connectionsOpened": false,
+      "mutationsExecuted": 0,
+      "plan": {
+        "issue": "SCRUM-433",
+        "runId": "scrum433-e2ed-358a03e9ef5a4d1e8600903ff78beaab",
+        "scope": "scrum433-e2ed-358a03e9ef5a4d1e8600903ff78beaab",
+        "cabinet": "CORRESPO",
+        "documentIds": [
+          8258,
+          8259
+        ],
+        "database": "docuarchi",
+        "port": 3306,
+        "actor": 141,
+        "readers": [
+          136
+        ],
+        "maximumDocuments": 2,
+        "batchSize": 1,
+        "maximumMinutes": 15,
+        "approvedPlanSha256": "900b394bf0bb3323c155ded87de569b71f6e5ed1d5fabd036c89b7cf67229d38",
+        "approvalContext": "User: continua con la prueba completa; reuse existing E2E and real data.",
+        "commands": [
+          "own policy",
+          "indexer one-document admission",
+          "real worker",
+          "index reconciliation",
+          "idempotency",
+          "ready reuse with policy disabled",
+          "duplicate and delayed real projection events",
+          "stale projection CAS rejection with unchanged checkpoint"
+        ],
+        "originals": "read only",
+        "schemaChanges": false,
+        "rbacChanges": false,
+        "workers": "owned API, OCR DA only; no other producers during the authorized window",
+        "selection": {
+          "documentId": 8258,
+          "pages": 2,
+          "legacyPageCount": 2,
+          "expectedManifestFiles": 2,
+          "originalFiles": [
+            {
+              "name": "DIG00008258.00000",
+              "size": 64756,
+              "sha256": "7bd5d8fc4cd5d015933391a6071d0bcbd055a5790d2931a82ee34fed9dc6563b"
+            },
+            {
+              "name": "DIG00008258.TIF",
+              "size": 7354,
+              "sha256": "567a0ed07ce82dbc2678a2282faeab267e965f4c5e0984a62da67e88f8dc4dca"
+            },
+            {
+              "name": "FXL00008258.xml",
+              "size": 914,
+              "sha256": "bfc42add29ac866479af487b18181d7c90433d7ec83b3ec45ea1dbd5789fb7c1"
+            }
+          ],
+          "multiFile": true,
+          "processor": "OCR",
+          "responseId": null,
+          "actorId": 136,
+          "requirePageNumbers": false,
+          "automaticReconciliation": true,
+          "radicado": "1800466703200",
+          "cabinet": "CORRESPO",
+          "profileKey": "image-raster-default",
+          "engineId": 2,
+          "provider": "TesseractLocal",
+          "documents": [
+            {
+              "documentId": 8258,
+              "pages": 2,
+              "legacyPageCount": 2,
+              "expectedManifestFiles": 2,
+              "originalFiles": [
+                {
+                  "name": "DIG00008258.00000",
+                  "size": 64756,
+                  "sha256": "7bd5d8fc4cd5d015933391a6071d0bcbd055a5790d2931a82ee34fed9dc6563b"
+                },
+                {
+                  "name": "DIG00008258.TIF",
+                  "size": 7354,
+                  "sha256": "567a0ed07ce82dbc2678a2282faeab267e965f4c5e0984a62da67e88f8dc4dca"
+                },
+                {
+                  "name": "FXL00008258.xml",
+                  "size": 914,
+                  "sha256": "bfc42add29ac866479af487b18181d7c90433d7ec83b3ec45ea1dbd5789fb7c1"
+                }
+              ]
+            },
+            {
+              "documentId": 8259,
+              "pages": 2,
+              "legacyPageCount": 2,
+              "expectedManifestFiles": 2,
+              "originalFiles": [
+                {
+                  "name": "DIG00008259.00000",
+                  "size": 64360,
+                  "sha256": "3acc3ccafdb2d6d7ce174ccfe1fc05186411b1877af46bdc0224fb23c10ecb57"
+                },
+                {
+                  "name": "DIG00008259.TIF",
+                  "size": 6750,
+                  "sha256": "67a26edebca80db5029afa1746327bf71ac45b7a884ed86e8bcaf0ad63d33ec4"
+                },
+                {
+                  "name": "FXL00008259.xml",
+                  "size": 905,
+                  "sha256": "8843e8bae47e8c7ec169119100ea60b41258f1d6d99bc20fb2b95eb86289549f"
+                }
+              ]
+            }
+          ],
+          "request": {
+            "resolutionSource": "WORKFLOW",
+            "radicado": "1800466703200",
+            "idRutaWorkflow": 9,
+            "idTareaWorkflow": 555,
+            "workflowAccessMode": "WORKFLOW_INBOX"
+          },
+          "notes": "Datos existentes sin modificar. Cada documento contiene un TIF y un acompañante numerado de cinco dígitos. PAG es metadata legacy; no se infiere página global de la extensión. Se valida conjunto completo y referencias por archivo. La ejecución real previa observó low_quality en cada TIF principal y ready en su acompañante. Se exige contexto partial/ready=0 y no se alteran umbrales para forzar ready.",
+          "expectedAvailability": "partial"
+        },
+        "eventReplayPlan": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/30-Aceptacion-Eventos-Duplicados-Y-Tardios.md"
+      }
+    },
+    {
+      "name": "rechazo---verificar-eventos",
+      "status": "passed",
+      "expectedExit": 1,
+      "connectionsOpened": false,
+      "mutationsExecuted": 0
+    },
+    {
+      "name": "rechazo---scrum433---office---verificar-eventos",
+      "status": "passed",
+      "expectedExit": 1,
+      "connectionsOpened": false,
+      "mutationsExecuted": 0
+    }
+  ]
+}

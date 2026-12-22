@@ -1,0 +1,135 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/accout/ValidaUserAplicacion",
+    "body": {
+      "IdEmpresa": 2,
+      "IdModulo": 12,
+      "User": "[OMITIDO]",
+      "Password": "[OMITIDO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+    "actorId": 141,
+    "requestId": "scrum433-m16166-ef8141fd116748dda2bb6ecac5061699-1",
+    "body": {
+      "resolutionSource": "RADICACION",
+      "radicado": "2600466700019",
+      "tipo": "entrante"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/gestor-documental/documentos/reemplazopdf/upload-temporal/init",
+    "actorId": 141,
+    "requestId": "scrum433-m16166-ef8141fd116748dda2bb6ecac5061699-2",
+    "body": {
+      "NombreOriginal": "scrum433-16166.pdf",
+      "TamanoBytes": 310,
+      "Extension": ".pdf",
+      "HashSha256Esperado": "655ca01875a6d4388d8151be5e6975a5ecc39811997d2cead5be0d5ecc9fc3e5",
+      "NumeroChunks": 1
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_621fb32be96d48649abf9c784b3d816f/af_28dbc4fc4ea54679846587cf09d9438f.pdf/chunk/0",
+    "actorId": 141,
+    "requestId": "scrum433-m16166-ef8141fd116748dda2bb6ecac5061699-3",
+    "body": {
+      "binary": true,
+      "bytes": 310,
+      "sha256": "655ca01875a6d4388d8151be5e6975a5ecc39811997d2cead5be0d5ecc9fc3e5"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_621fb32be96d48649abf9c784b3d816f/af_28dbc4fc4ea54679846587cf09d9438f.pdf/complete",
+    "actorId": 141,
+    "requestId": "scrum433-m16166-ef8141fd116748dda2bb6ecac5061699-4",
+    "body": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/gestor-documental/documentos/reemplazopdf",
+    "actorId": 141,
+    "requestId": "scrum433-m16166-ef8141fd116748dda2bb6ecac5061699-5",
+    "body": {
+      "NombreGabinete": "CONTABIL",
+      "IdDocumento": 16166,
+      "RutaTemporalId": "usr_141_621fb32be96d48649abf9c784b3d816f",
+      "ArchivoTemporalId": "af_28dbc4fc4ea54679846587cf09d9438f.pdf",
+      "ModuloRegistro": "PRODUCCION",
+      "Radicado": "2600466700019",
+      "Motivo": "Aceptacion real SCRUM433 reemplazo",
+      "DescOp": "SCRUM433_E2E_REEMPLAZO"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+    "actorId": 141,
+    "requestId": "scrum433-m16166-ef8141fd116748dda2bb6ecac5061699-6",
+    "body": {
+      "resolutionSource": "RADICACION",
+      "radicado": "2600466700019",
+      "tipo": "entrante"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/gestor-documental/eliminar-documento/16166?nombreGabinete=CONTABIL&sourceModule=PRODUCCION",
+    "actorId": 141,
+    "requestId": "scrum433-m16166-ef8141fd116748dda2bb6ecac5061699-7",
+    "body": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/gestor-documental/documentos/reemplazopdf/upload-temporal/init",
+    "actorId": 141,
+    "requestId": "scrum433-m16166-ef8141fd116748dda2bb6ecac5061699-8",
+    "body": {
+      "NombreOriginal": "scrum433-16166.pdf",
+      "TamanoBytes": 231,
+      "Extension": ".pdf",
+      "HashSha256Esperado": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467",
+      "NumeroChunks": 1
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_1c6a72e4e94f443fab0267f94f121598/af_7c49f4047adf4eabad167242bc4d4e8f.pdf/chunk/0",
+    "actorId": 141,
+    "requestId": "scrum433-m16166-ef8141fd116748dda2bb6ecac5061699-9",
+    "body": {
+      "binary": true,
+      "bytes": 231,
+      "sha256": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_1c6a72e4e94f443fab0267f94f121598/af_7c49f4047adf4eabad167242bc4d4e8f.pdf/complete",
+    "actorId": 141,
+    "requestId": "scrum433-m16166-ef8141fd116748dda2bb6ecac5061699-10",
+    "body": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/gestor-documental/documentos/reemplazopdf",
+    "actorId": 141,
+    "requestId": "scrum433-m16166-ef8141fd116748dda2bb6ecac5061699-11",
+    "body": {
+      "NombreGabinete": "CONTABIL",
+      "IdDocumento": 16166,
+      "RutaTemporalId": "usr_141_1c6a72e4e94f443fab0267f94f121598",
+      "ArchivoTemporalId": "af_7c49f4047adf4eabad167242bc4d4e8f.pdf",
+      "ModuloRegistro": "PRODUCCION",
+      "Radicado": "2600466700019",
+      "Motivo": "Aceptacion real SCRUM433 restauracion",
+      "DescOp": "SCRUM433_E2E_RESTAURACION"
+    }
+  }
+]

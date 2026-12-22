@@ -1,0 +1,84 @@
+{
+  "recordedAtUtc": "2026-12-20T01:35:39.402Z",
+  "databaseWrites": false,
+  "DA": [
+    {
+      "query": "SELECT id_Remit_Dest_Int,Relacion_Id_Usuario_Radicacion,Relacion_Workflow FROM remit_dest_interno WHERE id_Remit_Dest_Int=136",
+      "rows": [
+        {
+          "id_Remit_Dest_Int": 136,
+          "Relacion_Id_Usuario_Radicacion": 30,
+          "Relacion_Workflow": 139
+        }
+      ]
+    },
+    {
+      "query": "SELECT r.consecutivo_radicado,r.id_usuario_radicado,t.tipo_tramite_entrante_saliente,t.nombre_gabinete_workflow FROM ra_rad_estados_modulo_radicacion r INNER JOIN tipo_doc_entrante t ON t.id_Tipo_Doc_Entrante=r.tipo_doc_entrante_id_Tipo_Doc_Entrante WHERE r.consecutivo_radicado='2600466700062' AND r.id_usuario_radicado=30",
+      "rows": []
+    }
+  ],
+  "WF": [
+    {
+      "query": "SELECT INICIO_TAREAS_WORKFLOW_ID_TAREA,RADICADO,ID_GABINETE,estado_modulo_radicado FROM DAT_ADIC_TARCONTABILIDADCCV WHERE RADICADO IN ('2200466700090','2600466700062','2600466700160') ORDER BY INICIO_TAREAS_WORKFLOW_ID_TAREA",
+      "rows": [
+        {
+          "INICIO_TAREAS_WORKFLOW_ID_TAREA": 803,
+          "RADICADO": "2200466700090",
+          "ID_GABINETE": 15,
+          "estado_modulo_radicado": 1
+        },
+        {
+          "INICIO_TAREAS_WORKFLOW_ID_TAREA": 1142,
+          "RADICADO": "2600466700160",
+          "ID_GABINETE": 15,
+          "estado_modulo_radicado": 1
+        }
+      ]
+    },
+    {
+      "query": "SELECT etw.Inicio_Tareas_Workflow_id_Tarea,DAT.RADICADO,etw.id_actividad,etw.id_usuario,etw.ESTADO_TAREA,etw.ESTADO_ACTIVIDA_MODULO_RAD,CAST(etw.Fecha_Seleccion AS CHAR) AS Fecha_Seleccion,CAST(etw.Fecha_Fin AS CHAR) AS Fecha_Fin FROM estados_tarea_workflow etw JOIN DAT_ADIC_TARCONTABILIDADCCV DAT ON DAT.INICIO_TAREAS_WORKFLOW_ID_TAREA=etw.Inicio_Tareas_Workflow_id_Tarea WHERE DAT.RADICADO IN ('2200466700090','2600466700062','2600466700160') ORDER BY etw.Inicio_Tareas_Workflow_id_Tarea,etw.id_actividad LIMIT 100",
+      "rows": [
+        {
+          "Inicio_Tareas_Workflow_id_Tarea": 803,
+          "RADICADO": "2200466700090",
+          "id_actividad": 97,
+          "id_usuario": null,
+          "ESTADO_TAREA": 0,
+          "ESTADO_ACTIVIDA_MODULO_RAD": 0,
+          "Fecha_Seleccion": null,
+          "Fecha_Fin": null
+        },
+        {
+          "Inicio_Tareas_Workflow_id_Tarea": 803,
+          "RADICADO": "2200466700090",
+          "id_actividad": 116,
+          "id_usuario": 139,
+          "ESTADO_TAREA": 0,
+          "ESTADO_ACTIVIDA_MODULO_RAD": 0,
+          "Fecha_Seleccion": "2022-10-25 18:39:07",
+          "Fecha_Fin": "2022-10-25 18:39:07"
+        },
+        {
+          "Inicio_Tareas_Workflow_id_Tarea": 1142,
+          "RADICADO": "2600466700160",
+          "id_actividad": 91,
+          "id_usuario": 137,
+          "ESTADO_TAREA": 0,
+          "ESTADO_ACTIVIDA_MODULO_RAD": 0,
+          "Fecha_Seleccion": "2026-11-12 17:34:34",
+          "Fecha_Fin": "2026-11-12 17:35:27"
+        },
+        {
+          "Inicio_Tareas_Workflow_id_Tarea": 1142,
+          "RADICADO": "2600466700160",
+          "id_actividad": 116,
+          "id_usuario": 139,
+          "ESTADO_TAREA": 0,
+          "ESTADO_ACTIVIDA_MODULO_RAD": 0,
+          "Fecha_Seleccion": null,
+          "Fecha_Fin": null
+        }
+      ]
+    }
+  ]
+}

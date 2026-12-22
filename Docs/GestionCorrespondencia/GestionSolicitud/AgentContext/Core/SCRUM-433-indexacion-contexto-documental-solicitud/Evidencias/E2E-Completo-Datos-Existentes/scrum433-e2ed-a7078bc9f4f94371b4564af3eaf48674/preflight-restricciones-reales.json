@@ -1,0 +1,534 @@
+{
+  "cases": [
+    {
+      "documentId": 10077,
+      "actorId": 136,
+      "sourceModule": "WORKFLOW",
+      "canDelete": false,
+      "codes": [
+        "DELETE_FORBIDDEN_OWNER"
+      ],
+      "registeredRules": [
+        {
+          "name": "DeleteDocumentExistsRule",
+          "order": 10,
+          "code": "DELETE_NOT_FOUND"
+        },
+        {
+          "name": "DeleteAlreadyRemovedRule",
+          "order": 20,
+          "code": "DELETE_ALREADY_REMOVED"
+        },
+        {
+          "name": "DeleteSharedDocumentRule",
+          "order": 25,
+          "code": "DEL-BIZ-SHARED-ACTIVE"
+        },
+        {
+          "name": "DeleteProductionRadicadoRule",
+          "order": 27,
+          "code": "DEL-BIZ-PRODUCTION-RADICADO-ACTIVE"
+        },
+        {
+          "name": "DeleteOwnershipRule",
+          "order": 30,
+          "code": "DELETE_FORBIDDEN_OWNER"
+        },
+        {
+          "name": "DeleteDocuarchiGabinetePermissionRule",
+          "order": 35,
+          "code": "DELETE_FORBIDDEN_OWNER"
+        },
+        {
+          "name": "DeleteWorkflowStateRule",
+          "order": 40,
+          "code": "DELETE_WORKFLOW_BLOCKED"
+        },
+        {
+          "name": "DeleteRadicadoInventarioRule",
+          "order": 45,
+          "code": "DELETE_RADICADO_INVENTORY_BLOCKED"
+        },
+        {
+          "name": "DeleteExpedienteStateRule",
+          "order": 50,
+          "code": "DELETE_EXPEDIENTE_BLOCKED"
+        },
+        {
+          "name": "DeleteSignedDocumentRule",
+          "order": 55,
+          "code": "DELETE_SIGNED_DOCUMENT_BLOCKED"
+        },
+        {
+          "name": "DeleteSignedVersionsRule",
+          "order": 56,
+          "code": "DELETE_SIGNED_VERSIONS_BLOCKED"
+        },
+        {
+          "name": "DeleteSnapshotConsistencyRule",
+          "order": 60,
+          "code": "DELETE_SNAPSHOT_INCONSISTENT"
+        }
+      ],
+      "snapshot": {
+        "Disco": 2,
+        "Carpeta": 120,
+        "Paginas": 1,
+        "HasProduccionRecord": true,
+        "HasRadicadoRelacion": false,
+        "HasExpedienteLink": false,
+        "IsExpedienteClosed": false,
+        "IsSignedDocument": false,
+        "SignedVersionsCount": 0,
+        "HasSharedDocumentRelation": false,
+        "IsSharedDocumentRecordActive": false,
+        "IdTareaWorkflow": 1142,
+        "IsPrincipalDocument": false,
+        "HasReplacementCandidate": false,
+        "ReplacementDocumentId": 0
+      }
+    },
+    {
+      "documentId": 9701,
+      "actorId": 136,
+      "sourceModule": "WORKFLOW",
+      "canDelete": false,
+      "codes": [
+        "DELETE_FORBIDDEN_OWNER"
+      ],
+      "registeredRules": [
+        {
+          "name": "DeleteDocumentExistsRule",
+          "order": 10,
+          "code": "DELETE_NOT_FOUND"
+        },
+        {
+          "name": "DeleteAlreadyRemovedRule",
+          "order": 20,
+          "code": "DELETE_ALREADY_REMOVED"
+        },
+        {
+          "name": "DeleteSharedDocumentRule",
+          "order": 25,
+          "code": "DEL-BIZ-SHARED-ACTIVE"
+        },
+        {
+          "name": "DeleteProductionRadicadoRule",
+          "order": 27,
+          "code": "DEL-BIZ-PRODUCTION-RADICADO-ACTIVE"
+        },
+        {
+          "name": "DeleteOwnershipRule",
+          "order": 30,
+          "code": "DELETE_FORBIDDEN_OWNER"
+        },
+        {
+          "name": "DeleteDocuarchiGabinetePermissionRule",
+          "order": 35,
+          "code": "DELETE_FORBIDDEN_OWNER"
+        },
+        {
+          "name": "DeleteWorkflowStateRule",
+          "order": 40,
+          "code": "DELETE_WORKFLOW_BLOCKED"
+        },
+        {
+          "name": "DeleteRadicadoInventarioRule",
+          "order": 45,
+          "code": "DELETE_RADICADO_INVENTORY_BLOCKED"
+        },
+        {
+          "name": "DeleteExpedienteStateRule",
+          "order": 50,
+          "code": "DELETE_EXPEDIENTE_BLOCKED"
+        },
+        {
+          "name": "DeleteSignedDocumentRule",
+          "order": 55,
+          "code": "DELETE_SIGNED_DOCUMENT_BLOCKED"
+        },
+        {
+          "name": "DeleteSignedVersionsRule",
+          "order": 56,
+          "code": "DELETE_SIGNED_VERSIONS_BLOCKED"
+        },
+        {
+          "name": "DeleteSnapshotConsistencyRule",
+          "order": 60,
+          "code": "DELETE_SNAPSHOT_INCONSISTENT"
+        }
+      ],
+      "snapshot": {
+        "Disco": 2,
+        "Carpeta": 107,
+        "Paginas": 1,
+        "HasProduccionRecord": true,
+        "HasRadicadoRelacion": false,
+        "HasExpedienteLink": false,
+        "IsExpedienteClosed": false,
+        "IsSignedDocument": false,
+        "SignedVersionsCount": 0,
+        "HasSharedDocumentRelation": false,
+        "IsSharedDocumentRecordActive": false,
+        "IdTareaWorkflow": 0,
+        "IsPrincipalDocument": false,
+        "HasReplacementCandidate": false,
+        "ReplacementDocumentId": 0
+      }
+    },
+    {
+      "documentId": 9702,
+      "actorId": 136,
+      "sourceModule": "WORKFLOW",
+      "canDelete": false,
+      "codes": [
+        "DELETE_FORBIDDEN_OWNER"
+      ],
+      "registeredRules": [
+        {
+          "name": "DeleteDocumentExistsRule",
+          "order": 10,
+          "code": "DELETE_NOT_FOUND"
+        },
+        {
+          "name": "DeleteAlreadyRemovedRule",
+          "order": 20,
+          "code": "DELETE_ALREADY_REMOVED"
+        },
+        {
+          "name": "DeleteSharedDocumentRule",
+          "order": 25,
+          "code": "DEL-BIZ-SHARED-ACTIVE"
+        },
+        {
+          "name": "DeleteProductionRadicadoRule",
+          "order": 27,
+          "code": "DEL-BIZ-PRODUCTION-RADICADO-ACTIVE"
+        },
+        {
+          "name": "DeleteOwnershipRule",
+          "order": 30,
+          "code": "DELETE_FORBIDDEN_OWNER"
+        },
+        {
+          "name": "DeleteDocuarchiGabinetePermissionRule",
+          "order": 35,
+          "code": "DELETE_FORBIDDEN_OWNER"
+        },
+        {
+          "name": "DeleteWorkflowStateRule",
+          "order": 40,
+          "code": "DELETE_WORKFLOW_BLOCKED"
+        },
+        {
+          "name": "DeleteRadicadoInventarioRule",
+          "order": 45,
+          "code": "DELETE_RADICADO_INVENTORY_BLOCKED"
+        },
+        {
+          "name": "DeleteExpedienteStateRule",
+          "order": 50,
+          "code": "DELETE_EXPEDIENTE_BLOCKED"
+        },
+        {
+          "name": "DeleteSignedDocumentRule",
+          "order": 55,
+          "code": "DELETE_SIGNED_DOCUMENT_BLOCKED"
+        },
+        {
+          "name": "DeleteSignedVersionsRule",
+          "order": 56,
+          "code": "DELETE_SIGNED_VERSIONS_BLOCKED"
+        },
+        {
+          "name": "DeleteSnapshotConsistencyRule",
+          "order": 60,
+          "code": "DELETE_SNAPSHOT_INCONSISTENT"
+        }
+      ],
+      "snapshot": {
+        "Disco": 2,
+        "Carpeta": 107,
+        "Paginas": 4,
+        "HasProduccionRecord": true,
+        "HasRadicadoRelacion": false,
+        "HasExpedienteLink": false,
+        "IsExpedienteClosed": false,
+        "IsSignedDocument": false,
+        "SignedVersionsCount": 0,
+        "HasSharedDocumentRelation": false,
+        "IsSharedDocumentRecordActive": false,
+        "IdTareaWorkflow": 0,
+        "IsPrincipalDocument": false,
+        "HasReplacementCandidate": false,
+        "ReplacementDocumentId": 0
+      }
+    },
+    {
+      "documentId": 10077,
+      "actorId": 141,
+      "sourceModule": "WORKFLOW",
+      "canDelete": true,
+      "codes": [],
+      "registeredRules": [
+        {
+          "name": "DeleteDocumentExistsRule",
+          "order": 10,
+          "code": "DELETE_NOT_FOUND"
+        },
+        {
+          "name": "DeleteAlreadyRemovedRule",
+          "order": 20,
+          "code": "DELETE_ALREADY_REMOVED"
+        },
+        {
+          "name": "DeleteSharedDocumentRule",
+          "order": 25,
+          "code": "DEL-BIZ-SHARED-ACTIVE"
+        },
+        {
+          "name": "DeleteProductionRadicadoRule",
+          "order": 27,
+          "code": "DEL-BIZ-PRODUCTION-RADICADO-ACTIVE"
+        },
+        {
+          "name": "DeleteOwnershipRule",
+          "order": 30,
+          "code": "DELETE_FORBIDDEN_OWNER"
+        },
+        {
+          "name": "DeleteDocuarchiGabinetePermissionRule",
+          "order": 35,
+          "code": "DELETE_FORBIDDEN_OWNER"
+        },
+        {
+          "name": "DeleteWorkflowStateRule",
+          "order": 40,
+          "code": "DELETE_WORKFLOW_BLOCKED"
+        },
+        {
+          "name": "DeleteRadicadoInventarioRule",
+          "order": 45,
+          "code": "DELETE_RADICADO_INVENTORY_BLOCKED"
+        },
+        {
+          "name": "DeleteExpedienteStateRule",
+          "order": 50,
+          "code": "DELETE_EXPEDIENTE_BLOCKED"
+        },
+        {
+          "name": "DeleteSignedDocumentRule",
+          "order": 55,
+          "code": "DELETE_SIGNED_DOCUMENT_BLOCKED"
+        },
+        {
+          "name": "DeleteSignedVersionsRule",
+          "order": 56,
+          "code": "DELETE_SIGNED_VERSIONS_BLOCKED"
+        },
+        {
+          "name": "DeleteSnapshotConsistencyRule",
+          "order": 60,
+          "code": "DELETE_SNAPSHOT_INCONSISTENT"
+        }
+      ],
+      "snapshot": {
+        "Disco": 2,
+        "Carpeta": 120,
+        "Paginas": 1,
+        "HasProduccionRecord": true,
+        "HasRadicadoRelacion": false,
+        "HasExpedienteLink": false,
+        "IsExpedienteClosed": false,
+        "IsSignedDocument": false,
+        "SignedVersionsCount": 0,
+        "HasSharedDocumentRelation": false,
+        "IsSharedDocumentRecordActive": false,
+        "IdTareaWorkflow": 1142,
+        "IsPrincipalDocument": false,
+        "HasReplacementCandidate": false,
+        "ReplacementDocumentId": 0
+      }
+    },
+    {
+      "documentId": 9701,
+      "actorId": 141,
+      "sourceModule": "WORKFLOW",
+      "canDelete": false,
+      "codes": [
+        "DELETE_FORBIDDEN_OWNER"
+      ],
+      "registeredRules": [
+        {
+          "name": "DeleteDocumentExistsRule",
+          "order": 10,
+          "code": "DELETE_NOT_FOUND"
+        },
+        {
+          "name": "DeleteAlreadyRemovedRule",
+          "order": 20,
+          "code": "DELETE_ALREADY_REMOVED"
+        },
+        {
+          "name": "DeleteSharedDocumentRule",
+          "order": 25,
+          "code": "DEL-BIZ-SHARED-ACTIVE"
+        },
+        {
+          "name": "DeleteProductionRadicadoRule",
+          "order": 27,
+          "code": "DEL-BIZ-PRODUCTION-RADICADO-ACTIVE"
+        },
+        {
+          "name": "DeleteOwnershipRule",
+          "order": 30,
+          "code": "DELETE_FORBIDDEN_OWNER"
+        },
+        {
+          "name": "DeleteDocuarchiGabinetePermissionRule",
+          "order": 35,
+          "code": "DELETE_FORBIDDEN_OWNER"
+        },
+        {
+          "name": "DeleteWorkflowStateRule",
+          "order": 40,
+          "code": "DELETE_WORKFLOW_BLOCKED"
+        },
+        {
+          "name": "DeleteRadicadoInventarioRule",
+          "order": 45,
+          "code": "DELETE_RADICADO_INVENTORY_BLOCKED"
+        },
+        {
+          "name": "DeleteExpedienteStateRule",
+          "order": 50,
+          "code": "DELETE_EXPEDIENTE_BLOCKED"
+        },
+        {
+          "name": "DeleteSignedDocumentRule",
+          "order": 55,
+          "code": "DELETE_SIGNED_DOCUMENT_BLOCKED"
+        },
+        {
+          "name": "DeleteSignedVersionsRule",
+          "order": 56,
+          "code": "DELETE_SIGNED_VERSIONS_BLOCKED"
+        },
+        {
+          "name": "DeleteSnapshotConsistencyRule",
+          "order": 60,
+          "code": "DELETE_SNAPSHOT_INCONSISTENT"
+        }
+      ],
+      "snapshot": {
+        "Disco": 2,
+        "Carpeta": 107,
+        "Paginas": 1,
+        "HasProduccionRecord": true,
+        "HasRadicadoRelacion": false,
+        "HasExpedienteLink": false,
+        "IsExpedienteClosed": false,
+        "IsSignedDocument": false,
+        "SignedVersionsCount": 0,
+        "HasSharedDocumentRelation": false,
+        "IsSharedDocumentRecordActive": false,
+        "IdTareaWorkflow": 0,
+        "IsPrincipalDocument": false,
+        "HasReplacementCandidate": false,
+        "ReplacementDocumentId": 0
+      }
+    },
+    {
+      "documentId": 9702,
+      "actorId": 141,
+      "sourceModule": "WORKFLOW",
+      "canDelete": false,
+      "codes": [
+        "DELETE_FORBIDDEN_OWNER"
+      ],
+      "registeredRules": [
+        {
+          "name": "DeleteDocumentExistsRule",
+          "order": 10,
+          "code": "DELETE_NOT_FOUND"
+        },
+        {
+          "name": "DeleteAlreadyRemovedRule",
+          "order": 20,
+          "code": "DELETE_ALREADY_REMOVED"
+        },
+        {
+          "name": "DeleteSharedDocumentRule",
+          "order": 25,
+          "code": "DEL-BIZ-SHARED-ACTIVE"
+        },
+        {
+          "name": "DeleteProductionRadicadoRule",
+          "order": 27,
+          "code": "DEL-BIZ-PRODUCTION-RADICADO-ACTIVE"
+        },
+        {
+          "name": "DeleteOwnershipRule",
+          "order": 30,
+          "code": "DELETE_FORBIDDEN_OWNER"
+        },
+        {
+          "name": "DeleteDocuarchiGabinetePermissionRule",
+          "order": 35,
+          "code": "DELETE_FORBIDDEN_OWNER"
+        },
+        {
+          "name": "DeleteWorkflowStateRule",
+          "order": 40,
+          "code": "DELETE_WORKFLOW_BLOCKED"
+        },
+        {
+          "name": "DeleteRadicadoInventarioRule",
+          "order": 45,
+          "code": "DELETE_RADICADO_INVENTORY_BLOCKED"
+        },
+        {
+          "name": "DeleteExpedienteStateRule",
+          "order": 50,
+          "code": "DELETE_EXPEDIENTE_BLOCKED"
+        },
+        {
+          "name": "DeleteSignedDocumentRule",
+          "order": 55,
+          "code": "DELETE_SIGNED_DOCUMENT_BLOCKED"
+        },
+        {
+          "name": "DeleteSignedVersionsRule",
+          "order": 56,
+          "code": "DELETE_SIGNED_VERSIONS_BLOCKED"
+        },
+        {
+          "name": "DeleteSnapshotConsistencyRule",
+          "order": 60,
+          "code": "DELETE_SNAPSHOT_INCONSISTENT"
+        }
+      ],
+      "snapshot": {
+        "Disco": 2,
+        "Carpeta": 107,
+        "Paginas": 4,
+        "HasProduccionRecord": true,
+        "HasRadicadoRelacion": false,
+        "HasExpedienteLink": false,
+        "IsExpedienteClosed": false,
+        "IsSignedDocument": false,
+        "SignedVersionsCount": 0,
+        "HasSharedDocumentRelation": false,
+        "IsSharedDocumentRecordActive": false,
+        "IdTareaWorkflow": 0,
+        "IsPrincipalDocument": false,
+        "HasReplacementCandidate": false,
+        "ReplacementDocumentId": 0
+      }
+    }
+  ],
+  "domainRowsUnchanged": true,
+  "transactionInvoked": false,
+  "physicalExecutorInvoked": false,
+  "note": "Preflight con DI/reglas/repositories reales y JWT normal; no es ejecución HTTP de DELETE ni prueba de invalidación."
+}

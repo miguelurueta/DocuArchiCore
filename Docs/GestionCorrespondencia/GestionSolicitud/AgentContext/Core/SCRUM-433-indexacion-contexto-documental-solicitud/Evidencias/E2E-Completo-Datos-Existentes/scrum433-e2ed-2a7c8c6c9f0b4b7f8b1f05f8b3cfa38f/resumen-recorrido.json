@@ -1,0 +1,66 @@
+{
+  "status": "passed",
+  "request": {
+    "resolutionSource": "WORKFLOW",
+    "radicado": "2600466700160",
+    "idRutaWorkflow": 9,
+    "idTareaWorkflow": 1142,
+    "idRespuestaRadicado": 767
+  },
+  "actorId": 136,
+  "cabinet": "CORRESPO",
+  "documentId": 10077,
+  "scope": "scrum433-e2ed-2a7c8c6c9f0b4b7f8b1f05f8b3cfa38f",
+  "states": [
+    "pending",
+    "ready",
+    "ready"
+  ],
+  "demand": [
+    {
+      "id": 9,
+      "cabinet": "CORRESPO",
+      "last_document_id": 10076,
+      "upper_document_id": 10077,
+      "batch_size": 1,
+      "status": "accepted"
+    }
+  ],
+  "commonJobs": [
+    {
+      "id": 11,
+      "document_id": 10077,
+      "status": "completed",
+      "content_version": "3e3d32211e9c2d3eb1d3a509461b4f1a26b009fadfd9bfcbd8896e795c482a8b",
+      "dedupe_key": "241e738ea3119904bbeedd86170c50b3697acf678fbf3bf395de9bd81c4ee4a8",
+      "extractor_version": "storage-files-v2-pages",
+      "dispatch_id": 6,
+      "docproc_job_id": 235,
+      "job_status": "ready",
+      "processor_type": "OCR",
+      "processor_job_id": 135
+    }
+  ],
+  "sourceVersion": "3e3d32211e9c2d3eb1d3a509461b4f1a26b009fadfd9bfcbd8896e795c482a8b",
+  "extractionRef": "241e738ea3119904bbeedd86170c50b3697acf678fbf3bf395de9bd81c4ee4a8",
+  "fragmentIds": [
+    "29b21b6c3724688380c22133467c76fe0770ddbbe59cf74cbb69299224317bf7"
+  ],
+  "pageProvenanceVerified": true,
+  "physicalPages": 1,
+  "pages": [
+    {
+      "fragmentId": "29b21b6c3724688380c22133467c76fe0770ddbbe59cf74cbb69299224317bf7",
+      "pageNumber": 1
+    }
+  ],
+  "normalLoginTokenValidated": true,
+  "hostedWorkersReal": true,
+  "syntheticDocuments": false,
+  "clonedDatabase": false,
+  "ddlExecuted": false,
+  "internalIndexerDriver": true,
+  "requestIndexVerified": true,
+  "indexerAutomaticHostProven": false,
+  "preparedContextHttpEndpointIntegrated": false
+}

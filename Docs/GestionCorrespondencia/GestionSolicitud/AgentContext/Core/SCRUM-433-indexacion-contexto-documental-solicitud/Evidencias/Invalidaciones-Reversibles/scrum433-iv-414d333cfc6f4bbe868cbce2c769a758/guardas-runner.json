@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "kind": "dry_runner_guards_not_e2e",
+  "recordedAtUtc": "2026-12-22T12:43:59.901Z",
+  "runnerSha256": "ec532a081198da69d9daf268d27ba767c988b111eecd7cb6b8e2708967a7e7c2",
+  "cases": [
+    {
+      "arguments": [],
+      "status": "passed",
+      "connections": 0,
+      "writes": 0
+    },
+    {
+      "arguments": [
+        "--authorized-reversible-source-changes"
+      ],
+      "status": "passed",
+      "connections": 0,
+      "writes": 0
+    },
+    {
+      "arguments": [
+        "--live"
+      ],
+      "status": "passed",
+      "expectedExit": 1,
+      "connections": 0,
+      "writes": 0
+    }
+  ]
+}

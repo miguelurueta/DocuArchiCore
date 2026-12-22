@@ -1,0 +1,3054 @@
+{
+  "issue": "SCRUM-433",
+  "runId": "scrum433-e2ed-0f378740632346fd8a8c13169fa44621",
+  "scope": "scrum433-e2ed-0f378740632346fd8a8c13169fa44621",
+  "cabinet": "CORRESPO",
+  "documentIds": [
+    8019
+  ],
+  "database": "docuarchi",
+  "port": 3306,
+  "actor": 141,
+  "readers": [
+    136
+  ],
+  "maximumDocuments": 1,
+  "batchSize": 1,
+  "maximumMinutes": 15,
+  "approvedPlanSha256": "fa0216b567d7b1a153d4d8b571e7c2ba10c6e209e32f83c8a749e34ae39b2a4f",
+  "approvalContext": "User: continua con la prueba, after authenticated discovery of CORRESPO8019; original read-only, no DDL or business permission changes.",
+  "commands": [
+    "own policy",
+    "indexer one-document admission",
+    "real worker",
+    "index reconciliation",
+    "idempotency",
+    "ready reuse with policy disabled"
+  ],
+  "originals": "read only",
+  "schemaChanges": false,
+  "rbacChanges": false,
+  "workers": "owned API, Office DA only; same common dispatcher/backfill, no OCR host",
+  "selection": {
+    "documentId": 8019,
+    "processor": "OFFICE",
+    "legacyPageCount": 1,
+    "originalFiles": [
+      {
+        "name": "DIG00008019.DOC",
+        "size": 292864,
+        "sha256": "3d9348d3bbdfc1a24da1f1c2c5054e963690f704ff3a4c7412f4ab9867e599cd"
+      }
+    ],
+    "responseId": null,
+    "actorId": 136,
+    "requirePageNumbers": false,
+    "automaticReconciliation": true,
+    "radicado": "1700456703153",
+    "cabinet": "CORRESPO",
+    "profileKey": "pdf-scanned-or-corrupt-default",
+    "engineId": 1,
+    "provider": "OcrMyPdfLocal",
+    "officeProfileKey": "legacy-office-conversion-default",
+    "officeEngineId": 3,
+    "officeProvider": "LibreOfficeHeadless",
+    "request": {
+      "resolutionSource": "WORKFLOW",
+      "radicado": "1700456703153",
+      "idRutaWorkflow": 9,
+      "idTareaWorkflow": 505,
+      "workflowAccessMode": "WORKFLOW_INBOX"
+    },
+    "notes": "Common storage policy currently validates OCR profiles; selecting an existing policy profile does not convert the DOC to PDF or change the Office processor. Missing XML original is retained; production preparation must accept it or fail. legacyPageCount is cabinet PAG, not proven physical Office page."
+  },
+  "startedAtUtc": "2026-12-21T17:09:29.806Z",
+  "status": "failed",
+  "normalLogin": true,
+  "syntheticJwt": false,
+  "syntheticDocuments": false,
+  "clonedDatabase": false,
+  "mocks": false,
+  "manuallyInvokedWorkers": false,
+  "http": [],
+  "sql": [
+    {
+      "sql": "SELECT DATABASE() AS name,@@port AS port",
+      "rows": [
+        {
+          "name": "docuarchi",
+          "port": 3306
+        }
+      ]
+    },
+    {
+      "sql": "SELECT profile_key,engine_config_id,is_active FROM ra_ocr_profile_config WHERE profile_key='pdf-scanned-or-corrupt-default'",
+      "rows": [
+        {
+          "profile_key": "pdf-scanned-or-corrupt-default",
+          "engine_config_id": 1,
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "sql": "SELECT id,provider,timeout_seconds,is_active FROM ra_ocr_engine_config WHERE id=1",
+      "rows": [
+        {
+          "id": 1,
+          "provider": "OcrMyPdfLocal",
+          "timeout_seconds": 1800,
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "sql": "SELECT id FROM ra_docproc_storage_policy WHERE scope_key='scrum433-e2ed-0f378740632346fd8a8c13169fa44621'",
+      "rows": []
+    },
+    {
+      "sql": "SELECT TABLE_NAME,COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND (TABLE_NAME REGEXP '^ra_(docproc|ocr|office)_' OR TABLE_NAME LIKE 'ra_contex_solic_%' OR TABLE_NAME IN ('adm_permiso','adm_perfil','adm_perfil_permiso','adm_usuario_perfil','CORRESPO')) ORDER BY TABLE_NAME,ORDINAL_POSITION",
+      "rows": [
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "id_perfil"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "codigo"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "nombre"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "descripcion"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "activo"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "creado_en"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "creado_por"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "actualizado_en"
+        },
+        {
+          "TABLE_NAME": "adm_perfil",
+          "COLUMN_NAME": "actualizado_por"
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "COLUMN_NAME": "id_perfil"
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "COLUMN_NAME": "id_permiso"
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "COLUMN_NAME": "activo"
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "COLUMN_NAME": "asignado_en"
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "COLUMN_NAME": "asignado_por"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "id_permiso"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "codigo"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "nombre"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "descripcion"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "modulo"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "activo"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "creado_en"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "creado_por"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "actualizado_en"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "COLUMN_NAME": "actualizado_por"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "id_Remit_Dest_Int"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "id_perfil"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "activo"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "asignado_en"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "asignado_por"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "revocado_en"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "revocado_por"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "COLUMN_NAME": "motivo"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "DISC"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "PAG"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "DBT"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "IDEX"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "USER"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "DATE1"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "TIME1"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "TIPODOCUMENTO"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "DESCRIPCIONDOCU"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "CONSECUTIVO"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "FECHADOCUMENTO"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "REMITENTE"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "NITREMITENTE"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "DESTINATARIO"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "NITDESTINATARIO"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "NUMERORADICA"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ENLASE"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "CAJAARCHIVO"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "CARPETAARCHIVO"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ASUNTO"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_INVENTARIO_DOCUMENTAL"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "FECHAELABORACION"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_AREA"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_SERIE"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_SUB_SERIE"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_TIPODOCUMENTO"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_USUARIO_GESTION"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "NOMBRESERIE"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "NOMBRESUBSERIE"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_EXPEDIENTE"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_TIPO_EXPEDIENTE"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_UNIDAD_CONSERVACION"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_TIPO_UNIDAD_CONSERVACION"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_TIPO_UNIDAD_DOCUMENTAL"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ID_CLASE_DOCUMENTO"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "EXPEDIENTE"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "UNIDADCONSERVA"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "CLASEDOCUMENTO"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "TIPORADICADO"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "NOMBRE"
+        },
+        {
+          "TABLE_NAME": "correspo",
+          "COLUMN_NAME": "ESTADO_FIRMA_DIGITAL"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_checkpoint",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_checkpoint",
+          "COLUMN_NAME": "scope_key"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_checkpoint",
+          "COLUMN_NAME": "partition_key"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_checkpoint",
+          "COLUMN_NAME": "process_name"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_checkpoint",
+          "COLUMN_NAME": "checkpoint_type"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_checkpoint",
+          "COLUMN_NAME": "cursor_json"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_checkpoint",
+          "COLUMN_NAME": "last_processed_at"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_checkpoint",
+          "COLUMN_NAME": "status"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_checkpoint",
+          "COLUMN_NAME": "revision"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_checkpoint",
+          "COLUMN_NAME": "metadata_json"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_checkpoint",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_checkpoint",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "scope_key"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "context_key"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "solicitud_identity"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "radicado"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "id_tarea_wf"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "id_solicitud"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "context_status"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "inventory_complete"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "documents_found"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "documents_indexed"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "documents_ready"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "documents_pending"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "documents_processing"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "documents_paused"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "documents_excluded"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "documents_partial"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "documents_failed"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "documents_unsupported"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "documents_stale"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "quality_score"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "completeness_score"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "freshness_score"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "source_hash"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "source_updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "indexed_at"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "context_version"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "metadata_json"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_context_index",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "scope_key"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "event_key"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "context_id"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "document_context_id"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "source_key"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "source_version"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "extraction_ref"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "event_type"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "event_status"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "payload_json"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "error_code"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "error_message"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "retry_count"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "next_attempt_at"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "lease_owner"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "lease_until"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "processed_at"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_event",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_fragment",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_fragment",
+          "COLUMN_NAME": "document_context_id"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_fragment",
+          "COLUMN_NAME": "fragment_key"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_fragment",
+          "COLUMN_NAME": "extraction_ref"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_fragment",
+          "COLUMN_NAME": "fragment_id"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_fragment",
+          "COLUMN_NAME": "source_file_ref"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_fragment",
+          "COLUMN_NAME": "page_number"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_fragment",
+          "COLUMN_NAME": "selection_order"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_fragment",
+          "COLUMN_NAME": "token_estimate"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_fragment",
+          "COLUMN_NAME": "metadata_json"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_fragment",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "context_id"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "source_key"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "source_type"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "id_documento"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "gabinete"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "stable_source_id"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "source_version"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "extraction_ref"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "nombre_archivo"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "tipo_documento"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "content_type"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "extension"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "content_hash"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "extraction_status"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "availability_reason"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "extraction_error_code"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "extraction_error_message"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "policy_version"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "metadata_json"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "page_count"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "fragment_count"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "context_version"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "indexed_at"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "source_updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_contex_solic_document_index",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_artifact",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_artifact",
+          "COLUMN_NAME": "docproc_job_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_artifact",
+          "COLUMN_NAME": "processor_type"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_artifact",
+          "COLUMN_NAME": "processor_artifact_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_artifact",
+          "COLUMN_NAME": "artifact_type"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_artifact",
+          "COLUMN_NAME": "artifact_path"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_artifact",
+          "COLUMN_NAME": "artifact_hash"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_artifact",
+          "COLUMN_NAME": "size_bytes"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_artifact",
+          "COLUMN_NAME": "mime_type"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_artifact",
+          "COLUMN_NAME": "access_policy"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_artifact",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_event",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_event",
+          "COLUMN_NAME": "docproc_job_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_event",
+          "COLUMN_NAME": "event_type"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_event",
+          "COLUMN_NAME": "event_status"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_event",
+          "COLUMN_NAME": "message"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_event",
+          "COLUMN_NAME": "error_code"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_event",
+          "COLUMN_NAME": "metadata_json"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_event",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "operation_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "source_type"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "ruta_temporal_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "archivo_temporal_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "stored_gabinete"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "stored_id_documento"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "stored_alias"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "stable_source_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "input_file_path"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "input_file_hash"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "input_file_size_bytes"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "file_extension"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "detected_mime_type"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "processor_type"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "processor_job_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "status"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "priority"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "requested_output_json"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "metadata_json"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "error_code"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "error_message"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "created_by_usuario_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "started_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "finished_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_job",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "operation_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "operation_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "canonical_request"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "scope_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "cabinet"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "kind"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "target_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "backfill_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "expected_revision"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "status"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "actor_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "request_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_admin_operation",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "operation_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "canonical_request"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "scope_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "cabinet"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "status"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "checkpoint_version"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "last_document_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "upper_document_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "batch_size"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "processed_count"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "skipped_count"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "failed_count"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "revision"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "attempts"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "lease_owner"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "lease_until"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "next_attempt_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "last_error_code"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "actor_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "request_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_backfill",
+          "COLUMN_NAME": "finished_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "intent_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "manifest_file_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "dispatch_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "canonical_identity"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "processor_type"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "docproc_job_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "ocr_job_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "office_job_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "status"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "revision"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "intent_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "attempt_number"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "scope_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "profile_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "owner"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "claim_revision"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "lease_until"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "status"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "effective_policy_snapshot"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "request_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "last_error_code"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "started_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_dispatch_attempt",
+          "COLUMN_NAME": "finished_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_extraction_link",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_extraction_link",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_extraction_link",
+          "COLUMN_NAME": "intent_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_extraction_link",
+          "COLUMN_NAME": "manifest_file_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_extraction_link",
+          "COLUMN_NAME": "docproc_job_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_extraction_link",
+          "COLUMN_NAME": "docproc_artifact_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_extraction_link",
+          "COLUMN_NAME": "link_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_extraction_link",
+          "COLUMN_NAME": "canonical_identity"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "scope_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "cabinet"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "document_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "admission_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "admission_identity"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "dedupe_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "canonical_identity"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "manifest_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "content_version"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "operation"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "profile_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "profile_version"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "extractor_version"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "policy_snapshot"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "request_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "status"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "revision"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "attempts"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "lease_owner"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "lease_until"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "next_attempt_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "last_error_code"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "duplicate_of_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_intent",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "scope_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "cabinet"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "document_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "manifest_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "content_version"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "canonical_manifest"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest",
+          "COLUMN_NAME": "confirmation_token"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest_file",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest_file",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest_file",
+          "COLUMN_NAME": "manifest_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest_file",
+          "COLUMN_NAME": "ordinal"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest_file",
+          "COLUMN_NAME": "logical_file_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest_file",
+          "COLUMN_NAME": "file_hash"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_manifest_file",
+          "COLUMN_NAME": "size_bytes"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "scope_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "cabinet"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "policy_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "mode"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "profile_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "max_bytes"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "max_pages"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "paused"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "revision"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "updated_by"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy",
+          "COLUMN_NAME": "request_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy_audit",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy_audit",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy_audit",
+          "COLUMN_NAME": "policy_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy_audit",
+          "COLUMN_NAME": "revision"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy_audit",
+          "COLUMN_NAME": "snapshot"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy_audit",
+          "COLUMN_NAME": "actor_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_policy_audit",
+          "COLUMN_NAME": "request_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_retention_reference",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_retention_reference",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_retention_reference",
+          "COLUMN_NAME": "extraction_link_id"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_retention_reference",
+          "COLUMN_NAME": "reference_key"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_retention_reference",
+          "COLUMN_NAME": "consumer"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_retention_reference",
+          "COLUMN_NAME": "external_reference"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_retention_reference",
+          "COLUMN_NAME": "released_at"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_retention_reference",
+          "COLUMN_NAME": "released_by"
+        },
+        {
+          "TABLE_NAME": "ra_docproc_storage_retention_reference",
+          "COLUMN_NAME": "release_request_id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_artifact",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_artifact",
+          "COLUMN_NAME": "ocr_job_id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_artifact",
+          "COLUMN_NAME": "artifact_type"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_artifact",
+          "COLUMN_NAME": "artifact_path"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_artifact",
+          "COLUMN_NAME": "artifact_hash"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_artifact",
+          "COLUMN_NAME": "size_bytes"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_artifact",
+          "COLUMN_NAME": "mime_type"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_artifact",
+          "COLUMN_NAME": "retention_policy"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_artifact",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_artifact",
+          "COLUMN_NAME": "storage_provider"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_artifact",
+          "COLUMN_NAME": "storage_root_key"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_artifact",
+          "COLUMN_NAME": "relative_path"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "engine_key"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "provider"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "display_name"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "languages"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "timeout_seconds"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "max_parallel_jobs"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "executable_config_json"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "is_active"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_engine_config",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "operation_id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "stable_source_id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "input_file_path"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "input_file_hash"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "input_file_size_bytes"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "profile_config_id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "provider"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "status"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "mean_confidence"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "text_length"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "page_count"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "attempt_count"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "error_code"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "error_message"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "selected_config_json"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "started_at"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "finished_at"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_job",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "profile_key"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "engine_config_id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "source_kind"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "file_extensions"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "force_ocr"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "redo_ocr"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "skip_text"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "deskew"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "optimize_level"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "min_text_length"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "min_mean_confidence"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "max_file_bytes"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "max_pages"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "output_pdf_mode"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "pdfa_version"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "validate_pdfa"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "pdfa_failure_action"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "retry_policy_json"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "is_active"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_profile_config",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_text_chunk",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_text_chunk",
+          "COLUMN_NAME": "ocr_job_id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_text_chunk",
+          "COLUMN_NAME": "artifact_id"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_text_chunk",
+          "COLUMN_NAME": "chunk_index"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_text_chunk",
+          "COLUMN_NAME": "chunk_text"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_text_chunk",
+          "COLUMN_NAME": "chunk_hash"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_text_chunk",
+          "COLUMN_NAME": "char_start"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_text_chunk",
+          "COLUMN_NAME": "char_end"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_text_chunk",
+          "COLUMN_NAME": "token_count"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_text_chunk",
+          "COLUMN_NAME": "page_number"
+        },
+        {
+          "TABLE_NAME": "ra_ocr_text_chunk",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_office_artifact",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_office_artifact",
+          "COLUMN_NAME": "office_job_id"
+        },
+        {
+          "TABLE_NAME": "ra_office_artifact",
+          "COLUMN_NAME": "artifact_type"
+        },
+        {
+          "TABLE_NAME": "ra_office_artifact",
+          "COLUMN_NAME": "artifact_path"
+        },
+        {
+          "TABLE_NAME": "ra_office_artifact",
+          "COLUMN_NAME": "storage_provider"
+        },
+        {
+          "TABLE_NAME": "ra_office_artifact",
+          "COLUMN_NAME": "storage_root_key"
+        },
+        {
+          "TABLE_NAME": "ra_office_artifact",
+          "COLUMN_NAME": "relative_path"
+        },
+        {
+          "TABLE_NAME": "ra_office_artifact",
+          "COLUMN_NAME": "artifact_hash"
+        },
+        {
+          "TABLE_NAME": "ra_office_artifact",
+          "COLUMN_NAME": "size_bytes"
+        },
+        {
+          "TABLE_NAME": "ra_office_artifact",
+          "COLUMN_NAME": "mime_type"
+        },
+        {
+          "TABLE_NAME": "ra_office_artifact",
+          "COLUMN_NAME": "retention_policy"
+        },
+        {
+          "TABLE_NAME": "ra_office_artifact",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_office_engine_config",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_office_engine_config",
+          "COLUMN_NAME": "engine_key"
+        },
+        {
+          "TABLE_NAME": "ra_office_engine_config",
+          "COLUMN_NAME": "provider"
+        },
+        {
+          "TABLE_NAME": "ra_office_engine_config",
+          "COLUMN_NAME": "display_name"
+        },
+        {
+          "TABLE_NAME": "ra_office_engine_config",
+          "COLUMN_NAME": "supported_extensions"
+        },
+        {
+          "TABLE_NAME": "ra_office_engine_config",
+          "COLUMN_NAME": "timeout_seconds"
+        },
+        {
+          "TABLE_NAME": "ra_office_engine_config",
+          "COLUMN_NAME": "max_parallel_jobs"
+        },
+        {
+          "TABLE_NAME": "ra_office_engine_config",
+          "COLUMN_NAME": "executable_config_json"
+        },
+        {
+          "TABLE_NAME": "ra_office_engine_config",
+          "COLUMN_NAME": "is_active"
+        },
+        {
+          "TABLE_NAME": "ra_office_engine_config",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_office_engine_config",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "operation_id"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "stable_source_id"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "input_file_path"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "input_file_hash"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "input_file_size_bytes"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "profile_config_id"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "provider"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "status"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "text_length"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "sheet_count"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "page_count"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "converted_file_path"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "attempt_count"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "error_code"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "error_message"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "selected_config_json"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "started_at"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "finished_at"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_office_job",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "profile_key"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "engine_config_id"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "file_extensions"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "enable_text_extraction"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "enable_legacy_conversion"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "max_chars"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "max_worksheets"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "max_rows_per_sheet"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "max_cells_per_row"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "max_converted_file_bytes"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "conversion_timeout_seconds"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "output_document_mode"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "pdfa_version"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "conversion_failure_action"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "retry_policy_json"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "artifact_policy"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "is_active"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "created_at"
+        },
+        {
+          "TABLE_NAME": "ra_office_profile_config",
+          "COLUMN_NAME": "updated_at"
+        },
+        {
+          "TABLE_NAME": "ra_office_text_chunk",
+          "COLUMN_NAME": "id"
+        },
+        {
+          "TABLE_NAME": "ra_office_text_chunk",
+          "COLUMN_NAME": "office_job_id"
+        },
+        {
+          "TABLE_NAME": "ra_office_text_chunk",
+          "COLUMN_NAME": "artifact_id"
+        },
+        {
+          "TABLE_NAME": "ra_office_text_chunk",
+          "COLUMN_NAME": "chunk_index"
+        },
+        {
+          "TABLE_NAME": "ra_office_text_chunk",
+          "COLUMN_NAME": "chunk_text"
+        },
+        {
+          "TABLE_NAME": "ra_office_text_chunk",
+          "COLUMN_NAME": "chunk_hash"
+        },
+        {
+          "TABLE_NAME": "ra_office_text_chunk",
+          "COLUMN_NAME": "char_start"
+        },
+        {
+          "TABLE_NAME": "ra_office_text_chunk",
+          "COLUMN_NAME": "char_end"
+        },
+        {
+          "TABLE_NAME": "ra_office_text_chunk",
+          "COLUMN_NAME": "token_count"
+        },
+        {
+          "TABLE_NAME": "ra_office_text_chunk",
+          "COLUMN_NAME": "page_number"
+        },
+        {
+          "TABLE_NAME": "ra_office_text_chunk",
+          "COLUMN_NAME": "created_at"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT ID,DISC,IDEX,PAG,DBT FROM CORRESPO WHERE ID IN (8019) ORDER BY ID",
+      "rows": [
+        {
+          "ID": 8019,
+          "DISC": 2,
+          "IDEX": 96,
+          "PAG": 1,
+          "DBT": -5
+        }
+      ]
+    },
+    {
+      "sql": "SELECT IDRUT,gabinete,ruta_gabi,orden_rut FROM system1rut WHERE gabinete='CORRESPO' AND tipo_rut=1 AND Est_rut=1 ORDER BY orden_rut,IDRUT",
+      "rows": [
+        {
+          "IDRUT": 108,
+          "gabinete": "CORRESPO",
+          "ruta_gabi": "[RUTA_PRIVADA]",
+          "orden_rut": 0,
+          "routeSha256": "a91c35ab25d8b1dad3b6c43a1da60bd1c3167f297a714d5887fc1cac23a9906b"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,NULL AS max_id FROM `adm_perfil`",
+      "rows": [
+        {
+          "row_count": "7",
+          "max_id": null
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,NULL AS max_id FROM `adm_perfil_permiso`",
+      "rows": [
+        {
+          "row_count": "26",
+          "max_id": null
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,NULL AS max_id FROM `adm_permiso`",
+      "rows": [
+        {
+          "row_count": "20",
+          "max_id": null
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,NULL AS max_id FROM `adm_usuario_perfil`",
+      "rows": [
+        {
+          "row_count": "6",
+          "max_id": null
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`ID`) AS CHAR) AS max_id FROM `correspo`",
+      "rows": [
+        {
+          "row_count": "1691",
+          "max_id": "10079"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_contex_solic_checkpoint`",
+      "rows": [
+        {
+          "row_count": "16",
+          "max_id": "16"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_contex_solic_context_index`",
+      "rows": [
+        {
+          "row_count": "30",
+          "max_id": "30"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_contex_solic_document_event`",
+      "rows": [
+        {
+          "row_count": "255",
+          "max_id": "263"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_contex_solic_document_fragment`",
+      "rows": [
+        {
+          "row_count": "19",
+          "max_id": "54"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_contex_solic_document_index`",
+      "rows": [
+        {
+          "row_count": "53",
+          "max_id": "53"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_docproc_artifact`",
+      "rows": [
+        {
+          "row_count": "542648",
+          "max_id": "542712"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_docproc_event`",
+      "rows": [
+        {
+          "row_count": "1567",
+          "max_id": "1687"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_docproc_job`",
+      "rows": [
+        {
+          "row_count": "201",
+          "max_id": "241"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_docproc_storage_admin_operation`",
+      "rows": [
+        {
+          "row_count": "3",
+          "max_id": "3"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_docproc_storage_backfill`",
+      "rows": [
+        {
+          "row_count": "19",
+          "max_id": "19"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_docproc_storage_dispatch`",
+      "rows": [
+        {
+          "row_count": "12",
+          "max_id": "12"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_docproc_storage_dispatch_attempt`",
+      "rows": [
+        {
+          "row_count": "26",
+          "max_id": "26"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_docproc_storage_extraction_link`",
+      "rows": [
+        {
+          "row_count": "24",
+          "max_id": "38"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_docproc_storage_intent`",
+      "rows": [
+        {
+          "row_count": "17",
+          "max_id": "17"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_docproc_storage_manifest`",
+      "rows": [
+        {
+          "row_count": "17",
+          "max_id": "17"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_docproc_storage_manifest_file`",
+      "rows": [
+        {
+          "row_count": "17",
+          "max_id": "17"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_docproc_storage_policy`",
+      "rows": [
+        {
+          "row_count": "16",
+          "max_id": "16"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_docproc_storage_policy_audit`",
+      "rows": [
+        {
+          "row_count": "60",
+          "max_id": "60"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_docproc_storage_retention_reference`",
+      "rows": [
+        {
+          "row_count": "0",
+          "max_id": null
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_ocr_artifact`",
+      "rows": [
+        {
+          "row_count": "198",
+          "max_id": "262"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_ocr_engine_config`",
+      "rows": [
+        {
+          "row_count": "2",
+          "max_id": "2"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_ocr_job`",
+      "rows": [
+        {
+          "row_count": "109",
+          "max_id": "141"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_ocr_profile_config`",
+      "rows": [
+        {
+          "row_count": "3",
+          "max_id": "3"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_ocr_text_chunk`",
+      "rows": [
+        {
+          "row_count": "139",
+          "max_id": "171"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_office_artifact`",
+      "rows": [
+        {
+          "row_count": "1174",
+          "max_id": "1182"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_office_engine_config`",
+      "rows": [
+        {
+          "row_count": "3",
+          "max_id": "3"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_office_job`",
+      "rows": [
+        {
+          "row_count": "74",
+          "max_id": "82"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_office_profile_config`",
+      "rows": [
+        {
+          "row_count": "6",
+          "max_id": "6"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(MAX(`id`) AS CHAR) AS max_id FROM `ra_office_text_chunk`",
+      "rows": [
+        {
+          "row_count": "2247",
+          "max_id": "2255"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id_perfil` AS CHAR),'<NULL>'),IFNULL(CAST(`codigo` AS CHAR),'<NULL>'),IFNULL(CAST(`nombre` AS CHAR),'<NULL>'),IFNULL(CAST(`descripcion` AS CHAR),'<NULL>'),IFNULL(CAST(`activo` AS CHAR),'<NULL>'),IFNULL(CAST(`creado_en` AS CHAR),'<NULL>'),IFNULL(CAST(`creado_por` AS CHAR),'<NULL>'),IFNULL(CAST(`actualizado_en` AS CHAR),'<NULL>'),IFNULL(CAST(`actualizado_por` AS CHAR),'<NULL>'))) AS row_hash FROM `adm_perfil`) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "7",
+          "xor_hi": "14256424680427189249",
+          "xor_lo": "12574197579773414803",
+          "hash_crc_sum": "12523663913"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id_perfil` AS CHAR),'<NULL>'),IFNULL(CAST(`id_permiso` AS CHAR),'<NULL>'),IFNULL(CAST(`activo` AS CHAR),'<NULL>'),IFNULL(CAST(`asignado_en` AS CHAR),'<NULL>'),IFNULL(CAST(`asignado_por` AS CHAR),'<NULL>'))) AS row_hash FROM `adm_perfil_permiso`) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "26",
+          "xor_hi": "3490044688096526852",
+          "xor_lo": "7108157808739874121",
+          "hash_crc_sum": "45439927264"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id_permiso` AS CHAR),'<NULL>'),IFNULL(CAST(`codigo` AS CHAR),'<NULL>'),IFNULL(CAST(`nombre` AS CHAR),'<NULL>'),IFNULL(CAST(`descripcion` AS CHAR),'<NULL>'),IFNULL(CAST(`modulo` AS CHAR),'<NULL>'),IFNULL(CAST(`activo` AS CHAR),'<NULL>'),IFNULL(CAST(`creado_en` AS CHAR),'<NULL>'),IFNULL(CAST(`creado_por` AS CHAR),'<NULL>'),IFNULL(CAST(`actualizado_en` AS CHAR),'<NULL>'),IFNULL(CAST(`actualizado_por` AS CHAR),'<NULL>'))) AS row_hash FROM `adm_permiso`) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "20",
+          "xor_hi": "9729352874683897577",
+          "xor_lo": "16421301033411562349",
+          "hash_crc_sum": "46777496890"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id_Remit_Dest_Int` AS CHAR),'<NULL>'),IFNULL(CAST(`id_perfil` AS CHAR),'<NULL>'),IFNULL(CAST(`activo` AS CHAR),'<NULL>'),IFNULL(CAST(`asignado_en` AS CHAR),'<NULL>'),IFNULL(CAST(`asignado_por` AS CHAR),'<NULL>'),IFNULL(CAST(`revocado_en` AS CHAR),'<NULL>'),IFNULL(CAST(`revocado_por` AS CHAR),'<NULL>'),IFNULL(CAST(`motivo` AS CHAR),'<NULL>'))) AS row_hash FROM `adm_usuario_perfil`) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "6",
+          "xor_hi": "12796577573023223526",
+          "xor_lo": "5416434985726218890",
+          "hash_crc_sum": "5334004749"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`ID` AS CHAR),'<NULL>'),IFNULL(CAST(`DISC` AS CHAR),'<NULL>'),IFNULL(CAST(`PAG` AS CHAR),'<NULL>'),IFNULL(CAST(`DBT` AS CHAR),'<NULL>'),IFNULL(CAST(`IDEX` AS CHAR),'<NULL>'),IFNULL(CAST(`USER` AS CHAR),'<NULL>'),IFNULL(CAST(`DATE1` AS CHAR),'<NULL>'),IFNULL(CAST(`TIME1` AS CHAR),'<NULL>'),IFNULL(CAST(`TIPODOCUMENTO` AS CHAR),'<NULL>'),IFNULL(CAST(`DESCRIPCIONDOCU` AS CHAR),'<NULL>'),IFNULL(CAST(`CONSECUTIVO` AS CHAR),'<NULL>'),IFNULL(CAST(`FECHADOCUMENTO` AS CHAR),'<NULL>'),IFNULL(CAST(`REMITENTE` AS CHAR),'<NULL>'),IFNULL(CAST(`NITREMITENTE` AS CHAR),'<NULL>'),IFNULL(CAST(`DESTINATARIO` AS CHAR),'<NULL>'),IFNULL(CAST(`NITDESTINATARIO` AS CHAR),'<NULL>'),IFNULL(CAST(`NUMERORADICA` AS CHAR),'<NULL>'),IFNULL(CAST(`ENLASE` AS CHAR),'<NULL>'),IFNULL(CAST(`CAJAARCHIVO` AS CHAR),'<NULL>'),IFNULL(CAST(`CARPETAARCHIVO` AS CHAR),'<NULL>'),IFNULL(CAST(`ASUNTO` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_INVENTARIO_DOCUMENTAL` AS CHAR),'<NULL>'),IFNULL(CAST(`FECHAELABORACION` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_AREA` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_SERIE` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_SUB_SERIE` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_TIPODOCUMENTO` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_USUARIO_GESTION` AS CHAR),'<NULL>'),IFNULL(CAST(`NOMBRESERIE` AS CHAR),'<NULL>'),IFNULL(CAST(`NOMBRESUBSERIE` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_EXPEDIENTE` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_TIPO_EXPEDIENTE` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_UNIDAD_CONSERVACION` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_TIPO_UNIDAD_CONSERVACION` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_TIPO_UNIDAD_DOCUMENTAL` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_CLASE_DOCUMENTO` AS CHAR),'<NULL>'),IFNULL(CAST(`EXPEDIENTE` AS CHAR),'<NULL>'),IFNULL(CAST(`UNIDADCONSERVA` AS CHAR),'<NULL>'),IFNULL(CAST(`CLASEDOCUMENTO` AS CHAR),'<NULL>'),IFNULL(CAST(`TIPORADICADO` AS CHAR),'<NULL>'),IFNULL(CAST(`NOMBRE` AS CHAR),'<NULL>'),IFNULL(CAST(`ESTADO_FIRMA_DIGITAL` AS CHAR),'<NULL>'))) AS row_hash FROM `correspo` WHERE `ID`<=10079) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "1691",
+          "xor_hi": "338825208951323361",
+          "xor_lo": "7820644716610776245",
+          "hash_crc_sum": "3594039948197"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`ID` AS CHAR),'<NULL>'),IFNULL(CAST(`DISC` AS CHAR),'<NULL>'),IFNULL(CAST(`PAG` AS CHAR),'<NULL>'),IFNULL(CAST(`DBT` AS CHAR),'<NULL>'),IFNULL(CAST(`IDEX` AS CHAR),'<NULL>'),IFNULL(CAST(`USER` AS CHAR),'<NULL>'),IFNULL(CAST(`DATE1` AS CHAR),'<NULL>'),IFNULL(CAST(`TIME1` AS CHAR),'<NULL>'),IFNULL(CAST(`TIPODOCUMENTO` AS CHAR),'<NULL>'),IFNULL(CAST(`DESCRIPCIONDOCU` AS CHAR),'<NULL>'),IFNULL(CAST(`CONSECUTIVO` AS CHAR),'<NULL>'),IFNULL(CAST(`FECHADOCUMENTO` AS CHAR),'<NULL>'),IFNULL(CAST(`REMITENTE` AS CHAR),'<NULL>'),IFNULL(CAST(`NITREMITENTE` AS CHAR),'<NULL>'),IFNULL(CAST(`DESTINATARIO` AS CHAR),'<NULL>'),IFNULL(CAST(`NITDESTINATARIO` AS CHAR),'<NULL>'),IFNULL(CAST(`NUMERORADICA` AS CHAR),'<NULL>'),IFNULL(CAST(`ENLASE` AS CHAR),'<NULL>'),IFNULL(CAST(`CAJAARCHIVO` AS CHAR),'<NULL>'),IFNULL(CAST(`CARPETAARCHIVO` AS CHAR),'<NULL>'),IFNULL(CAST(`ASUNTO` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_INVENTARIO_DOCUMENTAL` AS CHAR),'<NULL>'),IFNULL(CAST(`FECHAELABORACION` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_AREA` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_SERIE` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_SUB_SERIE` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_TIPODOCUMENTO` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_USUARIO_GESTION` AS CHAR),'<NULL>'),IFNULL(CAST(`NOMBRESERIE` AS CHAR),'<NULL>'),IFNULL(CAST(`NOMBRESUBSERIE` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_EXPEDIENTE` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_TIPO_EXPEDIENTE` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_UNIDAD_CONSERVACION` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_TIPO_UNIDAD_CONSERVACION` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_TIPO_UNIDAD_DOCUMENTAL` AS CHAR),'<NULL>'),IFNULL(CAST(`ID_CLASE_DOCUMENTO` AS CHAR),'<NULL>'),IFNULL(CAST(`EXPEDIENTE` AS CHAR),'<NULL>'),IFNULL(CAST(`UNIDADCONSERVA` AS CHAR),'<NULL>'),IFNULL(CAST(`CLASEDOCUMENTO` AS CHAR),'<NULL>'),IFNULL(CAST(`TIPORADICADO` AS CHAR),'<NULL>'),IFNULL(CAST(`NOMBRE` AS CHAR),'<NULL>'),IFNULL(CAST(`ESTADO_FIRMA_DIGITAL` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `correspo` WHERE `ID`>10079 ORDER BY `ID` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`partition_key` AS CHAR),'<NULL>'),IFNULL(CAST(`process_name` AS CHAR),'<NULL>'),IFNULL(CAST(`checkpoint_type` AS CHAR),'<NULL>'),IFNULL(CAST(`cursor_json` AS CHAR),'<NULL>'),IFNULL(CAST(`last_processed_at` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`revision` AS CHAR),'<NULL>'),IFNULL(CAST(`metadata_json` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_contex_solic_checkpoint` WHERE `id`<=16) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "16",
+          "xor_hi": "13246562656666847423",
+          "xor_lo": "15367801244924735447",
+          "hash_crc_sum": "36874264876"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`scope_key`,`status`,`revision`,`created_at`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`partition_key` AS CHAR),'<NULL>'),IFNULL(CAST(`process_name` AS CHAR),'<NULL>'),IFNULL(CAST(`checkpoint_type` AS CHAR),'<NULL>'),IFNULL(CAST(`cursor_json` AS CHAR),'<NULL>'),IFNULL(CAST(`last_processed_at` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`revision` AS CHAR),'<NULL>'),IFNULL(CAST(`metadata_json` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_contex_solic_checkpoint` WHERE `id`>16 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`context_key` AS CHAR),'<NULL>'),IFNULL(CAST(`solicitud_identity` AS CHAR),'<NULL>'),IFNULL(CAST(`radicado` AS CHAR),'<NULL>'),IFNULL(CAST(`id_tarea_wf` AS CHAR),'<NULL>'),IFNULL(CAST(`id_solicitud` AS CHAR),'<NULL>'),IFNULL(CAST(`context_status` AS CHAR),'<NULL>'),IFNULL(CAST(`inventory_complete` AS CHAR),'<NULL>'),IFNULL(CAST(`documents_found` AS CHAR),'<NULL>'),IFNULL(CAST(`documents_indexed` AS CHAR),'<NULL>'),IFNULL(CAST(`documents_ready` AS CHAR),'<NULL>'),IFNULL(CAST(`documents_pending` AS CHAR),'<NULL>'),IFNULL(CAST(`documents_processing` AS CHAR),'<NULL>'),IFNULL(CAST(`documents_paused` AS CHAR),'<NULL>'),IFNULL(CAST(`documents_excluded` AS CHAR),'<NULL>'),IFNULL(CAST(`documents_partial` AS CHAR),'<NULL>'),IFNULL(CAST(`documents_failed` AS CHAR),'<NULL>'),IFNULL(CAST(`documents_unsupported` AS CHAR),'<NULL>'),IFNULL(CAST(`documents_stale` AS CHAR),'<NULL>'),IFNULL(CAST(`quality_score` AS CHAR),'<NULL>'),IFNULL(CAST(`completeness_score` AS CHAR),'<NULL>'),IFNULL(CAST(`freshness_score` AS CHAR),'<NULL>'),IFNULL(CAST(`source_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`source_updated_at` AS CHAR),'<NULL>'),IFNULL(CAST(`indexed_at` AS CHAR),'<NULL>'),IFNULL(CAST(`context_version` AS CHAR),'<NULL>'),IFNULL(CAST(`metadata_json` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_contex_solic_context_index` WHERE `id`<=30) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "30",
+          "xor_hi": "5028460919566054625",
+          "xor_lo": "17991802446972374361",
+          "hash_crc_sum": "63578648601"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`scope_key`,`created_at`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`context_key` AS CHAR),'<NULL>'),IFNULL(CAST(`solicitud_identity` AS CHAR),'<NULL>'),IFNULL(CAST(`radicado` AS CHAR),'<NULL>'),IFNULL(CAST(`id_tarea_wf` AS CHAR),'<NULL>'),IFNULL(CAST(`id_solicitud` AS CHAR),'<NULL>'),IFNULL(CAST(`context_status` AS CHAR),'<NULL>'),IFNULL(CAST(`inventory_complete` AS CHAR),'<NULL>'),IFNULL(CAST(`documents_found` AS CHAR),'<NULL>'),IFNULL(CAST(`documents_indexed` AS CHAR),'<NULL>'),IFNULL(CAST(`documents_ready` AS CHAR),'<NULL>'),IFNULL(CAST(`documents_pending` AS CHAR),'<NULL>'),IFNULL(CAST(`documents_processing` AS CHAR),'<NULL>'),IFNULL(CAST(`documents_paused` AS CHAR),'<NULL>'),IFNULL(CAST(`documents_excluded` AS CHAR),'<NULL>'),IFNULL(CAST(`documents_partial` AS CHAR),'<NULL>'),IFNULL(CAST(`documents_failed` AS CHAR),'<NULL>'),IFNULL(CAST(`documents_unsupported` AS CHAR),'<NULL>'),IFNULL(CAST(`documents_stale` AS CHAR),'<NULL>'),IFNULL(CAST(`quality_score` AS CHAR),'<NULL>'),IFNULL(CAST(`completeness_score` AS CHAR),'<NULL>'),IFNULL(CAST(`freshness_score` AS CHAR),'<NULL>'),IFNULL(CAST(`source_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`source_updated_at` AS CHAR),'<NULL>'),IFNULL(CAST(`indexed_at` AS CHAR),'<NULL>'),IFNULL(CAST(`context_version` AS CHAR),'<NULL>'),IFNULL(CAST(`metadata_json` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_contex_solic_context_index` WHERE `id`>30 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`event_key` AS CHAR),'<NULL>'),IFNULL(CAST(`context_id` AS CHAR),'<NULL>'),IFNULL(CAST(`document_context_id` AS CHAR),'<NULL>'),IFNULL(CAST(`source_key` AS CHAR),'<NULL>'),IFNULL(CAST(`source_version` AS CHAR),'<NULL>'),IFNULL(CAST(`extraction_ref` AS CHAR),'<NULL>'),IFNULL(CAST(`event_type` AS CHAR),'<NULL>'),IFNULL(CAST(`event_status` AS CHAR),'<NULL>'),IFNULL(CAST(`payload_json` AS CHAR),'<NULL>'),IFNULL(CAST(`error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`error_message` AS CHAR),'<NULL>'),IFNULL(CAST(`retry_count` AS CHAR),'<NULL>'),IFNULL(CAST(`next_attempt_at` AS CHAR),'<NULL>'),IFNULL(CAST(`lease_owner` AS CHAR),'<NULL>'),IFNULL(CAST(`lease_until` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`processed_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_contex_solic_document_event` WHERE `id`<=263) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "255",
+          "xor_hi": "10483394722476209954",
+          "xor_lo": "5683846905397843099",
+          "hash_crc_sum": "527242126653"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`scope_key`,`error_code`,`next_attempt_at`,`lease_owner`,`lease_until`,`created_at`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`event_key` AS CHAR),'<NULL>'),IFNULL(CAST(`context_id` AS CHAR),'<NULL>'),IFNULL(CAST(`document_context_id` AS CHAR),'<NULL>'),IFNULL(CAST(`source_key` AS CHAR),'<NULL>'),IFNULL(CAST(`source_version` AS CHAR),'<NULL>'),IFNULL(CAST(`extraction_ref` AS CHAR),'<NULL>'),IFNULL(CAST(`event_type` AS CHAR),'<NULL>'),IFNULL(CAST(`event_status` AS CHAR),'<NULL>'),IFNULL(CAST(`payload_json` AS CHAR),'<NULL>'),IFNULL(CAST(`error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`error_message` AS CHAR),'<NULL>'),IFNULL(CAST(`retry_count` AS CHAR),'<NULL>'),IFNULL(CAST(`next_attempt_at` AS CHAR),'<NULL>'),IFNULL(CAST(`lease_owner` AS CHAR),'<NULL>'),IFNULL(CAST(`lease_until` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`processed_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_contex_solic_document_event` WHERE `id`>263 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`document_context_id` AS CHAR),'<NULL>'),IFNULL(CAST(`fragment_key` AS CHAR),'<NULL>'),IFNULL(CAST(`extraction_ref` AS CHAR),'<NULL>'),IFNULL(CAST(`fragment_id` AS CHAR),'<NULL>'),IFNULL(CAST(`source_file_ref` AS CHAR),'<NULL>'),IFNULL(CAST(`page_number` AS CHAR),'<NULL>'),IFNULL(CAST(`selection_order` AS CHAR),'<NULL>'),IFNULL(CAST(`token_estimate` AS CHAR),'<NULL>'),IFNULL(CAST(`metadata_json` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_contex_solic_document_fragment` WHERE `id`<=54) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "19",
+          "xor_hi": "17133422649596300282",
+          "xor_lo": "4245988896658396645",
+          "hash_crc_sum": "37985618160"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`page_number`,`created_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`document_context_id` AS CHAR),'<NULL>'),IFNULL(CAST(`fragment_key` AS CHAR),'<NULL>'),IFNULL(CAST(`extraction_ref` AS CHAR),'<NULL>'),IFNULL(CAST(`fragment_id` AS CHAR),'<NULL>'),IFNULL(CAST(`source_file_ref` AS CHAR),'<NULL>'),IFNULL(CAST(`page_number` AS CHAR),'<NULL>'),IFNULL(CAST(`selection_order` AS CHAR),'<NULL>'),IFNULL(CAST(`token_estimate` AS CHAR),'<NULL>'),IFNULL(CAST(`metadata_json` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_contex_solic_document_fragment` WHERE `id`>54 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`context_id` AS CHAR),'<NULL>'),IFNULL(CAST(`source_key` AS CHAR),'<NULL>'),IFNULL(CAST(`source_type` AS CHAR),'<NULL>'),IFNULL(CAST(`id_documento` AS CHAR),'<NULL>'),IFNULL(CAST(`gabinete` AS CHAR),'<NULL>'),IFNULL(CAST(`stable_source_id` AS CHAR),'<NULL>'),IFNULL(CAST(`source_version` AS CHAR),'<NULL>'),IFNULL(CAST(`extraction_ref` AS CHAR),'<NULL>'),IFNULL(CAST(`nombre_archivo` AS CHAR),'<NULL>'),IFNULL(CAST(`tipo_documento` AS CHAR),'<NULL>'),IFNULL(CAST(`content_type` AS CHAR),'<NULL>'),IFNULL(CAST(`extension` AS CHAR),'<NULL>'),IFNULL(CAST(`content_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`extraction_status` AS CHAR),'<NULL>'),IFNULL(CAST(`availability_reason` AS CHAR),'<NULL>'),IFNULL(CAST(`extraction_error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`extraction_error_message` AS CHAR),'<NULL>'),IFNULL(CAST(`policy_version` AS CHAR),'<NULL>'),IFNULL(CAST(`metadata_json` AS CHAR),'<NULL>'),IFNULL(CAST(`page_count` AS CHAR),'<NULL>'),IFNULL(CAST(`fragment_count` AS CHAR),'<NULL>'),IFNULL(CAST(`context_version` AS CHAR),'<NULL>'),IFNULL(CAST(`indexed_at` AS CHAR),'<NULL>'),IFNULL(CAST(`source_updated_at` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_contex_solic_document_index` WHERE `id`<=53) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "53",
+          "xor_hi": "15027396061559415082",
+          "xor_lo": "8009208942195417166",
+          "hash_crc_sum": "101626357578"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`created_at`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`context_id` AS CHAR),'<NULL>'),IFNULL(CAST(`source_key` AS CHAR),'<NULL>'),IFNULL(CAST(`source_type` AS CHAR),'<NULL>'),IFNULL(CAST(`id_documento` AS CHAR),'<NULL>'),IFNULL(CAST(`gabinete` AS CHAR),'<NULL>'),IFNULL(CAST(`stable_source_id` AS CHAR),'<NULL>'),IFNULL(CAST(`source_version` AS CHAR),'<NULL>'),IFNULL(CAST(`extraction_ref` AS CHAR),'<NULL>'),IFNULL(CAST(`nombre_archivo` AS CHAR),'<NULL>'),IFNULL(CAST(`tipo_documento` AS CHAR),'<NULL>'),IFNULL(CAST(`content_type` AS CHAR),'<NULL>'),IFNULL(CAST(`extension` AS CHAR),'<NULL>'),IFNULL(CAST(`content_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`extraction_status` AS CHAR),'<NULL>'),IFNULL(CAST(`availability_reason` AS CHAR),'<NULL>'),IFNULL(CAST(`extraction_error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`extraction_error_message` AS CHAR),'<NULL>'),IFNULL(CAST(`policy_version` AS CHAR),'<NULL>'),IFNULL(CAST(`metadata_json` AS CHAR),'<NULL>'),IFNULL(CAST(`page_count` AS CHAR),'<NULL>'),IFNULL(CAST(`fragment_count` AS CHAR),'<NULL>'),IFNULL(CAST(`context_version` AS CHAR),'<NULL>'),IFNULL(CAST(`indexed_at` AS CHAR),'<NULL>'),IFNULL(CAST(`source_updated_at` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_contex_solic_document_index` WHERE `id`>53 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`docproc_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`processor_type` AS CHAR),'<NULL>'),IFNULL(CAST(`processor_artifact_id` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_type` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_path` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`size_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`mime_type` AS CHAR),'<NULL>'),IFNULL(CAST(`access_policy` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_artifact` WHERE `id`<=542712) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "542648",
+          "xor_hi": "8564590257218053943",
+          "xor_lo": "14835645705171915730",
+          "hash_crc_sum": "1166573175735590"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`docproc_job_id`,`processor_type`,`created_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`docproc_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`processor_type` AS CHAR),'<NULL>'),IFNULL(CAST(`processor_artifact_id` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_type` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_path` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`size_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`mime_type` AS CHAR),'<NULL>'),IFNULL(CAST(`access_policy` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_artifact` WHERE `id`>542712 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`docproc_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`event_type` AS CHAR),'<NULL>'),IFNULL(CAST(`event_status` AS CHAR),'<NULL>'),IFNULL(CAST(`message` AS CHAR),'<NULL>'),IFNULL(CAST(`error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`metadata_json` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_event` WHERE `id`<=1687) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "1567",
+          "xor_hi": "13949372755567862952",
+          "xor_lo": "11652202752863758096",
+          "hash_crc_sum": "3345887272715"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`docproc_job_id`,`error_code`,`created_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`docproc_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`event_type` AS CHAR),'<NULL>'),IFNULL(CAST(`event_status` AS CHAR),'<NULL>'),IFNULL(CAST(`message` AS CHAR),'<NULL>'),IFNULL(CAST(`error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`metadata_json` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_event` WHERE `id`>1687 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`operation_id` AS CHAR),'<NULL>'),IFNULL(CAST(`source_type` AS CHAR),'<NULL>'),IFNULL(CAST(`ruta_temporal_id` AS CHAR),'<NULL>'),IFNULL(CAST(`archivo_temporal_id` AS CHAR),'<NULL>'),IFNULL(CAST(`stored_gabinete` AS CHAR),'<NULL>'),IFNULL(CAST(`stored_id_documento` AS CHAR),'<NULL>'),IFNULL(CAST(`stored_alias` AS CHAR),'<NULL>'),IFNULL(CAST(`stable_source_id` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_path` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_size_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`file_extension` AS CHAR),'<NULL>'),IFNULL(CAST(`detected_mime_type` AS CHAR),'<NULL>'),IFNULL(CAST(`processor_type` AS CHAR),'<NULL>'),IFNULL(CAST(`processor_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`priority` AS CHAR),'<NULL>'),IFNULL(CAST(`requested_output_json` AS CHAR),'<NULL>'),IFNULL(CAST(`metadata_json` AS CHAR),'<NULL>'),IFNULL(CAST(`error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`error_message` AS CHAR),'<NULL>'),IFNULL(CAST(`created_by_usuario_id` AS CHAR),'<NULL>'),IFNULL(CAST(`started_at` AS CHAR),'<NULL>'),IFNULL(CAST(`finished_at` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_job` WHERE `id`<=241) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "201",
+          "xor_hi": "236441900351276726",
+          "xor_lo": "767065206153216782",
+          "hash_crc_sum": "441958268290"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`operation_id`,`processor_type`,`status`,`error_code`,`created_at`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`operation_id` AS CHAR),'<NULL>'),IFNULL(CAST(`source_type` AS CHAR),'<NULL>'),IFNULL(CAST(`ruta_temporal_id` AS CHAR),'<NULL>'),IFNULL(CAST(`archivo_temporal_id` AS CHAR),'<NULL>'),IFNULL(CAST(`stored_gabinete` AS CHAR),'<NULL>'),IFNULL(CAST(`stored_id_documento` AS CHAR),'<NULL>'),IFNULL(CAST(`stored_alias` AS CHAR),'<NULL>'),IFNULL(CAST(`stable_source_id` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_path` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_size_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`file_extension` AS CHAR),'<NULL>'),IFNULL(CAST(`detected_mime_type` AS CHAR),'<NULL>'),IFNULL(CAST(`processor_type` AS CHAR),'<NULL>'),IFNULL(CAST(`processor_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`priority` AS CHAR),'<NULL>'),IFNULL(CAST(`requested_output_json` AS CHAR),'<NULL>'),IFNULL(CAST(`metadata_json` AS CHAR),'<NULL>'),IFNULL(CAST(`error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`error_message` AS CHAR),'<NULL>'),IFNULL(CAST(`created_by_usuario_id` AS CHAR),'<NULL>'),IFNULL(CAST(`started_at` AS CHAR),'<NULL>'),IFNULL(CAST(`finished_at` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_job` WHERE `id`>241 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`operation_id` AS CHAR),'<NULL>'),IFNULL(CAST(`operation_key` AS CHAR),'<NULL>'),IFNULL(CAST(`canonical_request` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`cabinet` AS CHAR),'<NULL>'),IFNULL(CAST(`kind` AS CHAR),'<NULL>'),IFNULL(CAST(`target_id` AS CHAR),'<NULL>'),IFNULL(CAST(`backfill_id` AS CHAR),'<NULL>'),IFNULL(CAST(`expected_revision` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`actor_id` AS CHAR),'<NULL>'),IFNULL(CAST(`request_id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_storage_admin_operation` WHERE `id`<=3) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "3",
+          "xor_hi": "8095076431165480217",
+          "xor_lo": "15815323101476006563",
+          "hash_crc_sum": "3387282867"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`operation_id`,`scope_key`,`cabinet`,`kind`,`target_id`,`backfill_id`,`expected_revision`,`status`,`actor_id`,`request_id`,`created_at`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`operation_id` AS CHAR),'<NULL>'),IFNULL(CAST(`operation_key` AS CHAR),'<NULL>'),IFNULL(CAST(`canonical_request` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`cabinet` AS CHAR),'<NULL>'),IFNULL(CAST(`kind` AS CHAR),'<NULL>'),IFNULL(CAST(`target_id` AS CHAR),'<NULL>'),IFNULL(CAST(`backfill_id` AS CHAR),'<NULL>'),IFNULL(CAST(`expected_revision` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`actor_id` AS CHAR),'<NULL>'),IFNULL(CAST(`request_id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_storage_admin_operation` WHERE `id`>3 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`operation_key` AS CHAR),'<NULL>'),IFNULL(CAST(`canonical_request` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`cabinet` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`checkpoint_version` AS CHAR),'<NULL>'),IFNULL(CAST(`last_document_id` AS CHAR),'<NULL>'),IFNULL(CAST(`upper_document_id` AS CHAR),'<NULL>'),IFNULL(CAST(`batch_size` AS CHAR),'<NULL>'),IFNULL(CAST(`processed_count` AS CHAR),'<NULL>'),IFNULL(CAST(`skipped_count` AS CHAR),'<NULL>'),IFNULL(CAST(`failed_count` AS CHAR),'<NULL>'),IFNULL(CAST(`revision` AS CHAR),'<NULL>'),IFNULL(CAST(`attempts` AS CHAR),'<NULL>'),IFNULL(CAST(`lease_owner` AS CHAR),'<NULL>'),IFNULL(CAST(`lease_until` AS CHAR),'<NULL>'),IFNULL(CAST(`next_attempt_at` AS CHAR),'<NULL>'),IFNULL(CAST(`last_error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`actor_id` AS CHAR),'<NULL>'),IFNULL(CAST(`request_id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'),IFNULL(CAST(`finished_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_storage_backfill` WHERE `id`<=19) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "19",
+          "xor_hi": "7813047218648723846",
+          "xor_lo": "12153933772408616064",
+          "hash_crc_sum": "44316637842"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`scope_key`,`cabinet`,`status`,`last_document_id`,`upper_document_id`,`processed_count`,`skipped_count`,`failed_count`,`revision`,`attempts`,`lease_owner`,`lease_until`,`next_attempt_at`,`last_error_code`,`actor_id`,`request_id`,`created_at`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`operation_key` AS CHAR),'<NULL>'),IFNULL(CAST(`canonical_request` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`cabinet` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`checkpoint_version` AS CHAR),'<NULL>'),IFNULL(CAST(`last_document_id` AS CHAR),'<NULL>'),IFNULL(CAST(`upper_document_id` AS CHAR),'<NULL>'),IFNULL(CAST(`batch_size` AS CHAR),'<NULL>'),IFNULL(CAST(`processed_count` AS CHAR),'<NULL>'),IFNULL(CAST(`skipped_count` AS CHAR),'<NULL>'),IFNULL(CAST(`failed_count` AS CHAR),'<NULL>'),IFNULL(CAST(`revision` AS CHAR),'<NULL>'),IFNULL(CAST(`attempts` AS CHAR),'<NULL>'),IFNULL(CAST(`lease_owner` AS CHAR),'<NULL>'),IFNULL(CAST(`lease_until` AS CHAR),'<NULL>'),IFNULL(CAST(`next_attempt_at` AS CHAR),'<NULL>'),IFNULL(CAST(`last_error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`actor_id` AS CHAR),'<NULL>'),IFNULL(CAST(`request_id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'),IFNULL(CAST(`finished_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_storage_backfill` WHERE `id`>19 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`intent_id` AS CHAR),'<NULL>'),IFNULL(CAST(`manifest_file_id` AS CHAR),'<NULL>'),IFNULL(CAST(`dispatch_key` AS CHAR),'<NULL>'),IFNULL(CAST(`canonical_identity` AS CHAR),'<NULL>'),IFNULL(CAST(`processor_type` AS CHAR),'<NULL>'),IFNULL(CAST(`docproc_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`ocr_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`office_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`revision` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_storage_dispatch` WHERE `id`<=12) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "12",
+          "xor_hi": "8035891921537090156",
+          "xor_lo": "7762440292793850463",
+          "hash_crc_sum": "23916030895"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`intent_id`,`manifest_file_id`,`processor_type`,`docproc_job_id`,`ocr_job_id`,`office_job_id`,`status`,`revision`,`created_at`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`intent_id` AS CHAR),'<NULL>'),IFNULL(CAST(`manifest_file_id` AS CHAR),'<NULL>'),IFNULL(CAST(`dispatch_key` AS CHAR),'<NULL>'),IFNULL(CAST(`canonical_identity` AS CHAR),'<NULL>'),IFNULL(CAST(`processor_type` AS CHAR),'<NULL>'),IFNULL(CAST(`docproc_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`ocr_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`office_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`revision` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_storage_dispatch` WHERE `id`>12 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`intent_id` AS CHAR),'<NULL>'),IFNULL(CAST(`attempt_number` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_key` AS CHAR),'<NULL>'),IFNULL(CAST(`owner` AS CHAR),'<NULL>'),IFNULL(CAST(`claim_revision` AS CHAR),'<NULL>'),IFNULL(CAST(`lease_until` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`effective_policy_snapshot` AS CHAR),'<NULL>'),IFNULL(CAST(`request_id` AS CHAR),'<NULL>'),IFNULL(CAST(`last_error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`started_at` AS CHAR),'<NULL>'),IFNULL(CAST(`finished_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_storage_dispatch_attempt` WHERE `id`<=26) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "26",
+          "xor_hi": "8506802102613290040",
+          "xor_lo": "2447156004455221396",
+          "hash_crc_sum": "53425143775"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`intent_id`,`scope_key`,`profile_key`,`lease_until`,`status`,`request_id`,`last_error_code`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`intent_id` AS CHAR),'<NULL>'),IFNULL(CAST(`attempt_number` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_key` AS CHAR),'<NULL>'),IFNULL(CAST(`owner` AS CHAR),'<NULL>'),IFNULL(CAST(`claim_revision` AS CHAR),'<NULL>'),IFNULL(CAST(`lease_until` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`effective_policy_snapshot` AS CHAR),'<NULL>'),IFNULL(CAST(`request_id` AS CHAR),'<NULL>'),IFNULL(CAST(`last_error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`started_at` AS CHAR),'<NULL>'),IFNULL(CAST(`finished_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_storage_dispatch_attempt` WHERE `id`>26 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`intent_id` AS CHAR),'<NULL>'),IFNULL(CAST(`manifest_file_id` AS CHAR),'<NULL>'),IFNULL(CAST(`docproc_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`docproc_artifact_id` AS CHAR),'<NULL>'),IFNULL(CAST(`link_key` AS CHAR),'<NULL>'),IFNULL(CAST(`canonical_identity` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_storage_extraction_link` WHERE `id`<=38) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "24",
+          "xor_hi": "5584794991119283971",
+          "xor_lo": "3998026598944069124",
+          "hash_crc_sum": "57119929544"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`created_at`,`intent_id`,`manifest_file_id`,`docproc_job_id`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`intent_id` AS CHAR),'<NULL>'),IFNULL(CAST(`manifest_file_id` AS CHAR),'<NULL>'),IFNULL(CAST(`docproc_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`docproc_artifact_id` AS CHAR),'<NULL>'),IFNULL(CAST(`link_key` AS CHAR),'<NULL>'),IFNULL(CAST(`canonical_identity` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_storage_extraction_link` WHERE `id`>38 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`cabinet` AS CHAR),'<NULL>'),IFNULL(CAST(`document_id` AS CHAR),'<NULL>'),IFNULL(CAST(`admission_key` AS CHAR),'<NULL>'),IFNULL(CAST(`admission_identity` AS CHAR),'<NULL>'),IFNULL(CAST(`dedupe_key` AS CHAR),'<NULL>'),IFNULL(CAST(`canonical_identity` AS CHAR),'<NULL>'),IFNULL(CAST(`manifest_id` AS CHAR),'<NULL>'),IFNULL(CAST(`content_version` AS CHAR),'<NULL>'),IFNULL(CAST(`operation` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_key` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_version` AS CHAR),'<NULL>'),IFNULL(CAST(`extractor_version` AS CHAR),'<NULL>'),IFNULL(CAST(`policy_snapshot` AS CHAR),'<NULL>'),IFNULL(CAST(`request_id` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`revision` AS CHAR),'<NULL>'),IFNULL(CAST(`attempts` AS CHAR),'<NULL>'),IFNULL(CAST(`lease_owner` AS CHAR),'<NULL>'),IFNULL(CAST(`lease_until` AS CHAR),'<NULL>'),IFNULL(CAST(`next_attempt_at` AS CHAR),'<NULL>'),IFNULL(CAST(`last_error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`duplicate_of_id` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_storage_intent` WHERE `id`<=17) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "17",
+          "xor_hi": "7188236497058153803",
+          "xor_lo": "2874317610480432387",
+          "hash_crc_sum": "34603580184"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`created_at`,`scope_key`,`cabinet`,`document_id`,`manifest_id`,`profile_key`,`request_id`,`status`,`revision`,`attempts`,`lease_owner`,`lease_until`,`next_attempt_at`,`last_error_code`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`cabinet` AS CHAR),'<NULL>'),IFNULL(CAST(`document_id` AS CHAR),'<NULL>'),IFNULL(CAST(`admission_key` AS CHAR),'<NULL>'),IFNULL(CAST(`admission_identity` AS CHAR),'<NULL>'),IFNULL(CAST(`dedupe_key` AS CHAR),'<NULL>'),IFNULL(CAST(`canonical_identity` AS CHAR),'<NULL>'),IFNULL(CAST(`manifest_id` AS CHAR),'<NULL>'),IFNULL(CAST(`content_version` AS CHAR),'<NULL>'),IFNULL(CAST(`operation` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_key` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_version` AS CHAR),'<NULL>'),IFNULL(CAST(`extractor_version` AS CHAR),'<NULL>'),IFNULL(CAST(`policy_snapshot` AS CHAR),'<NULL>'),IFNULL(CAST(`request_id` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`revision` AS CHAR),'<NULL>'),IFNULL(CAST(`attempts` AS CHAR),'<NULL>'),IFNULL(CAST(`lease_owner` AS CHAR),'<NULL>'),IFNULL(CAST(`lease_until` AS CHAR),'<NULL>'),IFNULL(CAST(`next_attempt_at` AS CHAR),'<NULL>'),IFNULL(CAST(`last_error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`duplicate_of_id` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_storage_intent` WHERE `id`>17 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`cabinet` AS CHAR),'<NULL>'),IFNULL(CAST(`document_id` AS CHAR),'<NULL>'),IFNULL(CAST(`manifest_key` AS CHAR),'<NULL>'),IFNULL(CAST(`content_version` AS CHAR),'<NULL>'),IFNULL(CAST(`canonical_manifest` AS CHAR),'<NULL>'),IFNULL(CAST(`confirmation_token` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_storage_manifest` WHERE `id`<=17) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "17",
+          "xor_hi": "5728172352326838561",
+          "xor_lo": "16279176604714387280",
+          "hash_crc_sum": "34110974183"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`created_at`,`scope_key`,`cabinet`,`document_id`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`cabinet` AS CHAR),'<NULL>'),IFNULL(CAST(`document_id` AS CHAR),'<NULL>'),IFNULL(CAST(`manifest_key` AS CHAR),'<NULL>'),IFNULL(CAST(`content_version` AS CHAR),'<NULL>'),IFNULL(CAST(`canonical_manifest` AS CHAR),'<NULL>'),IFNULL(CAST(`confirmation_token` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_storage_manifest` WHERE `id`>17 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`manifest_id` AS CHAR),'<NULL>'),IFNULL(CAST(`ordinal` AS CHAR),'<NULL>'),IFNULL(CAST(`logical_file_id` AS CHAR),'<NULL>'),IFNULL(CAST(`file_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`size_bytes` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_storage_manifest_file` WHERE `id`<=17) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "17",
+          "xor_hi": "5854165528952357150",
+          "xor_lo": "16774005848004787630",
+          "hash_crc_sum": "34154570963"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`created_at`,`manifest_id`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`manifest_id` AS CHAR),'<NULL>'),IFNULL(CAST(`ordinal` AS CHAR),'<NULL>'),IFNULL(CAST(`logical_file_id` AS CHAR),'<NULL>'),IFNULL(CAST(`file_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`size_bytes` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_storage_manifest_file` WHERE `id`>17 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`cabinet` AS CHAR),'<NULL>'),IFNULL(CAST(`policy_key` AS CHAR),'<NULL>'),IFNULL(CAST(`mode` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_key` AS CHAR),'<NULL>'),IFNULL(CAST(`max_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`max_pages` AS CHAR),'<NULL>'),IFNULL(CAST(`paused` AS CHAR),'<NULL>'),IFNULL(CAST(`revision` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_by` AS CHAR),'<NULL>'),IFNULL(CAST(`request_id` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_storage_policy` WHERE `id`<=16) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "16",
+          "xor_hi": "8740398713440345283",
+          "xor_lo": "1760169946636877550",
+          "hash_crc_sum": "38519985575"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`created_at`,`scope_key`,`cabinet`,`mode`,`profile_key`,`paused`,`revision`,`updated_at`,`updated_by`,`request_id`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`scope_key` AS CHAR),'<NULL>'),IFNULL(CAST(`cabinet` AS CHAR),'<NULL>'),IFNULL(CAST(`policy_key` AS CHAR),'<NULL>'),IFNULL(CAST(`mode` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_key` AS CHAR),'<NULL>'),IFNULL(CAST(`max_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`max_pages` AS CHAR),'<NULL>'),IFNULL(CAST(`paused` AS CHAR),'<NULL>'),IFNULL(CAST(`revision` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_by` AS CHAR),'<NULL>'),IFNULL(CAST(`request_id` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_storage_policy` WHERE `id`>16 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`policy_id` AS CHAR),'<NULL>'),IFNULL(CAST(`revision` AS CHAR),'<NULL>'),IFNULL(CAST(`snapshot` AS CHAR),'<NULL>'),IFNULL(CAST(`actor_id` AS CHAR),'<NULL>'),IFNULL(CAST(`request_id` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_storage_policy_audit` WHERE `id`<=60) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "60",
+          "xor_hi": "12765472441296288099",
+          "xor_lo": "12516726224678221084",
+          "hash_crc_sum": "137605966023"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`created_at`,`revision`,`actor_id`,`request_id`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`policy_id` AS CHAR),'<NULL>'),IFNULL(CAST(`revision` AS CHAR),'<NULL>'),IFNULL(CAST(`snapshot` AS CHAR),'<NULL>'),IFNULL(CAST(`actor_id` AS CHAR),'<NULL>'),IFNULL(CAST(`request_id` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_storage_policy_audit` WHERE `id`>60 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`extraction_link_id` AS CHAR),'<NULL>'),IFNULL(CAST(`reference_key` AS CHAR),'<NULL>'),IFNULL(CAST(`consumer` AS CHAR),'<NULL>'),IFNULL(CAST(`external_reference` AS CHAR),'<NULL>'),IFNULL(CAST(`released_at` AS CHAR),'<NULL>'),IFNULL(CAST(`released_by` AS CHAR),'<NULL>'),IFNULL(CAST(`release_request_id` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_docproc_storage_retention_reference` WHERE `id`<=0) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "0",
+          "xor_hi": "0",
+          "xor_lo": "0",
+          "hash_crc_sum": "0"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`created_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`extraction_link_id` AS CHAR),'<NULL>'),IFNULL(CAST(`reference_key` AS CHAR),'<NULL>'),IFNULL(CAST(`consumer` AS CHAR),'<NULL>'),IFNULL(CAST(`external_reference` AS CHAR),'<NULL>'),IFNULL(CAST(`released_at` AS CHAR),'<NULL>'),IFNULL(CAST(`released_by` AS CHAR),'<NULL>'),IFNULL(CAST(`release_request_id` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_docproc_storage_retention_reference` WHERE `id`>0 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`ocr_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_type` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_path` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`size_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`mime_type` AS CHAR),'<NULL>'),IFNULL(CAST(`retention_policy` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`storage_provider` AS CHAR),'<NULL>'),IFNULL(CAST(`storage_root_key` AS CHAR),'<NULL>'),IFNULL(CAST(`relative_path` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_ocr_artifact` WHERE `id`<=262) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "198",
+          "xor_hi": "12210471729846010198",
+          "xor_lo": "2108445313934537523",
+          "hash_crc_sum": "437077261249"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`ocr_job_id`,`created_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`ocr_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_type` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_path` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`size_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`mime_type` AS CHAR),'<NULL>'),IFNULL(CAST(`retention_policy` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`storage_provider` AS CHAR),'<NULL>'),IFNULL(CAST(`storage_root_key` AS CHAR),'<NULL>'),IFNULL(CAST(`relative_path` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_ocr_artifact` WHERE `id`>262 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`engine_key` AS CHAR),'<NULL>'),IFNULL(CAST(`provider` AS CHAR),'<NULL>'),IFNULL(CAST(`display_name` AS CHAR),'<NULL>'),IFNULL(CAST(`languages` AS CHAR),'<NULL>'),IFNULL(CAST(`timeout_seconds` AS CHAR),'<NULL>'),IFNULL(CAST(`max_parallel_jobs` AS CHAR),'<NULL>'),IFNULL(CAST(`executable_config_json` AS CHAR),'<NULL>'),IFNULL(CAST(`is_active` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_ocr_engine_config` WHERE `id`<=2) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "2",
+          "xor_hi": "11749228077911264298",
+          "xor_lo": "8693037557998617869",
+          "hash_crc_sum": "7673235585"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`created_at`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`engine_key` AS CHAR),'<NULL>'),IFNULL(CAST(`provider` AS CHAR),'<NULL>'),IFNULL(CAST(`display_name` AS CHAR),'<NULL>'),IFNULL(CAST(`languages` AS CHAR),'<NULL>'),IFNULL(CAST(`timeout_seconds` AS CHAR),'<NULL>'),IFNULL(CAST(`max_parallel_jobs` AS CHAR),'<NULL>'),IFNULL(CAST(`executable_config_json` AS CHAR),'<NULL>'),IFNULL(CAST(`is_active` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_ocr_engine_config` WHERE `id`>2 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`operation_id` AS CHAR),'<NULL>'),IFNULL(CAST(`stable_source_id` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_path` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_size_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_config_id` AS CHAR),'<NULL>'),IFNULL(CAST(`provider` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`mean_confidence` AS CHAR),'<NULL>'),IFNULL(CAST(`text_length` AS CHAR),'<NULL>'),IFNULL(CAST(`page_count` AS CHAR),'<NULL>'),IFNULL(CAST(`attempt_count` AS CHAR),'<NULL>'),IFNULL(CAST(`error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`error_message` AS CHAR),'<NULL>'),IFNULL(CAST(`selected_config_json` AS CHAR),'<NULL>'),IFNULL(CAST(`started_at` AS CHAR),'<NULL>'),IFNULL(CAST(`finished_at` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_ocr_job` WHERE `id`<=141) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "109",
+          "xor_hi": "13332174152132176784",
+          "xor_lo": "8014846104908119631",
+          "hash_crc_sum": "219519845154"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`operation_id`,`status`,`attempt_count`,`error_code`,`created_at`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`operation_id` AS CHAR),'<NULL>'),IFNULL(CAST(`stable_source_id` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_path` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_size_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_config_id` AS CHAR),'<NULL>'),IFNULL(CAST(`provider` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`mean_confidence` AS CHAR),'<NULL>'),IFNULL(CAST(`text_length` AS CHAR),'<NULL>'),IFNULL(CAST(`page_count` AS CHAR),'<NULL>'),IFNULL(CAST(`attempt_count` AS CHAR),'<NULL>'),IFNULL(CAST(`error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`error_message` AS CHAR),'<NULL>'),IFNULL(CAST(`selected_config_json` AS CHAR),'<NULL>'),IFNULL(CAST(`started_at` AS CHAR),'<NULL>'),IFNULL(CAST(`finished_at` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_ocr_job` WHERE `id`>141 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_key` AS CHAR),'<NULL>'),IFNULL(CAST(`engine_config_id` AS CHAR),'<NULL>'),IFNULL(CAST(`source_kind` AS CHAR),'<NULL>'),IFNULL(CAST(`file_extensions` AS CHAR),'<NULL>'),IFNULL(CAST(`force_ocr` AS CHAR),'<NULL>'),IFNULL(CAST(`redo_ocr` AS CHAR),'<NULL>'),IFNULL(CAST(`skip_text` AS CHAR),'<NULL>'),IFNULL(CAST(`deskew` AS CHAR),'<NULL>'),IFNULL(CAST(`optimize_level` AS CHAR),'<NULL>'),IFNULL(CAST(`min_text_length` AS CHAR),'<NULL>'),IFNULL(CAST(`min_mean_confidence` AS CHAR),'<NULL>'),IFNULL(CAST(`max_file_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`max_pages` AS CHAR),'<NULL>'),IFNULL(CAST(`output_pdf_mode` AS CHAR),'<NULL>'),IFNULL(CAST(`pdfa_version` AS CHAR),'<NULL>'),IFNULL(CAST(`validate_pdfa` AS CHAR),'<NULL>'),IFNULL(CAST(`pdfa_failure_action` AS CHAR),'<NULL>'),IFNULL(CAST(`retry_policy_json` AS CHAR),'<NULL>'),IFNULL(CAST(`is_active` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_ocr_profile_config` WHERE `id`<=3) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "3",
+          "xor_hi": "1801737003206011428",
+          "xor_lo": "11013139497158999129",
+          "hash_crc_sum": "3242818623"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`profile_key`,`created_at`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_key` AS CHAR),'<NULL>'),IFNULL(CAST(`engine_config_id` AS CHAR),'<NULL>'),IFNULL(CAST(`source_kind` AS CHAR),'<NULL>'),IFNULL(CAST(`file_extensions` AS CHAR),'<NULL>'),IFNULL(CAST(`force_ocr` AS CHAR),'<NULL>'),IFNULL(CAST(`redo_ocr` AS CHAR),'<NULL>'),IFNULL(CAST(`skip_text` AS CHAR),'<NULL>'),IFNULL(CAST(`deskew` AS CHAR),'<NULL>'),IFNULL(CAST(`optimize_level` AS CHAR),'<NULL>'),IFNULL(CAST(`min_text_length` AS CHAR),'<NULL>'),IFNULL(CAST(`min_mean_confidence` AS CHAR),'<NULL>'),IFNULL(CAST(`max_file_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`max_pages` AS CHAR),'<NULL>'),IFNULL(CAST(`output_pdf_mode` AS CHAR),'<NULL>'),IFNULL(CAST(`pdfa_version` AS CHAR),'<NULL>'),IFNULL(CAST(`validate_pdfa` AS CHAR),'<NULL>'),IFNULL(CAST(`pdfa_failure_action` AS CHAR),'<NULL>'),IFNULL(CAST(`retry_policy_json` AS CHAR),'<NULL>'),IFNULL(CAST(`is_active` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_ocr_profile_config` WHERE `id`>3 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`ocr_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_id` AS CHAR),'<NULL>'),IFNULL(CAST(`chunk_index` AS CHAR),'<NULL>'),IFNULL(CAST(`chunk_text` AS CHAR),'<NULL>'),IFNULL(CAST(`chunk_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`char_start` AS CHAR),'<NULL>'),IFNULL(CAST(`char_end` AS CHAR),'<NULL>'),IFNULL(CAST(`token_count` AS CHAR),'<NULL>'),IFNULL(CAST(`page_number` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_ocr_text_chunk` WHERE `id`<=171) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "139",
+          "xor_hi": "17870081365568771971",
+          "xor_lo": "16503340362057150525",
+          "hash_crc_sum": "299644165716"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`ocr_job_id`,`chunk_index`,`chunk_hash`,`char_start`,`char_end`,`page_number`,`created_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`ocr_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_id` AS CHAR),'<NULL>'),IFNULL(CAST(`chunk_index` AS CHAR),'<NULL>'),IFNULL(CAST(`chunk_text` AS CHAR),'<NULL>'),IFNULL(CAST(`chunk_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`char_start` AS CHAR),'<NULL>'),IFNULL(CAST(`char_end` AS CHAR),'<NULL>'),IFNULL(CAST(`token_count` AS CHAR),'<NULL>'),IFNULL(CAST(`page_number` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_ocr_text_chunk` WHERE `id`>171 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`office_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_type` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_path` AS CHAR),'<NULL>'),IFNULL(CAST(`storage_provider` AS CHAR),'<NULL>'),IFNULL(CAST(`storage_root_key` AS CHAR),'<NULL>'),IFNULL(CAST(`relative_path` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`size_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`mime_type` AS CHAR),'<NULL>'),IFNULL(CAST(`retention_policy` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_office_artifact` WHERE `id`<=1182) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "1174",
+          "xor_hi": "15446787009103895808",
+          "xor_lo": "997883230959720984",
+          "hash_crc_sum": "2450800628617"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`office_job_id`,`created_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`office_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_type` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_path` AS CHAR),'<NULL>'),IFNULL(CAST(`storage_provider` AS CHAR),'<NULL>'),IFNULL(CAST(`storage_root_key` AS CHAR),'<NULL>'),IFNULL(CAST(`relative_path` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`size_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`mime_type` AS CHAR),'<NULL>'),IFNULL(CAST(`retention_policy` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_office_artifact` WHERE `id`>1182 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`engine_key` AS CHAR),'<NULL>'),IFNULL(CAST(`provider` AS CHAR),'<NULL>'),IFNULL(CAST(`display_name` AS CHAR),'<NULL>'),IFNULL(CAST(`supported_extensions` AS CHAR),'<NULL>'),IFNULL(CAST(`timeout_seconds` AS CHAR),'<NULL>'),IFNULL(CAST(`max_parallel_jobs` AS CHAR),'<NULL>'),IFNULL(CAST(`executable_config_json` AS CHAR),'<NULL>'),IFNULL(CAST(`is_active` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_office_engine_config` WHERE `id`<=3) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "3",
+          "xor_hi": "8802035982990515608",
+          "xor_lo": "14821412821475649967",
+          "hash_crc_sum": "8314022650"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`created_at`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`engine_key` AS CHAR),'<NULL>'),IFNULL(CAST(`provider` AS CHAR),'<NULL>'),IFNULL(CAST(`display_name` AS CHAR),'<NULL>'),IFNULL(CAST(`supported_extensions` AS CHAR),'<NULL>'),IFNULL(CAST(`timeout_seconds` AS CHAR),'<NULL>'),IFNULL(CAST(`max_parallel_jobs` AS CHAR),'<NULL>'),IFNULL(CAST(`executable_config_json` AS CHAR),'<NULL>'),IFNULL(CAST(`is_active` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_office_engine_config` WHERE `id`>3 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`operation_id` AS CHAR),'<NULL>'),IFNULL(CAST(`stable_source_id` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_path` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_size_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_config_id` AS CHAR),'<NULL>'),IFNULL(CAST(`provider` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`text_length` AS CHAR),'<NULL>'),IFNULL(CAST(`sheet_count` AS CHAR),'<NULL>'),IFNULL(CAST(`page_count` AS CHAR),'<NULL>'),IFNULL(CAST(`converted_file_path` AS CHAR),'<NULL>'),IFNULL(CAST(`attempt_count` AS CHAR),'<NULL>'),IFNULL(CAST(`error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`error_message` AS CHAR),'<NULL>'),IFNULL(CAST(`selected_config_json` AS CHAR),'<NULL>'),IFNULL(CAST(`started_at` AS CHAR),'<NULL>'),IFNULL(CAST(`finished_at` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_office_job` WHERE `id`<=82) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "74",
+          "xor_hi": "16535882393600903096",
+          "xor_lo": "8022203316483375806",
+          "hash_crc_sum": "160653886296"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`operation_id`,`status`,`attempt_count`,`error_code`,`created_at`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`operation_id` AS CHAR),'<NULL>'),IFNULL(CAST(`stable_source_id` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_path` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`input_file_size_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_config_id` AS CHAR),'<NULL>'),IFNULL(CAST(`provider` AS CHAR),'<NULL>'),IFNULL(CAST(`status` AS CHAR),'<NULL>'),IFNULL(CAST(`text_length` AS CHAR),'<NULL>'),IFNULL(CAST(`sheet_count` AS CHAR),'<NULL>'),IFNULL(CAST(`page_count` AS CHAR),'<NULL>'),IFNULL(CAST(`converted_file_path` AS CHAR),'<NULL>'),IFNULL(CAST(`attempt_count` AS CHAR),'<NULL>'),IFNULL(CAST(`error_code` AS CHAR),'<NULL>'),IFNULL(CAST(`error_message` AS CHAR),'<NULL>'),IFNULL(CAST(`selected_config_json` AS CHAR),'<NULL>'),IFNULL(CAST(`started_at` AS CHAR),'<NULL>'),IFNULL(CAST(`finished_at` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_office_job` WHERE `id`>82 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_key` AS CHAR),'<NULL>'),IFNULL(CAST(`engine_config_id` AS CHAR),'<NULL>'),IFNULL(CAST(`file_extensions` AS CHAR),'<NULL>'),IFNULL(CAST(`enable_text_extraction` AS CHAR),'<NULL>'),IFNULL(CAST(`enable_legacy_conversion` AS CHAR),'<NULL>'),IFNULL(CAST(`max_chars` AS CHAR),'<NULL>'),IFNULL(CAST(`max_worksheets` AS CHAR),'<NULL>'),IFNULL(CAST(`max_rows_per_sheet` AS CHAR),'<NULL>'),IFNULL(CAST(`max_cells_per_row` AS CHAR),'<NULL>'),IFNULL(CAST(`max_converted_file_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`conversion_timeout_seconds` AS CHAR),'<NULL>'),IFNULL(CAST(`output_document_mode` AS CHAR),'<NULL>'),IFNULL(CAST(`pdfa_version` AS CHAR),'<NULL>'),IFNULL(CAST(`conversion_failure_action` AS CHAR),'<NULL>'),IFNULL(CAST(`retry_policy_json` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_policy` AS CHAR),'<NULL>'),IFNULL(CAST(`is_active` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_office_profile_config` WHERE `id`<=6) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "6",
+          "xor_hi": "13221478879271119723",
+          "xor_lo": "721444077913218654",
+          "hash_crc_sum": "7434213825"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`profile_key`,`created_at`,`updated_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`profile_key` AS CHAR),'<NULL>'),IFNULL(CAST(`engine_config_id` AS CHAR),'<NULL>'),IFNULL(CAST(`file_extensions` AS CHAR),'<NULL>'),IFNULL(CAST(`enable_text_extraction` AS CHAR),'<NULL>'),IFNULL(CAST(`enable_legacy_conversion` AS CHAR),'<NULL>'),IFNULL(CAST(`max_chars` AS CHAR),'<NULL>'),IFNULL(CAST(`max_worksheets` AS CHAR),'<NULL>'),IFNULL(CAST(`max_rows_per_sheet` AS CHAR),'<NULL>'),IFNULL(CAST(`max_cells_per_row` AS CHAR),'<NULL>'),IFNULL(CAST(`max_converted_file_bytes` AS CHAR),'<NULL>'),IFNULL(CAST(`conversion_timeout_seconds` AS CHAR),'<NULL>'),IFNULL(CAST(`output_document_mode` AS CHAR),'<NULL>'),IFNULL(CAST(`pdfa_version` AS CHAR),'<NULL>'),IFNULL(CAST(`conversion_failure_action` AS CHAR),'<NULL>'),IFNULL(CAST(`retry_policy_json` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_policy` AS CHAR),'<NULL>'),IFNULL(CAST(`is_active` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'),IFNULL(CAST(`updated_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_office_profile_config` WHERE `id`>6 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    },
+    {
+      "sql": "SELECT CAST(COUNT(*) AS CHAR) AS row_count,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,1,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_hi,CAST(BIT_XOR(CAST(CONV(SUBSTRING(row_hash,17,16),16,10) AS UNSIGNED)) AS CHAR) AS xor_lo,CAST(COALESCE(SUM(CRC32(row_hash)),0) AS CHAR) AS hash_crc_sum FROM (SELECT MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`office_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_id` AS CHAR),'<NULL>'),IFNULL(CAST(`chunk_index` AS CHAR),'<NULL>'),IFNULL(CAST(`chunk_text` AS CHAR),'<NULL>'),IFNULL(CAST(`chunk_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`char_start` AS CHAR),'<NULL>'),IFNULL(CAST(`char_end` AS CHAR),'<NULL>'),IFNULL(CAST(`token_count` AS CHAR),'<NULL>'),IFNULL(CAST(`page_number` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'))) AS row_hash FROM `ra_office_text_chunk` WHERE `id`<=2255) fingerprint_rows",
+      "rows": [
+        {
+          "row_count": "2247",
+          "xor_hi": "16083766980363659424",
+          "xor_lo": "6190516426282052652",
+          "hash_crc_sum": "4788220991984"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT `id`,`office_job_id`,`chunk_index`,`chunk_hash`,`char_start`,`char_end`,`page_number`,`created_at`,CAST(MD5(CONCAT_WS(CHAR(31),IFNULL(CAST(`id` AS CHAR),'<NULL>'),IFNULL(CAST(`office_job_id` AS CHAR),'<NULL>'),IFNULL(CAST(`artifact_id` AS CHAR),'<NULL>'),IFNULL(CAST(`chunk_index` AS CHAR),'<NULL>'),IFNULL(CAST(`chunk_text` AS CHAR),'<NULL>'),IFNULL(CAST(`chunk_hash` AS CHAR),'<NULL>'),IFNULL(CAST(`char_start` AS CHAR),'<NULL>'),IFNULL(CAST(`char_end` AS CHAR),'<NULL>'),IFNULL(CAST(`token_count` AS CHAR),'<NULL>'),IFNULL(CAST(`page_number` AS CHAR),'<NULL>'),IFNULL(CAST(`created_at` AS CHAR),'<NULL>'))) AS CHAR) AS row_hash FROM `ra_office_text_chunk` WHERE `id`>2255 ORDER BY `id` LIMIT 1001",
+      "rows": []
+    }
+  ],
+  "cases": [],
+  "sessions": [],
+  "hosts": [],
+  "cleanup": {
+    "ownedHostStopped": true,
+    "auditAndDerivedRowsRetained": true
+  },
+  "sources": [
+    {
+      "source": "Tools/e2e-agent/run-scrum509-existing-data.cjs",
+      "file": "sources/run-scrum509-existing-data.cjs",
+      "sha256": "912af858d5b6a801825123d6fc20375983ecc28ff396e51d63e46915f3b4c57e"
+    },
+    {
+      "source": "Tools/e2e-agent/src/scrum453PauseOwnedProvider.ps1",
+      "file": "sources/scrum453PauseOwnedProvider.ps1",
+      "sha256": "a245a956d0a565ef1c743dd8e6c6bcde184b4952795dbc5dbf57ba392f48cc32"
+    },
+    {
+      "source": "Tools/e2e-agent/src/scrum509MysqlReadOnly.ps1",
+      "file": "sources/scrum509MysqlReadOnly.ps1",
+      "sha256": "db0b8a562c77a6602fcbb233bd220371ab70972491b65de58f2ddb73f9834a4b"
+    },
+    {
+      "source": "Tools/e2e-agent/src/auth.js",
+      "file": "sources/auth.js",
+      "sha256": "f685cbff5b0211cabf1263213e85d9d103bce16d7af96c3ecb557c2c691d7ccd"
+    },
+    {
+      "source": "Tools/e2e-agent/src/httpClient.js",
+      "file": "sources/httpClient.js",
+      "sha256": "2c072e4b758aba59be34e9d2b56b71777e512ed415d70fbbb9e7f5c164c5414e"
+    }
+  ],
+  "provider": {
+    "executableSha256": "ccd044d6cf16eaaad151260e1fcc5e3e1504cd1b8644e940b4f7ae3e315dd0d3"
+  },
+  "runtimeAssemblies": {
+    "DocuArchi.Api": "1288c2ca1200d667ab1862d0dec87285e3aef47217475aa444dd4ce35b5c4b53",
+    "DocuArchiCore.Abstractions": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3",
+    "MiApp.Services": "77710bb635e5c79151acfba5c4f6c821969237cd99173b6ed7bfddaf406df414",
+    "MiApp.Repository": "98f0be953d79752fcf951c353bd2c49abee7c51187dfb30ca2ed6629b20cc8af",
+    "MiApp.Models": "1dfc99745ab0ae2139ef78a5402f946bce6772bda277d7db1161255b60a8cca3",
+    "MiApp.DTOs": "dc863fcee324ae08cb90b18c11db3c1f76fcf87f92363dc250bff48ac033bf58"
+  },
+  "failedStep": "preflight",
+  "failure": "APPROVED_OFFICE_ORIGINAL_SET_CHANGED",
+  "finishedAtUtc": "2026-12-21T17:09:45.226Z"
+}

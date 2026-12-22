@@ -1,0 +1,276 @@
+{
+  "status": "passed",
+  "recordedAtUtc": "2026-12-22T13:15:12.504Z",
+  "productionSources": 39,
+  "executedCodeMatchesCommits": true,
+  "privateApiFilesUnchanged": true,
+  "privateApiFilesCommitted": false,
+  "repositories": [
+    {
+      "repo": "MiApp.Models",
+      "head": "63a190dbea0ac5af928f06aa7740c3f864b17c58",
+      "branch": "scrum-433-agente-redactor-respuesta-indexacion",
+      "sourceFiles": 4,
+      "files": [
+        {
+          "file": "Models/GestionCorrespondencia/GestionSolicitud/AgentContext/SeguimientoIndexacionSolicitud.cs",
+          "executedSourceSha256": "f625c9e56318d9c2f02d201661c92a249279bd7567b807fb955905f8e566fadc",
+          "committedSourceSha256": "d4f34b875506b339dd2c4bd864bda7a380a6ada5a1191610863e28b2f9b1c215",
+          "lineEndingNormalizationOnly": true
+        },
+        {
+          "file": "Models/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudContextoProyeccion.cs",
+          "executedSourceSha256": "668df88b7b3764d47956b3511a07cf4bf5fe60687ecccd99018b127b41be6f5c",
+          "committedSourceSha256": "4293f7f8a4838d24aaa098ff41f925047636fcb55b31f8a724cb8c7f8fc6f45b",
+          "lineEndingNormalizationOnly": true
+        },
+        {
+          "file": "Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPersistenceModels.cs",
+          "executedSourceSha256": "8beaa00322df4e86998a179f9cfd3242385e84bc6406b6c0c4c7ef4820e32e05",
+          "committedSourceSha256": "8beaa00322df4e86998a179f9cfd3242385e84bc6406b6c0c4c7ef4820e32e05",
+          "lineEndingNormalizationOnly": false
+        },
+        {
+          "file": "Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingCanonicalIdentity.cs",
+          "executedSourceSha256": "f9557f8e98e83652b52a1c7b92856ea70261f85bc96fd4cd541e643136ab82e4",
+          "committedSourceSha256": "f9557f8e98e83652b52a1c7b92856ea70261f85bc96fd4cd541e643136ab82e4",
+          "lineEndingNormalizationOnly": false
+        }
+      ]
+    },
+    {
+      "repo": "MiApp.Repository",
+      "head": "52e6c392c660fa554da904ab259c8e0c08c3ecb2",
+      "branch": "scrum-433-agente-redactor-respuesta-indexacion",
+      "sourceFiles": 12,
+      "files": [
+        {
+          "file": "Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextRepository.cs",
+          "executedSourceSha256": "6325f8697b499eba511a5bdf3a07bdc2ddbd8d0cc693c8e9006e23a065723f87",
+          "committedSourceSha256": "6325f8697b499eba511a5bdf3a07bdc2ddbd8d0cc693c8e9006e23a065723f87",
+          "lineEndingNormalizationOnly": false
+        },
+        {
+          "file": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingIntentRepository.cs",
+          "executedSourceSha256": "fdf54506aeebec55bd8ead20504531cc64ab2f47e39de6ac03f83ccf2dccf2c0",
+          "committedSourceSha256": "fdf54506aeebec55bd8ead20504531cc64ab2f47e39de6ac03f83ccf2dccf2c0",
+          "lineEndingNormalizationOnly": false
+        },
+        {
+          "file": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/PreparacionDocumentoProcesamientoRepository.cs",
+          "executedSourceSha256": "bbcd43a31104323db1d34254c9ec76dad8a20e07bc302b096193cfef295d01e7",
+          "committedSourceSha256": "bbcd43a31104323db1d34254c9ec76dad8a20e07bc302b096193cfef295d01e7",
+          "lineEndingNormalizationOnly": false
+        },
+        {
+          "file": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryRepository.cs",
+          "executedSourceSha256": "bb7fe26636e2afca2f2ac8279a294ba7a4a8d9f7652903bc03d1043050e2bca5",
+          "committedSourceSha256": "646cfbf77a5405814a3c83f4759c4bdb1e06de33879ed37393efad882a157374",
+          "lineEndingNormalizationOnly": true
+        },
+        {
+          "file": "Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/ReferenciaTareaIndexacionRepository.cs",
+          "executedSourceSha256": "176de6016b9a316ab6cde5c31462d101d7d6967d4df77df32c6d74dd1fbc1bc0",
+          "committedSourceSha256": "176de6016b9a316ab6cde5c31462d101d7d6967d4df77df32c6d74dd1fbc1bc0",
+          "lineEndingNormalizationOnly": false
+        },
+        {
+          "file": "Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextEventRepository.cs",
+          "executedSourceSha256": "c48215c8bdb987877f9312291d7992f9b741dc6d2bb3269a525a96d6730f2c34",
+          "committedSourceSha256": "7add3693b3b14034189589b6264380ef8c9a10986a6151bc0898c53d873d2b3b",
+          "lineEndingNormalizationOnly": true
+        },
+        {
+          "file": "Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/PersistenciaContextoSolicitud.cs",
+          "executedSourceSha256": "45ed4c79112055cc26a282f3fb25c25331092fb6383407b63f62116d6d83183a",
+          "committedSourceSha256": "b3f570974db38271839c85653baa133b500097a2d2e156c56c9200f3ad729521",
+          "lineEndingNormalizationOnly": true
+        },
+        {
+          "file": "Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextIndexRepository.cs",
+          "executedSourceSha256": "106fb4b18504de457015e628da3b8b55c1617ff61c20a74eae272d7a73114926",
+          "committedSourceSha256": "09bc507bdeba5ed7575d384dc4e54a17da1b856408c4ae934517794a2dca9e10",
+          "lineEndingNormalizationOnly": true
+        },
+        {
+          "file": "Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SeguimientoIndexacionSolicitudRepository.cs",
+          "executedSourceSha256": "16230436fe99f8ff5bff60adecd04a2f2a4afbfc7390b06c1da206d1fbb85c19",
+          "committedSourceSha256": "995903bd573c7783fb223570c17af4578cb4e9ba5dbd2bb6a4c89fd4dba4c455",
+          "lineEndingNormalizationOnly": true
+        },
+        {
+          "file": "Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/ActorIndexacionSolicitudRepository.cs",
+          "executedSourceSha256": "9efea548d88816d4a2f206b21309bb33b61171f4205c37aa4c9405a6ce5d869e",
+          "committedSourceSha256": "5857843b4423f350d837f5b8d61b631869c217d7fab203919c76193b7ce4e92c",
+          "lineEndingNormalizationOnly": true
+        },
+        {
+          "file": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrativeReadRepository.cs",
+          "executedSourceSha256": "1e904405b66d84b53c09fb7e5a8c38fc38c8f5e839372d59ab91236ee3525162",
+          "committedSourceSha256": "1e904405b66d84b53c09fb7e5a8c38fc38c8f5e839372d59ab91236ee3525162",
+          "lineEndingNormalizationOnly": false
+        },
+        {
+          "file": "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatchRepository.cs",
+          "executedSourceSha256": "06362f7ebd4142e5f2e4b0ac413fbf79470a18c4e1e6d7f326112470ee482b12",
+          "committedSourceSha256": "06362f7ebd4142e5f2e4b0ac413fbf79470a18c4e1e6d7f326112470ee482b12",
+          "lineEndingNormalizationOnly": false
+        }
+      ]
+    },
+    {
+      "repo": "MiApp.Services",
+      "head": "0a51b529a0900ea428b94953356a6ce60b4860de",
+      "branch": "scrum-433-agente-redactor-respuesta-indexacion",
+      "sourceFiles": 20,
+      "files": [
+        {
+          "file": "Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/Ocr/ProcedenciaPaginasOcr.cs",
+          "executedSourceSha256": "86779167312ad3c09269812872ca318247e53fa07b77a9c8f23024118ae5449a",
+          "committedSourceSha256": "86779167312ad3c09269812872ca318247e53fa07b77a9c8f23024118ae5449a",
+          "lineEndingNormalizationOnly": false
+        },
+        {
+          "file": "Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/Ocr/RespuestaHistoricalOcrOptions.cs",
+          "executedSourceSha256": "0012714e4bd44c73d9d42fc3a958053b74c23f3171352419e646847d72808500",
+          "committedSourceSha256": "0012714e4bd44c73d9d42fc3a958053b74c23f3171352419e646847d72808500",
+          "lineEndingNormalizationOnly": false
+        },
+        {
+          "file": "Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/Ocr/TesseractRespuestaHistoricalOcrEngine.cs",
+          "executedSourceSha256": "8072d3455c469b0aff84563098b4dd1636089e4d45f5c4cd137877e81503d255",
+          "committedSourceSha256": "8072d3455c469b0aff84563098b4dd1636089e4d45f5c4cd137877e81503d255",
+          "lineEndingNormalizationOnly": false
+        },
+        {
+          "file": "Service/DocumentProcessing/Core/DocumentProcessingOcrJobProcessor.cs",
+          "executedSourceSha256": "7c2d1781e945c13535f0ff5ea595fb25585a63603ee27c53769efd3cddbe9dd6",
+          "committedSourceSha256": "7c2d1781e945c13535f0ff5ea595fb25585a63603ee27c53769efd3cddbe9dd6",
+          "lineEndingNormalizationOnly": false
+        },
+        {
+          "file": "Service/DocumentProcessing/Ocr/Artifacts/OcrArtifactServices.cs",
+          "executedSourceSha256": "567c15e90c91dcb30eecb38881dae912d0d14f4390ff411978dc46fdf602a28a",
+          "committedSourceSha256": "567c15e90c91dcb30eecb38881dae912d0d14f4390ff411978dc46fdf602a28a",
+          "lineEndingNormalizationOnly": false
+        },
+        {
+          "file": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/DisponibilidadPersistidaProcesamientoService.cs",
+          "executedSourceSha256": "ce443c50079d210fbfff8069f2262b178728914653ee9046304164a1484df8bc",
+          "committedSourceSha256": "ce443c50079d210fbfff8069f2262b178728914653ee9046304164a1484df8bc",
+          "lineEndingNormalizationOnly": false
+        },
+        {
+          "file": "Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs",
+          "executedSourceSha256": "9a2b371ef8b5421fd49c3dec0534be09c61bbe2a34284643e01487738873d074",
+          "committedSourceSha256": "c3cb570be3f7b4014a985de274214e2087fce658fb74b3429ca5e85d2a6059ae",
+          "lineEndingNormalizationOnly": true
+        },
+        {
+          "file": "Service/GestionCorrespondencia/GestionSolicitud/AgentContext/InventarioContextoSolicitud.cs",
+          "executedSourceSha256": "a30dbc727ecbda19c7c2007ff25f6b7dc243b1d7f764f42c170a2f2362d83240",
+          "committedSourceSha256": "a30dbc727ecbda19c7c2007ff25f6b7dc243b1d7f764f42c170a2f2362d83240",
+          "lineEndingNormalizationOnly": false
+        },
+        {
+          "file": "Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs",
+          "executedSourceSha256": "65b371be1ae19c3a80a22550e7b9fde9dec74f1dd694c3e7c7c07b1a823ca73f",
+          "committedSourceSha256": "65b371be1ae19c3a80a22550e7b9fde9dec74f1dd694c3e7c7c07b1a823ca73f",
+          "lineEndingNormalizationOnly": false
+        },
+        {
+          "file": "Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs",
+          "executedSourceSha256": "7f1aedaf7041fe0c42b1fdcfbbb3bd369754f0c38a8c05e2e631164a81a800df",
+          "committedSourceSha256": "3e886f17a0cb5b44c41392129a5ebe6b1e2f721527d8ef9f0aa2a1bdef897ce4",
+          "lineEndingNormalizationOnly": true
+        },
+        {
+          "file": "Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/ReconciliacionIndexacionSolicitudService.cs",
+          "executedSourceSha256": "cca976a9090932337ff087d36040171cf2c5a7319e97093eead61d161412e916",
+          "committedSourceSha256": "aae5f9abda5ef142f8d2ae721d83287c3e36a4045376871a9ba9c16f5989e187",
+          "lineEndingNormalizationOnly": true
+        },
+        {
+          "file": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/SeleccionPerfilProcesamientoAlmacenamiento.cs",
+          "executedSourceSha256": "64a97ebaeb7f17391d811e94c2b4b24853f53e050ed6f01bac7bc84fbd0707d4",
+          "committedSourceSha256": "64a97ebaeb7f17391d811e94c2b4b24853f53e050ed6f01bac7bc84fbd0707d4",
+          "lineEndingNormalizationOnly": false
+        },
+        {
+          "file": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPolicyResolver.cs",
+          "executedSourceSha256": "14381c4653dbe55914a0b5d9b3b07ed95a4762694645d8fd01f59eea673f8c07",
+          "committedSourceSha256": "14381c4653dbe55914a0b5d9b3b07ed95a4762694645d8fd01f59eea673f8c07",
+          "lineEndingNormalizationOnly": false
+        },
+        {
+          "file": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillPreparation.cs",
+          "executedSourceSha256": "bc902ed1ecef189c52d40c8a9adbba2aa5226767943f1f873485cf58894cbbf8",
+          "committedSourceSha256": "bc902ed1ecef189c52d40c8a9adbba2aa5226767943f1f873485cf58894cbbf8",
+          "lineEndingNormalizationOnly": false
+        },
+        {
+          "file": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdmissionService.cs",
+          "executedSourceSha256": "82e1f1fe16ea869f8e8a14156c625c37fcc62560930e2ba81a6b9096d841e293",
+          "committedSourceSha256": "82e1f1fe16ea869f8e8a14156c625c37fcc62560930e2ba81a6b9096d841e293",
+          "lineEndingNormalizationOnly": false
+        },
+        {
+          "file": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatcher.cs",
+          "executedSourceSha256": "ce17d7fb40cc1a816e0a1e5aae8664343cc26c31856aa5ff6039e0699de4f87d",
+          "committedSourceSha256": "ce17d7fb40cc1a816e0a1e5aae8664343cc26c31856aa5ff6039e0699de4f87d",
+          "lineEndingNormalizationOnly": false
+        },
+        {
+          "file": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdministrationService.cs",
+          "executedSourceSha256": "bbedc30f5e28101baa6ad6ad12a192c2c59a865303577f027db51375a57eeef7",
+          "committedSourceSha256": "bbedc30f5e28101baa6ad6ad12a192c2c59a865303577f027db51375a57eeef7",
+          "lineEndingNormalizationOnly": false
+        },
+        {
+          "file": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingJobFactory.cs",
+          "executedSourceSha256": "701cd57b9b7a0af10f36074dc97066e8895806c2312d6bb718cb6c46dc8d5a88",
+          "committedSourceSha256": "701cd57b9b7a0af10f36074dc97066e8895806c2312d6bb718cb6c46dc8d5a88",
+          "lineEndingNormalizationOnly": false
+        },
+        {
+          "file": "Service/DocumentProcessing/Office/Conversion/OfficeConversionExecutors.cs",
+          "executedSourceSha256": "bd16f3873bbab7ddc62e4968f5d087fda5d3d5ed4cf845c05b1cefc8c8e5ec3c",
+          "committedSourceSha256": "1ade1ddfe1a84b2fd67c0695e1248020f709896d2f21f5f007fc44e34252e920",
+          "lineEndingNormalizationOnly": true
+        },
+        {
+          "file": "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingFileSourceResolver.cs",
+          "executedSourceSha256": "543ead8950e3344ff5d7ab220c9fbd93b877084798a08144ad6b779f0fce54a8",
+          "committedSourceSha256": "39e78b6c11260b95f4197e06c8a75a2f8bf2b1ea954233d5c316670cb4ae78f4",
+          "lineEndingNormalizationOnly": true
+        }
+      ]
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "head": "cf0723382b66f83c90ea4f21bb1437bb6c119af7",
+      "branch": "scrum-433-agente-redactor-respuesta-indexacion",
+      "sourceFiles": 3,
+      "files": [
+        {
+          "file": "Infrastructure/DependencyInjection/SolicitudDocumentalContextServiceCollectionExtensions.cs",
+          "executedSourceSha256": "3d1ed42af7c378bf20df708e09ef02ca32d9c41956f1d7df69f7c425297be9fb",
+          "committedSourceSha256": "291c83fd62bf6bbf8c94df0ed104219333869a3abe85320bb86590d17cf556e8",
+          "lineEndingNormalizationOnly": true
+        },
+        {
+          "file": "Infrastructure/HostedServices/OcrWorkerHostedService.cs",
+          "executedSourceSha256": "3579ad5f8947791363566e6d7abac52827a580b4d847e5e6aabdf0ffa121b968",
+          "committedSourceSha256": "67f0556b7d7fc12f959aa3310bff187f52f0a9dd47b59f2235949ba97d92e3c2",
+          "lineEndingNormalizationOnly": true
+        },
+        {
+          "file": "Infrastructure/HostedServices/OfficeWorkerHostedService.cs",
+          "executedSourceSha256": "ee81cdc31de2dda0e4abc0f27a86661e8735f78bad0963c0839f8f9f29d30855",
+          "committedSourceSha256": "0e2f7f3e9a630c81a34a91ff67ac9cf38837408dadbcc0461a97db9fa2e5beff",
+          "lineEndingNormalizationOnly": true
+        }
+      ]
+    }
+  ]
+}

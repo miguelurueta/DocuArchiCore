@@ -1,0 +1,126 @@
+{
+  "recordedAtUtc": "2026-12-19T15:36:31.467Z",
+  "isolatedDatabaseRequired": false,
+  "newSqlRequired": false,
+  "newSchemaDdlExecuted": false,
+  "globalInventory": {
+    "liveTestFiles": 93,
+    "topLevelRunners": 86,
+    "nativeFindings": {
+      "contract": 4,
+      "declared_flow": 1,
+      "declared_scenario": 9,
+      "documentation": 4347,
+      "generic_flow": 1,
+      "live_e2e": 93,
+      "load": 3,
+      "unit_concurrency": 2
+    },
+    "reviewedFamilies": 12
+  },
+  "realContextRerun": {
+    "recordedAtUtc": "2026-12-19T15:36:31.467Z",
+    "sourceReport": "Evidencias/E2E-Contexto-Existente/2026-12-19T15-33-19.409Z-afd67f/resultado.json",
+    "status": "passed",
+    "normalLogins": 1,
+    "http": [
+      {
+        "name": "sin-autenticacion",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "name": "request-sin-referencias",
+        "status": 400,
+        "passed": true
+      },
+      {
+        "name": "identificador-cero",
+        "status": 400,
+        "passed": true
+      },
+      {
+        "name": "radicacion-sin-id-respuesta",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "radicacion-id-respuesta-null",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "limite-no-admitido",
+        "status": 400,
+        "passed": true
+      },
+      {
+        "name": "respuesta-inexistente",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "name": "gestion-respuesta-con-id",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "gestion-respuesta-sin-id",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "respuesta-radicado-discordante",
+        "status": 409,
+        "passed": true
+      },
+      {
+        "name": "workflow-sin-id-respuesta",
+        "status": 200,
+        "passed": true
+      }
+    ],
+    "sourceRows": [
+      51,
+      1,
+      1
+    ],
+    "businessSnapshotUnchanged": true,
+    "ownedHostStopped": true,
+    "fullNewIndexerWorkerPipelineProven": false
+  },
+  "sharedProcessingExistingProof": {
+    "status": "passed",
+    "scope": "scrum509-e2ed-protocolo-8336f555411d89f5",
+    "cabinet": "PROTOCOLO",
+    "documentIds": [
+      5006,
+      5007,
+      5008,
+      5009
+    ],
+    "cases": 7,
+    "http": 106,
+    "normalLogin": true,
+    "syntheticDocuments": false,
+    "clonedDatabase": false,
+    "cleanup": {
+      "policyRestored": true,
+      "finalRevision": 5,
+      "ownedHostStopped": true,
+      "preexistingRowsPreserved": true,
+      "originalsUnchanged": true,
+      "auditAndDerivedRowsRetained": true
+    },
+    "retryJobsAfter": [
+      {
+        "docproc_job_id": 230,
+        "ocr_job_id": 130,
+        "attempt_count": 2,
+        "error_code": null,
+        "config_hash": "4371bb23e92c8ffd9e6ef45f0f2a277f"
+      }
+    ]
+  },
+  "remaining": "Integrar y probar el caso de uso nuevo con resultados/worker compartidos y un contexto de solicitud acreditado. No fabricar relaciones de PROTOCOLO ni declarar PASS del nuevo índice por un E2E histórico."
+}

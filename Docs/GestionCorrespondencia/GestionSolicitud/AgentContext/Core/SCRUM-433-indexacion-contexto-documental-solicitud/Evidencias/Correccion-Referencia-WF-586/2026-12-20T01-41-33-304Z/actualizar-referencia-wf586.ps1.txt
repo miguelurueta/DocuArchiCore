@@ -1,0 +1,74 @@
+$ErrorActionPreference='Stop'
+$conexionDa433=$null
+$conexionWf433=$null
+$transaccion433=$null
+$confirmada433=$false
+$rutaSalida433=$env:SCRUM433_CORRECCION_SALIDA
+function NuevaConsultaReferencia433($conexion433,$transaccionLocal433,[string]$sql433){
+    $consulta433=$conexion433.CreateCommand()
+    if($null -ne $transaccionLocal433){$consulta433.Transaction=$transaccionLocal433}
+    $consulta433.CommandText=$sql433
+    $consulta433.CommandTimeout=30
+    [void]$consulta433.Parameters.AddWithValue('@respuesta',586)
+    [void]$consulta433.Parameters.AddWithValue('@radicado','2200466700090')
+    [void]$consulta433.Parameters.AddWithValue('@ruta',9)
+    [void]$consulta433.Parameters.AddWithValue('@anterior',139)
+    [void]$consulta433.Parameters.AddWithValue('@nuevo',803)
+    return $consulta433
+}
+function LeerReferencia433($conexion433,$transaccionLocal433,[bool]$bloquear433){
+    $sql433='SELECT ID_RESPUESTA_RADICADO,RADICADO,ID_RUTA_WF,ID_TAREA_WF,ID_REMIT_DEST_INT,ID_AREA,GABINETE,ID_IMAGEN,CAST(UPDATED_AT AS CHAR) AS UPDATED_AT FROM ra_respuesta_radicado WHERE ID_RESPUESTA_RADICADO=@respuesta'
+    if($bloquear433){$sql433+=' FOR UPDATE'}
+    $consulta433=NuevaConsultaReferencia433 $conexion433 $transaccionLocal433 $sql433
+    $lector433=$null
+    try{
+        $lector433=$consulta433.ExecuteReader()
+        if(-not $lector433.Read()){throw 'TARGET_ROW_MISSING'}
+        $fila433=[ordered]@{}
+        for($indice433=0;$indice433 -lt $lector433.FieldCount;$indice433++){
+            $valor433=$null
+            if(-not $lector433.IsDBNull($indice433)){$valor433=$lector433.GetValue($indice433)}
+            $fila433[$lector433.GetName($indice433)]=$valor433
+        }
+        if($lector433.Read()){throw 'TARGET_ROW_NOT_UNIQUE'}
+        return $fila433
+    }finally{if($null -ne $lector433){$lector433.Dispose()};$consulta433.Dispose()}
+}
+try{
+    Add-Type -Path $env:SCRUM433_CORRECCION_MYSQL_DLL
+    $conexionWf433=[MySql.Data.MySqlClient.MySqlConnection]::new($env:SCRUM433_CORRECCION_WF)
+    $conexionWf433.Open()
+    $consultaWf433=NuevaConsultaReferencia433 $conexionWf433 $null 'SELECT COUNT(*) FROM DAT_ADIC_TARCONTABILIDADCCV d JOIN rutas_workflow r ON r.id_Ruta=@ruta AND r.Nombre_Ruta=''CONTABILIDADCCV'' WHERE d.INICIO_TAREAS_WORKFLOW_ID_TAREA=@nuevo AND d.RADICADO=@radicado'
+    try{if([long]$consultaWf433.ExecuteScalar() -ne 1){throw 'WORKFLOW_REFERENCE_NOT_UNIQUE'}}finally{$consultaWf433.Dispose()}
+    $conexionWf433.Dispose();$conexionWf433=$null
+    $conexionDa433=[MySql.Data.MySqlClient.MySqlConnection]::new($env:SCRUM433_CORRECCION_DA)
+    $conexionDa433.Open()
+    $transaccion433=$conexionDa433.BeginTransaction([Data.IsolationLevel]::ReadCommitted)
+    $antes433=LeerReferencia433 $conexionDa433 $transaccion433 $true
+    if($antes433.RADICADO -ne '2200466700090' -or [long]$antes433.ID_RUTA_WF -ne 9){throw 'TARGET_IDENTITY_CHANGED'}
+    $afectadas433=0
+    if([long]$antes433.ID_TAREA_WF -eq 139){
+        $consultaActualizar433=NuevaConsultaReferencia433 $conexionDa433 $transaccion433 'UPDATE ra_respuesta_radicado SET ID_TAREA_WF=@nuevo WHERE ID_RESPUESTA_RADICADO=@respuesta AND RADICADO=@radicado AND ID_RUTA_WF=@ruta AND ID_TAREA_WF=@anterior LIMIT 1'
+        try{$afectadas433=$consultaActualizar433.ExecuteNonQuery()}finally{$consultaActualizar433.Dispose()}
+        if($afectadas433 -ne 1){throw 'EXACTLY_ONE_ROW_REQUIRED'}
+    }elseif([long]$antes433.ID_TAREA_WF -ne 803){throw 'UNEXPECTED_CURRENT_TASK'}
+    $dentro433=LeerReferencia433 $conexionDa433 $transaccion433 $false
+    if([long]$dentro433.ID_TAREA_WF -ne 803){throw 'UPDATE_NOT_OBSERVED'}
+    foreach($campo433 in $antes433.Keys){if($campo433 -ne 'ID_TAREA_WF' -and $antes433[$campo433] -ne $dentro433[$campo433]){throw 'UNEXPECTED_COLUMN_CHANGED'}}
+    $transaccion433.Commit();$confirmada433=$true
+    $despues433=LeerReferencia433 $conexionDa433 $null $false
+    if([long]$despues433.ID_TAREA_WF -ne 803){throw 'COMMITTED_VALUE_NOT_OBSERVED'}
+    $resultado433=[ordered]@{status='committed';recordedAtUtc=[DateTime]::UtcNow.ToString('o');authorization='Usuario: actualiza el valor del campo';table='ra_respuesta_radicado';primaryKey=586;column='ID_TAREA_WF';requestedBefore=139;requestedAfter=803;rowsAffected=$afectadas433;before=$antes433;after=$despues433;workflowReferenceValidated=$true;workflowStateModified=$false;sqlSchemaModified=$false;readBackAfterCommit=$true}
+    [IO.File]::WriteAllText($rutaSalida433,($resultado433|ConvertTo-Json -Depth 10),[Text.UTF8Encoding]::new($false))
+    [Console]::Out.WriteLine((@{status='committed';responseId=586;column='ID_TAREA_WF';before=$antes433.ID_TAREA_WF;after=$despues433.ID_TAREA_WF;rowsAffected=$afectadas433;readBackAfterCommit=$true}|ConvertTo-Json -Compress))
+}catch{
+    if($null -ne $transaccion433 -and -not $confirmada433){try{$transaccion433.Rollback()}catch{}}
+    $fallo433=@{status='failed';committed=$confirmada433;errorType=$_.Exception.GetType().Name}
+    [IO.File]::WriteAllText($rutaSalida433,($fallo433|ConvertTo-Json),[Text.UTF8Encoding]::new($false))
+    [Console]::Error.WriteLine('SCRUM433_REFERENCE_UPDATE_FAILED')
+    exit 1
+}finally{
+    if($null -ne $transaccion433){$transaccion433.Dispose()}
+    if($null -ne $conexionDa433){$conexionDa433.Dispose()}
+    if($null -ne $conexionWf433){$conexionWf433.Dispose()}
+}

@@ -1,0 +1,27 @@
+# SCRUM-433 — Indexación del contexto documental
+
+Implementación vigente: [multiarchivo real y corrección de acompañantes](27-Validacion-Multiarchivo-Real.md).611 pruebas aprobadas/0fallos/59guardas omitidas,LEG117 y E2E multiarchivo real aprobada: contexto42 partial,4fragmentos/1051caracteres. Office/OCR anteriores conservan sus resultados y snapshots en26.60/65tareas completas. Reemplazo/borrado10077aceptados en33(contexto44empty/revisión8,cero referencias). Invalidaciones9.9completadas en35. Pendientes: controles finales de documentación, commits, CI por repo y reconstrucción inmutable.
+
+- [Resultado Office/OCR, contratos y SQL](26-Resultado-Perfiles-Office-Y-Regresion.md)
+- [Resultado multiarchivo real, entradas/salidas y SQL](27-Validacion-Multiarchivo-Real.md)
+- [E2E real de eventos duplicados/tardíos y CAS](30-Aceptacion-Eventos-Duplicados-Y-Tardios.md)
+- [Mutación autorizada16166: reemplazo200,borrado409,restitución200](31-Plan-Mutacion-Real-CONTABIL-16166.md)
+- [Plan de aceptación restante: invalidaciones reales](28-Plan-Aceptacion-Invalidaciones-Reales.md)
+- [Documento y cuentas localizados para evaluar la aceptación](29-Seleccion-Datos-Invalidaciones.md)
+- [Tareas y diseño de perfiles](25-Implementacion-Perfiles-Por-Procesador.md)
+- [Admisión y reconciliación](21-Admision-Y-Reconciliacion.md)
+- [Funciones con rutas](04-Funciones-Resumen.md)
+- [Recorrido técnico textual](Diagramas/Flujo-Tecnico-Operacion.txt)
+- [Visor121diagramas, inspección integral completada](Diagramas/Visor.html)
+- [Pruebas y evidencias vigentes](Evidencias/Multiarchivo/resultados.json)
+
+Antecedentes:[SCRUM-431](../SCRUM-431-base-contratos-contexto-documental/README.md),[SCRUM-432](../SCRUM-432-persistencia-contexto-documental-solicitud/README.md). [Fallo Office histórico](24-Resultado-E2E-Office-Bloqueado.md) conservado, corregido y verificado en26. [Jira](https://contasoftcompany.atlassian.net/browse/SCRUM-433). Estado local, sin merge/cierre.
+
+- [Preflight real y baseline apta10077](32-Preflight-Invalidacion-Con-Pipeline-Real.md)
+- [Invalidación real10077aprobada: reemplazo200/borrado200](33-Plan-Invalidacion-Real-CORRESPO-10077.md)
+
+- [Preparación de desvinculación/revocación: hallazgos y prerrequisitos](34-Preparacion-Desvinculacion-Y-Revocacion.md)
+
+- [Desvinculación/revocación reales aprobadas, con restitución](35-Aceptacion-Desvinculacion-Y-Revocacion-DotNet.md)
+
+Validación documental local final: PASS (851símbolos/121diagramas), LEG117 Verify PASS. Tres notas de funciones locales corregidas y exportadas;243hashes visuales vigentes.60/65tareas; revisión de commits/CI/reconstrucción inmutable pendiente.

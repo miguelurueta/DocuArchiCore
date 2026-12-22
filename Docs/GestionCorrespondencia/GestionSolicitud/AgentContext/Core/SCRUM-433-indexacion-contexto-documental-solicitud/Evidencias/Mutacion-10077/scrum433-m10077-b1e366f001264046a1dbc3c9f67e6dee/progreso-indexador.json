@@ -1,0 +1,18 @@
+[
+  {
+    "stage": "before",
+    "exitCode": 0,
+    "status": "passed"
+  },
+  {
+    "stage": "after-replacement",
+    "exitCode": 0,
+    "status": "passed"
+  },
+  {
+    "stage": "after-delete",
+    "exitCode": 1,
+    "status": "failed",
+    "errorCode": "InvalidOperationException"
+  }
+]

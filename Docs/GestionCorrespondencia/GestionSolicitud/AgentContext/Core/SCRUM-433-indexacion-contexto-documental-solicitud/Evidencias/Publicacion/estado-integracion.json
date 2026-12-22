@@ -1,0 +1,53 @@
+{
+  "recordedAtUtc": "2026-12-22T15:19:04.301Z",
+  "status": "models_merged_repository_ci_passed_awaiting_merge_authorization",
+  "modelsPr": "https://github.com/miguelurueta/MiApp.Models/pull/158",
+  "modelsCommit": "63a190dbea0ac5af928f06aa7740c3f864b17c58",
+  "modelsCiRunId": 51064610346,
+  "modelsCiConclusion": "success",
+  "modelsSolutionTestsSkipped": true,
+  "repositories": [
+    {
+      "repo": "MiApp.Models",
+      "commit": "63a190dbea0ac5af928f06aa7740c3f864b17c58",
+      "sourceFiles": 4,
+      "published": true,
+      "ci": "success",
+      "merged": true,
+      "mergeSha": "80ef130b6d8269de13663deed2429275430db209"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "commit": "52e6c392c660fa554da904ab259c8e0c08c3ecb2",
+      "sourceFiles": 12,
+      "published": true,
+      "ci": "success",
+      "pr": "https://github.com/miguelurueta/MiApp.Repository/pull/242"
+    },
+    {
+      "repo": "MiApp.Services",
+      "commit": "0a51b529a0900ea428b94953356a6ce60b4860de",
+      "sourceFiles": 20,
+      "published": true,
+      "ci": "pending_dependency_integration"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "commit": "cf0723382b66f83c90ea4f21bb1437bb6c119af7",
+      "sourceFiles": 3,
+      "published": true,
+      "ci": "pending_dependency_integration"
+    }
+  ],
+  "corePr": "https://github.com/miguelurueta/DocuArchiCore/pull/822",
+  "coreWorkingTreeCommitPending": true,
+  "coreFullReconstructionPending": true,
+  "sourceCodeVerified": 39,
+  "localDoc": "passed",
+  "localReadabilityMembers": 117,
+  "tasks": "60/65",
+  "merged": false,
+  "modelsMerged": true,
+  "modelsMergeCommit": "80ef130b6d8269de13663deed2429275430db209",
+  "repositoryPr": "https://github.com/miguelurueta/MiApp.Repository/pull/242"
+}

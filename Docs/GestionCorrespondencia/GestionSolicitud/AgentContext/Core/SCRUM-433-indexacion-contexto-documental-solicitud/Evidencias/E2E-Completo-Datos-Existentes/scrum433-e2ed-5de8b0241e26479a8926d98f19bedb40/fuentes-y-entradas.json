@@ -1,0 +1,93 @@
+{
+  "recordedAtUtc": "2026-12-19T16:03:04.888Z",
+  "sources": [
+    {
+      "file": "Tools/e2e-agent/run-scrum509-existing-data.cjs",
+      "sha256": "eb9fc06bfe43778b9378bc10f6e3e73be082ec1d3960984e17e059a269384448",
+      "evidence": "Evidencias/E2E-Completo-Datos-Existentes/scrum433-e2ed-5de8b0241e26479a8926d98f19bedb40/Fuentes/Tools__e2e-agent__run-scrum509-existing-data.cjs"
+    },
+    {
+      "file": "Tools/e2e-agent/src/scrum433IndexacionExistente.cjs",
+      "sha256": "e20a7e79aac2e5597cae48d6025abcecc7d6367d78c6171586beda0e4f3f12ea",
+      "evidence": "Evidencias/E2E-Completo-Datos-Existentes/scrum433-e2ed-5de8b0241e26479a8926d98f19bedb40/Fuentes/Tools__e2e-agent__src__scrum433IndexacionExistente.cjs"
+    },
+    {
+      "file": "Tools/e2e-agent/fixtures/scrum-433-indexacion-datos-existentes.inputs.json",
+      "sha256": "0050ee8efe4e4585933bbc9154f3eaf076b0e4245ff23a047d36ba075d123c44",
+      "evidence": "Evidencias/E2E-Completo-Datos-Existentes/scrum433-e2ed-5de8b0241e26479a8926d98f19bedb40/Fuentes/Tools__e2e-agent__fixtures__scrum-433-indexacion-datos-existentes.inputs.json"
+    },
+    {
+      "file": "tests/TramiteDiasVencimiento.Tests/SolicitudIndexacionWorkerE2ETests.cs",
+      "sha256": "ca7aa714f193716a7854acb92129b12c7d3b73ca9d1360b2cf2bb67d811c1b72",
+      "evidence": "Evidencias/E2E-Completo-Datos-Existentes/scrum433-e2ed-5de8b0241e26479a8926d98f19bedb40/Fuentes/tests__TramiteDiasVencimiento.Tests__SolicitudIndexacionWorkerE2ETests.cs.txt"
+    },
+    {
+      "file": "tests/TramiteDiasVencimiento.Tests/ComposicionIndexacionReal.cs",
+      "sha256": "2737250d40da811b9e0ff2e945f9ef1a5d746763a88de1f290741972bae096be",
+      "evidence": "Evidencias/E2E-Completo-Datos-Existentes/scrum433-e2ed-5de8b0241e26479a8926d98f19bedb40/Fuentes/tests__TramiteDiasVencimiento.Tests__ComposicionIndexacionReal.cs.txt"
+    }
+  ],
+  "runtimeSourceCopies": [
+    {
+      "source": "Tools/e2e-agent/run-scrum509-existing-data.cjs",
+      "file": "sources/run-scrum509-existing-data.cjs",
+      "sha256": "43cecfa6a4cbe47c87ab1b30a5cf9fc7a1a84c7537c9d811e1741618786f0c26"
+    },
+    {
+      "source": "Tools/e2e-agent/src/scrum453PauseOwnedProvider.ps1",
+      "file": "sources/scrum453PauseOwnedProvider.ps1",
+      "sha256": "a245a956d0a565ef1c743dd8e6c6bcde184b4952795dbc5dbf57ba392f48cc32"
+    },
+    {
+      "source": "Tools/e2e-agent/src/scrum509MysqlReadOnly.ps1",
+      "file": "sources/scrum509MysqlReadOnly.ps1",
+      "sha256": "db0b8a562c77a6602fcbb233bd220371ab70972491b65de58f2ddb73f9834a4b"
+    },
+    {
+      "source": "Tools/e2e-agent/src/auth.js",
+      "file": "sources/auth.js",
+      "sha256": "f685cbff5b0211cabf1263213e85d9d103bce16d7af96c3ecb557c2c691d7ccd"
+    },
+    {
+      "source": "Tools/e2e-agent/src/httpClient.js",
+      "file": "sources/httpClient.js",
+      "sha256": "2c072e4b758aba59be34e9d2b56b71777e512ed415d70fbbb9e7f5c164c5414e"
+    }
+  ],
+  "runtimeAssemblies": {
+    "DocuArchi.Api": "fa4c8e3859ebd630a97acdf2195064e9add5136e5194031c4a54587da21603bc",
+    "DocuArchiCore.Abstractions": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3",
+    "MiApp.Services": "1bf58cd2e4bfe1673caa393d717a9d8b613f540fc4852d0575defe29535842f7",
+    "MiApp.Repository": "b8c9be81946199eaf78d59c467451726fda0ab853ad4768016d3b306fbcb46e5",
+    "MiApp.Models": "8f0725e8440e2ada4d65233090e86b4e136d16f515c6f4bcde6017a628de7dcb",
+    "MiApp.DTOs": "dc863fcee324ae08cb90b18c11db3c1f76fcf87f92363dc250bff48ac033bf58"
+  },
+  "testAssemblySha256": "e44905dcfe34e001caee359625c285d864386c9308fd1fdc757197607fdddca2",
+  "versionedFixtureEqualsExecutedSelection": true,
+  "runnerInputPathOnlyChangeAfterExecution": "The executed runner read the same selection from .tmp; current runner defaults to the versioned fixture. Selection equality verified, CLI dry-run passed. No algorithm or production behavior changed by this relocation.",
+  "inputFixture": {
+    "documentId": 10077,
+    "responseId": 767,
+    "actorId": 136,
+    "pages": 1,
+    "radicado": "2600466700160",
+    "cabinet": "CORRESPO",
+    "profileKey": "pdf-scanned-or-corrupt-default",
+    "engineId": 1,
+    "provider": "OcrMyPdfLocal",
+    "originalFiles": [
+      {
+        "name": "DIG00010077.pdf",
+        "size": 1266,
+        "sha256": "ee04845438bd9d8670a3a3f21f53d0dc071f6b6483b235c8e28f45a033d1d299"
+      },
+      {
+        "name": "FXL00010077.xml",
+        "size": 774,
+        "sha256": "2c2c6eaa305fa6ece61e28af6a0c9d782bc63d4efbddff5c2731787adf7b66bc"
+      }
+    ]
+  },
+  "scope": "Live internal indexer + hosted OCR + real DB and HTTP; no prepared HTTP endpoint or automatic indexer host claim.",
+  "sourceSnapshotFormat": "C# snapshots use .cs.txt to preserve bytes without becoming production source under Docs."
+}

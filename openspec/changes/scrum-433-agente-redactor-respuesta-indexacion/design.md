@@ -45,7 +45,7 @@ Prompt 03 - Indexacion del contexto documental de solicitud CONTRATO COMPARTIDO 
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Topology template: none
 
@@ -60,12 +60,51 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Models | implementation | repo_build | none | CI remota y revisión vigentes |
+| 2 | MiApp.Repository | implementation | repo_build | MiApp.Models | CI remota con dependencia fijada |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.Models, MiApp.Repository | CI remota con dependencias fijadas |
+| 4 | DocuArchi.Api | implementation | repo_build | MiApp.Models, MiApp.Repository, MiApp.Services | CI remota y composición verificadas |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api | CI remota y reconstrucción inmutable aprobadas |
+## Refinamiento de SCRUM-433 tras exploracion de codigo
+
+- Estado actual: base implementada y probada; aceptación integral, CI y aprobación arquitectónica pendientes.
+- Plan y fuentes reales: Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/10-Exploracion-Y-Plan.md.
+- Evidencia: Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/exploracion.json; commits, hashes e inventarios locales, no E2E.
+- SCRUM-432 esta disponible; 450-453 tienen codigo archivado. Sus contratos requieren adaptacion concreta, no se declaran ausentes por completo.
+- Implementados: disponibilidad persistida/referencias sin texto, preparación durable de un documento, tarea sola interna y rechazo previo de inventarios mayores de 200. Seguimiento durable integrado en workers existentes y recuperación automática OCR acreditada; faltan aceptación Office/multiarchivo e invalidaciones de negocio E2E; no se promete paginación superior al presupuesto.
+- Decisión del usuario: IdSolicitud interno puede mapear a ra_respuesta_radicado.ID_RESPUESTA_RADICADO después de acreditar la fila. IdRespuestaRadicado permanece opcional y RA/WF no se restringen a esa tabla.
+- No nueva API ni nueva tabla por defecto; el usuario aplica cualquier SQL necesario. CI remota por repo con codigo y reconstruccion inmutable son obligatorias antes de merge.
+- El contexto Jira importado arriba se conserva como fuente; este refinamiento identifica lo observado y lo pendiente sin convertir el diseno en comportamiento existente.
+
+## Tarea 9.13: pagina fisica de origen del OCR
+
+Ampliación autorizada por el usuario dentro de SCRUM-433, implementada y probada con páginas físicas hasta el índice; ver documentación19 y21. El productor común debe conservar el mapa de páginas antes de concatenar/fragmentar el texto. OcrTextChunkService.BuildChunks y DocumentProcessingOcrJobProcessor son puntos a revisar junto al resultado del engine. Repository ya contempla page_number nullable; no se presupone una nueva tabla, columna, API ni SQL correctivo.
+
+El índice consume la procedencia publicada por el núcleo; no abre documentos para calcular páginas ni transforma null en 1. Distinguir página física de paginación HTTP y de chunk_index. Probar una página, varias páginas/vacías, fragmentación y solapamiento dentro de página, compatibilidad y procedencia desconocida. Revisar offsets, identidad/versionado e históricos antes de reprocesar. Reutilizar los E2E existentes con datos reales, verificando SQL/lector/índice y conservando evidencia propia. Detalle: Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/14-Tarea-Trazabilidad-Pagina-OCR.md.
+
+
+## Aclaración vinculante del usuario: campos válidos de respuesta
+
+En SCRUM-433, ra_respuesta_radicado aporta exclusivamente ID_RESPUESTA_RADICADO, RADICADO, ID_REMIT_DEST_INT e ID_AREA. ID_RUTA_WF, ID_TAREA_WF, GABINETE e ID_IMAGEN de esa tabla se descartan: no sirven para resolver contexto, restringir documentos, comparar referencias o formar identidad del índice. La ruta/tarea se acredita desde el request/origen Workflow y el gabinete desde el resolutor canónico; la entrada de Gestión de respuestas sin referencias Workflow explícitas conserva resolución por Radicación autorizada. No deducir referencias ni relajar estados/asignación/ACL. No cambiar columnas físicas ni rellenar datos para forzar un E2E.
+
+Se conserva el DTO público y las propiedades históricas del modelo de lectura por compatibilidad C#; el SELECT excluye las cuatro columnas y Services no consulta sus propiedades. Los tests deben suministrar metadata legacy contradictoria para demostrar su descarte, además de comprobar SQL, coherencia de radicado/propiedad, identidad estable y errores Production.
+
+## Estado vigente — seguimiento en workers existentes
+
+Se reutilizan OcrWorkerHostedService y OfficeWorkerHostedService. La admisión inicial es interna; proyección y seguimiento se confirman juntos. Los ciclos recuperan leases expirados, reconstruyen actor actual y revalidan inventario/ACL/disponibilidad. No hay host exclusivo, endpoint nuevo, otra cola OCR ni tabla nueva. Models sí cambia: tipos internos y extensión compatible de proyección.
+
+E2E real vigente: contexto30/evento254, dos PDFs existentes, recuperación automática antes de otra llamada manual, cinco fragmentos/10.906caracteres y páginas1–4 del OCR141 verificadas. 249regresiones,53focales,7unitarias de host/Office y1aceptación MySQL controlada aprobadas; no sumar baterías solapadas. Evidencias y límites en Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/21-Admision-Y-Reconciliacion.md.
+
+Pendientes: Office/multiarchivo real, invalidaciones de negocio E2E, revisión documental/arquitectónica de commits, CI remota por todos los repos con código y reconstrucción inmutable. Sin publicación, merge ni cierre. Integración transversal de productores/lectores en454;434/435conservan lectura preparada.
+
+## Corrección autorizada de perfiles por procesador
+
+Alcance y traspaso LEG/DOC/ERR: Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/25-Implementacion-Perfiles-Por-Procesador.md. Perfil Office explícito, huella separada, bloqueo y recuperación coherentes; OCR conserva huella y JSON históricos. Sin DDL ni perfiles OCR ficticios. Validación administrativa conserva DTO/claims/códigos y se prueba en Production; E2E real8019 hasta índice. Contexto vigente: openspec/context/multi-repo-context.md.

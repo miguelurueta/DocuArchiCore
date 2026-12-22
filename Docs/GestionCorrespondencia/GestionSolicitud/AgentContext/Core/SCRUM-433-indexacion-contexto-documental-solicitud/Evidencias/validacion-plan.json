@@ -1,0 +1,72 @@
+{
+  "issueKey": "SCRUM-433",
+  "checkedAtUtc": "2026-12-18T23:14:13.963Z",
+  "scope": "planning_artifacts_only",
+  "checks": [
+    {
+      "name": "openspec_strict",
+      "command": "openspec.cmd validate scrum-433-agente-redactor-respuesta-indexacion --strict",
+      "exitCode": 0,
+      "output": "Change 'scrum-433-agente-redactor-respuesta-indexacion' is valid"
+    },
+    {
+      "name": "native_orchestration_state",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/verificar-plan433.ps1",
+      "exitCode": 0,
+      "output": "ORCHESTRATION_STATE_VALID"
+    },
+    {
+      "name": "diff_whitespace",
+      "command": "git diff --check",
+      "exitCode": 0,
+      "output": ""
+    }
+  ],
+  "sourceHashesVerified": 34,
+  "inventoryHashesVerified": 2,
+  "localMarkdownLinksVerified": 4,
+  "artifacts": [
+    {
+      "path": "openspec/changes/scrum-433-agente-redactor-respuesta-indexacion/proposal.md",
+      "sha256": "3055710d11cf968b5bc558ffc4202ffa862f7b0b17dfbc1cffb523cdcf6dbe13"
+    },
+    {
+      "path": "openspec/changes/scrum-433-agente-redactor-respuesta-indexacion/design.md",
+      "sha256": "11989002f2dd9615d4edc3aefc343925184aed9eb839f8177b8f607701bfa92a"
+    },
+    {
+      "path": "openspec/changes/scrum-433-agente-redactor-respuesta-indexacion/tasks.md",
+      "sha256": "890cca70139ad44641598ab971ac49c17aa67608f404b53896e7a26df26119da"
+    },
+    {
+      "path": "openspec/changes/scrum-433-agente-redactor-respuesta-indexacion/specs/jira-scrum-433/spec.md",
+      "sha256": "9a45a556649db91022c877488cb95bb7bda12925977fc9e797172755dadf9525"
+    },
+    {
+      "path": "openspec/changes/scrum-433-agente-redactor-respuesta-indexacion/sync.md",
+      "sha256": "ac1266c8505c7dc67e073550c1f8d05aa4ad0e788b87e5dfd73046fe1601d972"
+    },
+    {
+      "path": "openspec/changes/scrum-433-agente-redactor-respuesta-indexacion/orchestration-state.json",
+      "sha256": "3942e72ca7f879da9791b2aa605f9d790127afcd10363a3a5e71fe94d671e9f2"
+    },
+    {
+      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/README.md",
+      "sha256": "94232f88e77d99f7b107983a32aea61274d5606bc83dd9483f3b441848d9cc9c"
+    },
+    {
+      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/10-Exploracion-Y-Plan.md",
+      "sha256": "64d31b8d70967ac4e220ebcc7ba933972745eea2a4002d3e3c5c2ae44bcb84c7"
+    }
+  ],
+  "doesNotCertify": [
+    "production_implementation",
+    "architecture_approval",
+    "DOC_radiografia_final",
+    "runtime_correctness",
+    "build",
+    "unit_tests",
+    "E2E",
+    "CI"
+  ]
+}

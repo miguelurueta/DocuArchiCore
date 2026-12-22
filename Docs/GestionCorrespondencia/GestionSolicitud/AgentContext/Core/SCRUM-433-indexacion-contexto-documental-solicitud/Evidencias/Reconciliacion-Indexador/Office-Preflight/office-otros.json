@@ -1,0 +1,100 @@
+{
+  "readOnly": true,
+  "recordedAtUtc": "2026-12-21T16:16:47.259Z",
+  "queries": [
+    {
+      "query": "SELECT ID,NUMERORADICA,ENLASE,ID_USUARIO_GESTION,TIPORADICADO FROM correspo WHERE ID IN (7571,9987)",
+      "rows": [
+        {
+          "ID": 7571,
+          "NUMERORADICA": "150048067002827",
+          "ENLASE": "150048067002827",
+          "ID_USUARIO_GESTION": 134,
+          "TIPORADICADO": null
+        },
+        {
+          "ID": 9987,
+          "NUMERORADICA": "2200466700018",
+          "ENLASE": "2200466700018",
+          "ID_USUARIO_GESTION": 144,
+          "TIPORADICADO": null
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,document_id,cabinet,status,content_version,scope_key FROM ra_docproc_storage_intent WHERE cabinet='CORRESPO' AND document_id IN (7571,9987) ORDER BY id DESC LIMIT 10",
+      "rows": []
+    },
+    {
+      "query": "SELECT DAT.INICIO_TAREAS_WORKFLOW_ID_TAREA AS tarea,DAT.RADICADO AS radicado,DAT.estado_modulo_radicado AS estadoModulo,etw.id_usuario AS usuarioWorkflow,etw.id_actividad AS actividad,etw.estado_tarea AS estadoTarea,etw.ESTADO_ACTIVIDA_MODULO_RAD AS estadoActividad,etw.Fecha_Seleccion IS NULL AS sinSeleccion,etw.Fecha_Fin IS NULL AS sinFin FROM `DAT_ADIC_TARCONTABILIDADCCV` DAT LEFT JOIN estados_tarea_workflow etw ON etw.Inicio_Tareas_Workflow_id_Tarea=DAT.INICIO_TAREAS_WORKFLOW_ID_TAREA WHERE DAT.RADICADO IN ('150048067002827','2200466700018') LIMIT 50",
+      "rows": [
+        {
+          "tarea": 181,
+          "radicado": "150048067002827",
+          "estadoModulo": 0,
+          "usuarioWorkflow": 137,
+          "actividad": 91,
+          "estadoTarea": 0,
+          "estadoActividad": 0,
+          "sinSeleccion": 0,
+          "sinFin": 0
+        },
+        {
+          "tarea": 181,
+          "radicado": "150048067002827",
+          "estadoModulo": 0,
+          "usuarioWorkflow": 140,
+          "actividad": 118,
+          "estadoTarea": 0,
+          "estadoActividad": 0,
+          "sinSeleccion": 0,
+          "sinFin": 0
+        },
+        {
+          "tarea": 181,
+          "radicado": "150048067002827",
+          "estadoModulo": 0,
+          "usuarioWorkflow": 140,
+          "actividad": 118,
+          "estadoTarea": 0,
+          "estadoActividad": 0,
+          "sinSeleccion": 0,
+          "sinFin": 0
+        },
+        {
+          "tarea": 181,
+          "radicado": "150048067002827",
+          "estadoModulo": 0,
+          "usuarioWorkflow": 140,
+          "actividad": 118,
+          "estadoTarea": 1,
+          "estadoActividad": 0,
+          "sinSeleccion": 0,
+          "sinFin": 1
+        },
+        {
+          "tarea": 748,
+          "radicado": "2200466700018",
+          "estadoModulo": 1,
+          "usuarioWorkflow": 139,
+          "actividad": 116,
+          "estadoTarea": 0,
+          "estadoActividad": 0,
+          "sinSeleccion": 0,
+          "sinFin": 0
+        },
+        {
+          "tarea": 748,
+          "radicado": "2200466700018",
+          "estadoModulo": 1,
+          "usuarioWorkflow": 135,
+          "actividad": 115,
+          "estadoTarea": 0,
+          "estadoActividad": 0,
+          "sinSeleccion": 1,
+          "sinFin": 1
+        }
+      ]
+    }
+  ]
+}

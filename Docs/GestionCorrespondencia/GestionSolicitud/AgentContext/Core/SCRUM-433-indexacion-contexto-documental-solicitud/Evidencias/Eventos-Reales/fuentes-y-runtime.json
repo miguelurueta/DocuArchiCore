@@ -1,0 +1,85 @@
+{
+  "recordedAtUtc": "2026-12-22T00:57:50.614Z",
+  "productionSourcesUnchanged": true,
+  "previousSourceManifest": {
+    "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Multiarchivo/fuentes-y-runtime.json",
+    "sha256": "c94640219ed2eca218c0f2366ca4e6c1d56bd9085f428b6cb283e8577d524c0f"
+  },
+  "productionRuntime": {
+    "DocuArchi.Api": {
+      "previousSha256": "13ef6c7f42912d784b3754b17c5dc81f103c7d9dceb8314e9af133dcbecc765f",
+      "currentSha256": "13ef6c7f42912d784b3754b17c5dc81f103c7d9dceb8314e9af133dcbecc765f"
+    },
+    "MiApp.Models": {
+      "previousSha256": "d8e3f606272777e989a25234543a2da843c12692de56b7819540318dd18960ac",
+      "currentSha256": "d8e3f606272777e989a25234543a2da843c12692de56b7819540318dd18960ac"
+    },
+    "MiApp.Repository": {
+      "previousSha256": "6fa1ae568f9d7806a1a1a6044558f37fbc470b1da32301b5c5d5e03fcf346920",
+      "currentSha256": "6fa1ae568f9d7806a1a1a6044558f37fbc470b1da32301b5c5d5e03fcf346920"
+    },
+    "MiApp.Services": {
+      "previousSha256": "1d84e6d24b30c0919fb63e6fd43b163cf8c3abf6c0a32996d8a699b0b45af490",
+      "currentSha256": "1d84e6d24b30c0919fb63e6fd43b163cf8c3abf6c0a32996d8a699b0b45af490"
+    },
+    "MiApp.DTOs": {
+      "previousSha256": "dc863fcee324ae08cb90b18c11db3c1f76fcf87f92363dc250bff48ac033bf58",
+      "currentSha256": "dc863fcee324ae08cb90b18c11db3c1f76fcf87f92363dc250bff48ac033bf58"
+    },
+    "DocuArchiCore.Abstractions": {
+      "previousSha256": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3",
+      "currentSha256": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3"
+    }
+  },
+  "executedRuntime": {
+    "DocuArchi.Api": "13ef6c7f42912d784b3754b17c5dc81f103c7d9dceb8314e9af133dcbecc765f",
+    "DocuArchiCore.Abstractions": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3",
+    "MiApp.Services": "1d84e6d24b30c0919fb63e6fd43b163cf8c3abf6c0a32996d8a699b0b45af490",
+    "MiApp.Repository": "6fa1ae568f9d7806a1a1a6044558f37fbc470b1da32301b5c5d5e03fcf346920",
+    "MiApp.Models": "d8e3f606272777e989a25234543a2da843c12692de56b7819540318dd18960ac",
+    "MiApp.DTOs": "dc863fcee324ae08cb90b18c11db3c1f76fcf87f92363dc250bff48ac033bf58"
+  },
+  "sourceSnapshots": [
+    {
+      "source": "Tools/e2e-agent/run-scrum509-existing-data.cjs",
+      "file": "sources/run-scrum509-existing-data.cjs",
+      "sha256": "1c9ab2790f08f5b826e210e51aa9eea92a37bc1ad0e34f6ffde9935443136b5b"
+    },
+    {
+      "source": "Tools/e2e-agent/src/scrum453PauseOwnedProvider.ps1",
+      "file": "sources/scrum453PauseOwnedProvider.ps1",
+      "sha256": "a245a956d0a565ef1c743dd8e6c6bcde184b4952795dbc5dbf57ba392f48cc32"
+    },
+    {
+      "source": "Tools/e2e-agent/src/scrum509MysqlReadOnly.ps1",
+      "file": "sources/scrum509MysqlReadOnly.ps1",
+      "sha256": "db0b8a562c77a6602fcbb233bd220371ab70972491b65de58f2ddb73f9834a4b"
+    },
+    {
+      "source": "Tools/e2e-agent/src/auth.js",
+      "file": "sources/auth.js",
+      "sha256": "f685cbff5b0211cabf1263213e85d9d103bce16d7af96c3ecb557c2c691d7ccd"
+    },
+    {
+      "source": "Tools/e2e-agent/src/httpClient.js",
+      "file": "sources/httpClient.js",
+      "sha256": "2c072e4b758aba59be34e9d2b56b71777e512ed415d70fbbb9e7f5c164c5414e"
+    },
+    {
+      "source": "Tools/e2e-agent/src/scrum433IndexacionExistente.cjs",
+      "file": "sources/scrum433IndexacionExistente.cjs",
+      "sha256": "68da8ec3a5a0dec92e4b5a6423e512758d6a7c9d44a6972ad559f4924d209181"
+    },
+    {
+      "source": "tests/TramiteDiasVencimiento.Tests/SolicitudIndexacionWorkerE2ETests.cs",
+      "file": "sources/SolicitudIndexacionWorkerE2ETests.cs.txt",
+      "sha256": "ba6b361d37f49bcbfdb7e62975f7baa567e1d1fd7fb1e3ddcfcb42bb2c9f6cbf"
+    },
+    {
+      "source": "tests/TramiteDiasVencimiento.Tests/ComposicionIndexacionReal.cs",
+      "file": "sources/ComposicionIndexacionReal.cs.txt",
+      "sha256": "b8e89a30d34d0e42036bc4f1dc1b3585d7ef8caf735374000e86e08c38b5c6d3"
+    }
+  ],
+  "immutableReviewPending": true
+}

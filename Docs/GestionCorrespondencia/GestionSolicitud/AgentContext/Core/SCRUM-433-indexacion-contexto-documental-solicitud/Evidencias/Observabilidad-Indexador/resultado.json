@@ -1,0 +1,63 @@
+{
+  "recordedAtUtc": "2026-12-20T03:33:01.955Z",
+  "status": "passed_local",
+  "scope": "Observabilidad de IndexarContextoSolicitudAsync, hallazgo433-LOG dentro de tarea9.12",
+  "source": {
+    "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs",
+    "sha256": "b444039e180f87185e859f90beeaa66961cdec346c1ee269d4feed72680a1d50"
+  },
+  "test": {
+    "path": "tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalIndexacionTests.cs",
+    "sha256": "d40581538adf1ef3d06ba5d4d8ec049b2e9389dde2df1031fb85e66d927d9740"
+  },
+  "build": {
+    "status": "passed",
+    "command": "dotnet build ../MiApp.Services/MiApp.Services.csproj --no-restore --configuration Debug -p:BuildProjectReferences=false -v:q",
+    "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Observabilidad-Indexador/build-services.log.txt"
+  },
+  "focal": {
+    "passed": 33,
+    "failed": 0,
+    "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Observabilidad-Indexador/focal.trx",
+    "sha256": "7ffab21c6b0c01c125eefa3ef9652f76ea1cb151917273577dcba5461e7354af"
+  },
+  "regression": {
+    "passed": 235,
+    "failed": 0,
+    "skipped": 1,
+    "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Observabilidad-Indexador/regresion.trx",
+    "sha256": "0098db4b9d97f75f32b0bab5e375d7571f21542c1c05045ac5b89a588cfc489f"
+  },
+  "e2eExecutedThisIncrement": false,
+  "liveDatabaseAccessThisIncrement": false,
+  "ddlExecuted": false,
+  "remoteCIExecuted": false,
+  "scrumClosed": false,
+  "priorE2E": {
+    "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/19-Resultado-E2E-Multipagina-Hasta-Indice.md",
+    "scope": "E2E histórico aprobado; fuentes de su ejecución anteriores al incremento de logging."
+  },
+  "pending": [
+    "disparador de admisión durable/host",
+    "invalidaciones completas",
+    "Office",
+    "CI remota/reconstrucción inmutable/revisión final"
+  ],
+  "readability": {
+    "status": "passed",
+    "members": 46,
+    "findings": [],
+    "evidence": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Observabilidad-Indexador/leg-verificado.json",
+    "sha256": "bbb323f48962d95469c590298a1e133158fb5653e4bd1febae14d33c6bbce1b3"
+  },
+  "executedServiceAssemblies": [
+    {
+      "path": "../MiApp.Services/bin/Debug/net10.0/MiApp.Services.dll",
+      "sha256": "8b9385d95662998d125e9cdc6541a6043770fd5a5ab1703a1bae1c4ab22796e8"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0/MiApp.Services.dll",
+      "sha256": "8b9385d95662998d125e9cdc6541a6043770fd5a5ab1703a1bae1c4ab22796e8"
+    }
+  ]
+}

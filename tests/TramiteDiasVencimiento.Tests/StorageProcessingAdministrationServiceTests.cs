@@ -161,6 +161,8 @@ public sealed class StorageProcessingAdministrationServiceTests
             Current.Setup(x => x.ResolveAliasOrThrow()).Returns("DA");
             Connections.Setup(x => x.GetAvailableAliases()).Returns(["da"]);
             Policies.Setup(x => x.GetAsync(Scope, It.IsAny<string>(), It.IsAny<CancellationToken>())).ReturnsAsync((StorageProcessingPolicy?)null);
+            Reads.Setup(x => x.ConsultarPerfilOfficeConfiguradoAsync(Scope, It.IsAny<string>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync((MiApp.Models.Models.DocumentProcessing.Office.OfficeProfileConfig?)null);
             var identities = new Mock<IStorageProcessingIdentityResolver>(MockBehavior.Strict);
             identities.Setup(x => x.ResolveAsync("da", "G", 1, It.IsAny<CancellationToken>())).ReturnsAsync(new StorageProcessingIdentity(Scope, "G", 1));
             Service = new(Current.Object, Connections.Object, Options.Create(new StorageProcessingOptions { BaseScopes = new() { ["da"] = "scope" } }),
