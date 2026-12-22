@@ -1,7 +1,7 @@
 # jira-scrum-433 Specification
 
 ## Purpose
-TBD - created by archiving change scrum-433-agente-redactor-respuesta-indexacion. Update Purpose after archive.
+Definir la indexacion durable y autorizada del contexto documental de solicitudes mediante los workers OCR/Office existentes, conservando compatibilidad, trazabilidad de paginas, reconciliacion y evidencia real de validacion.
 ## Requirements
 ### Requirement: Indexacion fuera de HTTP con admision durable
 El sistema MUST preparar asociaciones de una solicitud mediante proceso de fondo durable, autorizado y reanudable; no abrir originales, calcular hashes de contenido, ejecutar OCR/parsers ni iniciar tareas olvidadas desde el indexador o la lectura HTTP. La identidad comun puede derivarse mediante la utilidad existente sin leer contenido.
