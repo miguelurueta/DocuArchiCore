@@ -129,3 +129,11 @@ Usuario autorizó integrar MiApp.Models#158. Se confirmó head63a190dbea0ac5af92
 ## CI de Repository aprobada
 
 PR [MiApp.Repository #242](https://github.com/miguelurueta/MiApp.Repository/pull/242), commit `52e6c392c660fa554da904ab259c8e0c08c3ecb2`: [ejecución 51089395474](https://github.com/miguelurueta/MiApp.Repository/actions/runs/51089395474) success. Reconstrucción, restauración y compilación aprobadas; pruebas de solución omitidas por configuración. E2E locales acreditadas por separado. Integración a main pendiente de autorización; sin merge de Services, Api o Core.
+
+## Integración autorizada de Repository y CI de Services
+
+Usuario autorizó Repository #242. Revalidados commit `52e6c392c660fa554da904ab259c8e0c08c3ecb2` y CI 51089395474 success; merge `79fe934c705734be372f7243f0062ae31f6600f5`. Fetch, ancestry y comparación de árbol aprobados, sin modificar archivos de trabajo. Services [#352](https://github.com/miguelurueta/MiApp.Services/pull/352), commit `0a51b529a0900ea428b94953356a6ce60b4860de`: CI 51098693994 iniciada. Su main actual fc46fb3 tiene el mismo árbol que la base d46f848 revisada; ninguna divergencia funcional nueva. Core funcional local `c4f3cf4bccebc816d08135a1278e1a0c969e437b`, sin push. Api y reconstrucción final pendientes; 60/65 tareas.
+
+## CI de Services aprobada
+
+Services #352, commit `0a51b529a0900ea428b94953356a6ce60b4860de`, ejecución 51098693994 success: reconstrucción/restauración/compilación aprobadas y tests de solución omitidos por configuración. PR listo para revisión; merge pendiente de autorización. Api y reconstrucción final de Core siguen pendientes. 60/65 tareas.

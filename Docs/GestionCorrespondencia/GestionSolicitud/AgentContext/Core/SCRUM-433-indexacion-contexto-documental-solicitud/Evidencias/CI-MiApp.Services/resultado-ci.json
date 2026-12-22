@@ -1,0 +1,233 @@
+{
+  "recordedAtUtc": "2026-12-22T15:52:30.161Z",
+  "pullRequest": {
+    "url": "https://github.com/miguelurueta/MiApp.Services/pull/352",
+    "number": 352,
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "draft": false,
+    "body": "Indexa el contexto documental con seguimiento durable y revalidación de actor, permisos, vínculos, versiones y perfiles. Reutiliza los procesadores OCR/Office y las extracciones persistidas; retira referencias obsoletas y conserva estados parciales cuando la cobertura no es completa. Corrige la procedencia de páginas OCR y limita ra_respuesta_radicado a sus cuatro campos válidos.\n\nDepende de MiApp.Models #158 (main: 80ef130b6d8269de13663deed2429275430db209) y MiApp.Repository #242 (main: 79fe934c705734be372f7243f0062ae31f6600f5), ambos integrados con CI aprobada. Son 20 archivos, contrastados con las fuentes de las E2E reales de SCRUM-433; regresión focal y revisión LEG-01..08 acreditadas en Core. Contrato HTTP existente conservado; pruebas de compatibilidad, errores serializados, sanitización, correlación y Production registradas por requisito en architecture-review.json.apiErrorReview.\n\nLa CI de este PR debe aprobar su commit antes de integrar. La reconstrucción final de Core y la CI de Api siguen pendientes. No incluye cambios de esquema ni una API nueva.\n\nNormas y evidencia: DocuArchiCore/Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md; REGLA-DIAGNOSTICO-ERRORES-API.md en el mismo directorio. Revisión y evidencias: openspec/changes/scrum-433-agente-redactor-respuesta-indexacion/architecture-review.json y Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud. Fuentes revisadas: Services 0a51b529a0900ea428b94953356a6ce60b4860de; Core c4f3cf4bccebc816d08135a1278e1a0c969e437b (local, pendiente de publicación final).\n\nJira: https://contasoftcompany.atlassian.net/browse/SCRUM-433",
+    "title": "SCRUM-433: indexación y reconciliación del contexto documental",
+    "base": "main",
+    "base_sha": "fc46fb3d7c57966eef08305ab20f2ffd53f80dcf",
+    "head": "scrum-433-agente-redactor-respuesta-indexacion",
+    "head_sha": "0a51b529a0900ea428b94953356a6ce60b4860de",
+    "head_repo_id": 1106239809,
+    "head_repo_full_name": "miguelurueta/MiApp.Services",
+    "merge_commit_sha": null,
+    "user": {
+      "login": "miguelurueta",
+      "name": "miguelurueta",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/196410380?v=4",
+      "id": null
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-12-22T15:40:05Z",
+    "updated_at": "2026-12-22T15:52:28Z",
+    "closed_at": null,
+    "merged_at": null,
+    "commits": 1,
+    "changed_files": 20,
+    "additions": 1206,
+    "deletions": 276,
+    "display_url": "https://github.com/miguelurueta/MiApp.Services/pull/352",
+    "display_title": "SCRUM-433: indexación y reconciliación del contexto documental"
+  },
+  "workflow": {
+    "workflow_runs": [
+      {
+        "id": 51098693994,
+        "name": "Multi Repo Backend Build",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 362,
+        "jobs_url": "https://api.github.com/repos/miguelurueta/MiApp.Services/actions/runs/51098693994/jobs",
+        "logs_url": "https://api.github.com/repos/miguelurueta/MiApp.Services/actions/runs/51098693994/logs",
+        "workflow_id": 295053746
+      }
+    ]
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "id": 157787729083,
+        "name": "Detect Build-Relevant Changes",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 51098693994,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Checkout repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Detect build-relevant changes",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Post Checkout repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          }
+        ]
+      },
+      {
+        "id": 157787884356,
+        "name": "Multi Repo Backend Build",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 51098693994,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Enable long Git paths",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Checkout DocuArchiCore",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Normalize DocuArchiCore origin",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Setup .NET",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Configure dependency access",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Reconstruct multi-repo workspace",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Checkout changed satellite repository ref",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Cache NuGet packages",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Print reconstructed repository heads",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Select validation target",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Restore validation target",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Build validation target",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Test backend solution",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 15
+          },
+          {
+            "name": "Upload validation artifacts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "Post Cache NuGet packages",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 30
+          },
+          {
+            "name": "Post Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 31
+          },
+          {
+            "name": "Post Setup .NET",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 32
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 33
+          }
+        ]
+      }
+    ]
+  },
+  "validatedCommit": "0a51b529a0900ea428b94953356a6ce60b4860de",
+  "solutionTestsExecuted": false,
+  "mergeAuthorized": false,
+  "scope": "Reconstrucción, restauración y compilación CI del satélite. No sustituye pruebas funcionales/E2E locales ni reconstrucción final de Core."
+}

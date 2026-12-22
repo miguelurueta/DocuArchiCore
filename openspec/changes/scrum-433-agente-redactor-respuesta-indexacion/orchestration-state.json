@@ -6,7 +6,7 @@
   "flowRunId": "e1d9745a3a694a0a82e47bc039896d18",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-18T22:51:15.5312601Z",
-  "updatedAtUtc": "2026-12-22T15:19:04.301Z",
+  "updatedAtUtc": "2026-12-22T15:52:30.161Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -73,7 +73,8 @@
       },
       "opsNew": "pending",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "todo",
+      "localFunctionalCommit": "c4f3cf4bccebc816d08135a1278e1a0c969e437b"
     },
     {
       "name": "DocuArchiCore.Abstractions",
@@ -173,18 +174,19 @@
       ],
       "branch": "scrum-433-agente-redactor-respuesta-indexacion",
       "pr": {
-        "url": "",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/352",
+        "number": 352,
+        "state": "pr_created"
       },
       "validation": {
         "mode": "repo_build",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
+        "runId": "51098693994",
+        "conclusion": "success",
+        "dependencySha": "79fe934c705734be372f7243f0062ae31f6600f5",
+        "lastCheckedAtUtc": "2026-12-22T15:52:30.161Z",
         "errorCode": "",
-        "nextAction": "Completar aceptación/arquitectura/documentación; publicar commits y ejecutar CI remota antes de merge."
+        "nextAction": "Services #352 listo para revisión, CI aprobada para su commit; integración pendiente de autorización.",
+        "validatedCommit": "0a51b529a0900ea428b94953356a6ce60b4860de"
       },
       "merge": {
         "sha": "",
@@ -192,7 +194,7 @@
       },
       "opsNew": "pending",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "ci_passed"
     },
     {
       "name": "MiApp.Repository",
@@ -206,7 +208,7 @@
       "pr": {
         "url": "https://github.com/miguelurueta/MiApp.Repository/pull/242",
         "number": 242,
-        "state": "pr_created"
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
@@ -215,16 +217,16 @@
         "dependencySha": "80ef130b6d8269de13663deed2429275430db209",
         "lastCheckedAtUtc": "2026-12-22T15:19:04.301Z",
         "errorCode": "",
-        "nextAction": "CI aprobada para el commit del PR242; integración a main pendiente de autorización.",
+        "nextAction": "Repository integrado con CI aprobada; continuar CI de Services.",
         "validatedCommit": "52e6c392c660fa554da904ab259c8e0c08c3ecb2"
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "79fe934c705734be372f7243f0062ae31f6600f5",
+        "mergedAtUtc": "2026-12-22T15:38:10Z"
       },
       "opsNew": "pending",
       "opsArchive": "pending",
-      "status": "ci_passed"
+      "status": "merged"
     },
     {
       "name": "MiApp.Models",

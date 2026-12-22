@@ -161,7 +161,7 @@
       {
         "id": "ERR-03",
         "status": "passed",
-        "explanation": "Error_listado_no_se_convierte_en_empty_y_conserva_causa verifica identidad de la excepción interna. Las pruebas HTTP de resultado fallido, causa Workflow y fallo secundario conservan causa principal; la propiedad Causa está excluida de JSON.",
+        "explanation": "Error_listado_no_se_convierte_en_empty_y_conserva_causa comprueba una excepción StorageProcessingException con InnerException no nula y ausencia de proyección. La inspección de ConsultarInventarioIndexacionAsync confirma que recibe ResultadoConsultaConCausa.Causa como causa interna; la prueba no afirma identidad de objeto. Las pruebas HTTP de resultado fallido, causa Workflow y fallo secundario conservan el diagnóstico principal; Causa está excluida de JSON.",
         "code": {
           "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs",
           "sha256": "7f1aedaf7041fe0c42b1fdcfbbb3bd369754f0c38a8c05e2e631164a81a800df"
@@ -1449,7 +1449,7 @@
   },
   "integrationProgress35": {
     "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Publicacion/estado-integracion.json",
-    "sha256": "091de35a2d1d7d12a7420c6ab99030d07c05195709a07cfb9f051bb6d6d6a026"
+    "sha256": "b80401502cc6d5a37520507338828434630787344026ed5dbfdc413ad2ba5a3e"
   },
   "modelsMerge36": {
     "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-MiApp.Models/merge-autorizado.json",
@@ -1464,5 +1464,38 @@
     "sha256": "54d0af22835c6c9c4d5c1e37f4447db68846002c6b2df24db095df4d959ddb4f",
     "status": "passed",
     "commit": "52e6c392c660fa554da904ab259c8e0c08c3ecb2"
+  },
+  "repositoryMerge37": {
+    "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-MiApp.Repository/merge-autorizado.json",
+    "sha256": "27668cefdf81779242743962ff1fae487d8183d64e3e404e2567eeb776b12d4e"
+  },
+  "servicesPublication37": {
+    "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-MiApp.Services/estado-inicial.json",
+    "sha256": "c918be7e1cc53795f414bfe0fa2f500692f9a6444527d8f1730af806e9652769"
+  },
+  "integrationLocalVerification37": {
+    "reviewedCoreCommit": "c4f3cf4bccebc816d08135a1278e1a0c969e437b",
+    "reviewedAtUtc": "2026-12-22T15:44:07.982Z",
+    "readability": {
+      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Publicacion/legibilidad-integracion.json",
+      "sha256": "202ad0f4e277ee8078b44fc3e1ac8641a4aca4bc3657feefc0a506b37c90c213"
+    },
+    "apiErrorReferences": {
+      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Publicacion/referencias-errores-api-integracion.json",
+      "sha256": "da2b3ea834943e111b1254681ce486e1a69b66daa6e541e54a94323918c591f6"
+    },
+    "status": "passed_local",
+    "globalApproval": false,
+    "reason": "117 miembros LEG verificados y 56 referencias ERR vigentes. Inspección de aserciones de respuesta serializada, causa y sanitización en Production; precisión documental de ERR-03 corregida sin cambiar código ni pruebas. Quedan CI y revisión inmutable final tras la documentación de integración.",
+    "documentation": {
+      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Publicacion/documentacion-integracion.json",
+      "sha256": "30fa3cee93d949bc5e15ddba8f992b31cd460923dc8fc14c3745b1fa4d2c7be5"
+    }
+  },
+  "servicesCi37": {
+    "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-MiApp.Services/resultado-ci.json",
+    "sha256": "fdc3c14cb38121f7ef50714bff925831fb83cdc48a992d674195e18106440d4c",
+    "status": "passed",
+    "commit": "0a51b529a0900ea428b94953356a6ce60b4860de"
   }
 }
