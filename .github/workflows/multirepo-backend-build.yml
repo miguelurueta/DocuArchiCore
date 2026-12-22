@@ -233,7 +233,7 @@ jobs:
             attestation_base64="$(base64 -w 0 "$attestation_path")"
           fi
 
-          plan_base64="$(base64 -w 0 "$final_plan")"
+          plan_base64="$(pwsh -NoProfile -File Tools/jira-open/ci-plan-transport.ps1 -Mode Encode -InputPath "$final_plan")"
           {
             echo "plan_base64=$plan_base64"
             echo "status=$(jq -r '.status' "$final_plan")"

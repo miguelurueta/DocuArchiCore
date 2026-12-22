@@ -21,3 +21,5 @@ Models, Repository, Services y Api contienen 39 fuentes productivas; Core contie
 DOC local pasó con 851 símbolos, 121 diagramas y 243 artefactos visuales vigentes; LEG Verify aprobó 117 miembros y las 56 referencias ERR verificadas conservan su integridad. La revisión arquitectónica global sigue bloqueada hasta completar manifiesto y reconstrucción final inmutable de Core. Estado: 60/65 tareas. [Integración y evidencia por repositorio](36-Integracion-Y-CI.md).
 
 Antecedentes: [SCRUM-431](../SCRUM-431-base-contratos-contexto-documental/README.md) y [SCRUM-432](../SCRUM-432-persistencia-contexto-documental-solicitud/README.md). Las evidencias anteriores conservan el alcance y los límites de su ejecución; los resultados posteriores no reescriben sus snapshots.
+
+CI de Core: primer intento bloqueado por tamaño de outputs antes de reconstruir; tarea 9.15 y corrección local documentadas en [transporte del plan](37-Correccion-Transporte-Plan-CI.md). Estado actual: 60/66 tareas; reconstrucción/atestación final pendiente.

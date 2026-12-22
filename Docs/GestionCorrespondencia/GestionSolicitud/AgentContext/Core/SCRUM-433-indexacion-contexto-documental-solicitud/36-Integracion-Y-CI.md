@@ -35,3 +35,5 @@ Ejecución 282 / run 51111746952 success para el SHA exacto del PR #279: reconst
 Autorización del usuario aplicada a Api #279: merge `2e342162fc6406c8a630c6b6ffba43cb0fc2c7a2`. Fetch, ancestry y árbol equivalentes al commit de CI acreditados. [Evidencia del merge](Evidencias/CI-DocuArchi.Api/merge-autorizado.json). Los cuatro satélites productivos están integrados; Core conserva sus cambios y la evidencia local en la rama de SCRUM-433.
 
 Se prepara un candidato de validación en el PR existente Core #822: fuente coordinadora fijada a su commit funcional en esa rama y seis dependencias fijadas a revisiones integradas de main. El CI consumirá esa unidad, no los checkouts con configuración privada ni el manifiesto histórico de SCRUM-432. La aprobación arquitectónica global, orchestrate:publish y el merge/cierre siguen pendientes hasta el resultado real de reconstrucción.
+
+CI de Core: primer intento bloqueado por tamaño de outputs antes de reconstruir; tarea 9.15 y corrección local documentadas en [transporte del plan](37-Correccion-Transporte-Plan-CI.md). Estado actual: 60/66 tareas; reconstrucción/atestación final pendiente.

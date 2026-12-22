@@ -27,3 +27,5 @@ Antecedentes:[SCRUM-431](../SCRUM-431-base-contratos-contexto-documental/README.
 Validación documental local final: PASS (851símbolos/121diagramas), LEG117 Verify PASS. Tres notas de funciones locales corregidas y exportadas;243hashes visuales vigentes.60/65tareas; revisión final de commits, reconstrucción inmutable y revisión final de Core pendientes.
 
 - [Integración y CI por repositorio](36-Integracion-Y-CI.md)
+
+CI de Core: primer intento bloqueado por tamaño de outputs antes de reconstruir; tarea 9.15 y corrección local documentadas en [transporte del plan](37-Correccion-Transporte-Plan-CI.md). Estado actual: 60/66 tareas; reconstrucción/atestación final pendiente.

@@ -47,7 +47,7 @@
       "id": "433-CI",
       "severity": "blocking",
       "task": "9.12",
-      "description": "Los cuatro satélites están integrados con CI aprobada y árboles equivalentes a los commits revisados. Core conserva revisión inmutable, manifiesto, reconstrucción y CI final pendientes.",
+      "description": "Los cuatro satélites están integrados y validados. Primer CI de Core 51150279241 rechazado al publicar outputs >1 MiB, antes de reconstruir. Plan aceptado/artefacto conservado. Tarea 9.15: transporte gzip reversible compatible, pruebas locales y nueva unidad/CI pendientes.",
       "status": "pending"
     },
     {
@@ -1299,8 +1299,8 @@
       "sha256": "6f77e0b6d66c184b52aa7ef5d8fec3bbb38aa03aab87a931e359fb9c364cdf41"
     },
     "latestCommittedSourcesReport": {
-      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Publicacion/documentacion-pre-core.json",
-      "sha256": "97d260a4e88c6242ba7b378ce9e6cad4ebff5e4bd881d54057aa536049214d7b"
+      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-Core/Transporte-Plan/documentacion-local.json",
+      "sha256": "30d3499d02674d34ec1f821d28f9df450aeab8641cd905e0d39c7788b34a0fb8"
     }
   },
   "officePreflight": {
@@ -1571,5 +1571,23 @@
       }
     ],
     "globalApproval": false
+  },
+  "coreFirstAttempt40": {
+    "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-Core/Primer-Intento/diagnostico.json",
+    "sha256": "094833498f0b919f5f0fd9bfa07c3ec7f29e27ded9cc9a1f7016895ed623b940"
+  },
+  "coreTransport40": {
+    "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-Core/Transporte-Plan/plan-real-verificado.json",
+    "sha256": "38dfd8fb2fd8b8200e1a42da2ae88a8ebf6f4907b1f4e8dc0f95cd7c1be84f70",
+    "status": "passed_local",
+    "remoteAcceptancePending": true,
+    "documentation": {
+      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-Core/Transporte-Plan/documentacion-local.json",
+      "sha256": "30d3499d02674d34ec1f821d28f9df450aeab8641cd905e0d39c7788b34a0fb8"
+    },
+    "toolingSources": {
+      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/CI-Core/Transporte-Plan/fuentes-tooling.json",
+      "sha256": "f88fcf12de96befc5e2096137eb5651b64162e6e18284f2ee3596e7fb78ea2fb"
+    }
   }
 }
