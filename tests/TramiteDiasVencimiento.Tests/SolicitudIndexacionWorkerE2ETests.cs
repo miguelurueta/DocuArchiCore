@@ -69,6 +69,15 @@ public sealed class SolicitudIndexacionWorkerE2ETests
                 new Claim("emp", usuario.Empresa.ToString(CultureInfo.InvariantCulture)), new Claim("defaulalias", "DA"), new Claim("defaulaliaswf", "WF"),
                 new Claim("login", usuario.Login), new Claim("perm", "ra.gestion.respuesta") }, "isolated-owned-fixture-actor"));
             var escenario = ComposicionIndexacionReal.CrearEscenarioIndexacionReal(config, actor, frame.Scope, frame.PreparationEnabled);
+            if (frame.VerifyPreparedResults)
+            {
+                fase = "scrum434-real-prepared-results";
+                Assert.NotNull(frame.NormalLoginTokenFile); Assert.False(frame.PreparationEnabled);
+                await LecturaPreparadaSolicitudE2E.EjecutarAsync(escenario, config, actor, frame.Scope,
+                    frame.Request!, frame.AdditionalPreparedRequest, frame.EventOrigin, salida, frame.ExpectedDocuments,
+                    frame.VerifyPreparedPermissionRevocation);
+                return;
+            }
             if (frame.VerifyReversibleSourceInvalidations)
             {
                 fase = "real-reversible-source-invalidations";
@@ -455,6 +464,9 @@ public sealed class SolicitudIndexacionWorkerE2ETests
         public bool PreflightDeleteOnly { get; set; }
         public bool VerifyRemovedDocument { get; set; }
         public bool VerifyReversibleSourceInvalidations { get; set; }
+        public bool VerifyPreparedResults { get; set; }
+        public bool VerifyPreparedPermissionRevocation { get; set; }
+        public SolicitudDocumentalContextRequestDto? AdditionalPreparedRequest { get; set; }
         public string? ReversibleFixturePath { get; set; }
         public string? ApiBaseUrl { get; set; }
         public string? ExpectedContextIdentity { get; set; }
