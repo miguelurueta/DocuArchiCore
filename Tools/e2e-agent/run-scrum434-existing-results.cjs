@@ -76,8 +76,7 @@ async function main() {
       ensure(/^scrum433-e2ed-[a-f0-9]{32}$/.test(item.scope) && item.documents.length <= 2 && item.documents.every(Number.isSafeInteger), 'SCRUM434_BOUNDED_FIXTURE_REQUIRED');
       const selection = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', item.fixture), 'utf8'));
       const request = { ...selection.request, limits: { maxDocuments: 20, maxFragmentsPerDocument: 20, maxCharacters: 100000 } };
-      const additional = item.additionalResponseId ? { ...request, resolutionSource: 'GESTION_RESPUESTA', idRespuestaRadicado: item.additionalResponseId,
-        workflowAccessMode: null } : null;
+      const additional = item.authorizedAdditionalRequest ? { ...item.authorizedAdditionalRequest, limits: request.limits } : null;
       const directory = path.join(owned, item.name); fs.mkdirSync(directory, { recursive: true });
       const ids = item.documents.join(',');
       const queries = [`SELECT ID,ENLASE,DISC,IDEX FROM CORRESPO WHERE ID IN (${ids}) ORDER BY ID`,

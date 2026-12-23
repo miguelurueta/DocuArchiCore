@@ -71,6 +71,7 @@ public sealed class SolicitudDocumentalExtractionServiceTests
         var resultado = await f.Base.Extraccion.LeerReferenciasPreparadasAsync(Entrada(), f.Base.Actor, "scrum434-unit");
         var documento = Assert.Single(resultado.Documents);
         Assert.Equal("stale", documento.Availability); Assert.Empty(documento.Fragments);
+        Assert.Equal(1, resultado.SourceCoverage.UnpreparedDocuments);
         f.Base.Lector.VerifyNoOtherCalls();
     }
 
@@ -184,6 +185,26 @@ public sealed class SolicitudDocumentalExtractionServiceTests
         var documento = Assert.Single(salida.Documents);
         Assert.Equal("failed", documento.Availability); Assert.Equal("common_text_empty", documento.AvailabilityReason);
         Assert.Empty(documento.Fragments); Assert.Equal("failed", salida.AgentContext.ContextStatus);
+        Assert.Equal(1, salida.SourceCoverage.UnpreparedDocuments);
+    }
+
+    [Fact]
+    public async Task Inventario_incompleto_con_documento_fallido_conserva_partial()
+    {
+        var f = new BaseEscenario(); f.Listar([7], 2); f.Estado("failed", "extraction_failed");
+        var salida = await f.Extraccion.LeerReferenciasPreparadasAsync(Entrada(), f.Actor, "scrum434-parcial");
+        Assert.False(salida.SourceCoverage.InventoryComplete);
+        Assert.True(salida.AgentContext.Limits.Truncated); Assert.Equal("partial", salida.AgentContext.ContextStatus);
+        Assert.Equal("failed", Assert.Single(salida.Documents).Availability);
+    }
+
+    [Fact]
+    public async Task Texto_compuesto_solo_por_espacios_no_acredita_disponibilidad()
+    {
+        var f = await PrepararAsync(); foreach (var texto in f.Textos) texto.Text = " \r\n\t";
+        var salida = await f.Base.Extraccion.LeerReferenciasPreparadasAsync(Entrada(), f.Base.Actor, "scrum434-blanco");
+        Assert.Equal("failed", Assert.Single(salida.Documents).Availability);
+        Assert.Equal(1, salida.SourceCoverage.UnpreparedDocuments); Assert.Empty(salida.Documents[0].Fragments);
     }
 
     [Fact]
