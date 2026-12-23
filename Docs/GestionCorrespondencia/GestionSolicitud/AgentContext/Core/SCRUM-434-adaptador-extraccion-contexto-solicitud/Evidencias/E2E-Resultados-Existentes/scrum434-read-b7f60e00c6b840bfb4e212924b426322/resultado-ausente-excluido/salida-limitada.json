@@ -1,0 +1,42 @@
+{
+  "agentContext": {
+    "schemaVersion": "agent-context-v1",
+    "requestId": "scrum433-434-b4e212924b426322-resultado-ausente-excluido-limited",
+    "contextRequestId": "901538d8-ea37-47e6-ba21-2e146f5842db",
+    "contextStatus": "partial",
+    "warnings": [
+      "DOCUMENT_OUTPUT_LIMIT_REACHED",
+      "PREPARED_OUTPUT_LIMIT_REACHED"
+    ],
+    "missingData": [
+      "PREPARED_SOURCES_UNAVAILABLE"
+    ],
+    "limits": {
+      "truncated": true
+    },
+    "sources": []
+  },
+  "documents": [
+    {
+      "stableSourceId": "b136a05e3030869944258d082aeacfc33b902b4f708326a0d359f1934b8770e4",
+      "sourceVersion": null,
+      "extractionRef": null,
+      "availability": "excluded",
+      "availabilityReason": "policy_disabled",
+      "summary": null,
+      "fragments": []
+    }
+  ],
+  "sourceCoverage": {
+    "inventoryComplete": true,
+    "authorizedDocumentsEvaluated": 2,
+    "documentsReturned": 1,
+    "documentsWithFragments": 0,
+    "unpreparedDocuments": 2
+  },
+  "requestedLimits": {
+    "maxDocuments": 1,
+    "maxFragmentsPerDocument": 1,
+    "maxCharacters": 32
+  }
+}

@@ -6,7 +6,7 @@
   "flowRunId": "09bb8c229ffc49a8bbd330f97766bda7",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-23T11:03:33.0792957Z",
-  "updatedAtUtc": "2026-12-23T11:19:09.960Z",
+  "updatedAtUtc": "2026-12-23T13:40:35.566Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -23,13 +23,13 @@
         "state": "not_required"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "repo_build",
         "runId": "",
         "conclusion": "pending",
         "dependencySha": "",
         "lastCheckedAtUtc": "",
         "errorCode": "",
-        "nextAction": ""
+        "nextAction": "Publicar PR y ejecutar CI antes de merge; reconstruccion final inmutable de Core."
       },
       "merge": {
         "sha": "",
@@ -37,7 +37,7 @@
       },
       "opsNew": "pending",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "implemented"
     },
     {
       "name": "DocuArchiCore",
@@ -55,13 +55,13 @@
         "state": "open"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "full_reconstruct",
         "runId": "",
         "conclusion": "pending",
         "dependencySha": "",
         "lastCheckedAtUtc": "",
         "errorCode": "",
-        "nextAction": ""
+        "nextAction": "Publicar PR y ejecutar CI antes de merge; reconstruccion final inmutable de Core."
       },
       "merge": {
         "sha": "",
@@ -69,7 +69,7 @@
       },
       "opsNew": "completed",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "implemented"
     },
     {
       "name": "DocuArchiCore.Abstractions",
@@ -171,13 +171,13 @@
         "state": "not_required"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "repo_build",
         "runId": "",
         "conclusion": "pending",
         "dependencySha": "",
         "lastCheckedAtUtc": "",
         "errorCode": "",
-        "nextAction": ""
+        "nextAction": "Publicar PR y ejecutar CI antes de merge; reconstruccion final inmutable de Core."
       },
       "merge": {
         "sha": "",
@@ -185,7 +185,7 @@
       },
       "opsNew": "pending",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "implemented"
     },
     {
       "name": "MiApp.Repository",

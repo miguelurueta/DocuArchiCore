@@ -1,0 +1,37 @@
+{
+  "readOnlyOracle": true,
+  "queries": [
+    {
+      "query": "SELECT ID,ENLASE,DISC,IDEX FROM CORRESPO WHERE ID IN (8019) ORDER BY ID",
+      "rows": [
+        {
+          "ID": 8019,
+          "ENLASE": "1700456703153",
+          "DISC": 2,
+          "IDEX": 96
+        }
+      ]
+    },
+    {
+      "query": "SELECT CONSULTA_IMAGEN FROM permisos_usuarios_gabinetes WHERE USUARIOS_DA_Clave_Usuario=8 AND NOMBRE_GABINETE='CORRESPO'",
+      "rows": [
+        {
+          "CONSULTA_IMAGEN": 1
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,document_id,status,content_version,dedupe_key,revision FROM ra_docproc_storage_intent WHERE scope_key='scrum433-e2ed-d669c4328fa14684b5933013363fd9d7' ORDER BY id",
+      "rows": [
+        {
+          "id": 23,
+          "document_id": 8019,
+          "status": "failed",
+          "content_version": "58b020114134764dff76549c299a0a2b87913285f3c293f3b55f94af9ef89b5d",
+          "dedupe_key": "d1d7dbc37601c4c2209c3f15d0845774e7cd12fdcfb412f611e6959c7b3f001d",
+          "revision": 6
+        }
+      ]
+    }
+  ]
+}

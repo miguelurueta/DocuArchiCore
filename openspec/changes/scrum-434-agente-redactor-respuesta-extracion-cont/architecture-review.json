@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-434-agente-redactor-respuesta-extracion-cont",
+  "issueKey": "SCRUM-434",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-23T13:24:28.868Z",
+  "commitSha": "2fd672d61ddb3f917d38eaca249abfab9dd0c4f2",
+  "status": "passed",
+  "requiredE2E": true,
+  "workingTreeReview": true,
+  "immutableCommitReviewPending": true,
+  "satelliteHeads": {
+    "MiApp.Services": "6fed89397145302779db6c536d1ce36baca4603b",
+    "DocuArchi.Api": "89a0a16c40a11886960108f5818f365286ecd8ba",
+    "DocuArchiCore": "2fd672d61ddb3f917d38eaca249abfab9dd0c4f2"
+  },
+  "findings": [],
+  "e2eEvidence": {
+    "status": "passed",
+    "command": "node Tools/e2e-agent/run-scrum434-existing-results.cjs --live --authorized-existing-data --revocacion-reversible --authorized-reversible-source-changes",
+    "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-434-adaptador-extraccion-contexto-solicitud/Evidencias/E2E-Resultados-Existentes/scrum434-read-0a69979e09d641308f286889ea40ab13/resultado.json",
+    "sha256": "5458e500bd44a71726e706e5070e6437104a74dfbc3da49f0826fa4530e1fc1c",
+    "result": "Cinco escenarios reales. Contextos39/46 reutilizan cinco fragmentos OCR; revocación DA8/CORRESPO rechaza y restaura1; referencia ajena y revisión concurrente rechazan; cero nuevos jobs/OCR/DDL, documentos fuente sin cambios. Adaptador preparado interno, HTTP futura435 no integrado."
+  },
+  "apiErrorReview": {
+    "scope": "not_applicable",
+    "reason": "SCRUM-434 implementa un adaptador interno y su composición DI. Diff de Api solo registra dos servicios; Controller, frontera HTTP, DTOs, consumidores, serialización y catálogo de estados/errores permanecen idénticos al commit base. No se crea API ni se cambia el manejo HTTP de errores. La integración preparada con HTTP/tool es dependencia explícita SCRUM-435 y no se declara implementada. Se inspeccionaron consumidores y puntos de pérdida de causa; la regresión ejecutada observa el contrato HTTP existente/Production. La contribución interna conserva causa y logs seguros, con evidencia específica adicional en internalErrorReview."
+  },
+  "internalErrorReview": {
+    "status": "passed",
+    "scope": "internal_prepared_reader_contribution",
+    "reason": "Evidencia interna y regresión HTTP previa; no certifica serialización HTTP futura del nuevo adaptador.",
+    "code": {
+      "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs",
+      "sha256": "0f1e904309576d49501f1cb005c474b75eff67c1e82fe585f48904da975c6856"
+    },
+    "commonReader": {
+      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPreparedTextReadService.cs",
+      "sha256": "00d3b4d60e39e7b6d6a5208e849aae244c64363946d75fa74b6903724e30f6a0"
+    },
+    "test": {
+      "path": "tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalExtractionServiceTests.cs",
+      "sha256": "3c3dcca1900c93ae851122f34f1c457a9ec93090c8547dc801f944354a36aeac"
+    },
+    "result": {
+      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-434-adaptador-extraccion-contexto-solicitud/Evidencias/Pruebas-Locales/scrum434-regresion-final.trx",
+      "sha256": "1ea092e3cdd15426d2f790a7a52d29298bf626963a3ff7027f3827e7c1b84d8a"
+    },
+    "testCommand": "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --configuration Debug --filter \"FullyQualifiedName~StorageProcessingPreparedTextReadServiceTests|FullyQualifiedName~SolicitudDocumentalExtractionServiceTests|FullyQualifiedName~SolicitudDocumental|FullyQualifiedName~SolicitudContextoPersistencia|FullyQualifiedName~DisponibilidadPersistida|FullyQualifiedName~StorageProcessingTextQueryServiceTests|FullyQualifiedName~StorageProcessingTextVersionServiceTests|FullyQualifiedName~SolicitudRespuestaCamposValidos\" --logger \"trx;LogFileName=scrum434-regresion-final.trx\" --results-directory .tmp/scrum434-pruebas",
+    "testOutcome": "passed",
+    "observations": [
+      "Resultado fallido sin excepción conserva TechnicalCode seguro distinto como causa interna; mantiene código principal.",
+      "Excepción desconocida conserva InnerException; cancelación no se convierte.",
+      "Log correlacionado y estructurado no recibe contenido, secretos, rutas ni excepción cruda.",
+      "Contrato/HTTP existentes siguen cubiertos por regresión de serialización y Production; no se atribuye esa prueba a un endpoint preparado."
+    ]
+  },
+  "codeReadabilityReview": {
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-12-23T13:24:28.578Z",
+    "members": [
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPreparedTextReadService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingPreparedTextReadService.LeerFragmentosPreparadosAsync`0(:StorageProcessingIdentity,:long,:string,:string,:IReadOnlyList<string>,:CancellationToken)",
+        "sourceHash": "11b2a289d5218c9af46683320256b604a646b0b890a1a8bbfaf4167c8ee88b56",
+        "status": "passed",
+        "explanation": "Nombre español verbo/objeto y sufijo Async coherentes. XML distingue identidad del servidor, actor, versión/extracción, referencias acotadas y cancelación. Inspeccionado: valida ACL y pertenencia antes/después; usa artefactos/consultas persistidas, retorna orden exacto y conserva errores/cancelación sin leer originales ni preparar jobs."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPreparedTextReadService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingPreparedTextReadService.primary(:IDisponibilidadPersistidaProcesamientoService,:IStorageProcessingIntentRepository,:IStorageProcessingDispatchRepository,:IDocumentProcessingRepository,:IStorageProcessingTextQueryRepository,:IStorageProcessingReadAuthorizationRepository)",
+        "sourceHash": "9c063519eade6babea8537110c6328821190a019e2b1310e10ad2f897cfd9668",
+        "status": "passed",
+        "explanation": "Constructor primario con seis dependencias reales descritas en XML; separa disponibilidad, intención, dispatch, artefactos, consultas y autorización. No añade productor, parser ni verificador físico. Nombre de tipo de la familia compartida existente; no es un método de negocio inglés."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPreparedTextReadService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingPreparedTextReadService.LeerFragmentosPreparadosAsync`0(:StorageProcessingIdentity,:long,:string,:string,:IReadOnlyList<string>,:CancellationToken)",
+        "sourceHash": "6b358d7c46e506f558f89dfb22a88c2f96a5c15e2f5e794bcdeb220590080b7b",
+        "status": "passed",
+        "explanation": "Nombre español verbo/objeto y sufijo Async coherentes. XML distingue identidad del servidor, actor, versión/extracción, referencias acotadas y cancelación. Inspeccionado: valida ACL y pertenencia antes/después; usa artefactos/consultas persistidas, retorna orden exacto y conserva errores/cancelación sin leer originales ni preparar jobs."
+      },
+      {
+        "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPreparedTextReadService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingPreparedTextReadService.ValidarPermisoLecturaPreparadaAsync`0(:StorageProcessingIdentity,:long,:CancellationToken)",
+        "sourceHash": "d2c1c55f163bd924e049deda58d3c4a4372c85207b8d32195c2fbeb2abd152b6",
+        "status": "passed",
+        "explanation": "Nombre expresa comprobación del permiso vigente; XML refleja identidad/actor/token y tarea sin resultado documental. Rechaza actor no positivo o acceso negado con SOL_CTX_FORBIDDEN; no usa el gate OCR como permiso."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.ISolicitudDocumentalExtractionService.PrepararReferenciasDocumentoAsync`0(:StorageProcessingIdentity,:DisponibilidadPersistidaDocumento,:string,:string,:CancellationToken)",
+        "sourceHash": "9eace2ae91e39dbd371feaa98fd9f555b4d3eaf6aa4d5492bf9c7d5b0c9567e0",
+        "status": "passed",
+        "explanation": "Nombre expresa adaptación de referencias, XML declara explícitamente ausencia de persistencia propia. Inspeccionado: copia versión/extracción/archivo/página/orden a proyección, ejecuta ValidarProyeccion y conserva el CAS en el indexador; no duplica texto ni crea jobs."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.ISolicitudDocumentalExtractionService.LeerReferenciasPreparadasAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:string,:CancellationToken)",
+        "sourceHash": "a6a7cca0224755d6f00972a7cc29bebcae48b02b9a749f82ea6079ef86011cc8",
+        "status": "passed",
+        "explanation": "Nombre español y Async describen lectura preparada autorizada. XML cubre DTO/principal/correlación/cancelación y retorno limitado con summary null. Inspeccionadas ramas de asociación ausente/antigua, estados comunes, límites/Unicode, cobertura conservadora y revalidación final completa; no hay escrituras online."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.SolicitudDocumentalExtractionService.primary(:ISolicitudDocumentalContextService,:ISolicitudDocumentalContextIndexRepository,:IStorageProcessingIdentityResolver,:IDisponibilidadPersistidaProcesamientoService,:IStorageProcessingPreparedTextReadService,:IOptions<StorageProcessingOptions>,:ILogger<SolicitudDocumentalExtractionService>)",
+        "sourceHash": "2b6db2d895036bd1b7063128c34008052ac32c4ebc48cc916cea6936a10f83f4",
+        "status": "passed",
+        "explanation": "Constructor primario documenta siete dependencias efectivas: metadata, índice, identidad, disponibilidad, lector, opciones y logger. Conserva composición modular sin consumidor HTTP nuevo ni ciclo de DI."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.SolicitudDocumentalExtractionService.PrepararReferenciasDocumentoAsync`0(:StorageProcessingIdentity,:DisponibilidadPersistidaDocumento,:string,:string,:CancellationToken)",
+        "sourceHash": "011e7020de5d016aefd7f4998e9ca279ea7da4f55f793f5931c5f8aebc7df4bd",
+        "status": "passed",
+        "explanation": "Nombre expresa adaptación de referencias, XML declara explícitamente ausencia de persistencia propia. Inspeccionado: copia versión/extracción/archivo/página/orden a proyección, ejecuta ValidarProyeccion y conserva el CAS en el indexador; no duplica texto ni crea jobs."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.SolicitudDocumentalExtractionService.LeerReferenciasPreparadasAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:string,:CancellationToken)",
+        "sourceHash": "d6000ca782e5dd13cbfed61b2a93f5de0582e676f0fac7deaaa0b88251f1d3a7",
+        "status": "passed",
+        "explanation": "Nombre español y Async describen lectura preparada autorizada. XML cubre DTO/principal/correlación/cancelación y retorno limitado con summary null. Inspeccionadas ramas de asociación ausente/antigua, estados comunes, límites/Unicode, cobertura conservadora y revalidación final completa; no hay escrituras online."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.SolicitudDocumentalExtractionService.ConsultarInventarioLecturaAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:string,:CancellationToken)",
+        "sourceHash": "dd48e8c7e059602a4b9f6013065422a39abb40980b50a91379c6ef9e3bc4a09f",
+        "status": "passed",
+        "explanation": "Nombre español precisa la reutilización de inventario para lectura. XML y cuerpo coinciden: exige resultado interno autorizado; preserva causa original o TechnicalCode seguro cuando no hay excepción; rechaza resultado sin inventario, sin copiar TechnicalDetail sensible."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.SolicitudDocumentalExtractionService.ResolverAmbitoLectura`0(:ClaimsPrincipal,out:long,out:int)",
+        "sourceHash": "45886b2bda29be459e8cf33b29d895d0c61c35a249ba839418c391be4b136300",
+        "status": "passed",
+        "explanation": "Nombre expresa resolución del ámbito y no una concesión desde HTTP. XML incluye ambos parámetros out reales y su retorno. Inspeccionado: actor autenticado, identidades positivas y único mapa por alias; no modifica permisos ni fuentes."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.SolicitudDocumentalExtractionService.SanitizarYLimitarFragmento`0(:string,:int,:int,out:int,out:bool)",
+        "sourceHash": "a27b5d0ab27a3d2a74d005859fbb473ffe3aee4851f5bdaa7e44af52e00a8f64",
+        "status": "passed",
+        "explanation": "Nombre expresa los dos efectos sobre texto. XML diferencia UTF-16 y estimación de tokens, incluye ambos out. El recorrido Rune conserva CR/LF/tab, omite controles y no divide Unicode; presupuesto global estimado, sin prometer tokenizer de modelo."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.Indexing.SolicitudDocumentalContextIndexingService.primary(:ISolicitudDocumentalContextService,:IStorageProcessingIdentityResolver,:IDisponibilidadPersistidaProcesamientoService,:IPreparacionDocumentoProcesamientoRepository,:ISolicitudDocumentalContextIndexRepository,:ISolicitudDocumentalContextEventRepository,:IReferenciaTareaIndexacionRepository,:IWorkflowInboxContextResolverService,:IOptions<StorageProcessingOptions>,:ILogger<SolicitudDocumentalContextIndexingService>,:ISolicitudDocumentalExtractionService)",
+        "sourceHash": "6be255d2a56389abc6d0793b3bd6077447eaf3fc3bcad0080a76faddfffe7e17",
+        "status": "passed",
+        "explanation": "Constructor primario conserva responsabilidades previas y añade la dependencia extraccion con XML útil. Todas las composiciones afectadas y DI se actualizan; no se cambia ownership transaccional."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.Indexing.SolicitudDocumentalContextIndexingService.EjecutarIndexacionSolicitudAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:string,:string,:SolicitudLeaseIndexacion?,:CancellationToken)",
+        "sourceHash": "8cf7c9e9518cbaf5798d0ccbae2c72c3fd0f016fe2fa166be0b0dae884da790b",
+        "status": "passed",
+        "explanation": "Método privado en español que implementa el ciclo común invocado por Indexar/Reconciliar. XML incluye solicitud, actor, evento, correlación, reserva y cancelación reales. Inspeccionado el diff: conserva identidad y gates previos, delega la proyección al adaptador, revalida inventario/Sellos y confirma el mismo CAS/checkpoint; no transforma la lectura online en una escritura."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/InventarioContextoSolicitud.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.InventarioContextoSolicitud.primary(:string,:string,:string,:IReadOnlyList<long>,:bool,:string?,:int?,:long?,:long?)",
+        "sourceHash": "681c9404f20a273b4f3f271e024ebaa8dc6f267ca6d44eb9bdded16d2b8141af",
+        "status": "passed",
+        "explanation": "Constructor primario del record conserva sus nueve parámetros reales y XML de gabinete/radicado/origen/documentos/completitud/RA/WF/respuesta. Añadir el helper no cambia la forma del contrato interno ni serialización pública."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/InventarioContextoSolicitud.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.InventarioContextoSolicitud.ObtenerIdentidadContexto`0(:long)",
+        "sourceHash": "ffb8817fc264ae98c940c97e36db00fcf113a1ac9aa759b0b07623716b4ce12b",
+        "status": "passed",
+        "explanation": "Nombre español y XML identifican el contrato previo por actor. Contraste con SCRUM-433: mismo dominio y componentes canónicos, IdRespuesta solo para origen GESTION_RESPUESTA; no cambia claves históricas ni mezcla actores."
+      },
+      {
+        "id": "DocuArchi.Api:Infrastructure/DependencyInjection/SolicitudDocumentalContextServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.SolicitudDocumentalContextServiceCollectionExtensions.AgregarContextoDocumentalSolicitud`0(this:IServiceCollection,:IConfiguration)",
+        "sourceHash": "137029314f6eb15ad8483a5308e3b4aabbd1ecc26c74016b058b309b13495224",
+        "status": "passed",
+        "explanation": "Nombre español y XML describen registro modular; cuerpo añade TryAddScoped del lector y adaptador. Prueba de DI repetida confirma scoped sin duplicados; no cambia Program.cs, Controller, DTO ni permisos."
+      }
+    ]
+  },
+  "documentationReview": {
+    "policy": "radiografia-v1",
+    "status": "passed",
+    "scope": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-434-adaptador-extraccion-contexto-solicitud/documentation-local.json",
+    "explanation": "Inventario 163 símbolos/18 archivos, clases con todos sus miembros, secuencia por API actual y recorridos internos separados; verificación visual y gate local final se adjuntan antes de publicación.",
+    "report": {
+      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-434-adaptador-extraccion-contexto-solicitud/Evidencias/Validacion-Documental-Local.json",
+      "sha256": "b13e5586b53dc89d98b0af76f96c129b6373d7482f52436f6efb5039423301e9"
+    },
+    "sourceDigest": "b0bf5c62b2e45f241995383ef0bf4a9aa496fd3b79c452e1fb8be43f301e5d69"
+  },
+  "architectureDecision": {
+    "type": "internal_service_extension",
+    "productionFiles": 5,
+    "newTables": 0,
+    "newPublicEndpoints": 0,
+    "controllerUnchanged": true,
+    "dtoUnchanged": true,
+    "readOnlyOnline": true,
+    "sharedResults": true,
+    "dependencies": "Texto y disponibilidad comunes; preparación/CAS/eventos del indexador existente. No acceso físico online. Sin caches autoritativas ni permisos ampliados."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.06.07",
+  "solution": "DocuArchiCore.sln",
+  "coordinator": {
+    "repo": "DocuArchiCore",
+    "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+    "sha": "2fd672d61ddb3f917d38eaca249abfab9dd0c4f2",
+    "snapshotKind": "functional_commit",
+    "source": {
+      "selection": "implementation_branch_under_review",
+      "branch": "scrum-434-agente-redactor-respuesta-extracion-cont"
+    }
+  },
+  "repositories": [
+    {
+      "repo": "DocuArchi.Api",
+      "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+      "sha": "89a0a16c40a11886960108f5818f365286ecd8ba",
+      "source": {
+        "selection": "implementation_branch_under_review",
+        "branch": "scrum-434-agente-redactor-respuesta-extracion-cont"
+      }
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+      "sha": "c1bc13c930d839c5fc1fc85d6050860dac1cffe0",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.Models",
+      "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+      "sha": "80ef130b6d8269de13663deed2429275430db209",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.Repository",
+      "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+      "sha": "79fe934c705734be372f7243f0062ae31f6600f5",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.Services",
+      "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+      "sha": "6fed89397145302779db6c536d1ce36baca4603b",
+      "source": {
+        "selection": "implementation_branch_under_review",
+        "branch": "scrum-434-agente-redactor-respuesta-extracion-cont"
+      }
+    }
+  ]
+}

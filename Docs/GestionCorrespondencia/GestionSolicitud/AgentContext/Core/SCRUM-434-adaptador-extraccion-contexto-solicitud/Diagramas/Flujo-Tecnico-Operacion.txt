@@ -1,0 +1,211 @@
+SCRUM-434 — RECORRIDO TÉCNICO FIEL AL CÓDIGO
+===============================================================
+A. HTTP EXISTENTE (metadata). No consume el adaptador nuevo.
+
++ Cliente: POST /api/GestionCorrespondencia/solicitudes/contexto-documental
+| Authorization Bearer; body SolicitudDocumentalContextRequestDto.
+| Sin query string; actor/alias/gabinete/scope no vienen del body.
++--------------------------+------------------------------------
+                           v
++ Autenticación/política ASP.NET Core + [Authorize]
+| ResultadoAutorizacionSolicitudDocumental.HandleAsync(next,context,policy,authorizeResult)
+| ¿Otra ruta o autorización superada? -> handler previo -> continúa.
+| ¿Challenge/forbid propio? -> PrepararRespuestaSolicitud + CrearErrorSolicitud
+| + ObtenerEstadoHttpSolicitud + WriteAsJsonAsync -> 401/403. FIN sin acción.
++--------------------------+------------------------------------
+                           v
++ MVC callback FronteraHttpSolicitudDocumental.OnResourceExecutionAsync(context,next)
+| PrepararRespuestaSolicitud: Cache-Control no-store; X-Request-Id seguro del host.
+| ObtenerCorrelacionSolicitud: TraceIdentifier válido o nuevo GUID.
+| ¿Hay query parameters? -> CrearResultadoSolicitud(error INVALID_REQUEST) -> 400. FIN.
+| No -> next -> binding MVC JSON (miembros desconocidos rechazados por DTO).
++--------------------------+------------------------------------
+                           v
++ MVC callback OnActionExecutionAsync(context,next)
+| ¿ModelState inválido o no existe argumento DTO? -> error seguro 400. FIN.
+| Válido -> next. Estos callbacks no son llamadas del Controller.
++--------------------------+------------------------------------
+                           v
++ Controller SolicitudDocumentalContextController.ConsultarContextoDocumentalSolicitudAsync(solicitud,cancelacion)
+| Usa User y ObtenerCorrelacionSolicitud(HttpContext).
+| Llama ISolicitudDocumentalContextService.ConsultarContextoSolicitudAsync(...).
++--------------------------+------------------------------------
+                           v
++ Service SolicitudDocumentalContextService.ConsultarContextoSolicitudAsync(solicitud,actor,requestId,cancelacion)
+| Cancelación -> se propaga. No autenticado -> SOL_CTX_UNAUTHORIZED 401.
+| Claims únicos usuarioid/IdUsuarioDa positivos + defaulalias -> si no, FORBIDDEN 403.
+| EsSolicitudValida: origen/referencias/límites; si no -> INVALID_REQUEST 400.
+| Origen omitido + idRespuesta positivo -> GESTION_RESPUESTA.
+| RADICACION: radicado; sin WF ni modo; tipo null/entrante/saliente.
+| WORKFLOW: ruta/tarea positivas; tipo null; modo null o admitido.
+| GESTION_RESPUESTA: tipo/modo null; respuesta resoluble; WF opcional coherente.
+|
+| ¿GESTION_RESPUESTA o se aportó idRespuestaRadicado?
+|  Sí -> ResolverRespuestaAutorizadaAsync:
+|    permiso ra.gestion.respuesta + empresa; identidad Gestión/área;
+|    SolicitudDocumentalContextRepository.ConsultarContextosRespuestaAsync.
+|    SOLO ra_respuesta_radicado: ID_RESPUESTA_RADICADO, RADICADO, ID_REMIT_DEST_INT, ID_AREA.
+|    Filtros id y/o radicado según entrada; cero -> 404; ambiguo/conflicto -> 409;
+|    responsable/área/empresa no acreditados -> 403.
+|    NUNCA resolver con ID_RUTA_WF, ID_TAREA_WF, GABINETE o ID_IMAGEN de esa tabla.
+|  No -> RA/WF funciona sin esa tabla ni IdRespuestaRadicado obligatorio.
+|
+| ¿Origen GESTION_RESPUESTA?
+|  Sí -> ResolverGabineteRespuestaAsync:
+|    WF aportado -> ContextoDocumentalService con modo GESTION_RESPUESTA.
+|    Sin WF -> resolución RADICACION del RADICADO acreditado.
+|    Luego documentos.SolicitaDocumentosRelacionadosAsync.
+|  No -> SolicitudDocumentalConsultaAdapter.ConsultarDocumentosRelacionadosSolicitudAsync:
+|    ContextoDocumentalService.ResolveAsync y listado existente.
+|
+| Resolución delegada RA/WF (código histórico enlazado, no cambio de este SCRUM):
+|  RA -> configuración/estado en ra_rad_estados_modulo_radicacion y plantilla legítima.
+|        Ausencia no permite inventar contexto ni usar columnas históricas descartadas.
+|  WF -> WorkflowContextResolver.ResolveAsync:
+|    identidad/ruta/actividad; IContextoDocumentalRepository.ResolveWorkflowTaskAsync;
+|    estados_tarea_workflow + DAT_ADIC_TAR<ruta> + actividades legítimas.
+|    Tarea coincide con radicado, ruta/actividad; no seleccionada/finalizada;
+|    ESTADO_TAREA=0 y ESTADO_ACTIVIDA_MODULO_RAD=0; asignación directa al actor.
+|    GESTION_RESPUESTA exige estado_modulo_radicado=1.
+|    WORKFLOW_INBOX exige actividad ENLASE o estado_modulo_radicado=0.
+|    Incumplimiento -> GD_DOCUMENT_CONTEXT_FORBIDDEN 403.
+|    Gabinete de configuración/documento legítimo, no de ra_respuesta_radicado.
+|
+| Listado: gabinete/campo/radicado del resolutor; documentsOnly, página1,
+| PageSize=LimiteInventario+1, filtros estructurados vacíos, IncludeConfig=false,
+| paginación habilitada y filtros de columna deshabilitados.
+| Repositorio listado existente usa DapperCrudEngine + QueryOptions.
+| Fallo de resolución -> código GD existente; fallo consulta -> QUERY_ERROR 500.
+| ACL ConsultarGabineteVisibleAsync; candidatos sin duplicados y ENLASE exacto;
+| PuedeLeerDocumentoAsync para cada documento -> solo inventario autorizado.
+| Inventario completo solo si cantidad/total son coherentes y no excede el tope.
+| Resuelve stableSourceId del servidor; limita documentos públicos.
+| Revalida ACL, respuesta si aplica y contexto RA/WF antes de retornar.
+| Retorna metadata: partial o empty acreditado, sin fragments/texto preparado.
++--------------------------+------------------------------------
+                           v
++ Controller -> FronteraHttpSolicitudDocumental.CrearResultadoSolicitud(respuesta)
+| ObtenerEstadoHttpSolicitud: 200 éxito; catálogo error 400/401/403/404/409/500.
+| JsonResult usa opciones locales. MVC SERIALIZA DESPUÉS de retornar la acción.
+| Fábrica CrearErrorSolicitud: Code/UserMessage, requestId, diagnóstico seguro;
+| causa privada; no excepción cruda/SQL/rutas/secretos en respuesta o logs.
+| Callback condicional OnExceptionAsync: error MVC 500 cuando respuesta disponible;
+| cancelación cliente no se convierte; respuesta iniciada no se sustituye.
++ Cliente recibe AppResponses. FIN HTTP.
+
+B. ADAPTADOR INTERNO NUEVO — LECTURA PREPARADA (integración HTTP futura SCRUM-435)
+
++ Invocador interno con principal autenticado
+| SolicitudDocumentalExtractionService.LeerReferenciasPreparadasAsync(entrada,actor,requestId,cancelacion)
+| Valida correlación [A-Za-z0-9:_-]{1,120}; cancelación se propaga.
++--------------------------+------------------------------------
+                           v
++ ConsultarInventarioLecturaAsync -> servicio completo de metadata descrito en A.
+| Fallo -> StorageProcessingException(código público,causa disponible).
+| Sin excepción pero TechnicalCode seguro diferente -> lo conserva como causa.
+| Resultado sin inventario interno -> CONFIGURATION_INVALID.
+| ResolverAmbitoLectura: claims positivos y un único mapa BaseScopes para alias.
+| Inventario.ObtenerIdentidadContexto(usuarioDocumental): clave existente por actor.
++--------------------------+------------------------------------
+                           v
++ SolicitudDocumentalContextIndexRepository.ConsultarContextoAsync(ambito,identidadContexto)
+| Solo lectura de ra_contex_solic_context_index y asociaciones/document_fragment del contexto.
+| No GuardarProyeccionAsync, no admisión ni nuevo job desde este recorrido.
++--------------------------+------------------------------------
+                           v
++ Por cada ID autorizado ordenado, hasta MaxDocuments:
+| IdentityResolver.ResolveAsync; scope/alias deben coincidir con mapa.
+| DisponibilidadPersistidaProcesamientoService.ConsultarDisponibilidadPersistidaAsync(...,2000,...)
+| Observa Sello sin abrir originales; obtiene estado/version/extraccion/referencias.
+| Asociación por SourceKey; StableSourceId/gabinete/documento/versión/extracción exactos.
+| Referencias por DocumentContextId y SelectionOrder; limita MaxFragmentsPerDocument.
+| ¿Estado ready/partial pero asociación ausente? -> pending/references_not_prepared.
+| ¿Asociación antigua/sin referencias? -> stale/prepared_reference_stale.
+| ¿Otro estado? -> conservar estado/motivo común, sin invocar lector.
+| ¿Asociación vigente + estado disponible + referencias seleccionadas?
+|  No -> documento sin fragments. No OCR, jobs ni polling.
+|  Sí -> extracción/páginas positivas cuando conocidas y IDs únicos; si no, rechazo.
++--------------------------+------------------------------------
+                           v
++ StorageProcessingPreparedTextReadService.LeerFragmentosPreparadosAsync(
+| identidad,usuarioDocumental,versionOrigen,referenciaExtraccion,referencias,cancelacion)
+| 1..2000 referencias únicas/no vacías.
+| ValidarPermisoLecturaPreparadaAsync -> PuedeLeerDocumentoAsync actual; rechazo FORBIDDEN.
+| Disponibilidad anterior ready/partial; misma versión/extracción; IDs comunes únicos.
+| Cada referencia debe pertenecer al documento observado; si no -> REFERENCE_INVALID.
+| IntentRepository.LatestAsync: manifiesto/version/dedupe exactos, no obsoleto/cancelado/
+| waiting_physical_confirmation. Si no -> PREPARED_STALE.
+| Agrupa referencias por archivo común; ID archivo positivo.
+| DispatchRepository.GetAsync por identidad/intención/archivo; job positivo.
+| DocumentProcessingRepository.ListArtifactsAsync: exactamente un plain_text del job
+| con ProcessorArtifactId. Si no -> PREPARED_ARTIFACT_MISSING.
++--------------------------+------------------------------------
+                           v
++ StorageProcessingTextQueryRepository.ConsultarFragmentosAsync(
+| identidad,intencionId,archivoId,artefactoId,procesador,literal:null,
+| limite:referenciasEsperadasArchivo+1,cancelacion)
+| StorageProcessingStore.Transaction -> DapperCrudEngine/QueryOptions existentes.
+| OCR: ra_ocr_text_chunk + ra_ocr_artifact; Office: sus tablas equivalentes.
+| JOIN dispatch/intención/manifiesto; filtra scope,gabinete,documento,intención,
+| archivo,artefacto/procesador. No busca texto libre ni lee archivo físico.
+| Genera ReferenceKey canónico existente (dispatch/artifact/chunk/hash).
++--------------------------+------------------------------------
+                           v
++ Lector común valida todas las filas del archivo:
+| cantidad exacta, ReferenceKey únicos, IntentId/ManifestFileId/DocprocJobId/
+| ArtifactId y PageNumber coincidentes; Text no null.
+| Cualquier referencia/fila incompatible -> PREPARED_REFERENCE_INVALID.
+| Selecciona solo las referencias solicitadas.
+| Reconsulta disponibilidad: mismo Sello/versión/extracción; si no -> OBSERVATION_CONFLICT.
+| Revalida ACL actual; cancela si corresponde; cantidad seleccionada exacta.
+| Retorna fragmentos en el orden solicitado. Desconocido -> PREPARED_READ_FAILED con causa.
++--------------------------+------------------------------------
+                           v
++ Adaptador verifica cantidad/orden/IDs/página/archivo contra asociaciones.
+| SanitizarYLimitarFragmento: omite controles salvo CR/LF/tab, recorre Rune;
+| no divide pares sustitutos; maxCharacters global UTF-16 y 4000 tokens estimados.
+| Estimación por fragmento: ceil(cantidadRunas/4), sumada globalmente.
+| Texto blanco/vacío no acredita fuente preparada; solo emitidos cuentan cobertura.
+| Fragmento conserva ID/página; Sources conserva sourceType/IDs/contextRequestId.
+| Summary null; límites -> documento partial/output_limit; texto vacío sin límite -> failed.
++--------------------------+------------------------------------
+                           v
++ Antes de entregar: volver a ConsultarInventarioLecturaAsync.
+| Compara identidad, completitud y conjunto de documentos autorizado.
+| Reconsulta índice: mismo Contexto.Id y ContextVersion.
+| Reconsulta disponibilidad de documentos observados: Sellos idénticos.
+| ¿Cambio/revocación? -> descarta TODA la salida y propaga error. No devuelve vacío supuesto.
+| Cancelación -> se propaga. Desconocido -> SOL_CTX_READ_FAILED conservando causa.
++--------------------------+------------------------------------
+                           v
++ Agregación final:
+| UnpreparedDocuments = autorizados - documentos con fragmento vigente no blanco emitido.
+| Truncated si límite o inventario incompleto.
+| Completo sin documentos -> empty.
+| Todo ready con texto, todos los autorizados y sin truncamiento -> ready.
+| Truncado/incompleto -> partial, antes de considerar todos failed/stale.
+| Completo y todos failed -> failed; todos stale -> stale; demás mezclas -> partial.
+| Warnings de límite y MissingData de fuentes no disponibles según código.
+| Logs correlacionados sin texto/excepciones crudas. DTO al invocador interno. FIN.
+
+C. PREPARACIÓN DE FONDO — CAMBIO PUNTUAL EN EL INDEXADOR EXISTENTE
+
++ SolicitudDocumentalContextIndexingService.IndexarContextoSolicitudAsync(...)
+| Mantiene validaciones de actor, evento, claims, tarea opcional e inventario completo.
+| Evento confirmado -> reutiliza contexto según reglas de SCRUM-433.
+| Nuevo evento -> disponibilidad común por documento y preparación durable solamente
+| si PuedePreparar y sus gates existentes lo permiten. No hay extracción propia.
+| NUEVO: extraccion.PrepararReferenciasDocumentoAsync(identidad,resultado,
+| identidadContexto,eventoOrigen,cancelacion).
+| Devuelve proyección validada de versión/extracción/fragmentos/archivo/página/orden;
+| no escribe y no copia texto. Fallos controlados por documento conservan manejo previo.
+| Mantiene presupuesto total 2000 referencias, revalidación de inventario/Sellos,
+| checkpoint y GuardarProyeccionAsync con RevisionEsperada/reserva/seguimiento.
+| Transacción existente actualiza cinco tablas de proyección/eventos/checkpoint;
+| CAS falla -> no se anuncia commit. Texto OCR/Office común no se duplica.
++ Retorna contexto persistido. FIN FONDO.
+
+Las secuencias SVG/PNG se abren en Visor.html con zoom/desplazamiento. Las firmas
+literales y rutas de los 163 símbolos del alcance están en 04-Funciones.md/Resumen.
+Delegaciones históricas fuera del inventario se identifican por clase/método;
+este esquema no afirma expandir cada instrucción de toda la aplicación.

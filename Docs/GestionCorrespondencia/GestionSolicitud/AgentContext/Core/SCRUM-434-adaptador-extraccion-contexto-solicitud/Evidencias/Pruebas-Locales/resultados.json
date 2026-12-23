@@ -1,39 +1,39 @@
 {
-  "recordedAtUtc": "2026-12-23T12:16:14.658Z",
-  "focal": {
-    "passed": 71,
-    "failed": 0,
-    "skipped": 0
-  },
+  "recordedAtUtc": "2026-12-23T13:16:54.792Z",
   "regression": {
-    "passed": 199,
+    "passed": 201,
     "failed": 0,
-    "skipped": 1
+    "skipped": 1,
+    "total": 202
   },
   "adapterSubset": {
-    "passed": 32,
+    "passed": 34,
     "failed": 0,
     "skipped": 0
   },
   "countsOverlap": true,
-  "e2eExecuted": false,
+  "skippedTest": "SolicitudContextoPersistenciaMySqlTests.Persistencia_RecorridoRealConRollbackConcurrenciaYTablas: guarda live no habilitada en regresión; no se declara aprobado",
+  "e2e": {
+    "executed": true,
+    "status": "passed",
+    "cases": 5,
+    "evidence": "Evidencias/E2E-Resultados-Existentes/scrum434-read-0a69979e09d641308f286889ea40ab13",
+    "privateOutputs": ".tmp/p434/6889ea40ab13",
+    "preparedHttpEndpointIntegrated": false
+  },
   "commands": [
-    "dotnet build ../MiApp.Services/MiApp.Services.csproj --no-restore --configuration Debug",
-    "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --configuration Debug --filter FullyQualifiedName~StorageProcessingPreparedTextReadServiceTests|FullyQualifiedName~SolicitudDocumentalExtractionServiceTests|FullyQualifiedName~SolicitudDocumentalIndexacionTests|FullyQualifiedName~SolicitudDocumentalCompositionTests --logger trx;LogFileName=scrum434-focal-final.trx --results-directory .tmp/scrum434-pruebas",
-    "Regresión: filtro exacto y evidencias de ejecución registrados en TRX; incluye contexto, persistencia, lectura común y HTTP existentes. La guarda omitida no se acredita como integración."
+    "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --configuration Debug --filter \"FullyQualifiedName~StorageProcessingPreparedTextReadServiceTests|FullyQualifiedName~SolicitudDocumentalExtractionServiceTests|FullyQualifiedName~SolicitudDocumental|FullyQualifiedName~SolicitudContextoPersistencia|FullyQualifiedName~DisponibilidadPersistida|FullyQualifiedName~StorageProcessingTextQueryServiceTests|FullyQualifiedName~StorageProcessingTextVersionServiceTests|FullyQualifiedName~SolicitudRespuestaCamposValidos\" --logger \"trx;LogFileName=scrum434-regresion-final.trx\" --results-directory .tmp/scrum434-pruebas",
+    "node Tools/e2e-agent/run-scrum434-existing-results.cjs --live --authorized-existing-data --revocacion-reversible --authorized-reversible-source-changes"
   ],
   "artifacts": [
     {
-      "file": "scrum434-focal-final.trx",
-      "sha256": "884d86d7cdefde474c62db6053fc812a93519c5a5d3c34922c7222154afe2657"
+      "file": "scrum434-regresion-final.trx",
+      "sha256": "1ea092e3cdd15426d2f790a7a52d29298bf626963a3ff7027f3827e7c1b84d8a"
     },
     {
-      "file": "scrum434-regresion.trx",
-      "sha256": "783b13ab7b5c722630eea9cb632cab13a2f8b644e422353f15eb47cca43838d3"
-    },
-    {
-      "file": "scrum434-adaptador.trx",
-      "sha256": "b350f3408f0e759497d30c1e8a4e9d06f6ac4fd15a5e76d3f069cac793dc1f68"
+      "file": "scrum434-delivered-final.trx",
+      "sha256": "f3c6cd9fb343db66d01281f21f65569e90ab6d630ab8e5537a6bdc1a3bd69fba"
     }
-  ]
+  ],
+  "historicalArtifacts": "Los TRX focal71/regresión199/subconjunto32 previos se conservan como historial; el resultado final se identifica por estos archivos y no se suman sus conteos."
 }

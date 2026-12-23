@@ -1,0 +1,57 @@
+{
+  "agentContext": {
+    "schemaVersion": "agent-context-v1",
+    "requestId": "scrum433-434-b4e212924b426322-multiarchivo-limited",
+    "contextRequestId": "aab5b401-54de-43a8-96d4-73d425fd0a76",
+    "contextStatus": "partial",
+    "warnings": [
+      "DOCUMENT_OUTPUT_LIMIT_REACHED",
+      "PREPARED_OUTPUT_LIMIT_REACHED"
+    ],
+    "missingData": [],
+    "limits": {
+      "truncated": true
+    },
+    "sources": [
+      {
+        "sourceType": "solicitud",
+        "stableSourceId": "4ed7124c5c51b0d55965c1bad762c028be2faee131a543890358021c72ef5911",
+        "sourceVersion": "e66403f18489fd38d997507364b07c2690cceddda9420279a7109bd28d7d2323",
+        "extractionRef": "6acaaff09ee18c2051efa6b1aed7e9510991b54967441201eff994b4b60a8713",
+        "fragmentId": "39354a522ad95d282130b5ae863331f2c0802b5967ec3efc9d1945f1da90af67",
+        "contextRequestId": "aab5b401-54de-43a8-96d4-73d425fd0a76",
+        "confidence": "baja",
+        "usage": "Texto documental autorizado y limitado; conservar su procedencia."
+      }
+    ]
+  },
+  "documents": [
+    {
+      "stableSourceId": "4ed7124c5c51b0d55965c1bad762c028be2faee131a543890358021c72ef5911",
+      "sourceVersion": "e66403f18489fd38d997507364b07c2690cceddda9420279a7109bd28d7d2323",
+      "extractionRef": "6acaaff09ee18c2051efa6b1aed7e9510991b54967441201eff994b4b60a8713",
+      "availability": "partial",
+      "availabilityReason": "output_limit",
+      "summary": null,
+      "fragments": [
+        {
+          "fragmentId": "39354a522ad95d282130b5ae863331f2c0802b5967ec3efc9d1945f1da90af67",
+          "page": 1,
+          "text": "[CONTENIDO DOCUMENTAL OMITIDO EN COPIA PUBLICABLE]"
+        }
+      ]
+    }
+  ],
+  "sourceCoverage": {
+    "inventoryComplete": true,
+    "authorizedDocumentsEvaluated": 2,
+    "documentsReturned": 1,
+    "documentsWithFragments": 1,
+    "unpreparedDocuments": 1
+  },
+  "requestedLimits": {
+    "maxDocuments": 1,
+    "maxFragmentsPerDocument": 1,
+    "maxCharacters": 32
+  }
+}

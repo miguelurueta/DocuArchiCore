@@ -26,20 +26,20 @@
 - [x] 4.4 Services/UseCases solo en MiApp.Services si aplica.
 - [x] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
 - [x] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
-- [ ] 4.8 Aplicar LEG-01..08 de Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md: nombres descriptivos en espanol (verbo y objeto/finalidad), Async y XML util en metodos publicos/privados, interfaces y constructores incluidos primarios. summary explica comportamiento, param coincide con cada parametro real y returns describe resultados. Excepciones de nombre justificadas por compatibilidad; sin renombrado general historico.
+- [x] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
+- [x] 4.8 Aplicar LEG-01..08 de Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md: nombres descriptivos en espanol (verbo y objeto/finalidad), Async y XML util en metodos publicos/privados, interfaces y constructores incluidos primarios. summary explica comportamiento, param coincide con cada parametro real y returns describe resultados. Excepciones de nombre justificadas por compatibilidad; sin renombrado general historico.
 
 ## 5. Documentacion Tecnica
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
-- [ ] 5.5 Aplicar DOC-01..08 de Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md al cierre: contrastar documentacion existente con codigo, declarar alcance y diagramas requeridos en documentation-local.json de cada carpeta, inventario/casos de uso en diagram-contract.json y politica local-documentation.json del cambio. No reconstruir documentacion por duplicado ni modificar CI.
-- [ ] 5.6 Obligatorio radiografia-v1: crear 04-Funciones-Resumen.md con Repo, Ruta, Funcion y Responsabilidad. Mostrar atributos/propiedades y operaciones reales en clases, con members ligados a simbolos y propietario. Una secuencia principal por verbo/ruta, con endpoint y viewRole endpoint, accion real y diagramas adicionales registrados en requiredDiagrams.
-- [ ] 5.7 Contrastar orden, parametros, retornos y errores con codigo: incluir filtros, middleware y helpers consumidos, distinguir callbacks MVC de llamadas del controlador, excepciones condicionales, cortocircuitos sin continuar la accion y serializacion posterior. Revisar colaboradores en qualityReview.endpoints; no esconder codigo como concepto ni afirmar radiografia completa con llamadas agrupadas sin justificar alcance.
-- [ ] 5.8 Entregar Diagramas/Visor.html con zoom y todas las vistas SVG/PNG legibles. Registrar revision semantica/visual vigente en Evidencias/Revision-Calidad-Documental.md y qualityReview.visualReview con SHA256. Declarar qualityPolicy radiografia-v1 en cada documentation-local.json; el gate local bloquea omisiones antes de publish.
-- [ ] 5.9 Documentar JSON entrante/saliente, errores y su identificacion en codigo. Si se declara E2E ejecutado, aportar comandos, entradas/salidas reales y tablas antes/despues cuando aplique, con hashes en qualityReview.e2e: un ejemplo, mock o supuesto no es E2E real. Si no se ejecuto, declararlo con motivo. Incluir SQL de creacion/migracion cuando corresponda en qualityReview.sql, o justificar no aplicabilidad.
+- [x] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [x] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
+- [x] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
+- [x] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
+- [x] 5.5 Aplicar DOC-01..08 de Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md al cierre: contrastar documentacion existente con codigo, declarar alcance y diagramas requeridos en documentation-local.json de cada carpeta, inventario/casos de uso en diagram-contract.json y politica local-documentation.json del cambio. No reconstruir documentacion por duplicado ni modificar CI.
+- [x] 5.6 Obligatorio radiografia-v1: crear 04-Funciones-Resumen.md con Repo, Ruta, Funcion y Responsabilidad. Mostrar atributos/propiedades y operaciones reales en clases, con members ligados a simbolos y propietario. Una secuencia principal por verbo/ruta, con endpoint y viewRole endpoint, accion real y diagramas adicionales registrados en requiredDiagrams.
+- [x] 5.7 Contrastar orden, parametros, retornos y errores con codigo: incluir filtros, middleware y helpers consumidos, distinguir callbacks MVC de llamadas del controlador, excepciones condicionales, cortocircuitos sin continuar la accion y serializacion posterior. Revisar colaboradores en qualityReview.endpoints; no esconder codigo como concepto ni afirmar radiografia completa con llamadas agrupadas sin justificar alcance.
+- [x] 5.8 Entregar Diagramas/Visor.html con zoom y todas las vistas SVG/PNG legibles. Registrar revision semantica/visual vigente en Evidencias/Revision-Calidad-Documental.md y qualityReview.visualReview con SHA256. Declarar qualityPolicy radiografia-v1 en cada documentation-local.json; el gate local bloquea omisiones antes de publish.
+- [x] 5.9 Documentar JSON entrante/saliente, errores y su identificacion en codigo. Si se declara E2E ejecutado, aportar comandos, entradas/salidas reales y tablas antes/despues cuando aplique, con hashes en qualityReview.e2e: un ejemplo, mock o supuesto no es E2E real. Si no se ejecuto, declararlo con motivo. Incluir SQL de creacion/migracion cuando corresponda en qualityReview.sql, o justificar no aplicabilidad.
 
 ## 6. Pruebas
 
@@ -48,16 +48,16 @@
 - [x] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
 - [x] 6.4 Ejecutar DI tests si toca composicion.
 - [x] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
-- [ ] 6.6 Ejecutar npm.cmd --prefix Tools/jira-open run opsxj:code-readability -- -RequestPath <request.json> sobre repositorios/base del cambio; inspeccionar inventario y exclusiones, corregir nombres genericos y XML ausente/vacio/inconsistente. No confundir estructura valida con significado correcto.
+- [x] 6.6 Ejecutar npm.cmd --prefix Tools/jira-open run opsxj:code-readability -- -RequestPath <request.json> sobre repositorios/base del cambio; inspeccionar inventario y exclusiones, corregir nombres genericos y XML ausente/vacio/inconsistente. No confundir estructura valida con significado correcto.
 
 ## 7. Revision Arquitectonica Antes De Publish
 
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Declarar apiErrorReview.scope y reason; para APIs nuevas o cambios de errores aportar evidencia de codigo, pruebas ejecutadas y resultados por ERR-01..08 con SHA256. Un PASS textual no acredita implementacion.
-- [ ] 7.4 Corregir hallazgos bloqueantes antes de orchestrate:publish.
-- [ ] 7.5 Revisar significado en espanol, comportamiento, errores y efectos por miembro afectado; registrar reviewedBy, reviewedAtUtc, id, sourceHash, status y explanation en architecture-review.json.codeReadabilityReview; justificar nombres impuestos por framework/dependencia/contrato. Ejecutar validador con -Verify antes de publish. Traspasar explicitamente LEG-01..08 y AGENTS.md a repos hermanos.
-- [ ] 7.6 Ejecutar validacion documental final solo local: npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath <documentation-local.json>. Corregir diagramas/simbolos/firmas/inventario/casos y pendientes; conservar reporte vigente por hashes. La prueba estructural no demuestra fidelidad completa del comportamiento. Sin tareas nuevas en CI.
+- [x] 7.1 Ejecutar revision contra backend-architecture-review.
+- [x] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
+- [x] 7.3 Declarar apiErrorReview.scope y reason; para APIs nuevas o cambios de errores aportar evidencia de codigo, pruebas ejecutadas y resultados por ERR-01..08 con SHA256. Un PASS textual no acredita implementacion.
+- [x] 7.4 Corregir hallazgos bloqueantes antes de orchestrate:publish.
+- [x] 7.5 Revisar significado en espanol, comportamiento, errores y efectos por miembro afectado; registrar reviewedBy, reviewedAtUtc, id, sourceHash, status y explanation en architecture-review.json.codeReadabilityReview; justificar nombres impuestos por framework/dependencia/contrato. Ejecutar validador con -Verify antes de publish. Traspasar explicitamente LEG-01..08 y AGENTS.md a repos hermanos.
+- [x] 7.6 Ejecutar validacion documental final solo local: npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath <documentation-local.json>. Corregir diagramas/simbolos/firmas/inventario/casos y pendientes; conservar reporte vigente por hashes. La prueba estructural no demuestra fidelidad completa del comportamiento. Sin tareas nuevas en CI.
 
 ## 8. Publicacion
 
@@ -69,6 +69,6 @@
 - [x] 9.2 Adaptador con preparación/lectura separadas e integración con CAS del indexador existente.
 - [x] 9.3 Límites de salida/tokens estimados, sanitización, Unicode, summary null y página desconocida null.
 - [x] 9.4 Pruebas de referencia ajena/rota, versión/revisión concurrente, exclusión/pausa y revocación.
-- [ ] 9.5 E2E real reutilizada OCR multipágina, Office, multiarchivo y misma extracción en dos solicitudes; entradas/salidas y tablas propias.
-- [ ] 9.6 Regresión HTTP/DI y propagación interna de errores; integración futura SCRUM-435 explícita.
-- [ ] 9.7 CI de Services y Api y reconstrucción final inmutable de Core.
+- [x] 9.5 E2E real reutilizada OCR multipágina, Office, multiarchivo y misma extracción en dos solicitudes; entradas/salidas y tablas propias.
+- [x] 9.6 Regresión HTTP/DI y propagación interna de errores; integración futura SCRUM-435 explícita.
+- [ ] 9.7 CI de Services y Api y reconstrucción final inmutable de Core. <!-- opsxj:post-publish -->

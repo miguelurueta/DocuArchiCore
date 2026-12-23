@@ -1,9 +1,9 @@
-# SCRUM-434 — adaptador de extracción común
+# SCRUM-434 — Adaptador de resultados documentales preparados
 
-Estado: diseño e implementación en curso; ninguna prueba nueva declarada aprobada. Fuente: [Jira](https://contasoftcompany.atlassian.net/browse/SCRUM-434).
+Implementado el adaptador interno y lector común OCR/Office, con preparación de referencias dentro del indexador existente y lectura online autorizada sin OCR, originales ni escrituras. Sin tabla nueva ni cambios al contrato público. El endpoint vigente sigue consultando metadata; integración HTTP preparada pendiente de SCRUM-435.
 
-Se reutilizan resultados OCR/Office ya producidos y referencias de SCRUM-433. El adaptador separa preparación de fondo de lectura autorizada y limitada. El lector documental actual verifica originales; el nuevo recorrido preparado debe permanecer independiente de ese acceso físico.
+Pruebas: regresión201 aprobadas/1 guarda omitida; cinco E2E reales aprobadas, dos contextos compartiendo cinco fragmentos OCR y revocación restaurada. [Entradas/salidas/tablas reales](07-Pruebas.md), [funciones con rutas](04-Funciones-Resumen.md), [contrato/frontend](06-Documento-Tecnico-Frontend.md), [flujo textual completo](Diagramas/Flujo-Tecnico-Operacion.txt), [visor SVG/PNG con zoom](Diagramas/Visor.html).
 
-Rutas previstas: MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs y MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPreparedTextReadService.cs. DI: DocuArchi.Api/Infrastructure/DependencyInjection/SolicitudDocumentalContextServiceCollectionExtensions.cs.
+Antecedentes y trazabilidad conservados: [SCRUM-431](../SCRUM-431-base-contratos-contexto-documental/01-Resumen.md), [SCRUM-432](../SCRUM-432-persistencia-contexto-documental-solicitud/01-Resumen.md), [SCRUM-433](../SCRUM-433-indexacion-contexto-documental-solicitud/01-Resumen.md). Esta carpeta documenta únicamente el incremento434 y el alcance de colaboradores declarado en documentation-local.json.
 
-Antecedentes: [contratos 431](../SCRUM-431-base-contratos-contexto-documental/01-Resumen.md), [persistencia 432](../SCRUM-432-persistencia-contexto-documental-solicitud/01-Resumen.md), [indexación 433](../SCRUM-433-indexacion-contexto-documental-solicitud/01-Resumen.md). Esta carpeta conserva únicamente cambios y evidencias propios de 434.
+Revisiones documentales/arquitectónicas y CI se completan antes de publicación. No se declara cierre del SCRUM ni aprobación de integración por los resultados locales.

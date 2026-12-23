@@ -1,0 +1,659 @@
+[
+  {
+    "case": "office",
+    "label": "normal_login",
+    "input": {
+      "method": "POST",
+      "path": "/api/accout/ValidaUserAplicacion",
+      "body": {
+        "IdEmpresa": 2,
+        "IdModulo": 12,
+        "User": "[OMITIDO]",
+        "Password": "[OMITIDO]"
+      }
+    },
+    "output": {
+      "status": 200,
+      "body": {
+        "success": true,
+        "message": "AUTH_SUCCESS",
+        "data": {
+          "token": "[OMITIDO]",
+          "expiracion": "2026-12-23T13:02:02.9178892Z",
+          "usuario": {
+            "usuarioId": 136,
+            "IdUsuarioWorkflow": 139,
+            "IdUsuarioWorkflowExt": 0,
+            "IdUsuarioRadicador": 30,
+            "IdUsuarioDa": 8,
+            "login": "[OMITIDO]",
+            "email": "[OMITIDO]",
+            "nombre": "Carolina Cruz Villareal Nuñes",
+            "activo": true,
+            "defaulalias": null,
+            "defaulaliaswf": "WF",
+            "fechaLimiteAcceso": "2027-12-09T00:00:00",
+            "claims": [
+              {
+                "nombre": "perm",
+                "valor": "gd.manager.produccion"
+              },
+              {
+                "nombre": "perm",
+                "valor": "gd.doc.generar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "gd.doc.anular"
+              },
+              {
+                "nombre": "perm",
+                "valor": "gd.doc.eliminar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "gd.doc.radicar.enviar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "gd.uc.registrar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "gd.uc.editar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "gd.uc.eliminar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "gd.uc.trd.aplicar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "gd.uc.trasladar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "gd.admin.organica"
+              },
+              {
+                "nombre": "perm",
+                "valor": "gd.admin.estructura.archivo"
+              },
+              {
+                "nombre": "perm",
+                "valor": "gd.admin.trd"
+              },
+              {
+                "nombre": "perm",
+                "valor": "gd.admin.ccd"
+              },
+              {
+                "nombre": "perm",
+                "valor": "gd.gestion.unidad.conservacion"
+              },
+              {
+                "nombre": "perm",
+                "valor": "gd.consulta.ccd"
+              },
+              {
+                "nombre": "perm",
+                "valor": "gd.consulta.trd"
+              },
+              {
+                "nombre": "perm",
+                "valor": "gd.firma.digital"
+              },
+              {
+                "nombre": "perm",
+                "valor": "gd.visor.express"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.seleccion.manual"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.seleccion.automatico"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.imagen.actualizar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.datos.externos"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.interactuar.apps"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.interactuar.mensajeria"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.interactuar.alertas"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.imagen.indice.editar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.ruta.cambiar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.anotaciones.interactuar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.pendiente.interactuar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.firma.agregar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.stamp.agregar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.imagen.adjuntar.usuario"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.imagen.imprimir"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.codigo.default.ejecutar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.imagen.adjuntar.predeterminada"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.sello.adjuntar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.usuario.cambiar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.tarea.unir"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.documento.duplicar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.documento.agregar.libre"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.documento.agregar.trd"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.indice.editar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.actividad.seleccionar.area"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.actividad.seleccionar.usuario"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.tarea.reasignar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.respuesta.libre"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.compartir.usuario.interno"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.compartir.email"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.estado.pendiente.aprobacion"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.lista.pendiente.aprobacion"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.respuesta.tramite"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.respuesta.tramite.reasignar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.flujo.cambiar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.respuesta.reversar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.util.paginacion"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.util.copia.estructura.produccion"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.tarea.devolver"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.indice.batch.actualizar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.visor.express"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.tarea.asignar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.ver.version.restaurar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.ver.version.eliminar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.ver.version.reemplazar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.ver.master.version.reemplazar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.tarea.flujos.consultar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.documentos.cambiar-tipologia"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.diagram.importador.ruta"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.diagram.flujo.crear"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.diagram.actividad.agregar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.diagram.actividad.conectar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.diagram.actividad.eliminar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.diagram.conector.eliminar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "wf.diagramador"
+              },
+              {
+                "nombre": "perm",
+                "valor": "ra.radicado.crear"
+              },
+              {
+                "nombre": "perm",
+                "valor": "ra.destino.interno.adicionar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "ra.consultar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "ra.radicado.editar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "ra.radicado.eliminar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "ra.guia.generar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "ra.guia.imprimir"
+              },
+              {
+                "nombre": "perm",
+                "valor": "ra.guia.eliminar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "ra.guia.editar"
+              },
+              {
+                "nombre": "perm",
+                "valor": "ra.gestion.respuesta"
+              },
+              {
+                "nombre": "perm",
+                "valor": "ra.gestion.reportes"
+              },
+              {
+                "nombre": "perm",
+                "valor": "ra.correspondencia.historial"
+              },
+              {
+                "nombre": "perm",
+                "valor": "ra.control.correspondencia"
+              },
+              {
+                "nombre": "perm",
+                "valor": "ra.interna.radicacion"
+              },
+              {
+                "nombre": "perm",
+                "valor": "ra.interna.consultar"
+              }
+            ],
+            "permisos": [
+              "gd.manager.produccion",
+              "gd.doc.generar",
+              "gd.doc.anular",
+              "gd.doc.eliminar",
+              "gd.doc.radicar.enviar",
+              "gd.uc.registrar",
+              "gd.uc.editar",
+              "gd.uc.eliminar",
+              "gd.uc.trd.aplicar",
+              "gd.uc.trasladar",
+              "gd.admin.organica",
+              "gd.admin.estructura.archivo",
+              "gd.admin.trd",
+              "gd.admin.ccd",
+              "gd.gestion.unidad.conservacion",
+              "gd.consulta.ccd",
+              "gd.consulta.trd",
+              "gd.firma.digital",
+              "gd.visor.express",
+              "wf.seleccion.manual",
+              "wf.seleccion.automatico",
+              "wf.imagen.actualizar",
+              "wf.datos.externos",
+              "wf.interactuar.apps",
+              "wf.interactuar.mensajeria",
+              "wf.interactuar.alertas",
+              "wf.imagen.indice.editar",
+              "wf.ruta.cambiar",
+              "wf.anotaciones.interactuar",
+              "wf.pendiente.interactuar",
+              "wf.firma.agregar",
+              "wf.stamp.agregar",
+              "wf.imagen.adjuntar.usuario",
+              "wf.imagen.imprimir",
+              "wf.codigo.default.ejecutar",
+              "wf.imagen.adjuntar.predeterminada",
+              "wf.sello.adjuntar",
+              "wf.usuario.cambiar",
+              "wf.tarea.unir",
+              "wf.documento.duplicar",
+              "wf.documento.agregar.libre",
+              "wf.documento.agregar.trd",
+              "wf.indice.editar",
+              "wf.actividad.seleccionar.area",
+              "wf.actividad.seleccionar.usuario",
+              "wf.tarea.reasignar",
+              "wf.respuesta.libre",
+              "wf.compartir.usuario.interno",
+              "wf.compartir.email",
+              "wf.estado.pendiente.aprobacion",
+              "wf.lista.pendiente.aprobacion",
+              "wf.respuesta.tramite",
+              "wf.respuesta.tramite.reasignar",
+              "wf.flujo.cambiar",
+              "wf.respuesta.reversar",
+              "wf.util.paginacion",
+              "wf.util.copia.estructura.produccion",
+              "wf.tarea.devolver",
+              "wf.indice.batch.actualizar",
+              "wf.visor.express",
+              "wf.tarea.asignar",
+              "wf.ver.version.restaurar",
+              "wf.ver.version.eliminar",
+              "wf.ver.version.reemplazar",
+              "wf.ver.master.version.reemplazar",
+              "wf.tarea.flujos.consultar",
+              "wf.documentos.cambiar-tipologia",
+              "wf.diagram.importador.ruta",
+              "wf.diagram.flujo.crear",
+              "wf.diagram.actividad.agregar",
+              "wf.diagram.actividad.conectar",
+              "wf.diagram.actividad.eliminar",
+              "wf.diagram.conector.eliminar",
+              "wf.diagramador",
+              "ra.radicado.crear",
+              "ra.destino.interno.adicionar",
+              "ra.consultar",
+              "ra.radicado.editar",
+              "ra.radicado.eliminar",
+              "ra.guia.generar",
+              "ra.guia.imprimir",
+              "ra.guia.eliminar",
+              "ra.guia.editar",
+              "ra.gestion.respuesta",
+              "ra.gestion.reportes",
+              "ra.correspondencia.historial",
+              "ra.control.correspondencia",
+              "ra.interna.radicacion",
+              "ra.interna.consultar"
+            ]
+          }
+        },
+        "meta": null,
+        "errors": []
+      }
+    }
+  },
+  {
+    "case": "office",
+    "label": "metadata-existing-api",
+    "input": {
+      "method": "POST",
+      "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+      "body": {
+        "resolutionSource": "WORKFLOW",
+        "radicado": "1700456703153",
+        "idRutaWorkflow": 9,
+        "idTareaWorkflow": 505,
+        "workflowAccessMode": "WORKFLOW_INBOX",
+        "limits": {
+          "maxDocuments": 20,
+          "maxFragmentsPerDocument": 20,
+          "maxCharacters": 100000
+        }
+      }
+    },
+    "output": {
+      "status": 200,
+      "body": {
+        "success": true,
+        "message": "SOL_CTX_OK",
+        "data": {
+          "agentContext": {
+            "schemaVersion": "agent-context-v1",
+            "requestId": "0HNR0U8I45GVJ:00000001",
+            "contextRequestId": "184d66eb-b119-442d-8941-a1eabbed5e97",
+            "contextStatus": "partial",
+            "warnings": [],
+            "missingData": [
+              "PREPARED_CONTEXT_NOT_INTEGRATED"
+            ],
+            "limits": {
+              "truncated": false
+            },
+            "sources": [
+              {
+                "sourceType": "solicitud",
+                "stableSourceId": "3074c5e8c264ba09d101db25c9ef2fedac00d185bbbdb4e31f20b0eae566f801",
+                "sourceVersion": null,
+                "extractionRef": null,
+                "fragmentId": null,
+                "contextRequestId": "184d66eb-b119-442d-8941-a1eabbed5e97",
+                "confidence": "baja",
+                "usage": "Metadata de la solicitud actual; sin texto preparado verificable."
+              }
+            ]
+          },
+          "documents": [
+            {
+              "stableSourceId": "3074c5e8c264ba09d101db25c9ef2fedac00d185bbbdb4e31f20b0eae566f801",
+              "sourceVersion": null,
+              "extractionRef": null,
+              "availability": "pending",
+              "availabilityReason": "PREPARED_CONTEXT_NOT_INTEGRATED",
+              "summary": null,
+              "fragments": []
+            }
+          ],
+          "sourceCoverage": {
+            "inventoryComplete": true,
+            "authorizedDocumentsEvaluated": 1,
+            "documentsReturned": 1,
+            "documentsWithFragments": 0,
+            "unpreparedDocuments": 1
+          },
+          "requestedLimits": {
+            "maxDocuments": 20,
+            "maxFragmentsPerDocument": 20,
+            "maxCharacters": 100000
+          }
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "partial",
+          "RequestId": "0HNR0U8I45GVJ:00000001",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      }
+    }
+  },
+  {
+    "case": "office",
+    "label": "metadata-shared-context",
+    "input": {
+      "method": "POST",
+      "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+      "body": {
+        "resolutionSource": "GESTION_RESPUESTA",
+        "radicado": "1700456703153",
+        "idRutaWorkflow": 9,
+        "idTareaWorkflow": 505,
+        "workflowAccessMode": null,
+        "limits": {
+          "maxDocuments": 20,
+          "maxFragmentsPerDocument": 20,
+          "maxCharacters": 100000
+        },
+        "idRespuestaRadicado": 370
+      }
+    },
+    "output": {
+      "status": 403,
+      "body": {
+        "success": false,
+        "message": "GD_DOCUMENT_CONTEXT_FORBIDDEN",
+        "data": {
+          "agentContext": {
+            "schemaVersion": "agent-context-v1",
+            "requestId": "0HNR0U8I45GVK:00000001",
+            "contextRequestId": "32f4a971-9170-4695-8b89-984d66df5708",
+            "contextStatus": "failed",
+            "warnings": [],
+            "missingData": [],
+            "limits": {
+              "truncated": false
+            },
+            "sources": []
+          },
+          "documents": [],
+          "sourceCoverage": {
+            "inventoryComplete": false,
+            "authorizedDocumentsEvaluated": 0,
+            "documentsReturned": 0,
+            "documentsWithFragments": 0,
+            "unpreparedDocuments": 0
+          },
+          "requestedLimits": {
+            "maxDocuments": 20,
+            "maxFragmentsPerDocument": 5,
+            "maxCharacters": 20000
+          }
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "rejected",
+          "RequestId": "0HNR0U8I45GVK:00000001",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "context",
+            "Operation": "ResolverContextoDocumental",
+            "TechnicalCode": null,
+            "TechnicalDetail": null
+          }
+        },
+        "errors": [
+          {
+            "Type": "Validation",
+            "Code": "GD_DOCUMENT_CONTEXT_FORBIDDEN",
+            "Message": "No se pudo acreditar acceso vigente al contexto solicitado.",
+            "UserMessage": "No se pudo acreditar acceso vigente al contexto solicitado.",
+            "Field": null
+          }
+        ]
+      }
+    }
+  }
+]
