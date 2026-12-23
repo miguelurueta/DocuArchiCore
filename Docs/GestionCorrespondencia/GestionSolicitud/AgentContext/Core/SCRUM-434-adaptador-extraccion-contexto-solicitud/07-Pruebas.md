@@ -50,3 +50,7 @@ Las pruebas focales verifican ACL antes/después, referencia ajena/duplicada/rot
 Se conservan intentos reales previos fallidos: Gestión de Respuesta con modo inválido400 y referencias Office sin pertenencia403; resolución RA sin estado404. Se corrigió la entrada de la prueba y se eligió la referencia OCR acreditada, sin debilitar validadores ni inventar datos. No se presenta un intento fallido como PASS.
 
 CI de los repos con código y reconstrucción final de Core se registran al publicar; sus resultados no se sustituyen por estas pruebas locales.
+
+## Integración de repositorios satélite
+
+Services #353 y Api #280 integrados con CI nativo aprobado. Sus árboles son idénticos a los commits validados; no se reutiliza un PASS para código distinto. [Evidencia Services](Evidencias/CI/services-ci.json) y [evidencia Api, incluida la revisión real de Services compilada](Evidencias/CI/api-ci.json). La reconstrucción final de Core se ejecuta con esos SHA de merge en build-manifest.json; no se declara aprobada antes de conservar su atestación.
