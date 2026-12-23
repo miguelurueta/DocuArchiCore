@@ -172,7 +172,7 @@
     "explanation": "Inventario 163 símbolos/18 archivos, clases con todos sus miembros, secuencia por API actual y recorridos internos separados; verificación visual y gate local final se adjuntan antes de publicación.",
     "report": {
       "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-434-adaptador-extraccion-contexto-solicitud/Evidencias/Validacion-Documental-Local.json",
-      "sha256": "a3b7d17d959ec92f9ff33a97139b87a15e7026107bcb0ba7fb587e5e292b85ba"
+      "sha256": "73bfc2e8577411b5f818c7fa0641816f2e47788a4476eaad37e052f2f23bcd48"
     },
     "sourceDigest": "b0bf5c62b2e45f241995383ef0bf4a9aa496fd3b79c452e1fb8be43f301e5d69"
   },
@@ -188,19 +188,19 @@
     "dependencies": "Texto y disponibilidad comunes; preparación/CAS/eventos del indexador existente. No acceso físico online. Sin caches autoritativas ni permisos ampliados."
   },
   "ciReview": {
-    "status": "waiting_final_snapshot_ci",
-    "reason": "Reconstrucción aprobada 51385133763 conservada como evidencia histórica. El cierre de tasks.md requiere snapshot nuevo según OPSXJ_PLAN_POST_SNAPSHOT_NOT_ALLOWLISTED; se repetirá la validación remota sin modificar los gates.",
+    "status": "passed",
+    "reason": "CI nativo de Services y Api aprobado y reconstrucción final de los siete repositorios con snapshot de49 tareas completas aprobada. El fallo intermedio fue el cierre de tasks.md fuera de la allowlist; se resolvió con snapshot nuevo y ejecución pesada completa, sin cambiar gates ni código productivo.",
     "core": {
-      "runUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/51385133763",
-      "artifactId": 17685740630,
-      "artifactName": "validation-attestation-f1f0567a35f6ce7aab15210c8bd92a8a872843c9a640f85d48a189c9d37638ca",
-      "jsonSha256": "8f95e748f8e6c6a4ec4db8c44fbf2a2d78dc65b8360a592658d4a721f9229cb1",
+      "runUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/51402599202",
+      "artifactId": 17690839294,
+      "artifactName": "validation-attestation-f289048a6dc594fe1d5214adfa2edf1ca19786e887511bf40a8bc717fbde3dcf",
+      "jsonSha256": "755fd94a2ea3b8946f4d4e8af1ca7c144ce59fbafc836dc65ecfd0a57b7ce9d3",
       "attestation": {
         "schemaVersion": 2,
         "origin": "remote",
-        "validationUnitId": "sha256:f1f0567a35f6ce7aab15210c8bd92a8a872843c9a640f85d48a189c9d37638ca",
-        "functionalSha": "2fd672d61ddb3f917d38eaca249abfab9dd0c4f2",
-        "manifestDigest": "sha256:88525758a22816424ce0913eb8eca019c307c85be48ed8f1c949709cb16c9521",
+        "validationUnitId": "sha256:f289048a6dc594fe1d5214adfa2edf1ca19786e887511bf40a8bc717fbde3dcf",
+        "functionalSha": "7ab8c270bde385520f0402603343b48caf28d354",
+        "manifestDigest": "sha256:c8d3bdb8d18e63e0c0e02d2e0a7f70a5e169e2c2df522d36b38ba57c17372279",
         "profiles": [
           "backend",
           "docs",
@@ -228,13 +228,13 @@
             "applicable": true
           }
         ],
-        "runId": "51385133763",
+        "runId": "51402599202",
         "conclusion": "success",
-        "snapshotHeadSha": "6aa630a4f8c7f4def20b261209057feefa1b71c0",
+        "snapshotHeadSha": "3d618567e96008e469f7053154fa96bec8ef2a4d",
         "materializedHeads": [
           {
             "repo": "DocuArchiCore",
-            "sha": "2fd672d61ddb3f917d38eaca249abfab9dd0c4f2"
+            "sha": "7ab8c270bde385520f0402603343b48caf28d354"
           },
           {
             "repo": "DocuArchi.Api",

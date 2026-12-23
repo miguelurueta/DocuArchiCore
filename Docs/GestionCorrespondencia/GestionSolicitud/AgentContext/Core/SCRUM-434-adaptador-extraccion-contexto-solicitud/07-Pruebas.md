@@ -60,3 +60,7 @@ Services #353 y Api #280 integrados con CI nativo aprobado. Sus árboles son id�
 [CI Core 51385133763](https://github.com/miguelurueta/DocuArchiCore/actions/runs/51385133763): PASS en backend, docs y e2e-node. La [atestación descargada](Evidencias/CI/core-final-attestation.json) acredita los siete SHA materializados, incluyendo Services89fb7c9 y Apifbce7a2. Los cambios posteriores de cierre son documentación y estado; los gates del HEAD final deben permanecer aprobados.
 
 Entrega: cuatro archivos de producción de Services y una extensión DI de Api, pruebas en Core y documentación01..09 propia de SCRUM-434 con inventario, contratos, flujo textual, visor y evidencias. Regresión201 aprobadas/0 fallidas/1 omitida; cinco casos E2E reales aprobados. Riesgos y límites: lectura interna preparada, integración HTTP/tool pendiente de SCRUM-435; límites de tokens estimados; texto fuente permanece en repositorios OCR/Office comunes. No se requiere SQL nuevo.
+
+## Snapshot con todas las tareas cerradas
+
+[CI 51402599202](https://github.com/miguelurueta/DocuArchiCore/actions/runs/51402599202) aprobó la reconstrucción completa posterior al cierre de49/49 tareas. [Atestación final](Evidencias/CI/completed-snapshot-attestation.json). El gate previo51401574619 rechazó tasks.md posterior al snapshot; se creó uno nuevo y se repitió la CI completa, sin modificar validadores ni código de producción.
