@@ -1,7 +1,7 @@
 # jira-scrum-434 Specification
 
 ## Purpose
-TBD - created by archiving change scrum-434-agente-redactor-respuesta-extracion-cont. Update Purpose after archive.
+Definir la lectura autorizada y acotada de resultados OCR y Office preparados para el contexto documental de solicitudes, reutilizando las extracciones comunes y conservando pertenencia, concurrencia, sanitización y compatibilidad incremental.
 ## Requirements
 ### Requirement: Preparacion y lectura separadas
 El sistema MUST separar la preparación de referencias de fondo de la lectura online; la lectura no puede invocar preparación, persistencia, polling ni creación de jobs.
