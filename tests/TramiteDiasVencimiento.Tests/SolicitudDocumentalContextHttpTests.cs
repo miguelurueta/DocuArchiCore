@@ -36,6 +36,7 @@ using MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental;
 using MiApp.Repository.Repositorio.GestorDocumental.Documentos.ListaDocumentosRadicados;
 using MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud;
 using MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext;
+using MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction;
 using MiApp.Services.Service.GestorDocumental.ContextoDocumental;
 using MiApp.Services.Service.Workflow.BandejaCorrespondencia;
 using Moq;
@@ -66,7 +67,7 @@ public sealed class SolicitudDocumentalContextHttpTests
         Assert.Empty(doc.GetProperty("fragments").EnumerateArray());
         Assert.Equal(JsonValueKind.Null, doc.GetProperty("summary").ValueKind);
         Assert.Equal(JsonValueKind.Null, doc.GetProperty("sourceVersion").ValueKind);
-        Assert.Equal("PREPARED_CONTEXT_NOT_INTEGRATED", doc.GetProperty("availabilityReason").GetString());
+        Assert.Equal("policy_disabled", doc.GetProperty("availabilityReason").GetString());
         Assert.Equal("no-store", http.Headers.CacheControl!.ToString());
         Assert.Equal("scrum431-http", http.Headers.GetValues("X-Request-Id").Single());
         Assert.DoesNotContain("Gabinete", json.GetRawText());
@@ -81,7 +82,7 @@ public sealed class SolicitudDocumentalContextHttpTests
         using var http = await h.EnviarAsync("{\"radicado\":\"RAD-431\",\"resolutionSource\":\"WORKFLOW\",\"idRutaWorkflow\":2,\"idTareaWorkflow\":44}");
         await LeerAsync(http, 200);
         h.Contextos.Verify(c => c.ResolveAsync(It.Is<ContextoDocumentalRequest>(r => r.ResolutionSource == "WORKFLOW"
-            && r.IdRutaWorkflow == 2 && r.IdTareaWorkflow == 44 && r.WorkflowAccessMode == "GESTION_RESPUESTA"), It.IsAny<CancellationToken>()), Times.Exactly(2));
+            && r.IdRutaWorkflow == 2 && r.IdTareaWorkflow == 44 && r.WorkflowAccessMode == "GESTION_RESPUESTA"), It.IsAny<CancellationToken>()), Times.Exactly(4));
     }
 
     [Theory]
@@ -94,10 +95,10 @@ public sealed class SolicitudDocumentalContextHttpTests
         using var http = await h.EnviarAsync(entrada);
         var json = await LeerAsync(http, 200);
         Assert.Equal("partial", json.GetProperty("data").GetProperty("agentContext").GetProperty("contextStatus").GetString());
-        h.Respuestas.Verify(r => r.ConsultarContextosRespuestaAsync(It.IsAny<string?>(), It.IsAny<long?>(), "DA", It.IsAny<CancellationToken>()), Times.Exactly(2));
+        h.Respuestas.Verify(r => r.ConsultarContextosRespuestaAsync(It.IsAny<string?>(), It.IsAny<long?>(), "DA", It.IsAny<CancellationToken>()), Times.Exactly(4));
         h.Documentos.Verify(d => d.SolicitaDocumentosRelacionadosAsync(It.Is<ListaDocumentosRadicadosTreeQueryRequestDto>(r => r.NombreGabinete == "gab431"
             && r.CampoRadicado == "ENLASE" && r.Radicado == "RAD-431" && r.Page == 1 && r.PageSize == 201
-            && r.DocumentRelationScope == "documentsOnly" && r.StructuredFilters.Count == 0), "DA"), Times.Once);
+            && r.DocumentRelationScope == "documentsOnly" && r.StructuredFilters.Count == 0), "DA"), Times.Exactly(2));
     }
 
     [Theory]
@@ -250,16 +251,18 @@ public sealed class SolicitudDocumentalContextHttpTests
         Assert.Contains(h.Logs, x => x.Contains("requestId=scrum431-http") && x.Contains("stage=context") && x.Contains("durationMs="));
     }
 
-    [Fact]
-    public async Task Resultado_fallido_sin_excepcion_conserva_codigo_motor_y_no_serializa_mensaje()
+    [Theory]
+    [InlineData(55)]
+    [InlineData(-55)]
+    public async Task Resultado_fallido_sin_excepcion_conserva_codigo_motor_y_no_serializa_mensaje(int codigo)
     {
         await using var h = await Host431.CrearAsync();
         var diagnostico = new DatabaseOperationDiagnostics(); diagnostico.Capture("read-rows", null);
         h.Documentos.Setup(d => d.SolicitaDocumentosRelacionadosAsync(It.IsAny<ListaDocumentosRadicadosTreeQueryRequestDto>(), "DA"))
-            .ReturnsAsync(new ResultadoLecturaListadoDocumental { success = false, DiagnosticoInterno = diagnostico, CodigoResultado = 55, MensajeOrigen = Privado });
+            .ReturnsAsync(new ResultadoLecturaListadoDocumental { success = false, DiagnosticoInterno = diagnostico, CodigoResultado = codigo, MensajeOrigen = Privado });
         using var http = await h.EnviarAsync(RequestRa);
         var json = await LeerAsync(http, 500);
-        Assert.Equal("RESULTADO_55", json.GetProperty("meta").GetProperty("Metadata").GetProperty("TechnicalCode").GetString());
+        Assert.Equal("RESULTADO_" + codigo, json.GetProperty("meta").GetProperty("Metadata").GetProperty("TechnicalCode").GetString());
         Assert.DoesNotContain("CANARY", json.GetRawText());
     }
 
@@ -351,7 +354,7 @@ public sealed class SolicitudDocumentalContextHttpTests
         var json = await LeerAsync(http, 200);
         Assert.Equal("partial", json.GetProperty("data").GetProperty("agentContext").GetProperty("contextStatus").GetString());
         h.Contextos.Verify(c => c.ResolveAsync(It.Is<ContextoDocumentalRequest>(r => r.ResolutionSource == "WORKFLOW"
-            && r.IdRutaWorkflow == 2 && r.IdTareaWorkflow == 44 && r.WorkflowAccessMode == "GESTION_RESPUESTA"), It.IsAny<CancellationToken>()), Times.Exactly(2));
+            && r.IdRutaWorkflow == 2 && r.IdTareaWorkflow == 44 && r.WorkflowAccessMode == "GESTION_RESPUESTA"), It.IsAny<CancellationToken>()), Times.Exactly(4));
     }
 
     [Fact]
@@ -363,7 +366,7 @@ public sealed class SolicitudDocumentalContextHttpTests
         using var http = await h.EnviarAsync("{\"idRespuestaRadicado\":431}");
         await LeerAsync(http, 200);
         h.Contextos.Verify(c => c.ResolveAsync(It.Is<ContextoDocumentalRequest>(r => r.ResolutionSource == "RADICACION"
-            && r.IdRutaWorkflow == null && r.IdTareaWorkflow == null), It.IsAny<CancellationToken>()), Times.Exactly(2));
+            && r.IdRutaWorkflow == null && r.IdTareaWorkflow == null), It.IsAny<CancellationToken>()), Times.Exactly(4));
     }
 
     [Fact]
@@ -374,13 +377,17 @@ public sealed class SolicitudDocumentalContextHttpTests
             .ReturnsAsync([new() { IdRespuestaRadicado = 431, Radicado = "RAD-431", IdResponsable = 11, IdArea = 4,
                 IdRutaWorkflow = 999, IdTareaWorkflow = 888, GabineteOrigen = "gabinete_incorrecto", IdDocumentoOrigen = -1 }])
             .ReturnsAsync([new() { IdRespuestaRadicado = 431, Radicado = "RAD-431", IdResponsable = 11, IdArea = 4,
-                IdRutaWorkflow = null, IdTareaWorkflow = 123, GabineteOrigen = "otro_gabinete", IdDocumentoOrigen = 999 }]);
+                IdRutaWorkflow = null, IdTareaWorkflow = 123, GabineteOrigen = "otro_gabinete", IdDocumentoOrigen = 999 }])
+            .ReturnsAsync([new() { IdRespuestaRadicado = 431, Radicado = "RAD-431", IdResponsable = 11, IdArea = 4,
+                IdRutaWorkflow = -5, IdTareaWorkflow = null, GabineteOrigen = null, IdDocumentoOrigen = 0 }])
+            .ReturnsAsync([new() { IdRespuestaRadicado = 431, Radicado = "RAD-431", IdResponsable = 11, IdArea = 4,
+                IdRutaWorkflow = 7, IdTareaWorkflow = -11, GabineteOrigen = "tercer_gabinete", IdDocumentoOrigen = 101 }]);
         using var http = await h.EnviarAsync("{\"resolutionSource\":\"RADICACION\",\"radicado\":\"RAD-431\",\"idRespuestaRadicado\":431}");
         var json = await LeerAsync(http, 200);
         Assert.Single(json.GetProperty("data").GetProperty("documents").EnumerateArray());
         h.Contextos.Verify(c => c.ResolveAsync(It.Is<ContextoDocumentalRequest>(r => r.ResolutionSource == "RADICACION"
-            && r.IdRutaWorkflow == null && r.IdTareaWorkflow == null), It.IsAny<CancellationToken>()), Times.Exactly(2));
-        h.Respuestas.Verify(r => r.ConsultarContextosRespuestaAsync(null, 431, "DA", It.IsAny<CancellationToken>()), Times.Exactly(2));
+            && r.IdRutaWorkflow == null && r.IdTareaWorkflow == null), It.IsAny<CancellationToken>()), Times.Exactly(4));
+        h.Respuestas.Verify(r => r.ConsultarContextosRespuestaAsync(null, 431, "DA", It.IsAny<CancellationToken>()), Times.Exactly(4));
     }
 
     [Fact]
@@ -393,7 +400,7 @@ public sealed class SolicitudDocumentalContextHttpTests
         using var http = await h.EnviarAsync("{\"idRespuestaRadicado\":431,\"idRutaWorkflow\":2,\"idTareaWorkflow\":44}");
         await LeerAsync(http, 200);
         h.Contextos.Verify(c => c.ResolveAsync(It.Is<ContextoDocumentalRequest>(r => r.ResolutionSource == "WORKFLOW"
-            && r.IdRutaWorkflow == 2 && r.IdTareaWorkflow == 44), It.IsAny<CancellationToken>()), Times.Exactly(2));
+            && r.IdRutaWorkflow == 2 && r.IdTareaWorkflow == 44), It.IsAny<CancellationToken>()), Times.Exactly(4));
     }
 
     [Fact]
@@ -406,7 +413,7 @@ public sealed class SolicitudDocumentalContextHttpTests
         using var http = await h.EnviarAsync("{\"idRespuestaRadicado\":431}");
         await LeerAsync(http, 200);
         h.Contextos.Verify(c => c.ResolveAsync(It.Is<ContextoDocumentalRequest>(r => r.ResolutionSource == "RADICACION"
-            && r.IdRutaWorkflow == null && r.IdTareaWorkflow == null), It.IsAny<CancellationToken>()), Times.Exactly(2));
+            && r.IdRutaWorkflow == null && r.IdTareaWorkflow == null), It.IsAny<CancellationToken>()), Times.Exactly(4));
     }
 
     [Theory]
@@ -472,7 +479,7 @@ public sealed class SolicitudDocumentalContextHttpTests
         return json.RootElement.Clone();
     }
 
-    private sealed class Host431 : IAsyncDisposable
+    internal sealed class Host431 : IAsyncDisposable
     {
         private const string Clave = "scrum431-clave-sintetica-solo-pruebas-2026-contrato";
         public WebApplication App = null!;
@@ -482,6 +489,11 @@ public sealed class SolicitudDocumentalContextHttpTests
         public Mock<IListaDocumentosRadicadosRepository> Documentos = new();
         public Mock<IStorageProcessingReadAuthorizationRepository> Autorizacion = new();
         public ConcurrentQueue<string> Logs = new();
+        public ConcurrentQueue<Exception> ExcepcionesPropias = new();
+        public string Correlacion = "scrum431-http";
+        public Mock<ISolicitudDocumentalContextIndexRepository> Indices = new();
+        public Mock<IDisponibilidadPersistidaProcesamientoService> Disponibilidad = new();
+        public Mock<IStorageProcessingPreparedTextReadService> Lector = new();
 
         public static async Task<Host431> CrearAsync()
         {
@@ -497,10 +509,10 @@ public sealed class SolicitudDocumentalContextHttpTests
             var configuracion = new Mock<IContextoDocumentalRepository>();
             configuracion.Setup(c => c.HasDocumentRelationFieldAsync("gab431", "DA", It.IsAny<CancellationToken>())).ReturnsAsync(true);
             var identidadDoc = new Mock<IStorageProcessingIdentityResolver>();
-            identidadDoc.Setup(i => i.ResolveAsync("DA", "gab431", It.IsAny<long>(), It.IsAny<CancellationToken>()))
+            identidadDoc.Setup(i => i.ResolveAsync(It.Is<string>(a => a.Equals("DA", StringComparison.OrdinalIgnoreCase)), "gab431", It.IsAny<long>(), It.IsAny<CancellationToken>()))
                 .Returns((string _, string _, long id, CancellationToken _) => Task.FromResult(new StorageProcessingIdentity(new("DA", "scope431"), "gab431", id)));
             var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = Environments.Production });
-            builder.WebHost.UseTestServer(); builder.Logging.ClearProviders(); builder.Logging.AddProvider(new Log431(h.Logs));
+            builder.WebHost.UseTestServer(); builder.Logging.ClearProviders(); builder.Logging.AddProvider(new Log431(h.Logs, h.ExcepcionesPropias));
             builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(o =>
                 o.TokenValidationParameters = new() { ValidateIssuer = false, ValidateAudience = false, ValidateLifetime = true,
                     ValidateIssuerSigningKey = true, IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(Clave)), ClockSkew = TimeSpan.Zero });
@@ -508,13 +520,50 @@ public sealed class SolicitudDocumentalContextHttpTests
             builder.Services.AddControllers().AddApplicationPart(typeof(SolicitudDocumentalContextController).Assembly)
                 .ConfigureApplicationPartManager(m => m.FeatureProviders.Add(new SoloController431()));
             builder.Services.AgregarContextoDocumentalSolicitud(new ConfigurationBuilder().Build());
+            builder.Services.Configure<StorageProcessingOptions>(o => o.BaseScopes["DA"] = "scope431");
+            h.Disponibilidad.Setup(d => d.ConsultarDisponibilidadPersistidaAsync(It.IsAny<StorageProcessingIdentity>(), 2000, It.IsAny<CancellationToken>()))
+                .ReturnsAsync(new DisponibilidadPersistidaDocumento("excluded", "policy_disabled", null, null, [], false, "sello431"));
+            builder.Services.AddSingleton(h.Indices.Object); builder.Services.AddSingleton(h.Disponibilidad.Object);
+            builder.Services.AddSingleton(h.Lector.Object);
             builder.Services.AddSingleton(h.Contextos.Object); builder.Services.AddSingleton(h.Respuestas.Object);
             builder.Services.AddSingleton(h.Documentos.Object); builder.Services.AddSingleton(h.Autorizacion.Object);
             builder.Services.AddSingleton(identidad.Object); builder.Services.AddSingleton(configuracion.Object); builder.Services.AddSingleton(identidadDoc.Object);
             h.App = builder.Build();
-            h.App.Use(async (context, next) => { context.TraceIdentifier = "scrum431-http"; await next(); });
+            h.App.Use(async (context, next) => { context.TraceIdentifier = h.Correlacion; await next(); });
             h.App.UseAuthentication(); h.App.UseAuthorization(); h.App.MapControllers();
             await h.App.StartAsync(); h.Cliente = h.App.GetTestClient(); return h;
+        }
+
+        public void ConfigurarPreparado(string estado = "ready", params long[] documentos)
+        {
+            if (documentos.Length == 0) documentos = [7];
+            ConfigurarListado(documentos.Select(FilaDocumento).ToArray());
+            var persistido = new SolicitudContextoPersistido
+            {
+                Contexto = new() { Id = 1, ContextVersion = 1 },
+                Documentos = documentos.Select(id => new SolicitudDocumentoFila
+                {
+                    Id = 500 + id, ContextId = 1, IdDocumento = id, Gabinete = "gab431",
+                    SourceKey = StorageProcessingCanonicalIdentity.Document(new(new("DA", "scope431"), "gab431", id)).Digest,
+                    StableSourceId = StorageProcessingCanonicalIdentity.Document(new(new("DA", "scope431"), "gab431", id)).Digest,
+                    SourceVersion = "v435", ExtractionRef = "e435", ExtractionStatus = estado, ContextVersion = 1
+                }).ToArray(),
+                Fragmentos = documentos.SelectMany(id => new[] { 0, 1 }.Select(n => new SolicitudFragmentoFila
+                {
+                    DocumentContextId = 500 + id, FragmentId = $"fragmento435-{id}-{n}", SourceFileRef = (40 + id).ToString(),
+                    ExtractionRef = "e435", PageNumber = n == 0 ? 1 : null, SelectionOrder = n
+                })).ToArray()
+            };
+            Indices.Setup(i => i.ConsultarContextoAsync(It.IsAny<StorageProcessingScope>(), It.IsAny<string>(), It.IsAny<CancellationToken>())).ReturnsAsync(persistido);
+            Disponibilidad.Setup(d => d.ConsultarDisponibilidadPersistidaAsync(It.IsAny<StorageProcessingIdentity>(), 2000, It.IsAny<CancellationToken>()))
+                .Returns((StorageProcessingIdentity id, int _, CancellationToken _) => Task.FromResult(new DisponibilidadPersistidaDocumento(
+                    estado, estado == "ready" ? null : "incomplete_persisted_result", "v435", "e435",
+                    [new($"fragmento435-{id.DocumentId}-0", (40 + id.DocumentId).ToString(), 1, 0),
+                     new($"fragmento435-{id.DocumentId}-1", (40 + id.DocumentId).ToString(), null, 1)], false, "sello435-" + id.DocumentId)));
+            Lector.Setup(l => l.LeerFragmentosPreparadosAsync(It.IsAny<StorageProcessingIdentity>(), 31, "v435", "e435", It.IsAny<IReadOnlyList<string>>(), It.IsAny<CancellationToken>()))
+                .Returns((StorageProcessingIdentity id, long _, string _, string _, IReadOnlyList<string> refs, CancellationToken _) =>
+                    Task.FromResult<IReadOnlyList<StorageProcessingQueryChunk>>(refs.Select((r, n) => new StorageProcessingQueryChunk
+                    { ReferenceKey = r, ManifestFileId = 40 + id.DocumentId, PageNumber = r.EndsWith("-0") ? 1 : null, Text = $"Texto preparado de prueba {id.DocumentId}/{n}" }).ToArray()));
         }
 
         public void ConfigurarListado(ListaDocumentosRadicadosLegacyRowDto[] filas, int? total = null) => Documentos
@@ -547,15 +596,19 @@ public sealed class SolicitudDocumentalContextHttpTests
         public void PopulateFeature(IEnumerable<ApplicationPart> parts, ControllerFeature feature)
         { foreach (var tipo in feature.Controllers.Where(t => t.AsType() != typeof(SolicitudDocumentalContextController)).ToArray()) feature.Controllers.Remove(tipo); }
     }
-    private sealed class Log431(ConcurrentQueue<string> mensajes) : ILoggerProvider
+    private sealed class Log431(ConcurrentQueue<string> mensajes, ConcurrentQueue<Exception> excepciones) : ILoggerProvider
     {
-        public ILogger CreateLogger(string categoryName) => new Captura(mensajes);
+        public ILogger CreateLogger(string categoryName) => new Captura(mensajes, excepciones, categoryName);
         public void Dispose() { }
-        private sealed class Captura(ConcurrentQueue<string> mensajes) : ILogger
+        private sealed class Captura(ConcurrentQueue<string> mensajes, ConcurrentQueue<Exception> excepciones, string categoria) : ILogger
         {
             public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
             public bool IsEnabled(LogLevel logLevel) => true;
-            public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter) => mensajes.Enqueue(formatter(state, exception));
+            public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
+            {
+                mensajes.Enqueue(formatter(state, exception));
+                if (exception is not null && categoria.StartsWith("MiApp.Services", StringComparison.Ordinal)) excepciones.Enqueue(exception);
+            }
         }
     }
 }

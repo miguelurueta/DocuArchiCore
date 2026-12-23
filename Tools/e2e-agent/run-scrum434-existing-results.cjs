@@ -13,9 +13,13 @@ const { resolveEnvPlaceholders, configForAuthProfile } = require('./src/config')
 const { login } = require('./src/auth');
 const { createHttpClient } = require('./src/httpClient');
 const { leerSql } = require('./run-scrum495-contextos-real.cjs');
+const { verificarHttpPreparado } = require('./src/scrum435PreparedHttpChecks.cjs');
 const ROOT = path.resolve(__dirname, '../..');
 const API = path.resolve(ROOT, '../DocuArchi.Api');
-const DOCS = path.join(ROOT, 'Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-434-adaptador-extraccion-contexto-solicitud');
+const modo435 = process.argv.includes('--scrum435');
+const issue = modo435 ? 'SCRUM-435' : 'SCRUM-434';
+const DOCS = path.join(ROOT, 'Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core', modo435
+  ? 'SCRUM-435-api-contexto-documental-preparado' : 'SCRUM-434-adaptador-extraccion-contexto-solicitud');
 const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/scrum-434-resultados-preparados.inputs.json'), 'utf8'));
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -26,7 +30,7 @@ async function main() {
   const caseIndex = process.argv.indexOf('--case');
   const cases = caseIndex < 0 ? fixture.cases : fixture.cases.filter(c => c.name === process.argv[caseIndex + 1]);
   ensure(cases.length > 0, 'SCRUM434_CASE_REQUIRED');
-  const plan = { issue: 'SCRUM-434', actorId: fixture.actorId, daUserId: fixture.daUserId,
+  const plan = { issue, publicPreparedHttpChecks: modo435, actorId: fixture.actorId, daUserId: fixture.daUserId,
     cases: cases.map(c => ({ name: c.name, scope: c.scope, documents: c.documents, sourceFixture: c.fixture })),
     existingExtractionReuse: true, newOcr: false, ddl: false, sourceDocumentsChanged: false,
     indexProjectionWrites: 'Solo indexador productivo, revisión CAS y eventos del escenario',
@@ -36,17 +40,17 @@ async function main() {
   ensure(process.argv.includes('--authorized-existing-data'), 'SCRUM434_EXISTING_DATA_AUTHORIZATION_REQUIRED');
   if (revocar) ensure(process.argv.includes('--authorized-reversible-source-changes'), 'SCRUM434_PERMISSION_AUTHORIZATION_REQUIRED');
   const delivery = cp.spawnSync('node', [path.join(ROOT, 'Tools/jira-open/local-delivery.cjs'), 'api-check-project', ROOT,
-    path.join(API, 'DocuArchi.Api.csproj'), 'SCRUM-434'], { cwd: ROOT, encoding: 'utf8', windowsHide: true });
+    path.join(API, 'DocuArchi.Api.csproj'), issue], { cwd: ROOT, encoding: 'utf8', windowsHide: true });
   ensure(delivery.status === 0 && JSON.parse(delivery.stdout).state === 'verified', 'SCRUM434_LOCAL_DELIVERY_REQUIRED');
   const production = parseJsonc(fs.readFileSync(path.join(API, 'appsettings.Production.json'), 'utf8').replace(/^\uFEFF/, ''));
   const connection = production.ConnectionStrings.MySqlConnection_DA;
   ensure(/(?:server|host)\s*=\s*(localhost|127\.0\.0\.1)\s*;/i.test(connection)
     && /(?:database|initial catalog)\s*=\s*docuarchi\s*(;|$)/i.test(connection), 'SCRUM434_LOCAL_DOCUARCHI_REQUIRED');
-  const runId = 'scrum434-read-' + crypto.randomUUID().replaceAll('-', '');
-  const owned = path.join(ROOT, '.tmp/p434', runId.slice(-12));
+  const runId = (modo435 ? 'scrum435-http-' : 'scrum434-read-') + crypto.randomUUID().replaceAll('-', '');
+  const owned = path.join(ROOT, modo435 ? '.tmp/p435' : '.tmp/p434', runId.slice(-12));
   const out = path.join(DOCS, 'Evidencias/E2E-Resultados-Existentes', runId);
   fs.mkdirSync(owned, { recursive: true }); fs.mkdirSync(out, { recursive: true });
-  fs.writeFileSync(path.join(ROOT, '.tmp/scrum434-e2e-current.json'), JSON.stringify({ runId, owned, evidence: path.relative(ROOT, out) }, null, 2));
+  fs.writeFileSync(path.join(ROOT, modo435 ? '.tmp/scrum435-e2e-current.json' : '.tmp/scrum434-e2e-current.json'), JSON.stringify({ runId, owned, evidence: path.relative(ROOT, out) }, null, 2));
   const secrets = [...Object.values(production.ConnectionStrings), production.Jwt.Key].filter(v => typeof v === 'string' && v.length > 0);
   function sanitize(value, key = '') {
     if (/password|token|authorization|cookie|connectionstring|secret|^user$|^username$|^login$|^email$/i.test(key) && typeof value === 'string') return '[OMITIDO]';
@@ -58,7 +62,7 @@ async function main() {
     return value;
   }
   const save = (name, value) => { fs.mkdirSync(path.dirname(path.join(out, name)), { recursive: true }); fs.writeFileSync(path.join(out, name), JSON.stringify(sanitize(value), null, 2) + '\n'); };
-  const report = { issue: 'SCRUM-434', runId, status: 'running', startedAtUtc: new Date().toISOString(), plan, http: [], cases: [],
+  const report = { issue, runId, status: 'running', startedAtUtc: new Date().toISOString(), plan, http: [], cases: [],
     mocks: false, syntheticJwt: false, newOcr: false, ddlExecuted: false, publicPreparedHttpEndpointIntegrated: false,
     rawDocumentOutputs: path.relative(ROOT, owned), publicDocumentContentRedacted: true, cleanup: {} };
   save('commands.json', { executable: process.execPath, arguments: process.argv.slice(1).map(a => path.isAbsolute(a) ? path.relative(ROOT, a) : a), plan });
@@ -134,12 +138,26 @@ async function main() {
       const resultPath = path.join(output, 'resultado.json'); const result = fs.existsSync(resultPath) ? JSON.parse(fs.readFileSync(resultPath, 'utf8')) : null;
       report.cases.push({ name: item.name, exitCode: run.status, result }); save('progreso.json', report.cases); save('intercambios-http.json', report.http);
       ensure(run.status === 0 && result?.status === 'passed', 'SCRUM434_REAL_FRAME_FAILED');
+      if (modo435) {
+        const projection = JSON.parse(fs.readFileSync(path.join(output, 'proyeccion-despues.json'), 'utf8'));
+        const projectionQueries = projection.map(p => {
+          ensure(/^[a-f0-9]{64}$/.test(p.parameters.scope), 'SCRUM435_PROJECTION_SCOPE_INVALID');
+          return p.query.replaceAll('@scope', "'" + p.parameters.scope + "'");
+        });
+        const snapshotQueries = [...queries, ...projectionQueries];
+        const publicHttp = await verificarHttpPreparado({ client, origin, token: session.token, request, additional, directory, save, report,
+          caseName: item.name, snapshot: () => ({ readOnly: true, queries: snapshotQueries,
+            rows: leerSql(connection, snapshotQueries) }) });
+        report.cases.at(-1).publicHttp = publicHttp;
+        save('progreso.json', report.cases); save('intercambios-http.json', report.http);
+      }
       const after = leerSql(connection, queries); save(item.name + '/base-datos-despues.json', { readOnlyOracle: true, queries: queries.map((query, i) => ({ query, rows: after[i] })) });
       ensure(JSON.stringify(before) === JSON.stringify(after), 'SCRUM434_BUSINESS_OR_COMMON_ROWS_CHANGED');
       if (host.exitCode === null) { host.kill(); await Promise.race([once(host, 'exit'), delay(6000)]); }
       ensure(host.exitCode !== null || host.signalCode !== null, 'SCRUM434_HOST_STOP_FAILED'); host = null;
     }
     report.status = 'passed';
+    if (modo435) report.publicPreparedHttpEndpointIntegrated = true;
   } catch (error) { report.status = 'failed'; report.failure = { phase, code: /^[A-Z0-9_]+$/.test(error.message) ? error.message : 'SCRUM434_UNEXPECTED_RUNNER_FAILURE' }; process.exitCode = 1; }
   finally {
     if (host?.exitCode === null) { host.kill(); await Promise.race([once(host, 'exit'), delay(6000)]); }

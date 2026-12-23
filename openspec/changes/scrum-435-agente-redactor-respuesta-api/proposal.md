@@ -1,25 +1,18 @@
 ## Why
 
-Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reducir trabajo manual y mantener consistencia.
+SCRUM-431 expuso metadata de solicitud y SCRUM-434 implementó un lector interno preparado. El POST existente aún responde PREPARED_CONTEXT_NOT_INTEGRATED y no entrega ese texto a la tool.
 
 ## What Changes
 
-- Crear artefactos base del cambio a partir del issue SCRUM-435.
-- Usar summary y description de Jira como contexto inicial de propuesta.
-- Dejar el cambio listo para refinamiento en design.md, tasks.md y specs/.
+Completar el mismo endpoint con un orquestador que consume el lector preparado sin ciclo DI. Extender aditivamente DTOs con versión propia de solicitud, controles de salida y cobertura exclusiva autorizada. Reutilizar frontera y catálogo de errores con evidencia HTTP/Production por ERR-01..08. Sin extracción online ni cambios de esquema.
 
 ## Capabilities
 
 ### New Capabilities
-- jira-scrum-435: Inicio de cambio OpenSpec originado en Jira issue SCRUM-435.
-
-### Modified Capabilities
-- None.
+- jira-scrum-435: Integración HTTP del contexto documental preparado de solicitud.
 
 ## Impact
 
-- Jira issue: https://contasoftcompany.atlassian.net/browse/SCRUM-435
-- OpenSpec change path: openspec/changes/scrum-435-agente-redactor-respuesta-api/
-- Backend rules reference: openspec/context/OPSXJ_BACKEND_RULES.md
-- Legibilidad de metodos: Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08).
-- Backend architecture review standard: Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+Código en MiApp.DTOs, MiApp.Services, DocuArchi.Api y pruebas/runner/docs en DocuArchiCore. Repository/Models solo contexto histórico. Reutilizar E2E431/433/434 y datos reales. CI propio en cada repo con código y reconstrucción final de Core. Documentación propia en Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-435-api-contexto-documental-preparado, enlazada a431..434.
+
+Contexto multirepo regenerado: openspec/context/multi-repo-context.md. Rutas de traspaso y commits en la documentacion propia.

@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-12-22T15:04:57.654Z
+- Generated: 2026-12-23T20:18:48.665Z
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Repositories found: 7
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
@@ -11,8 +11,8 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-433-agente-redactor-respuesta-indexacion
-- Last commit: ebd3ba2c071e2e5d56d53c9cc5c9584f4c37b578 | 2026-12-18
+- Branch: scrum-435-agente-redactor-respuesta-api
+- Last commit: 7e153e418e80a8cb9381728eca80b1e3f97ce9a0 | 2026-12-23
 - Remote: https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
   - DocuArchiCore.csproj
@@ -40,8 +40,8 @@
 ### DocuArchi.Api
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-- Branch: scrum-433-agente-redactor-respuesta-indexacion
-- Last commit: cf0723382b66f83c90ea4f21bb1437bb6c119af7 | 2026-12-22
+- Branch: main
+- Last commit: fbce7a2d6c7079302b6a5ba4b9f8dc47eced21c3 | 2026-12-23
 - Remote: https://github.com/miguelurueta/DocuArchi.Api.git
 - Build artifacts:
   - DocuArchi.Api.csproj
@@ -60,8 +60,8 @@
 ### MiApp.DTOs
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
-- Branch: main
-- Last commit: 77d66d1559bac087c4544ee1e71bb3c6146c0219 | 2026-12-17
+- Branch: scrum-435-agente-redactor-respuesta-api
+- Last commit: c1bc13c930d839c5fc1fc85d6050860dac1cffe0 | 2026-12-18
 - Remote: https://github.com/miguelurueta/MiApp.DTOs.git
 - Build artifacts:
   - MiApp.DTOs.csproj
@@ -71,8 +71,8 @@
 ### MiApp.Models
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
-- Branch: scrum-433-agente-redactor-respuesta-indexacion
-- Last commit: 63a190dbea0ac5af928f06aa7740c3f864b17c58 | 2026-12-22
+- Branch: main
+- Last commit: 80ef130b6d8269de13663deed2429275430db209 | 2026-12-22
 - Remote: https://github.com/miguelurueta/MiApp.Models.git
 - Build artifacts:
   - MiApp.Models.csproj
@@ -81,8 +81,8 @@
 ### MiApp.Repository
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-- Branch: scrum-433-agente-redactor-respuesta-indexacion
-- Last commit: 52e6c392c660fa554da904ab259c8e0c08c3ecb2 | 2026-12-22
+- Branch: main
+- Last commit: 79fe934c705734be372f7243f0062ae31f6600f5 | 2026-12-22
 - Remote: https://github.com/miguelurueta/MiApp.Repository.git
 - Build artifacts:
   - MiApp.Repository.csproj
@@ -92,8 +92,8 @@
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-- Branch: scrum-433-agente-redactor-respuesta-indexacion
-- Last commit: 0a51b529a0900ea428b94953356a6ce60b4860de | 2026-12-22
+- Branch: scrum-435-agente-redactor-respuesta-api
+- Last commit: 89fb7c98709b5343d6e754cfa745b7658c5d37a8 | 2026-12-23
 - Remote: https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:
   - MiApp.Services.csproj

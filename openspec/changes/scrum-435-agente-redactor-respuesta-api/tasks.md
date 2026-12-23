@@ -1,32 +1,32 @@
 ## 1. Discovery
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-435 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+- [x] 1.1 Revisar el issue Jira SCRUM-435 y confirmar alcance.
+- [x] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
+- [x] 1.3 No se requiere modelo ni SQL nuevo: se reutiliza el esquema432 y resultados comunes.
 
 ## 2. Validacion Arquitectonica Inicial
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [x] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
+- [x] 2.2 Confirmar repos impactados y responsabilidad por repo.
+- [x] 2.3 Confirmar rutas destino antes de crear archivos.
+- [x] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
+- [x] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
 
 ## 3. Especificacion
 
-- [ ] 3.1 Completar specs/jira-scrum-435/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+- [x] 3.1 Completar specs/jira-scrum-435/spec.md con requisitos finales.
+- [x] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
+- [x] 3.3 Verificar escenarios testables por requisito.
 
 ## 4. Implementacion Por Repo
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
+- [x] 4.1 Controller solo en DocuArchi.Api si aplica.
+- [x] 4.2 DTOs solo en MiApp.DTOs si aplica.
+- [x] 4.3 Models solo en MiApp.Models si aplica.
+- [x] 4.4 Services/UseCases solo en MiApp.Services si aplica.
+- [x] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
+- [x] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
+- [x] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
 - [ ] 4.8 Aplicar LEG-01..08 de Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md: nombres descriptivos en espanol (verbo y objeto/finalidad), Async y XML util en metodos publicos/privados, interfaces y constructores incluidos primarios. summary explica comportamiento, param coincide con cada parametro real y returns describe resultados. Excepciones de nombre justificadas por compatibilidad; sin renombrado general historico.
 
 ## 5. Documentacion Tecnica
@@ -43,11 +43,11 @@
 
 ## 6. Pruebas
 
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
+- [x] 6.1 Ejecutar build.
+- [x] 6.2 Ejecutar tests unitarios/focales.
+- [x] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
+- [x] 6.4 Ejecutar DI tests si toca composicion.
+- [x] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
 - [ ] 6.6 Ejecutar npm.cmd --prefix Tools/jira-open run opsxj:code-readability -- -RequestPath <request.json> sobre repositorios/base del cambio; inspeccionar inventario y exclusiones, corregir nombres genericos y XML ausente/vacio/inconsistente. No confundir estructura valida con significado correcto.
 
 ## 7. Revision Arquitectonica Antes De Publish
@@ -63,3 +63,12 @@
 
 - [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
 - [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+## 9. Aceptación específica SCRUM-435
+
+- [x] 9.1 Integrar el endpoint con orquestación preparada y DI sin ciclos.
+- [x] 9.2 DTOs aditivos/versionados, flags y cobertura exclusiva autorizada independiente de límites.
+- [ ] 9.3 Preservar errores previos y mapear conflictos preparados con ERR-01..08 verificables en Production.
+- [x] 9.4 Regresión de autorización, índices, fragmentos, límites, cancelación, Unicode y ausencia de escritura online.
+- [ ] 9.5 E2E HTTP real ready/partial/empty y datos previos; oráculo de texto, entrada/salida y tablas propias.
+- [ ] 9.6 Documentación y OpenAPI reales, flujo textual, funciones/rutas y visor SVG/PNG.
+- [ ] 9.7 CI de DTOs, Services y Api; reconstrucción final inmutable de Core. <!-- opsxj:post-publish -->

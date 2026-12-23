@@ -1,29 +1,64 @@
 ## ADDED Requirements
 
-### Requirement: Traceability to Jira issue
-The system MUST keep traceability between this OpenSpec change and Jira issue SCRUM-435.
+### Requirement: Endpoint preparado único
+El sistema MUST integrar la ruta HTTP existente con el lector preparado sin ciclos DI, SQL en controller ni otro endpoint.
 
-#### Scenario: Change references Jira issue
-- **WHEN** a reviewer opens the change artifacts
-- **THEN** proposal and design identify Jira issue SCRUM-435
+#### Scenario: Consulta autorizada preparada
+- **WHEN** Se recibe un POST válido y autorizado
+- **THEN** La respuesta incluye texto común vigente por la ruta existente y conserva el envelope transversal
 
-### Requirement: Backend update rules baseline
-Backend update requests MUST follow repository, architecture and testing constraints defined in openspec/context/OPSXJ_BACKEND_RULES.md.
+### Requirement: Extensión compatible y versionada
+El sistema MUST mantener campos/códigos/estados previos y agent-context-v1, añadiendo schemaVersion propia de solicitud y controles aditivos.
 
-#### Scenario: Missing implementation constraints
-- **WHEN** proposal/design/tasks are reviewed
-- **THEN** they explicitly include route confirmation, interface policy, DI registration, AppResponses/try-catch, Code/UserMessage/requestId error contract, sanitization and test requirements
+#### Scenario: Consumidor anterior
+- **WHEN** El cliente omite los flags nuevos
+- **THEN** El request previo continúa siendo válido y las colecciones nunca son null
 
-### Requirement: Legibilidad de metodos afectados
-Los metodos C# nuevos o modificados MUST cumplir LEG-01..08 de Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md: nombres descriptivos en espanol, XML util y revision semantica con evidencia vigente; incluir la norma en traspasos a repos hermanos.
+### Requirement: Controles de salida
+El sistema MUST omitir lectura textual y fragmentos cuando incluirFragmentos=false; summary no se inventa y URLs temporales nunca se retornan.
 
-#### Scenario: Validacion previa a publicacion
-- **WHEN** se revisa la implementacion para publicar
-- **THEN** se valida codigo afectado y codeReadabilityReview por miembro/hash, sin aprobar significado solo por etiquetas XML ni renombrar codigo historico intacto
+#### Scenario: Salida sin fragmentos
+- **WHEN** El cliente solicita incluirFragmentos=false
+- **THEN** No se llama al lector común de texto y fragments es vacío; incluirUrlsTemporales=true produce400
 
-### Requirement: Validacion documental local al cierre
-El cierre MUST aplicar DOC-01..08 de Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md contra codigo, diagramas requeridos, inventario y casos de uso existentes, conservando CI sin tareas nuevas.
+### Requirement: Cobertura autorizada exclusiva
+El sistema MUST calcular nueve contadores de fuente exclusivos sobre el inventario autorizado, independientes del límite de documentos devueltos.
 
-#### Scenario: Documentacion incompleta antes de publicar
-- **WHEN** falta un diagrama, simbolo, firma, inventario o evidencia local vigente
-- **THEN** corregir la documentacion y ejecutar el control local antes de publicar; no declarar fidelidad completa solo por correspondencia estructural
+#### Scenario: Límite de salida
+- **WHEN** Existen más documentos autorizados que maxDocuments
+- **THEN** Los contadores cubren el inventario acreditado y documentsReturned/documentsWithFragments describen la salida limitada
+
+### Requirement: Vigencia y seguridad
+El sistema MUST revalidar ACL, inventario, revisión, asociaciones y versión antes de entregar texto.
+
+#### Scenario: Carrera de revisión o permisos
+- **WHEN** La revisión o autorización cambia durante la lectura
+- **THEN** La salida se rechaza sin fragmentos obsoletos, preservando el código y diagnóstico seguro aplicables
+
+### Requirement: Lectura sin preparación
+El sistema MUST usar persistencia y lector común sin abrir originales ni crear OCR, jobs o proyecciones.
+
+#### Scenario: Resultado ausente
+- **WHEN** No existe preparación vigente
+- **THEN** La respuesta es parcial con motivo controlado y no modifica tablas ni dispara trabajo
+
+### Requirement: Contrato de errores HTTP
+El sistema MUST cumplir ERR-01..08 y compatibilidad de errores existentes, con causa y correlación observables también en Production.
+
+#### Scenario: Fallo con causa disponible
+- **WHEN** Una consulta o lector falla con causa conocida o resultado fallido sin excepción
+- **THEN** La respuesta HTTP conserva Code/UserMessage/message/status, publica diagnóstico controlado y no filtra secretos ni datos
+
+### Requirement: E2E real reutilizada
+El sistema MUST extender E2E existentes con login y datos reales, comparando HTTP con resultados comunes y tablas.
+
+#### Scenario: Recorrido completo
+- **WHEN** Se consulta un contexto real ready, partial o empty
+- **THEN** Se conservan comandos, JSON reales y tablas antes/después sin confundir dobles con E2E
+
+### Requirement: Normas y trazabilidad
+La implementación MUST aplicar OPSXJ_BACKEND_RULES, DOC/LEG/ERR y documentación propia por SCRUM, con CI en repos de código.
+
+#### Scenario: Validación final
+- **WHEN** Se prepara publicación
+- **THEN** Revisiones semánticas, contratos, E2E y CI tienen evidencia vigente y no se crea SQL innecesario
