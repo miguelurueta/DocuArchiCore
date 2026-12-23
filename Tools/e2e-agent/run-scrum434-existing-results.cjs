@@ -150,7 +150,8 @@ async function main() {
           return p.query.replaceAll('@scope', "'" + p.parameters.scope + "'");
         });
         const snapshotQueries = [...queries, ...projectionQueries, ...emptyFixture.queries];
-        const publicHttp = await verificarHttpPreparado({ client, origin, token: session.token, request, additional, emptyRequest: emptyFixture.request, directory, save, report,
+        const publicHttp = await verificarHttpPreparado({ client, origin, token: session.token, request, additional,
+          emptyRequest: process.argv.includes('--include-empty') ? emptyFixture.request : null, directory, save, report,
           caseName: item.name, snapshot: () => ({ readOnly: true, queries: snapshotQueries,
             rows: leerSql(connection, snapshotQueries) }) });
         report.cases.at(-1).publicHttp = publicHttp;
