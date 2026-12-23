@@ -8,7 +8,7 @@ const ensure = (ok, code) => { if (!ok) throw Error(code); };
 const counters = ['Ready', 'Pending', 'Processing', 'Paused', 'Excluded', 'Partial', 'Failed', 'Unsupported', 'Stale'].map(s => 'documents' + s);
 const hash = value => crypto.createHash('sha256').update(value).digest('hex');
 
-async function verificarHttpPreparado({ client, origin, token, request, additional, directory, save, report, caseName, snapshot }) {
+async function verificarHttpPreparado({ client, origin, token, request, additional, emptyRequest, directory, save, report, caseName, snapshot }) {
   const endpoint = '/api/GestionCorrespondencia/solicitudes/contexto-documental';
   const before = snapshot(); save(caseName + '/http-tablas-antes.json', before);
   let sequence = 0;
@@ -75,6 +75,12 @@ async function verificarHttpPreparado({ client, origin, token, request, addition
   await call('temporary-url-rejected', { ...request, incluirUrlsTemporales: true }, 400);
   await call('invalid-budget-rejected', { ...request, limits: { maxDocuments: 0 } }, 400);
   await call('unauthenticated-rejected', request, 401, false);
+  if (emptyRequest) {
+    const empty = await call('empty-existing-context', emptyRequest);
+    ensure(empty.agentContext.contextStatus === 'empty' && empty.sourceCoverage.inventoryComplete === true
+      && empty.sourceCoverage.documentsFound === 0 && empty.documents.length === 0
+      && empty.agentContext.sources.length === 0, 'SCRUM435_REAL_EMPTY_NOT_PROVEN');
+  }
   const swagger = await client.request({ method: 'GET', url: origin + '/swagger/v1/swagger.json' });
   ensure(swagger.statusCode === 200 && swagger.data.paths?.[endpoint]?.post, 'SCRUM435_OPENAPI_OPERATION_MISSING');
   const operation = swagger.data.paths[endpoint].post, schemas = {}, visitRefs = value => {
@@ -94,6 +100,7 @@ async function verificarHttpPreparado({ client, origin, token, request, addition
   ensure(JSON.stringify(before) === JSON.stringify(after), 'SCRUM435_HTTP_CHANGED_PERSISTED_ROWS');
   return { status: 'passed', documents: actual.documents.length, fragments: comparison.fragments.length, state: comparison.state,
     characters: comparison.fragments.reduce((n, f) => n + f.characters, 0), requests: sequence, tablesUnchanged: true,
+    emptyExistingContextVerified: !!emptyRequest,
     publicHttpComparedWithCommonText: true, normalLogin: true, syntheticJwt: false, mocks: false };
 }
 

@@ -21,6 +21,7 @@ const issue = modo435 ? 'SCRUM-435' : 'SCRUM-434';
 const DOCS = path.join(ROOT, 'Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core', modo435
   ? 'SCRUM-435-api-contexto-documental-preparado' : 'SCRUM-434-adaptador-extraccion-contexto-solicitud');
 const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/scrum-434-resultados-preparados.inputs.json'), 'utf8'));
+const emptyFixture = modo435 ? JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/scrum-435-contexto-vacio.inputs.json'), 'utf8')) : null;
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 const ensure = (ok, code) => { if (!ok) throw Error(code); };
@@ -113,7 +114,7 @@ async function main() {
       const session = await login(auth, captured); secrets.push(session.token);
       const claims = JSON.parse(Buffer.from(session.token.split('.')[1], 'base64url').toString('utf8'));
       ensure(claims.usuarioid === '136' && claims.IdUsuarioDa === '8', 'SCRUM434_NORMAL_ACTOR_CHANGED');
-      for (const [label, body] of [['metadata-existing-api', request], ...(additional ? [['metadata-shared-context', additional]] : [])]) {
+      for (const [label, body] of [[modo435 ? 'prepared-before-index' : 'metadata-existing-api', request], ...(additional ? [[modo435 ? 'prepared-shared-before-index' : 'metadata-shared-context', additional]] : [])]) {
         const r = await client.request({ method: 'POST', url: origin + '/api/GestionCorrespondencia/solicitudes/contexto-documental',
           headers: { Authorization: 'Bearer ' + session.token, 'X-Request-Id': 'scrum434-' + item.name + '-' + label }, data: body });
         report.http.push({ case: item.name, label, input: { method: 'POST', path: '/api/GestionCorrespondencia/solicitudes/contexto-documental', body }, output: { status: r.statusCode, body: r.data } });
@@ -134,7 +135,11 @@ async function main() {
           ...(revocar ? { SCRUM434_AUTORIZA_REVOCACION_REVERSIBLE: '1' } : {}) } });
       fs.writeFileSync(path.join(directory, 'driver.private.log'), String(run.stdout || '') + String(run.stderr || ''));
       for (const name of fs.readdirSync(output).filter(n => n.endsWith('.json'))) save(item.name + '/' + name, JSON.parse(fs.readFileSync(path.join(output, name), 'utf8')));
-      const trx = path.join(directory, 'trx', item.name + '.trx'); if (fs.existsSync(trx)) fs.copyFileSync(trx, path.join(out, item.name + '.trx'));
+      const trx = path.join(directory, 'trx', item.name + '.trx');
+      if (fs.existsSync(trx)) {
+        if (!modo435 || run.status === 0) fs.copyFileSync(trx, path.join(out, item.name + '.trx'));
+        else save(item.name + '/trx-privado.json', { reason: 'Posibles contenidos documentales en aserciones fallidas', path: path.relative(ROOT, trx), sha256: sha(fs.readFileSync(trx)) });
+      }
       const resultPath = path.join(output, 'resultado.json'); const result = fs.existsSync(resultPath) ? JSON.parse(fs.readFileSync(resultPath, 'utf8')) : null;
       report.cases.push({ name: item.name, exitCode: run.status, result }); save('progreso.json', report.cases); save('intercambios-http.json', report.http);
       ensure(run.status === 0 && result?.status === 'passed', 'SCRUM434_REAL_FRAME_FAILED');
@@ -144,8 +149,8 @@ async function main() {
           ensure(/^[a-f0-9]{64}$/.test(p.parameters.scope), 'SCRUM435_PROJECTION_SCOPE_INVALID');
           return p.query.replaceAll('@scope', "'" + p.parameters.scope + "'");
         });
-        const snapshotQueries = [...queries, ...projectionQueries];
-        const publicHttp = await verificarHttpPreparado({ client, origin, token: session.token, request, additional, directory, save, report,
+        const snapshotQueries = [...queries, ...projectionQueries, ...emptyFixture.queries];
+        const publicHttp = await verificarHttpPreparado({ client, origin, token: session.token, request, additional, emptyRequest: emptyFixture.request, directory, save, report,
           caseName: item.name, snapshot: () => ({ readOnly: true, queries: snapshotQueries,
             rows: leerSql(connection, snapshotQueries) }) });
         report.cases.at(-1).publicHttp = publicHttp;

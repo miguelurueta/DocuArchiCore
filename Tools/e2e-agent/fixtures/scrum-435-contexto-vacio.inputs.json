@@ -1,0 +1,14 @@
+{
+  "issue": "SCRUM-435",
+  "actorId": 136,
+  "request": {
+    "resolutionSource": "GESTION_RESPUESTA",
+    "idRespuestaRadicado": 767,
+    "radicado": "2600466700160"
+  },
+  "queries": [
+    "SELECT ID_RESPUESTA_RADICADO,RADICADO,ID_REMIT_DEST_INT,ID_AREA FROM ra_respuesta_radicado WHERE ID_RESPUESTA_RADICADO=767",
+    "SELECT ID,ENLASE,DISC,IDEX FROM CORRESPO WHERE ENLASE='2600466700160' ORDER BY ID"
+  ],
+  "notes": "Candidato existente descubierto con SELECT; el runner debe acreditar autorización e inventario completo mediante HTTP antes de aceptar empty. No se crean datos."
+}
