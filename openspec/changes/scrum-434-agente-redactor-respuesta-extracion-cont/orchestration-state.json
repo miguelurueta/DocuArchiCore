@@ -6,7 +6,7 @@
   "flowRunId": "09bb8c229ffc49a8bbd330f97766bda7",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-23T11:03:33.0792957Z",
-  "updatedAtUtc": "2026-12-23T14:11:16.152Z",
+  "updatedAtUtc": "2026-12-23T14:16:14.252Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -169,16 +169,16 @@
       "pr": {
         "url": "https://github.com/miguelurueta/MiApp.Services/pull/353",
         "number": 353,
-        "state": "ci_pending"
+        "state": "ready_to_merge"
       },
       "validation": {
         "mode": "repo_build",
         "runId": "51349404429",
-        "conclusion": "pending",
+        "conclusion": "success",
         "dependencySha": "",
-        "lastCheckedAtUtc": "2026-12-23T14:11:16.158Z",
+        "lastCheckedAtUtc": "2026-12-23T14:16:14.252Z",
         "errorCode": "",
-        "nextAction": "Esperar CI nativo aprobado y autorización explícita de merge.",
+        "nextAction": "CI aprobado; esperar autorización explícita para integrar PR353. Después publicar Api y ejecutar su CI nativo.",
         "validatedCommit": "6fed89397145302779db6c536d1ce36baca4603b"
       },
       "merge": {
@@ -187,7 +187,7 @@
       },
       "opsNew": "done",
       "opsArchive": "pending",
-      "status": "ci_pending"
+      "status": "ready_to_merge"
     },
     {
       "name": "MiApp.Repository",

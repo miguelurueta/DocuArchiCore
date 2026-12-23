@@ -189,7 +189,7 @@
   },
   "ciReview": {
     "status": "partial",
-    "reason": "Core aprobado; CI nativo de Services en ejecución y Api pendiente de su dependencia. No se declara completada la tarea9.7.",
+    "reason": "Services y reconstrucción inmutable de Core aprobados. Api pendiente de publicar/CI tras integrar Services; autorización de merge solicitada y aún pendiente. No se declara completa la tarea9.7.",
     "core": {
       "runUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/51349436479",
       "artifactId": 17670380920,
@@ -266,13 +266,37 @@
           "workspace:reconstruct when backend profile applies",
           "profile checks selected by validation plan"
         ]
+      },
+      "latestMetadataGate": {
+        "runId": "51352741611",
+        "head": "8039d270f052e7a2d35c5f52443d352ec7525567",
+        "conclusion": "success",
+        "heavyReconstructionRunId": "51349436479"
       }
     },
     "services": {
       "runId": "51349404429",
       "runUrl": "https://github.com/miguelurueta/MiApp.Services/actions/runs/51349404429",
-      "status": "in_progress",
-      "head": "6fed89397145302779db6c536d1ce36baca4603b"
+      "status": "completed",
+      "conclusion": "success",
+      "head": "6fed89397145302779db6c536d1ce36baca4603b",
+      "validationMode": "repo_build",
+      "target": "MiApp.Services/MiApp.Services.csproj",
+      "artifactId": 17669144519,
+      "artifactName": "multirepo-build-reports",
+      "reviewedAtUtc": "2026-12-23T14:16:14.243Z",
+      "jobResults": [
+        {
+          "id": 158640829586,
+          "name": "Detect Build-Relevant Changes",
+          "conclusion": "success"
+        },
+        {
+          "id": 158640973530,
+          "name": "Multi Repo Backend Build",
+          "conclusion": "success"
+        }
+      ]
     },
     "api": {
       "status": "waiting_dependencies",
