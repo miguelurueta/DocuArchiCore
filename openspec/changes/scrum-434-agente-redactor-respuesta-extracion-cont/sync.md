@@ -13,7 +13,7 @@ Use this template at the start of each Jira ticket (`SCRUM-434`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | implementation_required | DI modular de los servicios nuevos; sin controller. | done | https://github.com/miguelurueta/DocuArchi.Api/pull/280 | pending | merged |
-| DocuArchiCore | yes | implementation_required | Pruebas, documentación propia y reconstrucción final. | completed | https://github.com/miguelurueta/DocuArchiCore/pull/824 | pending | ci_failed |
+| DocuArchiCore | yes | implementation_required | Pruebas, documentación propia y reconstrucción final. | completed | https://github.com/miguelurueta/DocuArchiCore/pull/824 | pending | merged |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
