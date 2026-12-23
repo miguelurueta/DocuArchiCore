@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "flowRunId":  "09bb8c229ffc49a8bbd330f97766bda7",
+    "issueKey":  "SCRUM-434",
+    "changeName":  "scrum-434-agente-redactor-respuesta-extracion-cont",
+    "capturedAtUtc":  "2026-12-23T18:26:00.8023831Z",
+    "phases":  {
+                   "planning":  {
+                                    "state":  "observed",
+                                    "startedAtUtc":  "2026-12-23T11:03:33.0792957Z",
+                                    "completedAtUtc":  "2026-12-23T18:26:00.8023831Z",
+                                    "durationMs":  0,
+                                    "source":  "orchestration-state"
+                                },
+                   "publication":  {
+                                       "state":  "observed",
+                                       "startedAtUtc":  "2026-12-23T11:03:33.0792957Z",
+                                       "completedAtUtc":  "2026-12-23T18:26:00.8023831Z",
+                                       "durationMs":  0,
+                                       "source":  "orchestration-state"
+                                   },
+                   "dependencyWait":  {
+                                          "state":  "not_measured",
+                                          "startedAtUtc":  "",
+                                          "completedAtUtc":  "",
+                                          "durationMs":  0,
+                                          "source":  "not_available"
+                                      },
+                   "ci":  {
+                              "state":  "pending",
+                              "startedAtUtc":  "2026-12-23T18:26:00.8023831Z",
+                              "completedAtUtc":  "",
+                              "durationMs":  0,
+                              "source":  "github_checks"
+                          },
+                   "merge":  {
+                                 "state":  "pending",
+                                 "startedAtUtc":  "",
+                                 "completedAtUtc":  "",
+                                 "durationMs":  0,
+                                 "source":  "github_pull_request"
+                             },
+                   "evidence":  {
+                                    "state":  "completed",
+                                    "startedAtUtc":  "2026-12-23T18:26:00.8023831Z",
+                                    "completedAtUtc":  "2026-12-23T18:26:00.8023831Z",
+                                    "durationMs":  0,
+                                    "source":  "validation-evidence.json"
+                                },
+                   "archive":  {
+                                   "state":  "prepared",
+                                   "startedAtUtc":  "2026-12-23T18:17:59.2488301Z",
+                                   "completedAtUtc":  "2026-12-23T18:26:00.8023831Z",
+                                   "durationMs":  481554,
+                                   "source":  "opsxj"
+                               },
+                   "jira":  {
+                                "state":  "pending_remote_verification",
+                                "startedAtUtc":  "",
+                                "completedAtUtc":  "",
+                                "durationMs":  0,
+                                "source":  "jira"
+                            }
+               }
+}
