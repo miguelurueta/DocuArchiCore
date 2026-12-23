@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 2,
+  "origin": "remote",
+  "validationUnitId": "sha256:f1f0567a35f6ce7aab15210c8bd92a8a872843c9a640f85d48a189c9d37638ca",
+  "functionalSha": "2fd672d61ddb3f917d38eaca249abfab9dd0c4f2",
+  "manifestDigest": "sha256:88525758a22816424ce0913eb8eca019c307c85be48ed8f1c949709cb16c9521",
+  "profiles": [
+    "backend",
+    "docs",
+    "e2e-node"
+  ],
+  "requiredChecks": [
+    "backend-build",
+    "docs-structure",
+    "node-e2e"
+  ],
+  "checkResults": [
+    {
+      "name": "backend-build",
+      "conclusion": "success",
+      "applicable": true
+    },
+    {
+      "name": "docs-structure",
+      "conclusion": "success",
+      "applicable": true
+    },
+    {
+      "name": "node-e2e",
+      "conclusion": "success",
+      "applicable": true
+    }
+  ],
+  "runId": "51385133763",
+  "conclusion": "success",
+  "snapshotHeadSha": "6aa630a4f8c7f4def20b261209057feefa1b71c0",
+  "materializedHeads": [
+    {
+      "repo": "DocuArchiCore",
+      "sha": "2fd672d61ddb3f917d38eaca249abfab9dd0c4f2"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "fbce7a2d6c7079302b6a5ba4b9f8dc47eced21c3"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sha": "c1bc13c930d839c5fc1fc85d6050860dac1cffe0"
+    },
+    {
+      "repo": "MiApp.Models",
+      "sha": "80ef130b6d8269de13663deed2429275430db209"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "79fe934c705734be372f7243f0062ae31f6600f5"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "89fb7c98709b5343d6e754cfa745b7658c5d37a8"
+    }
+  ],
+  "commands": [
+    "opsxj:ci:validate",
+    "workspace:reconstruct when backend profile applies",
+    "profile checks selected by validation plan"
+  ]
+}

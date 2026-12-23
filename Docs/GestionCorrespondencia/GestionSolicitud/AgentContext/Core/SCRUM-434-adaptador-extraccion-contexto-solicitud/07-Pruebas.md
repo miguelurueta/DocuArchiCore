@@ -54,3 +54,9 @@ CI de los repos con código y reconstrucción final de Core se registran al publ
 ## Integración de repositorios satélite
 
 Services #353 y Api #280 integrados con CI nativo aprobado. Sus árboles son idénticos a los commits validados; no se reutiliza un PASS para código distinto. [Evidencia Services](Evidencias/CI/services-ci.json) y [evidencia Api, incluida la revisión real de Services compilada](Evidencias/CI/api-ci.json). La reconstrucción final de Core se ejecuta con esos SHA de merge en build-manifest.json; no se declara aprobada antes de conservar su atestación.
+
+## Reconstrucción final aprobada
+
+[CI Core 51385133763](https://github.com/miguelurueta/DocuArchiCore/actions/runs/51385133763): PASS en backend, docs y e2e-node. La [atestación descargada](Evidencias/CI/core-final-attestation.json) acredita los siete SHA materializados, incluyendo Services89fb7c9 y Apifbce7a2. Los cambios posteriores de cierre son documentación y estado; los gates del HEAD final deben permanecer aprobados.
+
+Entrega: cuatro archivos de producción de Services y una extensión DI de Api, pruebas en Core y documentación01..09 propia de SCRUM-434 con inventario, contratos, flujo textual, visor y evidencias. Regresión201 aprobadas/0 fallidas/1 omitida; cinco casos E2E reales aprobados. Riesgos y límites: lectura interna preparada, integración HTTP/tool pendiente de SCRUM-435; límites de tokens estimados; texto fuente permanece en repositorios OCR/Office comunes. No se requiere SQL nuevo.

@@ -62,7 +62,7 @@
 ## 8. Publicacion
 
 - [x] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
 ## 9. Aceptación específica SCRUM-434
 
 - [x] 9.1 Lector común preparado OCR/Office con ACL, pertenencia, revisión y cero acceso físico.
@@ -71,4 +71,4 @@
 - [x] 9.4 Pruebas de referencia ajena/rota, versión/revisión concurrente, exclusión/pausa y revocación.
 - [x] 9.5 E2E real reutilizada OCR multipágina, Office, multiarchivo y misma extracción en dos solicitudes; entradas/salidas y tablas propias.
 - [x] 9.6 Regresión HTTP/DI y propagación interna de errores; integración futura SCRUM-435 explícita.
-- [ ] 9.7 CI de Services y Api y reconstrucción final inmutable de Core. <!-- opsxj:post-publish -->
+- [x] 9.7 CI de Services y Api y reconstrucción final inmutable de Core. <!-- opsxj:post-publish -->
