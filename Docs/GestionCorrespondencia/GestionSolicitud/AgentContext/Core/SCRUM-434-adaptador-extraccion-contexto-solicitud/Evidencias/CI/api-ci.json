@@ -1,0 +1,31 @@
+{
+  "issue": "SCRUM-434",
+  "repository": "DocuArchi.Api",
+  "pr": "https://github.com/miguelurueta/DocuArchi.Api/pull/280",
+  "validatedHead": "89a0a16c40a11886960108f5818f365286ecd8ba",
+  "mergeSha": "fbce7a2d6c7079302b6a5ba4b9f8dc47eced21c3",
+  "mergedAtUtc": "2026-12-23T16:40:13Z",
+  "ci": {
+    "runId": "51381659386",
+    "url": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/51381659386",
+    "conclusion": "success",
+    "validationMode": "repo_build"
+  },
+  "codeTreeUnchangedByMerge": true,
+  "validatedDependency": {
+    "repository": "MiApp.Services",
+    "mergeSha": "89fb7c98709b5343d6e754cfa745b7658c5d37a8",
+    "logSections": {
+      "MiApp.Services": [
+        "2026-12-23T16:36:50.5048021Z ## MiApp.Services",
+        "2026-12-23T16:36:50.6019395Z ## main...origin/main",
+        "2026-12-23T16:36:50.6395954Z 89fb7c9 opsxj: publish resume"
+      ],
+      "DocuArchi.Api": [
+        "2026-12-23T16:36:50.0814663Z ## DocuArchi.Api",
+        "2026-12-23T16:36:50.1140215Z ## HEAD (no branch)",
+        "2026-12-23T16:36:50.1458951Z 89a0a16 feat(scrum-434): prepare shared-result adapter and verified development snapshot"
+      ]
+    }
+  }
+}

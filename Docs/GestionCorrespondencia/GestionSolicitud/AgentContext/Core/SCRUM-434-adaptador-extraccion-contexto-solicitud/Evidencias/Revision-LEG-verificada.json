@@ -1,0 +1,133 @@
+{
+  "status": "passed",
+  "repositories": [
+    {
+      "name": "MiApp.Services",
+      "baseSha": "808c7436df022b53a98a90225b54a0f148a397a8",
+      "head": "6fed89397145302779db6c536d1ce36baca4603b"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "baseSha": "2e342162fc6406c8a630c6b6ffba43cb0fc2c7a2",
+      "head": "89a0a16c40a11886960108f5818f365286ecd8ba"
+    },
+    {
+      "name": "DocuArchiCore",
+      "baseSha": "b7642424c4ffa2b659e35a233fba9c5ca29e6d2a",
+      "head": "2fd672d61ddb3f917d38eaca249abfab9dd0c4f2"
+    }
+  ],
+  "members": [
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPreparedTextReadService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingPreparedTextReadService.LeerFragmentosPreparadosAsync`0(:StorageProcessingIdentity,:long,:string,:string,:IReadOnlyList<string>,:CancellationToken)",
+      "sourceHash": "11b2a289d5218c9af46683320256b604a646b0b890a1a8bbfaf4167c8ee88b56",
+      "nombre": "LeerFragmentosPreparadosAsync",
+      "line": 19
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPreparedTextReadService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingPreparedTextReadService.primary(:IDisponibilidadPersistidaProcesamientoService,:IStorageProcessingIntentRepository,:IStorageProcessingDispatchRepository,:IDocumentProcessingRepository,:IStorageProcessingTextQueryRepository,:IStorageProcessingReadAuthorizationRepository)",
+      "sourceHash": "9c063519eade6babea8537110c6328821190a019e2b1310e10ad2f897cfd9668",
+      "nombre": "StorageProcessingPreparedTextReadService",
+      "line": 31
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPreparedTextReadService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingPreparedTextReadService.LeerFragmentosPreparadosAsync`0(:StorageProcessingIdentity,:long,:string,:string,:IReadOnlyList<string>,:CancellationToken)",
+      "sourceHash": "6b358d7c46e506f558f89dfb22a88c2f96a5c15e2f5e794bcdeb220590080b7b",
+      "nombre": "LeerFragmentosPreparadosAsync",
+      "line": 44
+    },
+    {
+      "id": "MiApp.Services:Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPreparedTextReadService.cs:MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingPreparedTextReadService.ValidarPermisoLecturaPreparadaAsync`0(:StorageProcessingIdentity,:long,:CancellationToken)",
+      "sourceHash": "d2c1c55f163bd924e049deda58d3c4a4372c85207b8d32195c2fbeb2abd152b6",
+      "nombre": "ValidarPermisoLecturaPreparadaAsync",
+      "line": 111
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.ISolicitudDocumentalExtractionService.PrepararReferenciasDocumentoAsync`0(:StorageProcessingIdentity,:DisponibilidadPersistidaDocumento,:string,:string,:CancellationToken)",
+      "sourceHash": "9eace2ae91e39dbd371feaa98fd9f555b4d3eaf6aa4d5492bf9c7d5b0c9567e0",
+      "nombre": "PrepararReferenciasDocumentoAsync",
+      "line": 25
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.ISolicitudDocumentalExtractionService.LeerReferenciasPreparadasAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:string,:CancellationToken)",
+      "sourceHash": "a6a7cca0224755d6f00972a7cc29bebcae48b02b9a749f82ea6079ef86011cc8",
+      "nombre": "LeerReferenciasPreparadasAsync",
+      "line": 34
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.SolicitudDocumentalExtractionService.primary(:ISolicitudDocumentalContextService,:ISolicitudDocumentalContextIndexRepository,:IStorageProcessingIdentityResolver,:IDisponibilidadPersistidaProcesamientoService,:IStorageProcessingPreparedTextReadService,:IOptions<StorageProcessingOptions>,:ILogger<SolicitudDocumentalExtractionService>)",
+      "sourceHash": "2b6db2d895036bd1b7063128c34008052ac32c4ebc48cc916cea6936a10f83f4",
+      "nombre": "SolicitudDocumentalExtractionService",
+      "line": 46
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.SolicitudDocumentalExtractionService.PrepararReferenciasDocumentoAsync`0(:StorageProcessingIdentity,:DisponibilidadPersistidaDocumento,:string,:string,:CancellationToken)",
+      "sourceHash": "011e7020de5d016aefd7f4998e9ca279ea7da4f55f793f5931c5f8aebc7df4bd",
+      "nombre": "PrepararReferenciasDocumentoAsync",
+      "line": 60
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.SolicitudDocumentalExtractionService.LeerReferenciasPreparadasAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:string,:CancellationToken)",
+      "sourceHash": "d6000ca782e5dd13cbfed61b2a93f5de0582e676f0fac7deaaa0b88251f1d3a7",
+      "nombre": "LeerReferenciasPreparadasAsync",
+      "line": 87
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.SolicitudDocumentalExtractionService.ConsultarInventarioLecturaAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:string,:CancellationToken)",
+      "sourceHash": "dd48e8c7e059602a4b9f6013065422a39abb40980b50a91379c6ef9e3bc4a09f",
+      "nombre": "ConsultarInventarioLecturaAsync",
+      "line": 243
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.SolicitudDocumentalExtractionService.ResolverAmbitoLectura`0(:ClaimsPrincipal,out:long,out:int)",
+      "sourceHash": "45886b2bda29be459e8cf33b29d895d0c61c35a249ba839418c391be4b136300",
+      "nombre": "ResolverAmbitoLectura",
+      "line": 263
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.SolicitudDocumentalExtractionService.SanitizarYLimitarFragmento`0(:string,:int,:int,out:int,out:bool)",
+      "sourceHash": "a27b5d0ab27a3d2a74d005859fbb473ffe3aee4851f5bdaa7e44af52e00a8f64",
+      "nombre": "SanitizarYLimitarFragmento",
+      "line": 282
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.Indexing.SolicitudDocumentalContextIndexingService.primary(:ISolicitudDocumentalContextService,:IStorageProcessingIdentityResolver,:IDisponibilidadPersistidaProcesamientoService,:IPreparacionDocumentoProcesamientoRepository,:ISolicitudDocumentalContextIndexRepository,:ISolicitudDocumentalContextEventRepository,:IReferenciaTareaIndexacionRepository,:IWorkflowInboxContextResolverService,:IOptions<StorageProcessingOptions>,:ILogger<SolicitudDocumentalContextIndexingService>,:ISolicitudDocumentalExtractionService)",
+      "sourceHash": "6be255d2a56389abc6d0793b3bd6077447eaf3fc3bcad0080a76faddfffe7e17",
+      "nombre": "SolicitudDocumentalContextIndexingService",
+      "line": 54
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.Indexing.SolicitudDocumentalContextIndexingService.EjecutarIndexacionSolicitudAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:string,:string,:SolicitudLeaseIndexacion?,:CancellationToken)",
+      "sourceHash": "8cf7c9e9518cbaf5798d0ccbae2c72c3fd0f016fe2fa166be0b0dae884da790b",
+      "nombre": "EjecutarIndexacionSolicitudAsync",
+      "line": 92
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/InventarioContextoSolicitud.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.InventarioContextoSolicitud.primary(:string,:string,:string,:IReadOnlyList<long>,:bool,:string?,:int?,:long?,:long?)",
+      "sourceHash": "681c9404f20a273b4f3f271e024ebaa8dc6f267ca6d44eb9bdded16d2b8141af",
+      "nombre": "InventarioContextoSolicitud",
+      "line": 19
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/InventarioContextoSolicitud.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.InventarioContextoSolicitud.ObtenerIdentidadContexto`0(:long)",
+      "sourceHash": "ffb8817fc264ae98c940c97e36db00fcf113a1ac9aa759b0b07623716b4ce12b",
+      "nombre": "ObtenerIdentidadContexto",
+      "line": 25
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/DependencyInjection/SolicitudDocumentalContextServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.SolicitudDocumentalContextServiceCollectionExtensions.AgregarContextoDocumentalSolicitud`0(this:IServiceCollection,:IConfiguration)",
+      "sourceHash": "137029314f6eb15ad8483a5308e3b4aabbd1ecc26c74016b058b309b13495224",
+      "nombre": "AgregarContextoDocumentalSolicitud",
+      "line": 21
+    }
+  ],
+  "exclusions": [
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/ComposicionIndexacionReal.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/LecturaPreparadaSolicitudE2E.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalExtractionServiceTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalIndexacionTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/SolicitudIndexacionWorkerE2ETests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/StorageProcessingPreparedTextReadServiceTests.cs: prueba/tooling/generado"
+  ],
+  "findings": []
+}

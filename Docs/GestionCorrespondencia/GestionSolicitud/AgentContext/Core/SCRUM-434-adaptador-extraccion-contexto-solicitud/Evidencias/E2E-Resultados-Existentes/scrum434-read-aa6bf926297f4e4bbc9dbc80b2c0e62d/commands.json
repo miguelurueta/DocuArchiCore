@@ -1,0 +1,31 @@
+{
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "arguments": [
+    "Tools\\e2e-agent\\run-scrum434-existing-results.cjs",
+    "--live",
+    "--authorized-existing-data",
+    "--case",
+    "office"
+  ],
+  "plan": {
+    "issue": "SCRUM-434",
+    "actorId": 136,
+    "daUserId": 8,
+    "cases": [
+      {
+        "name": "office",
+        "scope": "scrum433-e2ed-8b764953bd2d40b7902b9ea063a91dd4",
+        "documents": [
+          8019
+        ],
+        "sourceFixture": "scrum-433-indexacion-office.inputs.json"
+      }
+    ],
+    "existingExtractionReuse": true,
+    "newOcr": false,
+    "ddl": false,
+    "sourceDocumentsChanged": false,
+    "indexProjectionWrites": "Solo indexador productivo, revisión CAS y eventos del escenario",
+    "permissionMutation": null
+  }
+}

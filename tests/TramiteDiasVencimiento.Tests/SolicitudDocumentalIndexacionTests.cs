@@ -1,3 +1,4 @@
+using MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction;
 using System.Security.Claims;
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
@@ -296,9 +297,9 @@ public sealed class SolicitudDocumentalIndexacionTests
         Assert.DoesNotContain(f.Logs.Entradas, e => Equals(e.Campos.GetValueOrDefault("Stage"), "commit"));
     }
 
-    private sealed record EntradaRegistro(LogLevel Nivel, Dictionary<string, object?> Campos, string Mensaje, Exception? Excepcion);
+    internal sealed record EntradaRegistro(LogLevel Nivel, Dictionary<string, object?> Campos, string Mensaje, Exception? Excepcion);
 
-    private sealed class RegistroIndexacion : ILogger<SolicitudDocumentalContextIndexingService>
+    internal sealed class RegistroIndexacion : ILogger<SolicitudDocumentalContextIndexingService>
     {
         public List<EntradaRegistro> Entradas { get; } = [];
         public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
@@ -310,7 +311,7 @@ public sealed class SolicitudDocumentalIndexacionTests
         }
     }
 
-    private sealed class Escenario
+    internal sealed class Escenario
     {
         public readonly Mock<IContextoDocumentalRadicadoService> Contextos = new();
         public readonly Mock<IListaDocumentosRadicadosRepository> Documentos = new();
@@ -328,6 +329,9 @@ public sealed class SolicitudDocumentalIndexacionTests
         public SolicitudContextoFila? SalidaPersistida;
         public RegistroIndexacion Logs { get; } = new();
         public SolicitudDocumentalContextService Consulta { get; }
+        public readonly Mock<IStorageProcessingIdentityResolver> Identidades = new();
+        public readonly Mock<IStorageProcessingPreparedTextReadService> Lector = new(MockBehavior.Strict);
+        public SolicitudDocumentalExtractionService Extraccion { get; }
         private readonly SolicitudDocumentalContextIndexingService _servicio;
 
         public Escenario()
@@ -337,8 +341,8 @@ public sealed class SolicitudDocumentalIndexacionTests
             Listar([7]);
             Autorizacion.Setup(a => a.ConsultarGabineteVisibleAsync("DA", 31, "gab433", It.IsAny<CancellationToken>())).ReturnsAsync("gab433");
             Autorizacion.Setup(a => a.PuedeLeerDocumentoAsync(31, "gab433", It.IsAny<long>(), "DA", It.IsAny<CancellationToken>())).ReturnsAsync(true);
-            var identidades = new Mock<IStorageProcessingIdentityResolver>();
-            identidades.Setup(i => i.ResolveAsync("DA", "gab433", It.IsAny<long>(), It.IsAny<CancellationToken>()))
+            var identidades = Identidades;
+            identidades.Setup(i => i.ResolveAsync(It.Is<string>(a => a.Equals("DA", StringComparison.OrdinalIgnoreCase)), "gab433", It.IsAny<long>(), It.IsAny<CancellationToken>()))
                 .Returns((string _, string _, long id, CancellationToken _) => Task.FromResult(new StorageProcessingIdentity(new("DA", "scope433"), "gab433", id)));
             var respuestas = new Mock<ISolicitudDocumentalContextRepository>();
             respuestas.Setup(r => r.ConsultarContextosRespuestaAsync(It.IsAny<string?>(), It.IsAny<long?>(), "DA", It.IsAny<CancellationToken>()))
@@ -357,9 +361,11 @@ public sealed class SolicitudDocumentalIndexacionTests
                     SolicitudContextoReglas.ValidarProyeccion(new("da", "scope433"), p); Proyeccion = p;
                     return Task.FromResult(SalidaPersistida ?? new SolicitudContextoFila { ContextVersion = p.RevisionEsperada + 1,
                         ContextStatus = p.Documentos.Count == 0 ? "empty" : "partial", DocumentsFound = p.Documentos.Count }); });
+            Extraccion = new(Consulta, Indices.Object, identidades.Object, Disponibilidad.Object, Lector.Object,
+                Options.Create(new StorageProcessingOptions { BaseScopes = new() { ["DA"] = "scope433" } }), NullLogger<SolicitudDocumentalExtractionService>.Instance);
             _servicio = new(Consulta, identidades.Object, Disponibilidad.Object, Preparacion.Object, Indices.Object, Eventos.Object,
                 Tareas.Object, Workflow.Object, Options.Create(new StorageProcessingOptions { BaseScopes = new() { ["DA"] = "scope433" } }),
-                Logs);
+                Logs, Extraccion);
         }
 
         public void Listar(long[] ids, int? total = null) => Documentos.Setup(d => d.SolicitaDocumentosRelacionadosAsync(It.IsAny<ListaDocumentosRadicadosTreeQueryRequestDto>(), "DA"))

@@ -1,3 +1,4 @@
+using MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
@@ -31,7 +32,7 @@ internal sealed record EscenarioIndexacionReal(SolicitudDocumentalContextIndexin
     SolicitudDocumentalContextService Consulta, ContextoDocumentalRadicadoService Contextos,
     SolicitudDocumentalContextIndexRepository Indices, SolicitudDocumentalContextEventRepository Eventos,
     StorageProcessingIdentityResolver Identidades, PreparacionDocumentoProcesamientoRepository Preparaciones,
-    DisponibilidadPersistidaProcesamientoService Disponibilidad, IHttpContextAccessor Http);
+    DisponibilidadPersistidaProcesamientoService Disponibilidad, IHttpContextAccessor Http, SolicitudDocumentalExtractionService Extraccion);
 
 internal static class ComposicionIndexacionReal
 {
@@ -59,8 +60,13 @@ internal static class ComposicionIndexacionReal
             new DocumentProcessingRepository(motor, conexiones), new StorageProcessingTextQueryRepository(persistenciaComun, motor), opciones, preparaciones);
         var indices = new SolicitudDocumentalContextIndexRepository(conexiones, motor);
         var eventos = new SolicitudDocumentalContextEventRepository(conexiones, motor);
+        var lectorPreparado = new StorageProcessingPreparedTextReadService(disponibilidad, new StorageProcessingIntentRepository(persistenciaComun),
+            new StorageProcessingDispatchRepository(persistenciaComun), new DocumentProcessingRepository(motor, conexiones),
+            new StorageProcessingTextQueryRepository(persistenciaComun, motor), new StorageProcessingReadAuthorizationRepository(motor, conexiones));
+        var extraccion = new SolicitudDocumentalExtractionService(consultas, indices, identidadDocumento, disponibilidad,
+            lectorPreparado, opciones, NullLogger<SolicitudDocumentalExtractionService>.Instance);
         var indexador = new SolicitudDocumentalContextIndexingService(consultas, identidadDocumento, disponibilidad, preparaciones,
-            indices, eventos, new ReferenciaTareaIndexacionRepository(motor), workflow, opciones, NullLogger<SolicitudDocumentalContextIndexingService>.Instance);
-        return new(indexador, consultas, contextos, indices, eventos, identidadDocumento, preparaciones, disponibilidad, http);
+            indices, eventos, new ReferenciaTareaIndexacionRepository(motor), workflow, opciones, NullLogger<SolicitudDocumentalContextIndexingService>.Instance, extraccion);
+        return new(indexador, consultas, contextos, indices, eventos, identidadDocumento, preparaciones, disponibilidad, http, extraccion);
     }
 }
