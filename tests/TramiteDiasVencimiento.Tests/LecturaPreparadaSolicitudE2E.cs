@@ -45,7 +45,7 @@ internal static class LecturaPreparadaSolicitudE2E
         };
         var consultas = new[] {
             "SELECT id,document_id,status,content_version,dedupe_key,revision FROM ra_docproc_storage_intent WHERE scope_key=@scope ORDER BY id",
-            "SELECT d.id,d.intent_id,d.manifest_file_id,d.docproc_job_id,d.processor_type,d.processor_job_id FROM ra_docproc_storage_dispatch d JOIN ra_docproc_storage_intent i ON i.id=d.intent_id WHERE i.scope_key=@scope ORDER BY d.id",
+            "SELECT d.id,d.intent_id,d.manifest_file_id,d.docproc_job_id,d.processor_type,d.ocr_job_id,d.office_job_id FROM ra_docproc_storage_dispatch d JOIN ra_docproc_storage_intent i ON i.id=d.intent_id WHERE i.scope_key=@scope ORDER BY d.id",
             "SELECT j.id,j.status,j.processor_type,j.processor_job_id FROM ra_docproc_job j JOIN ra_docproc_storage_dispatch d ON d.docproc_job_id=j.id JOIN ra_docproc_storage_intent i ON i.id=d.intent_id WHERE i.scope_key=@scope ORDER BY j.id"
         };
         async Task<object[]> SnapshotComunAsync()

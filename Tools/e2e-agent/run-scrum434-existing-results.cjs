@@ -77,7 +77,7 @@ async function main() {
       const selection = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', item.fixture), 'utf8'));
       const request = { ...selection.request, limits: { maxDocuments: 20, maxFragmentsPerDocument: 20, maxCharacters: 100000 } };
       const additional = item.additionalResponseId ? { ...request, resolutionSource: 'GESTION_RESPUESTA', idRespuestaRadicado: item.additionalResponseId,
-        workflowAccessMode: 'GESTION_RESPUESTA' } : null;
+        workflowAccessMode: null } : null;
       const directory = path.join(owned, item.name); fs.mkdirSync(directory, { recursive: true });
       const ids = item.documents.join(',');
       const queries = [`SELECT ID,ENLASE,DISC,IDEX FROM CORRESPO WHERE ID IN (${ids}) ORDER BY ID`,
