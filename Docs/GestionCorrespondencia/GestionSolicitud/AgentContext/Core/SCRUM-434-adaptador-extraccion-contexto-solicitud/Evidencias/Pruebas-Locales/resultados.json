@@ -1,0 +1,39 @@
+{
+  "recordedAtUtc": "2026-12-23T12:16:14.658Z",
+  "focal": {
+    "passed": 71,
+    "failed": 0,
+    "skipped": 0
+  },
+  "regression": {
+    "passed": 199,
+    "failed": 0,
+    "skipped": 1
+  },
+  "adapterSubset": {
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0
+  },
+  "countsOverlap": true,
+  "e2eExecuted": false,
+  "commands": [
+    "dotnet build ../MiApp.Services/MiApp.Services.csproj --no-restore --configuration Debug",
+    "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --configuration Debug --filter FullyQualifiedName~StorageProcessingPreparedTextReadServiceTests|FullyQualifiedName~SolicitudDocumentalExtractionServiceTests|FullyQualifiedName~SolicitudDocumentalIndexacionTests|FullyQualifiedName~SolicitudDocumentalCompositionTests --logger trx;LogFileName=scrum434-focal-final.trx --results-directory .tmp/scrum434-pruebas",
+    "Regresión: filtro exacto y evidencias de ejecución registrados en TRX; incluye contexto, persistencia, lectura común y HTTP existentes. La guarda omitida no se acredita como integración."
+  ],
+  "artifacts": [
+    {
+      "file": "scrum434-focal-final.trx",
+      "sha256": "884d86d7cdefde474c62db6053fc812a93519c5a5d3c34922c7222154afe2657"
+    },
+    {
+      "file": "scrum434-regresion.trx",
+      "sha256": "783b13ab7b5c722630eea9cb632cab13a2f8b644e422353f15eb47cca43838d3"
+    },
+    {
+      "file": "scrum434-adaptador.trx",
+      "sha256": "b350f3408f0e759497d30c1e8a4e9d06f6ac4fd15a5e76d3f069cac793dc1f68"
+    }
+  ]
+}

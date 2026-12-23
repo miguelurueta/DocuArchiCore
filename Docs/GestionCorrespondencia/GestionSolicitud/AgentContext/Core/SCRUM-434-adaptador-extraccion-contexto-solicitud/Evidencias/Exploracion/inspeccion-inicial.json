@@ -1,0 +1,1532 @@
+{
+  "issueKey": "SCRUM-434",
+  "recordedAtUtc": "2026-12-23T11:00:44.085Z",
+  "stage": "inspeccion_previa",
+  "repos": [
+    {
+      "repo": "DocuArchiCore",
+      "head": "b7642424c4ffa2b659e35a233fba9c5ca29e6d2a",
+      "branch": "main"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "head": "2e342162fc6406c8a630c6b6ffba43cb0fc2c7a2",
+      "branch": "main"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "head": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "branch": "main"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "head": "c1bc13c930d839c5fc1fc85d6050860dac1cffe0",
+      "branch": "main"
+    },
+    {
+      "repo": "MiApp.Models",
+      "head": "80ef130b6d8269de13663deed2429275430db209",
+      "branch": "main"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "head": "79fe934c705734be372f7243f0062ae31f6600f5",
+      "branch": "main"
+    },
+    {
+      "repo": "MiApp.Services",
+      "head": "808c7436df022b53a98a90225b54a0f148a397a8",
+      "branch": "main"
+    }
+  ],
+  "sources": [
+    {
+      "file": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs",
+      "sha256": "f877be7da4c78cf0ebbf13067d7753ed1b4a910f7de3681928950643d38fad48"
+    },
+    {
+      "file": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs",
+      "sha256": "9a2b371ef8b5421fd49c3dec0534be09c61bbe2a34284643e01487738873d074"
+    },
+    {
+      "file": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/DisponibilidadPersistidaProcesamientoService.cs",
+      "sha256": "14dafa61937ee0304ac7a4bf87403a377f9da6426928070a9493542369fc7995"
+    },
+    {
+      "file": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryService.cs",
+      "sha256": "c22edb01f73677436e21bf4b4fdb7d904311bdaf5cb277de08ef3c06441c9d4a"
+    },
+    {
+      "file": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextVersionService.cs",
+      "sha256": "5757921ffb1db1a1513018d8670139015ea33345a8759d3f5930d9186012d405"
+    },
+    {
+      "file": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingFileSourceResolver.cs",
+      "sha256": "543ead8950e3344ff5d7ab220c9fbd93b877084798a08144ad6b779f0fce54a8"
+    },
+    {
+      "file": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdmissionService.cs",
+      "sha256": "40e647397d54c647fbd8905eafdeb493f715f206628dccc21c448abc6ffe22cc"
+    }
+  ],
+  "scope": "Adaptador de resultados comunes OCR/Office para contexto de solicitud; preparación de referencias en segundo plano y lectura online separadas.",
+  "findings": [
+    {
+      "id": "434-BASE",
+      "observed": "SCRUM-433 ya aporta indexación, seguimiento durable y disponibilidad persistida; reutilizar componentes y evidencia, sin otra cola.",
+      "source": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs"
+    },
+    {
+      "id": "434-ADAPTADOR",
+      "observed": "No se encontró SolicitudDocumentalExtractionService ni ISolicitudDocumentalExtractionService en los archivos de MiApp.Services inventariados; confirmar política de interfaz y DI antes de crear el adaptador."
+    },
+    {
+      "id": "434-LECTOR-FISICO",
+      "observed": "El lector StorageProcessingTextQueryService llama VerificarVersionAsync; TextVersionService llama VerifySetAsync; la verificación del manifiesto llama Describe, que abre FileStream y SHA256.HashDataAsync. Esa ruta no satisface la lectura online sin originales requerida por este ticket.",
+      "codePaths": [
+        "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryService.cs",
+        "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextVersionService.cs",
+        "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingFileSourceResolver.cs",
+        "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdmissionService.cs"
+      ]
+    },
+    {
+      "id": "434-HTTP",
+      "observed": "ConsultarContextoSolicitudAsync sigue proyectando metadata y PREPARED_CONTEXT_NOT_INTEGRATED. Este inicio no declara integrado el lector HTTP de SCRUM-435.",
+      "source": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs"
+    },
+    {
+      "id": "434-PRUEBAS",
+      "observed": "Reutilizar/extender runners y pruebas existentes; distinguir MySQL de repositorio, frame .NET, dobles y E2E HTTP reales. No trasladar PASS históricos a la implementación nueva."
+    }
+  ],
+  "e2eInventory": [
+    {
+      "file": "Tools/e2e-agent/fixtures/scrum-433-indexacion-datos-existentes.inputs.json",
+      "sha256": "d3443dbaffba4518e42009502ac52ea0e1dda8a9a3fff109a47d38ab5bbbb3bf",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/fixtures/scrum-433-indexacion-multiarchivo.inputs.json",
+      "sha256": "3cd244bbad1625fbaceddafe357dd54545214df01d354925ed2ddea738afb31e",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/fixtures/scrum-433-indexacion-multipagina.inputs.json",
+      "sha256": "ae1fe2359b897c1958c8ea28f5f80ec7a0d4517c04b443c04fa392805501f570",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/fixtures/scrum-433-indexacion-office.inputs.json",
+      "sha256": "fac049fbc1eb01733603b9475322798f3a8a6298c5dcc1e326295391f10e5045",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/reports/scrum-307-document-processing-ocr-live/physical-path-summary.json",
+      "sha256": "03ca234398d2c7c422108524ad85791ae458896588800bed08af48c45904fff8",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/reports/scrum-307-document-processing-ocr-live/temporary-upload-summary.json",
+      "sha256": "e8920b09a38c673c4894ed91b0f49de67811d55e8e1e0b98683fdec5be747dbf",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/reports/scrum-308-ocr-text-read/summary.json",
+      "sha256": "16a28427e19aca0c9b9e799a321c28320be455e590746c281c20b4f997ae5cdf",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/reports/scrum-313-office-worker-live/office-fast-summary.json",
+      "sha256": "30c47408ad950f9cb6c018c3ce796a3a1c130cd700f3636a7a3b1bdfd85481f3",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/reports/scrum-314-office-document-processing-live/physical-path-summary.json",
+      "sha256": "c524955156b6e11bb2037faded12691b51cda674f7dcb901101d107e06227c93",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/reports/scrum-314-office-document-processing-live/stored-document-summary.json",
+      "sha256": "3de4580eaad4956fbfc4ead0a68f6b358f4f6b0011b5ad71d03006ed6504a899",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/reports/scrum-314-office-document-processing-live/temporary-upload-summary.json",
+      "sha256": "2ad10ded542ff98c5d7e03b2b399a94695eb10dcb7f4af5bc0997032b80050e7",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/run-scrum433-indexacion-real.ps1",
+      "sha256": "f6c94325818747dd02fe626cc43cf7e02944725c99ecb1bf5aec7639a20b34d4",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/run-scrum433-invalidacion10077-real.cjs",
+      "sha256": "5d9b95444ca04c00145b3127bc3b08e5507f86581bdb5e137077f35c860d442d",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/run-scrum433-invalidaciones-reversibles.cjs",
+      "sha256": "738b6897fab7e6772dcb2356f82a6a3792c295238c8f6858b342a9f44cb87e0c",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/run-scrum433-mutacion16166-real.cjs",
+      "sha256": "eee1cc0401ddce258dd090b672bcb6abea644d42402ef6806c580c9d3a94edec",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/run-scrum433-verificar-postborrado10077.cjs",
+      "sha256": "a9ecd6fcda3ba8dbcc3a7ee421167786143b4560f6bc3503d0728dd01fa208f2",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/run-scrum433-worker-live.cjs",
+      "sha256": "681cb558849f433b5015900796322d91e5c8af13f4bd71a0eaef3b0f3d3fcd49",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/run-scrum451-ocr-proof.cjs",
+      "sha256": "95e996074cc487d33388ef24a1025ebafb6aa1e834b2279419585141786e3508",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/src/scrum433IndexacionExistente.cjs",
+      "sha256": "5fde222bef6f39d4b178c6266c6e5cb9e0a8df099724927623e4ddcd80e703c0",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/test/scrum293ContextHistoryIndexacion.e2e.test.js",
+      "sha256": "dcc265a84c51119e334b2d33a7c8e93f4c69058e1616960cfd246e1bcdc5f20c",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/test/scrum293ContextHistoryIndexacion.live.e2e.test.js",
+      "sha256": "a3ecdb3259c802a62b648ffac8d05ae571849f43ad761294be05c18089429a23",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/test/scrum300OcrConfiguration.e2e.test.js",
+      "sha256": "be443628e03c1dbba609b68f9a9b2cb891357b0998fa1a724fb785135890b1a7",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/test/scrum305OcrArtifacts.e2e.test.js",
+      "sha256": "31bf3161a3c2144ada2be5d1c952cea973a4699b50865cf13c0d4b17468f032a",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/test/scrum306OcrWorker.e2e.test.js",
+      "sha256": "95514288877484c020a315254cf3b0b7557856544d878eac7cb7bc814ef104b1",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/test/scrum307DocumentProcessingOcr.e2e.test.js",
+      "sha256": "3c46f44038ada6995a6ea8d8db70e2412949b2467653f61f64f5c069839baab7",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/test/scrum308DocumentProcessingOcrTextRead.e2e.test.js",
+      "sha256": "e1297f7ae5028803b422c52bc92546902158f8778bb0e935a6db765de1a5714b",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/test/scrum313OfficeWorker.live.e2e.test.js",
+      "sha256": "724401b50a55f56a54c54a14d4c62db2041803033214416c8eb4e5d61e219d1d",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/test/scrum314OfficeDocumentProcessing.live.e2e.test.js",
+      "sha256": "933bca73b05bbd42761833956e057706b51a9430d50aef615feca1a0c8eca16f",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tools/e2e-agent/test/scrum325ContextHistoryIndexacionAdminApis.live.e2e.test.js",
+      "sha256": "fb8eff6ff79cb19a121dba56142cc6188f0733f7b049ca16069a1f5ce9540b0a",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000017/manifest.json",
+      "sha256": "4ee383075256685797db6bc784e69ba3103393b4f849596debadd2bcee530a39",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000018/manifest.json",
+      "sha256": "3e968ebe18ad3a96db7142885ff1ddd59317a11289088052b38b4d9f77c65c41",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000019/manifest.json",
+      "sha256": "bb3c4da0d891c423a340c952815930206a87083dd926dd973af031f84d6c6866",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000020/manifest.json",
+      "sha256": "c861868eb367b46de0b330917338fd733fd3498385d9caa73e8141dfdeb475ab",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000021/manifest.json",
+      "sha256": "3ca7419a15b0464016a7d58822ba6e09c3dc04c6596340feaf15e8f028d76210",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000022/manifest.json",
+      "sha256": "621236a071b42122725fba964ec6b40365694a3d4b3893c04e64a8ff3b41ca87",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000023/manifest.json",
+      "sha256": "b45bc948e35fc01a54041675c51c7d4452bdc10374847697fa028301b1557063",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000024/manifest.json",
+      "sha256": "c2ac79ef4edffbc9155a091dbf78b26a5e615309299bc50dfdb20d99822a8647",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000025/manifest.json",
+      "sha256": "854063e532baa7e8b322b1bc52febc95fc79d88a5c30aab96945c102c6b2faf9",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000026/manifest.json",
+      "sha256": "0f137305cb2f6e1c270eb9793235f92e112a4d6eb40f34951638fc95d84c83b0",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000027/manifest.json",
+      "sha256": "867567466d7ffdc5e5386b078aa43f1a4c8c6d8c69b3ce5f0f57c5bb01021518",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000028/manifest.json",
+      "sha256": "d661ea9e676c8ee1e2af883d62a35cf0d8fa9d1566afb35ea355c769f2538665",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000029/manifest.json",
+      "sha256": "dad99903bc56885680408086e31c70338d4b59c59d16f1cc104247055739970c",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000030/manifest.json",
+      "sha256": "a8dcf0f1727ad5db9f937a00dffb7ab2e392d078a127f0e17ad954db075e494a",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000031/manifest.json",
+      "sha256": "6f09c5e048d15f157c06a180ba6633f27dedeaa7d031f1cd2f9e29d768fd0be6",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000032/manifest.json",
+      "sha256": "db8262bd7c3a2bac5045d2584a5d264a46c9a712e867689c89976600ae5a8857",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000033/manifest.json",
+      "sha256": "bcd6a46dc048a521c4156cf53fefa497c6720faebd24daef3aa7554ff0753675",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000034/manifest.json",
+      "sha256": "96652f065a4bc15b0d698cdab19d8715be5b87a32c315d843778b06fe05eb903",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000035/manifest.json",
+      "sha256": "6ae8a75f4690ca8392b3e440cdc81ba0e490f4dd21916059051922161c944e10",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000036/manifest.json",
+      "sha256": "8fa30c8ceb1a05029b6ad8d1f7159c94ff03863416e9cea1f04c7df9fff020cc",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000037/manifest.json",
+      "sha256": "eb7ae6077cc1af409a5a056eb68934eef18cf5641150740b2b18a345d3e04317",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000038/manifest.json",
+      "sha256": "f96fed3f9d4e09dfd48d2e6c2d0824cecb136ffdceadfe9f00c9fecac36cd6cf",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000039/manifest.json",
+      "sha256": "86951a07e23215e5c6b1b675ea83185d79ab11b5fb46d5b2953c7dc99888ec6a",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000040/manifest.json",
+      "sha256": "5c8392155d55aa852e1b5d64b5523cd5c5425042835f8170e59ad3a369764d7c",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000041/manifest.json",
+      "sha256": "a6bda6c031dacf8ade2833bb0bb110c32429fd096a5b1fd7d5dcccdbdf8bf137",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000042/manifest.json",
+      "sha256": "6c5e0b0e8d6a580ebf8e54ba5f3490da5301e5c9e85ee5c25bebf99f15f7003f",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000043/manifest.json",
+      "sha256": "8bbde06f766ca3b2b6814f392d6a991e3ab704ef46d9ed0d1b4e3e69caf2afe1",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000044/manifest.json",
+      "sha256": "acd3d1687fbacb56c5b68260c00408a87842ede8d35f5c556925f3e6ac6b43ed",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000046/manifest.json",
+      "sha256": "e5ad5b2bb34ca1cab5e5c3b18be169a238eb1cb817b1733a81619550f947454b",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000047/manifest.json",
+      "sha256": "f4b3390c9024706ba5a90cf7100f52921b5daa5a47bc77ea620b2907adfa51b3",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000048/manifest.json",
+      "sha256": "6e45da2dba0270b237dcb3cace2066f7d4fe12f3d1b892b887325d1d39fef04a",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000049/manifest.json",
+      "sha256": "3e449d5367666389c9b1b879c697ddf7cc225a431d92c5dc4debf414a10082f2",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000050/manifest.json",
+      "sha256": "1deee747ad86adc3553b50d9487649db7ccefbe3dd37644f33b02c375f427d35",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000051/manifest.json",
+      "sha256": "f604971d31760b5c713dfe0b447aff971da8f736f2a2f584ba120f6587e7fd06",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000052/manifest.json",
+      "sha256": "1f3c77eafb621343bb45c62f8933737ee2f741ddf48151f160d63b3f1cb80331",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000053/manifest.json",
+      "sha256": "71f85176eb95ea644a9a592bc70b83b9a23b31a65e3a55cebe0ce78838f5b1d3",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000054/manifest.json",
+      "sha256": "c236b060c6ddc0db7179ba72ca4e565b2114d5c5c25cbe13a806c3e6cb7cbadd",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000055/manifest.json",
+      "sha256": "ca0b8b1aeec8c16b53a2d57a2396a20b2fbcb462075710fccd89b10ce6555211",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000056/manifest.json",
+      "sha256": "9bcd8df5cbf06e7e595a1373906a238d55e20dee6b75ee15a54795cb4ffead45",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000057/manifest.json",
+      "sha256": "835d49095e5fa149627bb43e28a99ae1447c8ac9fa59ede6c495cef8d9b470e7",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000058/manifest.json",
+      "sha256": "c5707ef4e5b9aad480ceb7d4f5e3868f6789a21c02552156c2db2c0a4fa8c0f7",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000059/manifest.json",
+      "sha256": "af037c2a1f65eb15c29c917ad38f25b49c1816930c47c09d93ddec9e384d2ff4",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000060/manifest.json",
+      "sha256": "89b373bce01d7254672fecda5d0690d86b11e1f9dbda1b1d8b380a24abbe4a9f",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000061/manifest.json",
+      "sha256": "b7add08186c2216e65677ea777993ca4189c90dfa08971b524d132ad8ed5d1d6",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000062/manifest.json",
+      "sha256": "dfcd3d051edeb9779b041edf010b75957d3818efd01135da418f9a97c1fc272e",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000063/manifest.json",
+      "sha256": "7d7ed8256584c678ab914362ddb75347cf4a580a04749a63e784c2af0fcdda89",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000064/manifest.json",
+      "sha256": "9036faa3c6118d7a3c82216726efe9212427f160a5f0ef7aa31414595d9584c0",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000065/manifest.json",
+      "sha256": "c8d3d2be5e66334d112705d0562dec4a629cad95b52ea6f916d57bf749eca424",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000066/manifest.json",
+      "sha256": "bcb2bd84fc4ec05052071c8a6df18bfdb1e1c0fa75df11701fef1695499d20e5",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000067/manifest.json",
+      "sha256": "20181405a8b9e8a07c3ffcf0c0fb7d17256c0c1b2027f76631d418a8ce99e1df",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000068/manifest.json",
+      "sha256": "0863ecc8421e3b26927a5e54782a4c6acd4182cda0061bde29d40107f49275e1",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000069/manifest.json",
+      "sha256": "1eabfc92389f82e66d36e0d7298ce1d69684f3742c5f93da8ad65d4197e8a3fe",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000070/manifest.json",
+      "sha256": "8bd8b207c62789155ba5dcef95ee0ebcb91f3efc6452b1f3a392da321c065208",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000071/manifest.json",
+      "sha256": "e0f9cf31b1befcb1648f3263ac2771aaf308ff295e9a25a06b2855c7b51942c3",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000072/manifest.json",
+      "sha256": "cb4cdaaae729b1f8a19f96d119dfdc71680b37d0080e9d3e19f95f76d38c97ff",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000073/manifest.json",
+      "sha256": "3ebed3f6f9d70188c13a14df8f68a4e130624ba292486663d5f581474a2bf6c8",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000074/manifest.json",
+      "sha256": "60e45a75ea616c676cc43a68640c6391abc5865dc171903940e0871fdbb427cc",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000075/manifest.json",
+      "sha256": "97437a48f447e92065bb443dc02830bc3fe40bdf5b616fa02f189b479d61ff84",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000076/manifest.json",
+      "sha256": "fd7f7ec0a3a6ab09e2ace9cfab98056940d41b5e4c5f460c88c1948f1cecd422",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000077/manifest.json",
+      "sha256": "95eea5cb56e1d53a10651b204615f963559416fad0cf2e8e5915ae2e82e1583c",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000078/manifest.json",
+      "sha256": "8eae8f73b0b6556005728601ba41e013c77bdc785ea1d813052831788f8b7ad8",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000079/manifest.json",
+      "sha256": "080b5f979adfe3fd99ad3bda3ba9321c193cb49f1f9a724466d7614848a8ce8a",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000080/manifest.json",
+      "sha256": "3063f5716c33866310bf3ab62f89a85a4888abd0d7bb0d776285c256ace9d933",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000081/manifest.json",
+      "sha256": "400c04a58cc507df6796279adc3f0fcb0f1cf6bc8466b883bc6c1b2a594682f9",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000082/manifest.json",
+      "sha256": "3dbea14f88b38ba55fa618c05e2332c770d4c9f0613a7d0fe135b9817f7951f3",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000083/manifest.json",
+      "sha256": "4655ac1f84fb4e6cd197a96a18a979f1b83ddc6fcf44221f11d8775f3537035f",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000084/manifest.json",
+      "sha256": "b34f452b1913b0cc1517e15efe05a67beffb977cae21c4b0a7700a8eeca36d59",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000085/manifest.json",
+      "sha256": "3ccd62691ac9c7db9d0c7d06faaf1c08310e0d0f368c38afaf2dd22de1d82dd8",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000086/manifest.json",
+      "sha256": "9e7c73179dedd496d370d7af3c5a6f900b2f5c6230a511353dda7bc943f70416",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000087/manifest.json",
+      "sha256": "2901805ca1f0b89913199933fb37bf681c858e2c48307b790da869da9a835066",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000088/manifest.json",
+      "sha256": "eb0950406c98b944c6a2030424184ce661462224315c46473ecb80db107f3bd0",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000089/manifest.json",
+      "sha256": "a19eddff66aaf7660b933e645d0049010989423f5a49b95ae36df25010afef44",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000090/manifest.json",
+      "sha256": "f4aa861bc2b86fd3542e6cf92d5691ac41fe9c1bd5ee7db7a58d3105adae019d",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000091/manifest.json",
+      "sha256": "2afda4b76c9addbd602572b2e33df079c58a115788845bf8b39a5ad7b6429b46",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000092/manifest.json",
+      "sha256": "70173d2cc5ea2265b6dde34e50827cbffb1df7613e8907a96d7ac6ef3dec23f2",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000093/manifest.json",
+      "sha256": "3bfdb4381bfd9e16696097ea9995cc3bcbdc8f2eaf3be3f83d6a14ebaffd8d66",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000094/manifest.json",
+      "sha256": "76f1b8ab7293f5bb801b5ee341d52340e13b7d39fec179d7541ff1e31ada78cd",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000095/manifest.json",
+      "sha256": "aba93d1b88e4b1e9e41873c36f3784653f1e74f38b64f772eefda764ab645749",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000096/manifest.json",
+      "sha256": "9b8ed10c035e917655b4a71be6c7e023a0399dfadaa77ef85a8847158657a7bc",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000097/manifest.json",
+      "sha256": "b5fe623a28d1a0667a78bd0f9c158982c57e64c2699b0f56fedc4efe08aba6a9",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000098/manifest.json",
+      "sha256": "daeb5e07bf92288ef3a06bdd2c23dbb550f7b1512f7508b6190b5caf9b94b4a6",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000099/manifest.json",
+      "sha256": "39d671a29e32536b22726d4cc7ea19223afe21181657e734e5516b751f77a23e",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000100/manifest.json",
+      "sha256": "409b8ccb53befa977d14510b33668fc845c6d77b2da32ff79eb982362faacafb",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000101/manifest.json",
+      "sha256": "78664b1973e7f48b16e37daaa7a587bed3eaee1e01abc8412fdf7f0f49e4cd64",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000102/manifest.json",
+      "sha256": "3de57be0e6467d9d60886af21a5e8685edeb087dd17a6a6f0870e2f2242ece41",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000103/manifest.json",
+      "sha256": "6edb26df65feb02cabdc851d130785f3a46d4196dacfc0e0732047a0ae4c843e",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000104/manifest.json",
+      "sha256": "db1540d6e2cbc81facd72d61878a19b3b6ca00c064d688f7ae6fabfcebac7ef2",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000105/manifest.json",
+      "sha256": "e2a87c347a9ee8a92a622f17dade564235da73fa7528e9761e79a358b38e0dba",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000106/manifest.json",
+      "sha256": "af223da398038fed4accf4b915ad2c65c04ef5a2177cef80aacdb411fa4e81a1",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000107/manifest.json",
+      "sha256": "3ed8f20e123e8dd7f89fb652bff1904a8acf7946a52ce0d9e585e8f33aa1da52",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000108/manifest.json",
+      "sha256": "38af78f48451931a58ced2ec6f7e841a6b46132dbeae5f2d8423885b6012e3fe",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000109/manifest.json",
+      "sha256": "5f1f916061aa1fa08578a0bd39d3976e646eddd85bcce59ae4482c8bbc82ff2b",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000110/manifest.json",
+      "sha256": "5b839f91b88c24b20afdd074a088417fd5a5d1cfe5a37eb24fb0db672bea0b23",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000111/manifest.json",
+      "sha256": "89300b064135314794c898f82324819fd2223550ccce73e2a36529867f622b7a",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000112/manifest.json",
+      "sha256": "62bba3df3fa66690e2be7335fceb6fcc2e35c67752e68a445fae2be94e6b0091",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000113/manifest.json",
+      "sha256": "c330eb6bad57620169f27d7ef6bcd584b73be7080d2704fcc4b8bdb9c08db507",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000114/manifest.json",
+      "sha256": "3e287910681c375549355f0dd043b5a2cbf1a2b8c786f82b1bb6852e7cf4d6e6",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000115/manifest.json",
+      "sha256": "8fc05de1889d777f28b4809e61d3e07390721d84bb5dae3a3a4f3ac7892affbc",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000116/manifest.json",
+      "sha256": "6771f95e3746857707c6336c1f1ac8a77464a2d8af0eea11624795e1cd2edbbc",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000117/manifest.json",
+      "sha256": "8a7bd5148d17a1c9590187faaa947be8cb52940c657ebdf45ddfde98c13e9308",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000118/manifest.json",
+      "sha256": "9b8047ae928fed9ca803436f0fe6e9fa6a54bf310e83252f2c9fcfd2858d704d",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000119/manifest.json",
+      "sha256": "e5683fb2afb5422d7984cf20e546dff04a8f639f94cf3d10f2f48e98c06016e1",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000120/manifest.json",
+      "sha256": "9440091c80262cf02a5546635161aaaf6d339911c6e4e381bb3a0170be770d39",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000121/manifest.json",
+      "sha256": "9de088c29756e514b55bb22abf1ec2245ac9fa08dda19d65c4d2293327b99f3d",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000122/manifest.json",
+      "sha256": "1db0a7bebfba6c78d582692f481c333d8a11bd3dc8215e4d3399f681adea3b32",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000123/manifest.json",
+      "sha256": "25b9592b99329ba04346917a1a0a3ba9434b11cfd1a0ef13a4da458af7e363c3",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000124/manifest.json",
+      "sha256": "70bd115e96d8111dd9680960fcce1cb500d3d7e11aa51d17dab6321a35eaf850",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000125/manifest.json",
+      "sha256": "ecf79de0efd554cc6981e4f527b2de7d5abf3649f1979a4f43ce3d335d50f7ad",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000126/manifest.json",
+      "sha256": "31ec2736b85d160d5d27759d606db8a0b5ca606a21506eb19fe13943d20ae125",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000127/manifest.json",
+      "sha256": "9872ccc11d32594e28347f1db041da463469bf1f9c4710c77094cc47e283ba75",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-docs-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000128/manifest.json",
+      "sha256": "2275e343d0df17516241cc6b6aa3bd5804c11d5d3fbee1d939ad53cfdcda3927",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000017/manifest.json",
+      "sha256": "4ee383075256685797db6bc784e69ba3103393b4f849596debadd2bcee530a39",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000018/manifest.json",
+      "sha256": "3e968ebe18ad3a96db7142885ff1ddd59317a11289088052b38b4d9f77c65c41",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000019/manifest.json",
+      "sha256": "bb3c4da0d891c423a340c952815930206a87083dd926dd973af031f84d6c6866",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000020/manifest.json",
+      "sha256": "c861868eb367b46de0b330917338fd733fd3498385d9caa73e8141dfdeb475ab",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000021/manifest.json",
+      "sha256": "3ca7419a15b0464016a7d58822ba6e09c3dc04c6596340feaf15e8f028d76210",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000022/manifest.json",
+      "sha256": "621236a071b42122725fba964ec6b40365694a3d4b3893c04e64a8ff3b41ca87",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000023/manifest.json",
+      "sha256": "b45bc948e35fc01a54041675c51c7d4452bdc10374847697fa028301b1557063",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000024/manifest.json",
+      "sha256": "c2ac79ef4edffbc9155a091dbf78b26a5e615309299bc50dfdb20d99822a8647",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000025/manifest.json",
+      "sha256": "854063e532baa7e8b322b1bc52febc95fc79d88a5c30aab96945c102c6b2faf9",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000026/manifest.json",
+      "sha256": "0f137305cb2f6e1c270eb9793235f92e112a4d6eb40f34951638fc95d84c83b0",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000027/manifest.json",
+      "sha256": "867567466d7ffdc5e5386b078aa43f1a4c8c6d8c69b3ce5f0f57c5bb01021518",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000028/manifest.json",
+      "sha256": "d661ea9e676c8ee1e2af883d62a35cf0d8fa9d1566afb35ea355c769f2538665",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000029/manifest.json",
+      "sha256": "dad99903bc56885680408086e31c70338d4b59c59d16f1cc104247055739970c",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000030/manifest.json",
+      "sha256": "a8dcf0f1727ad5db9f937a00dffb7ab2e392d078a127f0e17ad954db075e494a",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000031/manifest.json",
+      "sha256": "6f09c5e048d15f157c06a180ba6633f27dedeaa7d031f1cd2f9e29d768fd0be6",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000032/manifest.json",
+      "sha256": "db8262bd7c3a2bac5045d2584a5d264a46c9a712e867689c89976600ae5a8857",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000033/manifest.json",
+      "sha256": "bcd6a46dc048a521c4156cf53fefa497c6720faebd24daef3aa7554ff0753675",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000034/manifest.json",
+      "sha256": "96652f065a4bc15b0d698cdab19d8715be5b87a32c315d843778b06fe05eb903",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000035/manifest.json",
+      "sha256": "6ae8a75f4690ca8392b3e440cdc81ba0e490f4dd21916059051922161c944e10",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000036/manifest.json",
+      "sha256": "8fa30c8ceb1a05029b6ad8d1f7159c94ff03863416e9cea1f04c7df9fff020cc",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000037/manifest.json",
+      "sha256": "eb7ae6077cc1af409a5a056eb68934eef18cf5641150740b2b18a345d3e04317",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000038/manifest.json",
+      "sha256": "f96fed3f9d4e09dfd48d2e6c2d0824cecb136ffdceadfe9f00c9fecac36cd6cf",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000039/manifest.json",
+      "sha256": "86951a07e23215e5c6b1b675ea83185d79ab11b5fb46d5b2953c7dc99888ec6a",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000040/manifest.json",
+      "sha256": "5c8392155d55aa852e1b5d64b5523cd5c5425042835f8170e59ad3a369764d7c",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000041/manifest.json",
+      "sha256": "a6bda6c031dacf8ade2833bb0bb110c32429fd096a5b1fd7d5dcccdbdf8bf137",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000042/manifest.json",
+      "sha256": "6c5e0b0e8d6a580ebf8e54ba5f3490da5301e5c9e85ee5c25bebf99f15f7003f",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000043/manifest.json",
+      "sha256": "8bbde06f766ca3b2b6814f392d6a991e3ab704ef46d9ed0d1b4e3e69caf2afe1",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000044/manifest.json",
+      "sha256": "acd3d1687fbacb56c5b68260c00408a87842ede8d35f5c556925f3e6ac6b43ed",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000046/manifest.json",
+      "sha256": "e5ad5b2bb34ca1cab5e5c3b18be169a238eb1cb817b1733a81619550f947454b",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000047/manifest.json",
+      "sha256": "f4b3390c9024706ba5a90cf7100f52921b5daa5a47bc77ea620b2907adfa51b3",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000048/manifest.json",
+      "sha256": "6e45da2dba0270b237dcb3cace2066f7d4fe12f3d1b892b887325d1d39fef04a",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000049/manifest.json",
+      "sha256": "3e449d5367666389c9b1b879c697ddf7cc225a431d92c5dc4debf414a10082f2",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000050/manifest.json",
+      "sha256": "1deee747ad86adc3553b50d9487649db7ccefbe3dd37644f33b02c375f427d35",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000051/manifest.json",
+      "sha256": "f604971d31760b5c713dfe0b447aff971da8f736f2a2f584ba120f6587e7fd06",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/14/DOCUMENT_PROCESSING/0000000052/manifest.json",
+      "sha256": "1f3c77eafb621343bb45c62f8933737ee2f741ddf48151f160d63b3f1cb80331",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000053/manifest.json",
+      "sha256": "71f85176eb95ea644a9a592bc70b83b9a23b31a65e3a55cebe0ce78838f5b1d3",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000054/manifest.json",
+      "sha256": "c236b060c6ddc0db7179ba72ca4e565b2114d5c5c25cbe13a806c3e6cb7cbadd",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000055/manifest.json",
+      "sha256": "ca0b8b1aeec8c16b53a2d57a2396a20b2fbcb462075710fccd89b10ce6555211",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000056/manifest.json",
+      "sha256": "9bcd8df5cbf06e7e595a1373906a238d55e20dee6b75ee15a54795cb4ffead45",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000057/manifest.json",
+      "sha256": "835d49095e5fa149627bb43e28a99ae1447c8ac9fa59ede6c495cef8d9b470e7",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000058/manifest.json",
+      "sha256": "c5707ef4e5b9aad480ceb7d4f5e3868f6789a21c02552156c2db2c0a4fa8c0f7",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000059/manifest.json",
+      "sha256": "af037c2a1f65eb15c29c917ad38f25b49c1816930c47c09d93ddec9e384d2ff4",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000060/manifest.json",
+      "sha256": "89b373bce01d7254672fecda5d0690d86b11e1f9dbda1b1d8b380a24abbe4a9f",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000061/manifest.json",
+      "sha256": "b7add08186c2216e65677ea777993ca4189c90dfa08971b524d132ad8ed5d1d6",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000062/manifest.json",
+      "sha256": "dfcd3d051edeb9779b041edf010b75957d3818efd01135da418f9a97c1fc272e",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000063/manifest.json",
+      "sha256": "7d7ed8256584c678ab914362ddb75347cf4a580a04749a63e784c2af0fcdda89",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000064/manifest.json",
+      "sha256": "9036faa3c6118d7a3c82216726efe9212427f160a5f0ef7aa31414595d9584c0",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000065/manifest.json",
+      "sha256": "c8d3d2be5e66334d112705d0562dec4a629cad95b52ea6f916d57bf749eca424",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000066/manifest.json",
+      "sha256": "bcb2bd84fc4ec05052071c8a6df18bfdb1e1c0fa75df11701fef1695499d20e5",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000067/manifest.json",
+      "sha256": "20181405a8b9e8a07c3ffcf0c0fb7d17256c0c1b2027f76631d418a8ce99e1df",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000068/manifest.json",
+      "sha256": "0863ecc8421e3b26927a5e54782a4c6acd4182cda0061bde29d40107f49275e1",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000069/manifest.json",
+      "sha256": "1eabfc92389f82e66d36e0d7298ce1d69684f3742c5f93da8ad65d4197e8a3fe",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000070/manifest.json",
+      "sha256": "8bd8b207c62789155ba5dcef95ee0ebcb91f3efc6452b1f3a392da321c065208",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000071/manifest.json",
+      "sha256": "e0f9cf31b1befcb1648f3263ac2771aaf308ff295e9a25a06b2855c7b51942c3",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000072/manifest.json",
+      "sha256": "cb4cdaaae729b1f8a19f96d119dfdc71680b37d0080e9d3e19f95f76d38c97ff",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000073/manifest.json",
+      "sha256": "3ebed3f6f9d70188c13a14df8f68a4e130624ba292486663d5f581474a2bf6c8",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000074/manifest.json",
+      "sha256": "60e45a75ea616c676cc43a68640c6391abc5865dc171903940e0871fdbb427cc",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000075/manifest.json",
+      "sha256": "97437a48f447e92065bb443dc02830bc3fe40bdf5b616fa02f189b479d61ff84",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000076/manifest.json",
+      "sha256": "fd7f7ec0a3a6ab09e2ace9cfab98056940d41b5e4c5f460c88c1948f1cecd422",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000077/manifest.json",
+      "sha256": "95eea5cb56e1d53a10651b204615f963559416fad0cf2e8e5915ae2e82e1583c",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000078/manifest.json",
+      "sha256": "8eae8f73b0b6556005728601ba41e013c77bdc785ea1d813052831788f8b7ad8",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000079/manifest.json",
+      "sha256": "080b5f979adfe3fd99ad3bda3ba9321c193cb49f1f9a724466d7614848a8ce8a",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000080/manifest.json",
+      "sha256": "3063f5716c33866310bf3ab62f89a85a4888abd0d7bb0d776285c256ace9d933",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000081/manifest.json",
+      "sha256": "400c04a58cc507df6796279adc3f0fcb0f1cf6bc8466b883bc6c1b2a594682f9",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000082/manifest.json",
+      "sha256": "3dbea14f88b38ba55fa618c05e2332c770d4c9f0613a7d0fe135b9817f7951f3",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000083/manifest.json",
+      "sha256": "4655ac1f84fb4e6cd197a96a18a979f1b83ddc6fcf44221f11d8775f3537035f",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000084/manifest.json",
+      "sha256": "b34f452b1913b0cc1517e15efe05a67beffb977cae21c4b0a7700a8eeca36d59",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000085/manifest.json",
+      "sha256": "3ccd62691ac9c7db9d0c7d06faaf1c08310e0d0f368c38afaf2dd22de1d82dd8",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000086/manifest.json",
+      "sha256": "9e7c73179dedd496d370d7af3c5a6f900b2f5c6230a511353dda7bc943f70416",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000087/manifest.json",
+      "sha256": "2901805ca1f0b89913199933fb37bf681c858e2c48307b790da869da9a835066",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000088/manifest.json",
+      "sha256": "eb0950406c98b944c6a2030424184ce661462224315c46473ecb80db107f3bd0",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000089/manifest.json",
+      "sha256": "a19eddff66aaf7660b933e645d0049010989423f5a49b95ae36df25010afef44",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000090/manifest.json",
+      "sha256": "f4aa861bc2b86fd3542e6cf92d5691ac41fe9c1bd5ee7db7a58d3105adae019d",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000091/manifest.json",
+      "sha256": "2afda4b76c9addbd602572b2e33df079c58a115788845bf8b39a5ad7b6429b46",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000092/manifest.json",
+      "sha256": "70173d2cc5ea2265b6dde34e50827cbffb1df7613e8907a96d7ac6ef3dec23f2",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000093/manifest.json",
+      "sha256": "3bfdb4381bfd9e16696097ea9995cc3bcbdc8f2eaf3be3f83d6a14ebaffd8d66",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000094/manifest.json",
+      "sha256": "76f1b8ab7293f5bb801b5ee341d52340e13b7d39fec179d7541ff1e31ada78cd",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000095/manifest.json",
+      "sha256": "aba93d1b88e4b1e9e41873c36f3784653f1e74f38b64f772eefda764ab645749",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000096/manifest.json",
+      "sha256": "9b8ed10c035e917655b4a71be6c7e023a0399dfadaa77ef85a8847158657a7bc",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000097/manifest.json",
+      "sha256": "b5fe623a28d1a0667a78bd0f9c158982c57e64c2699b0f56fedc4efe08aba6a9",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000098/manifest.json",
+      "sha256": "daeb5e07bf92288ef3a06bdd2c23dbb550f7b1512f7508b6190b5caf9b94b4a6",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000099/manifest.json",
+      "sha256": "39d671a29e32536b22726d4cc7ea19223afe21181657e734e5516b751f77a23e",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000100/manifest.json",
+      "sha256": "409b8ccb53befa977d14510b33668fc845c6d77b2da32ff79eb982362faacafb",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000101/manifest.json",
+      "sha256": "78664b1973e7f48b16e37daaa7a587bed3eaee1e01abc8412fdf7f0f49e4cd64",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000102/manifest.json",
+      "sha256": "3de57be0e6467d9d60886af21a5e8685edeb087dd17a6a6f0870e2f2242ece41",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000103/manifest.json",
+      "sha256": "6edb26df65feb02cabdc851d130785f3a46d4196dacfc0e0732047a0ae4c843e",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000104/manifest.json",
+      "sha256": "db1540d6e2cbc81facd72d61878a19b3b6ca00c064d688f7ae6fabfcebac7ef2",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000105/manifest.json",
+      "sha256": "e2a87c347a9ee8a92a622f17dade564235da73fa7528e9761e79a358b38e0dba",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000106/manifest.json",
+      "sha256": "af223da398038fed4accf4b915ad2c65c04ef5a2177cef80aacdb411fa4e81a1",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000107/manifest.json",
+      "sha256": "3ed8f20e123e8dd7f89fb652bff1904a8acf7946a52ce0d9e585e8f33aa1da52",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000108/manifest.json",
+      "sha256": "38af78f48451931a58ced2ec6f7e841a6b46132dbeae5f2d8423885b6012e3fe",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000109/manifest.json",
+      "sha256": "5f1f916061aa1fa08578a0bd39d3976e646eddd85bcce59ae4482c8bbc82ff2b",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000110/manifest.json",
+      "sha256": "5b839f91b88c24b20afdd074a088417fd5a5d1cfe5a37eb24fb0db672bea0b23",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000111/manifest.json",
+      "sha256": "89300b064135314794c898f82324819fd2223550ccce73e2a36529867f622b7a",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000112/manifest.json",
+      "sha256": "62bba3df3fa66690e2be7335fceb6fcc2e35c67752e68a445fae2be94e6b0091",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000113/manifest.json",
+      "sha256": "c330eb6bad57620169f27d7ef6bcd584b73be7080d2704fcc4b8bdb9c08db507",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000114/manifest.json",
+      "sha256": "3e287910681c375549355f0dd043b5a2cbf1a2b8c786f82b1bb6852e7cf4d6e6",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000115/manifest.json",
+      "sha256": "8fc05de1889d777f28b4809e61d3e07390721d84bb5dae3a3a4f3ac7892affbc",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000116/manifest.json",
+      "sha256": "6771f95e3746857707c6336c1f1ac8a77464a2d8af0eea11624795e1cd2edbbc",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000117/manifest.json",
+      "sha256": "8a7bd5148d17a1c9590187faaa947be8cb52940c657ebdf45ddfde98c13e9308",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000118/manifest.json",
+      "sha256": "9b8047ae928fed9ca803436f0fe6e9fa6a54bf310e83252f2c9fcfd2858d704d",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000119/manifest.json",
+      "sha256": "e5683fb2afb5422d7984cf20e546dff04a8f639f94cf3d10f2f48e98c06016e1",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000120/manifest.json",
+      "sha256": "9440091c80262cf02a5546635161aaaf6d339911c6e4e381bb3a0170be770d39",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000121/manifest.json",
+      "sha256": "9de088c29756e514b55bb22abf1ec2245ac9fa08dda19d65c4d2293327b99f3d",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000122/manifest.json",
+      "sha256": "1db0a7bebfba6c78d582692f481c333d8a11bd3dc8215e4d3399f681adea3b32",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000123/manifest.json",
+      "sha256": "25b9592b99329ba04346917a1a0a3ba9434b11cfd1a0ef13a4da458af7e363c3",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000124/manifest.json",
+      "sha256": "70bd115e96d8111dd9680960fcce1cb500d3d7e11aa51d17dab6321a35eaf850",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000125/manifest.json",
+      "sha256": "ecf79de0efd554cc6981e4f527b2de7d5abf3649f1979a4f43ce3d335d50f7ad",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000126/manifest.json",
+      "sha256": "31ec2736b85d160d5d27759d606db8a0b5ca606a21506eb19fe13943d20ae125",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000127/manifest.json",
+      "sha256": "9872ccc11d32594e28347f1db041da463469bf1f9c4710c77094cc47e283ba75",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/.tmp/scrum401-tests/out/App_Data/AgentContext/ContextoHistorico/OcrArtifacts/OCR/2026/07/15/DOCUMENT_PROCESSING/0000000128/manifest.json",
+      "sha256": "2275e343d0df17516241cc6b6aa3bd5804c11d5d3fbee1d939ad53cfdcda3927",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/AgentContextContractFixtures/solicitud-empty.json",
+      "sha256": "e157bc7f11be5c8a746f5e011bc78f9cb533aff22ab7c0e3781ef1e777bba7be",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/ComposicionIndexacionReal.cs",
+      "sha256": "0fb1803feab7115a1e9f3687a78518b3accb14ad862ada679698f8a7fe198017",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/DocumentProcessingOcrIntegrationTests.cs",
+      "sha256": "32289d8b797603875deb62b43d957a9dc8f079d958c7cbcc1d626ea0cc42ae3f",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/DocumentProcessingOcrTextReadServiceTests.cs",
+      "sha256": "8cd91837667ba91f846952935b66993630554d0e8a9ff2408703d9b650116cb9",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/InvalidacionesReversiblesSolicitudE2E.cs",
+      "sha256": "369dfbf65c35c6bca688d378854f4b101af0e07215a27d3bac130e710b3e70af",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/OcrArtifactServicesTests.cs",
+      "sha256": "7e2cdc7d4fa0a3038c1004295724c572b843530b285b98e29136a73f17bdf1aa",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/OcrConfigurationResolverTests.cs",
+      "sha256": "4b9d6d46f94c2f51f45ddd3ce793f1c7cafbca5bf0dea28291f3945510b71d80",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/OcrDependencyInjectionTests.cs",
+      "sha256": "4491b53941cb62d7ede94b059cc14b1fe566fa68e836ede26cdb1c0a3b6cf237",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/OcrProcedenciaPaginasTests.cs",
+      "sha256": "45aa85144f3d33cb4377931b8af7ee2a25aca4101fa89b5c8cdbb9c86813eb9a",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/OcrVersionAdmisionPaginasTests.cs",
+      "sha256": "7c25c3c4dba19eb86d332483261cf60d4d3a3129b0b202bfee12bb56af67ff98",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/OcrWorkerServicesTests.cs",
+      "sha256": "76deaf89c4481c1744b21cc3dc907b53e1e135414ee4ff184a87c504fed06c14",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/OfficeConfigurationResolverTests.cs",
+      "sha256": "a0a50ffa4544b30c15f0453a209aa15a91b12ebf1a06abf6267e33e759f3c420",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/OfficeExtractionServicesTests.cs",
+      "sha256": "ec7fc8eec15f08b9d29ef29a4ae7a304e7abb8d08385350a4c6ada5444c7ad58",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/OfficeWorkerServicesTests.cs",
+      "sha256": "f29a4533c3cc5c09bef6c9fa939f9feb7fc30819368f26e37d2008c7a16914e2",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/ReconciliacionIndexacionSolicitudTests.cs",
+      "sha256": "05f86f7bab3a3002e4b7318448ba27938ed7c54657f50a56ce9b4d29eddd8ff7",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/RespuestaHistoricalDocumentExtractionServiceTests.cs",
+      "sha256": "684c7bea30a473bbbb5e950862474c59ccdc47271d3881c309b16fe5bda72e94",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/RespuestaHistoricalIndexacionAdminServiceTests.cs",
+      "sha256": "24320caee601f6a334baa462e73f495eec4778e7ddec01c96a0cf4cb3e880bbf",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/RespuestaHistoricalIndexacionPermissionTests.cs",
+      "sha256": "ecb98454da1bb2f485a3cc64aaf517dda7ed704d6c32c9b6ef6a40d59f923d23",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/SeguimientoIndexacionMySqlRealTests.cs",
+      "sha256": "cafe3d9eaeae5e0e312bea4db11e2744b6765c6f9df0dd4e3d4d718ae3843d97",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/ServiceSolicitaListaFirmasPermitidasSolicitudAprobacionTests.cs",
+      "sha256": "4653a63c5d4d32b79889723230f5bc41b8447e931b4df6b7f41bd93b8973df4c",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/SolicitaListaFirmasPermitidasSolicitudAprobacionControllerTests.cs",
+      "sha256": "5bbeed5ad216d11edcc8a3ee3f50be319804bab8c442379878b81094ee34483f",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/SolicitudContextoPersistenciaMySqlTests.cs",
+      "sha256": "d4b4f787d5d39c59603b8b87c8cd50662ef2d604de0b3913ce600ba8b78c273e",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/SolicitudContextoPersistenciaTests.cs",
+      "sha256": "10b37dc4571ab59b336d143aea13da0e48d0d0d0194a488343a0b72c4e1c6a54",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalCompositionTests.cs",
+      "sha256": "8d7e10ec5e89a0434d36789c98bfcce95539376ad9a00e8f79babe0664585db4",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalConsultaAdapterTests.cs",
+      "sha256": "7a7eb33c75bed29c1f7edee284158fee0ba2715852db7703a2f4695f9ef474fa",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalContextHttpTests.cs",
+      "sha256": "64e33b0f720e422ca0c2bb52fe031038cfdfc5bf3308f6281ccbec15a5e91b25",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalIndexacionTests.cs",
+      "sha256": "f6d2ff646309c0230d3bbddeddd3b705074816cb6fea0d5e0a01fa9386924bc6",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/SolicitudIndexacionMySqlRealTests.cs",
+      "sha256": "d0bf214821572e5de634091a3b5ff31b859b0e685f2a7e2765835c4cb7341349",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/SolicitudIndexacionWorkerE2ETests.cs",
+      "sha256": "229d316bcbf5295196cc08d90dae987d3732f8bb1d4bf89820a0ec40b495a28e",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/SolicitudRespuestaCamposValidosTests.cs",
+      "sha256": "987afc5ec7e33e33804944f4e502526e2123142d293ff252e621a6c1f6a9e834",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/StorageProcessingTextQueryRepositoryTests.cs",
+      "sha256": "5ffecd5f540349bad033f786e86ec7017a9d421387f9cda5871c4d9ad67fb71e",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/StorageProcessingTextQueryServiceTests.cs",
+      "sha256": "97e37d291c289930341abf47751166dd770e86322dc48d30584902067a4b9ec0",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/StorageProcessingTextVersionServiceTests.cs",
+      "sha256": "edff3c511e3cb428a3a05cfad66c26435d94f6796bab986829e45800a630de71",
+      "assessment": "candidato estático; no acredita ejecución de SCRUM-434"
+    }
+  ],
+  "execution": {
+    "productionEdited": false,
+    "sqlExecuted": false,
+    "e2eExecuted": false,
+    "businessTestsExecuted": false
+  },
+  "documentationPolicy": "radiografia-v1, DOC-01..08, LEG-01..08 y ERR-01..08; carpeta propia SCRUM-434 con enlaces a 431/432/433, firmas y rutas reales, secuencia por API, evidencia HTTP/SQL cuando se ejecute."
+}

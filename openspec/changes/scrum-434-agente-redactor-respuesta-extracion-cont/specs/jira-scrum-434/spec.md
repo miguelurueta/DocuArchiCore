@@ -1,29 +1,71 @@
 ## ADDED Requirements
 
-### Requirement: Traceability to Jira issue
-The system MUST keep traceability between this OpenSpec change and Jira issue SCRUM-434.
+### Requirement: Preparacion y lectura separadas
+El sistema MUST separar la preparación de referencias de fondo de la lectura online; la lectura no puede invocar preparación, persistencia, polling ni creación de jobs.
 
-#### Scenario: Change references Jira issue
-- **WHEN** a reviewer opens the change artifacts
-- **THEN** proposal and design identify Jira issue SCRUM-434
+#### Scenario: Lectura de referencias preparadas
+- **WHEN** se consulta un contexto previamente indexado
+- **THEN** se leen sus referencias y el texto común sin escrituras ni extracción
 
-### Requirement: Backend update rules baseline
-Backend update requests MUST follow repository, architecture and testing constraints defined in openspec/context/OPSXJ_BACKEND_RULES.md.
+### Requirement: Resultado comun autorizado
+El adaptador MUST reutilizar disponibilidad y resultados OCR/Office del núcleo con ámbito, gabinete y documento autorizados. No abrir originales, artefactos físicos ni recalcular hashes de contenido.
 
-#### Scenario: Missing implementation constraints
-- **WHEN** proposal/design/tasks are reviewed
-- **THEN** they explicitly include route confirmation, interface policy, DI registration, AppResponses/try-catch, Code/UserMessage/requestId error contract, sanitization and test requirements
+#### Scenario: OCR y Office por la misma ruta
+- **WHEN** dos procesadores tienen resultados comunes vigentes
+- **THEN** ambos se entregan por el mismo lector y no se resuelven bytes originales
 
-### Requirement: Legibilidad de metodos afectados
-Los metodos C# nuevos o modificados MUST cumplir LEG-01..08 de Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md: nombres descriptivos en espanol, XML util y revision semantica con evidencia vigente; incluir la norma en traspasos a repos hermanos.
+### Requirement: Pertenencia de referencias
+Cada fragmento MUST pertenecer al documento, archivo, extractionRef y sourceVersion vigentes; sus IDs deben conservarse exactamente.
 
-#### Scenario: Validacion previa a publicacion
-- **WHEN** se revisa la implementacion para publicar
-- **THEN** se valida codigo afectado y codeReadabilityReview por miembro/hash, sin aprobar significado solo por etiquetas XML ni renombrar codigo historico intacto
+#### Scenario: Fragmento ajeno o artefacto ausente
+- **WHEN** la referencia no coincide con la extracción acreditada o falta el resultado
+- **THEN** no se entrega texto inválido ni se presenta vacío como éxito
 
-### Requirement: Validacion documental local al cierre
-El cierre MUST aplicar DOC-01..08 de Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md contra codigo, diagramas requeridos, inventario y casos de uso existentes, conservando CI sin tareas nuevas.
+### Requirement: Revalidacion y concurrencia
+El sistema MUST revalidar inventario, permisos, contextVersion y observaciones antes de entregar; una modificación concurrente rechaza referencias anteriores.
 
-#### Scenario: Documentacion incompleta antes de publicar
-- **WHEN** falta un diagrama, simbolo, firma, inventario o evidencia local vigente
-- **THEN** corregir la documentacion y ejecutar el control local antes de publicar; no declarar fidelidad completa solo por correspondencia estructural
+#### Scenario: Cambio durante la lectura
+- **WHEN** cambia la versión, revisión, vínculo o permiso durante selección
+- **THEN** se rechaza la entrega sin usar una versión histórica
+
+### Requirement: Persistencia compartida
+La preparación MUST usar el commit CAS y seguimiento de SCRUM-433; ra_contex_solic_document_fragment conserva referencias y no otra copia autoritativa de texto.
+
+#### Scenario: Extraccion compartida por solicitudes
+- **WHEN** dos solicitudes autorizadas referencian la misma extracción
+- **THEN** se conservan IDs/versiones del núcleo sin nuevo job ni texto duplicado
+
+### Requirement: Estados honestos
+El adaptador MUST conservar estados controlados y cobertura parcial; empty requiere inventario autorizado completo sin documentos elegibles. No inventar summaries ni páginas.
+
+#### Scenario: Ausencia y politica deshabilitada
+- **WHEN** no existe resultado y la política excluye o pausa el documento
+- **THEN** se devuelve estado y motivo explícitos, sin pending infinito ni extracción
+
+### Requirement: Limites y sanitizacion
+La salida MUST respetar presupuestos de documentos, fragmentos, caracteres y tokens estimados, sanitizar controles y cortar Unicode sin corromper referencias o caracteres.
+
+#### Scenario: Presupuesto agotado
+- **WHEN** el contenido supera un límite de salida
+- **THEN** se entrega una salida limitada con truncamiento explícito y sin fabricar otro fragmentId
+
+### Requirement: Compatibilidad incremental
+La entrega MUST conservar los contratos HTTP/DTO actuales y preparar el consumo por SCRUM-435 sin controller nuevo. Las causas internas disponibles deben propagarse con diagnóstico controlado.
+
+#### Scenario: Fallo de dependencia
+- **WHEN** el núcleo retorna un fallo conocido o una excepción
+- **THEN** se conserva su causa interna y no se expone texto técnico crudo
+
+### Requirement: Pruebas y evidencia propias
+La entrega MUST ejecutar build, pruebas focales/regresión y E2E real del recorrido habilitado, reutilizando runners existentes y conservando evidencia propia.
+
+#### Scenario: Reutilizacion de E2E
+- **WHEN** se extiende un escenario existente para el adaptador
+- **THEN** se registran nuevas entradas/salidas, tablas y resultados; PASS antiguos o dobles no acreditan ejecución real
+
+### Requirement: Normas de implementacion y documentacion
+El cambio MUST aplicar openspec/context/OPSXJ_BACKEND_RULES.md, LEG-01..08, DOC-01..08, radiografia-v1 y ERR-01..08 con evidencias vigentes y traspasos explícitos.
+
+#### Scenario: Cierre previo a publicación
+- **WHEN** se revisan código, diagramas, errores y pruebas
+- **THEN** se corrigen omisiones y validan localmente inventario, firmas y evidencias sin tareas documentales nuevas en CI
