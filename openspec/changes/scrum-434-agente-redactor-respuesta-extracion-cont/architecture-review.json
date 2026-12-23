@@ -188,8 +188,8 @@
     "dependencies": "Texto y disponibilidad comunes; preparación/CAS/eventos del indexador existente. No acceso físico online. Sin caches autoritativas ni permisos ampliados."
   },
   "ciReview": {
-    "status": "passed",
-    "reason": "CI nativo de Services y Api aprobado. Reconstrucción final inmutable de siete repos aprobada con los SHA reales de ambos merges; perfiles backend, docs y e2e-node.",
+    "status": "waiting_final_snapshot_ci",
+    "reason": "Reconstrucción aprobada 51385133763 conservada como evidencia histórica. El cierre de tasks.md requiere snapshot nuevo según OPSXJ_PLAN_POST_SNAPSHOT_NOT_ALLOWLISTED; se repetirá la validación remota sin modificar los gates.",
     "core": {
       "runUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/51385133763",
       "artifactId": 17685740630,
