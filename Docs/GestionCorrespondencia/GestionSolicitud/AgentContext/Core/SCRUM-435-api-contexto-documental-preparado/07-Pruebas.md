@@ -25,3 +25,9 @@ Las aserciones de regresión cubren nueve estados, cobertura exclusiva con docum
 ## E2E adicional empty acreditada
 
 HTTP200,SOL_CTX_OK,contextStatus=empty,inventoryComplete=true,documentsFound=0,documents=[],sources=[]; nueve contadores cero. Workflow mantiene actividad y asignación directa acreditadas. La lectura HTTP conserva las filas observadas sin cambios y no crea extracción. [Entrada/salida real](Evidencias/E2E-Resultados-Existentes/scrum435-http-d0a84311b9fe4bc0a4285a65d405271e/office/http-empty-existing-context.json), [tablas antes](Evidencias/E2E-Resultados-Existentes/scrum435-http-d0a84311b9fe4bc0a4285a65d405271e/office/http-tablas-antes.json), [después](Evidencias/E2E-Resultados-Existentes/scrum435-http-d0a84311b9fe4bc0a4285a65d405271e/office/http-tablas-despues.json), [corrida](Evidencias/E2E-Resultados-Existentes/scrum435-http-d0a84311b9fe4bc0a4285a65d405271e/resultado.json).
+
+## CI remoto del candidato previo a merge
+
+[DTOs: CI aprobado](https://github.com/miguelurueta/MiApp.DTOs/actions/runs/51587582318), commit9b6b6266c31b386134803991c71a0bda77bc174c. [Core: CI aprobado, intento2](https://github.com/miguelurueta/DocuArchiCore/actions/runs/51587610371): backend-build,docs-structure,node-e2e exitosos, siete SHAs coincidentes con manifiesto y atestación remota. [Detalle y límites](Evidencias/CI/resultados-premerge.json). El intento1 falló al no poder recuperar aún el SHA de Api; se publicaron las ramas revisadas y se repitió sin modificar el manifiesto. No se infiere un número adicional de pruebas C# del estado del job.
+
+Services y Api conservan sus ramas publicadas y esperan integrar DTOs para su CI propio en el orden del plan. Ningún PR se ha fusionado. La reconstrucción final deberá usar los commits integrados; esta atestación corresponde al candidato explícito de las ramas de implementación.
