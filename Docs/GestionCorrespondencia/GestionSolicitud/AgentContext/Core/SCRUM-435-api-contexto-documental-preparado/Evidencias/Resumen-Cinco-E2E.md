@@ -14,4 +14,4 @@ El estado documental failed/partial no implica fallo de prueba: se contrasta el 
 
 [Resultado original de la corrida](Evidencias/E2E-Resultados-Existentes/scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6/resultado.json) y [entradas/salidas HTTP reales](Evidencias/E2E-Resultados-Existentes/scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6/intercambios-http.json). [Detalle y tablas por caso](Resumen-Cinco-E2E.json). Las copias publicables ocultan texto documental; los originales íntegros están en la ruta privada indicada en el JSON.
 
-La comprobación adicional empty sigue pendiente: candidato767 rechazado403. No se cuenta como sexto caso aprobado ni sustituye estos cinco resultados.
+Comprobación adicional empty aprobada por Workflow9/tarea1142: HTTP200,inventario completo y cero documentos. El403 previo por Radicación se conserva como intento distinto; no se ampliaron permisos.

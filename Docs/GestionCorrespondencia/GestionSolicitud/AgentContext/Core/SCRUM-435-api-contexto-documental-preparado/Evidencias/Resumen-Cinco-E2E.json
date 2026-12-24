@@ -95,8 +95,13 @@
     }
   ],
   "emptyScenario": {
-    "status": "pending",
-    "reason": "Candidato767 rechazado403; no se acredita empty ni se debilita autorizacion."
+    "status": "passed",
+    "http": 200,
+    "state": "empty",
+    "documents": 0,
+    "fragments": 0,
+    "inventoryComplete": true,
+    "inputOutput": "Evidencias/E2E-Resultados-Existentes/scrum435-http-d0a84311b9fe4bc0a4285a65d405271e/office/http-empty-existing-context.json"
   },
   "evidence": "Evidencias/E2E-Resultados-Existentes/scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6/resultado.json",
   "privateOutputs": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\p435\\14c7d6a8aaa6",

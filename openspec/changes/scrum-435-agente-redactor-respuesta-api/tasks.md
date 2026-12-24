@@ -52,10 +52,10 @@
 
 ## 7. Revision Arquitectonica Antes De Publish
 
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
+- [x] 7.1 Ejecutar revision contra backend-architecture-review.
+- [x] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
 - [x] 7.3 Declarar apiErrorReview.scope y reason; para APIs nuevas o cambios de errores aportar evidencia de codigo, pruebas ejecutadas y resultados por ERR-01..08 con SHA256. Un PASS textual no acredita implementacion.
-- [ ] 7.4 Corregir hallazgos bloqueantes antes de orchestrate:publish.
+- [x] 7.4 Corregir hallazgos bloqueantes antes de orchestrate:publish.
 - [x] 7.5 Revisar significado en espanol, comportamiento, errores y efectos por miembro afectado; registrar reviewedBy, reviewedAtUtc, id, sourceHash, status y explanation en architecture-review.json.codeReadabilityReview; justificar nombres impuestos por framework/dependencia/contrato. Ejecutar validador con -Verify antes de publish. Traspasar explicitamente LEG-01..08 y AGENTS.md a repos hermanos.
 - [x] 7.6 Ejecutar validacion documental final solo local: npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath <documentation-local.json>. Corregir diagramas/simbolos/firmas/inventario/casos y pendientes; conservar reporte vigente por hashes. La prueba estructural no demuestra fidelidad completa del comportamiento. Sin tareas nuevas en CI.
 
@@ -69,6 +69,6 @@
 - [x] 9.2 DTOs aditivos/versionados, flags y cobertura exclusiva autorizada independiente de límites.
 - [x] 9.3 Preservar errores previos y mapear conflictos preparados con ERR-01..08 verificables en Production.
 - [x] 9.4 Regresión de autorización, índices, fragmentos, límites, cancelación, Unicode y ausencia de escritura online.
-- [ ] 9.5 E2E HTTP real ready/partial/empty y datos previos; oráculo de texto, entrada/salida y tablas propias.
+- [x] 9.5 E2E HTTP real ready/partial/empty y datos previos; oráculo de texto, entrada/salida y tablas propias.
 - [x] 9.6 Documentación y OpenAPI reales, flujo textual, funciones/rutas y visor SVG/PNG.
 - [ ] 9.7 CI de DTOs, Services y Api; reconstrucción final inmutable de Core. <!-- opsxj:post-publish -->

@@ -6,4 +6,4 @@ Se preservan ruta, autorización, envelope AppResponses, códigos/HTTP existente
 
 Código: tres archivos DTO, cuatro Services y dos Api; Core aporta pruebas, runner y documentación. Repository/Models/Abstractions no cambian. No se requiere SQL ni permiso nuevo. [Base técnica SCRUM-434](../SCRUM-434-adaptador-extraccion-contexto-solicitud/01-Resumen.md); contratos/contexto en SCRUM-431 e inventario/indexación de SCRUM-432/433 conservan su documentación propia.
 
-Validación vigente: 229 aprobadas y una omitida en regresión; cinco E2E HTTP reales aprobadas. [Evidencia](07-Pruebas.md). El caso adicional empty y los controles documentales/arquitectónicos/CI finales se acreditan por separado; este documento no declara cerrado el SCRUM.
+Validación vigente: 229 aprobadas y una omitida en regresión; cinco E2E HTTP reales aprobadas. [Evidencia](07-Pruebas.md). El caso adicional empty también pasó por HTTP; la publicación/CI y cierre del SCRUM se acreditan por separado.

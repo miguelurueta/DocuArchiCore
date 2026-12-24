@@ -2,11 +2,11 @@
   "schemaVersion": "1.1",
   "issueKey": "SCRUM-435",
   "changeName": "scrum-435-agente-redactor-respuesta-api",
-  "phase": "planning",
+  "phase": "implementation",
   "flowRunId": "5635766ee0df4dab801febc74f49e1a6",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-23T18:50:14.5406926Z",
-  "updatedAtUtc": "2026-12-23T19:30:07.412Z",
+  "updatedAtUtc": "2026-12-24T12:29:48.059Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -30,7 +30,7 @@
         "dependencySha": "",
         "lastCheckedAtUtc": "",
         "errorCode": "",
-        "nextAction": ""
+        "nextAction": "Publicar y ejecutar CI propia; integrar solo despues de autorizacion y CI verde."
       },
       "merge": {
         "sha": "",
@@ -38,7 +38,7 @@
       },
       "opsNew": "pending",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "implemented"
     },
     {
       "name": "DocuArchiCore",
@@ -52,18 +52,18 @@
       ],
       "branch": "scrum-435-agente-redactor-respuesta-api",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/826",
+        "number": 826,
+        "state": "open"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "full_reconstruct",
         "runId": "",
         "conclusion": "pending",
         "dependencySha": "",
         "lastCheckedAtUtc": "",
         "errorCode": "",
-        "nextAction": ""
+        "nextAction": "Publicar y ejecutar CI propia; integrar solo despues de autorizacion y CI verde."
       },
       "merge": {
         "sha": "",
@@ -71,7 +71,7 @@
       },
       "opsNew": "pending",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "implemented"
     },
     {
       "name": "DocuArchiCore.Abstractions",
@@ -150,7 +150,7 @@
         "dependencySha": "",
         "lastCheckedAtUtc": "",
         "errorCode": "",
-        "nextAction": ""
+        "nextAction": "Publicar y ejecutar CI propia; integrar solo despues de autorizacion y CI verde."
       },
       "merge": {
         "sha": "",
@@ -158,7 +158,7 @@
       },
       "opsNew": "pending",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "implemented"
     },
     {
       "name": "MiApp.Services",
@@ -181,7 +181,7 @@
         "dependencySha": "",
         "lastCheckedAtUtc": "",
         "errorCode": "",
-        "nextAction": ""
+        "nextAction": "Publicar y ejecutar CI propia; integrar solo despues de autorizacion y CI verde."
       },
       "merge": {
         "sha": "",
@@ -189,7 +189,7 @@
       },
       "opsNew": "pending",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "implemented"
     },
     {
       "name": "MiApp.Repository",

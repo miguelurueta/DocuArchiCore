@@ -24,7 +24,7 @@ Primero observar HTTP y success. Un HTTP200 con contextStatus=failed es una cons
 |---|---|
 | ready | Inventario completo, todos los documentos retornados ready, sin truncamiento; con fragmentos si se pidieron. Presentar contenido con sus fuentes. |
 | partial | Mezcla de estados, inventario incompleto o presupuesto/límite alcanzado. Mostrar cobertura y avisos; no afirmar que se recuperó todo. |
-| empty | Inventario autorizado completo sin documentos; estado distinto de un rechazo de acceso. La E2E adicional de este estado se acredita separadamente. |
+| empty | Inventario autorizado completo sin documentos; estado distinto de un rechazo de acceso. Acreditado por HTTP con Workflow9/tarea1142 y cero documentos. |
 | failed | Todos los documentos del inventario completo retornado fallaron y no hubo truncamiento prioritario. Mostrar disponibilidad/motivo, sin suponer fallo HTTP. |
 | stale | Todas las fuentes retornadas están obsoletas en inventario completo, sin truncamiento prioritario. No usar contenido antiguo de caché como respuesta vigente. |
 
