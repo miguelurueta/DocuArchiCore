@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.06.07",
+  "solution": "DocuArchiCore.sln",
+  "coordinator": {
+    "repo": "DocuArchiCore",
+    "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+    "sha": "197c96b79bbb0d7e1ab87061fb7c09d2242b6fad",
+    "snapshotKind": "functional_commit",
+    "source": {
+      "selection": "implementation_branch_under_review",
+      "branch": "scrum-435-agente-redactor-respuesta-api"
+    }
+  },
+  "repositories": [
+    {
+      "repo": "DocuArchi.Api",
+      "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+      "sha": "af7b6734d1b0f90326a2e42a5ecdb903ce583fa1",
+      "source": {
+        "selection": "implementation_branch_under_review",
+        "branch": "scrum-435-agente-redactor-respuesta-api"
+      }
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+      "sha": "9b6b6266c31b386134803991c71a0bda77bc174c",
+      "source": {
+        "selection": "implementation_branch_under_review",
+        "branch": "scrum-435-agente-redactor-respuesta-api"
+      }
+    },
+    {
+      "repo": "MiApp.Models",
+      "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+      "sha": "80ef130b6d8269de13663deed2429275430db209",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.Repository",
+      "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+      "sha": "79fe934c705734be372f7243f0062ae31f6600f5",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.Services",
+      "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+      "sha": "7c6e3ff4ed68669346c28d7e9a1ad5bd92a867e5",
+      "source": {
+        "selection": "implementation_branch_under_review",
+        "branch": "scrum-435-agente-redactor-respuesta-api"
+      }
+    }
+  ]
+}
