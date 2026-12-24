@@ -2,13 +2,15 @@
   "issue": "SCRUM-435",
   "actorId": 136,
   "request": {
-    "resolutionSource": "GESTION_RESPUESTA",
-    "idRespuestaRadicado": 767,
-    "radicado": "2600466700160"
+    "resolutionSource": "WORKFLOW",
+    "radicado": "2600466700160",
+    "idRutaWorkflow": 9,
+    "idTareaWorkflow": 1142,
+    "workflowAccessMode": "GESTION_RESPUESTA"
   },
   "queries": [
     "SELECT ID_RESPUESTA_RADICADO,RADICADO,ID_REMIT_DEST_INT,ID_AREA FROM ra_respuesta_radicado WHERE ID_RESPUESTA_RADICADO=767",
     "SELECT ID,ENLASE,DISC,IDEX FROM CORRESPO WHERE ENLASE='2600466700160' ORDER BY ID"
   ],
-  "notes": "Candidato existente descubierto con SELECT; el runner debe acreditar autorización e inventario completo mediante HTTP antes de aceptar empty. No se crean datos."
+  "notes": "Tarea existente1142 de la misma actividad/asignación que505, descubierta por SELECT en Workflow. La resolución por Radicación del candidato767 rechazó403 y se conserva como intento fallido. El runner debe acreditar autorización e inventario completo mediante HTTP antes de aceptar empty. No se crean datos."
 }

@@ -1,0 +1,91 @@
+{
+  "case": "ocr-multipagina",
+  "label": "unauthenticated-rejected",
+  "input": {
+    "method": "POST",
+    "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+    "body": {
+      "resolutionSource": "WORKFLOW",
+      "radicado": "2300466700003",
+      "idRutaWorkflow": 9,
+      "idTareaWorkflow": 832,
+      "limits": {
+        "maxDocuments": 20,
+        "maxFragmentsPerDocument": 20,
+        "maxCharacters": 100000
+      }
+    },
+    "authenticated": false
+  },
+  "output": {
+    "status": 401,
+    "durationMs": 11,
+    "requestId": "0HNR16LQ5B9CR:00000001",
+    "body": {
+      "success": false,
+      "message": "SOL_CTX_UNAUTHORIZED",
+      "data": {
+        "schemaVersion": "solicitud-document-context-v2",
+        "agentContext": {
+          "schemaVersion": "agent-context-v1",
+          "requestId": "0HNR16LQ5B9CR:00000001",
+          "contextRequestId": "8654e8eb-2461-40eb-88e1-4580afd5712a",
+          "contextStatus": "failed",
+          "warnings": [],
+          "missingData": [],
+          "limits": {
+            "truncated": false
+          },
+          "sources": []
+        },
+        "documents": [],
+        "sourceCoverage": {
+          "documentsFound": 0,
+          "documentsReady": 0,
+          "documentsPending": 0,
+          "documentsProcessing": 0,
+          "documentsPaused": 0,
+          "documentsExcluded": 0,
+          "documentsPartial": 0,
+          "documentsFailed": 0,
+          "documentsUnsupported": 0,
+          "documentsStale": 0,
+          "inventoryComplete": false,
+          "authorizedDocumentsEvaluated": 0,
+          "documentsReturned": 0,
+          "documentsWithFragments": 0,
+          "unpreparedDocuments": 0
+        },
+        "requestedLimits": {
+          "maxDocuments": 20,
+          "maxFragmentsPerDocument": 5,
+          "maxCharacters": 20000
+        }
+      },
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "rejected",
+        "RequestId": "0HNR16LQ5B9CR:00000001",
+        "ResponseVersion": null,
+        "RetryAfterMs": null,
+        "Metadata": {
+          "Stage": "boundary",
+          "Operation": "AtenderConsultaDocumentalHttp",
+          "TechnicalCode": null,
+          "TechnicalDetail": null
+        }
+      },
+      "errors": [
+        {
+          "Type": "Validation",
+          "Code": "SOL_CTX_UNAUTHORIZED",
+          "Message": "Debe autenticarse para consultar el contexto.",
+          "UserMessage": "Debe autenticarse para consultar el contexto.",
+          "Field": null
+        }
+      ]
+    }
+  }
+}

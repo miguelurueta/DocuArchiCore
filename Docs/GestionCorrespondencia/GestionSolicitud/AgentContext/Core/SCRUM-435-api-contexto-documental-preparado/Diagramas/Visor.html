@@ -1,0 +1,25 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>SCRUM-435 Diagramas</title><style>body{margin:0;font-family:Arial;color:#172940;background:#f4f6fa}header{padding:16px;background:white}button,select,input{padding:6px;margin:4px}#stage{height:83vh;overflow:auto;background:white;border:1px solid #ccd5e0}#diagram{max-width:none;display:block;margin:16px}label{white-space:nowrap}</style><header><h2>SCRUM-435: API de contexto documental preparado</h2><select id="selection"><option value="01-Casos-De-Uso">01-Casos-De-Uso</option>
+<option value="02-Secuencia">02-Secuencia</option>
+<option value="05-Lectura-Preparada">05-Lectura-Preparada</option>
+<option value="06-Lector-Comun">06-Lector-Comun</option>
+<option value="07-Preparacion-De-Referencias">07-Preparacion-De-Referencias</option>
+<option value="03-Estados">03-Estados</option>
+<option value="04-Clases">04-Clases</option>
+<option value="08-Clases-SolicitudDocumentalContextServiceCo">08-Clases-SolicitudDocumentalContextServiceCo</option>
+<option value="09-Clases-FronteraHttpSolicitudDocumental">09-Clases-FronteraHttpSolicitudDocumental</option>
+<option value="10-Clases-ResultadoAutorizacionSolicitudDocum">10-Clases-ResultadoAutorizacionSolicitudDocum</option>
+<option value="11-Clases-SolicitudDocumentalContextRequestDt">11-Clases-SolicitudDocumentalContextRequestDt</option>
+<option value="12-Clases-SolicitudDocumentalContextResponseD">12-Clases-SolicitudDocumentalContextResponseD</option>
+<option value="13-Clases-SolicitudDocumentContextDto">13-Clases-SolicitudDocumentContextDto</option>
+<option value="14-Clases-SolicitudDocumentContextLimitsDto">14-Clases-SolicitudDocumentContextLimitsDto</option>
+<option value="15-Clases-SolicitudDocumentFragmentDto">15-Clases-SolicitudDocumentFragmentDto</option>
+<option value="16-Clases-IStorageProcessingTextQueryReposito">16-Clases-IStorageProcessingTextQueryReposito</option>
+<option value="17-Clases-ISolicitudDocumentalContextIndexRep">17-Clases-ISolicitudDocumentalContextIndexRep</option>
+<option value="18-Clases-IStorageProcessingPreparedTextReadS">18-Clases-IStorageProcessingPreparedTextReadS</option>
+<option value="19-Clases-ConsultaContextoPreparadoSolicitudS">19-Clases-ConsultaContextoPreparadoSolicitudS</option>
+<option value="20-Clases-ISolicitudDocumentalExtractionServi">20-Clases-ISolicitudDocumentalExtractionServi</option>
+<option value="21-Clases-ISolicitudDocumentalContextIndexing">21-Clases-ISolicitudDocumentalContextIndexing</option>
+<option value="22-Clases-InventarioContextoSolicitud">22-Clases-InventarioContextoSolicitud</option>
+<option value="23-Clases-ISolicitudDocumentalConsultaAdapter">23-Clases-ISolicitudDocumentalConsultaAdapter</option>
+<option value="24-Clases-SolicitudDocumentalContextErrorResp">24-Clases-SolicitudDocumentalContextErrorResp</option>
+<option value="25-Clases-ISolicitudDocumentalContextService">25-Clases-ISolicitudDocumentalContextService</option></select><button id="minus">−</button><label>Zoom <input id="zoom" type="number" value="100" min="10" max="300" step="10">%</label><button id="plus">+</button><button id="fit">Ajustar ancho</button><a id="svg" download>SVG</a> <a id="png" download>PNG</a><p>Vistas separadas por responsabilidad y tabla. Usa zoom y desplazamiento para leer atributos y operaciones. La secuencia HTTP representa la API existente de metadata; la lectura preparada es interna.</p></header><div id="stage"><img id="diagram" alt="Diagrama de persistencia"></div><script>const image=document.getElementById('diagram'),zoom=document.getElementById('zoom'),selection=document.getElementById('selection'),stage=document.getElementById('stage');function resize(){image.style.width=image.naturalWidth*Number(zoom.value)/100+'px'}function select(){image.src='Exportados/'+selection.value+'.svg';document.getElementById('svg').href=image.src;document.getElementById('png').href='Exportados/'+selection.value+'.png'}image.onload=resize;selection.onchange=select;zoom.oninput=resize;document.getElementById('plus').onclick=()=>{zoom.value=Math.min(300,Number(zoom.value)+10);resize()};document.getElementById('minus').onclick=()=>{zoom.value=Math.max(10,Number(zoom.value)-10);resize()};document.getElementById('fit').onclick=()=>{zoom.value=Math.max(10,Math.min(300,Math.floor((stage.clientWidth-40)/image.naturalWidth*100)));resize()};select();</script></html>

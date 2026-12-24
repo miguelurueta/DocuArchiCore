@@ -1,0 +1,273 @@
+[
+  {
+    "name": "office",
+    "exitCode": 0,
+    "result": {
+      "status": "passed",
+      "issue": "SCRUM-434",
+      "cases": [
+        {
+          "name": "real_existing_common_result",
+          "status": "passed"
+        },
+        {
+          "name": "limited_prepared_read",
+          "status": "passed"
+        },
+        {
+          "name": "real_cas_revision_change_discards_output",
+          "status": "passed",
+          "errorCode": "SOLICITUD_CONTEXTO_REVISION_CONFLICTO"
+        }
+      ],
+      "documents": 1,
+      "fragments": 1,
+      "characters": 2717,
+      "aggregateState": "ready",
+      "originalContextId": 38,
+      "scope": "scrum433-e2ed-8b764953bd2d40b7902b9ea063a91dd4",
+      "normalLoginTokenValidated": true,
+      "mocks": false,
+      "newJobs": 0,
+      "newOcr": false,
+      "ddlExecuted": false,
+      "preparedReadPersisted": false,
+      "backgroundIndexProjectionWritten": true,
+      "contextRevisionAfterPureRead": 11,
+      "publicPreparedHttpEndpointIntegrated": false,
+      "sqlOracleValidated": true
+    },
+    "publicHttp": {
+      "status": "passed",
+      "documents": 1,
+      "fragments": 1,
+      "state": "ready",
+      "characters": 2717,
+      "requests": 6,
+      "tablesUnchanged": true,
+      "emptyExistingContextVerified": false,
+      "publicHttpComparedWithCommonText": true,
+      "normalLogin": true,
+      "syntheticJwt": false,
+      "mocks": false
+    }
+  },
+  {
+    "name": "ocr-multipagina",
+    "exitCode": 0,
+    "result": {
+      "status": "passed",
+      "issue": "SCRUM-434",
+      "cases": [
+        {
+          "name": "real_existing_common_result",
+          "status": "passed"
+        },
+        {
+          "name": "limited_prepared_read",
+          "status": "passed"
+        },
+        {
+          "name": "two_real_contexts_share_extraction",
+          "status": "passed",
+          "firstContextId": 39,
+          "secondContextId": 46
+        },
+        {
+          "name": "real_cas_revision_change_discards_output",
+          "status": "passed",
+          "errorCode": "SOLICITUD_CONTEXTO_REVISION_CONFLICTO"
+        },
+        {
+          "name": "real_reference_from_other_document_rejected",
+          "status": "passed",
+          "errorCode": "STORAGE_PROCESSING_PREPARED_REFERENCE_INVALID"
+        }
+      ],
+      "documents": 2,
+      "fragments": 5,
+      "characters": 10906,
+      "aggregateState": "ready",
+      "originalContextId": 39,
+      "scope": "scrum433-e2ed-172d39c9f6064942a1df06a2a7860a3c",
+      "normalLoginTokenValidated": true,
+      "mocks": false,
+      "newJobs": 0,
+      "newOcr": false,
+      "ddlExecuted": false,
+      "preparedReadPersisted": false,
+      "backgroundIndexProjectionWritten": true,
+      "contextRevisionAfterPureRead": 11,
+      "publicPreparedHttpEndpointIntegrated": false,
+      "sqlOracleValidated": true
+    },
+    "publicHttp": {
+      "status": "passed",
+      "documents": 2,
+      "fragments": 5,
+      "state": "ready",
+      "characters": 10906,
+      "requests": 7,
+      "tablesUnchanged": true,
+      "emptyExistingContextVerified": false,
+      "publicHttpComparedWithCommonText": true,
+      "normalLogin": true,
+      "syntheticJwt": false,
+      "mocks": false
+    }
+  },
+  {
+    "name": "multiarchivo",
+    "exitCode": 0,
+    "result": {
+      "status": "passed",
+      "issue": "SCRUM-434",
+      "cases": [
+        {
+          "name": "real_existing_common_result",
+          "status": "passed"
+        },
+        {
+          "name": "limited_prepared_read",
+          "status": "passed"
+        },
+        {
+          "name": "real_cas_revision_change_discards_output",
+          "status": "passed",
+          "errorCode": "SOLICITUD_CONTEXTO_REVISION_CONFLICTO"
+        },
+        {
+          "name": "real_reference_from_other_document_rejected",
+          "status": "passed",
+          "errorCode": "STORAGE_PROCESSING_PREPARED_REFERENCE_INVALID"
+        }
+      ],
+      "documents": 2,
+      "fragments": 4,
+      "characters": 1051,
+      "aggregateState": "partial",
+      "originalContextId": 43,
+      "scope": "scrum433-e2ed-3669a2ee26ff4bb59d365952eb5b1573",
+      "normalLoginTokenValidated": true,
+      "mocks": false,
+      "newJobs": 0,
+      "newOcr": false,
+      "ddlExecuted": false,
+      "preparedReadPersisted": false,
+      "backgroundIndexProjectionWritten": true,
+      "contextRevisionAfterPureRead": 14,
+      "publicPreparedHttpEndpointIntegrated": false,
+      "sqlOracleValidated": true
+    },
+    "publicHttp": {
+      "status": "passed",
+      "documents": 2,
+      "fragments": 4,
+      "state": "partial",
+      "characters": 1051,
+      "requests": 6,
+      "tablesUnchanged": true,
+      "emptyExistingContextVerified": false,
+      "publicHttpComparedWithCommonText": true,
+      "normalLogin": true,
+      "syntheticJwt": false,
+      "mocks": false
+    }
+  },
+  {
+    "name": "office-fallido",
+    "exitCode": 0,
+    "result": {
+      "status": "passed",
+      "issue": "SCRUM-434",
+      "cases": [
+        {
+          "name": "real_existing_common_result",
+          "status": "passed"
+        },
+        {
+          "name": "limited_prepared_read",
+          "status": "passed"
+        }
+      ],
+      "documents": 1,
+      "fragments": 0,
+      "characters": 0,
+      "aggregateState": "failed",
+      "originalContextId": 37,
+      "scope": "scrum433-e2ed-d669c4328fa14684b5933013363fd9d7",
+      "normalLoginTokenValidated": true,
+      "mocks": false,
+      "newJobs": 0,
+      "newOcr": false,
+      "ddlExecuted": false,
+      "preparedReadPersisted": false,
+      "backgroundIndexProjectionWritten": true,
+      "contextRevisionAfterPureRead": 4,
+      "publicPreparedHttpEndpointIntegrated": false,
+      "sqlOracleValidated": true
+    },
+    "publicHttp": {
+      "status": "passed",
+      "documents": 1,
+      "fragments": 0,
+      "state": "failed",
+      "characters": 0,
+      "requests": 6,
+      "tablesUnchanged": true,
+      "emptyExistingContextVerified": false,
+      "publicHttpComparedWithCommonText": true,
+      "normalLogin": true,
+      "syntheticJwt": false,
+      "mocks": false
+    }
+  },
+  {
+    "name": "resultado-ausente-excluido",
+    "exitCode": 0,
+    "result": {
+      "status": "passed",
+      "issue": "SCRUM-434",
+      "cases": [
+        {
+          "name": "real_existing_common_result",
+          "status": "passed"
+        },
+        {
+          "name": "limited_prepared_read",
+          "status": "passed"
+        }
+      ],
+      "documents": 2,
+      "fragments": 0,
+      "characters": 0,
+      "aggregateState": "partial",
+      "originalContextId": 45,
+      "scope": "scrum433-e2ed-8b764953bd2d40b7902b9ea063a91dd4",
+      "normalLoginTokenValidated": true,
+      "mocks": false,
+      "newJobs": 0,
+      "newOcr": false,
+      "ddlExecuted": false,
+      "preparedReadPersisted": false,
+      "backgroundIndexProjectionWritten": true,
+      "contextRevisionAfterPureRead": 3,
+      "publicPreparedHttpEndpointIntegrated": false,
+      "sqlOracleValidated": true
+    },
+    "publicHttp": {
+      "status": "passed",
+      "documents": 2,
+      "fragments": 0,
+      "state": "partial",
+      "characters": 0,
+      "requests": 6,
+      "tablesUnchanged": true,
+      "emptyExistingContextVerified": false,
+      "publicHttpComparedWithCommonText": true,
+      "normalLogin": true,
+      "syntheticJwt": false,
+      "mocks": false
+    }
+  }
+]

@@ -1,0 +1,90 @@
+{
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-24T00:04:41.129Z",
+  "members": [
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/ConsultaContextoPreparadoSolicitudService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.IConsultaContextoPreparadoSolicitudService.ConsultarContextoPreparadoSolicitudAsync`0(:SolicitudDocumentalContextRequestDto?,:ClaimsPrincipal,:string,:CancellationToken)",
+      "sourceHash": "8d056703105bc25316c41ddaa089f2492af1568cebf3e322fd81c9f4ba4102e0",
+      "status": "passed",
+      "explanation": "Nombre español con verbo/objeto y Async; interfaz y método coinciden en DTO nullable, ClaimsPrincipal, requestId y cancelación. XML describe sobre preparado limitado y errores. Cuerpo llama al lector existente, mantiene precedencia de metadata, cancela sin convertir a éxito/empty y conserva causa al proyectar fallo con fábrica compartida. No escribe ni prepara documentos."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/ConsultaContextoPreparadoSolicitudService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.ConsultaContextoPreparadoSolicitudService.primary(:ISolicitudDocumentalExtractionService,:SolicitudDocumentalContextErrorResponseFactory,:ILogger<ConsultaContextoPreparadoSolicitudService>)",
+      "sourceHash": "b4c4ed5c1840c148c24188fb2d0fce9251ef1b0808b342fe2de4d746efeaffe7",
+      "status": "passed",
+      "explanation": "Constructor primario recibe extraccion,errores,logger y XML documenta cada dependencia real. No inyecta el propio servicio de metadata inversamente: facade->lector->metadata, composición scoped sin ciclo acreditada por DI."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/ConsultaContextoPreparadoSolicitudService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.ConsultaContextoPreparadoSolicitudService.ConsultarContextoPreparadoSolicitudAsync`0(:SolicitudDocumentalContextRequestDto?,:ClaimsPrincipal,:string,:CancellationToken)",
+      "sourceHash": "20c07206bca41a5961d036cdf36f5ed80821831b1ac1e795eb018b5364b09f4d",
+      "status": "passed",
+      "explanation": "Nombre español con verbo/objeto y Async; interfaz y método coinciden en DTO nullable, ClaimsPrincipal, requestId y cancelación. XML describe sobre preparado limitado y errores. Cuerpo llama al lector existente, mantiene precedencia de metadata, cancela sin convertir a éxito/empty y conserva causa al proyectar fallo con fábrica compartida. No escribe ni prepara documentos."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/ConsultaContextoPreparadoSolicitudService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.ConsultaContextoPreparadoSolicitudService.ObtenerUsuarioCorrelacionSolicitud`0(:ClaimsPrincipal)",
+      "sourceHash": "f2af03f92ab86261cc6dc0034ec94f4da53d40c2c690981939cb1697708b64a4",
+      "status": "passed",
+      "explanation": "Nombre expresa propósito de correlación; devuelve claim usuarioid único positivo o cero. XML declara que no concede permisos. No reemplaza validaciones del caso de uso de metadata ni usa el body como identidad."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.SolicitudDocumentalExtractionService.LeerReferenciasPreparadasAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:string,:CancellationToken)",
+      "sourceHash": "6cc14cd06209431fed007c9263ea0e7c4389999c479d162543c7de50a55cf78f",
+      "status": "passed",
+      "explanation": "Nombre y XML explican lectura limitada de referencias preparadas. Se inspeccionaron todos los autorizados y revalidación final de inventario/revisión/Sellos; cuenta disponibilidad antes de selección, no lee texto con flag false, conserva metadata, límites/Unicode y sourceFileRef acreditado. Cancelación se propaga. Logging cerrado sin mensaje ni excepción cruda."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.SolicitudDocumentalExtractionService.NormalizarCodigoRegistroPreparado`0(:string)",
+      "sourceHash": "86332455f662804c8f50245cbb6b53840f77595c178a7b588641ec2ea2978d3f",
+      "status": "passed",
+      "explanation": "Nombre español identifica normalización exclusiva del código de registro. Switch de lista cerrada conserva códigos conocidos y convierte desconocidos a SOL_CTX_READ_FAILED; un valor de apariencia sensible no llega a logs. XML incluye parámetro real y retorno controlado."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.SolicitudDocumentalExtractionService.ContarDisponibilidadFuente`0(:SolicitudSourceCoverageDto,:string)",
+      "sourceHash": "1d11ed8002eb5daa5692e7d85ac3788e335349022c70d8d174ff8bcd8beaa415",
+      "status": "passed",
+      "explanation": "Nombre describe incremento exclusivo por fuente autorizada; nueve casos incrementan un contador y el estado desconocido lanza configuración inválida. Método void con XML de cobertura/estado reales. No confunde recorte de salida con preparación de fuente."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.SolicitudDocumentalExtractionService.ConsultarInventarioLecturaAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:string,:CancellationToken)",
+      "sourceHash": "47ef8599b848594efb6d03a3157942e3c9055c8d3448f0cebb2c7ce8cc8b0400",
+      "status": "passed",
+      "explanation": "Nombre y XML describen inventario autorizado reutilizado. Cuerpo conserva Causa disponible, etapa conocida y resultados sin excepción con TechnicalCode admitido; RESULTADO entero positivo o negativo conserva CodigoResultadoListado. No copia TechnicalDetail libre y rechaza respuesta sin inventario interno."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalErrorCatalog.ResolverErrorSolicitud`0(:string)",
+      "sourceHash": "80c3df4976f58ba171f630ff8e22997a7ceaf42a33c55d6ae880af71568168b8",
+      "status": "passed",
+      "explanation": "Nombre español y XML describen catálogo cerrado de código/mensaje/HTTP. Se conserva catálogo previo; conflictos de preparación/revisión/inventario/Sello se traducen409 con SOL_CTX_REFERENCE_CONFLICT, desconocidos500 SOL_CTX_READ_FAILED. No proyecta mensaje de proveedor."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextErrorResponseFactory.CrearErrorSolicitud`0(:string,:string,:string,:Exception?,:int,:long)",
+      "sourceHash": "e7f0705f3e20f02915591833ce79a0715495537ca35e0f1a5c98bda2e88cf62b",
+      "status": "passed",
+      "explanation": "Nombre y XML reflejan construcción del sobre seguro con seis parámetros reales y causa privada. Inspeccionada cadena completa de causas/resultado/secondary, operación prepared-read y diagnóstico conocido/desconocido. Sanitiza detalle controlado antes de respuesta; reutiliza clasificación y log seguro, sin objeto Exception. Pruebas Production observan serialización/correlación."
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextService.EsSolicitudValida`0(:SolicitudDocumentalContextRequestDto?,:string?)",
+      "sourceHash": "81413f8d3f4b71f28610078e10c31b2823f55045cf07ba7e6da338e28210b6f2",
+      "status": "passed",
+      "explanation": "Nombre describe validación funcional previa a negocio tras claims. XML nullable/origen/retorno coincide; nuevo flag URLs true se rechaza conservando reglas RA/WF/respuesta, rangos y precedencia. No renombra ni migra miembros históricos."
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextController.cs:DocuArchi.Api.Controllers.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextController.primary(:IConsultaContextoPreparadoSolicitudService)",
+      "sourceHash": "9e5eece2247deb032a98ad6e1c9e0aea3b92c3c12ce817159c0422e2f88edda3",
+      "status": "passed",
+      "explanation": "Constructor conserva nombre de clase y XML; parámetro real es IConsultaContextoPreparadoSolicitudService. Solo inyecta dependencia y no introduce lógica documental ni SQL en Controller."
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextController.cs:DocuArchi.Api.Controllers.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextController.ConsultarContextoDocumentalSolicitudAsync`0(:SolicitudDocumentalContextRequestDto,:CancellationToken)",
+      "sourceHash": "d47932d77fd5da47a0c05eedb2ff9b99f017a3673b5bb6285a624ab1451e514b",
+      "status": "passed",
+      "explanation": "Acción previa mantiene nombre español, Async, ruta/atributos y contrato compatible. XML actualizado a lectura preparada; cuerpo obtiene correlación desde frontera y llama facade con User/token, devolviendo JsonResult para serialización posterior MVC."
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/DependencyInjection/SolicitudDocumentalContextServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.SolicitudDocumentalContextServiceCollectionExtensions.AgregarContextoDocumentalSolicitud`0(this:IServiceCollection,:IConfiguration)",
+      "sourceHash": "b55d2a711ba9044f2fd61ae9c000e7d0ace48bf27805382fd774028006ae1e9e",
+      "status": "passed",
+      "explanation": "Nombre español con responsabilidad modular; XML servicios/configuración/retorno coincide. Se agrega TryAddScoped del facade/interfaz conservando registros previos; DI prueba idempotencia y ausencia de ciclo, sin modificar Program.cs."
+    }
+  ]
+}

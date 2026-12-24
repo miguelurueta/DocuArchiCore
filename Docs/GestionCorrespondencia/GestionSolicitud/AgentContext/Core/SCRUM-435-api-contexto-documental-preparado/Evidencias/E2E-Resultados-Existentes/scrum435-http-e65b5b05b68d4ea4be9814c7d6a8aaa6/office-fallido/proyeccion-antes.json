@@ -1,0 +1,120 @@
+[
+  {
+    "query": "SELECT id,context_key,context_version,context_status,inventory_complete,documents_found FROM ra_contex_solic_context_index WHERE scope_key=@scope ORDER BY id",
+    "parameters": {
+      "scope": "4c8547e69c580dfdfb9841a72a4ec11a91652cf04e929c69485e2a157747d84f"
+    },
+    "rows": [
+      {
+        "id": 37,
+        "context_key": "48e165d3587225a7a3e172efb95a0a5dec06de5d96c61fea7f06e33cbe789e99",
+        "context_version": 3,
+        "context_status": "failed",
+        "inventory_complete": 1,
+        "documents_found": 1
+      }
+    ]
+  },
+  {
+    "query": "SELECT d.id,d.context_id,d.id_documento,d.source_key,d.source_version,d.extraction_ref,d.extraction_status,d.fragment_count FROM ra_contex_solic_document_index d JOIN ra_contex_solic_context_index c ON c.id=d.context_id WHERE c.scope_key=@scope ORDER BY d.id",
+    "parameters": {
+      "scope": "4c8547e69c580dfdfb9841a72a4ec11a91652cf04e929c69485e2a157747d84f"
+    },
+    "rows": [
+      {
+        "id": 60,
+        "context_id": 37,
+        "id_documento": 8019,
+        "source_key": "19fd25fa9dd647964bad06b3674931825045403165fe91322223340f6bda932a",
+        "source_version": "58b020114134764dff76549c299a0a2b87913285f3c293f3b55f94af9ef89b5d",
+        "extraction_ref": "d1d7dbc37601c4c2209c3f15d0845774e7cd12fdcfb412f611e6959c7b3f001d",
+        "extraction_status": "failed",
+        "fragment_count": 0
+      }
+    ]
+  },
+  {
+    "query": "SELECT f.id,f.document_context_id,f.fragment_id,f.extraction_ref,f.source_file_ref,f.page_number,f.selection_order FROM ra_contex_solic_document_fragment f JOIN ra_contex_solic_document_index d ON d.id=f.document_context_id JOIN ra_contex_solic_context_index c ON c.id=d.context_id WHERE c.scope_key=@scope ORDER BY f.id",
+    "parameters": {
+      "scope": "4c8547e69c580dfdfb9841a72a4ec11a91652cf04e929c69485e2a157747d84f"
+    },
+    "rows": []
+  },
+  {
+    "query": "SELECT id,context_id,document_context_id,event_type,event_status,event_key FROM ra_contex_solic_document_event WHERE scope_key=@scope ORDER BY id",
+    "parameters": {
+      "scope": "4c8547e69c580dfdfb9841a72a4ec11a91652cf04e929c69485e2a157747d84f"
+    },
+    "rows": [
+      {
+        "id": 282,
+        "context_id": 37,
+        "document_context_id": 60,
+        "event_type": "association",
+        "event_status": "processed",
+        "event_key": "acdbe37ac0f3cdd2903708f1a208985f5b2908c45fd174d0da5b2f7ac9b5c7e1"
+      },
+      {
+        "id": 283,
+        "context_id": 37,
+        "document_context_id": null,
+        "event_type": "projection",
+        "event_status": "processed",
+        "event_key": "2661617be7e594999f13dc87a4a6280571a656f0fca911933b03c83a371121b0"
+      },
+      {
+        "id": 284,
+        "context_id": 37,
+        "document_context_id": null,
+        "event_type": "solicitud-reconcile",
+        "event_status": "processing",
+        "event_key": "33c09b1d4fa3a4e345964754c6cf1eb053e6726795c0c41f1757774e2a7da2b9"
+      },
+      {
+        "id": 414,
+        "context_id": 37,
+        "document_context_id": 60,
+        "event_type": "association",
+        "event_status": "processed",
+        "event_key": "91c1fe3b3447a7b425ad80991436b63ff7669784117b92d8b4bc14e3fbe0f963"
+      },
+      {
+        "id": 415,
+        "context_id": 37,
+        "document_context_id": null,
+        "event_type": "projection",
+        "event_status": "processed",
+        "event_key": "fceb6bffa0510c6ec95fbfabca5e04ac49eaba8fde9cbde9ede385ef66954c97"
+      },
+      {
+        "id": 440,
+        "context_id": 37,
+        "document_context_id": 60,
+        "event_type": "association",
+        "event_status": "processed",
+        "event_key": "2e8ed8bcc6f3ca2fdb5aeb086f3ad9b4eda3f6dfca396394ba56eaacb8fd01fe"
+      },
+      {
+        "id": 441,
+        "context_id": 37,
+        "document_context_id": null,
+        "event_type": "projection",
+        "event_status": "processed",
+        "event_key": "8382935d8027f8b8e804a68033d25f3a6d04e41e4409ae333f9db2363fac1f82"
+      }
+    ]
+  },
+  {
+    "query": "SELECT id,revision,cursor_json FROM ra_contex_solic_checkpoint WHERE scope_key=@scope ORDER BY id",
+    "parameters": {
+      "scope": "4c8547e69c580dfdfb9841a72a4ec11a91652cf04e929c69485e2a157747d84f"
+    },
+    "rows": [
+      {
+        "id": 23,
+        "revision": 3,
+        "cursor_json": "{\"Cursor\":3}"
+      }
+    ]
+  }
+]

@@ -1,13 +1,23 @@
 # Pruebas SCRUM-435
 
-## Checkpoint previo a E2E
+Regresión: **229 aprobadas,0 fallidas,1 omitida**. La omitida es la guarda MySQL genérica no habilitada en esta regresión; no se acredita como PASS. El subconjunto HTTP Production usa TestServer y dobles de persistencia/lector para inyectar errores: es regresión, no E2E real. [TRX](Evidencias/Pruebas-Locales/scrum435-regresion-entregada.trx), [comandos/resultados](Evidencias/Pruebas-Locales/resultados.json).
 
-Regresión local real ejecutada:228 aprobadas,0 fallidas,1 omitida (guarda de integración MySQL genérica; no se declara aprobada). Incluye HTTP Production con TestServer y repositorios doblados, contrato, errores, lector preparado y persistencia. Estas pruebas no son la E2E sobre datos reales.
+E2E real reutilizada de SCRUM-434/433 con login normal, API Production local y MySQL DocuArchi. Cinco casos aprobados por HTTP preparado con comparación de documentos/fragmentos/cobertura/límites/estado frente al frame productivo/oráculo SQL. No se producen nuevos jobs/OCR/DDL. [Cinco resultados](Evidencias/Resumen-Cinco-E2E.md), [corrida](Evidencias/E2E-Resultados-Existentes/scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6/resultado.json), [entradas/salidas HTTP reales](Evidencias/E2E-Resultados-Existentes/scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6/intercambios-http.json).
 
-Resultado local: .tmp/scrum435-pruebas/scrum435-regresion-pre-e2e.trx y .tmp/scrum435-regresion-pre-e2e.log. El checkout administrado de Api usa un mapeo local de ProjectReference para compilar las mismas dependencias reales; los proyectos productivos no cambian. Se conserva el intento inicial fallido por referencias hermanas ausentes, así como fallos de las pruebas corregidos: doble de identidad sensible a mayúsculas, secuencia agotada por revalidación y pérdida de RESULTADO_55 sin excepción.
+| Escenario | Resultado | Documentos | Fragmentos | Caracteres | Estado |
+|---|---|---|---|---|---|
+| office | passed | 1 | 1 | 2717 | ready |
+| ocr-multipagina | passed | 2 | 5 | 10906 | ready |
+| multiarchivo | passed | 2 | 4 | 1051 | partial |
+| office-fallido | passed | 1 | 0 | 0 | failed |
+| resultado-ausente-excluido | passed | 2 | 0 | 0 | partial |
 
-## E2E existente seleccionada
+Office/OCR/multiarchivo acreditan texto real común. Office fallido y resultado ausente/excluido acreditan estados sin inventar contenido. La E2E verifica flags, límites, errores400/401, procedencia y OpenAPI con defaults. Cada caso conserva http-prepared-default.json, http-oraculo-comparacion.json y http-tablas-antes/despues.json. La lectura HTTP no modifica las filas observadas; el frame del indexador existente escribe sus cinco tablas propias y conserva proyeccion-antes/despues.json. No se mutaron permisos durante esta corrida.
 
-Inventario ejecutado antes de implementar: npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope solicitud --format json. El inventario genérico no enumera todos los runners por convención; se inspeccionaron también los runners431/433/434 y las pruebas.NET relacionadas.
+El frame interno conserva etiquetas históricas SCRUM-434/publicPreparedHttpEndpointIntegrated=false porque sigue siendo interno. La propiedad publicHttp y el resultado general del runner435 acreditan la integración HTTP efectivamente probada; no se cambian etiquetas históricas para simular cobertura.
 
-Se extiende Tools/e2e-agent/run-scrum434-existing-results.cjs con --scrum435 y Tools/e2e-agent/src/scrum435PreparedHttpChecks.cjs. Reutiliza login normal, MySQL/DocuArchi local, fixtures y frame433/434 reales. El modo435 añadirá comparación del JSON HTTP con el texto verificado por el oráculo SQL, controles, errores, OpenAPI y tablas antes/después. No se ha ejecutado aún en este checkpoint; un dry-run solo valida el plan y no es evidencia de E2E.
+Los originales íntegros con OCR/Office permanecen en .tmp/p435/14c7d6a8aaa6, por caso http-1-prepared-default.json y driver/salida-adaptador.json. Las copias versionables ocultan text explícitamente y eliminan credenciales/JWT; IDs/páginas/longitudes/SHA256 del oráculo son verificables. No se trata de ejemplos.
+
+El caso adicional empty sigue pendiente. Candidato respuesta767/radicado2600466700160 devolvió403 GD_DOCUMENT_CONTEXT_FORBIDDEN por pertenencia de radicador; el intento fallido se conserva y no se convierte en200 ni se modifican datos para forzarlo. [Intento real](Evidencias/E2E-Resultados-Existentes/scrum435-http-f3d6897eeb134a11b345007f206a0131/office/http-empty-existing-context.json). La consulta posterior de radicados del actor sin documentos no encontró candidatos.
+
+Las aserciones de regresión cubren nueve estados, cobertura exclusiva con documentos no autorizados, flags sin invocar lector, límites/Unicode/token estimado, resumen null/página null, código desconocido, causas SQL/timeout, resultados fallidos sin excepción ±55, fallos secundarios, sanitización/correlación/logs sin excepción cruda, cancelación y composición DI sin ciclo. La reconstrucción local de siete repos concluyó con exit0; CI propio y reconstrucción remota final se acreditan al publicar, no por estos resultados locales.

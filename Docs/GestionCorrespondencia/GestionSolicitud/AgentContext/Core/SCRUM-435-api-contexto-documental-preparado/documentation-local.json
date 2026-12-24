@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "qualityPolicy": "radiografia-v1",
+  "repositories": [
+    {
+      "name": "MiApp.Services",
+      "include": [
+        "Service/GestionCorrespondencia/GestionSolicitud/AgentContext/InventarioContextoSolicitud.cs",
+        "Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalConsultaAdapter.cs",
+        "Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs",
+        "Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs",
+        "Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs",
+        "Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs",
+        "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPreparedTextReadService.cs",
+        "Service/GestionCorrespondencia/GestionSolicitud/AgentContext/ConsultaContextoPreparadoSolicitudService.cs"
+      ],
+      "exclude": [],
+      "context": [],
+      "references": [
+        ".tmp/scrum435-doc-refs/Dapper.dll",
+        ".tmp/scrum435-doc-refs/DocuArchi.Api.dll",
+        ".tmp/scrum435-doc-refs/DocuArchiCore.Abstractions.dll",
+        ".tmp/scrum435-doc-refs/itext.commons.dll",
+        ".tmp/scrum435-doc-refs/itext.io.dll",
+        ".tmp/scrum435-doc-refs/itext.kernel.dll",
+        ".tmp/scrum435-doc-refs/MiApp.DTOs.dll",
+        ".tmp/scrum435-doc-refs/MiApp.Models.dll",
+        ".tmp/scrum435-doc-refs/MiApp.Repository.dll",
+        ".tmp/scrum435-doc-refs/MiApp.Services.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Authorization.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Authorization.Policy.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Http.Abstractions.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Http.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Http.Features.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.Extensions.Configuration.Abstractions.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.Extensions.Logging.Abstractions.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.Extensions.Options.dll",
+        ".tmp/scrum435-doc-refs/MySql.Data.dll",
+        ".tmp/scrum435-doc-refs/Newtonsoft.Json.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.Extensions.Hosting.Abstractions.dll"
+      ],
+      "globalUsings": [
+        "System",
+        "System.Collections.Generic",
+        "System.Linq",
+        "System.Threading",
+        "System.Threading.Tasks",
+        "Microsoft.Extensions.Configuration",
+        "Microsoft.Extensions.DependencyInjection"
+      ],
+      "defines": [
+        "NET10_0",
+        "NET10_0_OR_GREATER"
+      ]
+    },
+    {
+      "name": "DocuArchi.Api",
+      "include": [
+        "Controllers/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextController.cs",
+        "Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/FronteraHttpSolicitudDocumental.cs",
+        "Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/ResultadoAutorizacionSolicitudDocumental.cs",
+        "Infrastructure/DependencyInjection/SolicitudDocumentalContextServiceCollectionExtensions.cs"
+      ],
+      "exclude": [],
+      "context": [],
+      "references": [
+        ".tmp/scrum435-doc-refs/Dapper.dll",
+        ".tmp/scrum435-doc-refs/DocuArchi.Api.dll",
+        ".tmp/scrum435-doc-refs/DocuArchiCore.Abstractions.dll",
+        ".tmp/scrum435-doc-refs/itext.commons.dll",
+        ".tmp/scrum435-doc-refs/itext.io.dll",
+        ".tmp/scrum435-doc-refs/itext.kernel.dll",
+        ".tmp/scrum435-doc-refs/MiApp.DTOs.dll",
+        ".tmp/scrum435-doc-refs/MiApp.Models.dll",
+        ".tmp/scrum435-doc-refs/MiApp.Repository.dll",
+        ".tmp/scrum435-doc-refs/MiApp.Services.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Authorization.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Authorization.Policy.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Http.Abstractions.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Http.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Http.Features.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.Extensions.Configuration.Abstractions.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.Extensions.Logging.Abstractions.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.Extensions.Options.dll",
+        ".tmp/scrum435-doc-refs/MySql.Data.dll",
+        ".tmp/scrum435-doc-refs/Newtonsoft.Json.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.Extensions.Hosting.Abstractions.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Mvc.Core.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Mvc.Abstractions.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Authentication.Abstractions.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Authentication.Core.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Routing.Abstractions.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Routing.dll"
+      ],
+      "globalUsings": [
+        "System",
+        "System.Collections.Generic",
+        "System.Linq",
+        "System.Threading",
+        "System.Threading.Tasks",
+        "Microsoft.Extensions.Configuration",
+        "Microsoft.Extensions.DependencyInjection",
+        "Microsoft.Extensions.Hosting",
+        "Microsoft.Extensions.Logging",
+        "Microsoft.AspNetCore.Http"
+      ],
+      "defines": [
+        "NET10_0",
+        "NET10_0_OR_GREATER"
+      ]
+    },
+    {
+      "name": "MiApp.Repository",
+      "include": [
+        "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryRepository.cs",
+        "Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextIndexRepository.cs"
+      ],
+      "exclude": [],
+      "context": [
+        "Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/PersistenciaContextoSolicitud.cs"
+      ],
+      "references": [
+        ".tmp/scrum435-doc-refs/Dapper.dll",
+        ".tmp/scrum435-doc-refs/DocuArchi.Api.dll",
+        ".tmp/scrum435-doc-refs/DocuArchiCore.Abstractions.dll",
+        ".tmp/scrum435-doc-refs/itext.commons.dll",
+        ".tmp/scrum435-doc-refs/itext.io.dll",
+        ".tmp/scrum435-doc-refs/itext.kernel.dll",
+        ".tmp/scrum435-doc-refs/MiApp.DTOs.dll",
+        ".tmp/scrum435-doc-refs/MiApp.Models.dll",
+        ".tmp/scrum435-doc-refs/MiApp.Repository.dll",
+        ".tmp/scrum435-doc-refs/MiApp.Services.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Authorization.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Authorization.Policy.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Http.Abstractions.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Http.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Http.Features.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.Extensions.Configuration.Abstractions.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.Extensions.Logging.Abstractions.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.Extensions.Options.dll",
+        ".tmp/scrum435-doc-refs/MySql.Data.dll",
+        ".tmp/scrum435-doc-refs/Newtonsoft.Json.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.Extensions.Hosting.Abstractions.dll"
+      ],
+      "globalUsings": [
+        "System",
+        "System.Collections.Generic",
+        "System.Linq",
+        "System.Threading",
+        "System.Threading.Tasks",
+        "Microsoft.Extensions.Configuration",
+        "Microsoft.Extensions.DependencyInjection"
+      ],
+      "defines": [
+        "NET10_0",
+        "NET10_0_OR_GREATER"
+      ]
+    },
+    {
+      "name": "MiApp.DTOs",
+      "include": [
+        "DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextRequestDto.cs",
+        "DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextResponseDto.cs",
+        "DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentContextDto.cs",
+        "DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentContextLimitsDto.cs",
+        "DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentFragmentDto.cs"
+      ],
+      "exclude": [],
+      "context": [],
+      "references": [
+        ".tmp/scrum435-doc-refs/Dapper.dll",
+        ".tmp/scrum435-doc-refs/DocuArchi.Api.dll",
+        ".tmp/scrum435-doc-refs/DocuArchiCore.Abstractions.dll",
+        ".tmp/scrum435-doc-refs/itext.commons.dll",
+        ".tmp/scrum435-doc-refs/itext.io.dll",
+        ".tmp/scrum435-doc-refs/itext.kernel.dll",
+        ".tmp/scrum435-doc-refs/MiApp.DTOs.dll",
+        ".tmp/scrum435-doc-refs/MiApp.Models.dll",
+        ".tmp/scrum435-doc-refs/MiApp.Repository.dll",
+        ".tmp/scrum435-doc-refs/MiApp.Services.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Authorization.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Authorization.Policy.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Http.Abstractions.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Http.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.AspNetCore.Http.Features.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.Extensions.Configuration.Abstractions.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.Extensions.Logging.Abstractions.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.Extensions.Options.dll",
+        ".tmp/scrum435-doc-refs/MySql.Data.dll",
+        ".tmp/scrum435-doc-refs/Newtonsoft.Json.dll",
+        ".tmp/scrum435-doc-refs/Microsoft.Extensions.Hosting.Abstractions.dll"
+      ],
+      "globalUsings": [
+        "System",
+        "System.Collections.Generic",
+        "System.Linq",
+        "System.Threading",
+        "System.Threading.Tasks",
+        "Microsoft.Extensions.Configuration",
+        "Microsoft.Extensions.DependencyInjection"
+      ],
+      "defines": [
+        "NET10_0",
+        "NET10_0_OR_GREATER"
+      ]
+    }
+  ],
+  "contract": "diagram-contract.json",
+  "inventory": "04-Funciones.md",
+  "useCaseDocument": "02-Modelo-De-Requerimientos.md",
+  "requiredUseCases": [
+    "UC-01",
+    "UC-02",
+    "UC-03",
+    "UC-04",
+    "UC-05",
+    "UC-06"
+  ],
+  "requiredDocuments": [
+    "01-Resumen.md",
+    "02-Modelo-De-Requerimientos.md",
+    "03-Cambios-Tecnicos.md",
+    "04-Funciones.md",
+    "04-Funciones-Resumen.md",
+    "05-Contratos-Api.md",
+    "06-Documento-Tecnico-Frontend.md",
+    "07-Pruebas.md",
+    "08-Observabilidad.md",
+    "09-Riesgos-Y-Compatibilidad.md",
+    "Diagramas/Flujo-Tecnico-Operacion.txt"
+  ],
+  "requiredDiagrams": [
+    "Diagramas/01-Casos-De-Uso.md",
+    "Diagramas/02-Secuencia.md",
+    "Diagramas/05-Lectura-Preparada.md",
+    "Diagramas/06-Lector-Comun.md",
+    "Diagramas/07-Preparacion-De-Referencias.md",
+    "Diagramas/03-Estados.md",
+    "Diagramas/04-Clases.md",
+    "Diagramas/08-Clases-SolicitudDocumentalContextServiceCo.md",
+    "Diagramas/09-Clases-FronteraHttpSolicitudDocumental.md",
+    "Diagramas/10-Clases-ResultadoAutorizacionSolicitudDocum.md",
+    "Diagramas/11-Clases-SolicitudDocumentalContextRequestDt.md",
+    "Diagramas/12-Clases-SolicitudDocumentalContextResponseD.md",
+    "Diagramas/13-Clases-SolicitudDocumentContextDto.md",
+    "Diagramas/14-Clases-SolicitudDocumentContextLimitsDto.md",
+    "Diagramas/15-Clases-SolicitudDocumentFragmentDto.md",
+    "Diagramas/16-Clases-IStorageProcessingTextQueryReposito.md",
+    "Diagramas/17-Clases-ISolicitudDocumentalContextIndexRep.md",
+    "Diagramas/18-Clases-IStorageProcessingPreparedTextReadS.md",
+    "Diagramas/19-Clases-ConsultaContextoPreparadoSolicitudS.md",
+    "Diagramas/20-Clases-ISolicitudDocumentalExtractionServi.md",
+    "Diagramas/21-Clases-ISolicitudDocumentalContextIndexing.md",
+    "Diagramas/22-Clases-InventarioContextoSolicitud.md",
+    "Diagramas/23-Clases-ISolicitudDocumentalConsultaAdapter.md",
+    "Diagramas/24-Clases-SolicitudDocumentalContextErrorResp.md",
+    "Diagramas/25-Clases-ISolicitudDocumentalContextService.md"
+  ]
+}

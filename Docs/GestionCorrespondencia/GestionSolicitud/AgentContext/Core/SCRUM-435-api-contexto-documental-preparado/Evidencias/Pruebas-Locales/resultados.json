@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "regression": {
+    "passed": 229,
+    "failed": 0,
+    "skipped": 1,
+    "total": 230
+  },
+  "skipped": "Guarda MySQL genérica no habilitada en regresión; no se cuenta aprobada.",
+  "commands": [
+    "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -p:SatelliteRoot=D:/imagenesda/GestorDocumental/DocuArchiCore --filter \"FullyQualifiedName~SolicitudDocumental|FullyQualifiedName~SolicitudContextoPersistencia|FullyQualifiedName~DisponibilidadPersistida|FullyQualifiedName~StorageProcessingPreparedTextReadServiceTests|FullyQualifiedName~StorageProcessingTextQueryServiceTests|FullyQualifiedName~StorageProcessingTextVersionServiceTests|FullyQualifiedName~SolicitudRespuestaCamposValidos|FullyQualifiedName~SolicitudContextoPreparadoHttpTests\" --logger \"trx;LogFileName=scrum435-regresion-entregada.trx\" --results-directory .tmp/scrum435-pruebas",
+    "node Tools/e2e-agent/run-scrum434-existing-results.cjs --scrum435 --live --authorized-existing-data"
+  ],
+  "e2eCases": 5,
+  "runId": "scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6",
+  "evidence": "Evidencias/E2E-Resultados-Existentes/scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6",
+  "countsOverlap": true
+}

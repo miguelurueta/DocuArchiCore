@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "solicitud-document-context-v2",
+  "agentContext": {
+    "schemaVersion": "agent-context-v1",
+    "requestId": "scrum433-434-bf0c5a343bd57b1d-ocr-multipagina-limited",
+    "contextRequestId": "5bec1467-f402-4dac-a0f5-34d02fb76637",
+    "contextStatus": "partial",
+    "warnings": [
+      "DOCUMENT_OUTPUT_LIMIT_REACHED",
+      "PREPARED_OUTPUT_LIMIT_REACHED"
+    ],
+    "missingData": [],
+    "limits": {
+      "truncated": true
+    },
+    "sources": [
+      {
+        "sourceType": "solicitud",
+        "stableSourceId": "b7078103b1bb79180224f9d964d1d813c45af9405f4c4b2417ed1355eef5b49e",
+        "sourceVersion": "59d947376613b60491edc6ee61cad0de61ae89e3eb02728abbcd67eb3ee936de",
+        "extractionRef": "9538a04fcd2acb7459acf0121710fb8229e38bbc89c134a13ff69c65e69d46ec",
+        "fragmentId": "8d375216240b15ce2392e4b362e1e46a46ca638fef48c4cf80abdcd848fe9d40",
+        "contextRequestId": "5bec1467-f402-4dac-a0f5-34d02fb76637",
+        "confidence": "baja",
+        "usage": "Texto documental autorizado y limitado; conservar su procedencia."
+      }
+    ]
+  },
+  "documents": [
+    {
+      "stableSourceId": "b7078103b1bb79180224f9d964d1d813c45af9405f4c4b2417ed1355eef5b49e",
+      "sourceVersion": "59d947376613b60491edc6ee61cad0de61ae89e3eb02728abbcd67eb3ee936de",
+      "extractionRef": "9538a04fcd2acb7459acf0121710fb8229e38bbc89c134a13ff69c65e69d46ec",
+      "availability": "partial",
+      "availabilityReason": "output_limit",
+      "summary": null,
+      "fragments": [
+        {
+          "fragmentId": "8d375216240b15ce2392e4b362e1e46a46ca638fef48c4cf80abdcd848fe9d40",
+          "sourceFileRef": "25",
+          "page": 1,
+          "text": "[CONTENIDO DOCUMENTAL OMITIDO EN COPIA PUBLICABLE]"
+        }
+      ]
+    }
+  ],
+  "sourceCoverage": {
+    "documentsFound": 2,
+    "documentsReady": 2,
+    "documentsPending": 0,
+    "documentsProcessing": 0,
+    "documentsPaused": 0,
+    "documentsExcluded": 0,
+    "documentsPartial": 0,
+    "documentsFailed": 0,
+    "documentsUnsupported": 0,
+    "documentsStale": 0,
+    "inventoryComplete": true,
+    "authorizedDocumentsEvaluated": 2,
+    "documentsReturned": 1,
+    "documentsWithFragments": 1,
+    "unpreparedDocuments": 1
+  },
+  "requestedLimits": {
+    "maxDocuments": 1,
+    "maxFragmentsPerDocument": 1,
+    "maxCharacters": 32
+  }
+}

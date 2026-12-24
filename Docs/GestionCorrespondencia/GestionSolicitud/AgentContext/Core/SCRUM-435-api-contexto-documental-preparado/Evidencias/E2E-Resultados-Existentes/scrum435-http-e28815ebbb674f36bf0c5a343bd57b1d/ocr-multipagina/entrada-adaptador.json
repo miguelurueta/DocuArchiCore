@@ -1,0 +1,41 @@
+{
+  "method": "ISolicitudDocumentalExtractionService.LeerReferenciasPreparadasAsync",
+  "request": {
+    "incluirFragmentos": true,
+    "incluirResumen": true,
+    "incluirUrlsTemporales": false,
+    "radicado": "2300466700003",
+    "resolutionSource": "WORKFLOW",
+    "tipo": null,
+    "idRutaWorkflow": 9,
+    "idTareaWorkflow": 832,
+    "workflowAccessMode": null,
+    "idRespuestaRadicado": null,
+    "limits": {
+      "maxDocuments": 20,
+      "maxFragmentsPerDocument": 20,
+      "maxCharacters": 100000
+    }
+  },
+  "additionalRequest": {
+    "incluirFragmentos": true,
+    "incluirResumen": true,
+    "incluirUrlsTemporales": false,
+    "radicado": "2300466700003",
+    "resolutionSource": "GESTION_RESPUESTA",
+    "tipo": null,
+    "idRutaWorkflow": 9,
+    "idTareaWorkflow": 832,
+    "workflowAccessMode": null,
+    "idRespuestaRadicado": 613,
+    "limits": {
+      "maxDocuments": 20,
+      "maxFragmentsPerDocument": 20,
+      "maxCharacters": 100000
+    }
+  },
+  "actorId": "136",
+  "requestId": "scrum433-434-bf0c5a343bd57b1d-ocr-multipagina",
+  "preparationEnabled": false,
+  "existingScope": "scrum433-e2ed-172d39c9f6064942a1df06a2a7860a3c"
+}

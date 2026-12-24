@@ -1,0 +1,51 @@
+{
+  "readOnlyOracle": true,
+  "queries": [
+    {
+      "query": "SELECT ID,ENLASE,DISC,IDEX FROM CORRESPO WHERE ID IN (9701,9702) ORDER BY ID",
+      "rows": [
+        {
+          "ID": 9701,
+          "ENLASE": "2300466700003",
+          "DISC": 2,
+          "IDEX": 107
+        },
+        {
+          "ID": 9702,
+          "ENLASE": "2300466700003",
+          "DISC": 2,
+          "IDEX": 107
+        }
+      ]
+    },
+    {
+      "query": "SELECT CONSULTA_IMAGEN FROM permisos_usuarios_gabinetes WHERE USUARIOS_DA_Clave_Usuario=8 AND NOMBRE_GABINETE='CORRESPO'",
+      "rows": [
+        {
+          "CONSULTA_IMAGEN": 1
+        }
+      ]
+    },
+    {
+      "query": "SELECT id,document_id,status,content_version,dedupe_key,revision FROM ra_docproc_storage_intent WHERE scope_key='scrum433-e2ed-172d39c9f6064942a1df06a2a7860a3c' ORDER BY id",
+      "rows": [
+        {
+          "id": 25,
+          "document_id": 9701,
+          "status": "completed",
+          "content_version": "59d947376613b60491edc6ee61cad0de61ae89e3eb02728abbcd67eb3ee936de",
+          "dedupe_key": "9538a04fcd2acb7459acf0121710fb8229e38bbc89c134a13ff69c65e69d46ec",
+          "revision": 6
+        },
+        {
+          "id": 26,
+          "document_id": 9702,
+          "status": "completed",
+          "content_version": "740285deb62b52fd6f3f5261563251ef09bfda9edce8f7af45213bf51b97b606",
+          "dedupe_key": "2634e1c88c959bd8ae38aee879c636f08906821074e64fcf0813a59bd98b2345",
+          "revision": 6
+        }
+      ]
+    }
+  ]
+}
