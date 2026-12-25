@@ -71,4 +71,4 @@
 - [x] 9.4 Regresión de autorización, índices, fragmentos, límites, cancelación, Unicode y ausencia de escritura online.
 - [x] 9.5 E2E HTTP real ready/partial/empty y datos previos; oráculo de texto, entrada/salida y tablas propias.
 - [x] 9.6 Documentación y OpenAPI reales, flujo textual, funciones/rutas y visor SVG/PNG.
-- [ ] 9.7 CI de DTOs, Services y Api; reconstrucción final inmutable de Core. <!-- opsxj:post-publish -->
+- [x] 9.7 CI de DTOs, Services y Api; reconstrucción final inmutable de Core. <!-- opsxj:post-publish -->

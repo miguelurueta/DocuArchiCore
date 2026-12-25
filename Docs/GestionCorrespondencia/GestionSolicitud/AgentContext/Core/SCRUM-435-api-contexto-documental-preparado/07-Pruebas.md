@@ -35,3 +35,7 @@ Services y Api conservan sus ramas publicadas y esperan integrar DTOs para su CI
 ## Dependencias integradas con CI propio
 
 DTOs #216,Services #354 y Api #281 integrados. Cada merge conserva exactamente el arbol del commit aprobado por su CI (comparacion GitHub sin archivos cambiados). [Evidencias de integracion](Evidencias/CI/). El manifiesto final se actualiza con los SHA de merge reales; la atestacion previa de ramas queda historica y no sustituye esta reconstruccion final.
+
+## Reconstruccion integrada aprobada
+
+[CI Core 51690904362](https://github.com/miguelurueta/DocuArchiCore/actions/runs/51690904362) aprobado con siete SHAs exactos del manifiesto, incluidos DTOsfae07ee,Servicesa505454 y Api28ac642. [Atestacion remota](Evidencias/CI/core-integrado-atestacion.json). Todas las tareas49/49 completadas. El cambio de tasks.md requiere otro snapshot y validacion segun la politica existente; no se modifica el gate ni se reutiliza una atestacion para otro SHA.

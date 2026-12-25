@@ -273,7 +273,7 @@
     "sourceDigest": "3d0b7bd4d5c873f0c7071e8f2ed175addc09488bd2488ec989beada1402e6ad0",
     "report": {
       "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-435-api-contexto-documental-preparado/Evidencias/Validacion-Documental-Local.json",
-      "sha256": "cea3a3a4c6795e28fe3b907dc35aa452067bb7f21641e67022f50e9cde731c1e"
+      "sha256": "f09e1b42fa90883918ba46701aaf209774c14c544d6c2030e964353d11e415ec"
     }
   },
   "architectureDecision": {
@@ -299,8 +299,8 @@
     }
   },
   "ciReview": {
-    "status": "waiting_final_core",
-    "reason": "DTOs,Services y Api integrados con sus CI propios y arboles iguales a los commits validados. Reconstruccion final exacta de Core pendiente.",
+    "status": "passed",
+    "reason": "CI propio de DTOs,Services y Api aprobado; reconstruccion exacta de siete repos con sus commits de merge aprobada. El cierre de tasks.md se incorpora a un snapshot nuevo segun el gate vigente.",
     "satellites": {
       "MiApp.Services": {
         "runId": "51685824377",
@@ -322,6 +322,84 @@
           "sha256": "b6e7922c695f4c5f938e6da1f1ad0e181d84cb80954492c0210ea57f63ee1d30"
         }
       }
+    },
+    "core": {
+      "runId": "51690904362",
+      "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/51690904362",
+      "attestation": {
+        "schemaVersion": 2,
+        "origin": "remote",
+        "validationUnitId": "sha256:55683cd5a0d0ae4300a2c9e12014183755405c51ec209956000565f83e30d041",
+        "functionalSha": "812e614adfc6fc311159c7fa45056aee53f71c55",
+        "manifestDigest": "sha256:989bd6b86e5fbb4e7048fb965ff84aebb1c9f111b0fe2afbb606237f940432fb",
+        "profiles": [
+          "backend",
+          "docs",
+          "e2e-node"
+        ],
+        "requiredChecks": [
+          "backend-build",
+          "docs-structure",
+          "node-e2e"
+        ],
+        "checkResults": [
+          {
+            "name": "backend-build",
+            "conclusion": "success",
+            "applicable": true
+          },
+          {
+            "name": "docs-structure",
+            "conclusion": "success",
+            "applicable": true
+          },
+          {
+            "name": "node-e2e",
+            "conclusion": "success",
+            "applicable": true
+          }
+        ],
+        "runId": "51690904362",
+        "conclusion": "success",
+        "snapshotHeadSha": "6dc5725f9d3060682c9a82dec029ebb1499441d8",
+        "materializedHeads": [
+          {
+            "repo": "DocuArchiCore",
+            "sha": "812e614adfc6fc311159c7fa45056aee53f71c55"
+          },
+          {
+            "repo": "DocuArchi.Api",
+            "sha": "28ac64260d3fe21f9a35ad24f7630452c9ce3bfe"
+          },
+          {
+            "repo": "DocuArchiCore.Abstractions",
+            "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+          },
+          {
+            "repo": "MiApp.DTOs",
+            "sha": "fae07eef39f63f5e6c7f1b2bf9c5e638c0d80030"
+          },
+          {
+            "repo": "MiApp.Models",
+            "sha": "80ef130b6d8269de13663deed2429275430db209"
+          },
+          {
+            "repo": "MiApp.Repository",
+            "sha": "79fe934c705734be372f7243f0062ae31f6600f5"
+          },
+          {
+            "repo": "MiApp.Services",
+            "sha": "a505454240cd2442294dc3695ac5fcfd94969c0f"
+          }
+        ],
+        "commands": [
+          "opsxj:ci:validate",
+          "workspace:reconstruct when backend profile applies",
+          "profile checks selected by validation plan"
+        ]
+      },
+      "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-435-api-contexto-documental-preparado/Evidencias/CI/core-integrado-atestacion.json",
+      "sha256": "30a28a74c3659123be067e6aaf424673201b1f08028182b1897603703bce1d21"
     }
   },
   "mergeAuthorization": {
