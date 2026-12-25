@@ -6,7 +6,7 @@
   "flowRunId": "5635766ee0df4dab801febc74f49e1a6",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-23T18:50:14.5406926Z",
-  "updatedAtUtc": "2026-12-25T00:02:37.922Z",
+  "updatedAtUtc": "2026-12-25T00:24:59.912Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -55,16 +55,17 @@
       "pr": {
         "url": "https://github.com/miguelurueta/DocuArchiCore/pull/826",
         "number": 826,
-        "state": "ci_pending"
+        "state": "ready_to_merge"
       },
       "validation": {
         "mode": "full_reconstruct",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
+        "runId": "51692026918",
+        "conclusion": "success",
+        "dependencySha": "DocuArchi.Api=28ac64260d3fe21f9a35ad24f7630452c9ce3bfe;MiApp.DTOs=fae07eef39f63f5e6c7f1b2bf9c5e638c0d80030;MiApp.Services=a505454240cd2442294dc3695ac5fcfd94969c0f",
+        "lastCheckedAtUtc": "2026-12-25T00:24:59.904Z",
         "errorCode": "",
-        "nextAction": "Ejecutar reconstruccion final de siete repos con los tres SHA reales de merge."
+        "nextAction": "Integrar Core autorizado tras CI del HEAD documental vigente; misma unidad inmutable de cierre49/49.",
+        "validatedCommit": "3e0b9e761c8dc85dffb76f1621a3871f9eb365f0"
       },
       "merge": {
         "sha": "",
@@ -72,7 +73,7 @@
       },
       "opsNew": "pending",
       "opsArchive": "pending",
-      "status": "ci_pending"
+      "status": "ready_to_merge"
     },
     {
       "name": "DocuArchiCore.Abstractions",

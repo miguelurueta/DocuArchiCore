@@ -300,7 +300,7 @@
   },
   "ciReview": {
     "status": "passed",
-    "reason": "CI propio de DTOs,Services y Api aprobado; reconstruccion exacta de siete repos con sus commits de merge aprobada. El cierre de tasks.md se incorpora a un snapshot nuevo segun el gate vigente.",
+    "reason": "DTOs,Services y Api integrados con CI propio y arbol sin cambios respecto al validado. Snapshot de cierre49/49 de Core aprobado con siete SHAs exactos; solo evidencias/estado posteriores permitidos.",
     "satellites": {
       "MiApp.Services": {
         "runId": "51685824377",
@@ -324,14 +324,14 @@
       }
     },
     "core": {
-      "runId": "51690904362",
-      "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/51690904362",
+      "runId": "51692026918",
+      "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/51692026918",
       "attestation": {
         "schemaVersion": 2,
         "origin": "remote",
-        "validationUnitId": "sha256:55683cd5a0d0ae4300a2c9e12014183755405c51ec209956000565f83e30d041",
-        "functionalSha": "812e614adfc6fc311159c7fa45056aee53f71c55",
-        "manifestDigest": "sha256:989bd6b86e5fbb4e7048fb965ff84aebb1c9f111b0fe2afbb606237f940432fb",
+        "validationUnitId": "sha256:48851fd72bcb3be5b4e7e87c0c54b9f60cf6a6174a6f58bd1f4147910d148d26",
+        "functionalSha": "411ca1c9a4269a58eb601f0a7f8d29add4a17a99",
+        "manifestDigest": "sha256:c998f89b16bb5a82cdade871313b7685cca2bb40ad7d7939aa28212f5ce35514",
         "profiles": [
           "backend",
           "docs",
@@ -359,13 +359,13 @@
             "applicable": true
           }
         ],
-        "runId": "51690904362",
+        "runId": "51692026918",
         "conclusion": "success",
-        "snapshotHeadSha": "6dc5725f9d3060682c9a82dec029ebb1499441d8",
+        "snapshotHeadSha": "3e0b9e761c8dc85dffb76f1621a3871f9eb365f0",
         "materializedHeads": [
           {
             "repo": "DocuArchiCore",
-            "sha": "812e614adfc6fc311159c7fa45056aee53f71c55"
+            "sha": "411ca1c9a4269a58eb601f0a7f8d29add4a17a99"
           },
           {
             "repo": "DocuArchi.Api",
@@ -398,8 +398,8 @@
           "profile checks selected by validation plan"
         ]
       },
-      "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-435-api-contexto-documental-preparado/Evidencias/CI/core-integrado-atestacion.json",
-      "sha256": "30a28a74c3659123be067e6aaf424673201b1f08028182b1897603703bce1d21"
+      "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-435-api-contexto-documental-preparado/Evidencias/CI/core-cierre-atestacion.json",
+      "sha256": "89cbc7937dd2bd1a69a02f0ed5e2a7ce8afe33c4a3c73c63befa2e55e52aa3cc"
     }
   },
   "mergeAuthorization": {
