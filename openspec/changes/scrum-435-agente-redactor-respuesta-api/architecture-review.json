@@ -273,7 +273,7 @@
     "sourceDigest": "3d0b7bd4d5c873f0c7071e8f2ed175addc09488bd2488ec989beada1402e6ad0",
     "report": {
       "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-435-api-contexto-documental-preparado/Evidencias/Validacion-Documental-Local.json",
-      "sha256": "0dac6ea804b2ead7b7d7487d1bc7577bc2593b57553aca976696dad99324c894"
+      "sha256": "cea3a3a4c6795e28fe3b907dc35aa452067bb7f21641e67022f50e9cde731c1e"
     }
   },
   "architectureDecision": {
@@ -299,8 +299,8 @@
     }
   },
   "ciReview": {
-    "status": "partial",
-    "reason": "Integracion ordenada autorizada; reconstruccion final con commits integrados pendiente.",
+    "status": "waiting_final_core",
+    "reason": "DTOs,Services y Api integrados con sus CI propios y arboles iguales a los commits validados. Reconstruccion final exacta de Core pendiente.",
     "satellites": {
       "MiApp.Services": {
         "runId": "51685824377",
@@ -323,5 +323,10 @@
         }
       }
     }
+  },
+  "mergeAuthorization": {
+    "confirmed": true,
+    "source": "Respuesta explicita del usuario: autorizado, a la pregunta de integracion ordenada de SCRUM-435.",
+    "scope": "DTOs -> Services -> Api -> Core; CI verde antes de cada merge."
   }
 }
