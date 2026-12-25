@@ -1,7 +1,7 @@
 # jira-scrum-435 Specification
 
 ## Purpose
-TBD - created by archiving change scrum-435-agente-redactor-respuesta-api. Update Purpose after archive.
+Definir la consulta HTTP autorizada de contexto documental preparado para solicitudes, con contrato aditivo v2, controles de salida, cobertura exclusiva, límites de contenido y diagnóstico sanitizado, reutilizando resultados OCR y Office persistidos sin iniciar extracción ni escribir proyecciones.
 ## Requirements
 ### Requirement: Endpoint preparado único
 El sistema MUST integrar la ruta HTTP existente con el lector preparado sin ciclos DI, SQL en controller ni otro endpoint.
