@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "issue": "SCRUM-434",
+  "cases": [
+    {
+      "name": "real_existing_common_result",
+      "status": "passed"
+    },
+    {
+      "name": "limited_prepared_read",
+      "status": "passed"
+    },
+    {
+      "name": "real_cas_revision_change_discards_output",
+      "status": "passed",
+      "errorCode": "SOLICITUD_CONTEXTO_REVISION_CONFLICTO"
+    },
+    {
+      "name": "real_reference_from_other_document_rejected",
+      "status": "passed",
+      "errorCode": "STORAGE_PROCESSING_PREPARED_REFERENCE_INVALID"
+    }
+  ],
+  "documents": 2,
+  "fragments": 4,
+  "characters": 1051,
+  "aggregateState": "partial",
+  "originalContextId": 43,
+  "scope": "scrum433-e2ed-3669a2ee26ff4bb59d365952eb5b1573",
+  "normalLoginTokenValidated": true,
+  "mocks": false,
+  "newJobs": 0,
+  "newOcr": false,
+  "ddlExecuted": false,
+  "preparedReadPersisted": false,
+  "backgroundIndexProjectionWritten": true,
+  "contextRevisionAfterPureRead": 14,
+  "publicPreparedHttpEndpointIntegrated": false,
+  "sqlOracleValidated": true
+}

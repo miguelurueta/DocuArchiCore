@@ -1,0 +1,410 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-435-agente-redactor-respuesta-api",
+  "issueKey": "SCRUM-435",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-12-25T00:25:01.109Z",
+  "commitSha": "85ff8a496ec8ba80f938b3a05a20010f17270030",
+  "satelliteHeads": {
+    "MiApp.DTOs": "9b6b6266c31b386134803991c71a0bda77bc174c",
+    "MiApp.Services": "7c6e3ff4ed68669346c28d7e9a1ad5bd92a867e5",
+    "DocuArchi.Api": "af7b6734d1b0f90326a2e42a5ecdb903ce583fa1",
+    "DocuArchiCore": "85ff8a496ec8ba80f938b3a05a20010f17270030"
+  },
+  "status": "passed",
+  "requiredE2E": true,
+  "workingTreeReview": false,
+  "immutableCommitReviewPending": false,
+  "findings": [],
+  "codeReadabilityReview": {
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-12-24T00:04:41.129Z",
+    "members": [
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/ConsultaContextoPreparadoSolicitudService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.IConsultaContextoPreparadoSolicitudService.ConsultarContextoPreparadoSolicitudAsync`0(:SolicitudDocumentalContextRequestDto?,:ClaimsPrincipal,:string,:CancellationToken)",
+        "sourceHash": "8d056703105bc25316c41ddaa089f2492af1568cebf3e322fd81c9f4ba4102e0",
+        "status": "passed",
+        "explanation": "Nombre español con verbo/objeto y Async; interfaz y método coinciden en DTO nullable, ClaimsPrincipal, requestId y cancelación. XML describe sobre preparado limitado y errores. Cuerpo llama al lector existente, mantiene precedencia de metadata, cancela sin convertir a éxito/empty y conserva causa al proyectar fallo con fábrica compartida. No escribe ni prepara documentos."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/ConsultaContextoPreparadoSolicitudService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.ConsultaContextoPreparadoSolicitudService.primary(:ISolicitudDocumentalExtractionService,:SolicitudDocumentalContextErrorResponseFactory,:ILogger<ConsultaContextoPreparadoSolicitudService>)",
+        "sourceHash": "b4c4ed5c1840c148c24188fb2d0fce9251ef1b0808b342fe2de4d746efeaffe7",
+        "status": "passed",
+        "explanation": "Constructor primario recibe extraccion,errores,logger y XML documenta cada dependencia real. No inyecta el propio servicio de metadata inversamente: facade->lector->metadata, composición scoped sin ciclo acreditada por DI."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/ConsultaContextoPreparadoSolicitudService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.ConsultaContextoPreparadoSolicitudService.ConsultarContextoPreparadoSolicitudAsync`0(:SolicitudDocumentalContextRequestDto?,:ClaimsPrincipal,:string,:CancellationToken)",
+        "sourceHash": "20c07206bca41a5961d036cdf36f5ed80821831b1ac1e795eb018b5364b09f4d",
+        "status": "passed",
+        "explanation": "Nombre español con verbo/objeto y Async; interfaz y método coinciden en DTO nullable, ClaimsPrincipal, requestId y cancelación. XML describe sobre preparado limitado y errores. Cuerpo llama al lector existente, mantiene precedencia de metadata, cancela sin convertir a éxito/empty y conserva causa al proyectar fallo con fábrica compartida. No escribe ni prepara documentos."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/ConsultaContextoPreparadoSolicitudService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.ConsultaContextoPreparadoSolicitudService.ObtenerUsuarioCorrelacionSolicitud`0(:ClaimsPrincipal)",
+        "sourceHash": "f2af03f92ab86261cc6dc0034ec94f4da53d40c2c690981939cb1697708b64a4",
+        "status": "passed",
+        "explanation": "Nombre expresa propósito de correlación; devuelve claim usuarioid único positivo o cero. XML declara que no concede permisos. No reemplaza validaciones del caso de uso de metadata ni usa el body como identidad."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.SolicitudDocumentalExtractionService.LeerReferenciasPreparadasAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:string,:CancellationToken)",
+        "sourceHash": "6cc14cd06209431fed007c9263ea0e7c4389999c479d162543c7de50a55cf78f",
+        "status": "passed",
+        "explanation": "Nombre y XML explican lectura limitada de referencias preparadas. Se inspeccionaron todos los autorizados y revalidación final de inventario/revisión/Sellos; cuenta disponibilidad antes de selección, no lee texto con flag false, conserva metadata, límites/Unicode y sourceFileRef acreditado. Cancelación se propaga. Logging cerrado sin mensaje ni excepción cruda."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.SolicitudDocumentalExtractionService.NormalizarCodigoRegistroPreparado`0(:string)",
+        "sourceHash": "86332455f662804c8f50245cbb6b53840f77595c178a7b588641ec2ea2978d3f",
+        "status": "passed",
+        "explanation": "Nombre español identifica normalización exclusiva del código de registro. Switch de lista cerrada conserva códigos conocidos y convierte desconocidos a SOL_CTX_READ_FAILED; un valor de apariencia sensible no llega a logs. XML incluye parámetro real y retorno controlado."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.SolicitudDocumentalExtractionService.ContarDisponibilidadFuente`0(:SolicitudSourceCoverageDto,:string)",
+        "sourceHash": "1d11ed8002eb5daa5692e7d85ac3788e335349022c70d8d174ff8bcd8beaa415",
+        "status": "passed",
+        "explanation": "Nombre describe incremento exclusivo por fuente autorizada; nueve casos incrementan un contador y el estado desconocido lanza configuración inválida. Método void con XML de cobertura/estado reales. No confunde recorte de salida con preparación de fuente."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.SolicitudDocumentalExtractionService.ConsultarInventarioLecturaAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:string,:CancellationToken)",
+        "sourceHash": "47ef8599b848594efb6d03a3157942e3c9055c8d3448f0cebb2c7ce8cc8b0400",
+        "status": "passed",
+        "explanation": "Nombre y XML describen inventario autorizado reutilizado. Cuerpo conserva Causa disponible, etapa conocida y resultados sin excepción con TechnicalCode admitido; RESULTADO entero positivo o negativo conserva CodigoResultadoListado. No copia TechnicalDetail libre y rechaza respuesta sin inventario interno."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalErrorCatalog.ResolverErrorSolicitud`0(:string)",
+        "sourceHash": "80c3df4976f58ba171f630ff8e22997a7ceaf42a33c55d6ae880af71568168b8",
+        "status": "passed",
+        "explanation": "Nombre español y XML describen catálogo cerrado de código/mensaje/HTTP. Se conserva catálogo previo; conflictos de preparación/revisión/inventario/Sello se traducen409 con SOL_CTX_REFERENCE_CONFLICT, desconocidos500 SOL_CTX_READ_FAILED. No proyecta mensaje de proveedor."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextErrorResponseFactory.CrearErrorSolicitud`0(:string,:string,:string,:Exception?,:int,:long)",
+        "sourceHash": "e7f0705f3e20f02915591833ce79a0715495537ca35e0f1a5c98bda2e88cf62b",
+        "status": "passed",
+        "explanation": "Nombre y XML reflejan construcción del sobre seguro con seis parámetros reales y causa privada. Inspeccionada cadena completa de causas/resultado/secondary, operación prepared-read y diagnóstico conocido/desconocido. Sanitiza detalle controlado antes de respuesta; reutiliza clasificación y log seguro, sin objeto Exception. Pruebas Production observan serialización/correlación."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextService.EsSolicitudValida`0(:SolicitudDocumentalContextRequestDto?,:string?)",
+        "sourceHash": "81413f8d3f4b71f28610078e10c31b2823f55045cf07ba7e6da338e28210b6f2",
+        "status": "passed",
+        "explanation": "Nombre describe validación funcional previa a negocio tras claims. XML nullable/origen/retorno coincide; nuevo flag URLs true se rechaza conservando reglas RA/WF/respuesta, rangos y precedencia. No renombra ni migra miembros históricos."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextController.cs:DocuArchi.Api.Controllers.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextController.primary(:IConsultaContextoPreparadoSolicitudService)",
+        "sourceHash": "9e5eece2247deb032a98ad6e1c9e0aea3b92c3c12ce817159c0422e2f88edda3",
+        "status": "passed",
+        "explanation": "Constructor conserva nombre de clase y XML; parámetro real es IConsultaContextoPreparadoSolicitudService. Solo inyecta dependencia y no introduce lógica documental ni SQL en Controller."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextController.cs:DocuArchi.Api.Controllers.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextController.ConsultarContextoDocumentalSolicitudAsync`0(:SolicitudDocumentalContextRequestDto,:CancellationToken)",
+        "sourceHash": "d47932d77fd5da47a0c05eedb2ff9b99f017a3673b5bb6285a624ab1451e514b",
+        "status": "passed",
+        "explanation": "Acción previa mantiene nombre español, Async, ruta/atributos y contrato compatible. XML actualizado a lectura preparada; cuerpo obtiene correlación desde frontera y llama facade con User/token, devolviendo JsonResult para serialización posterior MVC."
+      },
+      {
+        "id": "DocuArchi.Api:Infrastructure/DependencyInjection/SolicitudDocumentalContextServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.SolicitudDocumentalContextServiceCollectionExtensions.AgregarContextoDocumentalSolicitud`0(this:IServiceCollection,:IConfiguration)",
+        "sourceHash": "b55d2a711ba9044f2fd61ae9c000e7d0ace48bf27805382fd774028006ae1e9e",
+        "status": "passed",
+        "explanation": "Nombre español con responsabilidad modular; XML servicios/configuración/retorno coincide. Se agrega TryAddScoped del facade/interfaz conservando registros previos; DI prueba idempotencia y ausencia de ciclo, sin modificar Program.cs."
+      }
+    ]
+  },
+  "apiErrorReview": {
+    "scope": "existing_api_errors",
+    "reason": "Se integra lector preparado al mismo POST existente y se ajusta la traducción de causas/conflictos. Se mantienen catálogo previo, consumidores, serializadores y frontera local; evidencia de implementación y Production por requisito, no aprobación textual de prompt.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "passed",
+        "explanation": "HTTP serializado Production conserva success/message,Code/UserMessage y meta.RequestId. Éxito usa SOL_CTX_OK; fallo de documento puede ser200 con failed y fallo operativo usa500. No se aplana envelope.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs",
+          "sha256": "31b1759c3b3bbecb8354602780a865a9479a383a0532eb09ace68c469a11ff56"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/SolicitudContextoPreparadoHttpTests.cs",
+          "sha256": "6c9b1e0e03abe1e79f47a58df11890638a1c5e6b7053ab69f455ba50c5f021e8"
+        },
+        "result": {
+          "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-435-api-contexto-documental-preparado/Evidencias/Pruebas-Locales/scrum435-regresion-entregada.trx",
+          "sha256": "4bbca09c33fd1a1aca962bd5d2414d2db6bbc602210a914bae62ab3fc48a6cd8"
+        },
+        "testCommand": "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -p:SatelliteRoot=D:/imagenesda/GestorDocumental/DocuArchiCore --filter \"FullyQualifiedName~SolicitudDocumental|FullyQualifiedName~SolicitudContextoPersistencia|FullyQualifiedName~DisponibilidadPersistida|FullyQualifiedName~StorageProcessingPreparedTextReadServiceTests|FullyQualifiedName~StorageProcessingTextQueryServiceTests|FullyQualifiedName~StorageProcessingTextVersionServiceTests|FullyQualifiedName~SolicitudRespuestaCamposValidos|FullyQualifiedName~SolicitudContextoPreparadoHttpTests\" --logger \"trx;LogFileName=scrum435-regresion-entregada.trx\" --results-directory .tmp/scrum435-pruebas",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-02",
+        "status": "passed",
+        "explanation": "HTTP Production observa Stage/Operation prepared-read y diagnóstico controlado por causa conocida. Timeout/SQL conservan clasificador existente; desconocida produce TechnicalCode null sin inventar causa.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs",
+          "sha256": "31b1759c3b3bbecb8354602780a865a9479a383a0532eb09ace68c469a11ff56"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/SolicitudContextoPreparadoHttpTests.cs",
+          "sha256": "6c9b1e0e03abe1e79f47a58df11890638a1c5e6b7053ab69f455ba50c5f021e8"
+        },
+        "result": {
+          "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-435-api-contexto-documental-preparado/Evidencias/Pruebas-Locales/scrum435-regresion-entregada.trx",
+          "sha256": "4bbca09c33fd1a1aca962bd5d2414d2db6bbc602210a914bae62ab3fc48a6cd8"
+        },
+        "testCommand": "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -p:SatelliteRoot=D:/imagenesda/GestorDocumental/DocuArchiCore --filter \"FullyQualifiedName~SolicitudDocumental|FullyQualifiedName~SolicitudContextoPersistencia|FullyQualifiedName~DisponibilidadPersistida|FullyQualifiedName~StorageProcessingPreparedTextReadServiceTests|FullyQualifiedName~StorageProcessingTextQueryServiceTests|FullyQualifiedName~StorageProcessingTextVersionServiceTests|FullyQualifiedName~SolicitudRespuestaCamposValidos|FullyQualifiedName~SolicitudContextoPreparadoHttpTests\" --logger \"trx;LogFileName=scrum435-regresion-entregada.trx\" --results-directory .tmp/scrum435-pruebas",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-03",
+        "status": "passed",
+        "explanation": "Cadena de causa conservada a través del resultado interno de metadata y StorageProcessingException. Resultado de motor fallido sin excepción ±55 conserva RESULTADO_n y etapa. SecondaryFailureCount busca causa diagnóstica en toda la cadena sin reemplazar principal.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs",
+          "sha256": "a30acf29fd60b93e02687c8dd441489c06c003dfc1e24486fd7e5067f5d9542a"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalContextHttpTests.cs",
+          "sha256": "8f1fe6a6ed4412b4d2e7da74687f3a6d8b9c8cfd8745ee3b61d8e2735526dbed"
+        },
+        "result": {
+          "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-435-api-contexto-documental-preparado/Evidencias/Pruebas-Locales/scrum435-regresion-entregada.trx",
+          "sha256": "4bbca09c33fd1a1aca962bd5d2414d2db6bbc602210a914bae62ab3fc48a6cd8"
+        },
+        "testCommand": "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -p:SatelliteRoot=D:/imagenesda/GestorDocumental/DocuArchiCore --filter \"FullyQualifiedName~SolicitudDocumental|FullyQualifiedName~SolicitudContextoPersistencia|FullyQualifiedName~DisponibilidadPersistida|FullyQualifiedName~StorageProcessingPreparedTextReadServiceTests|FullyQualifiedName~StorageProcessingTextQueryServiceTests|FullyQualifiedName~StorageProcessingTextVersionServiceTests|FullyQualifiedName~SolicitudRespuestaCamposValidos|FullyQualifiedName~SolicitudContextoPreparadoHttpTests\" --logger \"trx;LogFileName=scrum435-regresion-entregada.trx\" --results-directory .tmp/scrum435-pruebas",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-04",
+        "status": "passed",
+        "explanation": "Pruebas con mensajes canario grandes que incluyen SQL,password,ruta y contenido no aparecen en HTTP/logs ni truncados. Código con apariencia sensible se normaliza en logging. Solo literal/control seguro se sanitiza; no se serializa Exception.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs",
+          "sha256": "31b1759c3b3bbecb8354602780a865a9479a383a0532eb09ace68c469a11ff56"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/SolicitudContextoPreparadoHttpTests.cs",
+          "sha256": "6c9b1e0e03abe1e79f47a58df11890638a1c5e6b7053ab69f455ba50c5f021e8"
+        },
+        "result": {
+          "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-435-api-contexto-documental-preparado/Evidencias/Pruebas-Locales/scrum435-regresion-entregada.trx",
+          "sha256": "4bbca09c33fd1a1aca962bd5d2414d2db6bbc602210a914bae62ab3fc48a6cd8"
+        },
+        "testCommand": "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -p:SatelliteRoot=D:/imagenesda/GestorDocumental/DocuArchiCore --filter \"FullyQualifiedName~SolicitudDocumental|FullyQualifiedName~SolicitudContextoPersistencia|FullyQualifiedName~DisponibilidadPersistida|FullyQualifiedName~StorageProcessingPreparedTextReadServiceTests|FullyQualifiedName~StorageProcessingTextQueryServiceTests|FullyQualifiedName~StorageProcessingTextVersionServiceTests|FullyQualifiedName~SolicitudRespuestaCamposValidos|FullyQualifiedName~SolicitudContextoPreparadoHttpTests\" --logger \"trx;LogFileName=scrum435-regresion-entregada.trx\" --results-directory .tmp/scrum435-pruebas",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-05",
+        "status": "passed",
+        "explanation": "Header X-Request-Id,meta.RequestId,agentContext.requestId y logging comparten correlación, incluido punto válido. Logs estructurados contienen stage,operation,errorCode,metaStatus,durationMs/usuario y no reciben Exception cruda.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs",
+          "sha256": "a30acf29fd60b93e02687c8dd441489c06c003dfc1e24486fd7e5067f5d9542a"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/SolicitudContextoPreparadoHttpTests.cs",
+          "sha256": "6c9b1e0e03abe1e79f47a58df11890638a1c5e6b7053ab69f455ba50c5f021e8"
+        },
+        "result": {
+          "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-435-api-contexto-documental-preparado/Evidencias/Pruebas-Locales/scrum435-regresion-entregada.trx",
+          "sha256": "4bbca09c33fd1a1aca962bd5d2414d2db6bbc602210a914bae62ab3fc48a6cd8"
+        },
+        "testCommand": "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -p:SatelliteRoot=D:/imagenesda/GestorDocumental/DocuArchiCore --filter \"FullyQualifiedName~SolicitudDocumental|FullyQualifiedName~SolicitudContextoPersistencia|FullyQualifiedName~DisponibilidadPersistida|FullyQualifiedName~StorageProcessingPreparedTextReadServiceTests|FullyQualifiedName~StorageProcessingTextQueryServiceTests|FullyQualifiedName~StorageProcessingTextVersionServiceTests|FullyQualifiedName~SolicitudRespuestaCamposValidos|FullyQualifiedName~SolicitudContextoPreparadoHttpTests\" --logger \"trx;LogFileName=scrum435-regresion-entregada.trx\" --results-directory .tmp/scrum435-pruebas",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-06",
+        "status": "passed",
+        "explanation": "Host TestServer ejecutado con Production observa diagnóstico sanitizado en respuesta HTTP. No depende de Development/stdout ni promete console de frontend. E2E adicional usa host Production/login normal y errores400/401 reales.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs",
+          "sha256": "31b1759c3b3bbecb8354602780a865a9479a383a0532eb09ace68c469a11ff56"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/SolicitudContextoPreparadoHttpTests.cs",
+          "sha256": "6c9b1e0e03abe1e79f47a58df11890638a1c5e6b7053ab69f455ba50c5f021e8"
+        },
+        "result": {
+          "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-435-api-contexto-documental-preparado/Evidencias/Pruebas-Locales/scrum435-regresion-entregada.trx",
+          "sha256": "4bbca09c33fd1a1aca962bd5d2414d2db6bbc602210a914bae62ab3fc48a6cd8"
+        },
+        "testCommand": "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -p:SatelliteRoot=D:/imagenesda/GestorDocumental/DocuArchiCore --filter \"FullyQualifiedName~SolicitudDocumental|FullyQualifiedName~SolicitudContextoPersistencia|FullyQualifiedName~DisponibilidadPersistida|FullyQualifiedName~StorageProcessingPreparedTextReadServiceTests|FullyQualifiedName~StorageProcessingTextQueryServiceTests|FullyQualifiedName~StorageProcessingTextVersionServiceTests|FullyQualifiedName~SolicitudRespuestaCamposValidos|FullyQualifiedName~SolicitudContextoPreparadoHttpTests\" --logger \"trx;LogFileName=scrum435-regresion-entregada.trx\" --results-directory .tmp/scrum435-pruebas",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-07",
+        "status": "passed",
+        "explanation": "Consumidores UI inspeccionados sin usos de ruta/DTO; consumidores conocidos son pruebas/runners actualizados. Regresión previa conserva catálogo message,Code,UserMessage,HTTP400/401/403/404/409/500 y opciones locales JsonResult. data.schemaVersion v2 y flags son aditivos, agent-context-v1 y meta.ResponseVersion1.0 siguen vigentes.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs",
+          "sha256": "31b1759c3b3bbecb8354602780a865a9479a383a0532eb09ace68c469a11ff56"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalContextHttpTests.cs",
+          "sha256": "8f1fe6a6ed4412b4d2e7da74687f3a6d8b9c8cfd8745ee3b61d8e2735526dbed"
+        },
+        "result": {
+          "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-435-api-contexto-documental-preparado/Evidencias/Pruebas-Locales/scrum435-regresion-entregada.trx",
+          "sha256": "4bbca09c33fd1a1aca962bd5d2414d2db6bbc602210a914bae62ab3fc48a6cd8"
+        },
+        "testCommand": "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -p:SatelliteRoot=D:/imagenesda/GestorDocumental/DocuArchiCore --filter \"FullyQualifiedName~SolicitudDocumental|FullyQualifiedName~SolicitudContextoPersistencia|FullyQualifiedName~DisponibilidadPersistida|FullyQualifiedName~StorageProcessingPreparedTextReadServiceTests|FullyQualifiedName~StorageProcessingTextQueryServiceTests|FullyQualifiedName~StorageProcessingTextVersionServiceTests|FullyQualifiedName~SolicitudRespuestaCamposValidos|FullyQualifiedName~SolicitudContextoPreparadoHttpTests\" --logger \"trx;LogFileName=scrum435-regresion-entregada.trx\" --results-directory .tmp/scrum435-pruebas",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-08",
+        "status": "passed",
+        "explanation": "229 aprobadas,0 fallidas,1 omitida. Se inspeccionaron aserciones y TRX: contrato Production, causa conocida/desconocida, resultado sin excepción, secundarios, sanitización antes de truncado, correlación y compatibilidad. Cinco E2E reales complementan la regresión; no se presentan los dobles del TestServer como E2E.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs",
+          "sha256": "31b1759c3b3bbecb8354602780a865a9479a383a0532eb09ace68c469a11ff56"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/SolicitudContextoPreparadoHttpTests.cs",
+          "sha256": "6c9b1e0e03abe1e79f47a58df11890638a1c5e6b7053ab69f455ba50c5f021e8"
+        },
+        "result": {
+          "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-435-api-contexto-documental-preparado/Evidencias/Pruebas-Locales/scrum435-regresion-entregada.trx",
+          "sha256": "4bbca09c33fd1a1aca962bd5d2414d2db6bbc602210a914bae62ab3fc48a6cd8"
+        },
+        "testCommand": "dotnet test Tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -p:SatelliteRoot=D:/imagenesda/GestorDocumental/DocuArchiCore --filter \"FullyQualifiedName~SolicitudDocumental|FullyQualifiedName~SolicitudContextoPersistencia|FullyQualifiedName~DisponibilidadPersistida|FullyQualifiedName~StorageProcessingPreparedTextReadServiceTests|FullyQualifiedName~StorageProcessingTextQueryServiceTests|FullyQualifiedName~StorageProcessingTextVersionServiceTests|FullyQualifiedName~SolicitudRespuestaCamposValidos|FullyQualifiedName~SolicitudContextoPreparadoHttpTests\" --logger \"trx;LogFileName=scrum435-regresion-entregada.trx\" --results-directory .tmp/scrum435-pruebas",
+        "testOutcome": "passed"
+      }
+    ]
+  },
+  "documentationReview": {
+    "policy": "radiografia-v1",
+    "status": "passed",
+    "scope": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-435-api-contexto-documental-preparado/documentation-local.json",
+    "sourceDigest": "3d0b7bd4d5c873f0c7071e8f2ed175addc09488bd2488ec989beada1402e6ad0",
+    "report": {
+      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-435-api-contexto-documental-preparado/Evidencias/Validacion-Documental-Local.json",
+      "sha256": "f09e1b42fa90883918ba46701aaf209774c14c544d6c2030e964353d11e415ec"
+    }
+  },
+  "architectureDecision": {
+    "type": "existing_api_prepared_integration",
+    "productionFiles": 9,
+    "newTables": 0,
+    "newPublicEndpoints": 0,
+    "readOnlyOnline": true,
+    "dependencyChain": "Controller -> facade -> adaptador -> metadata/lector común; DI sin ciclo.",
+    "publicVersion": "solicitud-document-context-v2",
+    "scopeExceptions": "Repository,Models,Abstractions sin cambios productivos; SQL no aplica."
+  },
+  "e2eEvidence": {
+    "status": "passed",
+    "command": "node Tools/e2e-agent/run-scrum434-existing-results.cjs --scrum435 --live --authorized-existing-data --case office --include-empty",
+    "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-435-api-contexto-documental-preparado/Evidencias/E2E-Resultados-Existentes/scrum435-http-d0a84311b9fe4bc0a4285a65d405271e/resultado.json",
+    "sha256": "b1e01c935b202db1673c064430c848e6f6b02a70eb92e6fe12eb3e3c6b0fc57d",
+    "result": "Empty real HTTP200, inventario completo cero; complementa cinco escenarios HTTP preparados previos. Sin mocks/JWT sintetico, OCR nuevo ni DDL. Lectura HTTP sin escrituras, indexador del frame existente conserva sus proyecciones.",
+    "preparedCases": "Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6",
+    "emptyResponse": {
+      "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-435-api-contexto-documental-preparado/Evidencias/E2E-Resultados-Existentes/scrum435-http-d0a84311b9fe4bc0a4285a65d405271e/office/http-empty-existing-context.json",
+      "sha256": "44772715f94599be3dda232355b6b1ff33751c2735260db225c8a270f5cc3f75"
+    }
+  },
+  "ciReview": {
+    "status": "passed",
+    "reason": "DTOs,Services y Api integrados con CI propio y arbol sin cambios respecto al validado. Snapshot de cierre49/49 de Core aprobado con siete SHAs exactos; solo evidencias/estado posteriores permitidos.",
+    "satellites": {
+      "MiApp.Services": {
+        "runId": "51685824377",
+        "head": "7c6e3ff4ed68669346c28d7e9a1ad5bd92a867e5",
+        "conclusion": "success",
+        "dependencySha": "MiApp.DTOs=fae07eef39f63f5e6c7f1b2bf9c5e638c0d80030",
+        "evidence": {
+          "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-435-api-contexto-documental-preparado/Evidencias/CI/services-repo-build.json",
+          "sha256": "0a4e6e54522dfcd78c315630b9c4ba8a4c5e1e134656983ed3bb8668a2e14d45"
+        }
+      },
+      "DocuArchi.Api": {
+        "runId": "51689088619",
+        "head": "af7b6734d1b0f90326a2e42a5ecdb903ce583fa1",
+        "conclusion": "success",
+        "dependencySha": "MiApp.DTOs=fae07eef39f63f5e6c7f1b2bf9c5e638c0d80030;MiApp.Services=a505454240cd2442294dc3695ac5fcfd94969c0f",
+        "evidence": {
+          "path": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-435-api-contexto-documental-preparado/Evidencias/CI/api-repo-build.json",
+          "sha256": "b6e7922c695f4c5f938e6da1f1ad0e181d84cb80954492c0210ea57f63ee1d30"
+        }
+      }
+    },
+    "core": {
+      "runId": "51692026918",
+      "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/51692026918",
+      "attestation": {
+        "schemaVersion": 2,
+        "origin": "remote",
+        "validationUnitId": "sha256:48851fd72bcb3be5b4e7e87c0c54b9f60cf6a6174a6f58bd1f4147910d148d26",
+        "functionalSha": "411ca1c9a4269a58eb601f0a7f8d29add4a17a99",
+        "manifestDigest": "sha256:c998f89b16bb5a82cdade871313b7685cca2bb40ad7d7939aa28212f5ce35514",
+        "profiles": [
+          "backend",
+          "docs",
+          "e2e-node"
+        ],
+        "requiredChecks": [
+          "backend-build",
+          "docs-structure",
+          "node-e2e"
+        ],
+        "checkResults": [
+          {
+            "name": "backend-build",
+            "conclusion": "success",
+            "applicable": true
+          },
+          {
+            "name": "docs-structure",
+            "conclusion": "success",
+            "applicable": true
+          },
+          {
+            "name": "node-e2e",
+            "conclusion": "success",
+            "applicable": true
+          }
+        ],
+        "runId": "51692026918",
+        "conclusion": "success",
+        "snapshotHeadSha": "3e0b9e761c8dc85dffb76f1621a3871f9eb365f0",
+        "materializedHeads": [
+          {
+            "repo": "DocuArchiCore",
+            "sha": "411ca1c9a4269a58eb601f0a7f8d29add4a17a99"
+          },
+          {
+            "repo": "DocuArchi.Api",
+            "sha": "28ac64260d3fe21f9a35ad24f7630452c9ce3bfe"
+          },
+          {
+            "repo": "DocuArchiCore.Abstractions",
+            "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+          },
+          {
+            "repo": "MiApp.DTOs",
+            "sha": "fae07eef39f63f5e6c7f1b2bf9c5e638c0d80030"
+          },
+          {
+            "repo": "MiApp.Models",
+            "sha": "80ef130b6d8269de13663deed2429275430db209"
+          },
+          {
+            "repo": "MiApp.Repository",
+            "sha": "79fe934c705734be372f7243f0062ae31f6600f5"
+          },
+          {
+            "repo": "MiApp.Services",
+            "sha": "a505454240cd2442294dc3695ac5fcfd94969c0f"
+          }
+        ],
+        "commands": [
+          "opsxj:ci:validate",
+          "workspace:reconstruct when backend profile applies",
+          "profile checks selected by validation plan"
+        ]
+      },
+      "file": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-435-api-contexto-documental-preparado/Evidencias/CI/core-cierre-atestacion.json",
+      "sha256": "89cbc7937dd2bd1a69a02f0ed5e2a7ce8afe33c4a3c73c63befa2e55e52aa3cc"
+    }
+  },
+  "mergeAuthorization": {
+    "confirmed": true,
+    "source": "Respuesta explicita del usuario: autorizado, a la pregunta de integracion ordenada de SCRUM-435.",
+    "scope": "DTOs -> Services -> Api -> Core; CI verde antes de cada merge."
+  }
+}

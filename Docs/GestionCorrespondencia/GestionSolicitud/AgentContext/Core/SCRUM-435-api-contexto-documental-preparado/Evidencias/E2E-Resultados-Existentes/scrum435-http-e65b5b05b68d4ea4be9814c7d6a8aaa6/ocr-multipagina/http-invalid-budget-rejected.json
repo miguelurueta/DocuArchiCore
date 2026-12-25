@@ -1,0 +1,89 @@
+{
+  "case": "ocr-multipagina",
+  "label": "invalid-budget-rejected",
+  "input": {
+    "method": "POST",
+    "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+    "body": {
+      "resolutionSource": "WORKFLOW",
+      "radicado": "2300466700003",
+      "idRutaWorkflow": 9,
+      "idTareaWorkflow": 832,
+      "limits": {
+        "maxDocuments": 0
+      }
+    },
+    "authenticated": true
+  },
+  "output": {
+    "status": 400,
+    "durationMs": 3,
+    "requestId": "0HNR17SFH4D87:00000001",
+    "body": {
+      "success": false,
+      "message": "SOL_CTX_INVALID_REQUEST",
+      "data": {
+        "schemaVersion": "solicitud-document-context-v2",
+        "agentContext": {
+          "schemaVersion": "agent-context-v1",
+          "requestId": "0HNR17SFH4D87:00000001",
+          "contextRequestId": "7ba81c5a-7d40-42dd-aad3-62e406ba2d91",
+          "contextStatus": "failed",
+          "warnings": [],
+          "missingData": [],
+          "limits": {
+            "truncated": false
+          },
+          "sources": []
+        },
+        "documents": [],
+        "sourceCoverage": {
+          "documentsFound": 0,
+          "documentsReady": 0,
+          "documentsPending": 0,
+          "documentsProcessing": 0,
+          "documentsPaused": 0,
+          "documentsExcluded": 0,
+          "documentsPartial": 0,
+          "documentsFailed": 0,
+          "documentsUnsupported": 0,
+          "documentsStale": 0,
+          "inventoryComplete": false,
+          "authorizedDocumentsEvaluated": 0,
+          "documentsReturned": 0,
+          "documentsWithFragments": 0,
+          "unpreparedDocuments": 0
+        },
+        "requestedLimits": {
+          "maxDocuments": 20,
+          "maxFragmentsPerDocument": 5,
+          "maxCharacters": 20000
+        }
+      },
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "rejected",
+        "RequestId": "0HNR17SFH4D87:00000001",
+        "ResponseVersion": null,
+        "RetryAfterMs": null,
+        "Metadata": {
+          "Stage": "validate",
+          "Operation": "ValidarConsultaDocumental",
+          "TechnicalCode": null,
+          "TechnicalDetail": null
+        }
+      },
+      "errors": [
+        {
+          "Type": "Validation",
+          "Code": "SOL_CTX_INVALID_REQUEST",
+          "Message": "Revise las referencias y los límites del contexto solicitado.",
+          "UserMessage": "Revise las referencias y los límites del contexto solicitado.",
+          "Field": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "case": "office-fallido",
+  "label": "metadata-only",
+  "input": {
+    "method": "POST",
+    "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+    "body": {
+      "resolutionSource": "WORKFLOW",
+      "radicado": "1700456703153",
+      "idRutaWorkflow": 9,
+      "idTareaWorkflow": 505,
+      "workflowAccessMode": "WORKFLOW_INBOX",
+      "limits": {
+        "maxDocuments": 20,
+        "maxFragmentsPerDocument": 20,
+        "maxCharacters": 100000
+      },
+      "incluirFragmentos": false,
+      "incluirResumen": false,
+      "incluirUrlsTemporales": false
+    },
+    "authenticated": true
+  },
+  "output": {
+    "status": 200,
+    "durationMs": 132,
+    "requestId": "0HNR17TEI3C7F:00000001",
+    "body": {
+      "success": true,
+      "message": "SOL_CTX_OK",
+      "data": {
+        "schemaVersion": "solicitud-document-context-v2",
+        "agentContext": {
+          "schemaVersion": "agent-context-v1",
+          "requestId": "0HNR17TEI3C7F:00000001",
+          "contextRequestId": "260a94c2-aa5b-4379-8192-891eb5ba9c08",
+          "contextStatus": "failed",
+          "warnings": [],
+          "missingData": [
+            "PREPARED_SOURCES_UNAVAILABLE"
+          ],
+          "limits": {
+            "truncated": false
+          },
+          "sources": [
+            {
+              "sourceType": "solicitud",
+              "stableSourceId": "19fd25fa9dd647964bad06b3674931825045403165fe91322223340f6bda932a",
+              "sourceVersion": "58b020114134764dff76549c299a0a2b87913285f3c293f3b55f94af9ef89b5d",
+              "extractionRef": "d1d7dbc37601c4c2209c3f15d0845774e7cd12fdcfb412f611e6959c7b3f001d",
+              "fragmentId": null,
+              "contextRequestId": "260a94c2-aa5b-4379-8192-891eb5ba9c08",
+              "confidence": "baja",
+              "usage": "Referencia documental autorizada; el consumidor omitió fragmentos."
+            }
+          ]
+        },
+        "documents": [
+          {
+            "stableSourceId": "19fd25fa9dd647964bad06b3674931825045403165fe91322223340f6bda932a",
+            "sourceVersion": "58b020114134764dff76549c299a0a2b87913285f3c293f3b55f94af9ef89b5d",
+            "extractionRef": "d1d7dbc37601c4c2209c3f15d0845774e7cd12fdcfb412f611e6959c7b3f001d",
+            "availability": "failed",
+            "availabilityReason": "extraction_failed",
+            "summary": null,
+            "fragments": []
+          }
+        ],
+        "sourceCoverage": {
+          "documentsFound": 1,
+          "documentsReady": 0,
+          "documentsPending": 0,
+          "documentsProcessing": 0,
+          "documentsPaused": 0,
+          "documentsExcluded": 0,
+          "documentsPartial": 0,
+          "documentsFailed": 1,
+          "documentsUnsupported": 0,
+          "documentsStale": 0,
+          "inventoryComplete": true,
+          "authorizedDocumentsEvaluated": 1,
+          "documentsReturned": 1,
+          "documentsWithFragments": 0,
+          "unpreparedDocuments": 1
+        },
+        "requestedLimits": {
+          "maxDocuments": 20,
+          "maxFragmentsPerDocument": 20,
+          "maxCharacters": 100000
+        }
+      },
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "failed",
+        "RequestId": "0HNR17TEI3C7F:00000001",
+        "ResponseVersion": "1.0",
+        "RetryAfterMs": null,
+        "Metadata": null
+      },
+      "errors": []
+    }
+  }
+}

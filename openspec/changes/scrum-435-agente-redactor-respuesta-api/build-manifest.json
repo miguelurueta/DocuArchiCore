@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.06.07",
+  "solution": "DocuArchiCore.sln",
+  "coordinator": {
+    "repo": "DocuArchiCore",
+    "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+    "sha": "411ca1c9a4269a58eb601f0a7f8d29add4a17a99",
+    "snapshotKind": "functional_commit",
+    "source": {
+      "selection": "implementation_branch_under_review",
+      "branch": "scrum-435-agente-redactor-respuesta-api",
+      "reason": "Incluye tasks.md completo49/49. El gate vigente exige snapshot nuevo para ese cambio, sin modificar su allowlist ni reutilizar otra atestacion."
+    }
+  },
+  "repositories": [
+    {
+      "repo": "DocuArchi.Api",
+      "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+      "sha": "28ac64260d3fe21f9a35ad24f7630452c9ce3bfe",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main",
+        "pullRequest": "https://github.com/miguelurueta/DocuArchi.Api/pull/281",
+        "validatedHead": "af7b6734d1b0f90326a2e42a5ecdb903ce583fa1"
+      }
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+      "sha": "fae07eef39f63f5e6c7f1b2bf9c5e638c0d80030",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main",
+        "pullRequest": "https://github.com/miguelurueta/MiApp.DTOs/pull/216",
+        "validatedHead": "9b6b6266c31b386134803991c71a0bda77bc174c"
+      }
+    },
+    {
+      "repo": "MiApp.Models",
+      "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+      "sha": "80ef130b6d8269de13663deed2429275430db209",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.Repository",
+      "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+      "sha": "79fe934c705734be372f7243f0062ae31f6600f5",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.Services",
+      "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+      "sha": "a505454240cd2442294dc3695ac5fcfd94969c0f",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main",
+        "pullRequest": "https://github.com/miguelurueta/MiApp.Services/pull/354",
+        "validatedHead": "7c6e3ff4ed68669346c28d7e9a1ad5bd92a867e5"
+      }
+    }
+  ]
+}

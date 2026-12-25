@@ -1,0 +1,34 @@
+{
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "arguments": [
+    "Tools\\e2e-agent\\run-scrum434-existing-results.cjs",
+    "--scrum435",
+    "--live",
+    "--authorized-existing-data",
+    "--case",
+    "ocr-multipagina"
+  ],
+  "plan": {
+    "issue": "SCRUM-435",
+    "publicPreparedHttpChecks": true,
+    "actorId": 136,
+    "daUserId": 8,
+    "cases": [
+      {
+        "name": "ocr-multipagina",
+        "scope": "scrum433-e2ed-172d39c9f6064942a1df06a2a7860a3c",
+        "documents": [
+          9701,
+          9702
+        ],
+        "sourceFixture": "scrum-433-indexacion-multipagina.inputs.json"
+      }
+    ],
+    "existingExtractionReuse": true,
+    "newOcr": false,
+    "ddl": false,
+    "sourceDocumentsChanged": false,
+    "indexProjectionWrites": "Solo indexador productivo, revisión CAS y eventos del escenario",
+    "permissionMutation": null
+  }
+}

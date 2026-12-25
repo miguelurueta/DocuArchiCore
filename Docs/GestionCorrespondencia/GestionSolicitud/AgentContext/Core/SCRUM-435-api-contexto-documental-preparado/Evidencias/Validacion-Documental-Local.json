@@ -1,0 +1,1088 @@
+{
+  "status": "passed",
+  "reviewedAtUtc": "2026-12-25T00:11:20.492Z",
+  "fingerprint": "221354371a35327180dff5cf7f782faebb7d01d3674072fbd40ab49dbcdf4d27",
+  "sourceDigest": "3d0b7bd4d5c873f0c7071e8f2ed175addc09488bd2488ec989beada1402e6ad0",
+  "cached": false,
+  "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\documentation-local.json",
+  "currentHeads": [
+    {
+      "repo": "MiApp.Services",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "head": "7c6e3ff4ed68669346c28d7e9a1ad5bd92a867e5"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag",
+      "head": "No disponible: fuente sin repositorio Git"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+      "head": "79fe934c705734be372f7243f0062ae31f6600f5"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs",
+      "head": "9b6b6266c31b386134803991c71a0bda77bc174c"
+    }
+  ],
+  "scope": [
+    {
+      "repo": "MiApp.Services",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "sources": [
+        "Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPreparedTextReadService.cs",
+        "Service/GestionCorrespondencia/GestionSolicitud/AgentContext/ConsultaContextoPreparadoSolicitudService.cs",
+        "Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs",
+        "Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs",
+        "Service/GestionCorrespondencia/GestionSolicitud/AgentContext/InventarioContextoSolicitud.cs",
+        "Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalConsultaAdapter.cs",
+        "Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs",
+        "Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs"
+      ],
+      "contextSources": []
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag",
+      "sources": [
+        "Controllers/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextController.cs",
+        "Infrastructure/DependencyInjection/SolicitudDocumentalContextServiceCollectionExtensions.cs",
+        "Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/FronteraHttpSolicitudDocumental.cs",
+        "Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/ResultadoAutorizacionSolicitudDocumental.cs"
+      ],
+      "contextSources": []
+    },
+    {
+      "repo": "MiApp.Repository",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+      "sources": [
+        "Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingTextQueryRepository.cs",
+        "Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextIndexRepository.cs"
+      ],
+      "contextSources": [
+        "Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/PersistenciaContextoSolicitud.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs",
+      "sources": [
+        "DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentContextDto.cs",
+        "DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentContextLimitsDto.cs",
+        "DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentFragmentDto.cs",
+        "DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextRequestDto.cs",
+        "DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextResponseDto.cs"
+      ],
+      "contextSources": []
+    }
+  ],
+  "exclusions": [],
+  "symbols": 186,
+  "diagrams": 25,
+  "useCases": 6,
+  "findings": [],
+  "pending": [],
+  "hashes": [
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\Dapper.dll",
+      "sha256": "784d15ba9fc95cdf049c927416486b15eb4ffca707195ef1ab32413b7f22f97c"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\DocuArchi.Api.dll",
+      "sha256": "5cdb03b16c934e4e4980a6e21744675fae316ecd6398ca89cd586dbfcaad9dea"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\DocuArchiCore.Abstractions.dll",
+      "sha256": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\itext.commons.dll",
+      "sha256": "daff1fa7d853d537a6149611f8fbc7bc4fbb39f5dcf4d7e523aa89dd8e9ba443"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\itext.io.dll",
+      "sha256": "1296a2af010e25c1954858ecc8ff0d012f891990d7bb6423e1fc9ff382d44f31"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\itext.kernel.dll",
+      "sha256": "25a1cb189deba5af13980374b70654822ead023f635bd561cb98812462c0a509"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\MiApp.DTOs.dll",
+      "sha256": "069e716eebd2857aaaf58d22c2264e01aa54a76d7ec30745580b78ef63cdfefd"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\MiApp.Models.dll",
+      "sha256": "4491680a7a44a7b1c38142b5a25625305d5bc7c209c2190fbeab656061e4cd1c"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\MiApp.Repository.dll",
+      "sha256": "2a04cabb6f6eee3341a71fe3de0ebb44c4651ed7e84cc5c0fa247b07ffeca394"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\MiApp.Services.dll",
+      "sha256": "bb3433b755678aef0243ea142d26e865c6e3fb5dba278dd95c39e32f588b986d"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Authentication.Abstractions.dll",
+      "sha256": "2866504209ee5032c5fc11b755be137fbd5be6dca24d65a27134513559adc2ee"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Authentication.Core.dll",
+      "sha256": "2993a9cf479cb174acd540f2b463dd3a4ac954f8eba429b4b5624fbbf7e77d98"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Authorization.dll",
+      "sha256": "b41d6f875d0b1a99179fa65a1c5f92b2d2066047e681706b65906c2dbc23f413"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Authorization.Policy.dll",
+      "sha256": "4a32fa113253f5d6e999ee96a59e2d147cf712c6a3cab29622f7adcb3da64f40"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Http.Abstractions.dll",
+      "sha256": "1fae7aa024a039a404141ec7846a016e271fd9b8bc53960cb1b17a33ffbc1a89"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Http.dll",
+      "sha256": "32f6a181eb790eae12d0bbb0d31db74c4abe5841c16f7a1040e8f64ee96fd103"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Http.Features.dll",
+      "sha256": "d3714725c1f38d791d93c4ce23296747051e6dfdb3ceea453b32408116390d2f"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Mvc.Abstractions.dll",
+      "sha256": "6a9e03f7d85a79909d226e4f69ef63daeba11fdc07bcb353120700bd96b38a8c"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Mvc.Core.dll",
+      "sha256": "67af82528607245feeea681c80196da16c719a61da3f8d736e6f5bcdc9633498"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Routing.Abstractions.dll",
+      "sha256": "889ae5e47625b403a53ed03795c317c8d87fbd5c34a5de419c99e89388ae338e"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Routing.dll",
+      "sha256": "2ac1f2954695017209025f40003829fb83f1f9c08b6b74fe4e07d547de8584c7"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\Microsoft.Extensions.Configuration.Abstractions.dll",
+      "sha256": "63a89b1becd68c2f5051df9c042b46bdf41fba72393bb1ef29b52b701b155c31"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+      "sha256": "0e2feec8beaa131967d1f0d70684500183227d1ef58c617b8fadb793c3387e93"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\Microsoft.Extensions.Hosting.Abstractions.dll",
+      "sha256": "95f5e2e5ab0a8fc6c4fd35f1db331b7aa2852ab2cc7ca148be72320289bfedda"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\Microsoft.Extensions.Logging.Abstractions.dll",
+      "sha256": "90c41d68d297e54c4def3cfd38eb620513a744ab01131840ea3e2634cf973be3"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\Microsoft.Extensions.Options.dll",
+      "sha256": "02a3cad0e05023f129c0717ba99d171ac524bf5f7c955863e17e3f7441107567"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\MySql.Data.dll",
+      "sha256": "a7b0535f75f1230d9e755f5915a33b3cfa3418687c468850385bce8fe7013016"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\.tmp\\scrum435-doc-refs\\Newtonsoft.Json.dll",
+      "sha256": "a28c251dfe36d881e9e2462e171441b8b0ec156fe3f452602c9149b1b9efe05b"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\Controllers\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\SolicitudDocumentalContextController.cs",
+      "sha256": "29395c510ae19ed81c533c545ed66c0fced387b283d915398371623d87efc1be"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\Infrastructure\\DependencyInjection\\SolicitudDocumentalContextServiceCollectionExtensions.cs",
+      "sha256": "0cf928cc532d70dcd59c519a5b6b3d20d30b40c0a7be50174489e4af6d1b4fc9"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\Infrastructure\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\FronteraHttpSolicitudDocumental.cs",
+      "sha256": "bf31c2429f65541cef515b176f7dd10ec6ac481329f41154a4f5ff284a55badb"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-43-docuarch-scrum-435-ag\\Infrastructure\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\ResultadoAutorizacionSolicitudDocumental.cs",
+      "sha256": "897b8181fe2f07e51d89887e8ba3e7ec8d161fdb3112bd94f6443595d8c3e73a"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\01-Resumen.md",
+      "sha256": "508feafb3acf6d6ad37dd9f27d80764103ab56d08f43c6f3418c8995ff86c7c1"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\02-Modelo-De-Requerimientos.md",
+      "sha256": "4c7f77a7378eff28b5795ea44cc3a41e1382877306d58c9029f05ae5d2be4ac2"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\03-Cambios-Tecnicos.md",
+      "sha256": "79b3811eb4cacb39aa257edf1fb605c7fb742a29e9f6c4cf8d7236ed4754c157"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\04-Funciones-Resumen.md",
+      "sha256": "771a67c218dd386ab8db80d211d825cae640a6a0b2f419d434a4981629207213"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\04-Funciones.md",
+      "sha256": "4b191b776aabb9ba7a91bcf10fd58f708daa16c4eafdecb082ccad7a920b0bab"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\05-Contratos-Api.md",
+      "sha256": "bff9407f42e61de9e9480d98a6f02ac57952dba80ce0692eedb12408cce4ef3c"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\06-Documento-Tecnico-Frontend.md",
+      "sha256": "c1b01120d092ce1589ab9872fa296336c505dcbb071f10e6672fc179c9fba3a5"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\07-Pruebas.md",
+      "sha256": "1d30bb39bb6a6926305225e6f8c9c3d0cd77ce46311569409d50aafd9843bfb2"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\08-Observabilidad.md",
+      "sha256": "6d8d32a30f1a0a8ddfad6f4d06cd0f5dd2087fac228f64e8e124a370e1d7ea81"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\09-Riesgos-Y-Compatibilidad.md",
+      "sha256": "fa8d6cc75b3b07ddb70aeffa8da801d4d7f876b9090eb1c4d525dc9f001be207"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Contexto-Jira.md",
+      "sha256": "05a76ef8e7b399952cf770498a18584394cb0405f3867398af84d86eaac14598"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\diagram-contract.json",
+      "sha256": "3d2b510d1db43b48f3c15124899dd5a1e7120e0f5eb23331ccfcc93f3bebf376"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\01-Casos-De-Uso.md",
+      "sha256": "9d559165d20f32c8652c5855323965cd701221323100425b78885498307810c7"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\02-Secuencia.md",
+      "sha256": "e9acfa801e1a0b4c32963713c8cb584bf2625ac3d10a5404ae22916e4819cf8e"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\03-Estados.md",
+      "sha256": "c86b3b5db81e9a9b6689f553361fef441846b76161a6f4f5ac7efa5a04a23c0b"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\04-Clases.md",
+      "sha256": "cd093d581932171db8b13ef52ced9c7ac1d83854f280e79db1f147c73f6152b9"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\05-Lectura-Preparada.md",
+      "sha256": "d007dbed9f4c64573f766d346c8ea33c6f5cd6dd6636bc3e1322e91070e22d6b"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\06-Lector-Comun.md",
+      "sha256": "ed1a34486d3c598ff1a581b990a74bc40c55456a4480da5f9e3b342e56038cd2"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\07-Preparacion-De-Referencias.md",
+      "sha256": "06aefd3c6c749e48a446015e84fc084aefdcf629960af385459a4f92b1bda738"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\08-Clases-SolicitudDocumentalContextServiceCo.md",
+      "sha256": "5872c535117c6ab1e9194ef29d6e3e2aaec269300281611a3651d34e542545cd"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\09-Clases-FronteraHttpSolicitudDocumental.md",
+      "sha256": "cb5d6003164715dff23c4c46eeff51e1f846dd43ee5cf190dc18b3e50ecba977"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\10-Clases-ResultadoAutorizacionSolicitudDocum.md",
+      "sha256": "a7cbac8ec7f7552826258f98480b355100c2f2a3becb08c15a6a4306b14a02cb"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\11-Clases-SolicitudDocumentalContextRequestDt.md",
+      "sha256": "703a5ed62110903382d9c16dd1a6fb138d7c42b02b88353faa4261d8c22e520b"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\12-Clases-SolicitudDocumentalContextResponseD.md",
+      "sha256": "b30aefb6763f7782d52447c59b43fa62aa3506ebc5431bbc1218006bbd49fc75"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\13-Clases-SolicitudDocumentContextDto.md",
+      "sha256": "d425602e5a43656081de5279a9657f7fd53bbc7f5d0e770121dd4708c98cae3b"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\14-Clases-SolicitudDocumentContextLimitsDto.md",
+      "sha256": "209313537f42d3f8c7d4e9ebc3278d33ccc0285ddff18f78e9bd17a90ab72a07"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\15-Clases-SolicitudDocumentFragmentDto.md",
+      "sha256": "4a541e685f954958fcf2331f7797a646e6a028be94f0a49f7905910817ab2385"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\16-Clases-IStorageProcessingTextQueryReposito.md",
+      "sha256": "814ac1b6fa66a336cd8b24c5f67b16e1064db682ede41550455d7b55bdbbd9a9"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\17-Clases-ISolicitudDocumentalContextIndexRep.md",
+      "sha256": "9a9d05b3bfd72cb427ad0c6f82de8db181aa6c859544ae1b3632c271ea1fe303"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\18-Clases-IStorageProcessingPreparedTextReadS.md",
+      "sha256": "71ec42683f4068a7b13c8bcf1e3f76cec29258518eb8eb6c67ed4f93d5b61527"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\19-Clases-ConsultaContextoPreparadoSolicitudS.md",
+      "sha256": "25ab3a03aa6fbbe0e4e18d40c4d4b00b798bbc61e2e73a5b3c5986b93e72b219"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\20-Clases-ISolicitudDocumentalExtractionServi.md",
+      "sha256": "aa2bf4aff63d388a8c45a9e3bdfa02c34c88e4f0d03dd5ba346a6153e522922b"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\21-Clases-ISolicitudDocumentalContextIndexing.md",
+      "sha256": "99e57ca8654dcd9fe4d2f5cd86c35fe77b9cc3d9c376ef8ab84ec67f86a84477"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\22-Clases-InventarioContextoSolicitud.md",
+      "sha256": "24f082d02b1ac5df8abd56c96faec4c3f77c9406da72eecd16ca8acdc768d18e"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\23-Clases-ISolicitudDocumentalConsultaAdapter.md",
+      "sha256": "b4942223ef25de7d08f21419d93513595e568deecd434c83700e7954aea03ab5"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\24-Clases-SolicitudDocumentalContextErrorResp.md",
+      "sha256": "37b26d660c876154472dc34de67cb12f424ba51dafc7f0952840dea43fd825e8"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\25-Clases-ISolicitudDocumentalContextService.md",
+      "sha256": "767e6c448e201bd8a2b63755b36e5dbb104818a5afae6cf254c9c286fad50d41"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\01-Casos-De-Uso.png",
+      "sha256": "e1406b4cd217eb8818ef69c1eab2b2757325d4a461e205c34b15510429e4cb17"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\01-Casos-De-Uso.svg",
+      "sha256": "1f0c830593dc2bfea2044e84b40ae6f926596240f32f14aae6a315a166b159fb"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\02-Secuencia.png",
+      "sha256": "201601af641daf78fa94b88d2a3ff8d72e9c3da4bf17044885f19bd4da5b6a0e"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\02-Secuencia.svg",
+      "sha256": "8affd833dbe5ed28072b1175befc69aebb548ad7a49c6645aaf64e94b7b075f3"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\03-Estados.png",
+      "sha256": "0ddea30b77ba3a6125cd720b333e5028cacb4f0d98e492ec765fc12b20122383"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\03-Estados.svg",
+      "sha256": "29d937cd0544cb9308c509f4aad309a04372ad8b1d058b65220507b7f4614fd3"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\04-Clases.png",
+      "sha256": "cdc5f728cbbb000cd7c419a811f66863c7ad7b506dafad0bfc7c82799388fd47"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\04-Clases.svg",
+      "sha256": "5b5a4b26153047cee2f6eec010fc0bee7f4ccc89f2aeb16744f25366dc6f6ccf"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\05-Lectura-Preparada.png",
+      "sha256": "53b303fbefe834225a6c0259c9ff860405a00decd3af9e260d5679fd1f7c7db0"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\05-Lectura-Preparada.svg",
+      "sha256": "05a2817a9ca21bb6bcccc0adcf12e20d4de130ed15a8e3b0dcd139c7b0d962c9"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\06-Lector-Comun.png",
+      "sha256": "c9c51dec6506d6db81665a44604431144e644c1d57088662055a2361f559c347"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\06-Lector-Comun.svg",
+      "sha256": "a189e95d9ee2ccfcc88472f75c5f8e4d3b802730c76f0b4803703a6667301c39"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\07-Preparacion-De-Referencias.png",
+      "sha256": "74633c3295677eb7565217335e526939fe76328b1dfd64ba45c59bf70d140537"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\07-Preparacion-De-Referencias.svg",
+      "sha256": "c2b812c765e54b83b354e9e10b4569d1397374c011be8f91b3d9c6ddb8fcd682"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\08-Clases-SolicitudDocumentalContextServiceCo.png",
+      "sha256": "d71344a3e651ac798aade6101e5ff7f0fa6cc9b7ac7c5b8778219be3e5e11b54"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\08-Clases-SolicitudDocumentalContextServiceCo.svg",
+      "sha256": "a428dfeb042e145aee8f3dd973312a204545af66d64935660034b31426391429"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\09-Clases-FronteraHttpSolicitudDocumental.png",
+      "sha256": "53096c42fdc854c6a14ea154648f12361e576ff84b72a097eb55adfd2ccc1cfd"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\09-Clases-FronteraHttpSolicitudDocumental.svg",
+      "sha256": "1d1d828b70b8e221ef7763a8859df793dd479c0b25d914ab26e46aa40176fd0c"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\10-Clases-ResultadoAutorizacionSolicitudDocum.png",
+      "sha256": "d63995b6d3e2c85e4d8ca9c8cb577ae1bf58e87b46b5fd2c477cda4d7c0c3608"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\10-Clases-ResultadoAutorizacionSolicitudDocum.svg",
+      "sha256": "52a777ae014010b5060ae27ed112a9408e382b41fac88be998fa0b2617092803"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\11-Clases-SolicitudDocumentalContextRequestDt.png",
+      "sha256": "7656937094446259fa6969c38ec4b6f0a9d602d29189050b951baeb48009373a"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\11-Clases-SolicitudDocumentalContextRequestDt.svg",
+      "sha256": "4e6f7ff2f9efff7918170f3afcff2a19e17db193f94a0601c553af149cadcd50"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\12-Clases-SolicitudDocumentalContextResponseD.png",
+      "sha256": "ec1bb1d85e0b4fab562995a5f567d5ddf245a742894b59e7c45e0850ec021d0c"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\12-Clases-SolicitudDocumentalContextResponseD.svg",
+      "sha256": "ad3e40ac931a0624378492b57b3cf9fcf6e4fb054b76e99bd75f521e220b0211"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\13-Clases-SolicitudDocumentContextDto.png",
+      "sha256": "2a9a167e2c57c1fca59f6735f413b50c11ab1493dee306a960e4766ab30d12a9"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\13-Clases-SolicitudDocumentContextDto.svg",
+      "sha256": "54be708aa32e6a7b65bad083f5a8bd722cfb305cc59ac1fe66eefeedc0141c50"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\14-Clases-SolicitudDocumentContextLimitsDto.png",
+      "sha256": "5f326614dcf89ffd9e49fa35e6750bb8f22ac1d4aa2c1dd7a11b8c12f65aefac"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\14-Clases-SolicitudDocumentContextLimitsDto.svg",
+      "sha256": "08bbaeb1cce009bfb9c94f3817f9e856b5d411a04d66890f91bf173c2fb9d4c0"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\15-Clases-SolicitudDocumentFragmentDto.png",
+      "sha256": "fca5c35202b2536527bb6fb4c3e5bd053b3d098e3966ddd2e812cfaf84e13014"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\15-Clases-SolicitudDocumentFragmentDto.svg",
+      "sha256": "5169b9b228714ba17130ea02b6105272ca9ac8efc95fd21f1726dcf2cb8df455"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\16-Clases-IStorageProcessingTextQueryReposito.png",
+      "sha256": "cc7e6011df8f32c80d6c23af81149facee54252450063ffb50c38ea1f47313e6"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\16-Clases-IStorageProcessingTextQueryReposito.svg",
+      "sha256": "954bcecf6762a712251547997c4a43bb7203595e2ac7b58f4852c8a4b40aa988"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\17-Clases-ISolicitudDocumentalContextIndexRep.png",
+      "sha256": "42f2dcfcd421533774b1aefd564ab6e5c6432685495c2781aab60956e396cc5f"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\17-Clases-ISolicitudDocumentalContextIndexRep.svg",
+      "sha256": "da5b27db3a406158a7cb61f503dc004aa3516c7d96665baa0b0220c8b6543e39"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\18-Clases-IStorageProcessingPreparedTextReadS.png",
+      "sha256": "f6d52a5328b24ba469d48afe6cd5a5872cc2c571714ca090da1faaa7d9a5af6b"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\18-Clases-IStorageProcessingPreparedTextReadS.svg",
+      "sha256": "dbb94aea43ae750214c140a966feacee5840b658be09292d51616ba100db6277"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\19-Clases-ConsultaContextoPreparadoSolicitudS.png",
+      "sha256": "3fab2be748901bd817fd6685a71fdd413a65918dac1d49fe38e9289332ce64af"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\19-Clases-ConsultaContextoPreparadoSolicitudS.svg",
+      "sha256": "4b731097e4bc5dcca80c0d060dd1f23b118492c6e002d73713f1d1bfb89318fd"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\20-Clases-ISolicitudDocumentalExtractionServi.png",
+      "sha256": "6e405347cbf72bc37d21020f1290a2203bd27f7a1b45f7199503008f51334663"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\20-Clases-ISolicitudDocumentalExtractionServi.svg",
+      "sha256": "33803c503f3e652ff7aa5c2b5dff584ee23e4dd3503295ed2d62e3121776a4b5"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\21-Clases-ISolicitudDocumentalContextIndexing.png",
+      "sha256": "33cc906310bdcedde922fee6bd22b4b437e83f61fab0028169212063522d195d"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\21-Clases-ISolicitudDocumentalContextIndexing.svg",
+      "sha256": "58354baf644eb153e44d7e491dc6260cfe67586d711b53314c36a38af353db26"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\22-Clases-InventarioContextoSolicitud.png",
+      "sha256": "58032bd441e61d1acd63fabc28a5e12ba06ea89ca46cbb59ed27210a27eaa067"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\22-Clases-InventarioContextoSolicitud.svg",
+      "sha256": "b5c3d462504cecbecfb49073aa7af614cc8de990599e9102d284b16be86930e9"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\23-Clases-ISolicitudDocumentalConsultaAdapter.png",
+      "sha256": "e321a01e1a2b3c126c4e6bbac985fd60081d0e94ea1b27963cace6a01c7f6b07"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\23-Clases-ISolicitudDocumentalConsultaAdapter.svg",
+      "sha256": "6a630588b8642ef17f53b5e6e3eaf64db890fa622ca11982261991f4cf0db4e2"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\24-Clases-SolicitudDocumentalContextErrorResp.png",
+      "sha256": "c1e5878cbc2c8d576cded263dfc154d9e7c6a5a4a414b5a3f958a606a8013b4b"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\24-Clases-SolicitudDocumentalContextErrorResp.svg",
+      "sha256": "44da591ea1943ce8a7d35bb115abf7516022f831ccfc39d40dd8fd70efde183f"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\25-Clases-ISolicitudDocumentalContextService.png",
+      "sha256": "084d6b6f97151a58549304650c5f7b58df039df2a6998031911b6f2d19eba068"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Exportados\\25-Clases-ISolicitudDocumentalContextService.svg",
+      "sha256": "c202641994f817f318e818c0285db8511bb6d320d76243d569be4a7bf7ee3fcc"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Flujo-Tecnico-Operacion.txt",
+      "sha256": "3e856637ea59c98f91b90cf5f0ed49f48a236eeb26f4dcfa9b10830ed7fa400e"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Diagramas\\Visor.html",
+      "sha256": "f2891c9e30da3d58bc9d4379d4838a9f41a708bf0e7686b65a602553a68cdce5"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\documentation-local.json",
+      "sha256": "916c9e2f4566560d070f535087ffd72910de6893eba8aacd674b300299753b88"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-d0a84311b9fe4bc0a4285a65d405271e\\commands.json",
+      "sha256": "5b1f99b4b282edab409b88c0a71a5fbb2cb9ccd934710772ad19d7bc9caa7a77"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-d0a84311b9fe4bc0a4285a65d405271e\\office\\http-empty-existing-context.json",
+      "sha256": "44772715f94599be3dda232355b6b1ff33751c2735260db225c8a270f5cc3f75"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-d0a84311b9fe4bc0a4285a65d405271e\\office\\http-tablas-antes.json",
+      "sha256": "f14d70060b9e0d585ee92aa49b8934d89e746c96a0568c19d0bcd0ea67ffa8fe"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-d0a84311b9fe4bc0a4285a65d405271e\\office\\http-tablas-despues.json",
+      "sha256": "f14d70060b9e0d585ee92aa49b8934d89e746c96a0568c19d0bcd0ea67ffa8fe"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-d0a84311b9fe4bc0a4285a65d405271e\\resultado.json",
+      "sha256": "b1e01c935b202db1673c064430c848e6f6b02a70eb92e6fe12eb3e3c6b0fc57d"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\commands.json",
+      "sha256": "313b0a6e8464e2fa331d9cf22eae31e35dab55a7c2ea9681a7178aff3ac74948"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\multiarchivo\\http-oraculo-comparacion.json",
+      "sha256": "96c4593edd74ff12cbbddd789ca4fc667b10c6d40b106ceedad4aea63fa9733a"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\multiarchivo\\http-prepared-default.json",
+      "sha256": "02a3b6588dc87854d18bd75e50ac84f2b3cc529de49477560887c34e71708678"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\multiarchivo\\http-tablas-antes.json",
+      "sha256": "d8a26bf67027cecabdcaa18158c8ffeb782e5be114748a01593b1e3f0d6e2f2f"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\multiarchivo\\http-tablas-despues.json",
+      "sha256": "d8a26bf67027cecabdcaa18158c8ffeb782e5be114748a01593b1e3f0d6e2f2f"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\multiarchivo\\proyeccion-antes.json",
+      "sha256": "4d1c21464334aff8e4a3350c0f95642da80225d93312e30067062a5351b1f37c"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\multiarchivo\\proyeccion-despues.json",
+      "sha256": "4e8aa8e59f1a6a53d417b6b8df6e3825c326024ffe3e4cbbfb10bbb2475cec9f"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\ocr-multipagina\\http-oraculo-comparacion.json",
+      "sha256": "dfda1cc001ce0856d958dae4858cf7be762ed06a93ed6cc3cca31ef8c8280c9f"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\ocr-multipagina\\http-prepared-default.json",
+      "sha256": "05988a9eb23d10d7ace2b6ab94877c58af3ae60b45b787a00e601fb26c7b5d3b"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\ocr-multipagina\\http-tablas-antes.json",
+      "sha256": "e60c6882967750c4085c3bd6fbdf36373b0ae73bea0075d92ce23a8e073d3640"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\ocr-multipagina\\http-tablas-despues.json",
+      "sha256": "e60c6882967750c4085c3bd6fbdf36373b0ae73bea0075d92ce23a8e073d3640"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\ocr-multipagina\\proyeccion-antes.json",
+      "sha256": "78544d4a1c6f77ee00f6257ac6f28b86438d9730a265c77557add6fbefc722e7"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\ocr-multipagina\\proyeccion-despues.json",
+      "sha256": "6a775f8fdfd7b7e54e43ab7e83f7826d0f36d0bfd7cbd181e96422cc205d2b0d"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\office-fallido\\http-oraculo-comparacion.json",
+      "sha256": "3fca654002017ed40aca26c2db72c124d1fb551b34878bdfbf4300e536e5fe65"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\office-fallido\\http-prepared-default.json",
+      "sha256": "f8c84d03e665af6230680009b8e704efe47685369c5a26e24cd0a7ad2e077d4e"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\office-fallido\\http-tablas-antes.json",
+      "sha256": "d53ac13e9280a183343d08313fa3360d052a18e54ff68224a2e12a459950d37a"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\office-fallido\\http-tablas-despues.json",
+      "sha256": "d53ac13e9280a183343d08313fa3360d052a18e54ff68224a2e12a459950d37a"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\office-fallido\\proyeccion-antes.json",
+      "sha256": "7c400d042f9d0bb1acf80d99ff9fdcc534c3f9414a421f9ae6ceeb6d7054cbd9"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\office-fallido\\proyeccion-despues.json",
+      "sha256": "b9b26dc25e464c416c5ce8cabca104e229f4efb39c043d0fe040c7ef6345ac09"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\office\\http-oraculo-comparacion.json",
+      "sha256": "4d7c48b93c5fc501590b0e022d7c7aafebd510e6ff72d6ad0d6edb456db392b0"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\office\\http-prepared-default.json",
+      "sha256": "688372f9faad788ce2c68fbaf12e2fafb32168305a58690bb8e2e18d12ef86aa"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\office\\http-tablas-antes.json",
+      "sha256": "453b0d42dbb29a78fe8efed5a9108ff8bffaf3b18c5354857d56c5f00bf11e2a"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\office\\http-tablas-despues.json",
+      "sha256": "453b0d42dbb29a78fe8efed5a9108ff8bffaf3b18c5354857d56c5f00bf11e2a"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\office\\proyeccion-antes.json",
+      "sha256": "472f119bfc7aa171b2c9a17e4a76cfb9504183d8d825d3aeced8deb909545fdd"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\office\\proyeccion-despues.json",
+      "sha256": "c2078285586ad1fc82b9fc5e99d1d8b21e4ecf04e0978b244879c9e40d614179"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\resultado-ausente-excluido\\http-oraculo-comparacion.json",
+      "sha256": "a8fecb157a39ccf42e76432f51137c45414388723eae68ea54e72e71fd5cb382"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\resultado-ausente-excluido\\http-prepared-default.json",
+      "sha256": "8deb7a350e0efb2e413c2edb39e2277e4fc16f8135a12b04597b8508341f4e58"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\resultado-ausente-excluido\\http-tablas-antes.json",
+      "sha256": "c07542fc286ab84b56cd27c01f4d8e7f8c90253c7bc8cc53dd04d2642840b908"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\resultado-ausente-excluido\\http-tablas-despues.json",
+      "sha256": "c07542fc286ab84b56cd27c01f4d8e7f8c90253c7bc8cc53dd04d2642840b908"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\resultado-ausente-excluido\\proyeccion-antes.json",
+      "sha256": "c2078285586ad1fc82b9fc5e99d1d8b21e4ecf04e0978b244879c9e40d614179"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\resultado-ausente-excluido\\proyeccion-despues.json",
+      "sha256": "4c0204692c4e4ca3f34bafbd9bd1750f23cb03bff3dfcec068966931c1051671"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\E2E-Resultados-Existentes\\scrum435-http-e65b5b05b68d4ea4be9814c7d6a8aaa6\\resultado.json",
+      "sha256": "c48ba1e85bb4b27e64582a03fbf9e08ff22b9ebe4abe17655ecc40595e8932d0"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Evidencias\\Revision-Calidad-Documental.md",
+      "sha256": "67a5b8584b845998082e17b6fead39a6ab9e2cb6b9f4184ddec569c5dfb8912c"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Core\\SCRUM-435-api-contexto-documental-preparado\\Traspaso-Implementacion.md",
+      "sha256": "caf97472176cc13a064db217eccc7ac5eb14a760dea1a403453363811783b2ff"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\documentation-tests\\package-lock.json",
+      "sha256": "6ade9409f478e205c5bad4160aa4f61f3a899beed735bb6e9802aff98c3fdbeb"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\documentation-tests\\source-contract\\Program.cs",
+      "sha256": "628e549471d942050cf2aa2bb377d7d030402dc8b3eb738b90e9cdd55eeb8033"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\documentation-tests\\source-contract\\SourceContract.csproj",
+      "sha256": "4d52b2a235579f54f77c874c956442782f1cd16ba08aba77a5f752b76d5c37ab"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\documentation-tests\\validate-diagrams.mjs",
+      "sha256": "6f0cd5d297a9cc732a43f6a16411f146aaadbdad7c5bc1114bb3ce9e8e4b2f50"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\documentation-tests\\validate-local.mjs",
+      "sha256": "5feb0c4c13bc45bf8734e259a0e8410d33d985c42d435bcbce4e0dc63ddf35b3"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\documentation-tests\\validate-radiography.mjs",
+      "sha256": "4c9d9974b2e58acd94df88c4cbe3613b7a287061d6a0d0bc0249d874ec910a53"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\.tmp\\scrum435-doc-refs\\Dapper.dll",
+      "sha256": "784d15ba9fc95cdf049c927416486b15eb4ffca707195ef1ab32413b7f22f97c"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\.tmp\\scrum435-doc-refs\\DocuArchi.Api.dll",
+      "sha256": "5cdb03b16c934e4e4980a6e21744675fae316ecd6398ca89cd586dbfcaad9dea"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\.tmp\\scrum435-doc-refs\\DocuArchiCore.Abstractions.dll",
+      "sha256": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\.tmp\\scrum435-doc-refs\\itext.commons.dll",
+      "sha256": "daff1fa7d853d537a6149611f8fbc7bc4fbb39f5dcf4d7e523aa89dd8e9ba443"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\.tmp\\scrum435-doc-refs\\itext.io.dll",
+      "sha256": "1296a2af010e25c1954858ecc8ff0d012f891990d7bb6423e1fc9ff382d44f31"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\.tmp\\scrum435-doc-refs\\itext.kernel.dll",
+      "sha256": "25a1cb189deba5af13980374b70654822ead023f635bd561cb98812462c0a509"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\.tmp\\scrum435-doc-refs\\MiApp.DTOs.dll",
+      "sha256": "069e716eebd2857aaaf58d22c2264e01aa54a76d7ec30745580b78ef63cdfefd"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\.tmp\\scrum435-doc-refs\\MiApp.Models.dll",
+      "sha256": "4491680a7a44a7b1c38142b5a25625305d5bc7c209c2190fbeab656061e4cd1c"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\.tmp\\scrum435-doc-refs\\MiApp.Repository.dll",
+      "sha256": "2a04cabb6f6eee3341a71fe3de0ebb44c4651ed7e84cc5c0fa247b07ffeca394"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\.tmp\\scrum435-doc-refs\\MiApp.Services.dll",
+      "sha256": "bb3433b755678aef0243ea142d26e865c6e3fb5dba278dd95c39e32f588b986d"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Authorization.dll",
+      "sha256": "b41d6f875d0b1a99179fa65a1c5f92b2d2066047e681706b65906c2dbc23f413"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Authorization.Policy.dll",
+      "sha256": "4a32fa113253f5d6e999ee96a59e2d147cf712c6a3cab29622f7adcb3da64f40"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Http.Abstractions.dll",
+      "sha256": "1fae7aa024a039a404141ec7846a016e271fd9b8bc53960cb1b17a33ffbc1a89"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Http.dll",
+      "sha256": "32f6a181eb790eae12d0bbb0d31db74c4abe5841c16f7a1040e8f64ee96fd103"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Http.Features.dll",
+      "sha256": "d3714725c1f38d791d93c4ce23296747051e6dfdb3ceea453b32408116390d2f"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\.tmp\\scrum435-doc-refs\\Microsoft.Extensions.Configuration.Abstractions.dll",
+      "sha256": "63a89b1becd68c2f5051df9c042b46bdf41fba72393bb1ef29b52b701b155c31"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\.tmp\\scrum435-doc-refs\\Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+      "sha256": "0e2feec8beaa131967d1f0d70684500183227d1ef58c617b8fadb793c3387e93"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\.tmp\\scrum435-doc-refs\\Microsoft.Extensions.Hosting.Abstractions.dll",
+      "sha256": "95f5e2e5ab0a8fc6c4fd35f1db331b7aa2852ab2cc7ca148be72320289bfedda"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\.tmp\\scrum435-doc-refs\\Microsoft.Extensions.Logging.Abstractions.dll",
+      "sha256": "90c41d68d297e54c4def3cfd38eb620513a744ab01131840ea3e2634cf973be3"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\.tmp\\scrum435-doc-refs\\Microsoft.Extensions.Options.dll",
+      "sha256": "02a3cad0e05023f129c0717ba99d171ac524bf5f7c955863e17e3f7441107567"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\.tmp\\scrum435-doc-refs\\MySql.Data.dll",
+      "sha256": "a7b0535f75f1230d9e755f5915a33b3cfa3418687c468850385bce8fe7013016"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\.tmp\\scrum435-doc-refs\\Newtonsoft.Json.dll",
+      "sha256": "a28c251dfe36d881e9e2462e171441b8b0ec156fe3f452602c9149b1b9efe05b"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\DTOs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\SolicitudDocumentalContextRequestDto.cs",
+      "sha256": "6fc39c2921c6a99152fb43063d87905b1270316bb0460526bd4e87db28c253fd"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\DTOs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\SolicitudDocumentalContextResponseDto.cs",
+      "sha256": "6c35035177394d9b9c88862bc23e93e93a8e9b226c7dc382c9f6fa41552bbf9c"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\DTOs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\SolicitudDocumentContextDto.cs",
+      "sha256": "8dc97e02af100471909e2f2c232ea0a63092ed1ec1ea6853358ad977a7f00f0f"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\DTOs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\SolicitudDocumentContextLimitsDto.cs",
+      "sha256": "9190a852d84b31f8cb5544736810b9cf6e33fc34b6c4c1bf68f9c02525ef3c5e"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs\\DTOs\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\SolicitudDocumentFragmentDto.cs",
+      "sha256": "ffc9dbe4da80a9fef0ed7f7f9753507d7cc4b77cca20fb13e134b0b5d109b4bf"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\.tmp\\scrum435-doc-refs\\Dapper.dll",
+      "sha256": "784d15ba9fc95cdf049c927416486b15eb4ffca707195ef1ab32413b7f22f97c"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\.tmp\\scrum435-doc-refs\\DocuArchi.Api.dll",
+      "sha256": "5cdb03b16c934e4e4980a6e21744675fae316ecd6398ca89cd586dbfcaad9dea"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\.tmp\\scrum435-doc-refs\\DocuArchiCore.Abstractions.dll",
+      "sha256": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\.tmp\\scrum435-doc-refs\\itext.commons.dll",
+      "sha256": "daff1fa7d853d537a6149611f8fbc7bc4fbb39f5dcf4d7e523aa89dd8e9ba443"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\.tmp\\scrum435-doc-refs\\itext.io.dll",
+      "sha256": "1296a2af010e25c1954858ecc8ff0d012f891990d7bb6423e1fc9ff382d44f31"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\.tmp\\scrum435-doc-refs\\itext.kernel.dll",
+      "sha256": "25a1cb189deba5af13980374b70654822ead023f635bd561cb98812462c0a509"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\.tmp\\scrum435-doc-refs\\MiApp.DTOs.dll",
+      "sha256": "069e716eebd2857aaaf58d22c2264e01aa54a76d7ec30745580b78ef63cdfefd"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\.tmp\\scrum435-doc-refs\\MiApp.Models.dll",
+      "sha256": "4491680a7a44a7b1c38142b5a25625305d5bc7c209c2190fbeab656061e4cd1c"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\.tmp\\scrum435-doc-refs\\MiApp.Repository.dll",
+      "sha256": "2a04cabb6f6eee3341a71fe3de0ebb44c4651ed7e84cc5c0fa247b07ffeca394"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\.tmp\\scrum435-doc-refs\\MiApp.Services.dll",
+      "sha256": "bb3433b755678aef0243ea142d26e865c6e3fb5dba278dd95c39e32f588b986d"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Authorization.dll",
+      "sha256": "b41d6f875d0b1a99179fa65a1c5f92b2d2066047e681706b65906c2dbc23f413"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Authorization.Policy.dll",
+      "sha256": "4a32fa113253f5d6e999ee96a59e2d147cf712c6a3cab29622f7adcb3da64f40"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Http.Abstractions.dll",
+      "sha256": "1fae7aa024a039a404141ec7846a016e271fd9b8bc53960cb1b17a33ffbc1a89"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Http.dll",
+      "sha256": "32f6a181eb790eae12d0bbb0d31db74c4abe5841c16f7a1040e8f64ee96fd103"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Http.Features.dll",
+      "sha256": "d3714725c1f38d791d93c4ce23296747051e6dfdb3ceea453b32408116390d2f"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\.tmp\\scrum435-doc-refs\\Microsoft.Extensions.Configuration.Abstractions.dll",
+      "sha256": "63a89b1becd68c2f5051df9c042b46bdf41fba72393bb1ef29b52b701b155c31"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\.tmp\\scrum435-doc-refs\\Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+      "sha256": "0e2feec8beaa131967d1f0d70684500183227d1ef58c617b8fadb793c3387e93"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\.tmp\\scrum435-doc-refs\\Microsoft.Extensions.Hosting.Abstractions.dll",
+      "sha256": "95f5e2e5ab0a8fc6c4fd35f1db331b7aa2852ab2cc7ca148be72320289bfedda"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\.tmp\\scrum435-doc-refs\\Microsoft.Extensions.Logging.Abstractions.dll",
+      "sha256": "90c41d68d297e54c4def3cfd38eb620513a744ab01131840ea3e2634cf973be3"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\.tmp\\scrum435-doc-refs\\Microsoft.Extensions.Options.dll",
+      "sha256": "02a3cad0e05023f129c0717ba99d171ac524bf5f7c955863e17e3f7441107567"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\.tmp\\scrum435-doc-refs\\MySql.Data.dll",
+      "sha256": "a7b0535f75f1230d9e755f5915a33b3cfa3418687c468850385bce8fe7013016"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\.tmp\\scrum435-doc-refs\\Newtonsoft.Json.dll",
+      "sha256": "a28c251dfe36d881e9e2462e171441b8b0ec156fe3f452602c9149b1b9efe05b"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\StorageProcessingTextQueryRepository.cs",
+      "sha256": "a486c3581c8151fcac6162fee99f1488b6bb4c0495673b509708289905b6e951"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\PersistenciaContextoSolicitud.cs",
+      "sha256": "45ed4c79112055cc26a282f3fb25c25331092fb6383407b63f62116d6d83183a"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\SolicitudDocumentalContextIndexRepository.cs",
+      "sha256": "f00bd8c9ecdfd3ee580b405187d54304e9b405c389bb9af0b0696387af955464"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum435-doc-refs\\Dapper.dll",
+      "sha256": "784d15ba9fc95cdf049c927416486b15eb4ffca707195ef1ab32413b7f22f97c"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum435-doc-refs\\DocuArchi.Api.dll",
+      "sha256": "5cdb03b16c934e4e4980a6e21744675fae316ecd6398ca89cd586dbfcaad9dea"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum435-doc-refs\\DocuArchiCore.Abstractions.dll",
+      "sha256": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum435-doc-refs\\itext.commons.dll",
+      "sha256": "daff1fa7d853d537a6149611f8fbc7bc4fbb39f5dcf4d7e523aa89dd8e9ba443"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum435-doc-refs\\itext.io.dll",
+      "sha256": "1296a2af010e25c1954858ecc8ff0d012f891990d7bb6423e1fc9ff382d44f31"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum435-doc-refs\\itext.kernel.dll",
+      "sha256": "25a1cb189deba5af13980374b70654822ead023f635bd561cb98812462c0a509"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum435-doc-refs\\MiApp.DTOs.dll",
+      "sha256": "069e716eebd2857aaaf58d22c2264e01aa54a76d7ec30745580b78ef63cdfefd"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum435-doc-refs\\MiApp.Models.dll",
+      "sha256": "4491680a7a44a7b1c38142b5a25625305d5bc7c209c2190fbeab656061e4cd1c"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum435-doc-refs\\MiApp.Repository.dll",
+      "sha256": "2a04cabb6f6eee3341a71fe3de0ebb44c4651ed7e84cc5c0fa247b07ffeca394"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum435-doc-refs\\MiApp.Services.dll",
+      "sha256": "bb3433b755678aef0243ea142d26e865c6e3fb5dba278dd95c39e32f588b986d"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Authorization.dll",
+      "sha256": "b41d6f875d0b1a99179fa65a1c5f92b2d2066047e681706b65906c2dbc23f413"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Authorization.Policy.dll",
+      "sha256": "4a32fa113253f5d6e999ee96a59e2d147cf712c6a3cab29622f7adcb3da64f40"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Http.Abstractions.dll",
+      "sha256": "1fae7aa024a039a404141ec7846a016e271fd9b8bc53960cb1b17a33ffbc1a89"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Http.dll",
+      "sha256": "32f6a181eb790eae12d0bbb0d31db74c4abe5841c16f7a1040e8f64ee96fd103"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum435-doc-refs\\Microsoft.AspNetCore.Http.Features.dll",
+      "sha256": "d3714725c1f38d791d93c4ce23296747051e6dfdb3ceea453b32408116390d2f"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum435-doc-refs\\Microsoft.Extensions.Configuration.Abstractions.dll",
+      "sha256": "63a89b1becd68c2f5051df9c042b46bdf41fba72393bb1ef29b52b701b155c31"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum435-doc-refs\\Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+      "sha256": "0e2feec8beaa131967d1f0d70684500183227d1ef58c617b8fadb793c3387e93"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum435-doc-refs\\Microsoft.Extensions.Hosting.Abstractions.dll",
+      "sha256": "95f5e2e5ab0a8fc6c4fd35f1db331b7aa2852ab2cc7ca148be72320289bfedda"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum435-doc-refs\\Microsoft.Extensions.Logging.Abstractions.dll",
+      "sha256": "90c41d68d297e54c4def3cfd38eb620513a744ab01131840ea3e2634cf973be3"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum435-doc-refs\\Microsoft.Extensions.Options.dll",
+      "sha256": "02a3cad0e05023f129c0717ba99d171ac524bf5f7c955863e17e3f7441107567"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum435-doc-refs\\MySql.Data.dll",
+      "sha256": "a7b0535f75f1230d9e755f5915a33b3cfa3418687c468850385bce8fe7013016"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum435-doc-refs\\Newtonsoft.Json.dll",
+      "sha256": "a28c251dfe36d881e9e2462e171441b8b0ec156fe3f452602c9149b1b9efe05b"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\StorageProcessingPreparedTextReadService.cs",
+      "sha256": "00d3b4d60e39e7b6d6a5208e849aae244c64363946d75fa74b6903724e30f6a0"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\ConsultaContextoPreparadoSolicitudService.cs",
+      "sha256": "b35e435cc4d675173db3c62994149bea4667faa1acfe6d3c624e32fe6f201e53"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\DocumentExtraction\\SolicitudDocumentalExtractionService.cs",
+      "sha256": "a30acf29fd60b93e02687c8dd441489c06c003dfc1e24486fd7e5067f5d9542a"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\Indexing\\SolicitudDocumentalContextIndexingService.cs",
+      "sha256": "39749ca7419db426039fdb674a53fe01e0e147a6b405f94f70e976ab1ad11d62"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\InventarioContextoSolicitud.cs",
+      "sha256": "4fff58140a8dff1a6b40173d61d89ce33a7c8e33424c44656cf465be42e007aa"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\SolicitudDocumentalConsultaAdapter.cs",
+      "sha256": "df5ef766f85f526f99c8fb4d81f4236fcd7b1950127629f7a6b5fcdda131333b"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\SolicitudDocumentalContextErrorResponseFactory.cs",
+      "sha256": "31b1759c3b3bbecb8354602780a865a9479a383a0532eb09ace68c469a11ff56"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestionCorrespondencia\\GestionSolicitud\\AgentContext\\SolicitudDocumentalContextService.cs",
+      "sha256": "9fb2d0f5dba3377ca7e6429c01a2306f0f02a3e876e47a26a87158b424198a27"
+    }
+  ],
+  "limits": [
+    "Correspondencia estructural del alcance explícito; no prueba fidelidad completa del comportamiento ni totalidad de casos de uso."
+  ]
+}

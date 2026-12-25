@@ -1,0 +1,100 @@
+{
+  "case": "resultado-ausente-excluido",
+  "label": "prepared-default",
+  "input": {
+    "method": "POST",
+    "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+    "body": {
+      "resolutionSource": "WORKFLOW",
+      "radicado": "1800466703200",
+      "idRutaWorkflow": 9,
+      "idTareaWorkflow": 555,
+      "workflowAccessMode": "WORKFLOW_INBOX",
+      "limits": {
+        "maxDocuments": 20,
+        "maxFragmentsPerDocument": 20,
+        "maxCharacters": 100000
+      }
+    },
+    "authenticated": true
+  },
+  "output": {
+    "status": 200,
+    "durationMs": 137,
+    "requestId": "0HNR17TTRRMK4:00000001",
+    "body": {
+      "success": true,
+      "message": "SOL_CTX_OK",
+      "data": {
+        "schemaVersion": "solicitud-document-context-v2",
+        "agentContext": {
+          "schemaVersion": "agent-context-v1",
+          "requestId": "0HNR17TTRRMK4:00000001",
+          "contextRequestId": "fc6ef87f-71da-4197-ae77-6ff93380e543",
+          "contextStatus": "partial",
+          "warnings": [],
+          "missingData": [
+            "PREPARED_SOURCES_UNAVAILABLE"
+          ],
+          "limits": {
+            "truncated": false
+          },
+          "sources": []
+        },
+        "documents": [
+          {
+            "stableSourceId": "b136a05e3030869944258d082aeacfc33b902b4f708326a0d359f1934b8770e4",
+            "sourceVersion": null,
+            "extractionRef": null,
+            "availability": "excluded",
+            "availabilityReason": "policy_disabled",
+            "summary": null,
+            "fragments": []
+          },
+          {
+            "stableSourceId": "a993f3ddf9de3a4bb7a13d278bc538533a9013b495f29b5ec543f4d36251be2c",
+            "sourceVersion": null,
+            "extractionRef": null,
+            "availability": "excluded",
+            "availabilityReason": "policy_disabled",
+            "summary": null,
+            "fragments": []
+          }
+        ],
+        "sourceCoverage": {
+          "documentsFound": 2,
+          "documentsReady": 0,
+          "documentsPending": 0,
+          "documentsProcessing": 0,
+          "documentsPaused": 0,
+          "documentsExcluded": 2,
+          "documentsPartial": 0,
+          "documentsFailed": 0,
+          "documentsUnsupported": 0,
+          "documentsStale": 0,
+          "inventoryComplete": true,
+          "authorizedDocumentsEvaluated": 2,
+          "documentsReturned": 2,
+          "documentsWithFragments": 0,
+          "unpreparedDocuments": 2
+        },
+        "requestedLimits": {
+          "maxDocuments": 20,
+          "maxFragmentsPerDocument": 20,
+          "maxCharacters": 100000
+        }
+      },
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "partial",
+        "RequestId": "0HNR17TTRRMK4:00000001",
+        "ResponseVersion": "1.0",
+        "RetryAfterMs": null,
+        "Metadata": null
+      },
+      "errors": []
+    }
+  }
+}

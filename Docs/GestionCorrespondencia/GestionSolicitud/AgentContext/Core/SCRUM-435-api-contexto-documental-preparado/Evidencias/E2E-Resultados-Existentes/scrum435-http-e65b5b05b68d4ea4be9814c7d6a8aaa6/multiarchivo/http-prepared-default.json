@@ -1,0 +1,165 @@
+{
+  "case": "multiarchivo",
+  "label": "prepared-default",
+  "input": {
+    "method": "POST",
+    "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+    "body": {
+      "resolutionSource": "WORKFLOW",
+      "radicado": "1800466703200",
+      "idRutaWorkflow": 9,
+      "idTareaWorkflow": 555,
+      "workflowAccessMode": "WORKFLOW_INBOX",
+      "limits": {
+        "maxDocuments": 20,
+        "maxFragmentsPerDocument": 20,
+        "maxCharacters": 100000
+      }
+    },
+    "authenticated": true
+  },
+  "output": {
+    "status": 200,
+    "durationMs": 325,
+    "requestId": "0HNR17SV4QIKV:00000001",
+    "body": {
+      "success": true,
+      "message": "SOL_CTX_OK",
+      "data": {
+        "schemaVersion": "solicitud-document-context-v2",
+        "agentContext": {
+          "schemaVersion": "agent-context-v1",
+          "requestId": "0HNR17SV4QIKV:00000001",
+          "contextRequestId": "d0be432c-6d90-4543-8b52-3ea4c889a1c3",
+          "contextStatus": "partial",
+          "warnings": [],
+          "missingData": [],
+          "limits": {
+            "truncated": false
+          },
+          "sources": [
+            {
+              "sourceType": "solicitud",
+              "stableSourceId": "4ed7124c5c51b0d55965c1bad762c028be2faee131a543890358021c72ef5911",
+              "sourceVersion": "e66403f18489fd38d997507364b07c2690cceddda9420279a7109bd28d7d2323",
+              "extractionRef": "6acaaff09ee18c2051efa6b1aed7e9510991b54967441201eff994b4b60a8713",
+              "fragmentId": "39354a522ad95d282130b5ae863331f2c0802b5967ec3efc9d1945f1da90af67",
+              "contextRequestId": "d0be432c-6d90-4543-8b52-3ea4c889a1c3",
+              "confidence": "baja",
+              "usage": "Texto documental autorizado y limitado; conservar su procedencia."
+            },
+            {
+              "sourceType": "solicitud",
+              "stableSourceId": "4ed7124c5c51b0d55965c1bad762c028be2faee131a543890358021c72ef5911",
+              "sourceVersion": "e66403f18489fd38d997507364b07c2690cceddda9420279a7109bd28d7d2323",
+              "extractionRef": "6acaaff09ee18c2051efa6b1aed7e9510991b54967441201eff994b4b60a8713",
+              "fragmentId": "0e924329ecc3809d9674ca5252beeb51c88b986b666bc1fdd3564f5ef41d2b9e",
+              "contextRequestId": "d0be432c-6d90-4543-8b52-3ea4c889a1c3",
+              "confidence": "baja",
+              "usage": "Texto documental autorizado y limitado; conservar su procedencia."
+            },
+            {
+              "sourceType": "solicitud",
+              "stableSourceId": "78ae2d3e865d601984eb964a932c6b38d8fa3cc9061cda91e83ad12c6b24ac48",
+              "sourceVersion": "120da1dfa35c0a877fba869d5a4ddd4c63346055929b3f854eeb6d68fc00f0bc",
+              "extractionRef": "5cdd615e0811aa473e0e14083b82e4852511f43ecb40038f8d0fce74d3702fbf",
+              "fragmentId": "46fb25d2299534c0b3770f8ce9cb9857e817397aa4a8d7cbea81d12660829f73",
+              "contextRequestId": "d0be432c-6d90-4543-8b52-3ea4c889a1c3",
+              "confidence": "baja",
+              "usage": "Texto documental autorizado y limitado; conservar su procedencia."
+            },
+            {
+              "sourceType": "solicitud",
+              "stableSourceId": "78ae2d3e865d601984eb964a932c6b38d8fa3cc9061cda91e83ad12c6b24ac48",
+              "sourceVersion": "120da1dfa35c0a877fba869d5a4ddd4c63346055929b3f854eeb6d68fc00f0bc",
+              "extractionRef": "5cdd615e0811aa473e0e14083b82e4852511f43ecb40038f8d0fce74d3702fbf",
+              "fragmentId": "ab6f3c3f0485a7e17ffb60499d9dd56bd82597d533e55e8228b2d48e2f153e61",
+              "contextRequestId": "d0be432c-6d90-4543-8b52-3ea4c889a1c3",
+              "confidence": "baja",
+              "usage": "Texto documental autorizado y limitado; conservar su procedencia."
+            }
+          ]
+        },
+        "documents": [
+          {
+            "stableSourceId": "4ed7124c5c51b0d55965c1bad762c028be2faee131a543890358021c72ef5911",
+            "sourceVersion": "e66403f18489fd38d997507364b07c2690cceddda9420279a7109bd28d7d2323",
+            "extractionRef": "6acaaff09ee18c2051efa6b1aed7e9510991b54967441201eff994b4b60a8713",
+            "availability": "partial",
+            "availabilityReason": "incomplete_persisted_result",
+            "summary": null,
+            "fragments": [
+              {
+                "fragmentId": "39354a522ad95d282130b5ae863331f2c0802b5967ec3efc9d1945f1da90af67",
+                "sourceFileRef": "35",
+                "page": 1,
+                "text": "[CONTENIDO DOCUMENTAL OMITIDO EN COPIA PUBLICABLE]"
+              },
+              {
+                "fragmentId": "0e924329ecc3809d9674ca5252beeb51c88b986b666bc1fdd3564f5ef41d2b9e",
+                "sourceFileRef": "36",
+                "page": 1,
+                "text": "[CONTENIDO DOCUMENTAL OMITIDO EN COPIA PUBLICABLE]"
+              }
+            ]
+          },
+          {
+            "stableSourceId": "78ae2d3e865d601984eb964a932c6b38d8fa3cc9061cda91e83ad12c6b24ac48",
+            "sourceVersion": "120da1dfa35c0a877fba869d5a4ddd4c63346055929b3f854eeb6d68fc00f0bc",
+            "extractionRef": "5cdd615e0811aa473e0e14083b82e4852511f43ecb40038f8d0fce74d3702fbf",
+            "availability": "partial",
+            "availabilityReason": "incomplete_persisted_result",
+            "summary": null,
+            "fragments": [
+              {
+                "fragmentId": "46fb25d2299534c0b3770f8ce9cb9857e817397aa4a8d7cbea81d12660829f73",
+                "sourceFileRef": "37",
+                "page": 1,
+                "text": "[CONTENIDO DOCUMENTAL OMITIDO EN COPIA PUBLICABLE]"
+              },
+              {
+                "fragmentId": "ab6f3c3f0485a7e17ffb60499d9dd56bd82597d533e55e8228b2d48e2f153e61",
+                "sourceFileRef": "38",
+                "page": 1,
+                "text": "[CONTENIDO DOCUMENTAL OMITIDO EN COPIA PUBLICABLE]"
+              }
+            ]
+          }
+        ],
+        "sourceCoverage": {
+          "documentsFound": 2,
+          "documentsReady": 0,
+          "documentsPending": 0,
+          "documentsProcessing": 0,
+          "documentsPaused": 0,
+          "documentsExcluded": 0,
+          "documentsPartial": 2,
+          "documentsFailed": 0,
+          "documentsUnsupported": 0,
+          "documentsStale": 0,
+          "inventoryComplete": true,
+          "authorizedDocumentsEvaluated": 2,
+          "documentsReturned": 2,
+          "documentsWithFragments": 2,
+          "unpreparedDocuments": 0
+        },
+        "requestedLimits": {
+          "maxDocuments": 20,
+          "maxFragmentsPerDocument": 20,
+          "maxCharacters": 100000
+        }
+      },
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "partial",
+        "RequestId": "0HNR17SV4QIKV:00000001",
+        "ResponseVersion": "1.0",
+        "RetryAfterMs": null,
+        "Metadata": null
+      },
+      "errors": []
+    }
+  }
+}

@@ -1,0 +1,410 @@
+{
+  "readOnly": true,
+  "queries": [
+    "SELECT ID,ENLASE,DISC,IDEX FROM CORRESPO WHERE ID IN (8258,8259) ORDER BY ID",
+    "SELECT CONSULTA_IMAGEN FROM permisos_usuarios_gabinetes WHERE USUARIOS_DA_Clave_Usuario=8 AND NOMBRE_GABINETE='CORRESPO'",
+    "SELECT id,document_id,status,content_version,dedupe_key,revision FROM ra_docproc_storage_intent WHERE scope_key='scrum433-e2ed-8b764953bd2d40b7902b9ea063a91dd4' ORDER BY id",
+    "SELECT id,context_key,context_version,context_status,inventory_complete,documents_found FROM ra_contex_solic_context_index WHERE scope_key='32e21720886c58d4585f2935a60fdaa5745f1c744222f768e64bc309c4775317' ORDER BY id",
+    "SELECT d.id,d.context_id,d.id_documento,d.source_key,d.source_version,d.extraction_ref,d.extraction_status,d.fragment_count FROM ra_contex_solic_document_index d JOIN ra_contex_solic_context_index c ON c.id=d.context_id WHERE c.scope_key='32e21720886c58d4585f2935a60fdaa5745f1c744222f768e64bc309c4775317' ORDER BY d.id",
+    "SELECT f.id,f.document_context_id,f.fragment_id,f.extraction_ref,f.source_file_ref,f.page_number,f.selection_order FROM ra_contex_solic_document_fragment f JOIN ra_contex_solic_document_index d ON d.id=f.document_context_id JOIN ra_contex_solic_context_index c ON c.id=d.context_id WHERE c.scope_key='32e21720886c58d4585f2935a60fdaa5745f1c744222f768e64bc309c4775317' ORDER BY f.id",
+    "SELECT id,context_id,document_context_id,event_type,event_status,event_key FROM ra_contex_solic_document_event WHERE scope_key='32e21720886c58d4585f2935a60fdaa5745f1c744222f768e64bc309c4775317' ORDER BY id",
+    "SELECT id,revision,cursor_json FROM ra_contex_solic_checkpoint WHERE scope_key='32e21720886c58d4585f2935a60fdaa5745f1c744222f768e64bc309c4775317' ORDER BY id",
+    "SELECT ID_RESPUESTA_RADICADO,RADICADO,ID_REMIT_DEST_INT,ID_AREA FROM ra_respuesta_radicado WHERE ID_RESPUESTA_RADICADO=767",
+    "SELECT ID,ENLASE,DISC,IDEX FROM CORRESPO WHERE ENLASE='2600466700160' ORDER BY ID"
+  ],
+  "rows": [
+    [
+      {
+        "ID": 8258,
+        "ENLASE": "1800466703200",
+        "DISC": 2,
+        "IDEX": 97
+      },
+      {
+        "ID": 8259,
+        "ENLASE": "1800466703200",
+        "DISC": 2,
+        "IDEX": 97
+      }
+    ],
+    [
+      {
+        "CONSULTA_IMAGEN": 1
+      }
+    ],
+    [
+      {
+        "id": 24,
+        "document_id": 8019,
+        "status": "completed",
+        "content_version": "58b020114134764dff76549c299a0a2b87913285f3c293f3b55f94af9ef89b5d",
+        "dedupe_key": "e6e69c7a3a4a6d677d1b6fe6e4c19d6af8a33921bbed4826497a1880237e4c78",
+        "revision": 6
+      }
+    ],
+    [
+      {
+        "id": 38,
+        "context_key": "fc5e3fdc87a58636b1597d1410ccc331e8fdb17b437fd6acaeec047b220f30c2",
+        "context_version": 12,
+        "context_status": "ready",
+        "inventory_complete": 1,
+        "documents_found": 1
+      },
+      {
+        "id": 45,
+        "context_key": "cd5a6ab11f2b065cf45261206fbc5bb02acc3f63b80effaa2f3178333db4d307",
+        "context_version": 3,
+        "context_status": "partial",
+        "inventory_complete": 1,
+        "documents_found": 2
+      }
+    ],
+    [
+      {
+        "id": 61,
+        "context_id": 38,
+        "id_documento": 8019,
+        "source_key": "3074c5e8c264ba09d101db25c9ef2fedac00d185bbbdb4e31f20b0eae566f801",
+        "source_version": "58b020114134764dff76549c299a0a2b87913285f3c293f3b55f94af9ef89b5d",
+        "extraction_ref": "e6e69c7a3a4a6d677d1b6fe6e4c19d6af8a33921bbed4826497a1880237e4c78",
+        "extraction_status": "ready",
+        "fragment_count": 1
+      },
+      {
+        "id": 73,
+        "context_id": 45,
+        "id_documento": 8259,
+        "source_key": "a993f3ddf9de3a4bb7a13d278bc538533a9013b495f29b5ec543f4d36251be2c",
+        "source_version": null,
+        "extraction_ref": null,
+        "extraction_status": "excluded",
+        "fragment_count": 0
+      },
+      {
+        "id": 74,
+        "context_id": 45,
+        "id_documento": 8258,
+        "source_key": "b136a05e3030869944258d082aeacfc33b902b4f708326a0d359f1934b8770e4",
+        "source_version": null,
+        "extraction_ref": null,
+        "extraction_status": "excluded",
+        "fragment_count": 0
+      }
+    ],
+    [
+      {
+        "id": 213,
+        "document_context_id": 61,
+        "fragment_id": "126e03ff5c887ac48ee7ab45afbfadca8938eaaffaa9753f81e4885648b5ffd6",
+        "extraction_ref": "e6e69c7a3a4a6d677d1b6fe6e4c19d6af8a33921bbed4826497a1880237e4c78",
+        "source_file_ref": "24",
+        "page_number": null,
+        "selection_order": 0
+      }
+    ],
+    [
+      {
+        "id": 285,
+        "context_id": 38,
+        "document_context_id": 61,
+        "event_type": "association",
+        "event_status": "processed",
+        "event_key": "828ebb4347c0c4e73eb1f0ee7f2ff54e6c2ff27aa120129af1ceb69b8667da4f"
+      },
+      {
+        "id": 286,
+        "context_id": 38,
+        "document_context_id": null,
+        "event_type": "projection",
+        "event_status": "processed",
+        "event_key": "df522253bc2470eb1e29a31fa4aa3a43744c0e661043cda86b6eee948ac1b2c3"
+      },
+      {
+        "id": 287,
+        "context_id": 38,
+        "document_context_id": null,
+        "event_type": "solicitud-reconcile",
+        "event_status": "pending",
+        "event_key": "6ade6bc13d70129f5a55e8b19ba309f5654bec7c5794a7a66cce87399045c3cd"
+      },
+      {
+        "id": 288,
+        "context_id": 38,
+        "document_context_id": 61,
+        "event_type": "association",
+        "event_status": "processed",
+        "event_key": "bcccc12cf3feda20e6bb35b325cbedb370c6d27d272f5b613606baa68cf4ee11"
+      },
+      {
+        "id": 289,
+        "context_id": 38,
+        "document_context_id": null,
+        "event_type": "projection",
+        "event_status": "processed",
+        "event_key": "5cff3ee58ac1b28cd2bc1ea9ba3968c0e5e2de1eb4e52bd828a2177ab57d5178"
+      },
+      {
+        "id": 290,
+        "context_id": 38,
+        "document_context_id": 61,
+        "event_type": "association",
+        "event_status": "processed",
+        "event_key": "931157a57e6bbab0c309506fdfeca35bd6b3fc70326c6040e176a45a11a63899"
+      },
+      {
+        "id": 291,
+        "context_id": 38,
+        "document_context_id": null,
+        "event_type": "projection",
+        "event_status": "processed",
+        "event_key": "b5569dd65d89d35277267ae5b2272f74fb3c0098c65f895f756c9a2e966655f5"
+      },
+      {
+        "id": 292,
+        "context_id": 38,
+        "document_context_id": 61,
+        "event_type": "association",
+        "event_status": "processed",
+        "event_key": "6bd22fcdcef89a2791907797e1a3296bd2ee300a5e92f81007766f5781d69b65"
+      },
+      {
+        "id": 293,
+        "context_id": 38,
+        "document_context_id": null,
+        "event_type": "projection",
+        "event_status": "processed",
+        "event_key": "c9c86921e0d4db9e271e5d32d11d6ddecdaab51922d6150eee513063f9a3910a"
+      },
+      {
+        "id": 398,
+        "context_id": 38,
+        "document_context_id": 61,
+        "event_type": "association",
+        "event_status": "processed",
+        "event_key": "a7f8ccfcb1fe48a35bd3af7b88540cb09d028c57a263675338dd19ff59f32a7e"
+      },
+      {
+        "id": 399,
+        "context_id": 38,
+        "document_context_id": null,
+        "event_type": "projection",
+        "event_status": "processed",
+        "event_key": "4728bdada7c5aef0823299f8db42b80b7f55e175fe6fde37df81f872ae4a13d0"
+      },
+      {
+        "id": 400,
+        "context_id": 38,
+        "document_context_id": 61,
+        "event_type": "association",
+        "event_status": "processed",
+        "event_key": "051d419a629bd26ddf5498e1cb953bba361300cfa5d3f52874ad510d0bcdd415"
+      },
+      {
+        "id": 401,
+        "context_id": 38,
+        "document_context_id": null,
+        "event_type": "projection",
+        "event_status": "processed",
+        "event_key": "51f372fc2e7e655897c88de338a83ca12a4216a91dcd8159789b6379e78ca48f"
+      },
+      {
+        "id": 416,
+        "context_id": 45,
+        "document_context_id": 73,
+        "event_type": "association",
+        "event_status": "processed",
+        "event_key": "d59c725763b6dab21d981f8390929410f4287210cd2d7e9130a5a840495c418b"
+      },
+      {
+        "id": 417,
+        "context_id": 45,
+        "document_context_id": 74,
+        "event_type": "association",
+        "event_status": "processed",
+        "event_key": "5c31496ad927bfea5fd45a37adc267af1419506554dcba53169595c213b30aec"
+      },
+      {
+        "id": 418,
+        "context_id": 45,
+        "document_context_id": null,
+        "event_type": "projection",
+        "event_status": "processed",
+        "event_key": "76b1b9a4f97872d4fe2e740b92e07c3f78de574bca01557f6d311555a75580c2"
+      },
+      {
+        "id": 419,
+        "context_id": 45,
+        "document_context_id": null,
+        "event_type": "solicitud-reconcile",
+        "event_status": "pending",
+        "event_key": "0f15f27d75a0253ee2ae4a71748d16f46af8f335a6c8d4d14f5972254bf4af69"
+      },
+      {
+        "id": 420,
+        "context_id": 38,
+        "document_context_id": 61,
+        "event_type": "association",
+        "event_status": "processed",
+        "event_key": "1adb9a3ba82b82c8b716d9e8e5cef3fd4b696c98e293af6bea715c6693495ae5"
+      },
+      {
+        "id": 421,
+        "context_id": 38,
+        "document_context_id": null,
+        "event_type": "projection",
+        "event_status": "processed",
+        "event_key": "27f536dfdaeeed83d2f9d640c5b59c9bb51bbacdd3d00e4f33ab77e1ae7ef238"
+      },
+      {
+        "id": 422,
+        "context_id": 38,
+        "document_context_id": 61,
+        "event_type": "association",
+        "event_status": "processed",
+        "event_key": "6c34550ec8bedbde373f5b3abbaa161d2bdfdbb66b6c31ccf54e372e638e4365"
+      },
+      {
+        "id": 423,
+        "context_id": 38,
+        "document_context_id": null,
+        "event_type": "projection",
+        "event_status": "processed",
+        "event_key": "994a9a7ea37239788795929ac0a0fb48db7ef969e37dbb1e4645a36d5a8d598c"
+      },
+      {
+        "id": 442,
+        "context_id": 45,
+        "document_context_id": 73,
+        "event_type": "association",
+        "event_status": "processed",
+        "event_key": "cc97146636b7e9378cdfc208b1f91719e73dfcd99e0f0f0d50bdc64021509930"
+      },
+      {
+        "id": 443,
+        "context_id": 45,
+        "document_context_id": 74,
+        "event_type": "association",
+        "event_status": "processed",
+        "event_key": "eaf660eca4b67d860fb5d75e46ccdf6ce4f2ee1c39bc18c5b47beba6d188269e"
+      },
+      {
+        "id": 444,
+        "context_id": 45,
+        "document_context_id": null,
+        "event_type": "projection",
+        "event_status": "processed",
+        "event_key": "c8400e1046e392b978928523fd9cf8908c9b358d9f4fcd1d464cb0f50a49bcfd"
+      },
+      {
+        "id": 454,
+        "context_id": 38,
+        "document_context_id": 61,
+        "event_type": "association",
+        "event_status": "processed",
+        "event_key": "274204469fd48a87534fcdd98eae14583db84a6b7fbf2b3fad7efa76856875c8"
+      },
+      {
+        "id": 455,
+        "context_id": 38,
+        "document_context_id": null,
+        "event_type": "projection",
+        "event_status": "processed",
+        "event_key": "c9a7bb120474dc5a0fc7c0eb9f21b3f2f134d644454ae4b516db017ef52f7797"
+      },
+      {
+        "id": 456,
+        "context_id": 38,
+        "document_context_id": 61,
+        "event_type": "association",
+        "event_status": "processed",
+        "event_key": "7c66611ac3faca80e82133749c5c57b35dbafe1bb105631013851e8cdab79b99"
+      },
+      {
+        "id": 457,
+        "context_id": 38,
+        "document_context_id": null,
+        "event_type": "projection",
+        "event_status": "processed",
+        "event_key": "ef43fcf663fdba9b726723035a25e224a50dc0a04962ba790a9f285492b2ea90"
+      },
+      {
+        "id": 458,
+        "context_id": 38,
+        "document_context_id": 61,
+        "event_type": "association",
+        "event_status": "processed",
+        "event_key": "4d4e0604ac6185261a939a245b2610f2b7325588255c071c586d4cac8629d68c"
+      },
+      {
+        "id": 459,
+        "context_id": 38,
+        "document_context_id": null,
+        "event_type": "projection",
+        "event_status": "processed",
+        "event_key": "5ff7e4f5a8cf82b2537b1cceb621d223c6d8a83f815f38b4481cece3c1c2bd71"
+      },
+      {
+        "id": 460,
+        "context_id": 38,
+        "document_context_id": 61,
+        "event_type": "association",
+        "event_status": "processed",
+        "event_key": "0019417634b4a0e5bbbe7dcd73d04b5a425c8c049bf90c5abd3d2aa12925de91"
+      },
+      {
+        "id": 461,
+        "context_id": 38,
+        "document_context_id": null,
+        "event_type": "projection",
+        "event_status": "processed",
+        "event_key": "d27e40e94eb76c63950ce7ef8b84100ecfeac02f8d86df8e15415e9d06c26a12"
+      },
+      {
+        "id": 479,
+        "context_id": 45,
+        "document_context_id": 73,
+        "event_type": "association",
+        "event_status": "processed",
+        "event_key": "6f2df5be0de94400f6037c647d5e17bd3025cb690a3a26435d61431fffb55076"
+      },
+      {
+        "id": 480,
+        "context_id": 45,
+        "document_context_id": 74,
+        "event_type": "association",
+        "event_status": "processed",
+        "event_key": "b014eda79372dd19ab067c6e7273ddc6f4248671eecca88324b97867b2d05182"
+      },
+      {
+        "id": 481,
+        "context_id": 45,
+        "document_context_id": null,
+        "event_type": "projection",
+        "event_status": "processed",
+        "event_key": "fb53bf74692d1a5d717bf722189dfff639df50f719ecd51d834c9cb08485b502"
+      }
+    ],
+    [
+      {
+        "id": 24,
+        "revision": 12,
+        "cursor_json": "{\"Cursor\":12}"
+      },
+      {
+        "id": 31,
+        "revision": 3,
+        "cursor_json": "{\"Cursor\":3}"
+      }
+    ],
+    [
+      {
+        "ID_RESPUESTA_RADICADO": 767,
+        "RADICADO": "2600466700160",
+        "ID_REMIT_DEST_INT": 136,
+        "ID_AREA": 46
+      }
+    ],
+    []
+  ]
+}

@@ -1,0 +1,1364 @@
+{
+  "issue": "SCRUM-435",
+  "runId": "scrum435-http-d0a84311b9fe4bc0a4285a65d405271e",
+  "status": "passed",
+  "startedAtUtc": "2026-12-24T12:08:27.727Z",
+  "plan": {
+    "issue": "SCRUM-435",
+    "publicPreparedHttpChecks": true,
+    "actorId": 136,
+    "daUserId": 8,
+    "cases": [
+      {
+        "name": "office",
+        "scope": "scrum433-e2ed-8b764953bd2d40b7902b9ea063a91dd4",
+        "documents": [
+          8019
+        ],
+        "sourceFixture": "scrum-433-indexacion-office.inputs.json"
+      }
+    ],
+    "existingExtractionReuse": true,
+    "newOcr": false,
+    "ddl": false,
+    "sourceDocumentsChanged": false,
+    "indexProjectionWrites": "Solo indexador productivo, revisión CAS y eventos del escenario",
+    "permissionMutation": null
+  },
+  "http": [
+    {
+      "case": "office",
+      "label": "normal_login",
+      "input": {
+        "method": "POST",
+        "path": "/api/accout/ValidaUserAplicacion",
+        "body": {
+          "IdEmpresa": 2,
+          "IdModulo": 12,
+          "User": "[OMITIDO]",
+          "Password": "[OMITIDO]"
+        }
+      },
+      "output": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "AUTH_SUCCESS",
+          "data": {
+            "token": "[OMITIDO]",
+            "expiracion": "2026-12-24T12:28:45.0128118Z",
+            "usuario": {
+              "usuarioId": 136,
+              "IdUsuarioWorkflow": 139,
+              "IdUsuarioWorkflowExt": 0,
+              "IdUsuarioRadicador": 30,
+              "IdUsuarioDa": 8,
+              "login": "[OMITIDO]",
+              "email": "[OMITIDO]",
+              "nombre": "Carolina Cruz Villareal Nuñes",
+              "activo": true,
+              "defaulalias": null,
+              "defaulaliaswf": "WF",
+              "fechaLimiteAcceso": "2027-12-09T00:00:00",
+              "claims": [
+                {
+                  "nombre": "perm",
+                  "valor": "gd.manager.produccion"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.doc.generar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.doc.anular"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.doc.eliminar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.doc.radicar.enviar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.uc.registrar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.uc.editar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.uc.eliminar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.uc.trd.aplicar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.uc.trasladar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.admin.organica"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.admin.estructura.archivo"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.admin.trd"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.admin.ccd"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.gestion.unidad.conservacion"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.consulta.ccd"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.consulta.trd"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.firma.digital"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "gd.visor.express"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.seleccion.manual"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.seleccion.automatico"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.imagen.actualizar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.datos.externos"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.interactuar.apps"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.interactuar.mensajeria"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.interactuar.alertas"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.imagen.indice.editar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.ruta.cambiar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.anotaciones.interactuar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.pendiente.interactuar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.firma.agregar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.stamp.agregar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.imagen.adjuntar.usuario"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.imagen.imprimir"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.codigo.default.ejecutar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.imagen.adjuntar.predeterminada"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.sello.adjuntar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.usuario.cambiar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.tarea.unir"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.documento.duplicar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.documento.agregar.libre"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.documento.agregar.trd"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.indice.editar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.actividad.seleccionar.area"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.actividad.seleccionar.usuario"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.tarea.reasignar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.respuesta.libre"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.compartir.usuario.interno"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.compartir.email"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.estado.pendiente.aprobacion"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.lista.pendiente.aprobacion"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.respuesta.tramite"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.respuesta.tramite.reasignar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.flujo.cambiar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.respuesta.reversar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.util.paginacion"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.util.copia.estructura.produccion"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.tarea.devolver"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.indice.batch.actualizar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.visor.express"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.tarea.asignar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.ver.version.restaurar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.ver.version.eliminar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.ver.version.reemplazar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.ver.master.version.reemplazar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.tarea.flujos.consultar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.documentos.cambiar-tipologia"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.diagram.importador.ruta"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.diagram.flujo.crear"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.diagram.actividad.agregar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.diagram.actividad.conectar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.diagram.actividad.eliminar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.diagram.conector.eliminar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "wf.diagramador"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.radicado.crear"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.destino.interno.adicionar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.consultar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.radicado.editar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.radicado.eliminar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.guia.generar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.guia.imprimir"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.guia.eliminar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.guia.editar"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.gestion.respuesta"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.gestion.reportes"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.correspondencia.historial"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.control.correspondencia"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.interna.radicacion"
+                },
+                {
+                  "nombre": "perm",
+                  "valor": "ra.interna.consultar"
+                }
+              ],
+              "permisos": [
+                "gd.manager.produccion",
+                "gd.doc.generar",
+                "gd.doc.anular",
+                "gd.doc.eliminar",
+                "gd.doc.radicar.enviar",
+                "gd.uc.registrar",
+                "gd.uc.editar",
+                "gd.uc.eliminar",
+                "gd.uc.trd.aplicar",
+                "gd.uc.trasladar",
+                "gd.admin.organica",
+                "gd.admin.estructura.archivo",
+                "gd.admin.trd",
+                "gd.admin.ccd",
+                "gd.gestion.unidad.conservacion",
+                "gd.consulta.ccd",
+                "gd.consulta.trd",
+                "gd.firma.digital",
+                "gd.visor.express",
+                "wf.seleccion.manual",
+                "wf.seleccion.automatico",
+                "wf.imagen.actualizar",
+                "wf.datos.externos",
+                "wf.interactuar.apps",
+                "wf.interactuar.mensajeria",
+                "wf.interactuar.alertas",
+                "wf.imagen.indice.editar",
+                "wf.ruta.cambiar",
+                "wf.anotaciones.interactuar",
+                "wf.pendiente.interactuar",
+                "wf.firma.agregar",
+                "wf.stamp.agregar",
+                "wf.imagen.adjuntar.usuario",
+                "wf.imagen.imprimir",
+                "wf.codigo.default.ejecutar",
+                "wf.imagen.adjuntar.predeterminada",
+                "wf.sello.adjuntar",
+                "wf.usuario.cambiar",
+                "wf.tarea.unir",
+                "wf.documento.duplicar",
+                "wf.documento.agregar.libre",
+                "wf.documento.agregar.trd",
+                "wf.indice.editar",
+                "wf.actividad.seleccionar.area",
+                "wf.actividad.seleccionar.usuario",
+                "wf.tarea.reasignar",
+                "wf.respuesta.libre",
+                "wf.compartir.usuario.interno",
+                "wf.compartir.email",
+                "wf.estado.pendiente.aprobacion",
+                "wf.lista.pendiente.aprobacion",
+                "wf.respuesta.tramite",
+                "wf.respuesta.tramite.reasignar",
+                "wf.flujo.cambiar",
+                "wf.respuesta.reversar",
+                "wf.util.paginacion",
+                "wf.util.copia.estructura.produccion",
+                "wf.tarea.devolver",
+                "wf.indice.batch.actualizar",
+                "wf.visor.express",
+                "wf.tarea.asignar",
+                "wf.ver.version.restaurar",
+                "wf.ver.version.eliminar",
+                "wf.ver.version.reemplazar",
+                "wf.ver.master.version.reemplazar",
+                "wf.tarea.flujos.consultar",
+                "wf.documentos.cambiar-tipologia",
+                "wf.diagram.importador.ruta",
+                "wf.diagram.flujo.crear",
+                "wf.diagram.actividad.agregar",
+                "wf.diagram.actividad.conectar",
+                "wf.diagram.actividad.eliminar",
+                "wf.diagram.conector.eliminar",
+                "wf.diagramador",
+                "ra.radicado.crear",
+                "ra.destino.interno.adicionar",
+                "ra.consultar",
+                "ra.radicado.editar",
+                "ra.radicado.eliminar",
+                "ra.guia.generar",
+                "ra.guia.imprimir",
+                "ra.guia.eliminar",
+                "ra.guia.editar",
+                "ra.gestion.respuesta",
+                "ra.gestion.reportes",
+                "ra.correspondencia.historial",
+                "ra.control.correspondencia",
+                "ra.interna.radicacion",
+                "ra.interna.consultar"
+              ]
+            }
+          },
+          "meta": null,
+          "errors": []
+        }
+      }
+    },
+    {
+      "case": "office",
+      "label": "prepared-before-index",
+      "input": {
+        "method": "POST",
+        "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+        "body": {
+          "resolutionSource": "WORKFLOW",
+          "radicado": "1700456703153",
+          "idRutaWorkflow": 9,
+          "idTareaWorkflow": 505,
+          "workflowAccessMode": "WORKFLOW_INBOX",
+          "limits": {
+            "maxDocuments": 20,
+            "maxFragmentsPerDocument": 20,
+            "maxCharacters": 100000
+          }
+        }
+      },
+      "output": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "SOL_CTX_OK",
+          "data": {
+            "schemaVersion": "solicitud-document-context-v2",
+            "agentContext": {
+              "schemaVersion": "agent-context-v1",
+              "requestId": "0HNR1MQJBKSHV:00000001",
+              "contextRequestId": "6ffaf4c2-6efe-46e7-a208-7047b6b00870",
+              "contextStatus": "ready",
+              "warnings": [],
+              "missingData": [],
+              "limits": {
+                "truncated": false
+              },
+              "sources": [
+                {
+                  "sourceType": "solicitud",
+                  "stableSourceId": "3074c5e8c264ba09d101db25c9ef2fedac00d185bbbdb4e31f20b0eae566f801",
+                  "sourceVersion": "58b020114134764dff76549c299a0a2b87913285f3c293f3b55f94af9ef89b5d",
+                  "extractionRef": "e6e69c7a3a4a6d677d1b6fe6e4c19d6af8a33921bbed4826497a1880237e4c78",
+                  "fragmentId": "126e03ff5c887ac48ee7ab45afbfadca8938eaaffaa9753f81e4885648b5ffd6",
+                  "contextRequestId": "6ffaf4c2-6efe-46e7-a208-7047b6b00870",
+                  "confidence": "baja",
+                  "usage": "Texto documental autorizado y limitado; conservar su procedencia."
+                }
+              ]
+            },
+            "documents": [
+              {
+                "stableSourceId": "3074c5e8c264ba09d101db25c9ef2fedac00d185bbbdb4e31f20b0eae566f801",
+                "sourceVersion": "58b020114134764dff76549c299a0a2b87913285f3c293f3b55f94af9ef89b5d",
+                "extractionRef": "e6e69c7a3a4a6d677d1b6fe6e4c19d6af8a33921bbed4826497a1880237e4c78",
+                "availability": "ready",
+                "availabilityReason": "current_common_result",
+                "summary": null,
+                "fragments": [
+                  {
+                    "fragmentId": "126e03ff5c887ac48ee7ab45afbfadca8938eaaffaa9753f81e4885648b5ffd6",
+                    "sourceFileRef": "24",
+                    "page": null,
+                    "text": "[CONTENIDO DOCUMENTAL OMITIDO EN COPIA PUBLICABLE]"
+                  }
+                ]
+              }
+            ],
+            "sourceCoverage": {
+              "documentsFound": 1,
+              "documentsReady": 1,
+              "documentsPending": 0,
+              "documentsProcessing": 0,
+              "documentsPaused": 0,
+              "documentsExcluded": 0,
+              "documentsPartial": 0,
+              "documentsFailed": 0,
+              "documentsUnsupported": 0,
+              "documentsStale": 0,
+              "inventoryComplete": true,
+              "authorizedDocumentsEvaluated": 1,
+              "documentsReturned": 1,
+              "documentsWithFragments": 1,
+              "unpreparedDocuments": 0
+            },
+            "requestedLimits": {
+              "maxDocuments": 20,
+              "maxFragmentsPerDocument": 20,
+              "maxCharacters": 100000
+            }
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "ready",
+            "RequestId": "0HNR1MQJBKSHV:00000001",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        }
+      }
+    },
+    {
+      "case": "office",
+      "label": "prepared-default",
+      "input": {
+        "method": "POST",
+        "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+        "body": {
+          "resolutionSource": "WORKFLOW",
+          "radicado": "1700456703153",
+          "idRutaWorkflow": 9,
+          "idTareaWorkflow": 505,
+          "workflowAccessMode": "WORKFLOW_INBOX",
+          "limits": {
+            "maxDocuments": 20,
+            "maxFragmentsPerDocument": 20,
+            "maxCharacters": 100000
+          }
+        },
+        "authenticated": true
+      },
+      "output": {
+        "status": 200,
+        "durationMs": 166,
+        "requestId": "0HNR1MQJBKSI0:00000001",
+        "body": {
+          "success": true,
+          "message": "SOL_CTX_OK",
+          "data": {
+            "schemaVersion": "solicitud-document-context-v2",
+            "agentContext": {
+              "schemaVersion": "agent-context-v1",
+              "requestId": "0HNR1MQJBKSI0:00000001",
+              "contextRequestId": "8d025047-05a1-4407-86e8-3a44f73aa014",
+              "contextStatus": "ready",
+              "warnings": [],
+              "missingData": [],
+              "limits": {
+                "truncated": false
+              },
+              "sources": [
+                {
+                  "sourceType": "solicitud",
+                  "stableSourceId": "3074c5e8c264ba09d101db25c9ef2fedac00d185bbbdb4e31f20b0eae566f801",
+                  "sourceVersion": "58b020114134764dff76549c299a0a2b87913285f3c293f3b55f94af9ef89b5d",
+                  "extractionRef": "e6e69c7a3a4a6d677d1b6fe6e4c19d6af8a33921bbed4826497a1880237e4c78",
+                  "fragmentId": "126e03ff5c887ac48ee7ab45afbfadca8938eaaffaa9753f81e4885648b5ffd6",
+                  "contextRequestId": "8d025047-05a1-4407-86e8-3a44f73aa014",
+                  "confidence": "baja",
+                  "usage": "Texto documental autorizado y limitado; conservar su procedencia."
+                }
+              ]
+            },
+            "documents": [
+              {
+                "stableSourceId": "3074c5e8c264ba09d101db25c9ef2fedac00d185bbbdb4e31f20b0eae566f801",
+                "sourceVersion": "58b020114134764dff76549c299a0a2b87913285f3c293f3b55f94af9ef89b5d",
+                "extractionRef": "e6e69c7a3a4a6d677d1b6fe6e4c19d6af8a33921bbed4826497a1880237e4c78",
+                "availability": "ready",
+                "availabilityReason": "current_common_result",
+                "summary": null,
+                "fragments": [
+                  {
+                    "fragmentId": "126e03ff5c887ac48ee7ab45afbfadca8938eaaffaa9753f81e4885648b5ffd6",
+                    "sourceFileRef": "24",
+                    "page": null,
+                    "text": "[CONTENIDO DOCUMENTAL OMITIDO EN COPIA PUBLICABLE]"
+                  }
+                ]
+              }
+            ],
+            "sourceCoverage": {
+              "documentsFound": 1,
+              "documentsReady": 1,
+              "documentsPending": 0,
+              "documentsProcessing": 0,
+              "documentsPaused": 0,
+              "documentsExcluded": 0,
+              "documentsPartial": 0,
+              "documentsFailed": 0,
+              "documentsUnsupported": 0,
+              "documentsStale": 0,
+              "inventoryComplete": true,
+              "authorizedDocumentsEvaluated": 1,
+              "documentsReturned": 1,
+              "documentsWithFragments": 1,
+              "unpreparedDocuments": 0
+            },
+            "requestedLimits": {
+              "maxDocuments": 20,
+              "maxFragmentsPerDocument": 20,
+              "maxCharacters": 100000
+            }
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "ready",
+            "RequestId": "0HNR1MQJBKSI0:00000001",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        }
+      }
+    },
+    {
+      "case": "office",
+      "label": "metadata-only",
+      "input": {
+        "method": "POST",
+        "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+        "body": {
+          "resolutionSource": "WORKFLOW",
+          "radicado": "1700456703153",
+          "idRutaWorkflow": 9,
+          "idTareaWorkflow": 505,
+          "workflowAccessMode": "WORKFLOW_INBOX",
+          "limits": {
+            "maxDocuments": 20,
+            "maxFragmentsPerDocument": 20,
+            "maxCharacters": 100000
+          },
+          "incluirFragmentos": false,
+          "incluirResumen": false,
+          "incluirUrlsTemporales": false
+        },
+        "authenticated": true
+      },
+      "output": {
+        "status": 200,
+        "durationMs": 117,
+        "requestId": "0HNR1MQJBKSI1:00000001",
+        "body": {
+          "success": true,
+          "message": "SOL_CTX_OK",
+          "data": {
+            "schemaVersion": "solicitud-document-context-v2",
+            "agentContext": {
+              "schemaVersion": "agent-context-v1",
+              "requestId": "0HNR1MQJBKSI1:00000001",
+              "contextRequestId": "9ecde740-8855-451a-bb29-8731a7bc2f68",
+              "contextStatus": "ready",
+              "warnings": [],
+              "missingData": [],
+              "limits": {
+                "truncated": false
+              },
+              "sources": [
+                {
+                  "sourceType": "solicitud",
+                  "stableSourceId": "3074c5e8c264ba09d101db25c9ef2fedac00d185bbbdb4e31f20b0eae566f801",
+                  "sourceVersion": "58b020114134764dff76549c299a0a2b87913285f3c293f3b55f94af9ef89b5d",
+                  "extractionRef": "e6e69c7a3a4a6d677d1b6fe6e4c19d6af8a33921bbed4826497a1880237e4c78",
+                  "fragmentId": null,
+                  "contextRequestId": "9ecde740-8855-451a-bb29-8731a7bc2f68",
+                  "confidence": "baja",
+                  "usage": "Referencia documental autorizada; el consumidor omitió fragmentos."
+                }
+              ]
+            },
+            "documents": [
+              {
+                "stableSourceId": "3074c5e8c264ba09d101db25c9ef2fedac00d185bbbdb4e31f20b0eae566f801",
+                "sourceVersion": "58b020114134764dff76549c299a0a2b87913285f3c293f3b55f94af9ef89b5d",
+                "extractionRef": "e6e69c7a3a4a6d677d1b6fe6e4c19d6af8a33921bbed4826497a1880237e4c78",
+                "availability": "ready",
+                "availabilityReason": "current_common_result",
+                "summary": null,
+                "fragments": []
+              }
+            ],
+            "sourceCoverage": {
+              "documentsFound": 1,
+              "documentsReady": 1,
+              "documentsPending": 0,
+              "documentsProcessing": 0,
+              "documentsPaused": 0,
+              "documentsExcluded": 0,
+              "documentsPartial": 0,
+              "documentsFailed": 0,
+              "documentsUnsupported": 0,
+              "documentsStale": 0,
+              "inventoryComplete": true,
+              "authorizedDocumentsEvaluated": 1,
+              "documentsReturned": 1,
+              "documentsWithFragments": 0,
+              "unpreparedDocuments": 0
+            },
+            "requestedLimits": {
+              "maxDocuments": 20,
+              "maxFragmentsPerDocument": 20,
+              "maxCharacters": 100000
+            }
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "ready",
+            "RequestId": "0HNR1MQJBKSI1:00000001",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        }
+      }
+    },
+    {
+      "case": "office",
+      "label": "limited-output",
+      "input": {
+        "method": "POST",
+        "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+        "body": {
+          "resolutionSource": "WORKFLOW",
+          "radicado": "1700456703153",
+          "idRutaWorkflow": 9,
+          "idTareaWorkflow": 505,
+          "workflowAccessMode": "WORKFLOW_INBOX",
+          "limits": {
+            "maxDocuments": 1,
+            "maxFragmentsPerDocument": 1,
+            "maxCharacters": 32
+          }
+        },
+        "authenticated": true
+      },
+      "output": {
+        "status": 200,
+        "durationMs": 133,
+        "requestId": "0HNR1MQJBKSI2:00000001",
+        "body": {
+          "success": true,
+          "message": "SOL_CTX_OK",
+          "data": {
+            "schemaVersion": "solicitud-document-context-v2",
+            "agentContext": {
+              "schemaVersion": "agent-context-v1",
+              "requestId": "0HNR1MQJBKSI2:00000001",
+              "contextRequestId": "1f3a19e6-2ae8-431b-8f5c-4fa7dedf4f34",
+              "contextStatus": "partial",
+              "warnings": [
+                "PREPARED_OUTPUT_LIMIT_REACHED"
+              ],
+              "missingData": [],
+              "limits": {
+                "truncated": true
+              },
+              "sources": [
+                {
+                  "sourceType": "solicitud",
+                  "stableSourceId": "3074c5e8c264ba09d101db25c9ef2fedac00d185bbbdb4e31f20b0eae566f801",
+                  "sourceVersion": "58b020114134764dff76549c299a0a2b87913285f3c293f3b55f94af9ef89b5d",
+                  "extractionRef": "e6e69c7a3a4a6d677d1b6fe6e4c19d6af8a33921bbed4826497a1880237e4c78",
+                  "fragmentId": "126e03ff5c887ac48ee7ab45afbfadca8938eaaffaa9753f81e4885648b5ffd6",
+                  "contextRequestId": "1f3a19e6-2ae8-431b-8f5c-4fa7dedf4f34",
+                  "confidence": "baja",
+                  "usage": "Texto documental autorizado y limitado; conservar su procedencia."
+                }
+              ]
+            },
+            "documents": [
+              {
+                "stableSourceId": "3074c5e8c264ba09d101db25c9ef2fedac00d185bbbdb4e31f20b0eae566f801",
+                "sourceVersion": "58b020114134764dff76549c299a0a2b87913285f3c293f3b55f94af9ef89b5d",
+                "extractionRef": "e6e69c7a3a4a6d677d1b6fe6e4c19d6af8a33921bbed4826497a1880237e4c78",
+                "availability": "partial",
+                "availabilityReason": "output_limit",
+                "summary": null,
+                "fragments": [
+                  {
+                    "fragmentId": "126e03ff5c887ac48ee7ab45afbfadca8938eaaffaa9753f81e4885648b5ffd6",
+                    "sourceFileRef": "24",
+                    "page": null,
+                    "text": "[CONTENIDO DOCUMENTAL OMITIDO EN COPIA PUBLICABLE]"
+                  }
+                ]
+              }
+            ],
+            "sourceCoverage": {
+              "documentsFound": 1,
+              "documentsReady": 1,
+              "documentsPending": 0,
+              "documentsProcessing": 0,
+              "documentsPaused": 0,
+              "documentsExcluded": 0,
+              "documentsPartial": 0,
+              "documentsFailed": 0,
+              "documentsUnsupported": 0,
+              "documentsStale": 0,
+              "inventoryComplete": true,
+              "authorizedDocumentsEvaluated": 1,
+              "documentsReturned": 1,
+              "documentsWithFragments": 1,
+              "unpreparedDocuments": 0
+            },
+            "requestedLimits": {
+              "maxDocuments": 1,
+              "maxFragmentsPerDocument": 1,
+              "maxCharacters": 32
+            }
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "partial",
+            "RequestId": "0HNR1MQJBKSI2:00000001",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        }
+      }
+    },
+    {
+      "case": "office",
+      "label": "temporary-url-rejected",
+      "input": {
+        "method": "POST",
+        "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+        "body": {
+          "resolutionSource": "WORKFLOW",
+          "radicado": "1700456703153",
+          "idRutaWorkflow": 9,
+          "idTareaWorkflow": 505,
+          "workflowAccessMode": "WORKFLOW_INBOX",
+          "limits": {
+            "maxDocuments": 20,
+            "maxFragmentsPerDocument": 20,
+            "maxCharacters": 100000
+          },
+          "incluirUrlsTemporales": true
+        },
+        "authenticated": true
+      },
+      "output": {
+        "status": 400,
+        "durationMs": 17,
+        "requestId": "0HNR1MQJBKSI3:00000001",
+        "body": {
+          "success": false,
+          "message": "SOL_CTX_INVALID_REQUEST",
+          "data": {
+            "schemaVersion": "solicitud-document-context-v2",
+            "agentContext": {
+              "schemaVersion": "agent-context-v1",
+              "requestId": "0HNR1MQJBKSI3:00000001",
+              "contextRequestId": "41713ea7-2d30-426b-b145-11fc0004d2e1",
+              "contextStatus": "failed",
+              "warnings": [],
+              "missingData": [],
+              "limits": {
+                "truncated": false
+              },
+              "sources": []
+            },
+            "documents": [],
+            "sourceCoverage": {
+              "documentsFound": 0,
+              "documentsReady": 0,
+              "documentsPending": 0,
+              "documentsProcessing": 0,
+              "documentsPaused": 0,
+              "documentsExcluded": 0,
+              "documentsPartial": 0,
+              "documentsFailed": 0,
+              "documentsUnsupported": 0,
+              "documentsStale": 0,
+              "inventoryComplete": false,
+              "authorizedDocumentsEvaluated": 0,
+              "documentsReturned": 0,
+              "documentsWithFragments": 0,
+              "unpreparedDocuments": 0
+            },
+            "requestedLimits": {
+              "maxDocuments": 20,
+              "maxFragmentsPerDocument": 5,
+              "maxCharacters": 20000
+            }
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "rejected",
+            "RequestId": "0HNR1MQJBKSI3:00000001",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "validate",
+              "Operation": "ValidarConsultaDocumental",
+              "TechnicalCode": null,
+              "TechnicalDetail": null
+            }
+          },
+          "errors": [
+            {
+              "Type": "Validation",
+              "Code": "SOL_CTX_INVALID_REQUEST",
+              "Message": "Revise las referencias y los límites del contexto solicitado.",
+              "UserMessage": "Revise las referencias y los límites del contexto solicitado.",
+              "Field": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "office",
+      "label": "invalid-budget-rejected",
+      "input": {
+        "method": "POST",
+        "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+        "body": {
+          "resolutionSource": "WORKFLOW",
+          "radicado": "1700456703153",
+          "idRutaWorkflow": 9,
+          "idTareaWorkflow": 505,
+          "workflowAccessMode": "WORKFLOW_INBOX",
+          "limits": {
+            "maxDocuments": 0
+          }
+        },
+        "authenticated": true
+      },
+      "output": {
+        "status": 400,
+        "durationMs": 6,
+        "requestId": "0HNR1MQJBKSI4:00000001",
+        "body": {
+          "success": false,
+          "message": "SOL_CTX_INVALID_REQUEST",
+          "data": {
+            "schemaVersion": "solicitud-document-context-v2",
+            "agentContext": {
+              "schemaVersion": "agent-context-v1",
+              "requestId": "0HNR1MQJBKSI4:00000001",
+              "contextRequestId": "fac51cba-6e69-42ba-9fff-2a5fc18f78d2",
+              "contextStatus": "failed",
+              "warnings": [],
+              "missingData": [],
+              "limits": {
+                "truncated": false
+              },
+              "sources": []
+            },
+            "documents": [],
+            "sourceCoverage": {
+              "documentsFound": 0,
+              "documentsReady": 0,
+              "documentsPending": 0,
+              "documentsProcessing": 0,
+              "documentsPaused": 0,
+              "documentsExcluded": 0,
+              "documentsPartial": 0,
+              "documentsFailed": 0,
+              "documentsUnsupported": 0,
+              "documentsStale": 0,
+              "inventoryComplete": false,
+              "authorizedDocumentsEvaluated": 0,
+              "documentsReturned": 0,
+              "documentsWithFragments": 0,
+              "unpreparedDocuments": 0
+            },
+            "requestedLimits": {
+              "maxDocuments": 20,
+              "maxFragmentsPerDocument": 5,
+              "maxCharacters": 20000
+            }
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "rejected",
+            "RequestId": "0HNR1MQJBKSI4:00000001",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "validate",
+              "Operation": "ValidarConsultaDocumental",
+              "TechnicalCode": null,
+              "TechnicalDetail": null
+            }
+          },
+          "errors": [
+            {
+              "Type": "Validation",
+              "Code": "SOL_CTX_INVALID_REQUEST",
+              "Message": "Revise las referencias y los límites del contexto solicitado.",
+              "UserMessage": "Revise las referencias y los límites del contexto solicitado.",
+              "Field": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "office",
+      "label": "unauthenticated-rejected",
+      "input": {
+        "method": "POST",
+        "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+        "body": {
+          "resolutionSource": "WORKFLOW",
+          "radicado": "1700456703153",
+          "idRutaWorkflow": 9,
+          "idTareaWorkflow": 505,
+          "workflowAccessMode": "WORKFLOW_INBOX",
+          "limits": {
+            "maxDocuments": 20,
+            "maxFragmentsPerDocument": 20,
+            "maxCharacters": 100000
+          }
+        },
+        "authenticated": false
+      },
+      "output": {
+        "status": 401,
+        "durationMs": 11,
+        "requestId": "0HNR1MQJBKSI5:00000001",
+        "body": {
+          "success": false,
+          "message": "SOL_CTX_UNAUTHORIZED",
+          "data": {
+            "schemaVersion": "solicitud-document-context-v2",
+            "agentContext": {
+              "schemaVersion": "agent-context-v1",
+              "requestId": "0HNR1MQJBKSI5:00000001",
+              "contextRequestId": "d57a387b-3b5a-4f27-9b85-d976f580f2dc",
+              "contextStatus": "failed",
+              "warnings": [],
+              "missingData": [],
+              "limits": {
+                "truncated": false
+              },
+              "sources": []
+            },
+            "documents": [],
+            "sourceCoverage": {
+              "documentsFound": 0,
+              "documentsReady": 0,
+              "documentsPending": 0,
+              "documentsProcessing": 0,
+              "documentsPaused": 0,
+              "documentsExcluded": 0,
+              "documentsPartial": 0,
+              "documentsFailed": 0,
+              "documentsUnsupported": 0,
+              "documentsStale": 0,
+              "inventoryComplete": false,
+              "authorizedDocumentsEvaluated": 0,
+              "documentsReturned": 0,
+              "documentsWithFragments": 0,
+              "unpreparedDocuments": 0
+            },
+            "requestedLimits": {
+              "maxDocuments": 20,
+              "maxFragmentsPerDocument": 5,
+              "maxCharacters": 20000
+            }
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "rejected",
+            "RequestId": "0HNR1MQJBKSI5:00000001",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "boundary",
+              "Operation": "AtenderConsultaDocumentalHttp",
+              "TechnicalCode": null,
+              "TechnicalDetail": null
+            }
+          },
+          "errors": [
+            {
+              "Type": "Validation",
+              "Code": "SOL_CTX_UNAUTHORIZED",
+              "Message": "Debe autenticarse para consultar el contexto.",
+              "UserMessage": "Debe autenticarse para consultar el contexto.",
+              "Field": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "office",
+      "label": "empty-existing-context",
+      "input": {
+        "method": "POST",
+        "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+        "body": {
+          "resolutionSource": "WORKFLOW",
+          "radicado": "2600466700160",
+          "idRutaWorkflow": 9,
+          "idTareaWorkflow": 1142,
+          "workflowAccessMode": "GESTION_RESPUESTA"
+        },
+        "authenticated": true
+      },
+      "output": {
+        "status": 200,
+        "durationMs": 63,
+        "requestId": "0HNR1MQJBKSI6:00000001",
+        "body": {
+          "success": true,
+          "message": "SOL_CTX_OK",
+          "data": {
+            "schemaVersion": "solicitud-document-context-v2",
+            "agentContext": {
+              "schemaVersion": "agent-context-v1",
+              "requestId": "0HNR1MQJBKSI6:00000001",
+              "contextRequestId": "da0ddb96-97fe-4152-b878-4f45dd9764ae",
+              "contextStatus": "empty",
+              "warnings": [],
+              "missingData": [],
+              "limits": {
+                "truncated": false
+              },
+              "sources": []
+            },
+            "documents": [],
+            "sourceCoverage": {
+              "documentsFound": 0,
+              "documentsReady": 0,
+              "documentsPending": 0,
+              "documentsProcessing": 0,
+              "documentsPaused": 0,
+              "documentsExcluded": 0,
+              "documentsPartial": 0,
+              "documentsFailed": 0,
+              "documentsUnsupported": 0,
+              "documentsStale": 0,
+              "inventoryComplete": true,
+              "authorizedDocumentsEvaluated": 0,
+              "documentsReturned": 0,
+              "documentsWithFragments": 0,
+              "unpreparedDocuments": 0
+            },
+            "requestedLimits": {
+              "maxDocuments": 20,
+              "maxFragmentsPerDocument": 5,
+              "maxCharacters": 20000
+            }
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "empty",
+            "RequestId": "0HNR1MQJBKSI6:00000001",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "office",
+      "exitCode": 0,
+      "result": {
+        "status": "passed",
+        "issue": "SCRUM-434",
+        "cases": [
+          {
+            "name": "real_existing_common_result",
+            "status": "passed"
+          },
+          {
+            "name": "limited_prepared_read",
+            "status": "passed"
+          },
+          {
+            "name": "real_cas_revision_change_discards_output",
+            "status": "passed",
+            "errorCode": "SOLICITUD_CONTEXTO_REVISION_CONFLICTO"
+          }
+        ],
+        "documents": 1,
+        "fragments": 1,
+        "characters": 2717,
+        "aggregateState": "ready",
+        "originalContextId": 38,
+        "scope": "scrum433-e2ed-8b764953bd2d40b7902b9ea063a91dd4",
+        "normalLoginTokenValidated": true,
+        "mocks": false,
+        "newJobs": 0,
+        "newOcr": false,
+        "ddlExecuted": false,
+        "preparedReadPersisted": false,
+        "backgroundIndexProjectionWritten": true,
+        "contextRevisionAfterPureRead": 13,
+        "publicPreparedHttpEndpointIntegrated": false,
+        "sqlOracleValidated": true
+      },
+      "publicHttp": {
+        "status": "passed",
+        "documents": 1,
+        "fragments": 1,
+        "state": "ready",
+        "characters": 2717,
+        "requests": 7,
+        "tablesUnchanged": true,
+        "emptyExistingContextVerified": true,
+        "publicHttpComparedWithCommonText": true,
+        "normalLogin": true,
+        "syntheticJwt": false,
+        "mocks": false
+      }
+    }
+  ],
+  "mocks": false,
+  "syntheticJwt": false,
+  "newOcr": false,
+  "ddlExecuted": false,
+  "publicPreparedHttpEndpointIntegrated": true,
+  "rawDocumentOutputs": ".tmp\\p435\\5a65d405271e",
+  "publicDocumentContentRedacted": true,
+  "cleanup": {
+    "ownedHostStopped": true
+  },
+  "runtimeAssemblies": {
+    "MiApp.Services": "bb3433b755678aef0243ea142d26e865c6e3fb5dba278dd95c39e32f588b986d",
+    "MiApp.Repository": "2a04cabb6f6eee3341a71fe3de0ebb44c4651ed7e84cc5c0fa247b07ffeca394",
+    "MiApp.Models": "4491680a7a44a7b1c38142b5a25625305d5bc7c209c2190fbeab656061e4cd1c",
+    "MiApp.DTOs": "069e716eebd2857aaaf58d22c2264e01aa54a76d7ec30745580b78ef63cdfefd"
+  },
+  "finishedAtUtc": "2026-12-24T12:09:30.848Z"
+}

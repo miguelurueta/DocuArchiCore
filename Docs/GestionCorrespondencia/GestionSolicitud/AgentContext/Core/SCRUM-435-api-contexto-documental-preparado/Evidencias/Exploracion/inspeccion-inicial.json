@@ -1,0 +1,166 @@
+{
+  "issueKey": "SCRUM-435",
+  "recordedAtUtc": "2026-12-23T18:44:41.394Z",
+  "stage": "inspeccion_previa",
+  "repos": [
+    {
+      "repo": "DocuArchiCore",
+      "head": "59fc82056b73bcde839be85cc1996c2ba862243d",
+      "branch": "main"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "head": "fbce7a2d6c7079302b6a5ba4b9f8dc47eced21c3",
+      "branch": "main"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "head": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "branch": "main"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "head": "c1bc13c930d839c5fc1fc85d6050860dac1cffe0",
+      "branch": "main"
+    },
+    {
+      "repo": "MiApp.Models",
+      "head": "80ef130b6d8269de13663deed2429275430db209",
+      "branch": "main"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "head": "79fe934c705734be372f7243f0062ae31f6600f5",
+      "branch": "main"
+    },
+    {
+      "repo": "MiApp.Services",
+      "head": "89fb7c98709b5343d6e754cfa745b7658c5d37a8",
+      "branch": "main"
+    }
+  ],
+  "sources": [
+    {
+      "file": "../DocuArchi.Api/Controllers/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextController.cs",
+      "sha256": "a6d63a07505a3431e1167b4f934c93038a54e50614e0fffd0baedb1630b3f56d"
+    },
+    {
+      "file": "../DocuArchi.Api/Infrastructure/GestionCorrespondencia/GestionSolicitud/AgentContext/FronteraHttpSolicitudDocumental.cs",
+      "sha256": "bf31c2429f65541cef515b176f7dd10ec6ac481329f41154a4f5ff284a55badb"
+    },
+    {
+      "file": "../DocuArchi.Api/Infrastructure/DependencyInjection/SolicitudDocumentalContextServiceCollectionExtensions.cs",
+      "sha256": "0f6eee77c72fa7bda871468b1028a8ec3e3413c72be584c22897a6bf9600da63"
+    },
+    {
+      "file": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs",
+      "sha256": "f877be7da4c78cf0ebbf13067d7753ed1b4a910f7de3681928950643d38fad48"
+    },
+    {
+      "file": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs",
+      "sha256": "7f1aedaf7041fe0c42b1fdcfbbb3bd369754f0c38a8c05e2e631164a81a800df"
+    },
+    {
+      "file": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs",
+      "sha256": "0f1e904309576d49501f1cb005c474b75eff67c1e82fe585f48904da975c6856"
+    },
+    {
+      "file": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPreparedTextReadService.cs",
+      "sha256": "00d3b4d60e39e7b6d6a5208e849aae244c64363946d75fa74b6903724e30f6a0"
+    },
+    {
+      "file": "../MiApp.DTOs/DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextRequestDto.cs",
+      "sha256": "323029088128252f7d8901bb8d49700d2cad936963e5c7202347d49592150dfd"
+    },
+    {
+      "file": "../MiApp.DTOs/DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextResponseDto.cs",
+      "sha256": "33e881f319a35784c7f9d2506e2f320fb145a3212761566dcf34e096b36ff262"
+    },
+    {
+      "file": "../MiApp.DTOs/DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentContextLimitsDto.cs",
+      "sha256": "9190a852d84b31f8cb5544736810b9cf6e33fc34b6c4c1bf68f9c02525ef3c5e"
+    }
+  ],
+  "scope": "Completar el mismo POST de contexto documental de solicitud con resultados persistidos preparados; integrar HTTP/tool sin extracción online.",
+  "findings": [
+    {
+      "id": "435-ENDPOINT-EXISTENTE",
+      "observed": "La ruta oficial POST api/GestionCorrespondencia/solicitudes/contexto-documental y el controlador ya existen desde SCRUM-431. El método consulta metadata y devuelve el sobre usando FronteraHttpSolicitudDocumental. No crear endpoint paralelo."
+    },
+    {
+      "id": "435-CONTRATO-REAL",
+      "observed": "El DTO actual usa agentContext/documents/sourceCoverage/requestedLimits; el request usa resolutionSource/idRutaWorkflow/idTareaWorkflow/workflowAccessMode/idRespuestaRadicado opcional y limits. Los flags incluirFragmentos/incluirResumen/incluirUrlsTemporales propuestos no están presentes. Resolver extensiones, versión y compatibilidad contra consumidores y OpenAPI antes de editar; no sustituir el contrato real por el ejemplo Jira."
+    },
+    {
+      "id": "435-LECTOR-PREPARADO",
+      "observed": "SCRUM-434 entregó LeerReferenciasPreparadasAsync y LeerFragmentosPreparadosAsync, con DI modular y E2E interna real. Su integración pública sigue pendiente; el servicio actual conserva PREPARED_CONTEXT_NOT_INTEGRATED."
+    },
+    {
+      "id": "435-COMPOSICION",
+      "observed": "El lector preparado depende actualmente de ISolicitudDocumentalContextService para inventario/autorización. Si ese mismo servicio invoca directamente al lector se introduce dependencia circular; revisar separación/orquestación y pruebas DI antes de decidir."
+    },
+    {
+      "id": "435-ERRORES",
+      "observed": "Aplicar ERR-01..08 al comportamiento HTTP integrado y verificar compatibilidad de la API existente, aunque el prompt histórico la describa como nueva. Reutilizar frontera, fábrica, catálogo y autorización existentes; registrar ocho evidencias por requisito durante implementación."
+    },
+    {
+      "id": "435-E2E",
+      "observed": "El inventario genérico por scope solicitud encontró9 runners live por convención, pero no identifica por sí solo los runners específicos431/433/434; se añaden explícitamente como candidatos. Reutilizar datos reales y runner existente; distinguir frame interno de HTTP público. No ejecutar OCR/preparación desde la lectura."
+    },
+    {
+      "id": "435-RA",
+      "observed": "IdRespuestaRadicado opcional. De ra_respuesta_radicado solo son válidos ID_RESPUESTA_RADICADO/RADICADO/ID_REMIT_DEST_INT/ID_AREA; no recuperar ruta/tarea/gabinete/imagen históricos de esa tabla."
+    }
+  ],
+  "e2eInventoryCommand": "npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope solicitud --format json",
+  "e2eInventoryPath": ".tmp/scrum435-e2e-inventory.json",
+  "e2eCandidates": [
+    {
+      "file": "Tools/e2e-agent/run-scrum431-existing-data.cjs",
+      "sha256": "bebcbd7c7932aac01aedbb1c6f7d442353f333ae22f2b22f94a8854ecab7f47e",
+      "assessment": "Candidato existente; este inventario no acredita ejecución ni equivalencia del nuevo recorrido HTTP."
+    },
+    {
+      "file": "Tools/e2e-agent/run-scrum434-existing-results.cjs",
+      "sha256": "72f4c2175c125fba95ef453539109dbde729546fcba35dce4f5d9f0b080a3051",
+      "assessment": "Candidato existente; este inventario no acredita ejecución ni equivalencia del nuevo recorrido HTTP."
+    },
+    {
+      "file": "Tools/e2e-agent/run-scrum433-worker-live.cjs",
+      "sha256": "681cb558849f433b5015900796322d91e5c8af13f4bd71a0eaef3b0f3d3fcd49",
+      "assessment": "Candidato existente; este inventario no acredita ejecución ni equivalencia del nuevo recorrido HTTP."
+    },
+    {
+      "file": "Tools/e2e-agent/src/scrum433IndexacionExistente.cjs",
+      "sha256": "5fde222bef6f39d4b178c6266c6e5cb9e0a8df099724927623e4ddcd80e703c0",
+      "assessment": "Candidato existente; este inventario no acredita ejecución ni equivalencia del nuevo recorrido HTTP."
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/LecturaPreparadaSolicitudE2E.cs",
+      "sha256": "a522b4050717e2067350f1852e5e2162c1ce9250a092ddaf82dca3dff95cb729",
+      "assessment": "Candidato existente; este inventario no acredita ejecución ni equivalencia del nuevo recorrido HTTP."
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalContextHttpTests.cs",
+      "sha256": "64e33b0f720e422ca0c2bb52fe031038cfdfc5bf3308f6281ccbec15a5e91b25",
+      "assessment": "Candidato existente; este inventario no acredita ejecución ni equivalencia del nuevo recorrido HTTP."
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalCompositionTests.cs",
+      "sha256": "8d7e10ec5e89a0434d36789c98bfcce95539376ad9a00e8f79babe0664585db4",
+      "assessment": "Candidato existente; este inventario no acredita ejecución ni equivalencia del nuevo recorrido HTTP."
+    },
+    {
+      "file": "Tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalExtractionServiceTests.cs",
+      "sha256": "3c3dcca1900c93ae851122f34f1c457a9ec93090c8547dc801f944354a36aeac",
+      "assessment": "Candidato existente; este inventario no acredita ejecución ni equivalencia del nuevo recorrido HTTP."
+    }
+  ],
+  "execution": {
+    "productionEdited": false,
+    "sqlExecuted": false,
+    "e2eExecuted": false,
+    "businessTestsExecuted": false
+  },
+  "documentationPolicy": "Carpeta propia SCRUM-435 enlazada a431/432/433/434, radiografia-v1 y DOC/LEG/ERR locales, flujo textual real, secuencia por API y firmas/rutas reales. CI en todos los repositorios con código y reconstrucción final de Core."
+}

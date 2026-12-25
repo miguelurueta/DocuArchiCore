@@ -1,0 +1,109 @@
+{
+  "case": "office",
+  "label": "limited-output",
+  "input": {
+    "method": "POST",
+    "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+    "body": {
+      "resolutionSource": "WORKFLOW",
+      "radicado": "1700456703153",
+      "idRutaWorkflow": 9,
+      "idTareaWorkflow": 505,
+      "workflowAccessMode": "WORKFLOW_INBOX",
+      "limits": {
+        "maxDocuments": 1,
+        "maxFragmentsPerDocument": 1,
+        "maxCharacters": 32
+      }
+    },
+    "authenticated": true
+  },
+  "output": {
+    "status": 200,
+    "durationMs": 133,
+    "requestId": "0HNR1MQJBKSI2:00000001",
+    "body": {
+      "success": true,
+      "message": "SOL_CTX_OK",
+      "data": {
+        "schemaVersion": "solicitud-document-context-v2",
+        "agentContext": {
+          "schemaVersion": "agent-context-v1",
+          "requestId": "0HNR1MQJBKSI2:00000001",
+          "contextRequestId": "1f3a19e6-2ae8-431b-8f5c-4fa7dedf4f34",
+          "contextStatus": "partial",
+          "warnings": [
+            "PREPARED_OUTPUT_LIMIT_REACHED"
+          ],
+          "missingData": [],
+          "limits": {
+            "truncated": true
+          },
+          "sources": [
+            {
+              "sourceType": "solicitud",
+              "stableSourceId": "3074c5e8c264ba09d101db25c9ef2fedac00d185bbbdb4e31f20b0eae566f801",
+              "sourceVersion": "58b020114134764dff76549c299a0a2b87913285f3c293f3b55f94af9ef89b5d",
+              "extractionRef": "e6e69c7a3a4a6d677d1b6fe6e4c19d6af8a33921bbed4826497a1880237e4c78",
+              "fragmentId": "126e03ff5c887ac48ee7ab45afbfadca8938eaaffaa9753f81e4885648b5ffd6",
+              "contextRequestId": "1f3a19e6-2ae8-431b-8f5c-4fa7dedf4f34",
+              "confidence": "baja",
+              "usage": "Texto documental autorizado y limitado; conservar su procedencia."
+            }
+          ]
+        },
+        "documents": [
+          {
+            "stableSourceId": "3074c5e8c264ba09d101db25c9ef2fedac00d185bbbdb4e31f20b0eae566f801",
+            "sourceVersion": "58b020114134764dff76549c299a0a2b87913285f3c293f3b55f94af9ef89b5d",
+            "extractionRef": "e6e69c7a3a4a6d677d1b6fe6e4c19d6af8a33921bbed4826497a1880237e4c78",
+            "availability": "partial",
+            "availabilityReason": "output_limit",
+            "summary": null,
+            "fragments": [
+              {
+                "fragmentId": "126e03ff5c887ac48ee7ab45afbfadca8938eaaffaa9753f81e4885648b5ffd6",
+                "sourceFileRef": "24",
+                "page": null,
+                "text": "[CONTENIDO DOCUMENTAL OMITIDO EN COPIA PUBLICABLE]"
+              }
+            ]
+          }
+        ],
+        "sourceCoverage": {
+          "documentsFound": 1,
+          "documentsReady": 1,
+          "documentsPending": 0,
+          "documentsProcessing": 0,
+          "documentsPaused": 0,
+          "documentsExcluded": 0,
+          "documentsPartial": 0,
+          "documentsFailed": 0,
+          "documentsUnsupported": 0,
+          "documentsStale": 0,
+          "inventoryComplete": true,
+          "authorizedDocumentsEvaluated": 1,
+          "documentsReturned": 1,
+          "documentsWithFragments": 1,
+          "unpreparedDocuments": 0
+        },
+        "requestedLimits": {
+          "maxDocuments": 1,
+          "maxFragmentsPerDocument": 1,
+          "maxCharacters": 32
+        }
+      },
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "partial",
+        "RequestId": "0HNR1MQJBKSI2:00000001",
+        "ResponseVersion": "1.0",
+        "RetryAfterMs": null,
+        "Metadata": null
+      },
+      "errors": []
+    }
+  }
+}

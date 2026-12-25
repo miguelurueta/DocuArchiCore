@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "solicitud-document-context-v2",
+  "agentContext": {
+    "schemaVersion": "agent-context-v1",
+    "requestId": "scrum433-434-be9814c7d6a8aaa6-resultado-ausente-excluido-read",
+    "contextRequestId": "bbbf2fbd-4491-474d-8e25-13b663010922",
+    "contextStatus": "partial",
+    "warnings": [],
+    "missingData": [
+      "PREPARED_SOURCES_UNAVAILABLE"
+    ],
+    "limits": {
+      "truncated": false
+    },
+    "sources": []
+  },
+  "documents": [
+    {
+      "stableSourceId": "b136a05e3030869944258d082aeacfc33b902b4f708326a0d359f1934b8770e4",
+      "sourceVersion": null,
+      "extractionRef": null,
+      "availability": "excluded",
+      "availabilityReason": "policy_disabled",
+      "summary": null,
+      "fragments": []
+    },
+    {
+      "stableSourceId": "a993f3ddf9de3a4bb7a13d278bc538533a9013b495f29b5ec543f4d36251be2c",
+      "sourceVersion": null,
+      "extractionRef": null,
+      "availability": "excluded",
+      "availabilityReason": "policy_disabled",
+      "summary": null,
+      "fragments": []
+    }
+  ],
+  "sourceCoverage": {
+    "documentsFound": 2,
+    "documentsReady": 0,
+    "documentsPending": 0,
+    "documentsProcessing": 0,
+    "documentsPaused": 0,
+    "documentsExcluded": 2,
+    "documentsPartial": 0,
+    "documentsFailed": 0,
+    "documentsUnsupported": 0,
+    "documentsStale": 0,
+    "inventoryComplete": true,
+    "authorizedDocumentsEvaluated": 2,
+    "documentsReturned": 2,
+    "documentsWithFragments": 0,
+    "unpreparedDocuments": 2
+  },
+  "requestedLimits": {
+    "maxDocuments": 20,
+    "maxFragmentsPerDocument": 20,
+    "maxCharacters": 100000
+  }
+}

@@ -1,0 +1,554 @@
+{
+  "openapi": "3.0.4",
+  "endpoint": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+  "operation": {
+    "tags": [
+      "GestionCorrespondencia"
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/SolicitudDocumentalContextRequestDto"
+          }
+        },
+        "text/json": {
+          "schema": {
+            "$ref": "#/components/schemas/SolicitudDocumentalContextRequestDto"
+          }
+        },
+        "application/*+json": {
+          "schema": {
+            "$ref": "#/components/schemas/SolicitudDocumentalContextRequestDto"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "description": "OK",
+        "content": {
+          "text/plain": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+            }
+          },
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+            }
+          },
+          "text/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Bad Request",
+        "content": {
+          "text/plain": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+            }
+          },
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+            }
+          },
+          "text/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+            }
+          }
+        }
+      },
+      "401": {
+        "description": "Unauthorized",
+        "content": {
+          "text/plain": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+            }
+          },
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+            }
+          },
+          "text/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+            }
+          }
+        }
+      },
+      "403": {
+        "description": "Forbidden",
+        "content": {
+          "text/plain": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+            }
+          },
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+            }
+          },
+          "text/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Not Found",
+        "content": {
+          "text/plain": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+            }
+          },
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+            }
+          },
+          "text/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+            }
+          }
+        }
+      },
+      "409": {
+        "description": "Conflict",
+        "content": {
+          "text/plain": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+            }
+          },
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+            }
+          },
+          "text/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Internal Server Error",
+        "content": {
+          "text/plain": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+            }
+          },
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+            }
+          },
+          "text/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudDocumentalContextResponseDtoAppResponses"
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SolicitudDocumentalContextRequestDto": {
+        "type": "object",
+        "properties": {
+          "incluirFragmentos": {
+            "type": "boolean",
+            "default": true
+          },
+          "incluirResumen": {
+            "type": "boolean",
+            "default": true
+          },
+          "incluirUrlsTemporales": {
+            "type": "boolean",
+            "default": false
+          },
+          "radicado": {
+            "type": "string",
+            "nullable": true
+          },
+          "resolutionSource": {
+            "type": "string",
+            "nullable": true
+          },
+          "tipo": {
+            "type": "string",
+            "nullable": true
+          },
+          "idRutaWorkflow": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "idTareaWorkflow": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "workflowAccessMode": {
+            "type": "string",
+            "nullable": true
+          },
+          "idRespuestaRadicado": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "limits": {
+            "$ref": "#/components/schemas/SolicitudDocumentContextLimitsDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SolicitudDocumentContextLimitsDto": {
+        "type": "object",
+        "properties": {
+          "maxDocuments": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "maxFragmentsPerDocument": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "maxCharacters": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SolicitudDocumentalContextResponseDtoAppResponses": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/SolicitudDocumentalContextResponseDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/AppMeta"
+          },
+          "errors": {
+            "type": "array",
+            "items": {},
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SolicitudDocumentalContextResponseDto": {
+        "type": "object",
+        "properties": {
+          "schemaVersion": {
+            "type": "string",
+            "nullable": true
+          },
+          "agentContext": {
+            "$ref": "#/components/schemas/AgentContextEnvelope"
+          },
+          "documents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SolicitudDocumentContextDto"
+            },
+            "nullable": true
+          },
+          "sourceCoverage": {
+            "$ref": "#/components/schemas/SolicitudSourceCoverageDto"
+          },
+          "requestedLimits": {
+            "$ref": "#/components/schemas/SolicitudDocumentContextLimitsDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AgentContextEnvelope": {
+        "type": "object",
+        "properties": {
+          "schemaVersion": {
+            "type": "string",
+            "nullable": true
+          },
+          "requestId": {
+            "type": "string",
+            "nullable": true
+          },
+          "contextRequestId": {
+            "type": "string",
+            "nullable": true
+          },
+          "contextStatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "missingData": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "limits": {
+            "$ref": "#/components/schemas/AgentContextLimits"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentContextSourceRef"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "AgentContextLimits": {
+        "type": "object",
+        "properties": {
+          "truncated": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AgentContextSourceRef": {
+        "type": "object",
+        "properties": {
+          "sourceType": {
+            "type": "string",
+            "nullable": true
+          },
+          "stableSourceId": {
+            "type": "string",
+            "nullable": true
+          },
+          "sourceVersion": {
+            "type": "string",
+            "nullable": true
+          },
+          "extractionRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "fragmentId": {
+            "type": "string",
+            "nullable": true
+          },
+          "contextRequestId": {
+            "type": "string",
+            "nullable": true
+          },
+          "confidence": {
+            "type": "string",
+            "nullable": true
+          },
+          "usage": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SolicitudDocumentContextDto": {
+        "type": "object",
+        "properties": {
+          "stableSourceId": {
+            "type": "string",
+            "nullable": true
+          },
+          "sourceVersion": {
+            "type": "string",
+            "nullable": true
+          },
+          "extractionRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "availability": {
+            "type": "string",
+            "nullable": true
+          },
+          "availabilityReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "summary": {
+            "type": "string",
+            "nullable": true
+          },
+          "fragments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SolicitudDocumentFragmentDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SolicitudDocumentFragmentDto": {
+        "type": "object",
+        "properties": {
+          "fragmentId": {
+            "type": "string",
+            "nullable": true
+          },
+          "sourceFileRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "text": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SolicitudSourceCoverageDto": {
+        "type": "object",
+        "properties": {
+          "documentsFound": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "documentsReady": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "documentsPending": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "documentsProcessing": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "documentsPaused": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "documentsExcluded": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "documentsPartial": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "documentsFailed": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "documentsUnsupported": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "documentsStale": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "inventoryComplete": {
+            "type": "boolean"
+          },
+          "authorizedDocumentsEvaluated": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "documentsReturned": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "documentsWithFragments": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "unpreparedDocuments": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AppMeta": {
+        "type": "object",
+        "properties": {
+          "Total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "PageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Status": {
+            "type": "string",
+            "nullable": true
+          },
+          "RequestId": {
+            "type": "string",
+            "nullable": true
+          },
+          "ResponseVersion": {
+            "type": "string",
+            "nullable": true
+          },
+          "RetryAfterMs": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "Metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "nullable": true
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

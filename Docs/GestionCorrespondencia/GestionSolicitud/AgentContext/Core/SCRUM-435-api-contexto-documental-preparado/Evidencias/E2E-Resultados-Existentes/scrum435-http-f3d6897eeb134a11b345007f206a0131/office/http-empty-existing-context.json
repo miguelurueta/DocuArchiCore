@@ -1,0 +1,85 @@
+{
+  "case": "office",
+  "label": "empty-existing-context",
+  "input": {
+    "method": "POST",
+    "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+    "body": {
+      "resolutionSource": "GESTION_RESPUESTA",
+      "idRespuestaRadicado": 767,
+      "radicado": "2600466700160"
+    },
+    "authenticated": true
+  },
+  "output": {
+    "status": 403,
+    "durationMs": 32,
+    "requestId": "0HNR17K1CH4P9:00000001",
+    "body": {
+      "success": false,
+      "message": "GD_DOCUMENT_CONTEXT_FORBIDDEN",
+      "data": {
+        "schemaVersion": "solicitud-document-context-v2",
+        "agentContext": {
+          "schemaVersion": "agent-context-v1",
+          "requestId": "0HNR17K1CH4P9:00000001",
+          "contextRequestId": "bcd463e3-f315-406c-98c3-666da869f02d",
+          "contextStatus": "failed",
+          "warnings": [],
+          "missingData": [],
+          "limits": {
+            "truncated": false
+          },
+          "sources": []
+        },
+        "documents": [],
+        "sourceCoverage": {
+          "documentsFound": 0,
+          "documentsReady": 0,
+          "documentsPending": 0,
+          "documentsProcessing": 0,
+          "documentsPaused": 0,
+          "documentsExcluded": 0,
+          "documentsPartial": 0,
+          "documentsFailed": 0,
+          "documentsUnsupported": 0,
+          "documentsStale": 0,
+          "inventoryComplete": false,
+          "authorizedDocumentsEvaluated": 0,
+          "documentsReturned": 0,
+          "documentsWithFragments": 0,
+          "unpreparedDocuments": 0
+        },
+        "requestedLimits": {
+          "maxDocuments": 20,
+          "maxFragmentsPerDocument": 5,
+          "maxCharacters": 20000
+        }
+      },
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "rejected",
+        "RequestId": "0HNR17K1CH4P9:00000001",
+        "ResponseVersion": null,
+        "RetryAfterMs": null,
+        "Metadata": {
+          "Stage": "context",
+          "Operation": "ResolverContextoDocumental",
+          "TechnicalCode": null,
+          "TechnicalDetail": null
+        }
+      },
+      "errors": [
+        {
+          "Type": "Validation",
+          "Code": "GD_DOCUMENT_CONTEXT_FORBIDDEN",
+          "Message": "No se pudo acreditar acceso vigente al contexto solicitado.",
+          "UserMessage": "No se pudo acreditar acceso vigente al contexto solicitado.",
+          "Field": null
+        }
+      ]
+    }
+  }
+}

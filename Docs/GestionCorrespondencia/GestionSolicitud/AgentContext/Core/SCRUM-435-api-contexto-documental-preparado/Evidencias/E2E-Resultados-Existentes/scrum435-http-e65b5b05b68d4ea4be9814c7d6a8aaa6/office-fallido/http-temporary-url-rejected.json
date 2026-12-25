@@ -1,0 +1,93 @@
+{
+  "case": "office-fallido",
+  "label": "temporary-url-rejected",
+  "input": {
+    "method": "POST",
+    "path": "/api/GestionCorrespondencia/solicitudes/contexto-documental",
+    "body": {
+      "resolutionSource": "WORKFLOW",
+      "radicado": "1700456703153",
+      "idRutaWorkflow": 9,
+      "idTareaWorkflow": 505,
+      "workflowAccessMode": "WORKFLOW_INBOX",
+      "limits": {
+        "maxDocuments": 20,
+        "maxFragmentsPerDocument": 20,
+        "maxCharacters": 100000
+      },
+      "incluirUrlsTemporales": true
+    },
+    "authenticated": true
+  },
+  "output": {
+    "status": 400,
+    "durationMs": 16,
+    "requestId": "0HNR17TEI3C7H:00000001",
+    "body": {
+      "success": false,
+      "message": "SOL_CTX_INVALID_REQUEST",
+      "data": {
+        "schemaVersion": "solicitud-document-context-v2",
+        "agentContext": {
+          "schemaVersion": "agent-context-v1",
+          "requestId": "0HNR17TEI3C7H:00000001",
+          "contextRequestId": "f1fdc358-842d-4261-aff1-7c57761a178a",
+          "contextStatus": "failed",
+          "warnings": [],
+          "missingData": [],
+          "limits": {
+            "truncated": false
+          },
+          "sources": []
+        },
+        "documents": [],
+        "sourceCoverage": {
+          "documentsFound": 0,
+          "documentsReady": 0,
+          "documentsPending": 0,
+          "documentsProcessing": 0,
+          "documentsPaused": 0,
+          "documentsExcluded": 0,
+          "documentsPartial": 0,
+          "documentsFailed": 0,
+          "documentsUnsupported": 0,
+          "documentsStale": 0,
+          "inventoryComplete": false,
+          "authorizedDocumentsEvaluated": 0,
+          "documentsReturned": 0,
+          "documentsWithFragments": 0,
+          "unpreparedDocuments": 0
+        },
+        "requestedLimits": {
+          "maxDocuments": 20,
+          "maxFragmentsPerDocument": 5,
+          "maxCharacters": 20000
+        }
+      },
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "rejected",
+        "RequestId": "0HNR17TEI3C7H:00000001",
+        "ResponseVersion": null,
+        "RetryAfterMs": null,
+        "Metadata": {
+          "Stage": "validate",
+          "Operation": "ValidarConsultaDocumental",
+          "TechnicalCode": null,
+          "TechnicalDetail": null
+        }
+      },
+      "errors": [
+        {
+          "Type": "Validation",
+          "Code": "SOL_CTX_INVALID_REQUEST",
+          "Message": "Revise las referencias y los límites del contexto solicitado.",
+          "UserMessage": "Revise las referencias y los límites del contexto solicitado.",
+          "Field": null
+        }
+      ]
+    }
+  }
+}

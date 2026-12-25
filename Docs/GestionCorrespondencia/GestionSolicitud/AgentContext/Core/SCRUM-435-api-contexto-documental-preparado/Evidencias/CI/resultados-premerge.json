@@ -1,0 +1,90 @@
+{
+  "issue": "SCRUM-435",
+  "recordedAtUtc": "2026-12-24T23:14:53.486Z",
+  "stage": "premerge_integration_candidate",
+  "dto": {
+    "pr": "https://github.com/miguelurueta/MiApp.DTOs/pull/216",
+    "head": "9b6b6266c31b386134803991c71a0bda77bc174c",
+    "runId": "51587582318",
+    "url": "https://github.com/miguelurueta/MiApp.DTOs/actions/runs/51587582318",
+    "conclusion": "success",
+    "artifactId": "17768093488",
+    "artifactDigest": "sha256:a7a622e69fbf17650193263de9affbb56a5edd1d1583fd1eea45391441c4b27f",
+    "evidence": "Log confirms checkout9b6b626 and Build succeeded; no additional test count is inferred from job status."
+  },
+  "core": {
+    "pr": "https://github.com/miguelurueta/DocuArchiCore/pull/826",
+    "head": "c0258a0fd2b8680a9751b7381ca798c293917c60",
+    "functionalSha": "197c96b79bbb0d7e1ab87061fb7c09d2242b6fad",
+    "runId": "51587610371",
+    "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/51587610371",
+    "attempt": 2,
+    "conclusion": "success",
+    "materializedHeads": [
+      {
+        "repo": "DocuArchiCore",
+        "sha": "197c96b79bbb0d7e1ab87061fb7c09d2242b6fad"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "sha": "af7b6734d1b0f90326a2e42a5ecdb903ce583fa1"
+      },
+      {
+        "repo": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "sha": "9b6b6266c31b386134803991c71a0bda77bc174c"
+      },
+      {
+        "repo": "MiApp.Models",
+        "sha": "80ef130b6d8269de13663deed2429275430db209"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "sha": "79fe934c705734be372f7243f0062ae31f6600f5"
+      },
+      {
+        "repo": "MiApp.Services",
+        "sha": "7c6e3ff4ed68669346c28d7e9a1ad5bd92a867e5"
+      }
+    ],
+    "profiles": [
+      "backend",
+      "docs",
+      "e2e-node"
+    ],
+    "checkResults": [
+      {
+        "name": "backend-build",
+        "conclusion": "success",
+        "applicable": true
+      },
+      {
+        "name": "docs-structure",
+        "conclusion": "success",
+        "applicable": true
+      },
+      {
+        "name": "node-e2e",
+        "conclusion": "success",
+        "applicable": true
+      }
+    ],
+    "attestation": {
+      "file": "atestacion-core-premerge.json",
+      "sha256": "b04e9085bf493c43c86cbca524cf36571e41682583c8b44941487e58bb8ee776"
+    },
+    "firstAttempt": {
+      "conclusion": "failure",
+      "cause": "OPSXJ_MULTIREPO_MANIFEST_SHA_UNREACHABLE: Api feature SHA had not yet been published.",
+      "resolution": "Published reviewed Api/Services feature branches without merges; reran failed jobs using identical manifest."
+    }
+  },
+  "remaining": [
+    "Merge authorization pending; no PR merged.",
+    "Own CI and dependency merges for Services and Api remain pending.",
+    "Final reconstruction must reflect the integrated commits; this proof covers the explicit feature snapshot."
+  ]
+}

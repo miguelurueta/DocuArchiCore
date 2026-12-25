@@ -1,0 +1,116 @@
+{
+  "status": "passed",
+  "repositories": [
+    {
+      "name": "MiApp.DTOs",
+      "baseSha": "c1bc13c930d839c5fc1fc85d6050860dac1cffe0",
+      "head": "9b6b6266c31b386134803991c71a0bda77bc174c"
+    },
+    {
+      "name": "MiApp.Services",
+      "baseSha": "89fb7c98709b5343d6e754cfa745b7658c5d37a8",
+      "head": "7c6e3ff4ed68669346c28d7e9a1ad5bd92a867e5"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "baseSha": "fbce7a2d6c7079302b6a5ba4b9f8dc47eced21c3",
+      "head": "af7b6734d1b0f90326a2e42a5ecdb903ce583fa1"
+    },
+    {
+      "name": "DocuArchiCore",
+      "baseSha": "59fc82056b73bcde839be85cc1996c2ba862243d",
+      "head": "93b854b5c039f5ac771a67e9265c1a83a3fb0f3b"
+    }
+  ],
+  "members": [
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/ConsultaContextoPreparadoSolicitudService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.IConsultaContextoPreparadoSolicitudService.ConsultarContextoPreparadoSolicitudAsync`0(:SolicitudDocumentalContextRequestDto?,:ClaimsPrincipal,:string,:CancellationToken)",
+      "sourceHash": "8d056703105bc25316c41ddaa089f2492af1568cebf3e322fd81c9f4ba4102e0",
+      "nombre": "ConsultarContextoPreparadoSolicitudAsync",
+      "line": 20
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/ConsultaContextoPreparadoSolicitudService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.ConsultaContextoPreparadoSolicitudService.primary(:ISolicitudDocumentalExtractionService,:SolicitudDocumentalContextErrorResponseFactory,:ILogger<ConsultaContextoPreparadoSolicitudService>)",
+      "sourceHash": "b4c4ed5c1840c148c24188fb2d0fce9251ef1b0808b342fe2de4d746efeaffe7",
+      "nombre": "ConsultaContextoPreparadoSolicitudService",
+      "line": 28
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/ConsultaContextoPreparadoSolicitudService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.ConsultaContextoPreparadoSolicitudService.ConsultarContextoPreparadoSolicitudAsync`0(:SolicitudDocumentalContextRequestDto?,:ClaimsPrincipal,:string,:CancellationToken)",
+      "sourceHash": "20c07206bca41a5961d036cdf36f5ed80821831b1ac1e795eb018b5364b09f4d",
+      "nombre": "ConsultarContextoPreparadoSolicitudAsync",
+      "line": 38
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/ConsultaContextoPreparadoSolicitudService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.ConsultaContextoPreparadoSolicitudService.ObtenerUsuarioCorrelacionSolicitud`0(:ClaimsPrincipal)",
+      "sourceHash": "f2af03f92ab86261cc6dc0034ec94f4da53d40c2c690981939cb1697708b64a4",
+      "nombre": "ObtenerUsuarioCorrelacionSolicitud",
+      "line": 69
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.SolicitudDocumentalExtractionService.LeerReferenciasPreparadasAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:string,:CancellationToken)",
+      "sourceHash": "6cc14cd06209431fed007c9263ea0e7c4389999c479d162543c7de50a55cf78f",
+      "nombre": "LeerReferenciasPreparadasAsync",
+      "line": 87
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.SolicitudDocumentalExtractionService.NormalizarCodigoRegistroPreparado`0(:string)",
+      "sourceHash": "86332455f662804c8f50245cbb6b53840f77595c178a7b588641ec2ea2978d3f",
+      "nombre": "NormalizarCodigoRegistroPreparado",
+      "line": 257
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.SolicitudDocumentalExtractionService.ContarDisponibilidadFuente`0(:SolicitudSourceCoverageDto,:string)",
+      "sourceHash": "1d11ed8002eb5daa5692e7d85ac3788e335349022c70d8d174ff8bcd8beaa415",
+      "nombre": "ContarDisponibilidadFuente",
+      "line": 277
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.DocumentExtraction.SolicitudDocumentalExtractionService.ConsultarInventarioLecturaAsync`0(:SolicitudDocumentalContextRequestDto,:ClaimsPrincipal,:string,:CancellationToken)",
+      "sourceHash": "47ef8599b848594efb6d03a3157942e3c9055c8d3448f0cebb2c7ce8cc8b0400",
+      "nombre": "ConsultarInventarioLecturaAsync",
+      "line": 300
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalErrorCatalog.ResolverErrorSolicitud`0(:string)",
+      "sourceHash": "80c3df4976f58ba171f630ff8e22997a7ceaf42a33c55d6ae880af71568168b8",
+      "nombre": "ResolverErrorSolicitud",
+      "line": 24
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextErrorResponseFactory.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextErrorResponseFactory.CrearErrorSolicitud`0(:string,:string,:string,:Exception?,:int,:long)",
+      "sourceHash": "e7f0705f3e20f02915591833ce79a0715495537ca35e0f1a5c98bda2e88cf62b",
+      "nombre": "CrearErrorSolicitud",
+      "line": 52
+    },
+    {
+      "id": "MiApp.Services:Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextService.EsSolicitudValida`0(:SolicitudDocumentalContextRequestDto?,:string?)",
+      "sourceHash": "81413f8d3f4b71f28610078e10c31b2823f55045cf07ba7e6da338e28210b6f2",
+      "nombre": "EsSolicitudValida",
+      "line": 219
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextController.cs:DocuArchi.Api.Controllers.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextController.primary(:IConsultaContextoPreparadoSolicitudService)",
+      "sourceHash": "9e5eece2247deb032a98ad6e1c9e0aea3b92c3c12ce817159c0422e2f88edda3",
+      "nombre": "SolicitudDocumentalContextController",
+      "line": 12
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextController.cs:DocuArchi.Api.Controllers.GestionCorrespondencia.GestionSolicitud.AgentContext.SolicitudDocumentalContextController.ConsultarContextoDocumentalSolicitudAsync`0(:SolicitudDocumentalContextRequestDto,:CancellationToken)",
+      "sourceHash": "d47932d77fd5da47a0c05eedb2ff9b99f017a3673b5bb6285a624ab1451e514b",
+      "nombre": "ConsultarContextoDocumentalSolicitudAsync",
+      "line": 22
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/DependencyInjection/SolicitudDocumentalContextServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.SolicitudDocumentalContextServiceCollectionExtensions.AgregarContextoDocumentalSolicitud`0(this:IServiceCollection,:IConfiguration)",
+      "sourceHash": "b55d2a711ba9044f2fd61ae9c000e7d0ace48bf27805382fd774028006ae1e9e",
+      "nombre": "AgregarContextoDocumentalSolicitud",
+      "line": 21
+    }
+  ],
+  "exclusions": [
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/SolicitudContextoPreparadoHttpTests.cs: prueba/tooling/generado",
+    "DocuArchiCore:tests/TramiteDiasVencimiento.Tests/SolicitudDocumentalContextHttpTests.cs: prueba/tooling/generado"
+  ],
+  "findings": []
+}

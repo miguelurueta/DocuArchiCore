@@ -1,0 +1,65 @@
+[
+  {
+    "name": "ocr-multipagina",
+    "exitCode": 0,
+    "result": {
+      "status": "passed",
+      "issue": "SCRUM-434",
+      "cases": [
+        {
+          "name": "real_existing_common_result",
+          "status": "passed"
+        },
+        {
+          "name": "limited_prepared_read",
+          "status": "passed"
+        },
+        {
+          "name": "two_real_contexts_share_extraction",
+          "status": "passed",
+          "firstContextId": 39,
+          "secondContextId": 46
+        },
+        {
+          "name": "real_cas_revision_change_discards_output",
+          "status": "passed",
+          "errorCode": "SOLICITUD_CONTEXTO_REVISION_CONFLICTO"
+        },
+        {
+          "name": "real_reference_from_other_document_rejected",
+          "status": "passed",
+          "errorCode": "STORAGE_PROCESSING_PREPARED_REFERENCE_INVALID"
+        }
+      ],
+      "documents": 2,
+      "fragments": 5,
+      "characters": 10906,
+      "aggregateState": "ready",
+      "originalContextId": 39,
+      "scope": "scrum433-e2ed-172d39c9f6064942a1df06a2a7860a3c",
+      "normalLoginTokenValidated": true,
+      "mocks": false,
+      "newJobs": 0,
+      "newOcr": false,
+      "ddlExecuted": false,
+      "preparedReadPersisted": false,
+      "backgroundIndexProjectionWritten": true,
+      "contextRevisionAfterPureRead": 9,
+      "publicPreparedHttpEndpointIntegrated": false,
+      "sqlOracleValidated": true
+    },
+    "publicHttp": {
+      "status": "passed",
+      "documents": 2,
+      "fragments": 5,
+      "state": "ready",
+      "characters": 10906,
+      "requests": 7,
+      "tablesUnchanged": true,
+      "publicHttpComparedWithCommonText": true,
+      "normalLogin": true,
+      "syntheticJwt": false,
+      "mocks": false
+    }
+  }
+]
