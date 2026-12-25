@@ -1,280 +1,292 @@
 {
-  "schemaVersion": "1.1",
-  "issueKey": "SCRUM-435",
-  "changeName": "scrum-435-agente-redactor-respuesta-api",
-  "phase": "publishing",
-  "flowRunId": "5635766ee0df4dab801febc74f49e1a6",
-  "topologyTemplate": "none",
-  "createdAtUtc": "2026-12-23T18:50:14.5406926Z",
-  "updatedAtUtc": "2026-12-24T23:59:58.300Z",
-  "repos": [
-    {
-      "name": "DocuArchi.Api",
-      "impact": "yes",
-      "impactType": "implementation_required",
-      "reason": "Controller existente, DI y OpenAPI",
-      "dependsOn": [
-        "MiApp.Services",
-        "MiApp.DTOs"
-      ],
-      "branch": "scrum-435-agente-redactor-respuesta-api",
-      "pr": {
-        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/281",
-        "number": 281,
-        "state": "ready_to_merge"
-      },
-      "validation": {
-        "mode": "repo_build",
-        "runId": "51689088619",
-        "conclusion": "success",
-        "dependencySha": "MiApp.DTOs=fae07eef39f63f5e6c7f1b2bf9c5e638c0d80030;MiApp.Services=a505454240cd2442294dc3695ac5fcfd94969c0f",
-        "lastCheckedAtUtc": "2026-12-24T23:59:58.300Z",
-        "errorCode": "",
-        "nextAction": "CI propio aprobado sobre las dependencias integradas observadas; merge autorizado por el usuario.",
-        "validatedCommit": "af7b6734d1b0f90326a2e42a5ecdb903ce583fa1"
-      },
-      "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
-      },
-      "opsNew": "done",
-      "opsArchive": "pending",
-      "status": "ready_to_merge"
-    },
-    {
-      "name": "DocuArchiCore",
-      "impact": "yes",
-      "impactType": "implementation_required",
-      "reason": "Pruebas, E2E, documentación y reconstrucción final",
-      "dependsOn": [
-        "MiApp.DTOs",
-        "MiApp.Services",
-        "DocuArchi.Api"
-      ],
-      "branch": "scrum-435-agente-redactor-respuesta-api",
-      "pr": {
-        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/826",
-        "number": 826,
-        "state": "waiting_dependencies"
-      },
-      "validation": {
-        "mode": "full_reconstruct",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": "Wait for: DocuArchi.Api: pr_created"
-      },
-      "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
-      },
-      "opsNew": "pending",
-      "opsArchive": "pending",
-      "status": "waiting_dependencies"
-    },
-    {
-      "name": "DocuArchiCore.Abstractions",
-      "impact": "no",
-      "impactType": "no_code_change",
-      "reason": "solo consulta (sin cambios)",
-      "dependsOn": [],
-      "branch": "scrum-435-agente-redactor-respuesta-api",
-      "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "not_required"
-      },
-      "validation": {
-        "mode": "not_required",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": ""
-      },
-      "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
-      },
-      "opsNew": "n/a",
-      "opsArchive": "n/a",
-      "status": "n_a"
-    },
-    {
-      "name": "DocuArchiCore.Web",
-      "impact": "no",
-      "impactType": "no_code_change",
-      "reason": "solo consulta (sin cambios)",
-      "dependsOn": [],
-      "branch": "scrum-435-agente-redactor-respuesta-api",
-      "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "not_required"
-      },
-      "validation": {
-        "mode": "not_required",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": ""
-      },
-      "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
-      },
-      "opsNew": "n/a",
-      "opsArchive": "n/a",
-      "status": "n_a"
-    },
-    {
-      "name": "MiApp.DTOs",
-      "impact": "yes",
-      "impactType": "implementation_required",
-      "reason": "Contrato compatible, flags y cobertura",
-      "dependsOn": [],
-      "branch": "scrum-435-agente-redactor-respuesta-api",
-      "pr": {
-        "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/216",
-        "number": 216,
-        "state": "merged"
-      },
-      "validation": {
-        "mode": "repo_build",
-        "runId": "51587582318",
-        "conclusion": "success",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "2026-12-24T23:23:53.5058051Z",
-        "errorCode": "",
-        "nextAction": "",
-        "validatedCommit": "9b6b6266c31b386134803991c71a0bda77bc174c"
-      },
-      "merge": {
-        "sha": "fae07eef39f63f5e6c7f1b2bf9c5e638c0d80030",
-        "mergedAtUtc": "2026-12-24T23:23:54Z"
-      },
-      "opsNew": "pending",
-      "opsArchive": "pending",
-      "status": "merged"
-    },
-    {
-      "name": "MiApp.Services",
-      "impact": "yes",
-      "impactType": "implementation_required",
-      "reason": "Orquestador HTTP preparado, cobertura y diagnóstico",
-      "dependsOn": [
-        "MiApp.DTOs"
-      ],
-      "branch": "scrum-435-agente-redactor-respuesta-api",
-      "pr": {
-        "url": "https://github.com/miguelurueta/MiApp.Services/pull/354",
-        "number": 354,
-        "state": "merged"
-      },
-      "validation": {
-        "mode": "repo_build",
-        "runId": "51685824377",
-        "conclusion": "success",
-        "dependencySha": "MiApp.DTOs=fae07eef39f63f5e6c7f1b2bf9c5e638c0d80030",
-        "lastCheckedAtUtc": "2026-12-24T23:49:16.2360172Z",
-        "errorCode": "",
-        "nextAction": "PR is ready to merge.",
-        "validatedCommit": "7c6e3ff4ed68669346c28d7e9a1ad5bd92a867e5"
-      },
-      "merge": {
-        "sha": "a505454240cd2442294dc3695ac5fcfd94969c0f",
-        "mergedAtUtc": "2026-12-24T23:49:18.6308676Z"
-      },
-      "opsNew": "done",
-      "opsArchive": "pending",
-      "status": "merged"
-    },
-    {
-      "name": "MiApp.Repository",
-      "impact": "yes",
-      "impactType": "traceability_only",
-      "reason": "trazabilidad centralizada sin diff funcional",
-      "dependsOn": [],
-      "branch": "scrum-435-agente-redactor-respuesta-api",
-      "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "not_required"
-      },
-      "validation": {
-        "mode": "not_required",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": ""
-      },
-      "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
-      },
-      "opsNew": "pending",
-      "opsArchive": "pending",
-      "status": "tracked"
-    },
-    {
-      "name": "MiApp.Models",
-      "impact": "yes",
-      "impactType": "traceability_only",
-      "reason": "trazabilidad centralizada sin diff funcional",
-      "dependsOn": [],
-      "branch": "scrum-435-agente-redactor-respuesta-api",
-      "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "not_required"
-      },
-      "validation": {
-        "mode": "not_required",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": ""
-      },
-      "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
-      },
-      "opsNew": "pending",
-      "opsArchive": "pending",
-      "status": "tracked"
-    }
-  ],
-  "dependencyResolution": {
-    "schemaVersion": "1.0",
-    "resolvedAtUtc": "2026-12-23T18:50:14.4606159Z",
-    "source": "opsxj:orchestrate:new",
-    "entries": []
-  },
-  "localDelivery": {
-    "schemaVersion": "1.0",
-    "policy": "required",
-    "destination": "catalog_primary_checkouts",
-    "development": "pending",
-    "final": "pending"
-  },
-  "archive": {
-    "state": "not_started",
-    "worktreePath": "",
-    "branch": "",
-    "prUrl": "",
-    "prNumber": "",
-    "commitSha": "",
-    "archiveCommitSha": "",
-    "preparedAtUtc": "",
-    "remoteVerifiedAtUtc": ""
-  }
+    "schemaVersion":  "1.1",
+    "issueKey":  "SCRUM-435",
+    "changeName":  "scrum-435-agente-redactor-respuesta-api",
+    "phase":  "publishing",
+    "flowRunId":  "5635766ee0df4dab801febc74f49e1a6",
+    "topologyTemplate":  "none",
+    "createdAtUtc":  "2026-12-23T18:50:14.5406926Z",
+    "updatedAtUtc":  "2026-12-25T00:01:57.4717060Z",
+    "repos":  [
+                  {
+                      "name":  "DocuArchi.Api",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Controller existente, DI y OpenAPI",
+                      "dependsOn":  [
+                                        "MiApp.Services",
+                                        "MiApp.DTOs"
+                                    ],
+                      "branch":  "scrum-435-agente-redactor-respuesta-api",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/281",
+                                 "number":  281,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "51689088619",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "MiApp.DTOs=fae07eef39f63f5e6c7f1b2bf9c5e638c0d80030;MiApp.Services=a505454240cd2442294dc3695ac5fcfd94969c0f",
+                                         "lastCheckedAtUtc":  "2026-12-25T00:01:53.3927897Z",
+                                         "errorCode":  "",
+                                         "nextAction":  "PR is ready to merge.",
+                                         "validatedCommit":  "af7b6734d1b0f90326a2e42a5ecdb903ce583fa1"
+                                     },
+                      "merge":  {
+                                    "sha":  "28ac64260d3fe21f9a35ad24f7630452c9ce3bfe",
+                                    "mergedAtUtc":  "2026-12-25T00:01:55.8325228Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "DocuArchiCore",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Pruebas, E2E, documentación y reconstrucción final",
+                      "dependsOn":  [
+                                        "MiApp.DTOs",
+                                        "MiApp.Services",
+                                        "DocuArchi.Api"
+                                    ],
+                      "branch":  "scrum-435-agente-redactor-respuesta-api",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/826",
+                                 "number":  826,
+                                 "state":  "ci_pending"
+                             },
+                      "validation":  {
+                                         "mode":  "full_reconstruct",
+                                         "runId":  "51689106672",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "DocuArchi.Api=28ac64260d3fe21f9a35ad24f7630452c9ce3bfe;MiApp.DTOs=fae07eef39f63f5e6c7f1b2bf9c5e638c0d80030;MiApp.Services=a505454240cd2442294dc3695ac5fcfd94969c0f",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  "CI was restarted for the newly merged dependency SHA."
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "ci_pending"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Abstractions",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-435-agente-redactor-respuesta-api",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Web",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-435-agente-redactor-respuesta-api",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.DTOs",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Contrato compatible, flags y cobertura",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-435-agente-redactor-respuesta-api",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/216",
+                                 "number":  216,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "51587582318",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-12-24T23:23:53.5058051Z",
+                                         "errorCode":  "",
+                                         "nextAction":  "",
+                                         "validatedCommit":  "9b6b6266c31b386134803991c71a0bda77bc174c"
+                                     },
+                      "merge":  {
+                                    "sha":  "fae07eef39f63f5e6c7f1b2bf9c5e638c0d80030",
+                                    "mergedAtUtc":  "2026-12-24T23:23:54Z"
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Services",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Orquestador HTTP preparado, cobertura y diagnóstico",
+                      "dependsOn":  [
+                                        "MiApp.DTOs"
+                                    ],
+                      "branch":  "scrum-435-agente-redactor-respuesta-api",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/354",
+                                 "number":  354,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "51685824377",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "MiApp.DTOs=fae07eef39f63f5e6c7f1b2bf9c5e638c0d80030",
+                                         "lastCheckedAtUtc":  "2026-12-24T23:49:16.2360172Z",
+                                         "errorCode":  "",
+                                         "nextAction":  "",
+                                         "validatedCommit":  "7c6e3ff4ed68669346c28d7e9a1ad5bd92a867e5"
+                                     },
+                      "merge":  {
+                                    "sha":  "a505454240cd2442294dc3695ac5fcfd94969c0f",
+                                    "mergedAtUtc":  "2026-12-24T23:49:17Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Repository",
+                      "impact":  "yes",
+                      "impactType":  "traceability_only",
+                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-435-agente-redactor-respuesta-api",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  },
+                  {
+                      "name":  "MiApp.Models",
+                      "impact":  "yes",
+                      "impactType":  "traceability_only",
+                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-435-agente-redactor-respuesta-api",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  }
+              ],
+    "dependencyResolution":  {
+                                 "schemaVersion":  "1.0",
+                                 "resolvedAtUtc":  "2026-12-23T18:50:14.4606159Z",
+                                 "source":  "opsxj:orchestrate:new",
+                                 "entries":  [
+
+                                             ]
+                             },
+    "localDelivery":  {
+                          "schemaVersion":  "1.0",
+                          "policy":  "required",
+                          "destination":  "catalog_primary_checkouts",
+                          "development":  "pending",
+                          "final":  "pending"
+                      },
+    "archive":  {
+                    "state":  "not_started",
+                    "worktreePath":  "",
+                    "branch":  "",
+                    "prUrl":  "",
+                    "prNumber":  "",
+                    "commitSha":  "",
+                    "archiveCommitSha":  "",
+                    "preparedAtUtc":  "",
+                    "remoteVerifiedAtUtc":  ""
+                }
 }
