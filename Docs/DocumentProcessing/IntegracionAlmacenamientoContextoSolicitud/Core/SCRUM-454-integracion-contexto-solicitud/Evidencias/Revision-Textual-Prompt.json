@@ -1,0 +1,25 @@
+{
+  "status": "pass",
+  "promptPath": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Architecture\\ServicioDocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\05-adaptador-contexto-solicitud.md",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-12-25T16:26:36.0500754Z",
+  "summary": {
+    "blockers": 0,
+    "major": 0,
+    "minor": 0,
+    "info": 1
+  },
+  "findings": [
+    {
+      "severity": "INFO",
+      "code": "MANUAL_REVIEW_RECOMMENDED",
+      "message": "Validacion automatica sin bloqueantes; revisar manualmente coherencia semantica antes de Jira.",
+      "expected": "Revision humana del prompt.",
+      "evidence": ""
+    }
+  ],
+  "sourceSha256": "6db3238179796fbccd4ca6f777464a1a0fa9403afa6ea3c6572f130bc05ba6ea",
+  "actualCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/validar-refinamiento454.ps1",
+  "nativeReview": "Invoke-PromptReview from Tools/jira-open/opsxj.ps1; native state/dependency assertions also executed",
+  "limits": "Valida instrucciones textuales y estructura de coordinación; no acredita implementación ni E2E."
+}

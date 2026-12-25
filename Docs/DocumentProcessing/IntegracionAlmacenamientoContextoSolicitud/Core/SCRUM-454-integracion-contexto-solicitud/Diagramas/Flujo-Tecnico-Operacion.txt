@@ -1,0 +1,70 @@
+SCRUM-454 — EXPLORACIÓN ACTUAL Y DISEÑO PROPUESTO
+Estado: refinamiento. Este archivo aún no representa código454 implementado.
+
+A. RECORRIDO EXISTENTE OBSERVADO
+
+[Cliente autenticado]
+    |
+    v
+[POST /api/GestionCorrespondencia/solicitudes/contexto-documental]
+    | Middleware de autorización -> ResultadoAutorizacionSolicitudDocumental
+    | Callbacks MVC -> FronteraHttpSolicitudDocumental
+    | Acción -> SolicitudDocumentalContextController.ConsultarContextoDocumentalSolicitudAsync
+    v
+[ConsultaContextoPreparadoSolicitudService.ConsultarContextoPreparadoSolicitudAsync]
+    v
+[SolicitudDocumentalExtractionService.LeerReferenciasPreparadasAsync]
+    | Metadata/inventario autorizado -> índice preparado -> disponibilidad/lector común
+    | Sin asociaciones actuales: pending/stale; no invoca admisión ni OCR.
+    v
+[Respuesta HTTP serializada después del retorno]
+    | Contrato435: conservar códigos, límites, cobertura y procedencia.
+
+[OcrWorkerHostedService / OfficeWorkerHostedService]
+    v
+[ReconciliacionIndexacionSolicitudService.ReconciliarPendientesAsync]
+    | Recupera seguimiento de contextos YA admitidos; revalida actor y permisos.
+    v
+[SolicitudDocumentalContextIndexingService.ReconciliarContextoSolicitudAsync]
+    v
+[SolicitudDocumentalContextIndexRepository.GuardarProyeccionAsync]
+    | Contexto, asociaciones, referencias, auditoría, checkpoint y seguimiento.
+
+BRECHA: la búsqueda de IndexarContextoSolicitudAsync en producción Services/Api
+solo encontró interfaz e implementación. El driver E2E sí lo invoca; eso no
+constituye conexión productiva de admisión inicial.
+
+B. DISEÑO454 — TODAVÍA NO IMPLEMENTADO
+
+[Productor de almacenamiento existente: referencias de solicitud + actor resuelto]
+    |
+    +-> ¿Identidad/referencias coherentes en servidor?
+    |       No -> causa controlada; ninguna autorización fabricada.
+    |       Sí
+    v
+[Adaptador de Solicitud sobre contrato de admisión existente]
+    | Prepare: identidad, referencias mínimas y manifiesto relativo acreditado.
+    | Enlist: registro del evento junto a la transacción propietaria.
+    +-> rollback -> ningún evento confirmado.
+    | commit
+    v
+[Fase física de almacenamiento + confirmación / recuperación durable]
+    +-> incompleta -> pending, sin indexación prematura.
+    +-> cambiada/cancelada -> obsoleto, sin restaurar la versión antigua.
+    | conjunto completo y equivalente
+    v
+[Consumidor de admisiones en workers existentes, lease del ámbito]
+    | Consultar cuentas/permisos vigentes; reconstruir actor sin JWT retenido.
+    +-> revocado/desvinculado -> fallo controlado y evidencia inaccesible.
+    | autorizado
+    v
+[IndexarContextoSolicitudAsync existente + seguimiento433]
+    | Reutiliza resultado común o preparación durable según política.
+    | Política deshabilitada -> exclusión explícita, sin extracción.
+    | Commit CAS -> confirmar evento; replay idempotente si hubo interrupción.
+    v
+[Consulta HTTP existente del bloque A devuelve las referencias ya preparadas]
+
+Al finalizar la implementación reemplazar B por clases/métodos reales,
+parámetros, filtros, decisiones y códigos HTTP verificados; conservar trazabilidad
+de la exploración y entregar el flujo como parte del mismo cambio.

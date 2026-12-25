@@ -1,0 +1,112 @@
+{
+  "issue": "SCRUM-454",
+  "recordedAtUtc": "2026-12-25T16:16:54.357Z",
+  "repositories": [
+    {
+      "name": "DocuArchiCore",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+      "role": "coordinator-api-core",
+      "head": "03403689c80a5ed2d0dc314ee245b03db0b1887b",
+      "branch": "scrum-454-05-ocr-almacenamiento-integracion-con-co",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+      "artifacts": [
+        "DocuArchiCore.csproj",
+        "DocuArchiCore.sln",
+        "Tools/MySqlToSqlServerMigration/MySqlToSqlServerMigration.csproj",
+        "Tools/documentation-tests/package.json",
+        "Tools/documentation-tests/source-contract/SourceContract.csproj",
+        "Tools/e2e-agent/Scrum496.BarreraMySql/Scrum496.BarreraMySql.csproj",
+        "Tools/e2e-agent/azure-servicebus-probe/AzureServiceBusProbe.csproj",
+        "Tools/e2e-agent/helpers/Scrum428FixtureToken/Scrum428FixtureToken.csproj",
+        "Tools/e2e-agent/helpers/Scrum508ExistingData/Scrum508ExistingData.csproj",
+        "Tools/e2e-agent/helpers/Scrum508Fixture/Scrum508Fixture.csproj",
+        "Tools/e2e-agent/package.json",
+        "Tools/email-attachments-ops/EmailAttachmentOps.csproj",
+        "Tools/email-worker-probe/EmailWorkerProbe.csproj",
+        "Tools/iis-deploy/package.json",
+        "Tools/jira-open/code-readability/CodeReadability.csproj",
+        "Tools/jira-open/package.json",
+        "tests/EmailRepository.Tests/EmailRepository.Tests.csproj",
+        "tests/PlantillaPredeterminadaDireccion.Tests/PlantillaPredeterminadaDireccion.Tests.csproj",
+        "tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj",
+        "tests/WorkflowRealFaultHost/WorkflowRealFaultHost.csproj",
+        "wwwroot/MDBLibrary/package.json"
+      ]
+    },
+    {
+      "name": "DocuArchi.Api",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+      "role": "api-boundary",
+      "head": "28ac64260d3fe21f9a35ad24f7630452c9ce3bfe",
+      "branch": "main",
+      "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+      "artifacts": [
+        "DocuArchi.Api.csproj",
+        "Tools/jira-open/package.json",
+        "tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj"
+      ]
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore.Abstractions",
+      "role": "abstractions-contracts",
+      "head": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "branch": "main",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+      "artifacts": [
+        "DocuArchiCore.Abstractions.csproj"
+      ]
+    },
+    {
+      "name": "MiApp.DTOs",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs",
+      "role": "dto-contracts",
+      "head": "fae07eef39f63f5e6c7f1b2bf9c5e638c0d80030",
+      "branch": "main",
+      "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+      "artifacts": [
+        "MiApp.DTOs.csproj",
+        "Tools/jira-open/package.json",
+        "tests/MiApp.DTOs.Tests/MiApp.DTOs.Tests.csproj"
+      ]
+    },
+    {
+      "name": "MiApp.Models",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+      "role": "domain-data-models",
+      "head": "80ef130b6d8269de13663deed2429275430db209",
+      "branch": "main",
+      "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+      "artifacts": [
+        "MiApp.Models.csproj",
+        "Tools/jira-open/package.json"
+      ]
+    },
+    {
+      "name": "MiApp.Repository",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+      "role": "persistence",
+      "head": "79fe934c705734be372f7243f0062ae31f6600f5",
+      "branch": "main",
+      "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+      "artifacts": [
+        "MiApp.Repository.csproj",
+        "Tools/jira-open/package.json",
+        "tests/MiApp.Repository.Tests/MiApp.Repository.Tests.csproj"
+      ]
+    },
+    {
+      "name": "MiApp.Services",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "role": "application-services",
+      "head": "a505454240cd2442294dc3695ac5fcfd94969c0f",
+      "branch": "main",
+      "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+      "artifacts": [
+        "MiApp.Services.csproj",
+        "Tools/jira-open/package.json",
+        "tests/MiApp.Services.Tests/MiApp.Services.Tests.csproj"
+      ]
+    }
+  ]
+}

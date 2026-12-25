@@ -1,0 +1,1312 @@
+{
+  "schemaVersion": 1,
+  "scope": "SCRUM-433",
+  "mode": "local_read_only",
+  "summary": {
+    "findings": 185,
+    "byType": {
+      "documentation": 185
+    },
+    "specificCoverageFound": false
+  },
+  "findings": [
+    {
+      "type": "documentation",
+      "source": "Docs/Architecture/GestionRespuesta/AgenteContext/Implementacio/Inventario-Jira-Prompts-Agente-Redactor-20261022.md",
+      "title": "Documentación relacionada: Inventario-Jira-Prompts-Agente-Redactor-20261022.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/Architecture/GestionRespuesta/AgenteContext/Implementacio/Orden-Consolidado-Tickets-Jira-OCR-Contextos-Agente-Redactor.md",
+      "title": "Documentación relacionada: Orden-Consolidado-Tickets-Jira-OCR-Contextos-Agente-Redactor.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/01-Resumen.md",
+      "title": "Documentación relacionada: 01-Resumen.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/02-Modelo-De-Requerimientos.md",
+      "title": "Documentación relacionada: 02-Modelo-De-Requerimientos.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/03-Cambios-Tecnicos.md",
+      "title": "Documentación relacionada: 03-Cambios-Tecnicos.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/04-Funciones-Resumen.md",
+      "title": "Documentación relacionada: 04-Funciones-Resumen.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/04-Funciones.md",
+      "title": "Documentación relacionada: 04-Funciones.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/05-Contratos-Api.md",
+      "title": "Documentación relacionada: 05-Contratos-Api.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/06-Documento-Tecnico-Frontend.md",
+      "title": "Documentación relacionada: 06-Documento-Tecnico-Frontend.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/07-Pruebas.md",
+      "title": "Documentación relacionada: 07-Pruebas.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/08-Observabilidad.md",
+      "title": "Documentación relacionada: 08-Observabilidad.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/09-Riesgos-Y-Compatibilidad.md",
+      "title": "Documentación relacionada: 09-Riesgos-Y-Compatibilidad.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/10-Exploracion-Y-Plan.md",
+      "title": "Documentación relacionada: 10-Exploracion-Y-Plan.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/11-Inventario-E2E-Reutilizacion.md",
+      "title": "Documentación relacionada: 11-Inventario-E2E-Reutilizacion.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/12-Plan-E2E-Datos-Existentes.md",
+      "title": "Documentación relacionada: 12-Plan-E2E-Datos-Existentes.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/13-Resultado-E2E-Completo-Datos-Existentes.md",
+      "title": "Documentación relacionada: 13-Resultado-E2E-Completo-Datos-Existentes.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/14-Tarea-Trazabilidad-Pagina-OCR.md",
+      "title": "Documentación relacionada: 14-Tarea-Trazabilidad-Pagina-OCR.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/15-Resultado-Correccion-Pagina-OCR.md",
+      "title": "Documentación relacionada: 15-Resultado-Correccion-Pagina-OCR.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/16-Diagnostico-404-Contexto-Multipagina.md",
+      "title": "Documentación relacionada: 16-Diagnostico-404-Contexto-Multipagina.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/18-Campos-Validos-Respuesta.md",
+      "title": "Documentación relacionada: 18-Campos-Validos-Respuesta.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/19-Resultado-E2E-Multipagina-Hasta-Indice.md",
+      "title": "Documentación relacionada: 19-Resultado-E2E-Multipagina-Hasta-Indice.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/20-Observabilidad-Indexador.md",
+      "title": "Documentación relacionada: 20-Observabilidad-Indexador.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/21-Admision-Y-Reconciliacion.md",
+      "title": "Documentación relacionada: 21-Admision-Y-Reconciliacion.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/22-Seleccion-Office-Real.md",
+      "title": "Documentación relacionada: 22-Seleccion-Office-Real.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/23-Plan-E2E-Office-Real.md",
+      "title": "Documentación relacionada: 23-Plan-E2E-Office-Real.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/24-Resultado-E2E-Office-Bloqueado.md",
+      "title": "Documentación relacionada: 24-Resultado-E2E-Office-Bloqueado.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/25-Implementacion-Perfiles-Por-Procesador.md",
+      "title": "Documentación relacionada: 25-Implementacion-Perfiles-Por-Procesador.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/26-Resultado-Perfiles-Office-Y-Regresion.md",
+      "title": "Documentación relacionada: 26-Resultado-Perfiles-Office-Y-Regresion.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/27-Validacion-Multiarchivo-Real.md",
+      "title": "Documentación relacionada: 27-Validacion-Multiarchivo-Real.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/28-Plan-Aceptacion-Invalidaciones-Reales.md",
+      "title": "Documentación relacionada: 28-Plan-Aceptacion-Invalidaciones-Reales.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/29-Seleccion-Datos-Invalidaciones.md",
+      "title": "Documentación relacionada: 29-Seleccion-Datos-Invalidaciones.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/30-Aceptacion-Eventos-Duplicados-Y-Tardios.md",
+      "title": "Documentación relacionada: 30-Aceptacion-Eventos-Duplicados-Y-Tardios.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/31-Plan-Mutacion-Real-CONTABIL-16166.md",
+      "title": "Documentación relacionada: 31-Plan-Mutacion-Real-CONTABIL-16166.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/32-Preflight-Invalidacion-Con-Pipeline-Real.md",
+      "title": "Documentación relacionada: 32-Preflight-Invalidacion-Con-Pipeline-Real.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/33-Plan-Invalidacion-Real-CORRESPO-10077.md",
+      "title": "Documentación relacionada: 33-Plan-Invalidacion-Real-CORRESPO-10077.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/34-Preparacion-Desvinculacion-Y-Revocacion.md",
+      "title": "Documentación relacionada: 34-Preparacion-Desvinculacion-Y-Revocacion.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/35-Aceptacion-Desvinculacion-Y-Revocacion-DotNet.md",
+      "title": "Documentación relacionada: 35-Aceptacion-Desvinculacion-Y-Revocacion-DotNet.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/36-Integracion-Y-CI.md",
+      "title": "Documentación relacionada: 36-Integracion-Y-CI.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/37-Correccion-Transporte-Plan-CI.md",
+      "title": "Documentación relacionada: 37-Correccion-Transporte-Plan-CI.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/38-Entrega-Y-Validacion-Final.md",
+      "title": "Documentación relacionada: 38-Entrega-Y-Validacion-Final.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/01-Casos-De-Uso.md",
+      "title": "Documentación relacionada: 01-Casos-De-Uso.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/02-Secuencia.md",
+      "title": "Documentación relacionada: 02-Secuencia.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/03-Estados.md",
+      "title": "Documentación relacionada: 03-Estados.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/04-Clases.md",
+      "title": "Documentación relacionada: 04-Clases.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/05-Clases-IPreparacionDocumentoProcesamientoRepository.md",
+      "title": "Documentación relacionada: 05-Clases-IPreparacionDocumentoProcesamientoRepository.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/06-Clases-IStorageProcessingTextQueryRepository.md",
+      "title": "Documentación relacionada: 06-Clases-IStorageProcessingTextQueryRepository.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/07-Clases-IReferenciaTareaIndexacionRepository.md",
+      "title": "Documentación relacionada: 07-Clases-IReferenciaTareaIndexacionRepository.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/08-Clases-ISolicitudDocumentalContextEventRepository.md",
+      "title": "Documentación relacionada: 08-Clases-ISolicitudDocumentalContextEventRepository.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/09-Clases-DisponibilidadPersistidaDocumento.md",
+      "title": "Documentación relacionada: 09-Clases-DisponibilidadPersistidaDocumento.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/10-Clases-ISolicitudDocumentalContextIndexingService.md",
+      "title": "Documentación relacionada: 10-Clases-ISolicitudDocumentalContextIndexingService.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/100-Clase-IStorageProcessingAdministrationService-c12a6.md",
+      "title": "Documentación relacionada: 100-Clase-IStorageProcessingAdministrationService-c12a6.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/101-Clase-StorageProcessingAdministrationService-9d7c3.md",
+      "title": "Documentación relacionada: 101-Clase-StorageProcessingAdministrationService-9d7c3.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/102-Clase-IStorageProcessingAdmissionService-fc65b.md",
+      "title": "Documentación relacionada: 102-Clase-IStorageProcessingAdmissionService-fc65b.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/103-Clase-StorageProcessingAdmissionService-065ac.md",
+      "title": "Documentación relacionada: 103-Clase-StorageProcessingAdmissionService-065ac.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/104-Clase-StorageProcessingPhysicalManifest-63b7f.md",
+      "title": "Documentación relacionada: 104-Clase-StorageProcessingPhysicalManifest-63b7f.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/105-Clase-IStorageProcessingBackfillPreparation-40f2b.md",
+      "title": "Documentación relacionada: 105-Clase-IStorageProcessingBackfillPreparation-40f2b.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/106-Clase-StorageProcessingBackfillPreparation-e16fe.md",
+      "title": "Documentación relacionada: 106-Clase-StorageProcessingBackfillPreparation-e16fe.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/107-Clase-IStorageProcessingDispatcher-ccbc1.md",
+      "title": "Documentación relacionada: 107-Clase-IStorageProcessingDispatcher-ccbc1.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/108-Clase-StorageProcessingDispatcher-5b119.md",
+      "title": "Documentación relacionada: 108-Clase-StorageProcessingDispatcher-5b119.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/109-Clase-IStorageProcessingJobFactory-e8dee.md",
+      "title": "Documentación relacionada: 109-Clase-IStorageProcessingJobFactory-e8dee.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/11-Clases-InventarioContextoSolicitud.md",
+      "title": "Documentación relacionada: 11-Clases-InventarioContextoSolicitud.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/110-Clase-StorageProcessingJobFactory-9bc92.md",
+      "title": "Documentación relacionada: 110-Clase-StorageProcessingJobFactory-9bc92.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/111-Clase-IStorageProcessingPolicyResolver-c4bc7.md",
+      "title": "Documentación relacionada: 111-Clase-IStorageProcessingPolicyResolver-c4bc7.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/112-Clase-StorageProcessingPolicyResolver-94cce.md",
+      "title": "Documentación relacionada: 112-Clase-StorageProcessingPolicyResolver-94cce.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/113-Clase-ExternalProcessOfficePdfaValidator-fec56.md",
+      "title": "Documentación relacionada: 113-Clase-ExternalProcessOfficePdfaValidator-fec56.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/114-Clase-IOfficeDocumentConverter-2a9ef.md",
+      "title": "Documentación relacionada: 114-Clase-IOfficeDocumentConverter-2a9ef.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/115-Clase-IOfficePdfaValidator-62bed.md",
+      "title": "Documentación relacionada: 115-Clase-IOfficePdfaValidator-62bed.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/116-Clase-LibreOfficeDocumentConverter-fc2db.md",
+      "title": "Documentación relacionada: 116-Clase-LibreOfficeDocumentConverter-fc2db.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/117-Clase-OfficeDocumentConverterRequest-e5c80.md",
+      "title": "Documentación relacionada: 117-Clase-OfficeDocumentConverterRequest-e5c80.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/118-Clase-OfficeDocumentConverterResult-17ef3.md",
+      "title": "Documentación relacionada: 118-Clase-OfficeDocumentConverterResult-17ef3.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/119-Clase-OfficePdfaValidationRequest-2066e.md",
+      "title": "Documentación relacionada: 119-Clase-OfficePdfaValidationRequest-2066e.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/12-Clases-SolicitudDocumentalContextErrorResponseFactory.md",
+      "title": "Documentación relacionada: 12-Clases-SolicitudDocumentalContextErrorResponseFactory.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/120-Clase-OfficePdfaValidationResult-e15e8.md",
+      "title": "Documentación relacionada: 120-Clase-OfficePdfaValidationResult-e15e8.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/13-Clases-ISolicitudDocumentalContextService.md",
+      "title": "Documentación relacionada: 13-Clases-ISolicitudDocumentalContextService.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/130-Secuencia-Perfiles-Por-Procesador.md",
+      "title": "Documentación relacionada: 130-Secuencia-Perfiles-Por-Procesador.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/131-Secuencia-Bloqueo-Perfil.md",
+      "title": "Documentación relacionada: 131-Secuencia-Bloqueo-Perfil.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/132-Secuencia-Conversion-Office-Windows.md",
+      "title": "Documentación relacionada: 132-Secuencia-Conversion-Office-Windows.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/133-Clase-IStorageProcessingFileSourceResolver-284da.md",
+      "title": "Documentación relacionada: 133-Clase-IStorageProcessingFileSourceResolver-284da.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/134-Clase-StorageProcessingFileSourceResolver-4533e.md",
+      "title": "Documentación relacionada: 134-Clase-StorageProcessingFileSourceResolver-4533e.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/14-Clases-IStorageProcessingIntentRepository.md",
+      "title": "Documentación relacionada: 14-Clases-IStorageProcessingIntentRepository.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/15-Clases-StorageProcessingIntentRepository.md",
+      "title": "Documentación relacionada: 15-Clases-StorageProcessingIntentRepository.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/16-Clases-DocumentProcessingOcrJobProcessor.md",
+      "title": "Documentación relacionada: 16-Clases-DocumentProcessingOcrJobProcessor.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/17-Clases-IOcrArtifactStore.md",
+      "title": "Documentación relacionada: 17-Clases-IOcrArtifactStore.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/18-Clases-IOcrPdfaValidator.md",
+      "title": "Documentación relacionada: 18-Clases-IOcrPdfaValidator.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/19-Clases-IOcrPdfDeliveryPolicy.md",
+      "title": "Documentación relacionada: 19-Clases-IOcrPdfDeliveryPolicy.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/20-Clases-IOcrRetentionPolicyResolver.md",
+      "title": "Documentación relacionada: 20-Clases-IOcrRetentionPolicyResolver.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/21-Clases-IOcrTextChunkService.md",
+      "title": "Documentación relacionada: 21-Clases-IOcrTextChunkService.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/22-Clases-OcrArtifactStore.md",
+      "title": "Documentación relacionada: 22-Clases-OcrArtifactStore.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/23-Clases-OcrPdfaValidator.md",
+      "title": "Documentación relacionada: 23-Clases-OcrPdfaValidator.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/24-Clases-OcrPdfDeliveryPolicy.md",
+      "title": "Documentación relacionada: 24-Clases-OcrPdfDeliveryPolicy.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/25-Clases-OcrRetentionPolicyResolver.md",
+      "title": "Documentación relacionada: 25-Clases-OcrRetentionPolicyResolver.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/26-Clases-OcrTextChunkService.md",
+      "title": "Documentación relacionada: 26-Clases-OcrTextChunkService.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/27-Clases-ProcedenciaPaginasOcr.md",
+      "title": "Documentación relacionada: 27-Clases-ProcedenciaPaginasOcr.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/28-Clases-TramoPaginaOcr.md",
+      "title": "Documentación relacionada: 28-Clases-TramoPaginaOcr.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/29-Clases-OcrArtifactStorageOptions.md",
+      "title": "Documentación relacionada: 29-Clases-OcrArtifactStorageOptions.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/30-Clases-OcrSyncExecutionOptions.md",
+      "title": "Documentación relacionada: 30-Clases-OcrSyncExecutionOptions.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/31-Clases-OcrTextChunkOptions.md",
+      "title": "Documentación relacionada: 31-Clases-OcrTextChunkOptions.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/32-Clases-RespuestaHistoricalOcrOptions.md",
+      "title": "Documentación relacionada: 32-Clases-RespuestaHistoricalOcrOptions.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/33-Clases-RespuestaHistoricalOcrRequest.md",
+      "title": "Documentación relacionada: 33-Clases-RespuestaHistoricalOcrRequest.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/34-Clases-RespuestaHistoricalOcrResult.md",
+      "title": "Documentación relacionada: 34-Clases-RespuestaHistoricalOcrResult.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/35-Clases-TesseractRespuestaHistoricalOcrEngine.md",
+      "title": "Documentación relacionada: 35-Clases-TesseractRespuestaHistoricalOcrEngine.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/40-Secuencia-Procedencia-Paginas-OCR.md",
+      "title": "Documentación relacionada: 40-Secuencia-Procedencia-Paginas-OCR.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/41-Clases-ISolicitudDocumentalContextRepository.md",
+      "title": "Documentación relacionada: 41-Clases-ISolicitudDocumentalContextRepository.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/42-Clases-SolicitudDocumentalContextRepository.md",
+      "title": "Documentación relacionada: 42-Clases-SolicitudDocumentalContextRepository.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/43-Secuencia-API-Contexto-Campos-Validos.md",
+      "title": "Documentación relacionada: 43-Secuencia-API-Contexto-Campos-Validos.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/44-Secuencia-Reconciliacion-Automatica.md",
+      "title": "Documentación relacionada: 44-Secuencia-Reconciliacion-Automatica.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/45-Secuencia-Commit-Y-Lease.md",
+      "title": "Documentación relacionada: 45-Secuencia-Commit-Y-Lease.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/46-Clase-DocumentProcessingOcrWorkerOptions-5edbf.md",
+      "title": "Documentación relacionada: 46-Clase-DocumentProcessingOcrWorkerOptions-5edbf.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/47-Clase-OcrWorkerHostedService-fdce4.md",
+      "title": "Documentación relacionada: 47-Clase-OcrWorkerHostedService-fdce4.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/48-Clase-DocumentProcessingOfficeWorkerOptions-8cdf4.md",
+      "title": "Documentación relacionada: 48-Clase-DocumentProcessingOfficeWorkerOptions-8cdf4.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/49-Clase-OfficeWorkerHostedService-6b8fc.md",
+      "title": "Documentación relacionada: 49-Clase-OfficeWorkerHostedService-6b8fc.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/50-Clase-SolicitudActorIndexacion-20c63.md",
+      "title": "Documentación relacionada: 50-Clase-SolicitudActorIndexacion-20c63.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/51-Clase-SolicitudLeaseIndexacion-d7bc8.md",
+      "title": "Documentación relacionada: 51-Clase-SolicitudLeaseIndexacion-d7bc8.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/52-Clase-SolicitudSeguimientoIndexacion-31291.md",
+      "title": "Documentación relacionada: 52-Clase-SolicitudSeguimientoIndexacion-31291.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/53-Clase-SolicitudTrabajoIndexacion-bab8d.md",
+      "title": "Documentación relacionada: 53-Clase-SolicitudTrabajoIndexacion-bab8d.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/54-Clase-SolicitudCheckpointAvance-b1caa.md",
+      "title": "Documentación relacionada: 54-Clase-SolicitudCheckpointAvance-b1caa.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/55-Clase-SolicitudContextoPersistido-4757d.md",
+      "title": "Documentación relacionada: 55-Clase-SolicitudContextoPersistido-4757d.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/56-Clase-SolicitudContextoProyeccion-00ad4.md",
+      "title": "Documentación relacionada: 56-Clase-SolicitudContextoProyeccion-00ad4.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/57-Clase-SolicitudContextoReglas-5147c.md",
+      "title": "Documentación relacionada: 57-Clase-SolicitudContextoReglas-5147c.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/58-Clase-SolicitudDocumentoProyeccion-17c7e.md",
+      "title": "Documentación relacionada: 58-Clase-SolicitudDocumentoProyeccion-17c7e.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/59-Clase-SolicitudFragmentoReferencia-cc79a.md",
+      "title": "Documentación relacionada: 59-Clase-SolicitudFragmentoReferencia-cc79a.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/60-Clase-ActorIndexacionSolicitudRepository-fe8ad.md",
+      "title": "Documentación relacionada: 60-Clase-ActorIndexacionSolicitudRepository-fe8ad.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/61-Clase-CuentaGestion-d2875.md",
+      "title": "Documentación relacionada: 61-Clase-CuentaGestion-d2875.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/62-Clase-CuentaRelacionada-b4461.md",
+      "title": "Documentación relacionada: 62-Clase-CuentaRelacionada-b4461.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/63-Clase-Modulo-9c941.md",
+      "title": "Documentación relacionada: 63-Clase-Modulo-9c941.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/64-Clase-Perfil-1d31d.md",
+      "title": "Documentación relacionada: 64-Clase-Perfil-1d31d.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/65-Clase-IActorIndexacionSolicitudRepository-9e723.md",
+      "title": "Documentación relacionada: 65-Clase-IActorIndexacionSolicitudRepository-9e723.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/66-Clase-PersistenciaContextoSolicitud-7e39e.md",
+      "title": "Documentación relacionada: 66-Clase-PersistenciaContextoSolicitud-7e39e.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/67-Clase-Sesion-4afea.md",
+      "title": "Documentación relacionada: 67-Clase-Sesion-4afea.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/68-Clase-HoraServidor-39336.md",
+      "title": "Documentación relacionada: 68-Clase-HoraServidor-39336.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/69-Clase-ISeguimientoIndexacionSolicitudRepository-eae67.md",
+      "title": "Documentación relacionada: 69-Clase-ISeguimientoIndexacionSolicitudRepository-eae67.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/70-Clase-SeguimientoIndexacionSolicitudRepository-967f3.md",
+      "title": "Documentación relacionada: 70-Clase-SeguimientoIndexacionSolicitudRepository-967f3.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/71-Clase-CargaSeguimiento-a22ef.md",
+      "title": "Documentación relacionada: 71-Clase-CargaSeguimiento-a22ef.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/72-Clase-ISolicitudDocumentalContextIndexRepository-72765.md",
+      "title": "Documentación relacionada: 72-Clase-ISolicitudDocumentalContextIndexRepository-72765.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/73-Clase-SolicitudDocumentalContextIndexRepository-bad63.md",
+      "title": "Documentación relacionada: 73-Clase-SolicitudDocumentalContextIndexRepository-bad63.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/74-Clase-IReconciliacionIndexacionSolicitudService-61ec4.md",
+      "title": "Documentación relacionada: 74-Clase-IReconciliacionIndexacionSolicitudService-61ec4.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/75-Clase-ReconciliacionIndexacionSolicitudService-2abbb.md",
+      "title": "Documentación relacionada: 75-Clase-ReconciliacionIndexacionSolicitudService-2abbb.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/76-Clase-StorageProcessingCanonicalIdentity-a2293.md",
+      "title": "Documentación relacionada: 76-Clase-StorageProcessingCanonicalIdentity-a2293.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/77-Clase-StorageProcessingCanonicalKey-732a3.md",
+      "title": "Documentación relacionada: 77-Clase-StorageProcessingCanonicalKey-732a3.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/78-Clase-StorageProcessingEffectivePolicy-75ada.md",
+      "title": "Documentación relacionada: 78-Clase-StorageProcessingEffectivePolicy-75ada.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/79-Clase-StorageProcessingException-846e5.md",
+      "title": "Documentación relacionada: 79-Clase-StorageProcessingException-846e5.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/80-Clase-StorageProcessingExtractionLink-ae737.md",
+      "title": "Documentación relacionada: 80-Clase-StorageProcessingExtractionLink-ae737.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/81-Clase-StorageProcessingFile-e4363.md",
+      "title": "Documentación relacionada: 81-Clase-StorageProcessingFile-e4363.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/82-Clase-StorageProcessingIdentity-0d47d.md",
+      "title": "Documentación relacionada: 82-Clase-StorageProcessingIdentity-0d47d.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/83-Clase-StorageProcessingIntent-08aed.md",
+      "title": "Documentación relacionada: 83-Clase-StorageProcessingIntent-08aed.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/84-Clase-StorageProcessingManifest-4b037.md",
+      "title": "Documentación relacionada: 84-Clase-StorageProcessingManifest-4b037.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/85-Clase-StorageProcessingManifestDescriptor-d4377.md",
+      "title": "Documentación relacionada: 85-Clase-StorageProcessingManifestDescriptor-d4377.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/86-Clase-StorageProcessingManifestFile-d3343.md",
+      "title": "Documentación relacionada: 86-Clase-StorageProcessingManifestFile-d3343.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/87-Clase-StorageProcessingOptions-bc1ac.md",
+      "title": "Documentación relacionada: 87-Clase-StorageProcessingOptions-bc1ac.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/88-Clase-StorageProcessingPolicy-ab9f5.md",
+      "title": "Documentación relacionada: 88-Clase-StorageProcessingPolicy-ab9f5.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/89-Clase-StorageProcessingPolicyAudit-eb121.md",
+      "title": "Documentación relacionada: 89-Clase-StorageProcessingPolicyAudit-eb121.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/90-Clase-StorageProcessingRetentionReference-6f84e.md",
+      "title": "Documentación relacionada: 90-Clase-StorageProcessingRetentionReference-6f84e.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/91-Clase-StorageProcessingScope-a011c.md",
+      "title": "Documentación relacionada: 91-Clase-StorageProcessingScope-a011c.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/92-Clase-IStorageProcessingAdministrativeReadRepository-b5bed.md",
+      "title": "Documentación relacionada: 92-Clase-IStorageProcessingAdministrativeReadRepository-b5bed.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/93-Clase-StorageProcessingAdministrativeReadRepository-6b8cf.md",
+      "title": "Documentación relacionada: 93-Clase-StorageProcessingAdministrativeReadRepository-6b8cf.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/94-Clase-TotalIntenciones-fcec2.md",
+      "title": "Documentación relacionada: 94-Clase-TotalIntenciones-fcec2.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/95-Clase-IStorageProcessingDispatchRepository-07a9c.md",
+      "title": "Documentación relacionada: 95-Clase-IStorageProcessingDispatchRepository-07a9c.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/96-Clase-StorageProcessingDispatchRepository-1a681.md",
+      "title": "Documentación relacionada: 96-Clase-StorageProcessingDispatchRepository-1a681.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/97-Clase-CountRow-37746.md",
+      "title": "Documentación relacionada: 97-Clase-CountRow-37746.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/98-Clase-PerfilBloqueado-a52c3.md",
+      "title": "Documentación relacionada: 98-Clase-PerfilBloqueado-a52c3.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Diagramas/99-Clase-SeleccionPerfilProcesamientoAlmacenamiento-1d381.md",
+      "title": "Documentación relacionada: 99-Clase-SeleccionPerfilProcesamientoAlmacenamiento-1d381.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Correccion-Funciones-Locales/Antes/05-Clases-IPreparacionDocumentoProcesamientoRepository.md",
+      "title": "Documentación relacionada: 05-Clases-IPreparacionDocumentoProcesamientoRepository.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Correccion-Funciones-Locales/Antes/76-Clase-StorageProcessingCanonicalIdentity-a2293.md",
+      "title": "Documentación relacionada: 76-Clase-StorageProcessingCanonicalIdentity-a2293.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Correccion-Funciones-Locales/Antes/96-Clase-StorageProcessingDispatchRepository-1a681.md",
+      "title": "Documentación relacionada: 96-Clase-StorageProcessingDispatchRepository-1a681.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/E2E-Completo-Datos-Existentes/scrum433-e2ed-5de8b0241e26479a8926d98f19bedb40/README.md",
+      "title": "Documentación relacionada: README.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Eventos-Reales/plan-ejecutado.md",
+      "title": "Documentación relacionada: plan-ejecutado.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Invalidaciones-Reversibles/scrum433-iv-414d333cfc6f4bbe868cbce2c769a758/plan-ejecutado.md",
+      "title": "Documentación relacionada: plan-ejecutado.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Mutacion-10077/scrum433-m10077-b1e366f001264046a1dbc3c9f67e6dee/plan-ejecutado.md",
+      "title": "Documentación relacionada: plan-ejecutado.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Mutacion-16166/scrum433-m16166-dea74a77a7654e6dad7702fd1b9c9f48/plan-ejecutado.md",
+      "title": "Documentación relacionada: plan-ejecutado.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Mutacion-16166/scrum433-m16166-ef8141fd116748dda2bb6ecac5061699/plan-ejecutado.md",
+      "title": "Documentación relacionada: plan-ejecutado.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Preflight-Invalidacion/plan-ejecutado.md",
+      "title": "Documentación relacionada: plan-ejecutado.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Evidencias/Revision-Calidad-Documental.md",
+      "title": "Documentación relacionada: Revision-Calidad-Documental.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/README.md",
+      "title": "Documentación relacionada: README.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Sql/README.md",
+      "title": "Documentación relacionada: README.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/Traspaso-Implementacion.md",
+      "title": "Documentación relacionada: Traspaso-Implementacion.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-434-adaptador-extraccion-contexto-solicitud/01-Resumen.md",
+      "title": "Documentación relacionada: 01-Resumen.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-434-adaptador-extraccion-contexto-solicitud/03-Cambios-Tecnicos.md",
+      "title": "Documentación relacionada: 03-Cambios-Tecnicos.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-434-adaptador-extraccion-contexto-solicitud/04-Funciones-Resumen.md",
+      "title": "Documentación relacionada: 04-Funciones-Resumen.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-434-adaptador-extraccion-contexto-solicitud/04-Funciones.md",
+      "title": "Documentación relacionada: 04-Funciones.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-434-adaptador-extraccion-contexto-solicitud/07-Pruebas.md",
+      "title": "Documentación relacionada: 07-Pruebas.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-434-adaptador-extraccion-contexto-solicitud/09-Riesgos-Y-Compatibilidad.md",
+      "title": "Documentación relacionada: 09-Riesgos-Y-Compatibilidad.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-434-adaptador-extraccion-contexto-solicitud/Diagramas/07-Preparacion-De-Referencias.md",
+      "title": "Documentación relacionada: 07-Preparacion-De-Referencias.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-435-api-contexto-documental-preparado/04-Funciones-Resumen.md",
+      "title": "Documentación relacionada: 04-Funciones-Resumen.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-435-api-contexto-documental-preparado/04-Funciones.md",
+      "title": "Documentación relacionada: 04-Funciones.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-435-api-contexto-documental-preparado/Diagramas/07-Preparacion-De-Referencias.md",
+      "title": "Documentación relacionada: 07-Preparacion-De-Referencias.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    }
+  ],
+  "recommendations": [
+    "No hay cobertura específica para 'SCRUM-433'; documentar el vacío y declarar un escenario seguro si el flujo genérico no expresa la semántica requerida."
+  ]
+}

@@ -1,0 +1,1624 @@
+{
+    "expand":  "renderedFields,names,schema,operations,editmeta,changelog,versionedRepresentations",
+    "id":  "24064",
+    "self":  "https://contasoftcompany.atlassian.net/rest/api/3/issue/24064",
+    "key":  "SCRUM-454",
+    "fields":  {
+                   "summary":  "05 - OCR almacenamiento: integracion con contexto de solicitud",
+                   "description":  {
+                                       "type":  "doc",
+                                       "version":  1,
+                                       "content":  [
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Integrar el contexto de solicitud con resultados comunes sin extractor ni endpoint duplicados. Depende de fases 01-04 y bases ContextoSolicitud SCRUM-431/432/433; coordinar adaptador/API/E2E SCRUM-434/435/436."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Orden: 5 de 6. Fuente: Docs/Architecture/ServicioDocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/05-adaptador-contexto-solicitud.md"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "SHA256: A4D03F65D34F4103A24C5CC5AC073D8F8047DD10ABCE5607F64FA695284CFF8F. Prompt-review textual: PASS; no certifica implementacion ni despliegue."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Documentos de apoyo: README.md y 00-contrato-comun.md en la misma carpeta. El contrato comun se incluye completo al final. Resolver enlaces relativos desde cada archivo fuente. No incluye React ni implementacion del contexto historico."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "heading",
+                                                           "attrs":  {
+                                                                         "level":  1
+                                                                     },
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "05 — Integrar contexto de solicitud con extracción común"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "heading",
+                                                           "attrs":  {
+                                                                         "level":  2
+                                                                     },
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Instrucciones obligatorias"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Leer y aplicar [contrato común](00-contrato-comun.md), incluyendo fuentes, invariantes, ERR-01..08, documentación independiente por SCRUM, evidencia y criterios de cierre. Este prompt no es ejecutable aisladamente de ese contrato."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "heading",
+                                                           "attrs":  {
+                                                                         "level":  2
+                                                                     },
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "ROL ESPERADO"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Actúa como arquitecto senior ASP.NET Core y desarrollador backend especializado en almacenamiento, workers, Dapper y contratos HTTP compatibles. Implementa únicamente el alcance de esta fase y demuestra su comportamiento con evidencia."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "heading",
+                                                           "attrs":  {
+                                                                         "level":  2
+                                                                     },
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "CONTEXTO Y RUTAS"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "La integración amplía DocumentProcessing/OCR existentes. Revalidar código y commits antes de editar. Revisar AlmacenarDocumentoUseCase, DocumentStorageOrchestrator, StorageTransactionCoordinator y StoragePhysicalPhaseExecutor en ../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/; DocumentProcessingServices.cs en ../MiApp.Services/Service/DocumentProcessing/Core/; lector OCR en ../MiApp.Services/Service/DocumentProcessing/Ocr/Artifacts/DocumentProcessingOcrTextReadService.cs. Revisar modelos/repositorios OCR, worker hosted y fuentes del contrato común."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Rutas canónicas por responsabilidad, sin crear componentes fuera de alcance:"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "DocuArchi.Api/Controllers/\u003cDominio\u003e/\u003cComponente\u003e/"
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "MiApp.DTOs/DTOs/\u003cDominio\u003e/\u003cComponente\u003e/"
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "MiApp.Models/Models/\u003cDominio\u003e/\u003cComponente\u003e/"
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "MiApp.Services/Service/\u003cDominio\u003e/\u003cComponente\u003e/"
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "MiApp.Repository/Repositorio/\u003cDominio\u003e/\u003cComponente\u003e/"
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Para núcleo, usar convención existente DocumentProcessing y componente IntegracionAlmacenamientoContextoSolicitud; para cambios de almacenamiento conservar GestorDocumental/AlmacenamientoDocumental; para adaptador usar GestionCorrespondencia/GestionSolicitud/AgentContext. No mover piezas existentes para ajustar artificialmente la plantilla."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "heading",
+                                                           "attrs":  {
+                                                                         "level":  2
+                                                                     },
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "RESTRICCIONES CRÍTICAS"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "OCR siempre en segundo plano; no esperar extracción en HTTP, ni Task.Run olvidado, ni cola solo en memoria. Reutilizar motores y fragmentos existentes, identidad autorizada por base/gabinete/documento y versión del conjunto completo de archivos. No sobrescribir el original. No confundir política OCR con autorización documental."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Si esta fase toca la frontera HTTP, usar [ApiController], [Authorize] y AppResponses\u003cT\u003e según contrato real, con Swagger/OpenAPI de request/response y códigos HTTP. Controller: no SQL, no acceso directo a repositorios; delegar a service/use case. Esta regla no exige crear un controller en fases internas."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Reutilizar IDapperCrudEngine, DapperCrudEngine y QueryOptions con SQL parametrizado y motor compatible. No introducir Entity Framework. Usar ErrorCatalog, ErrorDescriptor, ErrorResponseFactory y Sanitizacion existentes donde corresponda; no duplicar infraestructura ni migrar APIs ajenas."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Para DI, reutilizar extensión modular en DocuArchi.Api/Infrastructure/DependencyInjection/\u003cModulo\u003eServiceCollectionExtensions.cs o extensión existente equivalente documentada. Program.cs conserva solo builder.Services.Add\u003cModulo\u003e(builder.Configuration). Comprobar lifetimes; no capturar servicio scoped dentro de singleton/worker."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "heading",
+                                                           "attrs":  {
+                                                                         "level":  2
+                                                                     },
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "REQUISITOS EJECUTABLES DE ERRORES Y OBSERVABILIDAD"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Aplicar [ERR-01 a ERR-08](../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md) según la aplicabilidad de esta fase. Las reglas siguientes gobiernan las superficies HTTP afectadas y sus productores internos; no amplían el alcance a APIs ajenas."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "ERR-01/02: publicar en la respuesta HTTP diagnóstico técnico sanitizado disponible en meta.Metadata.Stage, Operation, TechnicalCode y TechnicalDetail. Separar código público errors[].Code y mensaje funcional errors[].UserMessage del diagnóstico; conservar el significado de message y meta.RequestId. No inventar causa desconocida ni presentar código genérico como causa precisa."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "ERR-03: preservar causa y cadena entre repositorio, servicio y frontera HTTP, incluidos resultados fallidos sin excepción. Distinguir fallo principal de errores secundarios de rollback/compensación; no reemplazar la causa primaria."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "ERR-04: exigir Sanitizacion antes de truncar. Prohibir ex.Message crudo hacia frontend, ex.ToString(), SQL, secretos, rutas absolutas, stack traces y datos personales. Preferir códigos y descripciones controladas del proveedor. No exponer ex.Message crudo."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "ERR-05: correlacionar respuesta y logs mediante requestId; registrar stage, operation, errorCode, metaStatus, durationMs y usuarioId cuando resuelto y pertinente, junto a identificadores de trabajo. Prohibir registrar tokens, passwords, connection strings, contenido documental y SQL sensible."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "ERR-06: mantener diagnóstico público seguro en Production, visible en Network, sin depender de stdout ni Development. La consola del navegador requiere integración frontend; no prometerla desde backend."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "ERR-07: inspeccionar consumidores, serializadores y resolución del HTTP status; conservar significado de message, Code y estados existentes con pruebas de compatibilidad. Revisar el consumidor real en D:/imagenesda/React/DocuArchiCore.react si se afecta su contrato. Un contrato alternativo equivalente exige evidencia y no debe duplicarse solo por esta plantilla."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "ERR-08: ejecutar pruebas de contrato y pruebas de sanitización, propagación de causa, compatibilidad y correlación. Inspeccionar respuesta HTTP serializada en Production: causa conocida/desconocida, resultado fallido sin excepción, fallo secundario de compensación cuando exista, limpieza antes del truncado y ausencia de datos sensibles."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Registrar architecture-review.json.apiErrorReview con scope justificado. Si afecta API, exigir exactamente ERR-01..08 con explicación, código/prueba/resultado y sus hashes, comando realmente ejecutado y resultado observado; solo ERR-07 admite not_applicable en API nueva. Para fase puramente interna declarar not_applicable y motivo verificable. Nunca atribuir cumplimiento runtime a un PASS textual. Incluir norma, obligaciones, rutas de evidencia y commits revisados en todo traspaso a repos hermanos."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "heading",
+                                                           "attrs":  {
+                                                                         "level":  2
+                                                                     },
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "DOCUMENTACIÓN TÉCNICA"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Ubicar documentación existente antes de editar; actualizar documentación existente afectada mediante enlaces y descripción del cambio, conservando evidencia histórica. Cada SCRUM mantiene su propia documentación. No inventar ticket: resolver su ID real antes del cierre."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Patrón obligatorio: Docs/\u003cDominio\u003e/\u003cComponente\u003e/Core/SCRUM-000-resumen-del-asunto/."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Ruta concreta de este paquete: Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-\u003cID\u003e-\u003cresumen\u003e/."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "El detalle de cada fase va en su ticket; no acumular cambios de tickets distintos en la carpeta original."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Para implementación interna, usar 01-Resumen.md, 02-Cambios-Tecnicos.md, 03-Funciones.md, 04-Contratos.md, 05-Pruebas.md y 06-Observabilidad.md."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Para API o cierre E2E, usar:"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "01-Resumen.md y 02-Modelo-De-Requerimientos.md."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "03-Cambios-Tecnicos.md y 04-Funciones.md."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "05-Contratos-Api.md y 06-Documento-Tecnico-Frontend.md."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "07-Pruebas.md, 08-Observabilidad.md y 09-Riesgos-Y-Compatibilidad.md."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "Diagramas/01-Casos-De-Uso.md, Diagramas/02-Secuencia.md, Diagramas/03-Estados.md y Diagramas/04-Clases.md con Mermaid."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "No duplicar ambas numeraciones: la estructura ampliada reemplaza a la interna cuando corresponde; documentar equivalencia en el README del SCRUM. El documento frontend explica consumo y estados, no autoriza implementar React."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Documentar funciones, parámetros, retorno y errores, incluyendo firma, ruta, repo, validaciones, dependencias y pruebas. Cambios técnicos comienza con tabla Repo / Ubicación / Pieza / Responsabilidad / Entradas / Salida / Alcance. Registrar tablas/columnas, filtros, composición, contratos y riesgos. Incluir SQL/migraciones, OpenAPI cuando corresponda, operación y rollback."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "heading",
+                                                           "attrs":  {
+                                                                         "level":  2
+                                                                     },
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "PRUEBAS OBLIGATORIAS"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Ejecutar build de proyectos afectados, pruebas unit y pruebas focales de esta fase; agregar integración DB/archivos, contract y DI según impacto. Registrar comandos, resultado y motivo de cualquier prueba bloqueada, sin declarar éxito."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Antes de E2E realizar inventario local E2E en Tools/e2e-agent/ y documentar evidencia de qué se reutiliza/extiende; ejecutar el flujo real cuando la fase lo requiera. No sustituir proveedor/DB reales exclusivamente por mocks. Las fases iniciales prueban sus componentes; fase 6 completa el flujo integrado."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "heading",
+                                                           "attrs":  {
+                                                                         "level":  2
+                                                                     },
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "CRITERIOS DE ACEPTACIÓN"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Cumplir todos los requisitos funcionales y casos concretos descritos debajo para esta fase. Demostrar compatibilidad de contratos afectados, aislamiento por gabinete/base, idempotencia y estados coherentes donde correspondan. Documentación por SCRUM enlazada, commits identificados y pruebas con evidencia accesible. Pendientes o infraestructura ausente impiden declarar verificado el comportamiento correspondiente."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "heading",
+                                                           "attrs":  {
+                                                                         "level":  2
+                                                                     },
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "ENTREGABLE FINAL"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Informar archivos/repos modificados, decisiones justificadas, contratos afectados, resultados de pruebas y documentación por SCRUM. Separar implementado, verificado y bloqueado; entregar architecture-review.json y evidencias sanitizadas. No publicar ni activar OCR productivo como consecuencia automática de este prompt."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "heading",
+                                                           "attrs":  {
+                                                                         "level":  2
+                                                                     },
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "OBJETIVO Y ALCANCE"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Backend/API. Prerrequisitos: fases 1–4 y bases de ContextoSolicitud 01–03 implementadas/adaptadas. Completar la tool de solicitud usando evidencia extraída compartida. Esta fase sustituye extracción propia/OCR excluido del prompt anterior 04; conserva su dominio, no duplica parsers."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "heading",
+                                                           "attrs":  {
+                                                                         "level":  2
+                                                                     },
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "APLICABILIDAD / CONTRATO DE ERRORES"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Tipo: API existente. Primero comprobar si POST api/GestionCorrespondencia/solicitudes/contexto-documental existe. Si solo está documentado, clasificar la implementación como API nueva y registrar new_api. En ambos casos aplicar ERR-01..08; no declarar contrato existente por aparecer en un prompt."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "heading",
+                                                           "attrs":  {
+                                                                         "level":  2
+                                                                     },
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Trabajo requerido"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "1. Releer ContextoSolicitud/Prompts/01–06 y esquema SQL. Implementar las bases pendientes necesarias; registrar componentes encontrados y nuevos. Reutilizar ListaDocumentosRadicadosRepository.SolicitaDocumentosRelacionadosAsync con adapter de dominio para gabinete, RADICADO/ENLASE, radicado efectivo y paginación."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "2. Mantener membresía de solicitud separada del índice genérico. Aplicar el diseño actualizado de Solicitud: UNIQUE(context_id, source_key) para una asociación actual por contexto/documento, con punteros source_version/extraction_ref y referencias de fragmentos actualizados atómicamente mediante revisión optimista. Auditar referencias anteriores; un mismo documento puede pertenecer a varios contextos sin duplicar extracción. Si persiste UNIQUE(stable_source_id) en una instalación legacy, migrarlo de manera aditiva y comprobada."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "3. ra_contex_solic_context_index resume cobertura; document_index enlaza documentos/resultados; document_fragment se adapta mediante migración para referencias al resultado/fragmento común. Si existe texto legacy, conservarlo para transición auditada; evitar dos fuentes autoritativas. No añadir FK directa exclusiva a OCR que excluya Office."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "4. Adaptador de solicitud consulta el lector común. Si ya hay resultado vigente lo usa; si falta, registra/suscribe preparación durable y retorna estado pendiente sin esperar. Política deshabilitada produce exclusión explícita y no dispara trabajo."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "5. Completar contexto mediante notificación durable/reconciliación de resultados, idempotente y tolerante a eventos fuera de orden. La tool online solo lee contexto preparado y verifica autorización/vigencia; no extrae archivos ni espera workers."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "6. Mantener SourceRef real compartido del agente y contrato público: identificación documental, versión, fragmento y página cuando disponible. Mapear DTO existente antes de agregar campos. No inventar SourceRef paralelo ni filtrar rutas físicas, tokens o texto ilimitado."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "7. Presupuesto de fragmentos/tokens y selección reproducible. Mantener documentos encontrados, listos, pendientes, fallidos y excluidos coherentes. Un documento listo no equivale a solicitud lista. No equiparar excluido, no soportado o vacío con contexto completo."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "8. Si faltan fuentes requeridas, informar cobertura parcial/no disponible al agente. No presentar borrador validado contra evidencia ausente; conservar el mecanismo existente de aclaración/validación y documentar la decisión sobre generación parcial."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "9. Revocación de permisos, desvinculación de solicitud, reemplazo y borrado invalidan proyección. Retención de fragmentos referenciados/versionados permite auditoría sin habilitar lectura no autorizada."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "10. Actualizar diseño, SQL y prompts 01–06 de ContextoSolicitud para reflejar el consumo compartido y retirar instrucciones incompatibles. Actualizar guía de orden del agente y enlazar este paquete. Conservar documentación histórica y registrar migración."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "heading",
+                                                           "attrs":  {
+                                                                         "level":  2
+                                                                     },
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Pruebas y aceptación"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Mismo documento consumido por búsqueda y solicitud con mismo fragmento/versión y una sola extracción. Dos solicitudes comparten documento; múltiples gabinetes; solicitud con documento listo y otro pendiente/excluido; cambio de archivo durante indexación; permiso revocado; evento tardío de versión anterior; Office y OCR. Prueba HTTP/tool real del contexto y límites, sin motor llamado desde lectura. No cerrar con adapter vacío o solo mocks."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "heading",
+                                                           "attrs":  {
+                                                                         "level":  1
+                                                                     },
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Anexo normativo: 00-contrato-comun.md"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "SHA256 contrato comun: 88B53E50250DA0FC6445354A5A9023F10F2FE69787F4F864FF5D9C7328EE1359"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "heading",
+                                                           "attrs":  {
+                                                                         "level":  1
+                                                                     },
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Contrato común obligatorio"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Actúa como arquitecto senior ASP.NET Core y responsable de consistencia documental. Leer este archivo, el README y el prompt concreto. Trabajar sobre los repos hermanos reales, respetando sus AGENTS. Revalidar HEAD y registrar commits; esta exploración es evidencia de código leído, no prueba de producción."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "heading",
+                                                           "attrs":  {
+                                                                         "level":  2
+                                                                     },
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Fuentes obligatorias"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Rutas relativas al repositorio coordinador:"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/: AlmacenarDocumentoUseCase, DocumentStorageOrchestrator, Transaction/StorageTransactionCoordinator, Physical/StoragePhysicalPhaseExecutor, Physical/StorageFileWriter."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "../MiApp.Services/Service/DocumentProcessing/Core/DocumentProcessingServices.cs: CreateJobAsync, StoredDocumentDocumentProcessingResolver y selección de archivo."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "../MiApp.Services/Service/DocumentProcessing/Ocr/Artifacts/DocumentProcessingOcrTextReadService.cs."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "../MiApp.Services/Service/DocumentProcessing/Ocr/Configuration/OcrConfigurationResolver.cs."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "../MiApp.Repository/Repositorio/DocumentProcessing/Ocr/Configuration/OcrConfigurationRepository.cs."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "../MiApp.Models/Models/DocumentProcessing/Ocr/OcrPersistenceModels.cs."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "../DocuArchi.Api/Infrastructure/HostedServices/OcrWorkerHostedService.cs y controlador DocumentProcessing real."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "Docs/Architecture/ServicioDocumentProcessing/Sql/01-create-ra-docproc-mysql51.sql."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "Docs/Architecture/SevicioOCR/README.md y documentación existente Docs/DocumentProcessing/Ocr/Core/SCRUM-300, 305, 306, 307, 308 (localizar nombres completos)."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "Docs/Architecture/Almacenamiento/PdfA-Metadatos-StoragePipeline/Prompts/README.md."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoSolicitud/Prompts/01–06 y Sql/estructura-tablas-contexto-documental-solicitud.sql."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Inspeccionar consumidores reales React en D:/imagenesda/React/DocuArchiCore.react al afectar un contrato. No deducir contrato HTTP por nombres internos."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "heading",
+                                                           "attrs":  {
+                                                                         "level":  2
+                                                                     },
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Evidencia y límites conocidos"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "ra_docproc_job conserva stored_alias, stored_gabinete, stored_id_documento, stable_source_id y processor_job_id. ra_ocr_text_chunk almacena fragmentos; el texto completo se obtiene mediante artefactos."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "Motor/perfil tienen IsActive; worker tiene Enabled leído al arranque. Ninguno demuestra una política dinámica por gabinete."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "No se encontró disparo DocumentProcessing dentro del almacenamiento revisado."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "Guardado tiene transacción y fase física separadas; hay compensaciones. Completed en memoria no demuestra confirmación durable."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "Un documento puede tener varios archivos. El resolver revisado selecciona un archivo principal: no garantiza extracción completa del conjunto."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "La resolución de archivo no garantiza hash de entrada calculado."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "Los modelos ra_contex_solic_* son propuesta; comprobar qué está implementado antes de migrar."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "No reutilizar el polling de hasta 120 segundos del adaptador histórico dentro de HTTP de almacenamiento/consulta/generación."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "heading",
+                                                           "attrs":  {
+                                                                         "level":  2
+                                                                     },
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Invariantes"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Identidad autorizada = ámbito de organización/base resuelto por servidor + gabinete canónico + idDocumento. Versión = manifiesto determinista del conjunto completo de archivos confirmados con hashes, orden y perfil/versiones del extractor. No usar solo nombre, ruta, fecha o idDocumento para deduplicar. No asumir que alias equivale automáticamente a tenant autorizado."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Núcleo reutilizable sin dependencia de Solicitud. Usar DocumentProcessing y OCR/Office existentes. No duplicar motores, workers, extractores ni catálogos técnicos. Ampliar abstracciones existentes con evidencia cuando no cubran el caso. Reutilizar Dapper/infraestructura real, SQL parametrizado y compatibilidad del motor desplegado (scripts actuales MySQL 5.1); no introducir EF ni tecnología externa sin necesidad aprobada."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Procesamiento con entrega al menos una vez y operaciones idempotentes; no prometer exactamente una vez. Nunca lanzar tareas olvidadas, Task.Run desde requests ni guardar un pendiente solo en memoria. No esperar OCR en HTTP. Índice de consulta no es fuente de autorización."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "heading",
+                                                           "attrs":  {
+                                                                         "level":  2
+                                                                     },
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "APLICABILIDAD / CONTRATO DE ERRORES"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Tipos concretos declarados en cada prompt. Norma obligatoria para APIs nuevas o cambios explícitos de contrato/errores:"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "[ERR-01 a ERR-08](../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md)."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Incluir este enlace y obligaciones en cada traspaso a DocuArchi.Api, MiApp.DTOs, MiApp.Services, MiApp.Repository y MiApp.Models; AGENTS del coordinador no se hereda allí."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "ERR-01: conservar códigos públicos, significado de message, errors[].Code, errors[].UserMessage y meta.RequestId; separar mensaje funcional y diagnóstico."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "ERR-02: diagnóstico disponible en meta.Metadata.Stage, Operation, TechnicalCode y TechnicalDetail, aditivo y sanitizado; no inventar causas. Si existe contrato equivalente conservarlo con evidencia."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "ERR-03: propagar causas conocidas y resultados fallidos sin excepción entre capas. Separar causa principal de rollback/compensación."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "ERR-04: sanitizar antes de truncar; no publicar ni registrar ex.Message crudo, ex.ToString(), SQL, secretos, paths absolutos, stack traces ni contenido documental/personal."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "ERR-05: correlacionar requestId y operation/job identificadores entre respuesta y logs; stage, operation, errorCode, metaStatus, durationMs y usuarioId cuando pertinente."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "ERR-06: diagnóstico público seguro disponible en Production; no depender de consola, stdout ni Development."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "ERR-07: inspeccionar serializador, consumidores y resolución HTTP real; preservar message, Code, HTTP status y comportamiento existentes. No migración general."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "bulletList",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "listItem",
+                                                                               "content":  [
+                                                                                               {
+                                                                                                   "type":  "paragraph",
+                                                                                                   "content":  [
+                                                                                                                   {
+                                                                                                                       "type":  "text",
+                                                                                                                       "text":  "ERR-08: pruebas reales HTTP serializadas de causa conocida/desconocida, fallo sin excepción, compensación secundaria, sanitización antes del truncado, correlación y Production; regresión de consumidores afectados."
+                                                                                                                   }
+                                                                                                               ]
+                                                                                               }
+                                                                                           ]
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Estados asíncronos fallidos no convierten retrospectivamente una respuesta exitosa de almacenamiento en error. No presentar OCR pendiente/deshabilitado como fallo del guardado."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "heading",
+                                                           "attrs":  {
+                                                                         "level":  2
+                                                                     },
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Documentación de cada implementación"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Cada fase tendrá su SCRUM real y carpeta propia bajo Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-\u003cID\u003e-\u003cresumen\u003e/; no inventar IDs ni mezclar evidencias de tickets distintos. Antes de cerrar, resolver el ID real. Enlazar documentación previa; actualizar sus índices sin reescribir evidencia histórica. Aplicar la estructura interna o ampliada de DOCUMENTACIÓN TÉCNICA incluida expresamente en cada prompt 01–06; no duplicar numeraciones."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Entregar README, arquitectura/decisiones, contratos/OpenAPI cuando corresponda, modelo/migraciones, secuencias/estados, pruebas/resultados sanitizados, operación/rollback y architecture-review.json. Registrar commits de todos los repos, comandos ejecutados y hashes finales de código, pruebas y resultados."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "architecture-review.json.apiErrorReview declara scope new_api, existing_api_errors o not_applicable y reason. En los dos primeros registrar exactamente ERR-01..08 con explicación, evidencia, comando y resultado observado según la norma; solo ERR-07 puede no aplicar en API nueva. No declarar passed sin ejecutar. Un prompt-review o compilación no certifica cumplimiento."
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "heading",
+                                                           "attrs":  {
+                                                                         "level":  2
+                                                                     },
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Cierre por fase"
+                                                                           }
+                                                                       ]
+                                                       },
+                                                       {
+                                                           "type":  "paragraph",
+                                                           "content":  [
+                                                                           {
+                                                                               "type":  "text",
+                                                                               "text":  "Entregar archivos cambiados, contratos y consumidores inspeccionados, migraciones compatibles, pruebas ejecutadas y resultados, limitaciones pendientes y enlace a documentación por SCRUM. No cerrar como terminado con mocks únicamente si el objetivo implica almacenamiento físico, worker, DB o HTTP."
+                                                                           }
+                                                                       ]
+                                                       }
+                                                   ]
+                                   },
+                   "status":  {
+                                  "self":  "https://contasoftcompany.atlassian.net/rest/api/3/status/10002",
+                                  "description":  "",
+                                  "iconUrl":  "https://contasoftcompany.atlassian.net/images/icons/statuses/generic.png",
+                                  "name":  "En revisión",
+                                  "id":  "10002",
+                                  "statusCategory":  {
+                                                         "self":  "https://contasoftcompany.atlassian.net/rest/api/3/statuscategory/4",
+                                                         "id":  4,
+                                                         "key":  "indeterminate",
+                                                         "colorName":  "yellow",
+                                                         "name":  "En curso"
+                                                     }
+                              }
+               }
+}
